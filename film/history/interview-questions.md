@@ -17,9 +17,9 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 3. **The data survey of February 2025.** Did you ever reduce your and Ruediger's maps to 1×1 grid cells as the message
    planned, and is Townside's grid the only one (`sources/early-experiments/`)? Is it the same survey that became the
    177-map configuration "dokumentiert für die ki" (research/15)?
-4. **The night of 4 April 2025.** The figure is ChatGPT's, from a conversation found on 28 November (r/20 §14). Which
-   maps are the three wool layouts you built and attached that night? Two signs read "Last Overcastian" and "Columbia";
-   the first is not legible (`sources/early-experiments/chatgpt-2025-04-04/`).
+4. **The night of 4 April 2025.** Settled on 28 November: the figure is ChatGPT's (r/20 §14), and the three wool
+   layouts are Oaken Meadow, Last Overcastian and Columbia, small planning layouts of the kind mapmakers scaled up
+   (account §31). No question is left here.
 5. **The 24 May 2025 chats.** Did anything of the R1–R11 requirements or the "Level Design Generator" reach the 3 × 3
    specification of 15 August (r/20 §6, §13)?
 6. **Before February 2025.** Settled on 28 November: "Artificial Island Render" (11 November 2024) is image prompts

@@ -178,7 +178,8 @@ MSTs"), which makes it the likelier tool; the record does not name one.
 "Minecraft Pixel Text Build", 21:22–23:04 UTC, every answer by `gpt-4o`, wrote the version with the figure's
 super-title at 00:53 German time on 5 April. In it he asked to be interviewed ("You ask specific questions (one by one)
 and I answer them"), described a match from the frontline to the skybridge, attached three wool layouts built in
-Minecraft and said "Think of the map as a graph of nodes". The code gives the colours: grey lane, lime bridgeable edge,
+Minecraft (Oaken Meadow, Last Overcastian, Columbia: the small layouts mapmakers planned with before scaling
+up, account §31) and said "Think of the map as a graph of nodes". The code gives the colours: grey lane, lime bridgeable edge,
 cyan spawn, red objective (research/20 §14; `sources/early-experiments/chatgpt-2025-04-04/`).
 
 **On 24 May 2025 a Claude chat drew two teams and a void between them.** **Record:** the chat "Python Script for

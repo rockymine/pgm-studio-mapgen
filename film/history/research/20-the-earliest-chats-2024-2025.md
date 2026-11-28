@@ -486,8 +486,13 @@ captured wool used as an outpost.
 
 **Then he turned the map into a graph.** *Record:* at 22:17 he attached three layouts built in Minecraft from wool and
 stone, with a colour key: "Black = Void, Lime = Bridgeable Lane, Grey = Lane, White = Spawnpoint, … Red = Objective".
-Two of their signs read "Last Overcastian" and "Columbia". At 22:20: "disregard the width of the lanes. Think of the map
-as a graph of nodes that are partly connected with edges."
+Their signs read Oaken Meadow, Last Overcastian and Columbia (the first by the author, account §31). At 22:20:
+"disregard the width of the lanes. Think of the map as a graph of nodes that are partly connected with edges."
+
+**Small wool layouts were the mapmakers' way of planning a map, by the author's account.** *Account (§31):* he and
+other mapmakers thought a layout out at that scale and scaled it up in the end; he had made more than the three. Their
+limit is resolution: one section cannot be shown wider or narrower than another, so planning in the browser is better.
+He chose these maps because they fit the pattern of corners, edges and nodes perfectly.
 
 **The rules that followed are his, the code is ChatGPT's.** *Record:* "ONLY ONE edge connecting to an objective"; "AT
 LEAST ONE buildable edge connecting lane nodes"; "Buildable edges SHALL NOT connect to objective nodes"; the objectives

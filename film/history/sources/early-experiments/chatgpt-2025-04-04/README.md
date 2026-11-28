@@ -9,7 +9,7 @@ conversation is kept outside the repository, like the other chats; research `20`
 |---|---|---|
 | `2025-04-04-chatgpt-image-2129-two-paths.png` | 21:29 | ChatGPT's image for his first rules of a 100 × 300 map: two winding grey paths from SPAWN to OBJECTIVE, one blue and one red; he answered "This looks not like what I wanted" (downscaled from 1024 × 1536) |
 | `2025-04-04-chatgpt-image-2155-one-team-side.png` | 21:55 | ChatGPT's "sample layout for one team side": parallel lanes on void with green connectors, its legend mislabelled (downscaled from 1536 × 1024) |
-| `2025-04-04-his-sample-layout-1.png` to `-3.png` | 22:17 | three layouts he built in Minecraft from wool and stone and attached: black void, grey lane, lime bridgeable lane, white spawn, red objective, each with a sign; two signs read "Last Overcastian" and "Columbia", the first is not legible |
+| `2025-04-04-his-sample-layout-1.png` to `-3.png` | 22:17 | three layouts he built in Minecraft from wool and stone and attached: black void, grey lane, lime bridgeable lane, white spawn, red objective, each with a sign: Oaken Meadow (illegible in the picture, named by the author), Last Overcastian, Columbia. Small layouts like these were how he and other mapmakers planned a map before scaling it up (author account §31) |
 
 **The April figure is this conversation's code.** The super-title "Multiple 1-Team PvP Layouts (Improved Graph
 Connections)" of `../2025-04-05-graph-layouts-matplotlib.png` is the title of the version ChatGPT wrote at 22:53:57 UTC,

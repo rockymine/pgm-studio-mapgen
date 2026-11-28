@@ -326,3 +326,10 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - "10 human hours" in the thread went with a picture of Millrace: his and Ruediger's cumulative work.
 - "Better than Vauxite, because Vauxite had no build height in the first test" (2 July recording): he said it.
 - "We are witnessing history and it's really boring": Ruediger, at recording minute 54:14, between Base 2-Island and Base 4-Team.
+
+## Thirty-first instalment, 28 November, evening: the wool layouts of 4 April 2025
+
+- The illegible sign on the first of the three wool layouts he attached to ChatGPT on 4 April 2025 reads Oaken Meadow; the other two are Last Overcastian and Columbia.
+- Such small layouts are how he worked earlier, and how other mapmakers worked too: a layout was thought out at that scale and scaled up in the end. He had made more of them than the three; these were the ones he attached to that chat.
+- Their weakness is resolution. At that level of abstraction a layout cannot show whether one section is wider or narrower than another, which does not hold for every map; so it is good that a layout can now be planned in the browser.
+- He chose them at first because these maps fit the pattern perfectly: corners, edges and nodes.
