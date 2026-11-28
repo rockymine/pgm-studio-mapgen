@@ -347,3 +347,15 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 ## Thirty-fourth instalment, 28 November, evening
 
 - The parser never ran; only the writer landed in the editor. They simply began with the parser to see whether Claude understood the format at all. In the end it was only about writing the map.
+
+## Thirty-fifth instalment, 28 November, late evening: answers to the open questions
+
+- **Kilnholt Cut** is the map with the tunnel, yes. A diagonal connection exists between the two sides, which can be walked underground and above ground.
+- **Hollowmarch** is an example of a map where the build zone does not join the islands well. He had, however, named a destroy-the-monument map where that shows more.
+- **Mirkholt** was the map where the forest near the wool room was set on fire. Not the wool room itself; that is not possible.
+- **Wandering U:** there is no recording of it at present.
+- **Stowaways:** there are more, but the ones named suffice, since they were the most extreme cases.
+- **Freeform:** the sentence was the trigger. It was his prompt, out of which the freeform approach then arose.
+- **The fire-and-ice map** he has so far built mostly simply by hand. Of plugins he used WorldEdit to move, delete and replace elements; most of all he used Arceon's loft tool, described elsewhere. He did not use the studio because he wanted to try something new. He knew the studio cannot make such forms and levels. He also began straight away with a complex building and a facade design that could not be done in the browser. In the game he had a better overview and could fly around freely, begin ideas and discard them. He still used Claude to show what he had built in 3D, to analyse it, and to get ideas, few of which were good.
+- **What the film and the history should show:** the studio is limited. Fine detail a person can still do better in the game itself. For large concepts and planning it is very strong. Agents can use it considerably better and more finely, since it does not bother them to set single blocks or to write new functions and patterns. The tool is helpful all the same; only this map in particular is very many-layered, with its tunnels and levels.
+- **A test he would find valuable as a comparison:** how well the concept can be carried over into pgmvox without creating new functions. The human-made version, then Claude's rebuild with the new functions, and finally with the current state.
