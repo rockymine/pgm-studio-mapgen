@@ -1,0 +1,2987 @@
+# Hex file schema details
+
+--- 2025-10-08T20:08:44 human
+Can you tell me what this hex file says?
+
+0A 00 09 53 63 68 65 6D 61 74 69 63 02 00 05 57 69 64 74 68 00 03 02 00 06 4C 65 6E 67 74 68 00 03 02 00 06 48 65 69 67 68 74 00 01 08 00 09 4D 61 74 65 72 69 61 6C 73 00 05 41 6C 70 68 61 03 00 09 57 45 4F 72 69 67 69 6E 58 FF FF FF FF 03 00 09 57 45 4F 72 69 67 69 6E 59 00 00 00 00 03 00 09 57 45 4F 72 69 67 69 6E 5A FF FF FF FF 03 00 09 57 45 4F 66 66 73 65 74 58 00 00 00 00 03 00 09 57 45 4F 66 66 73 65 74 59 FF FF FF FF 03 00 09 57 45 4F 66 66 73 65 74 5A 00 00 00 00 08 00 08 50 6C 61 74 66 6F 72 6D 00 06 62 75 6B 6B 69 74 07 00 06 42 6C 6F 63 6B 73 00 00 00 09 07 07 07 07 07 07 07 07 07 07 00 04 44 61 74 61 00 00 00 09 00 00 00 00 00 00 00 00 00 09 00 0C 54 69 6C 65 45 6E 74 69 74 69 65 73 0A 00 00 00 00 09 00 08 45 6E 74 69 74 69 65 73 0A 00 00 00 00 00
+
+Here is the NBT specification.
+
+--- 2025-10-08T20:09:12 assistant
+Looking at this hex file, I can parse it according to the NBT specification. This is a Minecraft schematic file. Let me decode it step by step:
+
+**Root Tag:**
+- `0A` = TAG_Compound
+- Name length: `00 09` = 9 bytes
+- Name: `53 63 68 65 6D 61 74 69 63` = "Schematic"
+
+**Contents of the Schematic compound:**
+
+1. **Width**: TAG_Short, value `00 03` = **3**
+2. **Length**: TAG_Short, value `00 03` = **3**
+3. **Height**: TAG_Short, value `00 01` = **1**
+4. **Materials**: TAG_String, value = **"Alpha"**
+5. **WEOriginX**: TAG_Int, value `FF FF FF FF` = **-1**
+6. **WEOriginY**: TAG_Int, value `00 00 00 00` = **0**
+7. **WEOriginZ**: TAG_Int, value `FF FF FF FF` = **-1**
+8. **WEOffsetX**: TAG_Int, value `00 00 00 00` = **0**
+9. **WEOffsetY**: TAG_Int, value `FF FF FF FF` = **-1**
+10. **WEOffsetZ**: TAG_Int, value `00 00 00 00` = **0**
+11. **Platform**: TAG_String, value = **"bukkit"**
+12. **Blocks**: TAG_Byte_Array, 9 bytes: `07 07 07 07 07 07 07 07 07` (all block ID 7)
+13. **Data**: TAG_Byte_Array, 9 bytes: all zeros
+14. **TileEntities**: TAG_List of TAG_Compound, 0 entries (empty)
+15. **Entities**: TAG_List of TAG_Compound, 0 entries (empty)
+16. `00` = TAG_End (closes the compound)
+
+**Summary:** This is a **3×3×1 Minecraft schematic** (9 blocks total) made from WorldEdit on a Bukkit server. All blocks are ID 7 (bedrock), with no block data variants. The schematic has a WorldEdit origin at (-1, 0, -1) and offset at (0, -1, 0). There are no tile entities or entities in the schematic.
+
+--- 2025-10-08T20:15:35 human
+Based on this information can you write me a parser?
+
+--- 2025-10-08T20:16:17 assistant
+I'll create a comprehensive NBT parser for you that handles all the tag types from the specification.
+[tool_use artifacts NBT Parser create id=nbt_parser]
+// NBT (Named Binary Tag) Parser
+// Supports all NBT tag types and handles GZIP compression
+
+class NBTParser {
+  constructor(buffer) {
+    this.buffer = buffer;
+    this.offset = 0;
+  }
+
+  // Read a single byte
+  readByte() {
+    return this.buffer[this.offset++];
+  }
+
+  // Read a signed byte
+  readSignedByte() {
+    const val = this.buffer[this.offset++];
+    return val > 127 ? val - 256 : val;
+  }
+
+  // Read a short (16-bit big endian)
+  readShort() {
+    const val = (this.buffer[this.offset] << 8) | this.buffer[this.offset + 1];
+    this.offset += 2;
+    return val;
+  }
+
+  // Read a signed short
+  readSignedShort() {
+    const val = this.readShort();
+    return val > 32767 ? val - 65536 : val;
+  }
+
+  // Read an int (32-bit big endian)
+  readInt() {
+    const val = (this.buffer[this.offset] << 24) |
+                (this.buffer[this.offset + 1] << 16) |
+                (this.buffer[this.offset + 2] << 8) |
+                this.buffer[this.offset + 3];
+    this.offset += 4;
+    return val;
+  }
+
+  // Read a long (64-bit big endian) - returns BigInt for accuracy
+  readLong() {
+    const high = this.readInt();
+    const low = this.readInt();
+    return (BigInt(high) << 32n) | BigInt(low >>> 0);
+  }
+
+  // Read a float (32-bit IEEE 754)
+  readFloat() {
+    const view = new DataView(this.buffer.buffer, this.offset, 4);
+    this.offset += 4;
+    return view.getFloat32(0, false); // false = big endian
+  }
+
+  // Read a double (64-bit IEEE 754)
+  readDouble() {
+    const view = new DataView(this.buffer.buffer, this.offset, 8);
+    this.offset += 8;
+    return view.getFloat64(0, false); // false = big endian
+  }
+
+  // Read a string (length-prefixed UTF-8)
+  readString() {
+    const length = this.readShort();
+    const bytes = this.buffer.slice(this.offset, this.offset + length);
+    this.offset += length;
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  // Read a byte array
+  readByteArray() {
+    const length = this.readInt();
+    const array = Array.from(this.buffer.slice(this.offset, this.offset + length));
+    this.offset += length;
+    return array;
+  }
+
+  // Read a list
+  readList() {
+    const tagId = this.readByte();
+    const length = this.readInt();
+    const list = [];
+    
+    for (let i = 0; i < length; i++) {
+      list.push(this.readPayload(tagId));
+    }
+    
+    return { type: tagId, values: list };
+  }
+
+  // Read a compound
+  readCompound() {
+    const compound = {};
+    
+    while (true) {
+      const tagType = this.readByte();
+      
+      if (tagType === 0) { // TAG_End
+        break;
+      }
+      
+      const name = this.readString();
+      compound[name] = {
+        type: tagType,
+        value: this.readPayload(tagType)
+      };
+    }
+    
+    return compound;
+  }
+
+  // Read the payload for a given tag type
+  readPayload(tagType) {
+    switch (tagType) {
+      case 0: // TAG_End
+        return null;
+      case 1: // TAG_Byte
+        return this.readSignedByte();
+      case 2: // TAG_Short
+        return this.readSignedShor
+I've created a complete NBT parser for you! Here's what it includes:
+
+**Features:**
+- Parses all NBT tag types (0-10) according to the specification
+- Handles big-endian byte order for all numeric types
+- Supports 64-bit longs using BigInt for accuracy
+- Can parse from raw byte buffers or hex strings
+- Includes a pretty-printer that formats output similar to the specification examples
+
+**Key Methods:**
+- `NBTParser.parse(buffer)` - Parse from a Uint8Array
+- `NBTParser.parseHex(hexString)` - Parse from a hex string (like your example)
+- `NBTParser.prettyPrint(nbt)` - Format the parsed data nicely
+
+**Usage Example:**
+```javascript
+const result = NBTParser.parseHex(hexData);
+console.log(NBTParser.prettyPrint(result));
+```
+
+The parser correctly handles:
+- Named tags (with type, name, and payload)
+- Nested compounds
+- Lists with homogeneous types
+- All numeric types with proper signedness
+- Byte arrays and strings
+- TAG_End markers
+
+When you run the example code with your hex data, it will output the schematic structure in a readable format similar to what I showed you earlier!
+
+--- 2025-10-08T20:18:59 human
+Create a c# class library that can write schematic files. It should have a setblock method to set blocks.
+
+--- 2025-10-08T20:19:57 assistant
+[tool_use artifacts C# Schematic Writer Library create id=csharp_schematic_writer]
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Text;
+
+namespace SchematicLib
+{
+    /// <summary>
+    /// Represents a block with ID and data value
+    /// </summary>
+    public class Block
+    {
+        public short Id { get; set; }
+        public byte Data { get; set; }
+
+        public Block(short id = 0, byte data = 0)
+        {
+            Id = id;
+            Data = data;
+        }
+    }
+
+    /// <summary>
+    /// NBT Writer for writing Named Binary Tag format
+    /// </summary>
+    public class NBTWriter : IDisposable
+    {
+        private BinaryWriter writer;
+
+        public NBTWriter(Stream stream)
+        {
+            writer = new BinaryWriter(stream);
+        }
+
+        private void WriteString(string value)
+        {
+            byte[] bytes = Encoding.UTF8.GetBytes(value);
+            WriteShort((short)bytes.Length);
+            writer.Write(bytes);
+        }
+
+        private void WriteByte(byte value) => writer.Write(value);
+        
+        private void WriteShort(short value)
+        {
+            writer.Write((byte)(value >> 8));
+            writer.Write((byte)value);
+        }
+
+        private void WriteInt(int value)
+        {
+            writer.Write((byte)(value >> 24));
+            writer.Write((byte)(value >> 16));
+            writer.Write((byte)(value >> 8));
+            writer.Write((byte)value);
+        }
+
+        private void WriteLong(long value)
+        {
+            WriteInt((int)(value >> 32));
+            WriteInt((int)value);
+        }
+
+        private void WriteFloat(float value)
+        {
+            byte[] bytes = BitConverter.GetBytes(value);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(bytes);
+            writer.Write(bytes);
+        }
+
+        private void WriteDouble(double value)
+        {
+            byte[] bytes = BitConverter.GetBytes(value);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(bytes);
+            writer.Write(bytes);
+        }
+
+        public void WriteNamedTag(string name, byte tagType, Action writePayload)
+        {
+            WriteByte(tagType);
+            if (tagType != 0) // TAG_End has no name
+            {
+                WriteString(name);
+                writePayload();
+            }
+        }
+
+        public void WriteTagEnd()
+        {
+            WriteByte(0);
+        }
+
+        public void WriteTagByte(string name, byte value)
+        {
+            WriteNamedTag(name, 1, () => WriteByte(value));
+        }
+
+        public void WriteTagShort(string name, short value)
+        {
+            WriteNamedTag(name, 2, () => WriteShort(value));
+        }
+
+        public void WriteTagInt(string name, int value)
+        {
+            WriteNamedTag(name, 3, () => WriteInt(value));
+        }
+
+        public void WriteTagLong(string name, long value)
+        {
+            WriteNamedTag(name, 4, () => WriteLong(value));
+        }
+
+        public void WriteTagFloat(string name, 
+I've created a complete C# class library for writing Minecraft schematic files! Here's what it includes:
+
+**Main Classes:**
+
+1. **`Schematic`** - The main class for creating schematics
+   - Constructor takes width, height, and length
+   - `SetBlock(x, y, z, blockId, blockData)` - Set individual blocks
+   - `GetBlock(x, y, z)` - Retrieve blocks
+   - `Save(filename, compress)` - Save to file with optional GZIP compression
+   - Supports WorldEdit origin/offset fields
+
+2. **`NBTWriter`** - Handles writing NBT format
+   - Writes all tag types with proper big-endian byte order
+   - Methods for each tag type (Byte, Short, Int, String, Compound, List, etc.)
+
+3. **`Block`** - Represents a block with ID and data value
+
+**Key Features:**
+- Proper block indexing using the formula: `(Y × Length + Z) × Width + X`
+- Automatic handling of block IDs > 255 using AddBlocks
+- GZIP compression (enabled by default)
+- Optional WorldEdit metadata fields
+- Initializes all blocks to air (ID 0)
+
+**Example Usage:**
+```csharp
+var schematic = new Schematic(5, 5, 5);
+
+// Set blocks (ID 1 = stone, 2 = grass, 7 = bedrock)
+schematic.SetBlock(0, 0, 0, 7); // Bedrock at origin
+schematic.SetBlock(2, 2, 2, 1, 0); // Stone in middle
+
+// Fill bottom layer with grass
+for (int x = 0; x < 5; x++)
+    for (int z = 0; z < 5; z++)
+        schematic.SetBlock(x, 0, z, 2);
+
+schematic.Save("mystructure.schematic");
+```
+
+The library creates valid Minecraft schematic files that can be imported into WorldEdit, MCEdit, and other tools!
+
+--- 2025-10-10T23:16:47 human
+The minecraft page said that this is in binary. What is the difference in hex and binary here?
+
+--- 2025-10-10T23:17:05 assistant
+Great question! Let me clarify the terminology:
+
+**Binary Format vs. Hex Representation**
+
+When the specification says NBT is a "binary format," it means the data is stored as **raw bytes** (not human-readable text). The file contains actual 8-bit values.
+
+**Hex is just a way to display those bytes:**
+
+- **Binary format** = the actual file storage (raw bytes)
+- **Hexadecimal** = a human-readable way to represent those bytes
+
+**Example:**
+
+Let's say we want to store the number 65:
+
+- **As raw binary (8 bits)**: `01000001`
+- **As hexadecimal**: `41`
+- **As ASCII text**: `A`
+
+**In the schematic file:**
+
+```
+Actual file bytes:  [10][0][9][83][99][104]...
+                     ↓  ↓  ↓  ↓   ↓   ↓
+Hex representation: 0A 00 09 53 63 68...
+                     ↓
+This is just for humans to read!
+```
+
+**Why hex instead of binary?**
+
+Hex is more compact and readable than showing 8 binary digits per byte:
+- Binary: `00001010 00000000 00001001` 
+- Hex: `0A 00 09`
+
+Both represent the same data, but hex is easier to read.
+
+**In your C# code:**
+
+When you write `writer.Write((byte)0x0A)`, you're writing the actual byte value 10 to the file - the `0x0A` hex notation is just how we express it in code. The file itself contains the raw binary byte.
+
+So "binary format" means raw bytes, and the hex I showed you was just a convenient way to visualize those bytes!
+
+--- 2025-10-11T23:38:18 human
+I want to convert my edges into blocks now. Nodes are in Node.Edges
+
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout)
+    {
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)layout.Height);
+        // Add blocks for node position
+        foreach (var n in layout.Graph.Nodes)
+        {
+            var xPos = n.Position.X + layout.Width / 2;
+            var yPos = n.Position.Y + layout.Height / 2;
+            schematic.SetBlock((int)Math.Floor(xPos), 0, (int)Math.Floor(yPos), 1);
+        }
+        return schematic;
+    }
+
+--- 2025-10-11T23:38:41 assistant
+I'll help you add edge drawing to your schematic! I'll need to draw lines between connected nodes. Here's an updated version:
+
+```csharp
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout)
+    {
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)layout.Height);
+        
+        // Add blocks for edges first (so nodes draw on top)
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var startX = node.Position.X + layout.Width / 2;
+            var startY = node.Position.Y + layout.Height / 2;
+            
+            foreach (var edge in node.Edges)
+            {
+                // Get the target node (assuming edge has a Target or ToNode property)
+                var targetNode = edge.Target; // or edge.ToNode, depending on your Edge class
+                var endX = targetNode.Position.X + layout.Width / 2;
+                var endY = targetNode.Position.Y + layout.Height / 2;
+                
+                // Draw line between nodes
+                DrawLine(schematic, 
+                    (int)Math.Floor(startX), (int)Math.Floor(startY),
+                    (int)Math.Floor(endX), (int)Math.Floor(endY),
+                    41); // Gold block for edges (use different block ID than nodes)
+            }
+        }
+        
+        // Add blocks for node positions (drawn on top of edges)
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var xPos = node.Position.X + layout.Width / 2;
+            var yPos = node.Position.Y + layout.Height / 2;
+            schematic.SetBlock((int)Math.Floor(xPos), 0, (int)Math.Floor(yPos), 1); // Stone for nodes
+        }
+        
+        return schematic;
+    }
+    
+    // Bresenham's line algorithm to draw blocks between two points
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            // Set block at current position (check bounds)
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                schematic.SetBlock(x0, 0, z0, blockId);
+            }
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+```
+
+**Key changes:**
+
+1. **Draw edges first** - So node blocks appear on top at intersections
+2. **`DrawLine` method** - Uses Bresenham's algorithm to draw a solid line of blocks between two points
+3. **Different block IDs** - Edges use block 41 (gold block), nodes use block 1 (stone)
+4. **Bounds checking** - Ensures blocks are only placed within the schematic dimensions
+
+**Common Minecraft block IDs you might want:**
+- 1 = Stone (nodes)
+- 35 = Wool (colorful)
+- 41 = Gold Block (edges)
+- 42 = Iron Block
+- 57 = Diamond Block
+- 133 = Emerald Block
+
+**Note:** You'll need to adjust `edge.Target` to match your Edge class structure. It might be:
+- `edge.Target`
+- `edge.ToNode`
+- `edge.Destination`
+- Or you might need to look it up: `layout.Graph.Nodes.First(n => n.Id == edge.TargetId)`
+
+What does your Edge class look like?
+
+--- 2025-10-11T23:45:56 human
+How can I refactor the method to clean up the FromLayout method. Maybe we can move adding edges and node blocks into their own functions.
+
+--- 2025-10-11T23:46:12 assistant
+Great idea! Let's refactor it to be more readable and maintainable:
+
+```csharp
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout)
+    {
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)layout.Height);
+        
+        // Draw edges first, then nodes (so nodes appear on top)
+        AddEdgesToSchematic(schematic, layout);
+        AddNodesToSchematic(schematic, layout);
+        
+        return schematic;
+    }
+    
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var startPos = GetSchematicPosition(node.Position, layout.Width, layout.Height);
+            
+            foreach (var edge in node.Edges)
+            {
+                var targetNode = edge.Target; // Adjust based on your Edge class
+                var endPos = GetSchematicPosition(targetNode.Position, layout.Width, layout.Height);
+                
+                DrawLine(schematic, startPos.x, startPos.z, endPos.x, endPos.z, blockId: 41);
+            }
+        }
+    }
+    
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var pos = GetSchematicPosition(node.Position, layout.Width, layout.Height);
+            schematic.SetBlock(pos.x, 0, pos.z, blockId: 1);
+        }
+    }
+    
+    private static (int x, int z) GetSchematicPosition(PositionType position, int width, int height)
+    {
+        var x = (int)Math.Floor(position.X + width / 2);
+        var z = (int)Math.Floor(position.Y + height / 2);
+        return (x, z);
+    }
+    
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            // Set block at current position (check bounds)
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                schematic.SetBlock(x0, 0, z0, blockId);
+            }
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+```
+
+**Benefits of this refactoring:**
+
+1. **`FromLayout`** - Now clearly shows the high-level flow: create schematic, add edges, add nodes
+2. **`AddEdgesToSchematic`** - Handles all edge drawing logic
+3. **`AddNodesToSchematic`** - Handles all node drawing logic  
+4. **`GetSchematicPosition`** - Centralizes the coordinate conversion logic (DRY principle)
+5. **`DrawLine`** - Remains a reusable helper
+
+**Additional improvements you could make:**
+
+```csharp
+// Make block IDs configurable
+private const short EDGE_BLOCK = 41;  // Gold
+private const short NODE_BLOCK = 1;   // Stone
+
+// Or pass them as parameters:
+public static Schematic FromLayout(Layout layout, short nodeBlock = 1, short edgeBlock = 41)
+{
+    // ...
+}
+```
+
+This makes the code much easier to read, test, and modify!
+
+--- 2025-10-11T23:48:40 human
+The code is not working properly. I forgot to specify the details of Edge and Node. Right now Graph does not have its own list of edges unfortunately. Can you make it work without it? I do not want to place blocks twice though. We need to find unique edges I think.
+
+public class Edge
+{
+    public Node Node1 { get; set; }
+    public Node Node2 { get; set; }
+    public EdgeType Type { get; set; }
+    public double Distance => Vector2.Distance(Node1.Position, Node2.Position);
+    public Edge(Node node1, Node node2)
+    {
+        Node1 = node1;
+        Node2 = node2;
+    }
+    public enum EdgeType
+    {
+        Walkable,
+        Bridgeable
+    }
+}
+
+public class Node
+{
+    public Vector2 Position { get; set; }
+    public NodeType Type { get; set; }
+    public Node? MirrorRef { get; set; }
+    public List<Edge> Edges { get; set; } = [];
+    public Team? Team { get; set; }
+    public Node(Vector2 position)
+    {
+        Position = position;
+    }
+    public Edge? EdgeTo(Node other)
+    {
+        foreach (var e in Edges)
+        {
+            if (e.Node1 == other || e.Node2 == other)
+                return e;
+        }
+        return null;
+    }
+    public enum NodeType
+    {
+        Undefined,
+        Wool,
+        WoolEntry,
+        Spawn,
+        SpawnEntry,
+        Frontline,
+        Hub,
+        Corridor
+    }
+}
+
+--- 2025-10-11T23:48:59 assistant
+Perfect! Now I understand the structure. Since each edge appears in both nodes' `Edges` lists, we need to collect unique edges. Here's the fixed version:
+
+```csharp
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout)
+    {
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)layout.Height);
+        
+        // Draw edges first, then nodes (so nodes appear on top)
+        AddEdgesToSchematic(schematic, layout);
+        AddNodesToSchematic(schematic, layout);
+        
+        return schematic;
+    }
+    
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout)
+    {
+        // Collect unique edges to avoid drawing each edge twice
+        var uniqueEdges = new HashSet<Edge>();
+        
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        
+        // Draw each unique edge
+        foreach (var edge in uniqueEdges)
+        {
+            var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height);
+            
+            DrawLine(schematic, startPos.x, startPos.z, endPos.x, endPos.z, blockId: 41);
+        }
+    }
+    
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var pos = GetSchematicPosition(node.Position, layout.Width, layout.Height);
+            schematic.SetBlock(pos.x, 0, pos.z, blockId: 1);
+        }
+    }
+    
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height)
+    {
+        var x = (int)Math.Floor(position.X + width / 2);
+        var z = (int)Math.Floor(position.Y + height / 2);
+        return (x, z);
+    }
+    
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            // Set block at current position (check bounds)
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                schematic.SetBlock(x0, 0, z0, blockId);
+            }
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+```
+
+**Key change:**
+
+I used a `HashSet<Edge>` to collect unique edges. Since `HashSet` uses reference equality by default and each `Edge` object is unique in memory, this will work perfectly - even though the same edge appears in both `Node1.Edges` and `Node2.Edges`, it's the same object reference, so the HashSet will only keep one copy.
+
+**How it works:**
+1. Loop through all nodes and their edges, adding to the HashSet
+2. The HashSet automatically deduplicates (same edge reference = only stored once)
+3. Draw each unique edge using `edge.Node1` and `edge.Node2`
+4. Draw nodes on top
+
+This ensures each edge is only drawn once, avoiding duplicate blocks!
+
+--- 2025-10-12T00:16:54 human
+For a very simple map we would need to add a few more layers of blocks. The bottom-most layer should be bedrock (id = 7). Then we would have a configurable amount of layers, let's default to 5 in the function. Those blocks would be stone (id = 1). On the topmost layer we place the node markers (lets default to id = 3, dirt for this). The layers between the top and bottom are all just stone. The most important step now is to define a edge width, let's also start with a default of 5 blocks. We must make the edge 5 blocks wide. Right now we are only printing the layout 1 block wide.
+
+--- 2025-10-12T00:17:27 assistant
+Great! Let's add vertical layers and thick edges. Here's the updated code:
+
+```csharp
+public class SchematicMaker
+{
+    private const short BEDROCK_BLOCK = 7;
+    private const short STONE_BLOCK = 1;
+    private const short DIRT_BLOCK = 3;
+    private const short EDGE_BLOCK = 41; // Gold block for edges
+    
+    public static Schematic FromLayout(Layout layout, int numLayers = 5, int edgeWidth = 5, 
+        short nodeBlockId = DIRT_BLOCK, short edgeBlockId = EDGE_BLOCK)
+    {
+        // Total height = 1 bedrock + numLayers stone + 1 top layer
+        int totalHeight = numLayers + 2;
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)totalHeight, (short)layout.Height);
+        
+        // Build from bottom to top
+        AddBedrockLayer(schematic);
+        AddStoneLayers(schematic, numLayers);
+        AddEdgesToSchematic(schematic, layout, numLayers + 1, edgeWidth, edgeBlockId);
+        AddNodesToSchematic(schematic, layout, numLayers + 1, nodeBlockId);
+        
+        return schematic;
+    }
+    
+    private static void AddBedrockLayer(Schematic schematic)
+    {
+        // Fill the entire bottom layer (Y = 0) with bedrock
+        for (int x = 0; x < schematic.Width; x++)
+        {
+            for (int z = 0; z < schematic.Length; z++)
+            {
+                schematic.SetBlock(x, 0, z, BEDROCK_BLOCK);
+            }
+        }
+    }
+    
+    private static void AddStoneLayers(Schematic schematic, int numLayers)
+    {
+        // Fill layers 1 through numLayers with stone
+        for (int y = 1; y <= numLayers; y++)
+        {
+            for (int x = 0; x < schematic.Width; x++)
+            {
+                for (int z = 0; z < schematic.Length; z++)
+                {
+                    schematic.SetBlock(x, y, z, STONE_BLOCK);
+                }
+            }
+        }
+    }
+    
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout, int yLevel, int edgeWidth, short blockId)
+    {
+        // Collect unique edges to avoid drawing each edge twice
+        var uniqueEdges = new HashSet<Edge>();
+        
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        
+        // Draw each unique edge with specified width
+        foreach (var edge in uniqueEdges)
+        {
+            var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height);
+            
+            DrawThickLine(schematic, startPos.x, yLevel, startPos.z, endPos.x, yLevel, endPos.z, 
+                edgeWidth, blockId);
+        }
+    }
+    
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout, int yLevel, short blockId)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var pos = GetSchematicPosition(node.Position, layout.Width, layout.Height);
+            schematic.SetBlock(pos.x, yLevel, pos.z, blockId);
+        }
+    }
+    
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height)
+    {
+        var x = (int)Math.Floor(position.X + width / 2);
+        var z = (int)Math.Floor(position.Y + height / 2);
+        return (x, z);
+    }
+    
+    private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int yEnd, int z1, 
+        int width, short blockId)
+    {
+        // First, draw the centerline and collect all points
+        var centerPoints = GetLinePoints(x0, z0, x1, z1);
+        
+        // For each point on the centerline, fill a square area around it
+        int halfWidth = width / 2;
+        
+        foreach (var point in centerPoints)
+        {
+            for (int dx = -halfWidth; dx <= halfWidth; dx++)
+            {
+                for (int dz = -halfWidth; dz <= halfWidth; dz++)
+                {
+                    int x = point.x + dx;
+                    int z = point.z + dz;
+                    
+                    // Check bounds and set block
+                    if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                    {
+                        schematic.SetBlock(x, y, z, blockId);
+                    }
+                }
+            }
+        }
+    }
+    
+    private static List<(int x, int z)> GetLinePoints(int x0, int z0, int x1, int z1)
+    {
+        var points = new List<(int x, int z)>();
+        
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            points.Add((x0, z0));
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+        
+        return points;
+    }
+}
+```
+
+**Key changes:**
+
+1. **Multiple vertical layers:**
+   - Y = 0: Bedrock layer
+   - Y = 1 to numLayers: Stone layers
+   - Y = numLayers + 1: Top layer with edges and nodes
+
+2. **Thick edges:**
+   - `DrawThickLine` now draws edges with configurable width
+   - For each point on the centerline, it fills a square area (width × width)
+   - Default width is 5 blocks
+
+3. **Configurable parameters:**
+   - `numLayers` (default 5): number of stone layers
+   - `edgeWidth` (default 5): width of edge paths
+   - `nodeBlockId` (default 3 = dirt): block for node markers
+   - `edgeBlockId` (default 41 = gold): block for edge paths
+
+4. **Schematic height updated:**
+   - Now properly calculates total height: bedrock + stone layers + top layer
+
+**Example usage:**
+```csharp
+// Use defaults (5 layers, 5-wide edges, dirt nodes, gold edges)
+var schematic = SchematicMaker.FromLayout(layout);
+
+// Or customize
+var schematic = SchematicMaker.FromLayout(layout, numLayers: 10, edgeWidth: 7);
+```
+
+This will create a much more visible and playable Minecraft structure!
+
+--- 2025-10-12T00:23:31 human
+Of course all layers of the map should use the thick edge function. The bottom and stone layers should not fill the entire grid ... duh. The map should be encased by void. All other blocks are air by default.
+
+--- 2025-10-12T00:23:58 assistant
+Ah, of course! The edges should be thick on ALL layers, creating pathways through the void. Here's the corrected version:
+
+```csharp
+public class SchematicMaker
+{
+    private const short BEDROCK_BLOCK = 7;
+    private const short STONE_BLOCK = 1;
+    private const short DIRT_BLOCK = 3;
+    private const short EDGE_BLOCK = 41; // Gold block for edges
+    
+    public static Schematic FromLayout(Layout layout, int numLayers = 5, int edgeWidth = 5, 
+        short nodeBlockId = DIRT_BLOCK, short edgeBlockId = EDGE_BLOCK)
+    {
+        // Total height = 1 bedrock + numLayers stone + 1 top layer
+        int totalHeight = numLayers + 2;
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)totalHeight, (short)layout.Height);
+        
+        // Get unique edges once
+        var uniqueEdges = GetUniqueEdges(layout);
+        
+        // Build from bottom to top - all layers follow the edge paths
+        AddBedrockLayer(schematic, layout, uniqueEdges, edgeWidth);
+        AddStoneLayers(schematic, layout, uniqueEdges, numLayers, edgeWidth);
+        AddEdgesToSchematic(schematic, layout, uniqueEdges, numLayers + 1, edgeWidth, edgeBlockId);
+        AddNodesToSchematic(schematic, layout, numLayers + 1, nodeBlockId);
+        
+        return schematic;
+    }
+    
+    private static HashSet<Edge> GetUniqueEdges(Layout layout)
+    {
+        var uniqueEdges = new HashSet<Edge>();
+        
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        
+        return uniqueEdges;
+    }
+    
+    private static void AddBedrockLayer(Schematic schematic, Layout layout, HashSet<Edge> edges, int edgeWidth)
+    {
+        // Draw bedrock only along the edge paths at Y = 0
+        foreach (var edge in edges)
+        {
+            var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height);
+            
+            DrawThickLine(schematic, startPos.x, 0, startPos.z, endPos.x, 0, endPos.z, 
+                edgeWidth, BEDROCK_BLOCK);
+        }
+    }
+    
+    private static void AddStoneLayers(Schematic schematic, Layout layout, HashSet<Edge> edges, 
+        int numLayers, int edgeWidth)
+    {
+        // Draw stone only along the edge paths for each layer
+        for (int y = 1; y <= numLayers; y++)
+        {
+            foreach (var edge in edges)
+            {
+                var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height);
+                var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height);
+                
+                DrawThickLine(schematic, startPos.x, y, startPos.z, endPos.x, y, endPos.z, 
+                    edgeWidth, STONE_BLOCK);
+            }
+        }
+    }
+    
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout, HashSet<Edge> edges, 
+        int yLevel, int edgeWidth, short blockId)
+    {
+        // Draw each unique edge with specified width on the top layer
+        foreach (var edge in edges)
+        {
+            var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height);
+            
+            DrawThickLine(schematic, startPos.x, yLevel, startPos.z, endPos.x, yLevel, endPos.z, 
+                edgeWidth, blockId);
+        }
+    }
+    
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout, int yLevel, short blockId)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var pos = GetSchematicPosition(node.Position, layout.Width, layout.Height);
+            schematic.SetBlock(pos.x, yLevel, pos.z, blockId);
+        }
+    }
+    
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height)
+    {
+        var x = (int)Math.Floor(position.X + width / 2);
+        var z = (int)Math.Floor(position.Y + height / 2);
+        return (x, z);
+    }
+    
+    private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int yEnd, int z1, 
+        int width, short blockId)
+    {
+        // First, draw the centerline and collect all points
+        var centerPoints = GetLinePoints(x0, z0, x1, z1);
+        
+        // For each point on the centerline, fill a square area around it
+        int halfWidth = width / 2;
+        
+        foreach (var point in centerPoints)
+        {
+            for (int dx = -halfWidth; dx <= halfWidth; dx++)
+            {
+                for (int dz = -halfWidth; dz <= halfWidth; dz++)
+                {
+                    int x = point.x + dx;
+                    int z = point.z + dz;
+                    
+                    // Check bounds and set block
+                    if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                    {
+                        schematic.SetBlock(x, y, z, blockId);
+                    }
+                }
+            }
+        }
+    }
+    
+    private static List<(int x, int z)> GetLinePoints(int x0, int z0, int x1, int z1)
+    {
+        var points = new List<(int x, int z)>();
+        
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            points.Add((x0, z0));
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+        
+        return points;
+    }
+}
+```
+
+**Key changes:**
+
+1. **All layers use thick edges** - Bedrock, stone, and top layers all follow the edge paths
+2. **Only edges are filled** - The rest of the schematic is air (default block ID 0)
+3. **Creates floating pathways** - Your map is now a network of paths suspended in the void
+4. **Optimized edge collection** - Gets unique edges once and reuses them
+
+**Result:**
+- Bottom layer: Thick bedrock paths following edges
+- Middle layers: Thick stone paths following edges  
+- Top layer: Thick gold/edge block paths + dirt node markers
+- Everything else: Air/void
+
+This creates a much more interesting structure - a floating pathway network in Minecraft!
+
+--- 2025-10-12T00:25:22 human
+simplify the building process for those edges that are axisaligned on x or z.
+
+--- 2025-10-12T00:25:42 assistant
+Great idea! For axis-aligned edges, we can use a much simpler and faster rectangle fill instead of the Bresenham algorithm. Here's the optimized version:
+
+```csharp
+private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int yEnd, int z1, 
+    int width, short blockId)
+{
+    int halfWidth = width / 2;
+    
+    // Check if the line is axis-aligned for optimization
+    if (x0 == x1)
+    {
+        // Vertical line (aligned on X axis) - draw rectangle
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        
+        for (int x = x0 - halfWidth; x <= x0 + halfWidth; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (aligned on Z axis) - draw rectangle
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        
+        for (int z = z0 - halfWidth; z <= z0 + halfWidth; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        // Diagonal line - use Bresenham's algorithm
+        var centerPoints = GetLinePoints(x0, z0, x1, z1);
+        
+        foreach (var point in centerPoints)
+        {
+            for (int dx = -halfWidth; dx <= halfWidth; dx++)
+            {
+                for (int dz = -halfWidth; dz <= halfWidth; dz++)
+                {
+                    int x = point.x + dx;
+                    int z = point.z + dz;
+                    
+                    if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                    {
+                        schematic.SetBlock(x, y, z, blockId);
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+**Optimizations:**
+
+1. **X-aligned edges** (`x0 == x1`): Simply draw a rectangle from `(x0 - halfWidth, minZ)` to `(x0 + halfWidth, maxZ)`
+2. **Z-aligned edges** (`z0 == z1`): Simply draw a rectangle from `(minX, z0 - halfWidth)` to `(maxX, z0 + halfWidth)`
+3. **Diagonal edges**: Fall back to the Bresenham algorithm for non-axis-aligned paths
+
+**Benefits:**
+- **Much faster** for axis-aligned edges (no Bresenham calculations needed)
+- **Simpler logic** - just two nested loops instead of centerline calculation + widening
+- **Same result** - produces identical output for straight lines
+- **Cleaner rectangles** - axis-aligned paths will be perfect rectangles
+
+This is especially useful if your graph layout tends to have many horizontal or vertical edges!
+
+--- 2025-10-12T00:42:39 human
+Great. Could you please Cook up an artifact quickly so that I can see how this would look? I need to be able to place nodes and connect them with an edge. I just wanted to see how it would look in minecraft before I download the schematic. I am not on my computer anymore so a visual preview would be nice to have for when I add it to my own project later.
+
+--- 2025-10-12T00:43:37 assistant
+[tool_use artifacts Minecraft Schematic Preview create id=schematic_preview]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schematic Preview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #2a2a2a;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .controls {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .control-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 120px;
+            margin-right: 10px;
+        }
+        input, select, button {
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button.danger {
+            background: #f44336;
+        }
+        button.danger:hover {
+            background: #da190b;
+        }
+        .canvas-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .layer-view {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        canvas {
+            border: 2px solid #555;
+            cursor: crosshair;
+            display: block;
+            margin: 10px auto;
+        }
+        .instructions {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .legend {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Minecraft Schematic Preview</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>Grid Size:</label>
+                <input type="number" id="gridSize" value="100" min="50" max="200">
+                <button onclick="resetGrid()">Reset Grid</button>
+            </div>
+            <div class="control-group">
+                <label>Edge Width:</label>
+                <input type="number" id="edgeWidth" value="5" min="1" max="15">
+            </div>
+            <div class="co
+I've created an interactive preview tool! Here's what you can do:
+
+**Features:**
+- **Three layer views**: Bedrock (bottom), Stone (middle layers), and Top (with gold edges + dirt nodes)
+- **Place nodes**: Click in "Place Nodes" mode to add nodes anywhere
+- **Connect nodes**: Switch to "Connect Nodes" mode and click two nodes to create an edge
+- **Adjustable settings**: Change edge width (how thick paths are) and number of stone layers
+- **Real-time preview**: See exactly how your schematic will look in Minecraft
+
+**How to use:**
+1. Click "Place Nodes" and click on any canvas to place nodes
+2. Click "Connect Nodes" then click two nodes to connect them with an edge
+3. Adjust the edge width to see thicker/thinner paths
+4. All three canvases show the same XZ plane at different Y levels
+
+The thick edges work exactly like your C# code - axis-aligned edges draw as rectangles, diagonal edges use the Bresenham algorithm. Try it out and see how your graph layout would look as a Minecraft structure!
+
+--- 2025-10-12T00:48:07 human
+I only need to see the bedrock layer. The grid is too large right now. Do 20x20 and make sure each cell in the grid represents one block.
+
+--- 2025-10-12T00:48:54 assistant
+[tool_use artifacts  rewrite id=schematic_preview]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schematic Preview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #2a2a2a;
+            color: #fff;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .controls {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .control-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 120px;
+            margin-right: 10px;
+        }
+        input, button {
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button.danger {
+            background: #f44336;
+        }
+        button.danger:hover {
+            background: #da190b;
+        }
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+        }
+        .layer-view {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        canvas {
+            border: 2px solid #555;
+            cursor: crosshair;
+            display: block;
+            margin: 10px auto;
+            image-rendering: pixelated;
+        }
+        .instructions {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .legend {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Minecraft Schematic Preview</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label>Edge Width:</label>
+                <input type="number" id="edgeWidth" value="5" min="1" max="10">
+                <span style="margin-left: 10px;">blocks</span>
+            </div>
+            <div class="control-group">
+                <label>Mode:</label>
+                <button id="placeNodeBtn" onclick="setMode('place')">Place Nodes</button>
+                <button id="co
+Perfect! I've simplified it to show just the bedrock layer with a 20x20 grid where each cell is exactly 1 block.
+
+**What you'll see:**
+- **20×20 grid** = 20×20 Minecraft blocks
+- **Each grid cell** = 1 block
+- **Black blocks** = Bedrock paths (edges)
+- **Brown markers** = Node positions
+- **Light blue** = Air/void
+
+Try placing a few nodes and connecting them with edges. Adjust the edge width to see how thick paths affect the layout. This is exactly how the bedrock layer will look in your Minecraft schematic!
+
+--- 2025-10-12T00:58:10 human
+How can we change the thickline function so that it acts more like a road tool? Placing rectangles always causes the line to have the same end which is unaffected by its angle.
+
+--- 2025-10-12T00:58:42 assistant
+Great observation! The current approach places squares around each point, but a proper "road tool" should draw the thickness perpendicular to the line direction. Let me fix both the preview and the C# code:
+[tool_use artifacts  update id=schematic_preview]
+
+Now here's the updated C# version with the same "road tool" behavior:
+
+```csharp
+private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int yEnd, int z1, 
+    int width, short blockId)
+{
+    int halfWidth = width / 2;
+    
+    // Check if the line is axis-aligned for optimization
+    if (x0 == x1)
+    {
+        // Vertical line (aligned on X axis) - thickness goes in X direction
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        
+        for (int x = x0 - halfWidth; x <= x0 + halfWidth; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (aligned on Z axis) - thickness goes in Z direction
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        
+        for (int z = z0 - halfWidth; z <= z0 + halfWidth; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        // Diagonal line - draw perpendicular to line direction
+        var centerPoints = GetLinePoints(x0, z0, x1, z1);
+        
+        // Calculate perpendicular direction (rotate 90 degrees)
+        double dx = x1 - x0;
+        double dz = z1 - z0;
+        double length = Math.Sqrt(dx * dx + dz * dz);
+        
+        // Perpendicular vector (normalized)
+        double perpX = -dz / length;
+        double perpZ = dx / length;
+        
+        foreach (var point in centerPoints)
+        {
+            for (int i = -halfWidth; i <= halfWidth; i++)
+            {
+                int offsetX = (int)Math.Round(point.x + perpX * i);
+                int offsetZ = (int)Math.Round(point.z + perpZ * i);
+                
+                if (offsetX >= 0 && offsetX < schematic.Width && 
+                    offsetZ >= 0 && offsetZ < schematic.Length)
+                {
+                    schematic.SetBlock(offsetX, y, offsetZ, blockId);
+                }
+            }
+        }
+    }
+}
+```
+
+**What changed:**
+
+1. **For diagonal lines**: Instead of placing width×width squares at each point, we now:
+   - Calculate the perpendicular direction to the line (rotate the direction vector 90°)
+   - Place blocks perpendicular to the line's direction
+   - This creates a consistent road width regardless of angle
+
+2. **Result**: 
+   - The ends of diagonal roads are now cut at an angle that matches the road direction
+   - The road width stays consistent across its entire length
+   - Much more natural-looking paths!
+
+Try drawing some diagonal edges in the preview now - you'll see the difference immediately. The roads will look much cleaner and more like actual paths!
+
+--- 2025-10-12T01:01:06 human
+That's better but caused an expected problem. We now have air gaps at edges. I am pretty sure there is a simple fix to it. Otherwise maybe we have to find the for corner lines of the rectangle and add some fill logic. But that seems to complex.
+
+--- 2025-10-12T01:01:47 assistant
+You're right! The gaps appear because when the line moves diagonally, the perpendicular offsets don't always overlap perfectly. The simple fix is to **rasterize each perpendicular line segment** instead of just rounding to discrete points.
+[tool_use artifacts  update id=schematic_preview]
+
+And here's the updated C# version:
+
+```csharp
+private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int yEnd, int z1, 
+    int width, short blockId)
+{
+    int halfWidth = width / 2;
+    
+    // Check if the line is axis-aligned for optimization
+    if (x0 == x1)
+    {
+        // Vertical line (aligned on X axis) - thickness goes in X direction
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        
+        for (int x = x0 - halfWidth; x <= x0 + halfWidth; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (aligned on Z axis) - thickness goes in Z direction
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        
+        for (int z = z0 - halfWidth; z <= z0 + halfWidth; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        // Diagonal line - draw perpendicular to line direction
+        var centerPoints = GetLinePoints(x0, z0, x1, z1);
+        
+        // Calculate perpendicular direction (rotate 90 degrees)
+        double dx = x1 - x0;
+        double dz = z1 - z0;
+        double length = Math.Sqrt(dx * dx + dz * dz);
+        
+        // Perpendicular vector (normalized)
+        double perpX = -dz / length;
+        double perpZ = dx / length;
+        
+        // For each centerline point, draw the perpendicular segment
+        foreach (var point in centerPoints)
+        {
+            int startX = (int)Math.Round(point.x + perpX * -halfWidth);
+            int startZ = (int)Math.Round(point.z + perpZ * -halfWidth);
+            int endX = (int)Math.Round(point.x + perpX * halfWidth);
+            int endZ = (int)Math.Round(point.z + perpZ * halfWidth);
+            
+            // Draw line segment across the width using Bresenham
+            var perpPoints = GetLinePoints(startX, startZ, endX, endZ);
+            foreach (var p in perpPoints)
+            {
+                if (p.x >= 0 && p.x < schematic.Width && 
+                    p.z >= 0 && p.z < schematic.Length)
+                {
+                    schematic.SetBlock(p.x, y, p.z, blockId);
+                }
+            }
+        }
+    }
+}
+```
+
+**The fix:**
+Instead of just placing individual blocks at perpendicular offsets, we now:
+1. Calculate the start and end points of each perpendicular segment
+2. Use Bresenham's algorithm to rasterize that entire perpendicular line
+3. This fills in all the gaps by ensuring complete coverage
+
+Try the preview now - the gaps should be gone! The roads will be solid even on diagonals.
+
+--- 2025-10-12T01:02:47 human
+
+
+--- 2025-10-12T01:03:38 assistant
+Perfect! I can see the gaps are still there. The issue is that the perpendicular line segments don't overlap enough. Let me use a more robust approach - we'll fill the thick line as a proper rectangle:
+[tool_use artifacts  update id=schematic_preview]
+
+And here's the C# version:
+
+```csharp
+private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int yEnd, int z1, 
+    int width, short blockId)
+{
+    double halfWidth = width / 2.0;
+    
+    // Check if the line is axis-aligned for optimization
+    if (x0 == x1)
+    {
+        // Vertical line (aligned on X axis)
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        int minX = (int)Math.Floor(x0 - halfWidth);
+        int maxX = (int)Math.Ceiling(x0 + halfWidth);
+        
+        for (int x = minX; x <= maxX; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (aligned on Z axis)
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        int minZ = (int)Math.Floor(z0 - halfWidth);
+        int maxZ = (int)Math.Ceiling(z0 + halfWidth);
+        
+        for (int z = minZ; z <= maxZ; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        // Diagonal - fill as a rectangle
+        double dx = x1 - x0;
+        double dz = z1 - z0;
+        double length = Math.Sqrt(dx * dx + dz * dz);
+        
+        // Perpendicular vector (rotate 90 degrees, normalized)
+        double perpX = -dz / length;
+        double perpZ = dx / length;
+        
+        // Calculate the four corners of the rectangle
+        var corners = new[]
+        {
+            (x: x0 + perpX * -halfWidth, z: z0 + perpZ * -halfWidth),
+            (x: x0 + perpX * halfWidth, z: z0 + perpZ * halfWidth),
+            (x: x1 + perpX * halfWidth, z: z1 + perpZ * halfWidth),
+            (x: x1 + perpX * -halfWidth, z: z1 + perpZ * -halfWidth)
+        };
+        
+        // Find bounding box
+        int minX = (int)Math.Floor(Math.Min(Math.Min(corners[0].x, corners[1].x), 
+                                             Math.Min(corners[2].x, corners[3].x)));
+        int maxX = (int)Math.Ceiling(Math.Max(Math.Max(corners[0].x, corners[1].x), 
+                                               Math.Max(corners[2].x, corners[3].x)));
+        int minZ = (int)Math.Floor(Math.Min(Math.Min(corners[0].z, corners[1].z), 
+                                             Math.Min(corners[2].z, corners[3].z)));
+        int maxZ = (int)Math.Ceiling(Math.Max(Math.Max(corners[0].z, corners[1].z), 
+                                               Math.Max(corners[2].z, corners[3].z)));
+        
+        // Check each point in bounding box if it's inside the rectangle
+        for (int z = minZ; z <= maxZ; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (IsPointInRectangle(x, z, corners) && 
+                    x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+}
+
+private static bool IsPointInRectangle(double px, double pz, (double x, double z)[] corners)
+{
+    // Use cross product to check if point is on the same side of all edges
+    for (int i = 0; i < 4; i++)
+    {
+        var c1 = corners[i];
+        var c2 = corners[(i + 1) % 4];
+        
+        double edgeX = c2.x - c1.x;
+        double edgeZ = c2.z - c1.z;
+        double toPointX = px - c1.x;
+        double toPointZ = pz - c1.z;
+        
+        double cross = edgeX * toPointZ - edgeZ * toPointX;
+        
+        if (cross < 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+**What changed:**
+- **Rectangle filling approach**: We calculate the 4 corners of the thick line as a rectangle
+- **Point-in-polygon test**: For each block in the bounding box, we check if it's inside the rectangle using cross products
+- **No gaps**: This guarantees 100% solid fill with no gaps
+- **Correct angles**: The ends are cut at the proper angle
+
+Try it now in the preview - the diagonal line should be completely solid!
+
+--- 2025-10-14T16:47:26 human
+What do I need to change to scale node positions by a factor X so that the layout is bigger on export? The first step will be to scale the width and height of the schematic. But how do I tackle nodes and edges?
+
+using MinecraftLayoutEditor.Logic;
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Text;
+namespace MinecraftLayoutEditor.Schematics;
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout)
+    {
+        var schematic = new Schematic(layout.Name, (short)layout.Width, (short)layout.Height);
+        AddEdgesToSchematic(schematic, layout);
+        AddNodesToSchematic(schematic, layout);
+        return schematic;
+    }
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout)
+    {
+        // Collect unique edges to avoid drawing each edge twice
+        var uniqueEdges = new HashSet<Edge>();
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        // Draw each unique edge
+        foreach (var edge in uniqueEdges)
+        {
+            var (x, z) = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height);
+            DrawLine(schematic, x, z, endPos.x, endPos.z, blockId: 41);
+        }
+    }
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var (x, z) = GetSchematicPosition(node.Position, layout.Width, layout.Height);
+            schematic.SetBlock(x, 0, z, 7);
+        }
+    }
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height)
+    {
+        var x = (int)Math.Floor(position.X + width / 2);
+        var z = (int)Math.Floor(position.Y + height / 2);
+        return (x, z);
+    }
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        while (true)
+        {
+            // Set block at current position (check bounds)
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                schematic.SetBlock(x0, 0, z0, 1);
+            }
+            if (x0 == x1 && z0 == z1) break;
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+
+--- 2025-10-14T16:47:52 assistant
+To scale the layout, you need to:
+
+1. **Scale schematic dimensions** (width × scale, height × scale)
+2. **Scale node positions** (multiply by scale factor)
+3. **Scale the centering offset** (the width/2, height/2 offset also needs scaling)
+
+Here's the updated code with a `scale` parameter:
+
+```csharp
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout, int scale = 1)
+    {
+        var schematic = new Schematic(
+            layout.Name, 
+            (short)(layout.Width * scale), 
+            (short)(layout.Height * scale)
+        );
+        
+        AddEdgesToSchematic(schematic, layout, scale);
+        AddNodesToSchematic(schematic, layout, scale);
+        
+        return schematic;
+    }
+    
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout, int scale)
+    {
+        var uniqueEdges = new HashSet<Edge>();
+        
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        
+        foreach (var edge in uniqueEdges)
+        {
+            var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height, scale);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height, scale);
+            
+            DrawLine(schematic, startPos.x, startPos.z, endPos.x, endPos.z, blockId: 41);
+        }
+    }
+    
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout, int scale)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var (x, z) = GetSchematicPosition(node.Position, layout.Width, layout.Height, scale);
+            schematic.SetBlock(x, 0, z, 7);
+        }
+    }
+    
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height, int scale)
+    {
+        // Scale the position coordinates
+        var scaledX = position.X * scale;
+        var scaledY = position.Y * scale;
+        
+        // Apply scaled centering offset
+        var x = (int)Math.Floor(scaledX + (width * scale) / 2);
+        var z = (int)Math.Floor(scaledY + (height * scale) / 2);
+        
+        return (x, z);
+    }
+    
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                schematic.SetBlock(x0, 0, z0, blockId);
+            }
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+```
+
+**Usage:**
+```csharp
+// Original size (scale = 1)
+var schematic = SchematicMaker.FromLayout(layout);
+
+// 2x larger
+var schematic = SchematicMaker.FromLayout(layout, scale: 2);
+
+// 5x larger
+var schematic = SchematicMaker.FromLayout(layout, scale: 5);
+```
+
+**How it works:**
+- Node at position (10, 5) with scale=2 becomes (20, 10)
+- Edges automatically scale because they connect scaled node positions
+- A 100×100 layout with scale=3 becomes a 300×300 schematic
+- Everything scales proportionally, maintaining the relative layout structure
+
+The edges will naturally become longer as the nodes are farther apart!
+
+--- 2025-10-14T17:17:30 human
+Great, that was not difficult at all! I tried adding multiple block layers myself but I have ran into a IndexOutOfRangeException. Must have something to do with the loop I added and the indices. Note that i = 0 places the block at y = 0 in minecraft but the height is still 1 then. That's why I added height - 1.
+
+using MinecraftLayoutEditor.Logic;
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using System.Reflection.Metadata.Ecma335;
+using System.Text;
+namespace MinecraftLayoutEditor.Schematics;
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout, int height = 1, int scale = 1)
+    {
+        var schematic = new Schematic(layout.Name, (short)(layout.Width * scale), (short)(layout.Height * scale))
+        {
+            Height = (short)height
+        };
+        AddEdgesToSchematic(schematic, layout, scale, height);
+        AddNodesToSchematic(schematic, layout, scale, height);
+        return schematic;
+    }
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout, int scale, int height)
+    {
+        // Collect unique edges to avoid drawing each edge twice
+        var uniqueEdges = new HashSet<Edge>();
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        // Draw each unique edge
+        foreach (var edge in uniqueEdges)
+        {
+            var (x, z) = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height, scale);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height, scale);
+            DrawLine(schematic, x, z, endPos.x, endPos.z, blockId: 41, height);
+        }
+    }
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout, int scale, int height)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var (x, z) = GetSchematicPosition(node.Position, layout.Width, layout.Height, scale);
+            schematic.SetBlock(x, height, z, 7);
+        }
+    }
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height, int scale)
+    {
+        var scaledX = position.X * scale;
+        var scaledZ = position.Y * scale;
+        
+        var x = (int)Math.Floor(scaledX + (width * scale) / 2);
+        var z = (int)Math.Floor(scaledZ + (height * scale) / 2);
+        return (x, z);
+    }
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId, int height)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        while (true)
+        {
+            // Set block at current position (check bounds)
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                for (int i = 0; i < height - 1; i++)
+                {
+                    schematic.SetBlock(x0, i, z0, 1);
+                }
+            }
+            if (x0 == x1 && z0 == z1) break;
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+
+public class Schematic
+{
+    public string Name { get; }
+    public short Width { get; }
+    public short Length { get; }
+    public short Height { get; init; } = 1;
+    public byte[,,] Blocks { get; }
+    public string Materials { get; } = "Alpha";
+    public Schematic(string name, short width, short length)
+    {
+        Name = name;
+        Width = width;
+        Length = length;
+        Blocks = new byte[Width, Height, Length];
+    }
+    public void SetBlock(int x, int y, int z, byte blockID)
+    {
+        Blocks[x, y, z] = blockID;
+    }
+    public byte[] Save()
+    {
+        var dataStream = new MemoryStream();
+        var schematicWriter = new SchematicWriter(dataStream);
+        WriteSchematic(schematicWriter);
+        var outStream = new MemoryStream();
+        var compressionStream = new GZipStream(outStream, CompressionMode.Compress);
+        var data = dataStream.ToArray();
+        compressionStream.Write(data, 0, data.Length);
+        compressionStream.Flush();
+        compressionStream.Close();
+        return outStream.ToArray();
+    }
+    public void WriteSchematic(SchematicWriter schematicWriter)
+    {
+        // Start root compound tag
+        schematicWriter.WriteTagCompoundStart("Schematic");
+        // Write dimensions
+        schematicWriter.WriteTagShort("Width", Width);
+        schematicWriter.WriteTagShort("Height", Height);
+        schematicWriter.WriteTagShort("Length", Length);
+        // Write materials
+        schematicWriter.WriteTagString("Materials", Materials);
+        // Prepare block data arrays
+        int totalBlocks = Width * Height * Length;
+        byte[] blockIds = new byte[totalBlocks];
+        // Convert 3D array to 1D arrays
+        // Index formula: (Y × Length + Z) × Width + X
+        for (int y = 0; y < Height; y++)
+        {
+            for (int z = 0; z < Length; z++)
+            {
+                for (int x = 0; x < Width; x++)
+                {
+                    int index = (y * Length + z) * Width + x;
+                    byte block = Blocks[x, y, z];
+                    blockIds[index] = block;
+                }
+            }
+        }
+        // Write block arrays
+        schematicWriter.WriteTagByteArray("Blocks", blockIds);
+        schematicWriter.WriteTagByteArray("Data", new byte[totalBlocks]);
+        // End root compound
+        schematicWriter.WriteTagEnd();
+    }
+}
+
+private async Task OnSchematicCreate()
+{
+    var schematic = SchematicMaker.FromLayout(_layout, height: 5, scale: 2);
+    var fileName = $"{schematic.Name}.schematic";
+    await BlazorDownloadFileService.DownloadFile(fileName, schematic.Save(),
+        "application/octet-stream");
+}
+
+--- 2025-10-14T17:17:54 assistant
+The issue is that the `Blocks` array is created in the constructor with `Height = 1` (the default), but then you're setting `Height` to a different value afterward. The array dimensions don't match!
+
+Here's the fix:
+
+```csharp
+public class Schematic
+{
+    public string Name { get; }
+    public short Width { get; }
+    public short Length { get; }
+    public short Height { get; }
+    public byte[,,] Blocks { get; }
+    public string Materials { get; } = "Alpha";
+    
+    // Pass height to the constructor
+    public Schematic(string name, short width, short height, short length)
+    {
+        Name = name;
+        Width = width;
+        Height = height;
+        Length = length;
+        Blocks = new byte[Width, Height, Length]; // Now uses correct height
+    }
+    
+    public void SetBlock(int x, int y, int z, byte blockID)
+    {
+        Blocks[x, y, z] = blockID;
+    }
+    
+    // ... rest of the code stays the same
+}
+```
+
+And update your `SchematicMaker`:
+
+```csharp
+public class SchematicMaker
+{
+    public static Schematic FromLayout(Layout layout, int height = 1, int scale = 1)
+    {
+        // Pass height to constructor
+        var schematic = new Schematic(
+            layout.Name, 
+            (short)(layout.Width * scale), 
+            (short)height,
+            (short)(layout.Height * scale)
+        );
+        
+        AddEdgesToSchematic(schematic, layout, scale, height);
+        AddNodesToSchematic(schematic, layout, scale, height);
+        
+        return schematic;
+    }
+    
+    private static void AddEdgesToSchematic(Schematic schematic, Layout layout, int scale, int height)
+    {
+        var uniqueEdges = new HashSet<Edge>();
+        
+        foreach (var node in layout.Graph.Nodes)
+        {
+            foreach (var edge in node.Edges)
+            {
+                uniqueEdges.Add(edge);
+            }
+        }
+        
+        foreach (var edge in uniqueEdges)
+        {
+            var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height, scale);
+            var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height, scale);
+            
+            DrawLine(schematic, startPos.x, startPos.z, endPos.x, endPos.z, blockId: 41, height);
+        }
+    }
+    
+    private static void AddNodesToSchematic(Schematic schematic, Layout layout, int scale, int height)
+    {
+        foreach (var node in layout.Graph.Nodes)
+        {
+            var (x, z) = GetSchematicPosition(node.Position, layout.Width, layout.Height, scale);
+            // Place node at the top layer (height - 1)
+            schematic.SetBlock(x, height - 1, z, 7);
+        }
+    }
+    
+    private static (int x, int z) GetSchematicPosition(Vector2 position, int width, int height, int scale)
+    {
+        var scaledX = position.X * scale;
+        var scaledZ = position.Y * scale;
+        
+        var x = (int)Math.Floor(scaledX + (width * scale) / 2);
+        var z = (int)Math.Floor(scaledZ + (height * scale) / 2);
+        return (x, z);
+    }
+    
+    private static void DrawLine(Schematic schematic, int x0, int z0, int x1, int z1, short blockId, int height)
+    {
+        int dx = Math.Abs(x1 - x0);
+        int dz = Math.Abs(z1 - z0);
+        int sx = x0 < x1 ? 1 : -1;
+        int sz = z0 < z1 ? 1 : -1;
+        int err = dx - dz;
+        
+        while (true)
+        {
+            if (x0 >= 0 && x0 < schematic.Width && z0 >= 0 && z0 < schematic.Length)
+            {
+                // Fill all layers from 0 to height-1
+                for (int y = 0; y < height; y++)
+                {
+                    schematic.SetBlock(x0, y, z0, 1);
+                }
+            }
+            
+            if (x0 == x1 && z0 == z1) break;
+            
+            int e2 = 2 * err;
+            if (e2 > -dz)
+            {
+                err -= dz;
+                x0 += sx;
+            }
+            if (e2 < dx)
+            {
+                err += dx;
+                z0 += sz;
+            }
+        }
+    }
+}
+```
+
+**Key fixes:**
+
+1. **Constructor now takes height parameter** - Creates array with correct dimensions
+2. **Loop should be `i < height`** - Not `height - 1`. If height=5, you want blocks at y=0,1,2,3,4 (5 blocks total)
+3. **Nodes placed at `height - 1`** - The top layer (0-indexed)
+4. **Constructor parameter order** - Changed to `(name, width, height, length)` for better readability
+
+This should fix the IndexOutOfRangeException!
+
+--- 2025-10-14T17:33:47 human
+Excellent. Thanks for the detailed explaination!
+
+I now need to draw thick lines for edges at any angle. What is an algorithm I can use that leaves no holes even on diagonal? I do not want a sphere or square brush. The ends of the thick lines should be relatively straight. I read that there is a bresenham variation that basically runs many bresenham lines orthogonal to the main bresenham line.
+
+--- 2025-10-14T17:34:15 assistant
+Yes! You're thinking of the **perpendicular Bresenham sweep** approach. For each point on the centerline, you draw a perpendicular line segment. This guarantees no gaps even on diagonals.
+
+Here's the complete implementation:
+
+```csharp
+private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int z1, 
+    int width, short blockId)
+{
+    int halfWidth = width / 2;
+    
+    // Optimize for axis-aligned lines
+    if (x0 == x1)
+    {
+        // Vertical line (X-aligned) - thickness in X direction
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        
+        for (int x = x0 - halfWidth; x <= x0 + halfWidth; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (Z-aligned) - thickness in Z direction
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        
+        for (int z = z0 - halfWidth; z <= z0 + halfWidth; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        // Diagonal line - use perpendicular sweep
+        var centerPoints = GetLinePoints(x0, z0, x1, z1);
+        
+        // Calculate perpendicular direction (normalized)
+        double dx = x1 - x0;
+        double dz = z1 - z0;
+        double length = Math.Sqrt(dx * dx + dz * dz);
+        
+        // Perpendicular vector (rotate 90 degrees)
+        double perpX = -dz / length;
+        double perpZ = dx / length;
+        
+        // For each centerline point, draw perpendicular segment
+        foreach (var center in centerPoints)
+        {
+            // Calculate endpoints of perpendicular segment
+            int startX = (int)Math.Round(center.x + perpX * -halfWidth);
+            int startZ = (int)Math.Round(center.z + perpZ * -halfWidth);
+            int endX = (int)Math.Round(center.x + perpX * halfWidth);
+            int endZ = (int)Math.Round(center.z + perpZ * halfWidth);
+            
+            // Draw perpendicular line segment using Bresenham
+            var perpPoints = GetLinePoints(startX, startZ, endX, endZ);
+            foreach (var point in perpPoints)
+            {
+                if (point.x >= 0 && point.x < schematic.Width && 
+                    point.z >= 0 && point.z < schematic.Length)
+                {
+                    schematic.SetBlock(point.x, y, point.z, blockId);
+                }
+            }
+        }
+    }
+}
+
+private static List<(int x, int z)> GetLinePoints(int x0, int z0, int x1, int z1)
+{
+    var points = new List<(int x, int z)>();
+    
+    int dx = Math.Abs(x1 - x0);
+    int dz = Math.Abs(z1 - z0);
+    int sx = x0 < x1 ? 1 : -1;
+    int sz = z0 < z1 ? 1 : -1;
+    int err = dx - dz;
+    
+    while (true)
+    {
+        points.Add((x0, z0));
+        
+        if (x0 == x1 && z0 == z1) break;
+        
+        int e2 = 2 * err;
+        if (e2 > -dz)
+        {
+            err -= dz;
+            x0 += sx;
+        }
+        if (e2 < dx)
+        {
+            err += dx;
+            z0 += sz;
+        }
+    }
+    
+    return points;
+}
+```
+
+Now update your `AddEdgesToSchematic` to use thick lines:
+
+```csharp
+private static void AddEdgesToSchematic(Schematic schematic, Layout layout, int scale, int height, int edgeWidth = 5)
+{
+    var uniqueEdges = new HashSet<Edge>();
+    
+    foreach (var node in layout.Graph.Nodes)
+    {
+        foreach (var edge in node.Edges)
+        {
+            uniqueEdges.Add(edge);
+        }
+    }
+    
+    foreach (var edge in uniqueEdges)
+    {
+        var startPos = GetSchematicPosition(edge.Node1.Position, layout.Width, layout.Height, scale);
+        var endPos = GetSchematicPosition(edge.Node2.Position, layout.Width, layout.Height, scale);
+        
+        // Draw thick line on all Y levels
+        for (int y = 0; y < height; y++)
+        {
+            DrawThickLine(schematic, startPos.x, y, startPos.z, endPos.x, endPos.z, 
+                edgeWidth, blockId: 1);
+        }
+    }
+}
+```
+
+**How it works:**
+
+1. **Centerline**: Use Bresenham to get all points along the center
+2. **Perpendicular direction**: Calculate the perpendicular vector (rotate 90°)
+3. **Sweep**: For each centerline point, draw a perpendicular line segment
+4. **Bresenham again**: Use Bresenham to rasterize each perpendicular segment
+
+**Result:**
+- ✅ No gaps on any angle
+- ✅ Straight ends (cut at the line's angle)
+- ✅ Consistent width throughout
+- ✅ Works perfectly on axis-aligned and diagonal lines
+
+You can add an `edgeWidth` parameter to your `FromLayout` method to make it configurable!
+
+--- 2025-10-14T17:47:53 human
+There are still holes D: 
+
+It makes sense as even when you have a line on  perfect diagonal the orthogonal lines will still be on an angle and miss blocks.
+
+--- 2025-10-14T17:48:18 assistant
+You're absolutely right! When the perpendicular segments are also diagonal, they create gaps between them. We need a **filled rectangle approach** instead.
+
+Here's the robust solution that treats the thick line as a rectangle and fills all blocks inside it:
+
+```csharp
+private static void DrawThickLine(Schematic schematic, int x0, int y, int z0, int x1, int z1, 
+    int width, short blockId)
+{
+    double halfWidth = width / 2.0;
+    
+    // Optimize for axis-aligned lines
+    if (x0 == x1)
+    {
+        // Vertical line (X-aligned)
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        int minX = (int)Math.Floor(x0 - halfWidth);
+        int maxX = (int)Math.Ceiling(x0 + halfWidth);
+        
+        for (int x = minX; x <= maxX; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (Z-aligned)
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        int minZ = (int)Math.Floor(z0 - halfWidth);
+        int maxZ = (int)Math.Ceiling(z0 + halfWidth);
+        
+        for (int z = minZ; z <= maxZ; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        // Diagonal - treat as filled rectangle
+        double dx = x1 - x0;
+        double dz = z1 - z0;
+        double length = Math.Sqrt(dx * dx + dz * dz);
+        
+        // Perpendicular vector (normalized, rotated 90 degrees)
+        double perpX = -dz / length;
+        double perpZ = dx / length;
+        
+        // Calculate the 4 corners of the rectangle
+        var corners = new[]
+        {
+            (x: x0 + perpX * -halfWidth, z: z0 + perpZ * -halfWidth),
+            (x: x0 + perpX * halfWidth, z: z0 + perpZ * halfWidth),
+            (x: x1 + perpX * halfWidth, z: z1 + perpZ * halfWidth),
+            (x: x1 + perpX * -halfWidth, z: z1 + perpZ * -halfWidth)
+        };
+        
+        // Find bounding box
+        double minXd = Math.Min(Math.Min(corners[0].x, corners[1].x), 
+                                Math.Min(corners[2].x, corners[3].x));
+        double maxXd = Math.Max(Math.Max(corners[0].x, corners[1].x), 
+                                Math.Max(corners[2].x, corners[3].x));
+        double minZd = Math.Min(Math.Min(corners[0].z, corners[1].z), 
+                                Math.Min(corners[2].z, corners[3].z));
+        double maxZd = Math.Max(Math.Max(corners[0].z, corners[1].z), 
+                                Math.Max(corners[2].z, corners[3].z));
+        
+        int minX = (int)Math.Floor(minXd);
+        int maxX = (int)Math.Ceiling(maxXd);
+        int minZ = (int)Math.Floor(minZd);
+        int maxZ = (int)Math.Ceiling(maxZd);
+        
+        // Test each block in bounding box
+        for (int z = minZ; z <= maxZ; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (IsPointInRectangle(x + 0.5, z + 0.5, corners) &&
+                    x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+}
+
+private static bool IsPointInRectangle(double px, double pz, (double x, double z)[] corners)
+{
+    // Use cross product to check if point is inside the rectangle
+    // Point must be on the correct side of all 4 edges
+    for (int i = 0; i < 4; i++)
+    {
+        var c1 = corners[i];
+        var c2 = corners[(i + 1) % 4];
+        
+        double edgeX = c2.x - c1.x;
+        double edgeZ = c2.z - c1.z;
+        double toPointX = px - c1.x;
+        double toPointZ = pz - c1.z;
+        
+        // Cross product
+        double cross = edgeX * toPointZ - edgeZ * toPointX;
+        
+        if (cross < 0)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+**How this works:**
+
+1. **Calculate 4 corners** of the thick line as a rectangle
+2. **Find bounding box** to limit which blocks we need to check
+3. **Point-in-polygon test** for each block using cross products
+4. **Test block centers** (x + 0.5, z + 0.5) to determine if they're inside
+
+This approach **guarantees no gaps** because:
+- Every block inside the rectangle boundary is filled
+- No reliance on overlapping perpendicular lines
+- Works perfectly at any angle
+
+The rectangle fill is the most robust method for thick lines in rasterized grids!
+
+--- 2025-10-14T17:52:24 human
+Can you share a function that only takes care of axis-aligned lines?
+
+--- 2025-10-14T17:52:34 assistant
+Sure! Here's a clean function that only handles axis-aligned lines:
+
+```csharp
+private static void DrawAxisAlignedThickLine(Schematic schematic, int x0, int y, int z0, 
+    int x1, int z1, int width, short blockId)
+{
+    int halfWidth = width / 2;
+    
+    if (x0 == x1)
+    {
+        // Vertical line (aligned on X axis) - thickness in X direction
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        
+        for (int x = x0 - halfWidth; x <= x0 + halfWidth; x++)
+        {
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line (aligned on Z axis) - thickness in Z direction
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        
+        for (int z = z0 - halfWidth; z <= z0 + halfWidth; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+    else
+    {
+        throw new ArgumentException("Line must be axis-aligned (x0==x1 or z0==z1)");
+    }
+}
+```
+
+This function:
+- ✅ Only handles perfectly horizontal or vertical lines
+- ✅ Creates perfect rectangles with no gaps
+- ✅ Throws an exception if the line isn't axis-aligned
+- ✅ Much simpler and faster than the diagonal case
+
+Perfect for grid-based layouts where all edges are axis-aligned!
+
+--- 2025-10-14T18:23:10 human
+can we generalize and extract this loop into its own function Fill rect or something
+
+for (int z = z0 - halfWidth; z <= z0 + halfWidth; z++)
+{
+    for (int x = minX; x <= maxX; x++)
+    {
+        if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+        {
+            schematic.SetBlock(x, y, z, (byte)blockId);
+        }
+    }
+}
+
+--- 2025-10-14T18:23:24 assistant
+Absolutely! Here's a clean extracted `FillRect` function:
+
+```csharp
+private static void FillRect(Schematic schematic, int minX, int maxX, int minZ, int maxZ, 
+    int y, short blockId)
+{
+    for (int z = minZ; z <= maxZ; z++)
+    {
+        for (int x = minX; x <= maxX; x++)
+        {
+            if (x >= 0 && x < schematic.Width && z >= 0 && z < schematic.Length)
+            {
+                schematic.SetBlock(x, y, z, blockId);
+            }
+        }
+    }
+}
+
+private static void DrawAxisAlignedThickLine(Schematic schematic, int x0, int y, int z0, 
+    int x1, int z1, int width, short blockId)
+{
+    int halfWidth = width / 2;
+    
+    if (x0 == x1)
+    {
+        // Vertical line - thickness in X direction
+        int minZ = Math.Min(z0, z1);
+        int maxZ = Math.Max(z0, z1);
+        int minX = x0 - halfWidth;
+        int maxX = x0 + halfWidth;
+        
+        FillRect(schematic, minX, maxX, minZ, maxZ, y, blockId);
+    }
+    else if (z0 == z1)
+    {
+        // Horizontal line - thickness in Z direction
+        int minX = Math.Min(x0, x1);
+        int maxX = Math.Max(x0, x1);
+        int minZ = z0 - halfWidth;
+        int maxZ = z0 + halfWidth;
+        
+        FillRect(schematic, minX, maxX, minZ, maxZ, y, blockId);
+    }
+    else
+    {
+        throw new ArgumentException("Line must be axis-aligned (x0==x1 or z0==z1)");
+    }
+}
+```
+
+Much cleaner! The `FillRect` function can now be reused anywhere you need to fill a rectangular area. You could even add overloads to fill multiple Y levels at once:
+
+```csharp
+private static void FillRect(Schematic schematic, int minX, int maxX, int minZ, int maxZ, 
+    int minY, int maxY, short blockId)
+{
+    for (int y = minY; y <= maxY; y++)
+    {
+        for (int z = minZ; z <= maxZ; z++)
+        {
+            for (int x = minX; x <= maxX; x++)
+            {
+                if (x >= 0 && x < schematic.Width && 
+                    z >= 0 && z < schematic.Length &&
+                    y >= 0 && y < schematic.Height)
+                {
+                    schematic.SetBlock(x, y, z, blockId);
+                }
+            }
+        }
+    }
+}
+```
+
+--- 2025-10-14T18:37:47 human
+Cool. Can we add a "Prune" Method to adjust the schematic size so that the schematic is just large enough to fit all blocks? I imagine we need to have a list ready where we already placed blocks and then look for the min and max point with which we can recalculate the height and width. I will have to see then if we are cutting away blocks then or not.
+
+--- 2025-10-14T18:38:10 assistant
+Great idea! Here's a `Prune` method that finds the minimal bounding box and returns a new trimmed schematic:
+
+```csharp
+public class Schematic
+{
+    public string Name { get; }
+    public short Width { get; private set; }
+    public short Length { get; private set; }
+    public short Height { get; private set; }
+    public byte[,,] Blocks { get; private set; }
+    public string Materials { get; } = "Alpha";
+    
+    // ... existing constructor and methods ...
+    
+    public Schematic Prune()
+    {
+        // Find bounding box of non-air blocks (block ID 0 = air)
+        int minX = Width, maxX = -1;
+        int minY = Height, maxY = -1;
+        int minZ = Length, maxZ = -1;
+        
+        for (int y = 0; y < Height; y++)
+        {
+            for (int z = 0; z < Length; z++)
+            {
+                for (int x = 0; x < Width; x++)
+                {
+                    if (Blocks[x, y, z] != 0) // Non-air block found
+                    {
+                        minX = Math.Min(minX, x);
+                        maxX = Math.Max(maxX, x);
+                        minY = Math.Min(minY, y);
+                        maxY = Math.Max(maxY, y);
+                        minZ = Math.Min(minZ, z);
+                        maxZ = Math.Max(maxZ, z);
+                    }
+                }
+            }
+        }
+        
+        // If no blocks found, return empty 1x1x1 schematic
+        if (maxX == -1)
+        {
+            return new Schematic(Name, 1, 1, 1);
+        }
+        
+        // Calculate new dimensions
+        short newWidth = (short)(maxX - minX + 1);
+        short newHeight = (short)(maxY - minY + 1);
+        short newLength = (short)(maxZ - minZ + 1);
+        
+        // Create new pruned schematic
+        var pruned = new Schematic(Name, newWidth, newHeight, newLength);
+        
+        // Copy blocks with adjusted coordinates
+        for (int y = 0; y < newHeight; y++)
+        {
+            for (int z = 0; z < newLength; z++)
+            {
+                for (int x = 0; x < newWidth; x++)
+                {
+                    pruned.Blocks[x, y, z] = Blocks[x + minX, y + minY, z + minZ];
+                }
+            }
+        }
+        
+        return pruned;
+    }
+}
+```
+
+**Usage:**
+
+```csharp
+public static Schematic FromLayout(Layout layout, int height = 1, int scale = 1, bool prune = true)
+{
+    var schematic = new Schematic(
+        layout.Name, 
+        (short)(layout.Width * scale), 
+        (short)height,
+        (short)(layout.Height * scale)
+    );
+    
+    AddEdgesToSchematic(schematic, layout, scale, height);
+    AddNodesToSchematic(schematic, layout, scale, height);
+    
+    // Optionally prune to remove empty space
+    if (prune)
+    {
+        return schematic.Prune();
+    }
+    
+    return schematic;
+}
+```
+
+**What it does:**
+- ✅ Scans all blocks to find the minimal bounding box
+- ✅ Creates a new schematic with exact dimensions needed
+- ✅ Copies only the blocks within the bounding box
+- ✅ Removes all empty space around your structure
+- ✅ Returns a new Schematic (immutable approach)
+
+This is especially useful when you center nodes and end up with lots of empty space around the edges!
+
+--- 2025-10-14T18:39:31 human
+I only want to change width and length.
+
+--- 2025-10-14T18:39:41 assistant
+Sure! Here's the modified `Prune` that only adjusts width (X) and length (Z):
+
+```csharp
+public Schematic Prune()
+{
+    // Find bounding box of non-air blocks (block ID 0 = air) in X and Z only
+    int minX = Width, maxX = -1;
+    int minZ = Length, maxZ = -1;
+    
+    for (int y = 0; y < Height; y++)
+    {
+        for (int z = 0; z < Length; z++)
+        {
+            for (int x = 0; x < Width; x++)
+            {
+                if (Blocks[x, y, z] != 0) // Non-air block found
+                {
+                    minX = Math.Min(minX, x);
+                    maxX = Math.Max(maxX, x);
+                    minZ = Math.Min(minZ, z);
+                    maxZ = Math.Max(maxZ, z);
+                }
+            }
+        }
+    }
+    
+    // If no blocks found, return minimal schematic
+    if (maxX == -1)
+    {
+        return new Schematic(Name, 1, Height, 1);
+    }
+    
+    // Calculate new dimensions (only width and length change)
+    short newWidth = (short)(maxX - minX + 1);
+    short newLength = (short)(maxZ - minZ + 1);
+    
+    // Create new pruned schematic (height stays the same)
+    var pruned = new Schematic(Name, newWidth, Height, newLength);
+    
+    // Copy blocks with adjusted X and Z coordinates
+    for (int y = 0; y < Height; y++)
+    {
+        for (int z = 0; z < newLength; z++)
+        {
+            for (int x = 0; x < newWidth; x++)
+            {
+                pruned.Blocks[x, y, z] = Blocks[x + minX, y, z + minZ];
+            }
+        }
+    }
+    
+    return pruned;
+}
+```
+
+**Changes:**
+- ✅ Only tracks minX/maxX and minZ/maxZ (not Y)
+- ✅ Height remains unchanged
+- ✅ Only adjusts X and Z coordinates when copying blocks
+- ✅ Keeps all vertical layers intact
+
+This trims horizontal empty space while preserving your full height!

@@ -1,0 +1,390 @@
+// C# Schematic Writer Library — published artifact ffbd0b6a-1a2b-4928-a611-4e2415bbb95b, type application/vnd.ant.code
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.IO.Compression;
+using System.Text;
+
+namespace SchematicLib
+{
+    /// <summary>
+    /// Represents a block with ID and data value
+    /// </summary>
+    public class Block
+    {
+        public short Id { get; set; }
+        public byte Data { get; set; }
+
+        public Block(short id = 0, byte data = 0)
+        {
+            Id = id;
+            Data = data;
+        }
+    }
+
+    /// <summary>
+    /// NBT Writer for writing Named Binary Tag format
+    /// </summary>
+    public class NBTWriter : IDisposable
+    {
+        private BinaryWriter writer;
+
+        public NBTWriter(Stream stream)
+        {
+            writer = new BinaryWriter(stream);
+        }
+
+        private void WriteString(string value)
+        {
+            byte[] bytes = Encoding.UTF8.GetBytes(value);
+            WriteShort((short)bytes.Length);
+            writer.Write(bytes);
+        }
+
+        private void WriteByte(byte value) => writer.Write(value);
+        
+        private void WriteShort(short value)
+        {
+            writer.Write((byte)(value >> 8));
+            writer.Write((byte)value);
+        }
+
+        private void WriteInt(int value)
+        {
+            writer.Write((byte)(value >> 24));
+            writer.Write((byte)(value >> 16));
+            writer.Write((byte)(value >> 8));
+            writer.Write((byte)value);
+        }
+
+        private void WriteLong(long value)
+        {
+            WriteInt((int)(value >> 32));
+            WriteInt((int)value);
+        }
+
+        private void WriteFloat(float value)
+        {
+            byte[] bytes = BitConverter.GetBytes(value);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(bytes);
+            writer.Write(bytes);
+        }
+
+        private void WriteDouble(double value)
+        {
+            byte[] bytes = BitConverter.GetBytes(value);
+            if (BitConverter.IsLittleEndian)
+                Array.Reverse(bytes);
+            writer.Write(bytes);
+        }
+
+        public void WriteNamedTag(string name, byte tagType, Action writePayload)
+        {
+            WriteByte(tagType);
+            if (tagType != 0) // TAG_End has no name
+            {
+                WriteString(name);
+                writePayload();
+            }
+        }
+
+        public void WriteTagEnd()
+        {
+            WriteByte(0);
+        }
+
+        public void WriteTagByte(string name, byte value)
+        {
+            WriteNamedTag(name, 1, () => WriteByte(value));
+        }
+
+        public void WriteTagShort(string name, short value)
+        {
+            WriteNamedTag(name, 2, () => WriteShort(value));
+        }
+
+        public void WriteTagInt(string name, int value)
+        {
+            WriteNamedTag(name, 3, () => WriteInt(value));
+        }
+
+        public void WriteTagLong(string name, long value)
+        {
+            WriteNamedTag(name, 4, () => WriteLong(value));
+        }
+
+        public void WriteTagFloat(string name, float value)
+        {
+            WriteNamedTag(name, 5, () => WriteFloat(value));
+        }
+
+        public void WriteTagDouble(string name, double value)
+        {
+            WriteNamedTag(name, 6, () => WriteDouble(value));
+        }
+
+        public void WriteTagByteArray(string name, byte[] value)
+        {
+            WriteNamedTag(name, 7, () =>
+            {
+                WriteInt(value.Length);
+                writer.Write(value);
+            });
+        }
+
+        public void WriteTagString(string name, string value)
+        {
+            WriteNamedTag(name, 8, () => WriteString(value));
+        }
+
+        public void WriteTagList(string name, byte elementType, int count, Action writeElements)
+        {
+            WriteNamedTag(name, 9, () =>
+            {
+                WriteByte(elementType);
+                WriteInt(count);
+                writeElements();
+            });
+        }
+
+        public void WriteTagCompoundStart(string name)
+        {
+            WriteNamedTag(name, 10, () => { });
+        }
+
+        public void Dispose()
+        {
+            writer?.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Minecraft Schematic file writer
+    /// </summary>
+    public class Schematic
+    {
+        public short Width { get; }
+        public short Height { get; }
+        public short Length { get; }
+        public string Materials { get; set; } = "Alpha";
+
+        private Block[,,] blocks;
+        private List<Dictionary<string, object>> tileEntities = new List<Dictionary<string, object>>();
+        private List<Dictionary<string, object>> entities = new List<Dictionary<string, object>>();
+
+        // Optional WorldEdit fields
+        public int? WEOriginX { get; set; }
+        public int? WEOriginY { get; set; }
+        public int? WEOriginZ { get; set; }
+        public int? WEOffsetX { get; set; }
+        public int? WEOffsetY { get; set; }
+        public int? WEOffsetZ { get; set; }
+
+        public Schematic(short width, short height, short length)
+        {
+            Width = width;
+            Height = height;
+            Length = length;
+            blocks = new Block[width, height, length];
+
+            // Initialize all blocks to air (0)
+            for (int x = 0; x < width; x++)
+            {
+                for (int y = 0; y < height; y++)
+                {
+                    for (int z = 0; z < length; z++)
+                    {
+                        blocks[x, y, z] = new Block(0, 0);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Set a block at the specified coordinates
+        /// </summary>
+        /// <param name="x">X coordinate (0 to Width-1)</param>
+        /// <param name="y">Y coordinate (0 to Height-1)</param>
+        /// <param name="z">Z coordinate (0 to Length-1)</param>
+        /// <param name="blockId">Block ID</param>
+        /// <param name="blockData">Block data value (0-15)</param>
+        public void SetBlock(int x, int y, int z, short blockId, byte blockData = 0)
+        {
+            if (x < 0 || x >= Width || y < 0 || y >= Height || z < 0 || z >= Length)
+            {
+                throw new ArgumentOutOfRangeException("Coordinates out of bounds");
+            }
+
+            blocks[x, y, z] = new Block(blockId, blockData);
+        }
+
+        /// <summary>
+        /// Get a block at the specified coordinates
+        /// </summary>
+        public Block GetBlock(int x, int y, int z)
+        {
+            if (x < 0 || x >= Width || y < 0 || y >= Height || z < 0 || z >= Length)
+            {
+                throw new ArgumentOutOfRangeException("Coordinates out of bounds");
+            }
+
+            return blocks[x, y, z];
+        }
+
+        /// <summary>
+        /// Save the schematic to a file
+        /// </summary>
+        /// <param name="filename">Output filename (.schematic)</param>
+        /// <param name="compress">Whether to GZIP compress the output (default: true)</param>
+        public void Save(string filename, bool compress = true)
+        {
+            using (FileStream fileStream = File.Create(filename))
+            {
+                Stream outputStream = fileStream;
+                GZipStream gzipStream = null;
+
+                if (compress)
+                {
+                    gzipStream = new GZipStream(fileStream, CompressionMode.Compress);
+                    outputStream = gzipStream;
+                }
+
+                using (NBTWriter nbt = new NBTWriter(outputStream))
+                {
+                    WriteSchematic(nbt);
+                }
+
+                gzipStream?.Dispose();
+            }
+        }
+
+        private void WriteSchematic(NBTWriter nbt)
+        {
+            // Start root compound tag
+            nbt.WriteTagCompoundStart("Schematic");
+
+            // Write dimensions
+            nbt.WriteTagShort("Width", Width);
+            nbt.WriteTagShort("Height", Height);
+            nbt.WriteTagShort("Length", Length);
+
+            // Write materials
+            nbt.WriteTagString("Materials", Materials);
+
+            // Prepare block data arrays
+            int totalBlocks = Width * Height * Length;
+            byte[] blockIds = new byte[totalBlocks];
+            byte[] blockData = new byte[totalBlocks];
+            bool needsAddBlocks = false;
+            byte[] addBlocks = null;
+
+            // Convert 3D array to 1D arrays
+            // Index formula: (Y × Length + Z) × Width + X
+            for (int y = 0; y < Height; y++)
+            {
+                for (int z = 0; z < Length; z++)
+                {
+                    for (int x = 0; x < Width; x++)
+                    {
+                        int index = (y * Length + z) * Width + x;
+                        Block block = blocks[x, y, z];
+
+                        if (block.Id > 255)
+                        {
+                            needsAddBlocks = true;
+                        }
+
+                        blockIds[index] = (byte)(block.Id & 0xFF);
+                        blockData[index] = block.Data;
+                    }
+                }
+            }
+
+            // Create AddBlocks if needed (for block IDs > 255)
+            if (needsAddBlocks)
+            {
+                addBlocks = new byte[(totalBlocks + 1) / 2];
+                for (int i = 0; i < totalBlocks; i++)
+                {
+                    int y = i / (Length * Width);
+                    int z = (i / Width) % Length;
+                    int x = i % Width;
+                    Block block = blocks[x, y, z];
+
+                    byte highBits = (byte)((block.Id >> 8) & 0xF);
+                    int arrayIndex = i / 2;
+                    
+                    if (i % 2 == 0)
+                    {
+                        addBlocks[arrayIndex] = (byte)((highBits << 4) | (addBlocks[arrayIndex] & 0x0F));
+                    }
+                    else
+                    {
+                        addBlocks[arrayIndex] = (byte)((addBlocks[arrayIndex] & 0xF0) | highBits);
+                    }
+                }
+            }
+
+            // Write optional WorldEdit origin
+            if (WEOriginX.HasValue) nbt.WriteTagInt("WEOriginX", WEOriginX.Value);
+            if (WEOriginY.HasValue) nbt.WriteTagInt("WEOriginY", WEOriginY.Value);
+            if (WEOriginZ.HasValue) nbt.WriteTagInt("WEOriginZ", WEOriginZ.Value);
+            if (WEOffsetX.HasValue) nbt.WriteTagInt("WEOffsetX", WEOffsetX.Value);
+            if (WEOffsetY.HasValue) nbt.WriteTagInt("WEOffsetY", WEOffsetY.Value);
+            if (WEOffsetZ.HasValue) nbt.WriteTagInt("WEOffsetZ", WEOffsetZ.Value);
+
+            // Write block arrays
+            nbt.WriteTagByteArray("Blocks", blockIds);
+            if (needsAddBlocks)
+            {
+                nbt.WriteTagByteArray("AddBlocks", addBlocks);
+            }
+            nbt.WriteTagByteArray("Data", blockData);
+
+            // Write empty tile entities list
+            nbt.WriteTagList("TileEntities", 10, 0, () => { });
+
+            // Write empty entities list
+            nbt.WriteTagList("Entities", 10, 0, () => { });
+
+            // End root compound
+            nbt.WriteTagEnd();
+        }
+    }
+}
+
+// Example usage:
+/*
+using SchematicLib;
+
+class Program
+{
+    static void Main()
+    {
+        // Create a 5x5x5 schematic
+        var schematic = new Schematic(5, 5, 5);
+        
+        // Set some blocks (e.g., stone = 1, grass = 2, bedrock = 7)
+        schematic.SetBlock(0, 0, 0, 7); // Bedrock at origin
+        schematic.SetBlock(2, 2, 2, 1); // Stone in the middle
+        
+        // Fill a layer with grass
+        for (int x = 0; x < 5; x++)
+        {
+            for (int z = 0; z < 5; z++)
+            {
+                schematic.SetBlock(x, 0, z, 2); // Grass block
+            }
+        }
+        
+        // Set WorldEdit origin (optional)
+        schematic.WEOriginX = 0;
+        schematic.WEOriginY = 64;
+        schematic.WEOriginZ = 0;
+        
+        // Save the schematic
+        schematic.Save("mystructure.schematic");
+    }
+}
+*/

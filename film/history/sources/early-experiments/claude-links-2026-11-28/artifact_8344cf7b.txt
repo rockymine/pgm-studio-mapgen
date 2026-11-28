@@ -1,0 +1,32 @@
+// ASCII Schematic of CTW Map Layout — published artifact 8344cf7b-d52a-46c1-814a-0252ab2a7753, type text/plain
+N
+    W         E
+         S
+
+    B---+   +---P
+    |   |   |   |
+    |   |   |   |
+    | B |   | P |
+    |   |   |   |
+    |   |   |   |
+    +---+---+---+
+    |         |
+    |    C    |
+    |         |
+    +---+---+---+
+    |   |   |   |
+    |   |   |   |
+    | V |   | O |
+    |   |   |   |
+    |   |   |   |
+    V---+   +---O
+
+Legend:
+B, P = Blue team's wool rooms
+V, O = Other team's wool rooms (colors vary)
+C = Central area
++-- = Pathways/lanes
+     = Void space
+
+Note: Spawn points are located between 
+each team's wool rooms (not shown).

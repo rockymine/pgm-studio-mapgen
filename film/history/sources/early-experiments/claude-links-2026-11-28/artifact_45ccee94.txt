@@ -1,0 +1,556 @@
+// Interactive Level Design Visualizer — published artifact 45ccee94-a798-438b-b288-834e0339fdc6, type text/html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Design Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        select, button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(238, 90, 36, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(238, 90, 36, 0.6);
+        }
+        
+        .canvas-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        #gameCanvas {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            background: #1a1a2e;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        .legend-color.square {
+            border-radius: 3px;
+        }
+        
+        .legend-color.triangle {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 18px solid;
+            border-radius: 0;
+            border: none;
+        }
+        
+        .stats {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+        }
+        
+        .stats h3 {
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Level Design Generator</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="objectives">Objectives per Team:</label>
+                <select id="objectives">
+                    <option value="1">1 Objective</option>
+                    <option value="2" selected>2 Objectives</option>
+                    <option value="3">3 Objectives</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="mapSize">Map Size:</label>
+                <select id="mapSize">
+                    <option value="small">Small (20x12)</option>
+                    <option value="medium" selected>Medium (24x12)</option>
+                    <option value="large">Large (28x14)</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <button onclick="generateLayout()">Generate New Layout</button>
+            </div>
+        </div>
+        
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #4CAF50;"></div>
+                <span>Spawn Points</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color square" style="background-color: #FFD700;"></div>
+                <span>Objectives</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #87CEEB;"></div>
+                <span>Lane Intersections</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color triangle" style="border-bottom-color: #FF8C00;"></div>
+                <span>Void Access Points</span>
+            </div>
+            <div class="legend-item">
+                <div style="width: 20px; height: 3px; background-color: #2196F3; border-radius: 2px;"></div>
+                <span>Lanes</span>
+            </div>
+            <div class="legend-item">
+                <div style="width: 20px; height: 3px; background-color: #F44336; border-radius: 2px; border: 1px dashed white;"></div>
+                <span>Void Connections</span>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <h3>Layout Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div id="totalNodes">0</div>
+                    <div>Total Nodes</div>
+                </div>
+                <div class="stat-item">
+                    <div id="totalLanes">0</div>
+                    <div>Total Lanes</div>
+                </div>
+                <div class="stat-item">
+                    <div id="voidConnections">0</div>
+                    <div>Void Connections</div>
+                </div>
+                <div class="stat-item">
+                    <div id="symmetryCheck">✓</div>
+                    <div>Symmetry</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class LevelGenerator {
+            constructor() {
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.nodes = {};
+                this.edges = [];
+                this.currentLayout = null;
+            }
+            
+            generateLayout(numObjectives, mapSize) {
+                // Clear previous layout
+                this.nodes = {};
+                this.edges = [];
+                
+                // Set map dimensions based on size
+                let dimensions;
+                switch(mapSize) {
+                    case 'small': dimensions = {width: 20, height: 12}; break;
+                    case 'large': dimensions = {width: 28, height: 14}; break;
+                    default: dimensions = {width: 24, height: 12};
+                }
+                
+                this.width = dimensions.width;
+                this.height = dimensions.height;
+                this.voidWidth = 4;
+                this.voidCenter = this.width / 2;
+                this.voidLeft = this.voidCenter - this.voidWidth / 2;
+                this.voidRight = this.voidCenter + this.voidWidth / 2;
+                
+                // Generate layout for both teams
+                this.generateTeamSide(0, numObjectives); // Team A (left)
+                this.generateTeamSide(1, numObjectives); // Team B (right)
+                this.connectVoidAreas();
+                
+                this.currentLayout = {
+                    nodes: this.nodes,
+                    edges: this.edges,
+                    dimensions: dimensions
+                };
+                
+                return this.currentLayout;
+            }
+            
+            generateTeamSide(team, numObjectives) {
+                const isLeftTeam = team === 0;
+                const baseX = isLeftTeam ? 2 : this.width - 2;
+                const objX = isLeftTeam ? 7 : this.width - 7;
+                const voidX = isLeftTeam ? this.voidLeft : this.voidRight;
+                
+                // Create objectives
+                const objPositions = [];
+                if (numObjectives === 1) {
+                    objPositions.push({x: objX, y: this.height / 2});
+                } else {
+                    const spacing = this.height / (numObjectives + 1);
+                    for (let i = 0; i < numObjectives; i++) {
+                        objPositions.push({x: objX, y: spacing * (i + 1)});
+                    }
+                }
+                
+                // Calculate spawn position (center of objectives)
+                const spawnY = objPositions.reduce((sum, pos) => sum + pos.y, 0) / objPositions.length;
+                const spawnPos = {x: baseX, y: spawnY};
+                
+                // Store nodes
+                this.nodes[`spawn_${team}`] = {type: 'spawn', pos: spawnPos, team: team};
+                
+                objPositions.forEach((pos, i) => {
+                    this.nodes[`obj_${team}_${i}`] = {type: 'objective', pos: pos, team: team};
+                });
+                
+                // Create main intersection
+                const mainIntX = baseX + (isLeftTeam ? 3 : -3);
+                const mainIntPos = {x: mainIntX, y: spawnY};
+                this.nodes[`main_int_${team}`] = {type: 'intersection', pos: mainIntPos, team: team};
+                
+                // Create lanes from spawn to main intersection
+                this.edges.push({
+                    type: 'lane',
+                    start: spawnPos,
+                    end: mainIntPos,
+                    team: team
+                });
+                
+                // Create objective intersections and lanes
+                objPositions.forEach((objPos, i) => {
+                    const objIntX = objPos.x + (isLeftTeam ? -2 : 2);
+                    const objIntPos = {x: objIntX, y: objPos.y};
+                    this.nodes[`obj_int_${team}_${i}`] = {type: 'intersection', pos: objIntPos, team: team};
+                    
+                    // Lane from objective intersection to objective
+                    this.edges.push({
+                        type: 'lane',
+                        start: objIntPos,
+                        end: objPos,
+                        team: team
+                    });
+                    
+                    // Lane from main intersection to objective intersection (with right angles)
+                    const cornerPos = {x: objIntPos.x, y: mainIntPos.y};
+                    this.edges.push({
+                        type: 'lane',
+                        start: mainIntPos,
+                        end: cornerPos,
+                        team: team
+                    });
+                    this.edges.push({
+                        type: 'lane',
+                        start: cornerPos,
+                        end: objIntPos,
+                        team: team
+                    });
+                });
+                
+                // Create void access points
+                const voidPositions = [
+                    {x: voidX, y: this.height / 3},
+                    {x: voidX, y: 2 * this.height / 3}
+                ];
+                
+                voidPositions.forEach((voidPos, i) => {
+                    this.nodes[`void_${team}_${i}`] = {type: 'void_access', pos: voidPos, team: team};
+                    
+                    // Connect to main intersection with right angle
+                    const cornerPos = {x: mainIntPos.x, y: voidPos.y};
+                    this.edges.push({
+                        type: 'lane',
+                        start: mainIntPos,
+                        end: cornerPos,
+                        team: team
+                    });
+                    this.edges.push({
+                        type: 'lane',
+                        start: cornerPos,
+                        end: voidPos,
+                        team: team
+                    });
+                });
+            }
+            
+            connectVoidAreas() {
+                const team0Void = Object.values(this.nodes).filter(n => n.type === 'void_access' && n.team === 0);
+                const team1Void = Object.values(this.nodes).filter(n => n.type === 'void_access' && n.team === 1);
+                
+                for (let i = 0; i < Math.min(team0Void.length, team1Void.length); i++) {
+                    this.edges.push({
+                        type: 'void_connection',
+                        start: team0Void[i].pos,
+                        end: team1Void[i].pos,
+                        team: 'both'
+                    });
+                }
+            }
+            
+            visualize() {
+                // Clear canvas
+                this.ctx.fillStyle = '#1a1a2e';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Calculate scale
+                const scaleX = (this.canvas.width - 40) / this.width;
+                const scaleY = (this.canvas.height - 40) / this.height;
+                const scale = Math.min(scaleX, scaleY);
+                
+                const offsetX = (this.canvas.width - this.width * scale) / 2;
+                const offsetY = (this.canvas.height - this.height * scale) / 2;
+                
+                // Transform coordinates
+                const transform = (pos) => ({
+                    x: pos.x * scale + offsetX,
+                    y: pos.y * scale + offsetY
+                });
+                
+                // Draw void area
+                this.ctx.fillStyle = 'rgba(128, 128, 128, 0.3)';
+                this.ctx.fillRect(
+                    this.voidLeft * scale + offsetX,
+                    offsetY,
+                    this.voidWidth * scale,
+                    this.height * scale
+                );
+                
+                // Draw grid
+                this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                this.ctx.lineWidth = 1;
+                for (let x = 0; x <= this.width; x++) {
+                    const screenX = x * scale + offsetX;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(screenX, offsetY);
+                    this.ctx.lineTo(screenX, offsetY + this.height * scale);
+                    this.ctx.stroke();
+                }
+                for (let y = 0; y <= this.height; y++) {
+                    const screenY = y * scale + offsetY;
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(offsetX, screenY);
+                    this.ctx.lineTo(offsetX + this.width * scale, screenY);
+                    this.ctx.stroke();
+                }
+                
+                // Draw edges
+                this.edges.forEach(edge => {
+                    const start = transform(edge.start);
+                    const end = transform(edge.end);
+                    
+                    if (edge.type === 'lane') {
+                        this.ctx.strokeStyle = '#2196F3';
+                        this.ctx.lineWidth = 3;
+                        this.ctx.setLineDash([]);
+                    } else if (edge.type === 'void_connection') {
+                        this.ctx.strokeStyle = '#F44336';
+                        this.ctx.lineWidth = 4;
+                        this.ctx.setLineDash([10, 5]);
+                    }
+                    
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(start.x, start.y);
+                    this.ctx.lineTo(end.x, end.y);
+                    this.ctx.stroke();
+                });
+                
+                // Reset line dash
+                this.ctx.setLineDash([]);
+                
+                // Draw nodes
+                Object.entries(this.nodes).forEach(([id, node]) => {
+                    const pos = transform(node.pos);
+                    
+                    if (node.type === 'spawn') {
+                        this.ctx.fillStyle = '#4CAF50';
+                        this.ctx.beginPath();
+                        this.ctx.arc(pos.x, pos.y, 12, 0, 2 * Math.PI);
+                        this.ctx.fill();
+                        this.ctx.strokeStyle = 'white';
+                        this.ctx.lineWidth = 2;
+                        this.ctx.stroke();
+                        
+                        this.ctx.fillStyle = 'white';
+                        this.ctx.font = 'bold 10px Arial';
+                        this.ctx.textAlign = 'center';
+                        this.ctx.fillText('S', pos.x, pos.y + 3);
+                    } else if (node.type === 'objective') {
+                        this.ctx.fillStyle = '#FFD700';
+                        this.ctx.fillRect(pos.x - 10, pos.y - 10, 20, 20);
+                        this.ctx.strokeStyle = 'white';
+                        this.ctx.lineWidth = 2;
+                        this.ctx.strokeRect(pos.x - 10, pos.y - 10, 20, 20);
+                        
+                        this.ctx.fillStyle = 'black';
+                        this.ctx.font = 'bold 10px Arial';
+                        this.ctx.textAlign = 'center';
+                        this.ctx.fillText('O', pos.x, pos.y + 3);
+                    } else if (node.type === 'intersection') {
+                        this.ctx.fillStyle = '#87CEEB';
+                        this.ctx.beginPath();
+                        this.ctx.arc(pos.x, pos.y, 6, 0, 2 * Math.PI);
+                        this.ctx.fill();
+                        this.ctx.strokeStyle = 'white';
+                        this.ctx.lineWidth = 1;
+                        this.ctx.stroke();
+                    } else if (node.type === 'void_access') {
+                        this.ctx.fillStyle = '#FF8C00';
+                        this.ctx.beginPath();
+                        this.ctx.moveTo(pos.x, pos.y - 10);
+                        this.ctx.lineTo(pos.x - 8, pos.y + 8);
+                        this.ctx.lineTo(pos.x + 8, pos.y + 8);
+                        this.ctx.closePath();
+                        this.ctx.fill();
+                        this.ctx.strokeStyle = 'white';
+                        this.ctx.lineWidth = 2;
+                        this.ctx.stroke();
+                    }
+                });
+                
+                // Draw team labels
+                this.ctx.fillStyle = '#2196F3';
+                this.ctx.font = 'bold 20px Arial';
+                this.ctx.textAlign = 'center';
+                this.ctx.fillText('TEAM A', this.width * 0.25 * scale + offsetX, offsetY - 10);
+                
+                this.ctx.fillStyle = '#F44336';
+                this.ctx.fillText('TEAM B', this.width * 0.75 * scale + offsetX, offsetY - 10);
+                
+                this.ctx.fillStyle = '#888';
+                this.ctx.font = 'bold 14px Arial';
+                this.ctx.fillText('VOID', this.voidCenter * scale + offsetX, offsetY - 10);
+            }
+            
+            updateStats() {
+                const totalNodes = Object.keys(this.nodes).length;
+                const totalLanes = this.edges.filter(e => e.type === 'lane').length;
+                const voidConnections = this.edges.filter(e => e.type === 'void_connection').length;
+                
+                document.getElementById('totalNodes').textContent = totalNodes;
+                document.getElementById('totalLanes').textContent = totalLanes;
+                document.getElementById('voidConnections').textContent = voidConnections;
+                document.getElementById('symmetryCheck').textContent = '✓';
+            }
+        }
+        
+        // Initialize generator
+        const generator = new LevelGenerator();
+        
+        function generateLayout() {
+            const objectives = parseInt(document.getElementById('objectives').value);
+            const mapSize = document.getElementById('mapSize').value;
+            
+            generator.generateLayout(objectives, mapSize);
+            generator.visualize();
+            generator.updateStats();
+        }
+        
+        // Generate initial layout
+        window.onload = function() {
+            generateLayout();
+        };
+    </script>
+</body>
+</html>

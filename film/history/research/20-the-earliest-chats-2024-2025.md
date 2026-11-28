@@ -12,6 +12,9 @@ out).
 
 Limits. The file carries nine links to claude.ai: three share pages of chats and six public artifacts. None could be
 opened from this environment (the site answers 403), so none was tried, and they are recorded here as links only.
+
+**All nine were opened later the same day in the author's signed-in browser; §13 gives what they hold and corrects
+this file where they disagree with it.**
 What an artifact showed is therefore known only from the author's words and, where it survives, the code he pasted.
 The assistant's answers in the Claude chats are not in the file, except for the code of one artifact; the ChatGPT
 conversation is in it whole, answers included. No picture of any of these chats or artifacts is in the folder, apart
@@ -330,3 +333,78 @@ about making maps by machine, and it rests on the author's dating and three link
 | A model's first use for a map XML: not stated | Claude on Pillars, 29 May 2025, credited "Claude Sonnet 4" for "intelligence" in the map from that evening to June 2026 |
 | The schematic code: commits only, "with a friend" | a school and university friend, a game developer, unnamed; a hex dump and the NBT specification given to Claude; a parser in JavaScript, then C#; the committed code is the writer of 12 October |
 | The v0 attachment of 16 August 2025: unknown | still unknown; the Claude chat of the day before held the ChatGPT conversation (inference only) |
+
+## 13. The links opened, and the chats behind them (28 November, afternoon)
+
+**What was read.** On 28 November 2026 a second session opened the nine links in the author's signed-in Chrome, at his
+request, and read the three share pages and six artifacts through claude.ai's own page data. The share pages carry a
+timestamp on every message. Each artifact names the chat it came from, so those chats' dates were read from the
+author's account too; a search of his chat titles up to the end of 2025 found 60 about maps, layouts, graphs,
+schematics and PGM. The share pages and artifacts are kept in
+`../sources/early-experiments/claude-links-2026-11-28/`, with an index of the 60 chats; the chats themselves stay
+with the author.
+
+**The artifacts were published on the morning of 28 November 2026, so their own dates say nothing of age.** The
+dates below are those of the chats.
+
+| Link | Chat (title as claude.ai names it) | Messages, UTC |
+|---|---|---|
+| artifacts `8ac3d732`, `8344cf7b`, `cf9533ef` | "Designing Minecraft Levels for Overcast Community Server" | 30 Aug 2024, 17:34–18:32 |
+| artifact `10fde419` | "Custom Graph Drawing in a 10x10 Grid" | 17 Feb 2025, 21:09–23:15 |
+| artifact `45ccee94` | "Python Script for Generating Mirrored Game Level Layouts" | 23 May 2025 22:28 – 24 May 00:34 |
+| share `50b3543f` | "Procedural Level Generator for Team-Based Game" | 24 May 2025, 05:43–09:26 |
+| share `194f088a` | "3D Coordinate Points" | 28 May 2025 20:31 – 29 May 18:50 |
+| share `013e84a5`, artifact `ffbd0b6a` | "Hex file schema details" | 8 Oct 2025 20:08 – 14 Oct 18:39 |
+
+**Every year the file left to inference is now a record.** 30 August 2024 is the chat's own date, as the author said.
+17 February is 2025. The level-design script began on 24 May 2025 at 00:28 German time, which fits the tablet
+screenshot's 01:39.
+
+**The chat of 30 August 2024 already turned away from islands.** After Claude's first concept, a "Floating
+Archipelago", he wrote at 17:58: "Islands are not that good for gameplay. It is hard to make clear where players can
+build or not and players are spread to far from each other." The two pictures he then gave it were of two-team CTW
+maps; the ASCII artifact is its reading of them. The layout canvas came at 18:13 and grew a drag-to-paint mode and a
+selection tool by 18:32.
+
+**The ChatGPT conversation is older than 7 February 2025.** A Claude chat of 7 February 2025, "Generating
+Non-Intersecting Minimum Spanning Trees", opens with the conversation's last function, `generate_non_intersecting_msts`
+with the same signature, and "Unfortunately the code is not working". That settles §3's "most probably before 11
+February".
+
+**The 3 × 3 grid of v0 was the author's own specification, written on 15 August 2025.** In "Capture the Wool Map
+Algorithm" (21:02–22:33) he gave Claude the ChatGPT conversation as `paste.txt` and asked for "a better algorithm
+script". At 22:30 he wrote the redesign himself: one side split into three rows and three columns, the wools in the
+top- and bottom-left cells, the spawn middle-left, two or three frontlines on the right, connectors in the middle
+cells, rectilinear paths, then the flip. Claude wrote it as a "Symmetric CTW Map Generator" in Python.
+
+**That is the attachment of the v0 chat, as far as the record goes.** The v0 chat opened the next day at 21:31, and a
+Claude chat that evening at 22:58 debugs the v0 code, whose generator file is headed "TypeScript port of the Python
+tactical layout generator". §8's open question is answered by the order of the chats; the attachment itself is still
+not in hand.
+
+**The "parser chat" made a writer.** On 8 October 2025 at 20:08 he gave Claude the hex dump; at 20:15 he asked for a
+parser, and at 20:18 for "a c# class library that can write schematic files", which is the published artifact, "C#
+Schematic Writer Library". The repository's `SchematicWriter` of 12 October (`d961f6a`) has the artifact's private
+write methods almost line for line, renamed from `NBTWriter` and without the WorldEdit keys. The same chat went on to
+14 October with turning edges into blocks, layers of bedrock and stone, thick lines and pruning.
+
+**The Pillars chat helped with the XML the evening before the first commit.** "3D Coordinate Points" began on 28 May
+2025 at 20:31 UTC: wrapping spawn coordinates in `<point>` tags, eight distinct team colours, regions and spawns, and
+a random item kit built on one variable. It resumed on 29 May at 18:30 with tuning of the item odds and ended at
+18:50 with turning the points into cylinders. The first commit of Pillars is at 19:24 UTC that day.
+
+**The list of chats adds dated steps the file does not have.**
+
+| Date (UTC) | Chat | What it shows |
+|---|---|---|
+| 14 Feb 2025 | "Generating Grid Node Coordinates" | the node placement of a JavaScript page, with a screenshot named `randomspanningtrees3ge872.png` |
+| 18 Feb 2025 | "Visualize Regions from XML File" | three `map.xml` files' regions drawn from x and z |
+| 24 May 2025, 21:49 | "Symmetric CTF Layout Generator" | a capture-the-flag version of the day's level generator |
+| 15 Aug 2025, 20:32–20:48 | two "Minecraft CTF Map" chats | prompts for an SVG of one team's half of a map |
+| 24 Sep 2025 | "Minecraft tactical grid generation algorithm" | the 3 × 3 steps written up as requirements, lanes "between 8 and 16 blocks wide" |
+| 9 Oct 2025 | "Blazor WebAssembly layout editor project" | "Heute möchte ich mit einem Kumpel der super programmieren kann anfangen" |
+| 7 Dec 2025 | "PGM plugin for logging player positions and objectives" | the logger plugin, 185 messages to 25 January 2026 |
+| 21–31 Dec 2025 | four chats on reading regions and islands | the analysis that became CTWAnalysis |
+
+**What the chats do not settle.** The chat model field reads the current default for every chat, so it does not say
+which model answered in 2024 or 2025. The pictures he attached are named but were not downloaded.
