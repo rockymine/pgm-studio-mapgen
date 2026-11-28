@@ -1,6 +1,6 @@
 # Open questions, by person
 
-What is still to be asked, after the author's account of 27 and 28 November 2026 (thirty-five instalments, among them his
+What is still to be asked, after the author's account of 27 and 28 November 2026 (thirty-six instalments, among them his
 long message of the earliest chats and his accounts read on 28 November, research/20), the recording
 of 2 July and the match API (research/16), the forum thread and five conversations (research/17), and the early
 repositories (research/18). The thread's posters and four correspondents are named by role, by the author's decision
@@ -29,11 +29,13 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 8. **Agrostid's second island at the import.** Did the import of 6 November 2025 show Agrostid's second island, or did
     you leave its old region file out (the picture says five files of six; r/19 §1)?
 9. **The hand-built fire-and-ice map.** Is the room at y 50 the wool room, and how many wools and cores does each team
-    get (r/04)?
-10. **The three-board comparison.** You would find it valuable to compare your hand-built map, Claude's rebuild of it in
-    pgmvox with new functions, and a rebuild with the current state without new functions (account §35). Should it be
-    run, and on which studio, a session's own or pgmstudio.de? It is an option for the film's close, not commissioned
-    (OUTLINE, decision 10).
+    get (r/04)? Of the six spaces the study found closed or unreached — the west stairwell (−8, 36, 22), the chambers at
+    (22, 26, 30), (24, 36, 28) and (79, 5, −2), the cavity (22, 56, 34) and the room at (14, 55, 24) — which are meant
+    to be sealed, and which are the underground still to be built (r/21 §4.1)?
+10. **The world files and the loft tool.** How did the region files of the fire-and-ice map reach the sessions, and is
+    the sketch world the agents composed on 2 November an earlier state of the build the study read on 27 November, or
+    another world? Can Arceon's loft tool show or export the lines you set, so the study's fitted lines could be set
+    against yours? And were the ten variants not kept dropped by you or by the gate (r/21 §4.4, §8)?
 11. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
 12. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
     phase of the port with no shipped line (r/02, r/05). Was it parked on purpose?
@@ -226,6 +228,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | Is there a recording of Wandering U's match? | No, none at present | account §35 |
 | Which other maps had stowaways? | More exist; the three named were the most extreme cases, and suffice | account §35 |
 | With which tools was the fire-and-ice map built, and why not in the studio? | Mostly by hand in the game, with WorldEdit to move, delete and replace and most of all Arceon's loft tool; he wanted to try something new, knew the studio cannot make such forms and levels, and began with a building and facade the browser could not do; Claude showed it in 3D and gave ideas, few of them good | account §35 |
+| Should the three-board comparison (your map, a pgmvox rebuild with new functions, one with the current state) be run, and on which studio? | No: new functions were already needed on the branch to draw the levels and in effect to rebuild the loft tool, the levels are hard to realise, the original is unfinished (mountains over the bunker, part of the underground), and the lessons are already known; write the results up instead | account §36; r/21 |
 | What should the history and the film say the hand-built map shows? | The studio is limited, fine detail is still better done in the game, it is very strong for large concepts and planning, agents use it more finely; this map is unusually many-layered | account §35 |
 | What was the night of 4 April 2025? | ChatGPT's figure; the three wool layouts are Oaken Meadow, Last Overcastian and Columbia, small planning layouts | account §31; r/20 §14 |
 | Was anything before February 2025 about maps? | No: "Artificial Island Render" is image prompts, "Symmetric Tree Layout Fix" a syntax-tree web app | r/20 §14 |

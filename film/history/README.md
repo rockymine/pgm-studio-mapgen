@@ -12,7 +12,7 @@ holds, what the **author recalls**, and what is **inference**.
    (the first three cover the time before the studio, to June 2026), then what counts as an AI map, the tests match by match, what players and staff said, what the hand-built map shows, and
    what remains open. Start here.
 2. **`timeline.md`** — one table of dated events, each with its source and its kind (record, account, inference).
-3. **`author-account-2026-11-27.md`** — the author's account in thirty instalments of 27 and 28 November, with the
+3. **`author-account-2026-11-27.md`** — the author's account in thirty-six instalments of 27 and 28 November, with the
    note-taker's corrections. Later instalments and the corrections supersede earlier ones.
 4. **`research/16-the-first-test-recording-and-the-match-api.md`** — the recording of 2 July and the server's match API,
    which documents every test evening; with `sources/match-status/api-matches-not-in-match-status.csv`.
@@ -33,7 +33,7 @@ holds, what the **author recalls**, and what is **inference**.
 9. **`research/12-who-decided-what.md`** — every map split into seven decisions, who decided each and what executed it;
    the categories of "AI map".
 10. **`research/13`, `15`** — the `#match-status` log and the zips sent for each evening, the readings the API confirmed.
-11. **`research/01`–`11`, `14`** — the topic checks, each against the repositories:
+11. **`research/01`–`11`, `14`, `21`** — the topic checks, each against the repositories:
 
    | File | Subject |
    |---|---|
@@ -41,6 +41,7 @@ holds, what the **author recalls**, and what is **inference**.
    | `02-studio.md` | the studio from August to November: features, deploy, the pgmvox port, commit counts |
    | `03-maps-and-models.md` | the mapgen repository's eras and the models compared |
    | `04-hand-built.md` | the author's hand-built fire-and-ice map and the agents' study of it |
+   | `21-what-modelling-the-hand-built-map-took.md` | what the fire-and-ice branch wrote to represent that map, which of it exists off the branch and what is missing everywhere; the variants by the study's measures; the rebuild the author declined |
    | `05-author-account-checked.md` | the first account, item by item |
    | `06-playtests.md` | what CommunityMaps holds of the tests |
    | `07-publicmaps-and-base-maps.md` | PublicMaps, the Base maps, the bedrock box, "made by" |
@@ -195,6 +196,13 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   history and the film: the studio is limited, fine detail is still better done in the game, for large concepts and
   planning it is very strong, agents use it more finely, and this map is unusually many-layered (account §35;
   `HISTORY.md` ch. 12, 17).
+- Modelling the fire-and-ice map took twenty-four new pieces on its branch, 2–27 November 2026, some 4,400 lines of
+  Python and a 449-line viewer: the author's half was read block for block from his region files and only its wool
+  sheets were rebuilt, as lofts; of the twenty-four, ten have an equivalent off the branch today, eight one in part,
+  and six none anywhere, the six being the loft between lines of points and the round trip with the game (research/21).
+  Fifteen variants were built for the middle and the cover, and he kept five; none was made for the underground
+  (research/21 §4). He declined a rebuild as a comparison on 28 November, and asked for the results to be written up
+  (account §36; OUTLINE, decision 10).
 - Reshif, who made Golden Drought VI, and the committer name of its 2023 commits are one person, by the author on 28
   November; only the handle is used here.
 
@@ -207,9 +215,9 @@ holds none); whether the author's local data holds more than the
 2,452 matches the repository processed; whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
 which two evenings were set by hand; who opened the forum thread; Aerie's unplayable XML, which the author states and no
 record holds; whether the 50-log oak is the generated tree; the briefs of the first fifteen, Heftfold and Whinberry
-Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; whether the three-board comparison the author
-would value (his map, a pgmvox rebuild with new functions, one with the current state) is run, and on which studio
-(OUTLINE, decision 10). `HISTORY.md` chapter 18 and
+Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; how the fire-and-ice world files reached the sessions,
+whether the sketch world of 2 November and the build the study read are one world, why ten of the fifteen variants
+were dropped, and how Arceon's loft tool stores its lines (research/21 §8). `HISTORY.md` chapter 18 and
 `interview-questions.md` carry them.
 
 ## Names
@@ -372,3 +380,6 @@ turned two chapters into three, so every later chapter moved up by one.
 | The freeform instruction: "settled in form, his memory compressed" | HISTORY ch. 10, 18; timeline; questions | the "what if" sentence was the trigger, his prompt, from which freeform arose | account §35 |
 | (not told) How and with what the fire-and-ice map was built, and why not in the studio | HISTORY ch. 12; timeline; questions | mostly by hand in the game, WorldEdit and Arceon's loft tool; the studio cannot make its forms and levels; Claude showed it in 3D and gave ideas, few of them good | account §35 |
 | "The machines learned to execute almost everything"; the film closes on "what the tools have not taken over" (inference) | OUTLINE thesis, A6; storyboard (A6-S2, A6-S8) | his verdict: the studio is limited in fine detail and very strong for large concepts and planning, finer in agents' hands; the map is unusually many-layered; A6-S8 carries it, A6-S2 says it was built in the game | account §35; HISTORY ch. 17 |
+| How far an agent carries the fire-and-ice concept in pgmvox, with new functions or without, "has not been tried" (inference); a three-board comparison is an option to ask the author about | HISTORY ch. 17; OUTLINE, decision 10; README; questions | declined by the author on 28 November; the branch already shows what had to be newly written, and research/21 sets each piece against what exists off it: ten exist, eight in part, six nowhere | account §36; research/21 |
+| The studio "cannot make such forms and levels", stated as fact | storyboard (A6-S2); OUTLINE, A6 | his account; the record shows the levels, tunnels and stairwells can be stated off the branch and the lofted sheets cannot, so the line is attributed to him | account §35; research/21 §3 |
+| All stairs, walls, fences, iron bars, doors, chests, torches, signs, water and lava are absent from the export, as the exporter's skip list | renders/hand-built/README.md | the skip list (61 ids) holds doors, torches, signs, water and lava among others; stairs, slabs, walls, fences, bars and chests are exported as stone-coloured blocks, which is why they come out as full blocks | research/21 §1 |

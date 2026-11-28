@@ -101,7 +101,9 @@ It is the turn of the film: the question who made a map stops being a joke about
 
 **A6, Just having Claude follow along (3:12), ends where the history stands.** Agents fail to compose his mountain
 sketch, every failure having "passed some check that existed at the time"; the map he built by hand in the game, not
-in the studio, which cannot make its forms and levels, its routes knitted through a mountain; the study's "a geometric rule is not a design"; his note "Note that it still is not AI.
+in the studio, which by his account cannot make its forms and levels, its routes knitted through a mountain; the
+agents' study, which read it block for block and had to write its own loft tool to show its levels (research/21); the
+study's "a geometric rule is not a design"; his note "Note that it still is not AI.
 Just having claude follow along."; players asking him whether it is AI; the arcade evening on which the freeform
 boards first reached the public servers; the browser studio, where the brief says the film ends up; and the closing,
 his own verdict that the studio is limited in fine detail and very strong for large concepts and planning, ending on
@@ -201,14 +203,15 @@ need one of four kinds of work. The table is the catalogue; the scene ids are th
 9. **Board versions in gameplay.** Sunspit, Hollowmarch and the model's Millrace were played in versions later
    rebuilt. Recommended: no gameplay of those three; where a board is shown as played, show the version the record
    says was played or say on screen that it is today's.
-10. **A three-board comparison (an option, not commissioned).** The author would find it valuable to see how well the
-    fire-and-ice concept carries over into pgmvox: his hand-built map; a rebuild by Claude in pgmvox with new functions
-    written for it; and a rebuild with the current state, without new functions (account §35). It would give the film
-    a closing scene of three boards side by side, the measured form of the A6 verdict, and a test the history does not
-    yet hold. It would cost two agent runs on a studio still to be chosen (a session's own or pgmstudio.de), renders of
-    both from the hand-built renders' cameras, their write-ups in `HISTORY.md` before any frame of them is used, and
-    probably a scene of about 20 seconds taken from elsewhere in A6 to keep 18:40. Recommended: ask the author
-    (`interview-questions.md`); nothing in the storyboard assumes it.
+10. **A three-board comparison: declined by the author on 28 November.** He had named it the same day as a test he
+    would value — his hand-built map, a rebuild in pgmvox with new functions, and one with the current state (account
+    §35) — and declined it that night: new functions had already been needed on the branch to draw the levels and in
+    effect to rebuild the loft tool; the different height levels are hard to realise; his original is unfinished, the
+    mountains over the bunker and part of the underground missing, which would complicate a rebuild; and the lessons
+    from it are already known (account §36). The results are written up instead (`research/21`): of the twenty-four pieces
+    the branch wrote, ten exist off it, eight in part and six nowhere, the six being the loft and the round trip with
+    the game. The film's close stays as storyboarded, on his verdict and the empty sign; no scene of three boards is
+    planned.
 
 ## Risks
 

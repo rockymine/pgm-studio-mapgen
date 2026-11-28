@@ -31,9 +31,9 @@ diorite 1:3, polished diorite 1:4, polished andesite 1:5, stone variant 1:6 (as 
 nether brick 112; brick 45; double slab 43; half slab 44; clay block 82; stained clay cyan 159:9; bedrock 7; glass 20;
 obsidian 49; gold 41, iron 42, diamond 57, emerald 133.
 
-**Lost or substituted**: all stairs, walls, fences, iron bars,
-doors, chests, torches, signs, water and lava (the exporter's skip list) are absent; slab/stair/wall blocks that
-share a colour with a full block come out as that full block (cobblestone for cobble wall and stairs, stone bricks
+**Lost or substituted**: doors, torches, signs, water and lava are in the exporter's skip list and are
+absent; stairs, slabs, walls, fences, iron bars and chests are exported, but only as a colour, so a block that
+shares a colour with a full block comes out as that full block (`research/21` §1) (cobblestone for cobble wall and stairs, stone bricks
 for brick stairs, brick for brick stairs); so the **core has no lava**, only its obsidian, and the staircases look
 as steps only where the author built them from full blocks. Wool "ceiling" and clay roof share colours: light grey
 wool 35:8 and clay 82 were chosen. Torches/beacon in the wool room are not there.

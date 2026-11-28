@@ -6,7 +6,7 @@ who were handed the maps received them. It is written for a reader who was not t
 
 **Every claim cites the file it rests on.** `(research/NN)` is a file under `research/`; `(sessions/NN)` a session
 write-up under `research/sessions/`; `(account §N)` the N-th instalment of the author's account of 27 and 28 November
-2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §30
+2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §36
 the numbered instalments, and "squared-paper section" the section of that name; later instalments and the corrections
 in the file supersede earlier ones. `(sessions list)` is the author's own description of each session in
 `sources/sessions-named-by-the-author.md`; `(sources/early-experiments/)` the pictures he sent with §18 and §20, his
@@ -1028,6 +1028,14 @@ ideas and discard them. He used Claude to show what he had built in 3D, to analy
 were good" (account §35). In the studio he froze the layout generator on 13 November; the last
 commit on `main` is of 14 November (research/02).
 
+**The agents then read his half block for block and rebuilt only its ground, as lofts.** **Record:** the study of 27
+November took his own download as region files, read every block of the half with the repository's Anvil reader and
+kept it as built, the building, the facade and the rooms included; only the wool sheets of his ground were fitted again,
+as lofts, with 3 of 18,801 blocks more than a block off, and the second half is the first turned 180° (research/21 §1).
+For that the branch wrote twenty-four pieces between 2 and 27 November, among them a loft engine, a fit of lines to
+built ground, a labelling of 42 spaces, a 3-D viewer and a gate for agents' variants; agents built fifteen variants for
+the middle and for the cover over the building, and he kept five (research/21 §2, §4).
+
 ## 13. 27 and 28 November: the arcade evening, and "is it AI?"
 
 **The freeform boards reached the public servers on 27 November.** **Record:** the five arcade boards played that night are
@@ -1234,8 +1242,26 @@ still does better in the game itself. For large concepts and planning it is very
 considerably better and more finely than a person, since setting single blocks or writing new functions and patterns
 does not bother them. The tool is helpful all the same; this map in particular is very many-layered, with its tunnels
 and levels (account §35). **Inference:** so the hand-built map marks where the studio's reach ends for a person working
-alone, not where it ends for an agent; how far an agent carries this concept in pgmvox, with new functions or without
-them, has not been tried.
+alone, not where it ends for an agent.
+
+**Most of what modelling it needed exists off the branch; the loft exists nowhere.** **Record and inference:** of the
+twenty-four pieces the branch wrote, ten have an equivalent in the studio, in pgmvox or in the mapgen tools today — the
+tunnels and stairwells, the stacked levels, the half turn, the closure reading, the region writer, the pictures,
+carrying a building across as blocks — eight have one in part, among them the labelling, the viewer, the gate and the
+steepness measures, and six have none anywhere (research/21 §3). The six are one capability seen three ways: a surface
+lofted between ordered lines of points, which his loft tool makes in the game; reading such lofts out of built ground;
+and handing them back to the game as points to click and blocks written into his world. The studio states ground as one
+height a column on each layer, takes a world built elsewhere into Configure as a scan rather than as layers to draw on,
+and shows a stack one storey at a time, which fits his assumption that showing all of it in the browser would have been
+unclear (account §36; research/21 §1, §3). His "limited" is borne out and narrowed to that kind of shape and that round
+trip; the variants bear out his "few of which were good", five of fifteen kept (research/21 §4, §6).
+
+**He decided against a rebuild as a comparison.** **Account:** on 28 November he named the test he would value, his map
+against a rebuild in pgmvox with new functions and one with the current state (account §35), and declined it the same
+night: new functions had already been needed on the branch to draw the levels and in effect to rebuild the loft tool,
+the height levels are hard to realise, and his original is unfinished, the mountains over the bunker and part of the
+underground still missing. "Weil die Lessons daraus haben wir schon." He asked for the results to be written up instead
+(account §36; research/21). What a rebuild would have to hold equal, if one is ever run, is in research/21 §7.
 
 ## 18. What remains open
 
@@ -1279,6 +1305,9 @@ them, has not been tried.
   night or refers to an earlier test (research/15, research/16).
 - **The evenings:** which two test evenings the author means as set by hand (account §18).
 - **The forum:** who opened the thread; what "AI maps being banned" (a player, 11 October) referred to (research/17).
+- **The hand-built map's study:** how his world files reached the sessions, and whether the sketch world of 2 November
+  and the build the study read are one world; why each of the ten dropped variants was dropped; how Arceon's loft tool
+  stores its lines (research/21 §8).
 - **Smaller points:** whether the 17-block oak on No Blocks Placed is the generated tree (research/08); which session drew
   the probe board's tunnels (sessions/10); what "Muse Spark" is (the author believes a Meta model; account §12); the
   Annealing dates (research/08); the briefs of the first fifteen, Heftfold and Whinberry Ring; the openings of sessions

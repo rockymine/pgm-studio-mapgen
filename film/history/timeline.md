@@ -248,6 +248,9 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-10-24 → 25 | Modifier stack replaces relief; carves | r/02 | record |
 | 2026-10-26 | Minuyo, shown the fire-and-ice map, the author's own, asks first "KI?" | r/15 §6; account §29 | record (message); account (the speaker) |
 | 2026-11-02 → 07 | Agents compose his sketch world; every version rejected | r/04 | record |
+| 2026-11-02 23:43 | First commit on the fire-and-ice branch: the sketch world composed in wool, with a loft engine ("the stand-in for a loft tool") and a 1.8 region writer | branch `e85cc29a`; r/21 §2 | record |
+| 2026-11-05 21:27 / 21:51 | The composition closed (solid ground, entries only), then its mountains drawn as one band | `83c32ed6`, `f22023bb`; r/21 §5 | record |
+| 2026-11-07 21:28 | The composition rebuilt from its structures' footprints, the structures carried as their rough form | `92ee7f55`; r/21 §1 | record |
 | 2026-11-04 | Port: every phase shipped or parked; grammar has no shipped line | r/02 | record |
 | 2026-11-11 | Contest without submissions: "You can't call it a contest if it's me vs you" | r/17 | record |
 | 2026-11-11 | That contest is the cancelled fire-and-ice contest | account §18 | account |
@@ -262,6 +265,8 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-11-28 | Early pictures, the message of 11 February 2025 and the v0 link; answers on the viewing, the contest, `711e539`; names withdrawn from the thread and four conversations | account §18–§20 | account |
 | 2026-11-28 | The long message of the earliest chats: Claude in August 2024, the ChatGPT conversation, 17 February, 24 and 29 May 2025, the parser chat | account §26; r/20 | account |
 | 2026-11-28 (planned) | Real gameplay to be recorded on a few maps | account §14 | account (plan) |
+| 2026-11-28 | He names a comparison he would value: his map, a pgmvox rebuild with new functions, one with the current state | account §35 | account |
+| 2026-11-28 (night) | He declines the rebuild and asks for the results to be written up | account §36; r/21 | account |
 
 ## Counts behind the table
 
