@@ -36,7 +36,8 @@ a web tool that you could use to make maps yourself as well. I'm just trying to 
 pointed to Millrace as what the evenings were for: finding candidates to iterate on.
 
 **He answered on the XML and on the time.** The XML, he wrote, is not written by the agent but generated
-deterministically, and "10 human hours" went into the maps. He linked the repository, a review file and the white
+deterministically. "10 human hours" went with a picture of Millrace and means his and Ruediger's work on it together
+(account §30). He linked the repository, a review file and the white
 paper; the why, he added, "is simply curiosity and fun".
 
 **He answered on replacement.** "Not trying to replace anyone. If anything I am replacing myself. I am just having
@@ -44,7 +45,8 @@ fun." He also named who supported the experiments: Ruediger and four others.
 
 **A staff member answered for the event.** "we're also wrapping the pure-AI maps in an event so everyone knows"; "we're of
 course aware that the generated maps are of no artistic value"; "a month or two ago we had just stone pillars and
-boxes as the output". The event existed so players knew they were not playing normal maps.
+boxes as the output". The event existed so players knew they were not playing normal maps. The "no artistic value"
+was meant ironically (account §30).
 
 **One concrete proposal came out of it.** One player asked for an AI disclosure in the XML "in a structured way, not just
 freeform author field", and later for the contribution guidelines to require it. A second player: "No genuine feedback came

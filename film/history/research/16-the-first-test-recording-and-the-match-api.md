@@ -65,8 +65,7 @@ fault." He goes on that Claude "wanted to make a simple build region". This is t
 research `09`.
 
 **The build height was the improvement named.** "Better than Vauxite, because Vauxite had no build height in the
-first test." The voice model puts this with the author, but it follows "Pretty nice, well done", so who said it is
-left open. Research `11` dates Vauxite's build ceiling to its 1.0.1 of 1 July.
+first test." The author said it (account §30). Research `11` dates Vauxite's build ceiling to its 1.0.1 of 1 July.
 
 **The maps went in under another map's commit message.** The commit is discussed for seven minutes (Ruediger: "we'll
 try to hide our crimes"), and the only PrivateMaps commit that day is `711e539`, "Irongate Harbor remove dev phase", 40
@@ -101,8 +100,8 @@ Bézier splines, rotation modes, cutting islands, aligning on anchor nodes with 
 interesting now", he declined: "Because I want to have this moment for myself and appreciate it, and then we can do better
 stuff."
 
-**The players saw grey boxes.** A player in chat as Base 4-Team started: "is tihs jus the greybox?". In the call,
-during Base 2-Island: "We are witnessing history and it's really boring."
+**The players saw grey boxes.** A player in chat as Base 4-Team started: "is tihs jus the greybox?". In the call, at
+minute 53:54 (20:34 UTC), just after Base 2-Island ended: "We are witnessing history and it's really boring."
 
 **Ruediger praised them as a joke.** At minute 20: "You know what I think is so beautiful about your new maps,
 Rocky? How they give so much room to the imagination of the player", a canvas where players "build stuff out of

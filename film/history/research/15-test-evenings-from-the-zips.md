@@ -178,18 +178,18 @@ again, this time from May 2025 on and for every mention of models, tools, prompt
 | 2025-05-28/29 | Pillars: Ruediger suggests running the random-item action several times. He committed the map, since the author as a builder reaches only the builders' Dropbox, not GitHub. On 29 May at 20:40 Ruediger writes a contributor line for "chatgpt"; at 20:48 the commit `923a50aa` credits "Claude Sonnet 4" for "intelligence" (research `20` §10). The author used both models; he takes the "chatgpt" line for a first wrong entry, corrected to Claude (account §29) | [RU] `<contributer contribution="">chatgpt</...` |
 | 2025-08-16 | The author sends Ruediger the v0 chat at 21:42, eleven minutes after it opened | the link |
 | 2025-08-21 | Ruediger has been through his old map sketches while tidying up | [RU] |
-| 2025-11-05 | MinecraftLayoutEditor: a model fixes all his problems at once | [R] "ki hat gerade alle meine probleme gefixt und jetzt muss ich das irgendwie alles nachvollziehen" |
+| 2025-11-05 | MinecraftLayoutEditor: a model fixes its rendering, 84,000 blocks drawn in 64 ms instead of 960 | [R] "ki hat gerade alle meine probleme gefixt und jetzt muss ich das irgendwie alles nachvollziehen" |
 | 2026-01-02 | Applenick forks the logging plugin and changes it, for a test on a side server | [R] |
 | 2026-01-14 | Another server developer is writing a "vibe-coded" PGM plugin | [R] |
-| 2026-01-26 | At Claude's limit ChatGPT takes over; the author keeps the idea his own | [R] "die idee hatte ich, nicht die dumme ai xd" |
+| 2026-01-26 | Breaking map islands into polygons and triangles for the match analysis. No algorithm the models offered handled an island with a hole, as in Annealing IV; his own idea was the island's bounding box with the void filtered out. He moved from model to model as usage limits ran out. In the end Claude used the islands' block outlines directly (unit squares), and skeletons were dropped for their fringes (account §30) | [R] "die idee hatte ich, nicht die dumme ai xd" |
 | 2026-03-06 | A chalk game children had drawn on a street in his village, boxes he read as an island layout | [R] "Map layout in meinem Dorf gefunden", a picture |
 | 2026-03-22 | The logging plugin is off the server | [R] "Plugin aktuell nicht mehr auf dem Server" |
 | 2026-06-10 | The model change: Sonnet 4.6 at medium effort to Opus 4.8 at high, which tests all 350 maps | [R] "jetzt ist übrigens ein neues KI Modell federführend" |
 | 2026-07-04 | Who makes the layout: the model, by the rules; then distortion, smoothing, theming, props | [R] "nein, die ki macht das layout über die regeln" |
 | 2026-08-13 | The first overnight agents wrote instructions for each other with rules he never gave | [R] "ein core und ein monument immer protected sein müssen wie eine wool. Habe ich nie gesagt." |
-| 2026-08-22 | Two models on one map | [R] "5 Minuten vs 30 Minuten an einer Map gearbeitet. Dümmstes Modell vs schlaustes Modell" |
+| 2026-08-22 | Haiku against Fable on one map, Fable perhaps for the first time at map building; Haiku was done in five minutes, and its result was bad (account §30) | [R] "5 Minuten vs 30 Minuten an einer Map gearbeitet. Dümmstes Modell vs schlaustes Modell" |
 | 2026-09-04 | They had been sending layouts back and forth with the studio's mobile port. Claude blew Ruediger's four-team layout up to 192 × 192, probably to satisfy a rule, so the author had it write an apology as a joke | "Entschuldigung von Claude.pdf" |
-| 2026-10-09 | The four-team CTW of the freeform boards: his layout, no block placed by hand | [R] "4 team ctw layout stammt von mir. Einen Block platzieren musste ich nicht." |
+| 2026-10-09 | Brittlebush III, the grammar experiment: his layout, no block placed by hand (account §30) | [R] "4 team ctw layout stammt von mir. Einen Block platzieren musste ich nicht." |
 | 2026-10-26 | The contest: the author lets a model analyse and continue his entry. When he showed that map, the fire-and-ice map he builds by hand, to Minuyo, the first reply was "KI?" (account §29) | [R] |
 | 2026-11-25 | The fire-and-ice map: the core was the first idea, and the main wool now sits underground | [R] |
 | 2026-11-27 | The author tells Ruediger of this history: a documentary made overnight, and an interview with both of them | [R] "Ein Interview mit uns beiden ist auch geplant" |
