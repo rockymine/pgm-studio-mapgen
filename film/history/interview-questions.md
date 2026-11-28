@@ -10,61 +10,59 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 
 ## rockymine
 
-1. **The ChatGPT charts.** The conversation of 7 February 2025 is in your account, but its ten figures were not
-   downloaded (r/20 §13). Can you save one or two, for the film's A2-S3?
-2. **The logging plugin's data.** The chart's table sums to 2,450 matches and the repository processed 2,452 (account §21;
+1. **The logging plugin's data.** The chart's table sums to 2,450 matches and the repository processed 2,452 (account §21;
    research/18). Does the data on your PC hold more than the 2,452? Where is the `pgmlogger` repository?
-3. **The data survey of February 2025.** Did you ever reduce your and Ruediger's maps to 1×1 grid cells as the message
+2. **The data survey of February 2025.** Did you ever reduce your and Ruediger's maps to 1×1 grid cells as the message
    planned, and is Townside's grid the only one (`sources/early-experiments/`)? Is it the same survey that became the
    177-map configuration "dokumentiert für die ki" (research/15)?
-4. **The night of 4 April 2025.** Settled on 28 November: the figure is ChatGPT's (r/20 §14), and the three wool
+3. **The night of 4 April 2025.** Settled on 28 November: the figure is ChatGPT's (r/20 §14), and the three wool
    layouts are Oaken Meadow, Last Overcastian and Columbia, small planning layouts of the kind mapmakers scaled up
    (account §31). No question is left here.
-5. **The 24 May 2025 chats.** Did anything of the R1–R11 requirements or the "Level Design Generator" reach the 3 × 3
+4. **The 24 May 2025 chats.** Did anything of the R1–R11 requirements or the "Level Design Generator" reach the 3 × 3
    specification of 15 August (r/20 §6, §13)?
-6. **Before February 2025.** Settled on 28 November: "Artificial Island Render" (11 November 2024) is image prompts
+5. **Before February 2025.** Settled on 28 November: "Artificial Island Render" (11 November 2024) is image prompts
    and "Symmetric Tree Layout Fix" (30 January 2025) a syntax-tree web app, neither about maps (r/20 §14). No question
    is left here.
-7. **The v0 attachment.** Was it the ChatGPT script of 15–16 August 2025, as v0's "TypeScript port" with its gaps
+6. **The v0 attachment.** Was it the ChatGPT script of 15–16 August 2025, as v0's "TypeScript port" with its gaps
    suggests (r/20 §13)?
-8. **Pillars.** What did Claude write in Pillars' XML, and why was its credit removed in 1.2.0 (r/20 §10)?
-9. **Gemini's October apps.** What were the "Schematic Designer" and the "Thick Line Grid Preview" of 12 October for,
+7. **Pillars.** What did Claude write in Pillars' XML, and why was its credit removed in 1.2.0 (r/20 §10)?
+8. **Gemini's October apps.** What were the "Schematic Designer" and the "Thick Line Grid Preview" of 12 October for,
     and did the brush shapes decide how the editor drew thick edges
     (`sources/early-experiments/aistudio-apps-2026-11-28/`)?
-10. **The opening briefs not yet read.** The starts of sessions 2, 4, 5, 7, 10 and 12 could not be paged to, nor the
+9. **The opening briefs not yet read.** The starts of sessions 2, 4, 5, 7, 10 and 12 could not be paged to, nor the
     briefs of the first fifteen, Heftfold and Whinberry Ring (s/02, 04, 05, 07, 10, 12; r/12). Can you paste your first
     message of each?
-11. **The stowaways beyond three.** The record has Sam's word in three commits only, Agrostid, Mame and Wintertime,
+10. **The stowaways beyond three.** The record has Sam's word in three commits only, Agrostid, Mame and Wintertime,
     14–16 March 2026 (r/19). Which other maps did the renders show, and where are their pictures? Did the import of 6
     November 2025 show Agrostid's second island, or did you leave its old region file out (the picture says five files
     of six; r/19 §1)?
 
-12. **The hand-built fire-and-ice map.** With which in-game loft tool, and why not in the studio? Is the room at y 50 the
+11. **The hand-built fire-and-ice map.** With which in-game loft tool, and why not in the studio? Is the room at y 50 the
     wool room, and how many wools and cores does each team get (r/04)?
-13. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
-14. **The moment freeform started.** At 22:21 UTC on 7 October you dictated "what if like an agent didn't need to rely on
+12. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
+13. **The moment freeform started.** At 22:21 UTC on 7 October you dictated "what if like an agent didn't need to rely on
     the current way" (s/00). Is that the remark you remember as "I don't like it, think", or was there an earlier one?
-15. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
+14. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
     phase of the port with no shipped line (r/02, r/05). Was it parked on purpose?
-16. **Aerie.** When did you see its XML fail, and was it the 25 August version (r/14)? No match of it is in either source.
-17. **Wandering U's one match.** The API has it at 20:17 UTC on 6 August, 36 players, 6 minutes 28 seconds, Blue (r/16).
+15. **Aerie.** When did you see its XML fail, and was it the 25 August version (r/14)? No match of it is in either source.
+16. **Wandering U's one match.** The API has it at 20:17 UTC on 6 August, 36 players, 6 minutes 28 seconds, Blue (r/16).
     Who fell, from where, and did anyone take a wool?
-18. **Kilnholt Cut, Hollowmarch and Mirkholt in play.** Kilnholt Cut has one match, the first of 13 September; Hollowmarch
+17. **Kilnholt Cut, Hollowmarch and Mirkholt in play.** Kilnholt Cut has one match, the first of 13 September; Hollowmarch
     was played on 24 and 31 August and 4 September, before its flattening; Mirkholt once, on 20 September (r/16). Are
     those the plays in which the tunnel was found, the frontline fell into the void, and the wool room was burnt?
-19. **No Blocks Placed's oak.** The 50-log oak at x −27 to −17, z 41 to 52 is about 17 blocks tall (r/08). Is it the
+18. **No Blocks Placed's oak.** The 50-log oak at x −27 to −17, z 41 to 52 is about 17 blocks tall (r/08). Is it the
     generated tree?
-20. **The forum thread.** Do you know who opened it, and what a player's "AI maps being banned" of 11 October referred
+19. **The forum thread.** Do you know who opened it, and what a player's "AI maps being banned" of 11 October referred
     to (r/17)?
-21. **"Map walls" and the first rule per height.** Is "map walls" the walls, rims and plateaus model of 1 August, and is
+20. **"Map walls" and the first rule per height.** Is "map walls" the walls, rims and plateaus model of 1 August, and is
     the spec key `themeByHeight` (14 August) the per-height prototype you remember (r/05)?
-22. **Muse Spark.** Is there anything in a map file, a chat or a credit that names the model behind Copper Wash and
+21. **Muse Spark.** Is there anything in a map file, a chat or a credit that names the model behind Copper Wash and
     Reedmere (r/15)?
-23. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
+22. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
     verification steps Opus had late in the year (r/03)?
-24. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
-25. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
-26. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
+23. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
+24. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
+25. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
     the 9th?
     
 
@@ -147,6 +145,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 
 | Question | Answer | Source |
 |---|---|---|
+| Can the ChatGPT charts of 7 February 2025 be saved? | Saved: nine charts in `sources/early-experiments/chatgpt-charts-2025-02-07/`; A2-S3 uses the first | r/20 §14 |
 | Are the two AI Studio links one app or two? | Two: the generator (`CTW-Layout-Generator`) and the "CTW Smart Map Editor", which was the 7 October link; he did not know of the Gemini analysis in it and never ran it | account §22–24; `sources/early-experiments/` |
 | Were the Base maps played, and when first? | Yes: walked on mapdev and played on server-2 on 2 July from 20:23 UTC, all three, 26 to 33 players | r/16 |
 | Who was there on 2 July? | rockymine, Ruediger, TTtie and samschaap; nuttydragon, a moderator, from about minute 20 | r/16; account §16 |
