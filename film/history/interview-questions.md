@@ -32,29 +32,25 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
     get (r/04)? Of the six spaces the study found closed or unreached — the west stairwell (−8, 36, 22), the chambers at
     (22, 26, 30), (24, 36, 28) and (79, 5, −2), the cavity (22, 56, 34) and the room at (14, 55, 24) — which are meant
     to be sealed, and which are the underground still to be built (r/21 §4.1)?
-10. **The world files and the loft tool.** How did the region files of the fire-and-ice map reach the sessions, and is
-    the sketch world the agents composed on 2 November an earlier state of the build the study read on 27 November, or
-    another world? Can Arceon's loft tool show or export the lines you set, so the study's fitted lines could be set
-    against yours? And were the ten variants not kept dropped by you or by the gate (r/21 §4.4, §8)?
-11. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
-12. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
+10. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
+11. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
     phase of the port with no shipped line (r/02, r/05). Was it parked on purpose?
-13. **Aerie.** When did you see its XML fail, and was it the 25 August version (r/14)? No match of it is in either source.
-14. **Wandering U's one match.** The API has it at 20:17 UTC on 6 August, 36 players, 6 minutes 28 seconds, Blue (r/16).
+12. **Aerie.** When did you see its XML fail, and was it the 25 August version (r/14)? No match of it is in either source.
+13. **Wandering U's one match.** The API has it at 20:17 UTC on 6 August, 36 players, 6 minutes 28 seconds, Blue (r/16).
     No recording of it exists (account §35); do you remember who fell, from where, and whether anyone took a wool?
-15. **No Blocks Placed's oak.** The 50-log oak at x −27 to −17, z 41 to 52 is about 17 blocks tall (r/08). Is it the
+14. **No Blocks Placed's oak.** The 50-log oak at x −27 to −17, z 41 to 52 is about 17 blocks tall (r/08). Is it the
     generated tree?
-16. **The forum thread.** Do you know who opened it, and what a player's "AI maps being banned" of 11 October referred
+15. **The forum thread.** Do you know who opened it, and what a player's "AI maps being banned" of 11 October referred
     to (r/17)?
-17. **"Map walls" and the first rule per height.** Is "map walls" the walls, rims and plateaus model of 1 August, and is
+16. **"Map walls" and the first rule per height.** Is "map walls" the walls, rims and plateaus model of 1 August, and is
     the spec key `themeByHeight` (14 August) the per-height prototype you remember (r/05)?
-18. **Muse Spark.** Is there anything in a map file, a chat or a credit that names the model behind Copper Wash and
+17. **Muse Spark.** Is there anything in a map file, a chat or a credit that names the model behind Copper Wash and
     Reedmere (r/15)?
-19. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
+18. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
     verification steps Opus had late in the year (r/03)?
-20. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
-21. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
-22. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
+19. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
+20. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
+21. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
     the 9th?
     
 
@@ -137,6 +133,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 
 | Question | Answer | Source |
 |---|---|---|
+| How did the fire-and-ice world reach the sessions, and why were ten variants dropped? | He uploaded the region files, in two states (2 and 27 November); the middle variants had grown beyond the area he named, the covers were too low to cover the stairwells; how the loft tool stores lines is unimportant | account §37; r/21 §9 |
 | Can the ChatGPT charts of 7 February 2025 be saved? | Saved: nine charts in `sources/early-experiments/chatgpt-charts-2025-02-07/`; A2-S3 uses the first | r/20 §14 |
 | Are the two AI Studio links one app or two? | Two: the generator (`CTW-Layout-Generator`) and the "CTW Smart Map Editor", which was the 7 October link; he did not know of the Gemini analysis in it and never ran it | account §22–24; `sources/early-experiments/` |
 | Were the Base maps played, and when first? | Yes: walked on mapdev and played on server-2 on 2 July from 20:23 UTC, all three, 26 to 33 players | r/16 |

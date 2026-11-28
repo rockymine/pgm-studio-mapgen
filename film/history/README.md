@@ -215,9 +215,8 @@ holds none); whether the author's local data holds more than the
 2,452 matches the repository processed; whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
 which two evenings were set by hand; who opened the forum thread; Aerie's unplayable XML, which the author states and no
 record holds; whether the 50-log oak is the generated tree; the briefs of the first fifteen, Heftfold and Whinberry
-Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; how the fire-and-ice world files reached the sessions,
-whether the sketch world of 2 November and the build the study read are one world, why ten of the fifteen variants
-were dropped, and how Arceon's loft tool stores its lines (research/21 §8). `HISTORY.md` chapter 18 and
+Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; which of the ten dropped fire-and-ice variants fell to which
+fault, one by one (research/21 §8; the rest of that list is answered in its §9). `HISTORY.md` chapter 18 and
 `interview-questions.md` carry them.
 
 ## Names

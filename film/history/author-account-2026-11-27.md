@@ -367,3 +367,10 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - The question would be how far it can be done with the existing tools that are not on that branch.
 - It is a concept map. He concentrated first on the forms and the levels; everything outside the levels can in the end be seen as solid stone. The underground is partly still missing.
 - An Opus agent would be suited, but he does not know how sensible it is at all. Better to write the results up properly once more: one can already see that additional functions were necessary, that these different height levels are surely hard to realise, and that his original is not finished; the landscape or mountains over the bunker are missing, which would complicate a new rebuild further. "Weil die Lessons daraus haben wir schon. Also es würde jetzt nichts wirklich Neues bringen."
+
+## Thirty-seventh instalment, 28 November, night
+
+- How the world file came into the session: he had uploaded the region files for the agent, which read them with the import tool.
+- He had uploaded two states: one on 2 November, and on 27 November the newest state, in which he had reworked several things.
+- The ten variants were dropped because they simply did not make sense. The middle had become too large, where he had said exactly that it should lie within a certain area only. The other part, the ground over the bunker, was far too low and did not cover the stairwells and so on. He thought this was written down too, in a document on the branch.
+- How the other tool stores its lines is irrelevant, and he cannot say exactly. Probably the points are simply stored, as when one makes a convex selection in WorldEdit: several points are stored and then joined. How exactly, he has no idea; it is not important.

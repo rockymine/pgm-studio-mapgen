@@ -1305,9 +1305,11 @@ underground still missing. "Weil die Lessons daraus haben wir schon." He asked f
   night or refers to an earlier test (research/15, research/16).
 - **The evenings:** which two test evenings the author means as set by hand (account §18).
 - **The forum:** who opened the thread; what "AI maps being banned" (a player, 11 October) referred to (research/17).
-- **The hand-built map's study:** how his world files reached the sessions, and whether the sketch world of 2 November
-  and the build the study read are one world; why each of the ten dropped variants was dropped; how Arceon's loft tool
-  stores its lines (research/21 §8).
+- **The hand-built map's study:** which of the ten dropped variants fell to which fault, one by one. The rest is
+  answered: he uploaded the region files himself, in two states, 2 and 27 November; the ten variants were dropped
+  because the middle had grown beyond the area he had named and the ground over the bunker was too low to cover the
+  stairwells; how the loft tool stores its lines he does not know and does not count as important (account §37;
+  research/21 §9).
 - **Smaller points:** whether the 17-block oak on No Blocks Placed is the generated tree (research/08); which session drew
   the probe board's tunnels (sessions/10); what "Muse Spark" is (the author believes a Meta model; account §12); the
   Annealing dates (research/08); the briefs of the first fifteen, Heftfold and Whinberry Ring; the openings of sessions

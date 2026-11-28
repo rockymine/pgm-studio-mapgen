@@ -474,13 +474,28 @@ as a polygon, which is the first rebuild's result in another form.
 
 ## 8. What could not be established
 
-- How his world files reached the cloud sessions, and whether the sketch world of 2 November and the build the study
-  read are two downloads of one world or two worlds; the record names both and holds neither.
-- How Arceon's loft tool stores a loft, and so whether its true lines resemble the fitted ones; the branch says only
-  that they need not.
-- Why each of the ten dropped variants was dropped; `compare.json` measures them and no folder or note judges them one
-  by one.
+- Which of the ten dropped variants fell to which fault, one by one; `compare.json` measures them and no folder or note
+  judges them singly.
 - Which model ran the variant agents; every commit carries `Co-Authored-By: Claude Opus 5.5` and one session.
 - Whether a loft stated as polygons with `anchor_heights` would reproduce his sheets in the studio, or how many layers
   `lift.py --cost` would ask for at real block identity; neither was run.
 - When stage B was built, beyond "about 17 October" for the start (account §14); the record dates only the study.
+
+## 9. Answered by the author on 28 November 2026
+
+**The world files were uploaded by the author.** He uploaded the region files for the agent, which read them with the
+import tool (account §37). §8 had listed this as not established.
+
+**The two worlds are two states of one map.** He uploaded one state on 2 November and the newest on 27 November, in
+which he had reworked several things (account §37).
+
+**The ten variants were dropped because they did not make sense, for two reasons.** The middle had become too large,
+though he had said exactly that it should lie within a certain area only; and the ground over the bunker was far too
+low and did not cover the stairwells (account §37). The branch's own `study/LESSONS.md` records both as faults that
+became gates: "The gap was measured as everything empty between the halves, which counted the bays beside it. Every
+middle variant built into those bays", and "Three of the first four covers drew planes low beside the building and left
+stairwells standing open above them."
+
+**How the loft tool stores its lines does not matter to him.** He does not know; he supposes points are stored and
+joined, as with a convex selection in WorldEdit (account §37).
+
