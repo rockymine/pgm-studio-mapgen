@@ -6,12 +6,15 @@ who were handed the maps received them. It is written for a reader who was not t
 
 **Every claim cites the file it rests on.** `(research/NN)` is a file under `research/`; `(sessions/NN)` a session
 write-up under `research/sessions/`; `(account §N)` the N-th instalment of the author's account of 27 and 28 November
-2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §26
+2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §30
 the numbered instalments, and "squared-paper section" the section of that name; later instalments and the corrections
 in the file supersede earlier ones. `(sessions list)` is the author's own description of each session in
 `sources/sessions-named-by-the-author.md`; `(sources/early-experiments/)` the pictures he sent with §18 and §20, his
-message of 11 February 2025, the v0 chat read from his link, and the long message of his earliest chats sent with §26
-(`2026-11-28-long-message-earliest-chats.txt`, read in research/20). Two data sources recur: **the log** is the `#match-status` channel as read
+message of 11 February 2025, the v0 chat read from his link, the long message of his earliest chats sent with §26
+(`2026-11-28-long-message-earliest-chats.txt`, read in research/20), and what was read in his own accounts on 28 November:
+the Claude chats and artifacts behind his nine links and the indexes of his Claude and ChatGPT chats about maps
+(`claude-links-2026-11-28/`), his AI Studio apps (`aistudio-apps-2026-11-28/`) and two artifacts built again from their
+saved code (`claude-artifacts-rendered/`), read in research/20 §13. Two data sources recur: **the log** is the `#match-status` channel as read
 into `sources/match-status/match-status-2026-06-01_2026-11-27.csv` (research/13); **the API** is the server's public
 match record, of which the 388 public-server matches the log never posted are in
 `sources/match-status/api-matches-not-in-match-status.csv` (research/16). Match start times below are the API's
@@ -50,37 +53,67 @@ using the annealing algorithm" from the solver visualisations of his thesis (`so
 picture). The record carries no word of the thesis in the maps themselves and spreads the series over three years. It also wakes
 the idea earlier than late 2025: in August 2024.
 
-**The history begins on 30 August 2024, with a Claude chat about capture the wool.** **Account:** "30. August 2024. Ja
-echt 2024." He opened the chat with a description of the mode as played on Overcast, beginning "Overcast offers a
-variety of Gamemodes for which Builders like myself create maps." and ending "In general, the layout is symmetric.",
-had Claude generate map concepts, gave it a picture of two maps to describe and then asked for an ASCII
-representation. In the same chat he asked: "Are you able to create me a web program where I can create layouts with?
-The simplest approach would be to create a canvas grid where the user can mark specific areas and assign them with
-different tags that are distinguished by color." The tags were four: Woolroom, Spawn, Buildable Void and Lane. His
-note: "Ein Klickbarer prototyp. Sicher einer der ersten!", a clickable prototype, surely one of the first (account §26;
-research/20 §2). **Record:** the prompts are in his compilation; the chat's three public artifacts are links that could
-not be opened for this history, and no picture of them is in the folder (research/20). **Inference:** the year is his,
-and nothing in the record contradicts it; Claude's chat artifacts existed from June 2024 (general knowledge, not a file
-here). The four tags come back five
-months later, when he told samschaap he had thought of documenting layouts in a spreadsheet "where I put different
-letters for void, lane, wool, and spawn" (`sources/early-experiments/`). The canvas is the first form of the drawing
-tool that MinecraftLayoutEditor, the plan editor and the studio became.
+**A model was first asked about a map's layout in July 2023, for analysis.** **Record:** the author's ChatGPT account,
+read at his request on 28 November 2026, holds 1,251 chats from January 2023, of which 49 concern maps, layouts, graphs
+and his tools. The earliest about a map's layout is "Minecraft PvP Map Visualization" of 24 July 2023, in which GPT-4's
+code interpreter plotted a capture-the-wool `map.xml`'s regions from x and z; half a year earlier, on 22 January 2023,
+he had asked it for a map name (research/20 §13; `sources/early-experiments/claude-links-2026-11-28/chatgpt-map-chats-index.md`).
+**Account:** the chats about the travelling salesman problem in July 2024 belonged to his master's thesis, not to the
+maps (account §28). **Inference:** reading maps with a model came a year before asking one to help make them.
 
-**The first algorithms in code were ChatGPT's, written to his steps.** **Record:** a ChatGPT conversation he pasted
-into a Claude chat of 15 August 2025, "der zeigt das chatgpt die ersten Algorithmen geschrieben hat", which shows
-ChatGPT wrote the first algorithms (account §26), opens: "Help me create an algorithm. The algorithm should be used to
-create a custom layout for a minecraft pvp map with floating cubic islands." On a 15 × 15 grid ChatGPT placed random
-island points, joined them in a minimum spanning tree over Manhattan distances with networkx and drew it in
-matplotlib. Each next step was his: the tree as "one connected island" of narrow lanes, random lines cutting it into
-void gaps, the points renamed "Fix Point" and the edges "Lane", each point labelled with its distance from the tree's
-nearest end, and, when three trees came out as one tree three times, "a new idea": several trees from separate sets of
-points that never intersect, skipping an edge where they would. ChatGPT wrote every line of code, and twice its test
-did less than he asked, a bounding box for a crossing and a shared edge for an intersection. When it praised its
-output he wrote: "Do not judge your own output." and, before it, "I am the one who can judge whether this could serve
-as a good layout." (research/20 §3). **Account:** the algorithmic steps were his and a model wrote them, as he put it
-of the Gemini tool in September 2025: "I kind of came up with some algorithmic steps for creating the layouts and it
-simply made it" (research/17). **Inference:** the conversation carries no date. Its closing idea is what the v0 page
-of 11 February 2025 does, and both call the tree an "RST", so it most probably came before that day (research/20 §3, §7).
+**The history of making maps by machine begins on 30 August 2024, with a Claude chat about capture the wool.**
+**Record:** the chat, "Designing Minecraft Levels for Overcast Community Server", holds 30 messages from 17:34 to 18:32
+UTC on 30 August 2024, by its own timestamps, read from his account on 28 November 2026 (research/20 §13), so the date
+he stressed, "30. August 2024. Ja echt 2024." (account §26), is the record's. He opened it with a description of the mode
+as played on Overcast, beginning "Overcast offers a variety of Gamemodes for which Builders like myself create maps."
+and ending "In general, the layout is symmetric." (research/20 §2). Claude's first concept was a "Floating
+Archipelago": sky islands at twilight, three wools a team, "Randomly spawning updrafts", "Craftable elytra wings", and
+"Some islands slowly move, changing the map's layout over time"
+(`sources/early-experiments/claude-links-2026-11-28/artifact_8ac3d732.md`). At 17:58 he wrote back: "Islands are not
+that good for gameplay. It is hard to make clear where players can build or not and players are spread to far from each
+other." (research/20 §13).
+
+**He then gave it two of his own maps to read, Townside Mini and Outback Mini.** **Record:** the chat's one attachment
+survives as two pictures (`sources/early-experiments/claude-links-2026-11-28/2024-08-30-chat-image-1.png`, `-2.png`).
+The first is a two-team map with one wool room at each far end; the second has two teams with two wools a side on the
+outer arms and the spawn in the middle, under a wool-coloured marker (research/20 §13). Claude's "ASCII Schematic of CTW
+Map Layout" is its reading of them: two wool rooms in each team's corners, a central area, and "Spawn points are located
+between each team's wool rooms (not shown)" (`artifact_8344cf7b.txt`). **Account:** the first is Townside Mini, the
+second Outback Mini, both his (account §28). **Inference:** the first maps a model was shown were small versions of his
+own, and Outback is one of the maps he later named as reducing to a frontline and an H (chapter 2).
+
+**At 18:13 he asked for a canvas to draw layouts on, and by 18:32 it painted and selected.** **Record:** "Are you able
+to create me a web program where I can create layouts with? The simplest approach would be to create a canvas grid
+where the user can mark specific areas and assign them with different tags that are distinguished by color." The tags
+were four: Woolroom, Spawn, Buildable Void and Lane (account §26; research/20 §2). The artifact that came of it, "CTW
+Layout Designer (With Basic Selection)", is a 20 × 20 grid with the buttons Empty, Woolroom, Spawn, Buildable Void,
+Lane and Select and a "Clear Grid" button; within the chat it grew a drag-to-paint mode and the selection tool
+(research/20 §13; `artifact_cf9533ef.jsx`). Built again from its saved code on 28 November 2026, it runs; the cells in
+the painted picture were filled that day to show the tool, not by him
+(`sources/early-experiments/claude-artifacts-rendered/`). **Account:** "Ein Klickbarer prototyp. Sicher einer der
+ersten!", a clickable prototype, surely one of the first (account §26). **Inference:** the four tags come back five months
+later, when he told samschaap he had thought of documenting layouts in a spreadsheet "where I put different letters
+for void, lane, wool, and spawn" (`sources/early-experiments/`). The canvas is the first form of the drawing tool that
+MinecraftLayoutEditor, the plan editor and the studio became.
+
+**The first algorithms in code were ChatGPT's, written to his steps, on 7 February 2025.** **Record:** the conversation
+is in his ChatGPT account as "Minecraft PvP Island Layout", GPT-4o, 31 messages from 13:57 to 14:41 UTC on 7 February
+2025, word for word the one he pasted into a Claude chat of 15 August 2025 with the note "der zeigt das chatgpt die
+ersten Algorithmen geschrieben hat", which shows ChatGPT wrote the first algorithms (research/20 §3, §13; account §26).
+It opens: "Help me create an algorithm. The algorithm should be used to create a custom layout for a minecraft pvp map
+with floating cubic islands." On a 15 × 15 grid ChatGPT placed random island points, joined them in a minimum spanning
+tree over Manhattan distances with networkx and drew it in matplotlib. Each next step was his: the tree as "one
+connected island" of narrow lanes, random lines cutting it into void gaps, the points renamed "Fix Point" and the edges
+"Lane", each point labelled with its distance from the tree's nearest end, and, when three trees came out as one tree
+three times, "a new idea": several trees from separate sets of points that never intersect, skipping an edge where they
+would. ChatGPT wrote every line of code, and twice its test did less than he asked, a bounding box for a crossing and a
+shared edge for an intersection. When it praised its output he wrote: "Do not judge your own output." and, before it,
+"I am the one who can judge whether this could serve as a good layout." (research/20 §3). Four minutes after its last
+answer, at 14:45, a Claude chat, "Generating Non-Intersecting Minimum Spanning Trees", opened with the conversation's
+last function and "Unfortunately the code is not working"; the next day a ChatGPT chat asked which algorithms connect a
+picture's nodes into a graph (research/20 §13). **Account:** the algorithmic steps were his and a model wrote them, as
+he put it of the Gemini tool in September 2025: "I kind of came up with some algorithmic steps for creating the layouts
+and it simply made it" (research/17).
 
 **On 11 February 2025 he wrote the steps down as a plan, around a spanning tree.** **Record:** that day he sent samschaap
 "Potential Algorithm steps": generate nodes along a grid; "Create Spanning Tree. Heavily favor straight edges along
@@ -89,7 +122,8 @@ angles)"; add edges "to allow some cycles"; "Disect spanning graph in some place
 force players to bridge the void and create some additional choke points"; turn the graph into a grid that wave
 function collapse can work with. Beside it stood a "Data survey": a minimal representation, in 1×1 grid cells, "of all
 my ctw maps (and ruedigers)", with spanning tree, cut-offs and added cycle edges marked on each
-(`sources/early-experiments/2025-02-11-message-to-samschaap.md`; account §20).
+(`sources/early-experiments/2025-02-11-message-to-samschaap.md`; account §20). It came four days after the ChatGPT
+conversation, whose closing idea it describes the page below as doing.
 
 **The first hosted prototype of the algorithm was a v0 page that built spanning trees.** **Record:** the same message links
 `v0-occ-mapmaking-tools-b63noa.vercel.app`, which, by his description, asks for a grid size and a node count, connects
@@ -98,9 +132,12 @@ cells "to make it more blocky and resemble an arbitrary occ map layout"; his sum
 earliest v0 prototype made rsts" (`sources/early-experiments/`; account §20). The page still runs: titled "Random
 Spanning Tree Visualization", it asks for a grid width and height, "Nodes per Tree" and two to four trees, offers six
 ways to place nodes, among them symmetrical vertical, symmetrical horizontal, grid-like and radial, and fills the grid
-cells along each tree's edges in that tree's colour (`sources/early-experiments/v0-prototype-2025-02/`). Its four
-screenshots are the page's output on 28 November 2026; whether the deployment changed after February 2025 is not
-known, though its controls match the message.
+cells along each tree's edges in that tree's colour (`sources/early-experiments/v0-prototype-2025-02/`). One picture of
+its output from February 2025 survives: on 14 February he gave a Claude chat, "Generating Grid Node Coordinates", a
+screenshot named `randomspanningtrees3ge872.png`, a single tree of six nodes drawn in blue with right angles on a
+20 × 20 grid; the page's "Download Image" button names its files `random-spanning-trees-` plus six characters
+(research/20 §13; `sources/early-experiments/claude-links-2026-11-28/2025-02-14-randomspanningtrees3ge872.png`).
+**Account:** he assumes the screenshot is from the v0 page (account §28).
 
 **Asked whether it would be trained, he said rules.** **Record:** samschaap asked "Nice, so it will be 'trained' with
 existing maps?"; he answered "That's the idea. At the very least I want to document my maps in a simple format to
@@ -112,12 +149,15 @@ of redstone torches and dust, "where the green carpet represents an additional e
 April 2025, in the skeleton graph of February 2026 and in the studio's generator (chapters 3, 5); the rule-based line
 stands nineteen months before his forum answer that "No actual map data is being used to train anything" (chapter 16).
 
-**On 17 February a Claude artifact coloured a spanning tree's cells.** **Record:** his prompt: "Please implement a set
+**On 17 February 2025 a Claude artifact coloured a spanning tree's cells.** **Record:** the chat "Custom Graph Drawing
+in a 10x10 Grid" ran from 21:09 to 23:15 UTC on 17 February 2025 (research/20 §13). His prompt: "Please implement a set
 of functions to draw a custom graph in a grid of 10x10 cells." Five random cells in black, a "Manhattan" distance that
 allows "only one 90 degree turn within the path that connects two nodes", a minimum spanning tree of the shortest such
-paths, its cells in blue (account §26; research/20 §4). The artifact is a link that could not be opened. **Inference:**
-the file gives no year. Claude's artifacts did not exist in February 2024 (general knowledge, not a file here), and in February 2026 the work was in CTWAnalysis;
-in 2025 the prompt follows the v0 page by six days, with the page's default 10 × 10 grid, and makes a rule of the
+paths, its cells in blue (account §26; research/20 §4). The artifact, "Custom Grid Graph Visualization", runs again from
+its saved code: a 10 × 10 grid, five black points, blue cells and a "Generate New Graph" button
+(`sources/early-experiments/claude-artifacts-rendered/2025-02-17-custom-grid-graph.png`, one random draw of 28 November
+2026). The next morning a Claude chat drew the regions of three `map.xml` files from x and z (research/20 §13).
+**Inference:** the prompt follows the v0 page by six days, with the page's default 10 × 10 grid, and makes a rule of the
 message's "straight edges along grid cells" (research/20 §4).
 
 **On 5 April 2025 the graph was drawn in matplotlib.** **Record:** a matplotlib figure titled
@@ -128,69 +168,94 @@ with graphs (account §18); the tool is not known, it may have been ChatGPT, whi
 models of the time (account §21). **Record:** no commit, file or message of the four early repositories holds it
 (research/18 §4); the green edges recall the cycle edges of February. What the colours meant is not written on the
 figure. No code in his compilation draws it: none of the ten ChatGPT figures and none of the May script's titles
-matches, and every one of them draws axes, a grid and a legend, which this figure has not (research/20 §5).
-**Inference:** a matplotlib figure was made in Python; the rows and three columns of one team's half are the grid the
-later generators cut. ChatGPT had drawn his spanning trees in matplotlib with titles of the same kind ("Minecraft PvP
-Map - Non-Intersecting MSTs"), which makes it the likelier tool; the record does not name one.
+matches, and every one of them draws axes, a grid and a legend, which this figure has not (research/20 §5); neither
+chat index has a chat between 18 February and 23 May 2025 about maps (research/20 §13). **Inference:** a matplotlib
+figure was made in Python; the rows and three columns of one team's half are the grid the later generators cut.
+ChatGPT had drawn his spanning trees in matplotlib with titles of the same kind ("Minecraft PvP Map - Non-Intersecting
+MSTs"), which makes it the likelier tool; the record does not name one.
 
-**On 24 May 2025 a Claude chat drew two teams and a void between them.** **Record:** that day he opened one Claude
-chat with eleven numbered requirements for "an application to randomly generate level designs for a game with two
-teams", from "R1 Levels are mirrored along one axis to ensure fairness for teams." to R11, paths that meet rather than
-run in parallel to the axis, and asked Claude to plan before building; in another he asked for "a python script with
-visualization capabilities for level design" that would "generate layouts based on nodes and edges". The script he
-kept (account §26; research/20 §6) places one team's objectives, a spawn between them, lane intersections and two
-void access points, joins them with right-angled lanes, mirrors the half and links the access points across a void
-strip. A tablet screenshot, its status
-bar reading Saturday 24 May, 01:39, shows a Claude artifact, "Interactive Level Design Visualizer", version 6 of 6: a
-"Level Design Generator" with two objectives per team and a "Medium (24x12)" map; Team A and Team B stand either side
-of a grey strip marked VOID; blue lanes run from each spawn through lane intersections to "void access points" at the
-strip's edge, and dashed red "void connections" cross it (`sources/early-experiments/`). Its six legend entries are
-the script's six node and edge types in the script's colours, and 24 × 12 is the script's default size; the screenshot
-is the artifact as an interactive page, version 6 of the one he calls "das claude artifact was bislang noch keinen link
-hatte", the Claude artifact that had no link until now (account §26; research/20 §6). His compilation gives the
-day without a year; 24 May fell on a Saturday in 2025, not in 2024 or 2026. **Account:** these were experiments with Claude in the chat; "da gab es noch kein Claude Code,
-soweit ich mich entsinne", there was no Claude Code yet as far as he remembers (account §18). **Record:** nothing of it
-is in a repository (research/18 §4). It is the earliest picture of Claude's work in the history, thirteen months
-before the studio, though not the earliest use of Claude, which his compilation dates to August 2024.
+**On 24 May 2025 a Claude chat drew two teams and a void between them.** **Record:** the chat "Python Script for
+Generating Mirrored Game Level Layouts" ran from 22:28 UTC on 23 May to 00:34 on 24 May, 00:28 to 02:34 by his German
+clock (research/20 §13). He asked for "a python script with visualization capabilities for level design" that would
+"generate layouts based on nodes and edges". The script he kept places one team's objectives, a spawn between them,
+lane intersections and two void access points, joins them with right-angled lanes, mirrors the half and links the
+access points across a void strip (account §26; research/20 §6). A tablet screenshot, its status bar reading Saturday 24
+May, 01:39, shows the same chat's artifact, "Interactive Level Design Visualizer", version 6 of 6: a "Level Design
+Generator" with two objectives per team and a "Medium (24x12)" map; Team A and Team B stand either side of a grey strip
+marked VOID; blue lanes run from each spawn through lane intersections to "void access points" at the strip's edge, and
+dashed red "void connections" cross it (`sources/early-experiments/`; `claude-links-2026-11-28/artifact_45ccee94.txt`).
+That morning, from 05:43 to 09:26 UTC, a second chat opened with eleven numbered requirements for "an application to
+randomly generate level designs for a game with two teams", from "R1 Levels are mirrored along one axis to ensure
+fairness for teams." to R11, paths that meet rather than run in parallel to the axis, and asked Claude to plan before
+building; that evening a third made a capture-the-flag version (research/20 §6, §13;
+`claude-links-2026-11-28/share_50b3543f.txt`). **Account:** these were experiments with Claude in the chat; "da gab es
+noch kein Claude Code, soweit ich mich entsinne", there was no Claude Code yet as far as he remembers (account §18).
+**Record:** nothing of it is in a repository (research/18 §4). It is the earliest picture of Claude's work taken at the
+time, thirteen months before the studio, though not the earliest use of Claude, which is the chat of August 2024.
 
-**On 29 May 2025 Claude helped with a map's XML, and the map credited it.** **Account:** "Am 29. Mai erstmals probiert
-claude einzusetzen um Beim Schreiben einer xml zu helfen. Das ist ziemlich sicher meine 'Pillars' map.", on 29 May he
-first tried Claude to help write an XML, quite surely for his Pillars map (account §26). **Record:** Pillars is a blitz
-map in CommunityMaps by rockymine, `<created>` 28 May 2025, with Pablete1234 credited for XML; Ruediger committed
-"Pillars 1.0.0" at 21:24 (+02:00) on 29 May 2025, and at 22:48 the third commit of the evening added the contributor
-line "Claude Sonnet 4" with the contribution "intelligence", beside Ruediger_LP's "mental help". The line stayed until
-June 2026 (research/20 §10). **Inference:** his 29 May is 2025, and Pillars is a map that named a model among its
-credits fourteen months before Kuusepuu CTC (chapter 6), on the evening it was first committed.
+**On 28 and 29 May 2025 Claude helped with a map's XML, and the map credited it.** **Account:** "Am 29. Mai erstmals
+probiert claude einzusetzen um Beim Schreiben einer xml zu helfen. Das ist ziemlich sicher meine 'Pillars' map.", on 29
+May he first tried Claude to help write an XML, quite surely for his Pillars map (account §26). **Record:** the chat "3D
+Coordinate Points" began at 20:31 UTC on 28 May 2025 with "please surround each of these coordinates with a
+<point></point>", went on to eight distinct team colours, regions, spawns and a random item kit, and ended at 18:50 UTC
+on 29 May with turning the points into cylinders (research/20 §13; `claude-links-2026-11-28/share_194f088a.txt`).
+Pillars is a blitz map in CommunityMaps by rockymine, `<created>` 28 May 2025, with Pablete1234 credited for XML;
+Ruediger committed "Pillars 1.0.0" at 21:24 (+02:00) on 29 May 2025, 34 minutes after the chat's last message. At 20:40
+UTC Ruediger had written him a contributor line for "chatgpt"; at 22:48 (+02:00) the third commit of the evening added
+the line "Claude Sonnet 4" with the contribution "intelligence", beside Ruediger_LP's "mental help". The line stayed
+until June 2026 (research/20 §10; research/15 §6). **Account:** Ruediger will have put the credits in; the author used
+ChatGPT and Claude, in the end Claude, and "chatgpt" was most likely a first wrong entry, corrected. Ruediger commits
+for him because he is a builder, not a map developer, and builders reach only the builders' Dropbox, not GitHub
+(account §29). **Inference:** Pillars named a model among its credits fourteen months before Kuusepuu CTC (chapter 6), on
+the evening it was first committed.
 
-**On 16 August 2025 he went back to v0, and named the generator.** **Record:** the v0 chat "Layout generation app"
-holds seventeen messages of his from 21:31 to 23:11 UTC, a hundred minutes, to the model `v0-max`. The first carries
-one attachment and asks to "implement this layout generation as a web application with configurable parameters,
-visualization, and export", so the algorithm existed before the chat; what the attachment was is not in the page, and the author cannot say: he
-assumes he had described his idea of the algorithms and asked questions elsewhere first, and finding the prompt would
-take much searching (account §21). **Inference:** the day before, 15 August, he had pasted the old ChatGPT
-conversation into a Claude chat (account §26), which makes that chat a candidate for the "elsewhere"; the conversation
-as pasted cannot be the attachment, since the v0 chat's random 3×3 grid is not in it (research/20 §8). At
-21:54 he renamed the app "Capture the Wool Layout Generator". Most of the rest is a fight over symmetry ("I never asked
-for 'Independent Sides' Mode. This does not even make sense."), until "Great. It finally works." at 22:19; then a
+**On 15 August 2025 he wrote his own 3 × 3 grid and gave it to two models.** **Record:** that evening he pasted the
+ChatGPT conversation of February into a Claude chat, "Capture the Wool Map Algorithm" (21:02 UTC), and into a ChatGPT
+chat, "Rendered CTW layout" (21:03, GPT-5). In ChatGPT at 22:11, refined at 22:30, and in Claude at 22:30, he wrote the
+same redesign: one side split into three rows and three columns, the wools in the top- and bottom-left cells, the spawn
+middle-left, two or three frontlines on the right, connectors in the middle cells, rectilinear paths, then the flip. He
+kept working on it in ChatGPT until 11:31 the next morning: gaps along the frontline only in the middle and right
+columns, mirrored top to bottom "to ensure similar difficulties in attacking either wool", `max_gap_len=2`,
+`max_total_gaps=3`, and a function returning the layout's coordinates. Claude's version of that evening has no gaps.
+Earlier the same evening four short chats with both models had asked for an SVG of one team's half of a map (research/20
+§13).
+
+**On 16 August 2025 v0 ported the ChatGPT script, and he named the generator.** **Record:** the v0 chat "Layout
+generation app" holds seventeen messages of his from 21:31 to 23:11 UTC, a hundred minutes, to the model `v0-max`. The
+first carries one attachment and asks to "implement this layout generation as a web application with configurable
+parameters, visualization, and export" (`sources/early-experiments/v0-chat-2025-08-16.md`). A Claude chat of 22:58 that
+night debugs the v0 code, whose generator file is headed "TypeScript port of the Python tactical layout generator" and
+takes a `maxTotalGaps` parameter (research/20 §13). **Account:** he could not say what the attachment was; he assumed he
+had described his idea and asked questions elsewhere first (account §21). **Inference:** the attachment was the ChatGPT
+script of 15 and 16 August, since v0's code carries its gaps and Claude's version had none (research/20 §13). At 21:54
+he renamed the app "Capture the Wool Layout Generator". Most of the rest is a fight over symmetry ("I never asked for
+'Independent Sides' Mode. This does not even make sense."), until "Great. It finally works." at 22:19; then a
 step-by-step debug display, an "upscaled" display that fills cells instead of drawing points, and a second way of
 cutting the initial random 3×3 grid, "Row-independent Columns". Times on an assistant message show the chat was used
-again on 24 September from 22:10 to 22:15 UTC (`sources/early-experiments/v0-chat-2025-08-16.md`). **Account:** he
-believes he tried several things on v0, not one prototype, and wants to look it up (account §19). **Account:** why v0 and
-then other tools: in 2025 the models were not far enough; in a single chat a model could not always produce whole
-functions or whole connected pieces of code. v0 was the first solution he knew that created several files belonging
-together and hosted the prototype; Gemini offered the same and was an alternative, and later he changed to Claude and
-stayed with it (account §21).
+again on 24 September from 22:10 to 22:15 UTC (`sources/early-experiments/v0-chat-2025-08-16.md`). The v0 account is out
+of reach, opened with a university address he no longer has (research/20 §13). **Account:** why v0 and then other tools:
+in 2025 the models were not far enough; in a single chat a model could not always produce whole functions or whole
+connected pieces of code. v0 was the first solution he knew that created several files belonging together and hosted
+the prototype; Gemini offered the same and was an alternative, and later he changed to Claude and stayed with it
+(account §21).
 
-**The v0 generator and `CTW-Layout-Generator` share an algorithm and a name; the record shows no shared code.**
-**Record:** `CTW-Layout-Generator` was opened as a Google AI Studio app at 00:42 UTC on 28 September 2025, four days
-after the v0 chat was last touched; its app is titled "Minecraft CTW Map Generator", and its own documentation says
-that "each team's territory is divided into a 3x3 grid of zones", with a grid mode "Standard" or "Row-Independent" and a
-symmetry mode "Mirror" or "Rotation" (the clone's `metadata.json` and `components/Documentation.tsx`, read for this
-pass; research/01). Those are the v0 chat's random 3×3 grid, its row-independent columns and its two symmetry modes.
-The repository begins with an AI Studio README, not with v0's code, and v0's code is not in the page. **Inference:** the
-repository is the v0 generator's successor in algorithm and in name, built again in another tool; that the algorithm
-was his and travelled from tool to tool fits his message of 28 September, below. That any code passed from one to the
-other is not shown.
+**On 24 September the grid became a requirements document, and the next day Gemini built it.** **Record:** at 22:16 UTC,
+a minute after his last use of the v0 chat, a Claude chat, "Minecraft tactical grid generation algorithm", wrote the 3 × 3
+steps up as requirements, with lanes "between 8 and 16 blocks wide"; at 23:16 a ChatGPT chat, "CTW map layout
+generator", trimmed the document for developers (research/20 §13). His Google AI Studio list has a "Minecraft CTW Map
+Generator" first opened on 25 September 2025 and last changed that day: a "CTW Generator" with a team area's width and
+height, a seed, "Symmetry Mode" Mirror and "Grid Mode" Standard, drawing a mirrored 3 × 3 layout of wools, spawn,
+frontline entries and dashed crossings (`sources/early-experiments/aistudio-apps-2026-11-28/`, its first picture).
+`CTW-Layout-Generator` was opened in git at 00:42 UTC on 28 September 2025, its app titled "Minecraft CTW Map
+Generator", its documentation dividing "each team's territory" into "a 3x3 grid of zones", with a grid mode "Standard"
+or "Row-Independent" and a symmetry mode "Mirror" or "Rotation" (the clone's `metadata.json` and
+`components/Documentation.tsx`; research/01). The link he sent the map developer on 28 September, `1hrvcpx…`, is the
+one in the repository's README; it and the October link below are missing from the AI Studio list because he moved both
+apps to its new format when he opened them on the night of 27 to 28 November 2026, which gave them new ids
+(`sources/early-experiments/aistudio-apps-2026-11-28/README.md`; account §22–23). **Inference:** the algorithm went from
+his specification of 15 August through ChatGPT's script and v0's port to a written requirement and Gemini's app, in
+six weeks and four tools; v0's code is not in the repository, which begins with an AI Studio README, so what travelled
+was the specification, not the code.
 
 **The AI Studio app still stands where it stood on 3 October 2025.** **Record:** the author's export of the app of
 28 November 2026 is the repository file for file: every source file is identical to its last commit, `ec9ca62` of
@@ -198,94 +263,145 @@ other is not shown.
 a "Generator" that draws nodes, lanes and dashed void crossings for two or four teams from a seed and saves JSON, and a
 "Manual Editor" in three steps with a background image to trace. Its code calls no model: Gemini wrote it, and a seeded
 generator makes the layouts (`sources/early-experiments/aistudio-ctw-map-generator-2025/`). **Account:** he had to
-migrate the app and no longer has the chat it was made in (account §22).
+migrate the app and no longer has the chat it was made in (account §22); of his apps of 2025, none keeps its
+conversation with Gemini (`sources/early-experiments/aistudio-apps-2026-11-28/README.md`).
 
 **The first statement of an AI making maps from data is Ruediger's.** **Record:** on 26 September 2025, answering a
 screenshot of the Gemini tool, Ruediger wrote "ich frag mich ja wann der erste alle maps eincannt und ne ki anhand der
 daten eine eigene map erstellen lässt", I do wonder when somebody will scan in all the maps and have an AI make a map of
-its own from the data (research/15; account §18). The screenshot predates the repository's first commit by two days. On
-28 September the author showed the tool to the map developer: "it was made using gemini. I kind of came up
-with some algorithmic steps for creating the layouts and it simply made it" (research/17). On 29 September he wrote to
-Ruediger "vielleicht kommt man damit in richtig ki generierung", maybe this leads into real AI generation (research/15).
-By 1 October the repository held a seeded generator whose node types were `SPAWN`, `WOOL`, `HUB`, `FRONT_LINE` and
-`CENTER_HUB`, exporting only JSON; on 3 October a step-wise manual editor; and nothing after that day (research/01).
-**Inference:** the idea of generating layouts was his from August 2024, and the steps from early 2025; what Ruediger first put into words was the later
-direction, an AI that learns from every map.
+its own from the data (research/15; account §18). The screenshot came a day after the app was first opened and two days
+before the repository's first commit. On 28 September the author showed the tool to the map developer: "it was made
+using gemini. I kind of came up with some algorithmic steps for creating the layouts and it simply made it"
+(research/17). On 29 September he wrote to Ruediger "vielleicht kommt man damit in richtig ki generierung", maybe this
+leads into real AI generation (research/15). By 1 October the repository held a seeded generator whose node types were
+`SPAWN`, `WOOL`, `HUB`, `FRONT_LINE` and `CENTER_HUB`, exporting only JSON; on 3 October a step-wise manual editor; and
+nothing after that day (research/01). **Inference:** the idea of generating layouts was his from August 2024, and the
+steps from February 2025; what Ruediger first put into words was the later direction, an AI that learns from every map.
 
 ## 2. October 2025 to January 2026: an editor of his own, blocks without hands, and a pause
 
-**On 7 October 2025 he moved twice.** **Record:** that day he sent Ruediger a link to an AI Studio app, "nur manueller
-editor. klappt auch ganz gut am telefon", only a manual editor, works quite well on the phone too (account §18). Its
-id differs from the one in `CTW-Layout-Generator`'s README (account §18; the clone's `README.md`). A second AI Studio
-project of his exists, exported by him on 28 November 2026: "CTW Smart Map Editor", a manual editor for a layout as a
-graph. Every node and edge placed is mirrored for the other team; the author places spawns, wool rooms and
-intersections, and "Auto-Classify Nodes" names the rest from the graph, a hub for three or more edges, a frontline for
-exactly one, a scaffold otherwise, an entry beside a wool room or a spawn. A file that would send the layout to
-`gemini-2.5-flash` for a designer's critique is written but connected to nothing
-(`sources/early-experiments/aistudio-ctw-smart-map-editor-2025/`). **Account:** this is the link of 7 October; that it holds an analysis by Gemini was new to him on 28 November 2026,
-so he never ran it, and he does not think a model of that time, knowing nothing of the game, would have delivered much
-(account §24). The export itself carries no date, and the ids changed when the apps were migrated (account §22–23). The same day he told the map developer that he had moved the
-tool into his own repository, `ctw-layout-editor`, mostly written with Claude's VS Code extension (research/17).
+**In the first week of October 2025 Gemini wrote him a run of editors.** **Record:** his AI Studio list has, after the
+generator of 25 September, a "CTW Map Editor" and a "CTW Smart Map Editor" first opened on 5 October, a "Smart Map
+Editor for Game Designers" on 6 October, an empty grid split by a dashed mirror line, and a "React Flow Grid Editor" on
+7 October, the day a ChatGPT chat dealt with removing a node box in ReactFlow; between 21:10 on 6 October and 16:59 on
+7 October a Claude chat, "Graph node and edge manipulation", took screenshots and a `My_CTW_Map.json`
+(`sources/early-experiments/aistudio-apps-2026-11-28/`; research/20 §13; the chat indexes). The Smart Map Editor,
+exported by him on 28 November 2026, is a manual editor for a layout as a graph. Every node and edge placed is mirrored
+for the other team; the author places spawns, wool rooms and intersections, and "Auto-Classify Nodes" names the rest
+from the graph, a hub for three or more edges, a frontline for exactly one, a scaffold otherwise, an entry beside a wool
+room or a spawn. A file that would send the layout to `gemini-2.5-flash` for a designer's critique is written but
+connected to nothing (`sources/early-experiments/aistudio-ctw-smart-map-editor-2025/`).
+
+**Its link went to the map developer on 6 October and to Ruediger on 7 October.** **Record:** the link `1IAQbOR…`
+reached Ruediger on 7 October with "nur manueller editor. klappt auch ganz gut am telefon", only a manual editor, works
+quite well on the phone too (account §18); by the AI Studio README it went to the map developer the day before. It is
+the CTW Smart Map Editor, moved to AI Studio's new format with a new id when the author opened it on the night of 27 to
+28 November 2026, which is why the old id is not in his list
+(`sources/early-experiments/aistudio-apps-2026-11-28/README.md`; account §22–23). **Account:** that it holds an analysis
+by Gemini was new to him on 28 November 2026, so he never ran it, and he does not think a model of that time, knowing
+nothing of the game, would have delivered much (account §24). The same day he told the map developer that he had moved
+the tool into his own repository, `ctw-layout-editor`, mostly written with Claude's VS Code extension (research/17).
 **Account:** that repository is probably not MinecraftLayoutEditor, "sicherlich wird das ein anderes sein" (account
-§18). **Record:** no repository and no string of that name is in the record (research/18 §2).
+§18). **Record:** no repository and no string of that name is in the record (research/18 §2); a ChatGPT chat of 3 to 7
+October is titled "CTW layout editor guide" (the ChatGPT index).
 
-**MinecraftLayoutEditor turned a drawn graph into blocks within two days.** **Record:** the C# solution opens at 14:29
-(+02:00) on 10 October 2025 around a `Graph` of typed nodes; at 01:04 on 11 October it gains "symmetry, mirror, rotate,
-snap to canvas"; at 00:13 on 12 October "schematic creation and download", and at 20:05 "render edges with bresenham",
-each edge a line of blocks (research/01, research/18). On 10 October he told the map developer he was working
-on it with a friend and writing `.schematic` files without WorldEdit (research/17). **Account:** he sent Ruediger the
-first screenshots on 11 October, and a day later Ruediger was fascinated to hear that blocks no longer had to be placed
-by hand (account §18). Two committer identities, `michael` and `rockymine`, appear on the same days (research/01).
+**The schematic code began on 8 October with a hex dump read to Claude.** **Record:** the chat "Hex file schema
+details" opens at 20:08 UTC on 8 October 2025 with "Can you tell me what this hex file says?", the bytes and "Here is
+the NBT specification." (`sources/early-experiments/claude-links-2026-11-28/share_013e84a5.txt`). The bytes decode to a
+compound `Schematic` of width 3, length 3 and height 1, `Materials` "Alpha", WorldEdit's origin and offset, `Platform`
+"bukkit", nine blocks of id 7, bedrock, and empty lists of tile entities and entities (research/20 §9). At 20:15 he asked
+for a parser, and at 20:18 for "a c# class library that can write schematic files", which is the chat's published
+artifact, "C# Schematic Writer Library". The chat ran on to 14 October with turning edges into blocks, layers of bedrock
+and stone, thick lines and pruning (research/20 §13). **Account:** a very good friend from school and university helped
+him on MinecraftLayoutEditor, a game developer, "ein ziemliches coding Guru", who had tutored him for his master's
+thesis; he is not named. Together they opened a schematic file in HxD, a hex editor he had not known, found the
+format's public specification, and gave both to Claude; after the explanation came "Based on this information can you
+write me a parser?", answered first in JavaScript and, when they asked, in C#
+(account §26). **Record against it:** on 9 October at 15:55 he opened a Claude chat with "Heute möchte ich mit einem
+Kumpel der super programmieren kann anfangen", today I want to start with a friend who can really program (research/20
+§13); whether the friend was there the evening before, the record does not show.
 
-**The schematic code began with a hex dump read to Claude.** **Account:** a very good friend from school and
-university helped him on MinecraftLayoutEditor, a game developer, "ein ziemliches coding Guru", who had tutored him
-for his master's thesis; he is not named. Together they opened a schematic file in HxD, a hex editor he had not known,
-found the format's public specification, and gave both to Claude: "Can you tell me what this hex file says?" After the
-explanation came "Based on this information can you write me a parser?", answered first in JavaScript and, when they
-asked, in C# (account §26). **Record:** the bytes he kept decode to a compound `Schematic` of width 3, length 3 and
-height 1, `Materials` "Alpha", WorldEdit's origin and offset, `Platform` "bukkit", nine blocks of id 7, bedrock, and
-empty lists of tile entities and entities (research/20 §9). The repository has no schematic reader at any time. What
-it has is the writer of 12 October, `d961f6a`, which writes the same root, the same three sizes, "Alpha" and the same
-two block arrays, with height 1; the first code that reads NBT is the world importer of 6 November, which uses a
-library (research/20 §9). **Inference:** the parser was how they learned the format, and its inverse is what was
-committed, so the chat most probably fell between the solution's opening on 10 October and 00:13 on 12 October; the
-file gives no date, and which commits under `michael` the friend wrote is not recorded.
+**What reached the repository on 12 October was Claude's writer.** **Record:** the repository has no schematic reader at
+any time. `d961f6a`, 00:13 (+02:00) on 12 October, "change node highlight, add schematic creation and download", adds
+a `SchematicWriter` that has the artifact's private write methods almost line for line, renamed from `NBTWriter` and
+without the WorldEdit keys (research/20 §9, §13). That same 12 October he opened two apps in AI Studio: a "Schematic
+Designer", a dark grid with a line width, a grid toggle and a preview toggle, and a "Thick Line Grid Preview", "Thick
+Line Variations on a 20×20 Grid", one line drawn with a square, a diamond and a disc brush, a "Chebyshev", a "Manhattan"
+and a "Euclidean" brush, under one thickness slider (`sources/early-experiments/aistudio-apps-2026-11-28/`). At 20:05
+that evening the editor took "render edges with bresenham", each edge a line of blocks (research/18). **Inference:** the
+schematic writer came from the Claude chat of 8 October, and the question how thick a line of blocks should be was
+put to Gemini as a picture the day the editor first wrote one; his own commits joined the pieces.
 
-**The editor reads as his own code, and the record agrees as far as commit text can.** **Account:** "weiterhin der
+**MinecraftLayoutEditor turned a drawn graph into blocks within two days.** **Record:** on the night of 9 to 10 October
+a Claude chat, "Minecraft layout editor project", already held `Graph.cs`, `Node.cs`, `Edge.cs` and a `Home.razor`
+(the Claude index); the C# solution opens in git at 14:29 (+02:00) on 10 October 2025 around a `Graph` of typed nodes;
+at 01:04 on 11 October it gains "symmetry, mirror, rotate, snap to canvas"; at 00:13 on 12 October the schematic
+download, and at 20:05 the Bresenham edges (research/01, research/18). On 10 October he told the map developer he was
+working on it with a friend and writing `.schematic` files without WorldEdit (research/17), and a ChatGPT chat of 10–11
+October, "CTW Layout in Minecraft", was guided by a friend he had studied with (research/20 §13). **Account:** he sent
+Ruediger the first screenshots on 11 October, and a day later Ruediger was fascinated to hear that blocks no longer had
+to be placed by hand (account §18).
+
+**The friend wrote no commits; he looked after the author.** **Account:** the friend gave real help with the development
+and looked after him while he could not yet see his way through it, and saw through it faster. Alongside, the author had
+Claude chats explain smaller functions. At some point Claude was simply better, so he stopped developing himself and
+took over the looking-after instead, which was difficult at times; he does not count it as important (account §28).
+**Record:** two committer identities, `michael` and `rockymine`, appear on the same days (research/01); the author's PC
+commits to this history as `michael` (this repository's log). **Inference:** both identities are the author's.
+
+**The editor reads as his own code, and the record agrees only as far as commit text can.** **Account:** "weiterhin der
 größtenteils eigene Code", still mostly his own code (account §18). **Record:** every commit before July 2026 is by a
 human identity, none carries a `Co-Authored-By` trailer, and the October commits are small steps, "Implement zoom",
-"Implement panning"; the one large block with a named assistant origin is the world importer (research/18 §2).
+"Implement panning"; the one large block with a named assistant origin is the world importer (research/18 §2). Behind
+the commits stand 30 Claude chats of 6 October to 19 November 2025, most about the editor and many with its source
+files attached (the Claude index), and the schematic writer of 12 October is Claude's artifact (research/20 §13).
+**Inference:** the code was typed into his repository by him and shaped in chats; "his own" holds for the commits and
+for the design, less for the lines.
 
 **The graph came from a joke about sameness.** **Account:** nearly every map reduces to a frontline and an H, as Race for
 Victory 2, Two Tier and his own Outback do; his editor drew edges with a width and a height, rotatable, with no
 rectangle, and he sketched maps on paper as nodes and edges (account §3). **Record:** the edge had a map-wide lane width
 and thickness rather than its own (research/08); Outback is his, the other two are older maps by others (research/08).
+On 30 October a ChatGPT chat, "Graphentheorie in Minecraft", took up a mathematician friend's remark that his nodes and
+edges are topology (research/20 §13).
 
 **On 4 November the first layout he thought okay stood in a world.** **Account:** he drew it himself in the browser and
 imported it on the mapmaker server (account §18). **Record:** the picture shows two grey stone landmasses with arms and
 stepped edges facing each other across a gap (`sources/early-experiments/`); no commit names it, and that day's commits
-are a renderer change and a new test layout (research/18 §2).
+are a renderer change and a new test layout (research/18 §2). On 5 November a model fixed the editor's rendering, 84,000
+blocks drawn in 64 ms instead of 960, and he wrote to Ruediger "ki hat gerade alle meine probleme gefixt und jetzt muss
+ich das irgendwie alles nachvollziehen", AI just fixed all my problems and now I somehow have to follow all of it
+(research/15 §6; account §30).
 
 **On 6 November it read a real world, with two models named.** **Account:** the first map he imported was
 Agrostid, an old map of his, not Annealing as he first said (account §25, correcting §18), showing a few XML regions
 (account §18). **Record:** no commit, file or string of the editor names the world imported; the picture of that day
 holds a width of 184 and a height of 267, which the importer computes from a world's extent. **Inference:** Agrostid's
 `map.xml` reaches 60 blocks from 0,0 on x and 102 on z, which gives 184 by 268, and none of the five Annealing maps
-gives those numbers, so the picture supports the correction without proving it (research/19 §1). **Record:** `d2c4bc3`, 03:20 on 6 November, "working import of .leveldat and
-.mca files (claude & grok)", a world importer of 621 lines, the first models named in any commit (research/01). The
-picture of that day shows the editor's own labels, "Import World (Region Files + level.dat)" with five files chosen,
-and blocks without a region overlay; XML import and region rendering arrive at 00:17 and 00:40 on 10 November
-(research/18 §2). So the XML regions he remembers on the 6th are of the 10th. Region editing followed on 12 and 17–18
-November; the main branch stops on 16 November, and the last human commit is "ui improvements (claude)" on 20 December
-(research/18).
+gives those numbers, so the picture supports the correction without proving it (research/19 §1). **Record:** `d2c4bc3`,
+03:20 on 6 November, "working import of .leveldat and .mca files (claude & grok)", a world importer of 621 lines, the
+first models named in any commit (research/01); a Claude chat on synchronous reads in Blazor runs from 00:55 that night
+to 8 November (the Claude index). The picture of that day shows the editor's own labels, "Import World (Region Files +
+level.dat)" with five files chosen, and blocks without a region overlay; XML import and region rendering arrive at
+00:17 and 00:40 on 10 November (research/18 §2). So the XML regions he remembers on the 6th are of the 10th. Region
+editing followed on 12 and 17–18 November; the main branch stops on 16 November, and the last human commit is "ui
+improvements (claude)" on 20 December (research/18).
 
-**The pause he remembers is in every repository, but the logging had begun.** **Account:** from December a small pause,
-"bis Februar auf jeden Fall", until February at least (account §18). **Record:** no commit falls between 21 December
-2025 and 30 January 2026 in any of the four repositories (research/18). On 9 December he told Ruediger that Claude had
-written a match-logging plugin well, "claude hat gut gearbeitet" (research/15), and match files dated 24 January 2026
-exist (research/18). **Record:** the author's chart of the logged matches has its first match on 18 January 2026 and its
-last on 8 March (`sources/early-experiments/2026-ctw-match-activity.md`; account §21), so the logging ran through the
-weeks without a commit. The plugin's own repository was not read.
+**The pause he remembers is in every repository, but not in the chats.** **Account:** from December a small pause, "bis
+Februar auf jeden Fall", until February at least (account §18). **Record:** no commit falls between 21 December 2025
+and 30 January 2026 in any of the four repositories (research/18). On 9 December he told Ruediger that Claude had written
+a match-logging plugin well, "claude hat gut gearbeitet" (research/15); its Claude chat runs from 7 December 2025 to 25
+January 2026 in 185 messages (research/20 §13). From 21 to 31 December four Claude chats read regions, block positions
+and region files and identified the islands of a map, the analysis that became CTWAnalysis, and on 2 January 2026 he
+opened a ChatGPT chat, "Polygon Hull Simplification", and the same day an AI Studio app, "Minecraft Island Hull
+Visualizer" (research/20 §13; `sources/early-experiments/aistudio-apps-2026-11-28/`). That app, the only one of his to
+keep its Gemini conversation, holds his prompt, a CSV of an island's outline blocks, and two rounds of changes; it
+draws one island four ways, a "Smart Voxel Outline", a "Greedy Sequence", a "Convex Hull" and "Douglas-Peucker", and
+reports an internal void detected. Match files dated 24 January 2026 exist (research/18), and the author's chart of the
+logged matches has its first match on 18 January 2026 and its last on 8 March
+(`sources/early-experiments/2026-ctw-match-activity.md`; account §21), so the logging ran through the weeks without a
+commit. The plugin's own repository was not read. **Inference:** the weeks without commits were the start of island
+detection, in chats and a Gemini app, before any of it reached a repository.
 
 ## 3. January to June 2026: play data, islands, the graph again, and a viewer that became a studio
 
@@ -320,6 +436,24 @@ shown nor contradicted (research/18 §1). A graph of islands, skeleton nodes and
 triangle meshing was removed on 13 February, so the picture "Island Triangulation Detail View" shows a stage that lived
 twelve days, and the title "Simplified Skeleton Detail View" of the second picture is in no commit (research/18;
 `sources/early-experiments/`). Of 773 commits, 592 carry a Claude mark, 443 of them Sonnet 4.6 (research/18).
+
+**The island with a hole was his problem, and the bounding box his idea.** **Record:** on 26 January he wrote to
+Ruediger "die idee hatte ich, nicht die dumme ai xd", I had the idea, not the stupid AI (research/15 §6); ChatGPT chats
+of 26 January to 4 February, "Point-in-polygon R", "Island Polygon Generation" (142 messages) and "Triangulate Island
+Funktion", and of 13–14 February, "Island 1 Simplified Polygon", carry the same work (the ChatGPT index). **Account:** he
+was breaking map islands into polygons so they need not be stored as block data, first from the outline, then into
+triangles, which is why Ruediger asked whether it was a 3D model. With a weak subscription he switched from model to
+model whenever a usage limit ran out. Islands with a hole in the middle, as in Annealing IV, defeated every algorithm
+the models proposed; his idea was to take an island's bounding box and filter the void out. It was preparation for the
+match analysis, to know which island a player is on. In the end Claude used the islands' outlines block by block, the
+unit-square approach, and no polygon simplification was needed; skeletons left fringes on organic shapes and were
+dropped. It was experimenting with geometry, to understand how the algorithms work (account §30). **Inference:** the
+Island Hull Visualizer of 2 January, which already reported an internal void, is the first picture of that problem
+(chapter 2).
+
+**Some layouts he found in the street.** **Record:** on 6 March he sent Ruediger a picture, "Map layout in meinem Dorf
+gefunden", found a map layout in my village (research/15 §6). **Account:** children had drawn a game in chalk on a street
+in his village, and walking past he saw in its boxes, which made something like an island, a layout (account §29).
 
 **Drawing every map turned up islands that had no business there, and Sam called them stowaways.** **Account:**
 around 2016 he built all his worlds inside one single map, so Agrostid did not sit at 0,0; uploading it, he saw the
@@ -411,8 +545,8 @@ The API holds Capture the Wool CTW at 21:51 (36 players, 8 min 58 s, Red), Vauxi
 Change II at 22:08 (33 players), on server-2, none of them posted to the log (research/16). The log had seen only a
 three-number gap, 72 to 74, from 21:50 to 22:16 (research/13). **Account:** these were the first maps on which he tried
 browser-made XML, there were some errors, and their concepts, terrain and colours are all human (account §5, §8). On 2
-July somebody in the call said Base was "Better than Vauxite, because Vauxite had no build height in the first test"
-(research/16); Vauxite 1.0.1 of 1 July is the version that added a build ceiling (research/11). So the first test of
+July the author said in the call that Base was "Better than Vauxite, because Vauxite had no build height in the first test"
+(research/16; account §30); Vauxite 1.0.1 of 1 July is the version that added a build ceiling (research/11). So the first test of
 the summer was on the evening of the upload, which the log had dated to 28 June for Capture the Wool CTW and to 12
 October for the other two.
 
@@ -469,8 +603,8 @@ that tends to stalemate, and a map that runs long is put into the dev phase so t
 2-Island at 20:28:47 (28 players, 5 min 12 s, Red) and Base 4-Team at 20:35:08 (33 players, 3 min 38 s, Blue); after the
 first and third a server poll, "Rate the map we just played", on a scale of one to four, came out at 3 with 21 and 27
 votes; the second poll was withdrawn, samschaap writing "democracy was not giving good results so it is removed"
-(research/16). A player asked "is tihs jus the greybox?"; in the call Ruediger said "We are witnessing history and it's
-really boring." Ruediger praised the maps for how they "give so much room to the imagination of the player", which the
+(research/16). A player asked "is tihs jus the greybox?"; at minute 54:14 of the recording, between Base 2-Island and Base 4-Team, Ruediger said in
+the call "We are witnessing history and it's really boring." (research/16; account §30). Ruediger praised the maps for how they "give so much room to the imagination of the player", which the
 author on 28 November called humour about maps of nothing but stone; the whole evening, he says, was a really funny one
 (research/16). The observer sign read only "made by", and nuttydragon asked "who claims ownership?" and said "we need
 updated OCC AI legislation" (research/16). The recording ends on the author's "now back to the normal boring maps".
@@ -789,7 +923,9 @@ layers and the studio's carve "cannot hollow a column out from the middle" (rese
 
 **The grammar came on 9 October, from his own Brittlebush.** **Record:** an Opus 5.5 session read Brittlebush (2022) and
 Brittlebush II (2023) block by block, wrote their look as a style, split the rules from the blocks as `pgmvox.grammar`,
-spoke a second style in it, and built Brittlebush III from a plan he had drawn on pgmstudio.de (research/05).
+spoke a second style in it, and built Brittlebush III from a plan he had drawn on pgmstudio.de (research/05). He wrote
+to Ruediger "4 team ctw layout stammt von mir. Einen Block platzieren musste ich nicht.", the four-team layout is
+mine, I did not have to place a block (research/15 §6; account §30).
 **Account:** the Brittlebush look, 5×5 fields combined by rules, can be expressed in full by the grammar, and Brittlebush
 III has never been tested by players (account §2). Neither the log nor the API holds it (research/13, research/16).
 
@@ -904,9 +1040,11 @@ deterministic and writes no program (research/12).
 
 **The question was asked of tools before it was asked of maps.** **Record:** the layout generators of 2025 were built by
 chat models from an algorithm he brought: v0 was asked to "implement this layout generation", and of the Gemini tool he
-wrote "I kind of came up with some algorithmic steps for creating the layouts and it simply made it"; the editor that
-followed is by the record mostly hand-written, and the analysis of 2026 mostly Claude-written (chapters 1–3;
-research/17, research/18). **Inference:** the split the table draws for maps, a person deciding and a model executing,
+wrote "I kind of came up with some algorithmic steps for creating the layouts and it simply made it"; the 3 × 3 grid
+behind both was his own specification of 15 August 2025, given to ChatGPT and Claude the same evening; the editor that
+followed was committed by him in small steps, with its schematic writer taken from a Claude artifact and much of it
+shaped in chats, and the analysis of 2026 is mostly Claude-written (chapters 1–3; research/17, research/18, research/20
+§13). **Inference:** the split the table draws for maps, a person deciding and a model executing,
 was already the split of the tools that came before them; no map of those months reached a server.
 
 | # | Category | Who decides, what executes | Maps (source) |
@@ -1021,11 +1159,12 @@ updated OCC AI legislation", was a joke, and by September it was a question.
 **The forum thread of 20 to 24 September is the one public argument.** **Record:** 247 messages kept (research/17).
 Against the opener's "spirit of a map (human creation)", the author wrote "No actual map data is being used to train
 anything. The ai is simply using a web tool that you could use to make maps yourself as well. I'm just trying to make
-mapmaking more accessible", pointed to Millrace as what the evenings were for, said that "10 human hours" went into the
-maps and that the why "is simply curiosity and fun" (the line he had drawn to samschaap in February 2025, rules
+mapmaking more accessible", pointed to Millrace as what the evenings were for, posted "10 human hours" with a
+picture of Millrace, meaning his and Ruediger's work on it together (account §30), and wrote that the why "is simply curiosity and fun" (the line he had drawn to samschaap in February 2025, rules
 rather than training; chapter 1), and named Ruediger and four others as having supported the
 experiments. A staff member answered for the event: "we're of course aware that the generated maps are of no
-artistic value", and "a month or two ago we had just stone pillars and boxes as the output". One player asked for an AI
+artistic value", which was meant ironically (account §30), and "a month or two ago we had just stone pillars and boxes
+as the output". One player asked for an AI
 disclosure in the XML "in a structured way, not just freeform author field"; a second player: "No genuine feedback came
 from this thread outside of" that suggestion. The players were divided: a third player, "all the maps played today
 were really bad"; a fourth, on learning a map was model-made, "bro i loved that map"; a fifth found everything played
@@ -1081,30 +1220,29 @@ Just having claude follow along" (research/17).
 | "143 contaminated maps" | the last line of the reply in his screenshot of 20 March; he does not know what it refers to, perhaps the server's tracking logs (account §21) | "contaminated" in no commit; `a624eb5` of 19 March counts "143 of 177 maps" whose terrain heights decoration above the build ceiling corrupted (research/19 §2) | the record answers it, and not as stowaways |
 | The first world imported, 6 November 2025 | Annealing (account §18), corrected to Agrostid (account §25) | no commit names it; the picture's 184 × 267 fits Agrostid's extent and no Annealing map's (research/19 §1) | the correction stands; inference supports it |
 | The stowaways | "very many" maps; Golden Drought VI updated by Sam (account §25) | three commits by Sam of 14–16 March 2026 use the word: Agrostid, Mame, Wintertime; no Golden Drought VI commit in 2026 (research/19 §2) | three in the record; the rest unrecorded |
-| The beginning | 30 August 2024, "Ja echt 2024." (account §26) | no picture, commit or message of 2024 concerns generation; the chat's three artifacts could not be opened (research/20 §11) | his date stands; the record neither confirms nor contradicts it |
+| The beginning | 30 August 2024, "Ja echt 2024." (account §26) | the chat's own timestamps, 17:34–18:32 UTC on 30 August 2024, its two pictures and three artifacts (research/20 §13) | the record confirms his date |
+| The friend of October 2025 | helped; wrote none of the commits; the author later stopped developing and looked after Claude instead (account §26, §28) | two identities, both the author's by inference; the schematic writer is Claude's artifact (research/20 §13) | settled by the account; no record contradicts it |
 | Those present at the viewing | "three" (account §13) | five by his later answer (account §18), and the staff chat holds four names | five stands |
 
 **Facts the sources leave open.**
 
-- **The prehistory:** what the six public artifacts and three shared chats of 2024–2025 showed, which could not be
-  opened from here and have no pictures yet (research/20); the date of the ChatGPT conversation, which the record bounds
-  only by 15 August 2025 and its content places before 11 February 2025 (inference); the years of "17 Februar" and "29.
-  Mai", which are inferred (2025, the second confirmed by Pillars' commits); what he asked Claude on 15 August 2025;
-  whether the v0 generator's code reached `CTW-Layout-Generator`; what the April 2025 experiment was written with
-  beyond matplotlib (no code in the compilation draws it; ChatGPT likelier, not shown), and what its node colours meant;
-  what the attachment of the first v0 message was, which the author cannot say (account §21).
+- **The prehistory:** which model answered in the chats of 2024 and 2025, since the chat pages show today's default for
+  every chat (research/20 §13); the pictures he attached to chats other than the three kept; what the April 2025
+  experiment was written with beyond matplotlib (no code draws it and no chat of those weeks is about maps; ChatGPT
+  likelier, not shown), and what its node colours meant; the attachment of the first v0 message, now inferred to be the
+  ChatGPT script of 15–16 August 2025 and not seen, since the v0 account is out of reach (research/20 §13); the content of
+  the ChatGPT chats of 30 January 2025 ("Symmetric Tree Layout Fix") and 11 November 2024 ("Artificial Island Render"),
+  which are known by title only (the ChatGPT index).
 - **The stowaways:** which other maps had them, and whether Sam's update of Golden Drought VI exists (perhaps in
   PrivateMaps) (research/19 §2).
 - **July:** the zone of the sketches' 23:43 stamp; the page or artifact the catalogue pictures of 11 July were taken
   from (research/19 §5).
 - **The early repositories:** whether a repository `ctw-layout-editor` exists, which the author thinks differs from
-  `MinecraftLayoutEditor` and the record does not show (account §18; research/18); who `michael` is, and which commits
-  the friend of 10 October 2025 wrote, a school and university friend and game developer whom the author describes and
-  does not name (account §26); the date of the parser chat, most probably 10–12 October 2025 (research/20 §9).
+  `MinecraftLayoutEditor` and the record does not show (account §18; research/18); whether the friend was present at the
+  hex-dump chat of 8 October 2025, the day before the chat in which he planned to "anfangen" with him (research/20 §13).
 - **The logging:** whether the author's local data holds more than the 2,452 matches the repository processed
   (research/18; account §21); the plugin's repository was not read.
-- **2 July:** the file list of `711e539`, which the author says carried the Base maps (account §18); who said "Better than
-  Vauxite" (research/16); the speaker spelled samshaap and samschaap in research/16.
+- **2 July:** the file list of `711e539`, which the author says carried the Base maps (account §18); the speaker spelled samshaap and samschaap in research/16.
 - **Bridgid II's earlier test:** whether Ruediger's "nochmal testen?" of 14 July followed the API's two matches that
   night or refers to an earlier test (research/15, research/16).
 - **The evenings:** which two test evenings the author means as set by hand (account §18).

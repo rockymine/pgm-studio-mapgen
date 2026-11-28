@@ -1,7 +1,7 @@
 # Open questions, by person
 
-What is still to be asked, after the author's account of 27 and 28 November 2026 (twenty-six instalments, the last his
-long message of the earliest chats, research/20), the recording
+What is still to be asked, after the author's account of 27 and 28 November 2026 (thirty instalments, among them his
+long message of the earliest chats and his accounts read on 28 November, research/20), the recording
 of 2 July and the match API (research/16), the forum thread and five conversations (research/17), and the early
 repositories (research/18). The thread's posters and four correspondents are named by role, by the author's decision
 of 28 November (README, *Names*). Within each
@@ -10,29 +10,28 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 
 ## rockymine
 
-1. **v0's code.** Did any of the code of the v0 chat of 16 August 2025 go into `CTW-Layout-Generator`, whose 3×3 grid and
-   mirror/rotate modes are the same (research/01; `sources/early-experiments/v0-chat-2025-08-16.md`)?
+1. **The ChatGPT charts.** The conversation of 7 February 2025 is in your account, but its ten figures were not
+   downloaded (r/20 §13). Can you save one or two, for the film's A2-S3?
 2. **The logging plugin's data.** The chart's table sums to 2,450 matches and the repository processed 2,452 (account §21;
    research/18). Does the data on your PC hold more than the 2,452? Where is the `pgmlogger` repository?
 3. **The data survey of February 2025.** Did you ever reduce your and Ruediger's maps to 1×1 grid cells as the message
    planned, and is Townside's grid the only one (`sources/early-experiments/`)? Is it the same survey that became the
    177-map configuration "dokumentiert für die ki" (research/15)?
 4. **The April 2025 graph.** What was the experiment written with (matplotlib, so Python: a script of your own or a
-   chat model's?), and what did the cyan, red and green mean (`sources/early-experiments/`)? No code in the long message
-   draws it; was it a later turn of the ChatGPT conversation, or another chat (r/20 §5)?
-5. **The 24 May 2025 chats.** Did anything of the R1–R11 requirements or the "Level Design Generator" reach the v0 chat
-   or the Gemini tool (r/20 §6)?
-6. **The artifacts.** Screenshots or exports of the six public artifacts and the three shared chats in the long message,
-   above all the canvas of 30 August 2024 with Woolroom, Spawn, Buildable Void and Lane; none can be opened from here
-   (r/20 §1).
-7. **The ChatGPT conversation's date.** When was it held? Its content places it before 11 February 2025; can you see
-   its date in ChatGPT, and does the chat history keep the ten figures it drew (r/20 §3)?
-8. **15 August 2025.** What did you ask Claude in the chat where you pasted the ChatGPT conversation, and did it produce
-   the attachment of the v0 chat the next day, with its random 3×3 grid (r/20 §8)?
-9. **The years.** Can you confirm that "17 Februar" is 2025 (r/20 §4), and is there anything of August 2024 to February
-   2025 between the canvas and the ChatGPT conversation?
-10. **Pillars.** What did Claude write in Pillars' XML on 29 May 2025, who added "Claude Sonnet 4" for "intelligence",
-    and why was it removed in 1.2.0 (r/20 §10)?
+   chat model's?), and what did the cyan, red and green mean (`sources/early-experiments/`)? Neither chat index has a
+   chat about maps between 18 February and 23 May 2025 (r/20 §5, §13).
+5. **The 24 May 2025 chats.** Did anything of the R1–R11 requirements or the "Level Design Generator" reach the 3 × 3
+   specification of 15 August (r/20 §6, §13)?
+6. **Before February 2025.** What were the ChatGPT chats "Artificial Island Render" (11 November 2024) and "Symmetric
+   Tree Layout Fix" (30 January 2025), known here by title only (the ChatGPT index)?
+7. **The v0 attachment.** Was it the ChatGPT script of 15–16 August 2025, as v0's "TypeScript port" with its gaps
+   suggests (r/20 §13)?
+8. **Pillars.** What did Claude write in Pillars' XML, and why was its credit removed in 1.2.0 (r/20 §10)?
+9. **The parser chat of 8 October 2025.** Was the friend there that evening, the day before the chat in which you
+   wrote you wanted to start with him "heute" (r/20 §13), and did the JavaScript or C# parser run anywhere?
+10. **Gemini's October apps.** What were the "Schematic Designer" and the "Thick Line Grid Preview" of 12 October for,
+    and did the brush shapes decide how the editor drew thick edges
+    (`sources/early-experiments/aistudio-apps-2026-11-28/`)?
 11. **The opening briefs not yet read.** The starts of sessions 2, 4, 5, 7, 10 and 12 could not be paged to, nor the
     briefs of the first fifteen, Heftfold and Whinberry Ring (s/02, 04, 05, 07, 10, 12; r/12). Can you paste your first
     message of each?
@@ -40,38 +39,33 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
     14–16 March 2026 (r/19). Which other maps did the renders show, and where are their pictures? Did the import of 6
     November 2025 show Agrostid's second island, or did you leave its old region file out (the picture says five files
     of six; r/19 §1)?
-13. **When the "CTW Smart Map Editor" was made.** Its export carries no date; it was shared on 7 October 2025, four days
-    after the generator's last commit (account §24). Before or after the generator's own manual editor of 3 October?
-14. **The hand-built fire-and-ice map.** With which in-game loft tool, and why not in the studio? Is the room at y 50 the
+
+13. **The hand-built fire-and-ice map.** With which in-game loft tool, and why not in the studio? Is the room at y 50 the
     wool room, and how many wools and cores does each team get (r/04)?
-15. **The first tools.** Is `michael` you, and which commits of October 2025, if any, did your friend write (r/01, r/17;
-    account §26)? When was the parser chat, and did its JavaScript or C# parser run anywhere (r/20 §9)?
-16. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
-17. **The moment freeform started.** At 22:21 UTC on 7 October you dictated "what if like an agent didn't need to rely on
+14. **The two evenings set by hand.** Which two test evenings do you mean (account §18)?
+15. **The moment freeform started.** At 22:21 UTC on 7 October you dictated "what if like an agent didn't need to rely on
     the current way" (s/00). Is that the remark you remember as "I don't like it, think", or was there an earlier one?
-18. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
+16. **The grammar that did not ship.** The Brittlebush look can be expressed in full by the grammar, yet it is the one
     phase of the port with no shipped line (r/02, r/05). Was it parked on purpose?
-19. **Aerie.** When did you see its XML fail, and was it the 25 August version (r/14)? No match of it is in either source.
-20. **Wandering U's one match.** The API has it at 20:17 UTC on 6 August, 36 players, 6 minutes 28 seconds, Blue (r/16).
+17. **Aerie.** When did you see its XML fail, and was it the 25 August version (r/14)? No match of it is in either source.
+18. **Wandering U's one match.** The API has it at 20:17 UTC on 6 August, 36 players, 6 minutes 28 seconds, Blue (r/16).
     Who fell, from where, and did anyone take a wool?
-21. **Kilnholt Cut, Hollowmarch and Mirkholt in play.** Kilnholt Cut has one match, the first of 13 September; Hollowmarch
+19. **Kilnholt Cut, Hollowmarch and Mirkholt in play.** Kilnholt Cut has one match, the first of 13 September; Hollowmarch
     was played on 24 and 31 August and 4 September, before its flattening; Mirkholt once, on 20 September (r/16). Are
     those the plays in which the tunnel was found, the frontline fell into the void, and the wool room was burnt?
-22. **No Blocks Placed's oak.** The 50-log oak at x −27 to −17, z 41 to 52 is about 17 blocks tall (r/08). Is it the
+20. **No Blocks Placed's oak.** The 50-log oak at x −27 to −17, z 41 to 52 is about 17 blocks tall (r/08). Is it the
     generated tree?
-23. **The forum thread.** Do you know who opened it, and what a player's "AI maps being banned" of 11 October referred
+21. **The forum thread.** Do you know who opened it, and what a player's "AI maps being banned" of 11 October referred
     to (r/17)?
-24. **"10 human hours".** In the thread you wrote that "10 human hours" went into the maps (r/17). Was that Millrace's
-    ten person-hours, or all the evenings' maps?
-25. **"Map walls" and the first rule per height.** Is "map walls" the walls, rims and plateaus model of 1 August, and is
+22. **"Map walls" and the first rule per height.** Is "map walls" the walls, rims and plateaus model of 1 August, and is
     the spec key `themeByHeight` (14 August) the per-height prototype you remember (r/05)?
-26. **Muse Spark.** Is there anything in a map file, a chat or a credit that names the model behind Copper Wash and
+23. **Muse Spark.** Is there anything in a map file, a chat or a credit that names the model behind Copper Wash and
     Reedmere (r/15)?
-27. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
+24. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
     verification steps Opus had late in the year (r/03)?
-28. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
-29. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
-30. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
+25. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
+26. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
+27. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
     the 9th?
     
 
@@ -80,7 +74,8 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 1. **The evenings.** You chose the order on 13 September, named the evenings on 12 September and announced the last
    one at 20:58 UTC on 27 September (r/15; `sources/slop-sunday-announcement/`). Who chose the order on the others, and
    did anyone write down what players said?
-2. **26 September 2025.** What did the Gemini tool's screenshot show when you wrote "ich frag mich ja wann der erste
+2. **26 September 2025.** The screenshot was of the AI Studio app first opened the day before
+   (`sources/early-experiments/aistudio-apps-2026-11-28/`). What did you see in it when you wrote "ich frag mich ja wann der erste
    alle maps eincannt" (account §18)?
 3. **Bridgid II.** On 14 July you asked "bridgid 2 nochmal testen?"; the API holds two matches that night, at 00:31 and
    00:53 (r/15, r/16). Was the earlier test those, or before the upload? Was the water lane the only hand edit of its
@@ -91,8 +86,8 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 7. **The three best.** On 10 October you proposed finishing the three best AI maps (r/15). Did it happen?
 8. **The evening of 11 July.** You answered the box idea with "lass am abend reden". What was said that evening, and did
    you draw layouts in pgm-studio-mobile and send JSON back (r/19; `sources/july-2026-shapes/`)?
-9. **Pillars, 29 May 2025.** You committed it with a "Claude Sonnet 4" credit for "intelligence" at 22:48 (r/20 §10).
-   Whose idea was the credit?
+9. **Pillars, 29 May 2025.** You first wrote "chatgpt" as contributor at 20:40 and committed "Claude Sonnet 4" for
+   "intelligence" at 22:48 (r/20 §10; r/15 §6). Do you remember the change?
 
 ## samschaap
 
@@ -125,7 +120,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 ## The thread's participants
 
 1. **The event framing.** A staff member answered the thread for the event of 20 September (r/17). How did the event
-   framing come about, and why "of no artistic value"?
+   framing come about? (The "no artistic value" was ironic, by the author, account §30.)
 2. **"reorganize the slop".** Who made the PrivateMaps commit of 24 August, and what did it move, and where
    (`sources/maps-changelog/`)?
 
@@ -208,14 +203,29 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | Is the cancelled contest the map developer's? | Yes | account §18 |
 | Did `711e539` carry the Base maps? | Yes; its message is Ruediger's joke: a stalemating map is put into the dev phase so nobody can request it | account §18 |
 | Are `ctw-layout-editor` and MinecraftLayoutEditor one repository? | Probably not, by the author; no repository of that name in the record | account §18; r/18 |
-| When did the project begin? | 30 August 2024, a Claude chat with a canvas of four tags; then ChatGPT's spanning trees (undated), the message to samschaap and a v0 prototype on 11 February 2025, a graph in April, Claude in May, v0 again in August | account §26; r/20; account §18, §20 |
-| Who wrote the first algorithms? | ChatGPT, to his steps, in a conversation he pasted into Claude on 15 August 2025 | account §26; r/20 §3 |
+| When did the project begin? | 30 August 2024, 17:34 UTC, a Claude chat: two of his maps (Townside Mini, Outback Mini) and a canvas of four tags; then ChatGPT's spanning trees on 7 February 2025, the message to samschaap and a v0 prototype on 11 February, a graph in April, Claude in May, his 3 × 3 grid and v0 in August, Gemini in September; a ChatGPT chat had plotted a map's regions in July 2023 | r/20 §13; account §26, §28; account §18, §20 |
+| Who wrote the first algorithms? | ChatGPT, to his steps, in "Minecraft PvP Island Layout" of 7 February 2025, pasted into Claude on 15 August 2025 | account §26; r/20 §3, §13 |
 | What did you ask Claude on 24 May 2025? | Two chats: requirements R1–R11 for a two-team level generator, and a Python script with visualisation, made into the interactive artifact of the screenshot | account §26; r/20 §6 |
-| Who was the friend of October 2025? | A very good friend from school and university, a game developer who had tutored him for his thesis; not named | account §26 |
-| When was a model first used for a map XML? | 29 May 2025, Claude on Pillars, credited "Claude Sonnet 4" in the map | account §26; r/20 §10 |
+| Who was the friend of October 2025? | A very good friend from school and university, a game developer who had tutored him for his thesis; not named; he wrote none of the commits and looked after the author | account §26, §28 |
+| When was a model first used for a map XML? | 28–29 May 2025, Claude on Pillars ("3D Coordinate Points"), credited "Claude Sonnet 4" in the map; Ruediger put in the credits, "chatgpt" first by mistake | account §26, §29; r/20 §10, §13; r/15 §6 |
 | Are Reshif and the committer name of Golden Drought VI one person? | Yes; only the handle is used | the author, 28 November |
 | Was the plan to train a model on maps? | No: in February 2025, "an educated, rule-based approach is more likely for me to achieve than actual training" | sources/early-experiments/ |
 | May the thread and the conversations be named? | No: the thread and four conversations are anonymised | account §18 |
 | What were the "143 contaminated maps"? | The 143 of 177 maps whose terrain heights decoration above the build ceiling corrupted, by CTWAnalysis's `a624eb5` of 19 March 2026; not the stowaways | r/19 §2 |
 | Was the first imported world Annealing? | No, Agrostid, by the author's correction; the picture's dimensions fit it | account §25; r/19 §1 |
 | Did a generator exist when the tablet sketches were drawn (8 July 2026)? | Yes, the composer from 4 July; the boxes and the approach shapes followed on 10–11 July | r/19 §5 |
+| Was the ChatGPT conversation before February 2025? | It is of 7 February 2025, 13:57–14:41 UTC | r/20 §13 |
+| Is "17 Februar" 2025? | Yes, by the chat's own date | r/20 §13 |
+| What did he ask Claude on 15 August 2025? | His own 3 × 3 specification, given the same evening to ChatGPT, whose version with gaps v0 ported the next day | r/20 §13 |
+| Did v0's code go into `CTW-Layout-Generator`? | No code is shown; the specification travelled: requirements on 24 September, the AI Studio app on 25 September | r/20 §13 |
+| When was the "CTW Smart Map Editor" made? | First opened in AI Studio on 5 October 2025, two days after the generator's manual editor | sources/early-experiments/aistudio-apps-2026-11-28/ |
+| Which apps were the AI Studio links of 28 September and 6/7 October 2025? | The generator and the Smart Map Editor, migrated with new ids on 28 November 2026 | sources/early-experiments/aistudio-apps-2026-11-28/README.md |
+| Is `michael` the author, and which commits did the friend write? | The friend wrote none; both identities are the author's (inference) | account §28 |
+| When was the parser chat? | 8 October 2025, 20:08 UTC; it went on to ask for the C# writer that was committed on 12 October | r/20 §13 |
+| Whose idea was Pillars' Claude credit? | Ruediger put the credits in; "chatgpt" was a first wrong entry | account §29 |
+| Who said "Better than Vauxite"? | The author | account §30 |
+| Who said "We are witnessing history and it's really boring."? | Ruediger, at minute 54:14, between Base 2-Island and Base 4-Team | account §30; r/16 |
+| Were the "10 human hours" Millrace's? | Yes: posted with a picture of Millrace, his and Ruediger's work on it | account §30 |
+| Why "of no artistic value"? | It was ironic | account §30 |
+| Who asked "KI?" of a contest map? | Minuyo, of the author's own fire-and-ice map | account §29 |
+| Whose was the screenshot's app of 26 September 2025? | The AI Studio app "Minecraft CTW Map Generator", first opened 25 September | sources/early-experiments/aistudio-apps-2026-11-28/ |

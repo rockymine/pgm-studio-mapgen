@@ -11,7 +11,13 @@ the conversations and private-repository feed of research `15`; the table in §2
 is split in two (§5). **Amended again on 28 November** with the recording of 2 July and the match API (research
 `16`) and the forum thread and five conversations (research `17`): the Base maps, the June maps, Wandering U, No Blocks
 Placed and Kuusepuu CTC were played earlier than the log showed; No Blocks Placed's and Bridgid II's layouts were made
-with Ruediger; two rows are added (Interchange, Delverdale); and §6 gains the community's own line.
+with Ruediger; two rows are added (Interchange, Delverdale); and §6 gains the community's own line. **Checked again on
+28 November, afternoon,** against the chats of 2024–2025 (research `20` §13) and the author's twenty-eighth to thirtieth
+instalments: no row changes. The tools before the studio, which no row covers, follow the same split: the 3 × 3 grid
+behind the v0 and Gemini generators was his written specification of 15 August 2025, ported from ChatGPT's script by
+v0 and rebuilt by Gemini from requirements; the schematic writer of MinecraftLayoutEditor is a Claude artifact, its
+commits his. Of Brittlebush III, which no row covers either, he wrote "4 team ctw layout stammt von mir. Einen Block
+platzieren musste ich nicht." (research `15` §6).
 
 ## 1. How to read it
 
@@ -334,8 +340,9 @@ models were put to reading it. The phrase covers every point on that line, so "A
 
 **The human stayed in five places.** He drew (the squared paper, the basin, the labyrinth's rules), he briefed (the
 spoken brief, the essay behind Cedar Crossing, the Coldstore world with its signs), he left notes (26 on one desert
-board over four rounds), he ruled (the grown tree went "rather than gets a knob"), and he finished (ten person-hours
-on Millrace). Where the record has no one in any of those places, the cell says unknown; it is not read as the model.
+board over four rounds), he ruled (the grown tree went "rather than gets a knob"), and he finished (with Ruediger, ten person-hours
+on Millrace, the "10 human hours" he posted in the thread with its picture, author's account, thirtieth
+instalment). Where the record has no one in any of those places, the cell says unknown; it is not read as the model.
 
 **The algorithmic part is real and smaller than it sounds.** The composer decided a layout from a seed, the relief
 solver the heights, the placement pass where a tree could stand, a theme which block a wall was. But a seed is a

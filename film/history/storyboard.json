@@ -1,7 +1,7 @@
 {
   "title": "Made By",
   "logline": "Over twenty-seven months a Minecraft map maker teaches machines to help him make PvP maps for his community, from a spanning tree drawn in redstone to boards that staff take for touched-up work, and ends with a map he built by hand that players take for AI.",
-  "runtime_seconds": 1105,
+  "runtime_seconds": 1120,
   "narration": "One narrator: plain, dry, third person, past tense for events and present tense for the recording. Beside it only voices of the record: the 2 July recording where cleared, and rockymine's own written messages read by himself (scratch voice until then). Other people's written words appear on screen as text, never voiced.",
   "acts": [
     {
@@ -16,25 +16,26 @@
           "title": "Grey boxes",
           "start": 0,
           "dur": 20,
-          "picture": "The 2 July screen recording, unedited: first-person view across Base 2-Island, plain stone islands over the void, players bridging. No narration, no music; the call is heard under the game.",
+          "picture": "The 2 July screen recording, unedited: first-person view across Base 2-Island, plain stone islands over the void, players bridging; the round ends and the next map loads. No narration, no music; the call is heard under the game.",
           "frame": {
             "image": null,
             "sketch": "first-person view over grey stone islands, players bridging"
           },
-          "vo": "A VOICE IN THE CALL (recording, 2 July): \"We are witnessing history and it's really boring.\"",
+          "vo": "RUEDIGER (recording, 2 July, minute 54:14): \"We are witnessing history and it's really boring.\"",
           "onscreen": [
             {
               "text": "We are witnessing history and it's really boring.",
-              "who": "a voice in the call",
+              "who": "Ruediger, in the call",
               "source": "research/16"
             }
           ],
           "sound": "Game sound and the voice call from the recording; laughter after the line.",
           "kind": "record",
           "footage": "from-pc",
-          "todo": "Cut minutes 48:27-53:39 of the 2 July recording (Base 2-Island); blur player names in chat and tab list.",
+          "todo": "Cut from the end of Base 2-Island to minute 54:20 of the 2 July recording, so that Ruediger's line at 54:14 (20:34 UTC, between Base 2-Island and Base 4-Team) closes the shot; blur player names in chat and tab list.",
           "sources": [
             "research/16",
+            "account §30",
             "HISTORY ch. 5"
           ]
         },
@@ -127,20 +128,58 @@
       "id": "A2",
       "title": "A spanning tree in redstone",
       "start": 75,
-      "dur": 261,
-      "summary": "August 2024 to May 2026, before the studio: a canvas of four tags asked of Claude, ChatGPT's first spanning trees written to his steps, the algorithm written to samschaap, the answer that it would be rules and not training, tools from v0, Claude, Gemini and his own C# editor, a hex dump read to a model, a winter of logged matches, the islands that turned back into a graph, and the stowaways that drawing every map turned up.",
+      "dur": 276,
+      "summary": "August 2024 to May 2026, before the studio: two of his maps shown to Claude and a canvas of four tags, ChatGPT's first spanning trees written to his steps, the algorithm written to samschaap, the answer that it would be rules and not training, tools from v0, Claude, Gemini and his own C# editor, a hex dump read to a model, a winter of logged matches and islands with holes, the islands that turned back into a graph, and the stowaways that drawing every map turned up.",
       "scenes": [
         {
           "id": "A2-S1",
-          "title": "Woolroom, Spawn, Buildable Void, Lane",
+          "title": "Islands are not that good",
           "start": 75,
-          "dur": 18,
-          "picture": "A chat with Claude on a dark screen: his long description of capture the wool scrolls past, then his request appears; beside it an empty canvas grid fills cell by cell in four colours as the four tags are named. Until the author's screenshot of the artifact exists, a sketch in the film's style, tagged as such.",
+          "dur": 15,
+          "picture": "The two pictures he gave Claude on 30 August 2024, full frame, one after the other: Townside Mini, then Outback Mini with its two wools a side and the spawn in the middle. His reply to Claude's floating archipelago types itself in over the second.",
           "frame": {
-            "image": null,
-            "sketch": "a canvas grid filling with four colours, a legend reading Woolroom, Spawn, Buildable Void, Lane"
+            "image": "film/history/sources/early-experiments/claude-links-2026-11-28/2024-08-30-chat-image-1.png",
+            "sketch": "Townside Mini from above, a two-team map with a wool room at each far end"
           },
-          "vo": "NARRATOR: It began on the thirtieth of August 2024, in a chat with Claude. rockymine, a map maker on the Overcast Community server, described capture the wool and asked for a canvas to draw layouts on, with four tags.",
+          "vo": "NARRATOR: It began on the thirtieth of August 2024, in a chat with Claude. Its first idea was a floating archipelago. He answered that islands play badly, and showed it two small maps of his own.",
+          "onscreen": [
+            {
+              "text": "Islands are not that good for gameplay.",
+              "who": "rockymine, to Claude, 30 August 2024",
+              "source": "research/20 §13"
+            },
+            {
+              "text": "Townside Mini",
+              "who": "the first picture, named by the author",
+              "source": "account §28"
+            },
+            {
+              "text": "Outback Mini",
+              "who": "the second picture, named by the author",
+              "source": "account §28"
+            }
+          ],
+          "sound": "Keyboard taps; the first quiet bars of the theme.",
+          "kind": "record",
+          "footage": "exists",
+          "todo": "Dissolve from 2024-08-30-chat-image-1.png to -2.png; caption the map names AUTHOR RECALLS, the date and the reply RECORD.",
+          "sources": [
+            "HISTORY ch. 1",
+            "research/20 §13",
+            "account §28"
+          ]
+        },
+        {
+          "id": "A2-S2",
+          "title": "Woolroom, Spawn, Buildable Void, Lane",
+          "start": 90,
+          "dur": 13,
+          "picture": "The CTW Layout Designer as it opens, an empty 20 by 20 grid with the buttons Empty, Woolroom, Spawn, Buildable Void, Lane and Select; then the painted picture, lanes in yellow, wool rooms red, spawns green, a grey buildable void. Corner tag: rebuilt from the saved code, cells painted in November 2026.",
+          "frame": {
+            "image": "film/history/sources/early-experiments/claude-artifacts-rendered/2024-08-30-ctw-layout-designer-painted-for-the-picture.png",
+            "sketch": "a 20 by 20 canvas grid painted in four colours under the buttons Woolroom, Spawn, Buildable Void, Lane"
+          },
+          "vo": "NARRATOR: Forty minutes later he asked for a canvas to draw layouts on, with four tags. Claude built one in the chat. It still runs.",
           "onscreen": [
             {
               "text": "Are you able to create me a web program where I can create layouts with?",
@@ -153,27 +192,27 @@
               "source": "account §26"
             }
           ],
-          "sound": "Keyboard taps; the first quiet bars of the theme.",
-          "kind": "author recalls",
-          "footage": "from-pc",
-          "todo": "Screenshot from the author: the canvas artifact of 30 August 2024 (link in research/20 §1; it cannot be opened from here). Until then a sketch frame. Tag AUTHOR RECALLS: the date is his. German line with an English subtitle.",
+          "sound": "A soft click per painted cell.",
+          "kind": "record",
+          "footage": "exists",
+          "todo": "Open on 2024-08-30-ctw-layout-designer-empty.png, cut to the painted picture; say on screen that the cells were painted for the film, not by him. German line with an English subtitle.",
           "sources": [
             "HISTORY ch. 1",
-            "research/20 §2",
-            "account §26"
+            "research/20 §2, §13",
+            "sources/early-experiments/claude-artifacts-rendered/"
           ]
         },
         {
-          "id": "A2-S2",
+          "id": "A2-S3",
           "title": "Do not judge your own output",
-          "start": 93,
-          "dur": 16,
+          "start": 103,
+          "dur": 15,
           "picture": "The ChatGPT conversation as a chat card: his prompt about floating cubic islands, then a plain chart of red points on a 15 by 15 grid joined by blue lines; his correction types itself in below and the chart's caption fades.",
           "frame": {
             "image": null,
             "sketch": "red points on a 15 by 15 grid joined by blue spanning-tree lines, a plain chart"
           },
-          "vo": "NARRATOR: Then ChatGPT wrote the first algorithm: random points on a grid, joined in a spanning tree. Every next step was his. When it praised its own layout, he answered. ROCKYMINE (his message, read): Do not judge your own output.",
+          "vo": "NARRATOR: On the seventh of February 2025 ChatGPT wrote the first algorithm: random points on a grid, joined in a spanning tree. Every next step was his. ROCKYMINE (his message, read): Do not judge your own output.",
           "onscreen": [
             {
               "text": "I am the one who can judge whether this could serve as a good layout.",
@@ -189,24 +228,23 @@
           "sound": "Typing; a small dry pause before the last line.",
           "kind": "record",
           "footage": "from-pc",
-          "todo": "Screenshot from the author: the ChatGPT conversation and one of its charts, if the chat history keeps them; until then a sketch frame drawn from the code in the long message. Tag the date INFERENCE: undated, before 11 February 2025 by its content.",
+          "todo": "Screenshot from the author's ChatGPT account: the conversation \"Minecraft PvP Island Layout\" of 7 February 2025 and one of its charts, which were not downloaded on 28 November; until then a sketch frame drawn from the code. Tag RECORD.",
           "sources": [
             "HISTORY ch. 1",
-            "research/20 §3",
-            "account §26"
+            "research/20 §3, §13"
           ]
         },
         {
-          "id": "A2-S3",
+          "id": "A2-S4",
           "title": "Potential Algorithm steps",
-          "start": 109,
-          "dur": 20,
+          "start": 118,
+          "dur": 18,
           "picture": "The message of 11 February 2025 typed out as a chat on a dark screen, one step at a time, beside the Townside picture.",
           "frame": {
             "image": "film/history/sources/early-experiments/2025-02-11-townside-the-map.png",
             "sketch": "Townside, one team's side seen from above"
           },
-          "vo": "NARRATOR: On the eleventh of February 2025 he sent a friend the steps as a list, headed Potential Algorithm steps. Place nodes on a grid. Join them in a spanning tree. Add edges for cycles. Cut it in places, so players have to bridge the void.",
+          "vo": "NARRATOR: Four days later he sent a friend the steps as a list, headed Potential Algorithm steps. Place nodes on a grid. Join them in a spanning tree. Add edges for cycles. Cut it, so players have to bridge the void.",
           "onscreen": [
             {
               "text": "Potential Algorithm steps",
@@ -229,16 +267,16 @@
           ]
         },
         {
-          "id": "A2-S4",
+          "id": "A2-S5",
           "title": "Townside three ways",
-          "start": 129,
-          "dur": 16,
+          "start": 136,
+          "dur": 13,
           "picture": "The three Townside pictures in turn, matched cut on the same outline: the map from above, the grid of stone and black cells, the graph of redstone torches and dust. A slow zoom stops on the green carpet.",
           "frame": {
             "image": "film/history/sources/early-experiments/2025-02-11-townside-grid-and-graph.png",
             "sketch": "redstone torch graph with one green carpet edge"
           },
-          "vo": "NARRATOR: He showed it on Townside: from above, as a grid of stone and void, and as a graph of redstone torches. The green carpet is the edge a spanning tree would not have.",
+          "vo": "NARRATOR: He showed it on Townside: from above, as a grid of stone and void, and as a graph of redstone torches. The green carpet is an edge a spanning tree lacks.",
           "onscreen": [
             {
               "text": "where the green carpet represents an additional edge that would not be present in a RST",
@@ -256,10 +294,10 @@
           ]
         },
         {
-          "id": "A2-S5",
+          "id": "A2-S6",
           "title": "Rules, not training",
-          "start": 145,
-          "dur": 16,
+          "start": 149,
+          "dur": 15,
           "picture": "The question and the answer as two chat bubbles. Animated rockymine reads them at a desk set; behind him the grid picture.",
           "frame": {
             "image": "film/history/sources/early-experiments/2025-02-11-townside-simplified-grid.png",
@@ -287,16 +325,16 @@
           ]
         },
         {
-          "id": "A2-S6",
+          "id": "A2-S7",
           "title": "The first prototype",
-          "start": 161,
-          "dur": 15,
-          "picture": "Screen pictures of the v0 page \"Random Spanning Tree Visualization\": four trees in four colours fill a grid. Source tag: page as it runs on 28 November 2026.",
+          "start": 164,
+          "dur": 13,
+          "picture": "The picture of 14 February 2025 that he gave a Claude chat: one spanning tree of six nodes in blue, right-angled, on a grid. Then, as a short cut, today's v0 page filling a grid with four coloured trees.",
           "frame": {
-            "image": "film/history/sources/early-experiments/v0-prototype-2025-02/rst-radial-4.png",
-            "sketch": "four coloured spanning trees shaded on a grid"
+            "image": "film/history/sources/early-experiments/claude-links-2026-11-28/2025-02-14-randomspanningtrees3ge872.png",
+            "sketch": "one blue spanning tree of six nodes, right angles, on a grid"
           },
-          "vo": "NARRATOR: The first prototype of the algorithm was a page made with v0 that grew random spanning trees and shaded their cells. It still runs. These pictures were taken in November 2026.",
+          "vo": "NARRATOR: The first prototype was a page made with v0 that grew random spanning trees. This picture of it is from the fourteenth of February 2025.",
           "onscreen": [
             {
               "text": "So the earliest v0 prototype made rsts",
@@ -312,17 +350,45 @@
           "sound": "Light synth pulse.",
           "kind": "record",
           "footage": "exists",
-          "todo": "Optionally record the live page regenerating trees (screen capture).",
+          "todo": "Optionally the live page regenerating trees (screen capture), tagged as today's.",
           "sources": [
             "HISTORY ch. 1",
+            "research/20 §13",
             "sources/early-experiments/v0-prototype-2025-02/"
           ]
         },
         {
-          "id": "A2-S7",
+          "id": "A2-S8",
+          "title": "One turn per path",
+          "start": 177,
+          "dur": 9,
+          "picture": "The Custom Grid Graph rebuilt from its saved code: a 10 by 10 grid, five black cells, the blue cells of a tree between them; the button Generate New Graph pressed twice, a new draw each time.",
+          "frame": {
+            "image": "film/history/sources/early-experiments/claude-artifacts-rendered/2025-02-17-custom-grid-graph.png",
+            "sketch": "a 10 by 10 grid with five black cells joined by blue cells"
+          },
+          "vo": "NARRATOR: Three days later he asked Claude for the same tree in cells, each path allowed one turn.",
+          "onscreen": [
+            {
+              "text": "only one 90 degree turn within the path that connects two nodes",
+              "who": "rockymine, to Claude, 17 February 2025",
+              "source": "research/20 §4"
+            }
+          ],
+          "sound": "Two soft clicks.",
+          "kind": "record",
+          "footage": "exists",
+          "todo": "Screen-record the rebuilt artifact regenerating; tag rebuilt from the saved code, November 2026.",
+          "sources": [
+            "HISTORY ch. 1",
+            "research/20 §4, §13"
+          ]
+        },
+        {
+          "id": "A2-S9",
           "title": "April: matplotlib",
-          "start": 176,
-          "dur": 10,
+          "start": 186,
+          "dur": 9,
           "picture": "The matplotlib figure, pan across its four layouts; the green edges highlighted. Tag: author recalls the tool is not known.",
           "frame": {
             "image": "film/history/sources/early-experiments/2025-04-05-graph-layouts-matplotlib.png",
@@ -351,16 +417,16 @@
           ]
         },
         {
-          "id": "A2-S8",
+          "id": "A2-S10",
           "title": "May: a Claude artifact",
-          "start": 186,
-          "dur": 15,
+          "start": 195,
+          "dur": 14,
           "picture": "The tablet screenshot of the Claude artifact, its status bar time visible, then a zoom to the grey strip marked VOID with dashed red crossings. Cut to a card of Pillars' credits with the line naming the model.",
           "frame": {
             "image": "film/history/sources/early-experiments/2025-05-24-claude-chat-level-design-generator.jpg",
             "sketch": "two teams either side of a grey VOID strip"
           },
-          "vo": "NARRATOR: In May, at 01:39 on a Saturday, a Claude chat drew two teams with a strip of void between them. Five days later his blitz map Pillars went up with a model in its credits.",
+          "vo": "NARRATOR: In May, at 01:39 one Saturday, a Claude chat drew two teams with a strip of void between them. Five days later Ruediger committed his map Pillars, with a model in its credits.",
           "onscreen": [
             {
               "text": "Interactive Level Design Visualizer",
@@ -384,16 +450,16 @@
           ]
         },
         {
-          "id": "A2-S9",
+          "id": "A2-S11",
           "title": "August: an argument about symmetry",
-          "start": 201,
-          "dur": 17,
+          "start": 209,
+          "dur": 16,
           "picture": "Prompt-a-Map style: animated rockymine at a screen in the studio set; the v0 chat's lines pop up as his messages, the first one stern, the last one relieved.",
           "frame": {
             "image": null,
             "sketch": "rockymine character typing at a glowing screen, chat bubbles"
           },
-          "vo": "NARRATOR: In August he went back to v0 and gave the app its name. Most of the chat is an argument about symmetry. ROCKYMINE (his message, read): I never asked for 'Independent Sides' Mode. This does not even make sense. Great. It finally works.",
+          "vo": "NARRATOR: In August he wrote his own three-by-three grid. v0 ported ChatGPT's version of it, after an argument about symmetry. ROCKYMINE (his message, read): I never asked for 'Independent Sides' Mode. This does not even make sense. Great. It finally works.",
           "onscreen": [
             {
               "text": "Capture the Wool Layout Generator",
@@ -417,47 +483,48 @@
           "todo": "Animate rockymine on the screen set; chat bubbles from the v0 chat text.",
           "sources": [
             "HISTORY ch. 1",
+            "research/20 §13",
             "sources/early-experiments/v0-chat-2025-08-16.md"
           ]
         },
         {
-          "id": "A2-S10",
+          "id": "A2-S12",
           "title": "September: Gemini's app",
-          "start": 218,
-          "dur": 15,
-          "picture": "Screen pictures of the AI Studio app: Generator tab with nodes, lanes and dashed void crossings for two teams, then four.",
+          "start": 225,
+          "dur": 13,
+          "picture": "The AI Studio app \"Minecraft CTW Map Generator\", first opened on 25 September 2025: a mirrored layout of nodes, lanes and dashed void crossings for two teams on a 3 by 3 grid of zones.",
           "frame": {
-            "image": "film/history/sources/early-experiments/aistudio-ctw-map-generator-2025/01-generator-two-teams.png",
-            "sketch": "AI Studio generator: two teams, nodes, dashed void crossings"
+            "image": "film/history/sources/early-experiments/aistudio-apps-2026-11-28/2025-09-25-minecraft-ctw-map-generator.jpg",
+            "sketch": "AI Studio generator: two mirrored teams, nodes, dashed void crossings"
           },
-          "vo": "NARRATOR: In September the same grid and the same symmetry modes came back, in an app Gemini wrote. The app calls no model. A seeded generator makes the layouts.",
+          "vo": "NARRATOR: In September the grid became a written requirement, and the next day an app Gemini wrote. The app calls no model. A seeded generator makes the layouts.",
           "onscreen": [
             {
               "text": "it was made using gemini. I kind of came up with some algorithmic steps for creating the layouts and it simply made it",
-              "who": "rockymine, to a map developer",
+              "who": "rockymine, to the map developer",
               "source": "research/17"
             }
           ],
           "sound": "",
           "kind": "record",
           "footage": "exists",
-          "todo": "",
+          "todo": "Tag the picture as the app photographed running on 28 November 2026.",
           "sources": [
             "HISTORY ch. 1",
-            "sources/early-experiments/aistudio-ctw-map-generator-2025/"
+            "sources/early-experiments/aistudio-apps-2026-11-28/"
           ]
         },
         {
-          "id": "A2-S11",
+          "id": "A2-S13",
           "title": "Ruediger's question",
-          "start": 233,
-          "dur": 17,
+          "start": 238,
+          "dur": 14,
           "picture": "Animated Ruediger, his real skin, on a bench reading a phone; the German line appears as a chat bubble with an English subtitle.",
           "frame": {
             "image": null,
             "sketch": "Ruediger character on a bench reading his phone"
           },
-          "vo": "NARRATOR: Ruediger, who made the Annealing maps with him, saw a screenshot and wrote, in German, that he wondered when somebody would scan in all the maps and have an AI make a map of its own from the data.",
+          "vo": "NARRATOR: Ruediger, who made the Annealing maps with him, saw a screenshot and wondered, in German, when somebody would scan in all the maps and have an AI make one from the data.",
           "onscreen": [
             {
               "text": "ich frag mich ja wann der erste alle maps eincannt und ne ki anhand der daten eine eigene map erstellen lässt",
@@ -475,21 +542,21 @@
           ]
         },
         {
-          "id": "A2-S12",
+          "id": "A2-S14",
           "title": "Can you tell me what this hex file says?",
-          "start": 250,
-          "dur": 14,
+          "start": 252,
+          "dur": 13,
           "picture": "Columns of hex bytes in a hex editor's layout, 0A 00 09 53 63 68 65 6D 61 74 69 63 and on; as the narration runs, runs of bytes light up and resolve into their names, Schematic, Width, Length, Height, Materials, Alpha, Blocks. The question appears as a chat bubble to Claude.",
           "frame": {
             "image": null,
             "sketch": "hex editor columns of bytes, the names Schematic, Width, Height and Alpha lit up in them"
           },
-          "vo": "NARRATOR: That autumn a friend from school, a game developer, helped him write an editor of his own. They opened a schematic file in a hex editor and pasted the bytes to Claude.",
+          "vo": "NARRATOR: In October a friend from school, a game developer, helped him start an editor. They gave Claude the bytes of a schematic file, then asked for code that writes one.",
           "onscreen": [
             {
               "text": "Can you tell me what this hex file says?",
-              "who": "rockymine and a friend, to Claude",
-              "source": "account §26"
+              "who": "rockymine, to Claude, 8 October 2025",
+              "source": "research/20 §13"
             },
             {
               "text": "Based on this information can you write me a parser?",
@@ -498,41 +565,75 @@
             }
           ],
           "sound": "A soft data chatter under the bytes.",
-          "kind": "author recalls",
+          "kind": "record",
           "footage": "animate",
-          "todo": "Animate the 257 bytes kept in the long message, decoded in research/20 §9; screenshot from the author of the parser chat (link in research/20 §1). The friend is not named in any frame or credit.",
+          "todo": "Animate the 257 bytes of the chat of 8 October 2025 (sources/early-experiments/claude-links-2026-11-28/share_013e84a5.txt), decoded in research/20 §9. The friend is not named in any frame or credit.",
           "sources": [
             "HISTORY ch. 2",
-            "research/20 §9",
+            "research/20 §9, §13",
             "account §26"
           ]
         },
         {
-          "id": "A2-S13",
+          "id": "A2-S15",
+          "title": "Thick lines",
+          "start": 265,
+          "dur": 11,
+          "picture": "Screen pictures of his AI Studio apps of October 2025 in date order, each held a beat: the Smart Map Editor of 6 October, an empty grid split by a dashed mirror line; then the Thick Line Grid Preview of 12 October, one line drawn with a square, a diamond and a disc brush.",
+          "frame": {
+            "image": "film/history/sources/early-experiments/aistudio-apps-2026-11-28/2025-10-12-thick-line-grid-preview.jpg",
+            "sketch": "one line on a 20 by 20 grid drawn three ways, with square, diamond and disc brushes"
+          },
+          "vo": "NARRATOR: Beside it, Gemini built him small apps. On the day the editor first wrote a schematic, one showed how thick a line of blocks could be.",
+          "onscreen": [
+            {
+              "text": "Thick Line Variations on a 20×20 Grid",
+              "who": "the app, 12 October 2025",
+              "source": "sources/early-experiments/aistudio-apps-2026-11-28/"
+            }
+          ],
+          "sound": "",
+          "kind": "record",
+          "footage": "exists",
+          "todo": "Open on 2025-10-06-smart-map-editor-for-game-designers.jpg, end on the thick-line picture; tag photographed running on 28 November 2026.",
+          "sources": [
+            "HISTORY ch. 2",
+            "sources/early-experiments/aistudio-apps-2026-11-28/"
+          ]
+        },
+        {
+          "id": "A2-S16",
           "title": "Blocks without hands",
-          "start": 264,
-          "dur": 17,
+          "start": 276,
+          "dur": 15,
           "picture": "The 4 November picture in game: two grey stone landmasses facing each other across a gap. A slow drift across it, as if flying.",
           "frame": {
             "image": "film/history/sources/early-experiments/2025-11-04-first-okay-layout-in-game.png",
             "sketch": "two grey stone landmasses across a gap, in game"
           },
-          "vo": "NARRATOR: The editor was written in C#. Within two days a drawn graph came out as blocks. On the fourth of November the first layout he thought was okay stood in a world.",
-          "onscreen": [],
+          "vo": "NARRATOR: The editor was written in C#. Within two days a drawn graph came out as blocks. On the fourth of November the first layout he liked stood in a world. Then a model fixed its rendering.",
+          "onscreen": [
+            {
+              "text": "ki hat gerade alle meine probleme gefixt und jetzt muss ich das irgendwie alles nachvollziehen",
+              "who": "rockymine, to Ruediger, 5 November 2025",
+              "source": "research/15 §6"
+            }
+          ],
           "sound": "Wind over the void.",
           "kind": "record",
           "footage": "exists",
-          "todo": "",
+          "todo": "German line with an English subtitle.",
           "sources": [
             "HISTORY ch. 2",
-            "research/18"
+            "research/18",
+            "research/15 §6"
           ]
         },
         {
-          "id": "A2-S14",
+          "id": "A2-S17",
           "title": "A winter of matches",
-          "start": 281,
-          "dur": 13,
+          "start": 291,
+          "dur": 12,
           "picture": "The player-position trace, a blue cloud that is a map, dissolving into the chart of logged matches by day.",
           "frame": {
             "image": "film/history/sources/early-experiments/2026-player-position-trace.png",
@@ -561,16 +662,44 @@
           ]
         },
         {
-          "id": "A2-S15",
+          "id": "A2-S18",
+          "title": "An island with a hole",
+          "start": 303,
+          "dur": 10,
+          "picture": "The Minecraft Island Hull Visualizer of 2 January 2026: one island drawn four ways, voxel outline, greedy sequence, convex hull, Douglas-Peucker, and the status line reporting an internal void.",
+          "frame": {
+            "image": "film/history/sources/early-experiments/aistudio-apps-2026-11-28/2026-01-02-minecraft-island-hull-visualizer.jpg",
+            "sketch": "one island outlined four ways, a hole in its middle"
+          },
+          "vo": "NARRATOR: Over the winter he tried to turn islands into outlines. Islands with a hole beat every algorithm the models offered.",
+          "onscreen": [
+            {
+              "text": "die idee hatte ich, nicht die dumme ai xd",
+              "who": "rockymine, to Ruediger, 26 January 2026",
+              "source": "research/15 §6"
+            }
+          ],
+          "sound": "",
+          "kind": "record",
+          "footage": "exists",
+          "todo": "German line with an English subtitle; the idea in it, the bounding box with the void filtered out, is his account (account §30).",
+          "sources": [
+            "HISTORY ch. 2, 3",
+            "research/15 §6",
+            "account §30"
+          ]
+        },
+        {
+          "id": "A2-S19",
           "title": "Back at the graph",
-          "start": 294,
-          "dur": 13,
+          "start": 313,
+          "dur": 10,
           "picture": "Matched dissolve from \"Island Triangulation Detail View\" to \"Simplified Skeleton Detail View\": nine islands become triangles, then a graph.",
           "frame": {
             "image": "film/history/sources/early-experiments/2026-01-simplified-skeleton-detail.png",
             "sketch": "nine islands reduced to a skeleton graph"
           },
-          "vo": "NARRATOR: Claude wrote scripts that found the islands, cut them into triangles and thinned them to a skeleton. In his words, there they were, back at the graph idea.",
+          "vo": "NARRATOR: Claude's scripts cut the islands into triangles and thinned them to a skeleton. In his words, there they were, back at the graph idea.",
           "onscreen": [
             {
               "text": "da sind wir dann wieder bei der Graph-Idee gewesen",
@@ -588,16 +717,16 @@
           ]
         },
         {
-          "id": "A2-S16",
+          "id": "A2-S20",
           "title": "Stowaways",
-          "start": 307,
-          "dur": 14,
+          "start": 323,
+          "dur": 13,
           "picture": "Prompt-a-Map style: a map at 0,0 seen from above, the camera pulls back and back until a second island appears far to the west, alone in the void; a small label pops up over it, \"stowaway\". Cut to the commit line.",
           "frame": {
             "image": null,
             "sketch": "one map at 0,0 and, far off in the void, a lone island labelled stowaway"
           },
-          "vo": "NARRATOR: Drawing every map block by block turned up islands with no business there: an old Agrostid far to the west, and, he recalls, practically a second copy of another map. Sam called them stowaways.",
+          "vo": "NARRATOR: Drawing every map turned up islands with no business there: an old Agrostid far to the west and, he recalls, almost a whole second map. Sam called them stowaways.",
           "onscreen": [
             {
               "text": "Agrostid: remove stowaway",
@@ -621,9 +750,9 @@
           ]
         },
         {
-          "id": "A2-S17",
+          "id": "A2-S21",
           "title": "If we simply reverted the pipeline",
-          "start": 321,
+          "start": 336,
           "dur": 15,
           "picture": "The 20 March Claude Code screenshot; the camera finds his message and stops on the last sentence.",
           "frame": {
@@ -656,14 +785,14 @@
     {
       "id": "A3",
       "title": "The grey boxes",
-      "start": 336,
+      "start": 351,
       "dur": 221,
       "summary": "June and July 2026: the C# studio, the first map.xml nobody wrote, the squared-paper morning of 2 July and the evening that followed, told from the 59-minute recording, and a week later the tablet sketches from which the generator's shapes were named.",
       "scenes": [
         {
           "id": "A3-S1",
           "title": "The third rewrite",
-          "start": 336,
+          "start": 351,
           "dur": 23,
           "picture": "Three windows slide in one after another: the analysis's map viewer, the Python studio, the C# studio in the browser. Model names appear as small logos beside each commit date.",
           "frame": {
@@ -691,7 +820,7 @@
         {
           "id": "A3-S2",
           "title": "The first XML nobody wrote",
-          "start": 359,
+          "start": 374,
           "dur": 22,
           "picture": "Animated rockymine and Ruediger at the studio set; a map.xml scrolls on a big screen. Cut to a match-record graphic: three maps uploaded at 21:47, played from 21:51.",
           "frame": {
@@ -707,7 +836,7 @@
             },
             {
               "text": "For which I did not write up any coordinates",
-              "who": "rockymine, to a map developer",
+              "who": "rockymine, to the map developer",
               "source": "research/17"
             }
           ],
@@ -724,7 +853,7 @@
         {
           "id": "A3-S3",
           "title": "The squared-paper morning",
-          "start": 381,
+          "start": 396,
           "dur": 26,
           "picture": "The phone photo of the drawing, then the model's first world beside it with the staircase where the sheet has an H, then the corrected world. Clock captions: 07:37, 08:45, 09:09.",
           "frame": {
@@ -756,7 +885,7 @@
         {
           "id": "A3-S4",
           "title": "Before he looked",
-          "start": 407,
+          "start": 422,
           "dur": 15,
           "picture": "His messages to TTtie as chat bubbles over a still of the three Base zips.",
           "frame": {
@@ -793,7 +922,7 @@
         {
           "id": "A3-S5",
           "title": "Why is that void?",
-          "start": 422,
+          "start": 437,
           "dur": 25,
           "picture": "The recording, minutes 0-14: four players walk the Base maps on the development server. Picture-in-picture caption: mapdev, 19:40 UTC.",
           "frame": {
@@ -820,7 +949,7 @@
         {
           "id": "A3-S6",
           "title": "This moment for myself",
-          "start": 447,
+          "start": 462,
           "dur": 18,
           "picture": "The recording: the author's view standing still on a grey island, looking out over the void.",
           "frame": {
@@ -847,7 +976,7 @@
         {
           "id": "A3-S7",
           "title": "Room for the imagination",
-          "start": 465,
+          "start": 480,
           "dur": 14,
           "picture": "The recording around minute 20; inset, a render of Base 2-Wool, nothing but stone.",
           "frame": {
@@ -874,7 +1003,7 @@
         {
           "id": "A3-S8",
           "title": "Hide our crimes",
-          "start": 479,
+          "start": 494,
           "dur": 20,
           "picture": "The recording, minutes 33-40, sped up with a running clock; then the #maps-changelog row of 711e539 slides in.",
           "frame": {
@@ -907,7 +1036,7 @@
         {
           "id": "A3-S9",
           "title": "Three out of four",
-          "start": 499,
+          "start": 514,
           "dur": 22,
           "picture": "The three matches on server-2 from the recording, with the match-record numbers captioned; the poll on screen, then the chat line.",
           "frame": {
@@ -944,7 +1073,7 @@
         {
           "id": "A3-S10",
           "title": "Back to the normal maps",
-          "start": 521,
+          "start": 536,
           "dur": 8,
           "picture": "Base 4-Team's last seconds in the recording, then the next map loading; cut to black.",
           "frame": {
@@ -970,7 +1099,7 @@
         {
           "id": "A3-S11",
           "title": "Tetris pieces",
-          "start": 529,
+          "start": 544,
           "dur": 28,
           "picture": "The tablet sketch of 8 July, hatched wool lanes each ending in a square with a dot, dissolving into the coloured sheet where every lane ends in a W. Then chat bubbles over it, German with English subtitles, and last his box line over the coloured shapes.",
           "frame": {
@@ -1015,14 +1144,14 @@
     {
       "id": "A4",
       "title": "Slop Sunday",
-      "start": 557,
+      "start": 572,
       "dur": 211,
       "summary": "August and September 2026: odd experiments, the first boards no person laid out, the agent that was confidently wrong, the line-up map, Millrace left and right, the test evenings Ruediger named, the forum thread against them, and the largest and last evening.",
       "scenes": [
         {
           "id": "A4-S1",
           "title": "The walking room",
-          "start": 557,
+          "start": 572,
           "dur": 20,
           "picture": "Real render of Wandering U from above; an animated wool room slides along the U while a character inside it is left standing on air, then falls.",
           "frame": {
@@ -1050,7 +1179,7 @@
         {
           "id": "A4-S2",
           "title": "Not the AI map",
-          "start": 577,
+          "start": 592,
           "dur": 17,
           "picture": "No Blocks Placed's credits as an end-roll card, then the administrator's assumption and his answer as chat bubbles.",
           "frame": {
@@ -1083,7 +1212,7 @@
         {
           "id": "A4-S3",
           "title": "Like fully ai",
-          "start": 594,
+          "start": 609,
           "dur": 18,
           "picture": "Fifteen render thumbnails fan out as cards; two lift out, Thornwake and Viridian, and Viridian fills the frame, green with slime.",
           "frame": {
@@ -1116,7 +1245,7 @@
         {
           "id": "A4-S4",
           "title": "Confident, measured and wrong",
-          "start": 612,
+          "start": 627,
           "dur": 18,
           "picture": "Animated: the machine from Prompt-a-Map stamps UNWINNABLE on a floating monument; a second stamp, WITHDRAWN, lands on top. Real render of a destroy objective above the ground behind it.",
           "frame": {
@@ -1137,7 +1266,7 @@
         {
           "id": "A4-S5",
           "title": "The line-up",
-          "start": 630,
+          "start": 645,
           "dur": 20,
           "picture": "Ashfall Scar's objective render; a slow pan along the line from spawn to spawn, each objective labelled as the pan passes it.",
           "frame": {
@@ -1170,7 +1299,7 @@
         {
           "id": "A4-S6",
           "title": "Millrace, left and right",
-          "start": 650,
+          "start": 665,
           "dur": 25,
           "picture": "Split screen: the model's Millrace and the version the two finished, same camera; a wipe between them.",
           "frame": {
@@ -1202,7 +1331,7 @@
         {
           "id": "A4-S7",
           "title": "Very human maps",
-          "start": 675,
+          "start": 690,
           "dur": 20,
           "picture": "A data graphic built from the match record: each evening a row of map cards in the order played, players per match as bar heights. Commit messages appear as stamps.",
           "frame": {
@@ -1234,7 +1363,7 @@
         {
           "id": "A4-S8",
           "title": "Slop Sunday",
-          "start": 695,
+          "start": 710,
           "dur": 22,
           "picture": "Kilnholt Cut's render; the camera dives into its causeway and through the corridor in it. Caption: 13 September, eleven maps.",
           "frame": {
@@ -1266,7 +1395,7 @@
         {
           "id": "A4-S9",
           "title": "stop AI maps from being played at all",
-          "start": 717,
+          "start": 732,
           "dur": 28,
           "picture": "Text cards only, white on black, each tagged with a role, never a name or an avatar: the title, the opener's question, a staff answer, one player who loved a map, and his answer.",
           "frame": {
@@ -1313,7 +1442,7 @@
         {
           "id": "A4-S10",
           "title": "The last evening",
-          "start": 745,
+          "start": 760,
           "dur": 23,
           "picture": "The announcement screenshot, then the reactions counted up one by one, the skull to thirteen. Cut to two match results: winners Claude, winners Anti-Slop.",
           "frame": {
@@ -1348,14 +1477,14 @@
     {
       "id": "A5",
       "title": "A whole different class of map",
-      "start": 768,
+      "start": 783,
       "dur": 145,
       "summary": "October 2026: the overnight question that started freeform, Riftwater by morning, a library and a grammar in two days, the staff at the viewing who took the boards for touched-up work, and the decision to pause.",
       "scenes": [
         {
           "id": "A5-S1",
           "title": "What if",
-          "start": 768,
+          "start": 783,
           "dur": 25,
           "picture": "Night. Animated rockymine at the screen set, dictating; the words appear as a transcript. A last line adds a tractor, which the set briefly shows.",
           "frame": {
@@ -1387,7 +1516,7 @@
         {
           "id": "A5-S2",
           "title": "By morning",
-          "start": 793,
+          "start": 808,
           "dur": 18,
           "picture": "Riftwater's iso render, a slow crane down onto the town. Caption 05:42.",
           "frame": {
@@ -1414,7 +1543,7 @@
         {
           "id": "A5-S3",
           "title": "Twenty boards in a day",
-          "start": 811,
+          "start": 826,
           "dur": 17,
           "picture": "Quick cuts of freeform renders, one per beat: Lantern Pass, Lantern Drop, Loomfall, Spark, Curio Square.",
           "frame": {
@@ -1435,7 +1564,7 @@
         {
           "id": "A5-S4",
           "title": "A grammar from Brittlebush",
-          "start": 828,
+          "start": 843,
           "dur": 17,
           "picture": "Brittlebush III's render; a grid of 5x5 fields draws itself over it in three colours.",
           "frame": {
@@ -1467,7 +1596,7 @@
         {
           "id": "A5-S5",
           "title": "Touched up",
-          "start": 845,
+          "start": 860,
           "dur": 30,
           "picture": "The observer chat screenshots, line by line, over Hollowcrown's render; each line arrives with a chat sound.",
           "frame": {
@@ -1515,7 +1644,7 @@
         {
           "id": "A5-S6",
           "title": "Thirty minutes to an hour",
-          "start": 875,
+          "start": 890,
           "dur": 18,
           "picture": "chat-4 over the Hollow Mesa render; a clock face spins half a turn, then a whole one.",
           "frame": {
@@ -1552,7 +1681,7 @@
         {
           "id": "A5-S7",
           "title": "Too good",
-          "start": 893,
+          "start": 908,
           "dur": 20,
           "picture": "Animated rockymine and Ruediger on the edge of a freeform board at dusk, sitting; the camera pulls back. Tag: author recalls.",
           "frame": {
@@ -1581,14 +1710,14 @@
     {
       "id": "A6",
       "title": "Just having Claude follow along",
-      "start": 913,
+      "start": 928,
       "dur": 192,
       "summary": "October and November 2026: agents fail to compose his mountain sketch, he builds the map by hand, the agents are put to reading it, players ask whether it is AI, the freeform boards finally reach the public servers, and the studio stands in the browser.",
       "scenes": [
         {
           "id": "A6-S1",
           "title": "Every check passed",
-          "start": 913,
+          "start": 928,
           "dur": 22,
           "picture": "Animated: the Prompt-a-Map machine presents a version of the mountain map on a plinth; a ramp on it runs off into the void and a character walks off it. Stamp: REJECTED, then the next version.",
           "frame": {
@@ -1620,7 +1749,7 @@
         {
           "id": "A6-S2",
           "title": "The map he built",
-          "start": 935,
+          "start": 950,
           "dur": 28,
           "picture": "The hand-built half: whole from above, then a slow descent into the valley and along the routes, one render per route.",
           "frame": {
@@ -1648,7 +1777,7 @@
         {
           "id": "A6-S3",
           "title": "Not a design",
-          "start": 963,
+          "start": 978,
           "dur": 18,
           "picture": "Render of the wool lookout from the valley; the study's labels for spaces appear and fade, too many to read.",
           "frame": {
@@ -1676,18 +1805,18 @@
         {
           "id": "A6-S4",
           "title": "Still not AI",
-          "start": 981,
+          "start": 996,
           "dur": 20,
           "picture": "Render of the facade and core; his message appears in a chat bubble at the bottom of the frame.",
           "frame": {
             "image": "film/history/renders/hand-built/05-facade-and-core.jpg",
             "sketch": "the bunker facade with the core set in it"
           },
-          "vo": "NARRATOR: On the twenty-fifth of November he sent its layers to a map developer, with a note. ROCKYMINE (his message, read): Note that it still is not AI. Just having claude follow along.",
+          "vo": "NARRATOR: On the twenty-fifth of November he sent its layers to the map developer, with a note. ROCKYMINE (his message, read): Note that it still is not AI. Just having claude follow along.",
           "onscreen": [
             {
               "text": "Note that it still is not AI. Just having claude follow along.",
-              "who": "rockymine, to a map developer",
+              "who": "rockymine, to the map developer",
               "source": "research/17"
             }
           ],
@@ -1703,7 +1832,7 @@
         {
           "id": "A6-S5",
           "title": "Is it AI?",
-          "start": 1001,
+          "start": 1016,
           "dur": 22,
           "picture": "The author's own gameplay on the hand-built map, players running the underground lane. Tag: author recalls.",
           "frame": {
@@ -1724,7 +1853,7 @@
         {
           "id": "A6-S6",
           "title": "The arcade evening",
-          "start": 1023,
+          "start": 1038,
           "dur": 22,
           "picture": "The author's gameplay of Lantern Pass, runners against shooters; match-record caption. Then quick stills of the other four boards.",
           "frame": {
@@ -1751,7 +1880,7 @@
         {
           "id": "A6-S7",
           "title": "pgmstudio.de",
-          "start": 1045,
+          "start": 1060,
           "dur": 25,
           "picture": "The author's screen recording of the studio in the browser: a layout drawn from nothing, the world appearing. His animated character sits beside the window.",
           "frame": {
@@ -1778,7 +1907,7 @@
         {
           "id": "A6-S8",
           "title": "What belongs",
-          "start": 1070,
+          "start": 1085,
           "dur": 20,
           "picture": "rockymine and Ruediger, their real skins, stand on the hand-built map's floor; the camera rises over the walls to the whole half.",
           "frame": {
@@ -1805,7 +1934,7 @@
         {
           "id": "A6-S9",
           "title": "made by",
-          "start": 1090,
+          "start": 1105,
           "dur": 15,
           "picture": "The observer sign from the cold open, now filled in: made by rockymine and Ruediger_LP. Then the credits, with the models named among them.",
           "frame": {

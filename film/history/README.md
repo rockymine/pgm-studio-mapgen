@@ -12,7 +12,7 @@ holds, what the **author recalls**, and what is **inference**.
    (the first three cover the time before the studio, to June 2026), then what counts as an AI map, the tests match by match, what players and staff said, what the hand-built map shows, and
    what remains open. Start here.
 2. **`timeline.md`** — one table of dated events, each with its source and its kind (record, account, inference).
-3. **`author-account-2026-11-27.md`** — the author's account in twenty-six instalments of 27 and 28 November, with the
+3. **`author-account-2026-11-27.md`** — the author's account in thirty instalments of 27 and 28 November, with the
    note-taker's corrections. Later instalments and the corrections supersede earlier ones.
 4. **`research/16-the-first-test-recording-and-the-match-api.md`** — the recording of 2 July and the server's match API,
    which documents every test evening; with `sources/match-status/api-matches-not-in-match-status.csv`.
@@ -27,7 +27,9 @@ holds, what the **author recalls**, and what is **inference**.
 8. **`research/20-the-earliest-chats-2024-2025.md`** — the twenty-sixth instalment, his long message of the earliest
    chats, read item by item and checked: the Claude canvas of 30 August 2024, the ChatGPT conversation that wrote the
    first spanning trees, 17 February and 24 May 2025 against the v0 page and the tablet screenshot, Pillars and its
-   "Claude Sonnet 4" credit of 29 May 2025, and the hex dump decoded against MinecraftLayoutEditor's schematic writer.
+   "Claude Sonnet 4" credit of 29 May 2025, and the hex dump decoded against MinecraftLayoutEditor's schematic writer;
+   then §13, the nine claude.ai links opened in his browser and the chats behind them, his ChatGPT account and his AI
+   Studio apps, which date every step of 2024–2025 and correct the file where it guessed.
 9. **`research/12-who-decided-what.md`** — every map split into seven decisions, who decided each and what executed it;
    the categories of "AI map".
 10. **`research/13`, `15`** — the `#match-status` log and the zips sent for each evening, the readings the API confirmed.
@@ -59,7 +61,13 @@ holds, what the **author recalls**, and what is **inference**.
     eight pictures of April 2025 to March 2026 (account §18, §20) and the v0 chat of 16 August 2025 read from his link,
     the chart of the logged capture-the-wool matches of 18 January to 8 March 2026 with its summed table (account §21),
     and `2026-11-28-long-message-earliest-chats.txt`, his own compilation of his earliest chats in German with the English
-    chats pasted in, kept whole (account §26; research/20), whose nine claude.ai links could not be opened from here;
+    chats pasted in, kept whole (account §26; research/20), whose nine claude.ai links were opened in his browser on 28
+   November: `claude-links-2026-11-28/` keeps the three shared chats and six artifacts as text, the two pictures of the
+   chat of 30 August 2024 (Townside Mini, Outback Mini), the v0 page's picture of 14 February 2025 and two indexes, of 60
+   Claude chats and 49 ChatGPT chats about maps (research/20 §13); `aistudio-apps-2026-11-28/`, his eight AI Studio map
+   apps of 25 September 2025 to 2 January 2026 with six pictures of them running; and `claude-artifacts-rendered/`, the
+   layout canvas of 30 August 2024 and the grid graph of 17 February 2025 built again from their saved code, three
+   pictures;
     `july-2026-shapes/`, his two tablet sketches of 8 July 2026 and four screenshots of his messages with Ruediger of
     9–11 July, transcribed in its README (account §25);
     and `slop-sunday-announcement/`, Ruediger's announcement of 27 September 2026 with its reactions (account §19).
@@ -71,9 +79,9 @@ holds, what the **author recalls**, and what is **inference**.
 
 ## Outline and storyboard
 
-`OUTLINE.md` is the film's outline: logline and thesis, six acts adding to 18 min 25 s with an 8 min 16 s cut, the
+`OUTLINE.md` is the film's outline: logline and thesis, six acts adding to 18 min 40 s with an 8 min 28 s cut, the
 through-lines, the narration, what must be produced and the decisions put to the author. `storyboard.json` is the
-first storyboard, 58 scenes with timings, pictures, key frames, narration, on-screen quotes with their sources and a
+first storyboard, 62 scenes with timings, pictures, key frames, narration, on-screen quotes with their sources and a
 record, author-recalls, inference or staged tag per scene; every quote and number in it is one `HISTORY.md` carries.
 
 ## What is settled
@@ -94,8 +102,8 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
 - Kuusepuu CTC is an ordinary destroy map with a cake objective, played three times on 27–28 July (account §6;
   research/16). Wandering U was played once, on 6 August (research/16). No Blocks Placed was played on 7 August, and was
   drawn by the author with Ruediger (research/16, research/17).
-- The graph idea is the oldest algorithm in the record: ChatGPT's spanning trees written to his steps, undated and most
-  probably before February 2025 (research/20 §3), a spanning tree with cycle edges and cut-offs on 11 February 2025, a
+- The graph idea is the oldest algorithm in the record: ChatGPT's spanning trees written to his steps on 7 February
+  2025 (research/20 §3, §13), a spanning tree with cycle edges and cut-offs on 11 February 2025, a
   matplotlib graph on 5 April 2025, a skeleton graph in CTWAnalysis from 2 February 2026, and `FannedGraph` in the
   studio from 2 July 2026; it was not dropped in 23 minutes (sources/early-experiments/; research/08, research/18).
   Freeform began on 7 October from the author's "what if" message (sessions/00, sessions/01).
@@ -112,15 +120,28 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   an hour after a single-file version in the studio; the link went to Ruediger at 22:28 UTC (research/19).
 - The teaching files began on 5 July 2026 in `tools/seeds/teaching/`, with build-interface, frontline and middle
   examples (research/19). The studio first wrote shops on 12 September 2026 (research/19).
-- The earliest item is a Claude chat of 30 August 2024, by the author's date: a description of capture the wool, map
-  concepts, and a canvas on which to mark Woolroom, Spawn, Buildable Void and Lane (account §26; research/20 §2).
-- The first algorithms in code were ChatGPT's, from his prompts, in a conversation he pasted into Claude on 15 August
-  2025; the steps are his (research/20 §3).
-- The first prototype of the algorithm was a v0 page of February 2025 that built spanning trees; a Claude artifact of 17
-  February coloured a tree's cells (year inferred); a Claude chat artifact of 24 May 2025, first a Python script he
-  kept, drew two teams, lanes and a void strip; a v0 chat of 16 August 2025 named the "Capture the Wool Layout Generator",
+- The earliest chat about making maps by machine is a Claude chat of 17:34–18:32 UTC on 30 August 2024, by its own
+  timestamps: a description of capture the wool, Claude's "Floating Archipelago", his "Islands are not that good for
+  gameplay.", two of his maps to read (Townside Mini and Outback Mini, named by the author), an ASCII reading of them and
+  a canvas on which to mark Woolroom, Spawn, Buildable Void and Lane, which runs again from its saved code (research/20
+  §2, §13; account §28). A ChatGPT chat of 24 July 2023 had plotted a map's regions, for analysis.
+- The first algorithms in code were ChatGPT's, from his prompts, in "Minecraft PvP Island Layout" of 7 February 2025,
+  13:57–14:41 UTC, which he pasted into Claude on 15 August 2025; the steps are his (research/20 §3, §13).
+- The 3 × 3 grid was his own specification, written on 15 August 2025 to ChatGPT and Claude; v0's generator of 16
+  August is a "TypeScript port" of the ChatGPT version, whose frontline gaps it carries, so the v0 attachment was most
+  probably that script (inference); on 24 September Claude and ChatGPT wrote the grid up as requirements, and on 25
+  September the AI Studio app "Minecraft CTW Map Generator" was first opened, three days before `CTW-Layout-Generator`'s
+  first commit (research/20 §13).
+- His AI Studio map apps run from 25 September 2025 to 2 January 2026: the generator, four editors of 5–7 October, a
+  "Schematic Designer" and a "Thick Line Grid Preview" of 12 October, and the "Minecraft Island Hull Visualizer" of 2
+  January 2026, the first picture of the island-with-a-hole problem. The links of 28 September (to the map developer)
+  and 6–7 October (to the map developer and Ruediger) are the generator and the CTW Smart Map Editor, migrated with new
+  ids on 28 November 2026 (`sources/early-experiments/aistudio-apps-2026-11-28/`).
+- The first prototype of the algorithm was a v0 page of February 2025 that built spanning trees; its picture of 14 February 2025 survives in a
+  Claude chat; a Claude artifact of 17 February 2025 coloured a tree's cells; a Claude chat artifact of the night of 23 to 24 May 2025, first a
+  Python script he kept, drew two teams, lanes and a void strip; a v0 chat of 16 August 2025 named the "Capture the Wool Layout Generator",
   whose 3×3 grid, row-independent columns and mirror/rotate modes reappear in `CTW-Layout-Generator` of 28 September
-  2025, with no shared code shown (sources/early-experiments/; research/01).
+  2025, which shares the specification and no code (sources/early-experiments/; research/01).
 - The logging collected 2,450 matches on 46 days from 18 January to 8 March 2026 by the chart's daily table (read off a
   picture), against 2,452 processed in CTWAnalysis; the author remembers more (about 4,000, then 3700, then "maybe 2700")
   and says the repository may be out of date. Three matches on ordinary capture-the-wool maps ran past three hours
@@ -147,25 +168,32 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   Pass, Loomfall, Lantern Drop, Spark, Curio Square (account §14–§16).
 - The forum thread of 20–24 September, "stop AI maps from being played at all", is the one public argument about the
   maps (research/17).
-- Claude was used from 30 August 2024, in chat artifacts (account §26); its earliest picture is of 24 May 2025
-  (sources/early-experiments/); Claude Code wrote most of CTWAnalysis from February 2026 (research/18).
-- His first use of a model for a map XML was Claude on Pillars, 29 May 2025; the map's credits named "Claude Sonnet 4"
-  for "intelligence" from that evening to 13 June 2026 (research/20 §10).
-- The schematic code began with a WorldEdit schematic of nine bedrock blocks read in a hex editor with a school and
-  university friend, not named, and given to Claude with the NBT specification; the parser came in JavaScript, then
-  C#; what was committed is the writer of 12 October 2025 (`d961f6a`), and the repository never had a schematic reader
-  (research/20 §9).
+- Claude was used from 30 August 2024, in chat artifacts (research/20 §13); the earliest picture of its work taken at
+  the time is of 24 May 2025 (sources/early-experiments/); Claude Code wrote most of CTWAnalysis from February 2026 (research/18).
+- His first use of a model for a map XML was Claude on Pillars, in a chat of 28–29 May 2025; Ruediger, who commits for
+  him as a builder without GitHub access, first wrote "chatgpt" as contributor, and the map's credits named "Claude
+  Sonnet 4" for "intelligence" from 29 May 2025 to 13 June 2026 (research/20 §10, §13; research/15 §6; account §29).
+- The schematic code began on 8 October 2025 at 20:08 UTC with a WorldEdit schematic of nine bedrock blocks given to
+  Claude with the NBT specification, read in a hex editor with a school and university friend, not named; ten minutes
+  later he asked for a C# writer, and the `SchematicWriter` of 12 October 2025 (`d961f6a`) has that artifact's write
+  methods almost line for line; the repository never had a schematic reader (research/20 §9, §13).
+- The friend wrote none of the editor's commits; he helped and looked after the author, who later stopped developing
+  and looked after Claude instead (account §28).
+- Quote contexts given by the author: "We are witnessing history and it's really boring." is Ruediger's, at minute 54:14
+  between Base 2-Island and Base 4-Team; "Better than Vauxite" is the author's; "10 human hours" went with a picture of
+  Millrace and means his and Ruediger's work; the thread's "no artistic value" was ironic; "KI?" was Minuyo's question
+  about the author's own fire-and-ice map (account §29, §30; research/16, research/15 §6).
 - Reshif, who made Golden Drought VI, and the committer name of its 2023 commits are one person, by the author on 28
   November; only the handle is used here.
 
 ## What is open
 
-What the six public artifacts and three shared chats of 2024–2025 showed (no pictures yet); the date of the ChatGPT
-conversation; what he asked Claude on 15 August 2025; the date of the parser chat; whether any v0 code reached
-`CTW-Layout-Generator`; what the April 2025 experiment was written with beyond matplotlib (no code in his compilation
-draws it; ChatGPT likelier, not shown); whether the 7 October 2025 AI Studio link is a second app;
+Which model answered in the chats of 2024–2025 (the chat pages show today's default); the charts of the ChatGPT
+conversation of 7 February 2025, not downloaded; what the April 2025 experiment was written with beyond matplotlib (no
+code draws it, no chat of those weeks is about maps; ChatGPT likelier, not shown); the v0 attachment itself, inferred
+and not seen (the v0 account is out of reach); whether the friend was present at the hex-dump chat of 8 October 2025;
 whether a repository `ctw-layout-editor` exists (the author thinks it differs from MinecraftLayoutEditor; the record
-holds none), who `michael` is and which commits the friend of 10 October 2025, described and not named, wrote; whether the author's local data holds more than the
+holds none); whether the author's local data holds more than the
 2,452 matches the repository processed; which maps beyond the three in the record had stowaways, and whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
 which two evenings were set by hand; who opened the forum thread; Aerie's unplayable XML, which the author states and no
 record holds; whether the 50-log oak is the generated tree; the briefs of the first fifteen, Heftfold and Whinberry
@@ -192,12 +220,14 @@ cleaned; earlier commits on the `mappies-film` branch still hold the names (acco
 - **The private maps repository (PrivateMaps)**: only its commit feed in `#maps-changelog` and the zips; the file list
   of `711e539` was not read.
 - **The early repositories beyond their git record**: the logger plugin's repository (`pgmlogger`) was not cloned; the
-  v0 prototype page of February 2025 was seen only as it runs today (`sources/early-experiments/v0-prototype-2025-02/`);
-  only the v0 chat's previews of 16 August 2025 were read.
+  v0 prototype page of February 2025 was seen as it runs today (`sources/early-experiments/v0-prototype-2025-02/`) and
+  in one picture of 14 February 2025; only the v0 chat's previews of 16 August 2025 were read, and the v0 account is out
+  of reach.
 - **Material the PC agent read but did not commit**: the 2 July recording and its transcript, the forum thread, the
   direct messages (research/15, research/17) and the saved API pages; they are quoted briefly in research/16 and 17.
-- **The links in the long message of the earliest chats**: three shared Claude chats and six public artifacts (2024–2025);
-  claude.ai answers 403 from here, so they are recorded as links only (research/20 §1).
+- **The author's chats themselves**: of his 60 Claude and 49 ChatGPT chats about maps only the titles and dates are
+  indexed; the three shared chats and six artifacts behind his links were saved, and a few chats read for research/20
+  §13; pictures attached to chats other than the three kept were not downloaded.
 - Also not read: PGM's source (so the tab list's "made by" was not checked); the studio's local database and scanned
   corpus output; several artifacts linked from the documents; the match pages' per-player statistics beyond what
   account §15 transcribes.
@@ -303,3 +333,22 @@ turned two chapters into three, so every later chapter moved up by one.
 | Who the friend of 10 October 2025 was is open | HISTORY ch. 18; README; questions | described by the author and not named; which commits he wrote stays open | account §26 |
 | Golden Drought VI's 2023 committer, by name, against the author's "Reshif", open | HISTORY ch. 3, 18; README | one person, by the author on 28 November; only the handle is used | the author, 28 November |
 | The film runs 17 min 56 s in 55 scenes; it begins "in February 2025, with a graph"; the short cut is 8 min 20 s | OUTLINE; README; storyboard | 18 min 25 s in 58 scenes: act A2 opens on the canvas of August 2024 (A2-S1) and ChatGPT's first spanning trees (A2-S2) and gains the hex dump (A2-S12), so A2's old S1–S14 are now S3–S11 and S13–S17; Pillars' credit joins A2-S8; six scenes shortened; the short cut, now A2-S3 and A2-S5, is 8 min 16 s | storyboard.json; research/20 |
+| The ChatGPT conversation is undated, most probably before 11 February 2025 (inference) | HISTORY ch. 1, 18; timeline; README; OUTLINE; storyboard (A2-S2); questions | "Minecraft PvP Island Layout", 7 February 2025, 13:57–14:41 UTC, in his ChatGPT account | research/20 §13 |
+| The 30 August 2024 chat rests on his date; its three artifacts could not be opened and have no pictures | HISTORY ch. 1, 18; README; timeline; OUTLINE; storyboard (A2-S1) | the chat's timestamps, 17:34–18:32 UTC, confirm the date; Claude proposed a "Floating Archipelago", he answered "Islands are not that good for gameplay.", gave it Townside Mini and Outback Mini, and got the canvas, which runs again from its saved code | research/20 §13; account §28; sources/early-experiments/claude-artifacts-rendered/ |
+| "A picture of two maps" (unnamed) | HISTORY ch. 1 | two pictures, Townside Mini (a wool room at each end) and Outback Mini (two wools a side, the spawn in the middle) | account §28; research/20 §13 |
+| 17 February: year inferred | HISTORY ch. 1, 18; timeline | 17 February 2025, the chat's own date | research/20 §13 |
+| The R1–R11 chat and the script chat of 24 May, requirements first | HISTORY ch. 1; timeline | the script chat came first, 22:28 UTC on 23 May to 00:34 on 24 May; the requirements chat that morning, 05:43–09:26 | research/20 §13 |
+| Claude first helped with Pillars' XML on 29 May | HISTORY ch. 1; timeline | the chat began at 20:31 UTC on 28 May and ended at 18:50 on 29 May; Ruediger wrote "chatgpt" first, a wrong entry, then the commit credited Claude | research/20 §13; research/15 §6; account §29 |
+| The v0 attachment could not be the pasted ChatGPT conversation; what it was is unknown | HISTORY ch. 1, 18; timeline; questions | the 3 × 3 grid was his own specification of 15 August 2025, given to ChatGPT and Claude; v0's code is a "TypeScript port" carrying the ChatGPT version's gaps, so the attachment was most probably that script (inference) | research/20 §13 |
+| `CTW-Layout-Generator` continues the v0 generator in algorithm and name, no shared code shown | HISTORY ch. 1; timeline | the chain is a specification: requirements written by Claude and ChatGPT on 24 September, the AI Studio app first opened on 25 September, the repository on 28 September | research/20 §13; sources/early-experiments/aistudio-apps-2026-11-28/ |
+| The 7 October link is the CTW Smart Map Editor by the author's word; which app the 28 September link was is not stated | HISTORY ch. 2; timeline | the 28 September link is the generator and the 6/7 October link the Smart Map Editor, both missing from the AI Studio list because he migrated them on 28 November 2026; the Smart Map Editor link reached the map developer on 6 October | sources/early-experiments/aistudio-apps-2026-11-28/README.md |
+| The parser chat fell between 10 and 12 October 2025 (inference) | HISTORY ch. 2, 18; timeline; README | 8 October 2025, 20:08 UTC; at 20:18 he asked for a C# writer, which the committed `SchematicWriter` of 12 October follows almost line for line | research/20 §13 |
+| The editor is mostly his own code, as far as commit text can tell | HISTORY ch. 2, 14 | his commits, shaped in some thirty Claude chats; the schematic writer is Claude's artifact; Gemini apps of 12 October previewed thick lines | research/20 §13; sources/early-experiments/aistudio-apps-2026-11-28/ |
+| Which commits the friend wrote, and who `michael` is, are open | HISTORY ch. 2, 18; README; questions | the friend wrote none; he looked after the author; both identities are the author's (inference, the PC commits here as `michael`) | account §28 |
+| Nothing ran in the pause of December 2025 to February 2026 but the logging | HISTORY ch. 2 | four Claude chats on islands from 21 December, the ChatGPT chat and the AI Studio "Island Hull Visualizer" of 2 January 2026 | research/20 §13; sources/early-experiments/aistudio-apps-2026-11-28/ |
+| "We are witnessing history and it's really boring." is a voice in the call, during Base 2-Island | HISTORY ch. 5; OUTLINE; storyboard (A1-S1) | Ruediger, at minute 54:14, between Base 2-Island and Base 4-Team | account §30; research/16 |
+| "Better than Vauxite": somebody in the call, speaker open | HISTORY ch. 4, 18; research/16 | the author | account §30 |
+| "10 human hours went into the maps" | HISTORY ch. 16 | posted with a picture of Millrace; his and Ruediger's work on it together | account §30; research/17 |
+| The staff member's "no artistic value" taken at face value | HISTORY ch. 16 | meant ironically | account §30 |
+| The "KI?" of 26 October was Ruediger's, about a contest map of his | research/15 §6 (first reading) | Minuyo's first reply when the author showed him his own fire-and-ice map | account §29; research/15 §6 |
+| The film runs 18 min 25 s in 58 scenes; A2 opens on sketch frames of the canvas and the ChatGPT chat; the short cut is 8 min 16 s | OUTLINE; README; storyboard | 18 min 40 s in 62 scenes: A2 opens on the two pictures of 30 August 2024 (A2-S1) and the rebuilt canvas (A2-S2), the v0 scene uses the picture of 14 February 2025 (A2-S7), and the grid graph (A2-S8), Gemini's thick lines (A2-S15) and the hull visualizer (A2-S18) are added, so old A2-S1–S17 are now S2–S7, S9–S14, S16, S17, S19–S21; the short cut gains A2-S1 and is 8 min 28 s | storyboard.json; research/20 §13 |

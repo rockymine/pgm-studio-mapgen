@@ -18,7 +18,7 @@ opens on that empty line and closes with it filled in.
 
 ## Structure
 
-**The recommended length is 18 minutes 25 seconds, in six acts and 58 scenes.** It is chronological after a cold
+**The recommended length is 18 minutes 40 seconds, in six acts and 62 scenes.** It is chronological after a cold
 open, because the history's strongest effect is cumulative: the same graph comes back four times, and the question
 "who made this" is asked of grey boxes before it is asked of a map that is good. A shorter film can keep that only by
 keeping the ends of each through-line.
@@ -26,18 +26,19 @@ keeping the ends of each through-line.
 | Act | Title | Time | Length | Scenes |
 |---|---|---|---|---|
 | A1 | Witnessing history | 0:00–1:15 | 1:15 | 4 |
-| A2 | A spanning tree in redstone | 1:15–5:36 | 4:21 | 17 |
-| A3 | The grey boxes | 5:36–9:17 | 3:41 | 11 |
-| A4 | Slop Sunday | 9:17–12:48 | 3:31 | 10 |
-| A5 | A whole different class of map | 12:48–15:13 | 2:25 | 7 |
-| A6 | Just having Claude follow along | 15:13–18:25 | 3:12 | 9 |
+| A2 | A spanning tree in redstone | 1:15–5:51 | 4:36 | 21 |
+| A3 | The grey boxes | 5:51–9:32 | 3:41 | 11 |
+| A4 | Slop Sunday | 9:32–13:03 | 3:31 | 10 |
+| A5 | A whole different class of map | 13:03–15:28 | 2:25 | 7 |
+| A6 | Just having Claude follow along | 15:28–18:40 | 3:12 | 9 |
 
-**A 6–8 minute cut keeps the spine and drops the side streets.** It keeps the cold open and title (A1, all four
-scenes); the algorithm message and the rules-not-training answer (A2-S3, A2-S5); the squared-paper morning, the
+**A cut of eight and a half minutes keeps the spine and drops the side streets.** It keeps the cold open and title (A1, all four
+scenes); the two maps he showed Claude in August 2024, the algorithm message and the rules-not-training answer
+(A2-S1, A2-S4, A2-S6); the squared-paper morning, the
 message to TTtie, the void on the drawing, the commit argument and the matches (A3-S3, S5, S6, S8, S9); Millrace left
 and right, the forum thread and the last evening (A4-S6, S9, S10); Riftwater by morning, the staff at the viewing and
 the pause (A5-S2, S5, S7); and from A6 the hand-built map, "still not AI", "is it AI?", the browser studio, the
-closing and the filled-in sign (A6-S2, S4, S5, S7, S8, S9). That is 8 minutes 16 seconds by the storyboard's durations. What it loses is the
+closing and the filled-in sign (A6-S2, S4, S5, S7, S8, S9). That is 8 minutes 28 seconds by the storyboard's durations. What it loses is the
 prehistory's tools, the line-up map, the walking room and the summer's odd experiments, which are the funniest
 material; a cut that must be shorter still should lose the forum thread before it loses the 2 July recording.
 
@@ -49,22 +50,25 @@ ownership?" under a sign that names nobody. It is there to set the tone before a
 the centre of this were laughing, and the film is allowed to laugh with them. The narrator's one paragraph names the
 date and points back to August 2024, and the title comes off the empty sign.
 
-**A2, A spanning tree in redstone (4:21), is the prehistory, and it is mostly pictures that exist.** It opens on 30
-August 2024, a Claude chat in which he asked for a canvas to mark Woolroom, Spawn, Buildable Void and Lane, then
-ChatGPT writing the first spanning trees to his steps and his "Do not judge your own output.", and runs on through
-the message to samschaap of 11 February 2025, Townside as a map, a grid and a torch graph, the answer that "an
-educated, rule-based approach" was likelier than training, the v0 page that grew spanning trees, the matplotlib
-layouts of April, the Claude artifact of May and Pillars with a model in its credits, the v0 argument about symmetry in
-August, Gemini's app in September, Ruediger's German question, a hex dump read to Claude with a friend, his own C#
-editor turning a graph into blocks, the winter of logged matches,
-the islands thinned back into a graph, the stowaways that drawing every map turned up (an old Agrostid far to the
-west, and Sam's "good opportunity to dev phase that map and forget about it", the one quick laugh of the act's second
-half), and the March screenshot where Ruediger "just begs for the first ai
-generated map". It is there because the history's first correction was that the story begins here and not in the
-summer, and because it shows the author bringing the algorithm and a run of tools writing it, which is the split the
-rest of the film turns on. It is the act most at risk of feeling like a slideshow, so its animated scenes (the v0
-argument, Ruediger on his phone, the bytes of the hex dump turning into names) carry the humour; the canvas of 2024
-and the ChatGPT conversation have no pictures yet and stand as sketch frames until the author's screenshots.
+**A2, A spanning tree in redstone (4:36), is the prehistory, and it is pictures that exist.** It opens on 30 August
+2024 with the two pictures he gave Claude, Townside Mini and Outback Mini, after he had told it "Islands are not that
+good for gameplay.", and on the canvas it built him in the same chat, Woolroom, Spawn, Buildable Void and Lane, running
+again from its saved code. Then ChatGPT writes the first spanning trees to his steps on 7 February 2025 and is told "Do
+not judge your own output."; the message to samschaap four days later, Townside as a map, a grid and a torch graph, the
+answer that "an educated, rule-based approach" was likelier than training; the v0 page in its own picture of 14
+February and Claude's grid graph of the 17th; the matplotlib layouts of April, the Claude artifact of May and Pillars
+with a model in its credits; his own 3 × 3 grid in August, ported by v0 from ChatGPT's version after an argument about
+symmetry; Gemini's app of 25 September and Ruediger's German question; a hex dump read to Claude with a friend, and
+Gemini's thick lines on the day the editor first wrote blocks; his C# editor turning a graph into blocks and "ki hat
+gerade alle meine probleme gefixt"; the winter of logged matches, an island with a hole in Gemini's hull visualizer,
+the islands thinned back into a graph, the stowaways that drawing every map turned up (an old Agrostid far to the west,
+and Sam's "good opportunity to dev phase that map and forget about it"), and the March screenshot where Ruediger "just
+begs for the first ai generated map". It is there because the story begins here and not in the summer, and because it
+shows the author bringing the algorithm and a run of tools writing it, which is the split the rest of the film turns
+on. Opening on two real maps of his rather than on a chat window puts a map maker, not a model, in the first frame of
+the prehistory. It is the act most at risk of feeling like a slideshow, so its animated scenes (the v0 argument,
+Ruediger on his phone, the bytes of the hex dump turning into names) carry the humour; only the ChatGPT conversation
+still stands as a sketch frame, until a screenshot from his account.
 
 **A3, The grey boxes (3:41), is 2 July, told from the recording, and the week after it.** It covers the studio's ports and the first XML
 nobody wrote, then the squared-paper morning, the message to TTtie that the maps "just looks like shit" and that he
@@ -116,7 +120,7 @@ map data is being used to train anything"). It recurs as the honest answer to th
 and as the reason the agent was told to ask the author when it measured something and concluded something invented.
 
 **Who decided, what executed.** He brought the algorithm, and ChatGPT, v0, Gemini and Claude wrote the code, which his
-"Do not judge your own output." puts in one line (A2-S2); he drew the
+"Do not judge your own output." puts in one line (A2-S3); he drew the
 squared paper and a model wrote the world; he gave the layout of the boards shown in October ("again, layout is 100%
 mine") and gave Riftwater only a mode and ingredients. The narration states each split as fact, scene by scene, and
 never sums it up; research/12's categories are the reference and stay off screen.
@@ -146,24 +150,26 @@ for footage of a player falling.
 
 ## What must be produced
 
-**Twenty-two scenes have a picture that already exists, thirty-one of the 58 have an existing key frame.** The rest need
-one of four kinds of work. The table is the catalogue; the scene ids are the storyboard's.
+**Twenty-seven scenes have a picture that already exists, and thirty-six of the 62 have an existing key frame.** The rest
+need one of four kinds of work. The table is the catalogue; the scene ids are the storyboard's.
 
 | Group | What | Scenes |
 |---|---|---|
-| Exists | the Townside pictures, the v0 page screenshots, the matplotlib figure, the Claude artifact screenshot, the AI Studio app screenshots, the 4 November picture, the position trace and match chart, the triangulation and skeleton pictures, the 20 March screenshot | A2-S3–S8, S10, S13–S15, S17 |
+| Exists | the two pictures of the Claude chat of 30 August 2024 (Townside Mini, Outback Mini); the CTW Layout Designer of that chat and the Custom Grid Graph of 17 February 2025, built again from their saved code (`sources/early-experiments/claude-artifacts-rendered/`) | A2-S1, S2, S8 |
+| Exists | the Townside pictures, the v0 page's picture of 14 February 2025 and its screenshots of today, the matplotlib figure, the Claude artifact screenshot, the AI Studio apps of 25 September 2025 to 2 January 2026 (`aistudio-apps-2026-11-28/`), the 4 November picture, the position trace and match chart, the triangulation and skeleton pictures, the 20 March screenshot | A2-S4–S7, S9, S10, S12, S15–S19, S21 |
 | Exists | the two tablet sketches of 8 July 2026 and the four chat screenshots of 9–11 July (`sources/july-2026-shapes/`) | A3-S11 |
 | Exists | the squared-paper photo; the Slop Sunday announcement; the five staff-chat screenshots | A1-S3, A3-S3; A4-S10; A5-S5, S6 |
 | Exists | Ashfall Scar's objective render; the Millrace model render; Kilnholt Cut's render; Riftwater, Lantern Pass, Brittlebush III, Hollowcrown renders; the fifteen hand-built renders; Wandering U's renders | A4-S1, S5, S6, S8; A5-S2–S4, S7; A6-S2–S6, S8 |
 | To render from worlds | Base 2-Island and Base 2-Wool (and the session's wrong first world, if it survives); No Blocks Placed; Viridian and thumbnails of the first fifteen; Millrace 2.0.0 from the model render's camera; a Kilnholt Cut corridor flythrough; optional flythroughs of Riftwater and the hand-built routes | A1-S3, A3-S3, A3-S7; A4-S2, S3, S6, S8; A5-S2; A6-S2 |
-| To animate | rockymine and Ruediger with their skins (desk, bench, dusk, closing); the title and closing signs; the v0 chat; the walking room; the Prompt-a-Map machine for the wrong claim and the rejected compositions; the evenings as a match graphic; the thread's text cards; chat bubbles; the stowaway pulled back from far off; the hex dump's bytes resolving into tag names | A1-S4, A2-S9, S11, S12, S16, A3-S2, S4, A4-S1, S4, S7, S9, A5-S1, S4, S7, A6-S1, S8, S9 |
+| To animate | rockymine and Ruediger with their skins (desk, bench, dusk, closing); the title and closing signs; the v0 chat; the walking room; the Prompt-a-Map machine for the wrong claim and the rejected compositions; the evenings as a match graphic; the thread's text cards; chat bubbles; the stowaway pulled back from far off; the bytes of the chat of 8 October 2025 resolving into tag names | A1-S4, A2-S11, S13, S14, S20, A3-S2, S4, A4-S1, S4, S7, S9, A5-S1, S4, S7, A6-S1, S8, S9 |
+| To screen-record | the two rebuilt Claude artifacts painting and regenerating; optionally the live v0 page | A2-S2, S7, S8 |
 | To record by the author | gameplay on the hand-built map and on the arcade boards; a session in the browser studio; the studio's predecessors running, if they still start; his own written lines read aloud | A3-S1, A6-S5–S7; all "his message, read" lines |
-| To get from the author | screenshots of the canvas artifact of 30 August 2024, the ChatGPT conversation and its charts, and the parser chat; sketch frames stand in until then, since the links cannot be opened here (research/20) | A2-S1, S2, S12 |
+| To get from the author | a screenshot of the ChatGPT conversation of 7 February 2025 and one of its charts, from his account; sketch frame until then | A2-S3 |
 | To get from the author's PC | the 2 July screen recording (59 min, with the call): minutes 0–14, about 20, 33–40, 43–59 | A1-S1, S2, A3-S5–S10 |
 
 ## Decisions before production
 
-1. **Length.** Recommended: the 18:25 cut as the film, with the 8:16 cut prepared from the same edit for the Mappys
+1. **Length.** Recommended: the 18:40 cut as the film, with the 8:28 cut prepared from the same edit for the Mappys
    or any showing that needs it. Under twelve minutes the prehistory reduces to a list.
 2. **Whether the 2 July voices are heard or only quoted.** Recommended: heard, because it is the only footage with
    sound and the humour lives in the delivery, but only after Ruediger, TTtie, samschaap and nuttydragon each agree
@@ -209,7 +215,7 @@ played for shock.
 
 **Length.** Eighteen and a half minutes of mostly stills and chat risks a slideshow in A2 and A4. The answer in the
 storyboard is to animate one scene in every three or four and to keep the stills moving; if a test screening flags
-either act, cut A2-S7, A2-S8 and A4-S7 first.
+either act, cut A2-S8, A2-S9, A2-S15 and A4-S7 first.
 
 **Accuracy drift.** Numbers on screen come from `HISTORY.md` only, and some have several answers (the logged matches:
 2,450 by the chart, more by his memory). The storyboard uses the record and tags it; a new figure from the author
@@ -217,9 +223,10 @@ needs a new line in `HISTORY.md` before it can appear.
 
 ## What the history is too thin to film
 
-Some beats exist only as a sentence. The canvas of 30 August 2024 is the author's date and a prompt, with three
-artifacts that cannot be opened from here; the ChatGPT conversation is whole but undated and without its charts. The
-April 2025 matplotlib experiment has one picture, no tool and no meaning for its colours. Players falling from Wandering U's room are the author's recollection, with no footage; the scene stages
+Some beats exist only as a sentence. The ChatGPT conversation of 7 February 2025 is whole and dated, but its charts
+were not downloaded. The canvas of 30 August 2024 runs again from its saved code, but what he drew on it is lost, so
+the picture shows cells painted for the film and must say so. The April 2025 matplotlib experiment has one picture, no
+tool and no meaning for its colours. Players falling from Wandering U's room are the author's recollection, with no footage; the scene stages
 it and says so. The 9–10 October pause is account alone, and so are "too good" and the decision. Players asking
 whether the hand-built map is AI have no record at all beyond his account. The forum thread was read, not captured,
 and its opener deleted their messages. The v0 page of February 2025 is seen only as it runs today. Nothing records

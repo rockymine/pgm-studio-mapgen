@@ -14,51 +14,81 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 |---|---|---|---|
 | 2021-01 to 2023-02 | Annealing, II, III, IV and II Short, rockymine with Ruediger_LP and DerStiv | r/08 | record |
 | 2022 | The Annealing maps came from his master's thesis on the travelling salesman problem | account §3 | account |
+| 2023-01-22 | ChatGPT asked for a map name ("Elysian Fields Map Name") | r/20 §13; ChatGPT index | record |
+| 2023-07-24 21:22–22:08 | ChatGPT (GPT-4 code interpreter), "Minecraft PvP Map Visualization": a CTW `map.xml`'s regions plotted from x and z; the earliest model chat about a map's layout in either account | r/20 §13 | record |
+| 2024-07 | Chats about the travelling salesman problem, for his master's thesis, not for maps | account §28 | account |
 | 2015-04-26 | Agrostid created (rockymine, Matci0B; XML Ruediger_LP), built away from 0,0 in one region file at x −1024 to −513 | r/19 | record |
-| 2024-08-30 | Claude chat: a description of capture the wool ("Overcast offers a variety of Gamemodes for which Builders like myself create maps."), map concepts, two maps described from a picture and then as ASCII; then "Are you able to create me a web program where I can create layouts with?", a canvas grid with four tags, Woolroom, Spawn, Buildable Void, Lane; "Ein Klickbarer prototyp. Sicher einer der ersten!" | account §26; r/20 §2 | account (his prompts and his date, "Ja echt 2024"; three public artifacts, not opened) |
+| 2024-08-30 17:34–18:32 | Claude chat "Designing Minecraft Levels for Overcast Community Server", 30 messages: a description of capture the wool ("Overcast offers a variety of Gamemodes for which Builders like myself create maps."); Claude's concept "Floating Archipelago" | account §26; r/20 §2, §13; `sources/early-experiments/claude-links-2026-11-28/artifact_8ac3d732.md` | record (the chat's timestamps confirm his date) |
+| 2024-08-30 17:58 | "Islands are not that good for gameplay."; then two pictures of his maps, Townside Mini and Outback Mini (two wools a side, spawn in the middle), described and drawn as ASCII | r/20 §13; `sources/early-experiments/claude-links-2026-11-28/2024-08-30-chat-image-*.png`, `artifact_8344cf7b.txt`; account §28 | record; account (the map names) |
+| 2024-08-30 18:13–18:32 | "Are you able to create me a web program where I can create layouts with?": the "CTW Layout Designer", a 20×20 canvas with Woolroom, Spawn, Buildable Void, Lane, then drag-to-paint and selection; "Ein Klickbarer prototyp. Sicher einer der ersten!" | r/20 §2, §13; `sources/early-experiments/claude-links-2026-11-28/artifact_cf9533ef.jsx`; `sources/early-experiments/claude-artifacts-rendered/`; account §26 | record (code, built again 28 Nov 2026); account (his note) |
 | 2024-10-14 19:07 | Agrostid 2.0.0 (RuedigerLP): the map moved to 0,0, the old region file kept, the later "stowaway" | r/19 | record |
-| before 2025-02-11 (undated) | ChatGPT conversation: "Help me create an algorithm…floating cubic islands"; ChatGPT's Python draws random points joined in a minimum spanning tree (networkx, matplotlib); his steps add void lines and gaps, "Fix Point" and "Lane", distances from the tree's ends, and several non-intersecting trees; "Do not judge your own output." | account §26; r/20 §3 | record (the conversation as pasted); the date is inference: its last idea is the v0 page's, and it was pasted on 15 Aug 2025 |
+| 2025-02-07 13:57–14:41 | ChatGPT (GPT-4o), "Minecraft PvP Island Layout", 31 messages: "Help me create an algorithm…floating cubic islands"; ChatGPT's Python draws random points joined in a minimum spanning tree (networkx, matplotlib); his steps add void lines and gaps, "Fix Point" and "Lane", distances from the tree's ends, and several non-intersecting trees; "Do not judge your own output." | account §26; r/20 §3, §13 | record (dated in his ChatGPT account; earlier undated) |
+| 2025-02-07 14:45 | Claude chat "Generating Non-Intersecting Minimum Spanning Trees" opens with the conversation's last function: "Unfortunately the code is not working" | r/20 §13 | record |
+| 2025-02-08 | ChatGPT, "Graph Construction Algorithms": connecting a picture's nodes into a graph | r/20 §13 | record |
 | 2025-02-11 | To samschaap: "Potential Algorithm steps" (grid nodes, spanning tree favouring straight edges, extra edges for cycles, dissecting for islands, a grid for wave function collapse) and a "Data survey" of his and Ruediger's CTW maps as 1×1 cells | sources/early-experiments/2025-02-11-message-to-samschaap.md; account §20 | record |
 | 2025-02-11 | The first v0 prototype, `v0-occ-mapmaking-tools-b63noa.vercel.app`: grid size and node count, spanning trees, shaded cells; "So the earliest v0 prototype made rsts" | the same; account §20; sources/early-experiments/v0-prototype-2025-02 | record (his description; the page, "Random Spanning Tree Visualization", seen as it runs on 28 Nov 2026) |
 | 2025-02-11 | samschaap: "so it will be 'trained'"; he: "an educated, rule-based approach is more likely for me to achieve than actual training"; Townside as grid and as a torch graph with a green-carpet cycle edge | the same | record |
-| 2025-02-17 | Claude artifact: a 10×10 grid, five black cells, paths with one 90° turn, a minimum spanning tree with its cells in blue | account §26; r/20 §4 | account (his prompt; artifact not opened); the year is inference |
+| 2025-02-14 23:09 | Claude chat "Generating Grid Node Coordinates" with `randomspanningtrees3ge872.png`, one spanning tree in blue on a grid, from the v0 page | r/20 §13; `sources/early-experiments/claude-links-2026-11-28/2025-02-14-randomspanningtrees3ge872.png`; account §28 | record (picture); account (the page) |
+| 2025-02-17 21:09–23:15 | Claude chat "Custom Graph Drawing in a 10x10 Grid", artifact "Custom Grid Graph Visualization": five black cells, paths with one 90° turn, a minimum spanning tree with its cells in blue | account §26; r/20 §4, §13; `sources/early-experiments/claude-artifacts-rendered/2025-02-17-custom-grid-graph.png` | record (dated chat; code built again 28 Nov 2026) |
+| 2025-02-18 | Claude chat "Visualize Regions from XML File": three `map.xml` files' regions drawn | r/20 §13 | record |
 | 2025-04-05 | matplotlib figure "Multiple 1-Team PvP Layouts (Improved Graph Connections)": four node-and-edge layouts of one team's half | pictures; account §18 | record (picture); no repository holds it (r/18); the tool is not known, perhaps ChatGPT (account §21); no code in his compilation draws it, ChatGPT fits its wording (r/20 §5, inference) |
-| 2025-05-24 | Two Claude chats: requirements R1–R11 for "an application to randomly generate level designs for a game with two teams"; and "a python script with visualization capabilities for level design", whose code (spawn, objective, intersection and void-access nodes; lanes and void connections; 24×12) he kept, "das claude artifact was bislang noch keinen link hatte" | account §26; r/20 §6 | record (prompts and code); year by the screenshot's weekday |
-| 2025-05-24 01:39 (local) | Claude chat artifact "Interactive Level Design Visualizer", v6 of 6: a "Level Design Generator" with lanes, a void strip, void connections | pictures; account §18 | record (picture) |
+| 2025-05-23 22:28 → 05-24 00:34 | Claude chat "Python Script for Generating Mirrored Game Level Layouts": "a python script with visualization capabilities for level design", whose code (spawn, objective, intersection and void-access nodes; lanes and void connections; 24×12) he kept, "das claude artifact was bislang noch keinen link hatte" | account §26; r/20 §6, §13 | record |
+| 2025-05-24 05:43–09:26 | Claude chat "Procedural Level Generator for Team-Based Game": requirements R1–R11 for "an application to randomly generate level designs for a game with two teams"; at 21:49 a capture-the-flag version | r/20 §6, §13; `sources/early-experiments/claude-links-2026-11-28/share_50b3543f.txt` | record |
+| 2025-05-24 01:39 (local) | Claude chat artifact "Interactive Level Design Visualizer", v6 of 6 (the script chat's artifact): a "Level Design Generator" with lanes, a void strip, void connections | pictures; account §18; `sources/early-experiments/claude-links-2026-11-28/artifact_45ccee94.txt` | record (picture) |
 | 2025-05-24 | "da gab es noch kein Claude Code, soweit ich mich entsinne" | account §18 | account |
-| 2025-05-29 21:24–22:51 (+02:00) | Pillars (blitz, rockymine; `<created>` 28 May) committed by Ruediger as 1.0.0 to 1.0.2; from 22:48 its credits name "Claude Sonnet 4" for "intelligence"; his first use of Claude for an XML | r/20 §10; account §26 | record (commits); account (Claude's help) |
+| 2025-05-28 20:31 → 05-29 18:50 | Claude chat "3D Coordinate Points" for Pillars' XML: `<point>` tags, team colours, regions, spawns, a random item kit, cylinders | r/20 §13; `sources/early-experiments/claude-links-2026-11-28/share_194f088a.txt` | record |
+| 2025-05-29 21:24–22:51 (+02:00) | Pillars (blitz, rockymine; `<created>` 28 May) committed by Ruediger as 1.0.0 to 1.0.2; at 20:40 UTC Ruediger writes a contributor line "chatgpt"; from 22:48 its credits name "Claude Sonnet 4" for "intelligence" | r/20 §10; r/15 §6; account §26 | record |
+| 2025-05-29 | Ruediger put in the credits; "chatgpt" a first wrong entry; he commits for the author, a builder who reaches only the builders' Dropbox | account §29 | account |
 | 2025 | Tools in turn, by the author: ChatGPT and other models in a single chat; v0, the first to make several files and host a prototype; Gemini as an alternative; then Claude, kept | account §21 | account |
-| 2025-08-15 | The ChatGPT conversation pasted into a Claude chat, the day before the v0 chat; perhaps the "elsewhere" of the first v0 attachment | account §26; r/20 §8 | account; the link to v0 is inference |
+| 2025-08-15 20:26–20:48 | Short chats with ChatGPT and Claude asking for an SVG of one team's half of a CTF map | r/20 §13 | record |
+| 2025-08-15 21:02 / 21:03 | The ChatGPT conversation of 7 Feb pasted into a Claude chat ("Capture the Wool Map Algorithm") and a ChatGPT chat ("Rendered CTW layout", GPT-5) | account §26; r/20 §13 | record |
+| 2025-08-15 22:11–22:30 | His own 3×3 specification, written to both: wools top- and bottom-left, spawn middle-left, frontlines right, connectors in the middle cells, rectilinear paths, the flip | r/20 §13 | record |
+| 2025-08-16 to 11:31 | The ChatGPT version gains frontline gaps (`max_gap_len=2`, `max_total_gaps=3`), mirrored top to bottom; Claude's has none | r/20 §13 | record |
 | 2025-08-16 21:31–23:11 | v0 chat, 17 messages: "implement this layout generation…" (one attachment); renamed "Capture the Wool Layout Generator" at 21:54; mirror against rotate, random 3×3 grids, row-independent columns | sources/early-experiments/v0-chat-2025-08-16.md | record |
+| 2025-08-16 22:58 | Claude chat debugging the v0 code: "TypeScript port of the Python tactical layout generator", with `maxTotalGaps` | r/20 §13 | record |
+| 2025-08-16 | The v0 attachment was the ChatGPT 3×3 script | r/20 §13 | inference (the gaps) |
 | 2025-09-24 22:10–22:15 | The v0 chat used again; what was asked is not in the page | sources/early-experiments/v0-chat-2025-08-16.md | record |
-| 2025-09-26 | Ruediger, to a screenshot of the Gemini tool: "ich frag mich ja wann der erste alle maps eincannt und ne ki anhand der daten eine eigene map erstellen lässt" | r/15; account §18 | record |
-| 2025-09-28 00:42 | `CTW-Layout-Generator` opens as an AI Studio app; shown to the map developer: "it was made using gemini" | r/01, r/17, r/18 | record |
+| 2025-09-24 22:16 / 23:16 | Claude ("Minecraft tactical grid generation algorithm") and ChatGPT ("CTW map layout generator"): the 3×3 steps as requirements, lanes "between 8 and 16 blocks wide" | r/20 §13 | record |
+| 2025-09-25 | AI Studio app "Minecraft CTW Map Generator" first opened: a mirrored 3×3 layout of wools, spawn, frontline entries | `sources/early-experiments/aistudio-apps-2026-11-28/` | record |
+| 2025-09-26 | Ruediger, to a screenshot of the Gemini tool (the app of 25 Sep): "ich frag mich ja wann der erste alle maps eincannt und ne ki anhand der daten eine eigene map erstellen lässt" | r/15; account §18 | record |
+| 2025-09-28 00:42 | `CTW-Layout-Generator` opens as an AI Studio app; its link (`1hrvcpx…`) shown to the map developer: "it was made using gemini" | r/01, r/17, r/18; `sources/early-experiments/aistudio-apps-2026-11-28/README.md` | record |
 | 2025-09-28 → 10-03 | Its generator: 3×3 grid per team, "Standard"/"Row-Independent", "Mirror"/"Rotation"; JSON export; step-wise manual editor; last commit 3 Oct | r/01; the clone's `Documentation.tsx` | record |
-| 2025-09-28 | It continues the v0 generator in algorithm and name; no shared code shown | HISTORY ch. 1 | inference |
+| 2025-09-28 | It continues the v0 generator in specification and name; no shared code shown | HISTORY ch. 1 | inference |
 | 2025-09-29 | To Ruediger: "vielleicht kommt man damit in richtig ki generierung" | r/15 | record |
-| 2025-10-07 | AI Studio link to Ruediger, "nur manueller editor. klappt auch ganz gut am telefon": the second AI Studio project, "CTW Smart Map Editor", a graph editor with mirrored nodes, automatic node classes (hub, frontline, scaffold) and an unconnected Gemini analysis he did not know of | account §18, §24; `sources/early-experiments/aistudio-ctw-smart-map-editor-2025/` | record (message; export); author's account (that it was this link) |
+| 2025-10-05 → 10-07 | AI Studio: "CTW Map Editor" and "CTW Smart Map Editor" (5 Oct), "Smart Map Editor for Game Designers" (6 Oct), "React Flow Grid Editor" (7 Oct); Claude chat "Graph node and edge manipulation" (6–7 Oct) | `sources/early-experiments/aistudio-apps-2026-11-28/`; r/20 §13 | record |
+| 2025-10-06 / 07 | Link `1IAQbOR…` to the map developer (6 Oct) and to Ruediger (7 Oct), "nur manueller editor. klappt auch ganz gut am telefon": the "CTW Smart Map Editor", a graph editor with mirrored nodes, automatic node classes (hub, frontline, scaffold) and an unconnected Gemini analysis he did not know of; migrated with a new id on 28 Nov 2026 | account §18, §24; `sources/early-experiments/aistudio-ctw-smart-map-editor-2025/`; `sources/early-experiments/aistudio-apps-2026-11-28/README.md` | record |
 | 2025-10-07 | To the map developer: tool moved to his own repository `ctw-layout-editor`, mostly written with Claude's VS Code extension | r/17 | record (no such repository found, r/18; the author thinks it differs from the next row, account §18) |
 | 2025-10-10 14:29 (+02:00) | `MinecraftLayoutEditor` (C#): a `Graph` of typed nodes; "with a friend", no WorldEdit (his message) | r/01, r/17 | record |
-| 2025-10-10 → 10-12 | With a school and university friend, a game developer (not named): a WorldEdit schematic read in HxD; "Can you tell me what this hex file says?" with the NBT specification; "Based on this information can you write me a parser?", answered in JavaScript, then C# | account §26; r/20 §9 | account; the dates are inference (the committed code is the writer of 12 Oct) |
+| 2025-10-08 20:08 | Claude chat "Hex file schema details": "Can you tell me what this hex file says?" with the NBT specification; a parser (20:15); "a c# class library that can write schematic files" (20:18), the artifact "C# Schematic Writer Library"; the chat runs to 14 Oct (edges to blocks, layers, thick lines, pruning) | r/20 §9, §13; `sources/early-experiments/claude-links-2026-11-28/share_013e84a5.txt` | record (earlier dated 10–12 Oct by inference) |
+| 2025-10-08 | Read with a school and university friend, a game developer (not named), after opening the file in HxD | account §26 | account |
+| 2025-10-09 15:55 | Claude chat: "Heute möchte ich mit einem Kumpel der super programmieren kann anfangen"; that night a chat already holds `Graph.cs`, `Node.cs`, `Edge.cs` | r/20 §13; Claude index | record |
+| 2025-10 | The friend wrote none of the commits; he helped and looked after the author, who later stopped developing and looked after Claude instead | account §28 | account |
 | 2025-10-11 | Symmetry, mirror, rotate (`4d132b2`); first screenshots to Ruediger | r/18; account §18 | record; account |
-| 2025-10-12 | `.schematic` download (00:13; `d961f6a`, a writer of the format the hex dump showed: "Schematic", sizes, "Alpha", Blocks and Data), edges as Bresenham lines of blocks (20:05); Ruediger fascinated that blocks need no hands | r/18; account §18 | record; account |
+| 2025-10-12 | `.schematic` download (00:13; `d961f6a`, a `SchematicWriter` with the Claude artifact's write methods almost line for line), edges as Bresenham lines of blocks (20:05); Ruediger fascinated that blocks need no hands | r/18; r/20 §13; account §18 | record; account |
+| 2025-10-12 | AI Studio: "Schematic Designer" and "Thick Line Grid Preview" (one line with square, diamond and disc brushes on a 20×20 grid) | `sources/early-experiments/aistudio-apps-2026-11-28/` | record |
 | 2025-11-04 | First okay layout, drawn in the browser, imported on the mapmaker server | pictures; account §18 | account (no commit names it, r/18) |
+| 2025-11-05 | A model fixes the editor's rendering (84,000 blocks in 64 ms instead of 960): "ki hat gerade alle meine probleme gefixt und jetzt muss ich das irgendwie alles nachvollziehen" | r/15 §6; account §30 | record |
 | 2025-11-06 03:20 | World import "(claude & grok)": the first models named in a commit; no file names the world imported | r/01, r/18, r/19 | record |
 | 2025-11-06 | The first world imported was Agrostid, not Annealing | account §25 (corrects §18) | account (the picture's 184 × 267 fits Agrostid's extent, r/19, inference) |
 | 2025-11-06 | World import "showing a few XML regions" | account §18 | account (XML regions arrive 10 Nov, r/18) |
 | 2025-11-10 00:17–00:40 | XML import and region rendering in the editor | r/18 | record |
 | 2025-12-09 | Claude named to Ruediger for the match-logging plugin, "claude hat gut gearbeitet" | r/15 | record |
 | 2025-12-20 | Last human commit in `MinecraftLayoutEditor`, "ui improvements (claude)" | r/18 | record |
-| 2025-12 → 2026-02 | A small pause, "bis Februar auf jeden Fall" | account §18 | account (no commit in four repositories 21 Dec – 30 Jan, r/18) |
+| 2025-12 → 2026-02 | A small pause, "bis Februar auf jeden Fall" | account §18 | account (no commit in four repositories 21 Dec – 30 Jan, r/18; chats continue) |
+| 2025-12-07 → 2026-01-25 | Claude chat on the logging plugin, 185 messages | r/20 §13 | record |
+| 2025-12-21 → 12-31 | Four Claude chats read regions, block positions and region files and identify a map's islands | r/20 §13; Claude index | record |
+| 2026-01-02 | ChatGPT "Polygon Hull Simplification"; AI Studio "Minecraft Island Hull Visualizer": one island's outline four ways, an internal void detected | r/20 §13; `sources/early-experiments/aistudio-apps-2026-11-28/` | record |
 | 2026-01-18 | First day with a logged match in the author's chart (6 matches, a Sunday) | sources/early-experiments/2026-ctw-match-activity.md; account §21 | record (read off a picture) |
 | 2026-01-24 | Match logs exist (file names, a Tumbleweed match) | r/18 | record |
 | 2026-01-26 (about) | Islands found and cut into polygons by Claude's scripts | account §18 | account (not shown or contradicted, r/18) |
+| 2026-01-26 | To Ruediger: "die idee hatte ich, nicht die dumme ai xd": the bounding box with the void filtered out, for islands with a hole; ChatGPT "Island Polygon Generation" to 4 Feb | r/15 §6; account §30; ChatGPT index | record; account (the context) |
 | 2026-01-26 → 02-01 | Mame, I Shrunk the PvPers among the week's longest matches, 1 h 58 min | sources/early-experiments/2026-ctw-match-activity.md | record (read off a picture) |
 | 2026-01-31 23:55 (+01:00) | `CTWAnalysis` opens with 67 files: islands, triangulation, skeleton, XML parser, match analysis, "Built with Claude Code" | r/18 | record |
 | 2026-02-02 | Inter-island connectivity: the graph returns as a skeleton graph | r/18; account §18 | record |
 | 2026-02-02 / 03-08, 03-14 | 689, then 3,000 logged matches; 177 maps "dokumentiert für die ki" | r/15 | record |
 | 2026-02-13 | Triangle meshing removed | r/18 | record |
 | 2026-03-09 | "Total matches processed 2,452", 177 unique maps | r/18 | record (the author: about 4,000, account §18; the chart's table 2,450, account §21) |
+| 2026-03-06 | To Ruediger: "Map layout in meinem Dorf gefunden", a chalk game children drew on a village street | r/15 §6; account §29 | record; account (the context) |
 | 2026-03-08 | Last day with a logged match in the chart; the table sums to 2,450 matches on 46 days | sources/early-experiments/2026-ctw-match-activity.md; account §21 | record (read off a picture) |
 | 2026-03 | Logging ends | r/17 | record |
 | 2026-03-14 04:04 (+01:00) | CTWAnalysis renders every map's layout block by block (`007c157`), after `ctw layout --all` the evening before | r/19 | record |
@@ -102,6 +132,8 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-07-02 20:21 | PrivateMaps `711e539` "Irongate Harbor remove dev phase" | r/15, r/16 | record |
 | 2026-07-02 20:21 | That commit carried the Base maps; its message is Ruediger's joke about a stalemating map put into the dev phase | account §18 | account (file list unread) |
 | 2026-07-02 20:23–20:38 | Base 2-Wool (26), Base 2-Island (28), Base 4-Team (33) on server-2; polls 3 of 4 | API, r/16 | record |
+| 2026-07-02 20:34 | Recording minute 54:14, between Base 2-Island and Base 4-Team: Ruediger, "We are witnessing history and it's really boring." | r/16; account §30 | record |
+| 2026-07-02 | "Better than Vauxite, because Vauxite had no build height in the first test": the author | r/16; account §30 | record (the speaker by the author) |
 | 2026-07-02 21:21 | Fix `7576a6c4`: exported worlds crashed the 1.8 loader ("Claude had to fix it", in the call) | r/09, r/16 | record |
 | 2026-07-02 22:47 | Plan model; `FannedGraph` enters, still in the studio | r/09, r/08 | record |
 | 2026-07-04 | Composer starts; first real map traced into a seed; "that's the road to ai maps" to TTtie | r/01, r/09, r/17 | record |
@@ -148,6 +180,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-08-16 | Sunspit by Fable to a specific brief; dead-ground measure | s/05, r/05 | record |
 | 2026-08-19 | `DC3` enforces the obsidian cap | r/14 | record |
 | 2026-08-22 | Hollow Crown (Haiku 4.5): the monument inside the core | r/05; account §12 | record; account |
+| 2026-08-22 | To Ruediger: "5 Minuten vs 30 Minuten an einer Map gearbeitet. Dümmstes Modell vs schlaustes Modell": Haiku against Fable, perhaps Fable's first map | r/15 §6; account §30 | record; account (the context) |
 | 2026-08-24 18:58 / 19:05 | 6 maps sent; PrivateMaps "Add a few very human maps for testing" | r/15 | record |
 | 2026-08-24 19:08–19:50 | First test evening: Hollowbank, Sunspit, Siderite Bowl, Hollowmarch, Cairnmeadow, Elderwold on server-1 | API, r/16 | record |
 | 2026-08-24 | To the award show's organiser: "Most of them were just 'Build a map' without any prompting whatsoever"; PrivateMaps commit "reorganize the slop" | r/17, maps-changelog | record |
@@ -164,6 +197,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-02 23:01 | Alderfen Holm from a player's prompt; four cores | s/08 | record |
 | 2026-09-04 | "made by" sign left off where nobody is named (69 of 74) | r/07 | record |
 | 2026-09-04 22:21–23:51 | Millrace (log); seven event matches 22:36–23:04, Lodestar Yard twice (API); six August boards after (log) | r/13, API | record |
+| 2026-09-04 | "Entschuldigung von Claude.pdf": a four-team layout of Ruediger's blown up to 192 × 192 by Claude, the apology a joke | r/15 §6; account §29 | record; account (the context) |
 | 2026-09-05 | Sunspit rebuilt, Hollowmarch flattened; slope axis | s/09, r/02 | record |
 | 2026-09-09/10 | Ten agents paint his drawn layout | s/10 | record |
 | 2026-09-11 23:32 | Sonnet run brief asks for underground passages; Kilnholt Cut's hollow causeway | s/11 | record |
@@ -175,6 +209,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-19 | `WHAT-A-BOARD-IS-MADE-OF.md`: "None of it is enforced anywhere" | r/03 | record |
 | 2026-09-20 21:53–22:45 | Eight matches, Peatgarth twice; Millrace after (log) | API, r/17, r/13 | record |
 | 2026-09-20 23:48 → 09-24 | Forum thread "stop AI maps from being played at all", 247 messages kept | r/17 | record |
+| 2026-09-20 → 24 | In the thread: "10 human hours" with a picture of Millrace (his and Ruediger's work on it); a staff member's "no artistic value", meant ironically | r/17; account §30 | record; account (the context) |
 | 2026-09-21 | Haiku 4.5, Sonnet 5, Opus 5 on one brief | r/03 | record |
 | 2026-09-22 | First Opus 5.5 commit | r/02 | record |
 | 2026-09-24 | Scarbutte and three more, terrain only | s/13 | record |
@@ -193,6 +228,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-10-08 05:42 | "Ok. This is a whole different class of map." | s/01 | record |
 | 2026-10-08 | Some twenty freeform boards, among them Lantern Pass, Lantern Drop, Spark, Curio Square, Loomfall; `pgmvox` begins | s/01; mapgen log | record |
 | 2026-10-09 | Brittlebush read; `pgmvox.grammar`; Brittlebush III built from his plan | r/05 | record |
+| 2026-10-09 | To Ruediger: "4 team ctw layout stammt von mir. Einen Block platzieren musste ich nicht." (Brittlebush III) | r/15 §6; account §30 | record |
 | 2026-10-09 | Alphaboy uploads Countryside | account §5 | account (repository: 15 Oct UTC) |
 | 2026-10-09/10 | Notes sorted: 30 faults, 9 the studio would catch | r/05, r/06 | record |
 | 2026-10-09/10 | Viewing of the new pgmvox boards on mapdev, five present (the author, Ruediger, TTtie, mitchiii, wylt): Hollowcrown, Lantern Karst, Hollow Mesa, Riftwater; not a test | account §13, §15, §18 | account |
@@ -207,6 +243,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-10-19 | 803 2.0.1 with studio-made XML; "Genug Material haben wir ja." | r/11, r/15 | record |
 | 2026-10-22 | Coldstore: "finished and the map.xml a success" | r/03 | record |
 | 2026-10-24 → 25 | Modifier stack replaces relief; carves | r/02 | record |
+| 2026-10-26 | Minuyo, shown the fire-and-ice map, the author's own, asks first "KI?" | r/15 §6; account §29 | record (message); account (the speaker) |
 | 2026-11-02 → 07 | Agents compose his sketch world; every version rejected | r/04 | record |
 | 2026-11-04 | Port: every phase shipped or parked; grammar has no shipped line | r/02 | record |
 | 2026-11-11 | Contest without submissions: "You can't call it a contest if it's me vs you" | r/17 | record |
