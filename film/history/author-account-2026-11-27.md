@@ -307,3 +307,11 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - The screenshot `randomspanningtrees3ge872.png` in the Claude chat of 14 February 2025 is, he assumes, from the v0 page of 11 February; checked against the page, whose download button names its files `random-spanning-trees-` plus six characters (research `20` §13).
 - The chats about the travelling salesman problem in July 2024 belonged to his master's thesis, not to the maps.
 - The two maps in the pictures of the Claude chat of 30 August 2024 are Townside Mini (the first) and Outback Mini (the second). The third picture, of 14 February 2025, is from the editor, the v0 page.
+
+## Twenty-ninth instalment, 28 November, afternoon: context for quotes
+
+- The chalk layout of 6 March 2026 was not his: children had drawn a game on a street in his village, and walking past he saw in its boxes, which made something like an island, a layout.
+- The contest map that drew "KI?" is his own fire-and-ice map, which he has been building all along, not Ruediger's. The question came from Minuyo, as the first reply when the author wanted to show him the map.
+- "Entschuldigung von Claude": he and Ruediger had been sending each other layouts, the use the studio's mobile port was made for. Claude blew one layout up far larger than it needed to be, he believes because a rule would otherwise have been broken, and as a joke he had Claude write an apology. Humour again.
+- Pillars: Ruediger will have put the credits in. The author used ChatGPT and Claude, in the end Claude; most likely "chatgpt" was entered wrongly first and then corrected. Ruediger commits for him because the author cannot upload maps to the server except to mapdev: he is a builder, not a map developer, and builders reach only the Dropbox, not GitHub. They have known each other for ages.
+- The history introduces Technodono too early as the contest's map developer. He started the contest, to which in the end no maps were submitted, but the author had written with him a year before that, so the label reads out of context at the start.
