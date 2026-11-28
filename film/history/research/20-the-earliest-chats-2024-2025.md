@@ -418,8 +418,8 @@ November, names what its "Download Image" button saves `random-spanning-trees-` 
 dropped the hyphens.
 
 **The two pictures of 30 August 2024 are kept.** `../sources/early-experiments/claude-links-2026-11-28/` holds them as
-`2024-08-30-chat-image-1.png` and `-2.png`. The first is a two-team map with one wool room at each far end, which the
-author thinks was Townside; the second a two-team map with three wools a side.
+`2024-08-30-chat-image-1.png` and `-2.png`. The first is Townside Mini, a two-team map with one wool room at each far end;
+the second is Outback Mini, two teams with three wools a side. Both named by the author on 28 November.
 
 **His ChatGPT account adds an earlier start and parallel work.** The account, opened at his request the same afternoon,
 holds 1,251 chats from January 2023; 49 about maps, layouts, graphs and the tools were read, and an index of them is
