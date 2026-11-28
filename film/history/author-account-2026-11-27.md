@@ -343,3 +343,7 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - On 8 October (2025) too he was already in a call with his friend. In that week they sat together on several days.
 - The friend in any case found the documentation of the schematic format through the Wayback Machine, still on 8 October.
 - Everything from the research he then gave to Claude, and afterwards he was helped with integrating it all.
+
+## Thirty-fourth instalment, 28 November, evening
+
+- The parser never ran; only the writer landed in the editor. They simply began with the parser to see whether Claude understood the format at all. In the end it was only about writing the map.

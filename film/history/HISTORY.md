@@ -331,7 +331,8 @@ Kumpel der super programmieren kann anfangen", today I want to start with a frie
 week. That day the friend found the documentation of the schematic format through the Wayback Machine; the author gave
 everything from their research to Claude himself, the friend not being directly at the chat, and was then helped with
 building the result in (account §32–33). The "heute" of 9 October therefore marks a day of working together, not the
-first.
+first. The parser never ran: they began with it only to see whether Claude understood the format at all, and what
+reached the editor was the writer, since the aim was to write the map (account §34).
 
 **What reached the repository on 12 October was Claude's writer.** **Record:** the repository has no schematic reader at
 any time. `d961f6a`, 00:13 (+02:00) on 12 October, "change node highlight, add schematic creation and download", adds
