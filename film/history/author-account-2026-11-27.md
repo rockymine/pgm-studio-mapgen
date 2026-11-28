@@ -333,3 +333,7 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - Such small layouts are how he worked earlier, and how other mapmakers worked too: a layout was thought out at that scale and scaled up in the end. He had made more of them than the three; these were the ones he attached to that chat.
 - Their weakness is resolution. At that level of abstraction a layout cannot show whether one section is wider or narrower than another, which does not hold for every map; so it is good that a layout can now be planned in the browser.
 - He chose them at first because these maps fit the pattern perfectly: corners, edges and nodes.
+
+## Thirty-second instalment, 28 November, evening
+
+- His friend was not directly present at the parser chat.
