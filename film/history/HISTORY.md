@@ -23,7 +23,7 @@ history, with its basis named. Where record and account disagree, both are given
 
 **Names follow the author's decision of 28 November.** The forum thread of 20–24 September and the author's direct
 messages with four people are quoted without names: its posters appear as "the thread's opener", "one player", "a
-second player" and so on, and the four as "the contest's map developer", "an administrator", "the award show's
+second player" and so on, and the four as "the map developer", "an administrator", "the award show's
 organiser" and "a developer of the website" (account §18). The author, Ruediger, TTtie's direct messages, the voices
 of 2 July and the cleared staff chat of October keep their names.
 
@@ -204,7 +204,7 @@ migrate the app and no longer has the chat it was made in (account §22).
 screenshot of the Gemini tool, Ruediger wrote "ich frag mich ja wann der erste alle maps eincannt und ne ki anhand der
 daten eine eigene map erstellen lässt", I do wonder when somebody will scan in all the maps and have an AI make a map of
 its own from the data (research/15; account §18). The screenshot predates the repository's first commit by two days. On
-28 September the author showed the tool to the contest's map developer: "it was made using gemini. I kind of came up
+28 September the author showed the tool to the map developer: "it was made using gemini. I kind of came up
 with some algorithmic steps for creating the layouts and it simply made it" (research/17). On 29 September he wrote to
 Ruediger "vielleicht kommt man damit in richtig ki generierung", maybe this leads into real AI generation (research/15).
 By 1 October the repository held a seeded generator whose node types were `SPAWN`, `WOOL`, `HUB`, `FRONT_LINE` and
@@ -224,7 +224,7 @@ exactly one, a scaffold otherwise, an entry beside a wool room or a spawn. A fil
 `gemini-2.5-flash` for a designer's critique is written but connected to nothing
 (`sources/early-experiments/aistudio-ctw-smart-map-editor-2025/`). **Account:** this is the link of 7 October; that it holds an analysis by Gemini was new to him on 28 November 2026,
 so he never ran it, and he does not think a model of that time, knowing nothing of the game, would have delivered much
-(account §24). The export itself carries no date, and the ids changed when the apps were migrated (account §22–23). The same day he told the contest's map developer that he had moved the
+(account §24). The export itself carries no date, and the ids changed when the apps were migrated (account §22–23). The same day he told the map developer that he had moved the
 tool into his own repository, `ctw-layout-editor`, mostly written with Claude's VS Code extension (research/17).
 **Account:** that repository is probably not MinecraftLayoutEditor, "sicherlich wird das ein anderes sein" (account
 §18). **Record:** no repository and no string of that name is in the record (research/18 §2).
@@ -232,7 +232,7 @@ tool into his own repository, `ctw-layout-editor`, mostly written with Claude's 
 **MinecraftLayoutEditor turned a drawn graph into blocks within two days.** **Record:** the C# solution opens at 14:29
 (+02:00) on 10 October 2025 around a `Graph` of typed nodes; at 01:04 on 11 October it gains "symmetry, mirror, rotate,
 snap to canvas"; at 00:13 on 12 October "schematic creation and download", and at 20:05 "render edges with bresenham",
-each edge a line of blocks (research/01, research/18). On 10 October he told the contest's map developer he was working
+each edge a line of blocks (research/01, research/18). On 10 October he told the map developer he was working
 on it with a friend and writing `.schematic` files without WorldEdit (research/17). **Account:** he sent Ruediger the
 first screenshots on 11 October, and a day later Ruediger was fascinated to hear that blocks no longer had to be placed
 by hand (account §18). Two committer identities, `michael` and `rockymine`, appear on the same days (research/01).
@@ -355,7 +355,7 @@ them as the maps with stowaways, of which three commits name three. On 19 March 
 (research/15). **Account:** "ein relativ großer Wendepunkt, nehme ich mal an", a fairly big turning point, I suppose
 (account §18). **Record:** the first line of layout-drawing code came ten weeks later (research/18).
 
-**The community's line on AI was drawn before there was anything to judge.** **Record:** on 26 April the contest's map
+**The community's line on AI was drawn before there was anything to judge.** **Record:** on 26 April the map
 developer said of someone else's "AI Generated DTM map": "I don't think any version of that ai map would play well even
 with edits"; on 13 May the author asked whether "ai generated maps" would be accepted in a contest; the same day the
 award show's organiser, also a map developer, agreed to make a map with him on "just one condition. no AI for creative
@@ -469,7 +469,7 @@ that tends to stalemate, and a map that runs long is put into the dev phase so t
 2-Island at 20:28:47 (28 players, 5 min 12 s, Red) and Base 4-Team at 20:35:08 (33 players, 3 min 38 s, Blue); after the
 first and third a server poll, "Rate the map we just played", on a scale of one to four, came out at 3 with 21 and 27
 votes; the second poll was withdrawn, samschaap writing "democracy was not giving good results so it is removed"
-(research/16). A player asked "is tihs jus the greybox?"; in the call someone said "We are witnessing history and it's
+(research/16). A player asked "is tihs jus the greybox?"; in the call Ruediger said "We are witnessing history and it's
 really boring." Ruediger praised the maps for how they "give so much room to the imagination of the player", which the
 author on 28 November called humour about maps of nothing but stone; the whole evening, he says, was a really funny one
 (research/16). The observer sign read only "made by", and nuttydragon asked "who claims ownership?" and said "we need
@@ -665,7 +665,7 @@ source.
 **The test evenings began on Monday 24 August.** **Record:** at 18:58 UTC the author sent Ruediger a zip of six boards; at
 19:05 PrivateMaps took "Add a few very human maps for testing"; from 19:08 to 19:50 the API holds all six on server-1 in
 the order Hollowbank, Sunspit, Siderite Bowl, Hollowmarch, Cairnmeadow, Elderwold, 26 to 33 players each (research/15,
-research/16). That evening the contest's map developer asked about "random json files" in the uploads, which were the
+research/16). That evening the map developer asked about "random json files" in the uploads, which were the
 plan files (research/17), and at 22:50 a PrivateMaps commit titled "reorganize the slop" moved the uploaded maps
 (`sources/maps-changelog/`). The author told the award show's organiser "Most of them were just 'Build a map' without
 any prompting whatsoever." (research/17). Tarnfell followed alone on 25 August at 20:37 (research/16).
@@ -759,7 +759,7 @@ later play of one is Viridian on 16 October, inside an ordinary rotation (resear
 **The studio went public the same day.** **Record:** between 26 and 28 September Discord sign-in, tokens, a build queue
 and self-deployment of pgmstudio.de arrived (research/02); he wrote "pgmstudio.de ist jetzt meins" (research/15) and told
 TTtie "I've bought a domain and a small hetzner vm to run the studio" (research/17). Asked for his real opinion that
-day, the contest's map developer was fine with it "as a small experiment", found going public "concerning", and did not want AI content in
+day, the map developer was fine with it "as a small experiment", found going public "concerning", and did not want AI content in
 community maps or contests (research/17). The next day a player from the event sent a two-page review of the tool
 (research/15). **Account:** it went online about two months ago and hardly anyone uses it (account §3).
 
@@ -845,8 +845,8 @@ studio from 5 October and it reached CommunityMaps on 15 October UTC; 803's stud
 that outputs XML should output it ready, and while a work in progress "it shouldn't be 'advertised'"; the author
 answered that he had hidden the model-made maps in the studio "because that might give a wrong impression to users.
 There is no ai active on the page." (research/17). The same day a player wrote "The confusion is coming from AI maps
-being banned but pgmstudio being a linked tool", and the contest's map developer "PGM studio is not what's making AI
-maps" (research/17). For his contest the contest's map developer would list pgmstudio.de "As long as they can't use the opus function", because "using ai to actually do stuff for you is
+being banned but pgmstudio being a linked tool", and the map developer "PGM studio is not what's making AI
+maps" (research/17). For his contest the map developer would list pgmstudio.de "As long as they can't use the opus function", because "using ai to actually do stuff for you is
 banned"; by 11 November it had no submissions, and the author wrote "You can't call it a contest if it's me vs you and
 you're the one judging in the end." (research/17). **Account:** Countryside on 9 October (account §5); the repository has
 14 October in the uploader's zone (research/11).
@@ -856,10 +856,10 @@ holds study forms and "Six blind entries to a Fire and Ice contest" by three Opu
 of which chose Destroy the Core (research/04). The author's own map is "a CTW and DTC hybrid for a fire-and-ice
 contest": a bunker set into a mountain with the core in its face and an underground wool lane; the contest "had been
 cancelled, and the map is an ice map", and both halves are one design turned 180°, not fire against ice (research/04).
-On 25 November he sent the contest's map developer its layer-by-layer model: "Note that it still is not AI. Just
+On 25 November he sent the map developer its layer-by-layer model: "Note that it still is not AI. Just
 having claude follow along." (research/17). **Account:** he began it about 17 October and has built it over a few
 weekends (account §14); it is the map with the wool and the core that Minuyo and others first took for a model's work
-(account §17). The cancelled contest is the contest's map developer's, the one that drew no entries (account §18;
+(account §17). The cancelled contest is the map developer's, the one that drew no entries (account §18;
 research/17).
 
 **Agents could not compose his sketch, so he built it.** **Record:** from 2 to 7 November agents composed his sketch world
@@ -922,7 +922,7 @@ was already the split of the tools that came before them; no map of those months
 **The words the community used drew the line in another place.** **Record:** a staff member in the thread spoke of
 "pure-AI maps" wrapped in an event; the author, in the forum, said the XML is not written by the agent but generated
 deterministically, and "The ai is simply using a web tool that you could use to make maps yourself as well"; the
-contest's map developer accepted the studio "If the projects vibecoded" but had first thought "it was an actual AI
+map developer accepted the studio "If the projects vibecoded" but had first thought "it was an actual AI
 generating the layouts"; his contest allowed the studio but not "the opus function" (research/17). Ruediger's alert of
 27 September said "ai assisted maps" (`sources/slop-sunday-announcement/`).
 **Inference:** the community's line runs between a model that decides content and a tool a person drives, which is

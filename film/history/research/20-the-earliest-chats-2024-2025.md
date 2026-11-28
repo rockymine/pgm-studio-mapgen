@@ -285,7 +285,7 @@ what reached the repository is its inverse, the writer of `d961f6a`, which write
 dimensions, the same `Materials` value and the same two byte arrays as the bytes they read, with `Height` fixed at 1 as
 in the dump. The writer's ten tag types are those of the archived 2011 specification, which predates later tag types.
 So the chat most probably came before 00:13 on 12 October 2025, in the two days after the solution was opened on 10
-October, when he told the contest's map developer he was working on the editor with a friend (research/17). The
+October, when he told the map developer he was working on the editor with a friend (research/17). The
 parser itself, in JavaScript or C#, is in no commit. Which commits under `michael` the friend wrote, the record cannot
 say; the file does not say that the friend wrote any.
 
@@ -315,8 +315,7 @@ file was written.
 **Before this file, nothing in the folder concerned generation in 2024.** *Record:* the year appears in the history's
 sources only as map history and as the start of conversations: Agrostid's 2.0.0 edit, moved to 0,0 on 14 October 2024
 (research/19 §1), its Christmas variant "Agrochion" of 2024-08-15 (research/19), Annealing II Short and IV added in
-October and November 2024 and proto migrations of December 2024 (research/08); the direct messages with the contest's
-map developer, which begin in September 2024 and were read for 2025–2026 only (research/17); and, in the server search
+October and November 2024 and proto migrations of December 2024 (research/08); the direct messages with the map developer, which begin in September 2024 and were read for 2025–2026 only (research/17); and, in the server search
 for "ai maps", scattered posts of 2023–2024 by players asking whether AI could generate maps and XML (research/17 §2).
 None of these mentions a layout tool or a chat with a model. The Claude chat of 30 August 2024 is the only 2024 item
 about making maps by machine, and it rests on the author's dating and three links that could not be opened.

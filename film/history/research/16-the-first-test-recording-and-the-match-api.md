@@ -101,7 +101,8 @@ interesting now", he declined: "Because I want to have this moment for myself an
 stuff."
 
 **The players saw grey boxes.** A player in chat as Base 4-Team started: "is tihs jus the greybox?". In the call, at
-minute 53:54 (20:34 UTC), just after Base 2-Island ended: "We are witnessing history and it's really boring."
+minute 54:14 (20:34 UTC), between Base 2-Island and Base 4-Team, Ruediger: "We are witnessing history and it's really
+boring."
 
 **Ruediger praised them as a joke.** At minute 20: "You know what I think is so beautiful about your new maps,
 Rocky? How they give so much room to the imagination of the player", a canvas where players "build stuff out of

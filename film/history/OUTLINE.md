@@ -44,7 +44,7 @@ material; a cut that must be shorter still should lose the forum thread before i
 ## The acts
 
 **A1, Witnessing history (1:15), opens on the only footage of a test.** Three maps of grey stone on a public server,
-a voice in the call saying "We are witnessing history and it's really boring.", nuttydragon asking "who claims
+Ruediger in the call saying "We are witnessing history and it's really boring.", nuttydragon asking "who claims
 ownership?" under a sign that names nobody. It is there to set the tone before anything is explained: the people at
 the centre of this were laughing, and the film is allowed to laugh with them. The narrator's one paragraph names the
 date and points back to August 2024, and the title comes off the empty sign.

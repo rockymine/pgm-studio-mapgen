@@ -32,12 +32,12 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2025-08-16 21:31–23:11 | v0 chat, 17 messages: "implement this layout generation…" (one attachment); renamed "Capture the Wool Layout Generator" at 21:54; mirror against rotate, random 3×3 grids, row-independent columns | sources/early-experiments/v0-chat-2025-08-16.md | record |
 | 2025-09-24 22:10–22:15 | The v0 chat used again; what was asked is not in the page | sources/early-experiments/v0-chat-2025-08-16.md | record |
 | 2025-09-26 | Ruediger, to a screenshot of the Gemini tool: "ich frag mich ja wann der erste alle maps eincannt und ne ki anhand der daten eine eigene map erstellen lässt" | r/15; account §18 | record |
-| 2025-09-28 00:42 | `CTW-Layout-Generator` opens as an AI Studio app; shown to the contest's map developer: "it was made using gemini" | r/01, r/17, r/18 | record |
+| 2025-09-28 00:42 | `CTW-Layout-Generator` opens as an AI Studio app; shown to the map developer: "it was made using gemini" | r/01, r/17, r/18 | record |
 | 2025-09-28 → 10-03 | Its generator: 3×3 grid per team, "Standard"/"Row-Independent", "Mirror"/"Rotation"; JSON export; step-wise manual editor; last commit 3 Oct | r/01; the clone's `Documentation.tsx` | record |
 | 2025-09-28 | It continues the v0 generator in algorithm and name; no shared code shown | HISTORY ch. 1 | inference |
 | 2025-09-29 | To Ruediger: "vielleicht kommt man damit in richtig ki generierung" | r/15 | record |
 | 2025-10-07 | AI Studio link to Ruediger, "nur manueller editor. klappt auch ganz gut am telefon": the second AI Studio project, "CTW Smart Map Editor", a graph editor with mirrored nodes, automatic node classes (hub, frontline, scaffold) and an unconnected Gemini analysis he did not know of | account §18, §24; `sources/early-experiments/aistudio-ctw-smart-map-editor-2025/` | record (message; export); author's account (that it was this link) |
-| 2025-10-07 | To the contest's map developer: tool moved to his own repository `ctw-layout-editor`, mostly written with Claude's VS Code extension | r/17 | record (no such repository found, r/18; the author thinks it differs from the next row, account §18) |
+| 2025-10-07 | To the map developer: tool moved to his own repository `ctw-layout-editor`, mostly written with Claude's VS Code extension | r/17 | record (no such repository found, r/18; the author thinks it differs from the next row, account §18) |
 | 2025-10-10 14:29 (+02:00) | `MinecraftLayoutEditor` (C#): a `Graph` of typed nodes; "with a friend", no WorldEdit (his message) | r/01, r/17 | record |
 | 2025-10-10 → 10-12 | With a school and university friend, a game developer (not named): a WorldEdit schematic read in HxD; "Can you tell me what this hex file says?" with the NBT specification; "Based on this information can you write me a parser?", answered in JavaScript, then C# | account §26; r/20 §9 | account; the dates are inference (the committed code is the writer of 12 Oct) |
 | 2025-10-11 | Symmetry, mirror, rotate (`4d132b2`); first screenshots to Ruediger | r/18; account §18 | record; account |
@@ -69,7 +69,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-03-19 | To Ruediger: "ai maps soon tm" | r/15 | record |
 | 2026-03-19 22:05 | CTWAnalysis `a624eb5`: decoration above the build ceiling corrupted terrain heights "for 143 of 177 maps (81%)", the 143 of the next reply | r/19 | record |
 | 2026-03-19/20 | Claude Code: "if we simply reverted the pipeline"; Ruediger "just begs for the first ai generated map"; Annealing IV's island a TSP tour; "the 143 contaminated maps" | pictures; r/18 | record (dated by `6cbc9dd`, 20 Mar 00:19 +01:00; "143" in no file) |
-| 2026-04-26 | The contest's map developer on another person's AI DTM map: "I don't think any version of that ai map would play well" | r/17 | record |
+| 2026-04-26 | The map developer on another person's AI DTM map: "I don't think any version of that ai map would play well" | r/17 | record |
 | 2026-05-13 | He asks whether AI maps are accepted in a contest; the award show's organiser: "no AI for creative stuff" | r/17 | record |
 | 2026-05-14 → 24 | CTWAnalysis's browser viewer with XML region overlays (14 May), region drawing (15, 22–24 May) | r/18 | record |
 | 2026-05 | PGM Studio began as a view of XML files; regions, then polygons | account §18 | account (the steps are CTWAnalysis's, r/18) |
@@ -180,7 +180,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-24 | Scarbutte and three more, terrain only | s/13 | record |
 | 2026-09-26 → 28 | Discord sign-in, tokens, queue, pgmstudio.de self-deploys on a small Hetzner machine | r/02, r/17 | record |
 | 2026-09-27 20:58 | Ruediger's announcement in the event channel, "Slop Sunday … happening now! testing some ai assisted maps", a minute before the first match; a skull 13 times among the reactions (28 Nov) | sources/slop-sunday-announcement; account §19 | record |
-| 2026-09-27 | The contest's map developer: going public "concerning" | r/17 | record |
+| 2026-09-27 | The map developer: going public "concerning" | r/17 | record |
 | 2026-09-27 20:59–22:36 | Thirteen matches: eleven from `/event add`, then Delverdale and Whitstone Weald; teams "Claude" and "Anti-Slop" win two | API, r/15, r/16 | record |
 | 2026-09-27 22:36 | To an administrator: "that was the prompt for the last two" | r/17 | record |
 | 2026-09-27 | The last AI-map test | account §2 | account (no later evening in the log or the API to 27 Nov) |
@@ -213,7 +213,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-11-11 | That contest is the cancelled fire-and-ice contest | account §18 | account |
 | 2026-11-13 / 14 | Layout generator frozen; last commit on `main` | r/02 | record |
 | 2026-11-23 / 26 | The award show's organiser asks him to present "best newcomer" at the Mappys; the "Prompt-a-Map Sketch" sent | r/17 | record |
-| 2026-11-25 | To the contest's map developer, of the fire-and-ice map: "Note that it still is not AI. Just having claude follow along." | r/17 | record |
+| 2026-11-25 | To the map developer, of the fire-and-ice map: "Note that it still is not AI. Just having claude follow along." | r/17 | record |
 | 2026-11-27 | Study of the hand-built map committed; the API read; "which important big ai fails did i miss?" | r/04, r/16, r/17 | record |
 | 2026-11-27 21:46 | Lantern Pass played, 49 players, 1 min 8 s | account §15, §16 | record (match page, API) |
 | 2026-11-27 23:53 → 11-28 00:13 | Loomfall, Lantern Drop, Spark, Curio Square: the first freeform boards on the public servers | account §16 | record (API, as given) |

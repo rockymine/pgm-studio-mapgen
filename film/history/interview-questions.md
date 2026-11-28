@@ -109,7 +109,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 2. **Muse Spark.** You made a map with it (account §12). Which model is it?
 3. **Your sketch.** What did you try in `untitled-sketch-7` on pgmstudio.de (r/05)?
 
-## The contest's map developer
+## The map developer
 
 1. **Your line.** You were fine with the studio once it was clear it was a tool (r/17). Where would you draw the line
    today, after the arcade boards?
@@ -176,7 +176,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | What was the 5 April 2025 graph experiment made with? | Not known; possibly ChatGPT, which he still used; he tried all the models of the time | account §21 |
 | How many matches were logged? | The chart's daily table sums to 2,450 (18 January to 8 March 2026), the repository processed 2,452; his memory moved from about 4,000 to "maybe 2700" | account §18, §21; sources/early-experiments/ |
 | Must the branch history be cleaned of names? | No; the present level (the role, or "staff") is enough | account §21 |
-| Was Claude used before December 2025? | Yes: from 30 August 2024 in chat artifacts, on 17 February and 24 May 2025, for Pillars' XML on 29 May 2025 and for the schematic parser in October 2025; the October 2025 rewrite mostly with Claude's VS Code extension, by his message to the contest's map developer | account §26; r/20; sources/early-experiments/; r/17 |
+| Was Claude used before December 2025? | Yes: from 30 August 2024 in chat artifacts, on 17 February and 24 May 2025, for Pillars' XML on 29 May 2025 and for the schematic parser in October 2025; the October 2025 rewrite mostly with Claude's VS Code extension, by his message to the map developer | account §26; r/20; sources/early-experiments/; r/17 |
 | Who drew No Blocks Placed? | He and Ruediger, together on Discord, as with Bridgid II's layout | r/17 |
 | What was the brief of Delverdale and Whitstone Weald? | ~32 a team, CTW and DTM, terrain, trees, houses, an underground layer, two end-stone monuments, two wools | r/17 |
 | What was the brief of the 24 August boards? | "Most of them were just 'Build a map' without any prompting whatsoever" | r/17 |
@@ -205,7 +205,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | Which freeform board was the first shown at the viewing? | Riftwater | account §18 |
 | Where was the viewing of 9–10 October, and who was there? | On mapdev; five: the author, Ruediger, TTtie, mitchiii and wylt | account §18 |
 | Were the evenings event rotations? | The first two had maps set by hand, by his belief; later ones a rotation; "absolut unwichtig" | account §18 |
-| Is the cancelled contest the contest's map developer's? | Yes | account §18 |
+| Is the cancelled contest the map developer's? | Yes | account §18 |
 | Did `711e539` carry the Base maps? | Yes; its message is Ruediger's joke: a stalemating map is put into the dev phase so nobody can request it | account §18 |
 | Are `ctw-layout-editor` and MinecraftLayoutEditor one repository? | Probably not, by the author; no repository of that name in the record | account §18; r/18 |
 | When did the project begin? | 30 August 2024, a Claude chat with a canvas of four tags; then ChatGPT's spanning trees (undated), the message to samschaap and a v0 prototype on 11 February 2025, a graph in April, Claude in May, v0 again in August | account §26; r/20; account §18, §20 |

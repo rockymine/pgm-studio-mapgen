@@ -89,7 +89,7 @@ and Cedar Crossing are amended from research `15`. Row 7 is placed provisionally
 
 What the agents did is the contrast: they were asked to compose the map from his sketch world on 2 to 7 November,
 and "every version was rejected". They then rebuilt his terrain as loft lines (3 blocks of 18,801 more than a block
-off) and drew the variants. The studio was not used at any step. On 25 November he sent the contest's map developer its layer-by-layer model with "Note that it
+off) and drew the variants. The studio was not used at any step. On 25 November he sent the map developer its layer-by-layer model with "Note that it
 still is not AI. Just having claude follow along." (research `17` §3); it is the map with the wool and the core that
 Minuyo and others first took for a model's work (author's account, seventeenth instalment).
 Sources: research `04` §§1, 2, 3a, 4; `film/history/research/05` ("his own hand-built map");
@@ -374,7 +374,7 @@ someone stated before the executor ran, and who that someone was.
 
 **The community drew its own line, and it falls between categories 3 and 4.** A staff member in the thread wrapped "the pure-AI maps in an
 event so everyone knows"; the author answered the forum that the XML is generated deterministically and "The ai is
-simply using a web tool that you could use to make maps yourself as well"; the contest's map developer accepted the studio once he saw
+simply using a web tool that you could use to make maps yourself as well"; the map developer accepted the studio once he saw
 it was a tool and would allow it in his contest "As long as they can't use the opus function"; the author hid the
 model-made maps in the studio because "There is no ai active on the page"; and of his own map he wrote "it still is not
 AI. Just having claude follow along" (research `17`). What every party asks is whether a model decided the content,

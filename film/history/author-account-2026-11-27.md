@@ -198,7 +198,7 @@ server's match API (research `16` §4), times UTC, players counted as distinct p
 - Why they ask, in his words: at the start that map did look a little wild. AI is more structured; what it partly lacks is the creativity for the wild and for experimenting, which he lives out to the full in that map.
 - A forum post on the server's Discord, "stop making AI maps" or the like, drew a whole conversation; he thinks someone made it for fun, and does not know who. The poster has since deleted all of their own messages, but many replies remain in the thread.
 - The Mappys, the community's map awards run by the award show's organiser, were discussed mostly with the award show's organiser. AI maps do not count there; but the "Prompt-a-Map Sketch" came out of it, a comic sketch for the show made with all the failures (research `17` §3–§5).
-- The thread itself, the search for "ai maps" and his conversations with TTtie, the contest's map developer, the award show's organiser, an administrator and a developer of the website are read in research `17`.
+- The thread itself, the search for "ai maps" and his conversations with TTtie, the map developer, the award show's organiser, an administrator and a developer of the website are read in research `17`.
 
 ## Eighteenth instalment, 28 November: before the record, and answers
 
@@ -229,10 +229,10 @@ Answers to the questions of 28 November:
 - The first freeform board shown at the viewing was Riftwater.
 - The viewing of 9–10 October was on the mapdev server; present were wylt, mitchi, TTtie, Ruediger and himself.
 - The first two test evenings, he believes, had the maps set by hand; at some point they changed to a rotation. "Absolut unwichtig."
-- The cancelled contest is the contest's map developer's.
+- The cancelled contest is the map developer's.
 - Whether `ctw-layout-editor` is the same repository as `MinecraftLayoutEditor` he does not know; "sicherlich wird das ein anderes sein."
 - `711e539` was the commit that carried the Base maps. Its message was Ruediger's joke: Irongate Harbor is an older map that tends to stalemate, and a map that runs long is put into the dev phase so players cannot request it.
-- The forum thread should be anonymised. The messages of the contest's map developer, the administrator, the award show's organiser and the developer of the website he would "vielleicht auch eher anonym behalten".
+- The forum thread should be anonymised. The messages of the map developer, the administrator, the award show's organiser and the developer of the website he would "vielleicht auch eher anonym behalten".
 
 ## Nineteenth instalment, 28 November
 
@@ -314,7 +314,7 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - The contest map that drew "KI?" is his own fire-and-ice map, which he has been building all along, not Ruediger's. The question came from Minuyo, as the first reply when the author wanted to show him the map.
 - "Entschuldigung von Claude": he and Ruediger had been sending each other layouts, the use the studio's mobile port was made for. Claude blew one layout up far larger than it needed to be, he believes because a rule would otherwise have been broken, and as a joke he had Claude write an apology. Humour again.
 - Pillars: Ruediger will have put the credits in. The author used ChatGPT and Claude, in the end Claude; most likely "chatgpt" was entered wrongly first and then corrected. Ruediger commits for him because the author cannot upload maps to the server except to mapdev: he is a builder, not a map developer, and builders reach only the Dropbox, not GitHub. They have known each other for ages.
-- The history introduces Technodono too early as the contest's map developer. He started the contest, to which in the end no maps were submitted, but the author had written with him a year before that, so the label reads out of context at the start.
+- The history introduced the map developer too early through the contest (it named him by the contest he later ran). He started the contest, to which in the end no maps were submitted, but the author had written with him a year before that, so the label read out of context at the start. He is to be called simply the map developer.
 
 ## Thirtieth instalment, 28 November, afternoon: more context for quotes
 
@@ -325,4 +325,4 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 - TTtie's "no artistic value" in the forum thread was ironic.
 - "10 human hours" in the thread went with a picture of Millrace: his and Ruediger's cumulative work.
 - "Better than Vauxite, because Vauxite had no build height in the first test" (2 July recording): he said it.
-- "We are witnessing history and it's really boring": recording minute 53:54, 22:34 German time, just after Base 2-Island ended; a clip for him to identify the voice is at `D:\videos\mappies-film-quellen\2026-07-02-aufnahme\witnessing-history-53m44s.mp3`.
+- "We are witnessing history and it's really boring": Ruediger, at recording minute 54:14, between Base 2-Island and Base 4-Team.

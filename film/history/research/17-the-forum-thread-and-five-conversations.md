@@ -7,13 +7,13 @@ instruction; nothing was sent.
 
 **What was read.** The forum thread "stop AI maps from being played at all" (247 messages kept, 20 to 24 September
 2026); the server search for "ai maps" (37 hits, 2020 to November 2026); and the direct messages with TTtie (597
-messages, March to November 2026), the award show's organiser (295, November 2025 to November 2026), the contest's map
+messages, March to November 2026), the award show's organiser (295, November 2025 to November 2026), the map
 developer (661, from September 2024), an administrator (206, from 2021) and a developer of the website (56, of which
 those from October 2026 were read). As in research `15`, the raw
 conversations are not committed, and this file quotes them briefly. Invite links and other access links in them are
 left out.
 
-**Who they are.** The contest's map developer and the award show's organiser are map developers; TTtie is a server
+**Who they are.** The map developer and the award show's organiser are map developers; TTtie is a server
 developer; the administrator is one of the server's administrators; the developer of the website mostly looks after
 the website. In the thread, posters are numbered in the order this file meets them. Times are UTC.
 
@@ -68,25 +68,25 @@ afaik". The administrator expected it to be the last: "i doubt we are ever getti
 |---|---|---|
 | 2023–2024 | scattered | players asking whether AI could generate maps and XML |
 | 30 Mar 2026 | a match chat thread | a player complains a map was AI-generated |
-| 26 Apr 2026 | the contest's map developer, on someone's "AI Generated DTM map" | "I don't think any version of that ai map would play well even with edits" |
+| 26 Apr 2026 | the map developer, on someone's "AI Generated DTM map" | "I don't think any version of that ai map would play well even with edits" |
 | 13 May 2026 | the author | "Will ai generated maps be accepted" (the contest) |
 | 18 Jul 2026 | a contributor | "why are we using AI to review maps now" |
 | 27 Jul 2026 | a player | "we now have AI maps on occ" (the day Hello World Micro and Kuusepuu CTC were played) |
 | 27 Sep 2026 | Ruediger, alert | "Slop Sunday happening now! testing some ai assisted maps" |
 | 11 Oct 2026 | a player | "The confusion is coming from AI maps being banned but pgmstudio being a linked tool" |
-| 11 Oct 2026 | the contest's map developer | "PGM studio is not what's making AI maps" |
+| 11 Oct 2026 | the map developer | "PGM studio is not what's making AI maps" |
 
-## 3. The contest's map developer: the first tools, and the contest's line
+## 3. The map developer: the first tools, and the contest's line
 
 **The first layout tool was made with Gemini, in September 2025.** On 28 September 2025 the author shared a
 layout generator built in Google's AI Studio: "it was made using gemini. I kind of came up with some algorithmic
-steps for creating the layouts and it simply made it". The contest's map developer tested it and asked for splines and a slider.
+steps for creating the layouts and it simply made it". The map developer tested it and asked for splines and a slider.
 
 **The local rewrite followed within two weeks.** On 7 October 2025 the author moved it to his own repository,
 `ctw-layout-editor`, mostly written with Claude's VS Code extension. On 10 October he was working on it with a
 friend and writing `.schematic` files without WorldEdit.
 
-**The extra files in the uploads were plan files.** On 24 August 2026 the contest's map developer asked about "random json files"
+**The extra files in the uploads were plan files.** On 24 August 2026 the map developer asked about "random json files"
 in the uploaded maps; the author: they are "a precise description of the full map where it's stated where a tree,
 house, etc was placed", and the upload script was fixed.
 
@@ -98,7 +98,7 @@ maps or contests. He also feared licensing trouble and a bigger CTW and DTC pool
 just thought intially from the project it was an actual AI generating the layouts."
 
 **The contest allowed the studio, not the agent.** On 10–11 October the author asked whether contestants could use
-pgmstudio.de; the contest's map developer would list it "As long as they can't use the opus function", because "using ai to actually
+pgmstudio.de; the map developer would list it "As long as they can't use the opus function", because "using ai to actually
 do stuff for you is banned". By 11 November the contest had no submissions; the author: "You can't call it a
 contest if it's me vs you and you're the one judging in the end."
 

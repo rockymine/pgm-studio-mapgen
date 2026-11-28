@@ -136,7 +136,7 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   shown; the staff's lines may be used as they are; they decided to pause there (account §13–§15, §18).
 - `711e539` carried the Base maps into PrivateMaps; its message was Ruediger's joke about a stalemating map put into the
   dev phase (account §18).
-- The cancelled fire-and-ice contest is the contest's map developer's, the one without entries (account §18).
+- The cancelled fire-and-ice contest is the map developer's, the one without entries (account §18).
 - The first two test evenings had their maps set by hand and later ones ran as a rotation, by the author's belief,
   which he calls unimportant (account §18).
 - Ruediger announced the last evening at 20:58 UTC on 27 September, a minute before the first match
@@ -177,7 +177,7 @@ Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat. `HIS
 By the author's decision of 28 November 2026 (account §18), two groups of sources carry no names anywhere in this
 folder: the forum thread of 20–24 September, whose posters, staff and event host included, are quoted as "the thread's
 opener", "a staff member", "one player", "a second player" and so on; and the author's direct messages with four people,
-who appear as "the contest's map developer", "an administrator", "the award show's organiser" and "a developer of the
+who appear as "the map developer", "an administrator", "the award show's organiser" and "a developer of the
 website". The author, Ruediger, TTtie's direct messages, the five voices of 2 July, the cleared staff chat of October
 (where the administrator and a map developer appear under their names, and nothing from the thread or the messages is
 attached to them) and names that are public facts, such as map credits and commit authors, keep their names. The author
@@ -262,7 +262,7 @@ turned two chapters into three, so every later chapter moved up by one.
 | No long destroy match; the longest is Brackenfold's 15 min 15 s | HISTORY ch. 12; README; interview questions | still no long one; the longest is Glassmere's 15 min 47 s on 13 September, inside the event | research/16 |
 | On 27 November no log or record of the arcade test exists yet | HISTORY ch. 12 | match pages and the API hold Lantern Pass, Loomfall, Lantern Drop, Spark and Curio Square, the first freeform boards on the public servers | account §15, §16 |
 | The viewing's boards: Hollowcrown most probable; Lantern Karst or Brassmoor Works; Redwash Mesa or Hollow Mesa | HISTORY ch. 9, 14; README; interview questions | Hollowcrown, Lantern Karst, Hollow Mesa and Riftwater, confirmed | account §15 |
-| Claude appears first in December 2025, for the logging plugin | HISTORY ch. 2 | the October 2025 rewrite of the layout tool was mostly written with Claude's VS Code extension, by his message to the contest's map developer | research/17 |
+| Claude appears first in December 2025, for the logging plugin | HISTORY ch. 2 | the October 2025 rewrite of the layout tool was mostly written with Claude's VS Code extension, by his message to the map developer | research/17 |
 | The community's reception was the staff's surprise at the October boards | HISTORY ch. 9, 11 (by omission) | a public forum thread of 20–24 September opposed the evenings; the maps were framed as an event; a disclosure was proposed; players were divided; map developers set lines in May, September and October | research/17 |
 | The hand-built ice map stands alone | HISTORY ch. 10, 13 | it is the fire-and-ice map, and the wool-and-core map players took for a model's work | account §17; research/17 |
 | The Base export's crash was fixed by his own commit | research/12 §3.6 | the commit is under rockymine at 21:21 UTC; in the call he said "Claude had to fix it" (both kept) | research/16 |
@@ -281,7 +281,7 @@ turned two chapters into three, so every later chapter moved up by one.
 | The graph returned in the studio on 2 July after a first life in 2025 | HISTORY ch. 4 (now 5) | its fourth arrival, after February 2025, April 2025 and February 2026 | sources/early-experiments/; research/18 |
 | That `711e539` carried the Base folders is inferred from timing | HISTORY ch. 4 (now 5); timeline; README | the author states it did, and that its message is Ruediger's joke about a stalemating map put into the dev phase | account §18 |
 | Three people were at the 9–10 October viewing, place not recorded | HISTORY ch. 10 (now 11), ch. 17; account §13; README; questions | five, on mapdev: the author, Ruediger, TTtie, mitchiii and wylt | account §18 |
-| The cancelled contest may be the contest's map developer's (inference) | HISTORY ch. 11 (now 12), 17; timeline | it is, by the author | account §18 |
+| The cancelled contest may be the map developer's (inference) | HISTORY ch. 11 (now 12), 17; timeline | it is, by the author | account §18 |
 | Whether the evenings were all event rotations is open | HISTORY ch. 14 (now 15); README | the first two set by hand and later ones a rotation, by his belief | account §18 |
 | Ruediger's alert of 27 September is a line in the search results | HISTORY ch. 8 (now 9) | the event channel's one announcement, 20:58 UTC, a minute before the first match, with its reactions | sources/slop-sunday-announcement/; account §19 |
 | An inference joining a person of the staff chat to a person of the thread and the messages | HISTORY ch. 10, 15 | removed under the naming rule; nothing from the thread or the messages is attached to a staff-chat name | account §18 |
