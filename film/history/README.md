@@ -189,7 +189,7 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
 ## What is open
 
 Which Claude model answered in the chats of 2024 and early 2025 (the field was overwritten for them; research/20 §14); the v0 attachment itself, inferred
-and not seen (the v0 account is out of reach); when the author and his friend looked at the schematic in the hex editor, the friend not having been present at the chat of 8 October 2025 (account §32);
+and not seen (the v0 account is out of reach); whether the parser of 8 October 2025 ever ran, the friend having been in a call with the author that day (account §32–33);
 whether a repository `ctw-layout-editor` exists (the author thinks it differs from MinecraftLayoutEditor; the record
 holds none); whether the author's local data holds more than the
 2,452 matches the repository processed; which maps beyond the three in the record had stowaways, and whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;

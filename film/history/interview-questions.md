@@ -28,8 +28,8 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 7. **The v0 attachment.** Was it the ChatGPT script of 15–16 August 2025, as v0's "TypeScript port" with its gaps
    suggests (r/20 §13)?
 8. **Pillars.** What did Claude write in Pillars' XML, and why was its credit removed in 1.2.0 (r/20 §10)?
-9. **The parser chat of 8 October 2025.** You were alone at it (account §32). Did you look at the schematic in HxD with
-   your friend before that evening or only afterwards, and did the JavaScript or C# parser run anywhere?
+9. **The parser of 8 October 2025.** Did the JavaScript or C# parser from that chat run anywhere, or did only the
+   writer of 12 October reach the editor?
 10. **Gemini's October apps.** What were the "Schematic Designer" and the "Thick Line Grid Preview" of 12 October for,
     and did the brush shapes decide how the editor drew thick edges
     (`sources/early-experiments/aistudio-apps-2026-11-28/`)?
@@ -207,7 +207,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | When did the project begin? | 30 August 2024, 17:34 UTC, a Claude chat: two of his maps (Townside Mini, Outback Mini) and a canvas of four tags; then ChatGPT's spanning trees on 7 February 2025, the message to samschaap and a v0 prototype on 11 February, a graph in April, Claude in May, his 3 × 3 grid and v0 in August, Gemini in September; a ChatGPT chat had plotted a map's regions in July 2023 | r/20 §13; account §26, §28; account §18, §20 |
 | Who wrote the first algorithms? | ChatGPT, to his steps, in "Minecraft PvP Island Layout" of 7 February 2025, pasted into Claude on 15 August 2025 | account §26; r/20 §3, §13 |
 | What did you ask Claude on 24 May 2025? | Two chats: requirements R1–R11 for a two-team level generator, and a Python script with visualisation, made into the interactive artifact of the screenshot | account §26; r/20 §6 |
-| Was the friend present at the parser chat of 8 October 2025? | Not directly | account §32 |
+| Was the friend present at the parser chat of 8 October 2025? | In a call with the author that day, not directly at the chat; he found the format's documentation through the Wayback Machine, the author gave the research to Claude and was then helped with the integration | account §32–33 |
 | Who was the friend of October 2025? | A very good friend from school and university, a game developer who had tutored him for his thesis; not named; he wrote none of the commits and looked after the author | account §26, §28 |
 | When was a model first used for a map XML? | 28–29 May 2025, Claude on Pillars ("3D Coordinate Points"), credited "Claude Sonnet 4" in the map; Ruediger put in the credits, "chatgpt" first by mistake | account §26, §29; r/20 §10, §13; r/15 §6 |
 | Are Reshif and the committer name of Golden Drought VI one person? | Yes; only the handle is used | the author, 28 November |

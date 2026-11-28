@@ -337,3 +337,9 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 ## Thirty-second instalment, 28 November, evening
 
 - His friend was not directly present at the parser chat.
+
+## Thirty-third instalment, 28 November, evening
+
+- On 8 October (2025) too he was already in a call with his friend. In that week they sat together on several days.
+- The friend in any case found the documentation of the schematic format through the Wayback Machine, still on 8 October.
+- Everything from the research he then gave to Claude, and afterwards he was helped with integrating it all.

@@ -327,8 +327,11 @@ format's public specification, and gave both to Claude; after the explanation ca
 write me a parser?", answered first in JavaScript and, when they asked, in C#
 (account §26). **Record against it:** on 9 October at 15:55 he opened a Claude chat with "Heute möchte ich mit einem
 Kumpel der super programmieren kann anfangen", today I want to start with a friend who can really program (research/20
-§13). **Account:** the friend was not directly present at the parser chat (account §32); when the two of them looked
-at the file in the hex editor, before that evening or after it, is not recorded.
+§13). **Account:** on 8 October he was already in a call with the friend, and they sat together on several days of that
+week. That day the friend found the documentation of the schematic format through the Wayback Machine; the author gave
+everything from their research to Claude himself, the friend not being directly at the chat, and was then helped with
+building the result in (account §32–33). The "heute" of 9 October therefore marks a day of working together, not the
+first.
 
 **What reached the repository on 12 October was Claude's writer.** **Record:** the repository has no schematic reader at
 any time. `d961f6a`, 00:13 (+02:00) on 12 October, "change node highlight, add schematic creation and download", adds
