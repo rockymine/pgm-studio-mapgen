@@ -552,7 +552,7 @@
             "image": null,
             "sketch": "hex editor columns of bytes, the names Schematic, Width, Height and Alpha lit up in them"
           },
-          "vo": "NARRATOR: In October a friend from school, a game developer, helped him start an editor. They gave Claude the bytes of a schematic file, then asked for code that writes one.",
+          "vo": "NARRATOR: In October a friend, a game developer, helped him start an editor. The friend found the format's specification; he gave Claude a schematic file's bytes and asked for a writer.",
           "onscreen": [
             {
               "text": "Can you tell me what this hex file says?",
