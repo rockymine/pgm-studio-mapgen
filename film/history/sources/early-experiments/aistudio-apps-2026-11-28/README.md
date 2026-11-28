@@ -18,7 +18,8 @@ app offered to move itself to the new AI Studio format on opening, and that was 
 **Two further entries were made on the night of 27 to 28 November 2026.** "Minecraft CTW Map Generator"
 (`646f11e8-…`) and "CTW Smart Map Editor" (`64b87bef-…`) carry ids of the new format; they are the apps the author
 exported that night (`../aistudio-ctw-map-generator-2025/`, `../aistudio-ctw-smart-map-editor-2025/`). The two links he
-sent Technodono, `1hrvcpx…` on 28 September and `1IAQbOR…` on 6 October 2025, are not in the list.
+sent Technodono, `1hrvcpx…` on 28 September and `1IAQbOR…` on 6 October 2025, are not in the list because they
+are these two: the author moved both apps to the new format when he opened them that night (author, 28 November).
 
 **Only the newest app keeps its conversation with Gemini.** The apps of 2025 open with an empty assistant pane; the
 Island Hull Visualizer of 2 January 2026 shows the author's prompt, a CSV of island outline blocks, and two rounds of
