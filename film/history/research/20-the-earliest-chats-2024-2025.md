@@ -366,21 +366,27 @@ build or not and players are spread to far from each other." The two pictures he
 maps; the ASCII artifact is its reading of them. The layout canvas came at 18:13 and grew a drag-to-paint mode and a
 selection tool by 18:32.
 
-**The ChatGPT conversation is older than 7 February 2025.** A Claude chat of 7 February 2025, "Generating
-Non-Intersecting Minimum Spanning Trees", opens with the conversation's last function, `generate_non_intersecting_msts`
-with the same signature, and "Unfortunately the code is not working". That settles §3's "most probably before 11
-February".
+**The ChatGPT conversation is of 7 February 2025, 13:57 to 14:41 UTC.** It is in the author's ChatGPT account as
+"Minecraft PvP Island Layout" (GPT-4o, 31 messages), word for word the conversation the file pastes. Four minutes after
+its last answer, at 14:45, a Claude chat, "Generating Non-Intersecting Minimum Spanning Trees", opens with its last
+function, `generate_non_intersecting_msts`, and "Unfortunately the code is not working". §3's "most probably before 11
+February" is four days before it.
 
-**The 3 × 3 grid of v0 was the author's own specification, written on 15 August 2025.** In "Capture the Wool Map
-Algorithm" (21:02–22:33) he gave Claude the ChatGPT conversation as `paste.txt` and asked for "a better algorithm
-script". At 22:30 he wrote the redesign himself: one side split into three rows and three columns, the wools in the
-top- and bottom-left cells, the spawn middle-left, two or three frontlines on the right, connectors in the middle
-cells, rectilinear paths, then the flip. Claude wrote it as a "Symmetric CTW Map Generator" in Python.
+**The 3 × 3 grid was the author's own specification, written on 15 August 2025, and he gave it to two models.** That
+evening he pasted the ChatGPT conversation into both a Claude chat, "Capture the Wool Map Algorithm" (21:02), and a
+ChatGPT chat, "Rendered CTW layout" (21:03, GPT-5). In ChatGPT at 22:11, refined at 22:30, and in Claude at 22:30, he
+wrote the same redesign: one side split into three rows and three columns, the wools in the top- and bottom-left
+cells, the spawn middle-left, two or three frontlines on the right, connectors in the middle cells, rectilinear paths,
+then the flip.
 
-**That is the attachment of the v0 chat, as far as the record goes.** The v0 chat opened the next day at 21:31, and a
-Claude chat that evening at 22:58 debugs the v0 code, whose generator file is headed "TypeScript port of the Python
-tactical layout generator". §8's open question is answered by the order of the chats; the attachment itself is still
-not in hand.
+**The ChatGPT version went further.** He kept working on it there until 11:31 the next morning:
+gaps along the frontline only in the middle and right columns, mirrored top to bottom "to ensure similar difficulties in
+attacking either wool", `max_gap_len=2`, `max_total_gaps=3`, and a function returning the layout's coordinates.
+
+**v0's code carries the ChatGPT version's gaps.** The v0 chat opened at 21:31 that day; a Claude chat at 22:58 debugs
+the v0 code, whose generator file is headed "TypeScript port of the Python tactical layout generator" and takes a
+`maxTotalGaps` parameter. Claude's version of 15 August has no gaps. *Inference:* the attachment of the v0 chat was the
+ChatGPT script, which answers §8's open question as far as the record goes.
 
 **The "parser chat" made a writer.** On 8 October 2025 at 20:08 he gave Claude the hex dump; at 20:15 he asked for a
 parser, and at 20:18 for "a c# class library that can write schematic files", which is the published artifact, "C#
@@ -406,5 +412,30 @@ a random item kit built on one variable. It resumed on 29 May at 18:30 with tuni
 | 7 Dec 2025 | "PGM plugin for logging player positions and objectives" | the logger plugin, 185 messages to 25 January 2026 |
 | 21–31 Dec 2025 | four chats on reading regions and islands | the analysis that became CTWAnalysis |
 
+**The screenshot of 14 February 2025 is from the v0 page.** The chat "Generating Grid Node Coordinates" carries
+`randomspanningtrees3ge872.png`, a spanning tree drawn in blue on a grid. The page of 11 February, opened on 28
+November, names what its "Download Image" button saves `random-spanning-trees-` plus six characters; the upload
+dropped the hyphens.
+
+**The two pictures of 30 August 2024 are kept.** `../sources/early-experiments/claude-links-2026-11-28/` holds them as
+`2024-08-30-chat-image-1.png` and `-2.png`. The first is a two-team map with one wool room at each far end, which the
+author thinks was Townside; the second a two-team map with three wools a side.
+
+**His ChatGPT account adds an earlier start and parallel work.** The account, opened at his request the same afternoon,
+holds 1,251 chats from January 2023; 49 about maps, layouts, graphs and the tools were read, and an index of them is
+kept beside the Claude one.
+
+| Date (UTC) | ChatGPT chat | What it shows |
+|---|---|---|
+| 22 Jan 2023 | "Elysian Fields Map Name" | his map names, asking for a new one |
+| 24 Jul 2023 | "Minecraft PvP Map Visualization" (GPT-4 code interpreter) | a CTW `map.xml`'s regions plotted from x and z, the earliest model chat about a map's layout in either account |
+| 7 Feb 2025, 13:57 | "Minecraft PvP Island Layout" | the spanning-tree conversation of §3 |
+| 8 Feb 2025 | "Graph Construction Algorithms" | which algorithms connect a picture's nodes into a graph |
+| 28 Jun 2025 | "Map Layout Design SVG" | the 24 May rules as an SVG prompt |
+| 15–16 Aug 2025 | "Rendered CTW layout" | the 3 × 3 grid with gaps, above |
+| 24 and 28 Sep 2025 | "CTW map layout generator", "Map layout feedback" | the requirements document trimmed for developers; feedback on chokepoints |
+| 10 Oct 2025 | "CTW Layout in Minecraft" | the editor in C# and Blazor, guided by a friend he studied with |
+| 30 Oct 2025 | "Graphentheorie in Minecraft" | a mathematician friend's remark that his nodes and edges are topology |
+
 **What the chats do not settle.** The chat model field reads the current default for every chat, so it does not say
-which model answered in 2024 or 2025. The pictures he attached are named but were not downloaded.
+which model answered in 2024 or 2025. Of the pictures he attached, only the three named above were downloaded.

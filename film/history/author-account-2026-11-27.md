@@ -300,3 +300,10 @@ Sent as one long text file, kept whole as `sources/early-experiments/2026-11-28-
 ## Twenty-seventh instalment, 28 November
 
 - Reshif and the first name he gave beside it (twenty-fifth instalment) are the same person; the first name is simply the real one. The history names the map's author by the handle only.
+
+## Twenty-eighth instalment, 28 November, afternoon
+
+- The friend on MinecraftLayoutEditor wrote none of its commits. He gave real help with the development and looked after the author, who did not yet see his way through it and was helped by the friend seeing through it faster. Alongside, the author used Claude chats to have smaller functions explained. At some point Claude was simply better, so he stopped developing himself and took over the looking-after instead, which was difficult at times. He does not count it as important.
+- The screenshot `randomspanningtrees3ge872.png` in the Claude chat of 14 February 2025 is, he assumes, from the v0 page of 11 February; checked against the page, whose download button names its files `random-spanning-trees-` plus six characters (research `20` §13).
+- The chats about the travelling salesman problem in July 2024 belonged to his master's thesis, not to the maps.
+- The two maps in the pictures of the Claude chat of 30 August 2024: the first he thinks was Townside.
