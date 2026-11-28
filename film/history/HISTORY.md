@@ -174,6 +174,13 @@ figure was made in Python; the rows and three columns of one team's half are the
 ChatGPT had drawn his spanning trees in matplotlib with titles of the same kind ("Minecraft PvP Map - Non-Intersecting
 MSTs"), which makes it the likelier tool; the record does not name one.
 
+**The figure is ChatGPT's, from a conversation of 4 April 2025 found on 28 November.** **Record:** the conversation
+"Minecraft Pixel Text Build", 21:22–23:04 UTC, every answer by `gpt-4o`, wrote the version with the figure's
+super-title at 00:53 German time on 5 April. In it he asked to be interviewed ("You ask specific questions (one by one)
+and I answer them"), described a match from the frontline to the skybridge, attached three wool layouts built in
+Minecraft and said "Think of the map as a graph of nodes". The code gives the colours: grey lane, lime bridgeable edge,
+cyan spawn, red objective (research/20 §14; `sources/early-experiments/chatgpt-2025-04-04/`).
+
 **On 24 May 2025 a Claude chat drew two teams and a void between them.** **Record:** the chat "Python Script for
 Generating Mirrored Game Level Layouts" ran from 22:28 UTC on 23 May to 00:34 on 24 May, 00:28 to 02:34 by his German
 clock (research/20 §13). He asked for "a python script with visualization capabilities for level design" that would
@@ -1226,13 +1233,12 @@ Just having claude follow along" (research/17).
 
 **Facts the sources leave open.**
 
-- **The prehistory:** which model answered in the chats of 2024 and 2025, since the chat pages show today's default for
-  every chat (research/20 §13); the pictures he attached to chats other than the three kept; what the April 2025
-  experiment was written with beyond matplotlib (no code draws it and no chat of those weeks is about maps; ChatGPT
-  likelier, not shown), and what its node colours meant; the attachment of the first v0 message, now inferred to be the
-  ChatGPT script of 15–16 August 2025 and not seen, since the v0 account is out of reach (research/20 §13); the content of
-  the ChatGPT chats of 30 January 2025 ("Symmetric Tree Layout Fix") and 11 November 2024 ("Artificial Island Render"),
-  which are known by title only (the ChatGPT index).
+- **The prehistory:** which Claude model answered in the chats of 2024 and early 2025, since the field was overwritten
+  for them (research/20 §14; ChatGPT's answers carry their model, `gpt-4o` in February and April 2025); the pictures he
+  attached to Claude chats other than the three kept; the attachment of the first v0 message, now inferred to be the
+  ChatGPT script of 15–16 August 2025 and not seen, since the v0 account is out of reach (research/20 §13). Settled on 28
+  November: the April 2025 figure is ChatGPT's, the February charts are downloaded, and the two ChatGPT chats known by
+  title are not about maps (research/20 §14).
 - **The stowaways:** which other maps had them, and whether Sam's update of Golden Drought VI exists (perhaps in
   PrivateMaps) (research/19 §2).
 - **July:** the zone of the sketches' 23:43 stamp; the page or artifact the catalogue pictures of 11 July were taken

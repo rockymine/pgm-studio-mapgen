@@ -207,10 +207,10 @@
           "title": "Do not judge your own output",
           "start": 103,
           "dur": 15,
-          "picture": "The ChatGPT conversation as a chat card: his prompt about floating cubic islands, then a plain chart of red points on a 15 by 15 grid joined by blue lines; his correction types itself in below and the chart's caption fades.",
+          "picture": "The ChatGPT conversation as a chat card: his prompt about floating cubic islands, then ChatGPT's first chart, \"Minecraft PvP Map Layout\", ten red islands on a 15 by 15 grid joined by one blue tree; his correction types itself in below and the chart's caption fades.",
           "frame": {
-            "image": null,
-            "sketch": "red points on a 15 by 15 grid joined by blue spanning-tree lines, a plain chart"
+            "image": "film/history/sources/early-experiments/chatgpt-charts-2025-02-07/2025-02-07-chatgpt-chart-1.png",
+            "sketch": "ChatGPT's first chart: red islands on a 15 by 15 grid joined by one blue tree"
           },
           "vo": "NARRATOR: On the seventh of February 2025 ChatGPT wrote the first algorithm: random points on a grid, joined in a spanning tree. Every next step was his. ROCKYMINE (his message, read): Do not judge your own output.",
           "onscreen": [
@@ -227,11 +227,12 @@
           ],
           "sound": "Typing; a small dry pause before the last line.",
           "kind": "record",
-          "footage": "from-pc",
-          "todo": "Screenshot from the author's ChatGPT account: the conversation \"Minecraft PvP Island Layout\" of 7 February 2025 and one of its charts, which were not downloaded on 28 November; until then a sketch frame drawn from the code. Tag RECORD.",
+          "footage": "exists",
+          "todo": "Optional: a screenshot of the conversation page itself from the author's ChatGPT account for the chat card. The nine charts were downloaded on 28 November (sources/early-experiments/chatgpt-charts-2025-02-07/). Tag RECORD.",
           "sources": [
             "HISTORY ch. 1",
-            "research/20 §3, §13"
+            "research/20 §3, §13",
+            "sources/early-experiments/chatgpt-charts-2025-02-07/"
           ]
         },
         {

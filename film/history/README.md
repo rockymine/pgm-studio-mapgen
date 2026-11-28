@@ -188,9 +188,7 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
 
 ## What is open
 
-Which model answered in the chats of 2024–2025 (the chat pages show today's default); the charts of the ChatGPT
-conversation of 7 February 2025, not downloaded; what the April 2025 experiment was written with beyond matplotlib (no
-code draws it, no chat of those weeks is about maps; ChatGPT likelier, not shown); the v0 attachment itself, inferred
+Which Claude model answered in the chats of 2024 and early 2025 (the field was overwritten for them; research/20 §14); the v0 attachment itself, inferred
 and not seen (the v0 account is out of reach); whether the friend was present at the hex-dump chat of 8 October 2025;
 whether a repository `ctw-layout-editor` exists (the author thinks it differs from MinecraftLayoutEditor; the record
 holds none); whether the author's local data holds more than the
@@ -304,7 +302,7 @@ turned two chapters into three, so every later chapter moved up by one.
 | Nothing filled the commit gap from December 2025 to June 2026 but messages | HISTORY ch. 2 | CTWAnalysis from 31 January 2026: islands, triangles, skeleton graph, 2,452 matches processed, the May viewer and drawing tools | research/18 |
 | The logging held 3,000 matches by March | HISTORY ch. 2 | 689 and 3,000 in his messages; 2,452 processed in the committed summary; 2,450 in the chart's daily table; about 4,000 by his memory, later "maybe 2700" | research/15, research/18; account §18, §21 |
 | The match logs begin on 24 January 2026; the plugin's run through the pause is not recorded | HISTORY ch. 2, 3; timeline | the chart's first match is 18 January and its last 8 March, so the logging ran through the pause | account §21; sources/early-experiments/ |
-| The 24 May 2025 chat is the earliest Claude in the history | HISTORY ch. 1 | the earliest recorded use of Claude is 24 May 2025; the 5 April 2025 graph experiment may have been ChatGPT, the tool is not known | account §21 |
+| The 24 May 2025 chat is the earliest Claude in the history | HISTORY ch. 1 | the earliest recorded use of Claude is 24 May 2025; the 5 April 2025 graph experiment was ChatGPT (`gpt-4o`), in a conversation of 4 April found on 28 November | account §21; research/20 §14 |
 | No long destroy match exists, which could read as no long match at all | HISTORY ch. 12 | still none on a destroy board of the project; ordinary capture-the-wool matches of over three hours are in the logged data of early 2026 | sources/early-experiments/ |
 | The first v0 attachment, the open question | HISTORY ch. 1; questions | not recoverable without much searching; he assumes it was his algorithm idea | account §21 |
 | The second attempt began with `pgm-map-studio` on 31 May | HISTORY ch. 2 | the viewer, region drawing and polygon islands were built in CTWAnalysis from 14 May; `pgm-map-studio` opened that evening | research/18 |
@@ -326,7 +324,7 @@ turned two chapters into three, so every later chapter moved up by one.
 | The history begins on 11 February 2025; twenty-one months | HISTORY title and ch. 1; README; timeline; OUTLINE; storyboard | it begins on 30 August 2024 with a Claude chat about capture the wool and a canvas of four tags, by the author's date ("Ja echt 2024"); twenty-seven months | account §26; research/20 §2 |
 | The idea is first written down on 11 February 2025, and the graph begins there | HISTORY ch. 1, 5; README; OUTLINE | ChatGPT's spanning trees, written to his steps, came first, undated and most probably before 11 February; the message wrote the steps down as a plan | account §26; research/20 §3, §7 |
 | Claude is first recorded on 24 May 2025 | HISTORY ch. 1; README; questions; storyboard (then A2-S6) | Claude on 30 August 2024 and 17 February 2025 (year inferred) by his compilation; 24 May 2025 is the earliest picture of Claude's work, and its screenshot is the script he kept made interactive | account §26; research/20 §2, §4, §6 |
-| The April 2025 tool is not known, perhaps ChatGPT | HISTORY ch. 1; timeline | still unrecorded; no code in his compilation draws the figure; ChatGPT fits its wording and matplotlib (inference) | research/20 §5 |
+| The April 2025 tool is not known, perhaps ChatGPT | HISTORY ch. 1; timeline | ChatGPT (`gpt-4o`), the conversation "Minecraft Pixel Text Build" of 4 April 2025, whose code carries the figure's title and colours | research/20 §5, §14 |
 | (not told) Who wrote the first algorithms; "he brought the algorithm and v0, Gemini and Claude wrote the tools" | HISTORY ch. 1; OUTLINE | ChatGPT wrote the first code, from prompts that carry his steps ("Do not judge your own output.") | account §26; research/20 §3 |
 | (not told) The first use of a model for a map XML | HISTORY ch. 1 | Claude on Pillars, 29 May 2025; the map credited "Claude Sonnet 4" for "intelligence" from that evening to 13 June 2026 | account §26; research/20 §10 |
 | The schematic download of 12 October 2025 was made "with a friend" (nothing on how) | HISTORY ch. 2; timeline | a school and university friend, a game developer, not named; a WorldEdit schematic read in HxD and given to Claude with the NBT specification; a parser in JavaScript, then C#; the committed code is the writer `d961f6a`, and no schematic reader was ever committed | account §26; research/20 §9 |

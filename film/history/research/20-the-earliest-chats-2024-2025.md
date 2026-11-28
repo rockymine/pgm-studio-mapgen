@@ -95,6 +95,9 @@ are headed "Du:", ChatGPT's "ChatGPT:", and each code block is preceded by "Anal
 the labels of ChatGPT's German interface when it runs code. The chart each block drew is named by its title only;
 the pictures are not in the file.
 
+**The charts themselves were downloaded from his account on 28 November.** See §14 and
+`../sources/early-experiments/chatgpt-charts-2025-02-07/`.
+
 **Each step is his request, and each piece of code is ChatGPT's.** In order:
 
 | Lines | His request (quoted briefly) | What ChatGPT's code did | Figure title |
@@ -158,6 +161,8 @@ which ChatGPT used throughout the conversation, fit the author's guess that the 
 §21); the figure is a later stage, one team's half in rows and three columns, with a cyan top node and red side nodes,
 which the conversation never reached. The tool of April 2025 stays unrecorded; ChatGPT is likelier than before, and no
 more than that.
+
+**Later the same day the conversation that drew it was found: the tool was ChatGPT** (§14).
 
 ## 6. 24 May 2025: requirements, a script, and the tablet screenshot (check b)
 
@@ -449,5 +454,69 @@ lists them with pictures.
 **v0 cannot be read any more.** The account was opened with the author's university address, which he no longer
 has, so the v0 chats beyond the one already in the folder are out of reach (author, 28 November).
 
-**What the chats do not settle.** The chat model field reads the current default for every chat, so it does not say
-which model answered in 2024 or 2025. Of the pictures he attached, only the three named above were downloaded.
+**What the chats do not settle.** Claude's chat model field does not say which model answered in 2024 or early 2025
+(§14 corrects "the current default for every chat"). Of the pictures he attached, only the three named above were
+downloaded.
+
+## 14. The April figure found, the February charts, and the models (28 November, evening)
+
+**The April 2025 figure was drawn by ChatGPT's code, in a conversation of 4 April.** *Record:* the author's ChatGPT
+account holds "Minecraft Pixel Text Build", 21:22–23:04 UTC on 4 April 2025, 126 messages, every answer by `gpt-4o`.
+At 22:53:57 UTC, 00:53 on 5 April in German time, ChatGPT wrote the version whose super-title is "Multiple 1-Team PvP
+Layouts (Improved Graph Connections)", the title of the figure of 5 April. Five of its pictures and a description are
+in `../sources/early-experiments/chatgpt-2025-04-04/`. This settles §5: the tool was ChatGPT.
+
+**The conversation was missing from the chat index because of its title.** It opens with a request for the word
+"Standstill" in pixel letters, to be built in the sky, and is named after that. It was found by reading every ChatGPT
+conversation of 15 March to 15 April 2025 for "matplotlib", "networkx" and the figure's words; it was the only hit.
+
+**The colours are in the code.** *Record:* grey nodes and edges are lane, lime edges are bridgeable, the cyan node is
+the spawn and the red nodes are the objectives. The columns are five, the outer two holding the objectives, and the
+panel titles give the rows and the depths of the left, centre and right lanes.
+
+**He asked the model to interview him, fifteen months before the interview of 2 July 2026.** *Record:* after ChatGPT's
+first picture, at 21:32, "This looks not like what I wanted. Should we do a kind of interview so that I can explain you
+some overall generation rules for these kind of maps? You ask specific questions (one by one) and I answer them."
+
+**His answers are a complete account of a CTW match.** *Record:* two to three parallel lanes a side joined by one or
+two cross lanes, the spawn on the one farthest from mid; objectives perpendicular to the outer lanes, sometimes after a
+right-angle turn; building only across the gaps between opposing lanes, "never to the side of the lane". He went on to
+the frontlines, defences of crafting tables dug down to bedrock, tunnels, skybridges under the build height, and a
+captured wool used as an outpost.
+
+**Then he turned the map into a graph.** *Record:* at 22:17 he attached three layouts built in Minecraft from wool and
+stone, with a colour key: "Black = Void, Lime = Bridgeable Lane, Grey = Lane, White = Spawnpoint, … Red = Objective".
+Two of their signs read "Last Overcastian" and "Columbia". At 22:20: "disregard the width of the lanes. Think of the map
+as a graph of nodes that are partly connected with edges."
+
+**The rules that followed are his, the code is ChatGPT's.** *Record:* "ONLY ONE edge connecting to an objective"; "AT
+LEAST ONE buildable edge connecting lane nodes"; "Buildable edges SHALL NOT connect to objective nodes"; the objectives
+on the spawn's side; at most two void gaps on a main lane, not close to the objective; lane depths differing by one or
+two "so this way we can control where players will start bridging first". After the figure he asked for dead ends in
+purple, "for debugging (but could also be used for generation)", which belong at the frontline and not near an objective.
+
+**The nine charts of 7 February 2025 were downloaded too.** *Record:* they are in
+`../sources/early-experiments/chatgpt-charts-2025-02-07/`, one per figure title of §3, in that order. Three of them show
+the faults §3 found by reading the code: no gap at all in "Precise Gaps", one visible tree in "Multiple MSTs", and the two
+"Non-Intersecting" trees crossing.
+
+**ChatGPT records the model of every answer.** *Record:* the message metadata names `text-davinci-002-render-sha` in
+April and July 2023, `gpt-4-code-interpreter` on 24 July 2023, `gpt-4o` from September 2024 to July 2025, including 7
+February and 4 April 2025, and `gpt-5` and `gpt-5-thinking` from 15 August 2025 (`chatgpt-map-chats-index.md`).
+
+**Claude's model field is not a default, but it is no record of the early chats either.** *Record:* the field differs
+from chat to chat. All chats from 30 August 2024 to 24 September 2025 that do not name another model name
+`claude-sonnet-4-5-20250929`, a model dated after every one of them, so for those the field was overwritten. Where the
+model's date in its name is before the chat, it fits: `claude-opus-4-20250514` on 24 May 2025, `claude-opus-4-1-20250805`
+from 15 August, `claude-sonnet-4-20250514` in October and November, `claude-opus-4-5-20251101` in December.
+
+**So the model of the 2024 and February 2025 Claude chats stays unknown.** *Inference:* the fitting values are probably
+the model last used, but two chats name models without a date (`claude-opus-4-8` on 20 October 2025, `claude-sonnet-5` on
+24 December 2025), which shows the field can change after a chat. The Pillars credit "Claude Sonnet 4" of 29 May 2025
+(§10) is the record's one statement of a Claude model for May 2025.
+
+**The two ChatGPT chats known by title are not about maps.** *Record:* "Artificial Island Render" (11 November 2024) is
+three image prompts, an artificial island of industrial and nomadic houses and a luminous tree-house village. It
+follows by nine minutes a chat asking for ideas for a Minecraft world of many houses with a friend. "Symmetric Tree
+Layout Fix" (30 January 2025) improves a web application that draws linguistic syntax trees, German sentences with STTS
+tags; its tree layout is the only link to the layouts.

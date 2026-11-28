@@ -17,13 +17,14 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 3. **The data survey of February 2025.** Did you ever reduce your and Ruediger's maps to 1×1 grid cells as the message
    planned, and is Townside's grid the only one (`sources/early-experiments/`)? Is it the same survey that became the
    177-map configuration "dokumentiert für die ki" (research/15)?
-4. **The April 2025 graph.** What was the experiment written with (matplotlib, so Python: a script of your own or a
-   chat model's?), and what did the cyan, red and green mean (`sources/early-experiments/`)? Neither chat index has a
-   chat about maps between 18 February and 23 May 2025 (r/20 §5, §13).
+4. **The night of 4 April 2025.** The figure is ChatGPT's, from a conversation found on 28 November (r/20 §14). Which
+   maps are the three wool layouts you built and attached that night? Two signs read "Last Overcastian" and "Columbia";
+   the first is not legible (`sources/early-experiments/chatgpt-2025-04-04/`).
 5. **The 24 May 2025 chats.** Did anything of the R1–R11 requirements or the "Level Design Generator" reach the 3 × 3
    specification of 15 August (r/20 §6, §13)?
-6. **Before February 2025.** What were the ChatGPT chats "Artificial Island Render" (11 November 2024) and "Symmetric
-   Tree Layout Fix" (30 January 2025), known here by title only (the ChatGPT index)?
+6. **Before February 2025.** Settled on 28 November: "Artificial Island Render" (11 November 2024) is image prompts
+   and "Symmetric Tree Layout Fix" (30 January 2025) a syntax-tree web app, neither about maps (r/20 §14). No question
+   is left here.
 7. **The v0 attachment.** Was it the ChatGPT script of 15–16 August 2025, as v0's "TypeScript port" with its gaps
    suggests (r/20 §13)?
 8. **Pillars.** What did Claude write in Pillars' XML, and why was its credit removed in 1.2.0 (r/20 §10)?
@@ -168,7 +169,7 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | When was the ice map begun? | About 17 October, over a few weekends since | account §14 |
 | What was attached to the first v0 message of 16 August 2025? | He cannot say; he assumes he had described his algorithm idea and asked questions elsewhere. Not recoverable without much searching | account §21 |
 | Why did the tools change in 2025? | A model in a single chat could not reliably produce whole connected code; v0 was the first tool he knew that made several files and hosted the prototype, Gemini offered the same, then Claude, which he kept | account §21 |
-| What was the 5 April 2025 graph experiment made with? | Not known; possibly ChatGPT, which he still used; he tried all the models of the time | account §21 |
+| What was the 5 April 2025 graph experiment made with? | Not known; possibly ChatGPT, which he still used; he tried all the models of the time. The record: ChatGPT, `gpt-4o`, in a conversation of 4 April 2025 | account §21; r/20 §14 |
 | How many matches were logged? | The chart's daily table sums to 2,450 (18 January to 8 March 2026), the repository processed 2,452; his memory moved from about 4,000 to "maybe 2700" | account §18, §21; sources/early-experiments/ |
 | Must the branch history be cleaned of names? | No; the present level (the role, or "staff") is enough | account §21 |
 | Was Claude used before December 2025? | Yes: from 30 August 2024 in chat artifacts, on 17 February and 24 May 2025, for Pillars' XML on 29 May 2025 and for the schematic parser in October 2025; the October 2025 rewrite mostly with Claude's VS Code extension, by his message to the map developer | account §26; r/20; sources/early-experiments/; r/17 |

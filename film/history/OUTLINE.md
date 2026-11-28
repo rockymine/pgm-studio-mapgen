@@ -156,7 +156,7 @@ need one of four kinds of work. The table is the catalogue; the scene ids are th
 | Group | What | Scenes |
 |---|---|---|
 | Exists | the two pictures of the Claude chat of 30 August 2024 (Townside Mini, Outback Mini); the CTW Layout Designer of that chat and the Custom Grid Graph of 17 February 2025, built again from their saved code (`sources/early-experiments/claude-artifacts-rendered/`) | A2-S1, S2, S8 |
-| Exists | the Townside pictures, the v0 page's picture of 14 February 2025 and its screenshots of today, the matplotlib figure, the Claude artifact screenshot, the AI Studio apps of 25 September 2025 to 2 January 2026 (`aistudio-apps-2026-11-28/`), the 4 November picture, the position trace and match chart, the triangulation and skeleton pictures, the 20 March screenshot | A2-S4–S7, S9, S10, S12, S15–S19, S21 |
+| Exists | the Townside pictures, the v0 page's picture of 14 February 2025 and its screenshots of today, the matplotlib figure and the ChatGPT conversation of 4 April 2025 that drew it (`chatgpt-2025-04-04/`), the nine ChatGPT charts of 7 February 2025 (`chatgpt-charts-2025-02-07/`), the Claude artifact screenshot, the AI Studio apps of 25 September 2025 to 2 January 2026 (`aistudio-apps-2026-11-28/`), the 4 November picture, the position trace and match chart, the triangulation and skeleton pictures, the 20 March screenshot | A2-S3–S7, S9, S10, S12, S15–S19, S21 |
 | Exists | the two tablet sketches of 8 July 2026 and the four chat screenshots of 9–11 July (`sources/july-2026-shapes/`) | A3-S11 |
 | Exists | the squared-paper photo; the Slop Sunday announcement; the five staff-chat screenshots | A1-S3, A3-S3; A4-S10; A5-S5, S6 |
 | Exists | Ashfall Scar's objective render; the Millrace model render; Kilnholt Cut's render; Riftwater, Lantern Pass, Brittlebush III, Hollowcrown renders; the fifteen hand-built renders; Wandering U's renders | A4-S1, S5, S6, S8; A5-S2–S4, S7; A6-S2–S6, S8 |
@@ -164,7 +164,6 @@ need one of four kinds of work. The table is the catalogue; the scene ids are th
 | To animate | rockymine and Ruediger with their skins (desk, bench, dusk, closing); the title and closing signs; the v0 chat; the walking room; the Prompt-a-Map machine for the wrong claim and the rejected compositions; the evenings as a match graphic; the thread's text cards; chat bubbles; the stowaway pulled back from far off; the bytes of the chat of 8 October 2025 resolving into tag names | A1-S4, A2-S11, S13, S14, S20, A3-S2, S4, A4-S1, S4, S7, S9, A5-S1, S4, S7, A6-S1, S8, S9 |
 | To screen-record | the two rebuilt Claude artifacts painting and regenerating; optionally the live v0 page | A2-S2, S7, S8 |
 | To record by the author | gameplay on the hand-built map and on the arcade boards; a session in the browser studio; the studio's predecessors running, if they still start; his own written lines read aloud | A3-S1, A6-S5–S7; all "his message, read" lines |
-| To get from the author | a screenshot of the ChatGPT conversation of 7 February 2025 and one of its charts, from his account; sketch frame until then | A2-S3 |
 | To get from the author's PC | the 2 July screen recording (59 min, with the call): minutes 0–14, about 20, 33–40, 43–59 | A1-S1, S2, A3-S5–S10 |
 
 ## Decisions before production
@@ -223,10 +222,8 @@ needs a new line in `HISTORY.md` before it can appear.
 
 ## What the history is too thin to film
 
-Some beats exist only as a sentence. The ChatGPT conversation of 7 February 2025 is whole and dated, but its charts
-were not downloaded. The canvas of 30 August 2024 runs again from its saved code, but what he drew on it is lost, so
-the picture shows cells painted for the film and must say so. The April 2025 matplotlib experiment has one picture, no
-tool and no meaning for its colours. Players falling from Wandering U's room are the author's recollection, with no footage; the scene stages
+Some beats exist only as a sentence. The canvas of 30 August 2024 runs again from its saved code, but what he drew on it is lost, so
+the picture shows cells painted for the film and must say so. Players falling from Wandering U's room are the author's recollection, with no footage; the scene stages
 it and says so. The 9–10 October pause is account alone, and so are "too good" and the decision. Players asking
 whether the hand-built map is AI have no record at all beyond his account. The forum thread was read, not captured,
 and its opener deleted their messages. The v0 page of February 2025 is seen only as it runs today. Nothing records
