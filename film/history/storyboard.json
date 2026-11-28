@@ -1168,13 +1168,14 @@
             }
           ],
           "sound": "Piston slide; a falling whistle.",
-          "kind": "record",
+          "kind": "staged",
           "footage": "animate",
-          "todo": "Animate the room's lap and one character falling (staged, tagged as such).",
+          "todo": "Animate the room's lap and one character falling over the real render (staged, tagged as such). No recording of the match exists (account §35); nothing is to be asked of the author for it.",
           "sources": [
             "HISTORY ch. 7",
             "research/10",
-            "research/16"
+            "research/16",
+            "account §35"
           ]
         },
         {
@@ -1371,7 +1372,7 @@
             "image": "specs/archive/sonnet5-kilnholt-cut/renders/world-iso.png",
             "sketch": "Kilnholt Cut: a causeway across the gap between two sides"
           },
-          "vo": "NARRATOR: Ruediger named the evenings Slop Sunday. On the thirteenth of September eleven maps were played in his order, thirty-seven to fifty-nine players each. The first was Kilnholt Cut, which had a tunnel the players found later.",
+          "vo": "NARRATOR: Ruediger named the evenings Slop Sunday. On the thirteenth of September eleven maps were played in his order, thirty-seven to fifty-nine players each. The first was Kilnholt Cut. Its diagonal causeway between the two sides was hollow, a tunnel the players found later.",
           "onscreen": [
             {
               "text": "until players figured out there was a tunnel",
@@ -1390,7 +1391,8 @@
           "todo": "Render a flythrough of Kilnholt Cut's corridor; author's gameplay if recorded.",
           "sources": [
             "HISTORY ch. 9",
-            "research/16"
+            "research/16",
+            "account §35"
           ]
         },
         {
@@ -1713,7 +1715,7 @@
       "title": "Just having Claude follow along",
       "start": 928,
       "dur": 192,
-      "summary": "October and November 2026: agents fail to compose his mountain sketch, he builds the map by hand, the agents are put to reading it, players ask whether it is AI, the freeform boards finally reach the public servers, and the studio stands in the browser.",
+      "summary": "October and November 2026: agents fail to compose his mountain sketch, he builds the map by hand, the agents are put to reading it, players ask whether it is AI, the freeform boards finally reach the public servers, and the studio stands in the browser: limited in fine detail, he says, and very strong for large concepts and planning.",
       "scenes": [
         {
           "id": "A6-S1",
@@ -1757,7 +1759,7 @@
             "image": "film/history/renders/hand-built/04-whole-from-above.jpg",
             "sketch": "the hand-built half from above: cauldron of walls, bunker facade"
           },
-          "vo": "NARRATOR: He had begun building it himself in the middle of October, over a few weekends. A bunker set into a mountain, the core in its face, a wool lane underground. Tunnels, a lane, a way over the top, a hole from the floor into the lane, a door high in the facade. The agents' task became reading it.",
+          "vo": "NARRATOR: He had begun building it himself in the middle of October, over a few weekends, in the game and mostly by hand, not in the studio, which cannot make such forms and levels. A bunker set into a mountain, the core in its face, a wool lane underground, tunnels, a way over the top. Claude was shown it in 3D and asked for ideas, few of them good.",
           "onscreen": [
             {
               "text": "a CTW and DTC hybrid for a fire-and-ice contest",
@@ -1772,7 +1774,8 @@
           "sources": [
             "HISTORY ch. 12, 17",
             "research/04",
-            "account §3, §14"
+            "account §3, §14",
+            "account §35"
           ]
         },
         {
@@ -1915,7 +1918,7 @@
             "image": "film/history/renders/hand-built/01-whole-from-west.jpg",
             "sketch": "the hand-built half from the west"
           },
-          "vo": "NARRATOR: What the tools have not taken over is the judgement of what a place is for. The rules can say that ground lies off every route. They cannot say what belongs.",
+          "vo": "NARRATOR: He says the studio is limited. Fine detail a person still does better in the game. For large concepts and planning it is very strong, and agents work it finer than a person, since single blocks do not bother them. What the rules cannot say is what belongs.",
           "onscreen": [
             {
               "text": "cannot say what belongs",
@@ -1924,11 +1927,12 @@
             }
           ],
           "sound": "The theme, to its end.",
-          "kind": "inference",
+          "kind": "author recalls",
           "footage": "animate",
           "todo": "Animate the two skins over the render.",
           "sources": [
-            "HISTORY ch. 18",
+            "HISTORY ch. 17, 18",
+            "account §35",
             "research/05"
           ]
         },

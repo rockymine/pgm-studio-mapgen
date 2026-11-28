@@ -474,7 +474,8 @@ upload was rather large, with two islands, one at 0,0 and one at the map's old c
 islands a name, "stowaway", and he then found such leftovers on very many maps once he rendered them with the
 visualisation Claude had written. On "Mame, I Shrunk the PvPers", a community map that is not his, practically a
 complete second copy turned up, and Sam wrote to him, for fun: "good opportunity to dev phase that map and forget
-about it". Golden Drought VI, one of the last of a well-known series by Reshif, had one too (account §25). **Record:**
+about it". Golden Drought VI, one of the last of a well-known series by Reshif, had one too (account §25). There are more, and the
+ones named were the most extreme cases (account §35). **Record:**
 Agrostid, created in 2015, lived in a single region file at x −1024 to −513 until Ruediger's 2.0.0 edit of 14 October
 2024 moved it to 0,0 and kept the old file. At 04:04 on 14 March 2026 CTWAnalysis began rendering every map's layout
 block by block, and that afternoon Sam committed "Agrostid: remove stowaway" (16:46 +01:00), deleting the old file;
@@ -738,7 +739,8 @@ match, at 20:17 on server-1 (36 players, 6 min 28 s, Blue) (research/15, researc
 extended with variables, eight `<dynamic>` stops and countdowns: each team's wool sits in a 10 by 10 bedrock island
 that walks a lap of the U, and "anyone still inside when the room leaves is left in mid-air over the void"
 (research/10). **Account:** he described the layout in text, Claude wrote the XML (account §8); players fell out of the
-world as the room moved, and it was tested once (account §2, as corrected in §3). **Record:** the single missing log
+world as the room moved, and it was tested once (account §2, as corrected in §3). No recording of the match exists
+(account §35). **Record:** the single missing log
 number of 19:46 to 20:11 that research/13 offered as a lead is Arch, a corpus map, played at 19:47 (research/16).
 
 **No Blocks Placed, on 7 August, is the first public map drawn in the studio.** **Record:** its credits name rockymine
@@ -845,8 +847,10 @@ Cairnmeadow, Hollowbank and Elderwold from 23:04 to 23:51, boards of the August 
 gap: from 22:36 to 23:04 on server-1, Lodestar Yard, Scarrow Delph, Quiverstone Mesa, Lodestar Yard again (4 seconds),
 Mossgill, Weirbank and Alderfen Holm, 21 to 39 players (research/16). So the seventh number research/15 could not name is
 Lodestar Yard played twice. The next morning a session rebuilt Sunspit and flattened Hollowmarch's relief from 15 to 6
-blocks of range (sessions/09); he says Hollowmarch's frontline put players over void, which no transcript holds
-(account §11). **Record:** Hollowmarch had been played on 24 and 31 August and on 4 September, before the flattening
+blocks of range (sessions/09); he says Hollowmarch's frontline put players over void, "some players just fell into the void" in
+his session list, which no transcript holds (sessions list; account §11). He gives Hollowmarch as an example of a build zone that does not join the islands well,
+and says a destroy-the-monument map he had named shows it more (account §35); the map he had named for bad build zones
+is Cairnmeadow, a destroy-the-monument board, whose build zones meet its oval islands badly (account §12; research/15). **Record:** Hollowmarch had been played on 24 and 31 August and on 4 September, before the flattening
 (research/16, research/13).
 
 ## 9. September 2026: written taste, the Sundays, a forum thread, and the last evening
@@ -862,7 +866,8 @@ his dictated brief of 11 September asked for "some sort of attempt at least at a
 underground passages"; Sonnet 5 built Kilnholt Cut, whose gap holds a grass-topped causeway with a corridor through it,
 a "zero-cost, zero-climb" way across (sessions/11). Its one match is the first of 13 September, at 21:39 (50 players, 9
 min 16 s) (research/16). **Account:** it was a route round the fight "until players figured out there was a tunnel"
-(sessions list).
+(sessions list). Kilnholt Cut is the map with the tunnel: a diagonal connection between the two sides, walkable
+underground and above ground (account §35).
 
 **The name is Ruediger's, and the Sundays were three.** **Record:** "slop sunday" appears in his message of 12 September
 (research/15). That day the author wrote to TTtie "Opus is better at making maps than Fable", and that Haiku "doesn't
@@ -926,7 +931,8 @@ village meeting with a river and a cave … a dungeon … a wheat field. A tract
 (sessions/00). An Opus 5.5 session built Riftwater. At 05:42 he wrote: "Ok. This is a whole different class of map. From
 the images it looks like he cooked real hard." (sessions/01). **Account:** he told a session he did not like the layer
 model and to think, and contributed nothing to the first board (account §1, §7); later, that the ingredients were a
-vague list of thoughts and that the model's exact execution is to its credit (account §12).
+vague list of thoughts and that the model's exact execution is to its credit (account §12). The "what if" sentence was
+the trigger: it was his prompt, and the freeform approach arose from it (account §35).
 
 **The pace that followed built a library.** **Record:** 8 October holds 86 commits and some twenty boards across game
 modes, among them Lantern Pass, a runners-and-shooters board planned and built that afternoon, and its spin-off Lantern
@@ -1014,7 +1020,12 @@ research/17).
 **Agents could not compose his sketch, so he built it.** **Record:** from 2 to 7 November agents composed his sketch world
 into a map set into a mountain, and every version was rejected, "the surface was not closed", "a ramp led into the
 void"; "Every one of those failures passed some check that existed at the time"; then the agents' task became
-understanding the half he built (research/04). In the studio he froze the layout generator on 13 November; the last
+understanding the half he built (research/04). **Account:** he has built it mostly by hand, in the game: WorldEdit to
+move, delete and replace elements, and most of all Arceon's loft tool. He did not use the studio because he wanted to
+try something new, knew the studio cannot make such forms and levels, and began straight away with a complex building
+and a facade the browser could not do; in the game he had a better overview, could fly around freely, and could start
+ideas and discard them. He used Claude to show what he had built in 3D, to analyse it and to get ideas, "few of which
+were good" (account §35). In the studio he froze the layout generator on 13 November; the last
 commit on `main` is of 14 November (research/02).
 
 ## 13. 27 and 28 November: the arcade evening, and "is it AI?"
@@ -1159,8 +1170,9 @@ different maps from the model-made ones.
 
 **What was learned reached the studio as rules, not as records.** **Record:** the one played fault in a commit is
 Kuusepuu's "Reported live" (research/06). **Account:** Hollowmarch's frontline led players into the void, and a check now
-requires the frontline to sit inside the build zone; Kilnholt Cut's tunnel was found by players; a Mirkholt wool room
-could be burnt out with flint and steel (account §11; sessions list). None of these plays is described in a record;
+requires the frontline to sit inside the build zone; Kilnholt Cut's tunnel, a diagonal way between the two sides, was
+found by players; the forest beside one of Mirkholt's wool rooms, where players could hide, could be set on fire with
+flint and steel, and the wool room itself cannot burn (account §11, §35; sessions list). None of these plays is described in a record;
 the API now dates the matches in which each could have happened.
 
 ## 16. What players and staff said
@@ -1217,6 +1229,14 @@ or grass (account §8). **Inference:** the twenty-seven months went from a spann
 newest map returns to the first category, with the models put to reading it (research/12); his own message calls it "not AI.
 Just having claude follow along" (research/17).
 
+**What he says it shows is a limit, not a verdict on the tool.** **Account:** the studio is limited; fine detail a person
+still does better in the game itself. For large concepts and planning it is very strong, and agents can use it
+considerably better and more finely than a person, since setting single blocks or writing new functions and patterns
+does not bother them. The tool is helpful all the same; this map in particular is very many-layered, with its tunnels
+and levels (account §35). **Inference:** so the hand-built map marks where the studio's reach ends for a person working
+alone, not where it ends for an agent; how far an agent carries this concept in pgmvox, with new functions or without
+them, has not been tried.
+
 ## 18. What remains open
 
 **Where record and recollection disagree.**
@@ -1224,7 +1244,7 @@ Just having claude follow along" (research/17).
 | Subject | Account | Record | State |
 |---|---|---|---|
 | Aerie's unplayable XML | unplayable, stated flatly (account §11, §12) | no record; the model reported the gate open (sessions/06, research/14) | his account against the record; inference supports his guess |
-| The freeform instruction | "I don't like it, think"; he gave nothing (account §1, §7) | "what if … his own sort of script"; ingredients and mode were his (sessions/00, 01) | settled in form, his memory compressed |
+| The freeform instruction | "I don't like it, think"; he gave nothing (account §1, §7) | "what if … his own sort of script"; ingredients and mode were his (sessions/00, 01) | settled: the "what if" sentence was the trigger, his prompt (account §35); his first memory compressed it |
 | Games logged | about 4,000 (account §18); "3700", then "under 3000, maybe 2700" on seeing the chart (account §21) | 689 and 3,000 in his messages (research/15); 2,452 processed in CTWAnalysis's summary of 9 March (research/18); 2,450 in the chart's daily table, 18 January to 8 March (read off a picture) | record and chart agree, the memory is higher; he says the repository may be out of date |
 | The XML regions of 6 November 2025 | world import "showing a few XML regions" (account §18) | world import on 6 November; XML import and regions on 10 November (research/18) | his date belongs to the world import |
 | The pause | from December "bis Februar auf jeden Fall" (account §18) | no commit in four repositories 21 December to 30 January; the logging plugin praised on 9 December, match files from 24 January (research/15, research/18); the chart's first match 18 January (account §21) | consistent for the repositories; the logging ran through the pause |
@@ -1232,7 +1252,7 @@ Just having claude follow along" (research/17).
 | Leaving the editor and the analysis in May | left both in May (account §18) | the editor 19 Claude commits on 30 July, the analysis three on 9–10 August (research/18) | right for daily work, not for every commit |
 | "143 contaminated maps" | the last line of the reply in his screenshot of 20 March; he does not know what it refers to, perhaps the server's tracking logs (account §21) | "contaminated" in no commit; `a624eb5` of 19 March counts "143 of 177 maps" whose terrain heights decoration above the build ceiling corrupted (research/19 §2) | the record answers it, and not as stowaways |
 | The first world imported, 6 November 2025 | Annealing (account §18), corrected to Agrostid (account §25) | no commit names it; the picture's 184 × 267 fits Agrostid's extent and no Annealing map's (research/19 §1) | the correction stands; inference supports it |
-| The stowaways | "very many" maps; Golden Drought VI updated by Sam (account §25) | three commits by Sam of 14–16 March 2026 use the word: Agrostid, Mame, Wintertime; no Golden Drought VI commit in 2026 (research/19 §2) | three in the record; the rest unrecorded |
+| The stowaways | "very many" maps; Golden Drought VI updated by Sam (account §25) | three commits by Sam of 14–16 March 2026 use the word: Agrostid, Mame, Wintertime; no Golden Drought VI commit in 2026 (research/19 §2) | three in the record; more exist, the named ones the most extreme (account §35) |
 | The beginning | 30 August 2024, "Ja echt 2024." (account §26) | the chat's own timestamps, 17:34–18:32 UTC on 30 August 2024, its two pictures and three artifacts (research/20 §13) | the record confirms his date |
 | The friend of October 2025 | helped; wrote none of the commits; the author later stopped developing and looked after Claude instead (account §26, §28) | two identities, both the author's by inference; the schematic writer is Claude's artifact (research/20 §13) | settled by the account; no record contradicts it |
 | Those present at the viewing | "three" (account §13) | five by his later answer (account §18), and the staff chat holds four names | five stands |
@@ -1245,8 +1265,8 @@ Just having claude follow along" (research/17).
   ChatGPT script of 15–16 August 2025 and not seen, since the v0 account is out of reach (research/20 §13). Settled on 28
   November: the April 2025 figure is ChatGPT's, the February charts are downloaded, and the two ChatGPT chats known by
   title are not about maps (research/20 §14).
-- **The stowaways:** which other maps had them, and whether Sam's update of Golden Drought VI exists (perhaps in
-  PrivateMaps) (research/19 §2).
+- **The stowaways:** whether Sam's update of Golden Drought VI exists (perhaps in PrivateMaps) (research/19 §2). Settled on
+  28 November: more maps had them, and the ones named were the most extreme (account §35).
 - **July:** the zone of the sketches' 23:43 stamp; the page or artifact the catalogue pictures of 11 July were taken
   from (research/19 §5).
 - **The early repositories:** whether a repository `ctw-layout-editor` exists, which the author thinks differs from

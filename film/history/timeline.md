@@ -164,7 +164,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-08-01 | Terrain painting "walls, rims, plateaus"; wall run | r/05, r/11 | record |
 | 2026-08-02 | Grown tree as Catmull-Rom limbs | r/10 | record |
 | 2026-08-06 20:11 / 20:15 / 20:17 | `wandering-u.zip` sent; PrivateMaps "Wandering U: added"; played on server-1, 36 players | r/15, API | record |
-| 2026-08-06 | Wandering U: layout his in text, XML Claude's; players fell from the moving room | account §8, §2–§3 | account |
+| 2026-08-06 | Wandering U: layout his in text, XML Claude's; players fell from the moving room; no recording exists | account §8, §2–§3, §35 | account |
 | 2026-08-07 18:58 / 19:01 | No Blocks Placed to CommunityMaps; played, 46 players, 15 min 35 s | r/05, API | record |
 | 2026-08-09/10 | Three match-flow commits in CTWAnalysis, the data behind the gameplay documents | r/18 | record |
 | 2026-08-10 04:00 / 04:04 | Cedar Crossing (arcadeboss, SuperGrok) uploaded and played: the first match on a map no person laid out | r/11, API | record |
@@ -204,10 +204,12 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-12 | "slop sunday", Ruediger's name; to TTtie "Opus is better at making maps than Fable" | r/15, r/17 | record |
 | 2026-09-12 22:03 | The studio reads, stores and writes shops and shopkeepers (PG9, PG10); Mame's item shop in its documentation | r/19 | record (a feature he asked for, by account §25) |
 | 2026-09-13 21:39–22:55 | Eleven matches in Ruediger's order, Kilnholt Cut first; Glassmere 15 min 47 s, the longest destroy match of the project | API, r/15 | record |
+| 2026-09-13 | Kilnholt Cut's tunnel, a diagonal way between the two sides walkable underground and above ground, found by players in its one match | sessions list; account §35 | account |
 | 2026-09-14 | Mirkholt corrected by two messages | s/12 | record |
 | 2026-09-18 | TTtie: "those kinda finally start looking like real maps" | r/17 | record |
 | 2026-09-19 | `WHAT-A-BOARD-IS-MADE-OF.md`: "None of it is enforced anywhere" | r/03 | record |
 | 2026-09-20 21:53–22:45 | Eight matches, Peatgarth twice; Millrace after (log) | API, r/17, r/13 | record |
+| 2026-09-20 | Mirkholt: the forest beside a wool room set on fire with flint and steel; the wool room itself cannot burn | sessions list; account §35 | account |
 | 2026-09-20 23:48 → 09-24 | Forum thread "stop AI maps from being played at all", 247 messages kept | r/17 | record |
 | 2026-09-20 → 24 | In the thread: "10 human hours" with a picture of Millrace (his and Ruediger's work on it); a staff member's "no artistic value", meant ironically | r/17; account §30 | record; account (the context) |
 | 2026-09-21 | Haiku 4.5, Sonnet 5, Opus 5 on one brief | r/03 | record |
@@ -225,6 +227,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-10-05 → 08 | Countryside drawn in the studio | r/11 | record |
 | 2026-10-07 22:21 / 22:26 | "what if like an agent didn't need to rely on the current way…"; ingredients and mode | s/00 | record |
 | 2026-10-07 | He told a session he did not like the layer model; gave nothing to the first board | account §1, §7 | account (differs in form, s/01) |
+| 2026-10-07 | The "what if" sentence was the trigger: his prompt, from which freeform arose | account §35 | account (confirms s/00) |
 | 2026-10-08 05:42 | "Ok. This is a whole different class of map." | s/01 | record |
 | 2026-10-08 | Some twenty freeform boards, among them Lantern Pass, Lantern Drop, Spark, Curio Square, Loomfall; `pgmvox` begins | s/01; mapgen log | record |
 | 2026-10-09 | Brittlebush read; `pgmvox.grammar`; Brittlebush III built from his plan | r/05 | record |
@@ -239,7 +242,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-10-11 | The award show's organiser on studio XML: "it shouldn't be 'advertised'"; model-made maps hidden in the studio; "AI maps being banned" (a player) | r/17 | record |
 | 2026-10-15 | `docs/pgmvox-port.md`; fire-and-ice study forms | r/02, r/04 | record |
 | 2026-10-16 | Six blind AI entries to a Fire and Ice contest, all DTC; Viridian in the log | r/04, r/13 | record |
-| 2026-10-17 (about) | He begins the hand-built fire-and-ice map | account §14 | account |
+| 2026-10-17 (about) | He begins the hand-built fire-and-ice map, in the game and mostly by hand (WorldEdit, Arceon's loft tool), not in the studio | account §14, §35 | account |
 | 2026-10-19 | 803 2.0.1 with studio-made XML; "Genug Material haben wir ja." | r/11, r/15 | record |
 | 2026-10-22 | Coldstore: "finished and the map.xml a success" | r/03 | record |
 | 2026-10-24 → 25 | Modifier stack replaces relief; carves | r/02 | record |

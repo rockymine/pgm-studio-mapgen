@@ -106,11 +106,13 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   2025 (research/20 §3, §13), a spanning tree with cycle edges and cut-offs on 11 February 2025, a
   matplotlib graph on 5 April 2025, a skeleton graph in CTWAnalysis from 2 February 2026, and `FannedGraph` in the
   studio from 2 July 2026; it was not dropped in 23 minutes (sources/early-experiments/; research/08, research/18).
-  Freeform began on 7 October from the author's "what if" message (sessions/00, sessions/01).
+  Freeform began on 7 October from the author's "what if" message (sessions/00, sessions/01), which he confirms was the
+  trigger: his prompt, from which the freeform approach arose (account §35).
 - The first world imported in MinecraftLayoutEditor on 6 November 2025 was Agrostid, by the author's correction; no
   commit names it, and the picture's dimensions fit Agrostid and no Annealing map (account §25; research/19).
 - "Stowaway" is Sam's word for a leftover copy of an island away from the map: three commits of his, 14–16 March 2026,
-  removed them from Agrostid, Mame, I Shrunk the PvPers and Wintertime (research/19).
+  removed them from Agrostid, Mame, I Shrunk the PvPers and Wintertime (research/19). More maps had them; the ones named
+  were the most extreme cases (account §35).
 - The "143 contaminated maps" of 20 March 2026 are the 143 of 177 maps whose terrain heights decoration above the build
   ceiling corrupted, by `a624eb5` of the evening before; not the stowaways (research/19).
 - A generator existed when he drew the tablet sketches of 8 July 2026: the composer, from 4 July; the box partition and
@@ -183,6 +185,16 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   between Base 2-Island and Base 4-Team; "Better than Vauxite" is the author's; "10 human hours" went with a picture of
   Millrace and means his and Ruediger's work; the thread's "no artistic value" was ironic; "KI?" was Minuyo's question
   about the author's own fire-and-ice map (account §29, §30; research/16, research/15 §6).
+- Kilnholt Cut is the map with the tunnel found in play: a diagonal connection between the two sides, walkable
+  underground and above ground (account §35). On Mirkholt the forest near a wool room was set on fire, not the wool
+  room, which cannot burn (account §35; sessions list). Wandering U's match has no recording (account §35). Hollowmarch
+  is an example of a build zone that does not join the islands well; Cairnmeadow, a destroy-the-monument board, is the
+  one he had named where it shows more (account §12, §35).
+- The fire-and-ice map was built mostly by hand in the game, with WorldEdit and Arceon's loft tool, not in the studio,
+  which cannot make its forms and levels; Claude showed it in 3D and gave ideas, few of them good. His verdict for the
+  history and the film: the studio is limited, fine detail is still better done in the game, for large concepts and
+  planning it is very strong, agents use it more finely, and this map is unusually many-layered (account §35;
+  `HISTORY.md` ch. 12, 17).
 - Reshif, who made Golden Drought VI, and the committer name of its 2023 commits are one person, by the author on 28
   November; only the handle is used here.
 
@@ -192,10 +204,12 @@ Which Claude model answered in the chats of 2024 and early 2025 (the field was o
 and not seen (the v0 account is out of reach); 
 whether a repository `ctw-layout-editor` exists (the author thinks it differs from MinecraftLayoutEditor; the record
 holds none); whether the author's local data holds more than the
-2,452 matches the repository processed; which maps beyond the three in the record had stowaways, and whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
+2,452 matches the repository processed; whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
 which two evenings were set by hand; who opened the forum thread; Aerie's unplayable XML, which the author states and no
 record holds; whether the 50-log oak is the generated tree; the briefs of the first fifteen, Heftfold and Whinberry
-Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat. `HISTORY.md` chapter 18 and
+Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; whether the three-board comparison the author
+would value (his map, a pgmvox rebuild with new functions, one with the current state) is run, and on which studio
+(OUTLINE, decision 10). `HISTORY.md` chapter 18 and
 `interview-questions.md` carry them.
 
 ## Names
@@ -350,3 +364,11 @@ turned two chapters into three, so every later chapter moved up by one.
 | The staff member's "no artistic value" taken at face value | HISTORY ch. 16 | meant ironically | account §30 |
 | The "KI?" of 26 October was Ruediger's, about a contest map of his | research/15 §6 (first reading) | Minuyo's first reply when the author showed him his own fire-and-ice map | account §29; research/15 §6 |
 | The film runs 18 min 25 s in 58 scenes; A2 opens on sketch frames of the canvas and the ChatGPT chat; the short cut is 8 min 16 s | OUTLINE; README; storyboard | 18 min 40 s in 62 scenes: A2 opens on the two pictures of 30 August 2024 (A2-S1) and the rebuilt canvas (A2-S2), the v0 scene uses the picture of 14 February 2025 (A2-S7), and the grid graph (A2-S8), Gemini's thick lines (A2-S15) and the hull visualizer (A2-S18) are added, so old A2-S1–S17 are now S2–S7, S9–S14, S16, S17, S19–S21; the short cut gains A2-S1 and is 8 min 28 s | storyboard.json; research/20 §13 |
+| A Mirkholt wool room could be burnt out with flint and steel; the wool room was burnt | HISTORY ch. 15; questions | the forest near the wool room was set on fire; the wool room itself cannot burn | account §35; sessions list |
+| Hollowmarch's void "which no transcript holds", cited to account §11 alone | HISTORY ch. 8 | the void is in his session list ("some players just fell into the void"); Hollowmarch is an example of a build zone not joining the islands, Cairnmeadow the destroy-the-monument map where it shows more | sessions list; account §12, §35 |
+| (not told) The shape of Kilnholt Cut's tunnel | HISTORY ch. 9, 15; timeline; storyboard (A4-S8) | a diagonal connection between the two sides, walkable underground and above ground, found by players | account §35 |
+| Whether Wandering U's match was recorded (implicitly open) | HISTORY ch. 7; storyboard (A4-S1, tagged record); OUTLINE | no recording exists; the scene is tagged staged and asks the author for nothing | account §35 |
+| Which other maps had stowaways is open | HISTORY ch. 3, 18; README; questions | more had them; the three named were the most extreme cases | account §35 |
+| The freeform instruction: "settled in form, his memory compressed" | HISTORY ch. 10, 18; timeline; questions | the "what if" sentence was the trigger, his prompt, from which freeform arose | account §35 |
+| (not told) How and with what the fire-and-ice map was built, and why not in the studio | HISTORY ch. 12; timeline; questions | mostly by hand in the game, WorldEdit and Arceon's loft tool; the studio cannot make its forms and levels; Claude showed it in 3D and gave ideas, few of them good | account §35 |
+| "The machines learned to execute almost everything"; the film closes on "what the tools have not taken over" (inference) | OUTLINE thesis, A6; storyboard (A6-S2, A6-S8) | his verdict: the studio is limited in fine detail and very strong for large concepts and planning, finer in agents' hands; the map is unusually many-layered; A6-S8 carries it, A6-S2 says it was built in the game | account §35; HISTORY ch. 17 |

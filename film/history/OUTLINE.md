@@ -10,8 +10,10 @@ carries.
 community, from a spanning tree drawn in redstone to boards that staff take for touched-up work, and ends with a map
 he built by hand that players take for AI.
 
-**Thesis.** The machines learned to execute almost everything, and what stayed with the people was deciding what a
-place is for, which is also the line the community drew when it asked who made a map.
+**Thesis.** The machines learned to execute much of the work, and the studio became very strong for large concepts and
+planning, finer in an agent's hands than in a person's; fine detail a person still does better in the game, and what
+stayed with the people was deciding what a place is for, which is also the line the community drew when it asked who
+made a map (account §35).
 
 The title comes from the observer sign of 2 July 2026, which read only "made by" with nothing after it. The film
 opens on that empty line and closes with it filled in.
@@ -98,11 +100,12 @@ state?" and TTtie wrote "its over for m*pdevs.", and the decision to pause becau
 It is the turn of the film: the question who made a map stops being a joke about grey boxes.
 
 **A6, Just having Claude follow along (3:12), ends where the history stands.** Agents fail to compose his mountain
-sketch, every failure having "passed some check that existed at the time"; the map he built by hand, its routes
-knitted through a mountain; the study's "a geometric rule is not a design"; his note "Note that it still is not AI.
+sketch, every failure having "passed some check that existed at the time"; the map he built by hand in the game, not
+in the studio, which cannot make its forms and levels, its routes knitted through a mountain; the study's "a geometric rule is not a design"; his note "Note that it still is not AI.
 Just having claude follow along."; players asking him whether it is AI; the arcade evening on which the freeform
-boards first reached the public servers; the browser studio, where the brief says the film ends up; and the closing
-line, that the rules "cannot say what belongs". The empty sign of the opening is filled in with the two names.
+boards first reached the public servers; the browser studio, where the brief says the film ends up; and the closing,
+his own verdict that the studio is limited in fine detail and very strong for large concepts and planning, ending on
+the line that the rules "cannot say what belongs". The empty sign of the opening is filled in with the two names.
 
 ## Through-lines
 
@@ -122,7 +125,9 @@ and as the reason the agent was told to ask the author when it measured somethin
 **Who decided, what executed.** He brought the algorithm, and ChatGPT, v0, Gemini and Claude wrote the code, which his
 "Do not judge your own output." puts in one line (A2-S3); he drew the
 squared paper and a model wrote the world; he gave the layout of the boards shown in October ("again, layout is 100%
-mine") and gave Riftwater only a mode and ingredients. The narration states each split as fact, scene by scene, and
+mine") and gave Riftwater only a mode and ingredients, his "what if" being the prompt freeform arose from (account §35);
+and he built the fire-and-ice map in the game, mostly by hand with WorldEdit and Arceon's loft tool, with Claude
+showing it in 3D and offering ideas, few of them good (account §35). The narration states each split as fact, scene by scene, and
 never sums it up; research/12's categories are the reference and stay off screen.
 
 **Is it AI?** The empty "made by" sign on 2 July, nuttydragon's "who claims ownership?", No Blocks Placed taken for
@@ -196,6 +201,14 @@ need one of four kinds of work. The table is the catalogue; the scene ids are th
 9. **Board versions in gameplay.** Sunspit, Hollowmarch and the model's Millrace were played in versions later
    rebuilt. Recommended: no gameplay of those three; where a board is shown as played, show the version the record
    says was played or say on screen that it is today's.
+10. **A three-board comparison (an option, not commissioned).** The author would find it valuable to see how well the
+    fire-and-ice concept carries over into pgmvox: his hand-built map; a rebuild by Claude in pgmvox with new functions
+    written for it; and a rebuild with the current state, without new functions (account §35). It would give the film
+    a closing scene of three boards side by side, the measured form of the A6 verdict, and a test the history does not
+    yet hold. It would cost two agent runs on a studio still to be chosen (a session's own or pgmstudio.de), renders of
+    both from the hand-built renders' cameras, their write-ups in `HISTORY.md` before any frame of them is used, and
+    probably a scene of about 20 seconds taken from elsewhere in A6 to keep 18:40. Recommended: ask the author
+    (`interview-questions.md`); nothing in the storyboard assumes it.
 
 ## Risks
 
@@ -223,8 +236,8 @@ needs a new line in `HISTORY.md` before it can appear.
 ## What the history is too thin to film
 
 Some beats exist only as a sentence. The canvas of 30 August 2024 runs again from its saved code, but what he drew on it is lost, so
-the picture shows cells painted for the film and must say so. Players falling from Wandering U's room are the author's recollection, with no footage; the scene stages
-it and says so. The 9–10 October pause is account alone, and so are "too good" and the decision. Players asking
+the picture shows cells painted for the film and must say so. Players falling from Wandering U's room are the author's recollection, and no recording of the match exists
+(account §35); the scene stages it and says so. The 9–10 October pause is account alone, and so are "too good" and the decision. Players asking
 whether the hand-built map is AI have no record at all beyond his account. The forum thread was read, not captured,
 and its opener deleted their messages. The v0 page of February 2025 is seen only as it runs today. Nothing records
 the browser studio being used by anyone but him, which is why A6-S7 says so rather than showing users.
