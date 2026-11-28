@@ -437,5 +437,18 @@ kept beside the Claude one.
 | 10 Oct 2025 | "CTW Layout in Minecraft" | the editor in C# and Blazor, guided by a friend he studied with |
 | 30 Oct 2025 | "Graphentheorie in Minecraft" | a mathematician friend's remark that his nodes and edges are topology |
 
+**AI Studio dates the first Gemini app to 25 September 2025, three days before the repository.** The author's AI
+Studio list, read the same afternoon, has a "Minecraft CTW Map Generator" first opened on 25 September 2025, running a
+mirrored 3 × 3 layout with wools, spawn and frontline entries. That is the day after the Claude and ChatGPT chats that
+turned the 3 × 3 steps into requirements (24 September, 22:16 and 23:16 UTC). `CTW-Layout-Generator`'s first commit is
+of 28 September.
+
+**Six more map apps follow in AI Studio.** Five are of 5 to 13 October 2025, and a hull visualizer of 2 January 2026
+falls on the day of the ChatGPT chat "Polygon Hull Simplification"; `../sources/early-experiments/aistudio-apps-2026-11-28/`
+lists them with pictures.
+
+**v0 cannot be read any more.** The account was opened with the author's university address, which he no longer
+has, so the v0 chats beyond the one already in the folder are out of reach (author, 28 November).
+
 **What the chats do not settle.** The chat model field reads the current default for every chat, so it does not say
 which model answered in 2024 or 2025. Of the pictures he attached, only the three named above were downloaded.
