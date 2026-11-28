@@ -419,7 +419,7 @@ dropped the hyphens.
 
 **The two pictures of 30 August 2024 are kept.** `../sources/early-experiments/claude-links-2026-11-28/` holds them as
 `2024-08-30-chat-image-1.png` and `-2.png`. The first is Townside Mini, a two-team map with one wool room at each far end;
-the second is Outback Mini, two teams with three wools a side. Both named by the author on 28 November.
+the second is Outback Mini, two teams with two wools a side on the outer arms and the spawn in the middle, under a wool-coloured marker. Both named by the author on 28 November.
 
 **His ChatGPT account adds an earlier start and parallel work.** The account, opened at his request the same afternoon,
 holds 1,251 chats from January 2023; 49 about maps, layouts, graphs and the tools were read, and an index of them is
