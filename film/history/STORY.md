@@ -60,7 +60,7 @@ The editor itself opened on 10 October as a C# application around a graph of typ
 
 The friend wrote no commits. What the friend gave was help with the development, and support at a time when rockymine could not yet see a way through it; at some point Claude was simply better, and the developing gave way to looking after Claude instead. The commits are rockymine's, in small steps such as zoom and panning, and none names a model until November, but behind them stand thirty Claude chats of those weeks, many with the editor's files attached. The editor is rockymine's own in its design and its commits, less so in its lines.
 
-Its idea came from a joke about sameness: nearly every map reduces to a frontline and an H, as Race for Victory 2, Two Tier and rockymine's Outback do. So the editor worked with a graph: it drew edges with a width and a height, rotatable, and maps were sketched on paper as nodes and edges; a mathematician friend remarked that this was topology.
+Its idea came from a joke about sameness: nearly every map reduces to a frontline and an H, as Race for Victory 2, Two Tier and rockymine's Outback do. So the editor worked with a graph: it drew edges with a width and a height, rotatable, and maps were sketched on paper as nodes and edges; a mathematician friend remarked that this was topology. Capture the wool came first for a related reason: its layout is the most structured of all the modes, and the void between its islands steers where the players go.
 
 On 4 November the first layout rockymine thought good enough stood in a world: two grey stone landmasses with arms and stepped edges, facing each other across a gap, drawn in the browser and imported on the mapmakers' server. The next day a model fixed the editor's rendering, drawing 84,000 blocks in 64 milliseconds instead of 960, and rockymine wrote to Ruediger that AI had just fixed every problem and that now all of it somehow had to be followed.
 
@@ -217,10 +217,14 @@ one written brief after another.
 Until 1 August the export wrote every map in one flat block of stone. That day Opus 4.8 specified a rim, a wall and an
 interior for each shape, the "map walls" of rockymine's memory. The colouring went from one rule per height to the
 top, sides and edges of a shape, then learned to shade from the outside in and, in September, by slope; the
-transitions between areas never worked under the plan. Trees came from a page of sliders that grew limbs along
+transitions between areas never worked under the plan.
+
+Trees came from a page of sliders that grew limbs along
 curves. Measured on 12 August against 75 trees rockymine had built, 1,516 of the 4,020 parts it grew never touched
 their branch. It was repaired, and in September deleted on the ruling that the form goes rather than gets another
-knob. A blob is easy for a model; a real tree is not.
+knob. A blob is easy for a model; a real tree is not. Houses went the other way, because a house is not organic:
+from 11 August one formula gave six roof forms, with storeys, windows and a porch, and by October the library held
+sixty-one house styles, while the trees the boards plant came instead to be copied from rockymine's own.
 
 On 6 August Ruediger's moving wool room became a map. Wandering U put each team's wool on a bedrock island ten blocks
 square that walked a lap round a U, and anyone still inside when the room left was left in mid-air over the void.
@@ -327,6 +331,11 @@ Sedgefall, began. By the time rockymine photographed it in November, the announc
 Thirteen matches followed in a row, before 44 to 60 players each, the last two on boards Opus 5.5 had built during the
 evening itself for 32 players a side. Copper Wash was won by a team named "Claude", Delverdale by one named
 "Anti-Slop". No board of the project had an evening of its own again until the end of November.
+
+The pictures changed that month as well. Until then every picture the studio drew gave a block one colour, which
+hid what a player would see on the ground. From 9 September a block was a texture as well as a colour, and on 27
+September the studio drew a board from a player's eye in the game's own block textures, the turning point in how a
+board was seen.
 
 The studio went public the same weekend. Sign-in with Discord, tokens and a build queue arrived between 26 and 28
 September, and TTtie heard of a domain and a small server bought to run it. Asked that day for a real opinion, the map
@@ -591,6 +600,11 @@ of the October notes put it, they "cannot say what belongs". Ashfall Scar was th
 judgement of what a place is for is what the tool has still not taken over, and it is also the line the community
 drew when it asked who made a map.
 
+The rules are the other open question. The maps clearly got better as the rules grew, from 125 that an agent could
+ask about in August to some three hundred checked on every map, but which rule brought which gain was never measured,
+and a switch built in October to measure what the rules cost an author left no result behind. Some rules still raise
+findings they should not.
+
 Some points rest on memory alone. That Aerie was unplayable is rockymine's flat statement, while the model reported it
 open and no record holds the complaint. The board floats with no block at the bottom, which under PGM's void filter
 would refuse every column outside its build zones, and that is the mechanism rockymine guesses. How many games the
@@ -607,4 +621,4 @@ variant fell to which.
 Elsewhere memory and record differ on dates and counts, and in each case the record settles it. The chronology has
 told the settled fact.
 
-*Sources: research/03, 05, 14, 15, 16, 17, 18, 19 (§2), 21 (§9); sessions/06; account §11, 12, 21, 35, 37.*
+*Sources: research/02, 03, 05, 14, 15, 16, 17, 18, 19 (§2), 21 (§9); sessions/06; account §11, 12, 21, 35, 37.*

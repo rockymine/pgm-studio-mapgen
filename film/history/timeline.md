@@ -168,6 +168,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-08-07 18:58 / 19:01 | No Blocks Placed to CommunityMaps; played, 46 players, 15 min 35 s | r/05, API | record |
 | 2026-08-09/10 | Three match-flow commits in CTWAnalysis, the data behind the gameplay documents | r/18 | record |
 | 2026-08-10 04:00 / 04:04 | Cedar Crossing (arcadeboss, SuperGrok) uploaded and played: the first match on a map no person laid out | r/11, API | record |
+| 2026-08-11 | Houses become a parametric system: six roof forms from one formula, storeys, windows, a porch | r/02 | record |
 | 2026-08-11/12 | The first fifteen through `tools/mapgen`, 11 Opus 5 and 4 Haiku 4.5; MG1–MG13 | r/03 | record |
 | 2026-08-12 21:13 | PrivateMaps deletes the three Base maps and Wandering U | r/15 | record |
 | 2026-08-12 21:19 → 21:54 | Thornwake and Viridian on mapdev, to CommunityMaps 21:20, played on server-1 21:43 and 21:54: this project's first composed boards in play | r/15, r/11, API | record |
@@ -199,6 +200,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-04 22:21–23:51 | Millrace (log); seven event matches 22:36–23:04, Lodestar Yard twice (API); six August boards after (log) | r/13, API | record |
 | 2026-09-04 | "Entschuldigung von Claude.pdf": a four-team layout of Ruediger's blown up to 192 × 192 by Claude, the apology a joke | r/15 §6; account §29 | record; account (the context) |
 | 2026-09-05 | Sunspit rebuilt, Hollowmarch flattened; slope axis | s/09, r/02 | record |
+| 2026-09-09 | "A block is a texture as well as a colour"; three rules stop raising false findings | r/02 | record |
 | 2026-09-09/10 | Ten agents paint his drawn layout | s/10 | record |
 | 2026-09-11 23:32 | Sonnet run brief asks for underground passages; Kilnholt Cut's hollow causeway | s/11 | record |
 | 2026-09-12 | "slop sunday", Ruediger's name; to TTtie "Opus is better at making maps than Fable" | r/15, r/17 | record |
@@ -218,6 +220,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-26 → 28 | Discord sign-in, tokens, queue, pgmstudio.de self-deploys on a small Hetzner machine | r/02, r/17 | record |
 | 2026-09-27 20:58 | Ruediger's announcement in the event channel, "Slop Sunday … happening now! testing some ai assisted maps", a minute before the first match; a skull 13 times among the reactions (28 Nov) | sources/slop-sunday-announcement; account §19 | record |
 | 2026-09-27 | The map developer: going public "concerning" | r/17 | record |
+| 2026-09-27 | The board drawn from a player's eye in the game's own block textures (`render/eye`) | r/02 | record |
 | 2026-09-27 20:59–22:36 | Thirteen matches: eleven from `/event add`, then Delverdale and Whitstone Weald; teams "Claude" and "Anti-Slop" win two | API, r/15, r/16 | record |
 | 2026-09-27 22:36 | To an administrator: "that was the prompt for the last two" | r/17 | record |
 | 2026-09-27 | The last AI-map test | account §2 | account (no later evening in the log or the API to 27 Nov) |

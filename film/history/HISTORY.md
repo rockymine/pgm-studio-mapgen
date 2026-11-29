@@ -371,6 +371,14 @@ files attached (the Claude index), and the schematic writer of 12 October is Cla
 **Inference:** the code was typed into his repository by him and shaped in chats; "his own" holds for the commits and
 for the design, less for the lines.
 
+**Capture the wool came first because its layout is the most structured, and the void steers the players.**
+**Record:** every early repository is for capture the wool alone, and the studio's first destroy work, of 15 July 2026,
+calls destroy the monument simpler than wool (research/01). A pamphlet of 5 June 2026 calls the ground plane "the
+map's navigational grammar"; a commit of 9 August says a void's routing options "last the whole match" (research/01).
+**Account (brief):** the most structured layout, where the void steers player flow; the first idea was to read a map
+as a graph (film/NEXT-history-film.md). Asked why, he named the frontline and H that nearly every map reduces to
+(account §3). **Inference:** structure, not ease, set the order, since the simpler mode came later (research/01).
+
 **The graph came from a joke about sameness.** **Account:** nearly every map reduces to a frontline and an H, as Race for
 Victory 2, Two Tier and his own Outback do; his editor drew edges with a width and a height, rotatable, with no
 rectangle, and he sketched maps on paper as nodes and edges (account §3). **Record:** the edge had a map-wide lane width
@@ -733,6 +741,14 @@ deleted on his ruling that "the form goes rather than gets a knob" (research/10,
 **Account:** a blob is easy for a model, a real tree generator failed, and its leaves and trunk got worse over time
 (account §1, §3); no commit shows a decline, only a repair and a second fault (research/08).
 
+**Houses, unlike trees, became a working system within a week.** **Record:** on 11 August six roof forms came from
+one height-field formula, with a zoned floor, windows, a porch and a stack of storeys; on 12 August a village of five
+followed; by 15 October the library held 61 house styles, and from 17 October a wool room's building was a house
+(research/02). Trees went the other way: from 2 September a tree could be copied block for block out of a world, and
+from 28 September boards planted his own, 95 in the corpus now (research/02). **Account (brief):** trees are hard to
+generate; houses work well (film/NEXT-history-film.md). A house is easier because it is not organic; tree building is
+"a religion" (account §1).
+
 **Wandering U walked its wool rooms round a U, and was played two minutes after it arrived.** **Record:** the author sent
 `wandering-u.zip` to Ruediger at 20:11 UTC on 6 August; PrivateMaps took "Wandering U: added" at 20:15; the API has one
 match, at 20:17 on server-1 (36 players, 6 min 28 s, Blue) (research/15, research/16). The file is a studio plan
@@ -893,6 +909,14 @@ are ever getting another AI maps event" (research/17).
 exceeded the dead-ground band and none of Opus 5's did (research/03); the first Opus 5.5 commit is of 22 September
 (research/02); on 24 September a brief asked for destroy maps' terrain alone, "just their terrain with no theming", and
 produced Scarbutte, Kelderfell, Twingill and Cinderhowe (sessions/13).
+
+**Rendering in the real block textures was the turning point in how a board was seen.** **Record:** before September every
+picture the studio drew gave a block one colour (research/02). On 9 September "A block is a texture as well as a
+colour"; on 27 September `render/eye` drew the board from a player's eye in the game's block sprites, since a flat
+picture shows two noisy blocks of one colour as "one calm grey" that are "static on the ground"; from 2 October
+the browser gate and from 6 October the library cards used them (research/02). **Account (brief):**
+early maps were plain; real textures were a turning point; then map walls (film/NEXT-history-film.md).
+**Inference:** the map walls of 1 August (chapter 7) came first, so "then" orders beats, not dates.
 
 **The last evening was 27 September, and it was the largest.** **Record:** at 20:55 UTC the author sent eleven `/event
 add` commands (research/15). At 20:58 Ruediger posted the one announcement the event channel of the Discord holds:
@@ -1314,6 +1338,14 @@ underground still missing. "Weil die Lessons daraus haben wir schon." He asked f
   the probe board's tunnels (sessions/10); what "Muse Spark" is (the author believes a Meta model; account §12); the
   Annealing dates (research/08); the briefs of the first fifteen, Heftfold and Whinberry Ring; the openings of sessions
   2, 4, 5, 7, 10 and 12 (research/12, `research/sessions/`).
+
+**The maps got clearly better under the rules, but which rule made which gain was never measured.** **Record:** from
+15 August an agent could ask for any of 125 rules by id; a rough count of rule ids in the code now gives 247, and the
+author spoke of roughly 300 rules checked per map (research/02, research/17). On 9 September three rules stopped
+reporting things that were not true; a switch "for measuring what the rules cost an author" came on 10 October, and no
+committed result says which rule produced which gain (research/02). Gameplay questions go to the author since 13
+August (chapter 7). **Account (brief):** clearly better maps, but which rule causes which gain is not measured, and
+some rules still raise findings they should not (film/NEXT-history-film.md).
 
 **The open problem is the one he named first.** Maps that look and feel empty are still made. The rules can say that
 ground lies off every route, but, as the sorting of his October notes put it, they "cannot say what belongs"
