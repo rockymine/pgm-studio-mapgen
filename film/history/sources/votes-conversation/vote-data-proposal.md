@@ -2,8 +2,8 @@
 
 Written 30 November 2026 from the public source: PGM (`PGMDev/PGM`, `d829943` of 28 November 2026), the plugin that
 fills the API (`OvercastCommunity/Dewdrop`, `de630a4`) and the pool configuration (`OvercastCommunity/MapPools`,
-`501a2ed`). The API's server, Cobweb, is not public, so its part is described by what the API and its Java client
-show. Nothing here was built or run.
+`501a2ed`). The API's server, Cobweb, lives at `github.com/OvercastCommunity/Cobweb` (linked from Dewdrop's README) and is
+private, so its part is described by what the API and its Java client show. Nothing here was built or run.
 
 **The constraint, from rockymine:** no new plugin and no side files. The data travels the way a match already
 travels, and each piece is added where its kind already lives.
@@ -127,3 +127,8 @@ Bradley–Terry or Plackett–Luce model over those contests gives every map a s
 favouring some maps does not bias it: how often a map is offered changes how sure the estimate is, not where it
 lands. Fit it per pool, or with the number of players as a covariate, since a map can be liked by forty players and
 not by eight.
+
+## The same proposal as a page
+
+`page/` holds the builder of a page that sets the existing code beside the proposed code (`build.py`,
+`page.tmpl.html`); it was published as an artifact on 30 November 2026.

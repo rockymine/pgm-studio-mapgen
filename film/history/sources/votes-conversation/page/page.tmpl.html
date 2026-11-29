@@ -1,0 +1,147 @@
+<title>Vote Book to API</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112.5,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT a change proposal read like a pull request: one column of argument, and pairs of code blocks side by side,
+   what exists on the left, what is added on the right. Green means added, as in a diff; nothing else is coloured. */
+:root{
+  --paper:#f4f6f8; --sheet:#ffffff; --ink:#17202c; --soft:#586476; --line:#d5dce5; --codebg:#fbfcfd;
+  --add:#1c7a43; --add-bg:#e3f5e9; --add-line:#d2efdc; --ex:#586476; --ex-bg:#e9edf2; --link:#2456c4;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f141b; --sheet:#161c26; --ink:#e6ebf2; --soft:#9ba7b8; --line:#2a3443; --codebg:#121821;
+  --add:#6fd08f; --add-bg:#143322; --add-line:#17402a; --ex:#9ba7b8; --ex-bg:#222b38; --link:#8fb0ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f141b; --sheet:#161c26; --ink:#e6ebf2; --soft:#9ba7b8; --line:#2a3443; --codebg:#121821;
+  --add:#6fd08f; --add-bg:#143322; --add-line:#17402a; --ex:#9ba7b8; --ex-bg:#222b38; --link:#8fb0ff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link)} p{margin:0 0 .9em;max-width:70ch}
+h1,h2,h3{font-family:var(--display);font-stretch:108%;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.012em;max-width:20ch}
+h2{font-size:clamp(23px,2.8vw,30px);font-weight:800;margin:56px 0 12px;padding-top:22px;border-top:2px solid var(--ink)}
+h3{font-size:18px;font-weight:700;margin:26px 0 8px}
+code{font:500 .9em var(--mono);overflow-wrap:anywhere}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.lede{font-size:19px;line-height:1.55;max-width:64ch;margin:16px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.facts span{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.scroll{overflow-x:auto;max-width:100%}
+
+/* the path table */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font:600 12px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);padding:8px 12px 8px 0;vertical-align:bottom;border-bottom:2px solid var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th[scope=row]{border-bottom:1px solid var(--line);color:var(--ink);font:700 14px var(--display);letter-spacing:0;text-transform:none;white-space:nowrap;vertical-align:top;padding-top:10px}
+.path td code{white-space:nowrap}
+.path small{display:block;font:600 11px/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--add);margin-top:3px}
+.path .newrow td,.path .newrow th{background:var(--add-bg)}
+.path .newrow th{padding-left:10px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink)}
+
+/* code */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:14px 0 6px}
+.code{margin:14px 0 6px;min-width:0;background:var(--codebg);border:1px solid var(--line)}
+.pair .code{margin:0}
+.code figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sheet);font-size:13px}
+.code figcaption code{font-weight:600;color:var(--ink)}
+.tag{font:600 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px 3px;border-radius:3px;background:var(--ex-bg);color:var(--ex);white-space:nowrap}
+.t-new .tag,.t-ch .tag{background:var(--add-bg);color:var(--add)}
+.cnt{margin-left:auto;font:600 12px var(--mono);color:var(--add);white-space:nowrap}
+.code pre{margin:0;padding:10px 0;font:400 13px/1.55 var(--mono);color:var(--ink);tab-size:2;min-width:max-content}
+.code .ln{display:block;padding:0 14px;white-space:pre}
+.code .ln.add,.t-new .ln{background:var(--add-bg);box-shadow:inset 3px 0 0 var(--add)}
+.t-new .ln{background:transparent;box-shadow:none}
+.t-new pre{box-shadow:inset 3px 0 0 var(--add)}
+.code b{font-weight:600} .code .c{font-style:italic;color:var(--soft)} .code .s{font-style:normal;color:var(--add)} .code .a{font-style:normal;color:var(--soft)}
+.code .note{margin:0;padding:8px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);max-width:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 40px}
+.small{font-size:14px;color:var(--soft)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;font-size:15px;max-width:74ch}
+dt{font:500 14px var(--mono)} dd{margin:0;color:var(--soft)}
+@media(max-width:900px){.pair{grid-template-columns:1fr}}
+@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:8px}}
+</style>
+
+<div class="wrap">
+
+<p class="eyebrow">Proposal · 30 November 2026 · nothing here was compiled or run</p>
+<h1>The vote book, sent the way a match is sent</h1>
+<p class="lede">After every match the server shows a vote book with five maps, and the result is thrown away. This is the smallest change that records it: one more manager in Dewdrop, built like the three it has, one more resource in the API, and one field on an event PGM already fires.</p>
+<div class="facts"><span><b>{{TOTAL}}</b> lines of Java in two public repositories</span><span><b>1</b> new resource in the API</span><span><b>0</b> new plugins, files or tables on the game server</span></div>
+
+<h2>How things reach the API today, and where a vote fits</h2>
+<p>A map and a match already travel the same four steps. PGM fires an event; a manager in Dewdrop listens to it; a small class builds the request; <code>APIManager</code> sends it through the client that is generated from the API's own description. A vote takes the same steps, and PGM already fires the event.</p>
+<div class="scroll"><table class="path"><thead><tr>{{PATH_HEAD}}</tr></thead><tbody>{{PATH_ROWS}}</tbody></table></div>
+
+<h2>Dewdrop: a fourth manager</h2>
+<p>Dewdrop is the plugin that fills the API (<code>OvercastCommunity/Dewdrop</code>, public). Each of its managers extends <code>DewdropManager</code>, registers itself as a listener and hands one request to <code>APIManager</code>. <code>VoteManager</code> is <code>MapManager</code> with a different event.</p>
+<div class="pair">{{MAP_MANAGER}}{{VOTE_MANAGER}}</div>
+
+<h3>The request is built beside the others</h3>
+<p><code>MapData</code> turns a PGM map into the API's map, and <code>MatchData</code> does the same for a match. <code>VoteData</code> turns the event into a vote. It sends counts and no player ids, and it names maps by the same <code>mapSlug</code> that maps already use, so a vote joins to maps and matches without a new key.</p>
+<div class="pair">{{MAP_DATA}}{{VOTE_DATA}}</div>
+
+<h3>Sending it</h3>
+<p><code>APIManager</code> gets the client's new API class and one method. A lost vote is not worth holding a thread for, so it is tried once and logged; a match is retried forty times because the match page depends on it.</p>
+<div class="pair">{{API_EXISTS}}{{API_NEW}}</div>
+{{ENABLE}}
+
+<h2>PGM: the event says what the vote was</h2>
+<p><code>MatchVoteFinishEvent</code> tells a listener which map won and nothing else. It is fired from <code>MapPoll.finishVote()</code>, where the whole poll is at hand: the maps offered and the players who chose each. Passing that along is one field, one getter and one changed line. Nothing else in PGM constructs or reads the event, so the change is additive, and every server that runs PGM gets the same information from it.</p>
+<div class="pair">{{EVENT}}{{POLL}}</div>
+<h3>If Dewdrop should not wait for PGM</h3>
+<p>The poll can be read today without any change to PGM. It works because <code>VotingPool.popNextMap()</code> ends the poll first and clears it afterwards. It leans on the order of two lines in another class, which is why the event is the better place.</p>
+{{FALLBACK}}
+
+<h2>The API: a vote beside matches and maps</h2>
+<p>The API's server is called Cobweb. Its repository is <code>github.com/OvercastCommunity/Cobweb</code>, which Dewdrop's README links to, and it is private. What can be read from outside is the API's published description, which lists only the routes that read, and the Java client inside Dewdrop, which also has the two that write: <code>matchesControllerCreateMatch</code> and <code>mapsControllerUpsertMap</code>. So this part is a shape for its developers, with names that follow theirs.</p>
+<p>A vote cannot ride on the match record. Dewdrop creates the match when it ends, and the poll opens five seconds later. It is a record of its own.</p>
+<div class="pair">{{JSON}}
+<div>
+<dl>
+<dt>createdAt, serverName</dt><dd>as a match has them</dd>
+<dt>poolName</dt><dd>the PGM pool the options were drawn from; a map can be liked by forty players and not by eight</dd>
+<dt>players, voters</dt><dd>how many were there and how many voted for anything</dd>
+<dt>pickedMapSlug</dt><dd>the map that won</dd>
+<dt>options</dt><dd>each map offered with the number of players who chose it</dd>
+</dl>
+<h3>Routes</h3>
+<dl>
+<dt>POST /votes</dt><dd>written by Dewdrop, like the match and map routes</dd>
+<dt>GET /votes?mapSlug=</dt><dd>the polls a map was offered in, newest first, paged as matches are</dd>
+<dt>GET /maps/{mapSlug}</dt><dd>gains <code>timesOffered</code> and <code>timesPicked</code></dd>
+</dl>
+<p class="small" style="margin-top:14px">The server can attach each vote to the last match of the same <code>serverName</code>, which it already has; Dewdrop then needs to send no match id. The values in the example are made up.</p>
+</div></div>
+
+<h2>How much it is</h2>
+<div class="scroll"><table><thead><tr><th>Repository</th><th>File</th><th>What changes</th><th class="num">Lines</th></tr></thead><tbody>{{COUNT_ROWS}}</tbody><tfoot><tr><td colspan="3">Java, imports not counted</td><td class="num">{{TOTAL}}</td></tr></tfoot></table></div>
+<p style="margin-top:16px">Cobweb's part is one route to write, one to read, one table and two counters on a map; how many lines that is depends on code that could not be read. After it, the Java client is generated again, which is what gives Dewdrop <code>VotesApi</code>, <code>CreateMapVoteDTO</code> and <code>MapVoteOptionDTO</code>. Those three names, and <code>votesControllerCreateVote</code>, are written here the way the generator names the existing ones; the real names come out of the generator.</p>
+
+<h3>Order</h3>
+<div class="cols">
+<p><b>1. The API.</b> Nothing can be sent until the route exists and the client is generated again.</p>
+<p><b>2. Dewdrop.</b> The manager, the builder and the method. From here on votes are recorded.</p>
+<p><b>3. PGM.</b> The event carries the votes. Dewdrop drops its one workaround. Least urgent, and the cleanest part.</p>
+</div>
+
+<h2>What is left out on purpose</h2>
+<div class="cols">
+<p><b>The weighted count.</b> Some players' votes count more than once, and the method that weighs them is private. The plain number of players a map got is sent, with the winner. For what players prefer it is the better number.</p>
+<p><b>A poll that never ran.</b> When staff set the next map there is no poll and PGM fires no event, so there is no record. For an evening of maps set by hand that is the true record.</p>
+<p><b>PGM's stored score.</b> PGM keeps one current score per map for its draw and overwrites it. It is the draw's memory and stays as it is.</p>
+<p><b>Who voted for what.</b> Player ids stay on the game server. A ranking of maps needs only the counts.</p>
+</div>
+
+<h2>What the record is for</h2>
+<p>How often a map is played says little about whether players like it, because the draw decides how often it is offered: a map that has just been played sits out, and a map that did badly in earlier votes is drawn less. With each vote recorded, every poll is a small contest among the maps that were offered. A standard model for such contests (Bradley–Terry, or Plackett–Luce) gives every map a strength with an uncertainty. How often a map was offered then changes how sure the estimate is and leaves the strength itself alone.</p>
+<p class="small">Read from PGM at <code>d829943</code>, Dewdrop at <code>de630a4</code>, MapPools at <code>501a2ed</code> and the API description served at <code>api.oc.tc/api/v2/openapi.json</code> on 30 November 2026. The code on the left of each pair is copied from those repositories; the code on the right is proposed.</p>
+
+</div>
