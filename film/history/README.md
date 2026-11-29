@@ -258,6 +258,8 @@ cleaned; earlier commits on the `mappies-film` branch still hold the names (acco
   corpus output; several artifacts linked from the documents; the match pages' per-player statistics beyond what
   account §15 transcribes.
 
+**The output count.** `sources/output-comparison/` counts the maps people added to the two public repositories and the boards models built in the studio, 1 January 2025 to 28 November 2026 (`maps-2025-2026.csv`, its monthly table, the script and a note on every judgement call). The chart in chapter 7 of the reading page is drawn from it.
+
 ## Corrections log
 
 Each place where an earlier version of these documents was wrong, and what replaced it. This is the one place in the

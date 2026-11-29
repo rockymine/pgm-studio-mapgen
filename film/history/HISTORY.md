@@ -825,6 +825,16 @@ research/14). **Inference:** Aerie floats from y 26 and has no block at y 0, whi
 column outside its build rectangles, the mechanism he guesses (research/14). Aerie is not among the matches of either
 source.
 
+**By count, three months of the studio's boards drew level with two years of people's maps.** **Record:** from
+1 January 2025 to 28 November 2026 the two public map repositories took in 265 new maps by people, 144 in 2025 and 121
+in 2026, counting a map on the day its `map.xml` first appears and leaving out 65 older maps that were re-added; 13 of
+the 265 had the studio or a model write a part. In the same count the boards repository holds 264 boards built by models
+in the studio, all added between 12 August and 22 October 2026, 95 in August, 116 in September and 53 in October, with
+20 test and probe worlds left out; people added 15 maps in those three months. Ten further maps credit a model from
+outside the project. Of the 264 boards, 45 have a match on the public servers in the match records, which begin in
+June 2026 (`sources/output-comparison/`). **Inference:** the count measures output, not maps anyone would keep; chapter
+15 says how the played ones fared.
+
 ## 8. 24 August to 4 September: the first test evenings, and Millrace
 
 **The test evenings began on Monday 24 August.** **Record:** at 18:58 UTC the author sent Ruediger a zip of six boards; at

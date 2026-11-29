@@ -263,7 +263,11 @@ served by id, and the briefs grew. Fable built Sunspit to a brief naming four th
 a kind of ground is painted in. A friend's prompt, pasted whole, produced Interchange; Opus 5 built the labyrinth
 Overwall and, to a free brief asking for a surprise, Aerie, which rockymine found unplayable. Slipway got a ship and balloons at the month's end.
 
-*Sources: research/02, 03, 05, 08, 10, 11, 14, 15, 16, 17; sessions/03, 04, 05, 06, 07; account §1, 2, 3, 8, 10, 12.*
+Counted as output, the boards were a flood. In the two years to November 2026 people added 265 new maps to the public
+repositories, about a dozen a month. Models built 264 boards in the studio between 12 August and 22 October 2026, and
+people added fifteen maps in those same three months. Forty-five of the boards were ever played on the public servers.
+
+*Sources: research/02, 03, 05, 08, 10, 11, 14, 15, 16, 17; sessions/03, 04, 05, 06, 07; account §1, 2, 3, 8, 10, 12; sources/output-comparison.*
 
 ## 8. Test evenings and Millrace
 
