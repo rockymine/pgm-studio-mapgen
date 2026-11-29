@@ -13,3 +13,6 @@
 What Ruediger describes is what PGM's source does (research `24`, section on the vote): the options come from the
 pool that fits the number of players, a map's stored score from earlier votes sets its weight in the draw, and a map
 that has just been played has its score cut and sits out for a while.
+
+`vote-data-proposal.md` is the change proposed from this conversation: how the vote could reach the API through the
+existing event, plugin and client, written from the public source.
