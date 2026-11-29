@@ -95,7 +95,7 @@ CSS = '''
 .viz-root .key{display:inline-block;width:16px;height:0;border-top:3px solid;border-radius:2px;vertical-align:.28em;margin-right:6px}
 .viz-root .k-people{border-top-color:var(--s-people)}.viz-root .k-studio{border-top-color:var(--s-studio)}.viz-root .k-other{border-top-color:var(--s-other)}
 .viz-root .plot{position:relative;width:100%;outline-offset:3px}
-.viz-root svg{display:block;width:100%;height:auto;overflow:visible}
+.viz-root .plot svg{display:block;width:100%;height:auto;overflow:visible}
 .viz-root .grid line{stroke:var(--line);stroke-width:1}
 .viz-root .axis text,.viz-root .endlab text{font:500 12px var(--display);fill:var(--soft);font-variant-numeric:tabular-nums}
 .viz-root .axis .yr{font-weight:700;fill:var(--ink)}

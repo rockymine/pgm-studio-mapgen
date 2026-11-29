@@ -105,6 +105,9 @@ _cc = SRC + '/sources/output-comparison/'
 CHART = chart.build(os.environ.get('CHART_CSV', _cc + ('maps-2025-2026.csv' if os.path.isfile(_cc + 'maps-2025-2026.csv') else 'maps-2026.csv')))
 if CHART:
     story = [(n, t, bb + (CHART if n == 7 else ''), f, w, s) for n, t, bb, f, w, s in story]
+import figures
+FIGBOX = {1: figures.ascii_2024(), 6: figures.townside(thumb) + figures.shapes()}
+story = [(n, t, bb + FIGBOX.get(n, ''), f, w, s) for n, t, bb, f, w, s in story]
 if not story:
     story = [(n, t, bb, f, w, '') for n, t, bb, f, w in chapters]; story_title = hist_title; story_intro = md(intro_md)
 toc = ''.join(f'<li><a href="#history-{n}" data-ch="{n}"><b>{n}</b><span>{e(t)}</span></a></li>' for n, t, *_ in story)
@@ -215,7 +218,7 @@ else:
 
 page = open(HERE + '/page.tmpl.html').read()
 rep = {
-    '/*CHART_CSS*/': chart.CSS if CHART else '', '//CHART_JS': chart.JS if CHART else '',
+    '/*CHART_CSS*/': (chart.CSS if CHART else '') + figures.CSS, '//CHART_JS': chart.JS if CHART else '',
     '{{HIST_TITLE}}': e(hist_title), '{{INTRO}}': story_intro, '{{EV_TOC}}': ev_toc, '{{EVIDENCE}}': ev_html, '{{EV_INTRO}}': md(intro_md), '{{EV_WORDS}}': f'{round(ev_words, -2):,}', '{{TOC}}': toc, '{{HISTORY}}': hist_html, '{{WORDS}}': f'{round(words, -2):,}',
     '{{READMIN}}': str(round(words / 230)), '{{NCH}}': str(len(chapters)),
     '{{TL_INTRO}}': tl_intro, '{{TL_ROWS}}': tl_rows, '{{NTL}}': str(len(body_rows)),
