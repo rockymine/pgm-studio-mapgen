@@ -165,3 +165,178 @@ CSS = '''
 .book .prose{max-width:860px}.book .prose p,.book .prose h2,.book .prose h3,.book .prose ul,.book .prose ol,.book .prose blockquote,.book .prose .figs{max-width:68ch}.book .prose .viz-root p{max-width:none}.book .prose .viz-root .vnote{max-width:84ch}
 .figbox .scroll{margin:0}
 '''
+
+
+# ---- introduction: the whole story as commits a week ----
+import csv, datetime
+FIG = SRC + '/sources/figures/'
+REPOS = [('early', 'The first editors', ('CTW-Layout-Generator', 'MinecraftLayoutEditor')),
+         ('analysis', 'Match analysis and the first studio', ('ctwanalysis', 'pgm-map-studio')),
+         ('studio', 'The studio', ('pgm-studio', 'pgm-studio-mobile')),
+         ('boards', 'The boards repository', ('pgm-studio-mapgen',))]
+MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def activity():
+    p = FIG + 'activity/commits-by-week-wide.csv'
+    if not os.path.isfile(p): return ''
+    rows = list(csv.DictReader(open(p, newline='')))
+    weeks = []
+    for r in rows:
+        d = datetime.date.fromisoformat(r['week_start'])
+        vals = [sum(int(r.get(c) or 0) for c in cols) for _, _, cols in REPOS]
+        weeks.append((d, vals))
+    top = max(sum(v) for _, v in weeks); step = 100; ymax = -(-top // step) * step
+    n = len(weeks); total = sum(sum(v) for _, v in weeks)
+    cols_html = ''
+    for d, vals in weeks:
+        segs = ''.join(f'<i class="seg r-{k}" style="height:{100 * v / ymax:.3f}%"></i>' for (k, _, _), v in zip(REPOS, vals) if v)
+        tip = json.dumps({'t': f'Week of {d.day} {MON[d.month - 1]} {d.year}', 'v': vals, 's': sum(vals)})
+        cols_html += f'<div class="col" tabindex="-1" data-tip="{e(tip)}">{segs}</div>'
+    grid = ''.join(f'<div class="gl" style="bottom:{100 * v / ymax:.2f}%"><span>{v}</span></div>' for v in range(0, ymax + 1, step))
+    ticks = ''
+    for i, (d, _) in enumerate(weeks):
+        if d.day <= 7 and d.month in (1, 4, 7, 10):
+            ticks += f'<span style="left:{100 * (i + .5) / n:.2f}%">{MON[d.month - 1]}{"<b>" + str(d.year) + "</b>" if d.month == 1 or i < 4 else ""}</span>'
+    if not any(w[0].month == 10 and w[0].year == 2025 and w[0].day <= 7 for w in weeks):
+        pass
+    legend = ''.join(f'<span><i class="sw r-{k}"></i>{e(name)}</span>' for k, name, _ in REPOS)
+    busiest = max(weeks, key=lambda w: sum(w[1]))
+    run = best = 0; best_end = None
+    for d, v in weeks:
+        run = run + 1 if sum(v) == 0 else 0
+        if run > best: best, best_end = run, d
+    best_start = best_end - datetime.timedelta(days=7 * (best - 1)) if best_end else None
+    # table view by month
+    months = {}
+    for d, vals in weeks:
+        m = months.setdefault((d.year, d.month), [0] * len(REPOS))
+        for i, v in enumerate(vals): m[i] += v
+    table = ''.join(f'<tr><th scope="row">{MON[m - 1]} {y}</th>' + ''.join(f'<td>{v}</td>' for v in vals) + f'<td>{sum(vals)}</td></tr>' for (y, m), vals in sorted(months.items()))
+    head = ''.join(f'<th>{e(name)}</th>' for _, name, _ in REPOS)
+    names = json.dumps([name for _, name, _ in REPOS])
+    body = (f'<div class="legend">{legend}</div><div class="cols" role="img" aria-label="Stacked columns of commits a week from September 2025 to November 2026, {total:,} commits in all; the table below holds the monthly figures." data-names="{e(names)}" data-keys="{e(json.dumps([k for k, _, _ in REPOS]))}">'
+            f'<div class="plotarea">{grid}<div class="colrow">{cols_html}</div></div><div class="xax">{ticks}</div></div>'
+            f'<details><summary>The figures by month</summary><div class="scroll"><table class="vtable"><thead><tr><th>Month</th>{head}<th>All</th></tr></thead><tbody>{table}</tbody></table></div><p class="vnote">A week is counted in the month of its Monday.</p></details>')
+    note = (f'Every commit in the seven repositories of the story, {total:,} in all, by the week it was made. The first editors are the layout generator made with Gemini and the editor that writes blocks; '
+            f'the longest gap is the winter of chapter 2, {best} weeks without a commit from the week of {best_start.day} {MON[best_start.month - 1]} {best_start.year}. The busiest week began on {busiest[0].day} {MON[busiest[0].month - 1]} {busiest[0].year}, with {sum(busiest[1])} commits: the week of the first fifteen boards. '
+            f'A commit is a saved step of work, large or small, so the columns show when work was done, not how much it was worth.')
+    return box('The work, week by week', 'Commits in all repositories, September 2025 to November 2026', body, note, 'actfig')
+
+
+# ---- chapter 9: who built the boards ----
+def models():
+    p = FIG + 'models/summary.csv'
+    if not os.path.isfile(p): return ''
+    rows = {r['model']: r for r in csv.DictReader(open(p, newline=''))}
+    def g(names):
+        b = sum(int(rows[n]['boards_excluding_test_probe_reconstruction']) for n in names if n in rows)
+        pl = sum(int(rows[n]['played_excluding_test_probe_reconstruction']) for n in names if n in rows)
+        return b, pl
+    groups = [('Opus 5', ['Claude Opus 5']), ('Opus 5.5', ['Claude Opus 5.5']), ('Opus, version not stated', ['Claude Opus (version not stated)']),
+              ('Sonnet 4.5, 5 and 5.5', ['Claude Sonnet (version not stated)', 'Claude Sonnet 5', 'Claude Sonnet 5.5', 'Claude Sonnet 4.5']),
+              ('Haiku 4.5', ['Claude Haiku (version not stated)', 'Claude Haiku 4.5']), ('Fable 5 and 5.1', ['Claude Fable 5.1', 'Claude Fable (version not stated)']),
+              ('Grok', ['Grok']), ('Not recorded', ['unknown'])]
+    data = [(name,) + g(ns) for name, ns in groups]
+    top = max(b for _, b, _ in data); tb = sum(b for _, b, _ in data); tp = sum(pl for _, _, pl in data)
+    bars = ''
+    for name, b, pl in data:
+        bars += (f'<div class="hrow"><span class="hl">{e(name)}</span><div class="ht"><i class="hb built" style="width:{100 * b / top:.2f}%"></i>'
+                 f'<i class="hb played" style="width:{100 * pl / top:.2f}%"></i></div><span class="hv"><b>{b}</b>{" · " + str(pl) + " played" if pl else ""}</span></div>')
+    legend = '<span><i class="sw built"></i>Boards built</span><span><i class="sw played"></i>Of those, played on the public servers</span>'
+    body = f'<div class="legend">{legend}</div><div class="hbars">{bars}</div>'
+    note = (f'The {tb} boards in the boards repository by the model that built them, as run reports, the boards\' own index and commit trailers name it; test and probe worlds are left out. '
+            f'{tp} of them have a match on the public servers. Where a report names only the family, the versions are shown together. '
+            f'The count says who was asked most often, not who built best; rockymine\'s own ranking of the models is in the text.')
+    return box('Who built the boards', 'Studio boards by model, August to October 2026', body, note)
+
+
+# ---- chapter 15: how long a match lasts ----
+def durations():
+    p = FIG + 'durations/summary-30plus-players.csv'
+    if not os.path.isfile(p): return ''
+    rows = {(r['gamemode'], r['group']): r for r in csv.DictReader(open(p, newline=''))}
+    order = [('ctw', 'Capture the wool'), ('dtm/dtc', 'Destroy the monument or core')]
+    grp = [('studio boards', 'Studio boards', 'studio'), ("people's maps", 'Maps by people', 'people')]
+    xmax = 1260.0
+    mmss = lambda s: f'{int(float(s)) // 60}:{int(float(s)) % 60:02d}'
+    out = ''
+    for mode, mname in order:
+        out += f'<p class="ph dmode">{e(mname)}</p>'
+        for gk, gname, cls in grp:
+            r = rows.get((mode, gk))
+            if not r: continue
+            q1, med, q3 = float(r['q1_s']), float(r['median_s']), float(r['q3_s'])
+            out += (f'<div class="hrow"><span class="hl">{e(gname)}</span><div class="ht rng"><i class="iqr d-{cls}" style="left:{100 * q1 / xmax:.2f}%;width:{100 * (min(q3, xmax) - q1) / xmax:.2f}%"></i>'
+                    f'<i class="med d-{cls}" style="left:{100 * med / xmax:.2f}%"></i></div><span class="hv"><b>{mmss(med)}</b> · {int(r["matches"]):,} matches</span></div>')
+    axis = ''.join(f'<span style="left:{100 * m * 60 / xmax:.2f}%">{m} min</span>' for m in (0, 5, 10, 15, 20))
+    legend = '<span><i class="sw d-studio"></i>Studio boards</span><span><i class="sw d-people"></i>Maps by people</span><span><i class="dotkey"></i>Median, with the middle half of matches as the bar</span>'
+    body = f'<div class="legend">{legend}</div><div class="hbars dur">{out}<div class="hrow"><span class="hl"></span><div class="dax">{axis}</div><span class="hv"></span></div></div>'
+    s1, s2 = rows.get(('ctw', 'studio boards')), rows.get(('dtm/dtc', 'studio boards'))
+    note = ('How long a match lasted, from the server\'s match records since June 2026, for matches with thirty or more players only. The limit matters: the studio\'s boards were played at test evenings with about forty players, '
+            'while most matches on people\'s maps are small and short, and without the limit the comparison turns the other way. With crowds of the same size, a match on a studio board ended sooner. '
+            f'The studio\'s side is small, {s1["matches"]} matches on {s1["distinct_maps"]} capture-the-wool boards and {s2["matches"]} on {s2["distinct_maps"]} destroy boards, each board played once or twice and set by hand or in an event rotation. '
+            'The records do not say why a match ended.')
+    return box('How long a match lasts', 'Matches with thirty or more players, June to November 2026', body, note)
+
+
+CSS += '''
+.figbox{--r-early:#257de0;--r-analysis:#f47230;--r-studio:#00b894;--r-boards:#6a4ce2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .figbox{--r-early:#338ced;--r-analysis:#e76624;--r-studio:#00a888;--r-boards:#9887ef}}
+:root[data-theme="dark"] .figbox{--r-early:#338ced;--r-analysis:#e76624;--r-studio:#00a888;--r-boards:#9887ef}
+.figbox .r-early{background:var(--r-early)}.figbox .r-analysis{background:var(--r-analysis)}.figbox .r-studio{background:var(--r-studio)}.figbox .r-boards{background:var(--r-boards)}
+.figbox .legend .sw[class*="r-"],.figbox .legend .sw.built,.figbox .legend .sw.played,.figbox .legend .sw[class*="d-"]{border:0;border-radius:2px}
+.actfig .cols{position:relative;margin-top:10px;padding-left:34px}
+.actfig .plotarea{position:relative;height:240px}
+.actfig .gl{position:absolute;left:0;right:0;border-top:1px solid var(--line);height:0}
+.actfig .gl span{position:absolute;left:-34px;top:-8px;width:28px;text-align:right;font:500 12px var(--display);color:var(--soft);font-variant-numeric:tabular-nums}
+.actfig .colrow{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+.actfig .col{flex:1 1 0;min-width:0;max-width:24px;height:100%;display:flex;flex-direction:column-reverse;gap:1px;cursor:default;outline:none}
+.actfig .col:hover,.actfig .col.on{background:color-mix(in srgb,var(--soft) 14%,transparent)}
+.actfig .seg{display:block;flex:none;min-height:1px}
+.actfig .col .seg:last-child{border-radius:2px 2px 0 0}
+.actfig .xax{position:relative;height:34px;margin-top:4px}
+.actfig .xax span{position:absolute;transform:translateX(-50%);font:500 12px/1.25 var(--display);color:var(--soft);text-align:center;white-space:nowrap}
+.actfig .xax b{display:block;color:var(--ink)}
+.figbox .tipbox{position:absolute;z-index:3;pointer-events:none;background:var(--paper);border:1px solid var(--line);padding:8px 10px;font:500 13px/1.45 var(--display);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);white-space:nowrap}
+.figbox .tipbox .d{color:var(--soft);font-size:12px}.figbox .tipbox i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.figbox .hbars{display:grid;gap:7px;margin-top:10px}
+.figbox .hrow{display:grid;grid-template-columns:minmax(96px,190px) minmax(0,1fr) minmax(64px,auto);gap:10px;align-items:center}
+.figbox .hl{font:500 13px/1.25 var(--display);color:var(--ink)}
+.figbox .hv{font:500 13px var(--display);color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}.figbox .hv b{color:var(--ink)}
+.figbox .ht{position:relative;height:16px}
+.figbox .hb{position:absolute;left:0;top:0;height:100%;border-radius:0 4px 4px 0}
+.figbox .built{background:color-mix(in srgb,var(--k-wool) 32%,var(--sheet))}.figbox .played{background:var(--k-wool)}
+.figbox .dur .dmode{margin:10px 0 0}
+.figbox .rng{height:18px;border-left:1px solid var(--line)}
+.figbox .iqr{position:absolute;top:5px;height:8px;border-radius:4px;opacity:.38}
+.figbox .med{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--sheet)}
+.figbox .d-studio{background:var(--k-spawn)}.figbox .d-people{background:var(--k-wool)}
+.figbox .dotkey{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--soft);vertical-align:-1px;margin-right:6px}
+.figbox .dax{position:relative;height:18px;border-top:1px solid var(--line)}
+.figbox .dax span{position:absolute;top:3px;transform:translateX(-50%);font:500 12px var(--display);color:var(--soft);white-space:nowrap}
+.figbox .dax span:first-child{transform:none}
+@media(max-width:560px){.figbox .hrow{grid-template-columns:1fr;gap:3px}.figbox .hv{order:3}.actfig .plotarea{height:190px}}
+'''
+
+JS = r'''
+(function () {
+  document.querySelectorAll('.actfig .cols').forEach(function (root) {
+    var names = JSON.parse(root.dataset.names), keys = JSON.parse(root.dataset.keys), tip = null, on = null;
+    function hide() { if (tip && tip.parentNode) tip.parentNode.removeChild(tip); if (on) on.classList.remove('on'); on = null; }
+    function show(col) {
+      var d = JSON.parse(col.dataset.tip); if (on) on.classList.remove('on'); on = col; col.classList.add('on');
+      if (!tip) { tip = document.createElement('div'); tip.className = 'tipbox'; }
+      tip.textContent = ''; var h = document.createElement('div'); h.className = 'd'; h.textContent = d.t; tip.appendChild(h);
+      var t = document.createElement('div'), b = document.createElement('b'); b.textContent = d.s; t.appendChild(b); t.appendChild(document.createTextNode(d.s === 1 ? ' commit' : ' commits')); tip.appendChild(t);
+      d.v.forEach(function (v, i) { if (!v) return; var r = document.createElement('div'), k = document.createElement('i'), n = document.createElement('b'); k.className = 'r-' + keys[i]; n.textContent = v; r.appendChild(k); r.appendChild(n); r.appendChild(document.createTextNode(' ' + names[i])); tip.appendChild(r); });
+      root.appendChild(tip);
+      var rr = root.getBoundingClientRect(), cr = col.getBoundingClientRect(), x = cr.left - rr.left + cr.width + 8; if (x + tip.offsetWidth > rr.width) x = cr.left - rr.left - tip.offsetWidth - 8; if (x < 0) x = 0;
+      tip.style.left = x + 'px'; tip.style.top = '4px';
+    }
+    root.addEventListener('pointermove', function (ev) { var c = ev.target.closest('.col'); if (c) show(c); });
+    root.addEventListener('pointerdown', function (ev) { var c = ev.target.closest('.col'); if (c) show(c); });
+    root.addEventListener('pointerleave', hide);
+  });
+})();
+'''
