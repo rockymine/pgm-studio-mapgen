@@ -7,8 +7,8 @@ left out. The research note `../../../research/23-why-the-generator-stopped.md` 
 **Columns.** `composer_code_commits`: commits touching `src/PgmStudio.Pgm/Compose/`, `src/PgmStudio.Pgm/Shapes/` or
 `src/PgmStudio.Domain/LayoutRules.cs` (208 in all). `fingerprint_rerecords`: commits that re-record
 `tools/compose/composer-fingerprints.json`, the file that holds the boards the composer makes for 120 fixed requests; a commit
-there is a commit that changed what the composer makes (24 in all, each with a new `ComposerVersion`, except the first). 
-`studio_commits_non_merge`: every non-merge commit in the repository that week (2,690 in all), for scale.
+there is a commit that changed what the composer makes (24 in all). 
+`studio_commits_non_merge`: every non-merge commit in the repository that week (2,384 in the weeks shown; 2,690 since the first commit of 12 June), for scale.
 
 **Limits.** A commit that changes composer behaviour without moving a fingerprint, or touches the composer through a path
 outside the three above (the API endpoint, the client's generator page, the docs), is not in `composer_code_commits`. Paths
