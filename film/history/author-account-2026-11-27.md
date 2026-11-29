@@ -385,3 +385,9 @@ Given in German in the chat, after reading the chart of chapter 7.
 - Once the shapes existed he could edit them directly in the browser. Because size and width still mattered in part, the textual representation stayed helpful up to a point. At some point he worked only with examples he had drawn, because the model then converted them into the text form itself.
 - He believes there was for a time, and probably still is, a conversion of the layout itself into a character representation, which helps to recognise single features.
 - He would like more figures in the page, in the same box with a title, a subtitle and a long caption; for example on the representations of maps, the plan model or the like.
+
+## Thirty-ninth instalment, 30 November: how to tell whether players like a map
+
+- He and Ruediger are thinking about how to judge whether players like a map. The API says how often a map was played, perhaps against the other maps of its mode and pool, but not how often it was offered. On the server there is no fixed rotation outside events; after a match a vote book shows four or five maps and the one with the most votes is played.
+- Ruediger's explanation of what decides how often a map lands in the vote book, with the screenshot of their conversation, is in `sources/votes-conversation/`.
+- Research `24` reads the API and PGM's vote code for this.
