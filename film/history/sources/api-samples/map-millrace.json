@@ -1,0 +1,12 @@
+{
+ "mapSlug": "millrace",
+ "name": "Millrace",
+ "teamCount": 2,
+ "playerCount": 56,
+ "uniform": true,
+ "image": "millrace_tl.png",
+ "deleted": true,
+ "mapTags": [
+  "DTM"
+ ]
+}

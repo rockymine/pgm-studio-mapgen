@@ -119,7 +119,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-06-24 21:47 | Vauxite, Drastic Change II, Capture the Wool CTW to CommunityMaps, with the studio export's traces | r/11 | record |
 | 2026-06-24 21:51–22:15 | The three played on server-2 (36, 32, 33 players); not in the log | API, r/16 | record |
 | 2026-06-24 | The first maps whose XML he made in the browser; concepts, terrain, colours human | account §5, §8 | account |
-| 2026-06-26 17:11 | Sketch tool shape library planned: "Polyomino primitives ("tetris +")", L/U/T/I/scythe | r/19 | record |
+| 2026-06-26 17:11 | Sketch tool shape library planned: "Polyomino primitives ("tetris +")", L/U/T/I/scythe, written as o/x cell grids ("`o` = block, `x` = air"); the word "tetris" first in the studio | r/19, r/22 §1 | record |
 | 2026-07-01 20:53 | Vauxite 1.0.1 adds a build ceiling | r/11 | record |
 | 2026-07-01 23:21 | The author specifies the 8×8×8 bedrock shell for spawn and wool | r/09 | record |
 | 2026-07-02 07:37 | The squared-paper photo, "as a general seed for testing"; misread as a staircase | r/09 | record |
@@ -147,18 +147,21 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-07-09 21:31–22:45 | `pgm-studio-mobile`: three commits, rockymine with Opus 4.8, a PWA plan editor with three example plans | r/19 | record |
 | 2026-07-09 22:28 | Link to Ruediger; "aber nur das planning tool oder?" | sources/july-2026-shapes/ | record |
 | 2026-07-10 19:08 → 23:05 | Box partition ("typed spawn/hub/frontline/mid boxes"); wool-approach catalogue: donut, scythe, H, plug; emitted as plans | r/01, r/19 | record |
+| 2026-07-10 19:08 / 19:33 / 19:54 | The `t/v/w` letter grid (terrain, void, wool) for the wool approaches, "worked out with the author"; H and plug added; a program turns the grids into 17 plans and classifies them | r/22 §1 | record |
 | 2026-07-11 07:13 / 07:39 | "Ich verwirre die KI"; "er hat sich ein zu statisches system gebaut" | sources/july-2026-shapes/ | record |
 | 2026-07-11 11:54 | The piece vocabulary: entry, entry-bar, leg, room-bar, room-run, room | r/19 | record |
 | 2026-07-11 13:27 / 16:25 | "eine Box für Frontline, Hub, Spawn und Wool(s)"; three catalogue pictures (Plug, H, Scythe); Ruediger: "ja gute idee lass am abend reden!" | sources/july-2026-shapes/ | record |
 | 2026-07-14 00:27 | Bridgid II to CommunityMaps; played 00:31 and 00:53 | r/11, API | record |
 | 2026-07-14 | Bridgid II: layout in the browser in a day, skinned in game in an evening; side columns gave the wall run | account §5 (corrected) | account |
 | 2026-07-14 | Ruediger: "bridgid 2 nochmal testen?" | r/15 | record |
+| 2026-07-14 | The `t/v/w` grids move into a test; at head it builds 18 of them into plans on every run | r/22 §1 | record |
 | 2026-07-15 | Destroy modes; organic generator retired; Bridgid II's first log match | r/01, r/08, r/13 | record |
 | 2026-07-17/18 | Capture the Cake designed with Ruediger, loaded the same night | r/15 | record |
 | 2026-07-21 | "the box pipeline is THE composer"; TTtie sees a spawn far from its wool | r/01, r/17 | record |
 | 2026-07-27 21:33 / 23:10 | Kuusepuu CTC ("CTC conversion: Claude Opus 5"); Hello World Micro, "grey map for concept test" | r/11, r/13 | record |
 | 2026-07-27 21:42 → 07-28 00:30 | Kuusepuu CTC three times, Hello World Micro twice (API); Base 4-Team 00:30 (log); "we now have AI maps on occ" | API, r/13, r/17 | record |
 | 2026-07-27 | Kuusepuu is not an AI map; Hello World Micro's layout is Hello World's on the grid, drawn by him | account §6, §14 | account |
+| 2026-07-28 / 29 | The model document draws its shapes as `t . w` figures; a gate parses and classifies every figure | r/22 §1, §4 | record |
 | 2026-07-31 | Kuusepuu CTC 1.0.3 "Reported live"; moving-room timing by Ruediger | r/06, r/15 | record |
 | 2026-07-30 | 19 commits by a Claude session on an unmerged `MinecraftLayoutEditor` branch | r/18 | record |
 | 2026-08-01 | Terrain painting "walls, rims, plateaus"; wall run | r/05, r/11 | record |
@@ -179,6 +182,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-08-14 | Ashfall Scar (Sonnet run 2): the flat line-up map, 250 × 190 | r/03; account §12 | record; confirmed by the author |
 | 2026-08-15 | One Finding, rules API; "Hab jetzt ein repo für die ganzen slop maps" | r/02, r/15 | record |
 | 2026-08-16 | Sunspit by Fable to a specific brief; dead-ground measure | s/05, r/05 | record |
+| 2026-08-18 21:49 | The plan printed as characters, a letter a piece, served for "an agent driving the studio"; mapgen's agents already read boards as text through a script of their own, committed at 11:40 | r/22 §3, §4 | record |
 | 2026-08-19 | `DC3` enforces the obsidian cap | r/14 | record |
 | 2026-08-22 | Hollow Crown (Haiku 4.5): the monument inside the core | r/05; account §12 | record; account |
 | 2026-08-22 | To Ruediger: "5 Minuten vs 30 Minuten an einer Map gearbeitet. Dümmstes Modell vs schlaustes Modell": Haiku against Fable, perhaps Fable's first map | r/15 §6; account §30 | record; account (the context) |
@@ -196,6 +200,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-02 | Five hours of hand finishing with Ruediger; Fable 5.1 diffs it; tree world committed 00:53 | r/03, s/02, r/05 | record |
 | 2026-09-02 | Fable's tree copying led him to add his tree world | account §1 | account (order contradicted, r/05) |
 | 2026-09-02 23:01 | Alderfen Holm from a player's prompt; four cores | s/08 | record |
+| 2026-09-02 | Text twins of the picture reads (`?format=text`): section, heightmap, slope grid | r/22 §4 | record |
 | 2026-09-04 | "made by" sign left off where nobody is named (69 of 74) | r/07 | record |
 | 2026-09-04 22:21–23:51 | Millrace (log); seven event matches 22:36–23:04, Lodestar Yard twice (API); six August boards after (log) | r/13, API | record |
 | 2026-09-04 | "Entschuldigung von Claude.pdf": a four-team layout of Ruediger's blown up to 192 × 192 by Claude, the apology a joke | r/15 §6; account §29 | record; account (the context) |
@@ -208,6 +213,8 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-13 21:39–22:55 | Eleven matches in Ruediger's order, Kilnholt Cut first; Glassmere 15 min 47 s, the longest destroy match of the project | API, r/15 | record |
 | 2026-09-13 | Kilnholt Cut's tunnel, a diagonal way between the two sides walkable underground and above ground, found by players in its one match | sessions list; account §35 | account |
 | 2026-09-14 | Mirkholt corrected by two messages | s/12 | record |
+| 2026-09-15 / 16 | mapgen's adaptation brief: "A composed board is a suggestion, not a plan" | r/23 §5 | record |
+| 2026-09-17 / 18 | The composed middle begins to vary: a row of stones, two ranks, rows keyed to the front's legs | r/23 §4 | record |
 | 2026-09-18 | TTtie: "those kinda finally start looking like real maps" | r/17 | record |
 | 2026-09-19 | `WHAT-A-BOARD-IS-MADE-OF.md`: "None of it is enforced anywhere" | r/03 | record |
 | 2026-09-20 21:53–22:45 | Eight matches, Peatgarth twice; Millrace after (log) | API, r/17, r/13 | record |
@@ -216,6 +223,8 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-09-20 → 24 | In the thread: "10 human hours" with a picture of Millrace (his and Ruediger's work on it); a staff member's "no artistic value", meant ironically | r/17; account §30 | record; account (the context) |
 | 2026-09-21 | Haiku 4.5, Sonnet 5, Opus 5 on one brief | r/03 | record |
 | 2026-09-22 | First Opus 5.5 commit | r/02 | record |
+| 2026-09-23 18:12 | The composer places bedrock walls across each attack's route; before, the author drew them | r/23 §4 | record |
+| 2026-09-24 06:44 / 09:20 | The width round ("a wider front, not a bigger hub") lands and is reverted 2 h 36 min later: "The author judged the tiered round worse … Too many things changed at once"; parked "not now" | r/23 §4 | record |
 | 2026-09-24 | Scarbutte and three more, terrain only | s/13 | record |
 | 2026-09-26 → 28 | Discord sign-in, tokens, queue, pgmstudio.de self-deploys on a small Hetzner machine | r/02, r/17 | record |
 | 2026-09-27 20:58 | Ruediger's announcement in the event channel, "Slop Sunday … happening now! testing some ai assisted maps", a minute before the first match; a skull 13 times among the reactions (28 Nov) | sources/slop-sunday-announcement; account §19 | record |
@@ -239,13 +248,15 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-10-09/10 | Notes sorted: 30 faults, 9 the studio would catch | r/05, r/06 | record |
 | 2026-10-09/10 | Viewing of the new pgmvox boards on mapdev, five present (the author, Ruediger, TTtie, mitchiii, wylt): Hollowcrown, Lantern Karst, Hollow Mesa, Riftwater; not a test | account §13, §15, §18 | account |
 | 2026-10-09/10 | Observer chat: "are all these ones unmodified from generated state?"; "its over for m*pdevs."; "again, layout is 100% mine" | sources/staff-chat-october | record (the date is the author's) |
-| 2026-10-09/10 | They decide to pause; later: a month of weekly testing, the tool needing care | account §13, §14 | account |
+| 2026-10-09/10 | They decide to pause; later: a month of weekly testing, the tool needing care. The pause is of making and playing AI maps; the generator is not named in it | account §13, §14; r/23 §6 | account |
 | 2026-10-10 | Studio against pgmvox, Sonnet 5.5: comparable; Ruediger proposes finishing the three best | r/03, r/15 | record |
 | 2026-10-10/11 | Contest may list the studio "As long as they can't use the opus function" | r/17 | record |
 | 2026-10-11 | The award show's organiser on studio XML: "it shouldn't be 'advertised'"; model-made maps hidden in the studio; "AI maps being banned" (a player) | r/17 | record |
+| 2026-10-14 | Last commit that changes what the composer makes (an unread random draw removed; 99 of 120 fingerprinted boards move; 408 of 408 composed with no findings) | r/23 §3 | record |
 | 2026-10-15 | `docs/pgmvox-port.md`; fire-and-ice study forms | r/02, r/04 | record |
 | 2026-10-16 | Six blind AI entries to a Fire and Ice contest, all DTC; Viridian in the log | r/04, r/13 | record |
 | 2026-10-17 (about) | He begins the hand-built fire-and-ice map, in the game and mostly by hand (WorldEdit, Arceon's loft tool), not in the studio | account §14, §35 | account |
+| 2026-10-18 | Last commit to the composer's code (the plan retires as a level) | r/23 §3 | record |
 | 2026-10-19 | 803 2.0.1 with studio-made XML; "Genug Material haben wir ja." | r/11, r/15 | record |
 | 2026-10-22 | Coldstore: "finished and the map.xml a success" | r/03 | record |
 | 2026-10-24 → 25 | Modifier stack replaces relief; carves | r/02 | record |
@@ -257,7 +268,9 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-11-04 | Port: every phase shipped or parked; grammar has no shipped line | r/02 | record |
 | 2026-11-11 | Contest without submissions: "You can't call it a contest if it's me vs you" | r/17 | record |
 | 2026-11-11 | That contest is the cancelled fire-and-ice contest | account §18 | account |
-| 2026-11-13 / 14 | Layout generator frozen; last commit on `main` | r/02 | record |
+| 2026-11-13 22:51 / 23:04 | Layout generator frozen inside a pause of all new capabilities: "nothing changes what the composer makes"; its 21 layout entries to the idea pool; no reason given | r/23 §2 | record |
+| 2026-11-13 | Why: not "too good"; it follows the rules and stayed stable, but many of his ideas made it worse, so agents adapt its output | account §38 | account (the record agrees on the revert; "stable" holds only after 10-14, r/23 §7) |
+| 2026-11-14 | Last commit on `main` | r/02 | record |
 | 2026-11-23 / 26 | The award show's organiser asks him to present "best newcomer" at the Mappys; the "Prompt-a-Map Sketch" sent | r/17 | record |
 | 2026-11-25 | To the map developer, of the fire-and-ice map: "Note that it still is not AI. Just having claude follow along." | r/17 | record |
 | 2026-11-27 | Study of the hand-built map committed; the API read; "which important big ai fails did i miss?" | r/04, r/16, r/17 | record |

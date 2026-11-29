@@ -8,7 +8,7 @@ A map is two things. One is the world, the blocks a builder places. The other is
 
 This is the story of how rockymine set out to make such maps by machine. It begins on 30 August 2024 with a chat in which a model was asked to help design a capture-the-wool map, and it runs through a canvas of four colours, a run of spanning trees, a layout generator, an editor that wrote blocks, a year of play data and, from June 2026, a studio in the browser in which models laid out, built and wrote maps of their own. Over the summer those maps were played on the community's servers on evenings set aside for them, and the players said what they thought.
 
-In October 2026 the maps had become good enough that the work paused. In November rockymine froze the layout generator and built a map largely by hand, in the game, with a model only following along. By the end of that month the question the community asked had turned around: people no longer wondered when the first AI map would come, but asked of whatever rockymine built whether it was AI.
+In October 2026 the maps had become good enough that the testing of AI maps paused. In November rockymine froze the layout generator, since changing it had begun to make it worse, and built a map largely by hand, in the game, with a model only following along. By the end of that month the question the community asked had turned around: people no longer wondered when the first AI map would come, but asked of whatever rockymine built whether it was AI.
 
 An evidence record that names a source for every claim stands beside this text.
 
@@ -176,6 +176,13 @@ rectangles, and these were labelled piece by piece, a frontline, a step, a hub, 
 could reason about them and find the general rules. Behind the pieces stood an old idea of rockymine's, that maps are
 partly made of Tetris pieces.
 
+A layout could be written down in four ways, on squared paper, as a small layout built in Minecraft, as rectangles in
+the browser, and as text; the figure beside this chapter shows one map, Townside, written down five ways. The text was letters in a grid.
+On 10 July the wool approaches were written in three letters, t for terrain, v for void and w for wool, and a program
+turned each grid into a plan that same evening; a test of the studio still checks the catalogue against eighteen of
+them. Agents, rockymine found, read text best, and from August the studio printed every plan as characters and gave its
+pictures twins in text.
+
 On 8 July the studio's analysis learned to call a wool lane, the path from a team's side to an enemy wool room, I, L,
 Z or complex, and the same night nineteen lanes were drawn on a tablet. The next evening, when Ruediger asked "was sehe
 ich?" (what am I looking at?), the answer was that these were the kinds of wool lane there might be, to be labelled in
@@ -205,7 +212,7 @@ room changed colour. A player wrote "we now have AI maps on occ", though neither
 Ruediger had a stranger mode in mind still. On 31 July Ruediger worked out the timing of a wool room that moves, an
 idea rockymine thought both stupid and brilliant, and in August it would be built.
 
-*Sources: research/01, 06, 07, 11, 13, 15, 16, 17, 19; sources/july-2026-shapes; account §3, 5, 6, 8, 14, 25.*
+*Sources: research/01, 06, 07, 11, 13, 15, 16, 17, 19, 22; sources/july-2026-shapes; account §3, 5, 6, 8, 14, 25, 38.*
 
 ## 7. Colour, trees and the first boards
 
@@ -393,7 +400,7 @@ grammar of 5×5 pieces in three styles, and that it could finish a half-finished
 rockymine's notes from the viewing were sorted into thirty faults, of which the studio's checks would have caught
 nine. The agent's summary called Riftwater essentially perfect.
 
-The viewing ended in a pause. The maps were slowly getting too good, in look and in variety, with many new game modes,
+The viewing ended in a pause in making and playing AI maps. The maps were slowly getting too good, in look and in variety, with many new game modes,
 and the pause was also simply needed. For a month the "slop" maps, a name meant kindly, had been tested every weekend,
 and the tool needed care; a model could build twenty maps in a night, but prompting into emptiness had never been the
 aim. On 10 October a controlled run with Sonnet 5.5 in the studio and in freeform found that the two tools made boards
@@ -431,14 +438,19 @@ was not closed, a ramp led into the void. Every one of those failures had passed
 So the map was built mostly by hand in the game, parts moved and replaced with WorldEdit and the ground shaped above
 all with Arceon's loft tool. The studio could not make such forms and levels, and rockymine wanted to try something
 new, beginning with a complex building and a facade. Claude showed the build in 3D, analysed it and offered ideas, few
-of them good. On 13 November rockymine froze the studio's layout generator.
+of them good. On 13 November rockymine froze the studio's layout generator, inside a pause of all new features while
+the studio's known faults were fixed; it had stopped changing a month before. It still followed the rules that had
+emerged, and over the summer it had gained its shapes, a middle that varied and bedrock walls, but several of
+rockymine's ideas had made it worse. A round that widened the front on 24 September was rolled back two and a half
+hours later, judged worse because too many things had changed at once. So an agent is told to take what the generator
+makes and adapt it, rather than the generator being extended.
 
 The agents' task became understanding the half that stood. A study of 27 November read every block of it and kept it
 as built, building, facade and rooms included. Only its sheets of ground were fitted again, as lofts, and of 18,801
 blocks just 3 ended more than a block off. Agents built fifteen variants for the middle and for the cover over the
 building, and five were kept.
 
-*Sources: research/02, 03, 04, 11, 17, 21 (§1, 2, 4); account §14, 17, 18, 35.*
+*Sources: research/02, 03, 04, 11, 17, 21 (§1, 2, 4), 23; account §14, 17, 18, 35, 38.*
 
 ## 13. The arcade evening
 
@@ -607,7 +619,9 @@ drew when it asked who made a map.
 The rules are the other open question. The maps clearly got better as the rules grew, from 125 that an agent could
 ask about in August to some three hundred checked on every map, but which rule brought which gain was never measured,
 and a switch built in October to measure what the rules cost an author left no result behind. Some rules still raise
-findings they should not.
+findings they should not. How an adapted board is to be judged is open as well: rockymine expects that validation,
+and loops in which the system improves itself, could help there, but first good and bad have to be defined, and the
+rules only begin to do that.
 
 Some points rest on memory alone. That Aerie was unplayable is rockymine's flat statement, while the model reported it
 open and no record holds the complaint. The board floats with no block at the bottom, which under PGM's void filter
@@ -625,4 +639,4 @@ variant fell to which.
 Elsewhere memory and record differ on dates and counts, and in each case the record settles it. The chronology has
 told the settled fact.
 
-*Sources: research/02, 03, 05, 14, 15, 16, 17, 18, 19 (§2), 21 (§9); sessions/06; account §11, 12, 21, 35, 37.*
+*Sources: research/02, 03, 05, 14, 15, 16, 17, 18, 19 (§2), 21 (§9), 23 (§5); sessions/06; account §11, 12, 21, 35, 37, 38.*

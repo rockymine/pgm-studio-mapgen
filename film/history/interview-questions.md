@@ -1,6 +1,6 @@
 # Open questions, by person
 
-What is still to be asked, after the author's account of 27 and 28 November 2026 (thirty-six instalments, among them his
+What is still to be asked, after the author's account of 27 to 29 November 2026 (thirty-eight instalments, among them his
 long message of the earliest chats and his accounts read on 28 November, research/20), the recording
 of 2 July and the match API (research/16), the forum thread and five conversations (research/17), and the early
 repositories (research/18). The thread's posters and four correspondents are named by role, by the author's decision
@@ -48,10 +48,15 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
     Reedmere (r/15)?
 18. **Sonnet against Opus.** What did you see in Sonnet's maps that numbers do not, and did Sonnet ever get the
     verification steps Opus had late in the year (r/03)?
-19. **The freeze.** Why freeze the layout generator on 13 November, and was it the October pause continuing (r/02)?
+19. **The ideas that made the composer worse.** The record holds one reverted round, the wider front of 24 September,
+    and two entries parked "not now" (r/23 §4, §9). Which other ideas did you try and drop, in chat or on a branch, and
+    should the width round be retried one change at a time, as its parked entry says?
 20. **The Annealing maps.** Which was the first made from a travelling-salesman route, and when was the thesis (r/08)?
 21. **Countryside on 9 October.** The repository has 14 October in the uploader's zone (r/11). Where was the upload of
     the 9th?
+22. **A drawing turned into letters.** You recall that later the model converted your drawn examples into the letter
+    form itself (account §38). No commit shows it; the studio printed plans as characters from 18 August (r/22 §3). In
+    which chat, or for which drawing, did a model write one of your plans out as letters?
     
 
 ## Ruediger (Ruediger_LP)
@@ -150,6 +155,8 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | Which boards were at the 9–10 October viewing? | Hollowcrown, Lantern Karst, Hollow Mesa and Riftwater | account §15 |
 | What were the notes of 9–10 October? | A viewing of the new pgmvox boards, not a test; 27 September stays the last test evening | account §13 |
 | Why the pause? | A month of weekly testing, the tool needing care, the maps getting "too good"; more will be tested | account §13, §14 |
+| Why did work on the generator stop, and was the freeze the October pause continuing? | No, and not because it was too good: it follows the rules and stayed stable, but many of his ideas made the composer worse (scaling the width), so agents adapt its output; judging those adaptations needs a definition of good and bad first. The record holds the width round reverted as "judged … worse" | account §38; r/23 |
+| In which forms is a layout written down, and did letters help? | Squared paper, a mini layout in Minecraft, shapes in the browser, and text; letter grids helped the agents recognise shapes, which they read best | account §38; r/22 |
 | Were the arcade boards played, and how? | 27–28 November: Lantern Pass, Loomfall, Lantern Drop, Spark, Curio Square, with notes on each | account §14–§16 |
 | Is the fire-and-ice map the wool-and-core map players asked about? | Yes | account §17; r/17 |
 | When was the ice map begun? | About 17 October, over a few weekends since | account §14 |

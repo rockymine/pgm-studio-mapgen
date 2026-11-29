@@ -19,7 +19,7 @@ joined in order; the chapter files are the source, and `story/STYLE.md` holds th
    (the first three cover the time before the studio, to June 2026), then what counts as an AI map, the tests match by match, what players and staff said, what the hand-built map shows, and
    what remains open. Start here for the evidence.
 2. **`timeline.md`** — one table of dated events, each with its source and its kind (record, account, inference).
-3. **`author-account-2026-11-27.md`** — the author's account in thirty-six instalments of 27 and 28 November, with the
+3. **`author-account-2026-11-27.md`** — the author's account in thirty-eight instalments of 27 to 29 November, with the
    note-taker's corrections. Later instalments and the corrections supersede earlier ones.
 4. **`research/16-the-first-test-recording-and-the-match-api.md`** — the recording of 2 July and the server's match API,
    which documents every test evening; with `sources/match-status/api-matches-not-in-match-status.csv`.
@@ -40,7 +40,7 @@ joined in order; the chapter files are the source, and `story/STYLE.md` holds th
 9. **`research/12-who-decided-what.md`** — every map split into seven decisions, who decided each and what executed it;
    the categories of "AI map".
 10. **`research/13`, `15`** — the `#match-status` log and the zips sent for each evening, the readings the API confirmed.
-11. **`research/01`–`11`, `14`, `21`** — the topic checks, each against the repositories:
+11. **`research/01`–`11`, `14`, `21`–`23`** — the topic checks, each against the repositories:
 
    | File | Subject |
    |---|---|
@@ -49,6 +49,8 @@ joined in order; the chapter files are the source, and `story/STYLE.md` holds th
    | `03-maps-and-models.md` | the mapgen repository's eras and the models compared |
    | `04-hand-built.md` | the author's hand-built fire-and-ice map and the agents' study of it |
    | `21-what-modelling-the-hand-built-map-took.md` | what the fire-and-ice branch wrote to represent that map, which of it exists off the branch and what is missing everywhere; the variants by the study's measures; the rebuild the author declined |
+   | `22-how-a-layout-is-written-down.md` | the forms a layout was written in, squared paper, a mini layout in Minecraft, the plan's rectangles and text; the letter grids of 26 June, 10 July and the model document, the plan as characters from 18 August and the text twins from 2 September, checked against the thirty-eighth instalment |
+   | `23-why-the-generator-stopped.md` | the freeze of 13 November, the composer's commits week by week, the shapes, middle and walls, the width round and its revert, and what the briefs tell agents to do with the output, against the thirty-eighth instalment |
    | `05-author-account-checked.md` | the first account, item by item |
    | `06-playtests.md` | what CommunityMaps holds of the tests |
    | `07-publicmaps-and-base-maps.md` | PublicMaps, the Base maps, the bedrock box, "made by" |
@@ -78,7 +80,11 @@ joined in order; the chapter files are the source, and `story/STYLE.md` holds th
    pictures;
     `july-2026-shapes/`, his two tablet sketches of 8 July 2026 and four screenshots of his messages with Ruediger of
     9–11 July, transcribed in its README (account §25);
-    and `slop-sunday-announcement/`, Ruediger's announcement of 27 September 2026 with its reactions (account §19).
+    `slop-sunday-announcement/`, Ruediger's announcement of 27 September 2026 with its reactions (account §19);
+    and `figures/`, the data behind the reading page's figures: commits by week (`activity/`), match durations
+    (`durations/`), boards by model (`models/`), the composer's commits by week (`generator/`, read in research/23) and
+    the ways a layout is written down, the letter grids, Townside's plan and the eight wool-approach shapes
+    (`representations/`, read in research/22), with `validate.py`.
 15. **`tools/`** — the scripts the PC agent's sources were read with (zip listing, Discord condensing, the match API,
     transcription and speaker grouping); not map tooling.
 16. **`renders/`** — pictures made from committed data: the hand-built half (`hand-built/`) and Wandering U
@@ -210,6 +216,17 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   Fifteen variants were built for the middle and the cover, and he kept five; none was made for the underground
   (research/21 §4). He declined a rebuild as a comparison on 28 November, and asked for the results to be written up
   (account §36; OUTLINE, decision 10).
+- The layout generator was frozen on 13 November 2026, inside a pause of all new capabilities, a month after the last
+  change to what it makes (14 October). Not because it was "too good", which belongs to the October pause of the AI-map
+  tests: it follows the rules and stayed stable, but several of the author's ideas made it worse, the width round of 24
+  September being reverted 2 h 36 min after it landed as "judged … worse", so agents adapt its output (account §38;
+  research/23). The record's order is shapes (July), the varying middle (17–18 September), composed walls (23
+  September); his memory puts the walls before the middle.
+- A layout was written down in four forms: squared paper, a mini layout built in Minecraft, rectangles in the browser,
+  and text. The letter grids are o/x (26 June 2026), `t/v/w` (10 July, turned into plans by a program that evening and
+  still tested, eighteen of them), the model document's `t . w` figures (29 July), the plan printed as characters (18
+  August) and text twins of the pictures (2 September); the teaching folder (5 July) is older than `t/v/w` and holds
+  drawn plans, not letters (account §38; research/22).
 - Reshif, who made Golden Drought VI, and the committer name of its 2023 commits are one person, by the author on 28
   November; only the handle is used here.
 
@@ -223,7 +240,10 @@ holds none); whether the author's local data holds more than the
 which two evenings were set by hand; who opened the forum thread; Aerie's unplayable XML, which the author states and no
 record holds; whether the 50-log oak is the generated tree; the briefs of the first fifteen, Heftfold and Whinberry
 Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; which of the ten dropped fire-and-ice variants fell to which
-fault, one by one (research/21 §8; the rest of that list is answered in its §9). `HISTORY.md` chapter 18 and
+fault, one by one (research/21 §8; the rest of that list is answered in its §9); whether a model ever turned one of his
+drawn plans into letters, which no commit shows (research/22 §3); which other ideas for the composer were tried and
+dropped without a commit (research/23 §9); and how an adapted board is to be judged, which first needs a definition of
+good and bad (account §38). `HISTORY.md` chapter 18 and
 `interview-questions.md` carry them.
 
 ## Names
@@ -395,3 +415,12 @@ turned two chapters into three, so every later chapter moved up by one.
 | (missing) Trees are hard to generate; houses work well | HISTORY ch. 7; STORY ch. 7 | added: houses a parametric system from 11 August, 61 styles by 15 October; trees copied from hand-built ones instead of grown | film/NEXT-history-film.md; account §1; research/02 |
 | (missing) Texturing: plain maps, then real block textures as a turning point, then map walls | HISTORY ch. 9; STORY ch. 9 | added: a block a texture as well as a colour on 9 September; the eye view in the game's block textures on 27 September; map walls dated 1 August | film/NEXT-history-film.md; research/02 |
 | (missing) Rules and validation: better maps, but which rule causes which gain is not measured | HISTORY ch. 18; STORY ch. 18 | added: 125 rules served from 15 August, about 300 checked per map by his count; false findings removed on 9 September; a cost switch of 10 October with no committed result | film/NEXT-history-film.md; research/02, research/17 |
+| "The 13 November freeze may continue the October pause; no record says so" (inference) | HISTORY ch. 11 | the October pause is of making and playing AI maps and names no generator; the freeze is a separate event with its own reason | account §38; research/23 §6 |
+| (not told) Why the generator was frozen; "In the studio he froze the layout generator on 13 November" | HISTORY ch. 12 | frozen inside a pause of all new capabilities, a month after it stopped changing; not "too good": his ideas made it worse (the width round, reverted 2 h 36 min after it landed), so agents adapt its output | account §38; research/23 §2–§5 |
+| "In October 2026 the maps had become good enough that the work paused. In November rockymine froze the layout generator" | STORY ch. 0 | the testing of AI maps paused; the generator was frozen since changing it had begun to make it worse | account §38; research/23 |
+| "On 13 November rockymine froze the studio's layout generator." (no reason) | STORY ch. 12 | the freeze inside a pause of new features, the stop of a month before, the ideas that made it worse and the reverted width round, and agents told to adapt the output | account §38; research/23 |
+| "The viewing ended in a pause." (of what, not said) | STORY ch. 11; HISTORY ch. 11 | a pause in making and playing AI maps | research/23 §6 |
+| "the decision to pause because the maps were getting 'too good'"; "too good" account alone, without its subject | OUTLINE, A5 and *too thin to film* | a pause of the AI-map tests, not of the generator, frozen in November for a reason of its own | account §38; research/23 |
+| (not told) The forms a layout was written in, and the letter grids | HISTORY ch. 1, 6, 18; STORY ch. 6 | squared paper, a mini layout in Minecraft, the plan, text; o/x, `t/v/w`, `t . w`, the plan as characters, the text twins; the teaching folder older than the letters | account §38; research/22 |
+| (not told) How an adapted board is judged | HISTORY ch. 18; STORY ch. 18 | future work: validation and self-improvement loops after good and bad are defined; an evaluator and a feedback store exist, no loop | account §38; research/23 §5 |
+| Account instalments: thirty-six, of 27 and 28 November | README; interview questions; HISTORY introduction | thirty-eight, of 27 to 29 November | author-account-2026-11-27.md |

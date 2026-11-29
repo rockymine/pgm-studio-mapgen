@@ -1,0 +1,12 @@
+{
+ "mapSlug": "viridian",
+ "name": "Viridian",
+ "teamCount": 2,
+ "playerCount": 30,
+ "uniform": true,
+ "image": "viridian_tl.png",
+ "deleted": true,
+ "mapTags": [
+  "CTW"
+ ]
+}

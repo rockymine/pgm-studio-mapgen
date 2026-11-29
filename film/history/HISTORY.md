@@ -6,8 +6,8 @@ who were handed the maps received them. It is written for a reader who was not t
 
 **Every claim cites the file it rests on.** `(research/NN)` is a file under `research/`; `(sessions/NN)` a session
 write-up under `research/sessions/`; `(account §N)` the N-th instalment of the author's account of 27 and 28 November
-2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §36
-the numbered instalments, and "squared-paper section" the section of that name; later instalments and the corrections
+2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §38
+the numbered instalments (§37 and §38 of 28 and 29 November), and "squared-paper section" the section of that name; later instalments and the corrections
 in the file supersede earlier ones. `(sessions list)` is the author's own description of each session in
 `sources/sessions-named-by-the-author.md`; `(sources/early-experiments/)` the pictures he sent with §18 and §20, his
 message of 11 February 2025, the v0 chat read from his link, the long message of his earliest chats sent with §26
@@ -80,7 +80,10 @@ outer arms and the spawn in the middle, under a wool-coloured marker (research/2
 Map Layout" is its reading of them: two wool rooms in each team's corners, a central area, and "Spawn points are located
 between each team's wool rooms (not shown)" (`artifact_8344cf7b.txt`). **Account:** the first is Townside Mini, the
 second Outback Mini, both his (account §28). **Inference:** the first maps a model was shown were small versions of his
-own, and Outback is one of the maps he later named as reducing to a frontline and an H (chapter 2).
+own, and Outback is one of the maps he later named as reducing to a frontline and an H (chapter 2). **Record:** the
+schematic is the first letter grid in the record, a picture of a map turned into a text diagram by a chat model; it is
+also the one case the record holds of what he later describes as the model converting his drawings to text itself
+(account §38), and it is of 2024, not of the studio (research/22 §1; the grids of 2026 are in chapter 6).
 
 **At 18:13 he asked for a canvas to draw layouts on, and by 18:32 it painted and selected.** **Record:** "Are you able
 to create me a web program where I can create layouts with? The simplest approach would be to create a canvas grid
@@ -662,6 +665,50 @@ thought that maps partly consist of Tetris pieces, and that idea became the basi
 **Record:** on 26 June the sketch tool's shape library planned "**Polyomino primitives** ("tetris +")", among them L, U,
 T, I and a "scythe" (research/19 §5).
 
+**A layout was written down in four forms, and one of them was text.** **Account:** a layout can be put on squared
+paper, built in Minecraft as a mini layout, drawn in the browser in geometric shapes, and written as text (account
+§38). **Record:** each form is in the sources: Townside Mini built in Minecraft, in the chat of 30 August 2024; the
+squared-paper drawing of 2 July 2026 (chapter 5); the plan's rectangles from the plan editor of 2 July; and letter
+grids (research/22 §0, §3; `sources/figures/representations/ways.json`). The reading page shows Townside written down
+five ways (built small in Minecraft, a grid of blocks, a graph, the plan and characters) and the eight shapes of a wool
+approach beside their boxes (`sources/figures/representations/`; `page/figures.py`).
+
+**The letter grids came in three generations, and each was read by a program.** **Record:** on 26 June the sketch
+tool's shape library wrote its polyominoes ("tetris +", the first use of the word in the studio) as cell grids, "`o` =
+block, `x` = air, top row first", among them the scythe `oxoo / ooox` (research/22 §1). On 10 July at 19:08 UTC a Claude
+web session, its message "composer direction worked out with the author", wrote the wool approaches as "a character
+grid: **`t` terrain (walkable), `v` void …, `w` wool**", scale-independent shapes such as the corner `tw / vt / tt` and
+the bay or scythe `tttv / tvtw`; H and a plug followed at 19:33, and at 19:54 a program turned each grid into a plan, 17
+in all, classified 16 of them to their grid's family, and kept the grids "doc-only", the plans being the stored form
+(research/22 §1). On 14 July the grids moved into a test, which at head still builds 18 of them into plans and
+classifies them on every run; on 28 and 29 July the generator's model document drew its shapes as `t . w` figures, with
+a gate that parses every figure out of the document and classifies it, and which found three of them wrong when first
+run (research/22 §1, §4).
+
+**From August the studio wrote its own plans and pictures as characters.** **Record:** on 18 August a plan was printed
+as characters, a letter a piece, "a plan is a list of rectangles and most of what goes wrong is a relation between two
+of them, which a render of the built world cannot show and a grid shows at a glance", and served over the API for "an
+agent driving the studio"; by then the mapgen repository's agents read boards as text through a script of their own,
+committed that morning, which the studio's route made redundant on 22 August (research/22 §3, §4). From 2 September the
+picture reads gained text twins, a section, a heightmap and a slope grid answered as characters: "A character in a grid
+is compared with the character beside it. A shade in a picture is estimated." (research/22 §4).
+
+**His account of the letters and the record agree on the grids and differ on the teaching folder.** **Account:** at
+first he described layouts as they are, a Tetris shape, a shape like a letter, and the mutations of a shape; out of that
+came the seeds, such as the do's and don'ts of the teaching folder; a textual notation, a few letters in a grid,
+helped a great deal, since agents are very good at text, still working mainly in it and trained most on it, and it made
+the shapes easier to recognise and to build the system that draws them; later he worked only from examples he had
+drawn, because the model converted them to text itself; and he believes a conversion of the layout into characters
+existed and probably still exists (account §38). **Record:** the grids were turned into plans by a generator the same
+evening, and the catalogue is still tested against eighteen of them. The teaching folder opened on 5 July, five days
+before the `t/v/w` grid, and holds seventeen plans drawn in the plan editor and no letter grid, so it did not grow out
+of the letter grids as he recalls; what is older than it is the word "tetris" and the o/x grids of 26 June. The record's
+order is o/x grids (26 June), then the plan editor and drawn plans (2 to 5 July), then the `t/v/w` grids (10 July). No
+commit shows a model converting one of his drawings to text, though the dates fit his description, and the chat of
+those days is not in the record. The character representation exists today, as the plan grid, the text twins and the
+figures (research/22 §0–§4). **Inference:** his observation that agents read text best is the studio's own reason for
+the plan grid, put in other words.
+
 **On 8 July he drew wool lanes on his tablet, the day the model learned to name them.** **Record:** that morning a Claude
 session (Opus 4.8) taught the studio's deriver to call a wool lane I, L, Z or complex and set up "hand-labelled"
 examples whose labels the classifier is checked against; at 17:20 UTC five reference lanes followed, "where the id
@@ -1018,7 +1065,9 @@ letting the AI build twenty maps in a night works but prompting empty was never 
 and tested (account §14). **Record:** on 10 October a controlled run with Sonnet 5.5 in both tools found "the two tools
 made boards of comparable quality", and Ruediger proposed finishing the three best AI maps (research/03, research/15); on
 19 October the author wrote "nicht so die Motivation AI Maps zu machen oder zu spielen. Genug Material haben wir ja."
-(research/15). **Inference:** the 13 November freeze may continue the October pause; no record says so.
+(research/15). This pause is about making and playing AI maps; no record names the generator in it, and no commit or document
+of the studio or of mapgen gives the maps' quality as a reason to stop the generator (research/23 §1, §6). The generator's freeze of 13
+November is a separate event, five weeks later, with a reason of its own (chapter 12; account §38).
 
 ## 12. October and November: the port, the contest, the hand-built map, the freeze
 
@@ -1059,8 +1108,41 @@ move, delete and replace elements, and most of all Arceon's loft tool. He did no
 try something new, knew the studio cannot make such forms and levels, and began straight away with a complex building
 and a facade the browser could not do; in the game he had a better overview, could fly around freely, and could start
 ideas and discard them. He used Claude to show what he had built in 3D, to analyse it and to get ideas, "few of which
-were good" (account §35). In the studio he froze the layout generator on 13 November; the last
-commit on `main` is of 14 November (research/02).
+were good" (account §35).
+
+**On 13 November he froze the layout generator, a month after it had stopped changing.** **Record:** the ruling is two
+commits of that evening, the first of which paused all new capabilities so that the backlog's fixes came first: "The
+generator's behaviour is frozen — a fix or a speed-up that changes nothing it makes is welcome, a change to what it
+makes is not"; the second moved its 21 layout entries off the board into the generator's idea pool, "The author froze
+the layout generator: nothing changes what the composer makes" (research/23 §2). The last commit that changed what the
+composer makes is of 14 October, the last to its code of 18 October, and the last commit on `main` of 14 November
+(research/02, research/23 §3). No commit or document gives the reason (research/23 §2). **Account:** the reason is not
+the October pause's, the maps' quality. It still follows the rules that emerged over time and has stayed relatively stable; at
+some point more shapes were added, then the bedrock walls, later a little variation in the middle; but many of his
+ideas made the composer somewhat worse, scaling the width for one, so an agent is told rather to adapt the generator's
+output (account §38).
+
+**The record has the additions, the one reverted round and the order of work, and differs on the order and on
+"stable".** **Record:** the shapes came in July: the wool-approach families on 10 July, the hub forms on 18 to 20 July,
+the shape catalogue page on 29 July. The middle was carved from 5 July and began to vary on 17 and 18 September, a row
+of stones, two ranks facing each other, rows keyed to the front's legs. The composer placed bedrock walls from 23
+September, one across each attack's route; before that he drew them (research/23 §4). So the record has the varying
+middle five days before the walls, and his memory has it after them; "later" is right for September and wrong for the
+first middle (research/23 §7). On 24 September at 06:44 UTC a round let "composed boards spend their budget on a wider
+front, not a bigger hub", and at 09:20 UTC, two hours 36 minutes later, it was reverted to the walled composer with this
+message: "The author judged the tiered round worse than what it replaced: the middle came out wider, but the hubs
+turned uniform (every milli hub a 68-block ring, the double-hole, G and P gone) and the wool placement got worse. Too
+many things changed at once; the round is parked as G278 to be taken one change at a time." The parked entry keeps his
+width ranges "for when this is resumed"; it is the one revert in the composer's record, beside two entries parked "not
+now" and "until composer changes are allowed" (research/23 §4). "Many of his ideas" may cover ideas tried in chat and
+never committed, which the record cannot show (research/23 §9). Between 22 July and 14 October the composer's version
+changed in 25 commits and the composed boards moved in 24, so it was stable after 14 October, not before; the rules half
+holds, since on 14 October its gate composed 408 of 408 boards with no findings (research/23 §3, §7). The instruction to
+adapt was in the mapgen briefs from 15 and 16 September, "A composed board is a suggestion, not a plan", and in the
+studio's own entries, "Build it first as an adapted board in the Sketch … before any composer change": it is older than
+the width round, which confirmed it rather than produced it (research/23 §5, §7). **Inference:** the freeze put into one
+ruling for the whole generator what the board had already done for parts of it on 28 September and 4 November
+(research/23 §3).
 
 **The agents then read his half block for block and rebuilt only its ground, as lofts.** **Record:** the study of 27
 November took his own download as region files, read every block of the half with the repository's Anvil reader and
@@ -1316,6 +1398,11 @@ underground still missing. "Weil die Lessons daraus haben wir schon." He asked f
 | The beginning | 30 August 2024, "Ja echt 2024." (account §26) | the chat's own timestamps, 17:34–18:32 UTC on 30 August 2024, its two pictures and three artifacts (research/20 §13) | the record confirms his date |
 | The friend of October 2025 | helped; wrote none of the commits; the author later stopped developing and looked after Claude instead (account §26, §28) | two identities, both the author's by inference; the schematic writer is Claude's artifact (research/20 §13) | settled by the account; no record contradicts it |
 | Those present at the viewing | "three" (account §13) | five by his later answer (account §18), and the staff chat holds four names | five stands |
+| Why the generator stopped | not the October pause's reason; his ideas made it worse, so agents adapt its output (account §38) | the freeze of 13 November gives no reason; the width round of 24 September reverted as "judged … worse"; adaptation briefs from 15–16 September (research/23 §2, §4, §5) | his reason stands, the only one given; the maps' quality was the October pause's reason |
+| The generator's additions | shapes, then the bedrock walls, later the middle varying (account §38) | shapes in July; the middle varying 17–18 September; composed walls from 23 September (research/23 §4) | the record's order: the middle before the walls |
+| "Many of his ideas" made it worse; it "stayed relatively stable" | account §38 | one reverted round and two parked entries; 24 commits moved the composed boards between 22 July and 14 October (research/23 §7) | stable after 14 October; other ideas, if tried in chat, are not in the record |
+| The teaching folder and the letters | the do's and don'ts came out of describing shapes in text (account §38) | the folder opened on 5 July with drawn plans and holds no letter grid; the `t/v/w` grid is of 10 July (research/22 §0, §2) | the folder is older than the grid; the word "tetris" and the o/x grids of 26 June are older than both |
+| The model turning drawings into text | later only drawn examples, converted by the model (account §38) | no commit shows it; the plan printed as characters from 18 August; a picture turned into a text diagram on 30 August 2024 (research/22 §1, §3) | open: the dates fit, the chats are not in the record |
 
 **Facts the sources leave open.**
 
@@ -1356,6 +1443,15 @@ reporting things that were not true; a switch "for measuring what the rules cost
 committed result says which rule produced which gain (research/02). Gameplay questions go to the author since 13
 August (chapter 7). **Account (brief):** clearly better maps, but which rule causes which gain is not measured, and
 some rules still raise findings they should not (film/NEXT-history-film.md).
+
+**How an adapted board is judged is future work, and it first needs a definition of good and bad.** **Account:** with
+the generator frozen, agents adapt its output, and how those adaptations are judged is a matter of its own; validation
+and self-improvement loops could still do something there, but first what is good and what is bad has to be defined;
+the rules already do a little of that, more work is needed, and he thinks it may yet come (account §38). **Record:** an
+evaluator that derives a board's structure and judges it by property was specified on 6 July; a plan store of 22 July
+"persist[s] the generator's feedback loop"; fifteen boards he judged against a 600-board sweep settled five rules;
+the plan editor's `evaluate` route went with the plan tool on 18 October; no automatic loop judges an adaptation
+(research/23 §5).
 
 **The open problem is the one he named first.** Maps that look and feel empty are still made. The rules can say that
 ground lies off every route, but, as the sorting of his October notes put it, they "cannot say what belongs"

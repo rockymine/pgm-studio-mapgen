@@ -1,0 +1,160 @@
+[
+ {
+  "matchId": "a43804",
+  "map": {
+   "mapSlug": "brady_perfect",
+   "name": "Brady Perfect",
+   "teamCount": 2,
+   "playerCount": 12,
+   "uniform": true,
+   "image": "brady_perfect_tl.png",
+   "deleted": false
+  },
+  "serverName": "bolt-01",
+  "series": {
+   "seriesId": 68,
+   "name": "Season 5",
+   "service": "RANKED",
+   "partner": "bolt",
+   "startedAt": "2026-06-19T22:00:00.000Z",
+   "endedAt": null,
+   "deafenPenalty": 0,
+   "format": "Touchdown"
+  },
+  "status": "STARTED",
+  "lobbyId": null,
+  "createdAt": "2026-11-29T23:11:13.501Z",
+  "startedAt": "2026-11-29T23:12:34.000Z",
+  "endedAt": null,
+  "teams": [
+   {
+    "teamId": 561357,
+    "name": "Team A",
+    "mmr": 2024,
+    "score": null,
+    "color": null
+   },
+   {
+    "teamId": 561358,
+    "name": "Team B",
+    "mmr": 2020,
+    "score": null,
+    "color": null
+   }
+  ],
+  "winnerTeam": null,
+  "winnerUser": null
+ },
+ {
+  "matchId": "c29686",
+  "map": {
+   "mapSlug": "project_noclassbowl",
+   "name": "Project Noclassbowl",
+   "teamCount": 2,
+   "playerCount": 20,
+   "uniform": true,
+   "image": "project_noclassbowl_tl.png",
+   "deleted": false
+  },
+  "serverName": "bolt-01",
+  "series": {
+   "seriesId": 68,
+   "name": "Season 5",
+   "service": "RANKED",
+   "partner": "bolt",
+   "startedAt": "2026-06-19T22:00:00.000Z",
+   "endedAt": null,
+   "deafenPenalty": 0,
+   "format": "Touchdown"
+  },
+  "status": "CANCELLED",
+  "lobbyId": null,
+  "createdAt": "2026-11-29T23:08:24.077Z",
+  "startedAt": "2026-11-29T23:10:15.000Z",
+  "endedAt": "2026-11-29T23:10:35.000Z",
+  "teams": [
+   {
+    "teamId": 561355,
+    "name": "Team A",
+    "mmr": 2097,
+    "score": null,
+    "color": null
+   },
+   {
+    "teamId": 561356,
+    "name": "Team B",
+    "mmr": 2167,
+    "score": null,
+    "color": null
+   }
+  ],
+  "winnerTeam": null,
+  "winnerUser": null
+ },
+ {
+  "matchId": "8c5a15",
+  "map": {
+   "mapSlug": "battle_ecliptica_iii",
+   "name": "Battle Ecliptica III",
+   "teamCount": 4,
+   "playerCount": 64,
+   "uniform": true,
+   "image": "battle_ecliptica_iii_tl.png",
+   "deleted": true
+  },
+  "serverName": "server-2",
+  "series": {
+   "seriesId": 74,
+   "name": "Season 41",
+   "service": "CASUAL",
+   "partner": null,
+   "startedAt": "2026-11-01T00:00:00.000Z",
+   "endedAt": null,
+   "deafenPenalty": -5,
+   "format": null
+  },
+  "status": "ENDED",
+  "lobbyId": null,
+  "createdAt": "2026-11-29T23:02:14.939Z",
+  "startedAt": "2026-11-29T22:59:02.000Z",
+  "endedAt": "2026-11-29T23:02:15.000Z",
+  "teams": [
+   {
+    "teamId": 561351,
+    "name": "Blue",
+    "mmr": 0,
+    "score": null,
+    "color": "#5555FF"
+   },
+   {
+    "teamId": 561352,
+    "name": "Yellow",
+    "mmr": 0,
+    "score": null,
+    "color": "#FFFF55"
+   },
+   {
+    "teamId": 561353,
+    "name": "Red",
+    "mmr": 0,
+    "score": null,
+    "color": "#AA0000"
+   },
+   {
+    "teamId": 561354,
+    "name": "Green",
+    "mmr": 0,
+    "score": null,
+    "color": "#00AA00"
+   }
+  ],
+  "winnerTeam": {
+   "teamId": 561352,
+   "name": "Yellow",
+   "mmr": 0,
+   "score": null,
+   "color": "#FFFF55"
+  },
+  "winnerUser": null
+ }
+]

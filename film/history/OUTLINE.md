@@ -96,7 +96,8 @@ gives it in its own words without naming anyone from the thread.
 **A5, A whole different class of map (2:25), is October: freeform, and the staff who could not tell.** The dictated
 "what if", the list of ingredients ending in a tractor, Riftwater by 05:42, twenty boards and a library in a day, the
 grammar read off Brittlebush, the viewing at which mitchiii asked "are all these ones unmodified from generated
-state?" and TTtie wrote "its over for m*pdevs.", and the decision to pause because the maps were getting "too good".
+state?" and TTtie wrote "its over for m*pdevs.", and the decision to pause making and playing AI maps because the maps were getting "too good" (a pause of the tests,
+not of the generator, which was frozen in November for a reason of its own, account §38).
 It is the turn of the film: the question who made a map stops being a joke about grey boxes.
 
 **A6, Just having Claude follow along (3:12), ends where the history stands.** Agents fail to compose his mountain
@@ -240,7 +241,9 @@ needs a new line in `HISTORY.md` before it can appear.
 
 Some beats exist only as a sentence. The canvas of 30 August 2024 runs again from its saved code, but what he drew on it is lost, so
 the picture shows cells painted for the film and must say so. Players falling from Wandering U's room are the author's recollection, and no recording of the match exists
-(account §35); the scene stages it and says so. The 9–10 October pause is account alone, and so are "too good" and the decision. Players asking
+(account §35); the scene stages it and says so. The 9–10 October pause is account alone, and so are "too good" and the decision; "too good" belongs to that pause of
+the AI-map tests, and the generator's freeze of 13 November has another reason, his ideas making it worse (account §38;
+research/23). Players asking
 whether the hand-built map is AI have no record at all beyond his account. The forum thread was read, not captured,
 and its opener deleted their messages. The v0 page of February 2025 is seen only as it runs today. Nothing records
 the browser studio being used by anyone but him, which is why A6-S7 says so rather than showing users.

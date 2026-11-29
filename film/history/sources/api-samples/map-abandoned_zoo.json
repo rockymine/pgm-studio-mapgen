@@ -1,0 +1,13 @@
+{
+ "mapSlug": "abandoned_zoo",
+ "name": "Abandoned Zoo",
+ "teamCount": 2,
+ "playerCount": 48,
+ "uniform": true,
+ "image": "abandoned_zoo_tl.png",
+ "deleted": false,
+ "mapTags": [
+  "CONQ",
+  "TDM"
+ ]
+}
