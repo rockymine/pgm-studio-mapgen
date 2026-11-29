@@ -82,6 +82,7 @@ td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top
 .chapter{scroll-margin-top:70px;margin-top:54px;padding-top:26px;border-top:2px solid var(--ink)}
 .chno{font:600 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
 .chapter>h2{font-size:clamp(24px,3vw,32px);margin:0 0 .7em;font-weight:800}
+.srcline{font:400 13px/1.45 var(--display);color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin-top:1.6em}.srcline a{white-space:nowrap;margin-left:6px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:0 0 1.4em}
 figure{margin:0} figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);background:var(--sheet)}
 figcaption{font:400 13px/1.4 var(--display);color:var(--soft);margin-top:6px}
@@ -132,6 +133,7 @@ figcaption{font:400 13px/1.4 var(--display);color:var(--soft);margin-top:6px}
   <a href="#outline" data-view="outline" aria-current="page">Outline</a>
   <a href="#storyboard" data-view="storyboard">Storyboard</a>
   <a href="#history" data-view="history">The history<small>{{READMIN}} min</small></a>
+  <a href="#evidence" data-view="evidence">Evidence</a>
   <a href="#timeline" data-view="timeline">Timeline</a>
   <a href="#questions" data-view="questions">Open questions</a>
 </div></nav>
@@ -172,6 +174,18 @@ figcaption{font:400 13px/1.4 var(--display);color:var(--soft);margin-top:6px}
   </div>
 </section>
 
+<section class="view" id="v-evidence" hidden>
+  <div class="book">
+    <aside class="toc"><p>Evidence record · about {{EV_WORDS}} words</p><ol>{{EV_TOC}}</ol></aside>
+    <article class="prose" id="evbook">
+      <h2 style="margin-top:0;font-size:clamp(26px,3.2vw,36px)">The evidence record</h2>
+      <p class="lede2">The same history with every claim tied to its source, and with record, account and inference kept apart. The reading version is written from it.</p>
+      {{EV_INTRO}}
+      {{EVIDENCE}}
+    </article>
+  </div>
+</section>
+
 <section class="view" id="v-timeline" hidden>
   <h2>Timeline</h2>
   <div class="prose wide" style="font-size:16px;max-width:80ch">{{TL_INTRO}}</div>
@@ -187,15 +201,17 @@ figcaption{font:400 13px/1.4 var(--display);color:var(--soft);margin-top:6px}
 
 <script>
 (function () {
-  var views = ['outline', 'storyboard', 'history', 'timeline', 'questions'];
+  var views = ['outline', 'storyboard', 'history', 'evidence', 'timeline', 'questions'];
   function show() {
-    var h = (location.hash || '#outline').slice(1), ch = null, m = /^history-(\d+)$/.exec(h);
+    var h = (location.hash || '#outline').slice(1), ch = null, ev = null, m = /^history-(\d+)$/.exec(h), m2 = /^evidence-(\d+)$/.exec(h);
     if (m) { ch = m[1]; h = 'history'; }
+    if (m2) { ev = m2[1]; h = 'evidence'; }
     if (views.indexOf(h) < 0) h = 'outline';
     views.forEach(function (v) { document.getElementById('v-' + v).hidden = v !== h; });
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.view === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    document.querySelectorAll('.toc a').forEach(function (a) { a.classList.toggle('on', a.dataset.ch === ch); });
-    var target = ch ? document.getElementById('ch-' + ch) : null;
+    document.querySelectorAll('.toc a[data-ch]').forEach(function (a) { a.classList.toggle('on', a.dataset.ch === ch); });
+    document.querySelectorAll('.toc a[data-ev]').forEach(function (a) { a.classList.toggle('on', a.dataset.ev === ev); });
+    var target = ch ? document.getElementById('ch-' + ch) : ev ? document.getElementById('ev-' + ev) : null;
     if (target) target.scrollIntoView({ block: 'start' }); else if (!pendingAct) window.scrollTo(0, 0);
     if (pendingAct && h === 'storyboard') { var el = document.getElementById('act-' + pendingAct); pendingAct = null; if (el) el.scrollIntoView({ block: 'start' }); }
   }
@@ -211,6 +227,6 @@ figcaption{font:400 13px/1.4 var(--display);color:var(--soft);margin-top:6px}
   });
   window.addEventListener('hashchange', show);
   if (location.hash) show();
-  window.addEventListener('load', function () { if (/^#history-\d+$/.test(location.hash)) show(); });
+  window.addEventListener('load', function () { if (/^#(history|evidence)-\d+$/.test(location.hash)) show(); });
 })();
 </script>

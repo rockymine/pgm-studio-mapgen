@@ -76,9 +76,36 @@ for p in parts[1:]:
     if figs:
         figs = f'<div class="figs">{figs}</div>'
     chapters.append((num, title, md(body), figs, len(body.split())))
-toc = ''.join(f'<li><a href="#history-{n}" data-ch="{n}"><b>{n}</b><span>{e(t)}</span></a></li>' for n, t, *_ in chapters)
-hist_html = ''.join(f'<section class="chapter" id="ch-{n}"><p class="chno">Chapter {n} · about {max(1, round(w / 230))} min read</p><h2>{e(t)}</h2>{f}{b}</section>' for n, t, b, f, w in chapters)
-words = sum(c[4] for c in chapters)
+ev_toc = ''.join(f'<li><a href="#evidence-{n}" data-ev="{n}"><b>{n}</b><span>{e(t)}</span></a></li>' for n, t, *_ in chapters)
+ev_html = ''.join(f'<section class="chapter" id="ev-{n}"><p class="chno">Chapter {n}</p><h2>{e(t)}</h2>{b}</section>' for n, t, b, f, w in chapters)
+ev_words = sum(c[4] for c in chapters)
+
+# ---------- the story (reading version) ----------
+import glob
+story = []
+story_intro = ''
+for path in sorted(glob.glob(SRC + '/story/ch-*.md')):
+    num = int(re.search(r'ch-(\d+)\.md', path).group(1)); text = open(path).read().strip()
+    if num == 0:
+        story_title = re.match(r'# (.+)', text).group(1)
+        story_intro = md(re.sub(r'^# .+\n', '', text)); continue
+    m = re.match(r'## (\d+)\.\s*(.+)', text)
+    title = m.group(2).strip(); body = text[m.end():].strip()
+    src = ''
+    ms = re.search(r'\n\*Sources:(.+?)\*\s*$', body, re.S)
+    if ms: src = ms.group(1).strip(); body = body[:ms.start()].strip()
+    figs = ''
+    for fp, cap in FIGS.get(num, []):
+        t = thumb('film/history/' + fp)
+        if t: figs += f'<figure><img src="{t}" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}</figcaption></figure>'
+    if figs: figs = f'<div class="figs">{figs}</div>'
+    story.append((num, title, md(body), figs, len(body.split()), src))
+if not story:
+    story = [(n, t, bb, f, w, '') for n, t, bb, f, w in chapters]; story_title = hist_title; story_intro = md(intro_md)
+toc = ''.join(f'<li><a href="#history-{n}" data-ch="{n}"><b>{n}</b><span>{e(t)}</span></a></li>' for n, t, *_ in story)
+hist_html = ''.join(f'<section class="chapter" id="ch-{n}"><p class="chno">Chapter {n} · {max(1, round(w / 230))} min</p><h2>{e(t)}</h2>{f}{bb}' + (f'<p class="srcline">Sources: {e(s)} <a href="#evidence-{n}">Evidence for this chapter</a></p>' if s else '') + '</section>' for n, t, bb, f, w, s in story)
+words = sum(c[4] for c in story)
+hist_title = story_title
 
 # ---------- timeline ----------
 tl = open(SRC + '/timeline.md').read()
@@ -183,7 +210,7 @@ else:
 
 page = open(HERE + '/page.tmpl.html').read()
 rep = {
-    '{{HIST_TITLE}}': e(hist_title), '{{INTRO}}': md(intro_md), '{{TOC}}': toc, '{{HISTORY}}': hist_html, '{{WORDS}}': f'{round(words, -2):,}',
+    '{{HIST_TITLE}}': e(hist_title), '{{INTRO}}': story_intro, '{{EV_TOC}}': ev_toc, '{{EVIDENCE}}': ev_html, '{{EV_INTRO}}': md(intro_md), '{{EV_WORDS}}': f'{round(ev_words, -2):,}', '{{TOC}}': toc, '{{HISTORY}}': hist_html, '{{WORDS}}': f'{round(words, -2):,}',
     '{{READMIN}}': str(round(words / 230)), '{{NCH}}': str(len(chapters)),
     '{{TL_INTRO}}': tl_intro, '{{TL_ROWS}}': tl_rows, '{{NTL}}': str(len(body_rows)),
     '{{OUTLINE}}': outline_html, '{{OUTLINE_TITLE}}': e(outline_title),
