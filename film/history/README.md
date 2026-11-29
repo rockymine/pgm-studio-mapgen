@@ -6,11 +6,18 @@ author added recollections, partly by an agent on his PC; on 28 November he aske
 first storyboard, which are now here. Everything in it keeps three voices apart: what the **record**
 holds, what the **author recalls**, and what is **inference**.
 
+**`STORY.md` is the text to read.** It is assembled from the chapter files in `story/` (`ch-00.md` to `ch-18.md`,
+joined in order; the chapter files are the source, and `story/STYLE.md` holds the rules they are written to).
+`HISTORY.md` is the evidence record it is written from, where every claim names its source. A change of fact goes into
+`HISTORY.md` first and then into the story.
+
 ## Reading order
 
+0. **`STORY.md`** — the history as a text to be read, assembled from `story/`; written from `HISTORY.md` and saying
+   nothing it does not carry.
 1. **`HISTORY.md`** — the history itself: thirteen chronological chapters from 30 August 2024 to 28 November 2026
    (the first three cover the time before the studio, to June 2026), then what counts as an AI map, the tests match by match, what players and staff said, what the hand-built map shows, and
-   what remains open. Start here.
+   what remains open. Start here for the evidence.
 2. **`timeline.md`** — one table of dated events, each with its source and its kind (record, account, inference).
 3. **`author-account-2026-11-27.md`** — the author's account in thirty-six instalments of 27 and 28 November, with the
    note-taker's corrections. Later instalments and the corrections supersede earlier ones.
