@@ -1,0 +1,37 @@
+{
+ "source": "film/history (this repository) and pgm-studio 5df92a35; dates as the record gives them",
+ "ways": [
+  {
+   "way": "squared paper",
+   "date": "2026-07-02",
+   "image": "film/history/sources/base-map-squared-paper-drawing.jpg",
+   "text": null,
+   "what": "The author's hand drawing of the base map layout on squared paper, which he gave the model on 2 July 2026 (07:37, research 09); the model misread it and he then typed the corner coordinates in five-block cells."
+  },
+  {
+   "way": "mini layout in Minecraft",
+   "date": "2024-08-30",
+   "image": "film/history/sources/early-experiments/claude-links-2026-11-28/2024-08-30-chat-image-1.png",
+   "text": null,
+   "what": "Townside Mini, a two-team map built small in Minecraft, one of the two pictures he gave Claude on 30 August 2024 (research 20); the wool-and-stone mini layouts of the ChatGPT interview chat are not among the files here.",
+   "also_image": "film/history/sources/early-experiments/2025-02-11-townside-simplified-grid.png",
+   "also_what": "the same Townside as a simplified grid, 11 February 2025 (a drawing of a grid, not a Minecraft build)"
+  },
+  {
+   "way": "browser shapes (the studio's plan)",
+   "date": "2026-08-10",
+   "image": null,
+   "text": null,
+   "plan": "film/history/sources/figures/representations/plan-example.json",
+   "what": "Townside as a plan of rectangles in five-block cells with spawn, frontline, mid and wool boxes, traced into the studio's plan model on 10 August 2026 (ced41d86); the plan editor itself exists from 2 July 2026 (990f13aa)."
+  },
+  {
+   "way": "text",
+   "date": "2026-07-10",
+   "image": null,
+   "text": "tttv\ntvtw",
+   "notation_file": "film/history/sources/figures/representations/text-notation.json",
+   "what": "The t/v/w letter grid (terrain, void, wool) first written in the layout-generation contract on 10 July 2026 (9d75d05c); the earliest character layout in the record is Claude's ASCII schematic of two maps from 30 August 2024."
+  }
+ ]
+}

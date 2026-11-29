@@ -1,0 +1,234 @@
+{
+ "source": "pgm-studio tools/seeds/traced/townside.plan.json, added in ced41d86 (rockymine, 2026-08-10, 'Trace four maps into the plan model'); coordinates read at head 5df92a35, identical in the boxes and piece rects of ced41d86",
+ "name": "townside (traced by hand from the published map)",
+ "path": "tools/seeds/traced/townside.plan.json",
+ "commit": "ced41d86",
+ "date": "2026-08-10",
+ "symmetry": "rot_180",
+ "cell": 5,
+ "cell_unit": "blocks per cell",
+ "maxPlayers": 12,
+ "boxes": [
+  {
+   "id": "mid-box",
+   "kind": "mid",
+   "label": "mid box (annotation)",
+   "layer": "box",
+   "x": -6,
+   "z": -5,
+   "w": 12,
+   "h": 10
+  },
+  {
+   "id": "frontline-box",
+   "kind": "frontline",
+   "label": "frontline box (annotation)",
+   "layer": "box",
+   "x": -6,
+   "z": -10,
+   "w": 12,
+   "h": 7
+  },
+  {
+   "id": "spawn-box",
+   "kind": "spawn",
+   "label": "spawn box (annotation)",
+   "layer": "box",
+   "x": 6,
+   "z": -15,
+   "w": 9,
+   "h": 12
+  },
+  {
+   "id": "wool-box",
+   "kind": "wool",
+   "label": "wool box (annotation)",
+   "layer": "box",
+   "x": -6,
+   "z": -30,
+   "w": 12,
+   "h": 20
+  },
+  {
+   "id": "piece",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -6,
+   "z": -10,
+   "w": 12,
+   "h": 3
+  },
+  {
+   "id": "piece-2",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -6,
+   "z": -7,
+   "w": 3,
+   "h": 2
+  },
+  {
+   "id": "piece-3",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": 3,
+   "z": -7,
+   "w": 3,
+   "h": 4
+  },
+  {
+   "id": "piece-4",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": 12,
+   "z": -15,
+   "w": 3,
+   "h": 9
+  },
+  {
+   "id": "piece-5",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": 0,
+   "z": -13,
+   "w": 6,
+   "h": 3
+  },
+  {
+   "id": "piece-6",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": 3,
+   "z": -22,
+   "w": 3,
+   "h": 9
+  },
+  {
+   "id": "piece-7",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -6,
+   "z": -17,
+   "w": 3,
+   "h": 4
+  },
+  {
+   "id": "piece-8",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -3,
+   "z": -22,
+   "w": 4,
+   "h": 3
+  },
+  {
+   "id": "piece-9",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -3,
+   "z": -16,
+   "w": 6,
+   "h": 3
+  },
+  {
+   "id": "piece-10",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -6,
+   "z": -25,
+   "w": 3,
+   "h": 3
+  },
+  {
+   "id": "wool",
+   "kind": "wool-room",
+   "label": "wool room",
+   "layer": "piece",
+   "x": -6,
+   "z": -30,
+   "w": 3,
+   "h": 5
+  },
+  {
+   "id": "spawn",
+   "kind": "spawn",
+   "label": "spawn room",
+   "layer": "piece",
+   "x": 12,
+   "z": -6,
+   "w": 3,
+   "h": 3
+  },
+  {
+   "id": "piece-11",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": 6,
+   "z": -10,
+   "w": 6,
+   "h": 3
+  },
+  {
+   "id": "piece-12",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": 1,
+   "z": -22,
+   "w": 2,
+   "h": 3
+  },
+  {
+   "id": "piece-13",
+   "kind": "piece",
+   "label": "ground piece",
+   "layer": "piece",
+   "x": -6,
+   "z": -22,
+   "w": 3,
+   "h": 5
+  },
+  {
+   "id": "buffer",
+   "kind": "buffer",
+   "label": "buffer (non-generating void marker)",
+   "layer": "piece",
+   "x": -3,
+   "z": -7,
+   "w": 6,
+   "h": 14
+  },
+  {
+   "id": "buffer-2",
+   "kind": "buffer",
+   "label": "buffer (non-generating void marker)",
+   "layer": "piece",
+   "x": -3,
+   "z": -19,
+   "w": 6,
+   "h": 3
+  }
+ ],
+ "zones": [
+  {
+   "id": "zone",
+   "x": -6,
+   "z": -5,
+   "w": 3,
+   "h": 8
+  }
+ ],
+ "other_side": "rot_180 about the origin: the other team's copy of a rectangle [x,z,w,h] is [-x-w, -z-h, w, h]. Every box and piece listed is one team's side except the mid box and the two buffers, which straddle the origin.",
+ "notes": "Read straight from the plan JSON: each piece and box is 'rect': [x, z, w, h] in plan cells (x to the right, z downward, 5 blocks a cell). The plan states four boxes: spawn, frontline, mid and wool (no hub box; the hub ground is the pieces between frontline and spawn). 'layer' separates the four annotation boxes, which the compiler ignores, from the ground pieces that are built. The plan is a hand trace of a real map, not generator output and not a teaching or mobile example: it was chosen because it is the one small plan in the repository that states a spawn, a frontline, a mid and a wool approach and is the same map as the 2025 Townside grid and the 30 Aug 2024 Townside Mini picture. Its rendering as characters is the last example of text-notation.json. Verified: the rot_180 copy of the spawn piece [12,-6,3,3] is [-15,3,3,3], which is where the render draws the second S."
+}

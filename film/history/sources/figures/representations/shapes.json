@@ -1,0 +1,393 @@
+{
+ "source": "docs/generator/model.md section 4.6 at 5df92a35 (figures) and ShapeEmitter.Emit(family, MinBox, laneWidth 2) at 5df92a35 (box coordinates, run locally; part names are CompoundParts at that commit)",
+ "unit": "cells at laneWidth 2, the smallest lane the emitter accepts, so the room is 2 x 2 and the minimum box is the one MinBox returns; the model.md figures draw one character per laneWidth, so each figure cell is 2 x 2 of these cells (the Donut's void is one cell tall here because its ring walls are one lane wide at minimum size). x to the right, z downward.",
+ "orientation": "the emitter's canonical frame: mouth (the edge that docks the host) at the top for I, L, Z, Scythe, at the bottom for U, H, Clamp, at the left for Donut",
+ "templates": {
+  "I": "entry,room",
+  "L": "entry,run,room",
+  "Z": "entry,bar,room-run,room",
+  "Scythe": "entry,entry-run,bar,room-run,room",
+  "Clamp": "entry,entry,room",
+  "U": "bar,entry,entry,room",
+  "H": "bar,entry,entry,room-run,room",
+  "Donut": "entry-bar,leg,leg,entry,room-bar,room"
+ },
+ "not_included": "Plug (an early family that no longer exists at head), Isolated (a classification, not a form), and the room-free compounds E, P, G, DoubleHole and TwoU which fill hubs and front lines",
+ "shapes": [
+  {
+   "name": "I",
+   "summary": "A straight lane that ends in the wool room: one entry bar, then the room.",
+   "first_seen": "2026-07-08",
+   "first_seen_commit": "dbe61ab0 (I/L/Z classifier term); grid form 9d75d05c 2026-07-10",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'I' (one character per corridor width)",
+   "figure_rows": [
+    "ttw",
+    "..."
+   ],
+   "box_size": {
+    "w": 2,
+    "h": 3
+   },
+   "mouth_edge": "Top",
+   "boxes": [
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 0,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "kind": "room",
+     "x": 0,
+     "z": 1,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "L",
+   "summary": "One bend: the lane runs down, turns, and ends in the room.",
+   "first_seen": "2026-07-08",
+   "first_seen_commit": "dbe61ab0; grid form 9d75d05c 2026-07-10",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'L' (one character per corridor width)",
+   "figure_rows": [
+    "t..",
+    "ttw"
+   ],
+   "box_size": {
+    "w": 5,
+    "h": 4
+   },
+   "mouth_edge": "Top",
+   "boxes": [
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "run",
+     "x": 0,
+     "z": 2,
+     "w": 3,
+     "h": 2
+    },
+    {
+     "kind": "room",
+     "x": 3,
+     "z": 2,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "Z",
+   "summary": "Two opposite bends, a staircase with no bay: entry, bar, a run down, the room.",
+   "first_seen": "2026-07-08",
+   "first_seen_commit": "dbe61ab0 (also 'Z-tetris' in the rules text of 2026-07-05, c5d1adbd); grid form 9d75d05c",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'Z' (one character per corridor width)",
+   "figure_rows": [
+    "t.",
+    "tt",
+    ".t",
+    ".w"
+   ],
+   "box_size": {
+    "w": 4,
+    "h": 8
+   },
+   "mouth_edge": "Top",
+   "boxes": [
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "bar",
+     "x": 0,
+     "z": 2,
+     "w": 4,
+     "h": 2
+    },
+    {
+     "kind": "room-run",
+     "x": 2,
+     "z": 4,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "room",
+     "x": 2,
+     "z": 6,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "Scythe",
+   "summary": "The lane drops, runs along the bottom and climbs back up to the room, wrapping an open bay beside it; it never branches.",
+   "first_seen": "2026-06-26",
+   "first_seen_commit": "11c6466f as a 10-vertex polyomino of the sketch shape library (grid oxoo/ooox); as a wool approach 9d75d05c 2026-07-10",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'Scythe' (one character per corridor width)",
+   "figure_rows": [
+    "tt.w",
+    ".t.t",
+    ".ttt"
+   ],
+   "box_size": {
+    "w": 8,
+    "h": 6
+   },
+   "mouth_edge": "Top",
+   "boxes": [
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "entry-run",
+     "x": 2,
+     "z": 0,
+     "w": 2,
+     "h": 4
+    },
+    {
+     "kind": "bar",
+     "x": 2,
+     "z": 4,
+     "w": 6,
+     "h": 2
+    },
+    {
+     "kind": "room-run",
+     "x": 6,
+     "z": 2,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "room",
+     "x": 6,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "Clamp",
+   "summary": "The wool bridges two otherwise separate bars: two legs each docking the host, the room between their tops.",
+   "first_seen": "2026-07-12",
+   "first_seen_commit": "d6b5c06e (named Clamp; the same shape was the 'U' family added in a8feaf6b on 2026-07-10 and the 'flanked' grid tt/vw/tt of 9d75d05c)",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'Clamp' (one character per corridor width)",
+   "figure_rows": [
+    "twt",
+    "t.t"
+   ],
+   "box_size": {
+    "w": 6,
+    "h": 4
+   },
+   "mouth_edge": "Bottom",
+   "boxes": [
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 0,
+     "w": 2,
+     "h": 4
+    },
+    {
+     "kind": "entry",
+     "x": 4,
+     "z": 0,
+     "w": 2,
+     "h": 4
+    },
+    {
+     "kind": "room",
+     "x": 2,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "U",
+   "summary": "Two legs meet a crossbar and the wool sits flush on the bar, between the legs' line.",
+   "first_seen": "2026-07-10",
+   "first_seen_commit": "the name U for a wool family: a8feaf6b 2026-07-10, where it meant the two-bar flanked shape that is now Clamp; the present meaning (flush on a crossbar) from d6b5c06e 2026-07-12",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'U' (one character per corridor width)",
+   "figure_rows": [
+    ".w.",
+    "ttt",
+    "t.t"
+   ],
+   "box_size": {
+    "w": 6,
+    "h": 6
+   },
+   "mouth_edge": "Bottom",
+   "boxes": [
+    {
+     "kind": "bar",
+     "x": 0,
+     "z": 2,
+     "w": 6,
+     "h": 2
+    },
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 4,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "entry",
+     "x": 4,
+     "z": 4,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "room",
+     "x": 2,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "H",
+   "summary": "Two legs meet a crossbar and the wool caps a stub (room-run) its own width, lifted off the bar.",
+   "first_seen": "2026-07-10",
+   "first_seen_commit": "77cdc57b ('H / branch'); split from U in d6b5c06e 2026-07-12",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'H' (one character per corridor width)",
+   "figure_rows": [
+    ".w.",
+    ".t.",
+    "ttt",
+    "t.t"
+   ],
+   "box_size": {
+    "w": 6,
+    "h": 8
+   },
+   "mouth_edge": "Bottom",
+   "boxes": [
+    {
+     "kind": "bar",
+     "x": 0,
+     "z": 4,
+     "w": 6,
+     "h": 2
+    },
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 6,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "entry",
+     "x": 4,
+     "z": 6,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "room-run",
+     "x": 2,
+     "z": 2,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "room",
+     "x": 2,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  },
+  {
+   "name": "Donut",
+   "summary": "A full loop of terrain that encloses a void, with the room hung off the ring's corner; entry at the left.",
+   "first_seen": "2026-07-10",
+   "first_seen_commit": "9d75d05c ('hole / donut')",
+   "figure": "docs/generator/model.md section 4.6, the figure grid of 'Donut' (one character per corridor width)",
+   "figure_rows": [
+    "tttt.",
+    ".t.t.",
+    ".tttw"
+   ],
+   "box_size": {
+    "w": 10,
+    "h": 5
+   },
+   "mouth_edge": "Left",
+   "boxes": [
+    {
+     "kind": "entry-bar",
+     "x": 2,
+     "z": 0,
+     "w": 6,
+     "h": 2
+    },
+    {
+     "kind": "leg",
+     "x": 2,
+     "z": 2,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "kind": "leg",
+     "x": 6,
+     "z": 2,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "kind": "entry",
+     "x": 0,
+     "z": 0,
+     "w": 2,
+     "h": 2
+    },
+    {
+     "kind": "room-bar",
+     "x": 2,
+     "z": 3,
+     "w": 6,
+     "h": 2
+    },
+    {
+     "kind": "room",
+     "x": 8,
+     "z": 3,
+     "w": 2,
+     "h": 2
+    }
+   ]
+  }
+ ]
+}

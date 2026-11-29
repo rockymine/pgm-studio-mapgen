@@ -1,0 +1,261 @@
+{
+ "source": "pgm-studio @ 5df92a35 (docs, tests, src), pgm-studio-mapgen @ 0f4bdda8 (film/history/sources); each example names its own path and commit",
+ "legend": [
+  {
+   "notation": "ASCII schematic, Claude chat 30 Aug 2024",
+   "char": "B, P, V, O",
+   "means": "the four wool rooms (blue team's B and P, the other team's V and O)"
+  },
+  {
+   "notation": "ASCII schematic, Claude chat 30 Aug 2024",
+   "char": "C",
+   "means": "central area"
+  },
+  {
+   "notation": "ASCII schematic, Claude chat 30 Aug 2024",
+   "char": "+ - |",
+   "means": "pathways / lanes (box-drawing); blank is void"
+  },
+  {
+   "notation": "o/x cell grid, sketch shape library plan, 26 Jun 2026",
+   "char": "o",
+   "means": "block"
+  },
+  {
+   "notation": "o/x cell grid, sketch shape library plan, 26 Jun 2026",
+   "char": "x",
+   "means": "air; top row first"
+  },
+  {
+   "notation": "t/v/w catalogue, 10 Jul 2026",
+   "char": "t",
+   "means": "terrain (walkable)"
+  },
+  {
+   "notation": "t/v/w catalogue, 10 Jul 2026",
+   "char": "v",
+   "means": "void (empty; a build zone may later span it)"
+  },
+  {
+   "notation": "t/v/w catalogue, 10 Jul 2026",
+   "char": "w",
+   "means": "wool (counts as a walkable terminus); rows read top to bottom"
+  },
+  {
+   "notation": "model.md figures from 29 Jul 2026",
+   "char": "t",
+   "means": "a cell the shape occupies"
+  },
+  {
+   "notation": "model.md figures from 29 Jul 2026",
+   "char": ".",
+   "means": "a cell it does not occupy (the void of the t/v/w catalogue)"
+  },
+  {
+   "notation": "model.md figures from 29 Jul 2026",
+   "char": "w",
+   "means": "the wool where a figure has one"
+  },
+  {
+   "notation": "PlanBoardAscii, plan board as characters, 18 Aug 2026",
+   "char": "A B C ...",
+   "means": "terrain, one letter per plan piece (the key under the grid names each)"
+  },
+  {
+   "notation": "PlanBoardAscii, plan board as characters, 18 Aug 2026",
+   "char": "+",
+   "means": "build zone"
+  },
+  {
+   "notation": "PlanBoardAscii, plan board as characters, 18 Aug 2026",
+   "char": "~",
+   "means": "water lane"
+  },
+  {
+   "notation": "PlanBoardAscii, plan board as characters, 18 Aug 2026",
+   "char": "o",
+   "means": "enclosed void; open void is a space"
+  },
+  {
+   "notation": "PlanBoardAscii, plan board as characters, 18 Aug 2026",
+   "char": "@ S W i",
+   "means": "@ spawn marker, S the spawn piece, W the wool-room piece, i iron marker; the wool marker is the currency sign"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Two-team CTW map as an ASCII schematic by Claude (letters B P V O C and box-drawing lanes)",
+   "notation": "ASCII schematic",
+   "grid": [
+    "    B---+   +---P",
+    "    |   |   |   |",
+    "    |   |   |   |",
+    "    | B |   | P |",
+    "    |   |   |   |",
+    "    |   |   |   |",
+    "    +---+---+---+",
+    "    |         |",
+    "    |    C    |",
+    "    |         |",
+    "    +---+---+---+",
+    "    |   |   |   |",
+    "    |   |   |   |",
+    "    | V |   | O |",
+    "    |   |   |   |",
+    "    |   |   |   |",
+    "    V---+   +---O"
+   ],
+   "path": "film/history/sources/early-experiments/claude-links-2026-11-28/artifact_8344cf7b.txt (pgm-studio-mapgen)",
+   "commit": "68230ef1 (file added to the repository; the artifact is from the chat of 30 Aug 2024)",
+   "date": "2024-08-30",
+   "shape": "two wool rooms per team at the far ends of two outer lanes, a cross lane, a central area"
+  },
+  {
+   "name": "Scythe as a polyomino cell grid",
+   "notation": "o/x",
+   "grid": [
+    "oxoo",
+    "ooox"
+   ],
+   "path": "docs/contracts/sketch-tool-improvements.md (section 8b, shape library catalog)",
+   "commit": "11c6466f",
+   "date": "2026-06-26",
+   "shape": "Scythe, a 10-vertex ring: the shape-library plan's 'tetris +' polyominoes"
+  },
+  {
+   "name": "Line-with-branch as a polyomino cell grid",
+   "notation": "o/x",
+   "grid": [
+    "xoxx",
+    "oooo"
+   ],
+   "path": "docs/contracts/sketch-tool-improvements.md (section 8b, shape library catalog)",
+   "commit": "11c6466f",
+   "date": "2026-06-26",
+   "shape": "line with a branch, 8 vertices"
+  },
+  {
+   "name": "Bay / scythe approach, t/v/w",
+   "notation": "t/v/w",
+   "grid": [
+    "tttv",
+    "tvtw"
+   ],
+   "path": "docs/contracts/layout-generation.md (shape table, 'bay / scythe (U)', first example)",
+   "commit": "9d75d05c",
+   "date": "2026-07-10",
+   "shape": "an open void notch beside the wool: a partial loop; the lane doubles back to the wool"
+  },
+  {
+   "name": "Hole / donut approach, t/v/w",
+   "notation": "t/v/w",
+   "grid": [
+    "ttttv",
+    "vtvtv",
+    "vtttw"
+   ],
+   "path": "docs/contracts/layout-generation.md (shape table, 'hole / donut', first example)",
+   "commit": "9d75d05c",
+   "date": "2026-07-10",
+   "shape": "terrain encloses a void: a full loop with the wool at the bottom right"
+  },
+  {
+   "name": "H / branch approach, t/v/w (the fourth H example)",
+   "notation": "t/v/w",
+   "grid": [
+    "ttvw",
+    "vtvt",
+    "tttt"
+   ],
+   "path": "docs/contracts/layout-generation.md (shape table, 'H / branch')",
+   "commit": "77cdc57b",
+   "date": "2026-07-10",
+   "shape": "terrain branches at a junction; wool attached at an arm's end"
+  },
+  {
+   "name": "Scythe figure in model.md, t . w",
+   "notation": "t . w",
+   "grid": [
+    "tt.w",
+    ".t.t",
+    ".ttt"
+   ],
+   "path": "docs/generator/model.md (section 4.6, the figure under 'The figures below are the shapes ShapeEmitter builds')",
+   "commit": "5df92a35 (head); notation with '.' from dc6f0e43, 2026-07-29",
+   "date": "2026-11-14",
+   "shape": "Scythe: tail top left, spine down, bottom bar, return leg up to the wool at top right; gated by tools/deriver/figure-check.cs"
+  },
+  {
+   "name": "Townside, traced plan drawn as characters by PlanBoardAscii (both teams, 30 x 60 cells, rot_180)",
+   "notation": "PlanBoardAscii",
+   "grid": [
+    "      |     -1         0         1     |",
+    "      | 543210987654321012345678901234 |",
+    "  -30 |          WWW                   |",
+    "  -29 |          WWW                   |",
+    "  -28 |          W¤W                   |",
+    "  -27 |          WWW                   |",
+    "  -26 |          WWW                   |",
+    "  -25 |          KKK                   |",
+    "  -24 |          KKK                   |",
+    "  -23 |          KKK                   |",
+    "  -22 |          NNNHHHHMMFFF          |",
+    "  -21 |          NNNHHHHMMFFF          |",
+    "  -20 |          NNNHHHHMMFFF          |",
+    "  -19 |          NNNooooooFFF          |",
+    "  -18 |          NNNooooooFFF          |",
+    "  -17 |          GGGooooooFFF          |",
+    "  -16 |          GGGJJJJJJFFF          |",
+    "  -15 |          GGGJJJJJJFFF      DDD |",
+    "  -14 |          GGGJJJJJJFFF      DiD |",
+    "  -13 |                EEEEEE      DDD |",
+    "  -12 |                EEEEEE      DDD |",
+    "  -11 |                EEEEEE      DDD |",
+    "  -10 |          AAAAAAAAAAAALLLLLLDDD |",
+    "   -9 |          AAAAAAAAAAAALLLLLLDDD |",
+    "   -8 |          AAAAAAAAAAAALLLLLLDDD |",
+    "   -7 |          BBBooooooCCC      DDD |",
+    "   -6 |          BBBooooooCCC      SSS |",
+    "   -5 |          +++ooooooCCC      S@S |",
+    "   -4 |          +++ooooooCCC      SSS |",
+    "   -3 |          +++oooooo+++          |",
+    "   -2 |          +++oooooo+++          |",
+    "   -1 |          +++oooooo+++          |",
+    "    0 |          +++oooooo+++          |",
+    "    1 |          +++oooooo+++          |",
+    "    2 |          +++oooooo+++          |",
+    "    3 | SSS      CCCoooooo+++          |",
+    "    4 | S@S      CCCoooooo+++          |",
+    "    5 | SSS      CCCooooooBBB          |",
+    "    6 | DDD      CCCooooooBBB          |",
+    "    7 | DDDLLLLLLAAAAAAAAAAAA          |",
+    "    8 | DDDLLLLLLAAAAAAAAAAAA          |",
+    "    9 | DDDLLLLLLAAAAAAAAAAAA          |",
+    "   10 | DDD      EEEEEE                |",
+    "   11 | DDD      EEEEEE                |",
+    "   12 | DDD      EEEEEE                |",
+    "   13 | DiD      FFFJJJJJJGGG          |",
+    "   14 | DDD      FFFJJJJJJGGG          |",
+    "   15 |          FFFJJJJJJGGG          |",
+    "   16 |          FFFooooooGGG          |",
+    "   17 |          FFFooooooNNN          |",
+    "   18 |          FFFooooooNNN          |",
+    "   19 |          FFFMMHHHHNNN          |",
+    "   20 |          FFFMMHHHHNNN          |",
+    "   21 |          FFFMMHHHHNNN          |",
+    "   22 |                   KKK          |",
+    "   23 |                   KKK          |",
+    "   24 |                   KKK          |",
+    "   25 |                   WWW          |",
+    "   26 |                   WWW          |",
+    "   27 |                   WWW          |",
+    "   28 |                   W¤W          |",
+    "   29 |                   WWW          |"
+   ],
+   "path": "output of src/PgmStudio.Pgm/Render/PlanBoardAscii.cs over tools/seeds/traced/townside.plan.json (rendered locally at 5df92a35, every=1)",
+   "commit": "5df92a35 (renderer first committed in edb7900e, 2026-08-18; plan in ced41d86)",
+   "date": "2026-11-14",
+   "shape": "the whole board: spawn S at left and right, wool rooms W at top and bottom, build zones +, enclosed voids o. Key lines of the render: A piece, B piece-2, C piece-3, D piece-4, E piece-5, F piece-6, G piece-7, H piece-8, J piece-9, K piece-10, L piece-11, M piece-12, N piece-13"
+  }
+ ]
+}
