@@ -1,0 +1,2048 @@
+{
+ "source": "research/12 §2 at commit 2c935368",
+ "decisions": [
+  "concept",
+  "layout",
+  "terrain",
+  "colour",
+  "structures",
+  "xml",
+  "finishing"
+ ],
+ "maps": [
+  {
+   "n": "1",
+   "name": "Author's fire-and-ice map, now an ice map",
+   "date": "Oct–Nov",
+   "category": "1",
+   "note": "The author's own hand-built map; no studio, no model deciding.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    },
+    "terrain": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    },
+    "colour": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha (his account: snow, stone, ice or grass, undecided)"
+    },
+    "structures": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    },
+    "xml": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha, XML none"
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha (his account: he builds it to the end)"
+    }
+   }
+  },
+  {
+   "n": "2",
+   "name": "Vauxite, Drastic Change II",
+   "date": "24 Jun",
+   "category": "1",
+   "note": "Two June maps by the author; Claude wrote one's XML.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (his account)"
+    },
+    "layout": {
+     "deciders": [],
+     "executors": [],
+     "unknown": true,
+     "text": "?"
+    },
+    "terrain": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (his account)"
+    },
+    "colour": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (his account)"
+    },
+    "structures": {
+     "deciders": [],
+     "executors": [],
+     "unknown": true,
+     "text": "?"
+    },
+    "xml": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st",
+      "br",
+      "ha"
+     ],
+     "unknown": false,
+     "text": "Drastic Change II: M (Claude wrote it as \"Cobalt Crossing\", Ruediger reviewed) / st; Vauxite: P / br then ha",
+     "basis": "Two maps in one cell: Drastic Change II is M, Vauxite is P; the lists keep the cell's order and merge the executors."
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    }
+   }
+  },
+  {
+   "n": "3",
+   "name": "Bridgid II",
+   "date": "14 Jul",
+   "category": "1",
+   "note": "Hand-skinned wild map; layout made in the browser with Ruediger.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (his account)"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br"
+     ],
+     "unknown": false,
+     "text": "P with Ruediger (his message) / br"
+    },
+    "terrain": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (his account)"
+    },
+    "colour": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    },
+    "structures": {
+     "deciders": [],
+     "executors": [],
+     "unknown": true,
+     "text": "?"
+    },
+    "xml": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br",
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P (Ruediger, his account) / br, then ha for the water lane"
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    }
+   }
+  },
+  {
+   "n": "4",
+   "name": "No Blocks Placed",
+   "date": "7 Aug",
+   "category": "2",
+   "note": "Drawn in the browser by the author and Ruediger; studio finished.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P with Ruediger (his message)"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br"
+     ],
+     "unknown": false,
+     "text": "P / br"
+    },
+    "terrain": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br",
+      "st"
+     ],
+     "unknown": false,
+     "text": "P / br, st"
+    },
+    "colour": {
+     "deciders": [],
+     "executors": [
+      "st"
+     ],
+     "unknown": true,
+     "text": "? / st"
+    },
+    "structures": {
+     "deciders": [
+      "A",
+      "P"
+     ],
+     "executors": [
+      "st",
+      "ha"
+     ],
+     "unknown": false,
+     "text": "A / st, P (Flamiix) / ha"
+    },
+    "xml": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br",
+      "st"
+     ],
+     "unknown": false,
+     "text": "P / br, st"
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    }
+   }
+  },
+  {
+   "n": "5",
+   "name": "Wandering U",
+   "date": "6 Aug",
+   "category": "3",
+   "note": "Moving wool-room concept; text description, studio base, Claude wrote the XML.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P, with Ruediger's timing (31 Jul) / –"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br"
+     ],
+     "unknown": false,
+     "text": "P (described in text, his account) / st plan at cell 1",
+     "basis": "research/12 §3.5: the layout executed in the browser (the studio plan, by whom unknown); §2 writes it as st."
+    },
+    "terrain": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A / st"
+    },
+    "colour": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A / st"
+    },
+    "structures": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A / st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M (his account: Claude wrote the XML) / st, then M",
+     "basis": "'then M' is the model writing the variables and stops by hand; not an executor code, so only st is listed."
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": true,
+     "text": "?"
+    }
+   }
+  },
+  {
+   "n": "6",
+   "name": "Base 2-Island",
+   "date": "2 Jul",
+   "category": "3",
+   "note": "Test seed: the author's squared-paper drawing, typed in by Opus.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P / –"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P / M-writes, st",
+     "basis": "M-writes: the model wrote the seed JSON; the executor codes have no entry for it, so only st is listed."
+    },
+    "terrain": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P / st"
+    },
+    "colour": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A defaults / st"
+    },
+    "structures": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P / st"
+    },
+    "xml": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": true,
+     "text": "P / st, XML ?",
+     "basis": "research/12 §3.6: who wrote the map.xml is not recorded; P placed the markers."
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    }
+   }
+  },
+  {
+   "n": "7",
+   "name": "Kuusepuu CTC",
+   "date": "27 Jul",
+   "category": "3",
+   "note": "An older map with a cake objective; Claude credited for the conversion.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P and Ruediger (designed 17–18 Jul)"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (old map)"
+    },
+    "terrain": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (old map)"
+    },
+    "colour": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (old map)"
+    },
+    "structures": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (old map)"
+    },
+    "xml": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "executors_unknown": true,
+     "text": "M (\"CTC conversion\"), Ruediger (\"XML\") / ?"
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    }
+   }
+  },
+  {
+   "n": "8",
+   "name": "Millrace",
+   "date": "30 Aug – 2 Sep",
+   "category": "3",
+   "note": "The author's sketched basin; Opus drafted, he and Ruediger finished by hand.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br"
+     ],
+     "unknown": false,
+     "text": "P / br"
+    },
+    "layout": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "br"
+     ],
+     "unknown": false,
+     "text": "P / br"
+    },
+    "terrain": {
+     "deciders": [
+      "M",
+      "A",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, A / st; P kept"
+    },
+    "colour": {
+     "deciders": [
+      "M",
+      "A",
+      "P"
+     ],
+     "executors": [
+      "st",
+      "ha"
+     ],
+     "unknown": false,
+     "text": "M, A / st then P / ha"
+    },
+    "structures": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st",
+      "ha"
+     ],
+     "unknown": false,
+     "text": "M then P / ha",
+     "basis": "research/12 §3.8: studio first, then hands (houses, trees redone by hand); §2 gives ha only."
+    },
+    "xml": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st",
+      "ha"
+     ],
+     "unknown": false,
+     "text": "M / st, then P (Ruediger, his account)",
+     "basis": "research/12 §3.8: studio export, then hands on the XML; §2 gives st only."
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [
+      "ha"
+     ],
+     "unknown": false,
+     "text": "P / ha"
+    }
+   }
+  },
+  {
+   "n": "9",
+   "name": "Slipway",
+   "date": "28–29 Aug",
+   "category": "3",
+   "note": "Harbour DTM with a ship and balloon; the author's phone-drawn plan.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (ship and balloon harbour DTM)"
+    },
+    "layout": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (a phone-drawn plan), after M's first was rejected"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "colour": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, P rulings / st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M (made things, scripted) / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, P renamed and moved one / st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    }
+   }
+  },
+  {
+   "n": "10",
+   "name": "Goldhollow",
+   "date": "12 Aug",
+   "category": "4",
+   "note": "One of the first fifteen: sand desert with two monuments, seed 41.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M, spec"
+    },
+    "layout": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A / st (seed 41)"
+    },
+    "terrain": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A / st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M words / st"
+    },
+    "structures": {
+     "deciders": [
+      "M",
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A / st",
+     "basis": "research/12 §3.9: the model states the counts, the algorithm places them."
+    },
+    "xml": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A retarget / st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none; review in words"
+    }
+   }
+  },
+  {
+   "n": "11",
+   "name": "Hollowmarch",
+   "date": "Aug; revised 5 Sep",
+   "category": "4",
+   "note": "Composer layout with model spec; relief removed on the author's word.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M"
+    },
+    "layout": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A (composer, seed 1233) / st"
+    },
+    "terrain": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, then M to P's rulings / st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "xml": {
+     "deciders": [],
+     "executors": [
+      "st"
+     ],
+     "unknown": true,
+     "text": "st"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P rulings, M / st"
+    }
+   }
+  },
+  {
+   "n": "12",
+   "name": "Sootcombe",
+   "date": "28–29 Sep",
+   "category": "4",
+   "note": "Composed plan 12, seed 21; refined by the author's notes.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M (within \"two unlike boards\")"
+    },
+    "layout": {
+     "deciders": [
+      "A",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A (composed plan 12, seed 21), then P by notes / st"
+    },
+    "terrain": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, P by notes / st"
+    },
+    "colour": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, P by notes / st"
+    },
+    "structures": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, P by notes / st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P notes, M / st"
+    }
+   }
+  },
+  {
+   "n": "13",
+   "name": "Sunspit",
+   "date": "16 Aug; rebuilt 5 Sep",
+   "category": "5",
+   "note": "Beach and sea-split shores; model shape under the author's theme.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P theme (\"summer and beach\"), M shape"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M under P's colour rule / st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "xml": {
+     "deciders": [
+      "A"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "A from M's placements / st"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P review, M / st"
+    }
+   }
+  },
+  {
+   "n": "14",
+   "name": "Overwall",
+   "date": "25 Aug",
+   "category": "5",
+   "note": "Labyrinth of pillars with twelve-wide passages and a river.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (his account; a detailed structural brief)"
+    },
+    "layout": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "P (12-wide passages), M (grid) / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "P (\"ordinary stone, few colours\"), M / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none (his account)"
+    }
+   }
+  },
+  {
+   "n": "15",
+   "name": "Aerie",
+   "date": "25 Aug",
+   "category": "5",
+   "note": "Free-brief mixed map of crags over void; judged unplayable.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M (free brief: \"surprises me\")"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st (his account: unplayable)"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    }
+   }
+  },
+  {
+   "n": "16",
+   "name": "Alderfen Holm",
+   "date": "2 Sep",
+   "category": "5",
+   "note": "Swamp DTC from a player's prompt and the author's material list.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "a player's prompt, P's material list"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M to P's list / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M to P's list / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M (four cores) / st"
+    },
+    "finishing": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    }
+   }
+  },
+  {
+   "n": "16a",
+   "name": "Interchange",
+   "date": "25 Aug",
+   "category": "5",
+   "note": "Liminal DTM from a friend's prompt; the author set size and monuments.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "a friend's \"Liminal DTM\" prompt, adopted whole; P set size and monument count"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M (five a team, P's number) / st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    }
+   }
+  },
+  {
+   "n": "17",
+   "name": "Kilnholt Cut",
+   "date": "12 Sep",
+   "category": "5",
+   "note": "Quarry map with a hollow causeway; the author asked for underground passages.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M (place), P asked for \"underground passages\""
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M (slope bands per P's rule) / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M (the hollow causeway) / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [
+      "st"
+     ],
+     "unknown": true,
+     "text": "st"
+    }
+   }
+  },
+  {
+   "n": "18",
+   "name": "Whinberry Ring",
+   "date": "12 Sep",
+   "category": "5",
+   "note": "Composer seed 18 reshaped by the model on a spoken brief.",
+   "cells": {
+    "concept": {
+     "deciders": [],
+     "executors": [],
+     "unknown": true,
+     "text": "?"
+    },
+    "layout": {
+     "deciders": [
+      "A",
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "A seed 18, M edits / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "A",
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "A, M / ms, st"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "P feedback, M / ms, st"
+    }
+   }
+  },
+  {
+   "n": "19",
+   "name": "Mirkholt",
+   "date": "14 Sep",
+   "category": "5",
+   "note": "Dark wet wood board within the author's ground family and objectives.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M within P's ground family and objective kinds"
+    },
+    "layout": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, then P (fronts, zone, lane) / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "xml": {
+     "deciders": [],
+     "executors": [
+      "st"
+     ],
+     "unknown": true,
+     "text": "st"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P rulings, M / st"
+    }
+   }
+  },
+  {
+   "n": "20",
+   "name": "Scarbutte",
+   "date": "24 Sep",
+   "category": "5",
+   "note": "Terrain-only destroy boards, about four, from a flat plan.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "M within P's \"terrain only, destroy, about four\""
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M from P's method / st"
+    },
+    "terrain": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M, P reviews / st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "none, later M (27 Sep) / st",
+     "basis": "No colour at first; the model added it on 27 September, so the cell is coded M and not none."
+    },
+    "structures": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    }
+   }
+  },
+  {
+   "n": "21",
+   "name": "Gypsum Reach",
+   "date": "28 Sep –",
+   "category": "5",
+   "note": "Pale desert lane; 77 notes from the author over five rounds.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "terrain": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st",
+     "basis": "research/12 §3.10: the model states relief, the author ruled on it by notes."
+    },
+    "colour": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st, P notes"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / st"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P notes, M / st"
+    }
+   }
+  },
+  {
+   "n": "21a",
+   "name": "Delverdale, Whitstone Weald",
+   "date": "27 Sep",
+   "category": "5",
+   "note": "Large two-wool CTW and DTM from the author's prompt to an administrator.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (prompt: ~32 a team, CTW and DTM, terrain, trees, houses, an underground layer, two large end-stone monuments, two wools, no compose plan)"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms",
+      "st"
+     ],
+     "unknown": false,
+     "text": "M / ms, st"
+    },
+    "xml": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "st"
+     ],
+     "unknown": false,
+     "text": "P counts, M / st"
+    },
+    "finishing": {
+     "deciders": [],
+     "executors": [],
+     "unknown": false,
+     "none": true,
+     "text": "none"
+    }
+   }
+  },
+  {
+   "n": "22",
+   "name": "Riftwater",
+   "date": "7 Oct",
+   "category": "6a",
+   "note": "First freeform board: a rift valley written as scripts.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P ingredients and mode, M the board (his account: P nothing)"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "P review, M / ms"
+    }
+   }
+  },
+  {
+   "n": "23",
+   "name": "Coldstore",
+   "date": "22 Oct",
+   "category": "6a",
+   "note": "Bunker quarter from the author's signed concept world, built by scripts.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (concept world with 44 signs)"
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms (pgmvox)"
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / ms"
+    },
+    "finishing": {
+     "deciders": [
+      "P",
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "P two reviews, M / ms"
+    }
+   }
+  },
+  {
+   "n": "24",
+   "name": "Cedar Crossing",
+   "date": "10 Aug",
+   "category": "6b",
+   "note": "arcadeboss's destroy map made with SuperGrok and its own pipeline.",
+   "cells": {
+    "concept": {
+     "deciders": [
+      "M",
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "Grok (\"concept and name came from the AI\"), from P's (arcadeboss's) overview",
+     "basis": "research/12 §3.14 names the person's essay and suggestions as the concept credit; §2 puts Grok first."
+    },
+    "layout": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / Grok's pipeline",
+     "basis": "Grok's pipeline is read as a model script (§1 lists a Grok script under it)."
+    },
+    "terrain": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / Grok's",
+     "basis": "As layout."
+    },
+    "colour": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / Grok's",
+     "basis": "As layout."
+    },
+    "structures": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M / Grok's",
+     "basis": "As layout."
+    },
+    "xml": {
+     "deciders": [
+      "M"
+     ],
+     "executors": [
+      "ms"
+     ],
+     "unknown": false,
+     "text": "M (\"XML\") / Grok's",
+     "basis": "As layout."
+    },
+    "finishing": {
+     "deciders": [
+      "P"
+     ],
+     "executors": [],
+     "unknown": false,
+     "text": "P (arcadeboss), over a hundred tested zips"
+    }
+   }
+  }
+ ]
+}
