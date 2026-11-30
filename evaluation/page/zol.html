@@ -1,0 +1,40 @@
+<p>Eine Bauzone soll Void zwischen Landstücken überbrückbar machen. Wo das Gelände das Land schon verbindet, überbrückt sie nichts. Du hast das an <code>marlstone_steps</code> benannt. Gezählt sind 62 solche Zonen auf 39 Maps. Alle sind Kandidaten, kein Urteil.</p>
+
+<h3>Wie gezählt wurde</h3>
+<p>Eine Zone überbrückt nichts, wenn jedes begehbare Landstück, das sie berührt, dasselbe Landstück ist. Land ist der Boden, den das Studio als begehbar liest, mit jedem Aufstieg und einem Sprung aus dem Lauf, aber ohne gesetzten Block. Wool-Raum-Freigaben für ein Team und ein Material zählen nicht als Zone. Daraus ergeben sich zwei Arten.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Art</th><th>Was sie ist</th><th class="num">Zonen</th><th class="num">Maps</th></tr></thead><tbody>
+  <tr><td>Auf Land</td><td>Mehr als die Hälfte der Zone liegt über Land, und keine Querung über ihr Void spart Laufweg.</td><td class="num">25</td><td class="num">22</td></tr>
+  <tr><td>Abkürzung</td><td>Die Zone liegt über einem Spalt, um den das Land herumführt. Die Querung spart mindestens zehn Blöcke Laufweg.</td><td class="num">37</td><td class="num">19</td></tr>
+</tbody></table></div>
+<p>Die Zählung liest <code>marlstone_steps</code> so, wie du es beschrieben hast. Die Map ist ein Landstück von Ende zu Ende. Die Mittelzone bei x −70 bis 69, z −10 bis 9 fällt unter „auf Land“; ihre 17 % Void liegen an den beiden Enden jenseits der Küste. Die vier Schluchtzonen bei x ±25 bis 35 fallen unter „Abkürzung“: Querungen von 8 bis 10 Blöcken gegen Umwege von 25 bis 35. Dein erster und dein letzter Satz landen also in verschiedenen Arten und lassen sich getrennt beurteilen.</p>
+<p>Geprüft wurden 290 Zonen ab 25 Spalten auf 197 Maps, ohne die Rekonstruktionen. Von den 33 Maps, die ein einziges Landstück sind, haben 31 eine gemeldete Zone.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th></th><th class="num">Auf Land (Zonen / Maps)</th><th class="num">Abkürzung (Zonen / Maps)</th><th class="num">Maps gemeldet / mit Zone</th></tr></thead><tbody>
+  <tr><td>ctw</td><td class="num">8 / 6</td><td class="num">27 / 12</td><td class="num">16 / 83</td></tr>
+  <tr><td>dtcm</td><td class="num">15 / 14</td><td class="num">10 / 7</td><td class="num">21 / 92</td></tr>
+  <tr><td>koth</td><td class="num">1 / 1</td><td class="num">0</td><td class="num">1 / 1</td></tr>
+  <tr><td>mixed</td><td class="num">1 / 1</td><td class="num">0</td><td class="num">1 / 21</td></tr>
+  <tr><td>August 2026</td><td class="num">13 / 12</td><td class="num">17 / 10</td><td class="num">21 / 83</td></tr>
+  <tr><td>September 2026</td><td class="num">12 / 10</td><td class="num">16 / 8</td><td class="num">17 / 104</td></tr>
+  <tr><td>Oktober 2026</td><td class="num">0</td><td class="num">4 / 1</td><td class="num">1 / 10</td></tr>
+</tbody></table></div>
+<p>„Auf Land“ ist fast eine einzige Familie: Opus-5-Maps vom 13. August bis 14. September, elf davon <code>dtcm</code>, je mit einer breiten Mittelzone über einem Stück. Auf 24 der 25 Zonen darf das Land daneben auch ohne die Zone schon bearbeitet werden. Fable 5.1, Sonnet 5.5, die Läufe 3 bis 5 und die Freeform-Bibliothek haben keine solche Zone.</p>
+
+<h3>Woher es kommt</h3>
+<p>45 der 62 Zonen stehen schon so im Plan. Bei „auf Land“ sind es 24 von 25; die letzte hat keine Plandatei. Bei „Abkürzung“ kommen 21 aus dem Plan, 10 wurden erst nach dem Plan zu einem Landstück verbunden und 6 haben keinen Plan.</p>
+
+<h3>Was das Studio heute sagt</h3>
+<ul>
+  <li><b>Keine Regel fragt danach.</b> Das Studio nennt 270 Regeln; die zu Bauzonen und Bearbeitungszonen stellen alle andere Fragen.</li>
+  <li><b><span class="rule">BZ12</span> nimmt Bauzonen ausdrücklich aus.</b> Es ist die einzige Regel gegen eine Zone über Boden, und ihr Text sagt, eine gewöhnliche Bauzone dürfe Gelände absichtlich überlappen.</li>
+  <li><b>Das Modell des Studios nennt die Abkürzung gewollt.</b> <code>docs/generator/model.md</code> §6.2 führt Kerbe und Trennschnitt als Dinge, die wie Schäden aussehen und keine sind.</li>
+</ul>
+
+<h3>Fünf Fragen dazu</h3>
+<div class="q" data-q="zol-ueberall"><p><b>Jede Zone auf verbundenem Land:</b> Ist jede solche Zone ein Fehler, oder nur dort, wo die ganze Map ein Landstück ist? Das trifft 19 der 22 Maps. Auf <code>sable_reach</code>, <code>sootcombe</code> und <code>sandscar_complex</code> hat die Map 3 oder 4 Landstücke, und nur das Land unter dieser Zone ist schon verbunden.</p><textarea id="q-zol-ueberall" aria-label="Antwort: Jede Zone auf verbundenem Land" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="zol-rotation"><p><b>Gewollte Rotationsstellen:</b> Was heißt das für die Schluchtzonen? Entweder soll man den Spalt umlaufen, und eine Zone darüber hebt ihn auf. Oder die Zone über dem Spalt ist selbst die Stelle zum Rotieren.</p><textarea id="q-zol-rotation" aria-label="Antwort: Gewollte Rotationsstellen" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="zol-umweg"><p><b>Umweg:</b> Gibt es einen Umweg, ab dem eine Abkürzungszone nötig ist? <code>emberhowe</code> Zone 4 quert 20 Blöcke gegen 145 Blöcke Umweg, <code>medlock_drift</code> Zone 3 quert 5 gegen 17.</p><textarea id="q-zol-umweg" aria-label="Antwort: Umweg" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="zol-mitte"><p><b>KOTH-Hügel und Destroy-Mitten:</b> Zählt eine Zone, die einen Hügel oder eine Mitte bebaubar macht? <code>basaltmere</code> deckt genau seinen Hügel, die elf <code>dtcm</code>-Mitten decken Land, das ohnehin bearbeitet werden darf.</p><textarea id="q-zol-mitte" aria-label="Antwort: KOTH-Hügel und Destroy-Mitten" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="zol-sprung"><p><b>Nur per Sprung verbunden:</b> Gilt Land als verbunden, wenn man den Spalt nur springen kann? Das betrifft <code>tallow_weirgate</code> Zonen 1 und 2, <code>undercroft</code> Zone 1 und <code>haiku_ctw_rush</code> Zone 1.</p><textarea id="q-zol-sprung" aria-label="Antwort: Nur per Sprung verbunden" placeholder="Antwort"></textarea><div class="saved"></div></div>
+
+<h3>Die Ausschnitte</h3>
+<p>Je Map ein Bild, die Maps mit einer Zone auf Land zuerst, die größten vorn. Oben die ganze Map mit nummerierten Zonen, darunter bis zu vier Zonen als Ausschnitt. Rot umrandet ist eine Zone auf Land, gelb eine Abkürzung; die weiße Linie zeigt die gemessene Querung. Schraffiert sind Zonenspalten ohne Land. Das Land ist je Landstück in einer Farbe getönt, eine einfarbige Map ist also ein Landstück. Ein Klick öffnet das Bild in voller Größe.</p>

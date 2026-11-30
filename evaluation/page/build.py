@@ -184,6 +184,34 @@ if (ez_dir / 'candidates.csv').exists():
     ez_cards.sort(key=lambda c: -c['columns'])
 (OUT / 'data/ez2.json').write_text(json.dumps(ez_cards, ensure_ascii=False))
 
+# ---------------------------------------------------------------- zones on joined land (candidates, one card per flagged map)
+zol_dir = EVAL / 'sweep/zone-on-land'
+zol_cards = []
+if (zol_dir / 'candidates.csv').exists():
+    (OUT / 'zol').mkdir(exist_ok=True)
+    zmaps = collections.OrderedDict()
+    for c in csv.DictReader(open(zol_dir / 'candidates.csv')):
+        if c.get('flagged') == 'yes':
+            zmaps.setdefault((c['mode'], c['map']), []).append(c)
+    KEEP = ['zone', 'verdict', 'x_min', 'x_max', 'z_min', 'z_max', 'area', 'void_share', 'map_landmasses',
+            'crossing_len', 'walk_round', 'saving', 'plan_origin']
+    for (mode, mp), cs in zmaps.items():
+        img = zol_dir / f'img/{mode}-{mp}.jpg'
+        if img.exists():
+            shutil.copy(img, OUT / 'zol' / img.name)
+        on_land = [c for c in cs if c['verdict'] == 'on land']
+        zol_cards.append(dict(
+            id=f'{mode}-{mp}', mode=mode, map=mp, date=cs[0].get('built', ''), builder=cs[0].get('builder', ''),
+            img=f'zol/{img.name}' if img.exists() else '',
+            kinds=', '.join(f'{n}× {k}' for k, n in (('auf Land', len(on_land)), ('Abkürzung', len(cs) - len(on_land))) if n),
+            rank=(0 if on_land else 1, -max(int(float(c['area'] or 0)) for c in (on_land or cs))),
+            patches=[{k: c.get(k, '') for k in KEEP} for c in cs]))
+    zol_cards.sort(key=lambda c: c['rank'])
+    for c in zol_cards:
+        del c['rank']
+(OUT / 'data/zol.json').write_text(json.dumps(zol_cards, ensure_ascii=False))
+ZOL_TEXT = (HERE / 'zol.html').read_text() if (HERE / 'zol.html').exists() else ''
+
 # ---------------------------------------------------------------- pilot (when the agent has finished)
 pilot_readme = EVAL / 'look-judge-pilot/README.md'
 PILOT = (HERE / 'pilot.html').read_text() if (HERE / 'pilot.html').exists() else (
@@ -221,8 +249,7 @@ subs = {
     'FAULTS_CHART': faults_chart(), 'CONS_CHART': cons_chart(), 'N_CONS': str(len(cons)),
     'N_READABLE': str(st_tot['readable']), 'N_REFUSED': str(st_tot['refused']),
     'EZ2_MAPS': str(next(s['failing'] for s in sweep if s['id'] == 'EZ2')),
-    'EZ_TEXT': EZ_TEXT, 'PILOT': PILOT,
-    'EZ_READY': 'true' if ez_cards else 'false',
+    'EZ_TEXT': EZ_TEXT, 'ZOL_TEXT': ZOL_TEXT, 'PILOT': PILOT,
 }
 for k, v in subs.items():
     tmpl = tmpl.replace('{{' + k + '}}', v)
@@ -231,6 +258,6 @@ assert '{{' not in tmpl, tmpl[tmpl.index('{{'):][:60]
 imgs = sorted(p.name for p in (OUT / 'img').iterdir())
 files = sorted(str(p.relative_to(OUT)) for p in OUT.rglob('*') if p.is_file() and p.name != 'index.html' and not p.name.startswith('_'))
 (HERE / 'files.json').write_text(json.dumps({f: f for f in files}))
-print(f'page {len(tmpl)//1024} KB; files {len(files)}; pairs {len(pairs)}; ez2 cards {len(ez_cards)}; images {len(imgs)}; faults {len(faults)}; constraints {len(cons)}')
+print(f'page {len(tmpl)//1024} KB; files {len(files)}; pairs {len(pairs)}; ez2 cards {len(ez_cards)}; zol cards {len(zol_cards)}; images {len(imgs)}; faults {len(faults)}; constraints {len(cons)}')
 for s in sweep:
     print(' ', s['id'], s['asked'], s['failing'], s['items'])

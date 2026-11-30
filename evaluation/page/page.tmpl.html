@@ -122,12 +122,12 @@ footer code{word-break:break-word}
 <header class="top"><div class="wrap">
   <div class="eyebrow">pgm-studio-mapgen · Evaluation</div>
   <h1>Was an den Maps der Agenten prüfbar ist, und was nicht</h1>
-  <p class="lede">Vier Untersuchungen vom 30. November 2026: jede vorhandene Prüfung über alle Maps im Repository, ein Katalog der dokumentierten Fehler, eine Liste dessen, was den Möglichkeitsraum begrenzt, und die Literatur zu Evaluations-Schleifen.</p>
+  <p class="lede">Untersuchungen vom 30. November 2026: jede vorhandene Prüfung über alle Maps im Repository, ein Katalog der dokumentierten Fehler, eine Liste dessen, was den Möglichkeitsraum begrenzt, und die Literatur zu Evaluations-Schleifen. Dazu deine Urteile zu den Build-Zone-Lücken und die Regel, die aus ihnen folgt.</p>
   <div class="stand">Stand: pgm-studio 5df92a35 · pgm-studio-mapgen 693f8c29 · eigenes Studio im Container, nichts auf pgmstudio.de · nichts im Spiel nachgeprüft</div>
 </div></header>
 
 <nav class="bar" aria-label="Abschnitte"><div class="wrap">
-  <a href="#kurz">Kurzfassung</a><a href="#pruefung">Fehlerprüfung</a><a href="#luecken">Build-Zone-Lücken</a><a href="#historie">Fehler aus der Historie</a><a href="#grenzen">Einschränkungen</a><a href="#aussehen">Aussehen</a><a href="#literatur">Literatur</a><a href="#schritte">Nächste Schritte</a><a href="#fragen">Fragen</a>
+  <a href="#kurz">Kurzfassung</a><a href="#pruefung">Fehlerprüfung</a><a href="#luecken">Build-Zone-Lücken</a><a href="#zonen">Bauzonen auf Land</a><a href="#historie">Fehler aus der Historie</a><a href="#grenzen">Einschränkungen</a><a href="#aussehen">Aussehen</a><a href="#literatur">Literatur</a><a href="#schritte">Nächste Schritte</a><a href="#fragen">Fragen</a>
 </div></nav>
 
 <main><div class="wrap">
@@ -135,7 +135,7 @@ footer code{word-break:break-word}
 <section id="kurz">
   <h2>Kurzfassung</h2>
   <div class="kurz">
-    <div><b>Zwei der drei genannten Fehler sind Geschichte, einer nicht.</b><span>Obsidian-Monumente über drei Blöcke und unzerstörbare Ziele sitzen fast nur auf den frühesten Maps. Die Build-Zone, die ihre Insel nicht erreicht, findet sich auf {{EZ2_MAPS}} Maps bis in den Oktober.</span></div>
+    <div><b>Zwei der drei genannten Fehler sind Geschichte, einer nicht.</b><span>Obsidian-Monumente über drei Blöcke und unzerstörbare Ziele sitzen fast nur auf den frühesten Maps. Die Build-Zone, die ihre Insel nicht erreicht, findet sich bis in den Oktober: nach deinen Urteilen an 221 Stellen auf 54 Maps.</span></div>
     <div><b>Das Studio kann eine fertige Map nicht beurteilen.</b><span>Die Prüfungen hängen am Bauvorgang. Für eine importierte oder ältere Map gibt es keine Route, die sie stellt; eine Regel steht nur in der Dokumentation.</span></div>
     <div><b>Am Aussehen scheitert nichts.</b><span>Von {{N_CONS}} Einschränkungen lehnt keine wegen des Aussehens ab. Leere, Baumdichte, Maßstab und Lage der Ziele fand bisher immer nur ein Mensch.</span></div>
     <div><b>Die Gleichförmigkeit kommt auch aus den Anweisungen.</b><span>Die Briefs beschreiben 4 von 21 Geländeoperationen und geben je Finish-Entscheidung ein Beispiel, das jede Map kopiert.</span></div>
@@ -165,7 +165,7 @@ footer code{word-break:break-word}
 
 <section id="luecken">
   <h2>Build-Zone-Lücken</h2>
-  <p>Die Regel <span class="rule">EZ2</span> meldet einen Void-Streifen von weniger als zehn Blöcken zwischen Küste und Bauregion. Sie schlägt auf {{EZ2_MAPS}} Maps an. Studio-Maps wurden danach bisher nie gefragt, weil der Vorab-Check die Regel überspringt, sobald eine Skizze gezeichnet ist.</p>
+  <p>Die Regel <span class="rule">EZ2</span> meldet einen Void-Streifen von weniger als zehn Blöcken zwischen Küste und Bauregion. Sie schlägt auf {{EZ2_MAPS}} Maps an; nach deinen Urteilen bleiben 54. Studio-Maps wurden danach bisher nie gefragt, weil der Vorab-Check die Regel überspringt, sobald eine Skizze gezeichnet ist.</p>
   {{EZ_TEXT}}
   <div id="gallery">
     <p class="pending" id="gpending">Die Bildausschnitte werden gerade erzeugt: je Map eine Übersicht mit nummerierten Stellen und ein Ausschnitt je Stelle. Sobald sie da sind, kannst du hier zu jeder Map ein Urteil und eine Notiz hinterlassen.</p>
@@ -175,6 +175,20 @@ footer code{word-break:break-word}
       <span class="savestate" id="savestate"></span>
     </div>
     <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="zonen">
+  <h2>Bauzonen auf zusammenhängendem Land</h2>
+  {{ZOL_TEXT}}
+  <div id="zgallery">
+    <p class="pending" id="zpending">Die Ausschnitte fehlen noch.</p>
+    <div class="gtools" id="ztools" hidden>
+      <label><input type="checkbox" id="zonlyopen"> nur Maps ohne Urteil</label>
+      <span id="zcount"></span>
+      <span class="savestate"></span>
+    </div>
+    <div class="cards" id="zcards"></div>
   </div>
 </section>
 
@@ -286,7 +300,8 @@ footer code{word-break:break-word}
   <p>Einzeln und der Reihe nach, die gröbsten Fehler zuerst, und nur mit den Maps aus dem eigenen Repository.</p>
   <ol class="steps">
     <li><b>Das Studio lernt, eine fertige Map zu beurteilen.</b><p>Eine Route wendet jede anwendbare Regel auf eine gespeicherte oder importierte Map an, ohne sie neu zu bauen. Erst damit wird aus einem gefundenen Fehler eine Prüfung, die über alle Maps laufen kann.</p></li>
-    <li><b>Die groben Fehler werden einzeln zu Prüfungen.</b><p>Vorgeschlagene Reihenfolge: das Monument ohne sein Material, das noch keinen Code hat; das Obsidian-Monument auf Maps, die nicht das Studio gebaut hat; das Ziel, das die Blockregeln schützen; die Build-Zone-Lücke, sobald du die Ausschnitte beurteilt hast. Dort muss zuerst die Regel selbst stimmen: Sie liegt auf 81 von 301 Stellen falsch, und für gezeichnete Maps wird sie gar nicht gestellt.</p></li>
+    <li><b>Die Build-Zone-Lücke wird die erste Prüfung.</b><p>Sie ist der erste Fehler mit einer Regel, die an deinen Urteilen gemessen ist: 62 von 64. Vorschlag: Die korrigierte Regel kommt ins Studio und wird auch für gezeichnete Maps gestellt, wo sie heute übersprungen wird. Vorher brauchen die vier Fragen bei den Lücken eine Antwort.</p></li>
+    <li><b>Danach die übrigen groben Fehler, einzeln.</b><p>Die Bauzone auf zusammenhängendem Land, sobald du die Ausschnitte beurteilt hast; das Monument ohne sein Material, das noch keinen Code hat; das Obsidian-Monument auf Maps, die nicht das Studio gebaut hat; das Ziel, das die Blockregeln schützen.</p></li>
     <li><b>Der Lauf über alle Maps wird wiederholbar.</b><p>Nach jeder Änderung am Studio zeigt er, auf welchen Maps eine Prüfung anschlägt. Heute brauchte er Wegwerf-Skripte.</p></li>
     <li><b>Die Anweisungen werden korrigiert.</b><p>Die 14 Widersprüche beheben, die 17 ungenutzten Geländeoperationen beschreiben, mehr als ein Beispiel je Finish-Entscheidung geben. Jeder Punkt für sich, mit einem Lauf davor und danach.</p></li>
     <li><b>Aussehen: erst der Test, dann deine Urteile.</b><p>Wenn der Paarvergleich trägt, entscheidest du 100 bis 200 Paare selbst. An deinen Urteilen wird ein Bewerter gemessen, nicht umgekehrt.</p></li>
@@ -302,7 +317,7 @@ footer code{word-break:break-word}
 
 <section id="fragen">
   <h2>Fragen an dich</h2>
-  <p>Die Frage zu den Build-Zone-Lücken beantwortest du am besten oben an den Ausschnitten. Zu den drei anderen kannst du hier eine Antwort hinterlassen oder sie im Chat geben.</p>
+  <p>Die Fragen zu den Build-Zone-Lücken und zu den Bauzonen auf Land stehen oben bei ihren Ausschnitten. Zu den drei anderen kannst du hier eine Antwort hinterlassen oder sie im Chat geben.</p>
   <div class="q" data-q="blastworks"><p><b>Blastworks:</b> Sollen die Endstein-Dachtüren unzerstörbar sein, etwa bis zu einem Moduswechsel? Die Blockregeln lehnen das Abbauen in allen 100 Spalten ab.</p><textarea id="q-blastworks" aria-label="Antwort zu Blastworks" placeholder="Antwort"></textarea><div class="saved"></div></div>
   <div class="q" data-q="siegel"><p><b>Große Siegel:</b> Sollen die Endstein-Siegel mit 300 Blöcken auf Blastworks und je 530 auf Coldstore und Frostvault bleiben? Sie brechen keine Regel, weil die Grenze nur für Obsidian gilt.</p><textarea id="q-siegel" aria-label="Antwort zu großen Siegeln" placeholder="Antwort"></textarea><div class="saved"></div></div>
   <div class="q" data-q="erreichbar"><p><b>Erreichbarkeit auf Freeform-Maps:</b> Neun Oktober-Maps haben Spawns oder Ziele, die das Studio nicht zu Fuß erreicht. Zählt das als Fehler, obwohl das Studio Türen und Portale nicht modelliert?</p><textarea id="q-erreichbar" aria-label="Antwort zur Erreichbarkeit" placeholder="Antwort"></textarea><div class="saved"></div></div>
@@ -336,12 +351,20 @@ footer code{word-break:break-word}
 
 <script>
 (function(){
-  var EZ_READY = {{EZ_READY}};
-  var db = null, state = {ez2:{}, fragen:{}}, chains = {}, cards = [];
+  var GALLERIES = [
+    {col:"ez2", json:"data/ez2.json", host:"cards", tools:"gtools", pending:"gpending", only:"onlyopen", count:"gcount",
+     unit:["Stelle","Stellen"], alt:"Übersicht und Ausschnitte der Lücken auf ", details:"Koordinaten der Stellen",
+     placeholder:"Was ist hier der Fehler? Stellen bitte mit Nummer nennen.", cards:[]},
+    {col:"zol", json:"data/zol.json", host:"zcards", tools:"ztools", pending:"zpending", only:"zonlyopen", count:"zcount",
+     unit:["Zone","Zonen"], alt:"Übersicht und Ausschnitte der Bauzonen auf ", details:"Koordinaten der Zonen",
+     placeholder:"Welche Zonen sind überflüssig, welche gewollt? Bitte mit Nummer nennen.", cards:[]}
+  ];
+  var db = null, state = {ez2:{}, zol:{}, fragen:{}}, chains = {};
   var $ = function(id){ return document.getElementById(id); };
   var VERDICTS = [["fehler","Echter Fehler"],["kein-fehler","Kein Fehler"],["unklar","Unklar"]];
+  var HIDE = ["mode","map","picture","builder","built","board","in_cutout"];
 
-  function setSaveState(t){ var el = $("savestate"); if(el) el.textContent = t; }
+  function setSaveState(t){ document.querySelectorAll(".savestate").forEach(function(el){ el.textContent = t; }); }
 
   function save(col, id, patch){
     if(!db) return Promise.reject(new Error("no db"));
@@ -354,29 +377,32 @@ footer code{word-break:break-word}
     chains[key] = (chains[key] || Promise.resolve()).catch(function(){}).then(function(){ return db.doc(key).set(cur); });
     return chains[key];
   }
+  function saved(pr){ pr.then(function(){ setSaveState("gespeichert"); }, function(){ setSaveState("nicht gespeichert"); }); }
 
   function paintCard(c){
-    var doc = state.ez2[c.id] || {};
+    var doc = state[c.col][c.id] || {};
     c.buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(doc.verdict === b.dataset.v)); b.disabled = !db; });
     if(document.activeElement !== c.note && typeof doc.note === "string" && c.note.value !== doc.note) c.note.value = doc.note;
     c.note.disabled = !db;
     c.el.dataset.open = doc.verdict ? "0" : "1";
   }
-  function applyFilter(){
-    var only = $("onlyopen").checked, shown = 0, judged = 0;
-    cards.forEach(function(c){
+  function applyFilter(g){
+    var only = $(g.only).checked, judged = 0;
+    g.cards.forEach(function(c){
       var open = c.el.dataset.open !== "0"; if(!open) judged++;
-      c.el.hidden = only && !open; if(!c.el.hidden) shown++;
+      c.el.hidden = only && !open;
     });
-    $("gcount").textContent = judged + " von " + cards.length + " Maps beurteilt";
+    $(g.count).textContent = judged + " von " + g.cards.length + " Maps beurteilt";
   }
+  function paintGallery(g){ g.cards.forEach(paintCard); if(g.cards.length) applyFilter(g); }
 
-  function buildCard(d){
+  function buildCard(d, g){
     var el = document.createElement("article"); el.className = "card";
     var h = document.createElement("header");
     var b = document.createElement("b"); b.textContent = d.mode + "/" + d.map; h.appendChild(b);
     var meta = [];
-    meta.push(d.patches.length + (d.patches.length === 1 ? " Stelle" : " Stellen"));
+    meta.push(d.patches.length + " " + g.unit[d.patches.length === 1 ? 0 : 1]);
+    if(d.kinds) meta.push(d.kinds);
     if(d.columns) meta.push(d.columns + " Spalten");
     if(d.date) meta.push(d.date);
     if(d.builder) meta.push(d.builder);
@@ -384,7 +410,7 @@ footer code{word-break:break-word}
     el.appendChild(h);
     if(d.img){
       var a = document.createElement("a"); a.className = "pic"; a.href = d.img; a.target = "_blank"; a.rel = "noopener";
-      var im = document.createElement("img"); im.src = d.img; im.loading = "lazy"; im.alt = "Übersicht und Ausschnitte der Lücken auf " + d.map;
+      var im = document.createElement("img"); im.src = d.img; im.loading = "lazy"; im.alt = g.alt + d.map;
       a.appendChild(im); el.appendChild(a);
     }
     var body = document.createElement("div"); body.className = "body";
@@ -394,12 +420,12 @@ footer code{word-break:break-word}
       bt.setAttribute("aria-pressed","false"); v.appendChild(bt); return bt;
     });
     body.appendChild(v);
-    var note = document.createElement("textarea"); note.id = "note-" + d.id; note.placeholder = "Was ist hier der Fehler? Stellen bitte mit Nummer nennen.";
+    var note = document.createElement("textarea"); note.id = "note-" + g.col + "-" + d.id; note.placeholder = g.placeholder;
     note.setAttribute("aria-label","Notiz zu " + d.map); body.appendChild(note);
     if(d.patches.length){
-      var det = document.createElement("details"); var sm = document.createElement("summary"); sm.textContent = "Koordinaten der Stellen"; det.appendChild(sm);
+      var det = document.createElement("details"); var sm = document.createElement("summary"); sm.textContent = g.details; det.appendChild(sm);
       var wrap = document.createElement("div"); wrap.className = "scroll"; var t = document.createElement("table"); t.className = "tbl small";
-      var keys = Object.keys(d.patches[0]).filter(function(k){ return ["mode","map","picture","builder","built","board","in_cutout"].indexOf(k) < 0; });
+      var keys = Object.keys(d.patches[0]).filter(function(k){ return HIDE.indexOf(k) < 0; });
       var tr = document.createElement("tr"); keys.forEach(function(k){ var th = document.createElement("th"); th.textContent = k; tr.appendChild(th); });
       var th0 = document.createElement("thead"); th0.appendChild(tr); t.appendChild(th0);
       var tb = document.createElement("tbody");
@@ -407,18 +433,15 @@ footer code{word-break:break-word}
       t.appendChild(tb); wrap.appendChild(t); det.appendChild(wrap); body.appendChild(det);
     }
     el.appendChild(body);
-    var c = {id: d.id, el: el, buttons: buttons, note: note};
+    var c = {id: d.id, col: g.col, el: el, buttons: buttons, note: note};
     buttons.forEach(function(bt){
       bt.addEventListener("click", function(){
-        var cur = (state.ez2[c.id] || {}).verdict;
-        save("ez2", c.id, {verdict: cur === bt.dataset.v ? "" : bt.dataset.v, note: note.value})
-          .then(function(){ setSaveState("gespeichert"); }, function(){ setSaveState("nicht gespeichert"); });
-        paintCard(c); applyFilter();
+        var cur = (state[g.col][c.id] || {}).verdict;
+        saved(save(g.col, c.id, {verdict: cur === bt.dataset.v ? "" : bt.dataset.v, note: note.value}));
+        paintCard(c); applyFilter(g);
       });
     });
-    note.addEventListener("change", function(){
-      save("ez2", c.id, {note: note.value}).then(function(){ setSaveState("gespeichert"); }, function(){ setSaveState("nicht gespeichert"); });
-    });
+    note.addEventListener("change", function(){ saved(save(g.col, c.id, {note: note.value})); });
     return c;
   }
 
@@ -449,17 +472,18 @@ footer code{word-break:break-word}
   }
 
   function start(){
-    if(EZ_READY){
-      fetch("data/ez2.json").then(function(r){ return r.json(); }).then(function(list){
+    GALLERIES.forEach(function(g){
+      if(!$(g.host)) return;
+      fetch(g.json).then(function(r){ return r.json(); }).then(function(list){
         if(!list.length) return;
-        $("gpending").hidden = true; $("gtools").hidden = false;
-        var host = $("cards");
-        cards = list.map(function(d){ var c = buildCard(d); host.appendChild(c.el); return c; });
-        cards.forEach(paintCard); applyFilter();
-        $("onlyopen").addEventListener("change", applyFilter);
+        $(g.pending).hidden = true; $(g.tools).hidden = false;
+        var host = $(g.host);
+        g.cards = list.map(function(d){ var c = buildCard(d, g); host.appendChild(c.el); return c; });
+        paintGallery(g);
+        $(g.only).addEventListener("change", function(){ applyFilter(g); });
         if(!db) setSaveState("Speichern nicht verfügbar, Urteile bitte im Chat nennen");
       }).catch(function(){});
-    }
+    });
     paintQuestions();
   }
 
@@ -467,10 +491,10 @@ footer code{word-break:break-word}
   start();
   Promise.resolve(use).then(function(d){
     db = d || null;
-    cards.forEach(paintCard); paintQuestions();
-    if(!db){ if(cards.length) setSaveState("Speichern nicht verfügbar, Urteile bitte im Chat nennen"); return; }
+    GALLERIES.forEach(paintGallery); paintQuestions();
+    if(!db){ setSaveState("Speichern nicht verfügbar, Urteile bitte im Chat nennen"); return; }
     setSaveState("");
-    watch("ez2", function(){ cards.forEach(paintCard); if(cards.length) applyFilter(); });
+    GALLERIES.forEach(function(g){ watch(g.col, function(){ paintGallery(g); }); });
     watch("fragen", paintQuestions);
   }).catch(function(){});
 })();
