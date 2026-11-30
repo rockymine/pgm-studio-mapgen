@@ -3,7 +3,29 @@
 A note for chapter 14 and its figure ("Who decided what"), written 30 November 2026. rockymine pointed out that the
 literature on human creativity and on human–AI collaboration also thinks in dimensions. Seven sources were checked by
 web search on that day. **What was checked is that each exists as cited, and what its abstract or the catalogues say
-it proposes; no full text was read.** Nothing from this note is in `HISTORY.md` or the story yet.
+it proposes.** Chapter 14 of `HISTORY.md` and of the story now cites the first two sources below and Liapis, Smith and
+Shaker, each only as far as its abstract goes.
+
+**No full text of any source was read.** On 30 November three full texts were sought: the chapter at
+`https://www.pcgbook.com/chapter11.pdf`, the paper at
+`https://www.antoniosliapis.com/papers/mixed_initiative_co-creativity.pdf`, and a free copy of Parasuraman, Sheridan
+and Wickens. Neither host resolves from the session's network, and the search found no author or university copy of
+the third, only the IEEE record, library catalogues and an unofficial SlideShare upload, which was not opened. What
+was read for each is the abstract, through search results quoting the IEEE record, Springer's chapter page and the
+University of Malta repository (`um.edu.mt/library/oar`, handles 123456789/102220 and 123456789/29459). No page or
+section of any full text is cited here, because none was seen.
+
+**What the abstracts support, source by source.** Parasuraman, Sheridan and Wickens: automation can be applied to
+four types of function, built on a four-stage model of human information processing (acquisition, analysis, decision, action), and
+within each type across a continuum of levels "from fully manual to fully automatic"; the stage names are given here
+in paraphrase, since the search did not return the abstract's exact wording for them.
+
+Liapis, Smith and Shaker: some content is best made by algorithms and some by people; the chapter asks whether the two can be combined,
+offers "a small taxonomy" of ways humans and algorithms can collaborate, and discusses Tanagra, Sentient Sketchbook and Ropossum.
+
+Yannakakis, Liapis and Alexopoulos: links between mixed-initiative co-creation and theories of creativity, an
+assessment method, and Sentient Sketchbook as the case; the finding that such tools foster human creativity rather
+than only enabling authoring.
 
 **A correction first.** In the chat of 30 November the second source was named from memory as "Yannakakis, Liapis and
 Alcorta". The third author is Constantine Alexopoulos.
@@ -19,7 +41,7 @@ Alcorta". The third author is Constantine Alexopoulos.
 
 | Source | What it proposes | What it lends |
 |---|---|---|
-| Liapis, A., Smith, G. and Shaker, N. (2016). Mixed-initiative content creation. In Shaker, Togelius and Nelson (eds.), *Procedural Content Generation in Games*, Springer, 195–214. doi:10.1007/978-3-319-42716-4_11 | Generators and tools that need human input to be of use, laid on a sliding scale of how much the person shapes the result. | A one-line definition of the ground between "made by hand" and "a model's own tools". |
+| Liapis, A., Smith, G. and Shaker, N. (2016). Mixed-initiative content creation. In Shaker, Togelius and Nelson (eds.), *Procedural Content Generation in Games*, Springer, 195–214. doi:10.1007/978-3-319-42716-4_11 | Ways humans and algorithms can collaborate on game content, which the abstract calls "a small taxonomy", and three mixed-initiative systems discussed in detail. The "sliding scale" of how much the person shapes the result, which the first check wrote here, is not in the abstract and is unconfirmed until the chapter is read. | A one-line definition of the ground between "made by hand" and "a model's own tools". |
 | Khaled, R., Nelson, M. J. and Barr, P. (2013). Design metaphors for procedural content generation in games. *CHI 2013*, 1509–1518. | Four ways a designer can relate to a generator: as a tool, a material, a designer, and a domain expert. | Words for the studio's changing part: a tool when rockymine draws in it, a designer when its composer lays out a board. |
 | Guzdial, M. and others (2019). Friend, collaborator, student, manager: how design of an AI-driven game level editor affects creators. *CHI 2019*. doi:10.1145/3290605.3300854 | Level designers working turn by turn with an AI in an editor cast it in four roles, and differed in which they wanted. | The closest study to this story's subject: a level editor with a model in it, and the finding that the role is the person's choice. |
 | Guzdial, M. and Riedl, M. (2019). An interaction framework for studying co-creative AI. arXiv:1903.09709 (Human-Centered Machine Learning Perspectives workshop, CHI 2019). | Co-creation described as turns between a person and an agent, each turn an action of a named type. | A finer grain than the matrix: its cells "M, then P" are sequences of such turns. |
@@ -33,7 +55,11 @@ keeps both ideas and adds two things the story needs: a third party, the algorit
 defaults and is neither a person nor a model, and the split of a map into seven decisions, so that one map can be a
 person's in its idea and a model's in its terrain.
 
-**If chapter 14 is to cite anything, two sources are enough:** Parasuraman, Sheridan and Wickens for "deciding and
-carrying out are separate, and each has its own degree", and Liapis, Smith and Shaker or Yannakakis, Liapis and
-Alexopoulos for "between a person alone and a machine alone lies shared making". A full text should be read before a
-sentence in the story leans on either.
+**Chapter 14 cites two sources in the story and three in `HISTORY.md`.** Parasuraman, Sheridan and Wickens carry
+"deciding and carrying out are separate stages, and each has its own degree"; Liapis, Smith and Shaker carry only
+"there are several ways a person and a generator can share the making of content", not a scale between the two.
+Yannakakis, Liapis and Alexopoulos appear in `HISTORY.md` alone, for a person and a program both taking initiative.
+
+**A full text should still be read before either text claims more than this.** Reaching `www.pcgbook.com` and
+`www.antoniosliapis.com` needs those hosts allowed in the session's network settings; Parasuraman, Sheridan and
+Wickens needs a library copy through IEEE Xplore.
