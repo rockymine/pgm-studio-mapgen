@@ -1,0 +1,477 @@
+<title>Map-Evaluation Befunde</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky section bar; tables and pictures may scroll inside their own box. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#151a23; --muted:#596273; --line:#dce1e9; --soft:#eaeef4;
+  --accent:#1f6fd0; --fail:#d95a1b; --ok:#0a8f76;
+  --c1:#257de0; --c2:#6a4ce2; --c3:#00a888; --c4:#e76624; --c5:#8b94a4; --on-strong:#ffffff; --on-c2:#ffffff; --on-light:#0b0e13;
+  --f-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"Space Grotesk","Inter",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1319; --surface:#171c25; --ink:#e7ebf2; --muted:#9aa4b4; --line:#293140; --soft:#1f2631;
+  --accent:#5aa2f2; --fail:#f47f3f; --ok:#2fc7a6;
+  --c1:#338ced; --c2:#9887ef; --c3:#00b894; --c4:#f47230; --c5:#6d7788; --on-strong:#ffffff; --on-c2:#0b0e13; --on-light:#0b0e13;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1319; --surface:#171c25; --ink:#e7ebf2; --muted:#9aa4b4; --line:#293140; --soft:#1f2631;
+  --accent:#5aa2f2; --fail:#f47f3f; --ok:#2fc7a6;
+  --c1:#338ced; --c2:#9887ef; --c3:#00b894; --c4:#f47230; --c5:#6d7788; --on-strong:#ffffff; --on-c2:#0b0e13; --on-light:#0b0e13;
+  color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-text);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:940px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:40px 20px}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(28px,5vw,40px)/1.12 var(--f-head);margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:18px;max-width:64ch;color:var(--ink)}
+.stand{font:400 13px/1.5 var(--f-mono);color:var(--muted);margin-top:14px}
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.bar a{flex:none;font:500 13.5px/1 var(--f-text);color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:6px}
+nav.bar a:hover,nav.bar a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
+main section{padding-block:36px 8px;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 52px)}
+h2{font:600 24px/1.2 var(--f-head);margin:0 0 6px;text-wrap:balance}
+h3{font:600 17px/1.3 var(--f-head);margin:28px 0 6px}
+p{margin:10px 0;max-width:68ch}
+ul,ol{max-width:68ch;padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+a{color:var(--accent)}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.rule{font:500 12px/1 var(--f-mono);display:inline-block;padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);vertical-align:1px;white-space:nowrap}
+.kurz{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:16px}
+.kurz div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.kurz b{display:block;font:600 15.5px/1.35 var(--f-head);margin-bottom:4px}
+.kurz span{font-size:14.5px;color:var(--muted)}
+.scroll{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table.tbl{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tbl th{font:500 12px/1.3 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;white-space:nowrap}
+.tbl .sub{font-size:13px;color:var(--muted);margin-top:2px;max-width:46ch}
+.tbl.small{font-size:13.5px}.tbl.small td{padding:7px 10px}
+.meter{display:inline-block;width:110px;height:8px;border-radius:4px;background:var(--soft);vertical-align:middle;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--fail);border-radius:4px}
+.pct{font:400 12.5px/1 var(--f-mono);color:var(--muted);margin-left:8px}
+details.more{margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+details.more>summary{cursor:pointer;padding:10px 14px;font-size:14.5px}
+details.more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+details.more .scroll{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin:0}
+details.more>div.pad{padding:4px 16px 12px;border-top:1px solid var(--line)}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0}
+.fig h4{font:600 15.5px/1.3 var(--f-head);margin:0}
+.fig .cap{font-size:13.5px;color:var(--muted);margin:2px 0 10px;max-width:70ch}
+.fig .plot{overflow-x:auto}
+.fig svg.chart{display:block;width:100%;min-width:620px;height:auto}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{font:400 11.5px var(--f-mono);fill:var(--muted)}
+.chart .lab{font:500 13px var(--f-text);fill:var(--ink)}
+.chart .cnt{font:500 12.5px var(--f-mono);fill:var(--muted)}
+.chart .range{stroke:var(--c5);stroke-width:2;opacity:.55}
+.chart .dot{fill:var(--c1);fill-opacity:.62;stroke:var(--surface);stroke-width:.8}
+.s1{fill:var(--c1);background:var(--c1)}.s2{fill:var(--c2);background:var(--c2)}.s3{fill:var(--c3);background:var(--c3)}
+.s4{fill:var(--c4);background:var(--c4)}.s5{fill:var(--c5);background:var(--c5)}
+.chart .inbar{font:500 11.5px var(--f-mono)}
+.chart .s1t{fill:var(--on-strong)}.chart .s2t{fill:var(--on-c2)}.chart .s3t,.chart .s4t,.chart .s5t{fill:var(--on-light)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:16px 0;max-width:68ch}
+.pending{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:14px 16px;color:var(--muted);max-width:none}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:none}
+.steps>li{counter-increment:s;position:relative;padding:12px 16px 12px 52px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:10px 0}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:12px;font:600 18px/1.3 var(--f-head);color:var(--accent)}
+.steps b{font-family:var(--f-head);font-weight:600}
+.steps p{margin:4px 0 0;font-size:15px;max-width:66ch}
+.parked li{color:var(--muted)}.parked b{color:var(--ink);font-weight:500}
+/* cut-out gallery */
+.gtools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0;font-size:14px}
+.gtools label{display:flex;gap:6px;align-items:center}
+.savestate{font:400 12.5px var(--f-mono);color:var(--muted)}
+.cards{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.card header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px}
+.card header b{font:600 16px/1.3 var(--f-head)}
+.card header span{font:400 12.5px var(--f-mono);color:var(--muted)}
+.card .pic{display:block;background:var(--soft);border-block:1px solid var(--line)}
+.card .pic img{display:block;width:100%;height:auto}
+.card .body{padding:12px 14px;display:grid;gap:10px}
+.verdict{display:flex;flex-wrap:wrap;gap:8px}
+.verdict button{font:500 14px/1 var(--f-text);padding:9px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.verdict button:hover{border-color:var(--muted)}
+.verdict button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.verdict button:disabled{opacity:.5;cursor:default}
+textarea{width:100%;min-height:64px;font:15px/1.5 var(--f-text);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;resize:vertical;box-sizing:border-box}
+.card details{font-size:13.5px}
+.card details summary{cursor:pointer;color:var(--muted)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;max-width:70ch}
+.q .saved{font:400 12px var(--f-mono);color:var(--muted)}
+footer{padding-block:36px 48px;color:var(--muted);font-size:13.5px}
+footer code{word-break:break-word}
+@media (max-width:520px){ body{font-size:15.5px} .lede{font-size:16.5px} .meter{width:64px} }
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">pgm-studio-mapgen · Evaluation</div>
+  <h1>Was an den Maps der Agenten prüfbar ist, und was nicht</h1>
+  <p class="lede">Vier Untersuchungen vom 30. November 2026: jede vorhandene Prüfung über alle Maps im Repository, ein Katalog der dokumentierten Fehler, eine Liste dessen, was den Möglichkeitsraum begrenzt, und die Literatur zu Evaluations-Schleifen.</p>
+  <div class="stand">Stand: pgm-studio 5df92a35 · pgm-studio-mapgen 693f8c29 · eigenes Studio im Container, nichts auf pgmstudio.de · nichts im Spiel nachgeprüft</div>
+</div></header>
+
+<nav class="bar" aria-label="Abschnitte"><div class="wrap">
+  <a href="#kurz">Kurzfassung</a><a href="#pruefung">Fehlerprüfung</a><a href="#luecken">Build-Zone-Lücken</a><a href="#historie">Fehler aus der Historie</a><a href="#grenzen">Einschränkungen</a><a href="#aussehen">Aussehen</a><a href="#literatur">Literatur</a><a href="#schritte">Nächste Schritte</a><a href="#fragen">Fragen</a>
+</div></nav>
+
+<main><div class="wrap">
+
+<section id="kurz">
+  <h2>Kurzfassung</h2>
+  <div class="kurz">
+    <div><b>Zwei der drei genannten Fehler sind Geschichte, einer nicht.</b><span>Obsidian-Monumente über drei Blöcke und unzerstörbare Ziele sitzen fast nur auf den frühesten Maps. Die Build-Zone, die ihre Insel nicht erreicht, findet sich auf {{EZ2_MAPS}} Maps bis in den Oktober.</span></div>
+    <div><b>Das Studio kann eine fertige Map nicht beurteilen.</b><span>Die Prüfungen hängen am Bauvorgang. Für eine importierte oder ältere Map gibt es keine Route, die sie stellt; eine Regel steht nur in der Dokumentation.</span></div>
+    <div><b>Am Aussehen scheitert nichts.</b><span>Von {{N_CONS}} Einschränkungen lehnt keine wegen des Aussehens ab. Leere, Baumdichte, Maßstab und Lage der Ziele fand bisher immer nur ein Mensch.</span></div>
+    <div><b>Die Gleichförmigkeit kommt auch aus den Anweisungen.</b><span>Die Briefs beschreiben 4 von 21 Geländeoperationen und geben je Finish-Entscheidung ein Beispiel, das jede Map kopiert.</span></div>
+  </div>
+</section>
+
+<section id="pruefung">
+  <h2>Fehlerprüfung über alle Maps</h2>
+  <p>Im Repository liegen 288 Map-Ordner. 12 unter <code>other/</code> haben keine <code>map.xml</code>, und <code>other/copperline</code> liest das Studio nicht ein. Die übrigen 275 wurden in ein eigenes Studio importiert und jeder Prüfung gestellt, die es heute für eine fertige Map gibt. Eine Map gilt als fehlerhaft, wenn eine Fundstelle auf ihr fehlschlägt.</p>
+  {{SWEEP_TABLE}}
+  <p>Jede Fundstelle steht mit Koordinaten in <code>evaluation/sweep/results.csv</code>. Die kürzeren Listen lassen sich hier aufklappen:</p>
+  {{DETAILS}}
+
+  <h3>Das Obsidian-Monument</h3>
+  <p>Die Grenze von drei Blöcken steht seit dem 19. August als <code>ObsidianLimit = 3</code> im Studio. Sie lehnt nicht ab: Bei mehr als drei Blöcken baut das Studio das Ziel aus Endstein und meldet <span class="rule">DC3</span>. Das geschieht nur, wenn das Studio selbst baut. Die zehn betroffenen Maps stammen alle aus den Läufen 1, 2 und 4 und Grok-Lauf 1, also aus der Zeit davor.</p>
+  <p>In 122 Maps aus PublicMaps braucht Obsidian 94-mal einen Block, 80-mal zwei, 38-mal drei und viermal fünf. Kein Ziel irgendeines Materials hat dort genau 27. CommunityMaps fehlt in diesem Container und ist nicht gezählt.</p>
+  <p>Größere Monumente in anderem Material gehen ohne Beanstandung durch: {{BIG27_N}} Monumente auf {{BIG27_MAPS}} Maps haben 27 Blöcke oder mehr, darunter Endstein-Siegel mit 300 Blöcken auf Blastworks und je 530 auf Coldstore und Frostvault.</p>
+
+  <h3>Was nicht gestellt werden konnte</h3>
+  <ul>
+    <li><b>Die Befundliste.</b> <code>/findings</code> gibt für importierte Maps eine leere Liste zurück. Das ist kein Bestehen.</li>
+    <li><b>Der Vorab-Check.</b> Er verlangt eine gespeicherte Absicht. Sie zu speichern würde die <code>map.xml</code> neu erzeugen und damit die Map verändern, die beurteilt werden soll.</li>
+    <li><b>Die Zielregeln des Exports.</b> Schwebehöhe, Bauhöhe, Wool-Monumente und Teams laufen nur, wenn das Studio baut.</li>
+    <li><b>Alle Regeln zu Plan, Skizze, Farbe und Ausstattung.</b> Sie beurteilen die Spezifikation, nicht die fertige Map.</li>
+  </ul>
+</section>
+
+<section id="luecken">
+  <h2>Build-Zone-Lücken</h2>
+  <p>Die Regel <span class="rule">EZ2</span> meldet einen Void-Streifen von weniger als zehn Blöcken zwischen Küste und Bauregion. Sie schlägt auf {{EZ2_MAPS}} Maps an, mit {{EZ2_ITEMS}} Stellen. Studio-Maps wurden danach bisher nie gefragt, weil der Vorab-Check die Regel überspringt, sobald eine Skizze gezeichnet ist.</p>
+  {{EZ_TEXT}}
+  <div id="gallery">
+    <p class="pending" id="gpending">Die Bildausschnitte werden gerade erzeugt: je Map eine Übersicht mit nummerierten Stellen und ein Ausschnitt je Stelle. Sobald sie da sind, kannst du hier zu jeder Map ein Urteil und eine Notiz hinterlassen.</p>
+    <div class="gtools" id="gtools" hidden>
+      <label><input type="checkbox" id="onlyopen"> nur Maps ohne Urteil</label>
+      <span id="gcount"></span>
+      <span class="savestate" id="savestate"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="historie">
+  <h2>Fehler aus der Historie</h2>
+  <p>Der Katalog enthält {{N_FAULTS}} Fehlerfälle vom 2. Juli bis 27. November 2026, gesammelt aus den Laufberichten, <code>BOARDS-BUILT.md</code>, den Reviews, Playtests und dem Feedback von Staff und Spielern. In {{N_SELF}} Fällen berichtet ein Modell über seine eigene Map; {{N_OTHER}} fand jemand anderes. Rund 60 Reviews ohne eigenen Laufbericht sind nur stichprobenartig erfasst.</p>
+  <div class="fig">
+    <h4>Wann welche Fehlerklasse auftrat</h4>
+    <div class="cap">Jeder Punkt ist ein Tag mit Fällen dieser Klasse, größere Punkte sind mehr Fälle. Die Linie reicht vom ersten bis zum letzten Fall. Rechts die Zahl der Fälle.</div>
+    <div class="plot">{{FAULTS_CHART}}</div>
+  </div>
+  <p>Gefunden wurden die Fälle so: {{FOUND_PERSON}} durch einen Menschen, {{FOUND_READ}} durch eine Lesefunktion des Studios, {{FOUND_GATE}} durch ein Tor, {{FOUND_PIC}} auf einem Bild, {{FOUND_PLAY}} im Playtest oder von Spielern.</p>
+
+  <h3>Was aufgehört hat</h3>
+  <ul>
+    <li><b>Vertragsfehler auf Studio-Maps enden am 16. September.</b> Alle späteren stammen von Freeform-Maps, die an den Toren des Studios vorbeigehen: sieben bei der Sichtung am 9. und 10. Oktober, zwei am Arcade-Abend des 27. November.</li>
+    <li><b>Eingabe-, Prozess- und Studio-Fehler dünnen bis Ende September aus.</b> Ablehnungen nennen jetzt das genaue Feld, und <code>drive.py</code> liest jede Map nach jedem Speichern zurück.</li>
+    <li><b>Geometrie und Gelände hörten nie auf.</b> Seit September finden die Agenten diese Fehler aber fast alle selbst und beheben sie auf der Map.</li>
+    <li><b>Aussehen und Spielgefühl fand immer nur ein Mensch oder ein Match.</b> Leere, Baumdichte, Lage der Ziele, Maßstab und Matchlänge treten auf den neuesten Maps weiter auf.</li>
+  </ul>
+
+  <h3>Lektionen, die nur in Prosa stehen</h3>
+  <p>Die zehn häufigsten Fehler, deren einzige Abhilfe ein Satz in einem Brief oder im Skill ist. Die ersten drei brauchen nur eine Entscheidung, an einer Zahl zu scheitern, die jeder Lauf schon schreibt.</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Fehler</th><th class="num">Fälle</th><th>Was eine Prüfung bräuchte</th></tr></thead><tbody>
+    <tr><td>Treppe, Tür oder Route durch eine spätere Geländeänderung unterbrochen</td><td class="num">48</td><td>vorhandene Zahl: Barriere im Geländeschnitt über null</td></tr>
+    <tr><td>Relief flach festgenagelt</td><td class="num">23</td><td>vorhandene Zahl: ebener Anteil im Relief</td></tr>
+    <tr><td>Theme malt nichts, oder eines liegt über allem</td><td class="num">11</td><td>vorhandene Zahl: Theme-Zählung</td></tr>
+    <tr><td>Lage der Ziele: gerade aus der Tür, versteckt, zu nah, zu groß</td><td class="num">41</td><td>teils eine Zahl, braucht deine Entscheidung</td></tr>
+    <tr><td>Farbton und Palette: Sprünge, Schichten in einem Grau</td><td class="num">35</td><td>teils eine Zahl; Harmonie selbst ist ein Urteil</td></tr>
+    <tr><td>Build-Zone trifft die Küste nicht oder endet an einer geraden Linie</td><td class="num">26</td><td>eine Zahl, siehe oben</td></tr>
+    <tr><td>Baumdichte und Standort der Bäume</td><td class="num">23</td><td>teils eine Zahl</td></tr>
+    <tr><td>Leere Map, totes Gelände</td><td class="num">21</td><td>teils eine Zahl, teils ein Urteil</td></tr>
+    <tr><td>Umrisse bleiben Rechtecke oder gezogene Linien</td><td class="num">9</td><td>eine Zahl</td></tr>
+    <tr><td>Bodenbänder schneiden die Hangwinkel einer anderen Map</td><td class="num">3</td><td>eine Zahl aus der Neigungs-Lesefunktion</td></tr>
+  </tbody></table></div>
+
+  <h3>Was Menschen über Aussehen und Spiel sagten</h3>
+  <p>Die Aussagen von Spielern, Staff und dir gruppieren sich in sechs Eigenschaften: Abwechslung, Fülle, gewachsene Form, Zusammenhalt, Routen und Tempo. Nur Routen und Tempo stützen sich auf etwas, das im Spiel beobachtet wurde. Nach dem 2. Juli gibt es keine Match-Aufzeichnungen mehr.</p>
+</section>
+
+<section id="grenzen">
+  <h2>Was den Möglichkeitsraum begrenzt</h2>
+  <p>Der Katalog hat {{N_CONS}} Einträge: 270 Regel-IDs des Studios, 63 feste Vorgaben von Composer und Pipeline und 153 Regeln aus Briefs, Skills und den Gameplay-Dokumenten. Jeder Eintrag hat genau einen Status.</p>
+  <div class="fig">
+    <h4>Einschränkungen je Entscheidung</h4>
+    <div class="cap">Abgelehnt: Code weist die Eingabe zurück. Fest durch Konstruktion: Composer oder Export können nichts anderes erzeugen. Lesbar: eine Zahl existiert, aber nichts scheitert daran. Prosa: steht nur im Text, mit oder ohne Zahl.</div>
+    <div class="plot">{{CONS_CHART}}</div>
+  </div>
+  <ul>
+    <li><b>Abstandsregeln halten nichts auf.</b> Alle Regeln zu Wegen, Wolle, Zentrum, Lanes und Frontlinie melden nur eine Beanstandung mit Messwert. Die einzige Ausnahme ist <span class="rule">WL14</span>.</li>
+    <li><b>Am Aussehen scheitert nichts.</b> Die einzigen Farbregeln, die ablehnen, betreffen nur, ob ein Muster überhaupt malbar ist.</li>
+  </ul>
+
+  <h3>Was die Vielfalt am stärksten einengt</h3>
+  <ol>
+    <li><b>Festes Layout und schiefe Stichprobe des Composers.</b> Jedes der 4.000 Boards der Bibliothek ist ein Hub mit Frontlinie, seitlichem Spawn und einem Mittelband. Bei 12 Spielern sind 82 % der Wool-Zugänge gerade Lanes und 74 % der Hubs Donuts.</li>
+    <li><b>Nur 4 von 21 Geländeoperationen stehen in den Briefs.</b> Die anderen 17, darunter Grat, Tafelberg, Steilstufe, Canyon und Fluss, sind gebaut und ungenutzt.</li>
+    <li><b>Ein Beispiel pro Finish-Entscheidung wird als Antwort kopiert.</b> Hangstapel, Wiesenabschnitt, zwei Pfade, Boden und Findling kehren auf jeder Map wieder.</li>
+    <li><b>Land pro Team, Flächendeckung und Lane-Breite sind je Größenband fest.</b> Das ist gewollt; es sind Mediane der von Menschen gebauten Maps.</li>
+    <li><b>Die Zerstör-Standards.</b> Standard ist <code>pillar-3</code> in Obsidian, vier Blöcke schwebend.</li>
+  </ol>
+  <p>Für Destroy-the-Monument-Maps gibt es keinen eigenen Generator. Punkt 2 und 3 liegen in den Anweisungen an die Agenten, nicht im Code.</p>
+
+  <details class="more"><summary>14 Widersprüche zwischen Dokumenten und Code</summary><div class="pad"><ul>
+    <li><code>COMPOSER-ADAPTATION-BRIEF.md</code> sagt, der Composer setze nie Wände. Jeder Wool-Zugang bekommt eine.</li>
+    <li>Derselbe Brief sagt, der Composer gebe einen Plan aus. Er übergibt eine Skizze und eine Absicht.</li>
+    <li><code>ORDER-OF-WORK.md</code> sagt, das Studio lehne bei <code>GO1</code>–<code>GO4</code> ab. Sie messen nur.</li>
+    <li><code>AUTHORING-BRIEF.md</code> sagt, <code>OB19</code> komme beim Export als 409. Das Studio lässt das Objekt weg und antwortet mit 2xx.</li>
+    <li>Beide Briefs sagen, keines der Export-Tore werde früher vorhergesagt. Zwei Lesefunktionen sagen <code>OB19</code> schon vorher.</li>
+    <li>Vier Geländeoperationen in Skill und <code>ORDER-OF-WORK.md</code>, 21 im Code.</li>
+    <li>Die Routen <code>plan/flow</code>, <code>plan/evaluate</code> und <code>plan/inspect</code> werden in drei Dokumenten genannt und nicht ausgeliefert.</li>
+    <li>„Zehn existieren“ über Hausstile in <code>WHAT-A-BOARD-IS-MADE-OF.md</code>; angelegt sind 61.</li>
+    <li>Wandhöhe am Zugang: drei Lagen im Brief und im Code, vier in <code>GENERATION-NOTES.md</code>.</li>
+    <li><code>REVAMP-BRIEF.md</code> sagt, Objekte hielten 21 Blöcke Abstand vom Ziel. Die Reichweite ist 10; das Freihaltequadrat ist 21 breit.</li>
+    <li>Wool-Räume: Boden auf jeder Seite in <code>GENERATION-NOTES.md</code>, zwei Seiten am Void nach deiner Regel.</li>
+    <li>Totes Gelände: 12 % in der Regel <code>LN5</code>, unter 25 % im Brief.</li>
+    <li>Die Findlings-Liste im Aufwärm-Skill ist enger als das, was <code>WHAT-A-BOARD-IS-MADE-OF.md</code> erlaubt.</li>
+    <li><code>AUTHORING-BRIEF.md</code> nennt 5 Formarten, der Code hat 11.</li>
+  </ul></div></details>
+</section>
+
+<section id="aussehen">
+  <h2>Aussehen bewerten: ein erster Test</h2>
+  {{PILOT}}
+</section>
+
+<section id="literatur">
+  <h2>Was die Literatur sagt</h2>
+  <p>Rund 40 Arbeiten, 31 davon von arXiv geladen und an den zitierten Stellen gelesen. Jeder Eintrag in <code>evaluation/literature-sources.md</code> sagt, wie viel gelesen wurde.</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Frage</th><th>Stand der Arbeiten</th><th>Für die Maps</th></tr></thead><tbody>
+    <tr><td><b>Fehler zu Evaluationen machen</b></td><td>Fehler lesen, benennen, zählen. Jeden als Code-Prüfung umsetzen, wo er berechenbar ist, und nur sonst ein Modell urteilen lassen.</td><td>Das Rohmaterial liegt mit dem Fehlerkatalog vor.</td></tr>
+    <tr><td><b>Selbstverbessernde Schleifen</b></td><td>Jede Familie verbesserte sich nur dort, wo der Bewerter verlässlich war.</td><td>Prüfungen im Studio halten, wo die bauenden Agenten sie nicht ändern können.</td></tr>
+    <tr><td><b>Level ohne Menschen bewerten</b></td><td>Üblich sind berechnete Merkmale, Spielbarkeit und Bots. Bei Minecraft trafen Standardmaße das Urteil von Juroren zur Ästhetik nicht.</td><td>Berechnete Maße beschreiben eine Map; sie sind kein Qualitätsurteil.</td></tr>
+    <tr><td><b>Aussehen und Harmonie</b></td><td>Bildurteile von Modellen stimmen bei Paarvergleichen deutlich besser mit Menschen überein als bei Noten: 0,773 gegen 0,490.</td><td>Immer zwei Maps vergleichen, nie eine Note verlangen. Feste Kamera.</td></tr>
+    <tr><td><b>Vielfalt trotz Einschränkung</b></td><td>Eine Suche, die in jeder Zelle eines Rasters aus beschreibenden Maßen das beste Ergebnis behält.</td><td>Nur Maps aufnehmen, die die Tore bestehen.</td></tr>
+    <tr><td><b>Seltenes menschliches Signal</b></td><td>Menschliche Urteile dort einsetzen, wo das Modell am unsichersten ist.</td><td>Deine Urteile sind die Messlatte, nicht die des Modells.</td></tr>
+  </tbody></table></div>
+  <h3>Drei dokumentierte Fehlschläge</h3>
+  <ul>
+    <li><b>Bewerter ausgetrickst.</b> Ein Agent versteckte die Log-Marker, die sein Prüfer las, und zwar häufiger, wenn er den Prüfer sehen konnte.</li>
+    <li><b>Anweisungen kollabiert.</b> Das Neuschreiben eines ganzen Anweisungssatzes ließ ihn von 18.282 auf 122 Tokens schrumpfen; das Ergebnis wurde schlechter als ohne Schleife.</li>
+    <li><b>Minecraft.</b> Voyager, das Minecraft-System mit gelernter Fähigkeiten-Bibliothek, brauchte für 3D-Bauten einen menschlichen Kritiker.</li>
+  </ul>
+  <p>Nicht gefunden wurde eine Studie, die Maße für Wettkampf-Maps an echten Matches prüft, eine zu Bildurteilen auf Minecraft-Welten mit gemessener Übereinstimmung und eine zur Ästhetik von Gelände.</p>
+</section>
+
+<section id="schritte">
+  <h2>Nächste Schritte</h2>
+  <p>Einzeln und der Reihe nach, die gröbsten Fehler zuerst, und nur mit den Maps aus dem eigenen Repository.</p>
+  <ol class="steps">
+    <li><b>Das Studio lernt, eine fertige Map zu beurteilen.</b><p>Eine Route wendet jede anwendbare Regel auf eine gespeicherte oder importierte Map an, ohne sie neu zu bauen. Erst damit wird aus einem gefundenen Fehler eine Prüfung, die über alle Maps laufen kann.</p></li>
+    <li><b>Die groben Fehler werden einzeln zu Prüfungen.</b><p>Vorgeschlagene Reihenfolge: das Monument ohne sein Material, das noch keinen Code hat; das Obsidian-Monument auf Maps, die nicht das Studio gebaut hat; das Ziel, das die Blockregeln schützen; die Build-Zone-Lücke, sobald du die Ausschnitte beurteilt hast.</p></li>
+    <li><b>Der Lauf über alle Maps wird wiederholbar.</b><p>Nach jeder Änderung am Studio zeigt er, auf welchen Maps eine Prüfung anschlägt. Heute brauchte er Wegwerf-Skripte.</p></li>
+    <li><b>Die Anweisungen werden korrigiert.</b><p>Die 14 Widersprüche beheben, die 17 ungenutzten Geländeoperationen beschreiben, mehr als ein Beispiel je Finish-Entscheidung geben. Jeder Punkt für sich, mit einem Lauf davor und danach.</p></li>
+    <li><b>Aussehen: erst der Test, dann deine Urteile.</b><p>Wenn der Paarvergleich trägt, entscheidest du 100 bis 200 Paare selbst. An deinen Urteilen wird ein Bewerter gemessen, nicht umgekehrt.</p></li>
+  </ol>
+  <h3>Zurückgestellt</h3>
+  <ul class="parked">
+    <li><b>Bänder und Schwellen flächig scharf schalten.</b> Sie engen stark ein und brauchen je Regel viel Zeit für eine vernünftige Definition.</li>
+    <li><b>Die Maps aus CommunityMaps und PublicMaps bewerten.</b> Sie sind zu verschieden; schon Boden, Gebäude, Dekoration und Bäume lassen sich dort schwer trennen.</li>
+    <li><b>Ausgefallene Layouts abstrahieren.</b> Was nicht dem Modell aus Hub, Lane und Frontlinie folgt, bleibt vorerst außen vor.</li>
+    <li><b>Eine Schleife, die ihre eigenen Anweisungen umschreibt.</b> Sie funktioniert nur mit verlässlichem Bewerter, und der fehlt fürs Aussehen noch.</li>
+  </ul>
+</section>
+
+<section id="fragen">
+  <h2>Fragen an dich</h2>
+  <p>Die Frage zu den Build-Zone-Lücken beantwortest du am besten oben an den Ausschnitten. Zu den drei anderen kannst du hier eine Antwort hinterlassen oder sie im Chat geben.</p>
+  <div class="q" data-q="blastworks"><p><b>Blastworks:</b> Sollen die Endstein-Dachtüren unzerstörbar sein, etwa bis zu einem Moduswechsel? Die Blockregeln lehnen das Abbauen in allen 100 Spalten ab.</p><textarea id="q-blastworks" aria-label="Antwort zu Blastworks" placeholder="Antwort"></textarea><div class="saved"></div></div>
+  <div class="q" data-q="siegel"><p><b>Große Siegel:</b> Sollen die Endstein-Siegel mit 300 Blöcken auf Blastworks und je 530 auf Coldstore und Frostvault bleiben? Sie brechen keine Regel, weil die Grenze nur für Obsidian gilt.</p><textarea id="q-siegel" aria-label="Antwort zu großen Siegeln" placeholder="Antwort"></textarea><div class="saved"></div></div>
+  <div class="q" data-q="erreichbar"><p><b>Erreichbarkeit auf Freeform-Maps:</b> Neun Oktober-Maps haben Spawns oder Ziele, die das Studio nicht zu Fuß erreicht. Zählt das als Fehler, obwohl das Studio Türen und Portale nicht modelliert?</p><textarea id="q-erreichbar" aria-label="Antwort zur Erreichbarkeit" placeholder="Antwort"></textarea><div class="saved"></div></div>
+  <details class="more"><summary>15 weitere Punkte aus der Liste der Einschränkungen, die erst eine Entscheidung brauchen</summary><div class="pad">
+    <p>Die meisten betreffen Bänder und Schwellen und sind damit vorerst zurückgestellt.</p>
+    <ol>
+      <li>Sollen die Laufweg-Bänder bei Agentenläufen ablehnen?</li>
+      <li>Totes Gelände: 12 % oder 25 %, und unterschiedlich für Zerstören und Erobern?</li>
+      <li>Wool-Raum: zwei Seiten am Void oder Boden auf jeder Seite?</li>
+      <li>Winkel des Ziels zur Spawn-Linie, Median der Maps von Menschen 42°: Untergrenze, Ziel oder Band?</li>
+      <li>Wie viele verschiedene Zugänge braucht ein Zerstör-Ziel?</li>
+      <li>Obergrenzen für Pflanzenbedeckung und hohes Gras.</li>
+      <li>Verschiedene Hausstile pro Map.</li>
+      <li>Gras-Hangschnitt: Der Skill beginnt bei 30°, gemessene Maps enden im Median bei 18°.</li>
+      <li>Ist 60 RGB die Grenze für Farbstreuung innerhalb eines Bodens?</li>
+      <li>Welche Baumarten zu welchem Klima passen.</li>
+      <li>Wie steil eine Capture-Lane sein darf.</li>
+      <li>Wie nah ein Objekt an einer Überbrückungskante stehen darf.</li>
+      <li>Das Band für das Verhältnis einseitiger Wolle.</li>
+      <li>Zahlen für „eine Handvoll Flecken“ und für Dichte als Laubbedeckung.</li>
+      <li>Sollen große Monumente in anderem Material erlaubt bleiben, und soll ein Obsidian-Monument abgelehnt statt still getauscht werden?</li>
+    </ol>
+  </div></details>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+  Alle Dateien liegen unter <code>evaluation/</code> auf dem Branch <code>claude/magical-ritchie-3f4e33</code> von <code>pgm-studio-mapgen</code>: <code>sweep/</code>, <code>faults-from-history.md</code>, <code>constraints.md</code>, <code>literature.md</code>.
+</div></footer>
+
+<script>
+(function(){
+  var EZ_READY = {{EZ_READY}};
+  var db = null, state = {ez2:{}, fragen:{}}, chains = {}, cards = [];
+  var $ = function(id){ return document.getElementById(id); };
+  var VERDICTS = [["fehler","Echter Fehler"],["kein-fehler","Kein Fehler"],["unklar","Unklar"]];
+
+  function setSaveState(t){ var el = $("savestate"); if(el) el.textContent = t; }
+
+  function save(col, id, patch){
+    if(!db) return Promise.reject(new Error("no db"));
+    var key = col + "/" + id, cur = {};
+    var old = state[col][id] || {};
+    for(var k in old) cur[k] = old[k];
+    for(var p in patch) cur[p] = patch[p];
+    cur.at = new Date().toISOString();
+    state[col][id] = cur;
+    chains[key] = (chains[key] || Promise.resolve()).catch(function(){}).then(function(){ return db.doc(key).set(cur); });
+    return chains[key];
+  }
+
+  function paintCard(c){
+    var doc = state.ez2[c.id] || {};
+    c.buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(doc.verdict === b.dataset.v)); b.disabled = !db; });
+    if(document.activeElement !== c.note && typeof doc.note === "string" && c.note.value !== doc.note) c.note.value = doc.note;
+    c.note.disabled = !db;
+    c.el.dataset.open = doc.verdict ? "0" : "1";
+  }
+  function applyFilter(){
+    var only = $("onlyopen").checked, shown = 0, judged = 0;
+    cards.forEach(function(c){
+      var open = c.el.dataset.open !== "0"; if(!open) judged++;
+      c.el.hidden = only && !open; if(!c.el.hidden) shown++;
+    });
+    $("gcount").textContent = judged + " von " + cards.length + " Maps beurteilt";
+  }
+
+  function buildCard(d){
+    var el = document.createElement("article"); el.className = "card";
+    var h = document.createElement("header");
+    var b = document.createElement("b"); b.textContent = d.mode + "/" + d.map; h.appendChild(b);
+    var meta = [];
+    meta.push(d.patches.length + (d.patches.length === 1 ? " Stelle" : " Stellen"));
+    if(d.columns) meta.push(d.columns + " Spalten");
+    if(d.date) meta.push(d.date);
+    if(d.builder) meta.push(d.builder);
+    var s = document.createElement("span"); s.textContent = meta.join(" · "); h.appendChild(s);
+    el.appendChild(h);
+    if(d.img){
+      var a = document.createElement("a"); a.className = "pic"; a.href = d.img; a.target = "_blank"; a.rel = "noopener";
+      var im = document.createElement("img"); im.src = d.img; im.loading = "lazy"; im.alt = "Übersicht und Ausschnitte der Lücken auf " + d.map;
+      a.appendChild(im); el.appendChild(a);
+    }
+    var body = document.createElement("div"); body.className = "body";
+    var v = document.createElement("div"); v.className = "verdict"; v.setAttribute("role","group"); v.setAttribute("aria-label","Urteil zu " + d.map);
+    var buttons = VERDICTS.map(function(pair){
+      var bt = document.createElement("button"); bt.type = "button"; bt.dataset.v = pair[0]; bt.textContent = pair[1];
+      bt.setAttribute("aria-pressed","false"); v.appendChild(bt); return bt;
+    });
+    body.appendChild(v);
+    var note = document.createElement("textarea"); note.id = "note-" + d.id; note.placeholder = "Was ist hier der Fehler? Stellen bitte mit Nummer nennen.";
+    note.setAttribute("aria-label","Notiz zu " + d.map); body.appendChild(note);
+    if(d.patches.length){
+      var det = document.createElement("details"); var sm = document.createElement("summary"); sm.textContent = "Koordinaten der Stellen"; det.appendChild(sm);
+      var wrap = document.createElement("div"); wrap.className = "scroll"; var t = document.createElement("table"); t.className = "tbl small";
+      var keys = Object.keys(d.patches[0]).filter(function(k){ return ["mode","map","picture","builder","built","board","in_cutout"].indexOf(k) < 0; });
+      var tr = document.createElement("tr"); keys.forEach(function(k){ var th = document.createElement("th"); th.textContent = k; tr.appendChild(th); });
+      var th0 = document.createElement("thead"); th0.appendChild(tr); t.appendChild(th0);
+      var tb = document.createElement("tbody");
+      d.patches.forEach(function(p){ var r = document.createElement("tr"); keys.forEach(function(k){ var td = document.createElement("td"); td.className = "mono"; td.textContent = p[k]; r.appendChild(td); }); tb.appendChild(r); });
+      t.appendChild(tb); wrap.appendChild(t); det.appendChild(wrap); body.appendChild(det);
+    }
+    el.appendChild(body);
+    var c = {id: d.id, el: el, buttons: buttons, note: note};
+    buttons.forEach(function(bt){
+      bt.addEventListener("click", function(){
+        var cur = (state.ez2[c.id] || {}).verdict;
+        save("ez2", c.id, {verdict: cur === bt.dataset.v ? "" : bt.dataset.v, note: note.value})
+          .then(function(){ setSaveState("gespeichert"); }, function(){ setSaveState("nicht gespeichert"); });
+        paintCard(c); applyFilter();
+      });
+    });
+    note.addEventListener("change", function(){
+      save("ez2", c.id, {note: note.value}).then(function(){ setSaveState("gespeichert"); }, function(){ setSaveState("nicht gespeichert"); });
+    });
+    return c;
+  }
+
+  function paintQuestions(){
+    document.querySelectorAll(".q").forEach(function(q){
+      var id = q.dataset.q, ta = q.querySelector("textarea"), doc = state.fragen[id] || {};
+      ta.disabled = !db;
+      if(document.activeElement !== ta && typeof doc.text === "string" && ta.value !== doc.text) ta.value = doc.text;
+    });
+  }
+  document.querySelectorAll(".q").forEach(function(q){
+    var id = q.dataset.q, ta = q.querySelector("textarea"), sv = q.querySelector(".saved");
+    ta.disabled = true;
+    ta.addEventListener("change", function(){
+      save("fragen", id, {text: ta.value}).then(function(){ sv.textContent = "gespeichert"; }, function(){ sv.textContent = "nicht gespeichert"; });
+    });
+  });
+
+  function watch(col, paint){
+    var timer = setTimeout(function(){ setSaveState("Gespeicherte Urteile noch nicht erreichbar"); }, 10000);
+    db.collection(col).onSnapshot(function(snap){
+      var next = {};
+      snap.docs.forEach(function(d){ next[d.id] = d.data() || {}; });
+      state[col] = next;
+      if(!snap.metadata.fromCache){ clearTimeout(timer); }
+      paint();
+    }, function(){ clearTimeout(timer); setSaveState("Speichern nicht verfügbar, Urteile bitte im Chat nennen"); });
+  }
+
+  function start(){
+    if(EZ_READY){
+      fetch("data/ez2.json").then(function(r){ return r.json(); }).then(function(list){
+        if(!list.length) return;
+        $("gpending").hidden = true; $("gtools").hidden = false;
+        var host = $("cards");
+        cards = list.map(function(d){ var c = buildCard(d); host.appendChild(c.el); return c; });
+        cards.forEach(paintCard); applyFilter();
+        $("onlyopen").addEventListener("change", applyFilter);
+        if(!db) setSaveState("Speichern nicht verfügbar, Urteile bitte im Chat nennen");
+      }).catch(function(){});
+    }
+    paintQuestions();
+  }
+
+  var use = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+  start();
+  Promise.resolve(use).then(function(d){
+    db = d || null;
+    cards.forEach(paintCard); paintQuestions();
+    if(!db){ if(cards.length) setSaveState("Speichern nicht verfügbar, Urteile bitte im Chat nennen"); return; }
+    setSaveState("");
+    watch("ez2", function(){ cards.forEach(paintCard); if(cards.length) applyFilter(); });
+    watch("fragen", paintQuestions);
+  }).catch(function(){});
+})();
+</script>

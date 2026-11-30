@@ -1,0 +1,144 @@
+<style>
+.pairbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:16px 0}
+.pairhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.pairhead b{font:600 16px/1.3 var(--f-head)}
+.pairhead .prog{font:400 12.5px var(--f-mono);color:var(--muted)}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.views button,.pairnav button{font:500 13.5px/1 var(--f-text);padding:8px 11px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--soft);border-color:var(--muted)}
+.views button:focus-visible,.pairnav button:focus-visible,.choose button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sides{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.side{min-width:0}
+.side .tag{font:600 14px/1 var(--f-head);margin-bottom:6px}
+.side a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--soft);aspect-ratio:3/2}
+.side img{display:block;width:100%;height:100%;object-fit:cover}
+.choose{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.choose button{font:500 15px/1 var(--f-text);padding:11px 14px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.choose button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choose button:disabled,.pairnav button:disabled{opacity:.5;cursor:default}
+.pairnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pairnav .st{font:400 12.5px var(--f-mono);color:var(--muted)}
+</style>
+
+<p>Ein Modell bekam je zwei Maps als Bilder gezeigt und sollte die wählen, die eher wie eine fertige, harmonische Standard-Map aussieht. Gemessen wurde, ob es so entscheidet, wie du und der Staff über diese Maps schon geurteilt habt. Das Ergebnis: Einem Modell-Bewerter ist noch nicht zu trauen.</p>
+
+<div class="scroll"><table class="tbl"><thead><tr><th>Messung</th><th class="num">Opus</th><th class="num">Sonnet</th></tr></thead><tbody>
+  <tr><td>Übereinstimmung mit den überlieferten Urteilen, 30 Paare gut gegen schlecht, beide Reihenfolgen</td><td class="num">50 von 60</td><td class="num">51 von 60</td></tr>
+  <tr><td>Dieselbe Map gewählt, wenn die Seiten getauscht sind</td><td class="num">36 von 40</td><td class="num">38 von 40</td></tr>
+  <tr><td>Linke Map gewählt</td><td class="num">44 von 80</td><td class="num">42 von 80</td></tr>
+</tbody></table></div>
+
+<ul>
+  <li><b>Die hohe Übereinstimmung stammt aus leichten Paaren.</b> Ist die schlechte Map vom August oder früher, wählen die Modelle in 85 von 92 Urteilen die gute. Ist sie vom September oder Oktober, sind es 16 von 28. Das ist Zufall.</li>
+  <li><b>„Gut“ und „spät“ sind hier fast dasselbe Etikett.</b> 9 der 12 schlechten Maps sind vom August oder früher, 11 der 13 guten vom September oder Oktober. Der Test kann also kaum unterscheiden, ob ein Modell Qualität erkennt oder nur das Alter.</li>
+  <li><b>Zwei Modelle sind eine Meinung.</b> Opus und Sonnet wählen in 78 von 80 Urteilen dieselbe Map.</li>
+  <li><b>Mirkholt schlug Sandreach und Sootcombe, in beiden Reihenfolgen.</b> Du hast Mirkholt als nicht gut bezeichnet: Kastenhäuser in Diorit, zu viele Bäume, zu viel Podzol. Die Modelle sahen eine ruhige, zusammenhängende grüne Landschaft. Deine Kritik liegt im Maßstab eines Hauses oder Blocks, den diese drei Ansichten nicht zeigen.</li>
+  <li><b>Die Bezugsurteile sind dünn.</b> 13 gute und 12 schlechte Maps, mehrere davon aus Erinnerung oder aus Aussagen über eine ganze Gruppe von Maps.</li>
+</ul>
+
+<h3>Deine Urteile</h3>
+<p>Dieselben Paare liegen hier für dich bereit, ohne Namen und ohne Hinweis. Deine Wahl ist die Messlatte, an der ein Bewerter später gemessen wird. Einige Paare kommen mit getauschten Seiten doppelt vor; daran lässt sich ablesen, wie stabil dein eigenes Urteil ist. Jede Map hat drei Ansichten: senkrecht von oben und zwei Ecken im Winkel von 40°.</p>
+
+<div class="pairbox" id="pairbox">
+  <div class="pairhead"><b id="pairtitle">Paar</b><span class="prog" id="pairprog"></span></div>
+  <div class="views" role="group" aria-label="Ansicht">
+    <button type="button" data-view="0" aria-pressed="true">Ecke Südost</button>
+    <button type="button" data-view="1" aria-pressed="false">Ecke Nordwest</button>
+    <button type="button" data-view="2" aria-pressed="false">Von oben</button>
+  </div>
+  <div class="sides">
+    <div class="side"><div class="tag">A</div><a id="linkA" target="_blank" rel="noopener"><img id="imgA" alt="Map A"></a></div>
+    <div class="side"><div class="tag">B</div><a id="linkB" target="_blank" rel="noopener"><img id="imgB" alt="Map B"></a></div>
+  </div>
+  <div class="choose" role="group" aria-label="Welche Map sieht besser aus?">
+    <button type="button" data-c="A" aria-pressed="false">A sieht besser aus</button>
+    <button type="button" data-c="B" aria-pressed="false">B sieht besser aus</button>
+    <button type="button" data-c="gleich" aria-pressed="false">Kein Unterschied</button>
+  </div>
+  <textarea id="pairnote" aria-label="Notiz zum Paar" placeholder="Optional: Woran liegt es?"></textarea>
+  <div class="pairnav">
+    <button type="button" id="pairprev">Zurück</button>
+    <button type="button" id="pairnext">Weiter</button>
+    <button type="button" id="pairopen">Nächstes offenes Paar</button>
+    <span class="st" id="pairstate"></span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var pairs = [], i = 0, view = 0, db = null, state = {}, chain = {};
+  var ORDER = ["c1","c2","top"];
+  function cur(){ return pairs[i]; }
+  function setState(t){ $("pairstate").textContent = t; }
+  function paint(){
+    var p = cur(); if(!p) return;
+    var k = ORDER[view];
+    $("pairtitle").textContent = "Paar " + (i + 1) + " von " + pairs.length;
+    $("imgA").src = p.A[k]; $("linkA").href = p.A[k];
+    $("imgB").src = p.B[k]; $("linkB").href = p.B[k];
+    var doc = state[p.id] || {};
+    document.querySelectorAll("#pairbox .choose button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(doc.choice === b.dataset.c)); b.disabled = !db;
+    });
+    var note = $("pairnote"); note.disabled = !db;
+    if(document.activeElement !== note) note.value = typeof doc.note === "string" ? doc.note : "";
+    document.querySelectorAll("#pairbox .views button").forEach(function(b){ b.setAttribute("aria-pressed", String(Number(b.dataset.view) === view)); });
+    var done = pairs.filter(function(q){ return (state[q.id] || {}).choice; }).length;
+    $("pairprog").textContent = done + " von " + pairs.length + " beurteilt";
+    $("pairprev").disabled = i === 0; $("pairnext").disabled = i === pairs.length - 1;
+  }
+  function save(patch){
+    var p = cur(); if(!db || !p) return;
+    var next = {}, old = state[p.id] || {};
+    for(var k in old) next[k] = old[k];
+    for(var q in patch) next[q] = patch[q];
+    next.at = new Date().toISOString();
+    state[p.id] = next;
+    var key = "paare/" + p.id;
+    chain[key] = (chain[key] || Promise.resolve()).catch(function(){}).then(function(){ return db.doc(key).set(next); });
+    chain[key].then(function(){ setState("gespeichert"); }, function(){ setState("nicht gespeichert"); });
+  }
+  function nextOpen(from){
+    for(var n = 1; n <= pairs.length; n++){
+      var j = (from + n) % pairs.length;
+      if(!(state[pairs[j].id] || {}).choice) return j;
+    }
+    return -1;
+  }
+  document.querySelectorAll("#pairbox .views button").forEach(function(b){
+    b.addEventListener("click", function(){ view = Number(b.dataset.view); paint(); });
+  });
+  document.querySelectorAll("#pairbox .choose button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var was = (state[cur().id] || {}).choice;
+      save({choice: was === b.dataset.c ? "" : b.dataset.c, note: $("pairnote").value});
+      paint();
+    });
+  });
+  $("pairnote").addEventListener("change", function(){ save({note: $("pairnote").value}); });
+  $("pairprev").addEventListener("click", function(){ if(i > 0){ i--; view = 0; paint(); } });
+  $("pairnext").addEventListener("click", function(){ if(i < pairs.length - 1){ i++; view = 0; paint(); } });
+  $("pairopen").addEventListener("click", function(){ var j = nextOpen(i); if(j >= 0){ i = j; view = 0; paint(); } else setState("alle Paare beurteilt"); });
+
+  fetch("data/pairs.json").then(function(r){ return r.json(); }).then(function(list){
+    pairs = list; paint();
+    if(!db) setState("Speichern noch nicht verfügbar");
+  }).catch(function(){ $("pairbox").hidden = true; });
+
+  var use = window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null);
+  Promise.resolve(use).then(function(d){
+    db = d || null; paint();
+    if(!db){ setState("Speichern nicht verfügbar, Urteile bitte im Chat nennen"); return; }
+    setState("");
+    var first = true;
+    var timer = setTimeout(function(){ setState("Gespeicherte Urteile noch nicht erreichbar"); }, 10000);
+    db.collection("paare").onSnapshot(function(snap){
+      var next = {}; snap.docs.forEach(function(x){ next[x.id] = x.data() || {}; }); state = next;
+      if(!snap.metadata.fromCache) clearTimeout(timer);
+      if(first && pairs.length){ first = false; var j = (state[pairs[0].id] || {}).choice ? nextOpen(0) : 0; if(j >= 0) i = j; }
+      paint();
+    }, function(){ clearTimeout(timer); setState("Speichern nicht verfügbar, Urteile bitte im Chat nennen"); });
+  }).catch(function(){});
+})();
+</script>
