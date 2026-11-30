@@ -33,3 +33,7 @@ Regel: Farbgestaltung zählt mehr als Block-Realismus; harte Farbwechsel (Erde z
 ## Nach Muster 8 (R1-08)
 Original: "Wenn die Map halt hauptsächlich so strukturiert ist oder halt in einem Gebäude ist, dann halt strukturiert ist, dann ergibt so etwas Sinn. [...] wenn die Form [...] gar nicht gerade ist, sondern irgendwie abgerundet ist, würde ich da eher die Finger von lassen."
 Regel: Schachbrettmuster nur in strukturierter/gebäudeartiger Umgebung mit geraden Formen (z. B. Pyramide), nicht als Boden auf gewachsenem oder abgerundetem Gelände.
+
+## Nach Muster 9 (R1-09)
+Original: "Und wenn es dann auch schon Flecken sind, könnten es beispielsweise dann auch Mulden sein in dem Terrain, damit das Ganze auch nicht nur vom Finish her unterschieden ist, sondern auch so einen Sinn ergibt."
+Regel: Flecken eines anderen Materials sollten größer sein und möglichst an Geländeformen (Mulden) gebunden, nicht nur Textur-Streuung; kleine Fleckchen wirken unpassend.
