@@ -171,7 +171,7 @@ CSS = '''
 import csv, datetime
 FIG = SRC + '/sources/figures/'
 REPOS = [('early', 'The first editors', ('CTW-Layout-Generator', 'MinecraftLayoutEditor')),
-         ('analysis', 'Match analysis and the first studio', ('ctwanalysis', 'pgm-map-studio')),
+         ('analysis', 'The logger, match analysis and the first studio', ('ctwanalysis', 'pgm-map-studio')),
          ('studio', 'The studio', ('pgm-studio', 'pgm-studio-mobile')),
          ('boards', 'The boards repository', ('pgm-studio-mapgen',))]
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -181,11 +181,18 @@ def activity():
     p = FIG + 'activity/commits-by-week-wide.csv'
     if not os.path.isfile(p): return ''
     rows = list(csv.DictReader(open(p, newline='')))
+    extra = {}
+    sup = FIG + 'activity/pgmlogger-by-week.csv'
+    if os.path.isfile(sup):
+        for r in csv.DictReader(open(sup, newline='')):
+            extra[r['week_start']] = extra.get(r['week_start'], 0) + int(r['commits'])
     weeks = []
     for r in rows:
         d = datetime.date.fromisoformat(r['week_start'])
         vals = [sum(int(r.get(c) or 0) for c in cols) for _, _, cols in REPOS]
+        vals[1] += extra.pop(r['week_start'], 0)       # the logger belongs with match analysis
         weeks.append((d, vals))
+    assert not extra, extra
     top = max(sum(v) for _, v in weeks); step = 100; ymax = -(-top // step) * step
     n = len(weeks); total = sum(sum(v) for _, v in weeks)
     cols_html = ''
@@ -218,8 +225,8 @@ def activity():
     body = (f'<div class="legend">{legend}</div><div class="cols" role="img" aria-label="Stacked columns of commits a week from September 2025 to November 2026, {total:,} commits in all; the table below holds the monthly figures." data-names="{e(names)}" data-keys="{e(json.dumps([k for k, _, _ in REPOS]))}">'
             f'<div class="plotarea">{grid}<div class="colrow">{cols_html}</div></div><div class="xax">{ticks}</div></div>'
             f'<details><summary>The figures by month</summary><div class="scroll"><table class="vtable"><thead><tr><th>Month</th>{head}<th>All</th></tr></thead><tbody>{table}</tbody></table></div><p class="vnote">A week is counted in the month of its Monday.</p></details>')
-    note = (f'Every commit in the seven repositories of the story, {total:,} in all, by the week it was made. The first editors are the layout generator made with Gemini and the editor that writes blocks; '
-            f'the longest gap is the winter of chapter 2, {best} weeks without a commit from the week of {best_start.day} {MON[best_start.month - 1]} {best_start.year}. The busiest week began on {busiest[0].day} {MON[busiest[0].month - 1]} {busiest[0].year}, with {sum(busiest[1])} commits: the week of the first fifteen boards. '
+    note = (f'Every commit in the eight repositories of the story, {total:,} in all, by the week it was made. The first editors are the layout generator made with Gemini and the editor that writes blocks; match analysis includes the logger, which was being written in December and January; '
+            f'with it counted, no stretch without a commit is longer than {best} week{"s" if best != 1 else ""}. The busiest week began on {busiest[0].day} {MON[busiest[0].month - 1]} {busiest[0].year}, with {sum(busiest[1])} commits: the week of the first fifteen boards. '
             f'A commit is a saved step of work, large or small, so the columns show when work was done, not how much it was worth.')
     return box('The work, week by week', 'Commits in all repositories, September 2025 to November 2026', body, note, 'actfig')
 

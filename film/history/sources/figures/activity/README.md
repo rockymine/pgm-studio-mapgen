@@ -35,3 +35,9 @@ repository for 42 days**; the wide file shows it as five zero weeks, 22 December
 a commit only on the Saturday.
 Other zero weeks: 24 Nov, 1 Dec and 8 Dec 2025; 30 Mar, 27 Apr and 4 May 2026; and 16 November 2026, the week after the
 generator freeze. The median week has 47 commits.
+
+## Supplement: the logger
+
+`pgmlogger-by-week.csv` adds rockymine's match logger (`rockymine/pgmlogger`, read on 30 November 2026 after the
+author named it): every commit on any branch once, by the Monday of its week in UTC, counted by committer date. The
+reading page's chart of work by week adds these to the match-analysis group, which makes eight repositories.
