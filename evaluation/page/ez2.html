@@ -1,42 +1,51 @@
-<p>Jede Stelle ist unten als Ausschnitt gezeichnet: 301 Stellen auf 63 Maps. Du hast 18 Maps beurteilt. Daraus folgt eine korrigierte Regel, die deine Urteile in 62 von 64 Fällen trifft; die alte trifft 54.</p>
+<p>Jede Stelle ist unten als Ausschnitt gezeichnet: 301 Stellen auf 63 Maps. Du hast 59 Maps beurteilt. Die Regel, die daraus folgt, trifft dein Urteil auf 45 von 47 Maps und übersieht keine, die du als Fehler beurteilt hast.</p>
 
 <h3>Dein Urteil</h3>
-<p>Aus deinen 18 Kommentaren wurden 128 Stellen, jede mit Koordinaten und dem Satz, auf dem ihr Urteil beruht.</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Urteil</th><th>Was es ist</th><th class="num">Stellen</th></tr></thead><tbody>
-  <tr><td>Echter Fehler</td><td>Die Küste wurde von der geraden Kante weg verformt und die Zone nicht angepasst. Ein kleines, schlecht sichtbares Loch liegt dort, wo man hinüberlaufen will.</td><td class="num">54</td></tr>
-  <tr><td>Kein Fehler</td><td>Eine echte Bucht, die einen linken und einen rechten Weg trennt, oder das Loch zwischen den zwei Armen einer doppelten Frontline: <code>hallowgate</code> 1–2, <code>medlock_drift</code> 3–4, <code>rimeholt</code> 1–2, <code>skelwith</code> 1–4.</td><td class="num">10</td></tr>
-  <tr><td>Anderer Fehler</td><td>Unter den Kanalwänden fehlen Blöcke auf Höhe 0. Oben steht etwas, bauen kann man trotzdem nicht: <code>cutwater</code> 5–10, <code>millrace</code> 5–12.</td><td class="num">14</td></tr>
-  <tr><td>Nicht betrachtet</td><td>Die drei Thunder-Rekonstruktionen, <code>aerie</code>, <code>medlock_drift</code> 1–2.</td><td class="num">46</td></tr>
-  <tr><td>Nicht zuzuordnen</td><td><code>marlstone_steps</code> 1–4. Dein Kommentar gilt dort der Zone selbst, nicht der Lücke.</td><td class="num">4</td></tr>
+<p>Von den 59 Maps tragen 47 ein verwertbares Urteil: 33 Fehler, 14 kein Fehler. Die übrigen zwölf sind Rekonstruktionen, Layouts, die du nicht beurteilen wolltest, oder Maps, die gar keine solche Zone brauchen. Auf den ersten 18 Maps hast du Stellen mit Nummer genannt; daraus und aus den Maps ohne Fehler ergeben sich 104 beurteilte Stellen.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Urteil</th><th>Was es ist</th></tr></thead><tbody>
+  <tr><td>Echter Fehler</td><td>Die Küste wurde von der geraden Kante weg verformt und die Zone nicht angepasst. Ein kleines, schlecht sichtbares Loch liegt dort, wo man hinüberlaufen will.</td></tr>
+  <tr><td>Kein Fehler: gewolltes Loch</td><td>Eine Bucht oder ein Loch, das einen linken und einen rechten Weg trennt. Ist alles kantig und undeformiert, zählt schon ein Loch von 5 Blöcken als gewollt. Sonst braucht es etwa 8×8 Blöcke, damit Spieler es als Trennung lesen und nicht hinüberspringen.</td></tr>
+  <tr><td>Kein Fehler: Ecke am Rand</td><td>Die Mitte liegt ganz in der Zone. Wo die Zone seitlich endet, lassen ihre eigenen Ecken an der rauen Küste etwas stehen, das wie ein Fehler aussieht. Unschön, aber kaum störend.</td></tr>
+  <tr><td>Anderer Fehler</td><td>Unter den Kanalwänden fehlen Blöcke auf Höhe 0. Oben steht etwas, bauen kann man trotzdem nicht: <code>cutwater</code> 5–10, <code>millrace</code> 5–12. Die von Hand überarbeitete Welt <code>millrace_by_hand</code> hat diese Stellen nicht mehr.</td></tr>
+  <tr><td>Form des Layouts</td><td><code>cutwater</code> und <code>millrace</code> 1–4. Zwei zusätzliche Zonen würden sie beheben: ein Streifen an der Ecke zum Monument und eine Erweiterung an der kleineren Insel je Teamseite, jeweils bündig mit einer spitzen Ecke der Map.</td></tr>
 </tbody></table></div>
-<p>Die von Hand überarbeitete Welt <code>millrace_by_hand</code> hat nur noch die Stellen 1–4. Das bestätigt, dass die Stellen 5–12 vom fehlenden Boden kommen.</p>
 
 <h3>Die Regel, die daraus folgt</h3>
-<p>Ein Void-Streifen unter zehn Blöcken zwischen Küste und Bauzone ist eine Lücke, mit zwei Ausnahmen.</p>
+<p>Ein Void-Streifen unter zehn Blöcken zwischen Küste und Bauzone ist eine Lücke, mit drei Ausnahmen.</p>
 <ul>
-  <li><b>Echte Bucht.</b> Die Insel umschließt das Loch, und es ist überall mindestens 6 Blöcke tief. Die Schwelle ist gewählt: Jeder Wert von 2 bis 6 passt gleich gut zu deinen Urteilen.</li>
-  <li><b>Bedeckte Stelle.</b> Über jeder Spalte steht Boden. Das ist der andere Fehler, der fehlende Boden auf Höhe 0. Alle 14 Stellen dieser Art sind bedeckt, keine der 54 echten Lücken ist es. Die bestehende Regel <span class="rule">EZ1</span> meldet 12 der 14 bereits.</li>
+  <li><b>Bedeckte Stelle.</b> Über jeder Spalte steht Boden. Das ist der andere Fehler, der fehlende Boden auf Höhe 0; die bestehende Regel <span class="rule">EZ1</span> meldet ihn bereits.</li>
+  <li><b>Gewolltes Loch.</b> Die Insel umschließt es, und es ist entweder ein fast perfektes Rechteck mit mindestens 5 Blöcken an der kurzen Seite oder ein beliebiges Loch mit mindestens 8. Die 5 und die 8 sind deine Zahlen. „Fast perfekt“ heißt hier, dass das Loch mindestens 90 % seines umschließenden Rechtecks füllt; diese Schwelle ist gewählt.</li>
+  <li><b>Ecke am Rand.</b> Die Stelle ist zum äußeren Void offen, hat höchstens 9 Spalten und liegt am Ende der Zone statt in der Querung. Die 9 ist die einzige an deinen Urteilen angepasste Schwelle.</li>
 </ul>
-<div class="scroll"><table class="tbl"><thead><tr><th>Gegen deine 64 Urteile</th><th class="num">Fehler gemeldet</th><th class="num">Nicht-Fehler gemeldet</th><th class="num">richtig</th></tr></thead><tbody>
-  <tr><td>Alte Regel</td><td class="num">54 von 54</td><td class="num">10 von 10</td><td class="num">54 von 64</td></tr>
-  <tr><td>Korrigierte Regel</td><td class="num">54 von 54</td><td class="num">2 von 10</td><td class="num">62 von 64</td></tr>
+<p>Was die 1-Block-Schlitze, die du als Fehler beurteilt hast, von den Ecken trennt, ist nicht die Größe. Die Schlitze auf <code>hallowgate</code> 3–6 bei x −21 bis −12, z −21 und auf <code>sallyport</code> 3–4 bei x −36, z 45 bis 52 sind an beiden Enden von Land geschlossen, also Löcher von einem Block Breite. Die Ecken sind zum äußeren Void offen.</p>
+
+<h3>Wie gut sie deine Urteile trifft</h3>
+<p>Die erste Fassung der Regel entstand aus deinen ersten 18 Maps. Die 34 danach beurteilten Maps mit „Fehler“ oder „Kein Fehler“ waren für sie ein sauberer Test: Sie meldete alle 22 Fehler-Maps, aber auch 7 der 12 Maps ohne Fehler. Sechs davon hatten nur kleine Ecken am Rand, eine ein kleines Loch im Raster. Daraus entstand die jetzige Fassung.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Gegen deine Urteile</th><th class="num">Fehler-Maps gemeldet</th><th class="num">Maps ohne Fehler gemeldet</th><th class="num">Maps richtig</th><th class="num">Stellen richtig</th></tr></thead><tbody>
+  <tr><td>Alte Regel des Studios</td><td class="num">33 von 33</td><td class="num">14 von 14</td><td class="num">33 von 47</td><td class="num">54 von 104</td></tr>
+  <tr><td>Erste Fassung</td><td class="num">33 von 33</td><td class="num">8 von 14</td><td class="num">39 von 47</td><td class="num">86 von 104</td></tr>
+  <tr><td>Jetzige Fassung</td><td class="num">33 von 33</td><td class="num">2 von 14</td><td class="num">45 von 47</td><td class="num">97 von 104</td></tr>
 </tbody></table></div>
-<p>Die zwei Abweichungen sind <code>skelwith</code> 3–4 bei x −20 bis −17, z 24 bis 31 und ihr Spiegel, die du als Grenzfall bezeichnet hast. Keine gemessene Eigenschaft räumt sie aus, ohne auch Schlitze durchzulassen, die du als Fehler beurteilt hast.</p>
-<p>Fünf weitere Eigenschaften trennen deine Urteile nicht: die tiefste Stelle, die Lage quer zur Überbrückungsrichtung, der Anteil der Zonenkante mit Landkontakt, der Anteil der Kante, den die Lücke einnimmt, und die geringste Tiefe allein. Die geringste Tiefe passt zwar auf alle 64 Urteile, misst bei einer einzelnen Reihe aber deren Länge: <code>redwash_mesa</code> Stelle 3 ist einen Block tief und wird als 8 gelesen.</p>
+<p>Die jetzige Fassung ist an allen Urteilen angepasst, ihre Zahl ist also kein unabhängiger Test. Lässt man reihum je eine Map weg und passt die Schwelle an den übrigen an, bleiben 44 von 47 Maps und 95 von 104 Stellen.</p>
+<p>Zwei Maps liegen weiter falsch, beide ohne Fehler und trotzdem gemeldet.</p>
+<ul>
+  <li><b><code>skelwith</code> 3–4</b> bei x −20 bis −17, z 24 bis 31 und im Spiegel. Offene Stellen von 32 Spalten am Rand, so groß wie eine echte Lücke. Du hast sie als Grenzfall bezeichnet.</li>
+  <li><b><code>crossdyke</code> 1–2</b> bei x −8 bis −6, z −55 bis −47 und x 5 bis 7, z 46 bis 54. Offene Stellen von 16 Spalten am Rand. <code>whitegape</code> 1–2 hat dieselbe Form auf einer Map, die du als Fehler beurteilt hast. Nichts Gemessenes trennt die beiden.</li>
+</ul>
 
 <h3>Was sich über alle Maps ändert</h3>
-<p>Aus 301 Stellen auf 63 Maps werden 221 auf 54. Neu gemeldet wird nichts, die korrigierte Regel filtert nur.</p>
+<p>Aus 301 Stellen auf 63 Maps werden 188 auf 47. Neu gemeldet wird nichts, die Regel filtert nur.</p>
 <ul>
-  <li><b>60 Stellen fallen weg, weil sie bedeckt sind.</b> Darunter die drei Thunder-Rekonstruktionen und <code>fallowmere</code> 5–10, die dritte Map aus dem Millrace-Layout.</li>
-  <li><b>20 Stellen fallen weg, weil sie umschlossene Löcher sind.</b> Dadurch verschwinden <code>rimeholt</code> und fünf Maps ohne dein Urteil: <code>garsdale</code> bei x −12 bis −5, z −56 bis −49, <code>murkwick</code> bei x −8 bis 3, z −32 bis −25, <code>ravenstone</code> bei x −8 bis 3, z 40 bis 47, <code>thornwaite</code> bei x 32 bis 43, z −48 bis −41 und <code>blastworks</code> bei x −59 bis −41, z −7 bis −2, jeweils mit Spiegel. Dass das Buchten wie bei <code>rimeholt</code> sind, ist aus der Form geschlossen.</li>
-  <li><b>Die Markierung wird größer.</b> Läuft sie bei <code>cairnmeadow</code> über die ganze Breite der Zone, kommen an Stelle 1 115 Spalten dazu. Das ändert die gezeichnete Fläche, nicht die Zahl der Stellen.</li>
+  <li><b>60 Stellen sind bedeckt</b> und bleiben <span class="rule">EZ1</span> überlassen.</li>
+  <li><b>28 Stellen sind gewollte Löcher.</b></li>
+  <li><b>25 Stellen sind Ecken am Rand.</b></li>
 </ul>
+<p>Jede Map, die du als Fehler beurteilt hast, behält mindestens eine gemeldete Stelle. Die Lochprüfung liest das umschließende Rechteck: Das Loch auf <code>gallowsholt</code> füllt nur 60 % davon, seine echte kurze Seite kann also schmaler als 8 sein.</p>
 
-<h3>Vier Fragen dazu</h3>
-<div class="q" data-q="ez-skelwith"><p><b>Skelwith 3–4:</b> Fehler oder nicht? Daran hängt, ob eine offene Kerbe von 6 oder mehr Blöcken am Ende einer Zonenkante gewollt sein kann. Dieselbe Form haben <code>marlstone_steps</code> 1, 3 und 4 und <code>whitegape</code> 1–2.</p><textarea id="q-ez-skelwith" aria-label="Antwort: Skelwith 3–4" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="ez-buchttiefe"><p><b>Tiefe einer Bucht:</b> Wie tief muss ein umschlossenes Loch sein, um als Bucht zu gelten? Die Schwelle entscheidet über 12 Stellen ohne dein Urteil: <code>dustwath</code> 3–4, <code>hushwater</code> 1–2, <code>longstrand</code> 1–2, <code>orchard_holm</code> 1–2 und <code>quadrangle</code> 1–4.</p><textarea id="q-ez-buchttiefe" aria-label="Antwort: Tiefe einer Bucht" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="ez-millrace14"><p><b>Cutwater und Millrace 1–4:</b> Lückenfehler oder einfach die Form des Layouts? Sie stehen als Fehler in der Tabelle, weil du „Echter Fehler“ gewählt hast.</p><textarea id="q-ez-millrace14" aria-label="Antwort: Cutwater und Millrace 1–4" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="ez-buchten5"><p><b>Die fünf weggefallenen Maps:</b> Sind die Schlitze auf <code>garsdale</code>, <code>murkwick</code>, <code>ravenstone</code>, <code>thornwaite</code> und <code>blastworks</code> wirklich Buchten?</p><textarea id="q-ez-buchten5" aria-label="Antwort: Die fünf weggefallenen Maps" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<h3>Drei Fragen dazu</h3>
+<div class="q" data-q="ez-whitegape"><p><b>Whitegape gegen Crossdyke:</b> Gilt dein „Fehler“ bei <code>whitegape</code> den Stellen 1–2 mit 15 Spalten am Rand, den Einzelspalten bei x −28, z −25 und x 27, z 24, oder etwas anderem? <code>crossdyke</code> 1–2 hat dieselbe Form und ist kein Fehler.</p><textarea id="q-ez-whitegape" aria-label="Antwort: Whitegape gegen Crossdyke" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="ez-hoarstone"><p><b>Kleine Randstellen auf Hoarstone:</b> Sind die Stellen 9–11 und 14 auf <code>hoarstone</code> Fehler, während gleich große auf <code>grykefell</code> und <code>crossdyke</code> keine sind? Wenn der Unterschied der Charakter der Map ist, zeigt ihn die Form der Stelle nicht.</p><textarea id="q-ez-hoarstone" aria-label="Antwort: Kleine Randstellen auf Hoarstone" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="ez-zonenform"><p><b>Fehler an der Lücke oder an der Zone:</b> Gilt dein „Fehler“ bei <code>block_realm</code>, <code>quiverstone_mesa</code> und <code>marram_hythe</code> den Lücken oder der Form der Zone? Alle drei zählen bisher als Fehler-Maps.</p><textarea id="q-ez-zonenform" aria-label="Antwort: Fehler an der Lücke oder an der Zone" placeholder="Antwort"></textarea><div class="saved"></div></div>
 
 <h3>Stimmt deine Erklärung zum Ursprung?</h3>
 <p>Für die meisten Studio-Maps ja. Alle 54 vom Studio gebauten Maps haben einen Plan, und ihre 248 Stellen teilen sich so auf:</p>
