@@ -47,7 +47,9 @@
 
 **Where a board has a stored theme, world patterns are named after it.** The themes come from `specs/<slug>/*.refinement.json` or the older `*.layout.json`; for each theme the script takes the top course, band by band on the slope axis, and keeps the stop list in order. A world pattern takes the theme band whose blocks it shares best, weighted by how much of it lies within that band's slope range, and world patterns naming the same band are merged. The ten freeform boards and Cinderreach have no stored theme (the freeform ones are painted by Python in `freeform/lib/boards/`), so their patterns carry no theme name and no structure.
 
-**129 patterns came out, 1 to 10 per board.** `patterns.csv` lists each with its mixture, where it lies and its measures.
+**129 ground patterns came out, 1 to 10 per board.** `patterns.csv` lists each with its mixture, where it lies and its measures.
+
+**Two side faces of Mirkholt are catalogued beside them, `P1001` and `P1002`.** They are the front stack he praised and the rear face he criticised (section 6). A face is read off the exposed sides of the ground, not its top, so the two are left out of the counts in sections 4 and 5.
 
 ## 4. How often a pattern was copied
 
@@ -81,7 +83,22 @@
 
 **A mixture read in tiles includes what is laid in the ground.** A tile-based mixture counts a laid path or a deck inside the ground as part of it, which pushes some patterns over a count or a tone they would keep on their own. The spec-level rulings apply only to patterns matched to a stored theme.
 
-## 6. The swatches
+## 6. Mirkholt, checked against its theme and its world
+
+**Each of his four remarks on Mirkholt's texture is in the theme and shows in the world.** Mirkholt's spec paints by height (`themeByHeight` in `specs/opus5-mirkholt/opus5-mirkholt.refinement.json`): the low ground in the middle of the board, the front, takes theme `sike`; the ground at y 13–15 toward the spawns and wool rooms, the rear, takes `glade`. The world read below counts the exposed side blocks of the ground and the top block of every column standing at a drop, by the height of the column.
+
+| His remark | In the theme | In the world |
+|---|---|---|
+| praised: the front's earth theme, stacked earth, a thin clay layer, then stone | `sike`'s wall: coarse dirt 1, dirt 2, clay 2, mossy cobblestone 2, andesite 3, then stone | faces of ground under y 13: dirt 35%, mossy cobblestone 15%, clay 13%, coarse dirt 13%, andesite 9%; a 2-block course of mossy cobblestone sits between the clay and the andesite |
+| criticised: the rear face, a wall run mixing mossy cobblestone with other stone | `glade`'s wall is a `wallRun`: stripes of mossy cobblestone 3 wide, cobblestone 2, mossy stone bricks 3, gravel 2 | faces of ground at y 13–15: mossy cobblestone 28%, mossy stone bricks 25%, cobblestone 18%, gravel 18%, in vertical stripes |
+| criticised: a rim of mossy cobblestone everywhere, hard generated edges | `glade`'s rim is mossy cobblestone with `rimEdges: drop`, so it follows every drop | at y 13–15, 52% of the columns at a drop are topped with mossy cobblestone; above y 15 23%; on the front ground 2% (its rim is coarse dirt) |
+| criticised: too much podzol | `mirk`'s flat band is a `cell` of podzol, grass and coarse dirt, a third each | podzol tops 26% of the front ground, 12% of the y 13–15 band and 14% of the board |
+
+**So the mossy rim is a rear and middle-band edge, not literally everywhere.** On the low front ground it is absent.
+
+**The front stack and the rear face are in round 1, as R1-06 and R1-10.** A face is a side texture, so each is drawn from outside: picture 1 at 40° down, picture 2 at 15°. The front is the face at z −16 looking south, the rear the board's back edge at z −115 looking north; the boxes are in `key.csv`. They replace the forest-floor earth and the stone floor, which stay in the catalogue with their swatches; podzol on its own is already ruled ("Podzol sparsam", 30 November).
+
+## 7. The swatches
 
 **Every swatch is a 24 × 24 block patch drawn twice, at 480 × 480 pixels: from straight above and from the south at 40°.** From above the patch fills the frame at ground level, 20 pixels a block, so single blocks can be told apart. The 40° view looks at the same patch and shows what lies behind it. Both are drawn with `EyeScene` in Mojang's 1.8.9 sprites, flat light, no time of day.
 
@@ -91,11 +108,11 @@
 
 **112 of the 129 patterns have a swatch.** Two found no patch at all; fifteen were looked at and dropped because a roof, a house, a spawn pad, a cloud or a monument filled the patch instead of ground. Every round item was looked at. The Redcut swatch (R1-05) has a laid path across it and void in one corner, because no larger clean patch exists on that board.
 
-## 7. The two rounds
+## 8. The two rounds
 
 **Round 1 asks one question of twelve single patterns: is this a good ground texture, acceptable, or bad — and why?** Four are nested and differ in which set is the body and which sits inside: a dirt set ringed by hardened clay inside orange, the same blocks with dirt straight in the orange, an ash noise of grey and black stained clay with earth and hardened clay inset, and grass with podzol and earth at its two ends.
 
-**The other eight cover the ground kinds and his named contrasts.** Two come from Tallow Kilnrow, the praised ash and the criticised checkerboard. The rest cover plain grass, sand, rock through grass on a slope, forest-floor earth, a stone floor, a clay-and-rock ash from Cinderfall, and the two boards he set against each other for colour, Hollowcrown and Alderfen Holm.
+**The other eight cover the ground kinds and his named contrasts.** Two come from Tallow Kilnrow, the praised ash and the criticised checkerboard. The rest cover plain grass, sand, rock through grass on a slope, Mirkholt's praised front stack and criticised rear face, a clay-and-rock ash from Cinderfall, and the two boards he set against each other for colour, Hollowcrown and Alderfen Holm.
 
 **Round 2 asks one question of ten pairs that meet on the same map: do these two belong in the same world — yes, no or barely — and why?** Each pair is shown side by side (the two swatches) and as one patch cut across the seam where they meet, from above and at 40°. The pairs include the combinations he named as clashing (Quillon Saltworks, the Tallow checkerboard against its ash, Sunspit's grass-to-sand edge, Mirkholt's green edge on stone) and ordinary neighbours from boards he liked and from Hollowcrown and Alderfen Holm.
 
@@ -103,7 +120,7 @@
 
 **Run it one item at a time, in the order of the file.** Show the pictures of one row, ask its question, write his words down, and go on. The interviewer opens only `round1.csv`, `round2.csv` and the pictures they name; `patterns.csv` and `key.csv` name the maps and the rulings and are for reading the answers afterwards. After about ten items of round 1, ask whether anything is already plainly bad, and stop there if he wants to.
 
-## 8. The measures
+## 9. The measures
 
 **`patterns.csv` describes each pattern with numbers that can later be set against his verdicts; none is a threshold.** `block_kinds` counts blocks at 2% or more; `main_blocks` those at 10% or more; `largest_share` and `evenness_max_over_min` describe the shares. 
 
@@ -113,7 +130,7 @@
 
 **Tallow Kilnrow's ash and Cinderfall's ground share six blocks, not all of them.** He says the same blocks are used one for one on a second map, which by the file order is Cinderfall. Over blocks at 3% or more of each, both carry black, grey and red stained clay, hardened clay, gravel and coarse dirt; Cinderfall adds andesite (16% of its ground), brown stained clay (15%), granite and cobblestone, and Tallow's ash adds orange stained clay. The overlap is 6 of 11 blocks. Cinderfall has no stored theme, so this is read off the ground.
 
-## 9. Limits
+## 10. Limits
 
 - **The pattern finder is a tile clustering, not the painter's own map.** Boards painted by stored themes are named after them; the freeform boards are not, and their nesting is unknown.
 - **The slope is the height step to the four neighbours, not the studio's `incline`.** Bands in `patterns.csv` (flat under 15°, slope to 40°, steep above) are this reading's.
@@ -125,8 +142,8 @@
 
 | File | Is |
 |---|---|
-| `round1.csv` | twelve items in the order to show them: item, the two pictures, the question |
+| `round1.csv` | twelve items in the order to show them: item, the two pictures (from above and at 40°; for the two faces at 40° and at 15°), the question |
 | `round2.csv` | ten items in order: item, the side-by-side picture, the seam from above and at 40°, the question |
-| `swatches/` | `s????_top.jpg` and `s????_side.jpg` per pattern under a neutral id; `r2-??_side_by_side.jpg`, `r2-??_seam_top.jpg`, `r2-??_seam_side.jpg` per round-2 item |
-| `patterns.csv` | the 129 patterns: map, build period, mixture, theme, structure and layer order, where it lies, families and copies, the measures and which readable rulings it keeps or breaks |
+| `swatches/` | `s????_top.jpg` and `s????_side.jpg` per pattern under a neutral id (`_side` and `_level` for the two faces); `r2-??_side_by_side.jpg`, `r2-??_seam_top.jpg`, `r2-??_seam_side.jpg` per round-2 item |
+| `patterns.csv` | the 129 ground patterns and the two Mirkholt faces: map, build period, mixture, theme, structure and layer order, where it lies, families and copies, the measures and which readable rulings it keeps or breaks |
 | `key.csv` | neutral id to map, pattern, x/z box and ground height for every swatch and item; for each round item the ruling it tests and why it was chosen; for round 2 the colour and contrast difference. The interviewer does not open it |
