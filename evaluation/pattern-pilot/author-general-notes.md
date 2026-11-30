@@ -29,3 +29,7 @@ Regel: Rein schichtenbasierte Wände sind langweilig; Schichtdicken variieren, S
 
 Original: "am Ende geht es ja auch hier viel um die Farbgestaltung, dass man Farben miteinander kombiniert und es nicht unbedingt, dass die Blöcke auch Sinn ergeben."
 Regel: Farbgestaltung zählt mehr als Block-Realismus; harte Farbwechsel (Erde zu Clay) vermeiden oder mit Zwischenschicht in ähnlicher Farbe mildern. Stark strukturierte Blöcke (bemooster Bruchstein) unter der Oberfläche weglassen.
+
+## Nach Muster 8 (R1-08)
+Original: "Wenn die Map halt hauptsächlich so strukturiert ist oder halt in einem Gebäude ist, dann halt strukturiert ist, dann ergibt so etwas Sinn. [...] wenn die Form [...] gar nicht gerade ist, sondern irgendwie abgerundet ist, würde ich da eher die Finger von lassen."
+Regel: Schachbrettmuster nur in strukturierter/gebäudeartiger Umgebung mit geraden Formen (z. B. Pyramide), nicht als Boden auf gewachsenem oder abgerundetem Gelände.
