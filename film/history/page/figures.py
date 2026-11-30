@@ -340,3 +340,84 @@ JS = r'''
   });
 })();
 '''
+
+
+# ---- chapter 14: who decided each part of a map, and what carried it out ----
+CATS = [('1', 'Made by hand'), ('2', "A person's design, an algorithm's detail"), ('3', "A person's drawing, a model's pen"),
+        ('4', "An algorithm's layout, a model's numbers"), ('5', 'A model designs inside the studio, a person rules'),
+        ('6a', "A model's own script, inside rockymine's tools"), ('6b', "A model's own tools")]
+DECISIONS = [('concept', 'Idea'), ('layout', 'Layout'), ('terrain', 'Terrain'), ('colour', 'Colour'), ('structures', 'Buildings'), ('xml', 'Objectives, XML'), ('finishing', 'Finishing')]
+WHO = {'P': 'person', 'M': 'model', 'A': 'algorithm'}
+EXE = {'st': 'studio', 'br': 'browser', 'ms': 'script', 'ha': 'hands'}
+
+
+def who_decided():
+    p = FIG + 'who-decided/matrix.json'
+    if not os.path.isfile(p): return ''
+    d = json.load(open(p))
+    maps = d['maps']
+    head = ''.join(f'<th scope="col">{e(lbl)}</th>' for _, lbl in DECISIONS)
+    body = ''
+    tally = {'P': 0, 'M': 0, 'A': 0}
+    for cat, cname in CATS:
+        rows = [m for m in maps if str(m.get('category', '')).strip().lower() == cat]
+        if not rows: continue
+        body += f'<tr class="grp"><th colspan="{len(DECISIONS) + 1}" scope="colgroup">{e(cname)}</th></tr>'
+        for m in rows:
+            tds = ''
+            for key, lbl in DECISIONS:
+                c = m['cells'].get(key, {})
+                who = [w for w in c.get('deciders', []) if w in WHO]
+                exe = [x for x in c.get('executors', []) if x in EXE]
+                tip = e(f'{lbl}: {c.get("text", "")}')
+                if c.get('none'):
+                    inner = '<span class="wd-none" aria-label="no such step">–</span>'
+                elif not who:
+                    inner = '<span class="wd-unk" aria-label="not on record">?</span>'
+                else:
+                    for w in who: tally[w] += 1 / len(who)
+                    parts = ''.join(f'<i class="wd-{w}">{w}</i>' for w in who)
+                    q = '<span class="wd-q" aria-label="partly not on record">?</span>' if c.get('unknown') else ''
+                    inner = f'<span class="wd-bar" aria-label="{e(", then ".join(WHO[w] for w in who))}">{parts}</span>{q}'
+                ex = f'<span class="wd-ex">{e(" · ".join(EXE[x] for x in exe))}</span>' if exe else '<span class="wd-ex">&nbsp;</span>'
+                tds += f'<td title="{tip}">{inner}{ex}</td>'
+            fix = lambda t: (t or '').replace("the author's", "rockymine's").replace("The author's", "rockymine's").replace("Author's", "rockymine's").replace('the author', 'rockymine').replace('The author', 'rockymine')
+            name = 'The fire-and-ice map' if m['name'].lower().startswith("author's fire-and-ice") else fix(m['name'])
+            note = f'<small>{e(m.get("date", ""))}{" · " if m.get("date") and m.get("note") else ""}{e(fix(m.get("note", "")))}</small>'
+            body += f'<tr><th scope="row">{e(name)}{note}</th>{tds}</tr>'
+    legend = ('<span><i class="wd-key wd-P">P</i>A person decided</span><span><i class="wd-key wd-M">M</i>A model decided</span>'
+              '<span><i class="wd-key wd-A">A</i>An algorithm filled it in, from a seed or defaults</span>'
+              '<span><i class="wd-key wd-two"><i class="wd-M">M</i><i class="wd-P">P</i></i>First one, then the other</span>'
+              '<span><b class="wd-unk">?</b>Not on record</span><span><b class="wd-none">–</b>No such step</span>')
+    total = sum(tally.values())
+    share = {k: round(100 * v / total) for k, v in tally.items()} if total else {}
+    table = f'<div class="scroll"><table class="wd"><thead><tr><th scope="col">Map</th>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    note = ('Each map is split into seven decisions, and each cell says who decided that part. Under it stands what carried the decision out: '
+            '<b>studio</b>, the studio working by fixed rules; <b>browser</b>, a person drawing in the studio\'s editor; <b>script</b>, a program the model wrote; <b>hands</b>, a person building in the game. '
+            'The two are kept apart because the studio carries out almost everything and decides nothing: a part is the model\'s only where the record shows the model choosing its content, '
+            'and the person\'s where a person stated it and a model merely wrote it down. '
+            f'Across all {len(maps)} rows a person decided {share.get("P", 0)} per cent of the parts on record, a model {share.get("M", 0)} and an algorithm {share.get("A", 0)}. '
+            'Hold the pointer over a cell for what the record says about it.')
+    return box('Who decided what', 'Seven decisions in each of the maps of the story, from made by hand to a model\'s own tools', f'<div class="legend wdleg">{legend}</div>{table}', note, 'wdfig')
+
+
+CSS += '''
+.figbox{--w-P:var(--k-wool);--w-M:var(--k-spawn);--w-A:var(--k-frontline);--chip-ink:#0f151e}
+.wd{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;font:500 13px/1.3 var(--display)}
+.wd thead th{position:static;text-align:left;font:600 11px/1.25 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--soft);padding:6px 6px 8px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.wd tbody th[scope=row]{text-align:left;font:600 13.5px/1.25 var(--display);color:var(--ink);padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;min-width:170px;max-width:240px}
+.wd tbody th[scope=row],.wd tbody th small{text-transform:none;letter-spacing:0}
+.wd tbody th small{display:block;font:400 12px/1.3 var(--display);color:var(--soft);margin-top:2px}
+.wd td{padding:7px 6px 6px 0;border-bottom:1px solid var(--line);vertical-align:top;min-width:74px}
+.wd .grp th{font:700 12px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--paper);padding:9px 8px 7px;border-bottom:1px solid var(--line);text-align:left}
+.wd-bar{display:inline-flex;gap:2px;vertical-align:top}
+.wd-bar i,.wd-key{display:inline-block;min-width:24px;height:20px;padding:0 5px;border-radius:3px;font:700 12px/20px var(--display);font-style:normal;text-align:center;color:var(--chip-ink)}
+.wd-P{background:var(--w-P)}.wd-M{background:var(--w-M)}.wd-A{background:var(--w-A)}
+.wd-unk,.wd-none{display:inline-block;min-width:24px;height:20px;border-radius:3px;font:700 12px/18px var(--display);text-align:center;color:var(--soft);border:1px solid var(--line)}
+.wd-none{border-color:transparent}
+.wd-q{margin-left:3px;font:700 12px var(--display);color:var(--soft)}
+.wd-ex{display:block;font:500 11px/1.3 var(--display);color:var(--soft);margin-top:3px;white-space:nowrap}
+.wdleg span{display:inline-flex;align-items:center;gap:7px}
+.wdleg .wd-key{margin:0}.wdleg .wd-two{display:inline-flex;gap:2px;padding:0;background:none;min-width:0}.wdleg .wd-two i{display:inline-block;min-width:22px;height:20px;border-radius:3px;font:700 12px/20px var(--display);font-style:normal;text-align:center;color:var(--chip-ink)}
+.wdleg b{font-weight:700}
+'''

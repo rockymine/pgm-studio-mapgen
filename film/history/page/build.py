@@ -106,7 +106,7 @@ CHART = chart.build(os.environ.get('CHART_CSV', _cc + ('maps-2025-2026.csv' if o
 if CHART:
     story = [(n, t, bb + (CHART if n == 7 else ''), f, w, s) for n, t, bb, f, w, s in story]
 import figures
-FIGBOX = {1: figures.ascii_2024(), 6: figures.townside(thumb) + figures.shapes(), 9: figures.models(), 15: figures.durations()}
+FIGBOX = {1: figures.ascii_2024(), 6: figures.townside(thumb) + figures.shapes(), 9: figures.models(), 14: figures.who_decided(), 15: figures.durations()}
 story_intro = story_intro + figures.activity()
 story = [(n, t, bb + FIGBOX.get(n, ''), f, w, s) for n, t, bb, f, w, s in story]
 if not story:
