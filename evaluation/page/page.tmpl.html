@@ -165,7 +165,7 @@ footer code{word-break:break-word}
 
 <section id="luecken">
   <h2>Build-Zone-Lücken</h2>
-  <p>Die Regel <span class="rule">EZ2</span> meldet einen Void-Streifen von weniger als zehn Blöcken zwischen Küste und Bauregion. Sie schlägt auf {{EZ2_MAPS}} Maps an; nach deinen Urteilen bleiben 44. Studio-Maps wurden danach bisher nie gefragt, weil der Vorab-Check die Regel überspringt, sobald eine Skizze gezeichnet ist.</p>
+  <p>Die Regel <span class="rule">EZ2</span> meldet einen Void-Streifen von weniger als zehn Blöcken zwischen Küste und Bauregion. Sie schlägt auf {{EZ2_MAPS}} Maps an; nach deinen Urteilen bleiben 44. Studio-Maps wurden danach bisher nie gefragt, weil der Vorab-Check die Regel übersprang, sobald eine Skizze gezeichnet war. Die korrigierte Regel ist auf einem Branch des Studios eingebaut und stellt die Frage auch dort.</p>
   {{EZ_TEXT}}
   <div id="gallery">
     <p class="pending" id="gpending">Die Bildausschnitte werden gerade erzeugt: je Map eine Übersicht mit nummerierten Stellen und ein Ausschnitt je Stelle. Sobald sie da sind, kannst du hier zu jeder Map ein Urteil und eine Notiz hinterlassen.</p>
@@ -300,7 +300,7 @@ footer code{word-break:break-word}
   <p>Einzeln und der Reihe nach, die gröbsten Fehler zuerst, und nur mit den Maps aus dem eigenen Repository.</p>
   <ol class="steps">
     <li><b>Das Studio lernt, eine fertige Map zu beurteilen.</b><p>Eine Route wendet jede anwendbare Regel auf eine gespeicherte oder importierte Map an, ohne sie neu zu bauen. Erst damit wird aus einem gefundenen Fehler eine Prüfung, die über alle Maps laufen kann.</p></li>
-    <li><b>Die Build-Zone-Lücke wird die erste Prüfung.</b><p>Sie ist der erste Fehler mit einer Regel, die an deinen Urteilen gemessen ist: alle 47 Maps, 106 von 108 Stellen. Die korrigierte Regel wird gerade ins Studio eingebaut und dort auch für gezeichnete Maps gestellt, wo sie heute übersprungen wird.</p></li>
+    <li><b>Die Build-Zone-Lücke ist die erste Prüfung, und sie ist eingebaut.</b><p>Die korrigierte Regel steht auf dem Branch <code>claude/magical-ritchie-3f4e33</code> von <code>pgm-studio</code> und noch nicht auf <code>main</code>. Sie trifft dein Urteil auf allen 47 Maps und 106 von 108 Stellen und wird jetzt auch für gezeichnete Maps gestellt. Drei erneut eingereichte Spezifikationen, bei denen der Vorab-Check vorher nichts sagte, melden die Lücke jetzt mit Koordinaten. Die Regel bleibt eine Beanstandung und sperrt den Export nicht.</p></li>
     <li><b>Danach die übrigen groben Fehler, einzeln.</b><p>Die Bauzone auf zusammenhängendem Land, bei der eine einfache Regel auf 30 von 31 Maps mit deinem Urteil übereinstimmt; das Monument ohne sein Material, das noch keinen Code hat; das Obsidian-Monument auf Maps, die nicht das Studio gebaut hat; das Ziel, das die Blockregeln schützen.</p></li>
     <li><b>Der Lauf über alle Maps wird wiederholbar.</b><p>Nach jeder Änderung am Studio zeigt er, auf welchen Maps eine Prüfung anschlägt. Heute brauchte er Wegwerf-Skripte.</p></li>
     <li><b>Die Anweisungen werden korrigiert.</b><p>Die 14 Widersprüche beheben, die 17 ungenutzten Geländeoperationen beschreiben, mehr als ein Beispiel je Finish-Entscheidung geben. Jeder Punkt für sich, mit einem Lauf davor und danach.</p></li>
