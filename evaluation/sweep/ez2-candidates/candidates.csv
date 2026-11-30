@@ -1,0 +1,302 @@
+id,mode,map,built,builder,board,x_min,x_max,z_min,z_max,y,width_min,width_max,columns,side,covered_columns,covered_by,in_cutout,picture
+gypsum_reach#1,dtcm,gypsum_reach,2026-09-28,"studio spec, Opus 5.5",opus55-gypsum-reach,-24,-17,-19,47,16,1,8,293,south-east,56,ground 56,yes,img/dtcm-gypsum_reach.jpg
+gypsum_reach#2,dtcm,gypsum_reach,2026-09-28,"studio spec, Opus 5.5",opus55-gypsum-reach,16,23,-48,18,16,1,8,293,north-west,56,ground 56,yes,img/dtcm-gypsum_reach.jpg
+revetment#1,ctw,revetment,2026-09-15,"studio spec, Opus 5",opus5-revetment,-24,23,-16,-11,11,1,6,151,east,26,ground 26,yes,img/ctw-revetment.jpg
+saltwharf#1,dtcm,saltwharf,2026-09-11,"studio spec, Fable 5.1",fable-saltwharf,-50,-21,20,24,8,5,5,150,north-west,36,ground 36,yes,img/dtcm-saltwharf.jpg
+saltwharf#2,dtcm,saltwharf,2026-09-11,"studio spec, Fable 5.1",fable-saltwharf,20,49,-25,-21,8,5,5,150,south-east,36,ground 36,yes,img/dtcm-saltwharf.jpg
+revetment#2,ctw,revetment,2026-09-15,"studio spec, Opus 5",opus5-revetment,-24,23,10,15,10,1,6,145,east,24,ground 24,yes,img/ctw-revetment.jpg
+hallowgate#1,ctw,hallowgate,2026-09-21,"studio spec, Opus 5",opus5-hallowgate,-8,7,-29,-21,6,8,9,140,south,14,ground 14,yes,img/ctw-hallowgate.jpg
+hallowgate#2,ctw,hallowgate,2026-09-21,"studio spec, Opus 5",opus5-hallowgate,-8,7,20,28,6,8,9,140,north,14,ground 14,yes,img/ctw-hallowgate.jpg
+rimeholt#1,ctw,rimeholt,2026-09-28,"studio spec, Opus 5.5",opus55-rimeholt,-8,7,-28,-21,8,8,8,128,south,14,ground 14,yes,img/ctw-rimeholt.jpg
+rimeholt#2,ctw,rimeholt,2026-09-28,"studio spec, Opus 5.5",opus55-rimeholt,-8,7,20,27,8,8,8,128,north,14,ground 14,yes,img/ctw-rimeholt.jpg
+skelwith#1,ctw,skelwith,2026-09-17,"studio spec, Opus 5",opus5-skelwith,-12,3,-32,-25,11,8,8,128,south,14,ground 14,yes,img/ctw-skelwith.jpg
+skelwith#2,ctw,skelwith,2026-09-17,"studio spec, Opus 5",opus5-skelwith,-4,11,24,31,11,8,8,128,north,14,ground 14,yes,img/ctw-skelwith.jpg
+grok_ridge#1,ctw,grok_ridge,2026-08-13,"studio spec, Grok run 1",grok-ridge,-55,-31,-15,-11,14,5,5,125,south-west,24,ground 24,yes,img/ctw-grok_ridge.jpg
+grok_ridge#2,ctw,grok_ridge,2026-08-13,"studio spec, Grok run 1",grok-ridge,30,54,10,14,14,5,5,125,north-east,24,ground 24,yes,img/ctw-grok_ridge.jpg
+sallyport#1,ctw,sallyport,2026-09-16,"studio spec, Opus 5",opus5-sallyport,-20,13,-18,-11,10,1,8,117,south,24,ground 24,yes,img/ctw-sallyport.jpg
+sallyport#2,ctw,sallyport,2026-09-16,"studio spec, Opus 5",opus5-sallyport,-14,19,10,17,10,1,8,117,north,24,ground 24,yes,img/ctw-sallyport.jpg
+blastworks#1,ctw,blastworks,2026-10-22,"freeform library, Opus 5.5",freeform/lib/boards/blastworks,-59,-41,-7,-2,26,6,6,114,west,18,ground 18,yes,img/ctw-blastworks.jpg
+blastworks#2,ctw,blastworks,2026-10-22,"freeform library, Opus 5.5",freeform/lib/boards/blastworks,40,58,1,6,26,6,6,114,east,18,ground 18,yes,img/ctw-blastworks.jpg
+emberwood_vale#1,ctw,emberwood_vale,2026-09-11,"studio spec, Sonnet 5",sonnet5-emberwood-vale,-50,-31,10,14,10,5,5,100,north-west,20,ground 20,yes,img/ctw-emberwood_vale.jpg
+emberwood_vale#2,ctw,emberwood_vale,2026-09-11,"studio spec, Sonnet 5",sonnet5-emberwood-vale,30,49,-15,-11,10,5,5,100,south-east,20,ground 20,yes,img/ctw-emberwood_vale.jpg
+murkwick#1,ctw,murkwick,2026-09-29,"studio spec, Sonnet 5.5",sonnet55-murkwick,-8,3,-32,-25,8,8,8,96,south,10,ground 10,yes,img/ctw-murkwick.jpg
+murkwick#2,ctw,murkwick,2026-09-29,"studio spec, Sonnet 5.5",sonnet55-murkwick,-4,7,24,31,8,8,8,96,north,10,ground 10,yes,img/ctw-murkwick.jpg
+ravenstone#1,ctw,ravenstone,2026-09-17,"studio spec, Opus 5",opus5-ravenstone,-8,3,40,47,11,8,8,96,north,10,ground 10,yes,img/ctw-ravenstone.jpg
+ravenstone#2,ctw,ravenstone,2026-09-17,"studio spec, Opus 5",opus5-ravenstone,-4,7,-48,-41,11,8,8,96,south,10,ground 10,yes,img/ctw-ravenstone.jpg
+thornwaite#1,ctw,thornwaite,2026-09-17,"studio spec, Opus 5",opus5-thornwaite,32,43,-48,-41,13,8,8,96,south-east,10,ground 10,yes,img/ctw-thornwaite.jpg
+thornwaite#2,ctw,thornwaite,2026-09-17,"studio spec, Opus 5",opus5-thornwaite,32,43,40,47,13,8,8,96,north-east,10,ground 10,yes,img/ctw-thornwaite.jpg
+marlstone_steps#1,ctw,marlstone_steps,2026-08-13,"studio spec, Run 2",marlstone-steps,57,68,10,18,13,6,9,88,east,12,ground 12,yes,img/ctw-marlstone_steps.jpg
+marlstone_steps#2,ctw,marlstone_steps,2026-08-13,"studio spec, Run 2",marlstone-steps,-69,-58,-19,-11,13,5,9,87,west,11,ground 11,yes,img/ctw-marlstone_steps.jpg
+cairnmeadow#1,dtcm,cairnmeadow,2026-08-13,"studio spec, Opus 5",opus5-cairnmeadow,-37,-21,16,24,8,1,9,77,south-west,11,ground 11,yes,img/dtcm-cairnmeadow.jpg
+cairnmeadow#2,dtcm,cairnmeadow,2026-08-13,"studio spec, Opus 5",opus5-cairnmeadow,20,36,-25,-17,8,1,9,77,north-east,11,ground 11,yes,img/dtcm-cairnmeadow.jpg
+tallow_weirgate#1,ctw,tallow_weirgate,2026-08-13,"studio spec, Run 2",tallow-weirgate,-25,9,-23,-21,7,1,3,76,south,11,ground 11,yes,img/ctw-tallow_weirgate.jpg
+tallow_weirgate#2,ctw,tallow_weirgate,2026-08-13,"studio spec, Run 2",tallow-weirgate,-10,24,20,22,7,1,3,76,north,11,ground 11,yes,img/ctw-tallow_weirgate.jpg
+aerie#1,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,-32,-24,-20,-13,25,8,8,72,south-west,9,ground 9,yes,img/mixed-aerie.jpg
+aerie#2,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,23,31,12,19,25,8,8,72,north-east,9,ground 9,yes,img/mixed-aerie.jpg
+thundershock_reconstruction#1,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,-106,-99,46,59,23,1,9,67,south,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#2,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,-87,-74,47,59,23,1,9,67,south,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#3,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,-60,-47,-106,-99,23,1,9,67,west,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#4,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,-60,-48,-87,-74,23,1,9,67,west,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#5,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,46,59,98,105,23,1,9,67,east,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#6,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,47,59,73,86,23,1,9,67,east,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#7,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,73,86,-60,-48,23,1,9,67,north,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+thundershock_reconstruction#8,ctw,thundershock_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thundershock,98,105,-60,-47,23,1,9,67,north,67,structure 67,yes,img/ctw-thundershock_reconstruction.jpg
+cutwater#1,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,-14,3,70,78,28,1,9,64,north-east,11,ground 10;structure 1,yes,img/dtcm-cutwater.jpg
+cutwater#2,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,-4,13,-79,-71,28,1,9,64,south-west,11,ground 10;structure 1,yes,img/dtcm-cutwater.jpg
+garsdale#1,ctw,garsdale,2026-09-17,"studio spec, Opus 5",opus5-garsdale,-12,-5,-56,-49,11,8,8,64,south,6,ground 6,yes,img/ctw-garsdale.jpg
+garsdale#2,ctw,garsdale,2026-09-17,"studio spec, Opus 5",opus5-garsdale,4,11,48,55,11,8,8,64,north,6,ground 6,yes,img/ctw-garsdale.jpg
+hushwater#1,ctw,hushwater,2026-09-18,"studio spec, Opus 5",opus5-hushwater,-40,-25,-80,-77,16,4,4,64,north-west,15,ground 15,yes,img/ctw-hushwater.jpg
+hushwater#2,ctw,hushwater,2026-09-18,"studio spec, Opus 5",opus5-hushwater,24,39,76,79,16,4,4,64,south-east,15,ground 15,yes,img/ctw-hushwater.jpg
+fallowmere#1,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,-13,3,70,78,29,1,9,63,north-east,10,ground 10,yes,img/dtcm-fallowmere.jpg
+fallowmere#2,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,-4,12,-79,-71,29,1,9,63,south-west,10,ground 10,yes,img/dtcm-fallowmere.jpg
+map_experiment#1,dtcm,map_experiment,2026-08-13,"studio spec, rockymine",rockymine-map-experiment,-13,3,70,78,29,1,9,63,east,10,ground 10,yes,img/dtcm-map_experiment.jpg
+map_experiment#2,dtcm,map_experiment,2026-08-13,"studio spec, rockymine",rockymine-map-experiment,-4,12,-79,-71,29,1,9,63,south-west,10,ground 10,yes,img/dtcm-map_experiment.jpg
+millrace#1,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-13,3,70,78,29,1,9,63,north-east,10,ground 10,yes,img/dtcm-millrace.jpg
+millrace#2,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-4,12,-79,-71,29,1,9,63,south-west,10,ground 10,yes,img/dtcm-millrace.jpg
+millrace_by_hand#1,dtcm,millrace_by_hand,2026-08-30,by hand (rockymine and ruediger),rockymine-ruediger-millrace,-13,3,70,78,29,1,9,63,east,10,ground 10,yes,img/dtcm-millrace_by_hand.jpg
+millrace_by_hand#2,dtcm,millrace_by_hand,2026-08-30,by hand (rockymine and ruediger),rockymine-ruediger-millrace,-4,12,-79,-71,29,1,9,63,west,10,ground 10,yes,img/dtcm-millrace_by_hand.jpg
+millrace_revamp#1,dtcm,millrace_revamp,2026-09-02,"studio spec, Fable 5.1",fable-millrace-revamp,-13,3,70,78,30,1,9,63,east,10,ground 10,yes,img/dtcm-millrace_revamp.jpg
+millrace_revamp#2,dtcm,millrace_revamp,2026-09-02,"studio spec, Fable 5.1",fable-millrace-revamp,-4,12,-79,-71,30,1,9,63,west,10,ground 10,yes,img/dtcm-millrace_revamp.jpg
+cairnmeadow#3,dtcm,cairnmeadow,2026-08-13,"studio spec, Opus 5",opus5-cairnmeadow,-45,-30,40,47,8,1,8,62,north-west,9,ground 9,yes,img/dtcm-cairnmeadow.jpg
+cairnmeadow#4,dtcm,cairnmeadow,2026-08-13,"studio spec, Opus 5",opus5-cairnmeadow,29,44,-48,-41,8,1,8,62,south-east,9,ground 9,yes,img/dtcm-cairnmeadow.jpg
+heftfold#1,ctw,heftfold,2026-09-12,"studio spec, Opus 5",opus5-heftfold,1,21,-25,-21,11,1,5,58,south,10,ground 10,yes,img/ctw-heftfold.jpg
+cairnmeadow#5,dtcm,cairnmeadow,2026-08-13,"studio spec, Opus 5",opus5-cairnmeadow,-42,-26,-25,-17,8,1,9,57,north-west,8,ground 8,yes,img/dtcm-cairnmeadow.jpg
+cairnmeadow#6,dtcm,cairnmeadow,2026-08-13,"studio spec, Opus 5",opus5-cairnmeadow,25,41,16,24,8,1,9,57,south-east,8,ground 8,yes,img/dtcm-cairnmeadow.jpg
+heftfold#2,ctw,heftfold,2026-09-12,"studio spec, Opus 5",opus5-heftfold,-22,-3,20,24,11,1,5,56,north,10,ground 10,yes,img/ctw-heftfold.jpg
+thunderstorm_reconstruction#1,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-74,-67,-44,-35,22,2,9,52,south-west,52,structure 52,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#2,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-44,-35,66,73,22,2,9,52,south-east,52,structure 52,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#3,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,34,43,-74,-67,22,1,9,52,north-west,52,structure 52,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#4,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,66,73,34,43,22,1,9,52,north-east,52,structure 52,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunder_reconstruction#1,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,-97,-83,-22,-18,17,1,5,52,north-west,52,structure 52,yes,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#2,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,-22,-18,82,96,17,1,5,52,south-west,52,structure 52,yes,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#3,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,17,21,-97,-83,17,1,5,52,north-east,52,structure 52,yes,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#4,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,82,96,17,21,17,1,5,52,south-east,52,structure 52,yes,img/ctw-thunder_reconstruction.jpg
+dustwath#1,dtcm,dustwath,2026-09-14,"studio spec, Opus 5",opus5-dustwath,-43,-29,28,34,18,1,7,51,north-west,7,ground 7,yes,img/dtcm-dustwath.jpg
+burrowgate#1,ctw,burrowgate,2026-09-15,"studio spec, Opus 5",opus5-burrowgate,-30,-26,-40,-31,15,5,5,50,west,9,ground 9,yes,img/ctw-burrowgate.jpg
+burrowgate#2,ctw,burrowgate,2026-09-15,"studio spec, Opus 5",opus5-burrowgate,25,29,30,39,15,5,5,50,east,9,ground 9,yes,img/ctw-burrowgate.jpg
+orchard_holm#1,ctw,orchard_holm,2026-09-15,"studio spec, Opus 5",opus5-orchard-holm,-5,4,-30,-26,7,5,5,50,south,8,ground 8,yes,img/ctw-orchard_holm.jpg
+orchard_holm#2,ctw,orchard_holm,2026-09-15,"studio spec, Opus 5",opus5-orchard-holm,-5,4,25,29,7,5,5,50,north-east,8,ground 8,yes,img/ctw-orchard_holm.jpg
+kettleshulme#1,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,-20,-6,-24,-16,21,2,9,49,south-west,10,ground 10,yes,img/ctw-kettleshulme.jpg
+kettleshulme#2,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,5,19,-24,-16,28,2,9,48,south,9,ground 9,yes,img/ctw-kettleshulme.jpg
+kettleshulme#3,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,5,19,15,23,22,2,9,48,north-east,9,ground 9,yes,img/ctw-kettleshulme.jpg
+thunder_reconstruction#5,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,-18,-11,88,99,16,1,9,48,south-west,48,structure 48,yes,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#6,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,88,99,10,17,16,1,9,48,south-east,48,structure 48,yes,img/ctw-thunder_reconstruction.jpg
+thunderstorm_reconstruction#5,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-85,-69,-51,-49,19,2,3,48,south-west,48,structure 48,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#6,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-51,-49,68,84,19,2,3,48,south-east,48,structure 48,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#7,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,48,50,-85,-69,19,2,3,48,north-west,48,structure 48,yes,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#8,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,68,84,48,50,19,2,3,48,north-east,48,structure 48,yes,img/ctw-thunderstorm_reconstruction.jpg
+longstrand#1,ctw,longstrand,2026-09-16,"studio spec, Opus 5",opus5-longstrand,-30,-26,-15,-6,12,4,5,47,west,9,ground 9,yes,img/ctw-longstrand.jpg
+longstrand#2,ctw,longstrand,2026-09-16,"studio spec, Opus 5",opus5-longstrand,-30,-26,5,14,12,4,5,47,west,9,ground 9,yes,img/ctw-longstrand.jpg
+thunder_reconstruction#7,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,-100,-89,-18,-11,16,1,7,46,north-west,46,structure 46,yes,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#8,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,10,17,-100,-89,16,1,7,46,north-east,46,structure 46,yes,img/ctw-thunder_reconstruction.jpg
+dustwath#2,dtcm,dustwath,2026-09-14,"studio spec, Opus 5",opus5-dustwath,28,42,-34,-29,18,1,6,46,south-east,6,ground 6,yes,img/dtcm-dustwath.jpg
+heftfold#3,ctw,heftfold,2026-09-12,"studio spec, Opus 5",opus5-heftfold,34,52,-24,-21,11,1,4,45,south-east,12,ground 7;foliage 5,yes,img/ctw-heftfold.jpg
+medlock_drift#1,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,-17,-13,-80,-72,12,8,9,44,north-west,3,ground 3,yes,img/ctw-medlock_drift.jpg
+medlock_drift#2,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,-17,-13,71,79,12,8,9,44,south-west,3,ground 3,yes,img/ctw-medlock_drift.jpg
+heftfold#4,ctw,heftfold,2026-09-12,"studio spec, Opus 5",opus5-heftfold,-53,-35,20,23,11,1,4,44,north-west,11,ground 6;foliage 5,yes,img/ctw-heftfold.jpg
+hoarstone#1,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-15,2,16,19,8,1,4,44,south-west,8,ground 8,yes,img/dtcm-hoarstone.jpg
+hoarstone#2,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-3,14,-20,-17,8,1,4,44,north-east,8,ground 8,yes,img/dtcm-hoarstone.jpg
+medlock_drift#3,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,37,43,-70,-65,11,6,6,42,east,0,,yes,img/ctw-medlock_drift.jpg
+medlock_drift#4,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,37,43,64,69,11,6,6,42,east,0,,yes,img/ctw-medlock_drift.jpg
+aerie#3,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,-13,-9,-20,-13,25,8,8,40,south,9,ground 9,yes,img/mixed-aerie.jpg
+aerie#4,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,8,12,12,19,25,8,8,40,north,9,ground 9,yes,img/mixed-aerie.jpg
+kettleshulme#4,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,-20,-7,15,19,28,2,5,40,north,9,ground 9,yes,img/ctw-kettleshulme.jpg
+fallowgate#1,dtcm,fallowgate,2026-09-19,"studio spec, Opus 5",opus5-fallowgate,-9,4,12,16,19,1,5,39,north,6,ground 6,yes,img/dtcm-fallowgate.jpg
+ashcombe_delph#1,dtcm,ashcombe_delph,2026-09-12,"studio spec, Fable 5.1",fable-ashcombe-delph,-33,-17,-24,-21,14,1,4,39,south-west,5,ground 5,yes,img/dtcm-ashcombe_delph.jpg
+ashcombe_delph#2,dtcm,ashcombe_delph,2026-09-12,"studio spec, Fable 5.1",fable-ashcombe-delph,16,32,20,23,14,1,4,39,north-east,5,ground 5,yes,img/dtcm-ashcombe_delph.jpg
+fallowgate#2,dtcm,fallowgate,2026-09-19,"studio spec, Opus 5",opus5-fallowgate,-5,7,-17,-13,20,1,5,38,south,6,ground 6,yes,img/dtcm-fallowgate.jpg
+blackden_sough#1,dtcm,blackden_sough,2026-09-12,"studio spec, Opus 5",opus5-blackden-sough,-9,6,-19,-16,27,1,4,36,south,5,ground 5,yes,img/dtcm-blackden_sough.jpg
+blackden_sough#2,dtcm,blackden_sough,2026-09-12,"studio spec, Opus 5",opus5-blackden-sough,-7,8,15,18,27,1,4,36,north,5,ground 5,yes,img/dtcm-blackden_sough.jpg
+hoarstone#3,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-30,-22,-18,-11,8,2,9,35,north-west,5,ground 5,yes,img/dtcm-hoarstone.jpg
+hoarstone#4,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,21,29,10,17,8,2,9,35,south-east,5,ground 5,yes,img/dtcm-hoarstone.jpg
+blackden_sough#3,dtcm,blackden_sough,2026-09-12,"studio spec, Opus 5",opus5-blackden-sough,-34,-19,15,18,27,1,4,35,north-west,4,ground 4,yes,img/dtcm-blackden_sough.jpg
+blackden_sough#4,dtcm,blackden_sough,2026-09-12,"studio spec, Opus 5",opus5-blackden-sough,18,33,-19,-16,27,1,4,35,south-east,4,ground 4,yes,img/dtcm-blackden_sough.jpg
+cutwater#3,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,-74,-66,-9,-3,30,1,9,33,north-east,4,ground 4,yes,img/dtcm-cutwater.jpg
+cutwater#4,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,65,73,2,8,30,1,9,33,south-west,4,ground 4,yes,img/dtcm-cutwater.jpg
+fallowmere#3,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,-74,-66,-9,-3,29,1,9,33,north-east,5,ground 4;structure 1,yes,img/dtcm-fallowmere.jpg
+fallowmere#4,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,65,73,2,8,29,1,9,33,south-west,5,ground 4;structure 1,yes,img/dtcm-fallowmere.jpg
+map_experiment#3,dtcm,map_experiment,2026-08-13,"studio spec, rockymine",rockymine-map-experiment,-74,-66,-9,-3,29,1,9,33,north,4,ground 4,yes,img/dtcm-map_experiment.jpg
+map_experiment#4,dtcm,map_experiment,2026-08-13,"studio spec, rockymine",rockymine-map-experiment,65,73,2,8,29,1,9,33,south-west,4,ground 4,yes,img/dtcm-map_experiment.jpg
+millrace#3,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-74,-66,-9,-3,37,1,9,33,north-east,7,ground 4;foliage 3,yes,img/dtcm-millrace.jpg
+millrace#4,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,65,73,2,8,37,1,9,33,south-west,7,ground 4;foliage 3,yes,img/dtcm-millrace.jpg
+millrace_by_hand#3,dtcm,millrace_by_hand,2026-08-30,by hand (rockymine and ruediger),rockymine-ruediger-millrace,-74,-66,-9,-3,37,1,9,33,north,4,ground 4,yes,img/dtcm-millrace_by_hand.jpg
+millrace_by_hand#4,dtcm,millrace_by_hand,2026-08-30,by hand (rockymine and ruediger),rockymine-ruediger-millrace,65,73,2,8,37,1,9,33,south,4,ground 4,yes,img/dtcm-millrace_by_hand.jpg
+millrace_revamp#3,dtcm,millrace_revamp,2026-09-02,"studio spec, Fable 5.1",fable-millrace-revamp,-74,-66,-9,-3,38,1,9,33,north,4,ground 4,yes,img/dtcm-millrace_revamp.jpg
+millrace_revamp#4,dtcm,millrace_revamp,2026-09-02,"studio spec, Fable 5.1",fable-millrace-revamp,65,73,2,8,38,1,9,33,south,4,ground 4,yes,img/dtcm-millrace_revamp.jpg
+ashcombe_delph#3,dtcm,ashcombe_delph,2026-09-12,"studio spec, Fable 5.1",fable-ashcombe-delph,-47,-30,20,22,11,1,3,33,north-west,2,ground 2,yes,img/dtcm-ashcombe_delph.jpg
+ashcombe_delph#4,dtcm,ashcombe_delph,2026-09-12,"studio spec, Fable 5.1",fable-ashcombe-delph,29,46,-23,-21,11,1,3,33,south-east,2,ground 2,yes,img/dtcm-ashcombe_delph.jpg
+skelwith#3,ctw,skelwith,2026-09-17,"studio spec, Opus 5",opus5-skelwith,-20,-17,24,31,11,8,8,32,north-west,3,ground 3,yes,img/ctw-skelwith.jpg
+skelwith#4,ctw,skelwith,2026-09-17,"studio spec, Opus 5",opus5-skelwith,16,19,-32,-25,11,8,8,32,south-east,3,ground 3,yes,img/ctw-skelwith.jpg
+medlock_drift#5,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,-42,-21,-17,-16,11,1,2,31,south-west,3,ground 3,yes,img/ctw-medlock_drift.jpg
+medlock_drift#6,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,-42,-21,15,16,11,1,2,31,north-west,3,ground 3,yes,img/ctw-medlock_drift.jpg
+marlstone_steps#3,ctw,marlstone_steps,2026-08-13,"studio spec, Run 2",marlstone-steps,-61,-58,10,18,13,6,9,30,west,3,ground 3,yes,img/ctw-marlstone_steps.jpg
+marlstone_steps#4,ctw,marlstone_steps,2026-08-13,"studio spec, Run 2",marlstone-steps,57,60,-19,-11,13,6,9,30,east,4,ground 4,yes,img/ctw-marlstone_steps.jpg
+portway#1,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,13,24,-24,-16,18,1,9,30,south-east,20,structure 20,yes,img/ctw-portway.jpg
+portway#2,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,13,24,15,23,18,1,9,30,north-east,20,structure 20,yes,img/ctw-portway.jpg
+hoarstone#5,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-15,-5,40,44,8,1,5,28,north-west,4,ground 4,yes,img/dtcm-hoarstone.jpg
+hoarstone#6,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,4,14,-45,-41,8,1,5,28,south-east,4,ground 4,yes,img/dtcm-hoarstone.jpg
+aerie#5,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,-25,-13,-34,-33,33,2,2,26,north,26,structure 13;ground 13,yes,img/mixed-aerie.jpg
+aerie#6,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,12,24,32,33,33,2,2,26,south,26,ground 13;structure 13,yes,img/mixed-aerie.jpg
+portway#3,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,-20,-9,-23,-16,20,1,8,25,south-west,17,structure 17,yes,img/ctw-portway.jpg
+portway#4,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,-20,-9,15,22,20,1,8,25,north-west,17,structure 17,yes,img/ctw-portway.jpg
+chantry_gill#1,dtcm,chantry_gill,2026-10-08,"freeform library, Opus 5.5",freeform/lib/boards/chantry-gill,-76,-73,25,33,20,3,9,24,north-west,0,,yes,img/dtcm-chantry_gill.jpg
+chantry_gill#2,dtcm,chantry_gill,2026-10-08,"freeform library, Opus 5.5",freeform/lib/boards/chantry-gill,72,75,-34,-26,20,3,9,24,south-east,0,,yes,img/dtcm-chantry_gill.jpg
+dustwath#3,dtcm,dustwath,2026-09-14,"studio spec, Opus 5",opus5-dustwath,-35,-29,-33,-29,17,4,7,23,south-west,4,ground 4,yes,img/dtcm-dustwath.jpg
+dustwath#4,dtcm,dustwath,2026-09-14,"studio spec, Opus 5",opus5-dustwath,28,34,28,32,17,4,7,23,north-east,4,ground 4,yes,img/dtcm-dustwath.jpg
+hoarstone#7,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-46,-41,-17,-11,8,1,6,23,south-east,3,ground 3,yes,img/dtcm-hoarstone.jpg
+hoarstone#8,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,40,45,10,16,8,1,6,23,north-west,3,ground 3,yes,img/dtcm-hoarstone.jpg
+quadrangle#1,ctw,quadrangle,2026-09-16,"studio spec, Opus 5",opus5-quadrangle,-16,-11,-16,-11,13,4,6,21,south-east,3,ground 3,yes,img/ctw-quadrangle.jpg
+quadrangle#2,ctw,quadrangle,2026-09-16,"studio spec, Opus 5",opus5-quadrangle,-16,-11,10,15,13,4,6,21,north-east,3,ground 3,yes,img/ctw-quadrangle.jpg
+elderwold#1,dtcm,elderwold,2026-08-13,"studio spec, Opus 5",opus5-elderwold,-58,-56,-24,-16,8,3,9,18,west,2,ground 2,yes,img/dtcm-elderwold.jpg
+elderwold#2,dtcm,elderwold,2026-08-13,"studio spec, Opus 5",opus5-elderwold,55,57,15,23,8,3,9,18,east,2,ground 2,yes,img/dtcm-elderwold.jpg
+longstrand#3,ctw,longstrand,2026-09-16,"studio spec, Opus 5",opus5-longstrand,-25,-11,-18,-16,12,1,3,18,north-west,2,foliage 2,yes,img/ctw-longstrand.jpg
+longstrand#4,ctw,longstrand,2026-09-16,"studio spec, Opus 5",opus5-longstrand,-25,-11,15,17,12,1,3,18,south-west,2,foliage 2,yes,img/ctw-longstrand.jpg
+chantry_gill#3,dtcm,chantry_gill,2026-10-08,"freeform library, Opus 5.5",freeform/lib/boards/chantry-gill,-81,-77,-32,-26,23,1,7,17,south-west,0,,yes,img/dtcm-chantry_gill.jpg
+chantry_gill#4,dtcm,chantry_gill,2026-10-08,"freeform library, Opus 5.5",freeform/lib/boards/chantry-gill,76,80,25,31,23,1,7,17,north-east,0,,yes,img/dtcm-chantry_gill.jpg
+crossdyke#1,ctw,crossdyke,2026-09-15,"studio spec, Opus 5",opus5-crossdyke,-8,-6,-55,-47,15,2,9,16,north-west,0,,yes,img/ctw-crossdyke.jpg
+crossdyke#2,ctw,crossdyke,2026-09-15,"studio spec, Opus 5",opus5-crossdyke,5,7,46,54,15,2,9,16,south-east,0,,yes,img/ctw-crossdyke.jpg
+millrace#5,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-74,-66,47,49,25,2,9,16,north-east,16,water 16,yes,img/dtcm-millrace.jpg
+millrace#6,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,65,73,-50,-48,25,2,9,16,south-west,16,water 16,yes,img/dtcm-millrace.jpg
+gallowsholt#1,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,-10,-6,20,26,9,1,7,16,north,1,ground 1,yes,img/ctw-gallowsholt.jpg
+gallowsholt#2,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,5,9,-27,-21,9,1,7,16,south,1,ground 1,yes,img/ctw-gallowsholt.jpg
+dustwath#5,dtcm,dustwath,2026-09-14,"studio spec, Opus 5",opus5-dustwath,36,43,28,30,26,1,3,16,north-east,4,foliage 4,yes,img/dtcm-dustwath.jpg
+whitegape#1,dtcm,whitegape,2026-09-19,"studio spec, Opus 5",opus5-whitegape,-27,-26,24,32,18,6,9,15,north-west,1,ground 1,yes,img/dtcm-whitegape.jpg
+whitegape#2,dtcm,whitegape,2026-09-19,"studio spec, Opus 5",opus5-whitegape,25,26,-33,-25,18,6,9,15,south-east,1,ground 1,yes,img/dtcm-whitegape.jpg
+marram_hythe#1,dtcm,marram_hythe,2026-09-13,"studio spec, Opus 5",opus5-marram-hythe,-36,-29,26,28,8,2,8,15,north-west,2,ground 2,yes,img/dtcm-marram_hythe.jpg
+marram_hythe#2,dtcm,marram_hythe,2026-09-13,"studio spec, Opus 5",opus5-marram-hythe,28,35,-29,-27,8,2,8,15,south-east,2,ground 2,yes,img/dtcm-marram_hythe.jpg
+gallowsholt#3,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,-10,-6,-27,-21,10,1,7,15,south,1,ground 1,yes,img/ctw-gallowsholt.jpg
+gallowsholt#4,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,5,9,20,26,10,1,7,15,north,1,ground 1,yes,img/ctw-gallowsholt.jpg
+quadrangle#3,ctw,quadrangle,2026-09-16,"studio spec, Opus 5",opus5-quadrangle,10,14,-15,-11,13,3,5,15,south-west,1,ground 1,yes,img/ctw-quadrangle.jpg
+quadrangle#4,ctw,quadrangle,2026-09-16,"studio spec, Opus 5",opus5-quadrangle,10,14,10,14,13,3,5,15,north-west,1,ground 1,yes,img/ctw-quadrangle.jpg
+dustwath#6,dtcm,dustwath,2026-09-14,"studio spec, Opus 5",opus5-dustwath,-44,-37,-31,-29,26,1,3,15,south-west,4,foliage 4,yes,img/dtcm-dustwath.jpg
+cutwater#5,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,-72,-66,67,69,24,2,7,14,north-west,14,structure 14,yes,img/dtcm-cutwater.jpg
+cutwater#6,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,65,71,-70,-68,24,2,7,14,south-east,14,structure 14,yes,img/dtcm-cutwater.jpg
+map_experiment#5,dtcm,map_experiment,2026-08-13,"studio spec, rockymine",rockymine-map-experiment,65,71,-40,-38,29,2,7,14,north-west,1,ground 1,yes,img/dtcm-map_experiment.jpg
+block_realm#1,dtcm,block_realm,2026-09-03,"studio spec, Opus 5",opus5-blockrealm,40,42,-20,-12,13,1,9,13,east,1,ground 1,yes,img/dtcm-block_realm.jpg
+cutwater#7,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,-72,-66,36,38,24,2,7,13,south-east,13,structure 13,yes,img/dtcm-cutwater.jpg
+cutwater#8,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,65,71,-39,-37,24,2,7,13,north-west,13,structure 13,yes,img/dtcm-cutwater.jpg
+hoarstone#10,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,59,63,40,45,8,1,6,13,north-east,1,ground 1,overview only,img/dtcm-hoarstone.jpg
+hoarstone#9,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-64,-60,-46,-41,8,1,6,13,south-west,1,ground 1,overview only,img/dtcm-hoarstone.jpg
+alderfen_holm#1,dtcm,alderfen_holm,2026-09-02,"studio spec, Opus 5",opus5-alderfen,-63,-61,13,19,13,1,7,12,west,1,ground 1,yes,img/dtcm-alderfen_holm.jpg
+alderfen_holm#2,dtcm,alderfen_holm,2026-09-02,"studio spec, Opus 5",opus5-alderfen,60,62,-20,-14,13,1,7,12,east,1,ground 1,yes,img/dtcm-alderfen_holm.jpg
+marram_hythe#3,dtcm,marram_hythe,2026-09-13,"studio spec, Opus 5",opus5-marram-hythe,-35,-29,-29,-27,8,1,7,12,south-west,1,ground 1,yes,img/dtcm-marram_hythe.jpg
+marram_hythe#4,dtcm,marram_hythe,2026-09-13,"studio spec, Opus 5",opus5-marram-hythe,28,34,26,28,8,1,7,12,north-east,1,ground 1,yes,img/dtcm-marram_hythe.jpg
+medlock_drift#7,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,-5,1,-19,-16,11,1,4,12,south,0,,yes,img/ctw-medlock_drift.jpg
+medlock_drift#8,ctw,medlock_drift,2026-09-16,"studio spec, Opus 5",opus5-medlock-drift,-5,1,15,18,11,1,4,12,north,0,,yes,img/ctw-medlock_drift.jpg
+blackden_sough#5,dtcm,blackden_sough,2026-09-12,"studio spec, Opus 5",opus5-blackden-sough,-33,-25,-17,-16,27,1,2,12,south-west,0,,yes,img/dtcm-blackden_sough.jpg
+blackden_sough#6,dtcm,blackden_sough,2026-09-12,"studio spec, Opus 5",opus5-blackden-sough,24,32,15,16,27,1,2,12,north-east,0,,yes,img/dtcm-blackden_sough.jpg
+alderfen_holm#3,dtcm,alderfen_holm,2026-09-02,"studio spec, Opus 5",opus5-alderfen,-62,-61,-20,-13,13,3,8,11,west,1,ground 1,yes,img/dtcm-alderfen_holm.jpg
+alderfen_holm#4,dtcm,alderfen_holm,2026-09-02,"studio spec, Opus 5",opus5-alderfen,60,61,12,19,13,3,8,11,east,1,ground 1,yes,img/dtcm-alderfen_holm.jpg
+hoarstone#11,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,59,64,26,29,25,1,4,11,south-east,0,,overview only,img/dtcm-hoarstone.jpg
+hoarstone#12,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-15,-8,-42,-41,12,1,2,10,south,0,,overview only,img/dtcm-hoarstone.jpg
+hoarstone#13,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,7,14,40,41,12,1,2,10,north,0,,overview only,img/dtcm-hoarstone.jpg
+hallowgate#3,ctw,hallowgate,2026-09-21,"studio spec, Opus 5",opus5-hallowgate,-21,-12,-21,-21,6,1,1,10,south,0,,yes,img/ctw-hallowgate.jpg
+hallowgate#4,ctw,hallowgate,2026-09-21,"studio spec, Opus 5",opus5-hallowgate,-21,-12,20,20,6,1,1,10,north-west,0,,yes,img/ctw-hallowgate.jpg
+hallowgate#5,ctw,hallowgate,2026-09-21,"studio spec, Opus 5",opus5-hallowgate,11,20,-21,-21,6,1,1,10,south-east,0,,yes,img/ctw-hallowgate.jpg
+hallowgate#6,ctw,hallowgate,2026-09-21,"studio spec, Opus 5",opus5-hallowgate,11,20,20,20,6,1,1,10,north,0,,yes,img/ctw-hallowgate.jpg
+portway#5,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,-2,7,-5,-5,13,1,1,10,north,0,,yes,img/ctw-portway.jpg
+portway#6,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,-2,7,4,4,13,1,1,10,south,0,,yes,img/ctw-portway.jpg
+tallow_weirgate#3,ctw,tallow_weirgate,2026-08-13,"studio spec, Run 2",tallow-weirgate,-6,3,-10,-10,6,1,1,10,north,0,,yes,img/ctw-tallow_weirgate.jpg
+tallow_weirgate#4,ctw,tallow_weirgate,2026-08-13,"studio spec, Run 2",tallow-weirgate,-4,5,9,9,6,1,1,10,south,0,,yes,img/ctw-tallow_weirgate.jpg
+redwash_mesa#1,dtcm,redwash_mesa,2026-10-08,freeform library,freeform/lib/boards/redwash-mesa,-31,-23,-60,-60,62,9,9,9,north,0,,yes,img/dtcm-redwash_mesa.jpg
+redwash_mesa#2,dtcm,redwash_mesa,2026-10-08,freeform library,freeform/lib/boards/redwash-mesa,23,31,58,58,62,9,9,9,south,0,,yes,img/dtcm-redwash_mesa.jpg
+thornfell#1,ctw,thornfell,2026-08-13,"studio spec, Opus 5",opus5-thornfell,-19,-11,-124,-124,23,9,9,9,north,0,,yes,img/ctw-thornfell.jpg
+thornfell#2,ctw,thornfell,2026-08-13,"studio spec, Opus 5",opus5-thornfell,10,18,123,123,23,9,9,9,south,0,,yes,img/ctw-thornfell.jpg
+hoarstone#14,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-65,-61,-30,-27,25,1,4,9,north-west,0,,overview only,img/dtcm-hoarstone.jpg
+grykefell#1,dtcm,grykefell,2026-09-13,"studio spec, Opus 5",opus5-grykefell,-40,-40,-28,-21,26,8,8,8,south-west,0,,yes,img/dtcm-grykefell.jpg
+grykefell#2,dtcm,grykefell,2026-09-13,"studio spec, Opus 5",opus5-grykefell,39,39,20,27,26,8,8,8,north-east,0,,yes,img/dtcm-grykefell.jpg
+kettleshulme#5,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,-26,-26,-45,-38,11,8,8,8,west,0,,yes,img/ctw-kettleshulme.jpg
+kettleshulme#6,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,25,25,37,44,11,8,8,8,east,0,,yes,img/ctw-kettleshulme.jpg
+redwash_mesa#3,dtcm,redwash_mesa,2026-10-08,freeform library,freeform/lib/boards/redwash-mesa,23,30,-60,-60,62,8,8,8,north,0,,yes,img/dtcm-redwash_mesa.jpg
+thornfell#3,ctw,thornfell,2026-08-13,"studio spec, Opus 5",opus5-thornfell,-18,-11,-112,-112,23,8,8,8,north-west,0,,yes,img/ctw-thornfell.jpg
+thornfell#4,ctw,thornfell,2026-08-13,"studio spec, Opus 5",opus5-thornfell,10,17,111,111,23,8,8,8,south-east,0,,yes,img/ctw-thornfell.jpg
+quiverstone_mesa#1,dtcm,quiverstone_mesa,2026-09-03,"studio spec, Opus 5",opus5-quiverstone,-53,-51,15,19,15,1,5,8,west,0,,yes,img/dtcm-quiverstone_mesa.jpg
+quiverstone_mesa#2,dtcm,quiverstone_mesa,2026-09-03,"studio spec, Opus 5",opus5-quiverstone,50,52,15,19,15,1,5,8,east,0,,yes,img/dtcm-quiverstone_mesa.jpg
+aerie#7,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,-12,-9,-25,-24,28,4,4,8,east,8,ground 6;structure 2,yes,img/mixed-aerie.jpg
+aerie#8,mixed,aerie,2026-08-13,"studio spec, Opus 5",opus5-aerie,8,11,23,24,28,4,4,8,south,8,ground 6;structure 2,yes,img/mixed-aerie.jpg
+gallowsholt#5,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,15,17,-5,-2,14,1,4,8,east,1,ground 1,yes,img/ctw-gallowsholt.jpg
+gallowsholt#6,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,15,17,1,4,14,1,4,8,east,1,ground 1,yes,img/ctw-gallowsholt.jpg
+millrace#7,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-65,-63,70,72,29,2,3,8,north-west,8,structure 8,yes,img/dtcm-millrace.jpg
+millrace#8,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,62,64,-73,-71,29,2,3,8,south-east,8,structure 8,yes,img/dtcm-millrace.jpg
+burgage_terrace#1,dtcm,burgage_terrace,2026-09-12,"studio spec, Opus 5",opus5-burgage-terrace,-19,-14,20,21,11,1,2,8,north-west,0,,yes,img/dtcm-burgage_terrace.jpg
+burgage_terrace#2,dtcm,burgage_terrace,2026-09-12,"studio spec, Opus 5",opus5-burgage-terrace,13,18,-22,-21,11,1,2,8,south-east,0,,yes,img/dtcm-burgage_terrace.jpg
+portway#7,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,9,9,-4,3,13,1,1,8,east,0,,yes,img/ctw-portway.jpg
+sallyport#3,ctw,sallyport,2026-09-16,"studio spec, Opus 5",opus5-sallyport,-36,-36,45,52,12,1,1,8,east,4,structure 4,yes,img/ctw-sallyport.jpg
+sallyport#4,ctw,sallyport,2026-09-16,"studio spec, Opus 5",opus5-sallyport,35,35,-53,-46,12,1,1,8,west,4,structure 4,yes,img/ctw-sallyport.jpg
+thunderstorm_reconstruction#10,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-49,-42,85,85,22,1,1,8,south-east,8,structure 8,overview only,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#11,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,41,48,-86,-86,22,1,1,8,north-west,8,structure 8,overview only,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#12,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,85,85,41,48,22,1,1,8,north-east,8,structure 8,overview only,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#9,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-86,-86,-49,-42,22,1,1,8,south-west,8,structure 8,overview only,img/ctw-thunderstorm_reconstruction.jpg
+gallowsholt#7,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,-18,-16,-5,-2,14,1,4,7,west,0,,yes,img/ctw-gallowsholt.jpg
+gallowsholt#8,ctw,gallowsholt,2026-09-15,"studio spec, Opus 5",opus5-gallowsholt,-18,-16,1,4,14,1,4,7,west,0,,yes,img/ctw-gallowsholt.jpg
+hollowstack#1,dtcm,hollowstack,2026-10-08,"freeform library, Opus 5.5",freeform/lib/boards/hollowstack,-17,-14,-28,-27,56,3,4,7,north-east,0,,yes,img/dtcm-hollowstack.jpg
+kettleshulme#7,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,-38,-36,-48,-46,11,1,3,6,south-east,0,,yes,img/ctw-kettleshulme.jpg
+kettleshulme#8,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,35,37,45,47,11,1,3,6,north-west,0,,yes,img/ctw-kettleshulme.jpg
+cinder_reach#1,dtcm,cinder_reach,2026-10-08,freeform library,freeform/lib/boards/cinder-reach,-29,-25,65,65,51,5,5,5,south-east,0,,yes,img/dtcm-cinder_reach.jpg
+block_realm#2,dtcm,block_realm,2026-09-03,"studio spec, Opus 5",opus5-blockrealm,-42,-41,-20,-17,13,1,4,5,north-west,0,,yes,img/dtcm-block_realm.jpg
+block_realm#3,dtcm,block_realm,2026-09-03,"studio spec, Opus 5",opus5-blockrealm,-42,-41,16,19,13,1,4,5,south-west,0,,yes,img/dtcm-block_realm.jpg
+block_realm#4,dtcm,block_realm,2026-09-03,"studio spec, Opus 5",opus5-blockrealm,40,41,16,19,13,1,4,5,south-east,0,,yes,img/dtcm-block_realm.jpg
+hoarstone#15,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-42,-41,-30,-27,8,1,4,5,north-east,0,,overview only,img/dtcm-hoarstone.jpg
+hoarstone#16,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,40,41,26,29,8,1,4,5,south-west,0,,overview only,img/dtcm-hoarstone.jpg
+quernstone#1,ctw,quernstone,2026-08-15,"studio spec, Opus 5",quernstone,-24,-21,10,11,9,1,4,5,south-east,0,,yes,img/ctw-quernstone.jpg
+quernstone#2,ctw,quernstone,2026-08-15,"studio spec, Opus 5",quernstone,-12,-11,-24,-21,10,1,4,5,south-west,0,,yes,img/ctw-quernstone.jpg
+quernstone#3,ctw,quernstone,2026-08-15,"studio spec, Opus 5",quernstone,10,11,20,23,10,1,4,5,north-east,0,,yes,img/ctw-quernstone.jpg
+quernstone#4,ctw,quernstone,2026-08-15,"studio spec, Opus 5",quernstone,20,23,-12,-11,9,1,4,5,north-west,0,,yes,img/ctw-quernstone.jpg
+hollowmarch#1,ctw,hollowmarch,2026-08-13,"studio spec, Opus 5",opus5-hollowmarch,-18,-14,30,30,12,1,1,5,north,0,,yes,img/ctw-hollowmarch.jpg
+hollowmarch#2,ctw,hollowmarch,2026-08-13,"studio spec, Opus 5",opus5-hollowmarch,-13,-9,-31,-31,12,1,1,5,south-west,0,,yes,img/ctw-hollowmarch.jpg
+hollowmarch#3,ctw,hollowmarch,2026-08-13,"studio spec, Opus 5",opus5-hollowmarch,7,11,30,30,12,1,1,5,north-east,0,,yes,img/ctw-hollowmarch.jpg
+hollowmarch#4,ctw,hollowmarch,2026-08-13,"studio spec, Opus 5",opus5-hollowmarch,12,16,-31,-31,12,1,1,5,south,0,,yes,img/ctw-hollowmarch.jpg
+ochre_drift#1,ctw,ochre_drift,2026-09-21,"studio spec, Opus 5",opus5b-ochredrift,-12,-8,-17,-17,8,1,1,5,south,0,,yes,img/ctw-ochre_drift.jpg
+ochre_drift#2,ctw,ochre_drift,2026-09-21,"studio spec, Opus 5",opus5b-ochredrift,7,11,16,16,8,1,1,5,north,0,,yes,img/ctw-ochre_drift.jpg
+cinder_reach#2,dtcm,cinder_reach,2026-10-08,freeform library,freeform/lib/boards/cinder-reach,25,28,-66,-66,51,4,4,4,north-west,0,,yes,img/dtcm-cinder_reach.jpg
+thunder_reconstruction#10,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,-22,-19,98,98,17,4,4,4,west,4,structure 4,overview only,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#11,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,18,21,-99,-99,17,4,4,4,east,4,structure 4,overview only,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#12,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,98,98,18,21,17,4,4,4,south,4,structure 4,overview only,img/ctw-thunder_reconstruction.jpg
+thunder_reconstruction#9,ctw,thunder_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunder,-99,-99,-22,-19,17,4,4,4,north,4,structure 4,overview only,img/ctw-thunder_reconstruction.jpg
+fallowmere#5,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,-68,-66,36,37,31,1,3,4,south-east,4,structure 4,yes,img/dtcm-fallowmere.jpg
+fallowmere#6,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,65,67,-38,-37,31,1,3,4,north-west,4,structure 4,yes,img/dtcm-fallowmere.jpg
+millrace#10,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,65,67,-38,-37,30,1,3,4,north-west,4,structure 4,overview only,img/dtcm-millrace.jpg
+millrace#9,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-68,-66,36,37,30,1,3,4,south-east,4,structure 4,overview only,img/dtcm-millrace.jpg
+hoarstone#17,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-43,-41,-42,-41,37,1,2,4,south-west,0,,overview only,img/dtcm-hoarstone.jpg
+hoarstone#18,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,40,42,40,41,37,1,2,4,north-east,0,,overview only,img/dtcm-hoarstone.jpg
+fallowmere#7,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,-68,-66,68,68,34,3,3,3,south,3,structure 3,yes,img/dtcm-fallowmere.jpg
+fallowmere#8,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,65,67,-69,-69,34,3,3,3,north,3,structure 3,yes,img/dtcm-fallowmere.jpg
+hollowstack#2,dtcm,hollowstack,2026-10-08,"freeform library, Opus 5.5",freeform/lib/boards/hollowstack,13,15,26,26,55,3,3,3,south-west,0,,yes,img/dtcm-hollowstack.jpg
+brackenfold#1,dtcm,brackenfold,2026-08-26,"studio spec, Opus 5",opus5-brackenfold,-34,-33,-26,-25,18,1,2,3,south-west,0,,yes,img/dtcm-brackenfold.jpg
+brackenfold#2,dtcm,brackenfold,2026-08-26,"studio spec, Opus 5",opus5-brackenfold,32,33,24,25,18,1,2,3,north-east,0,,yes,img/dtcm-brackenfold.jpg
+thunderstorm_reconstruction#13,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-86,-85,-36,-35,17,2,2,3,south-west,3,structure 3,overview only,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#14,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,-36,-35,84,85,17,2,2,3,south-east,3,structure 3,overview only,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#15,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,34,35,-86,-85,17,2,2,3,north-west,3,structure 3,overview only,img/ctw-thunderstorm_reconstruction.jpg
+thunderstorm_reconstruction#16,ctw,thunderstorm_reconstruction,2026-08-15,thunder reconstruction,thunder-series/thunderstorm,84,85,34,35,17,2,2,3,north-east,3,structure 3,overview only,img/ctw-thunderstorm_reconstruction.jpg
+ashcombe_delph#5,dtcm,ashcombe_delph,2026-09-12,"studio spec, Fable 5.1",fable-ashcombe-delph,-7,-5,20,20,11,1,1,3,north,0,,yes,img/dtcm-ashcombe_delph.jpg
+ashcombe_delph#6,dtcm,ashcombe_delph,2026-09-12,"studio spec, Fable 5.1",fable-ashcombe-delph,4,6,-21,-21,11,1,1,3,south,0,,yes,img/dtcm-ashcombe_delph.jpg
+cutwater#10,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,15,17,-71,-71,20,1,1,3,south-west,3,structure 3,overview only,img/dtcm-cutwater.jpg
+cutwater#9,dtcm,cutwater,2026-08-30,"studio spec, Sonnet",sonnet-cutwater,-18,-16,70,70,20,1,1,3,north-east,3,structure 3,overview only,img/dtcm-cutwater.jpg
+longstrand#5,ctw,longstrand,2026-09-16,"studio spec, Opus 5",opus5-longstrand,10,12,-16,-16,12,1,1,3,north-east,0,,yes,img/ctw-longstrand.jpg
+longstrand#6,ctw,longstrand,2026-09-16,"studio spec, Opus 5",opus5-longstrand,10,12,15,15,12,1,1,3,south-east,0,,yes,img/ctw-longstrand.jpg
+sootcombe#1,ctw,sootcombe,2026-09-28,"studio spec, Opus 5.5",opus55-sootcombe,-4,-2,-69,-69,12,1,1,3,north-west,0,,yes,img/ctw-sootcombe.jpg
+sootcombe#2,ctw,sootcombe,2026-09-28,"studio spec, Opus 5.5",opus55-sootcombe,1,3,68,68,12,1,1,3,south-east,0,,yes,img/ctw-sootcombe.jpg
+tallow_weirgate#5,ctw,tallow_weirgate,2026-08-13,"studio spec, Run 2",tallow-weirgate,-12,-10,-10,-10,14,1,1,3,north-west,0,,yes,img/ctw-tallow_weirgate.jpg
+tallow_weirgate#6,ctw,tallow_weirgate,2026-08-13,"studio spec, Run 2",tallow-weirgate,9,11,9,9,14,1,1,3,south-east,0,,yes,img/ctw-tallow_weirgate.jpg
+lodestar_yard#1,ctw,lodestar_yard,2026-09-03,"studio spec, Opus 5",opus5-lodestar,20,21,-16,-16,19,2,2,2,north-east,0,,yes,img/ctw-lodestar_yard.jpg
+glassmere#1,dtcm,glassmere,2026-09-12,"studio spec, Opus 5",opus5-glassmere,-17,-16,20,20,13,1,1,2,north-west,0,,yes,img/dtcm-glassmere.jpg
+glassmere#2,dtcm,glassmere,2026-09-12,"studio spec, Opus 5",opus5-glassmere,15,16,-21,-21,13,1,1,2,south-east,0,,yes,img/dtcm-glassmere.jpg
+kettleshulme#9,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,-36,-36,-55,-54,11,1,1,2,east,0,,overview only,img/ctw-kettleshulme.jpg
+portway#8,ctw,portway,2026-09-16,"studio spec, Opus 5",opus5-portway,-5,-5,-1,0,13,1,1,2,west,0,,yes,img/ctw-portway.jpg
+brackenfold#3,dtcm,brackenfold,2026-08-26,"studio spec, Opus 5",opus5-brackenfold,-33,-33,24,24,19,1,1,1,north-west,0,,yes,img/dtcm-brackenfold.jpg
+brackenfold#4,dtcm,brackenfold,2026-08-26,"studio spec, Opus 5",opus5-brackenfold,32,32,-25,-25,19,1,1,1,south-east,0,,yes,img/dtcm-brackenfold.jpg
+crossdyke#3,ctw,crossdyke,2026-09-15,"studio spec, Opus 5",opus5-crossdyke,-30,-30,30,30,16,1,1,1,west,0,,yes,img/ctw-crossdyke.jpg
+crossdyke#4,ctw,crossdyke,2026-09-15,"studio spec, Opus 5",opus5-crossdyke,29,29,-31,-31,16,1,1,1,east,0,,yes,img/ctw-crossdyke.jpg
+fallowmere#10,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,15,15,-71,-71,26,1,1,1,south-west,1,structure 1,overview only,img/dtcm-fallowmere.jpg
+fallowmere#9,dtcm,fallowmere,2026-08-30,"studio spec, Sonnet",sonnet-fallowmere,-16,-16,70,70,26,1,1,1,north-east,1,structure 1,overview only,img/dtcm-fallowmere.jpg
+hoarstone#19,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,-15,-15,-20,-20,8,1,1,1,north-west,0,,overview only,img/dtcm-hoarstone.jpg
+hoarstone#20,dtcm,hoarstone,2026-08-13,"studio spec, Opus 5",opus5-hoarstone,14,14,19,19,8,1,1,1,south-east,0,,overview only,img/dtcm-hoarstone.jpg
+kettleshulme#10,ctw,kettleshulme,2026-09-16,"studio spec, Opus 5",opus5-kettleshulme,35,35,54,54,11,1,1,1,west,0,,overview only,img/ctw-kettleshulme.jpg
+millrace#11,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,-16,-16,70,70,29,1,1,1,north-east,1,structure 1,overview only,img/dtcm-millrace.jpg
+millrace#12,dtcm,millrace,2026-08-30,"studio spec, Opus 5",opus5-millrace,15,15,-71,-71,29,1,1,1,south-west,1,structure 1,overview only,img/dtcm-millrace.jpg
+ochre_drift#3,ctw,ochre_drift,2026-09-21,"studio spec, Opus 5",opus5b-ochredrift,-12,-12,16,16,9,1,1,1,north,0,,yes,img/ctw-ochre_drift.jpg
+ochre_drift#4,ctw,ochre_drift,2026-09-21,"studio spec, Opus 5",opus5b-ochredrift,11,11,-17,-17,9,1,1,1,south,0,,yes,img/ctw-ochre_drift.jpg
+quiverstone_mesa#3,dtcm,quiverstone_mesa,2026-09-03,"studio spec, Opus 5",opus5-quiverstone,-51,-51,-20,-20,15,1,1,1,west,0,,yes,img/dtcm-quiverstone_mesa.jpg
+quiverstone_mesa#4,dtcm,quiverstone_mesa,2026-09-03,"studio spec, Opus 5",opus5-quiverstone,50,50,-20,-20,15,1,1,1,east,0,,yes,img/dtcm-quiverstone_mesa.jpg
+whitegape#3,dtcm,whitegape,2026-09-19,"studio spec, Opus 5",opus5-whitegape,-28,-28,-25,-25,19,1,1,1,south-west,0,,yes,img/dtcm-whitegape.jpg
+whitegape#4,dtcm,whitegape,2026-09-19,"studio spec, Opus 5",opus5-whitegape,27,27,24,24,19,1,1,1,north-east,0,,yes,img/dtcm-whitegape.jpg
