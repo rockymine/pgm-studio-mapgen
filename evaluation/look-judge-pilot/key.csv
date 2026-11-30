@@ -1,0 +1,74 @@
+kind,id,folder_or_pairs,verdict_or_expected,note
+board,b41ab9,maps/dtcm/riftwater,good,coherence; grown form; fullness
+board,b25906,maps/ffa/gullhaven,good,coherence
+board,b37ac8,maps/dtcm/gullhaven_dtm,good,coherence
+board,b2026c,maps/arcade/curio_square,good,coherence
+board,ba6526,maps/dtcm/stratum,good,coherence
+board,b8428e,maps/mixed/sandreach,good,variety; coherence
+board,ba491b,maps/ctw/sunspit,good,coherence
+board,b1e6d5,maps/dtcm/alderfen_holm,good,coherence; fullness
+board,b43d72,maps/dtcm/abbeymoor_pgmvox,good,coherence; grown form
+board,b02cf4,maps/dtcm/gypsum_reach,good,fullness (after rework)
+board,b86ea6,maps/ctw/sootcombe,good,fullness (after rework)
+board,b74b7b,maps/dtcm/hollowcrown,good,coherence (set-level)
+board,b0d808,maps/ctw/lantern_karst,good,coherence (set-level)
+board,b7fded,maps/dtcm/ashfall_scar,bad,fullness; flatness
+board,befbfc,maps/dtcm/cinderfall,bad,variety; coherence
+board,b2f9dd,maps/dtcm/kilnholt_cut,bad,finish; grown form
+board,bcad0e,maps/ctw/mirkholt,bad,coherence; cover
+board,ba9fa2,maps/ctw/quillon_saltworks,bad,coherence; buildings; layout
+board,bfb4b6,maps/ctw/sable_marsh,bad,layout; composition
+board,beb619,maps/dtcm/cinderreach,bad,finish (trees)
+board,ba9482,maps/ctw/haiku_r2_canonical,bad,emptiness
+board,b666f1,maps/ctw/haiku_r2_ctw_mid,bad,emptiness
+board,b6a2e6,maps/dtcm/cairnmeadow,bad,grown form (build zones vs outline)
+board,b0571f,maps/dtcm/tallow_kilnrow,bad,coherence (session-level)
+board,b6dfd8,maps/dtcm/quillon_barrow,bad,coherence (session-level)
+pair,P01,A=riftwater B=ashfall_scar,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P02,A=riftwater B=cinderreach,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P03,A=cinderfall B=gullhaven_dtm,B,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P04,A=gullhaven_dtm B=cairnmeadow,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P05,A=kilnholt_cut B=stratum,B,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P06,A=stratum B=tallow_kilnrow,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P07,A=alderfen_holm B=cinderreach,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P08,A=quillon_barrow B=alderfen_holm,B,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P09,A=abbeymoor_pgmvox B=cairnmeadow,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P10,A=abbeymoor_pgmvox B=ashfall_scar,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P11,A=gypsum_reach B=tallow_kilnrow,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P12,A=gypsum_reach B=cinderfall,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P13,A=hollowcrown B=quillon_barrow,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P14,A=kilnholt_cut B=hollowcrown,B,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P15,A=riftwater B=cinderreach,A,GvB destroy; the same two boards in the same order as P02 (built twice by mistake), so it also serves as a repeat
+pair,P16,A=stratum B=ashfall_scar,A,GvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P17,A=mirkholt B=sandreach,B,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P18,A=sable_marsh B=sandreach,B,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P19,A=quillon_saltworks B=sunspit,B,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P20,A=sunspit B=haiku_r2_canonical,A,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P21,A=mirkholt B=sootcombe,B,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P22,A=sootcombe B=haiku_r2_ctw_mid,A,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P23,A=quillon_saltworks B=lantern_karst,B,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P24,A=lantern_karst B=sable_marsh,A,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P25,A=sandreach B=haiku_r2_canonical,A,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P26,A=lantern_karst B=haiku_r2_ctw_mid,A,GvB capture; A/B as in pairs.csv (judge order 1)
+pair,P27,A=gullhaven B=tallow_kilnrow,A,GvB cross; A/B as in pairs.csv (judge order 1)
+pair,P28,A=sable_marsh B=gullhaven,B,GvB cross; A/B as in pairs.csv (judge order 1)
+pair,P29,A=curio_square B=cairnmeadow,A,GvB cross; A/B as in pairs.csv (judge order 1)
+pair,P30,A=mirkholt B=curio_square,B,GvB cross; A/B as in pairs.csv (judge order 1)
+pair,P31,A=abbeymoor_pgmvox B=riftwater,none,GvG destroy; A/B as in pairs.csv (judge order 1)
+pair,P32,A=stratum B=gypsum_reach,none,GvG destroy; A/B as in pairs.csv (judge order 1)
+pair,P33,A=hollowcrown B=alderfen_holm,none,GvG destroy; A/B as in pairs.csv (judge order 1)
+pair,P34,A=sunspit B=lantern_karst,none,GvG capture; A/B as in pairs.csv (judge order 1)
+pair,P35,A=sandreach B=sootcombe,none,GvG capture; A/B as in pairs.csv (judge order 1)
+pair,P36,A=gullhaven B=curio_square,none,GvG cross; A/B as in pairs.csv (judge order 1)
+pair,P37,A=kilnholt_cut B=ashfall_scar,none,BvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P38,A=cinderfall B=quillon_barrow,none,BvB destroy; A/B as in pairs.csv (judge order 1)
+pair,P39,A=mirkholt B=sable_marsh,none,BvB capture; A/B as in pairs.csv (judge order 1)
+pair,P40,A=haiku_r2_canonical B=quillon_saltworks,none,BvB capture; A/B as in pairs.csv (judge order 1)
+pair,P41,repeat of P29 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P42,repeat of P36 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P43,repeat of P30 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P44,repeat of P40 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P45,repeat of P33 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P46,repeat of P13 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P47,repeat of P12 with A and B swapped,"(as its original, sides swapped)",labelling set only
+pair,P48,repeat of P39 with A and B swapped,"(as its original, sides swapped)",labelling set only
