@@ -10,3 +10,8 @@ Regel: Strände langgezogen, Kies- und Sandabschnitte in größeren Flecken stat
 ## Nach Muster 3 (R1-03)
 Original: "Es hängt halt davon ab, was du genau bewerten möchtest. Ob es wirklich um das linke Muster geht, was ich vermute, oder halt um das rechts, also auch um den Sandstein, was ich nicht vermute, nur das ist halt eine Randanmerkung, die wichtig ist."
 Anmerkung: Das schräge Bild zeigt teils Blöcke (z. B. Quarz, Sandstein), die im Ausschnitt von oben nicht vorkommen; er vermutet, bewertet werden soll das Muster von oben, und sagt, das Urteil hänge davon ab, was bewertet wird.
+
+## Nach Muster 4 (R1-04)
+Original: "Also wenn man eine einzelne Grasschicht auf Stein sieht, ist es nicht so schlimm. Einfach weil das auch Sinn ergibt. Nur so eine Steinschicht dann auf einer Erdschicht, das macht von der Seitenansicht jetzt nicht so viel her."
+Regel: Schichtfolge muss in der Seitenansicht Sinn ergeben: Gras auf Stein ok, Stein auf Erde nicht (Erde dann durch Stein ersetzen). Ein Block, der als einzelne gerade Ebene auftaucht (Granit), wirkt als Artefakt statt als Bestandteil der Wand.
+Original: "Durch noch eine bessere Form der Landschaft wäre das noch prägnanter und wirksamer. Also wenn man dann tatsächlich solche Terrassen hätte, wo man dann klar auch die Winkel unterscheiden kann."
