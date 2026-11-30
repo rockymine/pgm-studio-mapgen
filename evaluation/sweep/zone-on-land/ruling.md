@@ -10,17 +10,19 @@ The two kinds the study separated are the two rulings.
 |---|---|---|---|
 | a zone on land only | 17 | 1 | 2 |
 | a zone on land and a shortcut zone | 2 | 0 | 0 |
-| shortcut zones only | 1 | 10 | 6 |
+| shortcut zones only | 0 | 11 | 6 |
 
-**Read as a rule, "a zone on land is a fault" agrees with him on 29 of 31 judged maps.** It says fault on 20
-maps and he says so on 19; it says no fault on 11 and he says so on 10.
+**Read as a rule, "a zone on land is a fault" agrees with him on 30 of 31 judged maps.** It says fault on 20
+maps and he says so on 19; it says no fault on 11 and he says so on all 11.
 
-## The two maps it gets wrong
+## The map it gets wrong
 
 - **`ctw/sootcombe` is no fault.** His note: the island is enclosed by void and the zone joins everything.
   Its zones #2 and #3 are 45–46 % void over a bay, the case `README.md` already lists as resting on the 50 %
   line.
-- **`ctw/sable_marsh` is a fault** though it has only a shortcut zone. He gave no note.
+
+`ctw/sable_marsh` was first marked a fault and then changed by him to no fault. The zone there only makes two
+holes in one landmass buildable, which he says changes nothing on that layout.
 
 ## What he said about the kind
 
