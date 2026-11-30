@@ -47,3 +47,8 @@ Original: "Also wenn man einen Weg mit solchen Stufen machen möchte, dann muss 
 Regel: Wegmaterialien müssen zum Stufenmaterial passen; angrenzender Clay unterbricht den Weg.
 Original: "ganz weit aus der Distanz betrachtet, sieht das einigermaßen harmonisch aus, nur sobald man jetzt sich das so nah anschaut, ist es eine reine Vollkatastrophe."
 Anmerkung: Farbspektrum kann stimmen und aus der Ferne harmonisch wirken, die Mischung aus der Nähe ist trotzdem schlecht. Idee: Farben in Ringen/Abstufungen ordnen (gelb, orange, rot, dazwischen Hardened Clay und Granit, dann braun, schwarz).
+
+## Nach Muster 12 (R1-12)
+Original: "Eventuell könnte man darüber nachdenken, weitere Findlinge, dass man so eine richtige Findlingslandschaft da hat, wo so ein paar nah beieinander sind, um das Ganze so ein bisschen aufzubrechen, weil es dann doch schon sehr einheitlich dann ist mit dem Gras."
+Original: "Das müsste mehr verteilt sein. [...] das kann auch natürlich auch in manchen Arealen eher konzentriert sein."
+Regel: Einheitliche Grasflächen mit Findlingsgruppen aufbrechen; Vegetation nicht zu eng gruppieren, sondern verteilen mit einzelnen dichteren Arealen.
