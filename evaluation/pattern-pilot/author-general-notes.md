@@ -60,3 +60,7 @@ Regel: Wege im Sand sind mit Blockwahl allein schwer (Birkenholz zu hell, Erde �
 ## Nach Nachbarn 3 (R2-03)
 Original: "Also hier wäre dann, wenn eher eine klarere Kante zwischen dem Sandabschnitt und dem Grasabschnitt besser. [...] das Gras dann auch logisch [...] eher wirklich an der Kante von dem Grasabschnitt positionieren und nicht so recht in zufälligen Abschnitten."
 Regel: Übergang Gras/Sand mit klarer Kante statt zufälliger Durchmischung am Rand; Material zufällig am Rand zu mischen wirkt unlogisch.
+
+## Nach Nachbarn 8 (R2-08)
+Original: "Ich würde bevorzugen, wenn zwischen dem Übergang von orangenem Ton und Gras eine Transitionsschicht aus Gestein oder Erde läge."
+Regel: Zwischen Ton und Gras eine Übergangsschicht aus Gestein oder Erde.
