@@ -40,7 +40,7 @@ joined in order; the chapter files are the source, and `story/STYLE.md` holds th
 9. **`research/12-who-decided-what.md`** — every map split into seven decisions, who decided each and what executed it;
    the categories of "AI map".
 10. **`research/13`, `15`** — the `#match-status` log and the zips sent for each evening, the readings the API confirmed.
-11. **`research/01`–`11`, `14`, `21`–`23`** — the topic checks, each against the repositories:
+11. **`research/01`–`11`, `14`, `21`–`23`, `25`** — the topic checks, each against the repositories:
 
    | File | Subject |
    |---|---|
@@ -51,6 +51,7 @@ joined in order; the chapter files are the source, and `story/STYLE.md` holds th
    | `21-what-modelling-the-hand-built-map-took.md` | what the fire-and-ice branch wrote to represent that map, which of it exists off the branch and what is missing everywhere; the variants by the study's measures; the rebuild the author declined |
    | `22-how-a-layout-is-written-down.md` | the forms a layout was written in, squared paper, a mini layout in Minecraft, the plan's rectangles and text; the letter grids of 26 June, 10 July and the model document, the plan as characters from 18 August and the text twins from 2 September, checked against the thirty-eighth instalment |
    | `23-why-the-generator-stopped.md` | the freeze of 13 November, the composer's commits week by week, the shapes, middle and walls, the width round and its revert, and what the briefs tell agents to do with the output, against the thirty-eighth instalment |
+   | `25-the-logger.md` | `pgmlogger`, his own match logger: what it records and for which mode, players as numbers, the early name and UUID states of 9–10 December 2025, its 29 commits to 1.1.0 on 25 January 2026 against the chart's matches and its removal, and what the record does not show of its approval |
    | `05-author-account-checked.md` | the first account, item by item |
    | `06-playtests.md` | what CommunityMaps holds of the tests |
    | `07-publicmaps-and-base-maps.md` | PublicMaps, the Base maps, the bedrock box, "made by" |
@@ -162,6 +163,10 @@ record, author-recalls, inference or staged tag per scene; every quote and numbe
   picture), against 2,452 processed in CTWAnalysis; the author remembers more (about 4,000, then 3700, then "maybe 2700")
   and says the repository may be out of date. Three matches on ordinary capture-the-wool maps ran past three hours
   (sources/early-experiments/2026-ctw-match-activity.md; account §21).
+- The match logger is his own repository, `pgmlogger`: one Parquet file per capture-the-wool match, positions every five
+  seconds, spawns, kills, deaths, wool touches and captures; players stored as integers, with a name on 9 December and
+  UUID strings on 10 December 2025 in the code's first days; code from 9 December 2025 to 1.1.0 on 25 January 2026, so
+  it was written through the pause; off the server by 22 March 2026 (research/25; research/15).
 - On 11 February 2025 he told samschaap that "an educated, rule-based approach" was likelier for him than training
   (sources/early-experiments/).
 - MinecraftLayoutEditor's dates hold to the day: screenshots 11 October, blocks without hands 12 October, world import
@@ -236,7 +241,8 @@ Which Claude model answered in the chats of 2024 and early 2025 (the field was o
 and not seen (the v0 account is out of reach); 
 whether a repository `ctw-layout-editor` exists (the author thinks it differs from MinecraftLayoutEditor; the record
 holds none); whether the author's local data holds more than the
-2,452 matches the repository processed; whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
+2,452 matches the repository processed; who approved `pgmlogger`, when and in what form, whether players were told, and
+who removed it (its repository holds no README or consent text; account §40; research/25 §7); whether Sam's update of Golden Drought VI exists; the zone of the sketches' 23:43 stamp; whether Bridgid II's "nochmal" refers to the matches of 14 July;
 which two evenings were set by hand; who opened the forum thread; Aerie's unplayable XML, which the author states and no
 record holds; whether the 50-log oak is the generated tree; the briefs of the first fifteen, Heftfold and Whinberry
 Ring; which model "Muse Spark" is; who may be quoted beyond the staff chat; which of the ten dropped fire-and-ice variants fell to which
@@ -265,7 +271,7 @@ cleaned; earlier commits on the `mappies-film` branch still hold the names (acco
 - **Assistant text in most sessions**: the write-ups read the author's messages and turn-closing summaries.
 - **The private maps repository (PrivateMaps)**: only its commit feed in `#maps-changelog` and the zips; the file list
   of `711e539` was not read.
-- **The early repositories beyond their git record**: the logger plugin's repository (`pgmlogger`) was not cloned; the
+- **The early repositories beyond their git record**: the
   v0 prototype page of February 2025 was seen as it runs today (`sources/early-experiments/v0-prototype-2025-02/`) and
   in one picture of 14 February 2025; only the v0 chat's previews of 16 August 2025 were read, and the v0 account is out
   of reach.
@@ -424,3 +430,9 @@ turned two chapters into three, so every later chapter moved up by one.
 | (not told) The forms a layout was written in, and the letter grids | HISTORY ch. 1, 6, 18; STORY ch. 6 | squared paper, a mini layout in Minecraft, the plan, text; o/x, `t/v/w`, `t . w`, the plan as characters, the text twins; the teaching folder older than the letters | account §38; research/22 |
 | (not told) How an adapted board is judged | HISTORY ch. 18; STORY ch. 18 | future work: validation and self-improvement loops after good and bad are defined; an evaluator and a feedback store exist, no loop | account §38; research/23 §5 |
 | Account instalments: thirty-six, of 27 and 28 November | README; interview questions; HISTORY introduction | thirty-eight, of 27 to 29 November | author-account-2026-11-27.md |
+| "From 21 December to 30 January no commit fell in any of rockymine's repositories" | STORY ch. 2 | none in the editor or the layout generator; `pgmlogger`, rockymine's own plugin, written through the winter to 25 January | research/25 §3; research/18 |
+| "The pause he remembers is in every repository"; "no commit falls … in any of the four repositories" | HISTORY ch. 2; timeline | in the four repositories research/18 read; `pgmlogger` has commits on 9–13 December and 1–25 January | research/25 §3 |
+| "the logging ran through the weeks without a commit. The plugin's own repository was not read." | HISTORY ch. 2 | read: 29 commits to 1.1.0 on 25 January 2026, none after; the logging ran through the pause's last weeks | research/25 |
+| "a match-logging plugin", "the logger", "this PGM logging plugin" (unnamed) | HISTORY ch. 2, 3, 18; STORY ch. 2, 3, 18 | named `pgmlogger`, his own repository; what it records, players as numbers, and what the record does not show of its approval added | research/25; account §40 |
+| "the plugin's repository was not read"; the logger repository not cloned | HISTORY ch. 18; README *What was not read*; research/18 limit | cloned and read; the open question is now its approval and removal | research/25 |
+| "Where is the `pgmlogger` repository?" (open) | interview questions | answered: `github.com/rockymine/pgmlogger` | account §40; research/25 |

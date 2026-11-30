@@ -411,11 +411,15 @@ level.dat)" with five files chosen, and blocks without a region overlay; XML imp
 editing followed on 12 and 17–18 November; the main branch stops on 16 November, and the last human commit is "ui
 improvements (claude)" on 20 December (research/18).
 
-**The pause he remembers is in every repository, but not in the chats.** **Account:** from December a small pause, "bis
-Februar auf jeden Fall", until February at least (account §18). **Record:** no commit falls between 21 December 2025
-and 30 January 2026 in any of the four repositories (research/18). On 9 December he told Ruediger that Claude had written
-a match-logging plugin well, "claude hat gut gearbeitet" (research/15); its Claude chat runs from 7 December 2025 to 25
-January 2026 in 185 messages (research/20 §13). From 21 to 31 December four Claude chats read regions, block positions
+**The pause he remembers is in four repositories, but not in the chats or in the logger.** **Account:** from December a
+small pause, "bis Februar auf jeden Fall", until February at least (account §18). **Record:** no commit falls between 21
+December 2025 and 30 January 2026 in CTWAnalysis, MinecraftLayoutEditor, CTW-Layout-Generator or pgm-map-studio, the
+four repositories research/18 read. On 9 December he told Ruediger that Claude had written a match-logging plugin well,
+"claude hat gut gearbeitet" (research/15); the plugin is his own repository, `pgmlogger`
+(`github.com/rockymine/pgmlogger`), whose first commit, "set up pgmlogger plugin", is of the same day, and whose 29
+commits fall on 9–13 December and 1–25 January and end with version 1.1.0 on 25 January 2026 (research/25 §3). So the
+logger was being written through the winter, eight of its commits by Applenick from 1 January (research/25 §3). Its
+Claude chat runs from 7 December 2025 to 25 January 2026 in 185 messages (research/20 §13). From 21 to 31 December four Claude chats read regions, block positions
 and region files and identified the islands of a map, the analysis that became CTWAnalysis, and on 2 January 2026 he
 opened a ChatGPT chat, "Polygon Hull Simplification", and the same day an AI Studio app, "Minecraft Island Hull
 Visualizer" (research/20 §13; `sources/early-experiments/aistudio-apps-2026-11-28/`). That app, the only one of his to
@@ -423,9 +427,10 @@ keep its Gemini conversation, holds his prompt, a CSV of an island's outline blo
 draws one island four ways, a "Smart Voxel Outline", a "Greedy Sequence", a "Convex Hull" and "Douglas-Peucker", and
 reports an internal void detected. Match files dated 24 January 2026 exist (research/18), and the author's chart of the
 logged matches has its first match on 18 January 2026 and its last on 8 March
-(`sources/early-experiments/2026-ctw-match-activity.md`; account §21), so the logging ran through the weeks without a
-commit. The plugin's own repository was not read. **Inference:** the weeks without commits were the start of island
-detection, in chats and a Gemini app, before any of it reached a repository.
+(`sources/early-experiments/2026-ctw-match-activity.md`; account §21), so the logging ran through the last weeks of the
+pause; the plugin's code changed no further after 25 January (research/25 §3, §6). **Inference:** the weeks without
+commits in the four repositories were the start of island detection, in chats and a Gemini app, before any of it
+reached a repository, beside the logger's last commits.
 
 ## 3. January to June 2026: play data, islands, the graph again, and a viewer that became a studio
 
@@ -435,8 +440,30 @@ were collected, and from the positions alone a map's layout could be read (accou
 cloud of blue points in the shape of a map (`sources/early-experiments/`), the kind of output the `trace` command of 3
 February makes; his "Map Traces" feature, which told void from build region, is named in no commit (research/18). In
 the summer he put it his own way: "It all started with this PGM logging plugin that was kind of controversial a little
-bit" (research/16), and to an administrator on 29 May "the whole project is kind of an offspring from the logging
-experiment" (research/17). The logging itself ended in March 2026 (research/17); the chart's last day is 8 March (account §21).
+bit" (2 July 2026, research/16; the plugin is `pgmlogger`), and to an administrator on 29 May "the whole project is kind
+of an offspring from the logging experiment" (research/17). The logging itself ended in March 2026 (research/17); the
+chart's last day is 8 March (account §21).
+
+**What `pgmlogger` recorded is in its code, and a player appears in it as a number.** **Record:** it is a Bukkit plugin
+for the PGM server, `author: rockymine`, "Logs player positions and events for CTW map analysis", and it writes one
+Parquet file per match for capture-the-wool matches only; a destroy or other match gets no file (research/25 §1). The
+file holds eight kinds of event: match start and end, spawns, deaths, kills with the killer's held item and item count,
+the first wool touch in a life, wool captures, and every five seconds the block position, held item and item count of
+each living participant who has moved (research/25 §2). By the code it stores no name, UUID, IP address, chat or team:
+a player is an integer, a fixed negative one for the ten players on the list `permitted-players.yml`, otherwise the next
+number of a counter that starts again each match, so an unlisted player cannot be followed from one file to the next
+(research/25 §2). Two early states stored more: the first commit, 9 December 2025, wrote a listed player's name and a
+killer's real name, listed or not; on 10 December the player and the killer were written as UUID strings, and the same
+day the permitted name or an anonymous number took their place; from 12 December every id is an integer (research/25
+§3, §5). None of the early states is known to have run on a server (research/25 §5). The code runs from 9 December 2025
+to version 1.1.0 on 25 January 2026; the chart's matches run from 18 January to 8 March 2026; on 22 March the plugin was
+"aktuell nicht mehr auf dem Server" (research/15; research/25 §6). The repository holds no README, licence, privacy text
+or note about approval, and the plugin has no opt-out and no in-game notice (research/25 §5). The record does not show
+on which server it ran or from when, who approved it, whether anyone did beforehand and in what form, whether players
+were told, whether the ten listed players were asked, or who removed it and why (research/25 §7). **Account:** unlike
+the vote proposal, the logger "reached into private data" and was "waved through all the same" (account §40); on 2 July
+2026 he called it "kind of controversial a little bit" (research/16). No document here corroborates or dates the
+approval.
 
 **How many games were logged has three answers.** **Account:** about 4,000 (account §18); later "3700", and on seeing
 the chart "under 3000, maybe 2700" (account §21). **Record:** to Ruediger, 689
@@ -1389,7 +1416,7 @@ underground still missing. "Weil die Lessons daraus haben wir schon." He asked f
 | The freeform instruction | "I don't like it, think"; he gave nothing (account §1, §7) | "what if … his own sort of script"; ingredients and mode were his (sessions/00, 01) | settled: the "what if" sentence was the trigger, his prompt (account §35); his first memory compressed it |
 | Games logged | about 4,000 (account §18); "3700", then "under 3000, maybe 2700" on seeing the chart (account §21) | 689 and 3,000 in his messages (research/15); 2,452 processed in CTWAnalysis's summary of 9 March (research/18); 2,450 in the chart's daily table, 18 January to 8 March (read off a picture) | record and chart agree, the memory is higher; he says the repository may be out of date |
 | The XML regions of 6 November 2025 | world import "showing a few XML regions" (account §18) | world import on 6 November; XML import and regions on 10 November (research/18) | his date belongs to the world import |
-| The pause | from December "bis Februar auf jeden Fall" (account §18) | no commit in four repositories 21 December to 30 January; the logging plugin praised on 9 December, match files from 24 January (research/15, research/18); the chart's first match 18 January (account §21) | consistent for the repositories; the logging ran through the pause |
+| The pause | from December "bis Februar auf jeden Fall" (account §18) | no commit in four repositories 21 December to 30 January; `pgmlogger`, praised on 9 December, committed on 9–13 December and 1–25 January (research/15, research/25 §3); match files from 24 January (research/18); the chart's first match 18 January (account §21) | consistent for the four repositories; the logger was written through the pause and ran through its end |
 | The three May steps | the start of PGM Studio (account §18) | in CTWAnalysis's viewer, 14, 15 and 29 May; `pgm-map-studio` opens on 31 May (research/18) | his order right, the repository another |
 | Leaving the editor and the analysis in May | left both in May (account §18) | the editor 19 Claude commits on 30 July, the analysis three on 9–10 August (research/18) | right for daily work, not for every commit |
 | "143 contaminated maps" | the last line of the reply in his screenshot of 20 March; he does not know what it refers to, perhaps the server's tracking logs (account §21) | "contaminated" in no commit; `a624eb5` of 19 March counts "143 of 177 maps" whose terrain heights decoration above the build ceiling corrupted (research/19 §2) | the record answers it, and not as stowaways |
@@ -1420,7 +1447,8 @@ underground still missing. "Weil die Lessons daraus haben wir schon." He asked f
   `MinecraftLayoutEditor` and the record does not show (account §18; research/18); whether the friend was present at the
   hex-dump chat of 8 October 2025, the day before the chat in which he planned to "anfangen" with him (research/20 §13).
 - **The logging:** whether the author's local data holds more than the 2,452 matches the repository processed
-  (research/18; account §21); the plugin's repository was not read.
+  (research/18; account §21); on which server `pgmlogger` ran and from when, who waved it through and when, whether
+  players were told, and who removed it before 22 March and why (research/25 §7; account §40).
 - **2 July:** the file list of `711e539`, which the author says carried the Base maps (account §18); the speaker spelled samshaap and samschaap in research/16.
 - **Bridgid II's earlier test:** whether Ruediger's "nochmal testen?" of 14 July followed the API's two matches that
   night or refers to an earlier test (research/15, research/16).

@@ -10,8 +10,10 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 
 ## rockymine
 
-1. **The logging plugin's data.** The chart's table sums to 2,450 matches and the repository processed 2,452 (account §21;
-   research/18). Does the data on your PC hold more than the 2,452? Where is the `pgmlogger` repository?
+1. **The logging plugin's data and its approval.** The chart's table sums to 2,450 matches and the repository processed
+   2,452 (account §21; research/18). Does the data on your PC hold more than the 2,452? Who waved `pgmlogger` through,
+   when, and is it written down anywhere; were players told; who removed it before 22 March, and why (account §40;
+   r/25 §7)?
 2. **The data survey of February 2025.** Did you ever reduce your and Ruediger's maps to 1×1 grid cells as the message
    planned, and is Townside's grid the only one (`sources/early-experiments/`)? Is it the same survey that became the
    177-map configuration "dokumentiert für die ki" (research/15)?
@@ -235,4 +237,5 @@ it; `(r/NN)` is `research/NN`, `(s/NN)` is `research/sessions/NN`. Answered ques
 | Should the three-board comparison (your map, a pgmvox rebuild with new functions, one with the current state) be run, and on which studio? | No: new functions were already needed on the branch to draw the levels and in effect to rebuild the loft tool, the levels are hard to realise, the original is unfinished (mountains over the bunker, part of the underground), and the lessons are already known; write the results up instead | account §36; r/21 |
 | What should the history and the film say the hand-built map shows? | The studio is limited, fine detail is still better done in the game, it is very strong for large concepts and planning, agents use it more finely; this map is unusually many-layered | account §35 |
 | What was the night of 4 April 2025? | ChatGPT's figure; the three wool layouts are Oaken Meadow, Last Overcastian and Columbia, small planning layouts | account §31; r/20 §14 |
+| Where is the `pgmlogger` repository? | `github.com/rockymine/pgmlogger`, his own, public, 29 commits from 9 December 2025 to 1.1.0 on 25 January 2026 | account §40; r/25 |
 | Was anything before February 2025 about maps? | No: "Artificial Island Render" is image prompts, "Symmetric Tree Layout Fix" a syntax-tree web app | r/20 §14 |

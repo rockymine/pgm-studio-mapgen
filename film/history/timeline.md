@@ -73,13 +73,20 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2025-11-06 | World import "showing a few XML regions" | account §18 | account (XML regions arrive 10 Nov, r/18) |
 | 2025-11-10 00:17–00:40 | XML import and region rendering in the editor | r/18 | record |
 | 2025-12-09 | Claude named to Ruediger for the match-logging plugin, "claude hat gut gearbeitet" | r/15 | record |
+| 2025-12-09 | `pgmlogger` first commit, "set up pgmlogger plugin": Parquet output; a listed player's name, else a number; a killer's real name | r/25 §3 | record |
+| 2025-12-10 | `pgmlogger`: player and killer written as UUID strings, then the same day the permitted name or an anonymous number | r/25 §3, §5 | record |
+| 2025-12-12 | `pgmlogger`: every player id an integer; the permitted list a list of UUIDs | r/25 §3 | record |
+| 2025-12-13 | `pgmlogger`: no position samples for dead players; next commit 1 January | r/25 §3 | record |
 | 2025-12-20 | Last human commit in `MinecraftLayoutEditor`, "ui improvements (claude)" | r/18 | record |
-| 2025-12 → 2026-02 | A small pause, "bis Februar auf jeden Fall" | account §18 | account (no commit in four repositories 21 Dec – 30 Jan, r/18; chats continue) |
+| 2025-12 → 2026-02 | A small pause, "bis Februar auf jeden Fall" | account §18 | account (no commit in the four repositories of r/18 21 Dec – 30 Jan; chats continue; `pgmlogger` commits 1–25 Jan, r/25 §3) |
 | 2025-12-07 → 2026-01-25 | Claude chat on the logging plugin, 185 messages | r/20 §13 | record |
 | 2025-12-21 → 12-31 | Four Claude chats read regions, block positions and region files and identify a map's islands | r/20 §13; Claude index | record |
 | 2026-01-02 | ChatGPT "Polygon Hull Simplification"; AI Studio "Minecraft Island Hull Visualizer": one island's outline four ways, an internal void detected | r/20 §13; `sources/early-experiments/aistudio-apps-2026-11-28/` | record |
+| 2026-01-01 → 01-02 | `pgmlogger`: Applenick's first commits (config, asynchronous writer, `MatchLoggingService`) | r/25 §3 | record |
+| 2026-01-18 | `pgmlogger`: thread-safe tracker, configurable output path, optional Discord webhook (Applenick) | r/25 §3 | record |
 | 2026-01-18 | First day with a logged match in the author's chart (6 matches, a Sunday) | sources/early-experiments/2026-ctw-match-activity.md; account §21 | record (read off a picture) |
 | 2026-01-24 | Match logs exist (file names, a Tumbleweed match) | r/18 | record |
+| 2026-01-25 00:43 (+01:00) | `pgmlogger` version 1.1.0, its last commit (`victim_id`, killer's held item) | r/25 §3 | record |
 | 2026-01-26 (about) | Islands found and cut into polygons by Claude's scripts | account §18 | account (not shown or contradicted, r/18) |
 | 2026-01-26 | To Ruediger: "die idee hatte ich, nicht die dumme ai xd": the bounding box with the void filtered out, for islands with a hole; ChatGPT "Island Polygon Generation" to 4 Feb | r/15 §6; account §30; ChatGPT index | record; account (the context) |
 | 2026-01-26 → 02-01 | Mame, I Shrunk the PvPers among the week's longest matches, 1 h 58 min | sources/early-experiments/2026-ctw-match-activity.md | record (read off a picture) |
@@ -99,6 +106,7 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-03-19 | To Ruediger: "ai maps soon tm" | r/15 | record |
 | 2026-03-19 22:05 | CTWAnalysis `a624eb5`: decoration above the build ceiling corrupted terrain heights "for 143 of 177 maps (81%)", the 143 of the next reply | r/19 | record |
 | 2026-03-19/20 | Claude Code: "if we simply reverted the pipeline"; Ruediger "just begs for the first ai generated map"; Annealing IV's island a TSP tour; "the 143 contaminated maps" | pictures; r/18 | record (dated by `6cbc9dd`, 20 Mar 00:19 +01:00; "143" in no file) |
+| 2026-03-22 | To Ruediger: "Plugin aktuell nicht mehr auf dem Server"; `pgmlogger` off the server; who removed it, and who approved it, not on record | r/15; r/25 §6, §7; account §40 | record; account (approval) |
 | 2026-04-26 | The map developer on another person's AI DTM map: "I don't think any version of that ai map would play well" | r/17 | record |
 | 2026-05-13 | He asks whether AI maps are accepted in a contest; the award show's organiser: "no AI for creative stuff" | r/17 | record |
 | 2026-05-14 → 24 | CTWAnalysis's browser viewer with XML region overlays (14 May), region drawing (15, 22–24 May) | r/18 | record |

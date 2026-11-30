@@ -66,15 +66,15 @@ On 4 November the first layout rockymine thought good enough stood in a world: t
 
 On 6 November the editor read a real world. The world importer, the first large piece of the code with a named origin, came in a commit that credited Claude and Grok, the first models any commit named. The first world it opened was Agrostid, an old map of rockymine's, and the width and height the editor showed that day fit Agrostid and none of the Annealing maps. The map's XML regions, which rockymine remembers seeing that day, arrived on 10 November, and editing them followed later in the month. The last commit came on 20 December.
 
-From 21 December to 30 January no commit fell in any of rockymine's repositories, and the pause, as remembered, lasted until February at least. The chats were not paused. In December Claude wrote a plugin that logged matches, which ran from 18 January to 8 March 2026. In the last ten days of December four Claude chats read a map's region files and picked out its islands, and on 2 January a Gemini app drew one island's outline four ways, from a voxel outline to a convex hull, and reported a void inside it. The weeks without commits were the start of island detection.
+From 21 December to 30 January no commit fell in the editor or the layout generator, and the pause, as remembered, lasted until February at least. The work was not paused. In December Claude wrote pgmlogger, rockymine's own plugin for logging matches, and its code went on changing until 25 January. In the last ten days of December four Claude chats read a map's region files and picked out its islands, and on 2 January a Gemini app drew one island's outline four ways, from a voxel outline to a convex hull, and reported a void inside it. The weeks without commits were the start of island detection.
 
-*Sources: research/01, 08, 15, 17, 18, 19, 20; account §3, 18, 21–26, 28, 30, 32–34.*
+*Sources: research/01, 08, 15, 17, 18, 19, 20, 25; account §3, 18, 21–26, 28, 30, 32–34.*
 
 ## 3. Reading every map
 
 In the first half of 2026 the work stopped drawing layouts and started measuring the ones that already existed. A logging plugin recorded the community's matches, a pile of Python cut every map into islands, and out of the islands came the graph again, the shape that had been there since the first spanning trees. By the end of May a viewer for all this had grown drawing tools, and the drawing tools had become the beginning of a studio.
 
-The logging began in the weeks without commits. From 18 January to 8 March 2026 the plugin recorded about 2,450 capture-the-wool matches on 46 days: who captured which wool and when, and where every player stood. The positions alone were enough to read a map's layout, and a trace of them came out as a cloud of blue points in the shape of the map. rockymine later admitted the plugin had been a little controversial, and called the whole project an offspring of that experiment. The data held surprises of its own: in some weeks the longest matches on ordinary maps ran past three hours, Sanctum Wasser for 3 hours 41 minutes, Outback for 3 hours 32.
+The logging began in the weeks without commits. From 18 January to 8 March 2026 the plugin recorded about 2,450 capture-the-wool matches on 46 days: who captured which wool and when, and where every player stood. Each match became one file of events: spawns, kills and deaths, wool touches and captures, and every five seconds each living player's position and what that player held. Players appear in the files only as numbers, never by name. The positions alone were enough to read a map's layout, and a trace of them came out as a cloud of blue points in the shape of the map. rockymine later admitted the plugin had been a little controversial, and called the whole project an offspring of that experiment. The data held surprises of its own: in some weeks the longest matches on ordinary maps ran past three hours, Sanctum Wasser for 3 hours 41 minutes, Outback for 3 hours 32.
 
 To say on which island a player had died, the maps themselves had to be read. Claude wrote scripts that found the islands in the block data and turned each into a polygon, the foundation stone of everything after, and then into triangles and a thinned skeleton. When the repository for this analysis opened on 31 January, it already held almost 14,000 lines of Python written with Claude Code, and by 2 February the islands, skeleton nodes and void links formed a graph. Ruediger, watching the triangles, asked whether it was a 3D model. Most of the analysis's 773 commits carry a Claude mark; on a weak subscription, the work moved from model to model whenever a usage limit ran out.
 
@@ -90,7 +90,7 @@ That May the studio began, though not under its name. A browser viewer for maps 
 
 The same evening, 31 May, a Python studio opened. Within three days it read worlds for their islands and wrote a `map.xml` back unchanged, with Claude Sonnet 4.6 and Opus 4.8 as co-authors, and within a week a browser sketch exported as a map folder a server could load. Its short manifesto of 5 June said that "the ground plane is not just terrain — it is the map's navigational grammar". On 10 June rockymine told the award show's organiser that Opus was scary good and had been asking questions for an hour, and an hour later said the same of Fable 5. Two days later the Python studio made its last commit.
 
-*Sources: research/01, 08, 15, 16, 17, 18, 19; sources/early-experiments; account §18, 21, 25, 29, 30, 35.*
+*Sources: research/01, 08, 15, 16, 17, 18, 19, 25; sources/early-experiments; account §18, 21, 25, 29, 30, 35.*
 
 ## 4. The XML nobody wrote
 
@@ -627,7 +627,8 @@ Some points rest on memory alone. That Aerie was unplayable is rockymine's flat 
 open and no record holds the complaint. The board floats with no block at the bottom, which under PGM's void filter
 would refuse every column outside its build zones, and that is the mechanism rockymine guesses. How many games the
 logging plugin recorded has an answer in the repository, about 2,450, and a higher one in memory; whether a local copy
-holds more is unknown.
+holds more is unknown. Who let the logger onto the server, and when, is written down nowhere, and rockymine
+remembers only that it was waved through.
 
 Other points are small facts out of reach. Who opened the forum thread is not known, since the opener's account and
 messages are gone, and what a player meant on 11 October by AI maps "being banned" is not recorded. Whether samschaap
@@ -639,4 +640,4 @@ variant fell to which.
 Elsewhere memory and record differ on dates and counts, and in each case the record settles it. The chronology has
 told the settled fact.
 
-*Sources: research/02, 03, 05, 14, 15, 16, 17, 18, 19 (§2), 21 (§9), 23 (§5); sessions/06; account §11, 12, 21, 35, 37, 38.*
+*Sources: research/02, 03, 05, 14, 15, 16, 17, 18, 19 (§2), 21 (§9), 23 (§5), 25; sessions/06; account §11, 12, 21, 35, 37, 38, 40.*
