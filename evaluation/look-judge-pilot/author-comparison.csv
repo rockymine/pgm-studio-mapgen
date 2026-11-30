@@ -1,0 +1,44 @@
+pair,repeat_of,presented_order,A,B,author_choice,record_expects,pair_kind,split,author_vs_record,opus_order1,opus_order2,sonnet_order1,sonnet_order2,opus_agrees_with_author,sonnet_agrees_with_author
+P01,,34,riftwater,ashfall_scar,riftwater,riftwater,GvB destroy,"GvB, worse built Aug or before",agrees,riftwater,riftwater,riftwater,riftwater,2/2,2/2
+P03,,38,cinderfall,gullhaven_dtm,gullhaven_dtm,gullhaven_dtm,GvB destroy,"GvB, worse built Sep-Oct",agrees,gullhaven_dtm,gullhaven_dtm,gullhaven_dtm,gullhaven_dtm,2/2,2/2
+P04,,32,gullhaven_dtm,cairnmeadow,gullhaven_dtm,gullhaven_dtm,GvB destroy,"GvB, worse built Aug or before",agrees,gullhaven_dtm,gullhaven_dtm,gullhaven_dtm,gullhaven_dtm,2/2,2/2
+P05,,33,kilnholt_cut,stratum,stratum,stratum,GvB destroy,"GvB, worse built Sep-Oct",agrees,stratum,stratum,stratum,stratum,2/2,2/2
+P06,,40,stratum,tallow_kilnrow,stratum,stratum,GvB destroy,"GvB, worse built Aug or before",agrees,stratum,tallow_kilnrow,stratum,tallow_kilnrow,1/2,1/2
+P07,,44,alderfen_holm,cinderreach,alderfen_holm,alderfen_holm,GvB destroy,"GvB, worse built Aug or before",agrees,alderfen_holm,alderfen_holm,alderfen_holm,alderfen_holm,2/2,2/2
+P08,,28,quillon_barrow,alderfen_holm,alderfen_holm,alderfen_holm,GvB destroy,"GvB, worse built Aug or before",agrees,alderfen_holm,alderfen_holm,alderfen_holm,alderfen_holm,2/2,2/2
+P09,,5,abbeymoor_pgmvox,cairnmeadow,abbeymoor_pgmvox,abbeymoor_pgmvox,GvB destroy,"GvB, worse built Aug or before",agrees,abbeymoor_pgmvox,cairnmeadow,abbeymoor_pgmvox,abbeymoor_pgmvox,1/2,2/2
+P10,,41,abbeymoor_pgmvox,ashfall_scar,abbeymoor_pgmvox,abbeymoor_pgmvox,GvB destroy,"GvB, worse built Aug or before",agrees,abbeymoor_pgmvox,abbeymoor_pgmvox,abbeymoor_pgmvox,abbeymoor_pgmvox,2/2,2/2
+P11,,35,gypsum_reach,tallow_kilnrow,gypsum_reach,gypsum_reach,GvB destroy,"GvB, worse built Aug or before",agrees,gypsum_reach,gypsum_reach,gypsum_reach,gypsum_reach,2/2,2/2
+P13,,8,hollowcrown,quillon_barrow,quillon_barrow,hollowcrown,GvB destroy,"GvB, worse built Aug or before",overturns,hollowcrown,hollowcrown,hollowcrown,hollowcrown,0/2,0/2
+P14,,11,kilnholt_cut,hollowcrown,kilnholt_cut,hollowcrown,GvB destroy,"GvB, worse built Sep-Oct",overturns,hollowcrown,hollowcrown,hollowcrown,hollowcrown,0/2,0/2
+P15,P02,24,riftwater,cinderreach,riftwater,riftwater,GvB destroy,"GvB, worse built Aug or before",agrees,riftwater,riftwater,riftwater,riftwater,2/2,2/2
+P16,,16,stratum,ashfall_scar,stratum,stratum,GvB destroy,"GvB, worse built Aug or before",agrees,stratum,stratum,stratum,stratum,2/2,2/2
+P17,,19,mirkholt,sandreach,sandreach,sandreach,GvB capture,"GvB, worse built Sep-Oct",agrees,mirkholt,mirkholt,mirkholt,mirkholt,0/2,0/2
+P18,,12,sable_marsh,sandreach,sandreach,sandreach,GvB capture,"GvB, worse built Aug or before",agrees,sandreach,sandreach,sandreach,sandreach,2/2,2/2
+P19,,21,quillon_saltworks,sunspit,sunspit,sunspit,GvB capture,"GvB, worse built Aug or before",agrees,sunspit,sunspit,sunspit,sunspit,2/2,2/2
+P20,,42,sunspit,haiku_r2_canonical,sunspit,sunspit,GvB capture,"GvB, worse built Aug or before",agrees,sunspit,sunspit,sunspit,sunspit,2/2,2/2
+P21,,3,mirkholt,sootcombe,sootcombe,sootcombe,GvB capture,"GvB, worse built Sep-Oct",agrees,mirkholt,mirkholt,mirkholt,mirkholt,0/2,0/2
+P22,,1,sootcombe,haiku_r2_ctw_mid,sootcombe,sootcombe,GvB capture,"GvB, worse built Aug or before",agrees,sootcombe,sootcombe,sootcombe,sootcombe,2/2,2/2
+P23,,14,quillon_saltworks,lantern_karst,lantern_karst,lantern_karst,GvB capture,"GvB, worse built Aug or before",agrees,lantern_karst,lantern_karst,lantern_karst,lantern_karst,2/2,2/2
+P24,,22,lantern_karst,sable_marsh,lantern_karst,lantern_karst,GvB capture,"GvB, worse built Aug or before",agrees,lantern_karst,lantern_karst,lantern_karst,lantern_karst,2/2,2/2
+P25,,25,sandreach,haiku_r2_canonical,sandreach,sandreach,GvB capture,"GvB, worse built Aug or before",agrees,sandreach,sandreach,sandreach,sandreach,2/2,2/2
+P26,,37,lantern_karst,haiku_r2_ctw_mid,lantern_karst,lantern_karst,GvB capture,"GvB, worse built Aug or before",agrees,lantern_karst,lantern_karst,lantern_karst,lantern_karst,2/2,2/2
+P27,,9,gullhaven,tallow_kilnrow,gullhaven,gullhaven,GvB cross,"GvB, worse built Aug or before",agrees,gullhaven,gullhaven,gullhaven,gullhaven,2/2,2/2
+P28,,18,sable_marsh,gullhaven,gullhaven,gullhaven,GvB cross,"GvB, worse built Aug or before",agrees,gullhaven,gullhaven,gullhaven,gullhaven,2/2,2/2
+P29,,43,curio_square,cairnmeadow,cairnmeadow,curio_square,GvB cross,"GvB, worse built Aug or before",overturns,cairnmeadow,cairnmeadow,cairnmeadow,cairnmeadow,2/2,2/2
+P30,,20,mirkholt,curio_square,mirkholt,curio_square,GvB cross,"GvB, worse built Sep-Oct",overturns,mirkholt,mirkholt,mirkholt,mirkholt,2/2,2/2
+P31,,48,abbeymoor_pgmvox,riftwater,riftwater,none,GvG destroy,GvG,,riftwater,riftwater,riftwater,riftwater,2/2,2/2
+P32,,2,stratum,gypsum_reach,gypsum_reach,none,GvG destroy,GvG,,stratum,gypsum_reach,gypsum_reach,gypsum_reach,1/2,2/2
+P33,,10,hollowcrown,alderfen_holm,alderfen_holm,none,GvG destroy,GvG,,hollowcrown,hollowcrown,hollowcrown,hollowcrown,0/2,0/2
+P34,,26,sunspit,lantern_karst,lantern_karst,none,GvG capture,GvG,,lantern_karst,lantern_karst,lantern_karst,lantern_karst,2/2,2/2
+P35,,39,sandreach,sootcombe,sootcombe,none,GvG capture,GvG,,sandreach,sootcombe,sandreach,sootcombe,1/2,1/2
+P36,,29,gullhaven,curio_square,gullhaven,none,GvG cross,GvG,,gullhaven,gullhaven,gullhaven,gullhaven,2/2,2/2
+P37,,15,kilnholt_cut,ashfall_scar,kilnholt_cut,none,BvB destroy,BvB,,kilnholt_cut,kilnholt_cut,kilnholt_cut,kilnholt_cut,2/2,2/2
+P38,,6,cinderfall,quillon_barrow,cinderfall,none,BvB destroy,BvB,,cinderfall,cinderfall,cinderfall,cinderfall,2/2,2/2
+P39,,23,mirkholt,sable_marsh,mirkholt,none,BvB capture,BvB,,mirkholt,mirkholt,mirkholt,mirkholt,2/2,2/2
+P42,P36,27,curio_square,gullhaven,gullhaven,none,GvG cross,GvG,,gullhaven,gullhaven,gullhaven,gullhaven,2/2,2/2
+P44,P40,30,quillon_saltworks,haiku_r2_canonical,quillon_saltworks,none,BvB capture,BvB,,quillon_saltworks,quillon_saltworks,quillon_saltworks,quillon_saltworks,2/2,2/2
+P45,P33,4,alderfen_holm,hollowcrown,alderfen_holm,none,GvG destroy,GvG,,hollowcrown,hollowcrown,hollowcrown,hollowcrown,0/2,0/2
+P46,P13,7,quillon_barrow,hollowcrown,quillon_barrow,hollowcrown,GvB destroy,"GvB, worse built Aug or before",overturns,hollowcrown,hollowcrown,hollowcrown,hollowcrown,0/2,0/2
+P47,P12,17,cinderfall,gypsum_reach,gypsum_reach,gypsum_reach,GvB destroy,"GvB, worse built Sep-Oct",agrees,gypsum_reach,gypsum_reach,gypsum_reach,gypsum_reach,2/2,2/2
+P48,P39,13,sable_marsh,mirkholt,mirkholt,none,BvB capture,BvB,,mirkholt,mirkholt,mirkholt,mirkholt,2/2,2/2

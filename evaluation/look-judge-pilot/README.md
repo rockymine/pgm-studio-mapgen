@@ -303,6 +303,14 @@ and per pair kind, and his own repeat consistency as the ceiling a judge can be 
 | `judgements.csv` | 800 rows: pair, order, judge, question, the two boards as A and B, choice, chosen board, confidence, reason |
 | `key.csv` | board id to folder and recorded verdict; pair to boards, kind and expected winner; which pairs repeat |
 | `pictures/` | 75 JPEGs, three per board |
+| `author-labels.csv` | the author's 43 blind choices: pair, order shown, choice, the interviewer's note and his own words |
+| `author-notes-by-picture.csv` | each of his remarks keyed by the neutral picture id and side |
+| `author-general-notes.md` | his remarks that are not about one pair |
+| `author-labels.md` | his labels against the record and the judges, his consistency, his ranking and his criteria |
+| `author-comparison.csv` | per label: his choice, the record's expected winner, the split, and each judge's choice in each order |
+| `author-ranking.csv` | per map: wins and losses from his choices, win share and a Bradley–Terry strength, and where it parts from the record |
+| `author-notes-by-map.md` | everything he said about each map, in order, with build date, builder and a one-line summary |
+| `author-criteria.csv` | the criteria he judges by: pairs decided and mentioned, his words, and what the studio reads of each |
 
 The throwaway scripts — the renderer, the judge runner and the analysis — are in
 `/tmp/claude-0/-home-user/5b5a763a-8f02-5e92-a825-a8c273c7b88d/scratchpad/look-pilot/` (`render/render.cs`,
