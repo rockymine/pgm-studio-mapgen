@@ -18,6 +18,10 @@ seven.
 | `img/<mode>-<map>.jpg` | one picture per failing map (63, 17 MB) |
 | `candidates.csv` | one row per patch (301), grossest first: by columns, then by widest run |
 | `kinds.csv` | the 27 sampled patches, each sorted into what its cut-out shows |
+| `verdicts.csv` | rockymine's ruling on each of the 128 patches of the 18 maps he judged |
+| `verdicts-raw/` | his answers, verbatim |
+| `ruling.md` | his ruling, the corrected rule, and its test against his labels |
+| `predicate.csv` | every patch with its measurements and the old and new rule's answer |
 
 **Each picture is the overview with every patch numbered, then cut-outs of the eight largest.** The base is
 the studio's own top-down (`TopDownRender`, combined subject), drawn by `PgmStudio.RoundTrip --topdown` from

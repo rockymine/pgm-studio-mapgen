@@ -1,0 +1,5 @@
+{
+  "at": "2026-11-30T11:58:27.875Z",
+  "note": "1 - 4 sind einfach ein Resultat der Form des layouts. Hier kann man einzelne bauzonen ergänzen damit eine vernünftige rechtwinklige kante entsteht. Die anderen Zahlen sind Resultate falscher Geometrie. Teils fehlten hier Blöcke auf y=0 was an den Wänden um den Kanal und der anderen Wand lag. Das ist auch dokumentiert. Dieser Fehler kam in jeden der 3 maps auf die mit diesem Layout arbeiteten und unterscheidet sich nochmal von dem Fehler den wir primär betrachten. Primär bezog sich die Frage auf die bauzonen und die Verbindung zwischen Inseln. Das hier ist etwas unsichtbarer da oben ja Blöcke sind aber man trotzdem nicht bauen konnte. Mehr dazu findest du in unserer Beschreibung wie wir millrace menschlich ediert haben. Das ist irgendwo im repo.",
+  "verdict": "fehler"
+}

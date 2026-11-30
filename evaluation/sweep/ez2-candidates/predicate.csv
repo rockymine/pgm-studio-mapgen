@@ -1,0 +1,302 @@
+id,mode,map,x_min,x_max,z_min,z_max,columns,depth_min,depth_max,covered_columns,enclosed,hole_columns,ruling,old_ez2,new_ez2
+gypsum_reach#1,dtcm,gypsum_reach,-24,-17,-19,47,293,1,8,56,no,,fault,yes,yes
+gypsum_reach#2,dtcm,gypsum_reach,16,23,-48,18,293,1,8,56,no,,fault,yes,yes
+revetment#1,ctw,revetment,-24,23,-16,-11,151,1,6,26,yes,151,fault,yes,yes
+saltwharf#1,dtcm,saltwharf,-50,-21,20,24,150,5,5,36,no,,fault,yes,yes
+saltwharf#2,dtcm,saltwharf,20,49,-25,-21,150,5,5,36,no,,fault,yes,yes
+revetment#2,ctw,revetment,-24,23,10,15,145,1,6,24,yes,145,fault,yes,yes
+hallowgate#1,ctw,hallowgate,-8,7,-29,-21,140,8,9,14,yes,140,no-fault,yes,no (a hole the island encloses)
+hallowgate#2,ctw,hallowgate,-8,7,20,28,140,8,9,14,yes,140,no-fault,yes,no (a hole the island encloses)
+rimeholt#1,ctw,rimeholt,-8,7,-28,-21,128,8,8,14,yes,128,no-fault,yes,no (a hole the island encloses)
+rimeholt#2,ctw,rimeholt,-8,7,20,27,128,8,8,14,yes,128,no-fault,yes,no (a hole the island encloses)
+skelwith#1,ctw,skelwith,-12,3,-32,-25,128,8,8,14,yes,128,no-fault,yes,no (a hole the island encloses)
+skelwith#2,ctw,skelwith,-4,11,24,31,128,8,8,14,yes,128,no-fault,yes,no (a hole the island encloses)
+grok_ridge#1,ctw,grok_ridge,-55,-31,-15,-11,125,5,5,24,no,,fault,yes,yes
+grok_ridge#2,ctw,grok_ridge,30,54,10,14,125,5,5,24,no,,fault,yes,yes
+sallyport#1,ctw,sallyport,-20,13,-18,-11,117,1,8,24,no,,fault,yes,yes
+sallyport#2,ctw,sallyport,-14,19,10,17,117,1,8,24,no,,fault,yes,yes
+blastworks#1,ctw,blastworks,-59,-41,-7,-2,114,6,6,18,yes,168,,yes,no (a hole the island encloses)
+blastworks#2,ctw,blastworks,40,58,1,6,114,6,6,18,yes,168,,yes,no (a hole the island encloses)
+emberwood_vale#1,ctw,emberwood_vale,-50,-31,10,14,100,5,5,20,no,,,yes,yes
+emberwood_vale#2,ctw,emberwood_vale,30,49,-15,-11,100,5,5,20,no,,,yes,yes
+murkwick#1,ctw,murkwick,-8,3,-32,-25,96,8,8,10,yes,96,,yes,no (a hole the island encloses)
+murkwick#2,ctw,murkwick,-4,7,24,31,96,8,8,10,yes,96,,yes,no (a hole the island encloses)
+ravenstone#1,ctw,ravenstone,-8,3,40,47,96,8,8,10,yes,96,,yes,no (a hole the island encloses)
+ravenstone#2,ctw,ravenstone,-4,7,-48,-41,96,8,8,10,yes,96,,yes,no (a hole the island encloses)
+thornwaite#1,ctw,thornwaite,32,43,-48,-41,96,8,8,10,yes,96,,yes,no (a hole the island encloses)
+thornwaite#2,ctw,thornwaite,32,43,40,47,96,8,8,10,yes,96,,yes,no (a hole the island encloses)
+marlstone_steps#1,ctw,marlstone_steps,57,68,10,18,88,6,9,12,no,,not-stated,yes,yes
+marlstone_steps#2,ctw,marlstone_steps,-69,-58,-19,-11,87,5,9,11,no,,not-stated,yes,yes
+cairnmeadow#1,dtcm,cairnmeadow,-37,-21,16,24,77,1,9,11,no,,fault,yes,yes
+cairnmeadow#2,dtcm,cairnmeadow,20,36,-25,-17,77,1,9,11,no,,fault,yes,yes
+tallow_weirgate#1,ctw,tallow_weirgate,-25,9,-23,-21,76,1,3,11,yes,103,,yes,yes
+tallow_weirgate#2,ctw,tallow_weirgate,-10,24,20,22,76,1,3,11,yes,103,,yes,yes
+aerie#1,mixed,aerie,-32,-24,-20,-13,72,8,8,9,no,,excluded,yes,yes
+aerie#2,mixed,aerie,23,31,12,19,72,8,8,9,no,,excluded,yes,yes
+thundershock_reconstruction#1,ctw,thundershock_reconstruction,-106,-99,46,59,67,1,9,67,yes,69,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#2,ctw,thundershock_reconstruction,-87,-74,47,59,67,1,9,67,yes,75,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#3,ctw,thundershock_reconstruction,-60,-47,-106,-99,67,1,9,67,yes,69,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#4,ctw,thundershock_reconstruction,-60,-48,-87,-74,67,1,9,67,yes,75,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#5,ctw,thundershock_reconstruction,46,59,98,105,67,1,9,67,yes,69,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#6,ctw,thundershock_reconstruction,47,59,73,86,67,1,9,67,yes,75,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#7,ctw,thundershock_reconstruction,73,86,-60,-48,67,1,9,67,yes,75,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thundershock_reconstruction#8,ctw,thundershock_reconstruction,98,105,-60,-47,67,1,9,67,yes,69,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+cutwater#1,dtcm,cutwater,-14,3,70,78,64,1,9,11,no,,fault,yes,yes
+cutwater#2,dtcm,cutwater,-4,13,-79,-71,64,1,9,11,no,,fault,yes,yes
+garsdale#1,ctw,garsdale,-12,-5,-56,-49,64,8,8,6,yes,64,,yes,no (a hole the island encloses)
+garsdale#2,ctw,garsdale,4,11,48,55,64,8,8,6,yes,64,,yes,no (a hole the island encloses)
+hushwater#1,ctw,hushwater,-40,-25,-80,-77,64,4,4,15,yes,64,,yes,yes
+hushwater#2,ctw,hushwater,24,39,76,79,64,4,4,15,yes,64,,yes,yes
+fallowmere#1,dtcm,fallowmere,-13,3,70,78,63,1,9,10,no,,,yes,yes
+fallowmere#2,dtcm,fallowmere,-4,12,-79,-71,63,1,9,10,no,,,yes,yes
+map_experiment#1,dtcm,map_experiment,-13,3,70,78,63,1,9,10,no,,,yes,yes
+map_experiment#2,dtcm,map_experiment,-4,12,-79,-71,63,1,9,10,no,,,yes,yes
+millrace#1,dtcm,millrace,-13,3,70,78,63,1,9,10,no,,fault,yes,yes
+millrace#2,dtcm,millrace,-4,12,-79,-71,63,1,9,10,no,,fault,yes,yes
+millrace_by_hand#1,dtcm,millrace_by_hand,-13,3,70,78,63,1,9,10,no,,,yes,yes
+millrace_by_hand#2,dtcm,millrace_by_hand,-4,12,-79,-71,63,1,9,10,no,,,yes,yes
+millrace_revamp#1,dtcm,millrace_revamp,-13,3,70,78,63,1,9,10,no,,,yes,yes
+millrace_revamp#2,dtcm,millrace_revamp,-4,12,-79,-71,63,1,9,10,no,,,yes,yes
+cairnmeadow#3,dtcm,cairnmeadow,-45,-30,40,47,62,1,8,9,no,,fault,yes,yes
+cairnmeadow#4,dtcm,cairnmeadow,29,44,-48,-41,62,1,8,9,no,,fault,yes,yes
+heftfold#1,ctw,heftfold,1,21,-25,-21,58,1,5,10,yes,58,,yes,yes
+cairnmeadow#5,dtcm,cairnmeadow,-42,-26,-25,-17,57,1,9,8,no,,fault,yes,yes
+cairnmeadow#6,dtcm,cairnmeadow,25,41,16,24,57,1,9,8,no,,fault,yes,yes
+heftfold#2,ctw,heftfold,-22,-3,20,24,56,1,5,10,yes,56,,yes,yes
+thunderstorm_reconstruction#1,ctw,thunderstorm_reconstruction,-74,-67,-44,-35,52,2,9,52,yes,54,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#2,ctw,thunderstorm_reconstruction,-44,-35,66,73,52,2,9,52,yes,54,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#3,ctw,thunderstorm_reconstruction,34,43,-74,-67,52,1,9,52,yes,53,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#4,ctw,thunderstorm_reconstruction,66,73,34,43,52,1,9,52,yes,53,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#1,ctw,thunder_reconstruction,-97,-83,-22,-18,52,1,5,52,yes,115,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#2,ctw,thunder_reconstruction,-22,-18,82,96,52,1,5,52,yes,116,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#3,ctw,thunder_reconstruction,17,21,-97,-83,52,1,5,52,yes,115,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#4,ctw,thunder_reconstruction,82,96,17,21,52,1,5,52,yes,116,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+dustwath#1,dtcm,dustwath,-43,-29,28,34,51,1,7,7,yes,51,,yes,yes
+burrowgate#1,ctw,burrowgate,-30,-26,-40,-31,50,5,5,9,no,,,yes,yes
+burrowgate#2,ctw,burrowgate,25,29,30,39,50,5,5,9,no,,,yes,yes
+orchard_holm#1,ctw,orchard_holm,-5,4,-30,-26,50,5,5,8,yes,50,,yes,yes
+orchard_holm#2,ctw,orchard_holm,-5,4,25,29,50,5,5,8,yes,50,,yes,yes
+kettleshulme#1,ctw,kettleshulme,-20,-6,-24,-16,49,2,9,10,no,,,yes,yes
+kettleshulme#2,ctw,kettleshulme,5,19,-24,-16,48,2,9,9,no,,,yes,yes
+kettleshulme#3,ctw,kettleshulme,5,19,15,23,48,2,9,9,no,,,yes,yes
+thunder_reconstruction#5,ctw,thunder_reconstruction,-18,-11,88,99,48,1,9,48,yes,116,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#6,ctw,thunder_reconstruction,88,99,10,17,48,1,9,48,yes,116,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#5,ctw,thunderstorm_reconstruction,-85,-69,-51,-49,48,2,3,48,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#6,ctw,thunderstorm_reconstruction,-51,-49,68,84,48,2,3,48,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#7,ctw,thunderstorm_reconstruction,48,50,-85,-69,48,2,3,48,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#8,ctw,thunderstorm_reconstruction,68,84,48,50,48,2,3,48,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+longstrand#1,ctw,longstrand,-30,-26,-15,-6,47,4,5,9,yes,51,,yes,yes
+longstrand#2,ctw,longstrand,-30,-26,5,14,47,4,5,9,yes,51,,yes,yes
+thunder_reconstruction#7,ctw,thunder_reconstruction,-100,-89,-18,-11,46,1,7,46,yes,115,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#8,ctw,thunder_reconstruction,10,17,-100,-89,46,1,7,46,yes,115,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+dustwath#2,dtcm,dustwath,28,42,-34,-29,46,1,6,6,yes,46,,yes,yes
+heftfold#3,ctw,heftfold,34,52,-24,-21,45,1,4,12,yes,45,,yes,yes
+medlock_drift#1,ctw,medlock_drift,-17,-13,-80,-72,44,8,9,3,yes,64,excluded,yes,no (a hole the island encloses)
+medlock_drift#2,ctw,medlock_drift,-17,-13,71,79,44,8,9,3,yes,64,excluded,yes,no (a hole the island encloses)
+heftfold#4,ctw,heftfold,-53,-35,20,23,44,1,4,11,yes,44,,yes,yes
+hoarstone#1,dtcm,hoarstone,-15,2,16,19,44,1,4,8,no,,fault,yes,yes
+hoarstone#2,dtcm,hoarstone,-3,14,-20,-17,44,1,4,8,no,,fault,yes,yes
+medlock_drift#3,ctw,medlock_drift,37,43,-70,-65,42,6,6,0,yes,61,no-fault,yes,no (a hole the island encloses)
+medlock_drift#4,ctw,medlock_drift,37,43,64,69,42,6,6,0,yes,61,no-fault,yes,no (a hole the island encloses)
+aerie#3,mixed,aerie,-13,-9,-20,-13,40,8,8,9,no,,excluded,yes,yes
+aerie#4,mixed,aerie,8,12,12,19,40,8,8,9,no,,excluded,yes,yes
+kettleshulme#4,ctw,kettleshulme,-20,-7,15,19,40,2,5,9,no,,,yes,yes
+fallowgate#1,dtcm,fallowgate,-9,4,12,16,39,1,5,6,yes,39,,yes,yes
+ashcombe_delph#1,dtcm,ashcombe_delph,-33,-17,-24,-21,39,1,4,5,yes,39,,yes,yes
+ashcombe_delph#2,dtcm,ashcombe_delph,16,32,20,23,39,1,4,5,yes,39,,yes,yes
+fallowgate#2,dtcm,fallowgate,-5,7,-17,-13,38,1,5,6,yes,38,,yes,yes
+blackden_sough#1,dtcm,blackden_sough,-9,6,-19,-16,36,1,4,5,yes,36,,yes,yes
+blackden_sough#2,dtcm,blackden_sough,-7,8,15,18,36,1,4,5,yes,36,,yes,yes
+hoarstone#3,dtcm,hoarstone,-30,-22,-18,-11,35,2,9,5,no,,fault,yes,yes
+hoarstone#4,dtcm,hoarstone,21,29,10,17,35,2,9,5,no,,fault,yes,yes
+blackden_sough#3,dtcm,blackden_sough,-34,-19,15,18,35,1,4,4,yes,35,,yes,yes
+blackden_sough#4,dtcm,blackden_sough,18,33,-19,-16,35,1,4,4,yes,35,,yes,yes
+cutwater#3,dtcm,cutwater,-74,-66,-9,-3,33,1,9,4,no,,fault,yes,yes
+cutwater#4,dtcm,cutwater,65,73,2,8,33,1,9,4,no,,fault,yes,yes
+fallowmere#3,dtcm,fallowmere,-74,-66,-9,-3,33,1,9,5,no,,,yes,yes
+fallowmere#4,dtcm,fallowmere,65,73,2,8,33,1,9,5,no,,,yes,yes
+map_experiment#3,dtcm,map_experiment,-74,-66,-9,-3,33,1,9,4,no,,,yes,yes
+map_experiment#4,dtcm,map_experiment,65,73,2,8,33,1,9,4,no,,,yes,yes
+millrace#3,dtcm,millrace,-74,-66,-9,-3,33,1,9,7,no,,fault,yes,yes
+millrace#4,dtcm,millrace,65,73,2,8,33,1,9,7,no,,fault,yes,yes
+millrace_by_hand#3,dtcm,millrace_by_hand,-74,-66,-9,-3,33,1,9,4,no,,,yes,yes
+millrace_by_hand#4,dtcm,millrace_by_hand,65,73,2,8,33,1,9,4,no,,,yes,yes
+millrace_revamp#3,dtcm,millrace_revamp,-74,-66,-9,-3,33,1,9,4,no,,,yes,yes
+millrace_revamp#4,dtcm,millrace_revamp,65,73,2,8,33,1,9,4,no,,,yes,yes
+ashcombe_delph#3,dtcm,ashcombe_delph,-47,-30,20,22,33,1,3,2,yes,33,,yes,yes
+ashcombe_delph#4,dtcm,ashcombe_delph,29,46,-23,-21,33,1,3,2,yes,33,,yes,yes
+skelwith#3,ctw,skelwith,-20,-17,24,31,32,8,8,3,no,,no-fault,yes,yes
+skelwith#4,ctw,skelwith,16,19,-32,-25,32,8,8,3,no,,no-fault,yes,yes
+medlock_drift#5,ctw,medlock_drift,-42,-21,-17,-16,31,1,2,3,no,,fault,yes,yes
+medlock_drift#6,ctw,medlock_drift,-42,-21,15,16,31,1,2,3,no,,fault,yes,yes
+marlstone_steps#3,ctw,marlstone_steps,-61,-58,10,18,30,6,9,3,no,,not-stated,yes,yes
+marlstone_steps#4,ctw,marlstone_steps,57,60,-19,-11,30,6,9,4,no,,not-stated,yes,yes
+portway#1,ctw,portway,13,24,-24,-16,30,1,9,20,no,,,yes,yes
+portway#2,ctw,portway,13,24,15,23,30,1,9,20,no,,,yes,yes
+hoarstone#5,dtcm,hoarstone,-15,-5,40,44,28,1,5,4,no,,fault,yes,yes
+hoarstone#6,dtcm,hoarstone,4,14,-45,-41,28,1,5,4,no,,fault,yes,yes
+aerie#5,mixed,aerie,-25,-13,-34,-33,26,2,2,26,no,,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+aerie#6,mixed,aerie,12,24,32,33,26,2,2,26,no,,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+portway#3,ctw,portway,-20,-9,-23,-16,25,1,8,17,no,,,yes,yes
+portway#4,ctw,portway,-20,-9,15,22,25,1,8,17,no,,,yes,yes
+chantry_gill#1,dtcm,chantry_gill,-76,-73,25,33,24,3,9,0,no,,,yes,yes
+chantry_gill#2,dtcm,chantry_gill,72,75,-34,-26,24,3,9,0,no,,,yes,yes
+dustwath#3,dtcm,dustwath,-35,-29,-33,-29,23,4,7,4,yes,23,,yes,yes
+dustwath#4,dtcm,dustwath,28,34,28,32,23,4,7,4,yes,23,,yes,yes
+hoarstone#7,dtcm,hoarstone,-46,-41,-17,-11,23,1,6,3,no,,fault,yes,yes
+hoarstone#8,dtcm,hoarstone,40,45,10,16,23,1,6,3,no,,fault,yes,yes
+quadrangle#1,ctw,quadrangle,-16,-11,-16,-11,21,4,6,3,yes,21,,yes,yes
+quadrangle#2,ctw,quadrangle,-16,-11,10,15,21,4,6,3,yes,21,,yes,yes
+elderwold#1,dtcm,elderwold,-58,-56,-24,-16,18,3,9,2,no,,,yes,yes
+elderwold#2,dtcm,elderwold,55,57,15,23,18,3,9,2,no,,,yes,yes
+longstrand#3,ctw,longstrand,-25,-11,-18,-16,18,1,3,2,yes,364,,yes,yes
+longstrand#4,ctw,longstrand,-25,-11,15,17,18,1,3,2,yes,364,,yes,yes
+chantry_gill#3,dtcm,chantry_gill,-81,-77,-32,-26,17,1,7,0,no,,,yes,yes
+chantry_gill#4,dtcm,chantry_gill,76,80,25,31,17,1,7,0,no,,,yes,yes
+crossdyke#1,ctw,crossdyke,-8,-6,-55,-47,16,2,9,0,no,,,yes,yes
+crossdyke#2,ctw,crossdyke,5,7,46,54,16,2,9,0,no,,,yes,yes
+millrace#5,dtcm,millrace,-74,-66,47,49,16,2,9,16,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+millrace#6,dtcm,millrace,65,73,-50,-48,16,2,9,16,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+gallowsholt#1,ctw,gallowsholt,-10,-6,20,26,16,1,7,1,yes,167,,yes,yes
+gallowsholt#2,ctw,gallowsholt,5,9,-27,-21,16,1,7,1,yes,167,,yes,yes
+dustwath#5,dtcm,dustwath,36,43,28,30,16,1,3,4,no,,,yes,yes
+whitegape#1,dtcm,whitegape,-27,-26,24,32,15,6,9,1,no,,,yes,yes
+whitegape#2,dtcm,whitegape,25,26,-33,-25,15,6,9,1,no,,,yes,yes
+marram_hythe#1,dtcm,marram_hythe,-36,-29,26,28,15,2,8,2,no,,,yes,yes
+marram_hythe#2,dtcm,marram_hythe,28,35,-29,-27,15,2,8,2,no,,,yes,yes
+gallowsholt#3,ctw,gallowsholt,-10,-6,-27,-21,15,1,7,1,yes,167,,yes,yes
+gallowsholt#4,ctw,gallowsholt,5,9,20,26,15,1,7,1,yes,167,,yes,yes
+quadrangle#3,ctw,quadrangle,10,14,-15,-11,15,3,5,1,yes,15,,yes,yes
+quadrangle#4,ctw,quadrangle,10,14,10,14,15,3,5,1,yes,15,,yes,yes
+dustwath#6,dtcm,dustwath,-44,-37,-31,-29,15,1,3,4,no,,,yes,yes
+cutwater#5,dtcm,cutwater,-72,-66,67,69,14,2,7,14,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+cutwater#6,dtcm,cutwater,65,71,-70,-68,14,2,7,14,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+map_experiment#5,dtcm,map_experiment,65,71,-40,-38,14,2,7,1,no,,,yes,yes
+block_realm#1,dtcm,block_realm,40,42,-20,-12,13,1,9,1,no,,,yes,yes
+cutwater#7,dtcm,cutwater,-72,-66,36,38,13,2,7,13,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+cutwater#8,dtcm,cutwater,65,71,-39,-37,13,2,7,13,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+hoarstone#10,dtcm,hoarstone,59,63,40,45,13,1,6,1,no,,fault,yes,yes
+hoarstone#9,dtcm,hoarstone,-64,-60,-46,-41,13,1,6,1,no,,fault,yes,yes
+alderfen_holm#1,dtcm,alderfen_holm,-63,-61,13,19,12,1,7,1,no,,,yes,yes
+alderfen_holm#2,dtcm,alderfen_holm,60,62,-20,-14,12,1,7,1,no,,,yes,yes
+marram_hythe#3,dtcm,marram_hythe,-35,-29,-29,-27,12,1,7,1,no,,,yes,yes
+marram_hythe#4,dtcm,marram_hythe,28,34,26,28,12,1,7,1,no,,,yes,yes
+medlock_drift#7,ctw,medlock_drift,-5,1,-19,-16,12,1,4,0,no,,fault,yes,yes
+medlock_drift#8,ctw,medlock_drift,-5,1,15,18,12,1,4,0,no,,fault,yes,yes
+blackden_sough#5,dtcm,blackden_sough,-33,-25,-17,-16,12,1,2,0,yes,12,,yes,yes
+blackden_sough#6,dtcm,blackden_sough,24,32,15,16,12,1,2,0,yes,12,,yes,yes
+alderfen_holm#3,dtcm,alderfen_holm,-62,-61,-20,-13,11,3,8,1,no,,,yes,yes
+alderfen_holm#4,dtcm,alderfen_holm,60,61,12,19,11,3,8,1,no,,,yes,yes
+hoarstone#11,dtcm,hoarstone,59,64,26,29,11,1,4,0,no,,fault,yes,yes
+hoarstone#12,dtcm,hoarstone,-15,-8,-42,-41,10,1,2,0,no,,fault,yes,yes
+hoarstone#13,dtcm,hoarstone,7,14,40,41,10,1,2,0,no,,fault,yes,yes
+hallowgate#3,ctw,hallowgate,-21,-12,-21,-21,10,1,1,0,yes,10,fault,yes,yes
+hallowgate#4,ctw,hallowgate,-21,-12,20,20,10,1,1,0,yes,10,fault,yes,yes
+hallowgate#5,ctw,hallowgate,11,20,-21,-21,10,1,1,0,yes,10,fault,yes,yes
+hallowgate#6,ctw,hallowgate,11,20,20,20,10,1,1,0,yes,10,fault,yes,yes
+portway#5,ctw,portway,-2,7,-5,-5,10,1,1,0,yes,10,,yes,yes
+portway#6,ctw,portway,-2,7,4,4,10,1,1,0,yes,10,,yes,yes
+tallow_weirgate#3,ctw,tallow_weirgate,-6,3,-10,-10,10,1,1,0,yes,10,,yes,yes
+tallow_weirgate#4,ctw,tallow_weirgate,-4,5,9,9,10,1,1,0,yes,10,,yes,yes
+redwash_mesa#1,dtcm,redwash_mesa,-31,-23,-60,-60,9,9,9,0,no,,,yes,yes
+redwash_mesa#2,dtcm,redwash_mesa,23,31,58,58,9,9,9,0,no,,,yes,yes
+thornfell#1,ctw,thornfell,-19,-11,-124,-124,9,9,9,0,no,,,yes,yes
+thornfell#2,ctw,thornfell,10,18,123,123,9,9,9,0,no,,,yes,yes
+hoarstone#14,dtcm,hoarstone,-65,-61,-30,-27,9,1,4,0,no,,fault,yes,yes
+grykefell#1,dtcm,grykefell,-40,-40,-28,-21,8,8,8,0,no,,,yes,yes
+grykefell#2,dtcm,grykefell,39,39,20,27,8,8,8,0,no,,,yes,yes
+kettleshulme#5,ctw,kettleshulme,-26,-26,-45,-38,8,8,8,0,no,,,yes,yes
+kettleshulme#6,ctw,kettleshulme,25,25,37,44,8,8,8,0,no,,,yes,yes
+redwash_mesa#3,dtcm,redwash_mesa,23,30,-60,-60,8,8,8,0,no,,,yes,yes
+thornfell#3,ctw,thornfell,-18,-11,-112,-112,8,8,8,0,no,,,yes,yes
+thornfell#4,ctw,thornfell,10,17,111,111,8,8,8,0,no,,,yes,yes
+quiverstone_mesa#1,dtcm,quiverstone_mesa,-53,-51,15,19,8,1,5,0,no,,,yes,yes
+quiverstone_mesa#2,dtcm,quiverstone_mesa,50,52,15,19,8,1,5,0,no,,,yes,yes
+aerie#7,mixed,aerie,-12,-9,-25,-24,8,4,4,8,no,,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+aerie#8,mixed,aerie,8,11,23,24,8,4,4,8,no,,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+gallowsholt#5,ctw,gallowsholt,15,17,-5,-2,8,1,4,1,no,,,yes,yes
+gallowsholt#6,ctw,gallowsholt,15,17,1,4,8,1,4,1,no,,,yes,yes
+millrace#7,dtcm,millrace,-65,-63,70,72,8,2,3,8,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+millrace#8,dtcm,millrace,62,64,-73,-71,8,2,3,8,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+burgage_terrace#1,dtcm,burgage_terrace,-19,-14,20,21,8,1,2,0,yes,8,,yes,yes
+burgage_terrace#2,dtcm,burgage_terrace,13,18,-22,-21,8,1,2,0,yes,8,,yes,yes
+portway#7,ctw,portway,9,9,-4,3,8,1,1,0,yes,8,,yes,yes
+sallyport#3,ctw,sallyport,-36,-36,45,52,8,1,1,4,yes,8,fault,yes,yes
+sallyport#4,ctw,sallyport,35,35,-53,-46,8,1,1,4,yes,8,fault,yes,yes
+thunderstorm_reconstruction#10,ctw,thunderstorm_reconstruction,-49,-42,85,85,8,1,1,8,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#11,ctw,thunderstorm_reconstruction,41,48,-86,-86,8,1,1,8,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#12,ctw,thunderstorm_reconstruction,85,85,41,48,8,1,1,8,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#9,ctw,thunderstorm_reconstruction,-86,-86,-49,-42,8,1,1,8,yes,59,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+gallowsholt#7,ctw,gallowsholt,-18,-16,-5,-2,7,1,4,0,no,,,yes,yes
+gallowsholt#8,ctw,gallowsholt,-18,-16,1,4,7,1,4,0,no,,,yes,yes
+hollowstack#1,dtcm,hollowstack,-17,-14,-28,-27,7,3,4,0,no,,,yes,yes
+kettleshulme#7,ctw,kettleshulme,-38,-36,-48,-46,6,1,3,0,no,,,yes,yes
+kettleshulme#8,ctw,kettleshulme,35,37,45,47,6,1,3,0,no,,,yes,yes
+cinder_reach#1,dtcm,cinder_reach,-29,-25,65,65,5,5,5,0,no,,,yes,yes
+block_realm#2,dtcm,block_realm,-42,-41,-20,-17,5,1,4,0,no,,,yes,yes
+block_realm#3,dtcm,block_realm,-42,-41,16,19,5,1,4,0,no,,,yes,yes
+block_realm#4,dtcm,block_realm,40,41,16,19,5,1,4,0,no,,,yes,yes
+hoarstone#15,dtcm,hoarstone,-42,-41,-30,-27,5,1,4,0,no,,fault,yes,yes
+hoarstone#16,dtcm,hoarstone,40,41,26,29,5,1,4,0,no,,fault,yes,yes
+quernstone#1,ctw,quernstone,-24,-21,10,11,5,1,4,0,no,,,yes,yes
+quernstone#2,ctw,quernstone,-12,-11,-24,-21,5,1,4,0,no,,,yes,yes
+quernstone#3,ctw,quernstone,10,11,20,23,5,1,4,0,no,,,yes,yes
+quernstone#4,ctw,quernstone,20,23,-12,-11,5,1,4,0,no,,,yes,yes
+hollowmarch#1,ctw,hollowmarch,-18,-14,30,30,5,1,1,0,yes,5,,yes,yes
+hollowmarch#2,ctw,hollowmarch,-13,-9,-31,-31,5,1,1,0,yes,5,,yes,yes
+hollowmarch#3,ctw,hollowmarch,7,11,30,30,5,1,1,0,yes,5,,yes,yes
+hollowmarch#4,ctw,hollowmarch,12,16,-31,-31,5,1,1,0,yes,5,,yes,yes
+ochre_drift#1,ctw,ochre_drift,-12,-8,-17,-17,5,1,1,0,yes,5,,yes,yes
+ochre_drift#2,ctw,ochre_drift,7,11,16,16,5,1,1,0,yes,5,,yes,yes
+cinder_reach#2,dtcm,cinder_reach,25,28,-66,-66,4,4,4,0,no,,,yes,yes
+thunder_reconstruction#10,ctw,thunder_reconstruction,-22,-19,98,98,4,4,4,4,yes,116,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#11,ctw,thunder_reconstruction,18,21,-99,-99,4,4,4,4,yes,115,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#12,ctw,thunder_reconstruction,98,98,18,21,4,4,4,4,yes,116,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunder_reconstruction#9,ctw,thunder_reconstruction,-99,-99,-22,-19,4,4,4,4,yes,115,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+fallowmere#5,dtcm,fallowmere,-68,-66,36,37,4,1,3,4,no,,,yes,no (left to EZ1: standing ground with no block at y 0)
+fallowmere#6,dtcm,fallowmere,65,67,-38,-37,4,1,3,4,no,,,yes,no (left to EZ1: standing ground with no block at y 0)
+millrace#10,dtcm,millrace,65,67,-38,-37,4,1,3,4,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+millrace#9,dtcm,millrace,-68,-66,36,37,4,1,3,4,no,,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+hoarstone#17,dtcm,hoarstone,-43,-41,-42,-41,4,1,2,0,no,,fault,yes,yes
+hoarstone#18,dtcm,hoarstone,40,42,40,41,4,1,2,0,no,,fault,yes,yes
+fallowmere#7,dtcm,fallowmere,-68,-66,68,68,3,3,3,3,no,,,yes,no (left to EZ1: standing ground with no block at y 0)
+fallowmere#8,dtcm,fallowmere,65,67,-69,-69,3,3,3,3,no,,,yes,no (left to EZ1: standing ground with no block at y 0)
+hollowstack#2,dtcm,hollowstack,13,15,26,26,3,3,3,0,no,,,yes,yes
+brackenfold#1,dtcm,brackenfold,-34,-33,-26,-25,3,1,2,0,no,,,yes,yes
+brackenfold#2,dtcm,brackenfold,32,33,24,25,3,1,2,0,no,,,yes,yes
+thunderstorm_reconstruction#13,ctw,thunderstorm_reconstruction,-86,-85,-36,-35,3,2,2,3,yes,3,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#14,ctw,thunderstorm_reconstruction,-36,-35,84,85,3,2,2,3,yes,3,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#15,ctw,thunderstorm_reconstruction,34,35,-86,-85,3,2,2,3,yes,3,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+thunderstorm_reconstruction#16,ctw,thunderstorm_reconstruction,84,85,34,35,3,2,2,3,yes,3,excluded,yes,no (left to EZ1: standing ground with no block at y 0)
+ashcombe_delph#5,dtcm,ashcombe_delph,-7,-5,20,20,3,1,1,0,yes,3,,yes,yes
+ashcombe_delph#6,dtcm,ashcombe_delph,4,6,-21,-21,3,1,1,0,yes,3,,yes,yes
+cutwater#10,dtcm,cutwater,15,17,-71,-71,3,1,1,3,yes,3,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+cutwater#9,dtcm,cutwater,-18,-16,70,70,3,1,1,3,yes,3,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+longstrand#5,ctw,longstrand,10,12,-16,-16,3,1,1,0,yes,364,,yes,yes
+longstrand#6,ctw,longstrand,10,12,15,15,3,1,1,0,yes,364,,yes,yes
+sootcombe#1,ctw,sootcombe,-4,-2,-69,-69,3,1,1,0,no,,,yes,yes
+sootcombe#2,ctw,sootcombe,1,3,68,68,3,1,1,0,no,,,yes,yes
+tallow_weirgate#5,ctw,tallow_weirgate,-12,-10,-10,-10,3,1,1,0,yes,3,,yes,yes
+tallow_weirgate#6,ctw,tallow_weirgate,9,11,9,9,3,1,1,0,yes,3,,yes,yes
+lodestar_yard#1,ctw,lodestar_yard,20,21,-16,-16,2,2,2,0,no,,,yes,yes
+glassmere#1,dtcm,glassmere,-17,-16,20,20,2,1,1,0,yes,2,,yes,yes
+glassmere#2,dtcm,glassmere,15,16,-21,-21,2,1,1,0,yes,2,,yes,yes
+kettleshulme#9,ctw,kettleshulme,-36,-36,-55,-54,2,1,1,0,no,,,yes,yes
+portway#8,ctw,portway,-5,-5,-1,0,2,1,1,0,yes,2,,yes,yes
+brackenfold#3,dtcm,brackenfold,-33,-33,24,24,1,1,1,0,no,,,yes,yes
+brackenfold#4,dtcm,brackenfold,32,32,-25,-25,1,1,1,0,no,,,yes,yes
+crossdyke#3,ctw,crossdyke,-30,-30,30,30,1,1,1,0,no,,,yes,yes
+crossdyke#4,ctw,crossdyke,29,29,-31,-31,1,1,1,0,no,,,yes,yes
+fallowmere#10,dtcm,fallowmere,15,15,-71,-71,1,1,1,1,yes,1,,yes,no (left to EZ1: standing ground with no block at y 0)
+fallowmere#9,dtcm,fallowmere,-16,-16,70,70,1,1,1,1,yes,1,,yes,no (left to EZ1: standing ground with no block at y 0)
+hoarstone#19,dtcm,hoarstone,-15,-15,-20,-20,1,1,1,0,no,,fault,yes,yes
+hoarstone#20,dtcm,hoarstone,14,14,19,19,1,1,1,0,no,,fault,yes,yes
+kettleshulme#10,ctw,kettleshulme,35,35,54,54,1,1,1,0,no,,,yes,yes
+millrace#11,dtcm,millrace,-16,-16,70,70,1,1,1,1,yes,1,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+millrace#12,dtcm,millrace,15,15,-71,-71,1,1,1,1,yes,1,other-fault,yes,no (left to EZ1: standing ground with no block at y 0)
+ochre_drift#3,ctw,ochre_drift,-12,-12,16,16,1,1,1,0,yes,1,,yes,yes
+ochre_drift#4,ctw,ochre_drift,11,11,-17,-17,1,1,1,0,yes,1,,yes,yes
+quiverstone_mesa#3,dtcm,quiverstone_mesa,-51,-51,-20,-20,1,1,1,0,no,,,yes,yes
+quiverstone_mesa#4,dtcm,quiverstone_mesa,50,50,-20,-20,1,1,1,0,no,,,yes,yes
+whitegape#3,dtcm,whitegape,-28,-28,-25,-25,1,1,1,0,no,,,yes,yes
+whitegape#4,dtcm,whitegape,27,27,24,24,1,1,1,0,no,,,yes,yes

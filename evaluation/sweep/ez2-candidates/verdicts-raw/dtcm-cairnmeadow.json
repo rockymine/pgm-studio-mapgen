@@ -1,0 +1,5 @@
+{
+  "at": "2026-11-30T11:26:09.211Z",
+  "note": "Erneut ein tolles Beispiel für den Fehler. Die grüne Bauzone hier hat sogar teils gar keinen Kontakt zu den Inseln. Der rote Fehlerbereich ist etwas zu klein eingezeichnet. Beispiel 1 und auch die anderen müssten den Fehler komplett parallel zur Bauzone fortführen. Also das beide gleich breit sind. Der Fehler wird nur bis zu 9 Blöcke \"tief\" bzw breit markiert. Hier müsste die Zone so modelliert sein das sie viel tiefer ist und auch einen Großteil der Insel selbst umfasst. Das ist komplett in Ordnung und standard in pgm. Nur anders schafft man es halt nicht eine Rundung einer Insel abzudecken. Im Prinzip ist es auch bei dieser map generell komplett falsch zwei Zonen pro Seite zu machen. Die Inseln sind fortlaufend recht parallel und ohne eine starke Einbuchtung. Da wird eine Zone pro Seite erwartet die die komplette Mittelinsel umschließt.",
+  "verdict": "fehler"
+}
