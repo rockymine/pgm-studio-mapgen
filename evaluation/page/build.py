@@ -250,6 +250,7 @@ subs = {
     'N_READABLE': str(st_tot['readable']), 'N_REFUSED': str(st_tot['refused']),
     'EZ2_MAPS': str(next(s['failing'] for s in sweep if s['id'] == 'EZ2')),
     'EZ_TEXT': EZ_TEXT, 'ZOL_TEXT': ZOL_TEXT, 'PILOT': PILOT,
+    'PATTERN': (HERE / 'pattern.html').read_text() if (HERE / 'pattern.html').exists() else '',
 }
 for k, v in subs.items():
     tmpl = tmpl.replace('{{' + k + '}}', v)
