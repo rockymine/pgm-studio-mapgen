@@ -37,3 +37,7 @@ Regel: Schachbrettmuster nur in strukturierter/gebäudeartiger Umgebung mit gera
 ## Nach Muster 9 (R1-09)
 Original: "Und wenn es dann auch schon Flecken sind, könnten es beispielsweise dann auch Mulden sein in dem Terrain, damit das Ganze auch nicht nur vom Finish her unterschieden ist, sondern auch so einen Sinn ergibt."
 Regel: Flecken eines anderen Materials sollten größer sein und möglichst an Geländeformen (Mulden) gebunden, nicht nur Textur-Streuung; kleine Fleckchen wirken unpassend.
+
+## Nach Muster 10 (R1-10, Wand)
+Original: "Also wenn man so einen Tapetenmuster oder sowas verwendet, dann kann man dafür glatte Blöcke verwenden, die irgendwie klare, einheitliche Farben haben. Nur wir verwenden hier Blöcke, die sind sowas von noisy."
+Regel: Streifen-/Tapetenmuster nur mit glatten Blöcken in klaren, einheitlichen Farben; Kies und Cobblestone gehen als Gesteinstöne an der Wand, bemooste Bruch- und Ziegelsteine nicht. Eine schlichte Steinwand ist besser als eine schlecht texturierte.
