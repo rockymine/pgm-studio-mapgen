@@ -52,3 +52,7 @@ Anmerkung: Farbspektrum kann stimmen und aus der Ferne harmonisch wirken, die Mi
 Original: "Eventuell könnte man darüber nachdenken, weitere Findlinge, dass man so eine richtige Findlingslandschaft da hat, wo so ein paar nah beieinander sind, um das Ganze so ein bisschen aufzubrechen, weil es dann doch schon sehr einheitlich dann ist mit dem Gras."
 Original: "Das müsste mehr verteilt sein. [...] das kann auch natürlich auch in manchen Arealen eher konzentriert sein."
 Regel: Einheitliche Grasflächen mit Findlingsgruppen aufbrechen; Vegetation nicht zu eng gruppieren, sondern verteilen mit einzelnen dichteren Arealen.
+
+## Nach Nachbarn 2 (R2-02)
+Original: "Da muss man dann, wenn überhaupt, so mit Tiefe arbeiten. Also dass da vielleicht der Weg so ein Block tiefer ist und dann so mit Sandsteinstufen am Rand. Also Slabs teilweise."
+Regel: Wege im Sand sind mit Blockwahl allein schwer (Birkenholz zu hell, Erde ähnlich schlecht); besser über Tiefe lösen, z. B. Weg einen Block tiefer mit Sandstein-Slabs am Rand.
