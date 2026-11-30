@@ -19,3 +19,13 @@ Original: "Durch noch eine bessere Form der Landschaft wäre das noch prägnante
 ## Nach Muster 5 (R1-05)
 Original: "Insbesondere der Ziegelstein ist halt hier ein bisschen gefährlich, weil der von der Textur halt sehr stark strukturiert ist und das Grid-Muster mit sich bringt. Und eigentlich alle anderen Blöcke drumherum eine äußerst glatte Oberfläche haben und der Granit, auch der flache Granit, bringt halt dann schon so eine Kantentextur mit."
 Regel: Blöcke mit starker Eigenstruktur (Ziegelstein-Grid, Kantentextur von Granit) neben sonst glatten Blöcken wirken zu kontrastreich; einzeln harmonische Blöcke können zusammen zu stark kontrastieren.
+
+## Nach Muster 6 (R1-06, Wand)
+Original: "grundsätzlich fahre ich so eine gewisse Regel für mich, dass ich so Erdschichten maximal 4 Blöcke dick mache. Also inklusive des Materials oben."
+Regel: Erdschicht höchstens 4 Blöcke dick inklusive Oberflächenblock.
+
+Original: "wenn dort quasi eine gewisse Verschiebung vorhanden wäre oder dass dann auch mal eine Schicht irgendwie so ein bisschen einfach verschoben ist und so eine grundlegende Welligkeit hat, dass dann am Ende auch mal die Erdschicht vielleicht an einer Stelle nur 3 Blöcke dick ist und dann oder auch mal nur 2 Blöcke dick [...] Das ist einfach schöner anzusehen."
+Regel: Rein schichtenbasierte Wände sind langweilig; Schichtdicken variieren, Schichten wellig/verschoben, innerhalb von Gesteinsschichten Muster noisebasiert statt nur horizontal.
+
+Original: "am Ende geht es ja auch hier viel um die Farbgestaltung, dass man Farben miteinander kombiniert und es nicht unbedingt, dass die Blöcke auch Sinn ergeben."
+Regel: Farbgestaltung zählt mehr als Block-Realismus; harte Farbwechsel (Erde zu Clay) vermeiden oder mit Zwischenschicht in ähnlicher Farbe mildern. Stark strukturierte Blöcke (bemooster Bruchstein) unter der Oberfläche weglassen.
