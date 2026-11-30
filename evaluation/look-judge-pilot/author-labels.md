@@ -203,3 +203,30 @@ these is proposed here.
 | `author-ranking.csv` | per map: his wins and losses (distinct pairs and with repeats), win share, the fitted strength, and where it parts from the record |
 | `author-notes-by-map.md` | every remark he made about each map, in order, with its build date, builder and a one-line summary |
 | `author-criteria.csv` | his criteria: what each means, the pairs it decided and was mentioned in, his words, and what the studio reads of it |
+
+## What he judged, and his look-only verdicts on Hollowcrown
+
+**He judged look and play together, and where they pulled apart he went by play.** He said so when asked, on
+30 November 2026, after the interview.
+
+**On look alone Hollowcrown wins or ties every pair it lost.** He gave these verdicts for the five Hollowcrown
+labels; they are in `author-look-only.csv`.
+
+| pair | against | as given | on look alone |
+|---|---|---|---|
+| P13 and P46 | Quillon Barrow | Quillon Barrow | Hollowcrown, clearly |
+| P14 | Kilnholt Cut | Kilnholt Cut | Hollowcrown |
+| P33 and P45 | Alderfen Holm | Alderfen Holm | a tie, leaning Hollowcrown |
+
+**Against look-only labels the judges move from 68 and 70 of 86 to 78 and 80.** That counts the tie with Alderfen
+Holm as Hollowcrown, the way he leans. Left out as a tie, the counts are 74 and 76 of 82. The remaining misses
+are no longer about Hollowcrown; the largest group is Mirkholt against Sandreach and Sootcombe.
+
+**On look alone he overturns the record twice, not four times.** The two overturns that rested on play, Quillon
+Barrow and Kilnholt Cut over Hollowcrown, fall away. Cairnmeadow and Mirkholt over Curio Square remain.
+
+**The map with the checkerboards is Tallow Kilnrow.** He confirmed it as option B of the pair shown fortieth
+(P06). His praise is for everything on it that is not quartz or sandstone: the part that looks like ash, whose
+colours harmonise and give a good whole where they are nested in one another. He says the same blocks are used
+one for one on option B of the pair shown forty-fifth; by the file order that is Cinderfall in P12, a pair with
+no stored label, so the identification is inferred.
