@@ -41,3 +41,9 @@ Regel: Flecken eines anderen Materials sollten größer sein und möglichst an G
 ## Nach Muster 10 (R1-10, Wand)
 Original: "Also wenn man so einen Tapetenmuster oder sowas verwendet, dann kann man dafür glatte Blöcke verwenden, die irgendwie klare, einheitliche Farben haben. Nur wir verwenden hier Blöcke, die sind sowas von noisy."
 Regel: Streifen-/Tapetenmuster nur mit glatten Blöcken in klaren, einheitlichen Farben; Kies und Cobblestone gehen als Gesteinstöne an der Wand, bemooste Bruch- und Ziegelsteine nicht. Eine schlichte Steinwand ist besser als eine schlecht texturierte.
+
+## Nach Muster 11 (R1-11)
+Original: "Also wenn man einen Weg mit solchen Stufen machen möchte, dann muss man auch Materialien in dem Weg verwenden, die nahe daran liegen, also sowas wie Kies oder auch normalen Bruchstein oder Andesit."
+Regel: Wegmaterialien müssen zum Stufenmaterial passen; angrenzender Clay unterbricht den Weg.
+Original: "ganz weit aus der Distanz betrachtet, sieht das einigermaßen harmonisch aus, nur sobald man jetzt sich das so nah anschaut, ist es eine reine Vollkatastrophe."
+Anmerkung: Farbspektrum kann stimmen und aus der Ferne harmonisch wirken, die Mischung aus der Nähe ist trotzdem schlecht. Idee: Farben in Ringen/Abstufungen ordnen (gelb, orange, rot, dazwischen Hardened Clay und Granit, dann braun, schwarz).
