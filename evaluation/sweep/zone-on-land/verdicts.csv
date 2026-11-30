@@ -1,0 +1,63 @@
+zone,mode,map,built,kind,x_min,x_max,z_min,z_max,map_landmasses,map_ruling,note
+goldbank_quarry#1,dtcm,goldbank_quarry,2026-09-12,on land,-52,51,-28,27,1,fault,
+basaltmere#1,koth,basaltmere,2026-09-14,on land,-45,44,-30,29,1,fault,
+lynchet_brow#1,dtcm,lynchet_brow,2026-09-12,on land,-52,51,-24,23,1,fault,
+redmarl#1,ctw,redmarl,2026-09-14,on land,-44,43,-28,27,1,fault,
+braidwater_ford#1,dtcm,braidwater_ford,2026-09-12,on land,-52,51,-20,19,1,fault,
+scoriafell#1,dtcm,scoriafell,2026-09-12,on land,-52,51,-20,19,1,fault,
+elderwold#1,dtcm,elderwold,2026-08-13,on land,-60,59,-15,14,1,not-on-page,
+potsherd#1,dtcm,potsherd,2026-09-14,on land,-44,43,-20,19,1,fault,
+ravensmere#1,dtcm,ravensmere,2026-08-13,on land,-75,74,-10,9,1,fault,
+marlstone_steps#1,ctw,marlstone_steps,2026-08-13,on land,-70,69,-10,9,1,fault,
+marlstone_steps#4,ctw,marlstone_steps,2026-08-13,shortcut,25,34,-75,-16,1,fault,
+marlstone_steps#2,ctw,marlstone_steps,2026-08-13,shortcut,-35,-26,-75,-16,1,fault,
+marlstone_steps#5,ctw,marlstone_steps,2026-08-13,shortcut,25,34,15,74,1,fault,
+marlstone_steps#3,ctw,marlstone_steps,2026-08-13,shortcut,-35,-26,15,74,1,fault,
+slakemoss#1,dtcm,slakemoss,2026-09-14,on land,-20,19,-35,34,1,fault,
+deepcut#1,dtcm,deepcut,2026-08-13,on land,-36,35,-18,17,1,fault,
+overwall#1,mixed,overwall,2026-08-13,on land,-92,91,-6,5,1,fault,
+kiln_row#1,ctw,kiln_row,2026-08-13,on land,-36,35,-14,13,1,fault,
+sandcaster#1,dtcm,sandcaster,2026-08-13,on land,-50,49,-10,9,1,fault,
+sandcaster_ii#1,dtcm,sandcaster_ii,2026-08-13,on land,-40,39,-10,9,1,fault,
+quillon_foundry#1,dtcm,quillon_foundry,2026-08-13,on land,-40,39,-5,4,1,fault,
+mineshaft#1,ctw,mineshaft,2026-08-13,on land,-30,23,-8,7,1,fault,
+quillon_barrow#1,dtcm,quillon_barrow,2026-08-13,on land,-35,34,-5,4,1,fault,
+sable_reach#4,ctw,sable_reach,2026-09-11,on land,-15,14,-55,-41,3,fault,
+sable_reach#5,ctw,sable_reach,2026-09-11,on land,-15,14,40,54,3,fault,
+sable_reach#1,ctw,sable_reach,2026-09-11,shortcut,-40,39,-15,14,3,fault,
+sootcombe#2,ctw,sootcombe,2026-09-28,on land,-8,3,40,67,3,no-fault,Insel wird von void umschlossen. Bauzone verbindet alles.
+sootcombe#3,ctw,sootcombe,2026-09-28,on land,-4,7,-68,-41,3,no-fault,Insel wird von void umschlossen. Bauzone verbindet alles.
+sandscar_complex#4,dtcm,sandscar_complex,2026-08-13,on land,-65,-46,70,84,4,not-judged,Experiment von grok. Wird nicht betrachtet. 
+sandscar_complex#5,dtcm,sandscar_complex,2026-08-13,on land,45,64,-85,-71,4,not-judged,Experiment von grok. Wird nicht betrachtet. 
+tallow_weirgate#2,ctw,tallow_weirgate,2026-08-13,shortcut,-25,44,-20,-11,1,no-fault,Weiter eine katastrophale map. Siehe andere anmerkung.
+tallow_weirgate#1,ctw,tallow_weirgate,2026-08-13,shortcut,-45,24,10,19,1,no-fault,Weiter eine katastrophale map. Siehe andere anmerkung.
+emberhowe#4,ctw,emberhowe,2026-09-21,shortcut,-10,9,-58,-43,4,no-fault,Shortcut route
+emberhowe#5,ctw,emberhowe,2026-09-21,shortcut,-10,9,42,57,4,no-fault,Shortcut route
+longstrand#1,ctw,longstrand,2026-09-16,shortcut,-10,9,-5,4,1,not-judged,
+longstrand#3,ctw,longstrand,2026-09-16,shortcut,-25,-11,5,14,1,not-judged,
+longstrand#2,ctw,longstrand,2026-09-16,shortcut,-25,-11,-15,-6,1,not-judged,
+longstrand#5,ctw,longstrand,2026-09-16,shortcut,10,24,5,14,1,not-judged,
+longstrand#4,ctw,longstrand,2026-09-16,shortcut,10,24,-15,-6,1,not-judged,
+blastworks#3,ctw,blastworks,2026-10-22,shortcut,40,67,-21,0,6,no-fault,Auch hier liegt eine brücke vor.
+blastworks#2,ctw,blastworks,2026-10-22,shortcut,-68,-41,-1,20,6,no-fault,Auch hier liegt eine brücke vor.
+blastworks#5,ctw,blastworks,2026-10-22,shortcut,59,75,1,20,6,no-fault,Auch hier liegt eine brücke vor.
+blastworks#4,ctw,blastworks,2026-10-22,shortcut,-76,-60,-21,-2,6,no-fault,Auch hier liegt eine brücke vor.
+tallow_kilnrow#1,dtcm,tallow_kilnrow,2026-08-13,shortcut,-45,44,-40,-16,1,no-fault,
+tallow_kilnrow#2,dtcm,tallow_kilnrow,2026-08-13,shortcut,-45,44,15,39,1,no-fault,
+kilnholt_cut#1,dtcm,kilnholt_cut,2026-09-11,shortcut,-40,39,-16,15,1,no-fault,
+sonnet_holdfast#1,dtcm,sonnet_holdfast,2026-08-13,shortcut,-80,-21,35,54,1,not-judged,
+sonnet_holdfast#2,dtcm,sonnet_holdfast,2026-08-13,shortcut,20,79,-55,-36,1,not-judged,
+undercroft#1,dtcm,undercroft,2026-08-13,shortcut,-40,39,-15,14,1,no-fault,
+lindenkreuz#1,dtcm,lindenkreuz,2026-09-02,shortcut,-45,44,-15,14,1,no-fault,
+haiku_ctw_rush#1,ctw,haiku_ctw_rush,2026-08-13,shortcut,-25,24,-20,19,1,no-fault,
+orchard_holm#4,ctw,orchard_holm,2026-09-15,shortcut,20,39,-45,-31,3,no-fault,Shortcut / Alternative route.
+orchard_holm#3,ctw,orchard_holm,2026-09-15,shortcut,-40,-21,30,44,3,no-fault,Shortcut / Alternative route.
+sable_marsh#1,ctw,sable_marsh,2026-08-13,shortcut,-55,54,-55,54,1,fault,
+emberwood_vale#2,ctw,emberwood_vale,2026-09-11,shortcut,-10,-1,-95,-66,2,not-judged,
+emberwood_vale#3,ctw,emberwood_vale,2026-09-11,shortcut,0,9,65,94,2,not-judged,
+ashfall_scar#1,dtcm,ashfall_scar,2026-08-13,shortcut,-90,-71,25,44,1,not-judged,
+ashfall_scar#2,dtcm,ashfall_scar,2026-08-13,shortcut,70,89,-45,-26,1,not-judged,
+crystalline_quarry#1,ctw,crystalline_quarry,2026-08-15,shortcut,-20,19,-20,19,1,not-judged,
+weirbank#1,dtcm,weirbank,2026-08-31,shortcut,-10,9,-15,14,1,no-fault,Void auf y0 durchgängig. Es ist lediglich eine Brücke. Sonst gute bauzone ohne fehler
+medlock_drift#3,ctw,medlock_drift,2026-09-16,shortcut,-20,-6,-90,-81,2,not-judged,
+medlock_drift#4,ctw,medlock_drift,2026-09-16,shortcut,-20,-6,80,89,2,not-judged,

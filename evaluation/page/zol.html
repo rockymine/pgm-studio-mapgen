@@ -1,4 +1,19 @@
-<p>Eine Bauzone soll Void zwischen Landstücken überbrückbar machen. Wo das Gelände das Land schon verbindet, überbrückt sie nichts. Du hast das an <code>marlstone_steps</code> benannt. Gezählt sind 62 solche Zonen auf 39 Maps. Alle sind Kandidaten, kein Urteil.</p>
+<p>Eine Bauzone soll Void zwischen Landstücken überbrückbar machen. Wo das Gelände das Land schon verbindet, überbrückt sie nichts. Du hast das an <code>marlstone_steps</code> benannt und die 39 gemeldeten Maps beurteilt. Dein Urteil folgt den zwei Arten, die die Zählung getrennt hat: Eine Zone auf Land ist ein Fehler, eine Abkürzung über einen Spalt ist keiner.</p>
+
+<h3>Dein Urteil</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th>Was die Map hat</th><th class="num">Fehler</th><th class="num">Kein Fehler</th><th class="num">Nicht beurteilt</th></tr></thead><tbody>
+  <tr><td>Nur eine Zone auf Land</td><td class="num">17</td><td class="num">1</td><td class="num">2</td></tr>
+  <tr><td>Eine Zone auf Land und eine Abkürzung</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+  <tr><td>Nur Abkürzungen</td><td class="num">1</td><td class="num">10</td><td class="num">6</td></tr>
+</tbody></table></div>
+<p>Als Regel gelesen stimmt „eine Zone auf Land ist ein Fehler“ auf 29 von 31 beurteilten Maps mit dir überein.</p>
+<ul>
+  <li><b><code>sootcombe</code> ist kein Fehler.</b> Deine Notiz: Die Insel ist von Void umschlossen, die Zone verbindet alles. Ihre Zonen 2 und 3 liegen zu 45 und 46 % über einer Bucht, knapp unter der gewählten Grenze von 50 %.</li>
+  <li><b><code>sable_marsh</code> ist ein Fehler,</b> obwohl die Map nur eine Abkürzung hat. Dazu gibt es keine Notiz.</li>
+  <li><b>Eine Brücke ist kein verbundenes Land.</b> Auf <code>weirbank</code> ist das Void auf Höhe 0 durchgängig, nur eine Brücke verbindet die Seiten; die Zone ist dort richtig. <code>blastworks</code> ist derselbe Fall.</li>
+  <li><b>Sechs Maps blieben offen,</b> weil das Layout zu schlecht ist, um daraus eine Logik zu ziehen. <code>sandscar_complex</code> ist ein Experiment und wird nicht betrachtet.</li>
+</ul>
+<p>Alle Maps mit einer Zone auf Land, die du als Fehler beurteilt hast, wurden zwischen dem 13. August und dem 14. September gebaut: zehn am 13. August, neun vom 11. bis 14. September. Die Wendung „build zone over void“ kommt am 16. August ins Repository, in dem Commit, der deine Vorgaben festhält. Neun der Fehler-Maps sind also danach entstanden.</p>
 
 <h3>Wie gezählt wurde</h3>
 <p>Eine Zone überbrückt nichts, wenn jedes begehbare Landstück, das sie berührt, dasselbe Landstück ist. Land ist der Boden, den das Studio als begehbar liest, mit jedem Aufstieg und einem Sprung aus dem Lauf, aber ohne gesetzten Block. Wool-Raum-Freigaben für ein Team und ein Material zählen nicht als Zone. Daraus ergeben sich zwei Arten.</p>
@@ -29,12 +44,9 @@
   <li><b>Das Modell des Studios nennt die Abkürzung gewollt.</b> <code>docs/generator/model.md</code> §6.2 führt Kerbe und Trennschnitt als Dinge, die wie Schäden aussehen und keine sind.</li>
 </ul>
 
-<h3>Fünf Fragen dazu</h3>
-<div class="q" data-q="zol-ueberall"><p><b>Jede Zone auf verbundenem Land:</b> Ist jede solche Zone ein Fehler, oder nur dort, wo die ganze Map ein Landstück ist? Das trifft 19 der 22 Maps. Auf <code>sable_reach</code>, <code>sootcombe</code> und <code>sandscar_complex</code> hat die Map 3 oder 4 Landstücke, und nur das Land unter dieser Zone ist schon verbunden.</p><textarea id="q-zol-ueberall" aria-label="Antwort: Jede Zone auf verbundenem Land" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="zol-rotation"><p><b>Gewollte Rotationsstellen:</b> Was heißt das für die Schluchtzonen? Entweder soll man den Spalt umlaufen, und eine Zone darüber hebt ihn auf. Oder die Zone über dem Spalt ist selbst die Stelle zum Rotieren.</p><textarea id="q-zol-rotation" aria-label="Antwort: Gewollte Rotationsstellen" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="zol-umweg"><p><b>Umweg:</b> Gibt es einen Umweg, ab dem eine Abkürzungszone nötig ist? <code>emberhowe</code> Zone 4 quert 20 Blöcke gegen 145 Blöcke Umweg, <code>medlock_drift</code> Zone 3 quert 5 gegen 17.</p><textarea id="q-zol-umweg" aria-label="Antwort: Umweg" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="zol-mitte"><p><b>KOTH-Hügel und Destroy-Mitten:</b> Zählt eine Zone, die einen Hügel oder eine Mitte bebaubar macht? <code>basaltmere</code> deckt genau seinen Hügel, die elf <code>dtcm</code>-Mitten decken Land, das ohnehin bearbeitet werden darf.</p><textarea id="q-zol-mitte" aria-label="Antwort: KOTH-Hügel und Destroy-Mitten" placeholder="Antwort"></textarea><div class="saved"></div></div>
-<div class="q" data-q="zol-sprung"><p><b>Nur per Sprung verbunden:</b> Gilt Land als verbunden, wenn man den Spalt nur springen kann? Das betrifft <code>tallow_weirgate</code> Zonen 1 und 2, <code>undercroft</code> Zone 1 und <code>haiku_ctw_rush</code> Zone 1.</p><textarea id="q-zol-sprung" aria-label="Antwort: Nur per Sprung verbunden" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<h3>Zwei Fragen dazu</h3>
+<div class="q" data-q="zol-sablemarsh"><p><b>Sable Marsh:</b> Was ist dort der Fehler? Die Map hat nur eine Zone über einem Spalt, um den das Land herumführt.</p><textarea id="q-zol-sablemarsh" aria-label="Antwort: Sable Marsh" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="zol-mitte"><p><b>KOTH-Hügel:</b> <code>basaltmere</code> steht als Fehler: Die Zone deckt genau den Hügel. Braucht eine KOTH-Map dort wirklich keine Zone, oder galt dein Urteil der Form?</p><textarea id="q-zol-mitte" aria-label="Antwort: KOTH-Hügel" placeholder="Antwort"></textarea><div class="saved"></div></div>
 
 <h3>Die Ausschnitte</h3>
 <p>Je Map ein Bild, die Maps mit einer Zone auf Land zuerst, die größten vorn. Oben die ganze Map mit nummerierten Zonen, darunter bis zu vier Zonen als Ausschnitt. Rot umrandet ist eine Zone auf Land, gelb eine Abkürzung; die weiße Linie zeigt die gemessene Querung. Schraffiert sind Zonenspalten ohne Land. Das Land ist je Landstück in einer Farbe getönt, eine einfarbige Map ist also ein Landstück. Ein Klick öffnet das Bild in voller Größe.</p>
