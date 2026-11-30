@@ -4,16 +4,21 @@ A note for chapter 14 and its figure ("Who decided what"), written 30 November 2
 literature on human creativity and on human–AI collaboration also thinks in dimensions. Seven sources were checked by
 web search on that day. **What was checked is that each exists as cited, and what its abstract or the catalogues say
 it proposes.** Two of them were then read in full the same day, and chapter 14 of `HISTORY.md` and of the story
-cites them and Parasuraman, Sheridan and Wickens.
+cites them, Parasuraman, Sheridan and Wickens, and the recent works below.
 
-**Two full texts were read on 30 November 2026; Parasuraman, Sheridan and Wickens was not.** Liapis, Smith and Shaker
-was read whole, all twenty pages, from `https://www.pcgbook.com/chapter11.pdf`, the authors' online version of the
-book chapter; it carries the book's own page numbers, 195–214, so pages are cited below. Yannakakis, Liapis and
-Alexopoulos was read whole, all six pages, from
+**Eight recent works, from 2024 and 2025, were read in full the same day.** rockymine asked why nothing from this year
+or last was cited, and a new search found them. Each was downloaded from arXiv, read whole by one of four readers, and
+written up in an extraction note with pages, quotes and limits; the notes and the list of what was read, with versions,
+are in `../sources/literature/`. Every quote below was checked against the paper's text before it was used.
+
+**Two earlier full texts were read on 30 November 2026; Parasuraman, Sheridan and Wickens was not.** Liapis, Smith and
+Shaker was read whole, all twenty pages, from `https://www.pcgbook.com/chapter11.pdf`, the authors' online version of
+the book chapter; it carries the book's own page numbers, 195–214, so pages are cited below. Yannakakis, Liapis and
+Alexopoulos was read whole, all eight pages, §1 to §10 with the references, from
 `https://www.antoniosliapis.com/papers/mixed_initiative_co-creativity.pdf`; that copy carries no page numbers, so
 sections are cited. Both were downloaded to the session's scratchpad by the coordinating session, since the hosts did
-not resolve from this one. For Parasuraman, Sheridan and Wickens only the abstract was read, as quoted in search
-results from the IEEE record; neither full text describes that model.
+not resolve from this one. For Parasuraman, Sheridan and Wickens only the abstract was read, as quoted in search results
+from the IEEE record; neither full text describes that model.
 
 **Parasuraman, Sheridan and Wickens, from the abstract.** Automation can be applied to four types of function, built
 on a four-stage model of human information processing (acquisition, analysis, decision, action), and within each type
@@ -75,19 +80,71 @@ Alcorta". The third author is Constantine Alexopoulos.
 | Guzdial, M. and Riedl, M. (2019). An interaction framework for studying co-creative AI. arXiv:1903.09709 (Human-Centered Machine Learning Perspectives workshop, CHI 2019). | Co-creation described as turns between a person and an agent, each turn an action of a named type. | A finer grain than the matrix: its cells "M, then P" are sequences of such turns. |
 | Lubart, T. (2005). How can computers be partners in the creative process: classification and commentary on the special issue. *International Journal of Human-Computer Studies*, 63(4), 365–369. | Four parts a computer can play in creative work, later nicknamed nanny, pen-pal, coach and colleague; only the last has the computer contribute ideas. | The oldest of the role lists, and the one later taxonomies extend (for example Lin and others, "An ontology of co-creative AI systems", arXiv:2310.07472, which adds subcontractor, critic and teammate). |
 
+## Eight recent works, 2024 and 2025
+
+**Four of the eight print a peer-reviewed venue and four print none.** He, Houde and Weisz print their
+CHI '25 reference with a DOI. Zhang, Wang and Yi print *Proc. ACM Hum.-Comput. Interact.* 9(7), Article CSCW413,
+November 2025, with a DOI and "accepted August 2025". Sarkar and Drosos print *Proceedings of the 36th Annual
+Conference of the Psychology of Programming Interest Group (PPIG 2025)*. Hu, Huang, Hu and Liu print "This paper has
+been accepted by IEEE Conference on Games" on the arXiv copy read.
+
+**The other four print no venue.** Feng, McDonald and Zhang call their paper a "PDF accompaniment to the web
+publication by the Knight 1st Amendment Institute": an essay, posted as a preprint. Issak, Rezwana and Harteveld print
+no venue, date or DOI. Huang, Reyna, Lerner, Xia and Hempel print none either; their v2 is stamped 18 August 2026.
+Gallotta and others print none on their v5 of 9 December 2024.
+
+**Two of them study people at work, and both studied skilled people.** Huang and others observed thirteen developers
+with at least three years' professional experience and surveyed ninety-nine, a sample the authors call deliberately
+biased towards people positive about AI (§2.4, p. 3). Sarkar and Drosos analysed five videos, about eight and a half
+hours from four self-described vibe coders, all "clearly in possession of expertise in software development" (§2.3,
+p. 5; §3.7.2, p. 16). Neither describes one hobbyist building a tool over a year.
+
+**He, Houde and Weisz measured opinion, not practice.** Their 155 participants were employees of the authors' company
+who use generative AI, rating credit in hypothetical writing scenarios (§3.2, p. 8; §6, p. 22).
+
+| Source | What it proposes (full text) | What it lends the chapter | What it does not say |
+|---|---|---|---|
+| Zhang, S., Wang, H. and Yi, X. (2025). Exploring Collaboration Patterns and Strategies in Human-AI Co-creation through the Lens of Agency: A Scoping Review of the Top-tier HCI Literature. *Proc. ACM Hum.-Comput. Interact.* 9(7), CSCW413. doi:10.1145/3757594. arXiv:2507.06000v2. | A review of 134 HCI papers. Agency "primarily concerns intentional initiation, while control refers to the operational means of executing those intentions" (§2.2, p. 4). Agency is distributed by locus, "who holds primary decision-making authority", by dynamics, and by granularity, "the level of abstraction or detail at which authority is exercised" (§5.2, pp. 12–13). | The closest published wording to the chapter's deciding against carrying out, and a name, locus, for "who decided". | Its parties are human and AI; "routine automation without creative contribution" is outside its scope (§2.3, p. 5). Granularity is a level of detail, not a part of the work; its unit is a system. Games are not among its domains. |
+| Issak, A., Rezwana, J. and Harteveld, C. MOSAAIC. arXiv:2505.11481 (preprint, no venue printed). | Control, "the power to determine, initiate, and direct the process of co-creation", has three dimensions, autonomy, initiative and authority, each from full human to full AI (abstract, p. 1; pp. 3–5). Authority is "the extent of decision-making or directing power" (p. 5). Six systems are coded from their papers (Table 1, p. 7). | Deciding as a dimension of its own, apart from who starts and who chooses an action. | Each system gets one value per dimension; phases of one work are mentioned in passing (p. 6) and not coded. No party between human and AI. |
+| Feng, K. J. K., McDonald, D. W. and Zhang, A. X. (2025). Levels of Autonomy for AI Agents. arXiv:2506.12469v2 (essay, preprint). | Five levels of an agent's autonomy, named by the user's role: operator, collaborator, consultant, approver, observer (abstract, p. 1). At the lowest, "User directs and makes decisions, agent acts" (Fig. 1, p. 1); at the highest the agent makes "all decisions on their own" (§3.5, p. 8). Autonomy is "a deliberate design decision, separate from its capability". | The recent counterpart to Parasuraman's levels, with the lowest level stating the chapter's split in five words. | Its unit is an agent in a setting, not the parts of a product. Tools are instruments the agent calls, not deciders (§2, p. 3). Nothing was tested; the levels are argued with a hypothetical agent. |
+| Gallotta, R., Todd, G., Zammit, M., Earle, S., Liapis, A., Togelius, J. and Yannakakis, G. N. (2024). Large Language Models and Games: A Survey and Roadmap. arXiv:2402.18659v5 (preprint). | Nine roles for a language model in games, among them "a designer for the game (replacing or assisting a human designer)" (§3, p. 2): the automated designer (§3.8, p. 8) and the design assistant, where "the designer remains in control" (§3.9, p. 9). Hu and others' Minecraft building work is filed under automated designer (p. 8). | The two ends of the chapter's spectrum, named for games, and a Minecraft example placed at the replacing end. | It divides by who holds control, not by part of the content; it surveys no map with objectives. Its account of Hu and others omits their repair step. |
+| He, J., Houde, S. and Weisz, J. D. (2025). Which Contributions Deserve Credit? Perceptions of Attribution in Human-AI Co-Creation. *CHI '25*. doi:10.1145/3706598.3713522. arXiv:2502.18357v1. | People assign authorship credit by the type, amount and initiative of a contribution. Content contributions earned more credit than form contributions (§4.2, p. 10), and "AI was assigned less credit for equivalent contributions" than a human partner (abstract, p. 1). | A parallel to the community's line: credit follows who supplied the content, and a machine's share counts for less. | It measured opinions on hypothetical writing, from employees of one company (§6, p. 22); each contribution was judged in isolation, not as a part of one finished piece. It says nothing about maps or about how a community draws a line. |
+| Sarkar, A. and Drosos, I. (2025). Vibe coding: programming through conversation with artificial intelligence. *PPIG 2025*. arXiv:2506.23253v2. | Vibe coding "does not eliminate the need for programming expertise but rather redistributes it" (abstract, p. 1). Creators mostly "formulated objectives before engaging with AI tools" (§3.2.1, p. 7); in debugging, "the human diagnoses and plans, and AI executes the fix" (§4.1, p. 20). | A parallel to the tools of 2025, a person deciding and a model executing. | The model also steers intent ("context momentum", §3.2.2, p. 8). Four creators, all skilled, performing for an audience; no counts of decisions. |
+| Huang, R. (L.), Reyna, A., Lerner, S., Xia, H. and Hempel, B. Professional Software Developers Don't Vibe, They Control: AI Agent Use for Coding in 2025. arXiv:2512.14012v2 (preprint). | Experienced developers "carefully control the agents through planning and supervision" and "plan before implementing and validate all agentic outputs" (§1, p. 1). Eleven of thirteen observed controlled the design; all controlled the implementation "at some level" (§3.2, p. 4); no survey respondent called agents suitable for "completely autonomous operation" (§3.3, p. 7). | A second parallel to the tools: design kept, routine and well-specified work delegated, the rest supervised. | Professionals in single 45-minute sessions and a survey biased towards AI enthusiasts (§2.4, p. 3); not a hobbyist, not a year. |
+| Hu, S., Huang, Z., Hu, C. and Liu, J. (2024). 3D Building Generation in Minecraft via Large Language Models. IEEE Conference on Games 2024 (accepted). arXiv:2406.08751v1. | T2BM: a model refines a short request and writes the building as JSON; a repairer completes block names "with a default value such as white or oak" and replaces illegal materials with oak planks; GDPC places it (pp. 2–3). Judged by machine checks only (Table I, p. 3). | The nearest published pipeline with a deterministic step after the model, in Minecraft. | The paper treats the repairer as a module of T2BM, not as a party, and does not discuss who decides. One building, no layout, terrain or objectives. |
+
 ## How the matrix differs from all of them
 
-**The sources sort a system or a session; the matrix sorts each part of each map.** Parasuraman, Sheridan and Wickens
-give stages and levels for a task; the role lists name what the machine is to the person. The matrix of research `12`
-keeps both ideas and adds two things the story needs: a third party, the algorithm that fills in from a seed or
-defaults and is neither a person nor a model, and the split of a map into seven decisions, so that one map can be a
-person's in its idea and a model's in its terrain.
+**The sources sort a system, an agent, a session or a single contribution; the matrix sorts each part of each map.**
+Parasuraman, Sheridan and Wickens give stages and levels for a task; the role lists name what the machine is to the
+person; Zhang, Wang and Yi, Issak, Rezwana and Harteveld, and Feng, McDonald and Zhang give each system or agent one
+place on each of their dimensions. None of the ten works read in full, nor Parasuraman's abstract, divides one
+finished piece into its parts and asks who decided each.
 
-**Chapter 14 cites two sources in the story and three in `HISTORY.md`.** Parasuraman, Sheridan and Wickens carry
-"each stage of a task, deciding and carrying out among them, has its own degree of automation", on the abstract
-alone. Liapis, Smith and Shaker carry the sliding scale from a person directing to a computer proposing, and the
-finding that every generator they surveyed left the person to decide what to make and how. Yannakakis, Liapis and
-Alexopoulos appear in `HISTORY.md` alone, for co-creation in which the two parties need not contribute equally.
+**The nearest any comes to parts is a split of stages or kinds of work.** Huang and others ask who controlled the
+design and who the implementation of one task (§3.2, p. 4). He, Houde and Weisz separate content from form, but judge
+each contribution in isolation (§6, p. 22). Zhang, Wang and Yi's granularity is the level of detail at which authority
+is exercised (§5.2, p. 13). None of these is a finished artefact cut into its decisions.
+
+**All of the works read count two parties, a person and a machine.** Parasuraman's automation and Liapis, Smith and
+Shaker's generators are algorithms; the recent works' machine is an AI. None treats a model and a deterministic
+algorithm as separate parties to one piece of work. T2BM contains both, a model writing the building and rule-based code
+filling in defaults and placing it, but the paper counts the code as a module of the model and does not ask who decided
+(pp. 2–3). Zhang, Wang and Yi leave "routine automation" out of scope (§2.3, p. 5).
+
+**So the matrix of research `12` keeps the split of deciding from carrying out and adds two things.** A third party,
+the algorithm that fills in from a seed or defaults and is neither a person nor a model, and the split of a map into
+seven decisions, so that one map can be a person's in its idea and a model's in its terrain.
+
+**Chapter 14 names five works in the story and eleven in `HISTORY.md`.** The story keeps Parasuraman, Sheridan and
+Wickens, on the abstract alone, and Liapis, Smith and Shaker, for the sliding scale and the finding that every
+generator they surveyed left the person to decide what to make and how. Zhang, Wang and Yi carry the current wording of
+deciding against carrying out. He, Houde and Weisz sit beside the community's line, and Sarkar and Drosos beside the
+tools of 2025, each as a parallel with its sample in the sentence. `HISTORY.md` adds Yannakakis, Liapis and
+Alexopoulos, Issak, Rezwana and Harteveld, Feng, McDonald and Zhang, Gallotta and others, Huang and others, and T2BM.
+
+**The other five sources of this note are not cited in either text.** Khaled, Nelson and Barr, the two Guzdial papers,
+Lubart and Lin and others were checked only by search; they stay here as leads.
 
 **A full text of Parasuraman, Sheridan and Wickens should be read before either text claims more about it.** It needs
 a library copy through IEEE Xplore.

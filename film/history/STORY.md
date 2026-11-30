@@ -478,7 +478,17 @@ in this story was executed by a tool, and usually by a deterministic one, so wha
 deterministic too, and it writes no program. Authorship lives in the inputs: in the concept, the layout, the terrain,
 the colour, the structures, the objectives and the finish, and in whoever chose each of them.
 
-Splitting work by part and degree is not new: Parasuraman, Sheridan and Wickens proposed in 2000 that each stage of a task, from gathering information through deciding to acting, can be automated to its own level. Liapis, Smith and Shaker set game tools in 2016 on a sliding scale, from a person directing and the computer obliging to the computer proposing and the person judging. Every such tool so far, they noted, left the person to choose what to make and how. This chapter keeps deciding apart from carrying out, and adds a third party, the algorithm filling in from a seed or defaults, and seven decisions in every map.
+Splitting work by part and degree is old. Parasuraman, Sheridan and Wickens proposed in 2000 that each stage of a task,
+from gathering information through deciding to acting, can be automated to its own level. Liapis, Smith and Shaker set
+game tools in 2016 on a sliding scale, from a person directing and the computer obliging to the computer proposing and
+the person judging; every such tool so far, they noted, left the person to choose what to make and how.
+
+Recent work sharpens the idea. Reviewing 134 papers on people creating with AI, Zhang, Wang and Yi in 2025 drew the line
+this chapter draws, between the intention to make something and the means of carrying it out, and asked who holds the
+main authority to decide. None of this work cuts one finished piece into its parts, and each counts two parties, a
+person and a machine, where the maps had three: a model and the algorithm that filled in from a seed or defaults were
+different machines. This chapter keeps deciding apart from carrying out, and adds that third party and seven decisions
+in every map.
 
 Base 2-Island sits near one end: the layout on squared paper was a person's, and every block was placed by a model.
 No Blocks Placed stands a step closer to the hand, its pieces drawn by two people and the rest solved, painted and
@@ -490,7 +500,9 @@ and name included.
 
 The question is older than the maps. The layout generators of 2025 were chat models' code around a person's algorithms, and
 the editor that followed was typed by rockymine and shaped in chats. The split the maps later showed, a
-person deciding and a model executing, was already the split of the tools.
+person deciding and a model executing, was already the split of the tools. Skilled programmers who streamed their
+work with models in early 2025 kept much the same division, Sarkar and Drosos found: the person diagnosed and planned,
+and the model carried out the fix.
 
 The community drew the line in its own words, and in the same place. The staff member who spoke of pure-AI maps
 wrapped in an event, and Ruediger's announcement of "assisted" ones, meant the same boards. The map developer accepted
@@ -498,7 +510,9 @@ the studio as a vibecoded project, having first thought "it was an actual AI gen
 opus function out of the contest. rockymine's own defence in the forum, that the XML was generated deterministically
 and the AI used a web tool anyone could use, puts the line where they did: between a model that decides what a map
 contains and a tool that a person drives, between a drawing a model wrote down and a layout the composer made from a
-model's numbers.
+model's numbers. Writing shows a similar line: in a 2025 survey by He, Houde and Weisz, 155 employees of one
+technology company, imagining a text written with a partner, credited what it says above how it is put, and an AI
+below a colleague for the same help.
 
 On the layouts rockymine was plain twice, on 2 July of giving the layout idea to the model and in October of the
 boards the staff saw. The October claim held for those boards and not for every freeform board, since Riftwater began
@@ -508,7 +522,7 @@ success were Opus boards, though the controlled run of October found the tools l
 Opus and Sonnet on one brief. The hand-built map of November returns to the first end of the spectrum, with the
 models put to reading it.
 
-*Sources: research/03, 05, 12, 16, 17, 18, 20 (§13), 26; sessions/00; sources/slop-sunday-announcement, staff-chat-october; account §1, 3, 7, 8.*
+*Sources: research/03, 05, 12, 16, 17, 18, 20 (§13), 26; sessions/00; sources/literature, slop-sunday-announcement, staff-chat-october; account §1, 3, 7, 8.*
 
 ## 15. Fifteen evenings
 

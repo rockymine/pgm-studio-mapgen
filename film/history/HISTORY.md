@@ -1229,12 +1229,38 @@ Content Generation in Games*, Springer, 195–214, doi:10.1007/978-3-319-42716-4
 contributing proactively, "although the two initiatives do not need to contribute to the same degree", and test it
 with five game designers using Sentient Sketchbook, a map-sketching tool whose suggestions were taken up in 15 of 24
 sessions (Yannakakis, G. N., Liapis, A. and Alexopoulos, C. (2014), "Mixed-initiative co-creativity", *Proceedings
-of the 9th International Conference on the Foundations of Digital Games*, §1, §6.1; full text read). **Inference:**
-research/12's matrix keeps the separation of deciding from carrying out, and adds two things the story needs: a third
-party, the algorithm that fills in from a seed or defaults and is neither person nor model, and the split of one map
-into seven decisions, so that one map can be a person's in its concept and a model's in its terrain. Where a model
-chose what a map was to be, it took the part that Liapis, Smith and Shaker found every generator of 2016 left to the
-person (research/26).
+of the 9th International Conference on the Foundations of Digital Games*, §1, §6.1; full text read).
+
+**Recent work states the same split for language models.** **Literature (context, not record of events):** Zhang, Wang
+and Yi separate agency, which "primarily concerns intentional initiation", from control, "the operational means of
+executing those intentions", and name the locus of agency as "who holds primary decision-making authority"; their
+parties are human and AI, and "routine automation without creative contribution" is outside their scope (Zhang, S.,
+Wang, H. and Yi, X. (2025), "Exploring Collaboration Patterns and Strategies in Human-AI Co-creation through the Lens of
+Agency: A Scoping Review of the Top-tier HCI Literature", *Proceedings of the ACM on Human-Computer Interaction* 9(7),
+CSCW413, doi:10.1145/3757594, §2.2 p. 4, §2.3 p. 5, §5.2 pp. 12–13; a review of 134 papers; full text read,
+arXiv:2507.06000v2). Issak, Rezwana and Harteveld split control in co-creation into autonomy, initiative and authority,
+each running from full human to full AI, authority being "the extent of decision-making or directing power" (Issak, A.,
+Rezwana, J. and Harteveld, C., "MOSAAIC: Managing Optimization towards Shared Autonomy, Authority, and Initiative in
+Co-creation", arXiv:2505.11481, 2025, preprint with no venue printed, abstract p. 1, pp. 3–5; full text read). Feng,
+McDonald and Zhang name five levels of an agent's autonomy by the user's role, operator to observer, the lowest being
+"User directs and makes decisions, agent acts" (Feng, K. J. K., McDonald, D. W. and Zhang, A. X. (2025), "Levels of
+Autonomy for AI Agents", arXiv:2506.12469v2, an essay accompanying a Knight First Amendment Institute publication, Fig.
+1 p. 1, §3 pp. 4–8; full text read). For games, Gallotta and others distinguish a model as "a designer for the game
+(replacing or assisting a human designer)", the automated designer against the design assistant with whom "the designer
+remains in control", and file Minecraft building generation under the first (Gallotta, R., Todd, G., Zammit, M., Earle,
+S., Liapis, A., Togelius, J. and Yannakakis, G. N. (2024), "Large Language Models and Games: A Survey and Roadmap",
+arXiv:2402.18659v5, preprint, §3 p. 2, §3.8 p. 8, §3.9 p. 9; full text read). That generator, T2BM, has a model write a
+building as JSON and rule-based code complete its block names "with a default value such as white or oak" and place it,
+a step the paper counts as a module, not a party (Hu, S., Huang, Z., Hu, C. and Liu, J. (2024), "3D Building Generation
+in Minecraft via Large Language Models", accepted at the IEEE Conference on Games 2024, arXiv:2406.08751v1, pp. 2–3;
+full text read). **Inference:** research/12's matrix keeps the separation of deciding from carrying out, which
+Parasuraman, Sheridan and Wickens, Zhang, Wang and Yi, and Feng, McDonald and Zhang each draw in their own terms, and
+adds two things none of these works has: a third party, the algorithm that fills in from a seed or defaults and is
+neither person nor model, where each work counts two parties, a person and a machine; and the split of one map into
+seven decisions, so that one map can be a person's in its concept and a model's in its terrain. The works sort a system,
+an agent or a single contribution; none cuts one finished piece into its decisions (research/26). Where a model chose
+what a map was to be, it took the part that Liapis, Smith and Shaker found every generator of 2016 left to the person
+(research/26).
 
 **The question was asked of tools before it was asked of maps.** **Record:** the layout generators of 2025 were built by
 chat models from an algorithm he brought: v0 was asked to "implement this layout generation", and of the Gemini tool he
@@ -1244,6 +1270,17 @@ followed was committed by him in small steps, with its schematic writer taken fr
 shaped in chats, and the analysis of 2026 is mostly Claude-written (chapters 1–3; research/17, research/18, research/20
 §13). **Inference:** the split the table draws for maps, a person deciding and a model executing,
 was already the split of the tools that came before them; no map of those months reached a server.
+**Literature (a parallel, not a cause):** programmers working with models in 2025 kept a similar split. In five streamed
+videos from four skilled programmers, Sarkar and Drosos found that creators mostly "formulated objectives before
+engaging with AI tools" and that in debugging "the human diagnoses and plans, and AI executes the fix" (Sarkar, A. and
+Drosos, I. (2025), "Vibe coding: programming through conversation with artificial intelligence", *Proceedings of the
+36th Annual Conference of the Psychology of Programming Interest Group (PPIG 2025)*, arXiv:2506.23253v2, §2.3 p. 5,
+§3.2.1 p. 7, §4.1 p. 20; full text read). Of thirteen experienced developers observed by Huang and others, eleven
+controlled the design and all controlled the implementation "at some level", and the surveyed developers judged agents
+suited to well-specified and repetitive work (Huang, R. (L.), Reyna, A., Lerner, S., Xia, H. and Hempel, B.,
+"Professional Software Developers Don't Vibe, They Control: AI Agent Use for Coding in 2025", arXiv:2512.14012, first
+posted December 2025, v2 of 18 August 2026, preprint, §3.2 p. 4, Table 5 p. 6; full text read). Both studied people with
+professional software skill, in single sessions; neither describes one hobbyist building a tool over a year.
 
 | # | Category | Who decides, what executes | Maps (source) |
 |---|---|---|---|
@@ -1263,6 +1300,12 @@ generating the layouts"; his contest allowed the studio but not "the opus functi
 27 September said "ai assisted maps" (`sources/slop-sunday-announcement/`).
 **Inference:** the community's line runs between a model that decides content and a tool a person drives, which is
 research/12's line between categories 3 and 4.
+**Literature (a parallel, not an explanation):** in a 2025 survey of 155 employees of one technology company, asked
+about hypothetical writing with a partner, content contributions earned more authorship credit than form contributions,
+and "AI was assigned less credit for equivalent contributions" than a human partner (He, J., Houde, S. and Weisz, J. D.
+(2025), "Which Contributions Deserve Credit? Perceptions of Attribution in Human-AI Co-Creation", *CHI '25*,
+doi:10.1145/3706598.3713522, abstract p. 1, §3.2 p. 8, §4.2 p. 10, §6 p. 22; full text read). Nothing in the record says
+the community drew its line for this reason.
 
 **On the layout he was plain twice.** **Record:** in October he wrote "again, layout is 100% mine" of the boards shown
 (`sources/staff-chat-october/`, chat-2); on 2 July, "I kind of gave the layout idea to him" (research/16). For Riftwater
