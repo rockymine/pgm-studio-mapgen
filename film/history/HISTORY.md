@@ -1215,19 +1215,26 @@ deterministic and writes no program (research/12).
 
 **Describing work by part and by degree is established.** **Literature (context, not record of events):**
 Parasuraman, Sheridan and Wickens model a task as four stages, acquiring information, analysing it, deciding and
-carrying the decision out, and let each be automated to its own level on a continuum
-from fully manual to fully automatic (Parasuraman, R., Sheridan, T. B. and Wickens, C. D. (2000), "A model for types
-and levels of human interaction with automation", *IEEE Transactions on Systems, Man, and Cybernetics, Part A*, 30(3),
-286–297, doi:10.1109/3468.844354). In game content, Liapis, Smith and Shaker give a small taxonomy of the ways people
-and generators can collaborate (Liapis, A., Smith, G. and Shaker, N. (2016), "Mixed-initiative content creation", in
-Shaker, Togelius and Nelson (eds.), *Procedural Content Generation in Games*, Springer, 195–214,
-doi:10.1007/978-3-319-42716-4_11); Yannakakis, Liapis and Alexopoulos describe a person and a program both taking
-initiative in co-creation (Yannakakis, G. N., Liapis, A. and Alexopoulos, C. (2014), "Mixed-initiative
-co-creativity", *Proceedings of the 9th International Conference on the Foundations of Digital Games*). Each claim
-here rests on the published abstract; no full text was read (research/26). **Inference:** research/12's matrix keeps
-the separation of deciding from carrying out, and adds two things the story needs: a third party, the algorithm that
-fills in from a seed or defaults and is neither person nor model, and the split of one map into seven decisions, so
-that one map can be a person's in its concept and a model's in its terrain (research/26).
+carrying the decision out, and let each be automated to its own level on a continuum from fully manual to fully
+automatic (Parasuraman, R., Sheridan, T. B. and Wickens, C. D. (2000), "A model for types and levels of human
+interaction with automation", *IEEE Transactions on Systems, Man, and Cybernetics, Part A*, 30(3), 286–297,
+doi:10.1109/3468.844354); this rests on the abstract, the full text was not read. For game content, Liapis, Smith and
+Shaker describe "a sliding scale on the type and impact" of the person's and the computer's initiative, from
+computer-aided design, where the person directs and the computer does what it is asked, to interactive evolution,
+where the computer proposes and the person only gives feedback; they add that every mixed-initiative generator built
+so far gave the person "sole responsibility" for what the design is to be and how it is solved (Liapis, A., Smith,
+G. and Shaker, N. (2016), "Mixed-initiative content creation", in Shaker, Togelius and Nelson (eds.), *Procedural
+Content Generation in Games*, Springer, 195–214, doi:10.1007/978-3-319-42716-4_11, §11.1 pp. 195–196, §11.2.1 p. 198,
+§11.5 p. 212; full text read). Yannakakis, Liapis and Alexopoulos define mixed-initiative co-creation as both parties
+contributing proactively, "although the two initiatives do not need to contribute to the same degree", and test it
+with five game designers using Sentient Sketchbook, a map-sketching tool whose suggestions were taken up in 15 of 24
+sessions (Yannakakis, G. N., Liapis, A. and Alexopoulos, C. (2014), "Mixed-initiative co-creativity", *Proceedings
+of the 9th International Conference on the Foundations of Digital Games*, §1, §6.1; full text read). **Inference:**
+research/12's matrix keeps the separation of deciding from carrying out, and adds two things the story needs: a third
+party, the algorithm that fills in from a seed or defaults and is neither person nor model, and the split of one map
+into seven decisions, so that one map can be a person's in its concept and a model's in its terrain. Where a model
+chose what a map was to be, it took the part that Liapis, Smith and Shaker found every generator of 2016 left to the
+person (research/26).
 
 **The question was asked of tools before it was asked of maps.** **Record:** the layout generators of 2025 were built by
 chat models from an algorithm he brought: v0 was asked to "implement this layout generation", and of the Gemini tool he
