@@ -56,3 +56,7 @@ Regel: Einheitliche Grasflächen mit Findlingsgruppen aufbrechen; Vegetation nic
 ## Nach Nachbarn 2 (R2-02)
 Original: "Da muss man dann, wenn überhaupt, so mit Tiefe arbeiten. Also dass da vielleicht der Weg so ein Block tiefer ist und dann so mit Sandsteinstufen am Rand. Also Slabs teilweise."
 Regel: Wege im Sand sind mit Blockwahl allein schwer (Birkenholz zu hell, Erde ähnlich schlecht); besser über Tiefe lösen, z. B. Weg einen Block tiefer mit Sandstein-Slabs am Rand.
+
+## Nach Nachbarn 3 (R2-03)
+Original: "Also hier wäre dann, wenn eher eine klarere Kante zwischen dem Sandabschnitt und dem Grasabschnitt besser. [...] das Gras dann auch logisch [...] eher wirklich an der Kante von dem Grasabschnitt positionieren und nicht so recht in zufälligen Abschnitten."
+Regel: Übergang Gras/Sand mit klarer Kante statt zufälliger Durchmischung am Rand; Material zufällig am Rand zu mischen wirkt unlogisch.
