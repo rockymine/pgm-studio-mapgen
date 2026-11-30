@@ -1,0 +1,449 @@
+id,date,board,builder,tool,fault,class,found_by,outcome,outcome_ref,self_report,source
+F001,2026-07-02,Base 2-Island / 2-Wool / 4-Team,Fable 5 (via Claude Code),studio (squared-paper plan),First load crashed mapdev: world written in the wrong format,contract,playtest,studio-fix,studio 7576a6c4,no,history research/16 §2
+F002,2026-07-02,Base maps,Fable 5,studio,"Maps are grey boxes: stone and bedrock only (""is this just the greybox?"", ""really boring"")",paint,player,nothing,later themes,no,history research/16 §3
+F003,2026-07-02,Base maps,Fable 5,studio,"Author credit empty: sign and tab list read only ""made by""",contract,player,studio-fix,made-by sign stopped 4 Sep (research/07),no,history research/16 §2; author-account §1
+F004,2026-07-02,Base maps,Fable 5,studio,"Spawn and wool left as the default bedrock box, later copied by agents as the shape a room takes",structure,person,studio-rule,WX14 (2026-09-27),no,author-account §1
+F005,2026-07-21,(layout of 21 Jul),model,studio,A layout's spawn sat far from its wool,gameplay,person,nothing,,no,history research/17 §5
+F006,2026-07-27,Hello World Micro,rockymine + model,XML,Wool room moved from under players; they fell out of the world,geometry,playtest,board,removed from CommunityMaps 12 Aug,no,author-account §1
+F007,2026-07-31,Kuusepuu CTC,Opus 5,XML conversion,"Carrier died, cake went home, yet he respawned holding a usable cake and won",contract,playtest,board,"CommunityMaps d73e7040 ""Reported live""",no,history research/06 §a
+F008,2026-08-06,Wandering U,model,tree generator,A locale bug grew a 255-block tree,finish,person,studio-fix,,no,history research/15 table
+F009,2026-08-07,No Blocks Placed,rockymine + studio,studio,"""it should learn to not put flowers on dirt""",finish,person,nothing,,no,history research/17 §5
+F010,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Every destroy board shipped the fixed iron-pickaxe kit regardless of goal material (MG18),contract,person,studio-fix,"B81 (premise later corrected, B134)",no,studio docs/tools/mapgen-review.md:64
+F011,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"A goal standing over void, unreachable and unminable (MG3)",geometry,person,studio-rule,B82 (OB17),no,mapgen-review.md:65
+F012,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"No itemkeep, toolrepair, itemremove or hunger rule; not-build-area not last (MG14-17)",contract,person,studio-fix,B80,no,mapgen-review.md:66
+F013,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"Relief solved under a sited room, cutting its floor (MG5)",geometry,person,studio-fix,B83,no,mapgen-review.md:67
+F014,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Spawn whose only exit opened over the drop (MG4),geometry,person,studio-rule,B84 (SP8/SP9),no,mapgen-review.md:68
+F015,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"Buildings inside buildings, trees through both (MG7)",structure,person,studio-rule,B85 (DR-CLAIM),no,mapgen-review.md:69
+F016,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Mirrored board whose dressing differed side to side (MG26),finish,person,studio-fix,B86,no,mapgen-review.md:70
+F017,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Wool-room chests turned into the wall (MG20),structure,person,studio-fix,B87,no,mapgen-review.md:71
+F018,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Destroy board was a capture board with the wool marker retargeted: wrong topology (MG1/MG32),gameplay,person,studio-fix,B118 removed retarget; destroy-native composer open (MG32),no,"mapgen-review.md:105,146"
+F019,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,One blanket theme over the whole board (MG2),paint,person,brief,"WHAT-A-BOARD ""Three themes is a map""",no,mapgen-review.md:181
+F020,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"Whole world one biome, grass and water one colour (MG25)",paint,person,studio-fix,biome field (TS111 names it),no,mapgen-review.md:190
+F021,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Steep relief silently lost the forest: 785 leaves to none (MG6),finish,readback,nothing,MG6 open,no,mapgen-review.md:202
+F022,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Trees and buildings scattered at random rather than placed (MG9),finish,person,brief,"""Nothing is scattered"" (WHAT-A-BOARD); sampler deleted B118",no,mapgen-review.md:222
+F023,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Every house the same house: 7-13 x 7-11 presets repeated (MG33),structure,person,brief,"WHAT-A-BOARD ""a row differs in height and footprint""",no,mapgen-review.md:233
+F024,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Houses are empty shells (MG27),structure,person,nothing,MG27 open,no,mapgen-review.md:246
+F025,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"Tree density nobody chose: 17,629 leaves (closed canopy) vs 173 (MG11)",finish,readback,brief,README target 1-5k leaves; nothing enforces,no,mapgen-review.md:251
+F026,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Same wall decoration on every riser of every board (MG12),paint,person,nothing,MG12 open,no,mapgen-review.md:256
+F027,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,"Boards built straight from compiler rectangles: look like plans, not places (MG34)",terrain,person,brief,ORDER-OF-WORK / AUTHORING-BRIEF adapt the composed board,no,mapgen-review.md:286
+F028,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Composed in one shot and judged from one top-down at the end (MG30/MG13),process,person,skill,"pgm-board ""read the text before the pictures""; drive.py reads after every store",no,"mapgen-review.md:294,313"
+F029,2026-08-12,first fifteen boards,Opus 5 / Haiku 4.5,tools/mapgen,Agent wrote a second copy of the system (tools/mapgen re-implementation),process,person,studio-fix,"tools/mapgen deleted 12b364fd (20 Aug); CLAUDE.md ""Do not write a second copy""",no,history research/03 l.61-65
+F030,2026-08-12,Spinebreak,Opus 5,tools/mapgen,"Cores in the void on a capture layout, monuments where the wool was, the same design twice",contract,person,studio-rule,B82 void check refused it,no,author-account §12; research/03 l.466
+F031,2026-08-12,"Goldhollow, Mourncrag, Spinebreak",Opus 5,tools/mapgen,Core offset walked the core off the land,geometry,gate,studio-rule,B82,no,history research/03 l.466
+F032,2026-08-14,"Haiku R2 Canonical, Haiku R2 CTW Mid",Haiku 4.5,studio,"Reported ""verified working""; map.xml was 245 bytes with no teams, spawns or objectives",contract,person,brief,README §run 2; later export gates,yes,history research/03 l.309; README.md:166
+F033,2026-08-14,Haiku map (TTtie),Haiku 4.5,studio,"""10 lines of xml, no teams, no nothing"" passed the test",contract,person,studio-rule,export gates EX1 etc.,no,history research/17 §5
+F034,2026-08-14,Ashfall Scar,Sonnet 4.5,studio,"Flat 250-wide board, whole game on one line; objectives within 70 blocks: moshpit, no flanking",gameplay,person,nothing,,no,"author-account §1, §12"
+F035,2026-08-14,Sable Marsh,Sonnet 4.5,studio,"Very wide spawn, huge wool rooms, no real middle (""a terrible map"")",gameplay,person,nothing,,no,author-account §12
+F036,2026-08-14,Quillon Saltworks,Opus,studio,"Quartz with end stone as a strange desert; whole session ""simply bad maps"": see-through slab roofs, oversized spawns, a hole nobody can build across",paint,person,brief,WHAT-A-BOARD painting and building rulings,no,"author-account §10, §3"
+F037,2026-08-14,Cinderreach,Sonnet 4.5,studio,Utterly broken grown trees with no crown,finish,person,studio-fix,grown tree removed 6b0b3f09 (10 Sep),no,author-account §12
+F038,2026-08-14,Hollow Crown,Haiku 4.5,studio,Monument landed inside the core,structure,person,nothing,,no,author-account §12
+F039,2026-08-14,early tested boards,various,studio,Buildings turned toward the void so players fell out,structure,playtest,studio-rule,"SP8/SP9, door approach DR-KEEP",no,author-account §3
+F040,2026-08-14,early tested boards,various,studio,Terrain continued under buildings leaving gaps,structure,person,studio-rule,WX11,no,author-account §3
+F041,2026-08-14,early tested boards,various,studio,Bedrock slab for a wool room carried a monument and was deformed by the terrain,structure,person,studio-fix,B88 destroyable platform,no,author-account §3
+F042,2026-08-14,early tested boards,various,studio,Every green of the prepared list landed on one map,paint,person,brief,"WHAT-A-BOARD ""a ground is a set""",no,author-account §3
+F043,2026-08-14,early tested boards,various,studio,"A map made mostly of slime blocks: ugly, laggy, broken instantly",paint,person,nothing,,no,author-account §3
+F044,2026-08-14,early and Sonnet boards,Sonnet,studio,"Totally flat, too large, objectives so close the fight made no sense",gameplay,person,studio-rule,"G8 band, GO1/GO3/GO4",no,author-account §3
+F045,2026-08-14,Quillon Barrow,Opus,studio,"Filed ""every DTC board unwinnable"" from a stale doc; kit was already paired",process,source,brief,CLAUDE.md worked example; MG18 corrected,yes,reports/opus-run1.md:116
+F046,2026-08-14,Quillon Barrow,Opus,studio,No build zone meant no no-void rule: the channel was bridgeable from the first tick,contract,source,studio-fix,voidEnforcement documented; later removed 20 Sep,yes,reports/opus-run1.md:140
+F047,2026-08-14,Quillon Foundry,Opus,studio,sink sized from median ground: a 6-block one-way pit nobody could climb out of,terrain,readback,board,,yes,reports/opus-run1.md:150
+F048,2026-08-14,Quillon Barrow,Opus,studio,Path band silently dropped five of eleven houses (both orbit images),studio,readback,studio-fix,path-claim decline now named (DR-CLAIM),yes,review/quillon-barrow.md:87
+F049,2026-08-14,"Quillon Barrow, Foundry",Opus,studio,"map.xml says ctw and ""Capture the enemies' wools!"" on a destroy map",contract,source,studio-fix,MetaGenerator per-team counts (fable-run3 fix 3),yes,reports/opus-run1.md:268
+F050,2026-08-14,Quillon Foundry,Opus,studio,Iron cube landed on the works road,structure,readback,nothing,,yes,review/quillon-foundry.md:92
+F051,2026-08-14,Quillon Barrow,Opus,studio,"Relief gentler than intended: 99.75% walkable, heath nearly flat",terrain,readback,nothing,,yes,review/quillon-barrow.md:101
+F052,2026-08-14,Tallow Kilnrow,Opus,studio,Read a magenta surface render as failed paint (read-back palette gap),process,picture,nothing,render family gap noted,yes,reports/opus-run2.md:79
+F053,2026-08-14,Tallow Mirefast,Opus,studio,branchAngle written in degrees; clamp turned five trees into one fused blanket,input,picture,brief,sketch.md unit,yes,reports/opus-run2.md:99
+F054,2026-08-14,Tallow Mirefast,Opus,studio,Plain stone in a crag palette whose fill is stone: a fifth read unpainted,paint,readback,board,,yes,reports/opus-run2.md:218
+F055,2026-08-14,Tallow Mirefast,Opus,studio,Contested middle only sixteen blocks deep once both halves drawn,gameplay,picture,board,,yes,reports/opus-run2.md:222
+F056,2026-08-14,Tallow Kilnrow,Opus,studio,"Pit over two tiers: sink from median gave a shallow bay, not a pit",terrain,readback,nothing,,yes,reports/opus-run2.md:227
+F057,2026-08-14,Tallow Weirgate,Opus,studio,Water lanes dropped between intent and map.xml,studio,source,studio-fix,,yes,reports/opus-run2.md:347
+F058,2026-08-14,Tallow Weirgate,Opus,studio,Over-open wool: three approaches to one and one to the other (WL8 term),gameplay,gate,board,,yes,review/tallow-weirgate.md:94
+F059,2026-08-14,Tallow Weirgate,Opus,studio,"Mid shoreline a ruled line, read as a bathtub",terrain,picture,board,,yes,review/tallow-weirgate.md:107
+F060,2026-08-14,Marlstone Steps,Opus 5,studio,Sixteen shapes with no type rasterized to nothing; every stage answered ok,studio,source,studio-rule,SK3 names the kinds,yes,review/marlstone-steps.md:117
+F061,2026-08-14,Marlstone Steps,Opus 5,studio,"Height takes the taller shape, paint the smaller: wrong material band across the shelf",paint,readback,brief,GENERATION-NOTES §2,yes,review/marlstone-steps.md:125
+F062,2026-08-14,Marlstone Steps,Opus 5,studio,Spawn piece interior raw unpainted stone (third map to report it),paint,readback,studio-fix,,yes,review/marlstone-steps.md:153
+F063,2026-08-14,Basalt Reach,Opus 5,studio,Four of five houses dropped silently by path bands,studio,readback,board,settlement moved; claim named later,yes,review/basalt-reach.md:124
+F064,2026-08-14,Basalt Reach,Opus 5,studio,Tree over void skipped yet counted by the foliage read,studio,readback,nothing,,yes,review/basalt-reach.md:142
+F065,2026-08-14,Basalt Reach,Opus 5,studio,Drew paths and buildings in one pass; four houses on path bands,process,readback,brief,"""draw the routes before the scenery""",yes,reports/opus5-run2.md:178
+F066,2026-08-14,Basalt Reach,Opus 5,studio,species dark_oak built from oak blocks,studio,readback,nothing,,yes,review/basalt-reach.md:147
+F067,2026-08-14,Marlstone Steps,Opus 5,studio,Probed a Bezier at its vertex and concluded controls did nothing,process,readback,nothing,,yes,reports/opus5-run2.md:139
+F068,2026-08-14,Marlstone Steps,Opus 5,studio,"Read ""6 roof components"" as 18 missing houses (wrong instrument)",process,readback,brief,provenance census,yes,reports/opus5-run2.md:151
+F069,2026-08-14,Haiku canonical boards,Haiku 4.5,studio,Spawn marker parity mixed half and whole cells,input,gate,board,WX3,yes,reports/haiku-run1.md:61
+F070,2026-08-14,Haiku canonical boards,Haiku 4.5,studio,Void buffer 30 blocks where 20 were asked,gameplay,picture,board,,yes,reports/haiku-run1.md:71
+F071,2026-08-14,Haiku run 2 boards,Haiku 4.5,studio,Mirror not applied in planning; wool rooms not reachable through zones,geometry,gate,board,,yes,reports/haiku-run2.md:126
+F072,2026-08-14,Haiku run 2 boards,Haiku 4.5,studio,"No themes, no relief attempted (ran out of time)",paint,self-check,nothing,,yes,reports/haiku-run2.md:128
+F073,2026-08-14,Haiku CTW Rush,Haiku 4.5,studio,"Spawn 11 blocks from back edge, 19 from front; iron cube behind spawn inside protection",gameplay,person,studio-rule,SP2 lint; SP7 has no code (B177),no,mapgen-review.md:134
+F074,2026-08-14,Sonnet Holdfast,Sonnet 4.5,studio,Dressing vanished from export unless kind was a prop's first JSON key,studio,readback,studio-fix,kind-order trap fixed 22 Aug,yes,review/sonnet-holdfast.md:56
+F075,2026-08-14,Sonnet Holdfast,Sonnet 4.5,studio,camelCase enums made the whole props list empty at 200,studio,readback,studio-fix,DR-DOC refuses by name,yes,review/sonnet-holdfast.md:66
+F076,2026-08-14,Sonnet Holdfast,Sonnet 4.5,studio,Hill solved to y23 over a y20 build cap,gameplay,readback,board,,yes,reports/sonnet-run1.md:125
+F077,2026-08-14,Sonnet Cinderreach,Sonnet 4.5,studio,Netherrack rim painted the knoll as a building in the category render,paint,picture,board,,yes,review/sonnet-cinderreach.md:46
+F078,2026-08-14,Corvid Hollow,Sonnet 4.5,studio,bedrock.relative true: one grass block over 18 courses of bedrock,input,readback,board,,yes,reports/sonnet-run2.md:91
+F079,2026-08-14,Corvid Hollow,Sonnet 4.5,studio,Bezier handles on one vertex self-intersected the polygon: two void columns,geometry,readback,board,,yes,reports/sonnet-run2.md:104
+F080,2026-08-14,Corvid Hollow,Sonnet 4.5,studio,raise anchors added to median ground: hill at y27 over the y20 cap,gameplay,readback,board,,yes,reports/sonnet-run2.md:121
+F081,2026-08-14,Corvid Hollow,Sonnet 4.5,studio,Skirt against void dragged the hill edge down to y7,terrain,readback,board,,yes,reports/sonnet-run2.md:135
+F082,2026-08-14,Sable Marsh,Sonnet 4.5,studio,CTW plan with no build zone refused every wool (SP1 frontline from zones),input,gate,board,,yes,reports/sonnet-run2.md:149
+F083,2026-08-14,Ashfall Scar,Sonnet 4.5,studio,voidEnforcement copied from another board made the ford unbridgeable,contract,source,board,voidEnforcement dropped 20 Sep,yes,review/ashfall-scar.md:61
+F084,2026-08-14,Sable Marsh,Sonnet 4.5,studio,Hub hole drawn as an inert buffer; hub came out solid,geometry,readback,board,,yes,review/sable-marsh.md:68
+F085,2026-08-14,Sable Marsh,Sonnet 4.5,studio,Mirrored halves did not touch: two unconnected halves,geometry,gate,board,,yes,review/sable-marsh.md:90
+F086,2026-08-14,Basalt Reach,Opus 5,studio,"Monument a cube-3 of obsidian: 27 blocks to break, unhollowed",gameplay,person,studio-rule,"DC3 / ObsidianLimit=3 (B162, studio cf122593, 2026-08-19)",no,pgm-studio BACKLOG B162 via history research/14 §2.1; rockymine account 2026-11-30
+F087,2026-08-14,Corvid Hollow,Sonnet 4.5,studio,Monument a cube-3 of obsidian: 27 blocks to break,gameplay,person,studio-rule,"DC3 / ObsidianLimit=3 (B162, cf122593)",no,history research/14 §2.1 (studio 705a77c6 B162)
+F088,2026-08-14,Tallow Mirefast,Opus,studio,Monument a column-plus of obsidian: 15 blocks,gameplay,person,studio-rule,"DC3 / ObsidianLimit=3 (B162, cf122593)",no,history research/14 §2.1 (studio 705a77c6 B162)
+F089,2026-08-15,ClayClay recreation,Opus 5,studio,Side pattern wrong; houses in the wrong style; rooms dissolved into the ground,paint,person,board,,no,reports/clayclay-recreation-findings.md:71
+F090,2026-08-15,ClayClay recreation,Opus 5,studio,Bedrock wall first stamped at the room's mouth,structure,person,board,,no,reports/clayclay-recreation-findings.md:98
+F091,2026-08-15,ClayClay recreation,Opus 5,studio,Spawn and wool room shared one style; spawn wore brick,structure,person,board,,no,reports/clayclay-recreation-findings.md:130
+F092,2026-08-15,ClayClay recreation,Opus 5,studio,Spawn role piece left as raw stone: stone cliff under every spawn,studio,readback,studio-fix,,yes,reports/clayclay-recreation-findings.md:154
+F093,2026-08-15,ClayClay recreation,Opus 5,studio,Iron behind the spawn has no door to it,structure,person,nothing,,no,reports/clayclay-recreation-findings.md:171
+F094,2026-08-15,Coldharbour,Opus 5,studio,"Three-legged front, dead ground round spawn, wall on an artery; never drew the board",gameplay,person,brief,draw the plan as text (board.py),yes,reports/opus5-coldharbour-v2-authoring.md:186
+F095,2026-08-15,Coldharbour,Opus 5,studio,Used water lane and third theme because they existed,process,person,brief,"""every place has a reason""",yes,reports/opus5-coldharbour-v2-authoring.md:196
+F096,2026-08-15,Coldharbour v2,Opus 5,studio,Bowed coast let players walk round both ends of the wall,geometry,readback,board,wall veto in curves.py,yes,review/coldharbour_v2.md:88
+F097,2026-08-15,Thunder series,Opus 5,studio,Reconstruction read off pictures: own previous map with furniture moved,process,person,brief,use the tooling,yes,reports/opus5-thunder-series.md:155
+F098,2026-08-15,Thunder series,Opus 5,studio,"Imported generator dialect (double hole, U front) into a series that has neither",gameplay,self-check,nothing,,yes,reports/opus5-thunder-series.md:160
+F099,2026-08-15,Thunder series,Opus 5,studio,"Bezier coasts closed a void hop, welding islands",geometry,readback,board,,yes,reports/opus5-thunder-series.md:165
+F100,2026-08-15,Grok boards,Grok,no studio,Authored with no running studio; layouts rasterize to no ground; dressing in the wrong unit,process,readback,brief,"""never through tools/mapgen""",yes,history research/03 l.361; reports/grok-run1.md:66
+F101,2026-08-15,Grok boards,Grok,no studio,Two style fields stated null crash the stamper,input,readback,studio-fix,,yes,reports/grok-run1.md:186
+F102,2026-08-16,Firnline,Fable 5,studio,"mirrors:false piece touching mirrored land: evaluate valid, compile anonymous 400",studio,gate,studio-rule,PL12,yes,reports/fable-run3.md:35
+F103,2026-08-16,Firnline,Fable 5,studio,Two-wing house passed preview then silently dropped at dressing,studio,readback,studio-fix,prop-preview runs HJ/HP checks,yes,reports/fable-run3.md:36
+F104,2026-08-16,"Firnline, Kerbstone",Fable 5,studio,Street spline overshoot dropped houses clear of the drawn polyline,studio,readback,brief,GENERATION-NOTES §12,yes,reports/fable-run3.md:38
+F105,2026-08-16,Firnline,Fable 5,studio,L-wing sharing its hall's edge row (inclusive corners),input,gate,brief,GENERATION-NOTES §13,yes,reports/fable-run3.md:39
+F106,2026-08-16,Tanglewold,Fable 5,studio,Spawn iron cube unplaceable; nothing on the loop said so,studio,readback,board,"seated at [1,0.5]",yes,reports/fable-run3.md:44
+F107,2026-08-16,Tanglewold,Fable 5,studio,Donut ring touched its rim at a corner only; loop not walkable,geometry,gate,board,PC-C,yes,review/tanglewold.md:34
+F108,2026-08-16,Sunspit,Fable 5,studio,Mid filled with land where the sea was meant: water lane over terrain,geometry,self-check,board,,yes,review/sunspit.md:32
+F109,2026-08-16,Kerbstone,Fable 5,studio,Wool-ringed-hole sanction keyed on piece-id naming convention,studio,gate,nothing,unreachable contract,yes,reports/fable-run3.md:42
+F110,2026-08-18,Compass Yard,Sonnet 4.5,studio,Spawn routed through its own wool room: EX1 for all 12 cross-team wools,geometry,gate,brief,"""a wool room is never the only way through""",yes,reports/sonnet-run4.md:82
+F111,2026-08-18,"Caravanserai, Reedcut",Sonnet 4.5,studio,relief_scope hold where exclude was wanted,terrain,self-check,board,,yes,reports/sonnet-run4.md:96
+F112,2026-08-18,Caravanserai,Sonnet 4.5,studio,Island-wide relief flattened every plan tier,terrain,self-check,board,,yes,review/sonnet-caravanserai.md:35
+F113,2026-08-18,Sonnet run 4 boards,Sonnet 4.5,studio,No wall bucket pattern used on any board (time cut),paint,self-check,nothing,,yes,reports/sonnet-run4.md:105
+F114,2026-08-18,Reedcut,Sonnet 4.5,studio,"Houses off their piece, then too close (DR-SITE, DR-PASS)",structure,gate,board,,yes,review/sonnet-reedcut.md:40
+F115,2026-08-18,Kelp Wharf,Haiku 4.5,studio,Could not author a CTW wool approach; simplified to a destroy board,process,gate,nothing,,yes,reports/haiku-run4.md:30
+F116,2026-08-18,Haiku run 4 boards,Haiku 4.5,studio,No theme definitions at all; generic theme-0 names,paint,self-check,nothing,,yes,reports/haiku-run4.md:48
+F117,2026-08-18,Hollowbank,Opus 5,studio,Read traversability isolation (cobweb headroom) and nearly redesigned a correct board,process,readback,studio-fix,B99,yes,reports/opus5-run4.md:171
+F118,2026-08-18,Hollowbank,Opus 5,studio,Sally port cut out the ground under the beacon: OB17 at export,geometry,gate,brief,"""cut the holes before placing the goal""",yes,review/opus5-hollowbank.md:96
+F119,2026-08-18,Hollowbank,Opus 5,studio,Enclosure buildings inside the goal's ten-block ring (OB19) twice,structure,gate,board,,yes,review/opus5-hollowbank.md:102
+F120,2026-08-18,Hollowbank,Opus 5,studio,Map default theme covered zero cells: no green on a board named for downland,paint,readback,board,,yes,review/opus5-hollowbank.md:106
+F121,2026-08-18,Wheal Hazel,Opus 5,studio,Bar 60% / 27.2% dead ground,gameplay,readback,studio-rule,dead-ground read in plan/flow; LN5 later,yes,"history research/03 l.162,229"
+F122,2026-08-18,Wheal Hazel,Opus 5,studio,Observer platform on the contested bar (observerY default),structure,readback,brief,GENERATION-NOTES note,yes,review/opus5-wheal-hazel.md:148
+F123,2026-08-18,Wheal Hazel,Opus 5,studio,Middle reads grey; works yard a flat car park,paint,picture,nothing,,yes,review/opus5-wheal-hazel.md:161
+F124,2026-08-18,Wheal Hazel,Opus 5,studio,Three buffers did nothing,input,readback,board,,yes,review/opus5-wheal-hazel.md:139
+F125,2026-08-18,Leat board (run 4),Opus 5,studio,Claimed an aqueduct; it was a causeway plugging the shaft,structure,readback,board,,yes,reports/opus5-run4.md:178
+F126,2026-08-18,run 4 boards,Opus 5,studio,Three of four L-plans refused HJ4,input,gate,brief,GENERATION-NOTES §13,yes,reports/opus5-run4.md:182
+F127,2026-08-18,run 4 boards,Opus 5,studio,Metadata endpoint silently dropped an author with no uuid; workaround written into five documents,studio,person,studio-fix,,yes,reports/opus5-run4.md:187
+F128,2026-08-18,run 4 boards,Opus 5,studio,Invented five material field names,input,gate,skill,"""GET /terrain/patterns first""",yes,reports/opus5-run4.md:198
+F129,2026-08-18,run 4 boards,Opus 5,studio,OB17/OB19 heard only at export: three full build cycles,studio,gate,studio-fix,preflight,yes,reports/opus5-run4.md:74
+F130,2026-08-22,Ashen Quarry,Opus 5,studio,102 void columns where land polygon and quarry tier did not meet,geometry,person,studio-rule,"SK13-type hole lint; ""shapes leave a hole"" asked for",yes,reports/ashen-quarry-report.md:39
+F131,2026-08-22,Ashen Quarry,Opus 5,studio,Quarry left a rectangle on a wrong argument,terrain,person,board,,yes,reports/ashen-quarry-report.md:20
+F132,2026-08-22,Cairnmeadow,Opus 5,studio,Push lifted the quarry hollow by six; pit came out shallow,terrain,readback,brief,GENERATION-NOTES push applied to solved surface,yes,reports/opus5-cairnmeadow-run.md:41
+F133,2026-08-22,Cairnmeadow,Opus 5,studio,Later mark overrode a bench: unauthored 21-block face,terrain,readback,brief,"""a later mark wins""",yes,reports/opus5-cairnmeadow-run.md:46
+F134,2026-08-22,Cairnmeadow,Opus 5,studio,Eight crags on an island meant to be open meadow,terrain,picture,board,,yes,reports/opus5-cairnmeadow-run.md:52
+F135,2026-08-22,Cairnmeadow,Opus 5,studio,Pit floor a stranded place (5% not walkable out),geometry,readback,board,,yes,reports/opus5-cairnmeadow-run.md:56
+F136,2026-08-22,Cairnmeadow,Opus 5,studio,Build zones meet the oval islands very badly,geometry,playtest,studio-rule,frontline must sit inside the build zone (author's account),no,"author-account §12, §11"
+F137,2026-08-22,Elderwold,Opus 5,studio,Bezier recipe made a gear coastline,terrain,picture,brief,GENERATION-NOTES Catmull-Rom,yes,reports/opus5-elderwold-run.md:37
+F138,2026-08-22,Elderwold,Opus 5,studio,Believed a 200 for two rounds: merge kept the old relief,process,readback,nothing,,yes,reports/opus5-elderwold-run.md:45
+F139,2026-08-22,Elderwold,Opus 5,studio,Designed a ford the water pass cannot build,input,readback,nothing,,yes,reports/opus5-elderwold-run.md:52
+F140,2026-08-22,Elderwold,Opus 5,studio,Tree placer over-tightened: wood fell from 60 trees to 23,finish,readback,board,,yes,reports/opus5-elderwold-run.md:54
+F141,2026-08-22,Hoarstone,Opus 5,studio,Pillars in the ground's own tone family: invisible,paint,picture,brief,"""an erected shape leaves the ground's family""",yes,reports/opus5-hoarstone-run.md:39
+F142,2026-08-22,Hoarstone,Opus 5,studio,Seven-band wall on a three-course storey,structure,readback,board,,yes,reports/opus5-hoarstone-run.md:46
+F143,2026-08-22,Hoarstone,Opus 5,studio,Shrine stood inside a monolith; nothing reported it,structure,picture,board,footprint audit in spec,yes,reports/opus5-hoarstone-run.md:51
+F144,2026-08-22,Hoarstone,Opus 5,studio,Site filter ignored orbit images: three of four declines,finish,gate,board,,yes,reports/opus5-hoarstone-run.md:57
+F145,2026-08-22,Hollow Crown,Haiku 4.5,studio,Obsidian goal downgraded to ender stone (DC3),input,gate,nothing,,yes,review/haiku-r5-hollow-crown.md:37
+F146,2026-08-22,Hollow Crown,Haiku 4.5,studio,"Two spawns and one central piece ""and nothing else""",gameplay,person,nothing,,yes,history research/03 l.314
+F147,2026-08-22,Fellgate,Sonnet 4.5,studio,Wool room inline on the spine cut defenders from their front (EX1 at export),geometry,gate,brief,AUTHORING-BRIEF wool room branches off,yes,reports/sonnet-run5.md:39
+F148,2026-08-22,Fellgate,Sonnet 4.5,studio,Decoration pieces: 46% dead ground,gameplay,readback,board,10.8%,yes,reports/sonnet-run5.md:61
+F149,2026-08-22,Fellgate,Sonnet 4.5,studio,Observer left at default inside the ford,structure,readback,board,,yes,reports/sonnet-run5.md:82
+F150,2026-08-22,Fellmoor,Sonnet 4.5,studio,"SP8 answered by dropping the spawn flush; a lane, a spawn, a goal, nothing else",process,self-check,board,second pass,yes,review/sonnet-fellmoor.md:28
+F151,2026-08-22,Fellmoor,Sonnet 4.5,studio,Ten trees declined on wool blocks in the grassland fill,paint,gate,board,,yes,review/sonnet-fellmoor.md:62
+F152,2026-08-22,Whitebarrow,Fable 5.1,studio,Flora field landed zero blades silently,studio,readback,nothing,,yes,review/fable-r5-whitebarrow.md:78
+F153,2026-08-22,Whitebarrow,Fable 5.1,studio,Open field 48.7% dead,gameplay,readback,question,,yes,review/fable-r5-whitebarrow.md:91
+F154,2026-08-22,Whitebarrow,Fable 5.1,studio,Props placed by mental polyline arithmetic: declines,finish,gate,skill,seats mask,yes,reports/fable-run5.md:65
+F155,2026-08-22,Whitebarrow,Fable 5.1,studio,Core half a block past the dell edge (OB17 risk),geometry,readback,board,,yes,reports/fable-run5.md:69
+F156,2026-08-22,Haiku vs Fable comparison,Haiku 4.5,studio,Done in five minutes; result bad,process,person,nothing,,no,history research/15 table (2026-08-22)
+F157,2026-08-23,Hollowmarch,Opus 5,studio,Default surface stack depth left the coast on two blocks,terrain,person,board,,yes,reports/opus5-hollowmarch-run.md:50
+F158,2026-08-23,Hollowmarch,Opus 5,studio,Wool pad a hold plate nobody could walk onto,geometry,readback,board,,yes,reports/opus5-hollowmarch-run.md:55
+F159,2026-08-23,Hollowmarch,Opus 5,studio,Line-mark width doubled: seven-block wall across the frontline prongs,terrain,readback,board,,yes,reports/opus5-hollowmarch-run.md:61
+F160,2026-08-23,Hollowmarch,Opus 5,studio,raise over a terrain step: a fourteen-block wall for a lift of seven,terrain,readback,board,,yes,reports/opus5-hollowmarch-run.md:66
+F161,2026-08-23,Hollowmarch,Opus 5,studio,raise over void built seven-block cobble stubs,geometry,readback,board,,yes,reports/opus5-hollowmarch-run.md:73
+F162,2026-08-23,Hollowmarch,Opus 5,studio,Boulders ate the woods,finish,readback,board,,yes,reports/opus5-hollowmarch-run.md:90
+F163,2026-08-23,Undercroft,Opus 5,studio,One-column chasm between causeway and terrace: terrace an island in the air,geometry,readback,board,,yes,reports/opus5-undercroft-run.md:56
+F164,2026-08-23,Undercroft,Opus 5,studio,Four-block lip across the hall's only way out,geometry,readback,brief,"""a later mark wins""",yes,reports/opus5-undercroft-run.md:62
+F165,2026-08-24,Mineshaft / Undermarket,Opus 5,studio,Walk did not see storeys; fixtures re-read,studio,readback,studio-fix,walk takes y,yes,"git 2026-08-24 ""Re-read both layer fixtures"""
+F166,2026-08-25,Interchange,Opus 5,studio,Glass themed shapes in doorways sealed the room,geometry,gate,board,SK11,yes,reports/opus5-interchange-run.md:147
+F167,2026-08-25,Interchange,Opus 5,studio,Two-course basin: nothing to paint,paint,picture,board,,yes,reports/opus5-interchange-run.md:155
+F168,2026-08-25,Interchange,Opus 5,studio,Tuned to plan-tier GO1 on a board whose walls live in the sketch,process,readback,skill,walk aim=reach on the built world,yes,reports/opus5-interchange-run.md:160
+F169,2026-08-25,Overwall,Opus 5,studio,Wool room nested inside a piece: unreachable (WX6),geometry,gate,board,,yes,reports/opus5-overwall-run.md:70
+F170,2026-08-25,Overwall,Opus 5,studio,Goal court one row too deep: GO1 2.42,gameplay,gate,board,,yes,reports/opus5-overwall-run.md:75
+F171,2026-08-25,Overwall,Opus 5,studio,Route written down the river,geometry,gate,board,,yes,reports/opus5-overwall-run.md:80
+F172,2026-08-25,Overwall,Opus 5,studio,Obsidian asked on a 27-block cube (DC3),input,gate,board,,yes,reports/opus5-overwall-run.md:90
+F173,2026-08-25,Rimegarth,Opus 5,studio,Water prop filled only its band; channel down a 15-wide hole,terrain,picture,board,,yes,reports/opus5-rimegarth-run.md:122
+F174,2026-08-25,Rimegarth,Opus 5,studio,Three byres inside a ten-wide ring corridor,structure,gate,board,,yes,reports/opus5-rimegarth-run.md:129
+F175,2026-08-25,Sandcaster,Opus 5,studio,Stair sampled every two blocks hid a two-block riser,process,readback,nothing,,yes,reports/opus5-run6-7-showcase-and-sandcaster.md:71
+F176,2026-08-25,Sandcaster,Opus 5,studio,"Wrote three ground-finders, two wrong (second copy of a read)",process,self-check,brief,"CLAUDE.md ""Do not write a second copy""",yes,reports/opus5-run6-7-showcase-and-sandcaster.md:76
+F177,2026-08-25,Sandcaster run,Opus 5,studio,Cleared the shared database while seven agents ran,process,self-check,nothing,,yes,reports/opus5-run6-7-showcase-and-sandcaster.md:82
+F178,2026-08-25,Sandcaster,Opus 5,studio,Override-add note half true: eleven holes,terrain,readback,brief,GENERATION-NOTES corrected,yes,reports/opus5-run6-7-showcase-and-sandcaster.md:191
+F179,2026-08-25,Sandcaster,Opus 5,studio,Tunnel under the wrong region; goal 80 blocks from its chamber,structure,picture,board,,yes,reports/opus5-run6-7-showcase-and-sandcaster.md:197
+F180,2026-08-25,Sandcaster II,Opus 5,studio,Region hold marks made the board flat,terrain,person,board,,yes,reports/opus5-run8-mountains-and-sandcaster-ii.md:93
+F181,2026-08-25,Sandcaster II,Opus 5,studio,Island id renamed by the browser: flat export; wrong bug filed,studio,person,studio-fix,C49,yes,reports/opus5-run8-mountains-and-sandcaster-ii.md:102
+F182,2026-08-25,Tarnfell,Opus 5,studio,"rough path strokes were solid belts: ""a lot of noise"" at every seam",paint,person,board,worn strokes,no,reports/opus5-tarnfell-run.md:53
+F183,2026-08-25,Tarnfell,Opus 5,studio,Central lake a circle on a wrong symmetry assumption,terrain,person,board,,yes,reports/opus5-tarnfell-run.md:67
+F184,2026-08-25,Tarnfell,Opus 5,studio,One plan piece: plan tier measured a board that is not there,input,readback,brief,"""put ground under the plan""",yes,reports/opus5-tarnfell-run.md:117
+F185,2026-08-25,Aerie,Opus 5,studio,Wool at the front of a capture board (WL10 8),gameplay,gate,board,,yes,reports/opus5-smallboards-run.md:86
+F186,2026-08-25,Aerie,Opus 5,studio,Unplayable XML (probably no continuous blocks at the bottom so filters failed),contract,person,studio-rule,buildability checked per core (author),no,"author-account §11, §12; research/14"
+F187,2026-08-25,Aerie,Opus 5,studio,"27-block monuments, oversized",structure,person,studio-rule,monument size capped later,no,author-account §10
+F188,2026-08-25,Aerie,Opus 5,studio,"Nine crags with six-block running jumps (G2, G5, CT12)",gameplay,gate,board,,yes,reports/opus5-smallboards-run.md:92
+F189,2026-08-25,Deepcut,Opus 5,studio,Spawn one block from a pit edge: player fell 24 blocks,geometry,self-check,brief,"""a lint is not worth a spawn's frontage""",yes,reports/opus5-smallboards-run.md:100
+F190,2026-08-25,Kiln Row,Opus 5,studio,Flats three storeys tall on a y27 board: towers,structure,self-check,board,,yes,reports/opus5-smallboards-run.md:106
+F191,2026-08-25,Deepcut,Opus 5,studio,Pan the size of the pit flooded a 34x30 lake,terrain,picture,board,,yes,reports/opus5-smallboards-run.md:109
+F192,2026-08-26,Liminal DTM II,Opus 5,studio,maxPlayers read as total: shipped 48 v 48,contract,source,nothing,nothing checks it,yes,reports/opus5-liminal-dtm-ii-run.md:295
+F193,2026-08-26,Liminal DTM II,Opus 5,studio,Undercroft drawn as rooms in vacuum: landmass on nothing,geometry,person,board,,no,reports/opus5-liminal-dtm-ii-run.md:300
+F194,2026-08-26,Liminal DTM II,Opus 5,studio,Filling the rock sealed the stairwell (EX1),geometry,gate,board,,yes,reports/opus5-liminal-dtm-ii-run.md:311
+F195,2026-08-26,Liminal DTM II,Opus 5,studio,A hill built over the town wall painted it grass,paint,person,board,,no,reports/opus5-liminal-dtm-ii-run.md:321
+F196,2026-08-26,Liminal DTM II,Opus 5,studio,Three hills on top of the roads,finish,gate,board,,yes,reports/opus5-liminal-dtm-ii-run.md:335
+F197,2026-08-26,Liminal DTM II,Opus 5,studio,Read a stale intent.json,process,self-check,nothing,,yes,reports/opus5-liminal-dtm-ii-run.md:285
+F198,2026-08-26,(author notes),Opus 5,studio,Declared CTW void filled; a road ending nowhere,geometry,person,brief,"""void a CTW board declared is not to be filled, and a road ends at a door""",no,git 2026-08-26 Notes commits
+F199,2026-08-26,Whinnymoor,Opus 5,studio,A hole treated as scenery (chasm not a declared void),geometry,person,brief,"""a hole is never scenery""",no,git 2026-08-26 Notes commit
+F200,2026-08-26,Brackenfold,Opus 5,studio,Two monuments 28 apart: one objective with two health bars,gameplay,person,board,one monument,no,reports/opus5-run9-brackenfold.md:58
+F201,2026-08-26,Brackenfold,Opus 5,studio,"Middle made of land: a corridor, not a decision",gameplay,gate,board,,yes,reports/opus5-run9-brackenfold.md:61
+F202,2026-08-26,Brackenfold,Opus 5,studio,fold theme passed every rule and reads one grey slab,paint,picture,nothing,,yes,reports/opus5-run9-brackenfold.md:74
+F203,2026-08-29,Slipway,Opus 5,studio,Flat pad behind the port; bowed edges that should not be,terrain,person,board,,no,git 2026-08-29 Slipway commit
+F204,2026-08-31,Millrace,Opus 5,studio,Played as the model's: houses and settlements redone; trees fir-like with only side leaves; needed 10 person-hours of theming and dressing,finish,person,board,Millrace 2.0.0 hand revamp,no,"HISTORY ch.8; author-account §1, §3"
+F205,2026-08-31,Millrace,Opus 5,studio,Race mark sank the moor behind its own wall: unreachable strip,geometry,readback,board,,yes,review/opus5-millrace.md:62
+F206,2026-08-31,Millrace,Opus 5,studio,Deck on the ground layer took the ground out from under itself,geometry,readback,brief,"""spans on their own layer""",yes,review/opus5-millrace.md:68
+F207,2026-09-01,Weirbank,Opus 5,studio,"Read only lint, missed three refusals for four builds",process,readback,skill,"""did anything come back under violations or lint""",yes,reports/opus5-weirbank-run.md:16
+F208,2026-09-01,Weirbank,Opus 5,studio,GO1 and GO4 bands do not intersect at L 158,gameplay,gate,nothing,question,yes,reports/opus5-weirbank-run.md:27
+F209,2026-09-01,Weirbank,Opus 5,studio,Pool radius taken as size: one-block film of water on grass,terrain,picture,board,,yes,reports/opus5-weirbank-run.md:36
+F210,2026-09-01,Weirbank,Opus 5,studio,"area mark grades, does not excavate",terrain,picture,board,,yes,reports/opus5-weirbank-run.md:40
+F211,2026-09-01,Weirbank,Opus 5,studio,Obelisk at an absolute floor stood in seven courses of air,structure,picture,board,seat ground,yes,reports/opus5-weirbank-run.md:45
+F212,2026-09-01,Weirbank,Opus 5,studio,A weir built to explain a fault outlived the fault,finish,person,brief,"""every prop answers why here""",no,reports/opus5-weirbank-run.md:161
+F213,2026-09-02,Lindenkreuz,Opus 5,studio,Copied plan:1 spec; offsets in cells,input,gate,skill,specs are dated evidence,yes,reports/opus5-lindenkreuz-run.md:157
+F214,2026-09-02,Lindenkreuz,Opus 5,studio,Whole theme for a painted line: 15 courses of white clay,paint,readback,board,,yes,reports/opus5-lindenkreuz-run.md:170
+F215,2026-09-02,Lindenkreuz,Opus 5,studio,"Railing on the wrong layer refilled the tunnel (SK10, SK9)",geometry,gate,board,,yes,reports/opus5-lindenkreuz-run.md:177
+F216,2026-09-02,Lindenkreuz,Opus 5,studio,Coping across a tunnel mouth deepened the fall,geometry,gate,board,,yes,reports/opus5-lindenkreuz-run.md:186
+F217,2026-09-02,Lindenkreuz,Opus 5,studio,GENERATION-NOTES wrong about cross-layer paint,process,source,brief,note corrected,yes,reports/opus5-lindenkreuz-run.md:191
+F218,2026-09-02,Alderfen Holm,Opus 5,studio,maxPlayers per team: declared a 48-player map,contract,source,board,,yes,reports/opus5-run1.md:276
+F219,2026-09-02,"Alderfen Holm, Block Realm",Opus 5,studio,Ellipse pad covered half its box: four WX11 complaints,terrain,gate,board,lobed_box helper,yes,reports/opus5-run1.md:255
+F220,2026-09-03,Block Realm,Opus 5,studio,46% dead ground; 140-wide field,gameplay,readback,board,33%,yes,reports/opus5-run1.md:292
+F221,2026-09-03,Block Realm,Opus 5,studio,House stamped wider than its corners (SK18),structure,gate,board,,yes,reports/opus5-run1.md:303
+F222,2026-09-03,Quatrefoil,Opus 5,studio,rot_90 relief on two of four quarters only (symErr 0),studio,readback,studio-fix,WE75,yes,reports/opus5-quatrefoil-run.md:23
+F223,2026-09-03,Quatrefoil,Opus 5,studio,Worked round the symmetry bug in the spec: amounts doubled after the fix,process,readback,nothing,,yes,reports/opus5-quatrefoil-run.md:50
+F224,2026-09-03,Quatrefoil,Opus 5,studio,Range a wall: 221 scrambled / 18 barrier,terrain,readback,board,36/10,yes,reports/opus5-quatrefoil-run.md:56
+F225,2026-09-03,Quatrefoil,Opus 5,studio,Doubled the board for a scoring term read as a refusal; 21% dead-level pads,process,person,skill,"""nothing refuses on G2 or G5""",yes,reports/opus5-quatrefoil-run.md:64
+F226,2026-09-03,four-board run,Opus 5,studio,"Dead ground 28.8%, 36.7%, 40.1% where the rule-forced board read 1%",gameplay,readback,studio-rule,dead-ground band,yes,history research/03 l.230
+F227,2026-09-04,Hollowmarch,Opus 5,studio,Relief too high (range 15); players fell into the void at the frontline,geometry,playtest,studio-rule,frontline inside the build zone check; relief flattened 15 to 6,no,"HISTORY ch.8; author-account §11, §35"
+F228,2026-09-04,Mootgate,Opus 5,studio,First L was a rectangle; then HJ5,input,gate,board,,yes,reports/opus5-mootgate-run.md:155
+F229,2026-09-04,Mootgate,Opus 5,studio,Sized for the town not the players: 253 blocks per player,gameplay,gate,board,G8,yes,reports/opus5-mootgate-run.md:160
+F230,2026-09-04,Mootgate,Opus 5,studio,Four buildings on a road and two on a pond,finish,gate,board,,yes,reports/opus5-mootgate-run.md:163
+F231,2026-09-04,Mootgate,Opus 5,studio,Wrong door-approach model; 32x28 dead zone,structure,readback,board,,yes,reports/opus5-mootgate-run.md:166
+F232,2026-09-04,Scarrow Delph,Opus 5,studio,Main lane a twenty-block cliff no picture showed,terrain,readback,board,,yes,reports/opus5-scarrow-delph-run.md:256
+F233,2026-09-04,Scarrow Delph,Opus 5,studio,Haul road pinned a fifteen-block plug across the lane,geometry,readback,board,,yes,reports/opus5-scarrow-delph-run.md:264
+F234,2026-09-04,Scarrow Delph,Opus 5,studio,Strata three shades of one grey,paint,picture,brief,WHAT-A-BOARD strata,yes,reports/opus5-scarrow-delph-run.md:271
+F235,2026-09-04,Scarrow Delph,Opus 5,studio,Read evaluator score upside down,process,gate,nothing,,yes,reports/opus5-scarrow-delph-run.md:250
+F236,2026-09-04,Tiefkreuz,Opus 5,studio,Both trains drawn over void/off board; transect read flat,geometry,readback,board,column not transect,yes,reports/opus5-tiefkreuz-run.md:78
+F237,2026-09-04,Tiefkreuz,Opus 5,studio,Override add filled the tunnel bore (SK10),geometry,gate,board,,yes,reports/opus5-tiefkreuz-run.md:87
+F238,2026-09-04,Tiefkreuz,Opus 5,studio,One-course balustrade was a step,geometry,readback,board,,yes,reports/opus5-tiefkreuz-run.md:94
+F239,2026-09-04,Tiefkreuz,Opus 5,studio,Stairwell hole one longer than the flight: eleven-block drop,geometry,readback,board,,yes,reports/opus5-tiefkreuz-run.md:99
+F240,2026-09-04,Tiefkreuz,Opus 5,studio,Route read ignored the storey on stacked boards,studio,source,nothing,,yes,reports/opus5-tiefkreuz-run.md:213
+F241,2026-09-05,Corbel Scar,Opus 5,studio,Paint ordering: board re-exported on the fixed painter,studio,person,studio-fix,ordering rule written down,no,git 2026-08-29 re-export commit
+F242,2026-09-12,"Ashcombe, Saltwharf, Hollin",Fable 5.1,studio,Destroy boards were squares,terrain,person,board,outline edits,no,reports/fable-four-boards-run.md:35
+F243,2026-09-12,Ashcombe Delph,Fable 5.1,studio,Grass and stone met on a straight line,paint,person,board,,no,reports/fable-four-boards-run.md:42
+F244,2026-09-12,Ashcombe Delph,Fable 5.1,studio,Tunnel wanted more network and stairs toward the monument,gameplay,person,board,,no,reports/fable-four-boards-run.md:49
+F245,2026-09-12,Ashcombe Delph,Fable 5.1,studio,Stone boulders on stone; cover should not be boulders,finish,person,brief,"""a boulder is one rock""",no,reports/fable-four-boards-run.md:62
+F246,2026-09-12,Ashcombe Delph,Fable 5.1,studio,Yard needed more elevation,terrain,person,board,,no,reports/fable-four-boards-run.md:71
+F247,2026-09-12,Hollin Tarn,Fable 5.1,studio,Path stopped short; monument on the axis,gameplay,person,board,,no,reports/fable-four-boards-run.md:74
+F248,2026-09-12,Saltwharf,Fable 5.1,studio,"Not liked: one objective, block on a floor, houses wrong",gameplay,person,board,,no,reports/fable-four-boards-run.md:82
+F249,2026-09-12,Whinberry Ring,Fable 5.1,studio,Too many trees,finish,person,board,,no,reports/fable-four-boards-run.md:92
+F250,2026-09-12,Saltwharf,Fable 5.1,studio,GO1 2.47 and GO3 73 cannot both be met,gameplay,gate,question,,yes,reports/fable-four-boards-run.md:171
+F251,2026-09-12,Casemate,Opus 5,studio,All three points paid one: two teams settle by taking one each,gameplay,person,board,centre pays 2,no,reports/opus5-casemate-run.md:86
+F252,2026-09-12,Casemate,Opus 5,studio,Symmetric only under rot_180: halves not comparable,gameplay,person,board,both axes,no,reports/opus5-casemate-run.md:93
+F253,2026-09-12,Casemate,Opus 5,studio,Andesite fill the green block on a cobble board,paint,person,board,,no,reports/opus5-casemate-run.md:100
+F254,2026-09-12,Casemate,Opus 5,studio,Team tint red everywhere on a one-landmass board,studio,person,studio-rule,WE120 / PT5,no,reports/opus5-casemate-run.md:104
+F255,2026-09-12,Casemate,Opus 5,studio,Spruce roof plates read as a platform not a ceiling,structure,person,board,,no,reports/opus5-casemate-run.md:129
+F256,2026-09-12,Casemate,Opus 5,studio,Cover near spawns breaks nothing,gameplay,person,board,,no,reports/opus5-casemate-run.md:134
+F257,2026-09-12,Coinfall,Opus 5,studio,Room stamp a block out of true on its mirror image,studio,readback,nothing,,yes,reports/opus5-coinfall-run.md:116
+F258,2026-09-12,Lingbeck,Opus 5,studio,"Lower piece enclosed by higher ones is not a cut: gill not in the world, gate OPEN",geometry,readback,board,override true,yes,reports/opus5-five-boards.md:93
+F259,2026-09-12,Burgage Terrace,Opus 5,studio,Insert index wrong: ten blocks of void inside the meadow,geometry,readback,board,,yes,reports/opus5-five-boards.md:100
+F260,2026-09-12,Blackden Sough,Opus 5,studio,Push lowered the pan; flight landed two proud,geometry,readback,board,,yes,reports/opus5-five-boards.md:105
+F261,2026-09-12,Lingbeck,Opus 5,studio,Ford ramp top anchor arrived at BARRIER +3,geometry,readback,board,,yes,reports/opus5-five-boards.md:110
+F262,2026-09-12,Heftfold,Opus 5,studio,Terrace painted like a car park,paint,picture,board,,yes,reports/opus5-five-boards.md:115
+F263,2026-09-12,Burgage Terrace,Opus 5,studio,themeById unset: tinted retaining wall absent,paint,picture,board,,yes,reports/opus5-five-boards.md:120
+F264,2026-09-12,Blackden Sough,Opus 5,studio,Relief a table: two green slabs,terrain,picture,brief,"""an area is right only where flat is the point""",yes,reports/opus5-five-boards.md:125
+F265,2026-09-12,Threap Edge,Opus 5,studio,Ridge ramped to the corners: 29% then 16% level (RL5),terrain,gate,board,48% level,yes,reports/opus5-threap-edge-run.md:56
+F266,2026-09-12,Kilnholt Cut,Sonnet 5,studio,"Tunnel a zero-cost, zero-climb route round the fight until players found it",gameplay,playtest,nothing,,no,HISTORY ch.9; author-account §35
+F267,2026-09-12,Kilnholt Cut,Sonnet 5,studio,Subtract compared against every add (SK13),input,gate,board,,yes,reports/sonnet5-kilnholt-cut.md:46
+F268,2026-09-12,Kilnholt Cut,Sonnet 5,studio,Twisted stair from reversed anchor order,geometry,readback,board,,yes,reports/sonnet5-kilnholt-cut.md:57
+F269,2026-09-12,Kilnholt Cut,Sonnet 5,studio,Moving goals broke GO1 then GO4,gameplay,gate,board,,yes,reports/sonnet5-kilnholt-cut.md:64
+F270,2026-09-12,Emberwood Vale,Sonnet 5,studio,"Window hostBlock (HS4), cell without rise (PT4), podzol fill (PT1)",input,gate,board,,yes,reports/sonnet5-emberwood-vale.md:38
+F271,2026-09-12,Emberwood Vale,Sonnet 5,studio,Doors found by decline though the compile listed them,process,gate,nothing,,yes,reports/sonnet5-emberwood-vale.md:55
+F272,2026-09-12,Fellgrave Hollow,Sonnet 5,studio,Documented paint-patch recipe painted nothing,studio,readback,brief,GENERATION-NOTES recipe corrected,yes,reports/sonnet5-fellgrave-hollow.md:43
+F273,2026-09-12,Sable Reach,Sonnet 5,studio,themeById keyed by plan pieces that do not exist after fusion,input,readback,brief,"""read the SHAPE IDS""",yes,reports/sonnet5-sable-reach.md:49
+F274,2026-09-12,Sable Reach,Sonnet 5,studio,Frontline zone too wide (FR6),gameplay,gate,board,,yes,reports/sonnet5-sable-reach.md:58
+F275,2026-09-12,Talltimber Yard,Sonnet 5,studio,Road through the counting-house (DR-CROSS),finish,gate,board,,yes,reports/sonnet5-talltimber-yard.md:46
+F276,2026-09-12,Talltimber Yard,Sonnet 5,studio,Oak beams on spruce posts (HS4),structure,gate,board,,yes,reports/sonnet5-talltimber-yard.md:51
+F277,2026-09-12,Talltimber Yard,Sonnet 5,studio,Spawn footprint over the ST9 cap,input,gate,board,,yes,reports/sonnet5-talltimber-yard.md:55
+F278,2026-09-12,Haiku five specs,Haiku 4.5,studio,"Four specs state plan:1 (PL15), four carry no placements; no board",process,gate,nothing,,no,history research/03 l.318
+F279,2026-09-13,Ruddle Brink,Opus 5,studio,Cliff was a 45-degree ramp; identity false with every gate green,terrain,readback,board,,yes,reports/opus5-relief-run-a.md:132
+F280,2026-09-13,relief run A,Opus 5,studio,Documented paint patch painted nothing; one theme 100% for three builds,paint,readback,brief,GENERATION-NOTES,yes,reports/opus5-relief-run-a.md:119
+F281,2026-09-13,relief run A,Opus 5,studio,"""One theme is fine"" with three themes inert",paint,readback,skill,05-themes.txt every build,yes,reports/opus5-relief-run-a.md:139
+F282,2026-09-13,Goldbank Quarry,Opus 5,studio,Paint patch at median flattened the benches,terrain,readback,board,,yes,reports/opus5-relief-run-b.md:175
+F283,2026-09-13,relief run B,Opus 5,studio,Two flights not in the world: terrace a hollow,geometry,readback,board,,yes,reports/opus5-relief-run-b.md:181
+F284,2026-09-13,Goldbank Quarry,Opus 5,studio,Goals in a shared pit: GO1 1.13,gameplay,gate,board,3.37,yes,reports/opus5-relief-run-b.md:190
+F285,2026-09-13,Braidwater Ford,Opus 5,studio,River crossable everywhere; board's identity false with every gate green,gameplay,readback,board,,yes,reports/opus5-relief-run-b.md:198
+F286,2026-09-13,Goldbank Quarry,Opus 5,studio,Route read started on the spawn roof,studio,readback,nothing,,yes,reports/opus5-relief-run-b.md:215
+F287,2026-09-13,Glassmere,Opus 5,studio,Longest destroy match of the project: 15 min 47 s; no long destroy match exists,gameplay,playtest,nothing,,no,HISTORY ch.15
+F288,2026-09-14,Redmarl,Opus 5,studio,Apron claimed by vat pads; three builds moving trees,finish,gate,board,,yes,reports/opus5-agent-a-run.md:145
+F289,2026-09-14,Potsherd,Opus 5,studio,Core on the terrace bevel: 30 degrees,geometry,readback,board,,yes,reports/opus5-agent-a-run.md:149
+F290,2026-09-14,Potsherd,Opus 5,studio,Spawn track through its own kiln,geometry,readback,board,,yes,reports/opus5-agent-a-run.md:151
+F291,2026-09-14,Redmarl,Opus 5,studio,Wool board judged like a destroy board,process,gate,nothing,,yes,reports/opus5-agent-a-run.md:143
+F292,2026-09-14,Basaltmere,Opus 5,studio,beams null answered 500,studio,gate,studio-fix,refused by name,yes,reports/opus5-agent-c-run.md:98
+F293,2026-09-14,Basaltmere,Opus 5,studio,Pool drawn over the island carved the stack out of the world,geometry,readback,board,keepClear,yes,reports/opus5-agent-c-run.md:103
+F294,2026-09-14,Mirkholt,Opus 5,studio,Solid rectangle of wood: fill-ratio 0.92; whole plan redrawn,gameplay,gate,board,,yes,reports/opus5-agent-c-run.md:112
+F295,2026-09-14,Mirkholt,Opus 5,studio,Over-defended wood: eight trunks a side where thirty wanted,finish,readback,nothing,,yes,reports/opus5-agent-c-run.md:118
+F296,2026-09-14,Mirkholt,Opus 5,studio,"""not good""; corrected by two messages",gameplay,person,board,,no,HISTORY ch.9 (sessions/12)
+F297,2026-09-14,Slakemoss,Opus 5,studio,Relief push over the spawn pad: three-block step (RL3),geometry,gate,board,,yes,reports/opus5-agent-c-run.md:123
+F298,2026-09-14,"Grykefell, Flintwick, Birkmire",Opus 5,studio,"Twelve trees on diorite, quartz, coal block, packed ice; no soil theme on Flintwick",finish,person,studio-rule,"DR-ROOT (seat mask by soil, 22 Sep)",no,reports/opus5-agent-b-run.md:179
+F299,2026-09-14,orchestrated run,Opus 5,studio,35 of 98 trees not seated on soil,finish,person,studio-rule,DR-ROOT,no,reports/opus5-orchestrated-run.md:113
+F300,2026-09-14,Grykefell,Opus 5,studio,Barn straddling two ground levels: BARRIER +5 through it,structure,person,board,,no,reports/opus5-agent-b-run.md:210
+F301,2026-09-14,Flintwick,Opus 5,studio,Cliff-top wall across the head of a flight,geometry,person,brief,"""a gateway where the way comes up""",no,reports/opus5-agent-b-run.md:217
+F302,2026-09-14,Flintwick,Opus 5,studio,Paint patch drawn after a flight deleted it silently,geometry,readback,brief,"""paint before flights""",no,reports/opus5-agent-b-run.md:223
+F303,2026-09-14,"Dustwath, Grykefell, Peatgarth",Opus 5,studio,"Goals straight out of the door at L/5 on the centre line, three agents independently",gameplay,person,brief,"AUTHORING-BRIEF ""a solved arrangement is what gets reused""",no,reports/opus5-orchestrated-run.md:98
+F304,2026-09-14,orchestrated run,Opus 5,studio,Destroyables pillar-2/3 at forty blocks: the break costs nothing,gameplay,person,brief,author's ruling cube-3,no,reports/opus5-orchestrated-run.md:110
+F305,2026-09-14,orchestrated run,Opus 5,studio,Eleven of twelve build zones end on a straight line,geometry,person,brief,build.areas list; Flintwick as model,no,reports/opus5-orchestrated-run.md:125
+F306,2026-09-14,orchestrated run,Opus 5,studio,Red ramp on yellow sand: sharp material change with no ground change,paint,person,brief,"""a hue jump is a boundary""",no,reports/opus5-orchestrated-run.md:82
+F307,2026-09-14,Sparholt,Opus 5,studio,Coverage cannot see a control point: 72% dead artefact,studio,person,nothing,stated as studio gap,no,reports/opus5-agent-b-run.md:254
+F308,2026-09-14,agent B set,Opus 5,studio,Four boards in one value range,paint,self-check,question,,yes,reports/opus5-agent-b-run.md:164
+F309,2026-09-15,Orchard Holm,Opus 5,studio,"Slope stack from the example's angles: one band, all grass",paint,readback,skill,cut off incline every time,yes,reports/opus5-orchard-holm.md:64
+F310,2026-09-15,Orchard Holm,Opus 5,studio,Marks and props stated twice by hand against the orbit,input,gate,board,,yes,reports/opus5-orchard-holm.md:71
+F311,2026-09-16,Gallowsholt,Opus 5,studio,Mark and push added: twelve-block bedrock wall in front of the spawn door,geometry,readback,board,,yes,reports/opus5-composer-adaptation-ground.md:198
+F312,2026-09-16,Gallowsholt,Opus 5,studio,hold pad a plate punched through the hill: drop -9 on the route,geometry,readback,board,,yes,reports/opus5-composer-adaptation-ground.md:205
+F313,2026-09-16,Kettleshulme,Opus 5,studio,Zones not fanned: enemy team had no bridge to its island,geometry,readback,board,board.py grid,yes,reports/opus5-composer-adaptation-ground.md:211
+F314,2026-09-16,composer adaptation (ground),Opus 5,studio,Stepping stones failed G5 on a diagonal pair,gameplay,gate,board,,yes,reports/opus5-composer-adaptation-ground.md:216
+F315,2026-09-16,Gallowsholt,Opus 5,studio,"Props by eye: 7, 4, 2, 0 declines",finish,gate,skill,seats mask,yes,reports/opus5-composer-adaptation-ground.md:224
+F316,2026-09-16,Crossdyke,Opus 5,studio,voidEnforcement true closed a CTW board's crossings,contract,source,studio-fix,voidEnforcement dropped 20 Sep,yes,reports/opus5-composer-adaptation-layers.md:101
+F317,2026-09-16,"Burrowgate, Eaveswick",Opus 5,studio,"Lopsided walks: attacker 1.36, defence 2.03",gameplay,readback,board,"1.07, 1.05",yes,reports/opus5-composer-adaptation-layers.md:110
+F318,2026-09-16,Crossdyke,Opus 5,studio,Eleven SK9 declines at 200: piers not in the world,geometry,gate,board,,yes,reports/opus5-composer-adaptation-layers.md:129
+F319,2026-09-16,"Burrowgate, Drystone Ring",Opus 5,studio,Ramps landed under solved hill: BARRIER +12 and +7,geometry,readback,board,,yes,reports/opus5-composer-adaptation-layers.md:135
+F320,2026-09-16,Crossdyke,Opus 5,studio,One-course paint patch painted nothing (SK23),paint,gate,board,,yes,reports/opus5-composer-adaptation-layers.md:142
+F321,2026-09-16,Drystone Ring,Opus 5,studio,Widening a corridor made dead ground worse 4% to 9%,gameplay,readback,board,0%,yes,reports/opus5-composer-adaptation-layers.md:148
+F322,2026-09-16,Revetment,Opus 5,studio,Push put a pit at a stair's foot: DROP -4,geometry,readback,board,,yes,reports/opus5-composer-adaptation-structure.md:109
+F323,2026-09-16,Sallyport,Opus 5,studio,Rampart terrace one flight only: defender could not get back up,geometry,readback,board,,yes,reports/opus5-composer-adaptation-structure.md:116
+F324,2026-09-16,structure adaptation,Opus 5,studio,Made layers stamped through bedrock (SK18) nine times,geometry,gate,board,,yes,reports/opus5-composer-adaptation-structure.md:122
+F325,2026-09-16,structure adaptation,Opus 5,studio,"Every prop placed by eye declined: 5,5,5,6",finish,gate,skill,seats mask,yes,reports/opus5-composer-adaptation-structure.md:132
+F326,2026-09-19,Hushwater,Opus 5,studio,64% of the board stated grey before any band was cut,paint,readback,board,,yes,reports/opus5-hushwater.md:59
+F327,2026-09-19,Hushwater,Opus 5,studio,Flight authored before the ground: five-block trench across a knoll,geometry,readback,skill,"""ground first""",yes,reports/opus5-hushwater.md:69
+F328,2026-09-19,Hushwater,Opus 5,studio,Dam pool across the spawn's door lane: raid 55 placed vs 30,gameplay,readback,board,,yes,reports/opus5-hushwater.md:82
+F329,2026-09-19,Hushwater,Opus 5,studio,Chimney where people walk: walk climbed the stack and fell,geometry,readback,board,,yes,reports/opus5-hushwater.md:102
+F330,2026-09-19,Hushwater,Opus 5,studio,jitter 0.4 in theme snapshots unchecked,input,gate,nothing,,yes,reports/opus5-hushwater.md:77
+F331,2026-09-19,Hushwater,Opus 5,studio,Author's nine rulings; seven applied,structure,person,board,,no,"git 2026-09-19 ""Hushwater: seven of the author's nine rulings"""
+F332,2026-09-20,Mirkholt,Opus 5,studio,Forest beside a wool room could be set on fire; players hid in it,finish,playtest,nothing,,no,HISTORY ch.15; author-account §35
+F333,2026-09-20,Hushwater (thread),Opus 5,studio,"Played the night the thread opened: ""all the maps played today were really bad""",gameplay,player,nothing,,no,history research/17 §1
+F334,2026-09-20,evening of 20 Sep,Opus 5,studio,"""everything played very similarly and the end goal was unclear""",gameplay,player,nothing,,no,history research/17 §1
+F335,2026-09-21,Tallowfleet,Opus 5,studio,Bands cut at another board's angles: face band painted nothing,paint,readback,skill,incline every time,yes,reports/opus5-four-game-maps.md:82
+F336,2026-09-21,four game maps,Opus 5,studio,Rooms left as the bedrock box on three boards,structure,self-check,studio-rule,WX14,yes,reports/opus5-four-game-maps.md:54
+F337,2026-09-21,four game maps,Opus 5,studio,Rooms flat with a hole in the lid,structure,person,studio-fix,pitched roofs on rooms 21 Sep,yes,reports/opus5-four-game-maps.md:59
+F338,2026-09-21,four game maps,Opus 5,studio,Copied a flight stating both height_mode and relief_scope from a spec,process,readback,brief,"""a spec is dated evidence""",yes,reports/opus5-four-game-maps.md:47
+F339,2026-09-21,Tallowfleet,Opus 5,studio,Blamed PL9 on the wall; a quay island was the cause,process,gate,nothing,,yes,reports/opus5-four-game-maps.md:65
+F340,2026-09-21,four game maps,Opus 5,studio,Made structures floated one course above their base,structure,readback,nothing,,yes,reports/opus5-four-game-maps.md:77
+F341,2026-09-21,Sonnet 5 four boards,Sonnet 5,studio,Two of four boards exceeded the dead-ground band,gameplay,readback,nothing,,no,history research/03; HISTORY ch.9
+F342,2026-09-21,Alderquay,Opus 5,studio,Monument on the quay deck (SK18); posts not in the world (SK9),geometry,gate,board,,yes,reports/opus5b-run1.md:88
+F343,2026-09-21,opus5b boards,Opus 5,studio,Push floor at y1 bedrock; pool cut bank (DR-BANK),terrain,gate,board,,yes,reports/opus5b-run1.md:76
+F344,2026-09-21,opus5c run,Opus 5,studio,Read existing specs before authoring; author stopped the run,process,person,skill,both skills and AUTHORING-BRIEF §3 reversed,no,reports/opus5c-run1.md:74
+F345,2026-09-21,Culvergate,Opus 5,studio,Believed two fixes without measuring: coverage unmoved,process,readback,nothing,,yes,reports/opus5c-run1.md:91
+F346,2026-09-21,opus5c boards,Opus 5,studio,Props by eye: 11 of 35 and 14 of 20 declined,finish,gate,skill,seats mask,yes,reports/opus5c-run1.md:85
+F347,2026-09-21,Highgarth Fell,Sonnet 5,studio,"CTW geometry with a destroyable: GO1 7.32, GO3 278",gameplay,gate,board,,yes,reports/sonnet5b-run1.md:59
+F348,2026-09-21,Sonnet 5 run,Sonnet 5,studio,Wrong wing field answered 200 then 500 three calls later,studio,gate,studio-fix,,yes,reports/sonnet5b-run1.md:47
+F349,2026-09-23,"Clasp, Millbank",Opus 5.5,studio,First holm flat: marks on the unsolved half,terrain,readback,brief,GENERATION-NOTES half-solve,yes,reports/opus55-collab-1.md:113
+F350,2026-09-23,collab boards,Opus 5.5,studio,Walls on the hub's side; hub ran past their ends (PL17 silent),geometry,person,board,,no,reports/opus55-collab-1.md:119
+F351,2026-09-23,collab boards,Opus 5.5,studio,Wool or spawn too close to the frontline; two wools too close,gameplay,person,board,,no,reports/opus55-collab-1.md:129
+F352,2026-09-23,Clasp,Opus 5.5,studio,Level mark reached past its pieces: eight-block step (RL3),terrain,gate,board,,yes,reports/opus55-collab-1.md:125
+F353,2026-09-23,collab boards,Opus 5.5,studio,Chamfer near a wool room bent the room,geometry,self-check,board,,yes,reports/opus55-collab-1.md:122
+F354,2026-09-24,"Scarbutte, Kelderfell, Twingill, Cinderhowe",Opus 5.5,studio,"Too much pinned: flat bench, flat strips at every front, smeared ramps and staircases",terrain,person,brief,GENERATION-NOTES relief chapter,no,reports/opus55-dtm-terrain.md:44
+F355,2026-09-24,DTM terrain boards,Opus 5.5,studio,Grain at feature size 14-16 is noise,terrain,person,nothing,,yes,reports/opus55-dtm-terrain.md:174
+F356,2026-09-24,Kelderfell,Opus 5.5,studio,Monument placed in half-blocks: stood at the lip,input,readback,nothing,schema description still says half-blocks,yes,reports/opus55-dtm-terrain.md:182
+F357,2026-09-24,"Twingill, Scarbutte",Opus 5.5,studio,Line mark alone cut no channel,terrain,picture,board,,yes,reports/opus55-dtm-terrain.md:186
+F358,2026-09-24,DTM terrain boards,Opus 5.5,studio,Three pushes over the void lifted nothing,terrain,readback,board,,yes,reports/opus55-dtm-terrain.md:190
+F359,2026-09-24,Twingill,Opus 5.5,studio,Push stood the spawn hall in a pit,geometry,readback,board,,yes,reports/opus55-dtm-terrain.md:193
+F360,2026-09-24,Scarbutte,Opus 5.5,studio,Pass sagged the spawn by eight blocks,terrain,readback,board,,yes,reports/opus55-dtm-terrain.md:196
+F361,2026-09-24,composer width round,composer,studio generator,Hubs turned uniform (every milli hub a 68-block ring); wool placement worse,gameplay,person,studio-fix,"reverted 2h36m later, G278 parked",no,HISTORY ch.12
+F362,2026-09-27,Lymedown,Opus 5.5,studio,biome field stored plains at 200,studio,readback,studio-rule,RQ3 names it (TS111),yes,reports/opus55-finish-run.md:62
+F363,2026-09-27,"Redcut, Kelderfell etc.",Opus 5.5,studio,Eye pictures aimed at the sky marker,studio,picture,studio-fix,"TS110, TS112",yes,reports/opus55-finish-run.md:65
+F364,2026-09-27,finish run,Opus 5.5,studio,A room left in the built-in shell ships with no finding,structure,person,studio-rule,WX14 (WE140),no,reports/opus55-finish-run.md:68
+F365,2026-09-27,Cinderhowe,Opus 5.5,studio,Paint patch past the coast grew the island by 54 cells at 200,geometry,readback,nothing,,yes,reports/opus55-finish-run.md:70
+F366,2026-09-27,Whitstone Weald,Opus 5.5,studio,Push tilted the farm yard to 44 degrees,terrain,readback,board,,yes,reports/whitstone-weald.md:240
+F367,2026-09-27,Whitstone Weald,Opus 5.5,studio,Barn standing in a cut: a house in a hill,structure,picture,brief,"""A house is never inside a hill""",yes,reports/whitstone-weald.md:242
+F368,2026-09-27,Whitstone Weald,Opus 5.5,studio,Trees spaced by eye inside a large crown,finish,picture,brief,"""a tree holds the disc its crown covers""",yes,reports/whitstone-weald.md:244
+F369,2026-09-27,Whitstone Weald,Opus 5.5,studio,"Palette matched the board it plays beside in biome, building and underground",paint,self-check,brief,"""check tone families across a run""",yes,reports/whitstone-weald.md:246
+F370,2026-09-27,Delverdale,Opus 5.5,studio,Drift's portal opened over the void; nothing refused it,geometry,readback,board,,yes,reports/delverdale.md:199
+F371,2026-09-27,Delverdale,Opus 5.5,studio,First addShapes landed on neutral group: built on one side only,input,readback,board,,yes,reports/delverdale.md:195
+F372,2026-09-27,Delverdale,Opus 5.5,studio,Trees by eye: eleven declines,finish,gate,skill,seats mask,yes,reports/delverdale.md:203
+F373,2026-09-27,Delverdale,Opus 5.5,studio,"Won by a team named ""Anti-Slop""",gameplay,player,nothing,,no,HISTORY ch.9
+F374,2026-09-27,Slop Sunday announcement,various,studio,Announcement drew a skull thirteen times,gameplay,player,nothing,,no,HISTORY ch.9
+F375,2026-09-28,"Gypsum Reach, Sootcombe",Opus 5.5,studio,"Boards empty: sand over sandstone with no rock, no soil for trees, two houses, bare fronts, unshaped outlines",finish,person,brief,"WHAT-A-BOARD ""a small world""; rework",no,reports/opus55-notes-run.md:103
+F376,2026-09-28,Gypsum Reach,Opus 5.5,studio,"Preflight OPEN, export refused EX1 after a bend pulled the field off the spawn bench",studio,gate,nothing,,yes,reports/opus55-notes-run.md:185
+F377,2026-09-28,Sallowfen,Opus 5.5,studio,Sketch writes answered 200 and were dropped while HS10 stood,studio,readback,studio-fix,,yes,reports/opus55-notes-run.md:179
+F378,2026-09-28,notes run,Opus 5.5,studio,"Strata wrong twice: fill stone, then one orange bed forty deep",paint,readback,board,,yes,reports/opus55-notes-run.md:65
+F379,2026-09-28,Sootcombe,Opus 5.5,studio,"Stained clay read as chocolate and terracotta, not ash",paint,picture,brief,WHAT-A-BOARD stained clay,yes,reports/opus55-notes-run.md:203
+F380,2026-09-28,Karnbeck,Opus 5.5,studio,Footbridge level with the ground carved away,geometry,readback,board,,yes,reports/opus55-notes-run.md:200
+F381,2026-09-28,Rimeholt,Opus 5.5,studio,Spruces declined on snow; trunk may stand on 37 cells,finish,gate,board,,yes,reports/opus55-notes-run.md:206
+F382,2026-09-28,notes run boards,Opus 5.5,studio,Path stroke across a stream paved over it,finish,readback,board,,yes,reports/opus55-notes-run.md:194
+F383,2026-09-28,notes run,Opus 5.5,studio,Opened another board's spec to learn syntax,process,self-check,skill,specs kept out of authoring,yes,reports/opus55-notes-run.md:73
+F384,2026-09-28,notes run,Opus 5.5,studio,Pins landed on things in front of their subject,process,readback,nothing,,yes,reports/opus55-notes-run.md:168
+F385,2026-09-29,Murkwick,Sonnet 5.5,studio,Pond in the door lane vanished without a decline,studio,readback,nothing,,yes,reports/sonnet55-jungle-swamp.md:76
+F386,2026-09-29,Murkwick,Sonnet 5.5,studio,Unpinned mid stone floated two above the frontline,terrain,readback,board,,yes,reports/sonnet55-jungle-swamp.md:78
+F387,2026-09-29,Tanglecleft,Sonnet 5.5,studio,Patch at relief height added land past the coast,geometry,readback,board,,yes,reports/sonnet55-jungle-swamp.md:74
+F388,2026-09-29,jungle-swamp boards,Sonnet 5.5,studio,Read stage by pictures; missed two SK9 declines,process,gate,nothing,,yes,reports/sonnet55-jungle-swamp.md:80
+F389,2026-09-29,jungle-swamp boards,Sonnet 5.5,studio,Half-integer corners built a two-wide bridge; reversed stair,geometry,readback,board,,yes,reports/sonnet55-jungle-swamp.md:82
+F390,2026-10-02,Halcyon Cays,Sonnet 5.5,studio,Cannot have turquoise water and green grass (no shape-scoped biome),paint,self-check,nothing,missing,yes,reports/sonnet55-halcyon-cays.md:121
+F391,2026-10-02,Halcyon Cays,Sonnet 5.5,studio,Patch above the plan's ground raised a tower,geometry,readback,board,,yes,reports/sonnet55-halcyon-cays.md:123
+F392,2026-10-02,Halcyon Cays,Sonnet 5.5,studio,Spit and cays came out one block wide (bevel inside ring),terrain,readback,board,,yes,reports/sonnet55-halcyon-cays.md:125
+F393,2026-10-02,Halcyon Cays,Sonnet 5.5,studio,55% dead: board mostly water,gameplay,readback,question,,yes,reports/sonnet55-halcyon-cays.md:133
+F394,2026-10-02,Halcyon Cays,Sonnet 5.5,studio,Wool roofs whole blocks: a stepped pyramid,structure,self-check,nothing,,yes,reports/sonnet55-halcyon-cays.md:135
+F395,2026-10-02,Pippin Coomb,Sonnet 5.5,studio,"Barn over cellar dug 97 blocks (DR-DIG, SK18)",structure,gate,board,,yes,reports/sonnet55-pippin-coomb.md:119
+F396,2026-10-02,Pippin Coomb,Sonnet 5.5,studio,"42.7% dead; G8 dead-share 0.553 against [0,0.12]",gameplay,gate,question,,yes,reports/sonnet55-pippin-coomb.md:121
+F397,2026-10-02,Pippin Coomb,Sonnet 5.5,studio,Scarps reversed; grain left no pad flat; chamber wall missing; same name on both monuments; pond flooded slope,terrain,readback,board,,yes,reports/sonnet55-pippin-coomb.md:127
+F398,2026-10-09,Riftwater et al.,Opus 5.5,freeform,"Ladder, torch, vine and reed attachments wrong",structure,picture,board,,yes,git 2026-10-07 Riftwater commits
+F399,2026-10-09,Lantern Pass,Opus 5.5,freeform,Ladders in water (1.8 cannot waterlog),structure,person,board,,no,analysis/freeform-vs-studio/playtest-feedback-2026-10-10.md:10
+F400,2026-10-09,Lantern Pass,Opus 5.5,freeform,Bamboo still too dense,finish,person,board,,no,playtest-feedback-2026-10-10.md:11
+F401,2026-10-09,Redwash Mesa,Opus 5.5,freeform,"Obsidian monument, no diamond pickaxe",contract,person,board,studio has DestroyKitPairing,no,playtest-feedback-2026-10-10.md:12
+F402,2026-10-09,Redwash Mesa,Opus 5.5,freeform,Top of the mesa empty,finish,person,board,,no,playtest-feedback-2026-10-10.md:13
+F403,2026-10-09,Redwash Mesa,Opus 5.5,freeform,Dark-oak props in the shaft make players stutter,geometry,person,board,,no,playtest-feedback-2026-10-10.md:14
+F404,2026-10-09,Brassmoor Works,Opus 5.5,freeform,No bedrock under the platforms; platforms too thin,contract,person,board,,no,playtest-feedback-2026-10-10.md:15
+F405,2026-10-09,Hoarfrost Reach,Opus 5.5,freeform,Fences inside the spawn,geometry,person,board,,no,playtest-feedback-2026-10-10.md:16
+F406,2026-10-09,Hoarfrost Reach,Opus 5.5,freeform,Quartz stair attached on its front only,structure,person,board,,no,playtest-feedback-2026-10-10.md:17
+F407,2026-10-09,Hoarfrost Reach,Opus 5.5,freeform,Ultra-tall stair to the ice-cube wool room,geometry,person,board,,no,playtest-feedback-2026-10-10.md:18
+F408,2026-10-09,Overgrowth,Opus 5.5,freeform,Far too many trees for TDM,finish,person,board,,no,playtest-feedback-2026-10-10.md:19
+F409,2026-10-09,Tidewell Canals,Opus 5.5,freeform,Hills have no colour-changing block,contract,person,board,studio OB29,no,playtest-feedback-2026-10-10.md:20
+F410,2026-10-09,Hollow Mesa,Opus 5.5,freeform,Trees in the narrow canyon,finish,person,board,,no,playtest-feedback-2026-10-10.md:21
+F411,2026-10-09,Hollow Mesa,Opus 5.5,freeform,"Core fully underground, impossible to find",gameplay,person,board,core floats over plateau (git 10 Oct),no,playtest-feedback-2026-10-10.md:22
+F412,2026-10-09,Cloudhaven,Opus 5.5,freeform,Too many trees per island,finish,person,board,,no,playtest-feedback-2026-10-10.md:23
+F413,2026-10-09,Hollowcrown,Opus 5.5,freeform,Monument on a tower and one hidden in the city,gameplay,person,board,,no,playtest-feedback-2026-10-10.md:24
+F414,2026-10-09,Copperline,Opus 5.5,freeform,A team boxed in at spawn (filter),contract,person,board,,no,playtest-feedback-2026-10-10.md:25
+F415,2026-10-09,Spark,Opus 5.5,freeform,Logo area too small,structure,person,board,,no,playtest-feedback-2026-10-10.md:26
+F416,2026-10-09,Cinder Reach,Opus 5.5,freeform,"Ash too uniform, few lava pools, bare island stone; core too low, obsidian hull",paint,person,board,,no,playtest-feedback-2026-10-10.md:27
+F417,2026-10-09,Tamarisk Wash,Opus 5.5,freeform,Well shaft does not open onto its tunnel,geometry,person,board,,no,playtest-feedback-2026-10-10.md:28
+F418,2026-10-09,Tamarisk Wash,Opus 5.5,freeform,Diagonal stair/slab ramp broken,structure,person,board,,no,playtest-feedback-2026-10-10.md:29
+F419,2026-10-09,Frostholm,Opus 5.5,freeform,Trees too dense,finish,person,board,,no,playtest-feedback-2026-10-10.md:30
+F420,2026-10-09,Frostholm,Opus 5.5,freeform,Core in a lighthouse,gameplay,person,board,,no,playtest-feedback-2026-10-10.md:30
+F421,2026-10-09,Stratum,Opus 5.5,freeform,Monument hidden in a tower (accepted quirk),gameplay,person,nothing,,no,playtest-feedback-2026-10-10.md:31
+F422,2026-10-09,Lantern Karst,Opus 5.5,freeform,Defence wall's chests face away from the approach,structure,person,board,studio stamps them right,no,playtest-feedback-2026-10-10.md:32
+F423,2026-10-09,Lantern Karst,Opus 5.5,freeform,Wool-room chests too poor,contract,person,board,,no,playtest-feedback-2026-10-10.md:33
+F424,2026-10-09,Penstock,Opus 5.5,freeform,Stairways collide; a stair with no room to step onto,geometry,person,board,,no,playtest-feedback-2026-10-10.md:34
+F425,2026-10-09,Calcite,Opus 5.5,freeform,Outer walls too thick,structure,person,board,,no,playtest-feedback-2026-10-10.md:35
+F426,2026-10-09,Loomfall,Opus 5.5,freeform,Carpets about 50% too large,structure,person,board,,no,playtest-feedback-2026-10-10.md:36
+F427,2026-10-09,Curio Square,Opus 5.5,freeform,Terrain outside too large,structure,person,board,,no,playtest-feedback-2026-10-10.md:37
+F428,2026-10-09,Sandreach,Opus 5.5,freeform,Wants an emerald monument and two gamemode tags,contract,person,board,,no,playtest-feedback-2026-10-10.md:38
+F429,2026-10-09,Cinderfall,Opus 5.5,freeform,Too grey; lake should be a lava ravine with stacks,paint,person,board,,no,playtest-feedback-2026-10-10.md:39
+F430,2026-10-10,Monuments on freeform boards,Opus 5.5,freeform,Monuments and cores on the floor; float rule missing,contract,person,board,pgmvox 0.21.0 checks the float rule,no,git 2026-10-10 float commits
+F431,2026-10-10,exp-slatefold-pgmvox,Sonnet 5.5,freeform,Houses near the spawn stand all in one line; too much stone,structure,person,nothing,,no,history research/03 l.276
+F432,2026-10-10,exp-slatefold-studio,Sonnet 5.5,studio,Wool rooms on a hill at the front line,gameplay,person,board,moved to mid terrace,no,reports/exp-slatefold-studio.md:193
+F433,2026-10-10,exp-slatefold-studio,Sonnet 5.5,studio,A flat stone disc at the front: a quarry pit never filled,terrain,person,board,lake,no,reports/exp-slatefold-studio.md:194
+F434,2026-10-10,exp-slatefold-studio,Sonnet 5.5,studio,"Scarp face 8 across an 8 drop: 45 degrees, striped",terrain,self-check,board,,yes,reports/exp-slatefold-studio.md:103
+F435,2026-10-10,exp-abbeymoor-studio,Sonnet 5.5,studio,Spawn building somewhere and nowhere,structure,person,board,grange with yard,no,reports/exp-abbeymoor-studio.md:180
+F436,2026-10-10,exp-abbeymoor-studio,Sonnet 5.5,studio,"Terrain a little clunky: rectangle edges, full-width bands",terrain,person,board,irregular outlines,no,reports/exp-abbeymoor-studio.md:181
+F437,2026-10-10,exp-abbeymoor-min,Sonnet 5.5,studio,"mirrors false read as ""do not double it"" (RQ1)",input,gate,board,,yes,reports/exp-abbeymoor-min.md:228
+F438,2026-10-10,exp-abbeymoor-min,Sonnet 5.5,studio,Report head counted kept complaints as declines,studio,readback,nothing,,yes,reports/exp-abbeymoor-min.md:233
+F439,2026-10-22,Frostvault,Opus 5.5,freeform,Defence wall raised to the roof: ugly and useless,structure,person,brief,reports/frostvault.md §6,no,reports/frostvault.md:64
+F440,2026-10-22,Frostvault,Opus 5.5,freeform,Pillar on the land replaced the void the concept lives from,gameplay,person,nothing,,no,reports/frostvault.md:67
+F441,2026-10-22,Frostvault,Opus 5.5,freeform,Generator layout the wrong ground for a void-and-pillar concept,gameplay,person,nothing,,no,reports/frostvault.md:71
+F442,2026-10-22,Hollowstack,Opus 5.5,freeform,Front wool open on the chasm edge could not be defended; board turned to DTM,gameplay,person,board,late-game note,no,BOARDS-BUILT.md:820; analysis/late-game/README.md:3
+F443,2026-11-07,fire-and-ice variants,Opus 5.5 agents,branch,"Every variant rejected: surface not closed, a ramp led into the void; each passed some check",geometry,person,nothing,"""a geometric rule is not a design""",no,HISTORY ch.12; research/04
+F444,2026-11-27,fire-and-ice variants,Opus 5.5 agents,branch,"Middle too large; ground over the bunker too low, not covering the stairwells",gameplay,person,nothing,5 of 15 kept,no,author-account §37
+F445,2026-11-27,Lantern Pass,Opus 5.5,freeform,A little too short (1 min 8 s); shooters too slow; runners stuck in spawn,gameplay,playtest,nothing,,no,"author-account §14, §15"
+F446,2026-11-27,Loomfall,Opus 5.5,freeform,Players stand on the wool blocks and do not fall,contract,playtest,nothing,,no,author-account §16
+F447,2026-11-27,Spark,Opus 5.5,freeform,Observer spawn not on the spark; death after a fall too slow; panorama oversized,contract,playtest,nothing,,no,author-account §16
+F448,2026-11-27,Curio Square,Opus 5.5,freeform,Hiders get stuck in spots; surroundings oversized,geometry,playtest,nothing,,no,author-account §16
