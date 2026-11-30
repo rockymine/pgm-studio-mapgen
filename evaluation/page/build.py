@@ -221,7 +221,6 @@ subs = {
     'FAULTS_CHART': faults_chart(), 'CONS_CHART': cons_chart(), 'N_CONS': str(len(cons)),
     'N_READABLE': str(st_tot['readable']), 'N_REFUSED': str(st_tot['refused']),
     'EZ2_MAPS': str(next(s['failing'] for s in sweep if s['id'] == 'EZ2')),
-    'EZ2_ITEMS': str(next(s['items'] for s in sweep if s['id'] == 'EZ2')),
     'EZ_TEXT': EZ_TEXT, 'PILOT': PILOT,
     'EZ_READY': 'true' if ez_cards else 'false',
 }

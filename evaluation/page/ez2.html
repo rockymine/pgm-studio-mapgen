@@ -1,0 +1,37 @@
+<p>Jede Stelle ist unten als Ausschnitt gezeichnet: 301 Stellen auf 63 Maps. Die meisten sind, was du beschrieben hast, nämlich eine Küste, die von einer geraden Bauzonen-Kante zurückgenommen wurde.</p>
+
+<h3>Stimmt deine Erklärung zum Ursprung?</h3>
+<p>Für die meisten Studio-Maps ja. Alle 54 vom Studio gebauten Maps haben einen Plan, und ihre 248 Stellen teilen sich so auf:</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Was der Plan zeigt</th><th class="num">Stellen</th><th class="num">Maps</th></tr></thead><tbody>
+  <tr><td>Die Lücke war im Plan Land. Die Küste wurde von der geraden Plankante zurückgenommen.</td><td class="num">161</td><td class="num">32</td></tr>
+  <tr><td>Der Plan selbst ließ einen Streifen zwischen einem Stück und seiner Zone.</td><td class="num">36</td><td class="num">13</td></tr>
+  <tr><td>Kleine Ecken, die weder das eine noch das andere sind.</td><td class="num">51</td><td class="num">9</td></tr>
+</tbody></table></div>
+<p>Ein Beispiel ist <code>sallyport</code>, Stelle 1 bei x −20 bis 13, z −18 bis −11. Zonenkante und Plankante liegen auf derselben Linie. Die Verfeinerung zieht drei Punkte der Küste zurück, im Skript als „three points pulled back off a ruled line“ kommentiert. Die fertige Küste liegt bis zu 8 Blöcke hinter der Zonenkante. Zu den 13 Maps, bei denen schon der Plan die Lücke ließ, gehören <code>grok_ridge</code> mit 5 Blöcken und <code>rimeholt</code>, <code>skelwith</code> und <code>garsdale</code> mit je 8.</p>
+
+<h3>Würde das heutige Studio so eine Map durchlassen?</h3>
+<p>Ja, stillschweigend. Sieben gespeicherte Spezifikationen wurden zum Test erneut an ein eigenes Studio geschickt und danach gelöscht.</p>
+<ul>
+  <li><b>Der Vorab-Check überspringt die Prüfung.</b> Für eine Map mit Skizze bekommt die Regel keinen Boden übergeben und meldet nichts. So war es bei allen sieben.</li>
+  <li><b><span class="rule">BZ9</span> stellt die umgekehrte Frage.</b> Die Regel prüft, ob eine Zone seitlich über den letzten Boden hinausläuft. Eine in der Mitte der Zonenkante zurückgenommene Küste sieht sie nicht.</li>
+  <li><b>Die Dokumentation behauptet es anders.</b> <code>docs/refusals.md</code> sagt, <span class="rule">EZ2</span> melde eine Küste, die die Skizze zurückgenommen hat. Kein Code tut das.</li>
+  <li><b>Direkt gefragt findet die Regel dieselben Lücken.</b> Auf allen sieben neu gebauten Maps Spalte für Spalte; der Export öffnete bei sechs.</li>
+</ul>
+
+<h3>Wo die Prüfung selbst falsch liegt</h3>
+<p>Auf 81 der 301 Stellen stimmt die Regel nicht, entweder ob es eine Lücke gibt oder wie breit sie ist.</p>
+<ul>
+  <li><b>Keine Lücke im Bild: 60 Stellen.</b> Über jeder Lückenspalte steht oberhalb von Höhe 0 Boden, ein Bauwerk oder Wasser. Die sichtbare Küste erreicht die Zone, nur der Grundriss auf Höhe 0 nicht. Das betrifft die drei Thunder-Rekonstruktionen mit 36 Stellen sowie <code>millrace</code>, <code>cutwater</code>, <code>fallowmere</code> und <code>aerie</code>.</li>
+  <li><b>Breite entlang der Küste gemessen: 21 Stellen.</b> Eine einzelne Reihe Void entlang einer Küste meldet ihre Länge als Breite. <code>redwash_mesa</code> Stelle 3 ist einen Block tief und wird als 8 gemeldet.</li>
+  <li><b>Weitere 148 Stellen sind teilweise bedeckt.</b> In den geprüften Ausschnitten ragt der Inselboden etwa einen Block über seinen Grundriss auf Höhe 0 hinaus.</li>
+</ul>
+<p>In einer vorab festgelegten Stichprobe von 27 Stellen fanden sich fünf Arten: 9 Streifen zwischen umgeformter Küste und gerader Zonenkante, 7 Ecken, 5 Kerben von einem Block an einer Stufe der Zonenkante, 3 rechteckige Buchten und 3 bedeckte Stellen.</p>
+
+<h3>Vier Fragen dazu</h3>
+<div class="q" data-q="ez-bedeckt"><p><b>Bedeckte Stellen:</b> Zählt es als Fehler, wenn über der Lücke Boden, ein Bauwerk oder Wasser steht und nur der Grundriss auf Höhe 0 die Zone nicht erreicht?</p><textarea id="q-ez-bedeckt" aria-label="Antwort zu bedeckten Stellen" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="ez-ecke"><p><b>Ecken:</b> Soll die Breite nur quer zur Küste gemessen werden, nicht entlang?</p><textarea id="q-ez-ecke" aria-label="Antwort zu Ecken" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="ez-bucht"><p><b>Buchten aus dem Plan:</b> Ist eine Bucht, die schon der Plan zwischen Stück und Zone lässt, ein Fehler?</p><textarea id="q-ez-bucht" aria-label="Antwort zu Buchten" placeholder="Antwort"></textarea><div class="saved"></div></div>
+<div class="q" data-q="ez-kerbe"><p><b>Kerben:</b> Soll eine Kerbe von einem Block ein Befund sein, oder beginnt die Prüfung bei den groben Streifen und Buchten?</p><textarea id="q-ez-kerbe" aria-label="Antwort zu Kerben" placeholder="Antwort"></textarea><div class="saved"></div></div>
+
+<h3>Die Ausschnitte</h3>
+<p>Je Map ein Bild, die gröbsten zuerst. Oben die ganze Map mit nummerierten Stellen, darunter die bis zu acht größten Stellen als Ausschnitt mit Blockraster. Rot ist die Lücke, die weiße Linie die Küste auf Höhe 0, grün die Spalten, über die ein Spieler bauen darf. Ein Klick öffnet das Bild in voller Größe.</p>
