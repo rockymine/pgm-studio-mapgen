@@ -250,6 +250,17 @@ tunnel.
 *Summary:* a structured, decorated capture map with good ground texturing and a well-separated middle, losing on
 wool rooms crowded by a dense forest, three clashing house styles with a diorite-box spawn, podzol, invisible paths
 and stair-stepped rims on stone.
+- **Shown the three views again on 30 November, spoken, summarised.** The spawn is a box whose block
+  combinations do not go together. The facades are plain white material and the white houses do not sit in the
+  green landscape; the one wooden house fits better, and the wool room's house is perhaps acceptable. The ground
+  uses too much podzol. The paths cannot really be made out. A rim, he thinks of mossy cobblestone, runs
+  everywhere, which looks generated and unnatural because it makes hard edges. The forest is planted too close,
+  on the hill and the slope too. The front of the map, with its earth theme, is better than the rear, because
+  the material is stacked sensibly there: an earth layer, a thin clay layer, then stone. The rear uses, as far as
+  he can tell at this resolution, a wall-run pattern that mixes mossy cobblestone with other stone; mossy
+  cobblestone is a noisy texture, and spread over a large face it looks weak. The rest is criticism of the
+  layout. With a few changes and feedback the map could be made reasonably good, though not especially pretty or
+  new.
 
 ## 15. Quillon Saltworks — capture · built Aug 2026 · Opus · record bad · 1–2
 

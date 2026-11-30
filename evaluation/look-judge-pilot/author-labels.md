@@ -230,3 +230,15 @@ Barrow and Kilnholt Cut over Hollowcrown, fall away. Cairnmeadow and Mirkholt ov
 colours harmonise and give a good whole where they are nested in one another. He says the same blocks are used
 one for one on option B of the pair shown forty-fifth; by the file order that is Cinderfall in P12, a pair with
 no stored label, so the identification is inferred.
+
+## Mirkholt: the faults are in the pictures
+
+**He reads Mirkholt's faults off the same three views the judges saw.** Shown them again, he named the box of a
+spawn with ill-matched blocks, white facades against a green landscape, too much podzol, paths that cannot be
+made out, a hard rim of mossy cobblestone everywhere, a forest planted too close, and a rear face in a wall-run
+pattern of mossy cobblestone. His words are in `author-notes-by-map.md` under Mirkholt.
+
+**"Faults at house and block scale that the views barely show" was this write-up's wording, not his.** He
+corrected it. The judges' miss on Mirkholt is therefore not a matter of the views lacking detail: the same
+pictures carry what he objects to, and the judges read them as a calm, coherent green landscape. A closer view
+is not what the next experiment needs first; a judge told what he looks for is.
