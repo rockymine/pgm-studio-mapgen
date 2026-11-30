@@ -15,3 +15,7 @@ Anmerkung: Das schräge Bild zeigt teils Blöcke (z. B. Quarz, Sandstein), die i
 Original: "Also wenn man eine einzelne Grasschicht auf Stein sieht, ist es nicht so schlimm. Einfach weil das auch Sinn ergibt. Nur so eine Steinschicht dann auf einer Erdschicht, das macht von der Seitenansicht jetzt nicht so viel her."
 Regel: Schichtfolge muss in der Seitenansicht Sinn ergeben: Gras auf Stein ok, Stein auf Erde nicht (Erde dann durch Stein ersetzen). Ein Block, der als einzelne gerade Ebene auftaucht (Granit), wirkt als Artefakt statt als Bestandteil der Wand.
 Original: "Durch noch eine bessere Form der Landschaft wäre das noch prägnanter und wirksamer. Also wenn man dann tatsächlich solche Terrassen hätte, wo man dann klar auch die Winkel unterscheiden kann."
+
+## Nach Muster 5 (R1-05)
+Original: "Insbesondere der Ziegelstein ist halt hier ein bisschen gefährlich, weil der von der Textur halt sehr stark strukturiert ist und das Grid-Muster mit sich bringt. Und eigentlich alle anderen Blöcke drumherum eine äußerst glatte Oberfläche haben und der Granit, auch der flache Granit, bringt halt dann schon so eine Kantentextur mit."
+Regel: Blöcke mit starker Eigenstruktur (Ziegelstein-Grid, Kantentextur von Granit) neben sonst glatten Blöcken wirken zu kontrastreich; einzeln harmonische Blöcke können zusammen zu stark kontrastieren.
