@@ -391,3 +391,10 @@ Given in German in the chat, after reading the chart of chapter 7.
 - He and Ruediger are thinking about how to judge whether players like a map. The API says how often a map was played, perhaps against the other maps of its mode and pool, but not how often it was offered. On the server there is no fixed rotation outside events; after a match a vote book shows four or five maps and the one with the most votes is played.
 - Ruediger's explanation of what decides how often a map lands in the vote book, with the screenshot of their conversation, is in `sources/votes-conversation/`.
 - Research `24` reads the API and PGM's vote code for this.
+
+## Fortieth instalment, 30 November: the vote proposal sent on, the logger, and a figure for chapter 14
+
+- He forwarded the vote proposal to TTtie and is curious what TTtie says.
+- His view of it: the data already exists, so nothing greatly new would be written to the database. Pablo has already analysed the votes, but can do so because he has direct access to the server's database; others cannot. With these few more pieces of information stored, more could be learned, and they could run their own analysis. It is not needed to build a map; it would serve to judge quality, or to keep up the quality of the server in general, and he thinks it a fairly good contribution. It does not reach into private data, unlike the logger, which was waved through all the same.
+- The PGM logger is a repository of his own, and it does not yet appear by name in the text.
+- Chapter 14 should get a figure or infographic too: the different kinds of map, what is AI, what is an algorithm, what is simply deterministic. He does not think it is one-dimensional; it has to be shown in several dimensions, a matrix or whatever suits. The literature on a person creating alone and on human-AI collaboration also runs in dimensions. The aspects could be separated, the XML against building the blocks, and the idea of the map itself, which has many facets; all of it placed and shown well.
