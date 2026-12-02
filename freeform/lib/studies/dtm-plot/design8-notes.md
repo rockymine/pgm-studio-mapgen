@@ -49,3 +49,30 @@ soft, connected base and steeper mountains are stacked on it; designs 7 and 8 ha
 
 **The flat share is a comparison between these boards only.** Read here, Alpine Mining II has 5% flat land; the night
 study read 15% over a different mask.
+
+## The author's walk of design 8 (2026-12-02, 19:08–19:39)
+
+On the finished board. Transcript: `pgm-buildlog/voice/2026-12-02_190829/voice-placed.txt`; edits in the build log
+`2026-12-02_190732` (about 790 blocks placed and 710 broken by hand, eight lofts, gold where something is wrong).
+Places are on the board, z 0 the middle, east +x.
+
+- **"Overall this already improved a lot."**
+- **The village shelf (x -44..-16, z 40..55) is ringed by a 3-block cliff.** It has to come down a lot; going into it
+  from the village path the author expected it to be flat. The seam there still exists, probably from the loft's
+  direction: it would have to be lofted from the path toward the shelf. Gold marks the seam at x -18..-16, z 43..46.
+- **The east shelf (x 28, z 58) is flat enough,** but the wall beside it is too vertical.
+- **The monument is still not placed properly. "Never do that again, please."** A destroyable floats: the studio's
+  generator floats it 3 to 5 blocks over the ground, 4 by default (`pgm-studio/docs/pgm/destroyables-and-cores.md`,
+  DT3; OB22 caps it at 12). Designs 7 and 8 set it on a pedestal.
+- **The spawn's surroundings got worse:** a ditch (gold, x -26..-22, z 144..150), a line, single blocks, a hole, an
+  obvious seam. Something blocks the path there. Move the spawn a little; a hill is missing beside it.
+- **Tiny artifacts everywhere the fixes ran:** one-block holes and single blocks standing out. The author fills the
+  holes and removes the blocks by hand; most come from the loft's direction.
+- **A repeating pattern and a straight line near the back-west mountain (x -46, z 144):** broken up by continuing the
+  mountain's shapes.
+- **Kept as they are:** a section at x -46, z 60 ("looks interesting"); the long hillside at x 17..20, z 90..96 reads
+  very flat from afar, which is not a mistake. A split line lofted into it would give the hill two faces.
+
+**How the author touches up (from the log):** the larger sections still with the loft (`/loft s 1 -d`), some lofted in
+lapis first to see them and then replaced with stone (`//replacenear`); the rest by hand, turning a staircase into a
+curve, filling one-block gaps, removing blocks that stand out.
