@@ -17,8 +17,8 @@ three clicks each, near parallel but not straight, lofted one to the next, each 
 
 **Design 6 spans each plateau from four frames of 2, 3, 3 and 2 clicks, ten in all.** Straight frames at one height
 would give a flat plane; the bends and the heights shape it. The spawn tilts a block down toward the bay. The village
-rises 2 blocks to its back with a soft bulge in the middle. The monument's middle frames bend toward the road, a half
-moon, and it too rises 2 to its back (`../scripts/night_design6.py`, `renders/design6-readings.txt`).
+rises 2 blocks to its back with a soft bulge in the middle. The monument's middle frames bend toward the road in plan,
+and it too rises 2 to its back (`../scripts/night_design6.py`, `renders/design6-readings.txt`).
 
 **A plateau's corners are taken as the road's edge is.** Each frame's two ends, eight corners, are the first frame of
 a loft round the plateau, the skirt: the outline, then a loop a third of the way out a little above the rim, then a
@@ -29,7 +29,7 @@ own lofts leave the plateau and its skirt out, so they meet the skirt's outer lo
 |---|---|---|---|---|---|
 | spawn | a disc of chords | 2/3/3/2 clicks | 10..12 | 68% → 62% | 15% → 21% |
 | village | three discs | 2/3/3/2 clicks | 28..30 | 50% → **89%** | 14% → **0%** |
-| monument | a half moon of two arcs | 2/3/3/2 clicks, bent | 31..33 | 58% → **83%** | 21% → **2%** |
+| monument | an arc in plan, two frames | 2/3/3/2 clicks, bent in plan | 31..33 | 58% → **83%** | 21% → **2%** |
 
 **The skirt seats a plateau where easing the land's clicks could not.** In design 5 a click 12 blocks off was eased
 toward the plateau's height, but the land between it and the rim was the land's own loft. In design 6 the land's last
@@ -43,6 +43,15 @@ ground between them is the road's bed and the bay: a fifth of its rim is still a
 again, with the relief's coherence at 0.15 and 12% of the land reading flat. The 11 steps the reading counts on the
 monument's plateau are the monument block itself.
 
+**The author's half moon is a profile, not an outline.** Seen from the side the frames are spanned across, one line
+high, the next a little lower, the next lower again, they draw the fabric's angle, and that angle can curve: a half
+moon in section. Design 5 read it as an arc in plan and ran the loft along it, which left holes in the middle; design
+6's bent frames read it the same way.
+
+**A village wants a larger fabric, or several.** One shelf for each house, farm or field, or one large fabric with its
+own variations, a cliff among them, the land lofted round it across or along as the place calls for. The along lofts
+beside the road are the same thing at a larger size, and lofts stack when they are laid in order.
+
 ![Design 6: the three plateaus spanned as fabric, each in a skirt from its corners](renders/design-6.png)
 
 ![The village and spawn fabrics from above: their ten clicks (white), the frames (pink), the skirts' three loops (green)](renders/design6-fabric-frames.png)
@@ -50,9 +59,6 @@ monument's plateau are the monument block itself.
 ![The monument's fabric under the peak, from the south-east](renders/design6-monument.png)
 
 ![Design 6 close: the village shelf and the spawn by the road, from the south-west](renders/design6-village.png)
-
-**Look:** `design6-fabric-frames.png`. Are these the frames you would click for a village shelf, and should the skirt
-start at the corners only or also take the frames' middle clicks?
 
 ## The eighth pass: a tilted road, and plateaus planned before the land
 

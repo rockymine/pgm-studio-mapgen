@@ -115,3 +115,18 @@ where a measurement already answers one, it is given after it.
   because it makes shaping simple, and done properly it makes all kinds of shapes.
 - **A plateau joins the land through its corner points,** taken as if they were the path's: the lessons of the road
   reapplied to one more shape.
+
+## After the ninth pass
+
+- **The study is enough here, and nothing in the ninth pass was a mistake.** The author clicks a shelf's points much
+  the same way.
+- **To seat several houses, span a larger fabric, or several large ones,** and loft the land round them. Where things
+  sit decides the approach, across or along; the lofts along the road are the same thing at a larger size.
+- **One shelf per house, farm or field, or one large fabric with its own variations,** a cliff among them. Everything
+  stacks if it is laid properly and in order.
+- **The half moon is a profile seen from the side.** The frames spanned at different heights, one high, the next a
+  little lower, show the shape's angle from the side, and that angle can curve. It was misread as an arc to run the
+  loft along, which left holes in the middle.
+- **In game the loft is hard to design:** 1.8's plugin gives no way to move along each point and see it in context,
+  as Axiom's 3D editor does on modern versions with gizmos. A study that can place and read every point has the
+  advantage there.
