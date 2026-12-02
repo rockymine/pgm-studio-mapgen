@@ -41,6 +41,7 @@ ROAD = D10.ROAD + [(-9, 31, 150), (-15, 31, 150)]     # on onto the spawn shelf:
 SLIVER = 4.0                  # a gap to the board's edge under this is not left
 MIN_LEN = 3.0                 # no frame shorter than this
 OVERSHOOT = 4.0               # a frame aimed at the board's edge runs this far past it
+SEAM = False                  # the z = 0 side is the middle's seam (the other half lies behind it), not an edge
 AIM_EDGE = 30.0               # how far a frame may aim across a flat area to the board's edge
 FAR_SLOPE = 0.8               # neighbouring far clicks differ in height by at most this a block apart
 MIN_FAR, MIN_NEAR = 3.0, 2.5   # no two far clicks closer than this, no two road clicks
@@ -69,7 +70,7 @@ BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[  
 
 # each stage's blocks in their own colour, in the world and the pictures: (id, data)
 STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5), "peaks": (35, 0),
-          "mesh": (35, 1), "painted path": (35, 4)}
+          "mesh": (35, 1), "painted path": (35, 4), "middle": (35, 10)}
 STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
 
 
@@ -79,6 +80,8 @@ def stage_of(step_name):
         return "painted path"
     if "road" in n or "path" in n and "first pass" not in n:
         return "path"
+    if "middle" in n:
+        return "middle"
     if "flat area" in n:
         return "flat"
     if "first pass" in n:
@@ -150,6 +153,8 @@ def flats():
 
 
 def flat_frames(F):
+    if "fr" in F:                                            # frames given in world clicks (the middle section)
+        return [np.array(f, float) for f in F["fr"]]
     fr = D6.fabric_frames(dict(F, gu=0.0, gv=0.0), F["base"])
     g = F.get("along_z", 0.0)
     if g:
@@ -192,11 +197,14 @@ def first_pass(V, road, side, flat_m, rng):
         d += rng.uniform(-1, 1)
         rise = round(rise + rng.uniform(-0.6, 0.6))
         # walk out from the road's edge: what lies within reach, and how far is the board's edge
-        hit, edge_at = None, None
+        hit, edge_at, seam = None, None, False
         t = 1.0
         while t <= d + max(SLIVER, SLIVER_FLAT):
             q = e + nrm * t
             qi, qk = int(round(q[0])) - X0, int(round(q[1])) - Z0
+            if SEAM and qk < 0:                              # behind the seam is the other half: the middle has it
+                seam = True
+                break
             if not (0 <= qi < V.nx and 0 <= qk < V.nz):
                 edge_at = t - 0.5
                 break
@@ -204,6 +212,8 @@ def first_pass(V, road, side, flat_m, rng):
                 hit = (t, qi, qk)
                 break
             t += 0.5
+        if seam:
+            continue
         if hit is not None and hit[0] < MIN_LEN:             # a flat area hugs the road: aim across it to the edge
             t2 = hit[0]
             while True:

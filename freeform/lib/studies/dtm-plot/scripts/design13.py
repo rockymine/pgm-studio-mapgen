@@ -140,6 +140,67 @@ def bowl(V, laid):
     return n
 
 
+MIDDLE = None                   # the middle section: dict(y=road height, rows=[[(u, v, dh), ...], ...]) or None
+
+
+def rot(x, z):
+    """The other half's point for a click (x, z): turned 180 degrees round the map's centre, the corner where blocks
+    -1 and 0 meet on both axes, so block x becomes block -1 - x."""
+    return -1.0 - x, -1.0 - z
+
+
+def middle_plan(road):
+    """The road through the centre, and the middle section's frames, both symmetric under the turn.
+
+    The road: the half's knots, its first at the centre (-0.5, y, -0.5), with the turned knots ahead of it, so the road
+    runs straight on through the centre into the other half. The middle section: rows of (u across the road, v along
+    it, height over y) for v >= 0, its first row at v = 0 symmetric in itself; each row of v > 0 is also laid turned,
+    so the loft from the first frame to the last is the same surface turned."""
+    c = np.array([-0.5, -0.5])
+    knots = [(-0.5, float(road[0][1]), -0.5)] + [tuple(map(float, k)) for k in road[1:]]
+    full = []
+    for x, y, z in reversed(knots[1:]):
+        rx, rz = rot(x, z)
+        full.append((rx, y, rz))
+    full += knots
+    d = np.array([knots[1][0], knots[1][2]]) - c
+    d /= np.linalg.norm(d)
+    n = np.array([d[1], -d[0]])
+    y0 = MIDDLE["y"]
+
+    def world(row):
+        out = []
+        for u, v, dh in row:
+            p = c + u * n + v * d
+            out.append((p[0], y0 + dh, p[1]))
+        return out
+    rows = MIDDLE["rows"]
+    first = rows[0]
+    assert all(abs(v) < 1e-9 for _u, v, _dh in first), "the middle's first row lies on v = 0"
+    assert sorted((round(-u, 6), dh) for u, _v, dh in first) == sorted((round(u, 6), dh) for u, _v, dh in first), \
+        "the middle's first row must be symmetric in itself"
+    half = [world(r) for r in rows]
+    turned = []
+    for r in reversed(half[1:]):
+        row = []
+        for x, y, z in reversed(r):
+            rx, rz = rot(x, z)
+            row.append((rx, y, rz))
+        turned.append(row)
+    return full, turned + half
+
+
+def seam_check(a):
+    """The seam's row against its own turned copy: across the seam, block (x, 0) meets the other half's block
+    (x, -1), which is this half's block (-1 - x, 0)."""
+    V = A.Volume(x0=X0, z0=Z0, nx=a.shape[0], nz=a.shape[2], ny=a.shape[1], a=a.copy())
+    h = V.top().astype(int)[:, 0]
+    d = np.abs(h - h[::-1])
+    road = (a == A.PATH).any(axis=1)[:, 0]
+    return dict(steps1=int((d >= 1).sum()) // 2, steps2=int((d >= 2).sum()) // 2, worst=int(d.max()),
+                road_matches=bool((road == road[::-1]).all()))
+
+
 PAINTED = []                    # paths other than the main one: painted onto the finished terrain, never laid
 
 
@@ -178,8 +239,23 @@ def main():
     D11.ROAD, D11.PLACES, D11.CRESTS, D11.EDGE = ROAD, PLACES, CRESTS, EDGE
     D11.OUTDIR = OUTDIR
     D10.VILLAGE_PATH, D10.BAND = VILLAGE_PATH, BAND
-    D11.flats = lambda: [dict(F) for F in FLATS]
+    flats_ = [dict(F) for F in FLATS]
+    if MIDDLE:
+        assert D11.X1 == -1 - X0, "the board's x must run symmetric round the centre"
+        D11.SEAM = True
+        D11.ROAD, mfr = middle_plan(ROAD)
+        flats_ = [dict(name="middle", fr=mfr)] + flats_
+    D11.flats = lambda: [dict(F) for F in flats_]
     D11.mesh_points = D12.mesh_points
+    if MIDDLE:
+        _mp = D12.mesh_points
+
+        def mesh_points(V, laid, step=3):                    # the mesh sees the other half: every point turned too
+            P = _mp(V, laid, step)
+            P = P[P[:, 1] >= 0]
+            Q = np.column_stack([-1 - (P[:, 0] + X0) - X0, -1 - (P[:, 1] + Z0) - Z0, P[:, 2]])
+            return np.vstack([P, Q])
+        D11.mesh_points = mesh_points
     _small = D10.small_lofts
 
     def small_lofts(bd, frames, name, skip, size=7):      # the first pass, then its seat round the flat areas
@@ -239,9 +315,19 @@ def main():
     st2 = sum(int(((np.abs(p - q) >= 2) & ~rp & ~rq).sum()) for p, q, rp, rq in
               ((hh[1:], hh[:-1], road[1:], road[:-1]), (hh[:, 1:], hh[:, :-1], road[:, 1:], road[:, :-1])))
     print(f"steps of 2+ {st2}, steps of 4+ {D11.cliffs(V, road)}, slim strips {D11.slivers(V, shots[-1][3])}, water {nw}")
+    if MIDDLE:
+        sc = seam_check(shots[-1][1])
+        print(f"the seam: {sc['steps1']} places differ from their turned copy by 1+, {sc['steps2']} by 2+, worst "
+              f"{sc['worst']}; the road meets itself: {sc['road_matches']}")
+        a_, st_ = shots[-1][1], shots[-1][3]
+        whole = np.concatenate([a_[::-1, :, ::-1], a_], axis=2)
+        wst = np.concatenate([st_[::-1, :, ::-1], st_], axis=2)
+        ids, dat = blocks_of(whole, wst)
+        TX.shoot_blocks(ids, dat, X0, Z0 - a_.shape[2], os.path.join(OUTDIR, "textured"), "10-whole")
     import night_common as NC
     import night_board as B
     c = B.curve(np.array(ROAD))
+    c = c[c[:, 2] >= 0]
     m = NC.measures(c[:, [0, 2]])
     print(f"the road: turn per 10 blocks median {m['turn10_median']:.1f} (p75 {m['turn10_p75']:.1f}, p90 "
           f"{m['turn10_p90']:.1f}), changes side {m['inflections_per100']:.1f} per 100; Alpine Mining II 24.4 (p75 39.2), 2.5")

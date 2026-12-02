@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUTDIR = os.path.join(HERE, "..", "renders", "design14")
 X0, X1, Z0, Z1 = -30, 29, 0, 71
 
-ROAD = [(2, 10, 0), (6, 10, 8), (4, 11, 15), (-5, 12, 21), (-10, 13, 29), (-5, 14, 37), (5, 15, 43), (9, 16, 50),
+ROAD = [(-0.5, 10, -0.5), (6, 10, 8), (4, 11, 15), (-5, 12, 21), (-10, 13, 29), (-5, 14, 37), (5, 15, 43), (9, 16, 50),
         (5, 17, 57), (0, 18, 62), (2, 18, 67)]
 PLACES = {"middle": (0, 2, 10), "monument": (-15, 46, 15), "spawn": (3, 66, 18), "village": (-20, 17, 12),
           "lookout": (20, 60, 26)}
@@ -40,6 +40,14 @@ PAINTED = [                                                            # painted
     [(3, 17, 57), (-2, 17, 55.5), (-7, 16, 53), (-12, 15, 50)],         # to the monument, from the road above it
     [(6, 15, 44), (9, 14, 41), (12, 13, 37), (14, 12, 34)],             # down to the pond
 ]
+
+# the middle section: rows across the road (u across, v along, height over the road) from the centre outward; it is
+# laid turned as well, so the middle is the same seen from either half
+MIDDLE = dict(y=10, rows=[
+    [(-9, 0, 1), (-4.5, 0, 0), (0, 0, 0), (4.5, 0, 0), (9, 0, 1)],
+    [(-8, 3.5, 1), (-1, 4, 0), (7, 3, 0)],
+    [(-5, 6.5, 1), (4, 6, 1)],
+])
 
 FLATS = [
     dict(name="spawn", cx=4, cz=66, turn=10, base=18, frames=[
@@ -62,7 +70,7 @@ CRESTS = [
     [(-35, 76, 32), (-27, 66, 28), (-22, 60, 24)],
     [(-35, 30, 26), (-27, 33, 23), (-24, 27, 20)],
 ]
-EDGE = {"east": [(0, 15), (36, 20), (71, 24)], "west": [(0, 13), (36, 18), (71, 28)],
+EDGE = {"east": [(0, 14), (36, 20), (71, 24)], "west": [(0, 14), (36, 18), (71, 28)],     # equal at the seam
         "back": [(-30, 30), (0, 26), (29, 24)]}
 BASINS = [(17, 29, 7, 7, 10)]                                          # the pond
 
@@ -80,7 +88,7 @@ def resize():
 def main():
     resize()
     D13.ROAD, D13.PLACES, D13.VILLAGE_PATH, D13.FLATS = ROAD, PLACES, [], FLATS
-    D13.PAINTED = PAINTED
+    D13.PAINTED, D13.MIDDLE = PAINTED, MIDDLE
     D13.BAND, D13.CRESTS, D13.EDGE, D13.BASINS = BAND, CRESTS, EDGE, BASINS
     D13.OUTDIR = OUTDIR
     D13.main()
