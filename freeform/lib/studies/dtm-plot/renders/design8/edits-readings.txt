@@ -1,0 +1,25 @@
+columns changed: 1931 of 15040; raised 1006, lowered 925; largest change +5 / -4
+  one-block holes filled: 72 (of 124 such holes on the generated board)
+  single blocks removed: 63 (of 117 such blocks on the generated board)
+  reshaped: 1796 columns
+reshaped areas, largest first: columns, x, z, blocks added / removed, the lofts that made them
+   555  x -47..-12  z 24..59  +311 / -813  the village flat area and its skirt (349); the west land, z 0..38 (121)
+   414  x 7..46  z 109..155  +396 / -72  the back-east flat area and its skirt (308); the east land, z 102..159 (72)
+   119  x -36..-14  z 137..156  +172 / -20  the spawn flat area and its skirt (97); the west land, z 102..159 (10)
+    74  x -9..2  z 145..159  +0 / -83  the spawn flat area and its skirt (35); a seam 25: 2 frames of two clicks across (22)
+    68  x -7..4  z 77..87  +0 / -78  the west land, z 38..84 (38); a seam 24: 3 frames of two clicks across (16)
+    65  x -6..10  z 101..120  +20 / -81  a seam 30: 4 frames of two clicks across (32); a seam 23: 4 frames of two clicks across (13)
+    48  x 2..10  z 121..132  +56 / -0  the west land, z 102..159 (29); the west terrace flat area and its skirt (12)
+    44  x 44..46  z 49..65  +0 / -119  the east shelf flat area and its skirt (35); the east land, z 38..84 (9)
+    36  x 5..12  z 103..112  +16 / -30  a seam 30: 4 frames of two clicks across (19); the east land, z 102..159 (16)
+    33  x -4..6  z 51..63  +0 / -34  the east land, z 38..84 (33)
+    31  x -42..-25  z 64..67  +0 / -40  the village flat area and its skirt (29); the west land, z 38..84 (2)
+    31  x -12..-8  z 143..151  +36 / -3  the spawn flat area and its skirt (28); the west terrace flat area and its skirt (3)
+    27  x -10..-6  z 129..140  +27 / -0  the west terrace flat area and its skirt (27)
+    25  x -37..-28  z 84..88  +0 / -26  the west land, z 38..84 (25)
+    21  x 30..32  z 130..139  +0 / -21  the back-east flat area and its skirt (21)
+    20  x -17..-14  z 147..151  +0 / -20  the spawn flat area and its skirt (20)
+spawn pad in the world: x -17..-13, y 31..31, z 147..151 (25 blocks)
+obsidian in the world: x -9..-9, y 27..29, z 95..95 (3 blocks)
+spawn pad as generated: x -13..-9, y 31..31, z 147..151
+obsidian as generated: x -9..-9, y 25..26, z 95..95

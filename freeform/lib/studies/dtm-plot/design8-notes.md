@@ -76,3 +76,44 @@ Places are on the board, z 0 the middle, east +x.
 **How the author touches up (from the log):** the larger sections still with the loft (`/loft s 1 -d`), some lofted in
 lapis first to see them and then replaced with stone (`//replacenear`); the rest by hand, turning a staircase into a
 curve, filling one-block gaps, removing blocks that stand out.
+
+## The author's hand edits, read from the saved world (`scripts/edits8.py`)
+
+**1,931 of 15,040 columns changed (13%), by +5 to -4:** 1,006 raised, 925 lowered. Drawn in `renders/design8/edits.png`.
+
+| kind | columns | of what the generated board had |
+|---|---|---|
+| one-block holes filled | 72 | 124 holes |
+| single blocks taken down | 63 | 117 single blocks |
+| reshaped | 1,796 | — |
+
+| reshaped area | columns | blocks added / removed | what had made it |
+|---|---|---|---|
+| the village shelf and round it, x -47..-12, z 24..59 | 555 | +311 / -813 | the village shelf and its skirt; the west land by the middle |
+| the back-east building area, x 7..46, z 109..155 | 414 | +396 / -72 | its shelf and skirt; the east land at the back |
+| the spawn and round it, x -36..-8, z 137..159 | 244 | +208 / -126 | the spawn shelf and skirt; two of my seam fixes |
+| four of my seam fixes (z 77..87, 101..120, 145..159) | 207 | +20 / -242 | the fix lofts: ground piled where it was not wanted |
+| the east shelf's wall at the board's edge, x 44..46, z 49..65 | 44 | 0 / -119 | the east shelf's skirt |
+
+- **The village shelf came down from 19 to 16,** the height of the village path where it reaches it at x -15. The
+  generator had let the path climb onto a shelf 2-3 higher, and its fixes stay off the flat areas, so the cliff round
+  the shelf could not be ramped from the inside: that is why it survived two rounds.
+- **The monument: a pillar of three obsidian, its bottom 4 above the ground (ground 23, obsidian 27..29), air under
+  it.** The pedestal is gone.
+- **The spawn pad moved 4 blocks west,** and the ground west of it was built up.
+
+## Design 9: those rules, and how close it comes (`scripts/design9.py`, `closeness9.py`)
+
+**Taken over:** the floating monument; the village shelf at 16 with the path running level onto it; the spawn pad 4
+west on the same shelf; a cleanup pass after the fixes that fills a one-block hole (1+ below three of its four
+neighbours) and takes down a single block standing 1+ above three. World: `dtm-design9`, one copy per step in one line.
+
+| against the author's edited board | design 8 | design 9 |
+|---|---|---|
+| on the 1,931 columns the author edited: exact / within 1 / mean difference | 0% / 71% / 1.45 | 18% / 85% / 1.03 |
+| on the columns the author left alone: exact | 100% | 93% |
+| the village shelf, mean difference | 2.33 | 1.27 |
+| the spawn shelf, mean difference | 0.59 | 0.38 |
+
+**A rebuilt board cannot carry 1,931 hand edits.** Moving the spawn's whole shelf west was tried and dropped (its
+difference rose to 2.04). The back-east raise and the undone fixes are not learned as rules yet.

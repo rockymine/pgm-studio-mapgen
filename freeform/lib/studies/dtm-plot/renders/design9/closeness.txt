@@ -1,0 +1,8 @@
+design 8: at the author's height on 87% of columns, mean difference 0.19; on the 1931 columns the author edited: 0% exact, 71% within 1, mean 1.45; elsewhere 100% exact
+design 9: at the author's height on 83% of columns, mean difference 0.21; on the 1931 columns the author edited: 18% exact, 85% within 1, mean 1.03; elsewhere 93% exact
+  monument      mean difference design 8 0.06 -> design 9 0.07
+  spawn         mean difference design 8 0.59 -> design 9 0.38
+  village       mean difference design 8 2.33 -> design 9 1.27
+  east shelf    mean difference design 8 0.00 -> design 9 0.00
+  west terrace  mean difference design 8 0.08 -> design 9 0.08
+  back-east     mean difference design 8 0.36 -> design 9 0.35
