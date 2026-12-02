@@ -223,7 +223,7 @@ def paint(V, stage, knots, radius=1.5):
                 if (i + 0.5 - x) ** 2 + (k + 0.5 - z) ** 2 > radius ** 2:
                     continue
                 y = h[ii, kk]
-                if V.a[ii, y, kk] in (A.WATER, A.PATH):
+                if V.a[ii, y, kk] in (A.WATER, A.PATH, A.STONE):   # water, the road and rocks keep theirs
                     continue
                 stage[ii, y, kk] = sid
                 done.add((ii, kk))
