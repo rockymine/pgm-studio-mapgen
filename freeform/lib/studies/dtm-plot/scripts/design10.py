@@ -472,7 +472,7 @@ def renders(bd):
 
 
 def sign(j, name):
-    words, lines, cur = name.split(), [f"design 10, step {j + 1}"], ""
+    words, lines, cur = name.split(), [f"step {j + 1}"], ""
     for wd in words:
         if len(cur) + len(wd) + 1 > 15:
             lines.append(cur); cur = wd

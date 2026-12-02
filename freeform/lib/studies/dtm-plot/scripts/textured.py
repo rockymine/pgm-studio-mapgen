@@ -84,3 +84,33 @@ def shoot(a, blocks, x0, z0, out_dir, name, marks=(), shots=None, w=1800, h=1100
     for s_ in shots:                                         # the sky trimmed off
         trim(s_["out"], pad=12)
     return [s["out"] for s in shots]
+
+
+def shoot_blocks(ids, dat, x0, z0, out_dir, name, shots=None, w=1800, h=1100):
+    """As shoot, from world blocks already chosen (ids, data arrays), nothing added."""
+    from pgmvox import World
+    nx, ny, nz = ids.shape
+    wd = World(x0, z0, nx, nz, sy=ny)
+    wd.ids[:] = ids
+    wd.dat[:] = dat
+    build = tempfile.mkdtemp(prefix="tex-")
+    wd.save(build, name, (x0, 10, z0))
+    ymax = int(np.nonzero((wd.ids != 0).any(axis=(0, 2)))[0].max()) + 1
+    box = [x0, 0, z0, x0 + nx - 1, ymax, z0 + nz - 1]
+    os.makedirs(out_dir, exist_ok=True)
+    shots = shots or [
+        dict(out=os.path.join(out_dir, f"{name}-top.png"), box=box, yaw=90, pitch=89, fov=19, w=w, h=h),
+        dict(out=os.path.join(out_dir, f"{name}-view-se.png"), box=box, yaw=135, pitch=38, fov=23, w=w, h=h),
+        dict(out=os.path.join(out_dir, f"{name}-view-nw.png"), box=box, yaw=315, pitch=38, fov=23, w=w, h=h),
+    ]
+    sj = os.path.join(build, "shots.json")
+    json.dump(shots, open(sj, "w"))
+    r = subprocess.run(["dotnet", "run", _script(), "--", build, JAR, sj], capture_output=True, text=True,
+                       cwd=tempfile.gettempdir())
+    shutil.rmtree(build, ignore_errors=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stdout[-2000:] + r.stderr[-2000:])
+    from pgmvox.read.render import trim
+    for s_ in shots:
+        trim(s_["out"], pad=12)
+    return [s_["out"] for s_ in shots]

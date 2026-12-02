@@ -38,6 +38,8 @@ OUTDIR = os.path.join(D7.HERE, "..", "renders", "design11")
 PLACES = dict(D9.PLACES, village=(-28, 47, 16))
 ROAD = D10.ROAD + [(-9, 31, 150), (-15, 31, 150)]     # on onto the spawn shelf: the spawn sits on the path
 SLIVER = 4.0                  # a gap to the board's edge under this is not left
+MIN_LEN = 3.0                 # no frame shorter than this
+AIM_EDGE = 30.0               # how far a frame may aim across a flat area to the board's edge
 MIN_FAR, MIN_NEAR = 3.0, 2.5   # no two far clicks closer than this, no two road clicks
 SLIVER_FLAT = 8.0             # nor one to a flat area under this: the frame runs on to its rim
 
@@ -60,6 +62,55 @@ BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[  
     [(-17, -3, 0), (-2, -2, 1), (14, -4, 1)],
     [(-15, 2, 1), (1, 3.5, 1), (18, 1, 2)],
     [(-9, 6.5, 1), (11, 5.5, 2)]])
+
+
+# each stage's blocks in their own colour, in the world and the pictures: (id, data)
+STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5)}
+STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
+
+
+def stage_of(step_name):
+    n = step_name.lower()
+    if "road" in n or "path" in n and "first pass" not in n:
+        return "path"
+    if "flat area" in n:
+        return "flat"
+    if "first pass" in n:
+        return "first pass"
+    return "floor"
+
+
+class Board11(D10.Board):
+    """design 10's board, keeping for every block the stage that placed it."""
+    def __init__(self):
+        super().__init__()
+        self.stage = np.zeros(self.V.a.shape, np.uint8)
+
+    def mark(self, name):
+        new = (self.V.a != 0) & (self.stage == 0)
+        self.stage[new] = STAGE_ID[stage_of(name)]
+        self.stage[self.V.a == 0] = 0
+
+    def step(self, name, fn, intent="terrain"):
+        r = super().step(name, fn, intent)
+        self.mark(name)
+        return r
+
+
+def blocks_of(a, stage):
+    """World blocks for a copy: each block in its stage's colour; markers as they are."""
+    ids = np.zeros(a.shape, np.uint16)
+    dat = np.zeros(a.shape, np.uint8)
+    for name, (bid, d) in STAGES.items():
+        sel = stage == STAGE_ID[name]
+        ids[sel] = bid
+        dat[sel] = d
+    for code, (bid, d) in ((A.MARK, (41, 0)), (A.MONUMENT, (49, 0)), (A.SPAWN, (159, 14))):
+        sel = a == code
+        ids[sel] = bid
+        dat[sel] = d
+    ids[:, 0, :] = 7
+    return ids, dat
 
 
 def flats():
@@ -143,7 +194,20 @@ def first_pass(V, road, side, flat_m, rng):
                 hit = (t, qi, qk)
                 break
             t += 0.5
-        if hit is not None and hit[0] <= d + SLIVER_FLAT:
+        if hit is not None and hit[0] < MIN_LEN:             # a flat area hugs the road: aim across it to the edge
+            t2 = hit[0]
+            while True:
+                q = e + nrm * t2
+                qi, qk = int(round(q[0])) - X0, int(round(q[1])) - Z0
+                if not (0 <= qi < V.nx and 0 <= qk < V.nz):
+                    break
+                t2 += 0.5
+            if t2 - 0.5 > MIN_LEN and t2 - 0.5 <= AIM_EDGE:
+                p = e + nrm * (t2 - 0.5)
+                far, how = (p[0], y + rise, p[1]), "across a flat area to the board's edge"
+            else:
+                continue
+        elif hit is not None and hit[0] <= d + SLIVER_FLAT:
             t, qi, qk = hit
             p = e + nrm * t
             far, how = (p[0], float(h[qi, qk]), p[1]), "on a flat area's rim"
@@ -157,6 +221,8 @@ def first_pass(V, road, side, flat_m, rng):
         if road_m[qi, qk]:
             continue                                         # the road bends back into the frame: no frame here
         fr = np.array([(e[0], y, e[1]), far], float)
+        if np.hypot(fr[1][0] - fr[0][0], fr[1][2] - fr[0][2]) < MIN_LEN:
+            continue                                         # no frame shorter than MIN_LEN, whatever it ends on
         if frames:                                           # points never crowd: far clicks 3 apart, road clicks 2.5
             prev = frames[-1][0]
             close = (np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < MIN_FAR or
@@ -220,18 +286,21 @@ def crosses(f, g):
 
 
 def build():
-    bd = D10.Board()
+    bd = Board11()
     V = bd.V
     rng = np.random.default_rng(11)
     shots = []
     V.fill_floor(FLOOR, A.TERRAIN)
+    bd.mark("the rectangle")
     road = dict(knots=np.array(ROAD), width=D7.ROAD_WIDTH, c=B.curve(np.array(ROAD)), name="road")
     B4.lay_road(V, bd.J, "road", road)
+    bd.mark("road")
     vp = dict(knots=np.array(D10.VILLAGE_PATH), width=3, c=B.curve(np.array(D10.VILLAGE_PATH)), name="village path")
     B4.lay_road(V, bd.J, "village path", vp)
+    bd.mark("village path")
     _p = D7.PLACES; D7.PLACES = PLACES
     D7.mark_places(V, height=True)
-    shots.append(("1 the path and the places at their heights", V.a.copy(), []))
+    shots.append(("1 the path and the places at their heights", V.a.copy(), [], bd.stage.copy()))
     D7.clear_marks(V)
     D7.PLACES = _p
     masks, flat_m, fab = {}, np.zeros((V.nx, V.nz), bool), []
@@ -240,20 +309,20 @@ def build():
         masks[F["name"]] = m
         flat_m |= m
         fab += [f for f in fr]
-    shots.append(("2 the flat areas (their clicks in pink)", V.a.copy(), [("pink", fab)]))
+    shots.append(("2 the flat areas (their clicks in pink)", V.a.copy(), [("pink", fab)], bd.stage.copy()))
     passes = {side: first_pass(V, road, side, flat_m, rng) for side in ("east", "west")}
     marks = []
     for side, fr in passes.items():
         marks.append(("frames", [f for f, _ in fr], [how for _, how in fr]))
-    shots.append(("3 the first pass along the path: its clicks", V.a.copy(), marks))
+    shots.append(("3 the first pass along the path: its clicks", V.a.copy(), marks, bd.stage.copy()))
     for side, fr in passes.items():
         D10.small_lofts(bd, [f for f, _ in fr], f"the first pass, {side}", RD.road_cols(V) | flat_m)
-    shots.append(("4 the first pass lofted", V.a.copy(), marks))
+    shots.append(("4 the first pass lofted", V.a.copy(), marks, bd.stage.copy()))
     return shots, passes, masks
 
 
 COL = {"on a flat area's rim": (255, 80, 200), "to the board's edge": (60, 200, 255), "at the band's distance": (255, 220, 0),
-       "in a bay": (120, 255, 120)}
+       "in a bay": (120, 255, 120), "across a flat area to the board's edge": (170, 120, 255)}
 
 
 def top_map(a, path, title, marks, s=6):
@@ -309,37 +378,55 @@ def top_map(a, path, title, marks, s=6):
     x = 8
     for how, c in COL.items():
         dr.ellipse([x, 30, x + 10, 40], fill=c); dr.text((x + 16, 29), f"far click {how}", fill=(220, 220, 220))
-        x += 230
+        x += 190
     dr.text((x, 29), "white: the click on the road's edge; gold: the places", fill=(220, 220, 220))
     out.save(path)
+
+
+def to_world(shots, out):
+    """One copy per step, all in one line along x, each block in its stage's colour, a sign naming the step."""
+    import sys
+    import tempfile
+    from pgmvox import World
+    sys.path.insert(0, D7.HERE)
+    from world import write
+    nx, ny, nz = shots[0][1].shape
+    stride = nx + 16
+    w = World(X0, Z0 - 2, stride * len(shots), nz + 4, sy=ny)
+    for j, (name, a, _marks, stage) in enumerate(shots):
+        ids, dat = blocks_of(a, stage)
+        x0 = j * stride
+        w.ids[x0:x0 + nx, :, 2:2 + nz] = ids
+        w.dat[x0:x0 + nx, :, 2:2 + nz] = dat
+        col = ids[2, :, 0]
+        y = int(np.max(np.nonzero(col)[0])) + 1 if col.any() else 1
+        w.sign(X0 + x0 + 2, y, Z0, D10.sign(j, name.split(" ", 1)[1]).copy(), rot=8)
+    tmp = tempfile.mkdtemp(prefix="design11-")
+    w.save(tmp, "DTM design 11", (X0 + 4, FLOOR + 1, Z0 + 4))
+    print(write(tmp, out))
 
 
 def main():
     import night_blocks as NB
     shots, passes, masks = build()
     os.makedirs(OUTDIR, exist_ok=True)
-    for name, a, marks in shots:
+    for name, a, marks, _stage in shots:
         n = name.split()[0]
         top_map(a, os.path.join(OUTDIR, f"{n}-map.png"), name, marks)
         NB.studio_iso(a, os.path.join(OUTDIR, f"{n}-view.png"), x0=X0, z0=Z0, corner="se", scale=3,
                       title=f"design 11, {name}")
-    import design9 as D9_
     import textured as TX
-    for name, a, marks in shots:
-        pts, fab = [], []
-        for kind, *rest in marks:
-            if kind == "pink":
-                fab += [tuple(p + [0, 1, 0]) for f in rest[0] for p in f]
-            else:
-                for f in rest[0]:
-                    pts += [tuple(f[0] + [0, 1, 0]), tuple(f[1] + [0, 1, 0])]
-        TX.shoot(a, D9_.BLOCKS, X0, Z0, os.path.join(OUTDIR, "textured"), name.split()[0],
-                 marks=[(fab, (35, 6)), (pts, (35, 4))])
+    for name, a, marks, stage in shots:
+        ids, dat = blocks_of(a, stage)
+        TX.shoot_blocks(ids, dat, X0, Z0, os.path.join(OUTDIR, "textured"), name.split()[0])
     from collections import Counter
     for side, fr in passes.items():
         print(side, len(fr), "frames:", dict(Counter(how for _, how in fr)))
     V_h = shots[-1][1]
     print("written to", OUTDIR)
+    import sys
+    if len(sys.argv) > 1:
+        to_world(shots, sys.argv[1])
 
 
 if __name__ == "__main__":
