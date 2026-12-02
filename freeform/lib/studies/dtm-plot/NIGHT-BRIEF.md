@@ -201,6 +201,11 @@ stone) and clicked 31 times in six seconds while flying a smooth curve: one boul
 use is how the small paths were made:** a placeholder sprayed onto the stone terrain from above along a curve,
 later replaced (`AMII-MAKING-OF.md`, #41).
 
+**A sprayed path needs a surface mask as well as a material mask.** The material mask alone (stone) lets every
+boulder sink a half-sphere of lapis into the ground, most of it out of sight. The author also masks to the top
+surface with Arceon's `#below[0][1]`: from its code, a block that is not air and has air within one block above
+it, which is exactly the surface layer. So the path is the set of surface cells the boulders touch.
+
 ```
 /brush boulder 0 <size min,max> <smoothness> <height min,max> <width min,max>     # air
 knots = the cave's line in 3-D: its mouth in a mountain's face, then on into the rock
@@ -210,6 +215,17 @@ for s in 0, step, 2*step, ... up to cave.length:        # step: a few blocks, ab
     size, height, width = random in their ranges        # each click its own boulder
     boulder(p, air, size, smoothness, height, width, yaw = the cave's direction at s)
 the first click makes the hole; each later one carries it further in; overlapping holes give the passage
+```
+
+### A small path, as the author sprayed one
+
+```
+/brush boulder 22 3 3 3          # lapis placeholder;  mask: stone AND #below[0][1]
+#below[m][d] (Arceon): test(b) = (b is not m) and (some block b.y+1 .. b.y+d in the column matches m)
+#below[0][1]: not air, air directly above = the surface layer
+for each click along a flown curve, about every 2 blocks:
+    boulder(p, lapis, 3, 3, 3, 3) but set only cells that pass the mask
+result: a band of surface cells about 3 wide following the curve; later //replace 22 with the path blocks
 ```
 
 ### The selection
