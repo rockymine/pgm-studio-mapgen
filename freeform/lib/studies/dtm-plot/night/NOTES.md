@@ -4,8 +4,58 @@ Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIE
 `../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
 the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
 
-**The passes run newest first: the sixth (a curving road, frames along it), the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
+**The passes run newest first: the seventh (a road in sections, few clicks), the sixth (a curving road, frames along it), the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
 the clicks), the third (terraforming by design), the second (after the author's rulings), then the first night, each superseded where a later one says so.**
+
+## The seventh pass: a road with a changing grade, in sections, few clicks away from it
+
+**Design 3's along lofts had too many clicks: 55 to 57 on every frame, the outer ones following every bend of the
+road.** The land beside it came out as the road's shape repeated outwards, a wall of 4 or more beside the road for 76
+blocks on one side and 88 on the other, everything ending at about one height. Where neighbouring clicks crowded
+together, the frames folded into W-shaped gullies.
+
+**Design 4 keeps the clicks on the road and drops them everywhere else.** The road's edge is still clicked every 3
+to 5 blocks, 17 or 18 clicks a section, because it marks the road. The frames beyond it have 4 to 6 clicks each, so
+they do not follow the road: each sets one form (`../scripts/night_design4.py`, `renders/design4-readings.txt`).
+
+**The road's grade changes: shallow, steep, shallow.** It runs nearly flat for 52 blocks (y 12 to 13), climbs 12
+blocks over the next 52, and is shallow again to the end. The board is cut into three sections at the grade's
+changes, and each is lofted its own way on each side.
+
+| section | road | method | east | west |
+|---|---|---|---|---|
+| z 0..52 | nearly flat | along | a bay that drops 2-3 below the road, near flat | a hill in the road's bulge |
+| z 52..104 | climbing 12 | across, square to the road at the road, then out to the board's edge on a wobbling heading, 4-5 clicks | rising to the edge | rising to the edge |
+| z 104..159 | shallow | along | a cliff for about 15 blocks, easing into a hill | a shallow bay under a peak on the board's edge |
+
+**The sections join on shared boundary lines.** At each section end a line runs from the road's edge to the board's
+edge with one click per frame, and every loft on either side starts or ends on it, so there is no seam.
+
+| | relief coherence (streaks) | straight creases per 1,000 columns | longest wall of 4+ beside the road, east / west | road edge reading flat, east / west | road edge with the ground dropping 2+ below, east / west |
+|---|---|---|---|---|---|
+| Alpine Mining II | 0.17 | 3.5 | — | — | — |
+| design 3, across | 0.71 | 10.8 | 0 / 7 | 35% / 33% | 0% / 0% |
+| design 3, along | 0.50 | 8.0 | **76 / 88** | 12% / 21% | 0% / 1% |
+| design 4 | **0.13** | 6.3 | **8 / 18** | 24% / 28% | **38% / 15%** |
+
+**Fewer clicks away from the road take the walls and the streaks away together.** The longest wall beside the road
+falls from 88 blocks to 18, and the relief's coherence from 0.50 to 0.13, under Alpine Mining II's own. The ground
+beside the road now drops below it along a third of the east side, where design 3 never let it fall.
+
+**The board's edges are no longer one height:** the east edge ranges over 18 blocks, the west over 16, against 11 on
+design 3's east edge.
+
+**The first build left a strip of the board bare.** The first boundary line started a couple of blocks inside the
+board, so 137 columns west of the road at z 0 to 3 were never lofted. The 30-block drop at that strip alone read as a
+39-block crease and held the coherence at 0.48. Laying the first and last boundaries on the board's ends leaves 4.
+
+![Design 4: the road shallow, steep, shallow; along at the ends, across in the middle](renders/design-4.png)
+
+![The lofts as fire: along (orange east, blue west), across (red east, green west), few clicks off the road](renders/design-4-frames.png)
+
+![The high end from the south-east: the short cliff and the hill east, the shallow bay west](renders/design4-high.png)
+
+![The low end from the south-west: the dropped bay east, the hill in the bulge west](renders/design4-low.png)
 
 ## The sixth pass: a curving road, both sides lofted, and frames along the road
 

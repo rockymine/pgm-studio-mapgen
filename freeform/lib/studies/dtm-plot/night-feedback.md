@@ -80,3 +80,17 @@ where a measurement already answers one, it is given after it.
   less prone to accidental gullies, long streaks and tears.
 - **The second frame decides the form.** Kept close to the road, it makes a continuous cliff along it; moved in much
   deeper at a turn, it makes a bay.
+
+## After the sixth pass
+
+- **The along lofts had too many points.** The loft had no room to do its own work, the frames followed the road's
+  curve all the way out, and crowded points made W-shaped gullies where the mountain moved into the road.
+- **Walls 4 to 5 deep beside the road are at the limit, and must not run long.**
+- **Not everything should rise from the road.** A section inside a bulge of the road can become a hill, a bay can
+  have a very shallow slope or drop below the road, and some ground along the road should read as flat.
+- **The across design looked more interesting,** though its straight gullies show; the answer is a combination. An
+  along line can wobble, or follow lines square to the road's centre line, mixed with the road's direction.
+- **A road crossing little height makes flat terrain.** A grade that changes, shallow, steep, shallow, gives a more
+  interesting base, and each section of the road can be lofted its own way.
+- **The loft makes soft, connected base terrain;** steeper mountains are stacked on it.
+- **Design 4 looked good at its first build.**
