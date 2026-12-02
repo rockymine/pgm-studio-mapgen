@@ -117,7 +117,7 @@ def turn(x, z):
     return -1 - x, -1 - z
 
 
-def bend_knots(waypoints, seed=0, kappa=(2.0, 4.0), run=(20, 50), steer=0.06, shelf=0.6, margin=5):
+def bend_knots(waypoints, seed=0, kappa=(2.0, 4.0), run=(20, 50), steer=0.06, shelf=0.6, margin=5, bounds=None):
     """Waypoints (x, y, z) -> knots, by walking the path rather than pushing knots off a line:
 
     1. the walk's heading turns at a steady rate drawn from `kappa` (degrees per block) for a run drawn from
@@ -126,6 +126,9 @@ def bend_knots(waypoints, seed=0, kappa=(2.0, 4.0), run=(20, 50), steer=0.06, sh
     2. a steer of `steer` per block turns the heading toward the next waypoint, so the walk arrives;
     3. heights come in shelves between the waypoints' heights, as `meander_knots`;
     4. the knots are the fewest whose spline stays within a block of the walk: where a person would click.
+
+    bounds(z) -> (x_min, x_max) keeps the walk on its side of something (the valley); at a bound the heading is
+    turned back along it, as a person drawing the path would turn before the river.
     """
     import night_common as C
     rng = np.random.default_rng(seed)
@@ -155,8 +158,15 @@ def bend_knots(waypoints, seed=0, kappa=(2.0, 4.0), run=(20, 50), steer=0.06, sh
             fade = min(1.0, dist / 18)                    # the bend fades out near a waypoint, so the walk
             gain = steer + (1 - fade) * 0.25              # straightens in rather than circling it
             head += k * fade + gain * err
-            pos = pos + np.array([math.cos(head), math.sin(head)])
-            pos[0] = np.clip(pos[0], X0 + margin, X1 - margin)
+            nxt = pos + np.array([math.cos(head), math.sin(head)])
+            lo, hi = (X0 + margin, X1 - margin) if bounds is None else bounds(nxt[1])
+            lo, hi = max(lo, X0 + margin), min(hi, X1 - margin)
+            if not lo <= nxt[0] <= hi:                    # turn back along the bound, and bend the other way
+                head = math.atan2(math.sin(head), 0.0) if abs(math.sin(head)) > 0.2 else head + math.pi / 2
+                k = -k
+                nxt = pos + np.array([math.cos(head), math.sin(head)])
+                nxt[0] = np.clip(nxt[0], lo, hi)
+            pos = nxt
             f = 1 - min(np.hypot(*(target - pos)) / max(L0, 1), 1)
             ys.append(a[1] + (b[1] - a[1]) * float(np.interp(f, np.linspace(0, 1, n_shelf + 1), cum)))
             pts.append(pos.copy())

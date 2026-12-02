@@ -336,7 +336,7 @@ def road(vol: Volume, knots, mat=PATH, width=4, height=3, noise=False, down=Fals
 # ---------------------------------------------------------------- //river
 
 def river(vol: Volume, knots, mat=WATER, start=3, end=7, decline=1.0, noise=False, seed=0, smooth_top=False,
-          banks_before=False):
+          banks_before=False, lowest=None):
     """`//river <mat> <start> <end> [decline]` with `-n`. knots are clicked blocks; each is taken at its centre
     (+0.5 in all three). The bed is cut `start` below the ground at the first knot, `end` at the last, never rising
     downstream; the channel widens with height above the bed, which is what slopes its banks. banks_before reads
@@ -366,6 +366,8 @@ def river(vol: Volume, knots, mat=WATER, start=3, end=7, decline=1.0, noise=Fals
         bed = int(math.floor(g - (start + (end - start) * i / N)))
         bed = min(bed, last)
         last = bed
+        if lowest is not None:                         # not the plugin: a bed never cut below the world's floor
+            bed = max(bed, lowest)
         water_ok = True
         surface = bed
         for y in range(bed, int(math.floor(v[1])) + 1):
