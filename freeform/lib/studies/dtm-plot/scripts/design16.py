@@ -358,6 +358,155 @@ def check(V, before):
     return lines
 
 
+# ---------------------------------------------------------------- rocks
+
+def _ring(cx, cz, r, angles):
+    return [(round(cx + r * math.cos(math.radians(a))), round(cz + r * math.sin(math.radians(a)))) for a in angles]
+
+
+STANDING = dict(size=3, height=(8, 9), width=3, smoothness=2)
+GAP = 2                         # rocks keep at least this many blocks apart (one clear column between)
+# (what, at (x, z), the brush's parameters, why). Placed rocks are clicked on the ground's top block; falling ones
+# (-f) drape over it. Rounded, never pointy: smoothness 1-3, and tall ones only round the monument.
+ROCKS = [
+    ("big flat rock", (10, 78), dict(size=13, height=2, width=11, smoothness=2, falling=True, yaw=30),
+     "a place of its own on the flat ground between the road and the monument"),
+    ("flat rock", (32, 8), dict(size=10, height=2, width=8, smoothness=2, falling=True, yaw=120),
+     "the flat ground east of the middle"),
+    ("big round rock", (-32, 26), dict(size=8, smoothness=1), "a cluster on the flat west of the middle"),
+    ("small rock", (-26, 21), dict(size=4, smoothness=2), "the cluster"),
+    ("small rock", (-36, 31), dict(size=3, smoothness=1), "the cluster"),
+    ("low rock", (-28, 31), dict(size=5, height=3, smoothness=2), "the cluster"),
+    ("small rock", (-1, 4), dict(size=3, smoothness=2), "beside the shaft on the middle"),
+    ("draped slab", (-32, 80), dict(size=9, height=2, width=8, smoothness=2, falling=True, yaw=10), "the west slope"),
+    ("draped slab", (-27, 118), dict(size=10, height=2, width=8, smoothness=2, falling=True, yaw=70), "the west slope"),
+    ("draped slab", (38, 70), dict(size=8, height=2, width=9, smoothness=2, falling=True, yaw=150), "the east slope"),
+    ("draped slab", (38, 122), dict(size=9, height=2, width=9, smoothness=2, falling=True, yaw=40), "the east slope"),
+    ("draped slab", (35, 40), dict(size=6, height=2, width=5, smoothness=2, falling=True), "beside mouth A1"),
+    ("draped slab", (38, 53), dict(size=5, height=2, width=6, smoothness=2, falling=True), "beside mouth A1"),
+    ("hiding rock", (-3, 98), dict(size=6, height=5, smoothness=2), "half hides mouth B2 from the road"),
+    ("small rock", (-6, 88), dict(size=3, smoothness=1), "by mouth B2"),
+    ("round rock", (-14, 134), dict(size=6, height=5, smoothness=1), "by mouth B1"),
+] + [("standing stone", p, STANDING, "the ring round the monument")
+     for p in _ring(24, 98, 10, (30, 62, 90, 118, 212, 240, 270, 300, 330))]
+
+
+def mouth_clear(m):
+    """The space a wall mouth needs kept open: from its foot 5 blocks out, 2 to each side, 5 high."""
+    fx, fz = m["face"]
+    L = math.hypot(fx, fz)
+    fx, fz = fx / L, fz / L
+    cells = set()
+    for t in np.arange(-1, 5.5, 0.5):
+        for u in np.arange(-2, 2.5, 0.5):
+            x, z = m["at"][0] + fx * t - fz * u, m["at"][1] + fz * t + fx * u
+            for y in range(m["y"] + 1, m["y"] + 6):
+                cells.add((int(round(x)), y, int(round(z))))
+    return cells
+
+
+def place_rocks(V, st, carved, rng):
+    """Every rock in ROCKS, kept off the road, water, painted paths, cave air and the space before each mouth."""
+    a = V.a
+    h = V.top()
+    ts = st[np.arange(V.nx)[:, None], h, np.arange(V.nz)[None, :]]
+    banned = (a == A.PATH).any(axis=1) | (a == A.WATER).any(axis=1) | (ts == D11.STAGE_ID["painted path"])
+    keep_open = set()
+    for m in MOUTHS.values():
+        if m["kind"] == "wall":
+            keep_open |= mouth_clear(m)
+
+    def ok(x, y, z):
+        i, k = x - X0, z - Z0
+        if not (0 <= i < V.nx and 0 <= k < V.nz) or banned[i, k] or carved[i, y, k] or (x, y, z) in keep_open:
+            return False
+        return a[i, y, k] == A.AIR
+    lines = []
+    sid = D11.STAGE_ID["rocks"]
+    taken = np.zeros((V.nx, V.nz), bool)                     # columns other rocks stand on
+    for j, (what, (x, z), kw, why) in enumerate(ROCKS):
+        x0_, z0_ = x, z
+        for tries in range(12):
+            i, k = x - X0, z - Z0
+            top = int(h[i, k])
+            before = a.copy()
+            n = A.rock(V, (x, top, z), A.STONE, rng=np.random.default_rng(1000 + j), mask=ok, **kw)
+            new = (a == A.STONE) & (before != A.STONE)
+            cols = new.any(axis=1)
+            if not taken.any():
+                break
+            d, idx = ndi.distance_transform_edt(~taken, return_indices=True)
+            if d[cols].min() >= GAP:
+                break
+            a[:] = before                                    # too close: undo, step away from the nearest rock
+            ci, ck = np.nonzero(cols & (d < GAP))
+            ni, nk = idx[0][ci[0], ck[0]], idx[1][ci[0], ck[0]]
+            vx, vz = i - ni, k - nk
+            L = math.hypot(vx, vz) or 1.0
+            x, z = int(round(x + vx / L * 1.5)), int(round(z + vz / L * 1.5))
+        taken |= cols
+        st[new] = sid
+        if (x, z) != (x0_, z0_):
+            why = f"{why}; moved {math.hypot(x - x0_, z - z0_):.0f} to keep apart"
+        ys = np.nonzero(new.any(axis=(0, 2)))[0]
+        foot = int(new.any(axis=1).sum())
+        relief = int(h[max(0, i - 4):i + 5, max(0, k - 4):k + 5].max() - h[max(0, i - 4):i + 5, max(0, k - 4):k + 5].min())
+        lines.append(f"  {what} at ({x},{z}), {why}: {n} blocks, {foot} columns, top {int(ys.max()) - top if len(ys) else 0:+d} "
+                     f"over the ground, thickest column {int(new.sum(axis=1).max())}, ground relief round it {relief}")
+    lab, nlab = ndi.label(taken)
+    d_all = []
+    for j in range(1, nlab + 1):                             # the gap from each rock to its nearest neighbour
+        dd = ndi.distance_transform_edt(lab != j)
+        others = (lab > 0) & (lab != j)
+        if others.any():
+            d_all.append(dd[others].min())
+    lines.append(f"  {len(ROCKS)} rocks stand as {nlab} separate footprints; nearest neighbours {min(d_all):.0f} to "
+                 f"{np.median(d_all):.0f} (median) blocks apart")
+    return lines
+
+
+def mouths_open(V, carved_before_rocks):
+    """For each wall mouth: is the way in still 2 high from its foot out 4 blocks; and for B2, how much of it a
+    player on the road sees past the hiding rock."""
+    out = []
+    for k_, m in MOUTHS.items():
+        if m["kind"] != "wall":
+            continue
+        fx, fz = m["face"]
+        L = math.hypot(fx, fz)
+        fx, fz = fx / L, fz / L
+        blocked, where, prev = 0, [], m["y"]
+        for t in range(0, 6):
+            x, z = int(round(m["at"][0] + fx * t)), int(round(m["at"][1] + fz * t))
+            col = V.a[x - X0, :, z - Z0]
+            g = int(np.max(np.nonzero(col[:m["y"] + 6] != A.AIR)[0]))
+            bad = abs(g - prev) > 1 or col[g + 1] != A.AIR or col[g + 2] != A.AIR or col[g] == A.STONE
+            if bad:
+                blocked += 1
+                where.append(f"{t} out: ground {g}{' (a rock)' if col[g] == A.STONE else ''}")
+            prev = g
+        out.append(f"  mouth {k_} (foot {m['y']}): the way in {'walkable' if blocked == 0 else f'not walkable at {blocked} of 6 blocks: ' + ', '.join(where)}")
+    m = MOUTHS["B2"]
+    eye = np.array([m["at"][0] + 0.5, m["y"] + 2.5, m["at"][1] + 0.5])
+    seen = 0
+    tries = 0
+    for rz in range(m["at"][1] - 10, m["at"][1] + 11, 2):         # players on the road east of the mouth
+        rx = 5
+        top = int(V.top()[rx - X0, rz - Z0])
+        p = np.array([rx + 0.5, top + 2.6, rz + 0.5])
+        d = np.linalg.norm(eye - p)
+        hit = False
+        for s in np.linspace(0, 1, int(d * 4))[1:-1]:
+            q = p + (eye - p) * s
+            if V.a[int(q[0]) - X0, int(q[1]), int(q[2]) - Z0] == A.STONE:
+                hit = True
+                break
+        tries += 1
+        seen += not hit
+    out.append(f"  mouth B2 seen from {seen} of {tries} places on the road beside it (the hiding rock takes the rest)")
+    return out
+
+
 def main():
     rng = np.random.default_rng(16)
     walls = [dict(name=f"cave mouth {k}", fr=wall_frames(m, rng)) for k, m in MOUTHS.items() if m["kind"] == "wall"]
@@ -385,6 +534,14 @@ def main():
         shots.append(("7b the caves carved", V.a.copy(), [], st))
         report.append(f"carved {n} blocks")
         report.extend(check(V, before))
+        carved = (before != A.AIR) & (V.a == A.AIR)
+        st = st.copy()
+        report.append("before the rocks:")
+        report.extend(mouths_open(V, carved)[:-1])
+        report.append("rocks:")
+        report.extend(place_rocks(V, st, carved, np.random.default_rng(162)))
+        report.extend(mouths_open(V, carved))
+        shots.append(("7d the rocks", V.a.copy(), [], st))
         os.makedirs(os.path.join(OUTDIR, "textured"), exist_ok=True)
         lines = []
         for nm in PASSAGES:
@@ -394,7 +551,6 @@ def main():
                   m.get("face")) for k, m in MOUTHS.items()]
         D11.top_map(V.a, os.path.join(OUTDIR, "0-cave-plan.png"), "the caves' courses and mouths (yellow: a shaft)",
                     [("lines", lines), ("spots", spots)])
-        carved = (before != A.AIR) & (V.a == A.AIR)
         ids = np.where(carved, 35, 0).astype(np.uint16)
         dat = np.where(carved, 2, 0).astype(np.uint8)
         ids[:, FLOOR, :], dat[:, FLOOR, :] = 35, 8

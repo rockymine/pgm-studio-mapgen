@@ -10,3 +10,40 @@ mouth A2 (wall, behind the monument): 10 from the monument
 mouth B1 (wall, west of the road by the spawn): 34 from the spawn
 mouth B2 (wall, facing the road): 33 from the monument
 mouth B3 (shaft, on the middle section): 7 from the middle
+before the rocks:
+  mouth A1 (foot 15): the way in walkable
+  mouth A2 (foot 22): the way in walkable
+  mouth B1 (foot 30): the way in walkable
+  mouth B2 (foot 23): the way in walkable
+rocks:
+  big flat rock at (10,78), a place of its own on the flat ground between the road and the monument: 603 blocks, 230 columns, top +5 over the ground, thickest column 3, ground relief round it 2
+  flat rock at (32,8), the flat ground east of the middle: 338 blocks, 131 columns, top +4 over the ground, thickest column 3, ground relief round it 2
+  big round rock at (-32,26), a cluster on the flat west of the middle: 268 blocks, 81 columns, top +5 over the ground, thickest column 5, ground relief round it 2
+  small rock at (-24,19), the cluster; moved 3 to keep apart: 58 blocks, 30 columns, top +3 over the ground, thickest column 3, ground relief round it 2
+  small rock at (-38,33), the cluster; moved 3 to keep apart: 34 blocks, 17 columns, top +2 over the ground, thickest column 3, ground relief round it 8
+  low rock at (-25,34), the cluster; moved 4 to keep apart: 80 blocks, 43 columns, top +2 over the ground, thickest column 3, ground relief round it 3
+  small rock at (-1,4), beside the shaft on the middle: 20 blocks, 13 columns, top +2 over the ground, thickest column 2, ground relief round it 1
+  draped slab at (-32,80), the west slope: 360 blocks, 137 columns, top +6 over the ground, thickest column 3, ground relief round it 6
+  draped slab at (-27,118), the west slope: 353 blocks, 136 columns, top +5 over the ground, thickest column 4, ground relief round it 6
+  draped slab at (38,70), the east slope: 336 blocks, 131 columns, top +7 over the ground, thickest column 3, ground relief round it 7
+  draped slab at (38,122), the east slope: 369 blocks, 131 columns, top +6 over the ground, thickest column 4, ground relief round it 6
+  draped slab at (35,40), beside mouth A1: 136 blocks, 55 columns, top +4 over the ground, thickest column 3, ground relief round it 4
+  draped slab at (38,53), beside mouth A1: 162 blocks, 63 columns, top +5 over the ground, thickest column 4, ground relief round it 6
+  hiding rock at (-3,98), half hides mouth B2 from the road: 181 blocks, 63 columns, top +4 over the ground, thickest column 4, ground relief round it 3
+  small rock at (-6,88), by mouth B2: 27 blocks, 15 columns, top +2 over the ground, thickest column 3, ground relief round it 6
+  round rock at (-14,134), by mouth B1: 56 blocks, 29 columns, top +3 over the ground, thickest column 3, ground relief round it 4
+  standing stone at (33,103), the ring round the monument: 85 blocks, 19 columns, top +6 over the ground, thickest column 7, ground relief round it 5
+  standing stone at (28,108), the ring round the monument; moved 1 to keep apart: 96 blocks, 21 columns, top +6 over the ground, thickest column 7, ground relief round it 5
+  standing stone at (22,109), the ring round the monument; moved 2 to keep apart: 97 blocks, 21 columns, top +6 over the ground, thickest column 7, ground relief round it 4
+  standing stone at (16,107), the ring round the monument; moved 3 to keep apart: 87 blocks, 22 columns, top +6 over the ground, thickest column 6, ground relief round it 2
+  standing stone at (16,93), the ring round the monument: 98 blocks, 22 columns, top +7 over the ground, thickest column 7, ground relief round it 1
+  standing stone at (21,87), the ring round the monument; moved 3 to keep apart: 91 blocks, 22 columns, top +6 over the ground, thickest column 6, ground relief round it 3
+  standing stone at (27,88), the ring round the monument; moved 3 to keep apart: 91 blocks, 21 columns, top +7 over the ground, thickest column 7, ground relief round it 4
+  standing stone at (33,92), the ring round the monument; moved 5 to keep apart: 95 blocks, 21 columns, top +6 over the ground, thickest column 7, ground relief round it 5
+  standing stone at (39,92), the ring round the monument; moved 6 to keep apart: 106 blocks, 22 columns, top +6 over the ground, thickest column 8, ground relief round it 8
+  25 rocks stand as 25 separate footprints; nearest neighbours 2 to 3 (median) blocks apart
+  mouth A1 (foot 15): the way in walkable
+  mouth A2 (foot 22): the way in walkable
+  mouth B1 (foot 30): the way in walkable
+  mouth B2 (foot 23): the way in walkable
+  mouth B2 seen from 6 of 11 places on the road beside it (the hiding rock takes the rest)

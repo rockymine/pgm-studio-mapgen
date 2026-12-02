@@ -71,7 +71,7 @@ BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[  
 # each stage's blocks in their own colour, in the world and the pictures: (id, data)
 STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5), "peaks": (35, 0),
           "mesh": (35, 1), "painted path": (35, 4), "middle": (35, 10),
-          "cave": (35, 6)}
+          "cave": (35, 6), "rocks": (1, 0)}
 STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
 
 
