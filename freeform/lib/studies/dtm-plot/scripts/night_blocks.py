@@ -139,8 +139,9 @@ def render(a, path, box=None, x0=0, z0=0, yaw=35, pitch=35, scale=6, title="", m
             dr.line(pts, fill=col, width=mk.get("width", 2))
         if kind in ("points", "line") and mk.get("dots", kind == "points"):
             r = mk.get("r", 3)
+            ol = mk.get("outline", (0, 0, 0))
             for X, Y in pts:
-                dr.ellipse([X - r, Y - r, X + r, Y + r], fill=col, outline=(0, 0, 0))
+                dr.ellipse([X - r, Y - r, X + r, Y + r], fill=col, outline=ol)
     dr.rectangle([0, 0, W, 40], fill=(20, 20, 25, 255))
     dr.text((8, 4), title, fill=(255, 255, 255))
     dr.text((8, 20), f"block render: x {x0}..{x0 + nx - 1}, z {z0}..{z0 + nz - 1}; camera yaw {yaw}, pitch {pitch}; "

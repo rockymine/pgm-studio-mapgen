@@ -206,6 +206,18 @@ def _cliff_inside(f, rn, side):
 
 # ---------------------------------------------------------------- the build
 
+def runs(frames, gap=8.0):
+    """Frames split where consecutive ones lie more than `gap` apart: each run is one area, and one loft."""
+    out, cur = [], []
+    for f in frames:
+        if cur and np.hypot(*(f[0] - cur[-1][0])[[0, 2]]) > gap:
+            out.append(cur); cur = []
+        cur.append(f)
+    if cur:
+        out.append(cur)
+    return [r for r in out if len(r) >= 2]
+
+
 def lake_zone(V):
     X, Z = V.grids()
     return ((X - LAKE["cx"]) / LAKE["rx"]) ** 2 + ((Z - LAKE["cz"]) / LAKE["rz"]) ** 2 <= 1
@@ -223,8 +235,9 @@ def build(variant="author", seed=3):
     # cliffs first, so the outer lofts lean against their tops; the faces may be steep by intent
     for name, frames in plan.items():
         if name.endswith("cliffs"):
-            J.step(f"loft {name}", lambda fr=frames: A.loft(V, fr, A.TERRAIN, down=True, skip_cols=skip),
-                   intent="cliff")
+            for g, run in enumerate(runs(frames)):
+                J.step(f"loft {name} {g + 1}", lambda fr=run: A.loft(V, fr, A.TERRAIN, down=True, skip_cols=skip),
+                       intent="cliff")
     for name, frames in plan.items():
         if not name.endswith("cliffs"):
             J.step(f"loft {name}", lambda fr=frames: A.loft(V, fr, A.TERRAIN, down=True, skip_cols=skip),
@@ -251,15 +264,18 @@ def build(variant="author", seed=3):
     return dict(V=V, J=J, roads=roads, plan=plan, variant=variant)
 
 
-def river_knots(V, on_bank=True):
+def river_knots(V, on_bank=True, falling=True, lift=0):
     """The valley's knots as clicked on the built ground: each on the highest ground within 3 of it (a person on
-    the bank), and never above the knot upstream of it, so the river only falls."""
+    the bank). falling: never above the knot upstream of it. Off, a knot on a hump stays on the hump, so the carve
+    reaches the surface there and the bed, which never rises, cuts a gorge through it."""
     k = np.asarray(VALLEY, float).copy()
     if on_bank:
         for p in k:
             p[1] = max(V.ground_below(int(p[0]) + dx, NY - 1, int(p[2]) + dz) for dx in range(-3, 4)
                        for dz in range(-3, 4))
-        k[:, 1] = np.minimum.accumulate(k[:, 1])
+        if falling:
+            k[:, 1] = np.minimum.accumulate(k[:, 1])
+        k[:, 1] += lift                                # clicked above the bank: the carve's top clears humps
     return k
 
 
@@ -360,7 +376,25 @@ def river_flow(V):
                 lower[max(i - 3, 0):i + 4, :, k] = True
     river_labels = set(np.unique(lab[river_cells & water])) - {0}
     joined = bool(lake_labels & (set(np.unique(lab[lower & water])) - {0}))
+    solid = A.SOLID[V.a]
+    above = np.flip(np.cumsum(np.flip(solid, axis=1), axis=1), axis=1) > 0      # a solid block somewhere above
+    roofed = water.copy()
+    roofed[:, :-1, :] &= above[:, 1:, :]
+    roofed[:, -1, :] = False
+    buried = int(roofed.any(axis=1).sum())
+    widths = []
+    for x, y, z in vc[::16]:
+        i, k = int(math.floor(x)) - V.x0, int(math.floor(z)) - V.z0
+        if 0 <= i < V.nx and 0 <= k < V.nz and not zone0[i, k]:
+            row = mat[max(i - 12, 0):i + 13, k]
+            hrow = h[max(i - 12, 0):i + 13, k]
+            wet = np.flatnonzero(row == A.WATER)
+            if len(wet):
+                wl = h[i, k] if mat[i, k] == A.WATER else hrow[wet].max()
+                cut = np.flatnonzero(hrow <= wl + 1)               # the open channel: no higher than a block over
+                widths.append(int(cut.max() - cut.min() + 1))
     return dict(samples=len(tops), dry=dry, rises=rises, bodies=len(river_labels), joins_lake=joined,
+                buried=buried, channel=float(np.median(widths)) if widths else 0.0,
                 top_start=w[0] if w else None, top_end=w[-1] if w else None)
 
 
@@ -424,7 +458,8 @@ def fmt(name, R, J):
     rv = R["river"]
     lines.append(f"  river: {rv['samples']} samples down the valley, {rv['dry']} dry, the water's top rises {rv['rises']} "
                  f"times (from y {rv['top_start']} to {rv['top_end']}); {rv['bodies']} water bodies along it; joins the "
-                 f"lake: {'yes' if rv['joins_lake'] else 'NO'}")
+                 f"lake: {'yes' if rv['joins_lake'] else 'NO'}; water under a roof in {rv['buried']} columns; the open "
+                 f"channel (no higher than a block over the water) median {rv['channel']:.0f} wide")
     lines.append("  fightable, % (flat | gentle | hillside | cliff): " + "; ".join(
         f"{k} {sh[0] + sh[1]:.0f}% ({' / '.join(f'{v:.0f}' for v in sh)})" for k, (n, sh) in R["shares"].items()))
     lines.append("  median height across the map, edge to edge: " + " -> ".join(f"{v:.0f}" for v in R["trough"]))
