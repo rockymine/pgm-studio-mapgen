@@ -177,3 +177,27 @@ Transcript: `pgm-buildlog/voice/2026-12-02_195733/voice-placed.txt`, 51 sentence
 
 **The author's approach never gives the vertical walls design 9 made for itself.** The other side of the road was left,
 since lofting it means deciding where the mountain ridge runs, and the generated mountain ranges already look good.
+
+## The author's walk of design 10 (2026-12-02, 20:31–20:42)
+
+Transcript: `pgm-buildlog/voice/2026-12-02_203154/voice-placed.txt`, 25 sentences, walked step by step from step 3.
+
+| step | where | the author |
+|---|---|---|
+| 3, places and heights | the village | **its height was set too high from the start:** the village's marker stands at about 19 while its floor is 16, so the difference was built in before any loft |
+| 4, flat areas | the village | **the shelf's slope does not run the way the path's does:** its height lines should follow the path's |
+| 4 | by the monument, z 86..93 | the gap is big enough for a larger piece of fabric; a hill appears where the connection is flat |
+| 4 | x 4, z 140 | **"here everything goes wrong"** |
+| 5, the land along the road | x 12, z 72 | a high point is already there and has to be considered; prone to a vertical wall: go further out and strictly two clicks |
+| 5 | x 3, z 131 | **the band is the same width everywhere;** a tiny section left beside it should have been filled, and now pokes out |
+| 6, the rings | x 7, z 112..124 | **a new loft that did not consider the loft already there:** a seam and a vertical wall |
+| 7, the rest of the land | x 31, z 143 | **a ridge that was not there before, a hole, a seam, a pizza slice: "you're ignoring what was there already"** |
+| 7 | x 40, z 118 | extremely noisy, a nose running down |
+| 8 to 10 | x 17, z 72; x 10, z 110 | vertical walls that should never have happened |
+| 10 | x 43, z 144 | the section is destroyed: a pit, things blocking the path |
+| 10 | the village | **for the first time the bowl feels somewhat okay** |
+| 10 | x -38, z 86; x 40, z 126 | the hill that gave the land beside the village character is lost; the area has degraded into noise, with a hole |
+
+**The thread through all of it: each step ignores what the steps before it made.** The heights were set wrong before
+the first loft; the band is one width everywhere whatever room there is; rings and the land beyond are lofted over
+ground already there instead of from it.
