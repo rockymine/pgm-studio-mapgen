@@ -36,8 +36,30 @@ A = D7.A
 X0, X1, Z0, Z1, FLOOR = D7.X0, D7.X1, D7.Z0, D7.Z1, D7.FLOOR
 OUTDIR = os.path.join(D7.HERE, "..", "renders", "design11")
 PLACES = dict(D9.PLACES, village=(-28, 47, 16))
+ROAD = D10.ROAD + [(-9, 31, 150), (-15, 31, 150)]     # on onto the spawn shelf: the spawn sits on the path
 SLIVER = 4.0                  # a gap to the board's edge under this is not left
+MIN_FAR, MIN_NEAR = 3.0, 2.5   # no two far clicks closer than this, no two road clicks
 SLIVER_FLAT = 8.0             # nor one to a flat area under this: the frame runs on to its rim
+
+
+# shapes with no straight sides: turned off the board's axes, frames of uneven length and offset
+SHAPES = {
+    "east shelf": dict(turn=35, frames=[
+        [(-7, -10, 0), (9, -11, 0)],
+        [(-12, -4, 0), (1, -3.5, 0), (10, -5, 1)],
+        [(-10, 3, 0), (-1, 4, 1), (12, 2, 1)],
+        [(-5, 9, 1), (7, 10, 1)]]),
+    "west terrace": dict(turn=62, frames=[
+        [(-5, -5, 0), (7, -6, 0)],
+        [(-9, -2, 0), (0, -1, 0), (8, -2.5, 1)],
+        [(-8, 2, 1), (1, 2.5, 1), (10, 1.5, 1)],
+        [(-4, 5.5, 1), (5, 4.5, 2)]]),
+}
+BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[   # straight ahead of the spawn
+    [(-11, -7, 0), (9, -8.5, 0)],
+    [(-17, -3, 0), (-2, -2, 1), (14, -4, 1)],
+    [(-15, 2, 1), (1, 3.5, 1), (18, 1, 2)],
+    [(-9, 6.5, 1), (11, 5.5, 2)]])
 
 
 def flats():
@@ -45,6 +67,9 @@ def flats():
     plan = None
     for F in D10.FLATS:
         F = dict(F)
+        if F["name"] in SHAPES:                              # the new shape first, so its height is read off it
+            F.update(SHAPES[F["name"]])
+            F["base"] = None
         if F.get("base") is None:                            # read off the earlier land, as designs 8-10 do
             if plan is None:
                 S7, _r, _m = D7.build()
@@ -54,6 +79,12 @@ def flats():
             F["along_z"] = 1.5 / 14                          # rises 1.5 over its 14 blocks of z, as the road there
             F["frames"] = [[(u, v, 0) for u, v, _dh in fr] for fr in F["frames"]]
         out.append(F)
+    F = dict(BACK_EAST)
+    if plan is None:
+        S7, _r, _m = D7.build()
+        plan = S7.V.top()
+    D9.flat_frames(F, plan)
+    out.append(F)
     return out
 
 
@@ -69,9 +100,11 @@ def lay_flat(bd, F):
     V = bd.V
     fr = flat_frames(F)
     hb = V.top().copy()
-    bd.step(f"the {F['name']} flat area", lambda: A.loft(V, fr, A.TERRAIN, down=True, per_block=4), intent="plateau")
+    road_m = RD.road_cols(V)
+    bd.step(f"the {F['name']} flat area", lambda: A.loft(V, fr, A.TERRAIN, down=True, per_block=4, skip_cols=road_m),
+            intent="plateau")
     changed = V.top() != hb
-    m = ndi.binary_fill_holes(ndi.binary_closing(changed, iterations=1))
+    m = ndi.binary_fill_holes(ndi.binary_closing(changed | (road_m & ndi.binary_dilation(changed, iterations=3)), iterations=1)) & ~road_m
     h = V.top()
     _d, idx = ndi.distance_transform_edt(~changed, return_indices=True)
     for i, k in zip(*np.nonzero(m & ~changed)):
@@ -121,6 +154,11 @@ def first_pass(V, road, side, flat_m, rng):
         if road_m[qi, qk]:
             continue                                         # the road bends back into the frame: no frame here
         fr = np.array([(e[0], y, e[1]), far], float)
+        if frames:                                           # points never crowd: far clicks 3 apart, road clicks 2.5
+            prev = frames[-1][0]
+            if (np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < MIN_FAR or
+                    np.hypot(*(fr[0][[0, 2]] - prev[0][[0, 2]])) < MIN_NEAR):
+                continue
         if frames:                                           # inside a bend: never cross the frame before
             prev = frames[-1][0]
             tt = float(np.hypot(fr[1][0] - fr[0][0], fr[1][2] - fr[0][2]))
@@ -149,7 +187,7 @@ def build():
     rng = np.random.default_rng(11)
     shots = []
     V.fill_floor(FLOOR, A.TERRAIN)
-    road = dict(knots=np.array(D10.ROAD), width=D7.ROAD_WIDTH, c=B.curve(np.array(D10.ROAD)), name="road")
+    road = dict(knots=np.array(ROAD), width=D7.ROAD_WIDTH, c=B.curve(np.array(ROAD)), name="road")
     B4.lay_road(V, bd.J, "road", road)
     vp = dict(knots=np.array(D10.VILLAGE_PATH), width=3, c=B.curve(np.array(D10.VILLAGE_PATH)), name="village path")
     B4.lay_road(V, bd.J, "village path", vp)
