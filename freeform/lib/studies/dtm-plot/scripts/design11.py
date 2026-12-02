@@ -301,53 +301,58 @@ def crosses(f, g):
     return (o(a, b, c) * o(a, b, d) < 0) and (o(c, d, a) * o(c, d, b) < 0)
 
 
-# the peaks, as ridges along the board's edges: (x, z, rise over the land beside it, half-width across the edge, half-
-# length along it, turn). Each stands at or past the edge and is cut there.
-PEAKS = [(52, 26, 14, 12, 22, 0), (50, 96, 17, 11, 26, 0), (42, 164, 18, 14, 24, 60),
-         (-53, 68, 15, 11, 24, 0), (-52, 116, 17, 12, 22, 0), (-38, 164, 18, 14, 22, -60)]
-CLEAR = 6.0                     # a ridge keeps this far from anything already laid
+# the mountains, as crest lines the mesh is pulled up to: (x, z, height) points from past the board's edge inward,
+# each kept well clear of the path and the flat areas. Spurs are crests of their own that start on a crest's point.
+CRESTS = [
+    [(57, 6, 38), (46, 16, 36), (37, 26, 29), (31, 33, 24)],                    # east, by the middle
+    [(56, 84, 46), (46, 88, 43), (37, 93, 37), (30, 99, 31)],                   # east, between the two shelves
+    [(46, 91, 42), (44, 104, 38)],                                              # its spur toward the back
+    [(52, 170, 50), (45, 162, 47), (40, 157, 42)],                              # the back-east corner
+    [(-57, 24, 36), (-46, 30, 33), (-37, 27, 27), (-30, 21, 22)],               # west, by the middle
+    [(-57, 78, 46), (-46, 76, 43), (-36, 82, 36), (-28, 79, 30)],               # west, beside the climb
+    [(-44, 77, 42), (-41, 92, 38), (-36, 102, 33)],                             # its spur toward the monument
+    [(-50, 172, 52), (-44, 156, 48), (-35, 145, 41), (-30, 138, 36)],           # the back-west corner, behind the spawn
+]
+WHITE = 7.0                     # land within this of a crest is the mountains' stage
+
+
+def crest_points(step=3.0):
+    pts = []
+    for line in CRESTS:
+        for (x0, z0, y0), (x1, z1, y1) in zip(line, line[1:]):
+            n = max(1, int(math.hypot(x1 - x0, z1 - z0) / step))
+            for t in np.linspace(0, 1, n, endpoint=False):
+                pts.append((x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, y0 + (y1 - y0) * t))
+        pts.append(line[-1])
+    return np.array(pts, float)
 
 
 def peaks(bd, rng):
-    """Each a ridge along the board's edge, rising a stated height over the land laid beside it, its flanks concave so
-    they run out gently, its upper part in terraces of 3-4 blocks so its cliffs step. It stops CLEAR blocks short of
-    anything laid already."""
+    """The crests laid as a line of blocks at their heights, inside the board, so they can be seen where they run."""
     V = bd.V
-    laid = (V.top() > FLOOR) | RD.road_cols(V)
-    near = ndi.distance_transform_edt(~laid) <= CLEAR
-    h0 = V.top()
-    X, Z = np.meshgrid(np.arange(V.nx) + X0, np.arange(V.nz) + Z0, indexing="ij")
-    from pgmvox.geom import noise
-    wob = noise.fbm(X.shape, 9, 3, seed=31)
+    P = crest_points(1.0)
 
     def lay():
         n = 0
         h = V.top()
-        for px, pz, rise, ra, rb, turn in PEAKS:
-            a = math.radians(turn)
-            dx, dz = X - px, Z - pz
-            u = (dx * math.cos(a) + dz * math.sin(a)) / ra   # across the edge
-            v = (-dx * math.sin(a) + dz * math.cos(a)) / rb  # along it
-            r = np.sqrt(u * u + v * v) * (1 + 0.15 * wob)
-            ring = (r < 1.6) & laid
-            ground = float(np.median(h0[ring])) if ring.any() else FLOOR + 14
-            H = ground + rise
-            hh = ground - 4 + (H - ground + 4) * np.clip(1 - r, 0, 1) ** 1.6   # concave flanks
-            top = hh > H - 9
-            hh = np.where(top, (H - 9) + np.floor((hh - (H - 9)) / 3.0) * 3.0 + 1, hh)
-            m = (r < 1) & ~near & (hh > h)
-            for i, k in zip(*np.nonzero(m)):
-                y = int(round(hh[i, k]))
-                if y > h[i, k]:
-                    V.a[i, h[i, k] + 1:y + 1, k] = A.TERRAIN
-                    n += 1
+        for x, z, y in P:
+            i, k = int(round(x)) - X0, int(round(z)) - Z0
+            if 0 <= i < V.nx and 0 <= k < V.nz and y > h[i, k]:
+                V.a[i, h[i, k] + 1:int(round(y)) + 1, k] = A.TERRAIN
+                n += 1
         return n
-    bd.step("the peaks", lay)
+    bd.step("the mountains' crests", lay)
+
+
+# the board's edges: high, as the trough wants; heights along z on each side (the old sections' edge heights)
+EDGE = {"east": [(0, 20), (38, 30), (84, 36), (102, 40), (159, 34)],
+        "west": [(0, 22), (38, 28), (84, 36), (102, 40), (159, 46)],
+        "back": [(-47, 46), (0, 40), (46, 34)]}
 
 
 def mesh_points(V, laid, step=3):
-    """Points every `step` blocks along the edge of everything laid, at its actual height; and along the board's
-    edges where nothing is laid, at the height the nearest laid edge points give."""
+    """Points every `step` blocks along the edge of everything laid, at its actual height; the crests; and the board's
+    edges at the trough's heights, a few blocks past them, so the land rises to them and is cut there."""
     h = V.top()
     edge = laid & ndi.binary_dilation(~laid)
     ii, kk = np.nonzero(edge)
@@ -356,20 +361,25 @@ def mesh_points(V, laid, step=3):
         key = (i // step, k // step)
         if key not in pts:
             pts[key] = (i, k, int(h[i, k]))
-    P = np.array(list(pts.values()), float)
-    border = []
-    for i in range(0, V.nx, 6):
-        border += [(i, 0), (i, V.nz - 1)]
-    for k in range(0, V.nz, 6):
-        border += [(0, k), (V.nx - 1, k)]
-    extra = []
-    for i, k in border:
-        if laid[i, k]:
-            continue
-        d = np.hypot(P[:, 0] - i, P[:, 1] - k)
-        w = 1 / (d ** 2 + 1e-6)
-        extra.append((i, k, float((P[:, 2] * w).sum() / w.sum())))
-    return np.vstack([P, np.array(extra, float)]) if extra else P
+    P = [np.array(list(pts.values()), float)]
+    C = crest_points(step)
+    P.append(np.column_stack([C[:, 0] - X0, C[:, 1] - Z0, C[:, 2]]))
+    out = []
+    for z in range(-4, V.nz + 4, 6):
+        for side, x in (("east", V.nx - 1 + 4), ("west", -4)):
+            st = EDGE[side]
+            out.append((x, z, float(np.interp(z, [p[0] for p in st], [p[1] for p in st]))))
+    for x in range(-4, V.nx + 4, 6):
+        st = EDGE["back"]
+        out.append((x, V.nz - 1 + 4, float(np.interp(x + X0, [p[0] for p in st], [p[1] for p in st]))))
+    P.append(np.array(out, float))
+    P = np.vstack(P)
+    keep = [True] * len(P)                                    # crest and edge points never land on laid ground
+    for j, (x, z, _y) in enumerate(P):
+        i, k = int(round(x)), int(round(z))
+        if 0 <= i < V.nx and 0 <= k < V.nz and laid[i, k] and j >= len(pts):
+            keep[j] = False
+    return P[np.array(keep)]
 
 
 def mesh_fill(bd, P, laid):
@@ -384,9 +394,9 @@ def mesh_fill(bd, P, laid):
     f = np.where(np.isnan(f), near_f(I, K), f)
     h = V.top()
     f = np.where(laid, h, f)
-    smooth = ndi.gaussian_filter(f, 2.0)
+    smooth = ndi.gaussian_filter(f, 1.0)                      # little easing: the facets stay, stray blocks go
     dist = ndi.distance_transform_edt(~laid)
-    w = np.clip((dist - 1) / 4, 0, 1)                         # 0 against laid ground, 1 from 5 blocks out
+    w = np.clip((dist - 1) / 4, 0, 1) * 0.6                   # 0 against laid ground
     target = np.round(f * (1 - w) + smooth * w).astype(int)
 
     def lay():
@@ -398,6 +408,17 @@ def mesh_fill(bd, P, laid):
                 n += 1
         return n
     bd.step("the land from the mesh", lay)
+    C = crest_points(1.0)
+    cm = np.zeros((V.nx, V.nz), bool)
+    for x, z, _y in C:
+        i, k = int(round(x)) - X0, int(round(z)) - Z0
+        if 0 <= i < V.nx and 0 <= k < V.nz:
+            cm[i, k] = True
+    white = (ndi.distance_transform_edt(~cm) <= WHITE) & ~laid
+    mesh_id, peak_id = STAGE_ID["mesh"], STAGE_ID["peaks"]
+    for i, k in zip(*np.nonzero(white)):
+        col = bd.stage[i, :, k]
+        col[col == mesh_id] = peak_id
 
 
 def slivers(V, stage, least=5):
@@ -455,7 +476,7 @@ def build():
         D10.small_lofts(bd, [f for f, _ in fr], f"the first pass, {side}", RD.road_cols(V) | flat_m)
     shots.append(("4 the first pass lofted", V.a.copy(), marks, bd.stage.copy()))
     peaks(bd, rng)
-    shots.append(("5 the peaks", V.a.copy(), [], bd.stage.copy()))
+    shots.append(("5 the mountains' crests", V.a.copy(), [("crest",)], bd.stage.copy()))
     laid = (V.top() > FLOOR) | RD.road_cols(V)
     P = mesh_points(V, laid)
     from scipy.spatial import Delaunay
@@ -502,6 +523,14 @@ def top_map(a, path, title, marks, s=6):
     def P(x, z):
         return ((z - Z0 + 0.5) * s, (nx - 1 - (x - X0) + 0.5) * s)
     for kind, *rest in marks:
+        if kind == "crest":
+            for line in CRESTS:
+                q = [P(x, z) for x, z, _y in line]
+                d.line(q, fill=(255, 255, 255), width=2)
+                for (x, z, y), (X_, Y_) in zip(line, q):
+                    d.ellipse([X_ - 4, Y_ - 4, X_ + 4, Y_ + 4], fill=(255, 255, 255), outline=(0, 0, 0))
+                    d.text((X_ + 5, Y_ - 6), str(int(y)), fill=(255, 255, 255))
+            continue
         if kind == "mesh":
             Pm, simp = rest
             for t in simp:
