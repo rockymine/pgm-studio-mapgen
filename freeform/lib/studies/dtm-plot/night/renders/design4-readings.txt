@@ -1,0 +1,32 @@
+== design 4 against design 3 (whose road climbs 9 blocks evenly)
+== design3-across: design 3 read the same way
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.3, grooves 20%, road edges flush 64% wall 5%
+   peaks: (-47,72) y 45 prominence 41 upper half 4536 flat top 0; (46,112) y 40 prominence 20 upper half 737 flat top 3
+   loft the east side across the road (51 frames): +124493 blocks, raised 5988 cut 0
+   loft the west side across the road (50 frames): +170330 blocks, raised 7492 cut 0
+   relief coherence 0.71 at +0; straight creases of 15+ 10.8 per 1000 columns, longest (-4,3)->(-30,5) 26, (6,28)->(-20,28) 26
+   east of the road: a wall of 4+ within 3 blocks on 0% of its edge, the longest 0 blocks; reads flat on 35%; drops below it on 7%
+   west of the road: a wall of 4+ within 3 blocks on 9% of its edge, the longest 7 blocks; reads flat on 33%; drops below it on 4%
+   the board's edges: height range east 11 (sd 3.0), west 41 (sd 5.5)
+== design3-along: design 3 read the same way
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.0, grooves 15%, road edges flush 19% wall 62%
+   peaks: (-47,74) y 45 prominence 41 upper half 5823 flat top 0; (46,32) y 40 prominence 19 upper half 890 flat top 0
+   loft the east side along the road (4 frames of 57 clicks): +141444 blocks, raised 5989 cut 0
+   loft the west side along the road (4 frames of 55 clicks): +183333 blocks, raised 7215 cut 0
+   relief coherence 0.50 at +10; straight creases of 15+ 8.0 per 1000 columns, longest (-11,10)->(-39,5) 28, (-16,154)->(-43,155) 27
+   east of the road: a wall of 4+ within 3 blocks on 77% of its edge, the longest 76 blocks; reads flat on 12%; drops below it on 4%
+   west of the road: a wall of 4+ within 3 blocks on 60% of its edge, the longest 88 blocks; reads flat on 21%; drops below it on 9%
+   the board's edges: height range east 11 (sd 3.0), west 41 (sd 5.5)
+== design4: three sections, the road shallow, steep, shallow; along, across, along; few clicks away from the road
+   spikes 0, overhanging columns 0, curvature at 4 p90 0.8, grooves 15%, road edges flush 67% wall 9%
+   peaks: (-47,128) y 46 prominence 41 upper half 9799 flat top 0; (46,94) y 41 prominence 15 upper half 1376 flat top 5
+   loft the east side, z 0..52, along (clicks 18/5/4/4): +18461 blocks, raised 1625 cut 0
+   loft the east side, z 52..104, across (15 frames): +64627 blocks, raised 2767 cut 0
+   loft the east side, z 104..159, along (clicks 17/6/4/4): +54742 blocks, raised 1909 cut 0
+   loft the west side, z 0..52, along (clicks 18/4/4/4): +57729 blocks, raised 2757 cut 0
+   loft the west side, z 52..104, across (13 frames): +40556 blocks, raised 1705 cut 0
+   loft the west side, z 104..159, along (clicks 18/5/4/4): +77260 blocks, raised 2853 cut 0
+   relief coherence 0.48 at -3; straight creases of 15+ 8.9 per 1000 columns, longest (-3,4)->(-42,4) 39, (37,42)->(19,47) 19
+   east of the road: a wall of 4+ within 3 blocks on 6% of its edge, the longest 8 blocks; reads flat on 24%; drops below it on 51%
+   west of the road: a wall of 4+ within 3 blocks on 10% of its edge, the longest 18 blocks; reads flat on 28%; drops below it on 27%
+   the board's edges: height range east 18 (sd 4.9), west 42 (sd 6.0)
