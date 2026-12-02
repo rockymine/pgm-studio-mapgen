@@ -1,0 +1,257 @@
+"""Design 11, up to the first pass along the path only, for the author to judge from pictures.
+
+    python design11.py      # renders/design11/1-4: top-down maps with height lines, and an oblique of each
+
+1. The path and the places at their heights (the village at 16, the path's height where it reaches it).
+2. The flat areas. The village shelf rises the way the road beside it climbs, so its height lines run like the road's;
+   the others as in design 10, each with a bend.
+3. The first pass's clicks, before any loft: on each side of the road, a frame every 3-5 blocks, its first click on the
+   road's edge, its far click taking what is already there:
+     - where a flat area lies within reach, the far click is on that area's own rim block, at its height
+     - where only a sliver would be left between the frame's end and a flat area (under 8 blocks) or the board's edge
+       (under 4), the frame runs on to it, so no strip is left to poke out and no hole between frames
+     - otherwise it lands at the band's distance and height for that stretch (the author's frames, design 10)
+4. The first pass lofted, in small lofts of about seven frames, never over the road or a flat area.
+"""
+from __future__ import annotations
+
+import math
+import os
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+
+import design10 as D10
+import design7 as D7
+import design9 as D9
+import night_board as B
+import night_board4 as B4
+import night_board5 as B5
+import night_design4 as D4
+import night_design6 as D6
+import night_read as RD
+
+A = D7.A
+X0, X1, Z0, Z1, FLOOR = D7.X0, D7.X1, D7.Z0, D7.Z1, D7.FLOOR
+OUTDIR = os.path.join(D7.HERE, "..", "renders", "design11")
+PLACES = dict(D9.PLACES, village=(-28, 47, 16))
+SLIVER = 4.0                  # a gap to the board's edge under this is not left
+SLIVER_FLAT = 8.0             # nor one to a flat area under this: the frame runs on to its rim
+
+
+def flats():
+    out = []
+    plan = None
+    for F in D10.FLATS:
+        F = dict(F)
+        if F.get("base") is None:                            # read off the earlier land, as designs 8-10 do
+            if plan is None:
+                S7, _r, _m = D7.build()
+                plan = S7.V.top()
+            D9.flat_frames(F, plan)
+        if F["name"] == "village":
+            F["along_z"] = 1.5 / 14                          # rises 1.5 over its 14 blocks of z, as the road there
+            F["frames"] = [[(u, v, 0) for u, v, _dh in fr] for fr in F["frames"]]
+        out.append(F)
+    return out
+
+
+def flat_frames(F):
+    fr = D6.fabric_frames(dict(F, gu=0.0, gv=0.0), F["base"])
+    g = F.get("along_z", 0.0)
+    if g:
+        fr = [np.column_stack([f[:, 0], np.round(f[:, 1] + g * (f[:, 2] - F["cz"])), f[:, 2]]) for f in fr]
+    return fr
+
+
+def lay_flat(bd, F):
+    V = bd.V
+    fr = flat_frames(F)
+    hb = V.top().copy()
+    bd.step(f"the {F['name']} flat area", lambda: A.loft(V, fr, A.TERRAIN, down=True, per_block=4), intent="plateau")
+    changed = V.top() != hb
+    m = ndi.binary_fill_holes(ndi.binary_closing(changed, iterations=1))
+    h = V.top()
+    _d, idx = ndi.distance_transform_edt(~changed, return_indices=True)
+    for i, k in zip(*np.nonzero(m & ~changed)):
+        y = h[idx[0][i, k], idx[1][i, k]]
+        V.a[i, :y + 1, k] = np.where(V.a[i, :y + 1, k] == A.AIR, A.TERRAIN, V.a[i, :y + 1, k])
+    return m, fr
+
+
+def first_pass(V, road, side, flat_m, rng):
+    """The frames of the first pass on one side, each with how its far click was chosen."""
+    S = D4.Side(road, side)
+    E = S.E
+    road_m = RD.road_cols(V)
+    h = V.top()
+    sts = B5.stations(E["s"][0], E["s"][-1], rng, step=(3.0, 5.0))
+    frames = []
+    for s in sts:
+        i = S.i(s)
+        e, y, nrm = E["e"][i], E["y"][i], np.asarray(E["n"][i], float)
+        d, rise = D10.band_at(side, e[1])
+        d += rng.uniform(-1, 1)
+        rise = round(rise + rng.uniform(-0.6, 0.6))
+        # walk out from the road's edge: what lies within reach, and how far is the board's edge
+        hit, edge_at = None, None
+        t = 1.0
+        while t <= d + max(SLIVER, SLIVER_FLAT):
+            q = e + nrm * t
+            qi, qk = int(round(q[0])) - X0, int(round(q[1])) - Z0
+            if not (0 <= qi < V.nx and 0 <= qk < V.nz):
+                edge_at = t - 0.5
+                break
+            if flat_m[qi, qk]:
+                hit = (t, qi, qk)
+                break
+            t += 0.5
+        if hit is not None and hit[0] <= d + SLIVER_FLAT:
+            t, qi, qk = hit
+            p = e + nrm * t
+            far, how = (p[0], float(h[qi, qk]), p[1]), "on a flat area's rim"
+        elif edge_at is not None and edge_at <= d + SLIVER:
+            p = e + nrm * edge_at
+            far, how = (p[0], y + rise, p[1]), "to the board's edge"
+        else:
+            p = e + nrm * d
+            far, how = (p[0], y + rise, p[1]), "at the band's distance"
+        qi, qk = int(np.clip(round(p[0]) - X0, 0, V.nx - 1)), int(np.clip(round(p[1]) - Z0, 0, V.nz - 1))
+        if road_m[qi, qk]:
+            continue                                         # the road bends back into the frame: no frame here
+        fr = np.array([(e[0], y, e[1]), far], float)
+        if frames:                                           # inside a bend: never cross the frame before
+            prev = frames[-1][0]
+            tt = float(np.hypot(fr[1][0] - fr[0][0], fr[1][2] - fr[0][2]))
+            while tt > 2 and (crosses(prev, fr) or np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < 1.5):
+                tt -= 0.5
+                u = (fr[1][[0, 2]] - fr[0][[0, 2]]) / (np.linalg.norm(fr[1][[0, 2]] - fr[0][[0, 2]]) + 1e-9)
+                fr[1][0], fr[1][2] = fr[0][0] + u[0] * tt, fr[0][2] + u[1] * tt
+                how = "at the band's distance" if how == "on a flat area's rim" else how
+            if crosses(prev, fr):
+                continue
+        frames.append((fr, how))
+    return frames
+
+
+def crosses(f, g):
+    """Whether two frames' lines, seen from above, cross."""
+    def o(a, b, c):
+        return (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0])
+    a, b, c, d = f[0], f[1], g[0], g[1]
+    return (o(a, b, c) * o(a, b, d) < 0) and (o(c, d, a) * o(c, d, b) < 0)
+
+
+def build():
+    bd = D10.Board()
+    V = bd.V
+    rng = np.random.default_rng(11)
+    shots = []
+    V.fill_floor(FLOOR, A.TERRAIN)
+    road = dict(knots=np.array(D10.ROAD), width=D7.ROAD_WIDTH, c=B.curve(np.array(D10.ROAD)), name="road")
+    B4.lay_road(V, bd.J, "road", road)
+    vp = dict(knots=np.array(D10.VILLAGE_PATH), width=3, c=B.curve(np.array(D10.VILLAGE_PATH)), name="village path")
+    B4.lay_road(V, bd.J, "village path", vp)
+    _p = D7.PLACES; D7.PLACES = PLACES
+    D7.mark_places(V, height=True)
+    shots.append(("1 the path and the places at their heights", V.a.copy(), []))
+    D7.clear_marks(V)
+    D7.PLACES = _p
+    masks, flat_m, fab = {}, np.zeros((V.nx, V.nz), bool), []
+    for F in flats():
+        m, fr = lay_flat(bd, F)
+        masks[F["name"]] = m
+        flat_m |= m
+        fab += [f for f in fr]
+    shots.append(("2 the flat areas (their clicks in pink)", V.a.copy(), [("pink", fab)]))
+    passes = {side: first_pass(V, road, side, flat_m, rng) for side in ("east", "west")}
+    marks = []
+    for side, fr in passes.items():
+        marks.append(("frames", [f for f, _ in fr], [how for _, how in fr]))
+    shots.append(("3 the first pass along the path: its clicks", V.a.copy(), marks))
+    for side, fr in passes.items():
+        D10.small_lofts(bd, [f for f, _ in fr], f"the first pass, {side}", RD.road_cols(V) | flat_m)
+    shots.append(("4 the first pass lofted", V.a.copy(), marks))
+    return shots, passes, masks
+
+
+COL = {"on a flat area's rim": (255, 80, 200), "to the board's edge": (60, 200, 255), "at the band's distance": (255, 220, 0)}
+
+
+def top_map(a, path, title, marks, s=6):
+    solid = a != 0
+    road = (a == A.PATH).any(axis=1)
+    mk = np.isin(a, (A.MARK, A.MONUMENT, A.SPAWN)).any(axis=1)
+    g = solid & ~np.isin(a, (A.MARK, A.MONUMENT, A.SPAWN))
+    h = np.where(g.any(axis=1), a.shape[1] - 1 - np.argmax(g[:, ::-1, :], axis=1), 0)
+    nx, nz = h.shape
+    img = np.zeros((nx, nz, 3))
+    gx, gz = np.gradient(h.astype(float))
+    sh = np.clip(0.8 + 0.1 * (gx - gz), 0.5, 1.15)
+    for i in range(nx):
+        for k in range(nz):
+            base = np.array((180, 105, 70)) if road[i, k] else np.array((150, 150, 150))
+            img[i, k] = base * (0.5 + 0.5 * min(1, max(0, (h[i, k] - 4) / 40))) * sh[i, k]
+            if mk[i, k]:
+                img[i, k] = (240, 200, 40)
+    im = Image.fromarray(np.clip(img[::-1], 0, 255).astype(np.uint8)).resize((nz * s, nx * s), Image.NEAREST)
+    d = ImageDraw.Draw(im)
+    for i in range(nx):                                      # height lines every 2 blocks
+        for k in range(nz - 1):
+            if h[i, k] > FLOOR and h[i, k + 1] > FLOOR and h[i, k] // 2 != h[i, k + 1] // 2:
+                X, Y = (k + 1) * s, (nx - 1 - i) * s
+                d.line([X, Y, X, Y + s], fill=(40, 40, 40))
+    for i in range(nx - 1):
+        for k in range(nz):
+            if h[i, k] > FLOOR and h[i + 1, k] > FLOOR and h[i, k] // 2 != h[i + 1, k] // 2:
+                X, Y = k * s, (nx - 1 - i) * s
+                d.line([X, Y, X + s, Y], fill=(40, 40, 40))
+
+    def P(x, z):
+        return ((z - Z0 + 0.5) * s, (nx - 1 - (x - X0) + 0.5) * s)
+    for kind, *rest in marks:
+        if kind == "pink":
+            for f in rest[0]:
+                pts = [P(p[0], p[2]) for p in f]
+                d.line(pts, fill=(255, 120, 200), width=1)
+                for X, Y in pts:
+                    d.ellipse([X - 3, Y - 3, X + 3, Y + 3], fill=(255, 120, 200), outline=(0, 0, 0))
+        else:
+            frames, hows = rest
+            for f, how in zip(frames, hows):
+                a_, b_ = P(f[0][0], f[0][2]), P(f[1][0], f[1][2])
+                d.line([a_, b_], fill=COL[how], width=1)
+                d.ellipse([a_[0] - 2, a_[1] - 2, a_[0] + 2, a_[1] + 2], fill=(255, 255, 255), outline=(0, 0, 0))
+                d.ellipse([b_[0] - 3, b_[1] - 3, b_[0] + 3, b_[1] + 3], fill=COL[how], outline=(0, 0, 0))
+    out = Image.new("RGB", (nz * s, nx * s + 58), (24, 24, 30))
+    out.paste(im, (0, 58))
+    dr = ImageDraw.Draw(out)
+    dr.text((8, 6), f"design 11, {title}. Left z 0 (the middle), right z 159 (the back); top east. Height lines every 2.",
+            fill=(255, 255, 255))
+    x = 8
+    for how, c in COL.items():
+        dr.ellipse([x, 30, x + 10, 40], fill=c); dr.text((x + 16, 29), f"far click {how}", fill=(220, 220, 220))
+        x += 260
+    dr.text((x, 29), "white: the click on the road's edge; gold: the places", fill=(220, 220, 220))
+    out.save(path)
+
+
+def main():
+    import night_blocks as NB
+    shots, passes, masks = build()
+    os.makedirs(OUTDIR, exist_ok=True)
+    for name, a, marks in shots:
+        n = name.split()[0]
+        top_map(a, os.path.join(OUTDIR, f"{n}-map.png"), name, marks)
+        NB.studio_iso(a, os.path.join(OUTDIR, f"{n}-view.png"), x0=X0, z0=Z0, corner="se", scale=3,
+                      title=f"design 11, {name}")
+    from collections import Counter
+    for side, fr in passes.items():
+        print(side, len(fr), "frames:", dict(Counter(how for _, how in fr)))
+    V_h = shots[-1][1]
+    print("written to", OUTDIR)
+
+
+if __name__ == "__main__":
+    main()
