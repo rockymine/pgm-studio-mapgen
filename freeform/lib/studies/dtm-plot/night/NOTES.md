@@ -6,7 +6,7 @@ in `renders/*.txt`. `index.html` is this text with the pictures inlined.
 
 **Three findings matter most.** The order is the shape: with the same heights, terrain lofted round laid paths keeps 6,112
 road columns on top, and terrain made first buries all but 1,714 of them. A knot every 8 to 14 blocks, pushed 1.5 to 4.5 off
-the line and changing side every one or two knots, meanders like Alpine Mining II's roads. And two of Arceon's tools as the
+the line, turns as much as Alpine Mining II's main road, but changes side too often. And two of Arceon's tools as the
 brief describes them disagree with the author's own measurements, which says how the plugin really behaves.
 
 ## What was built
@@ -27,14 +27,20 @@ the change in the walked surface, new steep columns, and blocks left with air un
 
 ### The path
 
-**The knot rule meanders like Alpine Mining II's roads; waypoints alone do not.** Measured off rastered blocks through the same
-skeleton as Alpine Mining II's roads, three seeds turn 20 to 26 degrees per 10 blocks with 4.3 to 6.0 inflections per 100. The
-author's roads turn 26.4 with 4.3 inflections. The same waypoints with no knots between turn 16.1 with 2.2 inflections. On the
-built board the main and east roads turn 3 and 5 degrees per 10 when given only their waypoints.
+**Correction, after the author's reading (`../night-feedback.md`): the night's road read-back was wrong.** It split
+Alpine Mining II's main road into pieces and counted brushed small paths and an offshoot as roads, so the numbers in the
+row "6 roads of 40+" describe fragments. Split by width and walked from the back of the map to the middle, the main road
+is one curve of 353 blocks, 98% of it on road blocks (`renders/amii-mainroads.txt`).
+
+**Against the whole main road, the knot rule turns rightly and bends both ways too often.** Measured off rastered blocks
+through the same skeleton, three seeds turn 20 to 26 degrees per 10 blocks, against the main road's 24.4. They change
+direction 4.3 to 6.0 times per 100 blocks, against the main road's 2.5. The same waypoints with no knots between turn 16.1
+with 2.2 inflections, and on the built board 3 and 5 degrees per 10.
 
 | | turn per 10, median | p75 | inflections per 100 | sinuosity | knots per 100 blocks |
 |---|---|---|---|---|---|
-| Alpine Mining II, 6 roads of 40+ | 26.4 | 34.1 | 4.3 | 1.3 | 9.8 |
+| Alpine Mining II, the main road, one curve | 24.4 | 39.2 | 2.5 | 1.7 | 11 (one per 9.3) |
+| Alpine Mining II, 6 fragments of 40+ (withdrawn) | 26.4 | 34.1 | 4.3 | 1.3 | 9.8 |
 | knot rule, seed 0 / 1 / 2 | 20.2 / 26.4 / 25.2 | 28.0 / 32.8 / 37.6 | 4.5 / 4.3 / 6.0 | 1.1-1.2 | about 10 |
 | waypoints only (G's sweep) | 16.1 | 26.1 | 2.2 | 1.1 | 3-4 |
 
@@ -51,7 +57,7 @@ pipeline adds about a degree.
 
 ![The same waypoints with no knots between: the long even sweeps the author called half-moons](renders/exp-flat-0-sweep.png)
 
-![Alpine Mining II's green half: road centre lines (white) and the fewest knots (yellow) whose spline stays within a block](renders/amii-knots.png)
+![Alpine Mining II's bare ground with its roads split by width: red 3+ wide, green brushed paths; white, each half's main road as one curve with its fewest knots in yellow](renders/amii-mainroads.png)
 
 ### The terrain round the path
 
@@ -70,7 +76,7 @@ reads +3 at the median.
 **Lofted roads now sit in their ground like Alpine Mining II's.** The same measure on both: the ground 2-4 off a road against
 the road's own top.
 
-| | median | 3+ below (embankment) | 3+ above (cut into slope) |
+| | median | 3+ below | 3+ above |
 |---|---|---|---|
 | Alpine Mining II | +1 | 4% | 18% |
 | loft v1 | +1 | 4% | 25% |
@@ -78,9 +84,9 @@ the road's own top.
 | membrane v3 | 0 | 3% | 6% |
 | terrain first v3 (the road columns still on top) | 0 | 11% | 5% |
 
-**Alpine Mining II's roads are cut into slopes, so "ground above the road" is not a fault by itself.** A fifth of its road
-length has ground 3 or more above it on one side. This matches the making-of: the roads stand first and the hills are lofted
-up to them.
+**Ground above a road beside it is not a cut.** A fifth of Alpine Mining II's road length has ground 3 or more above it on
+one side, and the night's notes read that as roads cut into slopes. The author has withdrawn it: the terrain was lofted after
+the road and along it, so where ground stands above a road, it was lofted up from the road's edge.
 
 **The middle needed a decision, and the numbers showed it at once.** v1 lofted a bowl round the lake, 38% fightable in the 40
 blocks either side of the centre line against Alpine Mining II's 94%. v2 lofted the shores level with the roads, which gave 67%.
@@ -142,6 +148,9 @@ against the ground before the cut fills the channel to the land.
 before the first river was redone (`AMII-MAKING-OF.md`, #17-#19). The kept river's settings are not in any screenshot.
 
 ![The river across at five places per setting: live bank test (left), then read before the cut at four settings](renders/exp-river-sections.png)
+
+**The river ends short of the lake.** Its last knot, (6, 9, 30), lies on the lake's shore, so the carve stops a few
+blocks before the water. The author's ruling is that it runs into the lake, and that its knots only fall.
 
 **The river cuts 305 road blocks where it passes under roads, which is where bridges go.** It is carved after the roads, as in
 the making-of, so the diff of the river step names every crossing.

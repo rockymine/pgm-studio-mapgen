@@ -1,0 +1,50 @@
+# The night study — the author's rulings
+
+Given on 2026-12-03 after reading `night/NOTES.md` and its page. The author's words are summarised claim by claim;
+where a measurement already answers one, it is given after it.
+
+## The road read-back
+
+- **The main road is continuous.** The night's read-back split it into pieces (R1-R9), counted the small paths and an
+  offshoot as roads, and missed the stretch between R3 and R6 at the spawn. R5 and R8 are not part of the main road.
+- **The small paths are a different kind of thing.** They were not made with the path tool but with the overlay brush at
+  a radius of 1 block, about 2 wide, and were added into the road network afterwards.
+- **The road on the other side of the river is a secondary path,** mostly continuous, with offshoots; R7 is one of them.
+- **Read again** (`scripts/night_mainroad.py`, `night/renders/amii-mainroads.png`): split by width, the road is 6,120
+  columns 3 or more wide and 563 narrower. The main road runs 353 blocks from (37, 210) at the back to (26, -2) at the
+  lake, 98% of it on road blocks, and both halves read the same.
+
+## Roads and terrain
+
+- **Roads on Alpine Mining II are not cut into slopes.** Some run close to terrain, but the terrain was lofted after the
+  road and along it, so a road cannot be cut into it. The night's claim that a fifth of the road length is "cut into a
+  slope" read a cause into a shape, and is withdrawn.
+- **The board's terrain is too wavy and too regular.** Evenly spread loft points make their own artefacts. Compare
+  waviness against Alpine Mining II's bare heightmap: trees, houses and foliage removed, which leaves only the
+  foundations of houses as squares.
+
+## How the author lofts
+
+- **One loft per large segment along each main road.** The author clicked points along the edge of the laid road, about
+  every 4 blocks, then went on over the terrain adding further points to that frame, and so on along the road.
+- **Spacing makes the shape.** A point at the road and the next one 5 blocks up and only 2 away gives a sharp cliff;
+  further points kept at about that height, varying a little, give a steep wall with a flatter top. Repeated along a
+  bend, that is a cliff standing beside the road, with everything modelled round the road and nothing pushed into it.
+- **Many points smooth; few points make a face.** A frame of many points averages into something smooth. A cliff is
+  made with very few points, two or three, or four for a plate, as the plates on Fire and Ice were. Then further lofts
+  are laid against the cliff's upper edge to continue it smoothly, as the lofts are laid against the road.
+- **The points are not evenly spread,** because even spacing makes its own artefacts.
+
+## The river
+
+- **The river must flow downstream.** It falls, and never jumps up and down as a path may.
+- **The river must run into the lake.** The night's river ends short of it.
+- **Its parameters are in the screenshots:** `//river water 3 7 -n` over a seven-point selection from (-145, 12, 146) to
+  (-177, 44, 309), `AMII-MAKING-OF.md` #15 and #17. The decline was not typed, so it is the plugin's default, which is
+  not known.
+
+## Reading worlds
+
+- **There are existing read-back scripts that take in path and tree materials,** so trees can be found and removed, and
+  a bare heightmap can be had. The study's `references.py` keeps such a layer (`terr`, the highest natural block); the
+  studio's importer does the same at ingest (`pgm-studio/docs/world-scan/terrain-ground-truth.md`).
