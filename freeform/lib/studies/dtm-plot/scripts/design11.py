@@ -42,6 +42,7 @@ SLIVER = 4.0                  # a gap to the board's edge under this is not left
 MIN_LEN = 3.0                 # no frame shorter than this
 OVERSHOOT = 4.0               # a frame aimed at the board's edge runs this far past it
 AIM_EDGE = 30.0               # how far a frame may aim across a flat area to the board's edge
+FAR_SLOPE = 0.8               # neighbouring far clicks differ in height by at most this a block apart
 MIN_FAR, MIN_NEAR = 3.0, 2.5   # no two far clicks closer than this, no two road clicks
 SLIVER_FLAT = 8.0             # nor one to a flat area under this: the frame runs on to its rim
 
@@ -243,6 +244,23 @@ def first_pass(V, road, side, flat_m, rng):
                 prev = frames[-1][0]
                 close = (np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < MIN_FAR or
                          np.hypot(*(fr[0][[0, 2]] - prev[0][[0, 2]])) < MIN_NEAR)
+        def backward(prev_fr, new_fr):
+            """The new frame's far click lands behind the previous one's, seen along the road between them."""
+            t = new_fr[0][[0, 2]] - prev_fr[0][[0, 2]]
+            t = t / (np.linalg.norm(t) + 1e-9)
+            return float((new_fr[1][[0, 2]] - prev_fr[1][[0, 2]]) @ t) < 1.0
+        if frames and backward(frames[-1][0], fr):           # far clicks move on along the road, as road clicks do
+            if not forced:
+                continue
+            while frames and not frames[-1][2] and backward(frames[-1][0], fr):
+                frames.pop()
+        if frames:                                           # neighbouring far clicks climb at most FAR_SLOPE a block
+            prev = frames[-1][0]
+            dist = float(np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])))
+            lim = FAR_SLOPE * dist
+            dy = fr[1][1] - prev[1][1]
+            if abs(dy) > lim and how != "on a flat area's rim":
+                fr[1][1] = prev[1][1] + math.copysign(math.floor(lim), dy)
         if frames:                                           # inside a bend: never cross the frame before
             prev = frames[-1][0]
             tt = float(np.hypot(fr[1][0] - fr[0][0], fr[1][2] - fr[0][2]))
