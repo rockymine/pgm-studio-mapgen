@@ -88,8 +88,11 @@ All under `freeform/lib/studies/dtm-plot/` unless named otherwise.
 
 1. **Implement `//river`** (pseudocode below) and carve it through lofted terrain. Measure its cross-sections
    against Alpine Mining II's river (width, depth, bank slope) and check that no bank is a vertical wall.
-2. **Implement the boulder brush** (pseudocode below). The author made Alpine Mining II's cave with it, carving
-   with air along the way (the exact settings are not known), and its rock outcrops with stone.
+2. **Implement the boulder brush** (pseudocode below), and with it a cave. The author made Alpine Mining II's
+   cave by equipping an air boulder (each size parameter a range `min,max`), making the first hole into a
+   mountain, then clicking again and again further in. **Model it as air boulders placed along a 3-D spline at
+   intervals**, each with its size drawn from the ranges. The author also made the rock outcrops with stone
+   boulders.
 
 ## What to deliver
 
@@ -184,6 +187,27 @@ on each brush click at position p:
     for each triangle: fill from the triangle toward p (solid), or only the triangle (-h hollow)
     -f falling: instead of placing in the air, count blocks per column and stack them on the ground there
 pattern air carves: a boulder of air is an ellipsoid hole, which is how a cave can be brushed out
+```
+
+### A cave, as the author brushed one
+
+**Measured from the author's recorded session (2026-12-02, build log `2026-12-02_015405`).** At 02:07:31 the
+author ran `/brush boulder 0 3 3 3` (air, size 3, smoothness 3, height 3, width defaulting to the size) and
+clicked seven times in about four seconds while moving: one boulder every 2.5 to 3 blocks, the line falling 3
+blocks over 12. At 02:09:12 the author ran `/brush boulder 22 3 3 3` with `//gmask 1` (lapis that only replaces
+stone) and clicked 31 times in six seconds while flying a smooth curve: one boulder every 2 blocks. **That second
+use is how the small paths were made:** a placeholder sprayed onto the stone terrain from above along a curve,
+later replaced (`AMII-MAKING-OF.md`, #41).
+
+```
+/brush boulder 0 <size min,max> <smoothness> <height min,max> <width min,max>     # air
+knots = the cave's line in 3-D: its mouth in a mountain's face, then on into the rock
+cave  = spline(knots)
+for s in 0, step, 2*step, ... up to cave.length:        # step: a few blocks, about half a boulder
+    p = cave.point_at_length(s)
+    size, height, width = random in their ranges        # each click its own boulder
+    boulder(p, air, size, smoothness, height, width, yaw = the cave's direction at s)
+the first click makes the hole; each later one carries it further in; overlapping holes give the passage
 ```
 
 ### The selection
