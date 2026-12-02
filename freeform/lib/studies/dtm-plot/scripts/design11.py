@@ -8,8 +8,9 @@
 3. The first pass's clicks, before any loft: on each side of the road, a frame every 3-5 blocks, its first click on the
    road's edge, its far click taking what is already there:
      - where a flat area lies within reach, the far click is on that area's own rim block, at its height
-     - where only a sliver would be left between the frame's end and a flat area (under 8 blocks) or the board's edge
-       (under 4), the frame runs on to it, so no strip is left to poke out and no hole between frames
+     - where only a sliver would be left between the frame's end and a flat area (under 8 blocks), the frame runs on to
+       its rim; where the board's edge is within reach, the frame aims 4 past it and the loft is cut at the edge
+     - a flat area is joined by a run of frames or by none: a lone frame reaching a rim is dropped
      - otherwise it lands at the band's distance and height for that stretch (the author's frames, design 10)
 4. The first pass lofted, in small lofts of about seven frames, never over the road or a flat area.
 """
@@ -39,6 +40,7 @@ PLACES = dict(D9.PLACES, village=(-28, 47, 16))
 ROAD = D10.ROAD + [(-9, 31, 150), (-15, 31, 150)]     # on onto the spawn shelf: the spawn sits on the path
 SLIVER = 4.0                  # a gap to the board's edge under this is not left
 MIN_LEN = 3.0                 # no frame shorter than this
+OVERSHOOT = 4.0               # a frame aimed at the board's edge runs this far past it
 AIM_EDGE = 30.0               # how far a frame may aim across a flat area to the board's edge
 MIN_FAR, MIN_NEAR = 3.0, 2.5   # no two far clicks closer than this, no two road clicks
 SLIVER_FLAT = 8.0             # nor one to a flat area under this: the frame runs on to its rim
@@ -203,7 +205,7 @@ def first_pass(V, road, side, flat_m, rng):
                     break
                 t2 += 0.5
             if t2 - 0.5 > MIN_LEN and t2 - 0.5 <= AIM_EDGE:
-                p = e + nrm * (t2 - 0.5)
+                p = e + nrm * (t2 - 0.5 + OVERSHOOT)
                 far, how = (p[0], y + rise, p[1]), "across a flat area to the board's edge"
             else:
                 continue
@@ -212,8 +214,8 @@ def first_pass(V, road, side, flat_m, rng):
             p = e + nrm * t
             far, how = (p[0], float(h[qi, qk]), p[1]), "on a flat area's rim"
         elif edge_at is not None and edge_at <= d + SLIVER:
-            p = e + nrm * edge_at
-            far, how = (p[0], y + rise, p[1]), "to the board's edge"
+            p = e + nrm * max(d, edge_at + OVERSHOOT)            # aim past the edge; the loft is cut at it
+            far, how = (p[0], y + rise, p[1]), "past the board's edge"
         else:
             p = e + nrm * d
             far, how = (p[0], y + rise, p[1]), "at the band's distance"
@@ -247,7 +249,16 @@ def first_pass(V, road, side, flat_m, rng):
             if crosses(prev, fr) and not forced:
                 continue
         frames.append((fr, how, forced))
-    return [(f, ("in a bay" if forced else how)) for f, how, forced in frames]
+    out = [(f, ("in a bay" if forced else how)) for f, how, forced in frames]
+    keep = []                                                # a flat area is joined by a run of frames, or by none
+    for j, (f, how) in enumerate(out):
+        if how == "on a flat area's rim":
+            before = j > 0 and out[j - 1][1] == how
+            after = j + 1 < len(out) and out[j + 1][1] == how
+            if not (before or after):
+                continue
+        keep.append((f, how))
+    return keep
 
 
 def bay_apices(E, d=8.0, least=0.7):
@@ -321,7 +332,7 @@ def build():
     return shots, passes, masks
 
 
-COL = {"on a flat area's rim": (255, 80, 200), "to the board's edge": (60, 200, 255), "at the band's distance": (255, 220, 0),
+COL = {"on a flat area's rim": (255, 80, 200), "past the board's edge": (60, 200, 255), "at the band's distance": (255, 220, 0),
        "in a bay": (120, 255, 120), "across a flat area to the board's edge": (170, 120, 255)}
 
 
