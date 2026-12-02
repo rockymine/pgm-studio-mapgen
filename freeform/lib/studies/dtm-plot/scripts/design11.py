@@ -119,9 +119,12 @@ def first_pass(V, road, side, flat_m, rng):
     E = S.E
     road_m = RD.road_cols(V)
     h = V.top()
-    sts = B5.stations(E["s"][0], E["s"][-1], rng, step=(3.0, 5.0))
+    sts = list(B5.stations(E["s"][0], E["s"][-1], rng, step=(3.0, 5.0)))
+    bays = bay_apices(E)
+    sts = sorted(set(sts) | set(bays))
     frames = []
     for s in sts:
+        forced = s in bays
         i = S.i(s)
         e, y, nrm = E["e"][i], E["y"][i], np.asarray(E["n"][i], float)
         d, rise = D10.band_at(side, e[1])
@@ -156,9 +159,17 @@ def first_pass(V, road, side, flat_m, rng):
         fr = np.array([(e[0], y, e[1]), far], float)
         if frames:                                           # points never crowd: far clicks 3 apart, road clicks 2.5
             prev = frames[-1][0]
-            if (np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < MIN_FAR or
-                    np.hypot(*(fr[0][[0, 2]] - prev[0][[0, 2]])) < MIN_NEAR):
+            close = (np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < MIN_FAR or
+                     np.hypot(*(fr[0][[0, 2]] - prev[0][[0, 2]])) < MIN_NEAR)
+            if close and not forced:
                 continue
+            while close and frames and not frames[-1][2]:    # a bay's frame has the right of way
+                frames.pop()
+                if not frames:
+                    break
+                prev = frames[-1][0]
+                close = (np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])) < MIN_FAR or
+                         np.hypot(*(fr[0][[0, 2]] - prev[0][[0, 2]])) < MIN_NEAR)
         if frames:                                           # inside a bend: never cross the frame before
             prev = frames[-1][0]
             tt = float(np.hypot(fr[1][0] - fr[0][0], fr[1][2] - fr[0][2]))
@@ -167,10 +178,37 @@ def first_pass(V, road, side, flat_m, rng):
                 u = (fr[1][[0, 2]] - fr[0][[0, 2]]) / (np.linalg.norm(fr[1][[0, 2]] - fr[0][[0, 2]]) + 1e-9)
                 fr[1][0], fr[1][2] = fr[0][0] + u[0] * tt, fr[0][2] + u[1] * tt
                 how = "at the band's distance" if how == "on a flat area's rim" else how
-            if crosses(prev, fr):
+            if crosses(prev, fr) and not forced:
                 continue
-        frames.append((fr, how))
-    return frames
+        frames.append((fr, how, forced))
+    return [(f, ("in a bay" if forced else how)) for f, how, forced in frames]
+
+
+def bay_apices(E, d=8.0, least=0.7):
+    """Where this side of the road is the inside of a bend: frames d out from its edge draw together there. The
+    deepest point of each bay (the frames' ends closest together for the road they span) gets a frame."""
+    e, n, sv = np.asarray(E["e"], float), np.asarray(E["n"], float), np.asarray(E["s"], float)
+    far = e + n * d
+    step = max(1, int(round(len(sv) / max(sv[-1] - sv[0], 1) * 2)))
+    ratio = np.ones(len(sv))
+    for i in range(step, len(sv) - step):
+        a = np.linalg.norm(far[i + step] - far[i - step])
+        b = np.linalg.norm(e[i + step] - e[i - step]) + 1e-9
+        ratio[i] = a / b
+    found = []
+    lab, k = ndi.label(ratio < least)
+    for r in range(1, k + 1):
+        idx = np.nonzero(lab == r)[0]
+        j = idx[np.argmin(ratio[idx])]
+        found.append((float(sv[j]), float(ratio[j])))
+    out = []
+    for s_, r_ in sorted(found):                             # one bend read as two bays is one bay: the deeper
+        if out and s_ - out[-1][0] < 6:
+            if r_ < out[-1][1]:
+                out[-1] = (s_, r_)
+            continue
+        out.append((s_, r_))
+    return [s_ for s_, _ in out]
 
 
 def crosses(f, g):
@@ -214,7 +252,8 @@ def build():
     return shots, passes, masks
 
 
-COL = {"on a flat area's rim": (255, 80, 200), "to the board's edge": (60, 200, 255), "at the band's distance": (255, 220, 0)}
+COL = {"on a flat area's rim": (255, 80, 200), "to the board's edge": (60, 200, 255), "at the band's distance": (255, 220, 0),
+       "in a bay": (120, 255, 120)}
 
 
 def top_map(a, path, title, marks, s=6):
@@ -270,7 +309,7 @@ def top_map(a, path, title, marks, s=6):
     x = 8
     for how, c in COL.items():
         dr.ellipse([x, 30, x + 10, 40], fill=c); dr.text((x + 16, 29), f"far click {how}", fill=(220, 220, 220))
-        x += 260
+        x += 230
     dr.text((x, 29), "white: the click on the road's edge; gold: the places", fill=(220, 220, 220))
     out.save(path)
 
