@@ -30,7 +30,7 @@ anvil = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(anvil)
 sys.modules["anvil"] = anvil
 
-REPOS = os.environ.get("REF_REPOS", r"C:/Users/Michael/source/repos")
+REPOS = os.environ.get("REF_REPOS", os.path.abspath(os.path.join(LIB, "..", "..", "..")))   # the reference clones sit beside this checkout
 os.environ.setdefault("REF_SCRATCH", os.path.join(os.environ.get("TEMP", "/tmp"), "dtm-references-grids"))
 
 

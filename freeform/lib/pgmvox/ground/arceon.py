@@ -399,9 +399,10 @@ def _resample(poly, m):
 
 
 def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=False, closed=False, down=False,
-         per_block=3):
+         per_block=3, skip_cols=None):
     """`//loft set <mat> [count]` with `-p -o -c -d`. frames: polylines of clicked points (x, y, z), each a frame;
-    the surface is lofted from the first frame to the last. Returns the number of blocks placed."""
+    the surface is lofted from the first frame to the last. skip_cols, an (nx, nz) bool array, is a mask the loft
+    may not write into (a laid road, as a `//gmask` would keep it). Returns the number of blocks placed."""
     fr = [np.asarray(f, float) + np.array([0.5, 0.5, 0.5]) for f in frames]
     if closed:
         fr = [np.vstack([f, f[:1]]) for f in fr]
@@ -431,8 +432,12 @@ def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=F
             P = P[[0, -1]]
         for x, y, z in P:
             bx, by, bz = math.floor(x), math.floor(y), math.floor(z)
+            if skip_cols is not None:
+                i, k = bx - vol.x0, bz - vol.z0
+                if not (0 <= i < vol.nx and 0 <= k < vol.nz) or skip_cols[i, k]:
+                    continue
             key = (bx, bz)
-            cols[key] = max(cols.get(key, -1), by) if not down else max(cols.get(key, -1), by)
+            cols[key] = max(cols.get(key, -1), by)
             vol.set(bx, by, bz, mat)
             placed += 1
     if outline:
@@ -474,10 +479,20 @@ def icosphere(subdiv):
     return np.array(v), np.array(f)
 
 
+def surface_mask(vol: Volume, materials=(TERRAIN,)):
+    """`//gmask <materials>` and Arceon's `#below[0][1]` together: a block of one of `materials` with air directly
+    above it, which is the top surface layer. Returns a function (x, y, z) -> bool over block coordinates."""
+    mats = np.zeros(256, bool); mats[list(materials)] = True
+    def test(x, y, z):
+        return mats[vol.get(x, y, z)] and vol.get(x, y + 1, z) == AIR
+    return test
+
+
 def boulder(vol: Volume, p, mat=STONE, size=8, smoothness=3, height=None, width=None, yaw=0.0, pitch=0.0,
-            hollow=False, falling=False, rng=None, radius=1.2):
+            hollow=False, falling=False, rng=None, radius=1.2, mask=None):
     """One click of `/brush boulder <mat> [size] [smoothness] [height] [width]` (`-h -f -a`) at block p. size,
-    height and width may be (min, max) pairs, drawn at random. mat AIR carves. Returns the blocks set."""
+    height and width may be (min, max) pairs, drawn at random. mat AIR carves. mask, a function (x, y, z) -> bool
+    read before the click places anything, limits the blocks set (a `//gmask`). Returns the blocks set."""
     rng = rng or np.random.default_rng(0)
     def draw(r):
         if r is None:
@@ -520,6 +535,8 @@ def boulder(vol: Volume, p, mat=STONE, size=8, smoothness=3, height=None, width=
             for yy in range(g + 1, g + 1 + k):
                 vol.set(x, yy, z, mat); n += 1
     else:
+        if mask is not None:
+            cells = [c for c in cells if mask(int(c[0]), int(c[1]), int(c[2]))]
         for x, y, z in cells:
             vol.set(int(x), int(y), int(z), mat); n += 1
     return n
