@@ -43,6 +43,7 @@ HERE = D7.HERE
 OUTDIR = os.path.join(HERE, "..", "renders", "design8")
 NY = 64
 LAPIS = 120
+LONG_RAMPS = False        # longer fix frames for steps of 3+: tried, fewer steps but more creases
 
 ROAD = D7.ROAD[:-2] + [(-3, 31, 148)]            # ends on the spawn's shelf
 SECTIONS = dict(D7.SECTIONS)
@@ -139,6 +140,15 @@ def fix_across(bd, region, name, reach=None, spacing=7.0, least=5, keep=None):
         t = (P - c) @ ax
         w = np.abs((P - c) @ nr).max()
         rch = reach if reach is not None else w + 4
+        hh = V.top().astype(int)
+        drop = 0                                             # the step the run carries: neighbour to neighbour
+        for i, k in zip(ii, kk):
+            for di, dk in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if 0 <= i + di < V.nx and 0 <= k + dk < V.nz:
+                    drop = max(drop, abs(int(hh[i, k]) - int(hh[i + di, k + dk])))
+        at_flat = any("flat area" in str(bd.own[i, k]) for i, k in zip(ii, kk))
+        if drop >= 3 and (LONG_RAMPS or at_flat):          # a flat area's edge needs a ramp as long as its step
+            rch = max(rch, 2 * drop + 2)                     # a ramp of about 1 in 2 or gentler
         n_st = max(2, int(math.ceil((t.max() - t.min() + 4) / spacing)) + 1)
         h = V.top()
         frames = []
@@ -150,7 +160,13 @@ def fix_across(bd, region, name, reach=None, spacing=7.0, least=5, keep=None):
                 while d > 1.5:
                     q = cen + sg * nr * d
                     i, k = int(round(q[0])), int(round(q[1]))
-                    if 0 <= i < V.nx and 0 <= k < V.nz and not skip[i, k] and not region[i, k]:
+                    if not (0 <= i < V.nx and 0 <= k < V.nz):
+                        qc = np.clip(q, [0, 0], [V.nx - 1, V.nz - 1])      # off the board: end on its edge row
+                        ic, kc = int(round(qc[0])), int(round(qc[1]))
+                        if not skip[ic, kc]:
+                            ends.append((qc[0] + X0, float(h[ic, kc]), qc[1] + Z0))
+                            break
+                    elif not skip[i, k] and not region[i, k]:
                         ends.append((q[0] + X0, float(h[i, k]), q[1] + Z0))
                         break
                     d -= 0.5

@@ -1,0 +1,26 @@
+Layout G (the first landscape attempt), design 7 and design 8 read by the same measures, with Alpine Mining II's bare
+ground as the yardstick, and a score.
+
+    python score_terrain.py      # renders/score-terrain.txt
+
+Every measure is taken over terrain only: roads, water, the ground within 4 of a building and the markers are left
+out. G is read on its own team's half, as the designs are halves.
+
+    steps     neighbouring columns 2 or more apart, per 1,000 pairs
+    creases   columns on a straight crease of 10+ blocks (the night study's reading), per 1,000 columns
+    spikes    columns 2+ above all four neighbours, per 1,000 columns
+    flat      the share of the land with a slope of 1 in 7 or less
+    coherence how much the relief runs one way (0 none, 1 all one way): shards and streaks read high
+    cliffs    the share of the land steeper than 55 degrees
+    turning   the main road's median turn per 10 blocks, degrees
+    sides     how often the main road changes the side it bends to, per 100 blocks
+
+The score of a measure is how close it comes to Alpine Mining II's: the smaller value over the larger, 0 to 1. A
+board's score is their mean, times 100. A measure where Alpine Mining II reads 0 (spikes) is shown but not scored. It is a yardstick, not a verdict: Alpine Mining II is one good map, not the
+only good one, and the author's eye overrules it.
+
+                        steps    creases     spikes       flat  coherence     cliffs    turning      sides   score
+Alpine Mining II        68.89      19.38       0.00       5.41       0.20      28.92      24.36       2.55     100
+layout G               130.88      20.27       0.00       6.67       0.55      28.96      18.99       1.52      72
+design 7                20.72      11.93       0.00       8.37       0.13       2.04      29.63       2.56      58
+design 8                17.97       8.62       0.00      13.14       0.07       1.14      28.26       2.72      47
