@@ -580,3 +580,126 @@ def boulder(vol: Volume, p, mat=STONE, size=8, smoothness=3, height=None, width=
         for x, y, z in cells:
             vol.set(int(x), int(y), int(z), mat); n += 1
     return n
+
+
+# ---------------------------------------------------------------- the boulder brush, as the plugin builds it
+
+_ICO_FACES = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2),
+              (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11),
+              (6, 2, 10), (8, 6, 7), (9, 8, 1)]
+
+
+def icosphere_arceon(iterations, rng):
+    """Arceon 0.3.1's `IcoSphere(iterations, 1.2, true)`, read from its bytecode.
+
+    The twelve points of an icosahedron with sides (1/phi, 1), each non-zero coordinate scaled by its own random factor
+    in 0.75..1.25, the whole turned by one random angle about the vertical; then every triangle split in four
+    `iterations` times. Each new midpoint is set at its two ends' mean distance from the centre, and then each of its
+    coordinates pushed out by a factor in 1 .. 1 + 1/(2 + iterations^2) (the plugin's integer division makes the
+    lower bound 1). So smoothness 0 is a lumpy 20-faced body, and each further split rounds it while keeping some lumps.
+    """
+    a, b = 2.0 / (1 + 5 ** 0.5), 1.0
+    r = lambda: 0.75 + rng.random() / 2                       # noqa: E731
+    base = [(-a, b, 0), (a, b, 0), (-a, -b, 0), (a, -b, 0), (0, -a, b), (0, a, b), (0, -a, -b), (0, a, -b),
+            (b, 0, -a), (b, 0, a), (-b, 0, -a), (-b, 0, a)]
+    th = rng.random() * 2 * math.pi
+    pts = []
+    for x, y, z in base:
+        x, y, z = (c * r() if c else 0.0 for c in (x, y, z))
+        pts.append([x * math.cos(th) - z * math.sin(th), y, z * math.cos(th) + x * math.sin(th)])
+    faces = list(_ICO_FACES)
+    k = 2 + iterations * iterations
+    for _ in range(iterations):
+        cache, new = {}, []
+
+        def mid(i, j):
+            key = (min(i, j), max(i, j))
+            if key in cache:
+                return cache[key]
+            p, q = np.array(pts[i]), np.array(pts[j])
+            m = (p + q) / 2
+            s = (np.linalg.norm(p) + np.linalg.norm(q)) / 2 / (np.linalg.norm(m) + 1e-12)
+            m = m * s * (1 + rng.random(3) / k)
+            pts.append(list(m))
+            cache[key] = len(pts) - 1
+            return cache[key]
+        for i, j, l in faces:
+            ij, jl, li = mid(i, j), mid(j, l), mid(l, i)
+            new += [(i, ij, li), (j, jl, ij), (l, li, jl), (ij, jl, li)]
+        faces = new
+    return np.array(pts, float), np.array(faces, int)
+
+
+def _line_pts(p, q, per=5.0):
+    """Math3D.line: points from p to q, `per` a block."""
+    n = max(1, int(np.linalg.norm(q - p) * per))
+    t = np.arange(n + 1)[:, None] / n
+    return p + (q - p) * t
+
+
+def rock(vol: Volume, p, mat=STONE, size=8, smoothness=3, height=None, width=None, yaw=90.0, pitch=0.0,
+         angled=False, hollow=False, falling=False, rng=None, mask=None):
+    """One click of `/brush boulder <mat> [size] [smoothness] [height] [width]` with `-a -h -f`, as Arceon 0.3.1's
+    `RockBrush` does it (read from its bytecode), at block p.
+
+    size, height and width are whole numbers, each drawn from its (min, max) pair; height and width default to the
+    size. The sphere's points are scaled by (size/2, height/2, width/2). With -a (angled) the body is first tilted by
+    the player's pitch in the x-y plane; then, always, it is turned by (yaw - 90) degrees about the vertical. Each
+    triangle is swept from one edge toward its third corner at two steps a block, five points a block along each
+    sweep; every point is set (-h) or joined to the click by a line of five points a block whose blocks are all set
+    (solid). Positions are rounded, as WorldEdit does. With -f (falling) each column's count of blocks is stacked on
+    the ground under it instead. Returns the blocks set."""
+    rng = rng or np.random.default_rng()
+
+    def draw(v, default):
+        if v is None:
+            return default
+        if isinstance(v, (tuple, list)):
+            return float(rng.integers(int(v[0]), int(v[1]) + 1))
+        return float(v)
+    s = draw(size, 8.0)
+    h = draw(height, s)
+    w = draw(width, s)
+    P, F = icosphere_arceon(int(smoothness), rng)
+    V = P * np.array([s / 2, h / 2, w / 2])
+    if angled:
+        cp, sp_ = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
+        V = np.column_stack([V[:, 0] * cp - V[:, 1] * sp_, V[:, 1] * cp + V[:, 0] * sp_, V[:, 2]])
+    Y = math.radians((yaw - 90.0) % 360.0)
+    cy, sy = math.cos(Y), math.sin(Y)
+    V = np.column_stack([V[:, 0] * cy - V[:, 2] * sy, V[:, 1], V[:, 2] * cy + V[:, 0] * sy])
+    c = np.array(p, float)
+    V = V + c
+    surf = []
+    for i, j, l in F:
+        A_, B_, C_ = V[i], V[j], V[l]
+        n = int(np.linalg.norm(B_ - A_) * 2) + 1
+        for t in range(n):
+            q = B_ + (A_ - B_) * (t / n)
+            surf.append(_line_pts(q, C_))
+    S = np.vstack(surf)
+    if hollow:
+        pts = S
+    else:
+        d = np.linalg.norm(S - c, axis=1)
+        m = np.maximum(1, (d * 5).astype(int))
+        reps = m + 1
+        idx = np.repeat(np.arange(len(S)), reps)
+        t = np.concatenate([np.arange(k + 1) / k for k in m])
+        pts = S[idx] + (c - S[idx]) * t[:, None]
+    cells = np.unique(np.floor(pts + 0.5).astype(int), axis=0)
+    n = 0
+    if falling:
+        from collections import Counter
+        cnt = Counter((int(x), int(z)) for x, _y, z in cells)
+        top = int(c[1] + s * 1.5)
+        for (x, z), k in cnt.items():
+            g = vol.ground_below(x, top, z)
+            for yy in range(g + 1, g + 1 + k):
+                if mask is None or mask(x, yy, z):
+                    vol.set(x, yy, z, mat); n += 1
+        return n
+    for x, y, z in cells:
+        if mask is None or mask(int(x), int(y), int(z)):
+            vol.set(int(x), int(y), int(z), mat); n += 1
+    return n

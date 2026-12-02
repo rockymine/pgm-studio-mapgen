@@ -1,0 +1,69 @@
+1 size against smoothness
+  size 3 / smooth 0                           40 blocks set, footprint   15 columns (about 4 across), top +2 over the ground clicked, height/across 0.46
+  size 5 / smooth 0                          132 blocks set, footprint   34 columns (about 7 across), top +3 over the ground clicked, height/across 0.46
+  size 8 / smooth 0                          415 blocks set, footprint   67 columns (about 9 across), top +4 over the ground clicked, height/across 0.43
+  size 12 / smooth 0                        1154 blocks set, footprint  133 columns (about 13 across), top +7 over the ground clicked, height/across 0.54
+  size 3 / smooth 1                           81 blocks set, footprint   21 columns (about 5 across), top +2 over the ground clicked, height/across 0.39
+  size 5 / smooth 1                          278 blocks set, footprint   51 columns (about 8 across), top +4 over the ground clicked, height/across 0.50
+  size 8 / smooth 1                          819 blocks set, footprint  109 columns (about 12 across), top +7 over the ground clicked, height/across 0.59
+  size 12 / smooth 1                        2730 blocks set, footprint  229 columns (about 17 across), top +10 over the ground clicked, height/across 0.59
+  size 3 / smooth 2                           81 blocks set, footprint   22 columns (about 5 across), top +2 over the ground clicked, height/across 0.38
+  size 5 / smooth 2                          256 blocks set, footprint   52 columns (about 8 across), top +3 over the ground clicked, height/across 0.37
+  size 8 / smooth 2                          941 blocks set, footprint  117 columns (about 12 across), top +6 over the ground clicked, height/across 0.49
+  size 12 / smooth 2                        2714 blocks set, footprint  251 columns (about 18 across), top +9 over the ground clicked, height/across 0.50
+  size 3 / smooth 3                           83 blocks set, footprint   22 columns (about 5 across), top +2 over the ground clicked, height/across 0.38
+  size 5 / smooth 3                          251 blocks set, footprint   48 columns (about 8 across), top +3 over the ground clicked, height/across 0.38
+  size 8 / smooth 3                          979 blocks set, footprint  122 columns (about 12 across), top +6 over the ground clicked, height/across 0.48
+  size 12 / smooth 3                        2755 blocks set, footprint  251 columns (about 18 across), top +8 over the ground clicked, height/across 0.45
+  size 3 / smooth 5                           86 blocks set, footprint   22 columns (about 5 across), top +2 over the ground clicked, height/across 0.38
+  size 5 / smooth 5                          264 blocks set, footprint   45 columns (about 8 across), top +3 over the ground clicked, height/across 0.40
+  size 8 / smooth 5                          865 blocks set, footprint  114 columns (about 12 across), top +5 over the ground clicked, height/across 0.42
+  size 12 / smooth 5                        2309 blocks set, footprint  192 columns (about 16 across), top +9 over the ground clicked, height/across 0.58
+2 the same click again
+  size 6 smooth 2 / click 1                  402 blocks set, footprint   67 columns (about 9 across), top +4 over the ground clicked, height/across 0.43
+  size 6 smooth 2 / click 2                  416 blocks set, footprint   68 columns (about 9 across), top +4 over the ground clicked, height/across 0.43
+  size 6 smooth 2 / click 3                  440 blocks set, footprint   78 columns (about 10 across), top +4 over the ground clicked, height/across 0.40
+  size 6 smooth 2 / click 4                  467 blocks set, footprint   72 columns (about 10 across), top +5 over the ground clicked, height/across 0.52
+  size 4,9 smooth 2 / click 1               1212 blocks set, footprint  140 columns (about 13 across), top +7 over the ground clicked, height/across 0.52
+  size 4,9 smooth 2 / click 2                395 blocks set, footprint   64 columns (about 9 across), top +4 over the ground clicked, height/across 0.44
+  size 4,9 smooth 2 / click 3                933 blocks set, footprint  120 columns (about 12 across), top +5 over the ground clicked, height/across 0.40
+  size 4,9 smooth 2 / click 4                797 blocks set, footprint  111 columns (about 12 across), top +5 over the ground clicked, height/across 0.42
+  size 6 smooth 0 / click 1                  181 blocks set, footprint   41 columns (about 7 across), top +3 over the ground clicked, height/across 0.42
+  size 6 smooth 0 / click 2                  210 blocks set, footprint   44 columns (about 7 across), top +4 over the ground clicked, height/across 0.53
+  size 6 smooth 0 / click 3                  188 blocks set, footprint   43 columns (about 7 across), top +3 over the ground clicked, height/across 0.41
+  size 6 smooth 0 / click 4                  202 blocks set, footprint   45 columns (about 8 across), top +3 over the ground clicked, height/across 0.40
+3 height and width
+  round / s8 h8 w8 / smooth 1                766 blocks set, footprint   96 columns (about 11 across), top +7 over the ground clicked, height/across 0.63
+  flat round / s10 h4 w10 / smooth 1         650 blocks set, footprint  162 columns (about 14 across), top +3 over the ground clicked, height/across 0.21
+  slab / s12 h3 w12 / smooth 1               791 blocks set, footprint  223 columns (about 17 across), top +2 over the ground clicked, height/across 0.12
+  long flat / s6 h3 w12 / smooth 1           395 blocks set, footprint  115 columns (about 12 across), top +2 over the ground clicked, height/across 0.17
+  standing / s5 h10 w5 / smooth 1            434 blocks set, footprint   44 columns (about 7 across), top +7 over the ground clicked, height/across 0.94
+  egg / s8 h5 w6 / smooth 1                  464 blocks set, footprint   82 columns (about 10 across), top +4 over the ground clicked, height/across 0.39
+  round / s8 h8 w8 / smooth 3                906 blocks set, footprint  110 columns (about 12 across), top +6 over the ground clicked, height/across 0.51
+  flat round / s10 h4 w10 / smooth 3         682 blocks set, footprint  156 columns (about 14 across), top +3 over the ground clicked, height/across 0.21
+  slab / s12 h3 w12 / smooth 3               922 blocks set, footprint  258 columns (about 18 across), top +2 over the ground clicked, height/across 0.11
+  long flat / s6 h3 w12 / smooth 3           460 blocks set, footprint  124 columns (about 13 across), top +2 over the ground clicked, height/across 0.16
+  standing / s5 h10 w5 / smooth 3            532 blocks set, footprint   53 columns (about 8 across), top +7 over the ground clicked, height/across 0.85
+  egg / s8 h5 w6 / smooth 3                  442 blocks set, footprint   81 columns (about 10 across), top +4 over the ground clicked, height/across 0.39
+4 -a: a slab tilted by the look
+  -a pitch -60 / yaw 0 / s10 h3 w10          591 blocks set, footprint   97 columns (about 11 across), top +6 over the ground clicked, height/across 0.54
+  -a pitch -30 / yaw 0 / s10 h3 w10          580 blocks set, footprint  144 columns (about 14 across), top +4 over the ground clicked, height/across 0.30
+  -a pitch 0 / yaw 0 / s10 h3 w10            616 blocks set, footprint  173 columns (about 15 across), top +2 over the ground clicked, height/across 0.13
+  -a pitch 30 / yaw 0 / s10 h3 w10           586 blocks set, footprint  139 columns (about 13 across), top +4 over the ground clicked, height/across 0.30
+  -a pitch 60 / yaw 0 / s10 h3 w10           638 blocks set, footprint  108 columns (about 12 across), top +7 over the ground clicked, height/across 0.60
+  -a pitch -60 / yaw 45 / s10 h3 w10         695 blocks set, footprint  106 columns (about 12 across), top +6 over the ground clicked, height/across 0.52
+  -a pitch -30 / yaw 45 / s10 h3 w10         595 blocks set, footprint  151 columns (about 14 across), top +4 over the ground clicked, height/across 0.29
+  -a pitch 0 / yaw 45 / s10 h3 w10           584 blocks set, footprint  164 columns (about 14 across), top +2 over the ground clicked, height/across 0.14
+  -a pitch 30 / yaw 45 / s10 h3 w10          681 blocks set, footprint  164 columns (about 14 across), top +4 over the ground clicked, height/across 0.28
+  -a pitch 60 / yaw 45 / s10 h3 w10          737 blocks set, footprint  114 columns (about 12 across), top +7 over the ground clicked, height/across 0.58
+  -a pitch -60 / yaw 90 / s10 h3 w10         695 blocks set, footprint  110 columns (about 12 across), top +7 over the ground clicked, height/across 0.59
+  -a pitch -30 / yaw 90 / s10 h3 w10         626 blocks set, footprint  149 columns (about 14 across), top +4 over the ground clicked, height/across 0.29
+  -a pitch 0 / yaw 90 / s10 h3 w10           548 blocks set, footprint  156 columns (about 14 across), top +2 over the ground clicked, height/across 0.14
+  -a pitch 30 / yaw 90 / s10 h3 w10          515 blocks set, footprint  131 columns (about 13 across), top +4 over the ground clicked, height/across 0.31
+  -a pitch 60 / yaw 90 / s10 h3 w10          665 blocks set, footprint  106 columns (about 12 across), top +6 over the ground clicked, height/across 0.52
+5 -f on a slope (rising toward +z, 1 in 2)
+  placed / s6 smooth 2                       359 blocks set, footprint   64 columns (about 9 across), top +4 over the ground clicked, height/across 0.44
+  -f falling / s6 smooth 2                   404 blocks set, footprint   67 columns (about 9 across), top +10 over the ground clicked, height/across 1.08
+  placed / slab s10 h3 w10                   660 blocks set, footprint  176 columns (about 15 across), top +2 over the ground clicked, height/across 0.13
+  -f falling / slab s10 h3 w10               649 blocks set, footprint  168 columns (about 15 across), top +7 over the ground clicked, height/across 0.48
+  -a pitch 27 / slab, to the slope           627 blocks set, footprint  166 columns (about 15 across), top +3 over the ground clicked, height/across 0.21
