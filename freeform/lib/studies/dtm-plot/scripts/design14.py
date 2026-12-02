@@ -7,8 +7,9 @@ Minuyo's DTM maps measured (CommunityMaps, dtcm/): Frog Pond and Reindeer Trails
 box of 91 x 141 for both teams; the Dream maps 14,000 to 17,000. A half of Frog Pond's size is about 91 x 70, some 3,650
 columns. This half is 60 x 72 (4,320 columns), against design 13's 94 x 160.
 
-Only the board's numbers change: its size; a road 3 wide; the first pass 3-6 blocks out; a monument's shelf, a camp
-with a short path, the spawn's shelf at the road's end; a pond; four short crests; heights scaled to the size.
+Only the board's numbers change: its size; a road 3 wide; the first pass 3-6 blocks out; a monument's shelf, a camp,
+the spawn's shelf at the road's end; a pond; four short crests; heights scaled to the size. The path to the camp is
+not laid: it is painted onto the finished terrain, as every path but the main one is.
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ ROAD = [(2, 10, 0), (6, 10, 8), (4, 11, 15), (-5, 12, 21), (-10, 13, 29), (-5, 1
         (5, 17, 57), (0, 18, 62), (2, 18, 67)]
 PLACES = {"middle": (0, 2, 10), "monument": (-15, 46, 15), "spawn": (3, 66, 18), "village": (-20, 17, 12),
           "lookout": (20, 60, 26)}
-VILLAGE_PATH = [(-6, 12, 20), (-11, 12, 19), (-16, 12, 18)]           # to the camp
+PAINTED = [[(-6, 12, 21), (-10, 12, 20.5), (-14, 12, 19), (-19, 12, 18)]]          # to the camp: painted on, not laid
 
 FLATS = [
     dict(name="spawn", cx=4, cz=66, turn=10, base=18, frames=[
@@ -73,7 +74,8 @@ def resize():
 
 def main():
     resize()
-    D13.ROAD, D13.PLACES, D13.VILLAGE_PATH, D13.FLATS = ROAD, PLACES, VILLAGE_PATH, FLATS
+    D13.ROAD, D13.PLACES, D13.VILLAGE_PATH, D13.FLATS = ROAD, PLACES, [], FLATS
+    D13.PAINTED = PAINTED
     D13.BAND, D13.CRESTS, D13.EDGE, D13.BASINS = BAND, CRESTS, EDGE, BASINS
     D13.OUTDIR = OUTDIR
     D13.main()

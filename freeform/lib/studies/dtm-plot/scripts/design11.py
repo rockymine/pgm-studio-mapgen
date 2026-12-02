@@ -69,12 +69,14 @@ BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[  
 
 # each stage's blocks in their own colour, in the world and the pictures: (id, data)
 STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5), "peaks": (35, 0),
-          "mesh": (35, 1)}
+          "mesh": (35, 1), "painted path": (35, 4)}
 STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
 
 
 def stage_of(step_name):
     n = step_name.lower()
+    if "painted" in n:
+        return "painted path"
     if "road" in n or "path" in n and "first pass" not in n:
         return "path"
     if "flat area" in n:
@@ -470,9 +472,10 @@ def build():
     road = dict(knots=np.array(ROAD), width=D7.ROAD_WIDTH, c=B.curve(np.array(ROAD)), name="road")
     B4.lay_road(V, bd.J, "road", road)
     bd.mark("road")
-    vp = dict(knots=np.array(D10.VILLAGE_PATH), width=3, c=B.curve(np.array(D10.VILLAGE_PATH)), name="village path")
-    B4.lay_road(V, bd.J, "village path", vp)
-    bd.mark("village path")
+    if D10.VILLAGE_PATH:                                     # only the main path is laid; others are painted at the end
+        vp = dict(knots=np.array(D10.VILLAGE_PATH), width=3, c=B.curve(np.array(D10.VILLAGE_PATH)), name="village path")
+        B4.lay_road(V, bd.J, "village path", vp)
+        bd.mark("village path")
     _p = D7.PLACES; D7.PLACES = PLACES
     D7.mark_places(V, height=True)
     shots.append(("1 the path and the places at their heights", V.a.copy(), [], bd.stage.copy()))

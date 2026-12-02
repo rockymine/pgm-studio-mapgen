@@ -140,6 +140,33 @@ def bowl(V, laid):
     return n
 
 
+PAINTED = []                    # paths other than the main one: painted onto the finished terrain, never laid
+
+
+def paint(V, stage, knots, radius=1.5):
+    """A path painted onto the surface as the author sprays one: the top block of every column within `radius` of a
+    line through the knots takes the painted path's stage. Heights do not change; water and the main path stay."""
+    import night_board as B_
+    c = B_.curve(np.array(knots, float))
+    h = V.top()
+    sid = D11.STAGE_ID["painted path"]
+    done = set()
+    for x, _y, z in c:
+        for i in range(int(x - radius) - 1, int(x + radius) + 2):
+            for k in range(int(z - radius) - 1, int(z + radius) + 2):
+                ii, kk = i - X0, k - Z0
+                if (ii, kk) in done or not (0 <= ii < V.nx and 0 <= kk < V.nz):
+                    continue
+                if (i + 0.5 - x) ** 2 + (k + 0.5 - z) ** 2 > radius ** 2:
+                    continue
+                y = h[ii, kk]
+                if V.a[ii, y, kk] in (A.WATER, A.PATH):
+                    continue
+                stage[ii, y, kk] = sid
+                done.add((ii, kk))
+    return len(done)
+
+
 def main():
     D12.BASINS = BASINS
     D12.basin_points = basin_points
@@ -180,6 +207,11 @@ def main():
     V = A.Volume(x0=X0, z0=Z0, nx=a.shape[0], nz=a.shape[2], ny=a.shape[1], a=a.copy())
     nw = D12.water(V, stage)
     shots.append(("8 water in the lake", V.a.copy(), [], stage.copy()))
+    if PAINTED:
+        stage = stage.copy()
+        npaint = sum(paint(V, stage, k) for k in PAINTED)
+        shots.append(("8b paths painted on", V.a.copy(), [], stage.copy()))
+        print(f"painted path columns: {npaint}")
     for nm in ("monument", "spawn"):
         x, z, _ = PLACES[nm]
         i, k = x - X0, z - Z0
