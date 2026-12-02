@@ -225,8 +225,12 @@ the first click makes the hole; each later one carries it further in; overlappin
 #below[0][1]: not air, air directly above = the surface layer
 for each click along a flown curve, about every 2 blocks:
     boulder(p, lapis, 3, 3, 3, 3) but set only cells that pass the mask
-result: a band of surface cells about 3 wide following the curve; later //replace 22 with the path blocks
+result: a band of surface cells following the curve; later //replace 22 with the path blocks
 ```
+
+**Size 3 makes a band about 7 blocks wide in game,** by the author's account, which was overdone on a board of
+G's size. For a board this size the author would use about 2; for a small spur, 1. On Alpine Mining II perhaps 3.
+Measure the band your model gives and compare it with Alpine Mining II's small paths before choosing.
 
 ### The selection
 
