@@ -117,3 +117,42 @@ neighbours) and takes down a single block standing 1+ above three. World: `dtm-d
 
 **A rebuilt board cannot carry 1,931 hand edits.** Moving the spawn's whole shelf west was tried and dropped (its
 difference rose to 2.04). The back-east raise and the undone fixes are not learned as rules yet.
+
+## The author's walk of design 9, and the lofts the author laid to show how (2026-12-02, 19:57–20:09)
+
+Transcript: `pgm-buildlog/voice/2026-12-02_195733/voice-placed.txt`, 51 sentences; lofts read from the build log
+`2026-12-02_195433`. **"Not yet acceptable."**
+
+- **Fixed:** the monument's area; the east side at z 62; the spawn's corner has improved.
+- **Still wrong:** the village keeps its seam, a vertical wall and blobs inside: "your loft is wrong from the start".
+  Beside the road at the back-east (x 4, z 112) the land is very vertical: "it seems you didn't start your loft at the
+  edges of the path". Missing curves, everything straight; a noodle shape running on to the board's edge (x 40,
+  z 121..149); a vertical wall at x -19, z 157; a straight line at x -42, z 142.
+- **Straight lines of 15 to 20 blocks could be measured.**
+- **Traced back on step 4 (the flat areas and skirts):** the next step did not take the flat areas' corner points,
+  which would have given a smooth transition; two lofts were laid without accounting for where they meet (the spawn's
+  and the west terrace's, z 141..147); the back-east area is too rectangular: its corners should be pulled out, with
+  high points imagined where the land rises.
+
+**The author's lofts, laid in lapis on step 4 (all `-d`):**
+
+| where | frames × clicks | how |
+|---|---|---|
+| round the village shelf | 7 × 2 | each frame from the shelf's rim (y 16-17) out 3-6 blocks to the land (y 18-21), the frames going round the shelf in order |
+| the village's west side | 4 × 2 | the next ring out, from y 22-27 to 25-30, laid against the first |
+| beside the road on the climb, z 54..97 | 9 × 2 | each frame from the road's edge out 4-10 blocks and 4-5 up; the frames follow the road |
+| beside the road at the back-east, z 106..121 | 4 × 2, twice | from the road's edge, 4-6 out, 4-6 up |
+| the back-east slope, z 114..134 | 6 × 2-4 | frames from the road side up the slope |
+| where the spawn's and the terrace's lofts meet, z 141..147 | 3 × 2, then 3 × 2-3 | spanning the meeting |
+| the back-east area, z 123..160 | 8 × 2-5 | frames across the whole area from the road side (y 27-31) up to high points at its far side (y 35-37) |
+| the west land on the climb, z 59..84; west by the middle, z 28..43 | 4 × 3; 5 × 2 | across, a few clicks |
+
+**What the lofts say, together:**
+
+- **The land starts at the road's edge.** The first loft on each side is a band of short frames, each from the road's
+  edge a few blocks out and up, laid along the road.
+- **A flat area joins the land by a ring of short frames from its rim outward,** in order round it, not by loops
+  through its corners. The next loft out is laid against that ring's outer edge.
+- **Where two lofts would meet, a loft spans the meeting.**
+- **A large area is lofted across its whole width from the road side to high points on its far side,** not as a
+  rectangle with a skirt.
