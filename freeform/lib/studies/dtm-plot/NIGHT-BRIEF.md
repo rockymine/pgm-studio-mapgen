@@ -194,7 +194,9 @@ pattern air carves: a boulder of air is an ellipsoid hole, which is how a cave c
 **Measured from the author's recorded session (2026-12-02, build log `2026-12-02_015405`).** At 02:07:31 the
 author ran `/brush boulder 0 3 3 3` (air, size 3, smoothness 3, height 3, width defaulting to the size) and
 clicked seven times in about four seconds while moving: one boulder every 2.5 to 3 blocks, the line falling 3
-blocks over 12. At 02:09:12 the author ran `/brush boulder 22 3 3 3` with `//gmask 1` (lapis that only replaces
+blocks over 12.
+
+**The same brush made a path.** At 02:09:12 the author ran `/brush boulder 22 3 3 3` with `//gmask 1` (lapis that only replaces
 stone) and clicked 31 times in six seconds while flying a smooth curve: one boulder every 2 blocks. **That second
 use is how the small paths were made:** a placeholder sprayed onto the stone terrain from above along a curve,
 later replaced (`AMII-MAKING-OF.md`, #41).
