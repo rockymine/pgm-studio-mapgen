@@ -198,3 +198,24 @@ def grooves(h, mask=None, least=0.12):
 
 def fmt(name, d, keys):
     return f"{name}: " + ", ".join(f"{k} {d[k]:.1f}" if isinstance(d[k], float) else f"{k} {d[k]}" for k in keys if k in d)
+
+
+def creases(h, mask=None, sigma=1.5, least=15, gap=2, quantile=92):
+    """Straight creases: lines where the ground's slope breaks, running straight for `least` blocks or more. The top
+    is smoothed over `sigma` so the one-block staircase does not count; the breaks are the columns whose curvature
+    (|Laplacian|) is in the top (100 - quantile)%, thinned to lines, and the straight runs among them found by a
+    probabilistic Hough transform. A natural slope breaks along curves; a loft's facet or a rail leaves a line.
+    Returns [(x0, z0, x1, z1, length)] in array coordinates and the break mask."""
+    from skimage.morphology import skeletonize
+    from skimage.transform import probabilistic_hough_line
+    hs = ndi.gaussian_filter(h.astype(float), sigma)
+    lap = np.abs(ndi.laplace(hs))
+    m = np.ones(h.shape, bool) if mask is None else mask
+    thr = np.percentile(lap[m], quantile)
+    brk = (lap >= thr) & m
+    sk = skeletonize(brk)
+    lines = probabilistic_hough_line(sk, threshold=8, line_length=least, line_gap=gap, rng=0)
+    out = []
+    for (a, b), (c, d) in lines:          # skimage gives (col, row): col is the second axis (z), row the first (x)
+        out.append((b, a, d, c, float(np.hypot(d - b, c - a))))
+    return out, brk

@@ -632,7 +632,7 @@ def ridge_with_gullies(V, J, fb, seed=7):
     return frames
 
 
-def apron_frames(V, base_h, rng, n=40, out=(9, 15), up=0.45):
+def apron_frames(V, base_h, rng, n=40, out=(9, 15), up=0.45, keep_inside=True, inset=None):
     """A loft round the whole mountain: radial frames, each from a point on the mountain's flank (a share `up` of
     the way up from its foot) out to the floor ahead (9-15 blocks beyond the foot), with a click between on a
     concave foot slope. Ordered round the mountain and closed, so it is one loft going all the way round."""
@@ -665,14 +665,24 @@ def apron_frames(V, base_h, rng, n=40, out=(9, 15), up=0.45):
         rr = foot
         x, z, top, b = ground(foot - 1)
         inner = None
-        for back in np.arange(1, foot, 0.5):
+        if inset is not None:                      # one rule round the whole mountain: `inset` blocks in from the foot
+            x, z, top, b = ground(max(foot - inset, 0.5))
+            inner = (x, top, z, foot - inset)
+        for back in (np.arange(1, foot, 0.5) if inner is None else []):
             x, z, top, b = ground(foot - back)
             if top - b >= max(3, up * (h[m].max() - b)):
                 inner = (x, top, z, foot - back)
                 break
-        if inner is None:
-            continue
+        if inner is None:                          # a low flank: the click 2 blocks in from the foot, never a gap
+            if not keep_inside:
+                continue
+            x, z, top, b = ground(max(foot - 2, 0.5))
+            inner = (x, top, z, foot - 2)
         o = rng.uniform(*out)
+        if not keep_inside:
+            xo, zo, _t, bo = ground(foot + o)
+            if not (V.x0 + 1 <= xo <= V.x0 + V.nx - 2 and V.z0 + 1 <= zo <= V.z0 + V.nz - 2):
+                continue
         # an outer click beyond the board is pulled back inside it, so no frame is dropped and the loop has no gap
         while o > 3:
             xo, zo, _t, bo = ground(foot + o)
@@ -718,8 +728,8 @@ def case_ridge_integrated():
         fr = ridge_with_gullies(V, J, fb)
         marks = [(fb, COLOURS[0]), (fr, COLOURS[1])]
         if apron:
-            fa = apron_frames(V, base_h, rng)
-            loft(V, J, f"loft round the mountain ({len(fa) - 1} frames)", fa)
+            fa = apron_frames(V, base_h, rng, inset=4)
+            loft(V, J, f"loft round the mountain ({len(fa) - 1} frames)", fa, ring=True)
             marks.append((fa, COLOURS[2]))
         if hills:
             for (hx, hz, hr, ax, az) in ((-6, 36, 9, 11, 13), (38, 126, 8, 9, 11), (-8, 124, 7, 10, 10)):

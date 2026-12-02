@@ -1,0 +1,5 @@
+Alpine Mining II's bare ground (green half)    straight creases of 15+:   2,    37 blocks of them (3.5 per 1000 columns); longest: (-14,55)->(-24,71) 19, (-17,62)->(-20,80) 18
+design: ridge-alone                            straight creases of 15+:   5,    80 blocks of them (9.8 per 1000 columns); longest: (24,68)->(7,66) 17, (10,49)->(-6,48) 16, (32,99)->(16,99) 16
+design: ridge-apron-gapped                     straight creases of 15+:   3,    56 blocks of them (6.9 per 1000 columns); longest: (2,97)->(-9,119) 25, (30,81)->(14,81) 16, (29,73)->(26,88) 15
+design: ridge-apron-two-rules                  straight creases of 15+:   1,    24 blocks of them (3.0 per 1000 columns); longest: (5,91)->(-9,111) 24
+design: ridge-apron                            straight creases of 15+:   1,    18 blocks of them (2.2 per 1000 columns); longest: (24,67)->(6,66) 18

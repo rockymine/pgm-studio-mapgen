@@ -160,3 +160,49 @@
    loft a hill at (38, 126): +1257 blocks, raised 329 cut 0
    loft a hill at (-8, 124): +891 blocks, raised 282 cut 0
    at the mountain's foot: steepest step to the mountain from the ground beside it median 1, p90 2; slope within 6 of the foot median 0.71, p90 1.12; the mountain's footprint 5050 columns
+== ridge-alone: the gullied ridge
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.4, grooves 27%, road edges flush 45% wall 0%
+   peaks: (11,67) y 58 prominence 54 upper half 1227 flat top 0; (20,94) y 50 prominence 11 upper half 76 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge with its gullies: +28521 blocks, raised 2760 cut 0
+   at the mountain's foot: steepest step to the mountain from the ground beside it median 2, p90 5; slope within 6 of the foot median 0.71, p90 2.00; the mountain's footprint 2640 columns
+== ridge-apron: the gullied ridge, a loft round it
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.4, grooves 23%, road edges flush 44% wall 0%
+   peaks: (11,67) y 58 prominence 54 upper half 1980 flat top 0; (20,94) y 50 prominence 11 upper half 73 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge with its gullies: +28521 blocks, raised 2760 cut 0
+   loft round the mountain (40 frames): +15342 blocks, raised 3606 cut 0
+   at the mountain's foot: steepest step to the mountain from the ground beside it median 1, p90 2; slope within 6 of the foot median 0.71, p90 1.12; the mountain's footprint 4199 columns
+== ridge-integrated: the gullied ridge, a loft round it, three small hills
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.4, grooves 22%, road edges flush 44% wall 0%
+   peaks: (11,67) y 58 prominence 54 upper half 1980 flat top 0; (20,94) y 50 prominence 11 upper half 73 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge with its gullies: +28521 blocks, raised 2760 cut 0
+   loft round the mountain (40 frames): +15342 blocks, raised 3606 cut 0
+   loft a hill at (-6, 36): +1826 blocks, raised 413 cut 0
+   loft a hill at (38, 126): +1306 blocks, raised 339 cut 0
+   loft a hill at (-8, 124): +1012 blocks, raised 300 cut 0
+   at the mountain's foot: steepest step to the mountain from the ground beside it median 1, p90 2; slope within 6 of the foot median 0.71, p90 1.12; the mountain's footprint 4728 columns
+== ridge-alone: the gullied ridge
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.4, grooves 27%, road edges flush 45% wall 0%
+   peaks: (11,67) y 58 prominence 54 upper half 1227 flat top 0; (20,94) y 50 prominence 11 upper half 76 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge with its gullies: +28521 blocks, raised 2760 cut 0
+   at the mountain's foot: steepest step to the mountain from the ground beside it median 2, p90 5; slope within 6 of the foot median 0.71, p90 2.00; the mountain's footprint 2640 columns
+== ridge-apron: the gullied ridge, a loft round it
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.3, grooves 24%, road edges flush 43% wall 0%
+   peaks: (11,67) y 58 prominence 54 upper half 1298 flat top 0; (20,94) y 50 prominence 11 upper half 76 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge with its gullies: +28521 blocks, raised 2760 cut 0
+   loft round the mountain (40 frames): +3669 blocks, raised 1889 cut 0
+   at the mountain's foot: steepest step to the mountain from the ground beside it median 1, p90 1; slope within 6 of the foot median 0.50, p90 1.00; the mountain's footprint 3467 columns
+== ridge-integrated: the gullied ridge, a loft round it, three small hills
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.3, grooves 23%, road edges flush 43% wall 0%
+   peaks: (11,67) y 58 prominence 54 upper half 1298 flat top 0; (20,94) y 50 prominence 11 upper half 76 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge with its gullies: +28521 blocks, raised 2760 cut 0
+   loft round the mountain (40 frames): +3669 blocks, raised 1889 cut 0
+   loft a hill at (-6, 36): +2101 blocks, raised 470 cut 0
+   loft a hill at (38, 126): +1319 blocks, raised 349 cut 0
+   loft a hill at (-8, 124): +1188 blocks, raised 356 cut 0
+   at the mountain's foot: steepest step to the mountain from the ground beside it median 1, p90 1; slope within 6 of the foot median 0.50, p90 1.12; the mountain's footprint 4160 columns

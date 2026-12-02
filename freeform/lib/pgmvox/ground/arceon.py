@@ -406,12 +406,14 @@ def _resample(poly, m):
 
 
 def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=False, closed=False, down=False,
-         per_block=3, skip_cols=None, resample=True):
+         per_block=3, skip_cols=None, resample=True, ring=False):
     """`//loft set <mat> [count]` with `-p -o -c -d`. frames: polylines of clicked points (x, y, z), each a frame;
     the surface is lofted from the first frame to the last. skip_cols, an (nx, nz) bool array, is a mask the loft
     may not write into (a laid road, as a `//gmask` would keep it). resample=False keeps every click where it was
     made (the frames must then have equal counts): not the plugin, which spaces each frame's points evenly along it,
-    but a way to see what that spacing costs. Returns the number of blocks placed."""
+    but a way to see what that spacing costs. ring=True takes the frames as a loop going round (the last joining the
+    first) and closes the rails smoothly, so the loop has no seam where it began: `-c` as read for a loft round a
+    mountain (assumed). Returns the number of blocks placed."""
     fr = [np.asarray(f, float) + np.array([0.5, 0.5, 0.5]) for f in frames]
     if closed:
         fr = [np.vstack([f, f[:1]]) for f in fr]
@@ -423,6 +425,11 @@ def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=F
     mk = polyline_spline if low_poly else Spline
     if len(fr) == 1:
         fr = fr * 2
+    pad = 0
+    if ring:                                       # three frames from the other end on each side; draw the middle
+        pad = 3
+        core = fr[:-1] if np.allclose(fr[0], fr[-1]) else fr
+        fr = core[-pad:] + core + [core[0]] + core[1:pad + 1]
     rails = [mk(np.stack([f[j] for f in fr])) for j in range(M)]
     longest = max(r.length for r in rails)
     count = count or int(5 * longest)
@@ -433,6 +440,8 @@ def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=F
         if outline and 0 < s < count:
             continue
         t = s / count * nfr
+        if ring and not (pad <= t <= nfr - pad):
+            continue
         pts = np.array([r.point(t)[0] for r in rails])
         cross = mk(pts) if len(pts) >= 2 else None
         if cross is None:
