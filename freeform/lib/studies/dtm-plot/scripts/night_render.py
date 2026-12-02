@@ -73,7 +73,7 @@ def top(b, path, title="", s=4, frames=True):
         X, Y = P(x + 0.5, z + 0.5)
         d.rectangle([X - 3, Y - 3, X + 3, Y + 3], outline=(0, 255, 255))
     import night_board as B
-    for x, y, z in B.CAVE:
+    for x, y, z in B.CAVE[3 if b.get("version", 3) >= 3 else 1]:
         X, Y = P(x + 0.5, z + 0.5)
         d.ellipse([X - 3, Y - 3, X + 3, Y + 3], outline=(255, 120, 0), width=2)
     d.text((6, 4), f"{title}: the built half from above, z {V.z0}..{V.z0 + nz - 1} left to right, x {V.x0}..{V.x0 + nx - 1}"

@@ -1,0 +1,318 @@
+== loft-meander-v1
+  fightable shares, % of dry land: flat<=1/8 | gentle | hillside | cliff>1   (n)
+    whole land                           8.6  20.5  62.6   8.3   (44622)   fightable 29%
+    middle |z|<=40                      11.7  25.9  61.8   0.6   (5267)   fightable 38%
+    path columns                        20.6  28.1  42.2   9.1   (6162)   fightable 49%
+    within 12 of the hill monument       4.8  28.1  37.2  29.9   (441)   fightable 33%
+    within 12 of the river monument     10.9  15.0  74.1   0.0   (413)   fightable 26%
+    within 20 of the spawn               1.1  10.9  51.7  36.2   (1060)   fightable 12%
+  fight patches (>=64 columns, slope<=1/4): 28% of land in 31, largest 1047
+  median height across the map, edge to edge: 34 -> 29 -> 27 -> 29 -> 34
+  cliff groups (step>=4, >=6 columns): 42, drop median 7, largest 17, length median 17
+  peaks on the half (prominence >= 5): (-34,232) y 66 prom 61 upper half 7796 flat top 10; (18,118) y 21 prom 17 upper half 1 flat top 0; (44,95) y 46 prom 15 upper half 104 flat top 0; (-47,162) y 48 prom 9 upper half 211 flat top 2; (-28,166) y 43 prom 7 upper half 597 flat top 29
+  ground 2-4 off a path against the path: median +1 (p10 -1, p90 +11); 3+ below (embankment) 4%, 3+ above (cut/buried) 25%
+  road main: length=200.0  turn10_median=26.1  turn10_p75=40.8  inflections_per100=5.0  sinuosity=1.2  rise40_median=5.0  rise40_max=9.5   beside it: median +0, 3+ below 0%, 3+ above 12%
+  road hill: length=23.0  turn10_median=34.1  turn10_p75=36.3  inflections_per100=0.0  sinuosity=1.1   beside it: median +8, 3+ below 0%, 3+ above 100%
+  road east: length=208.0  turn10_median=23.7  turn10_p75=50.6  inflections_per100=4.8  sinuosity=1.4  rise40_median=4.0  rise40_max=9.9   beside it: median +0, 3+ below 1%, 3+ above 10%
+  road lookout: length=42.0  turn10_median=46.7  turn10_p75=48.5  inflections_per100=4.8  sinuosity=1.1  rise40_median=9.0  rise40_max=9.0   beside it: median -2, 3+ below 45%, 3+ above 0%
+  road house: length=28.0  turn10_median=11.4  turn10_p75=21.6  inflections_per100=0.0  sinuosity=1.0   beside it: median +0, 3+ below 4%, 3+ above 22%
+  road enchanting: length=72.0  turn10_median=22.3  turn10_p75=33.1  inflections_per100=4.2  sinuosity=1.1  rise40_median=2.9  rise40_max=3.3   beside it: median +11, 3+ below 0%, 3+ above 95%
+  road hamlet: length=22.0  turn10_median=34.4  turn10_p75=34.4  inflections_per100=0.0  sinuosity=1.0   beside it: median +1, 3+ below 0%, 3+ above 35%
+  river: 32 sections; width median 4 (p10 2, p90 5); depth median 2 (p10 2, p90 3); bank above water 1/3/6 out: median 1/5/6; steepest step median 4, p90 6, banks with a step of 4+: 58%, of 3+: 75%; overhanging columns within 8 of the line: 523
+step                        intent     placed cleared raised   cut max+ max- steep+ loose  materials
+base                        base       120320  120320  24064     0    4   -0      0     0  +terrain:120320
+road main                   road        19618   19618   1247     0   26   -0   1611     0  +path:19618
+road hill                   road         3532    3532    123     0   35   -0    225     0  +path:3532
+road east                   road        22768   22768   1276     0   26   -0   1800     0  +path:22768
+road lookout                road         3676    3676    180     0   23   -0    332     0  +path:3676
+road house                  road          884     884     73     0   26   -0     37     0  +path:884
+road enchanting             road         7319    7319    263     0   30   -0    530     0  +path:7319
+road hamlet                 road          132     132     37     0    8   -0     22     0  +path:132
+loft west                   terrain    110642  110642   4641     0   44   -0    129     0  +terrain:110642
+loft valley                 terrain     62532   62532   5363     0   28   -0    100     0  +terrain:62532
+loft east                   terrain     37654   37654   1603     0   43   -0    291     0  +terrain:37654
+loft back-west              terrain    226034  226034   5939     0   62   -0    668     0  +terrain:226034
+loft back-east              terrain    111316  111316   3242     0   42   -0     14     0  +terrain:111316
+gap fill                    terrain       513     513     81     0   10   -0      0     0  +terrain:513
+lake                        water        2908    2908   1128     0    4   -0      0     0  +water:2908
+river                       river        6978    6978      0  1038    0    7    307     0  +air:5535 +water:1443
+cave                        cave          524     524      0    52    0    5      4     0  +air:524
+hamlet lanes                paint           6       6      0     0    0   -0      0     0  +mark:6
+lane to the knoll           paint          46      46      0     0    0   -0      0     0  +mark:46
+markers                     marker          8       8      3     0    6   -0      1     2  +monument:6 +spawn:2
+faults:
+  ('road main', 'new steep', 1611, (-39, 9, 9, 169))
+  ('road hill', 'new steep', 225, (-40, 164, -18, 184))
+  ('road east', 'new steep', 1800, (-15, 0, 46, 157))
+  ('road lookout', 'new steep', 332, (-43, 39, -17, 76))
+  ('road house', 'new steep', 37, (30, 100, 41, 121))
+  ('road enchanting', 'new steep', 530, (-38, 172, -5, 231))
+  ('road hamlet', 'new steep', 22, (-34, 25, -22, 31))
+  ('loft west', 'new steep', 129, (-47, 3, -22, 168))
+  ('loft valley', 'new steep', 100, (-42, 2, 36, 159))
+  ('loft east', 'new steep', 291, (21, 0, 46, 155))
+  ('loft back-west', 'new steep', 668, (-35, 148, 22, 255))
+  ('loft back-east', 'new steep', 14, (24, 148, 29, 151))
+  ('river', 'new steep', 307, (2, 31, 24, 166))
+
+== loft-meander-v2
+  fightable shares, % of dry land: flat<=1/8 | gentle | hillside | cliff>1   (n)
+    whole land                          10.9  23.3  55.9   9.9   (44852)   fightable 34%
+    middle |z|<=40                      25.4  41.4  32.8   0.4   (5964)   fightable 67%
+    path columns                        24.7  29.3  41.7   4.3   (6162)   fightable 54%
+    within 12 of the hill monument      11.6  12.7  54.2  21.5   (441)   fightable 24%
+    within 12 of the river monument     11.3  13.5  75.2   0.0   (407)   fightable 25%
+    within 20 of the spawn               1.7  11.0  55.8  31.4   (1060)   fightable 13%
+  fight patches (>=64 columns, slope<=1/4): 32% of land in 27, largest 3761
+  median height across the map, edge to edge: 34 -> 28 -> 27 -> 28 -> 34
+  cliff groups (step>=4, >=6 columns): 22, drop median 7, largest 15, length median 15
+  peaks on the half (prominence >= 5): (-32,235) y 65 prom 60 upper half 8022 flat top 6; (44,94) y 46 prom 15 upper half 105 flat top 0
+  ground 2-4 off a path against the path: median +0 (p10 -1, p90 +5); 3+ below (embankment) 4%, 3+ above (cut/buried) 21%
+  road main: length=200.0  turn10_median=26.1  turn10_p75=40.8  inflections_per100=5.0  sinuosity=1.2  rise40_median=5.0  rise40_max=9.5   beside it: median +0, 3+ below 1%, 3+ above 8%
+  road hill: length=23.0  turn10_median=34.1  turn10_p75=36.3  inflections_per100=0.0  sinuosity=1.1   beside it: median +2, 3+ below 0%, 3+ above 46%
+  road east: length=208.0  turn10_median=23.7  turn10_p75=50.6  inflections_per100=4.8  sinuosity=1.4  rise40_median=4.0  rise40_max=9.9   beside it: median +0, 3+ below 2%, 3+ above 8%
+  road lookout: length=42.0  turn10_median=46.7  turn10_p75=48.5  inflections_per100=4.8  sinuosity=1.1  rise40_median=9.0  rise40_max=9.0   beside it: median -2, 3+ below 45%, 3+ above 0%
+  road house: length=28.0  turn10_median=11.4  turn10_p75=21.6  inflections_per100=0.0  sinuosity=1.0   beside it: median +0, 3+ below 4%, 3+ above 22%
+  road enchanting: length=72.0  turn10_median=22.3  turn10_p75=33.1  inflections_per100=4.2  sinuosity=1.1  rise40_median=2.9  rise40_max=3.3   beside it: median +6, 3+ below 0%, 3+ above 95%
+  road hamlet: length=22.0  turn10_median=34.4  turn10_p75=34.4  inflections_per100=0.0  sinuosity=1.0   beside it: median +1, 3+ below 0%, 3+ above 32%
+  river: 38 sections; width median 4 (p10 4, p90 5); depth median 2 (p10 2, p90 3); bank above water 1/3/6 out: median 1/5/6; steepest step median 3, p90 4, banks with a step of 4+: 17%, of 3+: 64%; overhanging columns within 8 of the line: 30
+step                        intent     placed cleared raised   cut max+ max- steep+ loose  materials
+base                        base       120320  120320  24064     0    4   -0      0     0  +terrain:120320
+road main                   road        19618   19618   1247     0   26   -0   1611     0  +path:19618
+road hill                   road         3532    3532    123     0   35   -0    225     0  +path:3532
+road east                   road        22768   22768   1276     0   26   -0   1800     0  +path:22768
+road lookout                road         3676    3676    180     0   23   -0    332     0  +path:3676
+road house                  road          884     884     73     0   26   -0     37     0  +path:884
+road enchanting             road         7319    7319    263     0   30   -0    530     0  +path:7319
+road hamlet                 road          132     132     37     0    8   -0     22     0  +path:132
+loft west                   terrain    108783  108783   4641     0   44   -0    120     0  +terrain:108783
+loft valley                 terrain     64512   64512   5579     0   28   -0    104     0  +terrain:64512
+loft east                   terrain     37002   37002   1603     0   43   -0    283     0  +terrain:37002
+loft back-west              terrain    226077  226077   5857     0   61   -0    929     0  +terrain:226077
+loft back-east              terrain    111343  111343   3241     0   42   -0     14     0  +terrain:111343
+gap fill                    terrain      2206    2206    139     0   43   -0      0     0  +terrain:2206
+lake                        water        1268    1268    777     0    4   -0      0     0  +water:1268
+river                       river        7934    7934      0  1663    0    8    366     0  +air:6467 +water:1467
+cave                        cave          524     524      0    51    0    5      4     0  +air:524
+hamlet lanes                paint           8       8      0     0    0   -0      0     0  +mark:8
+lane to the knoll           paint          46      46      0     0    0   -0      0     0  +mark:46
+markers                     marker          8       8      3     0    6   -0      3     2  +monument:6 +spawn:2
+faults:
+  ('road main', 'new steep', 1611, (-39, 9, 9, 169))
+  ('road hill', 'new steep', 225, (-40, 164, -18, 184))
+  ('road east', 'new steep', 1800, (-15, 0, 46, 157))
+  ('road lookout', 'new steep', 332, (-43, 39, -17, 76))
+  ('road house', 'new steep', 37, (30, 100, 41, 121))
+  ('road enchanting', 'new steep', 530, (-38, 172, -5, 231))
+  ('road hamlet', 'new steep', 22, (-34, 25, -22, 31))
+  ('loft west', 'new steep', 120, (-47, 3, -22, 168))
+  ('loft valley', 'new steep', 104, (-42, 2, 36, 159))
+  ('loft east', 'new steep', 283, (21, 0, 46, 155))
+  ('loft back-west', 'new steep', 929, (-41, 153, 22, 255))
+  ('loft back-east', 'new steep', 14, (24, 148, 29, 151))
+  ('river', 'new steep', 366, (2, 30, 26, 174))
+
+== loft-meander-v3
+  fightable shares, % of dry land: flat<=1/8 | gentle | hillside | cliff>1   (n)
+    whole land                          11.0  24.7  55.8   8.5   (43676)   fightable 36%
+    middle |z|<=40                      26.4  42.5  31.0   0.1   (5884)   fightable 69%
+    path columns                        23.7  29.8  42.6   3.9   (6112)   fightable 54%
+    within 12 of the hill monument      11.1  12.9  50.6  25.4   (441)   fightable 24%
+    within 12 of the river monument      8.9  20.1  71.1   0.0   (384)   fightable 29%
+    within 20 of the spawn               0.1   9.4  52.7  37.7   (1060)   fightable 10%
+  fight patches (>=64 columns, slope<=1/4): 34% of land in 31, largest 3828
+  median height across the map, edge to edge: 33 -> 29 -> 27 -> 29 -> 33
+  cliff groups (step>=4, >=6 columns): 26, drop median 8, largest 15, length median 19
+  peaks on the half (prominence >= 5): (-32,235) y 65 prom 58 upper half 7011 flat top 10; (44,94) y 46 prom 15 upper half 105 flat top 0
+  ground 2-4 off a path against the path: median +0 (p10 -1, p90 +4); 3+ below (embankment) 4%, 3+ above (cut/buried) 17%
+  road main: length=200.0  turn10_median=26.1  turn10_p75=40.8  inflections_per100=5.0  sinuosity=1.2  rise40_median=5.0  rise40_max=9.5   beside it: median +0, 3+ below 5%, 3+ above 8%
+  road hill: length=23.0  turn10_median=34.1  turn10_p75=36.3  inflections_per100=0.0  sinuosity=1.1   beside it: median +2, 3+ below 10%, 3+ above 25%
+  road east: length=208.0  turn10_median=23.7  turn10_p75=50.6  inflections_per100=4.8  sinuosity=1.4  rise40_median=4.0  rise40_max=9.9   beside it: median +0, 3+ below 1%, 3+ above 8%
+  road lookout: length=42.0  turn10_median=46.7  turn10_p75=48.5  inflections_per100=4.8  sinuosity=1.1  rise40_median=9.0  rise40_max=9.0   beside it: median -2, 3+ below 45%, 3+ above 0%
+  road house: length=28.0  turn10_median=11.4  turn10_p75=21.6  inflections_per100=0.0  sinuosity=1.0   beside it: median +0, 3+ below 4%, 3+ above 22%
+  road enchanting: length=72.0  turn10_median=22.3  turn10_p75=33.1  inflections_per100=4.2  sinuosity=1.1  rise40_median=2.9  rise40_max=3.3   beside it: median +3, 3+ below 0%, 3+ above 60%
+  road hamlet: length=22.0  turn10_median=34.4  turn10_p75=34.4  inflections_per100=0.0  sinuosity=1.0   beside it: median +1, 3+ below 0%, 3+ above 32%
+  river: 38 sections; width median 8 (p10 7, p90 9); depth median 5 (p10 4, p90 8); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 4, banks with a step of 4+: 12%, of 3+: 24%; overhanging columns within 8 of the line: 30
+step                        intent     placed cleared raised   cut max+ max- steep+ loose  materials
+base                        base       120320  120320  24064     0    4   -0      0     0  +terrain:120320
+road main                   road        19618   19618   1247     0   26   -0   1611     0  +path:19618
+road hill                   road         3532    3532    123     0   35   -0    225     0  +path:3532
+road east                   road        22768   22768   1276     0   26   -0   1800     0  +path:22768
+road lookout                road         3676    3676    180     0   23   -0    332     0  +path:3676
+road house                  road          884     884     73     0   26   -0     37     0  +path:884
+road enchanting             road         7319    7319    263     0   30   -0    530     0  +path:7319
+road hamlet                 road          132     132     37     0    8   -0     22     0  +path:132
+loft west                   terrain    108783  108783   4641     0   44   -0    120     0  +terrain:108783
+loft valley                 terrain     64512   64512   5579     0   28   -0    104     0  +terrain:64512
+loft east                   terrain     37002   37002   1603     0   43   -0    283     0  +terrain:37002
+loft back-west              terrain    223876  223876   5855     0   61   -0   1090     0  +terrain:223876
+loft back-east              terrain    111343  111343   3241     0   42   -0     14     0  +terrain:111343
+gap fill                    terrain      2070    2070    135     0   43   -0      0     0  +terrain:2070
+lake                        water        1268    1268    777     0    4   -0      0     0  +water:1268
+river                       river        7955    7955     11  1422    1    5     54     0  +air:2222 +water:5733
+cave                        cave         1906    1906      0   197    0    8    128     0  +air:1906
+hamlet lanes                paint          26      26      0     0    0   -0      0     0  +mark:26
+lane to the knoll           paint         121     121      0     0    0   -0      0     0  +mark:121
+markers                     marker          8       8      3     0    6   -0      0     2  +monument:6 +spawn:2
+faults:
+  ('road main', 'new steep', 1611, (-39, 9, 9, 169))
+  ('road hill', 'new steep', 225, (-40, 164, -18, 184))
+  ('road east', 'new steep', 1800, (-15, 0, 46, 157))
+  ('road lookout', 'new steep', 332, (-43, 39, -17, 76))
+  ('road house', 'new steep', 37, (30, 100, 41, 121))
+  ('road enchanting', 'new steep', 530, (-38, 172, -5, 231))
+  ('road hamlet', 'new steep', 22, (-34, 25, -22, 31))
+  ('loft west', 'new steep', 120, (-47, 3, -22, 168))
+  ('loft valley', 'new steep', 104, (-42, 2, 36, 159))
+  ('loft east', 'new steep', 283, (21, 0, 46, 155))
+  ('loft back-west', 'new steep', 1090, (-42, 153, 22, 255))
+  ('loft back-east', 'new steep', 14, (24, 148, 29, 151))
+  ('river', 'new steep', 54, (22, 90, 26, 167))
+
+== membrane-meander-v3
+  fightable shares, % of dry land: flat<=1/8 | gentle | hillside | cliff>1   (n)
+    whole land                          13.4  27.0  52.1   7.5   (44690)   fightable 40%
+    middle |z|<=40                      30.8  45.7  23.4   0.1   (6877)   fightable 77%
+    path columns                        27.9  33.4  36.8   1.8   (6112)   fightable 61%
+    within 12 of the hill monument       5.2  17.2  61.5  16.1   (441)   fightable 22%
+    within 12 of the river monument      7.3  23.6  69.2   0.0   (386)   fightable 31%
+    within 20 of the spawn               2.7   4.8  63.2  29.2   (1060)   fightable 8%
+  fight patches (>=64 columns, slope<=1/4): 39% of land in 29, largest 5096
+  median height across the map, edge to edge: 33 -> 28 -> 27 -> 27 -> 32
+  cliff groups (step>=4, >=6 columns): 14, drop median 9, largest 11, length median 12
+  peaks on the half (prominence >= 5): (-30,236) y 64 prom 56 upper half 6353 flat top 29; (45,94) y 44 prom 13 upper half 95 flat top 0
+  ground 2-4 off a path against the path: median +0 (p10 -1, p90 +2); 3+ below (embankment) 3%, 3+ above (cut/buried) 6%
+  road main: length=200.0  turn10_median=26.1  turn10_p75=40.8  inflections_per100=5.0  sinuosity=1.2  rise40_median=5.0  rise40_max=9.5   beside it: median +0, 3+ below 5%, 3+ above 2%
+  road hill: length=23.0  turn10_median=34.1  turn10_p75=36.3  inflections_per100=0.0  sinuosity=1.1   beside it: median +0, 3+ below 19%, 3+ above 7%
+  road east: length=208.0  turn10_median=23.7  turn10_p75=50.6  inflections_per100=4.8  sinuosity=1.4  rise40_median=4.0  rise40_max=9.9   beside it: median +0, 3+ below 0%, 3+ above 3%
+  road lookout: length=42.0  turn10_median=46.7  turn10_p75=48.5  inflections_per100=4.8  sinuosity=1.1  rise40_median=9.0  rise40_max=9.0   beside it: median -2, 3+ below 43%, 3+ above 0%
+  road house: length=28.0  turn10_median=11.4  turn10_p75=21.6  inflections_per100=0.0  sinuosity=1.0   beside it: median +0, 3+ below 2%, 3+ above 0%
+  road enchanting: length=72.0  turn10_median=22.3  turn10_p75=33.1  inflections_per100=4.2  sinuosity=1.1  rise40_median=2.9  rise40_max=3.3   beside it: median +1, 3+ below 0%, 3+ above 16%
+  road hamlet: length=22.0  turn10_median=34.4  turn10_p75=34.4  inflections_per100=0.0  sinuosity=1.0   beside it: median +2, 3+ below 0%, 3+ above 41%
+  river: 38 sections; width median 7 (p10 6, p90 9); depth median 5 (p10 4, p90 8); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 3, banks with a step of 4+: 1%, of 3+: 14%; overhanging columns within 8 of the line: 12
+step                        intent     placed cleared raised   cut max+ max- steep+ loose  materials
+base                        base       120320  120320  24064     0    4   -0      0     0  +terrain:120320
+road main                   road        19618   19618   1247     0   26   -0   1611     0  +path:19618
+road hill                   road         3532    3532    123     0   35   -0    225     0  +path:3532
+road east                   road        22768   22768   1276     0   26   -0   1800     0  +path:22768
+road lookout                road         3676    3676    180     0   23   -0    332     0  +path:3676
+road house                  road          884     884     73     0   26   -0     37     0  +path:884
+road enchanting             road         7319    7319    263     0   30   -0    530     0  +path:7319
+road hamlet                 road          132     132     37     0    8   -0     22     0  +path:132
+membrane                    terrain    533491  533491  20944     0   60   -0    863     0  +terrain:533491
+lake                        water         339     339    275     0    2   -0      0     0  +water:339
+river                       river        8109    8109      0  1548    0    5     35     0  +air:2392 +water:5717
+cave                        cave         1890    1890      0   204    0    8     91     0  +air:1890
+hamlet lanes                paint          32      32      0     0    0   -0      0     0  +mark:32
+lane to the knoll           paint         125     125      0     0    0   -0      0     0  +mark:125
+markers                     marker          8       8      3     0    6   -0      1     2  +monument:6 +spawn:2
+faults:
+  ('road main', 'new steep', 1611, (-39, 9, 9, 169))
+  ('road hill', 'new steep', 225, (-40, 164, -18, 184))
+  ('road east', 'new steep', 1800, (-15, 0, 46, 157))
+  ('road lookout', 'new steep', 332, (-43, 39, -17, 76))
+  ('road house', 'new steep', 37, (30, 100, 41, 121))
+  ('road enchanting', 'new steep', 530, (-38, 172, -5, 231))
+  ('road hamlet', 'new steep', 22, (-34, 25, -22, 31))
+  ('membrane', 'new steep', 863, (-43, 42, 44, 244))
+  ('river', 'new steep', 35, (21, 89, 26, 162))
+
+== first-meander-v3
+  fightable shares, % of dry land: flat<=1/8 | gentle | hillside | cliff>1   (n)
+    whole land                           9.3  31.5  52.9   6.3   (44778)   fightable 41%
+    middle |z|<=40                      19.0  46.1  35.0   0.0   (7165)   fightable 65%
+    path columns                        13.7  40.1  43.6   2.6   (1714)   fightable 54%
+    within 12 of the hill monument       6.1  15.4  61.9  16.6   (441)   fightable 22%
+    within 12 of the river monument      1.6  15.8  82.6   0.0   (379)   fightable 17%
+    within 20 of the spawn               2.3   8.3  60.7  28.8   (1060)   fightable 11%
+  fight patches (>=64 columns, slope<=1/4): 39% of land in 20, largest 3047
+  median height across the map, edge to edge: 33 -> 31 -> 29 -> 31 -> 33
+  cliff groups (step>=4, >=6 columns): 12, drop median 8, largest 9, length median 16
+  peaks on the half (prominence >= 5): (-30,236) y 64 prom 56 upper half 6425 flat top 29; (44,94) y 44 prom 13 upper half 159 flat top 1
+  ground 2-4 off a path against the path: median +0 (p10 -3, p90 +2); 3+ below (embankment) 11%, 3+ above (cut/buried) 5%
+  road main: length=200.0  turn10_median=26.1  turn10_p75=40.8  inflections_per100=5.0  sinuosity=1.2  rise40_median=5.0  rise40_max=9.5   beside it: median +4, 3+ below 0%, 3+ above 76%
+  road hill: length=23.0  turn10_median=34.1  turn10_p75=36.3  inflections_per100=0.0  sinuosity=1.1   beside it: median -1, 3+ below 21%, 3+ above 7%
+  road east: length=208.0  turn10_median=23.7  turn10_p75=50.6  inflections_per100=4.8  sinuosity=1.4  rise40_median=4.0  rise40_max=9.9   beside it: median +2, 3+ below 1%, 3+ above 41%
+  road lookout: length=42.0  turn10_median=46.7  turn10_p75=48.5  inflections_per100=4.8  sinuosity=1.1  rise40_median=9.0  rise40_max=9.0   beside it: median -2, 3+ below 48%, 3+ above 0%
+  road house: length=28.0  turn10_median=11.4  turn10_p75=21.6  inflections_per100=0.0  sinuosity=1.0   beside it: median +4, 3+ below 0%, 3+ above 71%
+  road enchanting: length=72.0  turn10_median=22.3  turn10_p75=33.1  inflections_per100=4.2  sinuosity=1.1  rise40_median=2.9  rise40_max=3.3   beside it: median +1, 3+ below 0%, 3+ above 15%
+  road hamlet: length=22.0  turn10_median=34.4  turn10_p75=34.4  inflections_per100=0.0  sinuosity=1.0   beside it: median +7, 3+ below 0%, 3+ above 100%
+  river: 38 sections; width median 8 (p10 7, p90 9); depth median 6 (p10 5, p90 8); bank above water 1/3/6 out: median 1/2/3; steepest step median 1, p90 3, banks with a step of 4+: 5%, of 3+: 18%; overhanging columns within 8 of the line: 25
+step                        intent     placed cleared raised   cut max+ max- steep+ loose  materials
+base                        base       120320  120320  24064     0    4   -0      0     0  +terrain:120320
+landforms                   terrain    619768  619768  24064     0   60   -0    779     0  +terrain:619768
+road main                   road         1444    1444      2     0    1   -0      0     0  +path:1444
+road hill                   road          240     240     78     0    5   -0      5     0  +path:240
+road east                   road         1522    1522    100     0    3   -0      0     0  +path:1522
+road lookout                road          488     488    125     0    7   -0     44     0  +path:488
+road house                  road          109     109      0     0    0   -0      0     0  +path:109
+road enchanting             road          321     321     13     0    1   -0      0     0  +path:321
+road hamlet                 road          105     105      0     0    0   -0      0     0  +path:105
+lake                        water         155     155    125     0    2   -0      0     0  +water:155
+river                       river        8675    8675     44  1197    2    5     44     0  +air:1701 +water:6974
+cave                        cave         2252    2252      0    71    0    9     50     0  +air:2252
+hamlet lanes                paint         110     110      0     0    0   -0      0     0  +mark:110
+lane to the knoll           paint         126     126      0     0    0   -0      0     0  +mark:126
+markers                     marker          8       8      3     0    6   -0      1     2  +monument:6 +spawn:2
+faults:
+  ('landforms', 'new steep', 779, (-43, 90, 41, 244))
+  ('road hill', 'new steep', 5, (-30, 180, -28, 182))
+  ('road lookout', 'new steep', 44, (-30, 44, -23, 53))
+  ('river', 'new steep', 44, (24, 85, 26, 160))
+
+== loft-sweep-v3
+  fightable shares, % of dry land: flat<=1/8 | gentle | hillside | cliff>1   (n)
+    whole land                          11.3  27.5  51.8   9.4   (43508)   fightable 39%
+    middle |z|<=40                      29.0  51.0  17.4   2.7   (5772)   fightable 80%
+    path columns                        19.1  39.1  36.7   5.2   (6034)   fightable 58%
+    within 12 of the hill monument      11.1  12.9  50.6  25.4   (441)   fightable 24%
+    within 12 of the river monument     12.9  70.6  16.5   0.0   (381)   fightable 83%
+    within 20 of the spawn               0.4   7.7  54.2  37.6   (1060)   fightable 8%
+  fight patches (>=64 columns, slope<=1/4): 37% of land in 23, largest 5346
+  median height across the map, edge to edge: 34 -> 29 -> 27 -> 29 -> 33
+  cliff groups (step>=4, >=6 columns): 22, drop median 8, largest 17, length median 26
+  peaks on the half (prominence >= 5): (-32,235) y 65 prom 57 upper half 6584 flat top 10; (44,94) y 46 prom 15 upper half 125 flat top 0
+  ground 2-4 off a path against the path: median +0 (p10 -1, p90 +5); 3+ below (embankment) 5%, 3+ above (cut/buried) 21%
+  road main: length=186.0  turn10_median=2.9  turn10_p75=6.4  inflections_per100=0.0  sinuosity=1.1  rise40_median=5.0  rise40_max=7.3   beside it: median +0, 3+ below 2%, 3+ above 12%
+  road hill: length=23.0  turn10_median=34.1  turn10_p75=36.3  inflections_per100=0.0  sinuosity=1.1   beside it: median +2, 3+ below 10%, 3+ above 25%
+  road east: length=192.0  turn10_median=4.9  turn10_p75=11.2  inflections_per100=0.0  sinuosity=1.3  rise40_median=5.4  rise40_max=8.6   beside it: median +0, 3+ below 1%, 3+ above 10%
+  road lookout: length=49.0  turn10_median=50.0  turn10_p75=61.5  inflections_per100=6.1  sinuosity=1.2  rise40_median=10.0  rise40_max=16.0   beside it: median -3, 3+ below 52%, 3+ above 15%
+  road house: length=42.0  turn10_median=35.9  turn10_p75=36.4  inflections_per100=2.4  sinuosity=1.1  rise40_median=8.2  rise40_max=8.2   beside it: median +1, 3+ below 3%, 3+ above 39%
+  road enchanting: length=72.0  turn10_median=22.3  turn10_p75=33.1  inflections_per100=4.2  sinuosity=1.1  rise40_median=2.9  rise40_max=3.3   beside it: median +3, 3+ below 0%, 3+ above 60%
+  road hamlet: length=40.0  turn10_median=39.7  turn10_p75=55.7  inflections_per100=2.5  sinuosity=1.1  rise40_median=4.8  rise40_max=4.8   beside it: median -1, 3+ below 4%, 3+ above 0%
+  river: 38 sections; width median 8 (p10 6, p90 8); depth median 6 (p10 4, p90 7); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 3, banks with a step of 4+: 7%, of 3+: 16%; overhanging columns within 8 of the line: 40
+step                        intent     placed cleared raised   cut max+ max- steep+ loose  materials
+base                        base       120320  120320  24064     0    4   -0      0     0  +terrain:120320
+road main                   road        17794   17794   1176     0   26   -0   1459     0  +path:17794
+road hill                   road         3555    3555    121     0   35   -0    226     0  +path:3555
+road east                   road        20851   20851   1173     0   26   -0   1671     0  +path:20851
+road lookout                road         4564    4564    216     0   24   -0    440     0  +path:4564
+road house                  road         2147    2147    103     0   26   -0    112     0  +path:2147
+road enchanting             road         7319    7319    263     0   30   -0    530     0  +path:7319
+road hamlet                 road          642     642    151     0   14   -0     45     0  +path:642
+loft west                   terrain    106437  106437   4533     0   45   -0    140     0  +terrain:106437
+loft valley                 terrain     68874   68874   5892     0   27   -0    162     0  +terrain:68874
+loft east                   terrain     34160   34160   1497     0   43   -0    389     0  +terrain:34160
+loft back-west              terrain    224008  224008   5917     0   61   -0   1074     0  +terrain:224008
+loft back-east              terrain    110686  110686   3226     0   42   -0     10     0  +terrain:110686
+gap fill                    terrain      2044    2044    123     0   43   -0      0     0  +terrain:2044
+lake                        water        1353    1353    835     0    4   -0      0     0  +water:1353
+river                       river        8068    8068      5  1448    1    5     28     0  +air:2055 +water:6013
+cave                        cave         1949    1949      0   209    0    9    110     0  +air:1949
+hamlet lanes                paint          40      40      0     0    0   -0      0     0  +mark:40
+lane to the knoll           paint         119     119      0     0    0   -0      0     0  +mark:119
+markers                     marker          8       8      3     0    6   -0      0     2  +monument:6 +spawn:2
+faults:
+  ('road main', 'new steep', 1459, (-40, 18, 10, 169))
+  ('road hill', 'new steep', 226, (-40, 167, -18, 184))
+  ('road east', 'new steep', 1671, (-16, 0, 43, 155))
+  ('road lookout', 'new steep', 440, (-43, 31, -24, 77))
+  ('road house', 'new steep', 112, (24, 83, 43, 120))
+  ('road enchanting', 'new steep', 530, (-38, 172, -5, 231))
+  ('road hamlet', 'new steep', 45, (-12, 47, -2, 73))
+  ('loft west', 'new steep', 140, (-47, 2, -25, 168))
+  ('loft valley', 'new steep', 162, (-41, 0, 37, 160))
+  ('loft east', 'new steep', 389, (13, 0, 46, 158))
+  ('loft back-west', 'new steep', 1074, (-42, 153, 22, 255))
+  ('loft back-east', 'new steep', 10, (24, 148, 32, 151))
+  ('river', 'new steep', 28, (22, 150, 26, 167))

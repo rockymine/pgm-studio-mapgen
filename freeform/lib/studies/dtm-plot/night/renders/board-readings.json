@@ -1,0 +1,1370 @@
+{
+ "loft-meander-v1": {
+  "shares": {
+   "whole land": [
+    44622,
+    [
+     8.63251311012505,
+     20.456277172695085,
+     62.58347900138945,
+     8.327730715790418
+    ]
+   ],
+   "middle |z|<=40": [
+    5267,
+    [
+     11.657490032276439,
+     25.878108980444274,
+     61.83785836339473,
+     0.6265426238845643
+    ]
+   ],
+   "path columns": [
+    6162,
+    [
+     20.610191496267447,
+     28.140214216163585,
+     42.19409282700422,
+     9.055501460564752
+    ]
+   ],
+   "within 12 of the hill monument": [
+    441,
+    [
+     4.761904761904762,
+     28.117913832199548,
+     37.188208616780045,
+     29.931972789115648
+    ]
+   ],
+   "within 12 of the river monument": [
+    413,
+    [
+     10.895883777239709,
+     15.012106537530268,
+     74.09200968523002,
+     0.0
+    ]
+   ],
+   "within 20 of the spawn": [
+    1060,
+    [
+     1.1320754716981132,
+     10.943396226415095,
+     51.698113207547166,
+     36.22641509433962
+    ]
+   ]
+  },
+  "fight_patches": {
+   "share": 27.61866343955896,
+   "count": 31,
+   "largest": 1047
+  },
+  "trough": [
+   34.0,
+   29.0,
+   27.0,
+   29.0,
+   34.0
+  ],
+  "cliffs": {
+   "count": 42,
+   "drop_median": 7.0,
+   "drop_max": 17,
+   "length_median": 17.0
+  },
+  "peaks": [
+   {
+    "x": -34,
+    "z": 232,
+    "y": 65.72092065677353,
+    "prominence": 61.12160334141518,
+    "upper": 7796,
+    "flat_top": 10
+   },
+   {
+    "x": 18,
+    "z": 118,
+    "y": 21.296232291104197,
+    "prominence": 16.696914975745848,
+    "upper": 1,
+    "flat_top": 0
+   },
+   {
+    "x": 44,
+    "z": 95,
+    "y": 46.44837205472302,
+    "prominence": 15.45748259366664,
+    "upper": 104,
+    "flat_top": 0
+   },
+   {
+    "x": -47,
+    "z": 162,
+    "y": 47.96233538413019,
+    "prominence": 8.671217216343031,
+    "upper": 211,
+    "flat_top": 2
+   },
+   {
+    "x": -28,
+    "z": 166,
+    "y": 43.11392995068726,
+    "prominence": 7.115296845052718,
+    "upper": 597,
+    "flat_top": 29
+   }
+  ],
+  "path_fit": {
+   "median": 1.0,
+   "p10": -1.0,
+   "p90": 11.0,
+   "below3": 3.739061256961018,
+   "above3": 24.741447891805887
+  },
+  "road_fit": {
+   "main": {
+    "median": 0.0,
+    "below3": 0.0,
+    "above3": 12.237762237762238
+   },
+   "hill": {
+    "median": 8.0,
+    "below3": 0.0,
+    "above3": 100.0
+   },
+   "east": {
+    "median": 0.0,
+    "below3": 1.36986301369863,
+    "above3": 10.445205479452055
+   },
+   "lookout": {
+    "median": -1.5,
+    "below3": 45.45454545454545,
+    "above3": 0.0
+   },
+   "house": {
+    "median": 0.0,
+    "below3": 4.0,
+    "above3": 22.0
+   },
+   "enchanting": {
+    "median": 11.0,
+    "below3": 0.0,
+    "above3": 95.04950495049505
+   },
+   "hamlet": {
+    "median": 1.0,
+    "below3": 0.0,
+    "above3": 35.294117647058826
+   }
+  },
+  "river": "  river: 32 sections; width median 4 (p10 2, p90 5); depth median 2 (p10 2, p90 3); bank above water 1/3/6 out: median 1/5/6; steepest step median 4, p90 6, banks with a step of 4+: 58%, of 3+: 75%; overhanging columns within 8 of the line: 523",
+  "roads": {
+   "main": {
+    "length": 200.0,
+    "turn10_median": 26.1,
+    "turn10_p25": 11.2,
+    "turn10_p75": 40.8,
+    "turn10_p90": 52.6,
+    "inflections_per100": 5.0,
+    "straightest_run": 10.0,
+    "sinuosity": 1.2,
+    "rise40_median": 5.0,
+    "rise40_p75": 7.5,
+    "rise40_max": 9.5
+   },
+   "hill": {
+    "length": 23.0,
+    "turn10_median": 34.1,
+    "turn10_p25": 31.9,
+    "turn10_p75": 36.3,
+    "turn10_p90": 37.6,
+    "inflections_per100": 0.0,
+    "straightest_run": 4.0,
+    "sinuosity": 1.1
+   },
+   "east": {
+    "length": 208.0,
+    "turn10_median": 23.7,
+    "turn10_p25": 12.2,
+    "turn10_p75": 50.6,
+    "turn10_p90": 67.7,
+    "inflections_per100": 4.8,
+    "straightest_run": 14.0,
+    "sinuosity": 1.4,
+    "rise40_median": 4.0,
+    "rise40_p75": 7.6,
+    "rise40_max": 9.9
+   },
+   "lookout": {
+    "length": 42.0,
+    "turn10_median": 46.7,
+    "turn10_p25": 20.0,
+    "turn10_p75": 48.5,
+    "turn10_p90": 52.1,
+    "inflections_per100": 4.8,
+    "straightest_run": 2.0,
+    "sinuosity": 1.1,
+    "rise40_median": 9.0,
+    "rise40_p75": 9.0,
+    "rise40_max": 9.0
+   },
+   "house": {
+    "length": 28.0,
+    "turn10_median": 11.4,
+    "turn10_p25": 7.2,
+    "turn10_p75": 21.6,
+    "turn10_p90": 27.8,
+    "inflections_per100": 0.0,
+    "straightest_run": 14.0,
+    "sinuosity": 1.0
+   },
+   "enchanting": {
+    "length": 72.0,
+    "turn10_median": 22.3,
+    "turn10_p25": 6.1,
+    "turn10_p75": 33.1,
+    "turn10_p90": 43.3,
+    "inflections_per100": 4.2,
+    "straightest_run": 16.0,
+    "sinuosity": 1.1,
+    "rise40_median": 2.9,
+    "rise40_p75": 3.1,
+    "rise40_max": 3.3
+   },
+   "hamlet": {
+    "length": 22.0,
+    "turn10_median": 34.4,
+    "turn10_p25": 34.4,
+    "turn10_p75": 34.4,
+    "turn10_p90": 34.4,
+    "inflections_per100": 0.0,
+    "straightest_run": 7.0,
+    "sinuosity": 1.0
+   }
+  }
+ },
+ "loft-meander-v2": {
+  "shares": {
+   "whole land": [
+    44852,
+    [
+     10.898064746276644,
+     23.309997324534024,
+     55.92838669401588,
+     9.863551235173459
+    ]
+   ],
+   "middle |z|<=40": [
+    5964,
+    [
+     25.419181757209923,
+     41.398390342052316,
+     32.76324614352784,
+     0.41918175720992623
+    ]
+   ],
+   "path columns": [
+    6162,
+    [
+     24.667315806556314,
+     29.341123012009092,
+     41.70723790976956,
+     4.284323271665044
+    ]
+   ],
+   "within 12 of the hill monument": [
+    441,
+    [
+     11.564625850340136,
+     12.698412698412698,
+     54.19501133786848,
+     21.541950113378686
+    ]
+   ],
+   "within 12 of the river monument": [
+    407,
+    [
+     11.302211302211303,
+     13.513513513513514,
+     75.18427518427518,
+     0.0
+    ]
+   ],
+   "within 20 of the spawn": [
+    1060,
+    [
+     1.6981132075471699,
+     11.037735849056604,
+     55.84905660377358,
+     31.41509433962264
+    ]
+   ]
+  },
+  "fight_patches": {
+   "share": 32.312940337108714,
+   "count": 27,
+   "largest": 3761
+  },
+  "trough": [
+   34.0,
+   28.0,
+   27.0,
+   28.0,
+   34.0
+  ],
+  "cliffs": {
+   "count": 22,
+   "drop_median": 7.0,
+   "drop_max": 15,
+   "length_median": 15.0
+  },
+  "peaks": [
+   {
+    "x": -32,
+    "z": 235,
+    "y": 64.99382002843107,
+    "prominence": 60.45132951071981,
+    "upper": 8022,
+    "flat_top": 6
+   },
+   {
+    "x": 44,
+    "z": 94,
+    "y": 46.47133371231283,
+    "prominence": 15.480184735534781,
+    "upper": 105,
+    "flat_top": 0
+   }
+  ],
+  "path_fit": {
+   "median": 0.0,
+   "p10": -1.0,
+   "p90": 5.0,
+   "below3": 4.118352658936426,
+   "above3": 20.631747301079567
+  },
+  "road_fit": {
+   "main": {
+    "median": 0.0,
+    "below3": 0.5244755244755245,
+    "above3": 7.8671328671328675
+   },
+   "hill": {
+    "median": 2.0,
+    "below3": 0.0,
+    "above3": 45.76271186440678
+   },
+   "east": {
+    "median": 0.0,
+    "below3": 2.405498281786942,
+    "above3": 7.560137457044673
+   },
+   "lookout": {
+    "median": -2.0,
+    "below3": 45.45454545454545,
+    "above3": 0.0
+   },
+   "house": {
+    "median": 0.0,
+    "below3": 4.0,
+    "above3": 22.0
+   },
+   "enchanting": {
+    "median": 6.0,
+    "below3": 0.0,
+    "above3": 95.04950495049505
+   },
+   "hamlet": {
+    "median": 1.0,
+    "below3": 0.0,
+    "above3": 32.35294117647059
+   }
+  },
+  "river": "  river: 38 sections; width median 4 (p10 4, p90 5); depth median 2 (p10 2, p90 3); bank above water 1/3/6 out: median 1/5/6; steepest step median 3, p90 4, banks with a step of 4+: 17%, of 3+: 64%; overhanging columns within 8 of the line: 30",
+  "roads": {
+   "main": {
+    "length": 200.0,
+    "turn10_median": 26.1,
+    "turn10_p25": 11.2,
+    "turn10_p75": 40.8,
+    "turn10_p90": 52.6,
+    "inflections_per100": 5.0,
+    "straightest_run": 10.0,
+    "sinuosity": 1.2,
+    "rise40_median": 5.0,
+    "rise40_p75": 7.5,
+    "rise40_max": 9.5
+   },
+   "hill": {
+    "length": 23.0,
+    "turn10_median": 34.1,
+    "turn10_p25": 31.9,
+    "turn10_p75": 36.3,
+    "turn10_p90": 37.6,
+    "inflections_per100": 0.0,
+    "straightest_run": 4.0,
+    "sinuosity": 1.1
+   },
+   "east": {
+    "length": 208.0,
+    "turn10_median": 23.7,
+    "turn10_p25": 12.2,
+    "turn10_p75": 50.6,
+    "turn10_p90": 67.7,
+    "inflections_per100": 4.8,
+    "straightest_run": 14.0,
+    "sinuosity": 1.4,
+    "rise40_median": 4.0,
+    "rise40_p75": 7.6,
+    "rise40_max": 9.9
+   },
+   "lookout": {
+    "length": 42.0,
+    "turn10_median": 46.7,
+    "turn10_p25": 20.0,
+    "turn10_p75": 48.5,
+    "turn10_p90": 52.1,
+    "inflections_per100": 4.8,
+    "straightest_run": 2.0,
+    "sinuosity": 1.1,
+    "rise40_median": 9.0,
+    "rise40_p75": 9.0,
+    "rise40_max": 9.0
+   },
+   "house": {
+    "length": 28.0,
+    "turn10_median": 11.4,
+    "turn10_p25": 7.2,
+    "turn10_p75": 21.6,
+    "turn10_p90": 27.8,
+    "inflections_per100": 0.0,
+    "straightest_run": 14.0,
+    "sinuosity": 1.0
+   },
+   "enchanting": {
+    "length": 72.0,
+    "turn10_median": 22.3,
+    "turn10_p25": 6.1,
+    "turn10_p75": 33.1,
+    "turn10_p90": 43.3,
+    "inflections_per100": 4.2,
+    "straightest_run": 16.0,
+    "sinuosity": 1.1,
+    "rise40_median": 2.9,
+    "rise40_p75": 3.1,
+    "rise40_max": 3.3
+   },
+   "hamlet": {
+    "length": 22.0,
+    "turn10_median": 34.4,
+    "turn10_p25": 34.4,
+    "turn10_p75": 34.4,
+    "turn10_p90": 34.4,
+    "inflections_per100": 0.0,
+    "straightest_run": 7.0,
+    "sinuosity": 1.0
+   }
+  }
+ },
+ "loft-meander-v3": {
+  "shares": {
+   "whole land": [
+    43676,
+    [
+     10.999175748694935,
+     24.66800989101566,
+     55.7926550050371,
+     8.540159355252312
+    ]
+   ],
+   "middle |z|<=40": [
+    5884,
+    [
+     26.37661454792658,
+     42.53908905506458,
+     31.016315431679132,
+     0.06798096532970768
+    ]
+   ],
+   "path columns": [
+    6112,
+    [
+     23.723821989528794,
+     29.777486910994767,
+     42.60471204188482,
+     3.8939790575916233
+    ]
+   ],
+   "within 12 of the hill monument": [
+    441,
+    [
+     11.11111111111111,
+     12.925170068027212,
+     50.56689342403629,
+     25.396825396825395
+    ]
+   ],
+   "within 12 of the river monument": [
+    384,
+    [
+     8.854166666666668,
+     20.052083333333336,
+     71.09375,
+     0.0
+    ]
+   ],
+   "within 20 of the spawn": [
+    1060,
+    [
+     0.09433962264150944,
+     9.433962264150944,
+     52.735849056603776,
+     37.735849056603776
+    ]
+   ]
+  },
+  "fight_patches": {
+   "share": 34.01410385566444,
+   "count": 31,
+   "largest": 3828
+  },
+  "trough": [
+   33.0,
+   29.0,
+   27.0,
+   29.0,
+   33.0
+  ],
+  "cliffs": {
+   "count": 26,
+   "drop_median": 8.0,
+   "drop_max": 15,
+   "length_median": 19.0
+  },
+  "peaks": [
+   {
+    "x": -32,
+    "z": 235,
+    "y": 64.9920716075781,
+    "prominence": 58.22739488186756,
+    "upper": 7011,
+    "flat_top": 10
+   },
+   {
+    "x": 44,
+    "z": 94,
+    "y": 46.47133371231283,
+    "prominence": 15.480184735534781,
+    "upper": 105,
+    "flat_top": 0
+   }
+  ],
+  "path_fit": {
+   "median": 0.0,
+   "p10": -1.0,
+   "p90": 4.0,
+   "below3": 3.990326481257558,
+   "above3": 16.64651350261991
+  },
+  "road_fit": {
+   "main": {
+    "median": 0.0,
+    "below3": 4.728546409807356,
+    "above3": 7.530647985989491
+   },
+   "hill": {
+    "median": 2.0,
+    "below3": 10.16949152542373,
+    "above3": 25.423728813559322
+   },
+   "east": {
+    "median": 0.0,
+    "below3": 1.4035087719298245,
+    "above3": 7.719298245614035
+   },
+   "lookout": {
+    "median": -2.0,
+    "below3": 45.45454545454545,
+    "above3": 0.0
+   },
+   "house": {
+    "median": 0.0,
+    "below3": 4.0,
+    "above3": 22.0
+   },
+   "enchanting": {
+    "median": 3.0,
+    "below3": 0.0,
+    "above3": 59.900990099009896
+   },
+   "hamlet": {
+    "median": 1.0,
+    "below3": 0.0,
+    "above3": 32.35294117647059
+   }
+  },
+  "river": "  river: 38 sections; width median 8 (p10 7, p90 9); depth median 5 (p10 4, p90 8); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 4, banks with a step of 4+: 12%, of 3+: 24%; overhanging columns within 8 of the line: 30",
+  "roads": {
+   "main": {
+    "length": 200.0,
+    "turn10_median": 26.1,
+    "turn10_p25": 11.2,
+    "turn10_p75": 40.8,
+    "turn10_p90": 52.6,
+    "inflections_per100": 5.0,
+    "straightest_run": 10.0,
+    "sinuosity": 1.2,
+    "rise40_median": 5.0,
+    "rise40_p75": 7.5,
+    "rise40_max": 9.5
+   },
+   "hill": {
+    "length": 23.0,
+    "turn10_median": 34.1,
+    "turn10_p25": 31.9,
+    "turn10_p75": 36.3,
+    "turn10_p90": 37.6,
+    "inflections_per100": 0.0,
+    "straightest_run": 4.0,
+    "sinuosity": 1.1
+   },
+   "east": {
+    "length": 208.0,
+    "turn10_median": 23.7,
+    "turn10_p25": 12.2,
+    "turn10_p75": 50.6,
+    "turn10_p90": 67.7,
+    "inflections_per100": 4.8,
+    "straightest_run": 14.0,
+    "sinuosity": 1.4,
+    "rise40_median": 4.0,
+    "rise40_p75": 7.6,
+    "rise40_max": 9.9
+   },
+   "lookout": {
+    "length": 42.0,
+    "turn10_median": 46.7,
+    "turn10_p25": 20.0,
+    "turn10_p75": 48.5,
+    "turn10_p90": 52.1,
+    "inflections_per100": 4.8,
+    "straightest_run": 2.0,
+    "sinuosity": 1.1,
+    "rise40_median": 9.0,
+    "rise40_p75": 9.0,
+    "rise40_max": 9.0
+   },
+   "house": {
+    "length": 28.0,
+    "turn10_median": 11.4,
+    "turn10_p25": 7.2,
+    "turn10_p75": 21.6,
+    "turn10_p90": 27.8,
+    "inflections_per100": 0.0,
+    "straightest_run": 14.0,
+    "sinuosity": 1.0
+   },
+   "enchanting": {
+    "length": 72.0,
+    "turn10_median": 22.3,
+    "turn10_p25": 6.1,
+    "turn10_p75": 33.1,
+    "turn10_p90": 43.3,
+    "inflections_per100": 4.2,
+    "straightest_run": 16.0,
+    "sinuosity": 1.1,
+    "rise40_median": 2.9,
+    "rise40_p75": 3.1,
+    "rise40_max": 3.3
+   },
+   "hamlet": {
+    "length": 22.0,
+    "turn10_median": 34.4,
+    "turn10_p25": 34.4,
+    "turn10_p75": 34.4,
+    "turn10_p90": 34.4,
+    "inflections_per100": 0.0,
+    "straightest_run": 7.0,
+    "sinuosity": 1.0
+   }
+  }
+ },
+ "membrane-meander-v3": {
+  "shares": {
+   "whole land": [
+    44690,
+    [
+     13.43029760572835,
+     26.990378160662342,
+     52.11009174311927,
+     7.469232490490042
+    ]
+   ],
+   "middle |z|<=40": [
+    6877,
+    [
+     30.827395666715134,
+     45.673985749600114,
+     23.367747564344917,
+     0.13087101933982842
+    ]
+   ],
+   "path columns": [
+    6112,
+    [
+     27.945026178010473,
+     33.44240837696335,
+     36.845549738219894,
+     1.7670157068062828
+    ]
+   ],
+   "within 12 of the hill monument": [
+    441,
+    [
+     5.215419501133787,
+     17.233560090702948,
+     61.451247165532884,
+     16.099773242630384
+    ]
+   ],
+   "within 12 of the river monument": [
+    386,
+    [
+     7.253886010362693,
+     23.57512953367876,
+     69.17098445595855,
+     0.0
+    ]
+   ],
+   "within 20 of the spawn": [
+    1060,
+    [
+     2.7358490566037736,
+     4.811320754716982,
+     63.20754716981132,
+     29.245283018867923
+    ]
+   ]
+  },
+  "fight_patches": {
+   "share": 38.96621168046543,
+   "count": 29,
+   "largest": 5096
+  },
+  "trough": [
+   33.0,
+   28.0,
+   27.0,
+   27.0,
+   32.0
+  ],
+  "cliffs": {
+   "count": 14,
+   "drop_median": 9.0,
+   "drop_max": 11,
+   "length_median": 12.0
+  },
+  "peaks": [
+   {
+    "x": -30,
+    "z": 236,
+    "y": 63.56627998743808,
+    "prominence": 55.56627998743808,
+    "upper": 6353,
+    "flat_top": 29
+   },
+   {
+    "x": 45,
+    "z": 94,
+    "y": 44.17416588804434,
+    "prominence": 13.28283585226946,
+    "upper": 95,
+    "flat_top": 0
+   }
+  ],
+  "path_fit": {
+   "median": 0.0,
+   "p10": -1.0,
+   "p90": 2.0,
+   "below3": 3.4246575342465753,
+   "above3": 6.406124093473006
+  },
+  "road_fit": {
+   "main": {
+    "median": 0.0,
+    "below3": 5.078809106830122,
+    "above3": 1.5761821366024518
+   },
+   "hill": {
+    "median": 0.0,
+    "below3": 18.64406779661017,
+    "above3": 6.779661016949152
+   },
+   "east": {
+    "median": 0.0,
+    "below3": 0.3502626970227671,
+    "above3": 3.1523642732049035
+   },
+   "lookout": {
+    "median": -2.0,
+    "below3": 42.72727272727273,
+    "above3": 0.0
+   },
+   "house": {
+    "median": 0.0,
+    "below3": 2.0,
+    "above3": 0.0
+   },
+   "enchanting": {
+    "median": 1.0,
+    "below3": 0.0,
+    "above3": 16.33663366336634
+   },
+   "hamlet": {
+    "median": 2.0,
+    "below3": 0.0,
+    "above3": 41.17647058823529
+   }
+  },
+  "river": "  river: 38 sections; width median 7 (p10 6, p90 9); depth median 5 (p10 4, p90 8); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 3, banks with a step of 4+: 1%, of 3+: 14%; overhanging columns within 8 of the line: 12",
+  "roads": {
+   "main": {
+    "length": 200.0,
+    "turn10_median": 26.1,
+    "turn10_p25": 11.2,
+    "turn10_p75": 40.8,
+    "turn10_p90": 52.6,
+    "inflections_per100": 5.0,
+    "straightest_run": 10.0,
+    "sinuosity": 1.2,
+    "rise40_median": 5.0,
+    "rise40_p75": 7.5,
+    "rise40_max": 9.5
+   },
+   "hill": {
+    "length": 23.0,
+    "turn10_median": 34.1,
+    "turn10_p25": 31.9,
+    "turn10_p75": 36.3,
+    "turn10_p90": 37.6,
+    "inflections_per100": 0.0,
+    "straightest_run": 4.0,
+    "sinuosity": 1.1
+   },
+   "east": {
+    "length": 208.0,
+    "turn10_median": 23.7,
+    "turn10_p25": 12.2,
+    "turn10_p75": 50.6,
+    "turn10_p90": 67.7,
+    "inflections_per100": 4.8,
+    "straightest_run": 14.0,
+    "sinuosity": 1.4,
+    "rise40_median": 4.0,
+    "rise40_p75": 7.6,
+    "rise40_max": 9.9
+   },
+   "lookout": {
+    "length": 42.0,
+    "turn10_median": 46.7,
+    "turn10_p25": 20.0,
+    "turn10_p75": 48.5,
+    "turn10_p90": 52.1,
+    "inflections_per100": 4.8,
+    "straightest_run": 2.0,
+    "sinuosity": 1.1,
+    "rise40_median": 9.0,
+    "rise40_p75": 9.0,
+    "rise40_max": 9.0
+   },
+   "house": {
+    "length": 28.0,
+    "turn10_median": 11.4,
+    "turn10_p25": 7.2,
+    "turn10_p75": 21.6,
+    "turn10_p90": 27.8,
+    "inflections_per100": 0.0,
+    "straightest_run": 14.0,
+    "sinuosity": 1.0
+   },
+   "enchanting": {
+    "length": 72.0,
+    "turn10_median": 22.3,
+    "turn10_p25": 6.1,
+    "turn10_p75": 33.1,
+    "turn10_p90": 43.3,
+    "inflections_per100": 4.2,
+    "straightest_run": 16.0,
+    "sinuosity": 1.1,
+    "rise40_median": 2.9,
+    "rise40_p75": 3.1,
+    "rise40_max": 3.3
+   },
+   "hamlet": {
+    "length": 22.0,
+    "turn10_median": 34.4,
+    "turn10_p25": 34.4,
+    "turn10_p75": 34.4,
+    "turn10_p90": 34.4,
+    "inflections_per100": 0.0,
+    "straightest_run": 7.0,
+    "sinuosity": 1.0
+   }
+  }
+ },
+ "first-meander-v3": {
+  "shares": {
+   "whole land": [
+    44778,
+    [
+     9.321541828576533,
+     31.497610433695115,
+     52.900978158917326,
+     6.279869578811023
+    ]
+   ],
+   "middle |z|<=40": [
+    7165,
+    [
+     18.95324494068388,
+     46.08513607815771,
+     34.96161898115841,
+     0.0
+    ]
+   ],
+   "path columns": [
+    1714,
+    [
+     13.652275379229872,
+     40.14002333722287,
+     43.64060676779463,
+     2.5670945157526255
+    ]
+   ],
+   "within 12 of the hill monument": [
+    441,
+    [
+     6.122448979591836,
+     15.419501133786847,
+     61.904761904761905,
+     16.55328798185941
+    ]
+   ],
+   "within 12 of the river monument": [
+    379,
+    [
+     1.58311345646438,
+     15.8311345646438,
+     82.58575197889182,
+     0.0
+    ]
+   ],
+   "within 20 of the spawn": [
+    1060,
+    [
+     2.2641509433962264,
+     8.30188679245283,
+     60.66037735849057,
+     28.77358490566038
+    ]
+   ]
+  },
+  "fight_patches": {
+   "share": 39.24248514895708,
+   "count": 20,
+   "largest": 3047
+  },
+  "trough": [
+   33.0,
+   31.0,
+   29.0,
+   31.0,
+   33.0
+  ],
+  "cliffs": {
+   "count": 12,
+   "drop_median": 7.5,
+   "drop_max": 9,
+   "length_median": 16.0
+  },
+  "peaks": [
+   {
+    "x": -30,
+    "z": 236,
+    "y": 63.56627998743808,
+    "prominence": 55.56171429519343,
+    "upper": 6425,
+    "flat_top": 29
+   },
+   {
+    "x": 44,
+    "z": 94,
+    "y": 44.43273269596064,
+    "prominence": 13.433000303477957,
+    "upper": 159,
+    "flat_top": 1
+   }
+  ],
+  "path_fit": {
+   "median": 0.0,
+   "p10": -3.0,
+   "p90": 2.0,
+   "below3": 10.568513119533527,
+   "above3": 5.1020408163265305
+  },
+  "road_fit": {
+   "main": {
+    "median": 4.0,
+    "below3": 0.0,
+    "above3": 76.49063032367974
+   },
+   "hill": {
+    "median": -1.0,
+    "below3": 21.311475409836063,
+    "above3": 6.557377049180328
+   },
+   "east": {
+    "median": 2.0,
+    "below3": 1.0344827586206897,
+    "above3": 40.86206896551724
+   },
+   "lookout": {
+    "median": -2.0,
+    "below3": 48.41269841269841,
+    "above3": 0.0
+   },
+   "house": {
+    "median": 4.0,
+    "below3": 0.0,
+    "above3": 70.96774193548387
+   },
+   "enchanting": {
+    "median": 1.0,
+    "below3": 0.0,
+    "above3": 14.77832512315271
+   },
+   "hamlet": {
+    "median": 7.0,
+    "below3": 0.0,
+    "above3": 100.0
+   }
+  },
+  "river": "  river: 38 sections; width median 8 (p10 7, p90 9); depth median 6 (p10 5, p90 8); bank above water 1/3/6 out: median 1/2/3; steepest step median 1, p90 3, banks with a step of 4+: 5%, of 3+: 18%; overhanging columns within 8 of the line: 25",
+  "roads": {
+   "main": {
+    "length": 200.0,
+    "turn10_median": 26.1,
+    "turn10_p25": 11.2,
+    "turn10_p75": 40.8,
+    "turn10_p90": 52.6,
+    "inflections_per100": 5.0,
+    "straightest_run": 10.0,
+    "sinuosity": 1.2,
+    "rise40_median": 5.0,
+    "rise40_p75": 7.5,
+    "rise40_max": 9.5
+   },
+   "hill": {
+    "length": 23.0,
+    "turn10_median": 34.1,
+    "turn10_p25": 31.9,
+    "turn10_p75": 36.3,
+    "turn10_p90": 37.6,
+    "inflections_per100": 0.0,
+    "straightest_run": 4.0,
+    "sinuosity": 1.1
+   },
+   "east": {
+    "length": 208.0,
+    "turn10_median": 23.7,
+    "turn10_p25": 12.2,
+    "turn10_p75": 50.6,
+    "turn10_p90": 67.7,
+    "inflections_per100": 4.8,
+    "straightest_run": 14.0,
+    "sinuosity": 1.4,
+    "rise40_median": 4.0,
+    "rise40_p75": 7.6,
+    "rise40_max": 9.9
+   },
+   "lookout": {
+    "length": 42.0,
+    "turn10_median": 46.7,
+    "turn10_p25": 20.0,
+    "turn10_p75": 48.5,
+    "turn10_p90": 52.1,
+    "inflections_per100": 4.8,
+    "straightest_run": 2.0,
+    "sinuosity": 1.1,
+    "rise40_median": 9.0,
+    "rise40_p75": 9.0,
+    "rise40_max": 9.0
+   },
+   "house": {
+    "length": 28.0,
+    "turn10_median": 11.4,
+    "turn10_p25": 7.2,
+    "turn10_p75": 21.6,
+    "turn10_p90": 27.8,
+    "inflections_per100": 0.0,
+    "straightest_run": 14.0,
+    "sinuosity": 1.0
+   },
+   "enchanting": {
+    "length": 72.0,
+    "turn10_median": 22.3,
+    "turn10_p25": 6.1,
+    "turn10_p75": 33.1,
+    "turn10_p90": 43.3,
+    "inflections_per100": 4.2,
+    "straightest_run": 16.0,
+    "sinuosity": 1.1,
+    "rise40_median": 2.9,
+    "rise40_p75": 3.1,
+    "rise40_max": 3.3
+   },
+   "hamlet": {
+    "length": 22.0,
+    "turn10_median": 34.4,
+    "turn10_p25": 34.4,
+    "turn10_p75": 34.4,
+    "turn10_p90": 34.4,
+    "inflections_per100": 0.0,
+    "straightest_run": 7.0,
+    "sinuosity": 1.0
+   }
+  }
+ },
+ "loft-sweep-v3": {
+  "shares": {
+   "whole land": [
+    43508,
+    [
+     11.276087156385033,
+     27.4662131102326,
+     51.82035487726395,
+     9.437344856118415
+    ]
+   ],
+   "middle |z|<=40": [
+    5772,
+    [
+     28.984753984753986,
+     50.95287595287596,
+     17.41164241164241,
+     2.6507276507276507
+    ]
+   ],
+   "path columns": [
+    6034,
+    [
+     19.0586675505469,
+     39.1117003646006,
+     36.65893271461717,
+     5.170699370235333
+    ]
+   ],
+   "within 12 of the hill monument": [
+    441,
+    [
+     11.11111111111111,
+     12.925170068027212,
+     50.56689342403629,
+     25.396825396825395
+    ]
+   ],
+   "within 12 of the river monument": [
+    381,
+    [
+     12.860892388451445,
+     70.60367454068242,
+     16.535433070866144,
+     0.0
+    ]
+   ],
+   "within 20 of the spawn": [
+    1060,
+    [
+     0.37735849056603776,
+     7.735849056603773,
+     54.24528301886793,
+     37.64150943396227
+    ]
+   ]
+  },
+  "fight_patches": {
+   "share": 37.413808954675005,
+   "count": 23,
+   "largest": 5346
+  },
+  "trough": [
+   34.0,
+   29.0,
+   27.0,
+   29.0,
+   33.0
+  ],
+  "cliffs": {
+   "count": 22,
+   "drop_median": 8.0,
+   "drop_max": 17,
+   "length_median": 26.0
+  },
+  "peaks": [
+   {
+    "x": -32,
+    "z": 235,
+    "y": 64.9920716075781,
+    "prominence": 57.180984693899404,
+    "upper": 6584,
+    "flat_top": 10
+   },
+   {
+    "x": 44,
+    "z": 94,
+    "y": 46.38937874944967,
+    "prominence": 15.398304009070984,
+    "upper": 125,
+    "flat_top": 0
+   }
+  ],
+  "path_fit": {
+   "median": 0.0,
+   "p10": -1.0,
+   "p90": 5.0,
+   "below3": 4.63896732553449,
+   "above3": 20.976200080677692
+  },
+  "road_fit": {
+   "main": {
+    "median": 0.0,
+    "below3": 1.5180265654648957,
+    "above3": 11.57495256166983
+   },
+   "hill": {
+    "median": 2.0,
+    "below3": 10.0,
+    "above3": 25.0
+   },
+   "east": {
+    "median": 0.0,
+    "below3": 0.5813953488372093,
+    "above3": 9.689922480620156
+   },
+   "lookout": {
+    "median": -3.0,
+    "below3": 52.25806451612903,
+    "above3": 14.838709677419354
+   },
+   "house": {
+    "median": 1.0,
+    "below3": 2.857142857142857,
+    "above3": 38.57142857142858
+   },
+   "enchanting": {
+    "median": 3.0,
+    "below3": 0.0,
+    "above3": 59.60591133004927
+   },
+   "hamlet": {
+    "median": -1.0,
+    "below3": 4.3478260869565215,
+    "above3": 0.0
+   }
+  },
+  "river": "  river: 38 sections; width median 8 (p10 6, p90 8); depth median 6 (p10 4, p90 7); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 3, banks with a step of 4+: 7%, of 3+: 16%; overhanging columns within 8 of the line: 40",
+  "roads": {
+   "main": {
+    "length": 186.0,
+    "turn10_median": 2.9,
+    "turn10_p25": 2.1,
+    "turn10_p75": 6.4,
+    "turn10_p90": 14.8,
+    "inflections_per100": 0.0,
+    "straightest_run": 81.0,
+    "sinuosity": 1.1,
+    "rise40_median": 5.0,
+    "rise40_p75": 6.5,
+    "rise40_max": 7.3
+   },
+   "hill": {
+    "length": 23.0,
+    "turn10_median": 34.1,
+    "turn10_p25": 31.9,
+    "turn10_p75": 36.3,
+    "turn10_p90": 37.6,
+    "inflections_per100": 0.0,
+    "straightest_run": 4.0,
+    "sinuosity": 1.1
+   },
+   "east": {
+    "length": 192.0,
+    "turn10_median": 4.9,
+    "turn10_p25": 2.7,
+    "turn10_p75": 11.2,
+    "turn10_p90": 23.5,
+    "inflections_per100": 0.0,
+    "straightest_run": 122.0,
+    "sinuosity": 1.3,
+    "rise40_median": 5.4,
+    "rise40_p75": 7.7,
+    "rise40_max": 8.6
+   },
+   "lookout": {
+    "length": 49.0,
+    "turn10_median": 50.0,
+    "turn10_p25": 27.6,
+    "turn10_p75": 61.5,
+    "turn10_p90": 65.5,
+    "inflections_per100": 6.1,
+    "straightest_run": 1.0,
+    "sinuosity": 1.2,
+    "rise40_median": 10.0,
+    "rise40_p75": 13.0,
+    "rise40_max": 16.0
+   },
+   "house": {
+    "length": 42.0,
+    "turn10_median": 35.9,
+    "turn10_p25": 24.7,
+    "turn10_p75": 36.4,
+    "turn10_p90": 45.9,
+    "inflections_per100": 2.4,
+    "straightest_run": 6.0,
+    "sinuosity": 1.1,
+    "rise40_median": 8.2,
+    "rise40_p75": 8.2,
+    "rise40_max": 8.2
+   },
+   "enchanting": {
+    "length": 72.0,
+    "turn10_median": 22.3,
+    "turn10_p25": 6.1,
+    "turn10_p75": 33.1,
+    "turn10_p90": 43.3,
+    "inflections_per100": 4.2,
+    "straightest_run": 16.0,
+    "sinuosity": 1.1,
+    "rise40_median": 2.9,
+    "rise40_p75": 3.1,
+    "rise40_max": 3.3
+   },
+   "hamlet": {
+    "length": 40.0,
+    "turn10_median": 39.7,
+    "turn10_p25": 15.2,
+    "turn10_p75": 55.7,
+    "turn10_p90": 59.2,
+    "inflections_per100": 2.5,
+    "straightest_run": 9.0,
+    "sinuosity": 1.1,
+    "rise40_median": 4.8,
+    "rise40_p75": 4.8,
+    "rise40_max": 4.8
+   }
+  }
+ }
+}

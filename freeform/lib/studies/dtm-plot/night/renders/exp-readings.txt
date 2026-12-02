@@ -1,0 +1,29 @@
+== The river: //river water <start> <end> <decline>, knots clicked on the bank; Alpine Mining II's river (amii-measures.txt): width 6 (p10 4, p90 7), depth 4 (3-5), bank above water 1/3/6 out 1/3/3, banks with a step of 4+ 19%
+  decline 1.0, 3->7, banks read live       38 sections; width median 4 (p10 4, p90 5); depth median 2 (p10 2, p90 3); bank above water 1/3/6 out: median 1/5/6; steepest step median 3, p90 4, banks with a step of 4+: 17%, of 3+: 64%; overhanging columns within 8 of the line: 30; road blocks cut (bridges needed): 305; new steep columns 366
+  decline 1.0, 3->7                        38 sections; width median 8 (p10 7, p90 9); depth median 5 (p10 4, p90 8); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 4, banks with a step of 4+: 12%, of 3+: 24%; overhanging columns within 8 of the line: 30; road blocks cut (bridges needed): 305; new steep columns 54
+  decline 0.5, 3->7                        38 sections; width median 11 (p10 8, p90 12); depth median 5 (p10 4, p90 8); bank above water 1/3/6 out: median 0/2/2; steepest step median 1, p90 4, banks with a step of 4+: 13%, of 3+: 21%; overhanging columns within 8 of the line: 149; road blocks cut (bridges needed): 422; new steep columns 109
+  decline 2.0, 3->7                        38 sections; width median 6 (p10 5, p90 7); depth median 5 (p10 4, p90 7); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 3, banks with a step of 4+: 4%, of 3+: 12%; overhanging columns within 8 of the line: 2; road blocks cut (bridges needed): 233; new steep columns 41
+  decline 1.0, 3->7, -n                    35 sections; width median 8 (p10 7, p90 9); depth median 5 (p10 4, p90 7); bank above water 1/3/6 out: median 1/2/2; steepest step median 1, p90 3, banks with a step of 4+: 7%, of 3+: 14%; overhanging columns within 8 of the line: 59; road blocks cut (bridges needed): 268; new steep columns 57
+  decline 1.0, 2->4                        38 sections; width median 6 (p10 5, p90 7); depth median 4 (p10 3, p90 5); bank above water 1/3/6 out: median 0/2/2; steepest step median 1, p90 2, banks with a step of 4+: 4%, of 3+: 9%; overhanging columns within 8 of the line: 8; road blocks cut (bridges needed): 163; new steep columns 45
+
+== The small path: /brush boulder <placeholder> <size> 3, masked to terrain and the surface (#below[0][1]), a click every 2 blocks along a flown curve. Alpine Mining II's narrow paths: width median 1.0 where 2.5 or less (26% of its path skeleton); the author: size 3 sprays a band about 7 wide in game
+  on flat ground, 1.2 x size/2: band width at size 1/2/3 = 1.0/1.4/3.0
+  on flat ground, 1.2 x size: band width at size 1/2/3 = 1.4/5.0/7.0
+  on the knoll's slopes, size 1, as the pseudocode: radius 1.2 x size/2: band width median 1.0, 15 surface columns; buried blocks (placed under the surface): 0
+  on the knoll's slopes, size 2, as the pseudocode: radius 1.2 x size/2: band width median 1.0, 59 surface columns; buried blocks (placed under the surface): 0
+  on the knoll's slopes, size 3, as the pseudocode: radius 1.2 x size/2: band width median 1.8, 105 surface columns; buried blocks (placed under the surface): 0
+  on the knoll's slopes, size 1, radius 1.2 x size                     : band width median 1.0, 59 surface columns; buried blocks (placed under the surface): 0
+  on the knoll's slopes, size 2, radius 1.2 x size                     : band width median 3.5, 155 surface columns; buried blocks (placed under the surface): 0
+  on the knoll's slopes, size 3, radius 1.2 x size                     : band width median 4.7, 256 surface columns; buried blocks (placed under the surface): 0
+
+== The cave: air boulders brushed along a 3-D spline from a mouth in the slope by the river monument toward the spawn. Alpine Mining II's largest cave (amii-measures.txt): passage width median 4.8 (p25 3.0, p75 5.3), air standing in a column median 6 (p25 4, p75 8)
+  /brush boulder 0 3 3 3, a click every 2.75  : 118 blocks carved; passage width median 1.8 (p25 1.0, p75 3.0), air in a column median 3 (p25 2, p75 3); surface opened at 52 columns; walkable mouth to end: yes, 75 steps
+  size 3,4 height 3,4, every 2.5              : 153 blocks carved; passage width median 3.0 (p25 3.0, p75 3.5), air in a column median 3 (p25 1, p75 3); surface opened at 57 columns; walkable mouth to end: yes, 75 steps
+  size 4,6 height 3,5, every 2.5              : 311 blocks carved; passage width median 5.0 (p25 4.7, p75 5.3), air in a column median 3 (p25 2, p75 5); surface opened at 107 columns; walkable mouth to end: yes, 75 steps
+  size 3 at radius 1.2 x size, every 2.75     : 574 blocks carved; passage width median 6.2 (p25 5.3, p75 6.2), air in a column median 5 (p25 3, p75 7); surface opened at 197 columns; walkable mouth to end: yes, 75 steps
+
+== Paths on the flat, before any terrain (the making-of's #2): the knot rule on three seeds, and the waypoints alone (G's sweep). Measured off the rastered blocks like Alpine Mining II's roads (roads-numbers.txt: turn per 10 median 26.4, p75 34.1, inflections per 100 4.3, sinuosity 1.3)
+  rule, seed 0                 5 lines of 40+: turn10_median=20.2  turn10_p75=28.0  inflections_per100=4.5  straightest_run=7.0  sinuosity=1.1   knots clicked 61
+  rule, seed 1                 4 lines of 40+: turn10_median=26.4  turn10_p75=32.8  inflections_per100=4.3  straightest_run=5.5  sinuosity=1.2   knots clicked 66
+  rule, seed 2                 3 lines of 40+: turn10_median=25.2  turn10_p75=37.6  inflections_per100=6.0  straightest_run=7.0  sinuosity=1.2   knots clicked 60
+  waypoints only (G's sweep)   5 lines of 40+: turn10_median=16.1  turn10_p75=26.1  inflections_per100=2.2  straightest_run=18.0  sinuosity=1.1   knots clicked 40

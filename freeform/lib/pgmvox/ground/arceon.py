@@ -32,6 +32,8 @@ NAMES = {AIR: "air", TERRAIN: "terrain", PATH: "path", WATER: "water", TREE: "tr
          STONE: "stone", SPAWN: "spawn", MARK: "mark"}
 SOLID = np.zeros(256, bool)
 SOLID[[TERRAIN, PATH, MONUMENT, STONE, SPAWN, MARK]] = True
+WALKED = SOLID.copy()
+WALKED[WATER] = True          # the surface a player walks or swims on: a river's banks are judged above its water
 
 
 # ---------------------------------------------------------------- the spline
@@ -234,7 +236,7 @@ class BlockJournal:
 
     def step(self, name, op, intent="shape"):
         before = self.v.a.copy()
-        h0 = self.v.top()
+        h0 = self.v.top(solid=WALKED)
         out = op()
         after = self.v.a
         ch = before != after
@@ -255,7 +257,7 @@ class BlockJournal:
             loose = int((ch & s & below_air).sum())
         else:
             box, loose = None, 0
-        h1 = self.v.top()
+        h1 = self.v.top(solid=WALKED)
         sd = self.surface.step(name, np.maximum(h0, 0), np.maximum(h1, 0), intent=intent)
         sdiff = self.surface.rows[-1]
         self.rows.append(BlockDiff(name, intent, placed, cleared, box, sdiff, loose))
@@ -333,15 +335,18 @@ def road(vol: Volume, knots, mat=PATH, width=4, height=3, noise=False, down=Fals
 
 # ---------------------------------------------------------------- //river
 
-def river(vol: Volume, knots, mat=WATER, start=3, end=7, decline=1.0, noise=False, seed=0, smooth_top=False):
+def river(vol: Volume, knots, mat=WATER, start=3, end=7, decline=1.0, noise=False, seed=0, smooth_top=False,
+          banks_before=False):
     """`//river <mat> <start> <end> [decline]` with `-n`. knots are clicked blocks; each is taken at its centre
     (+0.5 in all three). The bed is cut `start` below the ground at the first knot, `end` at the last, never rising
-    downstream; the channel widens with height above the bed, which is what slopes its banks. Returns
-    [(x, z, bed, surface)] per sample."""
+    downstream; the channel widens with height above the bed, which is what slopes its banks. banks_before reads
+    the bank test (solid one block out, one up) off the world as it was before the river; off, off the world as the
+    earlier samples left it. Returns [(x, z, bed, surface)] per sample."""
     k = np.asarray(knots, float) + 0.5
     sp = Spline(k)
     L = sp.length
     N = int(20 * L)
+    before = vol.copy() if banks_before else vol
     nx_, nz_ = Noise2(seed + 7), Noise2(seed + 8)
     last = math.inf
     tmax = len(k) - 1
@@ -372,7 +377,7 @@ def river(vol: Volume, knots, mat=WATER, start=3, end=7, decline=1.0, noise=Fals
             px, pz = -d[1], d[0]
             ob = [(math.floor(v[0] + px * (w / 2 + 1)), math.floor(v[2] + pz * (w / 2 + 1))),
                   (math.floor(v[0] - px * (w / 2 + 1)), math.floor(v[2] - pz * (w / 2 + 1)))]
-            banks = all(SOLID[vol.get(bx, y + 1, bz)] for bx, bz in ob)
+            banks = all(SOLID[before.get(bx, y + 1, bz)] for bx, bz in ob)
             if water_ok and (dy <= 1 or banks):
                 for bx, bz in cells:
                     vol.set(bx, y, bz, mat)

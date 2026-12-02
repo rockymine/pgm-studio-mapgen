@@ -95,9 +95,10 @@ def thin(f, most=50):
 
 # ---------------------------------------------------------------- the network and the frames
 
-def design(seed=0, rule="meander"):
+def design(seed=0, rule="meander", version=2):
     """The network's knots and every section's frames. rule: 'meander' (the knot rule) or 'sweep' (waypoints
-    only, G's few-knot sweep)."""
+    only, G's few-knot sweep). version 1 is the first try; version 2 the same after its diffs were read: the
+    middle lofted level, and the back section lofted round the enchanting road, with the road's edges as frames."""
     kw = dict(spacing=(400, 400)) if rule == "sweep" else {}
     net = L.network(seed, **kw)
     roads = {n: dict(kind=k, width=w, knots=kn, c=curve(kn)) for n, k, w, kn in net}
@@ -112,6 +113,9 @@ def design(seed=0, rule="meander"):
     m_w = portion(main, None, None)                                  # spawn -> lake
     brow_y = [(165, 46), (150, 44), (128, 36), (104, 32), (90, 28), (84, 27), (66, 27), (58, 24), (40, 16), (2, 13)]
     edge_y = [(165, 48), (150, 46), (128, 40), (104, 34), (90, 30), (84, 28), (66, 28), (58, 26), (40, 19), (2, 15)]
+    if version >= 2:          # the middle is the fight: level with the roads by the lake
+        brow_y = brow_y[:-2] + [(44, 14), (34, 12), (2, 11)]
+        edge_y = edge_y[:-2] + [(44, 16), (34, 13), (2, 12)]
     zs = subsample(m_w)[:, 2]
     frames["west"] = dict(intent="slope, a rock face behind the spawn, a flat-topped knoll at the lookout",
                           frames=[line(L.X0, zs, [interp(z, edge_y) for z in zs]),
@@ -124,6 +128,8 @@ def design(seed=0, rule="meander"):
     e_v = portion(east, J, None)
     riv = portion(river, (17, 150), None)
     lakebed = np.array([[4.0, 5.0, 22.0], [1.0, 4.0, 10.0], [0.0, 4.0, 1.0]])
+    if version >= 2:
+        lakebed[:, 1] = [7.0, 6.0, 6.0]       # a shallow lake with level shores
     riv = np.vstack([subsample(riv), lakebed])
     frames["valley"] = dict(intent="the trough: a level shoulder by each road, falling to the river",
                             frames=[offset(m_v, mw, "east"), offset(m_v, mw + 2, "east"), riv,
@@ -132,6 +138,8 @@ def design(seed=0, rule="meander"):
     e_e = portion(east, (17, 150), None)
     ridge_y = [(150, 36), (134, 34), (124, 31), (112, 31), (104, 38), (98, 45), (92, 45), (84, 40), (70, 30),
                (50, 20), (30, 15), (2, 13)]
+    if version >= 2:
+        ridge_y = ridge_y[:-3] + [(50, 18), (38, 12), (2, 11)]
     zs = subsample(e_e)[:, 2]
     frames["east"] = dict(intent="a flank rising to the edge: a lesser peak with a small flat top, a house shelf",
                           frames=[offset(e_e, ew, "east"), offset(e_e, ew + 2, "east"),
@@ -146,11 +154,35 @@ def design(seed=0, rule="meander"):
              (160, 44), (150, 40)]
     foot = [(255, 46), (236, 40), (228, 35), (220, 35), (206, 38), (192, 40), (180, 40), (170, 36), (160, 31),
             (150, 29)]
-    frames["back-west"] = dict(intent="the back mountain in the corner, a flat top at the peak; shelves at its foot",
-                               frames=[line(L.X0, zs, [interp(z, crest) - 4 for z in zs]),
-                                       line(-28, zs, [interp(z, crest) for z in zs]),
-                                       line(-10, zs, [interp(z, foot) for z in zs]),
-                                       rb])
+    if version == 1:
+        frames["back-west"] = dict(intent="the back mountain in the corner, a flat top at the peak; shelves at its foot",
+                                   frames=[line(L.X0, zs, [interp(z, crest) - 4 for z in zs]),
+                                           line(-28, zs, [interp(z, crest) for z in zs]),
+                                           line(-10, zs, [interp(z, foot) for z in zs]),
+                                           rb])
+    else:
+        # the enchanting road runs through the section from the spawn to the back, so its edges are frames:
+        # the west edge -> the crest (halfway to the road) -> the road's two edges -> the monument shelf -> river.
+        en = roads["enchanting"]
+        ew2 = en["width"] / 2 + 0.5
+        spine = np.vstack([[[-30.0, 29.0, 150.0], [-33.0, 30.0, 157.0]], subsample(en["c"], 2.0)[1:],
+                           [[-6.0, 40.0, 242.0], [-4.0, 46.0, 255.0]]])[::-1]          # back edge first
+        spine = curve(spine - np.array([0.5, 0, 0.5]), step=1.0)
+        crest2 = [(255, 58), (242, 64), (232, 64), (220, 58), (206, 50), (190, 47), (175, 46), (165, 46), (150, 44)]
+        shelf = [(255, 48), (236, 42), (226, 37), (206, 38), (194, 40), (180, 40), (168, 34), (150, 30)]
+        westedge = offset(spine, 60, "west"); westedge[:, 0] = L.X0
+        westedge[:, 1] = [interp(z, crest2) - 4 for z in westedge[:, 2]]
+        crestl = offset(spine, ew2 + 2, "west")
+        crestl[:, 0] = (crestl[:, 0] + L.X0) / 2
+        crestl[:, 1] = [interp(z, crest2) for z in crestl[:, 2]]
+        shelfl = offset(spine, ew2 + 9, "east")
+        shelfl[:, 1] = [max(interp(z, shelf), y) for z, y in zip(shelfl[:, 2], shelfl[:, 1])]
+        road_frames = [offset(spine, ew2, "west"), offset(spine, ew2, "east")]
+        if version >= 3:      # level shoulders, two blocks either side, so the road sits on a shelf, not in a V
+            road_frames = [offset(spine, ew2 + 2, "west")] + road_frames + [offset(spine, ew2 + 2, "east")]
+        frames["back-west"] = dict(intent="the back mountain in the corner with a flat top; the enchanting road along"
+                                          " its foot as frames; the hill monument's shelf east of it",
+                                   frames=[westedge, crestl] + road_frames + [shelfl, rb])
     # BACK-EAST: the river -> a flank -> the east edge, from the back edge to the bridge.
     flank = [(255, 44), (230, 46), (210, 40), (190, 36), (170, 35), (150, 34)]
     frames["back-east"] = dict(intent="a flank from the river to the edge",
@@ -310,10 +342,16 @@ def _road_frames(section):
     return {"west": (2, 3), "valley": (0, 1, 3, 4), "east": (0, 1), "back-west": (), "back-east": ()}[section]
 
 
-def carve_river(V, J, decline=1.0, start=3, end=7, noise=False):
-    knots = np.asarray(L.RIVER)
-    out = J.step("river", lambda: A.river(V, knots, A.WATER, start=start, end=end, decline=decline, noise=noise),
-                 intent="river")
+def carve_river(V, J, decline=1.0, start=3, end=7, noise=False, on_bank=True, banks_before=True):
+    """`//river water 3 7 [decline] [-n]` over the river's knots. on_bank: each knot is clicked on the highest
+    ground within 3 of it, as a person standing on the bank clicks; off, at the height the layout gave it."""
+    knots = np.asarray(L.RIVER).copy()
+    if on_bank:
+        for k in knots:
+            k[1] = max(V.ground_below(int(k[0]) + dx, NY - 1, int(k[2]) + dz)
+                       for dx in range(-3, 4) for dz in range(-3, 4))
+    out = J.step("river", lambda: A.river(V, knots, A.WATER, start=start, end=end, decline=decline, noise=noise,
+                                          banks_before=banks_before), intent="river")
     return out
 
 
@@ -390,7 +428,7 @@ def whole(V):
     return W
 
 
-def readings(V, roads):
+def readings(V, roads, river=None):
     Wv = whole(V)
     S, mat, h = surface(Wv)
     Sh, _, _ = surface(V)
@@ -409,12 +447,104 @@ def readings(V, roads):
     out["cliffs"], _ = T.cliffs(S)
     out["peaks"] = T.peaks(Sh, Sh.land & ~Sh.wet)[:6]
     out["path_fit"] = T.path_fit(Sh)
+    out["road_fit"] = road_fit(V, roads)
     # every road's measures, read back off the blocks like Alpine Mining II's
+    if river is not None:
+        out["river"] = fmt_river(*river_readings(V, river))
     out["roads"] = {}
     for n, r in roads.items():
         c = r["c"]
         m = C.measures(c[:, [0, 2]], c[:, 1])
         out["roads"][n] = {k: round(v, 1) for k, v in m.items()}
+    return out
+
+
+def river_readings(V, river):
+    """The built river read like Alpine Mining II's: every 5 blocks along it, a section square to it; width, depth
+    below the water surface, the bank 1/3/6 columns out above the water, the steepest one-column step within 6;
+    and the overhangs left over the channel (solid with air under it, within 8 of the line)."""
+    mat, h = V.top_material()
+    terr = np.where(mat == A.WATER, -1, h)
+    solid = A.SOLID[V.a]
+    # the bed under water: the highest solid block below the water's top
+    bed = V.top()
+    water = mat == A.WATER
+    c = river[:: 20]
+    rows = []
+    for a in range(1, len(c) - 1):
+        x, _y, z = c[a]
+        d = c[a + 1] - c[a - 1]
+        u = np.array([d[0], d[2]]) / (np.hypot(d[0], d[2]) + 1e-9)
+        n = np.array([-u[1], u[0]])
+        offs = np.arange(-14, 15)
+        cells = [(int(math.floor(x + n[0] * o)) - V.x0, int(math.floor(z + n[1] * o)) - V.z0) for o in offs]
+        ok = [0 <= i < V.nx and 0 <= k < V.nz for i, k in cells]
+        if not all(ok):
+            continue
+        wet = np.array([water[i, k] for i, k in cells])
+        if not wet[14]:
+            continue
+        l = r = 14
+        while l > 0 and wet[l - 1]:
+            l -= 1
+        while r < 28 and wet[r + 1]:
+            r += 1
+        wl = h[cells[14]]
+        bd = min(bed[i, k] for i, k in cells[l:r + 1])
+        banks = []
+        for side, edge in ((-1, l), (1, r)):
+            seq = [h[cells[edge + side * k]] for k in range(1, 7) if 0 <= edge + side * k <= 28]
+            seq = np.array(seq, float)
+            banks.append(dict(b1=seq[0] - wl, b3=seq[min(2, len(seq) - 1)] - wl, b6=seq[-1] - wl,
+                              step=float(np.abs(np.diff(np.concatenate([[wl], seq]))).max())))
+        rows.append(dict(x=float(x), z=float(z), width=r - l + 1, depth=float(wl - bd), banks=banks))
+    # overhangs within 8 of the line
+    from scipy.spatial import cKDTree
+    X, Z = V.grids()
+    dist, _ = cKDTree(river[:, [0, 2]]).query(np.column_stack([X.ravel() + 0.5, Z.ravel() + 0.5]))
+    near = (dist.reshape(X.shape) <= 8)
+    below_air = np.zeros_like(solid)
+    below_air[:, 1:, :] = V.a[:, :-1, :] == A.AIR
+    over = (solid & below_air).any(axis=1) & near
+    return rows, int(over.sum())
+
+
+def fmt_river(rows, over):
+    if not rows:
+        return "  river: no wet sections"
+    W = np.array([r["width"] for r in rows]); D = np.array([r["depth"] for r in rows])
+    b = [bb for r in rows for bb in r["banks"]]
+    st = np.array([bb["step"] for bb in b])
+    return (f"  river: {len(rows)} sections; width median {np.median(W):.0f} (p10 {np.percentile(W, 10):.0f}, p90 "
+            f"{np.percentile(W, 90):.0f}); depth median {np.median(D):.0f} (p10 {np.percentile(D, 10):.0f}, p90 "
+            f"{np.percentile(D, 90):.0f}); bank above water 1/3/6 out: median {np.median([x['b1'] for x in b]):.0f}/"
+            f"{np.median([x['b3'] for x in b]):.0f}/{np.median([x['b6'] for x in b]):.0f}; steepest step median "
+            f"{np.median(st):.0f}, p90 {np.percentile(st, 90):.0f}, banks with a step of 4+: {100 * np.mean(st >= 4):.0f}%,"
+            f" of 3+: {100 * np.mean(st >= 3):.0f}%; overhanging columns within 8 of the line: {over}")
+
+
+def road_fit(V, roads):
+    """Per road: the ground 2-4 beside it against the road's own top."""
+    mat, h = V.top_material()
+    out = {}
+    for n, r in roads.items():
+        c = r["c"][::8]
+        hw = r["width"] / 2
+        d = []
+        for a in range(1, len(c) - 1):
+            x, y, z = c[a]
+            dv = c[a + 1] - c[a - 1]
+            u = np.array([dv[0], dv[2]]) / (np.hypot(dv[0], dv[2]) + 1e-9)
+            nn = np.array([-u[1], u[0]])
+            for side in (-1, 1):
+                for o in (hw + 2, hw + 3, hw + 4):
+                    i, k = int(math.floor(x + nn[0] * o * side)) - V.x0, int(math.floor(z + nn[1] * o * side)) - V.z0
+                    if 0 <= i < V.nx and 0 <= k < V.nz and mat[i, k] not in (A.PATH, A.WATER):
+                        d.append(h[i, k] - math.floor(y))
+        d = np.array(d)
+        if len(d):
+            out[n] = dict(median=float(np.median(d)), below3=float(np.mean(d <= -3) * 100),
+                          above3=float(np.mean(d >= 3) * 100))
     return out
 
 
@@ -437,8 +567,13 @@ def fmt_readings(name, R):
         lines.append(f"  ground 2-4 off a path against the path: median {pf['median']:+.0f} (p10 {pf['p10']:+.0f}, "
                      f"p90 {pf['p90']:+.0f}); 3+ below (embankment) {pf['below3']:.0f}%, 3+ above (cut/buried) {pf['above3']:.0f}%")
     for n, m in R["roads"].items():
+        f = R["road_fit"].get(n, {})
+        fit = (f"   beside it: median {f['median']:+.0f}, 3+ below {f['below3']:.0f}%, 3+ above {f['above3']:.0f}%"
+               if f else "")
         lines.append(f"  road {n}: " + C.fmt(m, ["length", "turn10_median", "turn10_p75", "inflections_per100",
-                                                 "sinuosity", "rise40_median", "rise40_max"]))
+                                                 "sinuosity", "rise40_median", "rise40_max"]) + fit)
+    if "river" in R:
+        lines.append(R["river"])
     return "\n".join(lines)
 
 
@@ -451,13 +586,16 @@ def journal_text(J):
 
 # ---------------------------------------------------------------- the variants
 
-CAVE = [(-4, 30, 112), (-9, 28, 122), (-13, 26, 134), (-15, 25, 146), (-22, 26, 156), (-30, 27, 160)]
+CAVE = {1: [(-4, 30, 112), (-9, 28, 122), (-13, 26, 134), (-15, 25, 146), (-22, 26, 156), (-30, 27, 160)],
+        3: [(-4, 26, 112), (-9, 25, 122), (-13, 24, 134), (-15, 24, 146), (-22, 26, 154), (-27, 29, 158),
+            (-31, 31, 160)]}         # v3 rises to open at the spawn's ground instead of under its road
 SMALL = {"hamlet lanes": [(-20, 0, 44), (-14, 0, 52), (-8, 0, 50), (-4, 0, 58)],
          "lane to the knoll": [(-30, 0, 96), (-36, 0, 86), (-40, 0, 76)]}
 
 
-def build(variant, seed=0, rule="meander", decline=1.0, river_noise=False, cave=True, spray=True, spray_size=2):
-    roads, river, frames = design(seed, rule)
+def build(variant, seed=0, rule="meander", decline=1.0, river_noise=False, cave=True, spray=True, spray_size=2,
+          version=2):
+    roads, river, frames = design(seed, rule, version)
     V = new_volume()
     J = A.BlockJournal(V)
     J.step("base", lambda: V.fill_floor(L.FLOOR, A.TERRAIN), intent="base")
@@ -472,24 +610,29 @@ def build(variant, seed=0, rule="meander", decline=1.0, river_noise=False, cave=
         elif variant == "membrane":
             membrane(V, J, roads, frames)
     fill_lake(V, J)
-    rv = carve_river(V, J, decline=decline, noise=river_noise)
+    rv = carve_river(V, J, decline=decline, noise=river_noise, on_bank=version >= 2, banks_before=version >= 3)
+    radius = 2.4 if version >= 3 else 1.2    # v3: the radius the author's 7-wide band and the cave's size point to
     if cave:
-        brush_cave(V, J, CAVE, seed=seed)
+        if version >= 3:
+            brush_cave(V, J, CAVE[3], size=3, height=3, every=2.75, seed=seed, radius=radius)
+        else:
+            brush_cave(V, J, CAVE[1], seed=seed)
     if spray:
         for n, k in SMALL.items():
-            spray_path(V, J, k, size=spray_size, name=n, seed=seed)
+            spray_path(V, J, k, size=spray_size, name=n, seed=seed, radius=radius)
     markers(V, J)
-    return dict(V=V, J=J, roads=roads, river=river, frames=frames, river_samples=rv)
+    return dict(V=V, J=J, roads=roads, river=river, frames=frames, river_samples=rv, version=version)
 
 
 def main():
     import night_render as Rn
     os.makedirs(C.RENDERS, exist_ok=True)
     texts, summary = [], {}
-    for variant, rule in (("loft", "meander"), ("membrane", "meander"), ("first", "meander"), ("loft", "sweep")):
-        tag = f"{variant}-{rule}"
-        b = build(variant, rule=rule)
-        R = readings(b["V"], b["roads"])
+    for variant, rule, version in (("loft", "meander", 1), ("loft", "meander", 2), ("loft", "meander", 3),
+                                   ("membrane", "meander", 3), ("first", "meander", 3), ("loft", "sweep", 3)):
+        tag = f"{variant}-{rule}-v{version}"
+        b = build(variant, rule=rule, version=version, spray_size=2 if version >= 3 else 2)
+        R = readings(b["V"], b["roads"], b["river"])
         t = fmt_readings(tag, R) + "\n" + journal_text(b["J"])
         texts.append(t)
         print(t)
