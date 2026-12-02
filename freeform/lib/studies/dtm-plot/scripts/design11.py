@@ -323,6 +323,18 @@ def main():
         top_map(a, os.path.join(OUTDIR, f"{n}-map.png"), name, marks)
         NB.studio_iso(a, os.path.join(OUTDIR, f"{n}-view.png"), x0=X0, z0=Z0, corner="se", scale=3,
                       title=f"design 11, {name}")
+    import design9 as D9_
+    import textured as TX
+    for name, a, marks in shots:
+        pts, fab = [], []
+        for kind, *rest in marks:
+            if kind == "pink":
+                fab += [tuple(p + [0, 1, 0]) for f in rest[0] for p in f]
+            else:
+                for f in rest[0]:
+                    pts += [tuple(f[0] + [0, 1, 0]), tuple(f[1] + [0, 1, 0])]
+        TX.shoot(a, D9_.BLOCKS, X0, Z0, os.path.join(OUTDIR, "textured"), name.split()[0],
+                 marks=[(fab, (35, 6)), (pts, (35, 4))])
     from collections import Counter
     for side, fr in passes.items():
         print(side, len(fr), "frames:", dict(Counter(how for _, how in fr)))
