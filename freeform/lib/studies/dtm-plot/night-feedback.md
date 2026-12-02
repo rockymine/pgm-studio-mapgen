@@ -58,3 +58,12 @@ where a measurement already answers one, it is given after it.
 - **An idea: compress the real map into triangles, a low-poly version,** and use its edges as the places to set the
   loft's points. The grid the loft's fire particles draw can itself be read as triangles.
 - **The gullies work but were made to show that they work, not to look good,** and only on a flat tilted plane.
+
+## After the fifth pass
+
+- **The second design brought the crease down significantly.** The fade lofted round each mountain, its own extension
+  of the peak into the ground, is what the author meant, and those mountains now look good where they stand.
+- **Design 2 looks great as a whole:** the peaks moved to the outer edges, some hills still in the central area.
+- **The first Alpine Mining used no loft.** It was painted with brushes in a height-map tool, closer to the studio's
+  current height-map approach. The TIN rebuild still hit its terrain well.
+- **The remake shows the map falling off at its edges,** which was the fault to be investigated.

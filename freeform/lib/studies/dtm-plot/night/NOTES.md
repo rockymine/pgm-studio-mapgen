@@ -54,9 +54,10 @@ the last 12 to each edge, two thirds of the band within 10 of it is hillside, an
 to the edge, and the edge row is the highest within 10 of it on 61% of rows: the peaks cut off by the
 map's edge that make its silhouette (`../scripts/night_am_tin.py`, `renders/edges-readings.txt`).
 
-**The first Alpine Mining lofted again from triangles, four lofts across its blue half.** It has no road to loft from,
-its path a one-block gravel line, so the frames run straight across the board, edge to edge, every 4 blocks plus or
-minus 1, clicked where they cross a TIN of its bare ground.
+**The first Alpine Mining, lofted from triangles, four lofts across its blue half.** It was never lofted: the author
+painted it with brushes in a height-map tool. The loft is a way to reach its ground, not a copy of how it was made.
+With no road to loft from, its path a one-block gravel line, the frames run straight across the board, edge to edge,
+every 4 blocks plus or minus 1, clicked where they cross a TIN of its bare ground.
 
 | Alpine Mining's blue half, z 80..320 | clicks a frame | error mean | within 1 | relief coherence | hillside within 10 of the edges | edge rows a cut-off peak |
 |---|---|---|---|---|---|---|
@@ -71,7 +72,7 @@ slopes come out steeper still.
 
 ![The first Alpine Mining's blue half, bare: the answer key (the spikes are trees the bare layer kept)](renders/am-tin-truth.png)
 
-![Lofted again: four lofts of frames across the board, clicked at a 150-vertex TIN's edges](renders/am-tin-150.png)
+![Lofted from triangles: four lofts of frames across the board, clicked at a 150-vertex TIN's edges](renders/am-tin-150.png)
 
 ![The same at 300 vertices](renders/am-tin-300.png)
 
@@ -112,9 +113,6 @@ where it was designed for 64 at a centre the board does not reach.
 
 **Look:** `design-2-faded.png` beside `design-ridge-integrated.png`. Does the cut-off peak on the edge read as Alpine
 Mining II's silhouette, and is the transition from the land to the mountains still noticeable?
-
-**Look:** `am-tin-150.png` beside `am-tin-truth.png`. Is this how the first map was built, frames straight across, or
-did its lofts run along its length?
 
 ## The fourth pass: triangles for the clicks, and gullies on a mountain
 
