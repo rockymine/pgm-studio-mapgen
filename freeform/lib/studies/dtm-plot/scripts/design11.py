@@ -571,6 +571,15 @@ def top_map(a, path, title, marks, s=6):
                 X_, Y_ = P(x + X0, z + Z0)
                 d.ellipse([X_ - 2, Y_ - 2, X_ + 2, Y_ + 2], fill=(255, 255, 255))
             continue
+        if kind == "spots":                                  # (x, z, label, colour, (dx, dz) or None)
+            for x, z, label, col, dirn in rest[0]:
+                X_, Y_ = P(x, z)
+                if dirn is not None:
+                    X2, Y2 = P(x + 5 * dirn[0], z + 5 * dirn[1])
+                    d.line([X_, Y_, X2, Y2], fill=col, width=3)
+                d.ellipse([X_ - 6, Y_ - 6, X_ + 6, Y_ + 6], fill=col, outline=(0, 0, 0))
+                d.text((X_ + 8, Y_ - 7), str(label), fill=(0, 0, 0))
+            continue
         if kind == "pink":
             for f in rest[0]:
                 pts = [P(p[0], p[2]) for p in f]

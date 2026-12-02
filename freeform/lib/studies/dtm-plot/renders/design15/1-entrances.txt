@@ -1,0 +1,4 @@
+9 mouths found (foot level for 2 blocks, the land 3+ up within 2, a passage 3 high with 3+ of rock over it from 4 in); 3 after keeping the best of each 10 blocks
+ 1. (-9,157) floor y 33, into the mesh wall 3 high, 0 spare cover: 16 from the spawn
+ 2. (17,103) floor y 25, into the first pass wall 4 high, 0 spare cover: on the road
+and 1 more mouths with no place near them (blue)
