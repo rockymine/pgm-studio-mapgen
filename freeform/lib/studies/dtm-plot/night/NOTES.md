@@ -1,0 +1,231 @@
+# The night study: paths, lofts, rivers and caves against Alpine Mining II
+
+Made unattended on 2026-12-02 to 03, on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIEF.md`. Placeholders only:
+terrain, path, water and markers. Every number here comes from the scripts in `../scripts/night_*.py`, and the full readings are
+in `renders/*.txt`. `index.html` is this text with the pictures inlined.
+
+**Three findings matter most.** The order is the shape: with the same heights, terrain lofted round laid paths keeps 6,112
+road columns on top, and terrain made first buries all but 1,714 of them. A knot every 8 to 14 blocks, pushed 1.5 to 4.5 off
+the line and changing side every one or two knots, meanders like Alpine Mining II's roads. And two of Arceon's tools as the
+brief describes them disagree with the author's own measurements, which says how the plugin really behaves.
+
+## What was built
+
+**The board is Alpine Mining's footprint made even: 94 across and 512 long, one half turned 180 degrees about a 2x2 centre.**
+Alpine Mining measures 93 x 513 (`renders/amii-measures.txt`); an even size is what a 2x2 centre needs. Only the half
+z 0..255 is built, and the other half is its turn, `(x, z) -> (-1 - x, -1 - z)`.
+
+**The places and their heights come from Alpine Mining II's.** The spawn is at (-36, 30, 165), dug into the slope under the
+back mountain. The hill monument is at (-22, 40, 186), 24 blocks from the spawn. The river monument is at (6, 24, 104), about
+70 from it. The back mountain peaks at y 63 in the corner and the middle lake lies at y 8; all of these are in `night_layout.py`.
+
+**The steps run in the author's order, each through the block journal.** The order is base, roads, lofted sections, gap
+fill, lake, river, cave, sprayed paths, markers. Each step returns a diff: blocks placed and cleared per material, the box,
+the change in the walked surface, new steep columns, and blocks left with air under them.
+
+## What I learned
+
+### The path
+
+**The knot rule meanders like Alpine Mining II's roads; waypoints alone do not.** Measured off rastered blocks through the same
+skeleton as Alpine Mining II's roads, three seeds turn 20 to 26 degrees per 10 blocks with 4.3 to 6.0 inflections per 100. The
+author's roads turn 26.4 with 4.3 inflections. The same waypoints with no knots between turn 16.1 with 2.2 inflections. On the
+built board the main and east roads turn 3 and 5 degrees per 10 when given only their waypoints.
+
+| | turn per 10, median | p75 | inflections per 100 | sinuosity | knots per 100 blocks |
+|---|---|---|---|---|---|
+| Alpine Mining II, 6 roads of 40+ | 26.4 | 34.1 | 4.3 | 1.3 | 9.8 |
+| knot rule, seed 0 / 1 / 2 | 20.2 / 26.4 / 25.2 | 28.0 / 32.8 / 37.6 | 4.5 / 4.3 / 6.0 | 1.1-1.2 | about 10 |
+| waypoints only (G's sweep) | 16.1 | 26.1 | 2.2 | 1.1 | 3-4 |
+
+**The rule, stated so it can be checked.** Between waypoints a knot falls every 8 to 14 blocks, which is Alpine Mining II's
+spacing (median 10, p25 8, p75 16). Each inner knot is pushed square off the leg by 1.5 to 4.5 blocks, on one side for one or
+two knots, then the other, fading to nothing at a waypoint. Heights come in shelves: 60% of the intervals are level, and the
+rise is spent in the rest.
+
+**A road's measures are stable under rastering, so smooth splines and world blocks can be compared.** Alpine Mining II's road
+R6, fitted to 13 knots, turns 22.1 degrees per 10 as a spline and 23.4 rastered and read back, against 22.4 off the world. The
+pipeline adds about a degree.
+
+![Paths on the flat before any terrain, knot rule seed 0: yellow knots, cyan spline, red road 5 wide (main, east) or 3 (spurs)](renders/exp-flat-0-meander.png)
+
+![The same waypoints with no knots between: the long even sweeps the author called half-moons](renders/exp-flat-0-sweep.png)
+
+![Alpine Mining II's green half: road centre lines (white) and the fewest knots (yellow) whose spline stays within a block](renders/amii-knots.png)
+
+### The terrain round the path
+
+**Path first and terrain first give different boards from the same heights.** In `first`, the same section heights are laid
+as landforms with no road in them, and the roads are laid after with `//road -d`. Of 6,112 road columns, 1,714 are still on
+top, and the main road has ground 3 or more above it along 78% of its length. Lofted round the laid roads, every road column
+stays on top.
+
+![Terrain first, roads laid after with -d: most of the road is under the landforms (the knots show where it should be)](renders/board-first-meander-v3-top.png)
+
+**A road inside a section that is not one of the section's frames ends up in a slot.** In v1 the back section was lofted from
+the board's edge to the river, ignoring the enchanting road and the hill road inside it. Ground 2-4 off those roads stood 11
+and 8 above them, along 95% and 100% of their length. Made frames in v2, and given level shoulders in v3, the enchanting road
+reads +3 at the median.
+
+**Lofted roads now sit in their ground like Alpine Mining II's.** The same measure on both: the ground 2-4 off a road against
+the road's own top.
+
+| | median | 3+ below (embankment) | 3+ above (cut into slope) |
+|---|---|---|---|
+| Alpine Mining II | +1 | 4% | 18% |
+| loft v1 | +1 | 4% | 25% |
+| loft v3 | 0 | 4% | 17% |
+| membrane v3 | 0 | 3% | 6% |
+| terrain first v3 (the road columns still on top) | 0 | 11% | 5% |
+
+**Alpine Mining II's roads are cut into slopes, so "ground above the road" is not a fault by itself.** A fifth of its road
+length has ground 3 or more above it on one side. This matches the making-of: the roads stand first and the hills are lofted
+up to them.
+
+**The middle needed a decision, and the numbers showed it at once.** v1 lofted a bowl round the lake, 38% fightable in the 40
+blocks either side of the centre line against Alpine Mining II's 94%. v2 lofted the shores level with the roads, which gave 67%.
+The membrane variant reaches 77%.
+
+| % fightable (slope 1/4 or less) | Alpine Mining II | loft v1 | loft v3 | membrane v3 | first v3 | loft, sweep roads |
+|---|---|---|---|---|---|---|
+| whole land | 31 | 29 | 36 | 38 | 39 | 37 |
+| the middle | 94 | 38 | 69 | 77 | 65 | 80 |
+| path columns | 50 | 49 | 54 | 61 | 54 | 58 |
+| within 12 of the hill monument | 31-34 | 33 | 24 | 14 | 14 | 24 |
+| within 12 of the river monument | 36-38 | 26 | 29 | 24 | 12 | 65 |
+| within 20 of the spawn | 15 | 12 | 10 | 17 | 18 | 11 |
+| fight patches, % of land | 29 | 28 | 34 | 37 | 38 | 35 |
+
+**The board is a trough, as Alpine Mining II is.** Median heights across the map, edge to edge, run 33, 29, 27, 29, 33 on loft
+v3, against Alpine Mining II's 30, 27, 25, 26, 30. Alpine Mining, the counter-example, is a crown.
+
+**The lofted board has a third of Alpine Mining II's cliffs.** Over the whole board, loft v3 has 26 groups of 4+ steps
+(median drop 8, largest 15), and the membrane 14. Alpine Mining II has 72 (median drop 9, largest 32). Its rock outcrops were
+brushed with stone boulders after the loft, which no variant here does yet.
+
+**The back mountain is one mass, not a mountain with lesser peaks.** Its upper half covers 7,011 columns on loft v3, against
+2,349 for Alpine Mining II's back mountain. Alpine Mining II has five peaks of prominence 5 or more per half and the board two.
+The back section's frames give it one crest line, so it can make only one ridge.
+
+**The journal's "loose" count found a bug in the loft.** The loft's `-d` filled down only from a column's highest sample, which
+left 9,198 blocks of air under the v1 surface. It now stacks down at each sample, as the plugin does, and loose is 0.
+
+![Loft v3 from above: yellow road knots, the loft frames in one colour per section, the river knots as cyan squares, the cave knots as orange rings](renders/board-loft-meander-v3-top.png)
+
+![Loft v3 across the map at seven places: grey terrain, red road (stacked to the floor by -d), blue water](renders/board-loft-meander-v3-sections.png)
+
+![Loft v1, the first try: the bowl in the middle, the enchanting and hill roads in slots, the river undercutting its banks](renders/board-loft-meander-v1-sections.png)
+
+![The membrane variant: the same frames' heights pinned, the rest solved smooth; smoother than any loft and with fewer cliffs](renders/board-membrane-meander-v3-top.png)
+
+### The river
+
+**A river clicked below its banks undercuts them.** In v1 the river's knots were at the heights the layout gave them, below the
+lofted banks. The carve cleared air only up to the knot's height and left 523 overhanging columns over the channel, one of
+which read as a peak of prominence 17. Clicked on the highest ground within 3 of each knot, as someone standing on the bank
+clicks, the overhangs fall to 30.
+
+**Read live, the river's bank test gives G's ditch; read off the ground before the cut, it gives Alpine Mining II's river.** The
+plugin fills water while the ground one block outside the channel and one block up is solid. Testing that against the world
+as earlier samples left it stops the water two blocks over the bed: a V-ditch with a little water at the bottom. Testing it
+against the ground before the cut fills the channel to the land.
+
+| `//river water 3 7`, decline 1, clicked on the bank | width | depth | bank above water 1/3/6 out | banks with a step of 4+ |
+|---|---|---|---|---|
+| Alpine Mining II | 6 | 4 | 1/3/3 | 19% |
+| bank test read live | 4 | 2 | 1/5/6 | 17% |
+| bank test read before the cut | 8 | 5 | 1/2/2 | 12% |
+| the same, decline 2 | 6 | 5 | 1/2/2 | 4% |
+| the same, `2 4` instead of `3 7` | 6 | 4 | 0/2/2 | 4% |
+
+**Decline 2 or start and end 2 and 4 gives Alpine Mining II's width.** The author's recorded command was `//river water 3 7 -n`
+before the first river was redone (`AMII-MAKING-OF.md`, #17-#19). The kept river's settings are not in any screenshot.
+
+![The river across at five places per setting: live bank test (left), then read before the cut at four settings](renders/exp-river-sections.png)
+
+**The river cuts 305 road blocks where it passes under roads, which is where bridges go.** It is carved after the roads, as in
+the making-of, so the diff of the river step names every crossing.
+
+### The boulder brush
+
+**The brief's pseudocode makes the brush half the size the author measured.** On flat ground, scaling the icosphere to
+1.2 x size/2 sprays a band 3 wide at size 3. Scaling it to 1.2 x size sprays exactly 7, which is the author's "about 7". All
+v3 runs use 1.2 x size.
+
+| band width on flat ground | size 1 | size 2 | size 3 |
+|---|---|---|---|
+| radius 1.2 x size/2 (the pseudocode) | 1.0 | 1.4 | 3.0 |
+| radius 1.2 x size | 1.4 | 5.0 | 7.0 |
+
+**The cave points the same way.** `/brush boulder 0 3 3 3` along the cave's spline, a click every 2.75 blocks, carves a passage
+1.8 wide and 3 high at the pseudocode's scale. At 1.2 x size it is 6.2 wide and 5 high, against Alpine Mining II's largest
+cave at 4.8 wide and 6 high. Both versions can be walked from mouth to end.
+
+**On slopes the sprayed band is narrower than on the flat.** Over the knoll's flanks size 3 sprays 4.7 wide at 1.2 x size,
+because the surface leaves the sphere's slice. The surface mask keeps every sprayed block on the top layer: none is buried.
+
+![Sprayed paths over the knoll, sizes 1-3 (columns), pseudocode scale (top) and 1.2 x size (bottom); yellow is the flown curve](renders/exp-spray.png)
+
+**My cave runs under the main road with a roof one to three blocks thick.** Its knots follow the road from the river monument to
+the spawn, so the passage lies in the road's embankment and breaks the surface at 197 columns. The diff names it, and the
+plate shows it.
+
+![The cave from above (footprint black) and unrolled along its spline (carved air pale, road red, terrain grey)](renders/exp-cave.png)
+
+### The journal
+
+**A river's banks must be judged above its water.** Counting only solid blocks, the journal read the whole channel as new steep
+ground, 784 columns. Reading water as the walked surface leaves 54, which are the banks.
+
+**The roads' own "new steep" is an artefact of the order.** A road laid with `-d` on bare floor is a wall until the loft
+reaches it. How a road sits at the end is read by the fit table above, not by the road step's diff.
+
+## What needs the author's eye
+
+**Look:** the knot rule's roads on the flat (`exp-flat-0-meander.png`) against the sweep (`exp-flat-0-sweep.png`). Does seed 0
+meander the way you click, or do its bends come too evenly?
+
+**Look:** loft v3 (`board-loft-meander-v3-top.png`) against the membrane (`board-membrane-meander-v3-top.png`). The membrane has
+better numbers and fewer cliffs. Which reads more like terrain you would loft?
+
+**Look:** the river plate (`exp-river-sections.png`). Is the second column your river, and should the board use decline 2 or
+`2 4` for Alpine Mining II's width?
+
+**Look:** does Arceon's boulder brush at size 3 spray 7 wide on flat stone, as the tables say, or 3 wide as the brief's
+pseudocode does? One click on flat ground settles it.
+
+**Look:** the back mountain in `board-loft-meander-v3-sections.png` (z 236). Should one section's frames carry two crests, or
+should the mountain be two sections?
+
+**Look:** the middle at z 20 in the same plate. Is level ground at the lake's height what you mean by a clear middle, or should
+it step?
+
+## What I assumed
+
+- **The bank test reads the ground before the cut.** Nothing in the brief says which; I chose it because it matches Alpine
+  Mining II's river and the live reading reproduces G's ditch.
+- **The boulder's radius is 1.2 x size.** Chosen from the author's 7-wide band and the cave's size, against the brief's
+  pseudocode.
+- **The noise is a seeded gradient noise of the plugin's wavelength and amplitude,** not OpenSimplex with its seed.
+- **Places and heights are mine,** read off Alpine Mining II's: the spawn at y 30, monuments at 40 and 24, the lake at 8.
+- **The section frames are clicked by me,** stated as data in `night_board.py` with the intent of each section beside it.
+- **Spurs are `//road` width 3 and lanes are sprayed at size 2,** following the brief's advice for a board of this size.
+- **The small paths on Alpine Mining II could not be measured whole:** no mushroom cap or hardened clay is left on its top
+  surface. Its narrow stretches read 1.0 wide by their granite share alone.
+
+## What it is made of
+
+| script | what it does |
+|---|---|
+| `pgmvox/ground/arceon.py` | the spline, `//road`, `//river`, the loft, the boulder brush with masks, the block journal |
+| `night_layout.py` | the rectangle, the places, the river's knots and the knot rule |
+| `night_board.py` | every board variant, its frames, its readings and journal |
+| `night_experiments.py` | river settings, brush sizes, the cave, paths on the flat |
+| `night_terrain.py` | the reference measures over any surface |
+| `night_compare.py` | Alpine Mining II read by those measures |
+| `night_roads.py`, `night_measure.py` | Alpine Mining II's roads read back to knots; its river, paths and caves |
+| `night_page.py` | this file to `index.html` |
+
+**The earlier session's commits were verified, not redone.** The road read-back re-run here reproduces `roads-numbers.txt` byte
+for byte, and the tool test passes. Twice a brief commit had deleted `arceon.py` and the night scripts, because two scheduled
+runs were writing to the branch at once; they were restored from `77e35cb3`.
