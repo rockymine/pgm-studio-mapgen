@@ -4,8 +4,58 @@ Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIE
 `../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
 the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
 
-**The passes run newest first: the third (terraforming by design), the second (after the author's rulings), then the
-first night, each superseded where a later one says so.**
+**The passes run newest first: the fourth (triangles for the clicks), the third (terraforming by design), the second
+(after the author's rulings), then the first night, each superseded where a later one says so.**
+
+## The fourth pass: triangles for the clicks, and gullies on a mountain
+
+**The author's shards are measurable, and clicking where frames cross a triangulation of the ground removes them.**
+The relief left once the ground is smoothed over 6 blocks is oriented by its structure tensor: coherence 0 means no
+direction, 1 all one way. Alpine Mining II's is 0.17, its ridges running at -61 degrees from x. The 5-click rebuild's
+is 0.61 at +1 degree: its relief lines up with the frames' heading, the thin segments the author saw
+(`../scripts/night_amii_tin.py`, `renders/tin-readings.txt`).
+
+**A straight frame across a triangulated surface breaks exactly where it crosses a triangle's edge, so those crossings
+are its clicks.** The ground was compressed by inserting the column it missed most until a budget of vertices was
+spent: 150 vertices fit it to 1.7 blocks, 300 to 0.9, 600 to 0.5, 1,200 to 0.3. Neighbouring frames cross the same
+edges close together, so their clicks agree with each other where clicks at each frame's own breaks do not.
+
+| six lofts, frames every 4 | clicks a frame, median | error mean | relief coherence, direction | back mountain, y 63 |
+|---|---|---|---|---|
+| Alpine Mining II | — | — | 0.17, -61 degrees | — |
+| at the ground's breaks, up to 5 clicks | 5 | 1.8 | **0.61, +1 degree** | gone |
+| at the ground's breaks, up to 15 clicks | 13 | 1.0 | 0.16, -37 degrees | y 59 |
+| at the edges of a 150-vertex TIN | 9 | 1.7 | 0.16, -65 degrees | y 58 |
+| at the edges of a 300-vertex TIN | 11 | 1.3 | 0.22, -69 degrees | y 58 |
+| at the edges of a 600-vertex TIN | 17 | 1.0 | 0.26, -70 degrees | y 59 |
+| 300-vertex TIN, frames square to the road | 12 | 2.5 | 0.26, -87 degrees | y 60, the peak at (-47, 151) gone |
+| 150-vertex TIN, the back mountain stacked on | 9 | 1.6 | 0.16, -67 degrees | y 61 |
+
+**The 15-click rebuild has no shards but is the one the author found jagged:** clicking every break of the real ground
+copies its noise and its houses' foundations as well. The triangulation keeps the forms and drops the noise, which is
+what the 5-click rebuild did by having too few clicks, without the shards that came with it.
+
+![Alpine Mining II compressed into 300 triangle vertices, rasterised](renders/tin-300.png)
+
+![The six lofts clicked at the edges of a 150-vertex TIN: no shards, the back mountain kept](renders/tin-loft-tin-150.png)
+
+![The same with 300 vertices](renders/tin-loft-tin-300.png)
+
+![150 vertices, the back mountain stacked on as a seventh loft](renders/tin-loft-tin-150-stacked.png)
+
+**Gullies on a mountain have to be planned into its own loft, and they come out softer than clicked.** Three gullies
+down the designed ridge's long east flank, each a frame dropping below the flank from 4 under the crest, deepest
+halfway and gone at the foot, kept narrow by full-height frames 2 blocks either side. Planned 3.0, 4.5 and 2.5 deep,
+they lie 1.5, 2.0 and 1.0 below the same ridge without them at the median, 4, 4 and 2 at their deepest, over about half
+the flank.
+
+![The designed ridge's east flank with three gullies planned in, close, from the north-east](renders/design-ridge-gullies-close-ne.png)
+
+**Look:** `tin-loft-tin-150.png` beside `sections-4x5.png`. Does the triangulated rebuild keep what you liked in the
+5-click one, without the shards?
+
+**Look:** `design-ridge-gullies-close-ne.png`. Should a gully on a mountain be deeper and cut sharper than a loft makes
+it, and would you then brush it rather than loft it?
 
 ## The third pass: terraforming by design with stacked lofts
 
@@ -312,6 +362,7 @@ let the loft fill under it, or stack it down first?
 | `night_board4.py`, `night_board5.py` | the two rebuilds and their mistakes |
 | `night_loft_design.py` | the design lab: a base and the lofts stacked on it, cliffs, dips, gullies, peaks |
 | `night_amii_sections.py` | Alpine Mining II's half lofted again from its road in six lofts, scored |
+| `night_amii_tin.py` | the ground as a TIN, frames clicked at its edges, and the shard reading |
 | `night_layout.py` | the board's places and both knot rules (`meander_knots`, `bend_knots`) |
 | `pgmvox/ground/arceon.py` | the spline, `//road`, `//river`, the loft, the boulder brush, the block journal |
 

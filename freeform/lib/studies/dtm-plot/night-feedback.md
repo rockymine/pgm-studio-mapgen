@@ -48,3 +48,13 @@ where a measurement already answers one, it is given after it.
 - **There are existing read-back scripts that take in path and tree materials,** so trees can be found and removed, and
   a bare heightmap can be had. The study's `references.py` keeps such a layer (`terr`, the highest natural block); the
   studio's importer does the same at ingest (`pgm-studio/docs/world-scan/terrain-ground-truth.md`).
+
+## After the third pass (short, a longer answer to come)
+
+- **The six-loft rebuild of Alpine Mining II looks surprisingly good,** the 5-click one most of all (the third of the
+  three pictures); the 15-click one is too jagged.
+- **It has an extreme tendency to thin hill segments, shards, all running the same way.** The placement of the points
+  shows through, though it stays close to the real thing.
+- **An idea: compress the real map into triangles, a low-poly version,** and use its edges as the places to set the
+  loft's points. The grid the loft's fire particles draw can itself be read as triangles.
+- **The gullies work but were made to show that they work, not to look good,** and only on a flat tilted plane.

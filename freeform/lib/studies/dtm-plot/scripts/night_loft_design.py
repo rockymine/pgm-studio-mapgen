@@ -380,7 +380,7 @@ def case_gullies():
 
 def main():
     cases = sys.argv[1:] or ["base", "mountains", "cliff", "dip", "gullies", "cliff-tapered", "ridge", "breaking",
-                             "gullies-placed"]
+                             "gullies-placed", "ridge-gullies"]
     for c in cases:
         ({"base": case_base, "mountains": case_mountains, "cliff": case_cliff, "dip": case_dip,
           "gullies": case_gullies} | EXTRA)[c]()
@@ -540,8 +540,73 @@ def case_gullies_placed():
     pictures(V, "gullies-placed", [(fb, COLOURS[0]), (frames, COLOURS[2])], corner="sw")
 
 
+def _undug(f, plain, zf):
+    """A gully frame with its drop taken out: the plain ridge's nearest frame moved to its z."""
+    j = int(np.argmin(np.abs(zf - f[:, 2].mean())))
+    out = plain[j].copy()
+    out[:, 2] = f[:, 2]
+    return out
+
+
+def case_ridge_gullies():
+    """Gullies down the designed ridge's long east flank, planned into the mountain's own loft (a loft cannot cut
+    them later): at each gully a frame whose east side drops below the flank from 4 blocks under the crest, deepest
+    halfway down and fading at the foot, with a frame at full height 2 blocks either side so the gully stays narrow.
+    Three gullies, each its own depth."""
+    rng = np.random.default_rng(7)
+    V, J, road = setup()
+    fb = base_frames(road, np.random.default_rng(1))
+    loft(V, J, "loft the base", fb)
+    plain = mountain_ridge_frames(14, 80, rng, 15, 13)
+    gullies = [(66.0, 3.0), (84.0, 4.5), (97.0, 2.5)]
+    zf = np.array([f[:, 2].mean() for f in plain])
+    keep = [f for f, z in zip(plain, zf) if all(abs(z - g) > 3.0 for g, _d in gullies)]
+    extra = []
+    for g, depth in gullies:
+        for dz, dd in ((-2.0, 0.0), (0.0, depth), (2.0, 0.0)):
+            r2 = np.random.default_rng(int(g * 10 + dz))
+            # the frame of the plain ridge nearest this z, moved to it
+            j = int(np.argmin(np.abs(zf - (g + dz))))
+            fr = plain[j].copy()
+            fr[:, 2] = g + dz + r2.uniform(-0.3, 0.3, len(fr))
+            if dd:
+                crest = int(np.argmax(fr[:, 1]))
+                n = len(fr) - crest - 1
+                for m in range(crest + 1, len(fr)):
+                    t = (m - crest) / max(n, 1)                  # 0 at the crest, 1 at the foot
+                    fr[m, 1] -= round(dd * max(0.0, math.sin(math.pi * min(1.0, max(0.0, (t - 0.12) / 0.88)))))
+            extra.append(fr)
+    frames = sorted(keep + extra, key=lambda f: f[:, 2].mean())
+    loft(V, J, "loft the ridge with its gullies planned in", frames, intent="peak")
+    h = V.top()
+    # the same ridge without its gullies, for the depth: the plain frames at the same z
+    V0, J0, _r = setup()
+    loft(V0, J0, "loft the base", fb)
+    plain_frames = sorted(keep + [f if not any(abs(f[:, 2].mean() - g) < 0.5 for g, _d in gullies) else
+                                  _undug(f, plain, zf) for f in extra], key=lambda f: f[:, 2].mean())
+    loft(V0, J0, "loft the plain ridge", plain_frames, intent="peak")
+    h0 = V0.top()
+    out = []
+    for g, depth in gullies:
+        ds = []
+        for x in range(16, 38):
+            i = x - V.x0
+            k = int(round(g)) - V.z0
+            ds.append(float((h0[i, k - 1:k + 2] - h[i, k - 1:k + 2]).max()))
+        ds = np.array(ds)
+        out.append(f"at z {g:.0f} (planned {depth:.1f}) below the plain ridge: median {np.median(ds):.1f}, deepest "
+                   f"{ds.max():.0f}, 1.5+ over {np.mean(ds >= 1.5) * 100:.0f}% of the flank")
+    read(V, J, "ridge-gullies", "the designed ridge with three gullies planned into its east flank",
+         extra="gullies: " + "; ".join(out))
+    pictures(V, "ridge-gullies", [(fb, COLOURS[0]), (frames, COLOURS[1])], corner="se")
+    for corner in ("se", "ne"):
+        NB.studio_iso(V.a, os.path.join(C.RENDERS, f"design-ridge-gullies-close-{corner}.png"), x0=V.x0, z0=V.z0,
+                      box=(-8, 46, 44, 116), corner=corner, scale=6,
+                      title=f"design, the ridge's east flank with three gullies planned in, close (from the {corner})")
+
+
 EXTRA = {"cliff-tapered": case_cliff_tapered, "ridge": case_ridge, "breaking": case_breaking,
-         "gullies-placed": case_gullies_placed}
+         "gullies-placed": case_gullies_placed, "ridge-gullies": case_ridge_gullies}
 
 
 if __name__ == "__main__":
