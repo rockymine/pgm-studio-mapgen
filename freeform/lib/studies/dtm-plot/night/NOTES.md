@@ -1,5 +1,206 @@
 # The night study: paths, lofts, rivers and caves against Alpine Mining II
 
+Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIEF.md` and the author's rulings in
+`../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
+the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
+
+**The second pass, after the author's rulings, comes first; the first night follows it and is superseded where this
+says so.** The second pass read the author's five building screenshots into coordinates and grids, built a block
+renderer and a set of readbacks, lofted Alpine Mining II's own ground again as an answer key, and rebuilt the board
+twice, area by area the second time.
+
+**Three findings matter most.**
+
+- **Arceon's loft spaces every frame's points evenly along it, so a cliff clicked close to the road inside a long
+  frame melts.** A click 2 out and 5 up rises 2 blocks per block in a frame running 30 blocks to the board's edge, and
+  4 per block as its own two-click loft. That is why the author makes walls with few points.
+- **One loft over two areas bridges them.** All the cliffs' faces lofted together drew a line of 18 pillars across the
+  valley between two cliffs on opposite roads; lofted one cliff at a time, the board has 2 spikes.
+- **A river clicked on its banks tunnels wherever the ground between two knots is higher than the spline.** The carve
+  stops at the spline's height: 142 columns of water under a roof with knots on the bank, one with knots 2 above it.
+
+## What the author's screenshots say
+
+**The work-in-progress main path is the final main road.** The top-down screenshot, rectified by its slab's corners
+and placed on the final world, puts 89% of its road pixels within 2 blocks of a final road block, and 93% of its
+centre line. The slab is one half, z -26 to 199. The angled screenshot's second path is the secondary road, 52% within 2.
+
+![The top-down WIP screenshot's main path on the final world: dark red where it lies on a final road block, bright red where it does not; white its centre line, yellow its knots](renders/wip-topdown-on-final.png)
+
+**Read as one curve, the main road turns 24.4 degrees per 10 blocks and changes side 2.5 times per 100.** Split by
+width, Alpine Mining II's road blocks are 6,120 columns 3 or more wide (the road tool) and 563 narrower (the brushed
+small paths). Walked from the back to the middle, the main road is 353 blocks, 98% on road blocks, with a knot every
+9.3 blocks within a block (`renders/amii-mainroads.txt`).
+
+**The screenshot after the loft and before the river is the green half, seen from its long side.** Alpine Mining II's
+bare ground, rendered as blocks from yaw 135, puts the back mountain, the second peak, the two monuments and the lake
+loop where the screenshot has them.
+
+![Left: the author's screenshot after the loft and the road tool, before the river. Right: Alpine Mining II's finished bare ground as blocks from about the same side](renders/amii-view-beside-screenshot.png)
+
+**The fire particles show what a frame is.** Between two roads, each frame is one smooth sag from the far road's edge
+down to the near road's, a few clicks, the frames side by side every few blocks and roughly square to both roads. On
+a mountain wall a handful of frames climb steeply from the road and fan out, and the rails run along the wall.
+
+![The fire particles of the first screenshot pulled out: frames between a road standing in the air and the road on the slab](renders/fire-between-roads.png)
+
+![The second screenshot: a wall in the mountains, a few frames fanning up from the road, the rails running along the wall](renders/fire-mountain-wall.png)
+
+## The loft lab: Alpine Mining II's own ground as the answer key
+
+**The lab lofts the north bank of Alpine Mining II's main road again, z 60 to 205, with every click taking the real
+ground's height.** The road is laid through the knots read off the world, stacked down. Each case is one change from
+the frames every 4 blocks with up to 5 clicks where the ground breaks, and is read against the real ground and by every
+readback (`renders/lab-readings.txt`).
+
+| case | error, mean | within 1 | ditch / wall at the road | overhangs | overshoot columns |
+|---|---|---|---|---|---|
+| 2 clicks a frame | 1.6 | 56% | 6% / 10% | 0 | 301 |
+| 3 clicks | 2.0 | 58% | 9% / 12% | 0 | 821 |
+| 5 clicks | 1.0 | 80% | 10% / 35% | 0 | 583 |
+| 8 clicks | 0.7 | 89% | 7% / 42% | 0 | 320 |
+| 5 clicks, frames every 2 | 0.7 | 87% | 8% / 32% | 0 | 490 |
+| 5 clicks, frames every 8 | 0.8 | 85% | 9% / 27% | 0 | 644 |
+| 5 clicks, frames every 12 | 1.1 | 72% | 11% / 17% | 0 | 693 |
+| mistake: frames square to the road, crossing on bends | 1.1 | 73% | 7% / 23% | 0 | 780 |
+| mistake: the first click a block off the road | 1.0 | 83% | **37%** / 2% | 0 | 557 |
+| mistake: no -d | 1.0 | 80% | 10% / 35% | **5,011** | 583 |
+
+**Three clicks is worse than two.** With three, the middle click is respaced to the frame's halfway point, which moves
+from frame to frame with the ground, and the rail through those points swings: 821 columns stand outside their frames'
+heights, against 301 with two.
+
+**The readbacks catch the mistakes they were built for.** A first click a block off the road leaves a ditch along 37%
+of its edge; no `-d` leaves 5,011 overhanging columns. Frames square to the road cross on its bends and overshoot in
+780 columns, a third more than frames kept apart.
+
+**Even clicks were not worse than clicks at the breaks in the lab (0.6 against 1.0).** With heights taken from real
+ground, even spacing has nothing to repeat. On the boards, frames at an even spacing did not show a repeat at that
+spacing either; the ground beside every road repeats at 13 to 16 blocks, as Alpine Mining II's does (0.31 to 0.42).
+
+![The answer key: Alpine Mining II's bare ground on the north bank of the main road, house foundations still in it](renders/lab-truth.png)
+
+![Lofted again with 5 clicks a frame, every 4 blocks; the frames in yellow](renders/lab-breaks-5pt-every4.png)
+
+![The same against the answer key: red too low, blue too high (6 blocks full)](renders/lab-breaks-5pt-every4-error.png)
+
+### Cliffs
+
+**A cliff stands when its face is its own loft, or when the long frame's clicks are spread evenly enough that the
+respacing cannot move them.** The face rise is the steepest step within 6 blocks of the road, per frame; the top is the
+share of columns 4 to 10 out within a block of the cliff's top click.
+
+| cliff | face, blocks of rise per block | top within 1 | grooves |
+|---|---|---|---|
+| clicked inside one long frame (2 out, 5 up, then 3 more to the edge) | 2 | 76% | 20% |
+| the same with -p | 1 | 74% | 19% |
+| one long frame, clicks every 4 to the edge | 4 | 89% | 23% |
+| not the plugin: the clicks kept where made | 5 | 85% | 23% |
+| layered: a two-click face, then a loft from its top | 4 | 100% | **92%** |
+
+**The layered cliff's top is grooved: 92% of its single steps run down the slope, against Alpine Mining II's 30%.** Its
+top clicks vary by a block from frame to frame over a gentle 30-block run, and the loft keeps every difference as a
+furrow. Variety belongs inside a frame, not between neighbouring frames that disagree.
+
+![A cliff clicked inside one long frame: the face melts into a slope](renders/lab-cliff-one-loft.png)
+
+![The same cliff as its own two-click loft, the ground lofted on from its top](renders/lab-cliff-layered.png)
+
+## The path rule, again
+
+**A walked path matches the main road where pushed knots could not.** The rule pushing knots off a line changes side
+3.5 to 5 times per 100 blocks at best. A walk whose heading turns 2 to 4 degrees per block for 20 to 50 blocks, then
+flips, steered into its waypoints, gives 22.4 degrees per 10 blocks (24.4), p75 39.8 (39.2), 2.5 changes of side per 100
+(2.5) and a knot every 12 blocks (9.3). It circled its waypoints until its bend faded near them.
+
+## The boards: what each fix changed
+
+**Board 4 lofted each road's side in one long loft; board 5 lofts area by area.** Each row is one fault the readbacks
+found, its cause, and what the fix did to the reading (`renders/b4-readings.txt`, `renders/b5-readings.txt`).
+
+| fault, as read | cause | fix | reading before / after |
+|---|---|---|---|
+| the main road crossed the valley | the walk wandered 20 blocks off its legs | the roads keep 12 off the valley's line | road edges wall 36% / 33% |
+| the river dry in 35 of 124 samples | knots at the design height, the ground higher | knots clicked on the bank | dry 35 / 3; overhangs 357 / 54 |
+| the water's top rose 11 times downstream | the carve leaves a block more water here and there | cleared to the lowest top so far | rises 11 / 0 |
+| the lake drained near the inlet | that cleanup ran into the lake | it stops at the lake's edge | river end y 3 / 8 |
+| the river a separate body from the lake | the lake filled before the river was carved through it | the river first, then the lake | joins: no / yes |
+| the river's mouth 2 below the lake | the lake filled only its own footprint | the lake floods what joins it below its level | mouth y 6 / 8 |
+| 18 spikes in a diagonal line across the valley | all cliffs' faces lofted as one loft | one loft per cliff | spikes 18 / 2 |
+| 142 columns of roofed water | the carve stops at the spline's height | knots clicked 2 above the bank | roofed 142 / 1 |
+| road edges 24% wall where no cliff was decided | frames climb from the road's edge | a shoulder click at the road's height | 24% / 10% |
+
+**Two things the readbacks could not tell apart: even frame spacing and cliffs clicked inside long frames, on the
+board.** The board's few cliffs move the whole-board numbers by a point or two; the lab's cliff table is where that
+difference shows.
+
+![Board 4, the first rebuild: long lofts along each road, frames to the valley running diagonally](renders/b4-author-frames.png)
+
+![Board 5 from above: every frame drawn as the plugin's fire particles, area by area](renders/b5-areas-frames.png)
+
+![Board 5's roads as ribbons in the air with the frames as fire, looking west as the author's first screenshot does](renders/b5-areas-fire.png)
+
+![Board 5 built, from the side of the author's screenshot](renders/b5-areas-view.png)
+
+![Board 5, the band between the roads close up](renders/b5-areas-between.png)
+
+![Board 5, the back mountain lofted as a fan of frames](renders/b5-areas-mountain.png)
+
+### Board 5 against Alpine Mining II
+
+| | Alpine Mining II | board 5 |
+|---|---|---|
+| road edges flush / one step / ditch / wall | 64 / 26 / 5 / 5 | 50 / 23 / 1 / 26 (10 at decided cliffs) |
+| spikes | 0 | 2 |
+| single steps among steps / grooves | 84% / 30% | 82% / 23% |
+| fightable: whole land / the middle / path columns | 31 / 94 / 50 | 40 / 63 / 46 |
+| median height across, edge to edge | 30, 27, 25, 26, 30 | 30, 28, 28, 32, 40 |
+| cliff groups (whole map against one half) | 72, drop 9 | 11, drop 10 |
+| river: rises downstream / joins the lake / roofed water | — | 0 / yes / 1 column |
+
+## What needs the author's eye
+
+**Look:** `b5-areas-fire.png` against your first fire screenshot. Do the frames between the roads sit and sag the way you
+clicked them, or are they still too many or too regular?
+
+**Look:** `b5-areas-view.png` against your screenshot after the loft. The east side's lofts climb in tall smooth faces;
+should a side that high be cliffs layered against the road, or a slope with a shoulder?
+
+**Look:** `lab-cliff-one-loft.png` against `lab-cliff-layered.png`. Is the layered one your wall, and does its grooved top
+match what you remember, or did you smooth tops with more clicks?
+
+**Look:** `b5-areas-mountain.png`. Is a fan of six frames from the road to the peak how you would loft the back mountain,
+or did you loft it against a ridge line first?
+
+**Look:** your road in the first fire screenshot stands in the air as a ribbon. Did you run `//road` without `-d` and
+let the loft fill under it, or stack it down first?
+
+## What I assumed
+
+- **Arceon's loft respaces each frame's points evenly along its length,** as the brief's pseudocode says; every cliff
+  finding rests on it, and one test in game settles it.
+- **The river's bank test reads the ground before the cut,** as in the first night.
+- **Clicks above the bank cost nothing:** knots 4 above it carve 4 more columns than knots 2 above it.
+- **The levelling of the river and the lake's flooding are a person's cleanups, not the plugin;** both are their own
+  steps in the journal.
+
+## What it is made of
+
+| script | what it does |
+|---|---|
+| `night_mainroad.py` | Alpine Mining II's road blocks split by width, its main road as one curve |
+| `night_wip.py` | the WIP screenshots rectified onto the final world |
+| `night_amii_view.py`, `night_fire.py` | the screenshot after the loft placed; the fire particles pulled out |
+| `night_blocks.py` | the block renderer |
+| `night_read.py` | the readbacks: spikes, seams, overhangs, coverage, overshoot, repeat, waviness, grooves |
+| `night_amii_texture.py` | Alpine Mining II's bare ground by those readbacks |
+| `night_loft_lab.py` | the loft lab against Alpine Mining II's own ground |
+| `night_board4.py`, `night_board5.py` | the two rebuilds and their mistakes |
+| `night_layout.py` | the board's places and both knot rules (`meander_knots`, `bend_knots`) |
+| `pgmvox/ground/arceon.py` | the spline, `//road`, `//river`, the loft, the boulder brush, the block journal |
+
+## The first night (superseded where the second pass says so)
+
 Made unattended on 2026-12-02 to 03, on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIEF.md`. Placeholders only:
 terrain, path, water and markers. Every number here comes from the scripts in `../scripts/night_*.py`, and the full readings are
 in `renders/*.txt`. `index.html` is this text with the pictures inlined.
@@ -9,7 +210,7 @@ road columns on top, and terrain made first buries all but 1,714 of them. A knot
 the line, turns as much as Alpine Mining II's main road, but changes side too often. And two of Arceon's tools as the
 brief describes them disagree with the author's own measurements, which says how the plugin really behaves.
 
-## What was built
+### What was built
 
 **The board is Alpine Mining's footprint made even: 94 across and 512 long, one half turned 180 degrees about a 2x2 centre.**
 Alpine Mining measures 93 x 513 (`renders/amii-measures.txt`); an even size is what a 2x2 centre needs. Only the half
@@ -23,9 +224,9 @@ back mountain. The hill monument is at (-22, 40, 186), 24 blocks from the spawn.
 fill, lake, river, cave, sprayed paths, markers. Each step returns a diff: blocks placed and cleared per material, the box,
 the change in the walked surface, new steep columns, and blocks left with air under them.
 
-## What I learned
+### What I learned
 
-### The path
+#### The path
 
 **Correction, after the author's reading (`../night-feedback.md`): the night's road read-back was wrong.** It split
 Alpine Mining II's main road into pieces and counted brushed small paths and an offshoot as roads, so the numbers in the
@@ -59,7 +260,7 @@ pipeline adds about a degree.
 
 ![Alpine Mining II's bare ground with its roads split by width: red 3+ wide, green brushed paths; white, each half's main road as one curve with its fewest knots in yellow](renders/amii-mainroads.png)
 
-### The terrain round the path
+#### The terrain round the path
 
 **Path first and terrain first give different boards from the same heights.** In `first`, the same section heights are laid
 as landforms with no road in them, and the roads are laid after with `//road -d`. Of 6,112 road columns, 1,714 are still on
@@ -124,7 +325,7 @@ left 9,198 blocks of air under the v1 surface. It now stacks down at each sample
 
 ![The membrane variant: the same frames' heights pinned, the rest solved smooth; smoother than any loft and with fewer cliffs](renders/board-membrane-meander-v3-top.png)
 
-### The river
+#### The river
 
 **A river clicked below its banks undercuts them.** In v1 the river's knots were at the heights the layout gave them, below the
 lofted banks. The carve cleared air only up to the knot's height and left 523 overhanging columns over the channel, one of
@@ -155,7 +356,7 @@ blocks before the water. The author's ruling is that it runs into the lake, and 
 **The river cuts 305 road blocks where it passes under roads, which is where bridges go.** It is carved after the roads, as in
 the making-of, so the diff of the river step names every crossing.
 
-### The boulder brush
+#### The boulder brush
 
 **The brief's pseudocode makes the brush half the size the author measured.** On flat ground, scaling the icosphere to
 1.2 x size/2 sprays a band 3 wide at size 3. Scaling it to 1.2 x size sprays exactly 7, which is the author's "about 7". All
@@ -181,7 +382,7 @@ plate shows it.
 
 ![The cave from above (footprint black) and unrolled along its spline (carved air pale, road red, terrain grey)](renders/exp-cave.png)
 
-### The journal
+#### The journal
 
 **A river's banks must be judged above its water.** Counting only solid blocks, the journal read the whole channel as new steep
 ground, 784 columns. Reading water as the walked surface leaves 54, which are the banks.
@@ -189,7 +390,7 @@ ground, 784 columns. Reading water as the walked surface leaves 54, which are th
 **The roads' own "new steep" is an artefact of the order.** A road laid with `-d` on bare floor is a wall until the loft
 reaches it. How a road sits at the end is read by the fit table above, not by the road step's diff.
 
-## What needs the author's eye
+### What needs the author's eye
 
 **Look:** the knot rule's roads on the flat (`exp-flat-0-meander.png`) against the sweep (`exp-flat-0-sweep.png`). Does seed 0
 meander the way you click, or do its bends come too evenly?
@@ -209,7 +410,7 @@ should the mountain be two sections?
 **Look:** the middle at z 20 in the same plate. Is level ground at the lake's height what you mean by a clear middle, or should
 it step?
 
-## What I assumed
+### What I assumed
 
 - **The bank test reads the ground before the cut.** Nothing in the brief says which; I chose it because it matches Alpine
   Mining II's river and the live reading reproduces G's ditch.
@@ -222,7 +423,7 @@ it step?
 - **The small paths on Alpine Mining II could not be measured whole:** no mushroom cap or hardened clay is left on its top
   surface. Its narrow stretches read 1.0 wide by their granite share alone.
 
-## What it is made of
+### What it is made of
 
 | script | what it does |
 |---|---|

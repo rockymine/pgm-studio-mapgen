@@ -29,6 +29,7 @@ body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",syst
 h1{font-weight:800;font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 .4em}
 h2{font-weight:800;font-size:clamp(24px,3vw,30px);line-height:1.1;letter-spacing:-.01em;margin:2.2em 0 .5em;padding-top:.6em;border-top:2px solid var(--ink)}
 h3{font-weight:700;font-size:19px;line-height:1.25;margin:1.8em 0 .4em}
+h4{font-weight:700;font-size:17px;line-height:1.3;margin:1.5em 0 .3em}
 p,li{max-width:70ch}
 p{margin:.6em 0}
 ul{padding-left:1.2em}
@@ -97,7 +98,7 @@ def convert(md):
             table.append(line); continue
         if table:
             flush()
-        h = re.match(r"^(#{1,3}) (.*)", line)
+        h = re.match(r"^(#{1,4}) (.*)", line)
         if h:
             flush()
             n = len(h.group(1))

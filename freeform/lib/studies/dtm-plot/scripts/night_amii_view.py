@@ -55,7 +55,8 @@ def main():
     b = img.copy(); b.thumbnail((w, 2000))
     out = Image.new("RGB", (w * 2 + 10, max(a.height, b.height)), (255, 255, 255))
     out.paste(a, (0, 0)); out.paste(b, (w + 10, 0))
-    out.save(os.path.join(C.RENDERS, "amii-view-beside-screenshot.png"))
+    out.thumbnail((1400, 1400))
+    out.save(os.path.join(C.RENDERS, "amii-view-beside-screenshot.png"), optimize=True)
 
 
 if __name__ == "__main__":
