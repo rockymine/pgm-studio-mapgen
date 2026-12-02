@@ -1,0 +1,21 @@
+== design 3: a road curving like Alpine Mining II's, both sides lofted, across against along
+== design3-across: frames across the road, road edge to board edge, every 3-6 blocks
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.3, grooves 20%, road edges flush 64% wall 5%
+   peaks: (-47,72) y 45 prominence 41 upper half 4536 flat top 0; (46,112) y 40 prominence 20 upper half 737 flat top 3
+   loft the east side across the road (51 frames): +124493 blocks, raised 5988 cut 0
+   loft the west side across the road (50 frames): +170330 blocks, raised 7492 cut 0
+   straight creases of 15+: 6, 132 blocks (10.8 per 1000 columns); longest (-4,3)->(-30,5) 26, (6,28)->(-20,28) 26, (5,35)->(-20,35) 25
+   relief coherence 0.71 at +0 degrees (Alpine Mining II 0.17; 1 is all one way: streaks)
+   east edge band: flank on  94% of rows; longest straight run   9 rows,   0% of the flank in runs of 12+; the break wanders 15.0 blocks; rows alike -0.22
+   west edge band: flank on  98% of rows; longest straight run  11 rows,   0% of the flank in runs of 12+; the break wanders 16.0 blocks; rows alike 0.28
+   road edge with a cliff (4+ above the road within 4 blocks): east 52%, west 60%
+== design3-along: four frames along the road: its edge, a cliff or a bay beside it, the cliff's top, the board's edge
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.0, grooves 15%, road edges flush 19% wall 62%
+   peaks: (-47,74) y 45 prominence 41 upper half 5823 flat top 0; (46,32) y 40 prominence 19 upper half 890 flat top 0
+   loft the east side along the road (4 frames of 57 clicks): +141444 blocks, raised 5989 cut 0
+   loft the west side along the road (4 frames of 55 clicks): +183333 blocks, raised 7215 cut 0
+   straight creases of 15+: 4, 98 blocks (8.0 per 1000 columns); longest (-11,10)->(-39,5) 28, (-16,154)->(-43,155) 27, (-2,136)->(-12,155) 21
+   relief coherence 0.50 at +10 degrees (Alpine Mining II 0.17; 1 is all one way: streaks)
+   east edge band: flank on  78% of rows; longest straight run  25 rows,  20% of the flank in runs of 12+; the break wanders 16.0 blocks; rows alike 0.68
+   west edge band: flank on  74% of rows; longest straight run  17 rows,  14% of the flank in runs of 12+; the break wanders 16.0 blocks; rows alike -0.20
+   road edge with a cliff (4+ above the road within 4 blocks): east 83%, west 79%

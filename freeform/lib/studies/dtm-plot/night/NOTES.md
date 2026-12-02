@@ -4,8 +4,60 @@ Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIE
 `../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
 the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
 
-**The passes run newest first: the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
+**The passes run newest first: the sixth (a curving road, frames along it), the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
 the clicks), the third (terraforming by design), the second (after the author's rulings), then the first night, each superseded where a later one says so.**
+
+## The sixth pass: a curving road, both sides lofted, and frames along the road
+
+**Design 3 puts a road through the middle of the board that curves the way Alpine Mining II's does, and lofts both
+sides of it.** The road bends six times over 160 blocks, between x -20 and 22, so the land on each side is a row of
+bays. The two board edges carry the peaks, two on each, placed apart from each other's and from the other edge's.
+A spawn pad is levelled beside the road's low end and a monument stands on a pad near its high end, both placeholders
+(`../scripts/night_design3.py`, `renders/design3-readings.txt`).
+
+**Two ways of lofting the same road, the same board and the same edge heights.** Across, the way every board here
+has been lofted: each frame from the road's edge out to the board's edge, one every 3 to 6 blocks, about 50 frames to
+a side. Along, the second way the author describes: four frames to a side, each running the road's whole length.
+
+**The along frames, in order out from the road.** The first is the road's edge, clicked every 3 to 5 blocks. The
+second runs 2 to 3 blocks out and 5 to 7 above the road, a cliff along it, but at each turn whose outside is this
+side it moves in 12 to 17 blocks and drops to 1 or 2 above the road: a bay. The third is the cliff's top, 6 to 10
+beyond the second and held near one height. The last is the board's edge.
+
+| design 3, the whole board | relief coherence (streaks) | straight creases per 1,000 columns | grooves | road edge with a cliff, east / west | road edges flush / wall |
+|---|---|---|---|---|---|
+| Alpine Mining II's bare ground | 0.17 | 3.5 | 30% | — | 64% / 5% |
+| across, about 50 frames a side | **0.71**, along x | 10.8 | 20% | 52% / 60% | 64% / 5% |
+| along, four frames a side | 0.50 | 8.0 | 15% | **83% / 79%** | 19% / 62% |
+
+**Across frames on a curving road make streaks.** Every frame runs square to the board's edge, wherever the road is,
+so the slopes are combed in one direction: coherence 0.71, the long tears down the mountainsides in the picture. The
+author named this risk: lofting from one edge out to the border and back accidentally produces gullies and streaks.
+
+**Along frames make a cliff that runs with the road, and bays at its turns.** Four-fifths of the road's edge has
+ground 4 or more above it within 4 blocks, against about half with frames across. The streaks are fewer, coherence
+0.50, but not gone: the rails running out from the road to the board's edge still draw lines across the slope.
+
+**A frame along the road must keep away from the board's edge.** The first along loft left a straight crease 146
+blocks long, 3 in from the west edge. The edge frame sat half a block inside the board, so the edge column was never
+filled. Set on the edge, and with the second and third frames kept within 0.4 and 0.75 of the room to the edge, the
+crease goes and the west edge band reads straight on only 14% of its rows.
+
+**The bigger lesson is the author's comparison of the two maps.** Alpine Mining II's road curves a lot, so it has
+many bays, and each bay is filled by a loft of its own. The stretch beside design 2's straight road was much bigger
+and still came out with a similar look, filled by a few large lofts and the mountains stacked on them. A curving road
+gives the lofts their places; a straight one leaves the designer to make them.
+
+![Design 3 lofted across the road: the slopes combed in one direction](renders/design-3-across.png)
+
+![Design 3 lofted along the road: a cliff running with it, bays at its turns](renders/design-3-along.png)
+
+![Along, close on the middle bends from the south-west](renders/design3-along-close.png)
+
+![The along lofts as fire: east (orange), west (blue)](renders/design-3-along-frames.png)
+
+**Look:** `design-3-along.png`. Is the cliff along the road the one you mean, and are the bays at the turns deep
+enough to read as bays?
 
 ## The fifth pass: the creases beside the mountain, its edge, and the first Alpine Mining in triangles
 

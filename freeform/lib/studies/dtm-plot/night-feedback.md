@@ -67,3 +67,16 @@ where a measurement already answers one, it is given after it.
 - **The first Alpine Mining used no loft.** It was painted with brushes in a height-map tool, closer to the studio's
   current height-map approach. The TIN rebuild still hit its terrain well.
 - **The remake shows the map falling off at its edges,** which was the fault to be investigated.
+
+## After the sixth request
+
+- **Design 2's road is still very straight, and only one side of it was terraformed.** Spawn and monument placement
+  were not shown; for a terrain study that is fine, but the other side of the road wants terraforming too.
+- **The comparison with Alpine Mining II is a takeaway of its own.** Its road curves far more, which makes many bays,
+  each filled by a smaller loft of its own. Design 2's stretch beside the road is much bigger, yet it reached a
+  similar look and feel, and it fits Alpine Mining II's design well.
+- **There is a second way to use the loft.** So far it marked one road edge, travelled out to the board's border and
+  back. Plotting a long stretch along the road as the first frame and then going outward gives a different terrain,
+  less prone to accidental gullies, long streaks and tears.
+- **The second frame decides the form.** Kept close to the road, it makes a continuous cliff along it; moved in much
+  deeper at a turn, it makes a bay.
