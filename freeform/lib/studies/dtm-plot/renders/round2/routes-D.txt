@@ -1,0 +1,10 @@
+D  Side pocket: board turned about (55.5, 10.0); defenders 40, attackers 183
+  out of spawn to the front, way 1: cost 47, 48 steps, walked all the way; heights 20-20, ends (42, 19)
+  out of spawn to the front, way 2: cost 58, 59 steps, walked all the way; heights 20-20, ends (40, 14)
+  out of spawn to the front, way 3: cost 58, 51 steps, 5 blocks bridged in a build zone; heights 14-20, ends (43, 19)
+  from the front to our monument, way 1: cost 47, 48 steps, walked all the way; heights 20-24, starts (40, 15)
+  from the front to our monument, way 2: cost 49, 50 steps, walked all the way; heights 20-24, starts (40, 14)
+  from the front to our monument, way 3: cost 53, 54 steps, walked all the way; heights 20-24, starts (42, 19)
+  from the front to our monument, way 4: cost 56, 57 steps, walked all the way; heights 20-24, starts (42, 19)
+  from the front to our monument, way 5: cost 64, 65 steps, walked all the way; heights 20-24, starts (39, 10)
+  from the front to our monument, way 6: cost 62, 63 steps, walked all the way; heights 20-24, starts (43, 20)

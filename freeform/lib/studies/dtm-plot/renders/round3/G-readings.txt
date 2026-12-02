@@ -1,0 +1,11 @@
+walk, our spawn to our monument: 29.799999999999997; their spawn to our monument: 99.20000000000003; ratio 3.3x (3-4 wanted)
+their spawn reached from ours: 128.00000000000006; their monument from ours: 99.20000000000003
+ground reached from our spawn: 7128 of 7300 dry columns
+fightable (slope <= 14 deg) within 12 of the monument: 32%
+fightable (slope <= 14 deg) within 12 of the middle: 78%
+fightable over the red half: 18%; cliff (> 55 deg): 25%
+trough: the middle's centre 17, its edges 21
+main: 66 long, rise per 40 blocks median 5.0, max 5.0
+shoulder: 38 long, rise per 40 blocks median 0.0, max 0.0
+shelf: 76 long, rise per 40 blocks median 5.0, max 6.7
+descent: 19 long, rise per 40 blocks median 0.0, max 0.0

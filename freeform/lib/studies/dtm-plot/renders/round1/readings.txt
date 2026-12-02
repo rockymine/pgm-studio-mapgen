@@ -1,0 +1,8 @@
+A  Forecourt: door 36, own walk 35, GO1 ~3.3x, attackers west arm 45, east arm 45, bridged west arm 17 blocks, east arm 17 blocks
+   straight lane from spawn to a plaza; the monument at its front edge with 16 blocks of void in front, so attackers come round it along either arm and in from the side
+B  Corner L: door 24, own walk 58, GO1 ~2.3x, attackers east arm 42, bridged east arm 4 blocks
+   spawn off to the side, the lane turns once, the monument in a corner with two faces on void; attackers come down the east arm and along a long exposed neck onto the plaza
+C  Terrace: door 34, own walk 33, GO1 ~3.3x, attackers basin 53, bridged basin 2 blocks
+   the monument up on a terrace over a low basin; attackers climb the stair on the west side, or go up the higher hill to the east and bridge six blocks across onto the terrace from above
+D  Side pocket: door 52, own walk 34, GO1 ~3.1x, attackers lane 50, west edge 69, bridged lane 24 blocks, west edge 23 blocks
+   the main lane runs straight between the spawns; the monument sits in a pocket beside it, entered through a four-wide neck from the lane, or down the west edge and in from behind

@@ -1,0 +1,8 @@
+B  Corner L: board turned about (45.0, -16.5); defenders 48, attackers 228
+  out of spawn to the front, way 1: cost 48, 49 steps, walked all the way; heights 20-20, ends (32, 0)
+  out of spawn to the front, way 2: cost 51, 52 steps, walked all the way; heights 20-20, ends (34, 1)
+  out of spawn to the front, way 3: cost 62, 63 steps, walked all the way; heights 20-20, ends (39, 3)
+  out of spawn to the front, way 4: cost 59, 60 steps, walked all the way; heights 20-20, ends (34, 1)
+  from the front to our monument, way 1: cost 22, 23 steps, walked all the way; heights 20-20, starts (32, 0)
+  from the front to our monument, way 2: cost 29, 30 steps, walked all the way; heights 20-20, starts (36, 2)
+  from the front to our monument, way 3: cost 38, 39 steps, walked all the way; heights 20-20, starts (39, 3)

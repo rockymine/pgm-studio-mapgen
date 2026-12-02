@@ -1,0 +1,129 @@
+=== Alpine Mining ===
+playable box x -46..46 (93) z -184..328 (513); aspect 5.52
+columns: land 36269, water surface 11440 (24.0% of playable), void in box 2052
+terrain height (land): min 0, p10 12, median 27, p90 36, max 48
+middle z = 72.5
+  straight blue spawn -> blue A (own): 84
+  straight blue spawn -> blue B (own): 123
+  straight blue spawn -> red A (enemy): 419
+  straight blue spawn -> red B (enemy): 390
+  straight red spawn -> blue A (enemy): 419
+  straight red spawn -> blue B (enemy): 390
+  straight red spawn -> red A (own): 84
+  straight red spawn -> red B (own): 123
+fightable-ground shares (land only, % of columns: flat<=1/8 | gentle 1/8-1/4 | hillside 1/4-1 | cliff>1):
+  whole land                   n= 36269    6.6   16.3   59.3   17.8
+  middle |z-mid|<=40           n=  1949   16.5   28.9   54.5    0.0
+  path cells                   n=  2080    8.6   25.7   61.7    4.0
+  path band (path +-2)         n=  5534    7.2   24.6   63.7    4.5
+  off path >8 from path        n= 22153    6.3   12.8   55.0   25.9
+  blue A r<=12                 n=   448    5.6   23.9   54.0   16.5
+  blue A r<=24                 n=  1798    2.6   15.2   66.9   15.3
+  blue B r<=12                 n=   448   10.3   19.9   68.3    1.6
+  blue B r<=24                 n=  1804   12.0   23.4   56.8    7.8
+  red A r<=12                  n=   448    6.0   21.9   55.6   16.5
+  red A r<=24                  n=  1793    2.9   17.3   66.2   13.6
+  red B r<=12                  n=   448    9.6   24.3   65.2    0.9
+  red B r<=24                  n=  1804   11.6   22.2   56.8    9.4
+  blue spawn r<=20             n=   611   21.9   34.5   43.5    0.0
+  red spawn r<=20              n=   662   20.5   32.6   46.8    0.0
+connected flat <=1/8 patches of >= 64 cols (an 8x8 fight): 11, covering 3.0% of land; largest five 151, 151, 112, 110, 92
+connected <=1/4 patches of >= 64 cols (an 8x8 fight): 30, covering 20.3% of land; largest five 1028, 1028, 631, 631, 256
+hillside cells (slope>1/4): 27955 = 77% of land; falling across the map toward its nearer side: 50%; falling along the map (|gz|>|gx|): 41%
+transverse median-height profile (x:h) -46:14 -40:22 -34:26 -28:27 -22:28 -16:29 -10:31 -4:32 2:32 8:32 14:30 20:28 26:27 32:26 38:23 44:16
+  walked blue -> blue A: shortest 74 (on path 0%, swim 0); along paths 87 (on path 53%, swim 0), climb total 25
+  walked blue -> blue B: shortest 117 (on path 8%, swim 0); along paths 118 (on path 66%, swim 0), climb total 29
+  walked blue -> red A: shortest 439 (on path 2%, swim 49); along paths 477 (on path 43%, swim 44), climb total 133
+  walked blue -> red B: shortest 397 (on path 0%, swim 49); along paths 430 (on path 34%, swim 44), climb total 116
+  blue: land reachable on foot from spawn (up 1, down 4, swimming allowed): 99%
+  walked red -> blue A: shortest 439 (on path 2%, swim 50); along paths 476 (on path 42%, swim 45), climb total 137
+  walked red -> blue B: shortest 397 (on path 0%, swim 50); along paths 429 (on path 32%, swim 45), climb total 118
+  walked red -> red A: shortest 74 (on path 0%, swim 0); along paths 85 (on path 49%, swim 0), climb total 25
+  walked red -> red B: shortest 117 (on path 8%, swim 0); along paths 117 (on path 64%, swim 0), climb total 30
+  red: land reachable on foot from spawn (up 1, down 4, swimming allowed): 99%
+paths:
+  path area 2104 columns (5.8% of land), centre-line length ~888; width median 1.0, p25 1.0, p75 1.8, p90 3.0
+  centre-line junction clusters 34, end points 88
+  slope on path cells: median 0.321, p90 0.770; share <=1/8: 9%, <=1/4: 34%
+  route blue->red A along paths: 477 long; heading change per 10 blocks median 14 deg, p75 34, p90 47; rise per 40 median 3.0, p75 6.1, max 25; height 10..38; grade along the route over 8 blocks <=1/8 on 44% of its length, <=1/4 on 74%, >1/2 on 14%
+  route blue->red A shortest: 439 long; heading change per 10 blocks median 0 deg, p75 15, p90 33; rise per 40 median 2.5, p75 5.1, max 18; height 10..33; grade along the route over 8 blocks <=1/8 on 51% of its length, <=1/4 on 76%, >1/2 on 8%
+  route blue->red B along paths: 430 long; heading change per 10 blocks median 14 deg, p75 31, p90 40; rise per 40 median 3.0, p75 7.6, max 25; height 10..38; grade along the route over 8 blocks <=1/8 on 46% of its length, <=1/4 on 73%, >1/2 on 14%
+  route blue->red B shortest: 397 long; heading change per 10 blocks median 2 deg, p75 15, p90 34; rise per 40 median 2.2, p75 4.4, max 17; height 10..28; grade along the route over 8 blocks <=1/8 on 51% of its length, <=1/4 on 75%, >1/2 on 9%
+  route red->blue A along paths: 476 long; heading change per 10 blocks median 17 deg, p75 30, p90 50; rise per 40 median 2.9, p75 6.5, max 25; height 10..38; grade along the route over 8 blocks <=1/8 on 44% of its length, <=1/4 on 75%, >1/2 on 14%
+  route red->blue A shortest: 439 long; heading change per 10 blocks median 0 deg, p75 9, p90 34; rise per 40 median 2.3, p75 5.4, max 16; height 10..33; grade along the route over 8 blocks <=1/8 on 50% of its length, <=1/4 on 76%, >1/2 on 7%
+  route red->blue B along paths: 429 long; heading change per 10 blocks median 15 deg, p75 29, p90 44; rise per 40 median 2.9, p75 7.6, max 25; height 10..38; grade along the route over 8 blocks <=1/8 on 45% of its length, <=1/4 on 73%, >1/2 on 14%
+  route red->blue B shortest: 397 long; heading change per 10 blocks median 0 deg, p75 11, p90 33; rise per 40 median 2.0, p75 5.1, max 16; height 10..28; grade along the route over 8 blocks <=1/8 on 50% of its length, <=1/4 on 75%, >1/2 on 8%
+peaks (prominence on the 1-sigma smoothed terrain, land only):
+  counts by prominence: >=3: 24, >=5: 12, >=10: 4, >=20: 2
+  without spikes (upper half >= 9 cols): >=3: 18, >=5: 6, >=10: 2, >=20: 2
+  peak (-13,254) h 40 prom 33; upper half 11727 cols, 93 x 175 (x by z), elongation 1.9
+  peak (13,-110) h 40 prom 33; upper half 11726 cols, 93 x 175 (x by z), elongation 1.9
+  peak (-28,126) h 18 prom 7; upper half 43 cols, 8 x 9 (x by z), elongation 1.4
+  peak (28,18) h 18 prom 7; upper half 43 cols, 8 x 9 (x by z), elongation 1.4
+  peak (0,2) h 12 prom 5; upper half 10 cols, 3 x 5 (x by z), elongation 1.8
+  peak (0,142) h 12 prom 5; upper half 10 cols, 3 x 5 (x by z), elongation 1.8
+  peak (-25,80) h 12 prom 5; upper half 51 cols, 8 x 11 (x by z), elongation 1.5
+  peak (25,64) h 12 prom 5; upper half 51 cols, 8 x 11 (x by z), elongation 1.5
+  peak (-18,22) h 16 prom 5; upper half 142 cols, 19 x 13 (x by z), elongation 1.9
+  peak (18,122) h 16 prom 5; upper half 142 cols, 19 x 13 (x by z), elongation 1.9
+  peak (13,192) h 36 prom 4; upper half 447 cols, 31 x 27 (x by z), elongation 2.1
+  peak (-13,-48) h 36 prom 4; upper half 447 cols, 31 x 27 (x by z), elongation 2.1
+cliffs (a step >= 4 between neighbours, groups of >= 6 top cells): 26 groups, 422 top cells
+  drop within 2 blocks: median over groups 9, max 46; group length median 15
+  cliff at (24,-132): 36 top cells, drop median 22 max 27, top reachable on foot 92%, ground on top walkable (<=1/4) 1%
+  cliff at (-24,276): 36 top cells, drop median 22 max 27, top reachable on foot 92%, ground on top walkable (<=1/4) 1%
+  cliff at (-20,-94): 24 top cells, drop median 24 max 28, top reachable on foot 79%, ground on top walkable (<=1/4) 1%
+  cliff at (20,238): 24 top cells, drop median 24 max 28, top reachable on foot 79%, ground on top walkable (<=1/4) 1%
+  cliff at (-19,-60): 23 top cells, drop median 8 max 11, top reachable on foot 100%, ground on top walkable (<=1/4) 0%
+  cliff at (30,17): 23 top cells, drop median 10 max 17, top reachable on foot 0%, ground on top walkable (<=1/4) 17%
+  cliff at (-30,126): 23 top cells, drop median 10 max 17, top reachable on foot 0%, ground on top walkable (<=1/4) 17%
+  cliff at (19,204): 23 top cells, drop median 8 max 11, top reachable on foot 100%, ground on top walkable (<=1/4) 0%
+  cliff at (0,-139): 19 top cells, drop median 35 max 46, top reachable on foot 63%, ground on top walkable (<=1/4) 4%
+  cliff at (0,283): 19 top cells, drop median 35 max 46, top reachable on foot 63%, ground on top walkable (<=1/4) 4%
+monument surroundings:
+  blue A: monument y 32, ground ring y 28; level walkable area joined to it (+-2, slope<=1/4, within 40) 100 cols; within r16 higher by >=4: 5%, lower by >=4: 6%, range -28..20; path within 10: no
+  blue B: monument y 34, ground ring y 27; level walkable area joined to it (+-2, slope<=1/4, within 40) 205 cols; within r16 higher by >=4: 19%, lower by >=4: 2%, range -8..10; path within 10: no
+  red A: monument y 32, ground ring y 28; level walkable area joined to it (+-2, slope<=1/4, within 40) 100 cols; within r16 higher by >=4: 8%, lower by >=4: 4%, range -28..20; path within 10: no
+  red B: monument y 34, ground ring y 26; level walkable area joined to it (+-2, slope<=1/4, within 40) 206 cols; within r16 higher by >=4: 26%, lower by >=4: 2%, range -7..11; path within 10: no
+water:
+  water body 11197 cols, x -46..46, z -35..179; width median 11, p90 22; surface y 10
+  water body 43 cols, x 20..28, z -138..-129; width median 1, p90 2; surface y 13
+  water body 43 cols, x -28..-20, z 273..282; width median 1, p90 2; surface y 13
+  water body 33 cols, x 1..9, z -102..-89; width median 1, p90 2; surface y 36
+  bridged/covered water columns 962; of them path 30
+  decks walked over water (bridges, >= 4 cols): 22: (-7,-12) 4 cols 2x3; (26,0) 43 cols 2x22; (-1,-4) 5 cols 3x3; (0,3) 16 cols 3x10; (29,11) 4 cols 2x2; (0,15) 8 cols 3x5; (12,15) 9 cols 3x3; (15,14) 7 cols 3x3; (9,33) 6 cols 5x3; (-1,40) 8 cols 2x6; (0,45) 4 cols 3x2; (0,98) 4 cols 3x2; (0,103) 8 cols 2x6; (-10,110) 6 cols 5x3
+  route blue->red A along paths enters water 4 times, swims 44 blocks in all
+  route blue->red B along paths enters water 4 times, swims 44 blocks in all
+  route red->blue A along paths enters water 4 times, swims 45 blocks in all
+  route red->blue B along paths enters water 4 times, swims 45 blocks in all
+caves (walkable air >= 2 high at least 3 below terrain, not under a building):
+  cave 1097 cols, x -16..18, z -161..-101, floor y median 9 (terrain 37), air volume 8218, ores/precious in those columns 1560; entrances 1: (0,-161) 69 from red A, 43 from a spawn
+  cave 1097 cols, x -18..16, z 245..305, floor y median 9 (terrain 37), air volume 8218, ores/precious in those columns 1560; entrances 1: (-1,304) 68 from blue A, 46 from a spawn
+  cave 237 cols, x 7..32, z -47..-18, floor y median 20 (terrain 29), air volume 1417, ores/precious in those columns 45; entrances 5: (11,-48) 24 from red B, 138 from a spawn; (13,-44) 27 from red B, 142 from a spawn; (15,-44) 27 from red B, 143 from a spawn; (33,-32) 39 from red B, 161 from a spawn; (27,-18) 52 from red B, 171 from a spawn
+  cave 237 cols, x -32..-7, z 162..191, floor y median 20 (terrain 29), air volume 1417, ores/precious in those columns 45; entrances 5: (-28,161) 54 from blue B, 174 from a spawn; (-33,176) 40 from blue B, 163 from a spawn; (-15,188) 27 from blue B, 144 from a spawn; (-13,188) 28 from blue B, 143 from a spawn; (-11,191) 26 from blue B, 140 from a spawn
+  cave 125 cols, x -6..4, z -30..-12, floor y median 12 (terrain 31), air volume 617, ores/precious in those columns 14; entrances 3: (-7,-28) 51 from red B, 151 from a spawn; (-6,-26) 52 from red B, 153 from a spawn; (-1,-12) 62 from red B, 168 from a spawn
+  cave 125 cols, x -4..6, z 156..174, floor y median 12 (terrain 31), air volume 617, ores/precious in those columns 14; entrances 3: (0,155) 63 from blue B, 171 from a spawn; (5,169) 53 from blue B, 156 from a spawn; (7,172) 51 from blue B, 152 from a spawn
+  cave 113 cols, x -23..-15, z -62..-39, floor y median 24 (terrain 34), air volume 652, ores/precious in those columns 19; entrances 2: (-19,-60) 35 from red A, 117 from a spawn; (-21,-43) 51 from red B, 134 from a spawn
+  cave 113 cols, x 15..23, z 183..206, floor y median 24 (terrain 34), air volume 652, ores/precious in those columns 19; entrances 2: (20,186) 50 from blue B, 136 from a spawn; (18,203) 37 from blue A, 120 from a spawn
+  cave 95 cols, x 18..30, z -146..-121, floor y median 31 (terrain 37), air volume 713, ores/precious in those columns 2; entrances 7: (22,-147) 67 from red A, 69 from a spawn; (25,-147) 69 from red A, 71 from a spawn; (25,-136) 61 from red A, 76 from a spawn; (20,-134) 56 from red A, 73 from a spawn; (21,-131) 55 from red A, 76 from a spawn; (25,-130) 57 from red A, 80 from a spawn; (24,-122) 51 from red A, 84 from a spawn
+  cave 95 cols, x -30..-18, z 265..290, floor y median 31 (terrain 37), air volume 713, ores/precious in those columns 2; entrances 7: (-25,265) 51 from blue B, 87 from a spawn; (-26,273) 57 from blue A, 83 from a spawn; (-22,274) 55 from blue A, 79 from a spawn; (-26,279) 61 from blue A, 79 from a spawn; (-20,277) 55 from blue A, 75 from a spawn; (-25,290) 68 from blue A, 73 from a spawn; (-23,290) 67 from blue A, 71 from a spawn
+  cave 27 cols, x 8..17, z -83..-75, floor y median 20 (terrain 31), air volume 130, ores/precious in those columns 0; entrances 2: (17,-79) 11 from red B, 112 from a spawn; (10,-78) 15 from red B, 110 from a spawn
+  cave 27 cols, x -17..-8, z 219..227, floor y median 20 (terrain 31), air volume 130, ores/precious in those columns 0; entrances 2: (-11,221) 12 from blue B, 113 from a spawn; (-18,222) 8 from blue B, 115 from a spawn
+  cave footprint total 3388 cols (9.3% of land)
+structures meeting terrain (built footprint >= 12 cols):
+  38 buildings; terrain range under footprint median 11; ring (1-4 out) range median 9, ring rises above footprint median 4, falls below 1; ring hillside share median 73%
+  buildings with terrain >= 3 above the footprint on some side: 89%; on a level footprint (range <= 1): 0%
+   building 598 cols at (15,-65): footprint terrain range 17, ring range 17 (+7/-10), ring hillside 46%
+   building 598 cols at (-15,209): footprint terrain range 17, ring range 17 (+7/-10), ring hillside 46%
+   building 185 cols at (28,10): footprint terrain range 26, ring range 15 (+13/-2), ring hillside 87%
+   building 185 cols at (-28,133): footprint terrain range 26, ring range 15 (+13/-2), ring hillside 87%
+   building 141 cols at (-20,-83): footprint terrain range 18, ring range 42 (+19/-23), ring hillside 73%
+   building 141 cols at (20,227): footprint terrain range 18, ring range 42 (+19/-23), ring hillside 73%
+   building 123 cols at (13,20): footprint terrain range 6, ring range 4 (+3/-1), ring hillside 36%
+   building 123 cols at (-13,123): footprint terrain range 6, ring range 4 (+3/-1), ring hillside 37%
+   building 114 cols at (-11,-169): footprint terrain range 5, ring range 9 (+6/-3), ring hillside 73%
+   building 114 cols at (11,313): footprint terrain range 5, ring range 9 (+6/-3), ring hillside 73%
+   building 109 cols at (-40,-176): footprint terrain range 3, ring range 5 (+3/-2), ring hillside 46%
+   building 109 cols at (40,320): footprint terrain range 3, ring range 5 (+3/-2), ring hillside 47%
+path ends (centre line, spurs < 6 pruned) and what lies within reach of each:
+  building: 15, spawn: 3 (of 18; first match in the order monument, spawn, building, cave entrance, water, edge)

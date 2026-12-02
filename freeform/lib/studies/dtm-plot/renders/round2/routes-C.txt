@@ -1,0 +1,13 @@
+C  Terrace: board turned about (33.0, -19.5); defenders 30, attackers 258
+  out of spawn to the front, way 1: cost 64, 63 steps, 1 drops, 2 blocks bridged in a build zone; heights 7-28, ends (39, 3)
+  out of spawn to the front, way 2: cost 72, 73 steps, walked all the way; heights 14-25, ends (46, 0)
+  out of spawn to the front, way 3: cost 76, 61 steps, 9 blocks bridged in a build zone; heights 7-20, ends (29, 3)
+  out of spawn to the front, way 4: cost 72, 57 steps, 9 blocks bridged in a build zone; heights 7-20, ends (35, 3)
+  out of spawn to the front, way 5: cost 92, 93 steps, walked all the way; heights 14-16, ends (20, 0)
+  out of spawn to the front, way 6: cost 79, 80 steps, walked all the way; heights 14-25, ends (44, 1)
+  from the front to our monument, way 1: cost 24, 23 steps, 1 drops, 2 blocks bridged in a build zone; heights 7-28, starts (39, 3)
+  from the front to our monument, way 2: cost 30, 15 steps, 9 blocks bridged in a build zone; heights 7-20, starts (33, 4)
+  from the front to our monument, way 3: cost 31, 16 steps, 9 blocks bridged in a build zone; heights 7-20, starts (27, 3)
+  from the front to our monument, way 4: cost 36, 21 steps, 9 blocks bridged in a build zone; heights 7-20, starts (24, 2)
+  from the front to our monument, way 5: cost 39, 40 steps, walked all the way; heights 14-25, starts (46, 0)
+  from the front to our monument, way 6: cost 43, 44 steps, walked all the way; heights 14-20, starts (20, 0)

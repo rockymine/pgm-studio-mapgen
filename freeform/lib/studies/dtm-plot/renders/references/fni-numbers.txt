@@ -1,0 +1,40 @@
+=== Fire and Ice (author's half + turned copy) ===
+whole (half + turned copy): x -15..134 (150), z -56..229 (286); aspect 1.91; columns with blocks 24700, empty in box 18200
+author's half x -15..104, z -56..101: columns with blocks 12823
+slope classes by the top colour (% of that colour's columns: flat<=1/8 | gentle | hillside | >1), median slope, height range:
+  mountain (light blue)              n= 2211    1.3   13.0   47.1   38.6   median 0.75, y 25..78 (median 58)
+  flatter (yellow)                   n= 2057    8.1   12.4   51.7   27.9   median 0.66, y 24..61 (median 43)
+  floor (light grey, below y 40)     n= 4294   13.4   26.1   43.2   17.3   median 0.30, y 13..30 (median 22)
+  retaining wall (lime/green)        n=  607    0.0    0.0   13.0   87.0   median 1.62, y 16..42 (median 31)
+  pit ramp (purple)                  n=  252    4.8    6.0   63.5   25.8   median 0.60, y 16..22 (median 18)
+  opening (magenta)                  n=   38    0.0    0.0    2.6   97.4   median 2.27, y 2..17 (median 6)
+  building (stone family, roofs)     n= 3364    9.7    6.4   32.2   51.7   median 1.07, y 0..91 (median 57)
+  all terrain colours                n= 9459    8.3   17.7   44.4   29.6
+connected flat <=1/8 terrain patches >= 64 cols: 3, covering 4.8% of terrain; largest five 274, 100, 84, 51, 49
+connected <=1/4 terrain patches >= 64 cols: 6, covering 22.4% of terrain; largest five 1155, 298, 202, 173, 159
+terrain peaks (no spikes): >=3: 8, >=5: 8, >=10: 7, >=20: 3
+  peak (9,-45) h 78 prom 74; upper half 2967 cols, 101 x 69, elongation 2.2
+  peak (7,42) h 56 prom 34; upper half 334 cols, 29 x 20, elongation 1.3
+  peak (97,101) h 36 prom 32; upper half 219 cols, 24 x 18, elongation 1.3
+  peak (101,-50) h 68 prom 19; upper half 473 cols, 27 x 25, elongation 1.1
+  peak (34,3) h 38 prom 13; upper half 10 cols, 1 x 10, elongation 3027.7
+  peak (100,14) h 39 prom 12; upper half 274 cols, 25 x 16, elongation 1.9
+  peak (32,22) h 29 prom 10; upper half 12 cols, 1 x 12, elongation 3605.6
+  peak (31,36) h 37 prom 6; upper half 11 cols, 1 x 11, elongation 3316.6
+bunker (largest built footprint): 2519 cols, x -15..53, z -22..47; roof/top y median 59
+  terrain/ground touching the bunker outline (1 out): 251 cols; height y p10 17, median 23, p90 51; share at or above y 40 (bunker buried to mid-height or more): 19%, at y 20-26 (open at the ground floor y 23): 59%
+  side east (+x, valley) : 143 cols, touching ground y median 22, range 16..32
+  side north (-z)        : 43 cols, touching ground y median 50, range 23..67
+  side south (+z)        : 65 cols, touching ground y median 24, range 16..52
+  terrain within 6 of the bunker: slope classes 9%  9%  33%  49%; height range 16..72
+purple pit ahead of the core: 252 cols visible from above, x 32..52, z 22..33; floor y 16, top of ramp y 22
+  ground within 4 of the pit: y median 22, p10 21, p90 22  -> pit depth below its rim ~6
+  pit floor along x at z=27: 32:16 34:16 36:16 38:16 40:17 42:18 44:19 46:20 48:21 50:22 52:22
+wool lane floor (white, under cover): 1384 cols, x 58..100, z -22..53, y 3..15
+  lane floor along z at x=94: -20:5 -16:5 -12:6 -8:6 -4:6 4:4 8:4 12:4 16:5 20:5 24:6 28:7 32:9 36:11 40:12 44:14 48:15 52:15
+  lane floor along z at x=98: -8:6 -4:6 0:6 4:5 8:5 12:5 16:5 20:5 24:6 28:8 32:9 36:11 40:14 44:15 48:15
+  lane floor along x at z=-16: 58:9 62:9 70:9 74:9 78:7 82:6 86:6 90:5 94:5
+  ground around the lane corner (97,53) where the lane surfaces: y median 16, range 15..16
+  retaining wall (lime/green): columns with a step >= 4 to a neighbour 118, step median 5, max 10
+  mountain (light blue): columns with a step >= 4 to a neighbour 41, step median 6, max 26
+  flatter (yellow): columns with a step >= 4 to a neighbour 14, step median 4, max 6

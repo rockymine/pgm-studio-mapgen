@@ -1,0 +1,22 @@
+E  Split level: own 34, enemy 130, ratio 3.8, platform 15 centred True, narrow 0, loose stairs 0, dead 0
+   enemy way 1: 130, walked all the way; heights 20-26
+   enemy way 2: 131, walked all the way; heights 20-26
+   enemy way 3: 155, 8 blocks bridged over open void; heights 14-26
+   enemy way 4: 167, 7 blocks bridged over open void; heights 20-26
+   enemy way 5: 168, 1 jumps, 4 blocks bridged over open void; heights 14-26
+   enemy way 6: 183, 3 blocks bridged over open void; heights 14-26
+   our way out 1: 71, walked all the way; heights 20-26
+   our way out 2: 71, walked all the way; heights 20-26
+   our way out 3: 72, 1 jumps, 2 blocks bridged over open void; heights 14-26
+   our way out 4: 76, walked all the way; heights 20-26
+F  Bowl: own 31, enemy 120, ratio 3.9, platform 25 centred True, narrow 0, loose stairs 0, dead 0
+   enemy way 1: 120, 1 drops, 2 blocks bridged in a build zone; heights 14-26
+   enemy way 2: 122, 1 drops, 2 blocks bridged over open void; heights 14-26
+   enemy way 3: 130, 1 drops; heights 14-26
+   enemy way 4: 134, 1 drops, 1 jumps; heights 14-26
+   enemy way 5: 140, 2 drops; heights 14-26
+   enemy way 6: 162, walked all the way; heights 14-26
+   our way out 1: 69, 2 blocks bridged in a build zone; heights 14-26
+   our way out 2: 71, 2 blocks bridged over open void; heights 14-26
+   our way out 3: 73, walked all the way; heights 19-26
+   our way out 4: 73, walked all the way; heights 14-26

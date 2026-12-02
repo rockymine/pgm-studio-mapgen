@@ -1,0 +1,44 @@
+plot A: 1784 columns, 42 plants of ground cover
+  added A: flight x 13-17, z 13-22, 20 to 25, rising south, 5 wide, 10 long (50 columns)
+  added A: flight x 45-49, z 13-22, 20 to 25, rising south, 5 wide, 10 long (50 columns)
+  tops: 2:0 459, 98:0 371, 3:1 160, 1:0 157, 3:0 144, 5:0 114, 4:0 112, 1:5 66, 17:8 64, 53:2 50, 1:6 46, 3:2 41
+  rise 20->22 between floor/stair: 4 cell edges
+  rise 20->23 between floor/stair: 4 cell edges
+  rise 20->24 between floor/stair: 4 cell edges
+  rise 20->25 between floor/plaza: 16 cell edges
+  rise 20->25 between floor/stair: 14 cell edges
+  rise 21->25 between plaza/stair: 4 cell edges
+  rise 22->25 between plaza/stair: 4 cell edges
+  rise 23->25 between plaza/stair: 4 cell edges
+plot B: 1828 columns, 61 plants of ground cover
+  tops: 2:0 623, 98:0 438, 1:0 227, 1:5 181, 4:0 102, 3:1 101, 3:0 71, 1:6 65, 3:2 19, 48:0 1
+plot C: 1733 columns, 65 plants of ground cover
+  passage C: kept 165 air blocks in 33 columns, x 40-42, z 10-20, y 21-25
+  tops: 2:0 577, 98:0 238, 3:1 181, 3:0 175, 1:5 156, 1:0 95, 4:0 67, 5:0 56, 53:0 50, 53:2 50, 17:8 31, 1:6 28, 3:2 23, 48:0 5, 53:3 1
+  rise 14->20 between floor/plaza: 3 cell edges
+  rise 14->28 between floor/plaza: 12 cell edges
+  rise 15->20 between plaza/stair: 1 cell edges
+  rise 15->28 between plaza/stair: 1 cell edges
+  rise 16->28 between plaza/stair: 1 cell edges
+  rise 17->20 between floor/plaza: 2 cell edges
+  rise 17->28 between plaza/stair: 1 cell edges
+  rise 18->20 between floor/plaza: 2 cell edges
+  rise 18->28 between plaza/stair: 1 cell edges
+  rise 19->28 between plaza/stair: 1 cell edges
+  rise 20->25 between floor/plaza: 6 cell edges
+  rise 20->28 between plaza/plaza: 7 cell edges
+  rise 20->28 between plaza/stair: 1 cell edges
+  rise 21->25 between floor/stair: 1 cell edges
+  rise 21->28 between plaza/stair: 2 cell edges
+  rise 22->25 between floor/stair: 1 cell edges
+  rise 22->28 between plaza/stair: 2 cell edges
+  rise 23->25 between floor/stair: 1 cell edges
+  rise 23->28 between plaza/stair: 2 cell edges
+  rise 24->28 between plaza/stair: 2 cell edges
+  rise 25->28 between lane/plaza: 2 cell edges
+  rise 25->28 between plaza/stair: 1 cell edges
+plot D: 1536 columns, 26 plants of ground cover
+  tops: 2:0 570, 3:0 205, 3:1 189, 98:0 160, 5:0 110, 1:5 72, 17:8 66, 1:0 51, 4:0 42, 3:2 28, 1:6 28, 17:4 15
+  rise 20->24 between floor/plaza: 11 cell edges
+  rise 21->24 between floor/plaza: 2 cell edges
+  rise 22->24 between floor/plaza: 2 cell edges

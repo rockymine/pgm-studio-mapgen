@@ -1,0 +1,199 @@
+{
+ "A": {
+  "monument": {
+   "blocks": 3,
+   "materials": {
+    "obsidian": 3
+   },
+   "min": [
+    31,
+    30,
+    18
+   ]
+  },
+  "middle": [
+   31.0,
+   -11.0
+  ],
+  "spawn": [
+   31,
+   50
+  ],
+  "entries": {
+   "post at 7 0": [
+    7,
+    0
+   ],
+   "post at 56 0": [
+    56,
+    0
+   ]
+  },
+  "cells": {
+   "void": 1940,
+   "floor": 792,
+   "build": 372,
+   "plaza": 486,
+   "lane": 256,
+   "spawn": 250
+  },
+  "floor_heights": {
+   "14": 372,
+   "20": 792,
+   "25": 992
+  },
+  "own_walk": 32.2,
+  "attackers": {
+   "post at 7 0": Infinity,
+   "post at 56 0": Infinity
+  }
+ },
+ "B": {
+  "monument": {
+   "blocks": 3,
+   "materials": {
+    "obsidian": 3
+   },
+   "min": [
+    11,
+    24,
+    7
+   ]
+  },
+  "middle": [
+   44.5,
+   -17.0
+  ],
+  "spawn": [
+   28,
+   44
+  ],
+  "entries": {
+   "post at 57 0": [
+    57,
+    0
+   ]
+  },
+  "cells": {
+   "void": 2268,
+   "plaza": 780,
+   "floor": 760,
+   "spawn": 288
+  },
+  "floor_heights": {
+   "20": 1828
+  },
+  "own_walk": 46.4,
+  "attackers": {
+   "post at 57 0": 46.4
+  }
+ },
+ "C": {
+  "monument": {
+   "blocks": 27,
+   "materials": {
+    "emerald": 27
+   },
+   "min": [
+    29,
+    24,
+    21
+   ]
+  },
+  "middle": [
+   32.5,
+   -20.0
+  ],
+  "spawn": [
+   32,
+   56
+  ],
+  "entries": {
+   "post at 31 0": [
+    31,
+    0
+   ]
+  },
+  "cells": {
+   "void": 2187,
+   "floor": 894,
+   "stair": 120,
+   "build": 176,
+   "plaza": 446,
+   "spawn": 120,
+   "lane": 153
+  },
+  "floor_heights": {
+   "7": 176,
+   "14": 798,
+   "15": 15,
+   "16": 258,
+   "17": 18,
+   "18": 18,
+   "19": 18,
+   "20": 351,
+   "21": 10,
+   "22": 10,
+   "23": 10,
+   "24": 10,
+   "25": 112,
+   "28": 105
+  },
+  "own_walk": 32.8,
+  "attackers": {
+   "post at 31 0": 53.000000000000014
+  }
+ },
+ "D": {
+  "monument": {
+   "blocks": 20,
+   "materials": {
+    "end stone": 20
+   },
+   "min": [
+    8,
+    28,
+    32
+   ]
+  },
+  "middle": [
+   55.0,
+   9.5
+  ],
+  "spawn": [
+   32,
+   56
+  ],
+  "entries": {
+   "lane": [
+    31,
+    0
+   ],
+   "west edge": [
+    1,
+    0
+   ]
+  },
+  "cells": {
+   "void": 2102,
+   "floor": 621,
+   "plaza": 223,
+   "spawn": 120,
+   "build": 458,
+   "lane": 572
+  },
+  "floor_heights": {
+   "14": 458,
+   "20": 803,
+   "21": 37,
+   "22": 49,
+   "23": 71,
+   "24": 576
+  },
+  "own_walk": 40.599999999999994,
+  "attackers": {
+   "lane": Infinity,
+   "west edge": Infinity
+  }
+ }
+}

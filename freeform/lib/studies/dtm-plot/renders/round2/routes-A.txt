@@ -1,0 +1,10 @@
+A  Forecourt: board turned about (31.5, -10.5); defenders 36, attackers 186
+  out of spawn to the front, way 1: cost 45, 46 steps, walked all the way; heights 25-25, ends (34, 12)
+  out of spawn to the front, way 2: cost 46, 47 steps, walked all the way; heights 25-25, ends (29, 12)
+  out of spawn to the front, way 3: cost 62, 63 steps, 1 drops; heights 20-25, ends (47, 6)
+  out of spawn to the front, way 4: cost 66, 66 steps, 1 drops; heights 20-25, ends (15, 5)
+  out of spawn to the front, way 5: cost 52, 53 steps, walked all the way; heights 25-25, ends (31, 12)
+  out of spawn to the front, way 6: cost 66, 67 steps, 1 drops; heights 20-25, ends (48, 5)
+  from the front to our monument, way 1: cost 3, 4 steps, walked all the way; heights 25-25, starts (29, 12)
+  from the front to our monument, way 2: cost 3, 4 steps, walked all the way; heights 25-25, starts (30, 12)
+  from the front to our monument, way 3: cost 6, 7 steps, walked all the way; heights 25-25, starts (34, 12)

@@ -1,0 +1,137 @@
+=== Alpine Mining II ===
+playable box x -46..46 (93) z -257..220 (478); aspect 5.14
+columns: land 35882, water surface 8572 (19.3% of playable), void in box 4430
+terrain height (land): min 1, p10 11, median 27, p90 39, max 63
+middle z = -18.0
+  straight green spawn -> green Hill (own): 65
+  straight green spawn -> green River (own): 37
+  straight green spawn -> orange Hill (enemy): 313
+  straight green spawn -> orange River (enemy): 274
+  straight orange spawn -> green Hill (enemy): 312
+  straight orange spawn -> green River (enemy): 274
+  straight orange spawn -> orange Hill (own): 66
+  straight orange spawn -> orange River (own): 37
+fightable-ground shares (land only, % of columns: flat<=1/8 | gentle 1/8-1/4 | hillside 1/4-1 | cliff>1):
+  whole land                   n= 35882   11.7   19.5   56.7   12.0
+  middle |z-mid|<=40           n=  2804   48.3   45.8    5.9    0.0
+  path cells                   n=  6663   17.9   32.4   48.1    1.5
+  path band (path +-2)         n= 11990   15.8   27.5   53.1    3.7
+  off path >8 from path        n= 11801    9.1   13.1   59.8   18.0
+  green Hill r<=12             n=   448    8.3   25.4   48.2   18.1
+  green Hill r<=24             n=  1703    3.4   19.7   65.7   11.2
+  green River r<=12            n=   421   12.4   25.2   62.5    0.0
+  green River r<=24            n=  1496    7.2   18.6   67.4    6.8
+  orange Hill r<=12            n=   448    8.3   22.8   51.6   17.4
+  orange Hill r<=24            n=  1691    3.7   19.2   66.0   11.1
+  orange River r<=12           n=   437   11.7   24.0   64.3    0.0
+  orange River r<=24           n=  1497    7.1   18.0   68.1    6.7
+  green spawn r<=20            n=   844    5.1    9.7   63.7   21.4
+  orange spawn r<=20           n=   805    4.8    9.9   64.3   20.9
+connected flat <=1/8 patches of >= 64 cols (an 8x8 fight): 10, covering 4.4% of land; largest five 273, 269, 170, 170, 135
+connected <=1/4 patches of >= 64 cols (an 8x8 fight): 28, covering 28.6% of land; largest five 1410, 1404, 1067, 1067, 505
+hillside cells (slope>1/4): 24665 = 69% of land; falling across the map toward its nearer side: 10%; falling along the map (|gz|>|gx|): 55%
+transverse median-height profile (x:h) -46:31 -40:29 -34:30 -28:28 -22:28 -16:25 -10:24 -4:25 2:25 8:25 14:25 20:28 26:29 32:29 38:30 44:31
+  walked green -> green Hill: shortest 60 (on path 16%, swim 0); along paths 65 (on path 65%, swim 0), climb total 18
+  walked green -> green River: shortest 22 (on path 17%, swim 0); along paths 23 (on path 38%, swim 0), climb total 14
+  walked green -> orange Hill: shortest 330 (on path 14%, swim 37); along paths 357 (on path 65%, swim 35), climb total 83
+  walked green -> orange River: shortest 286 (on path 13%, swim 41); along paths 315 (on path 57%, swim 35), climb total 73
+  green: land reachable on foot from spawn (up 1, down 4, swimming allowed): 99%
+  walked orange -> green Hill: shortest 329 (on path 14%, swim 39); along paths 356 (on path 64%, swim 35), climb total 84
+  walked orange -> green River: shortest 285 (on path 12%, swim 43); along paths 325 (on path 62%, swim 35), climb total 75
+  walked orange -> orange Hill: shortest 61 (on path 15%, swim 0); along paths 67 (on path 67%, swim 0), climb total 18
+  walked orange -> orange River: shortest 23 (on path 22%, swim 0); along paths 22 (on path 39%, swim 0), climb total 14
+  orange: land reachable on foot from spawn (up 1, down 4, swimming allowed): 99%
+paths:
+  path area 6669 columns (18.6% of land), centre-line length ~1366; width median 3.5, p25 1.8, p75 5.0, p90 5.3
+  centre-line junction clusters 30, end points 54
+  slope on path cells: median 0.249, p90 0.609; share <=1/8: 18%, <=1/4: 50%
+  route green->orange Hill along paths: 357 long; heading change per 10 blocks median 23 deg, p75 37, p90 44; rise per 40 median 4.9, p75 8.9, max 21; height 8..38; grade along the route over 8 blocks <=1/8 on 49% of its length, <=1/4 on 75%, >1/2 on 10%
+  route green->orange Hill shortest: 330 long; heading change per 10 blocks median 5 deg, p75 20, p90 35; rise per 40 median 5.0, p75 9.6, max 23; height 8..39; grade along the route over 8 blocks <=1/8 on 50% of its length, <=1/4 on 61%, >1/2 on 16%
+  route green->orange River along paths: 315 long; heading change per 10 blocks median 22 deg, p75 35, p90 44; rise per 40 median 5.0, p75 8.9, max 21; height 8..34; grade along the route over 8 blocks <=1/8 on 55% of its length, <=1/4 on 75%, >1/2 on 10%
+  route green->orange River shortest: 286 long; heading change per 10 blocks median 6 deg, p75 21, p90 34; rise per 40 median 4.9, p75 9.8, max 23; height 8..39; grade along the route over 8 blocks <=1/8 on 53% of its length, <=1/4 on 67%, >1/2 on 15%
+  route orange->green Hill along paths: 356 long; heading change per 10 blocks median 21 deg, p75 35, p90 45; rise per 40 median 4.8, p75 9.0, max 21; height 8..39; grade along the route over 8 blocks <=1/8 on 48% of its length, <=1/4 on 76%, >1/2 on 10%
+  route orange->green Hill shortest: 329 long; heading change per 10 blocks median 7 deg, p75 16, p90 35; rise per 40 median 5.0, p75 9.6, max 23; height 8..39; grade along the route over 8 blocks <=1/8 on 50% of its length, <=1/4 on 61%, >1/2 on 16%
+  route orange->green River along paths: 325 long; heading change per 10 blocks median 21 deg, p75 34, p90 45; rise per 40 median 3.6, p75 8.8, max 21; height 8..33; grade along the route over 8 blocks <=1/8 on 54% of its length, <=1/4 on 77%, >1/2 on 10%
+  route orange->green River shortest: 285 long; heading change per 10 blocks median 9 deg, p75 23, p90 29; rise per 40 median 5.0, p75 9.0, max 23; height 8..39; grade along the route over 8 blocks <=1/8 on 53% of its length, <=1/4 on 67%, >1/2 on 15%
+peaks (prominence on the 1-sigma smoothed terrain, land only):
+  counts by prominence: >=3: 14, >=5: 10, >=10: 6, >=20: 2
+  without spikes (upper half >= 9 cols): >=3: 14, >=5: 10, >=10: 6, >=20: 2
+  peak (20,-257) h 63 prom 57; upper half 2349 cols, 50 x 105 (x by z), elongation 2.6
+  peak (-20,220) h 63 prom 57; upper half 2344 cols, 50 x 105 (x by z), elongation 2.6
+  peak (-46,152) h 54 prom 19; upper half 132 cols, 11 x 19 (x by z), elongation 1.7
+  peak (46,-189) h 54 prom 19; upper half 132 cols, 11 x 19 (x by z), elongation 1.7
+  peak (-46,-231) h 45 prom 16; upper half 854 cols, 31 x 64 (x by z), elongation 3.2
+  peak (46,194) h 45 prom 16; upper half 852 cols, 31 x 64 (x by z), elongation 3.2
+  peak (44,-96) h 32 prom 8; upper half 476 cols, 30 x 20 (x by z), elongation 1.6
+  peak (-44,59) h 32 prom 8; upper half 476 cols, 30 x 20 (x by z), elongation 1.6
+  peak (-5,69) h 29 prom 7; upper half 51 cols, 9 x 8 (x by z), elongation 1.2
+  peak (5,-106) h 29 prom 7; upper half 51 cols, 9 x 8 (x by z), elongation 1.2
+  peak (-2,-119) h 26 prom 3; upper half 10 cols, 3 x 4 (x by z), elongation 1.3
+  peak (2,82) h 26 prom 3; upper half 10 cols, 3 x 4 (x by z), elongation 1.3
+cliffs (a step >= 4 between neighbours, groups of >= 6 top cells): 72 groups, 1018 top cells
+  drop within 2 blocks: median over groups 8, max 34; group length median 14
+  cliff at (40,-38): 34 top cells, drop median 11 max 11, top reachable on foot 0%, ground on top walkable (<=1/4) 100%
+  cliff at (-40,1): 34 top cells, drop median 11 max 11, top reachable on foot 0%, ground on top walkable (<=1/4) 100%
+  cliff at (-33,-128): 23 top cells, drop median 18 max 20, top reachable on foot 87%, ground on top walkable (<=1/4) 10%
+  cliff at (40,-107): 23 top cells, drop median 21 max 23, top reachable on foot 91%, ground on top walkable (<=1/4) 8%
+  cliff at (-40,70): 23 top cells, drop median 21 max 23, top reachable on foot 91%, ground on top walkable (<=1/4) 8%
+  cliff at (33,91): 23 top cells, drop median 18 max 20, top reachable on foot 91%, ground on top walkable (<=1/4) 14%
+  cliff at (41,-164): 22 top cells, drop median 13 max 15, top reachable on foot 100%, ground on top walkable (<=1/4) 0%
+  cliff at (17,-99): 22 top cells, drop median 8 max 10, top reachable on foot 100%, ground on top walkable (<=1/4) 0%
+  cliff at (-17,62): 22 top cells, drop median 8 max 10, top reachable on foot 100%, ground on top walkable (<=1/4) 0%
+  cliff at (-41,127): 22 top cells, drop median 13 max 15, top reachable on foot 100%, ground on top walkable (<=1/4) 0%
+monument surroundings:
+  green Hill: monument y 43, ground ring y 38; level walkable area joined to it (+-2, slope<=1/4, within 40) 184 cols; within r16 higher by >=4: 0%, lower by >=4: 45%, range -24..1; path within 10: yes
+  green River: monument y 24, ground ring y 20; level walkable area joined to it (+-2, slope<=1/4, within 40) 54 cols; within r16 higher by >=4: 17%, lower by >=4: 1%, range -4..10; path within 10: yes
+  orange Hill: monument y 43, ground ring y 38; level walkable area joined to it (+-2, slope<=1/4, within 40) 183 cols; within r16 higher by >=4: 0%, lower by >=4: 48%, range -24..1; path within 10: yes
+  orange River: monument y 24, ground ring y 19; level walkable area joined to it (+-2, slope<=1/4, within 40) 54 cols; within r16 higher by >=4: 28%, lower by >=4: 0%, range -4..10; path within 10: yes
+water:
+  water body 3406 cols, x -39..39, z -67..30; width median 19, p90 35; surface y 8
+  water body 1237 cols, x -46..16, z -83..-38; width median 9, p90 19; surface y 8
+  water body 1237 cols, x -16..46, z 1..46; width median 9, p90 21; surface y 8
+  water body 502 cols, x -6..22, z -137..-75; width median 5, p90 6; surface y 19
+  bridged/covered water columns 316; of them path 6
+  decks walked over water (bridges, >= 4 cols): 14: (24,-217) 6 cols 3x2; (-4,-73) 6 cols 3x2; (40,-57) 18 cols 4x5; (40,-49) 16 cols 4x5; (40,-42) 12 cols 4x4; (40,-35) 16 cols 4x5; (40,-28) 12 cols 4x4; (-41,-10) 12 cols 4x4; (-41,-2) 16 cols 4x5; (-41,4) 12 cols 4x4; (-41,12) 16 cols 4x5; (-41,19) 18 cols 4x5; (4,35) 6 cols 3x2; (-24,179) 6 cols 3x2
+  route green->orange Hill along paths enters water 2 times, swims 35 blocks in all
+  route green->orange River along paths enters water 2 times, swims 35 blocks in all
+  route orange->green Hill along paths enters water 2 times, swims 35 blocks in all
+  route orange->green River along paths enters water 2 times, swims 35 blocks in all
+caves (walkable air >= 2 high at least 3 below terrain, not under a building):
+  cave 1016 cols, x 11..45, z -215..-133, floor y median 9 (terrain 33), air volume 5418, ores/precious in those columns 3069; entrances 4: (23,-214) 53 from orange Hill, 53 from a spawn; (33,-188) 51 from orange River, 26 from a spawn; (15,-186) 36 from orange Hill, 35 from a spawn; (20,-153) 14 from orange River, 25 from a spawn
+  cave 1016 cols, x -45..-11, z 96..178, floor y median 9 (terrain 33), air volume 5418, ores/precious in those columns 3069; entrances 4: (-21,115) 14 from green River, 24 from a spawn; (-16,148) 38 from green Hill, 32 from a spawn; (-33,151) 51 from green River, 24 from a spawn; (-24,177) 54 from green Hill, 52 from a spawn
+  cave 791 cols, x -8..38, z -257..-202, floor y median 17 (terrain 39), air volume 4894, ores/precious in those columns 1888; entrances 1: (-1,-243) 62 from orange Hill, 90 from a spawn
+  cave 791 cols, x -38..8, z 165..220, floor y median 17 (terrain 39), air volume 4894, ores/precious in those columns 1888; entrances 1: (0,205) 61 from green Hill, 87 from a spawn
+  cave 665 cols, x -31..4, z -206..-124, floor y median 10 (terrain 26), air volume 3149, ores/precious in those columns 719; entrances 2: (-19,-205) 21 from orange Hill, 73 from a spawn; (-18,-169) 16 from orange Hill, 60 from a spawn
+  cave 665 cols, x -4..31, z 87..169, floor y median 10 (terrain 26), air volume 3152, ores/precious in those columns 718; entrances 2: (18,131) 17 from green Hill, 59 from a spawn; (19,168) 21 from green Hill, 72 from a spawn
+  cave 378 cols, x 17..44, z -121..-70, floor y median 9 (terrain 25), air volume 1695, ores/precious in those columns 654; entrances 4: (41,-110) 41 from orange River, 54 from a spawn; (40,-105) 44 from orange River, 59 from a spawn; (17,-101) 40 from orange River, 68 from a spawn; (40,-70) 75 from orange River, 94 from a spawn
+  cave 378 cols, x -44..-17, z 33..84, floor y median 9 (terrain 25), air volume 1695, ores/precious in those columns 654; entrances 4: (-41,32) 78 from green River, 96 from a spawn; (-18,63) 42 from green River, 69 from a spawn; (-41,68) 46 from green River, 60 from a spawn; (-41,73) 42 from green River, 55 from a spawn
+  cave 239 cols, x -37..-18, z -243..-205, floor y median 14 (terrain 32), air volume 1001, ores/precious in those columns 309; entrances 1: (-21,-244) 60 from orange Hill, 102 from a spawn
+  cave 239 cols, x 18..37, z 168..206, floor y median 14 (terrain 32), air volume 1001, ores/precious in those columns 309; entrances 1: (20,207) 60 from green Hill, 100 from a spawn
+  cave 185 cols, x -42..-25, z -203..-177, floor y median 13 (terrain 37), air volume 696, ores/precious in those columns 199; entrances 0: 
+  cave 185 cols, x 25..42, z 140..166, floor y median 13 (terrain 37), air volume 696, ores/precious in those columns 199; entrances 0: 
+  cave 175 cols, x -46..-30, z -246..-218, floor y median 24 (terrain 40), air volume 710, ores/precious in those columns 368; entrances 0: 
+  cave 175 cols, x 30..46, z 181..209, floor y median 24 (terrain 40), air volume 710, ores/precious in those columns 368; entrances 0: 
+  cave 129 cols, x -4..14, z -114..-104, floor y median 8 (terrain 24), air volume 592, ores/precious in those columns 112; entrances 1: (-3,-107) 37 from orange River, 73 from a spawn
+  cave 129 cols, x -14..4, z 67..77, floor y median 8 (terrain 24), air volume 592, ores/precious in those columns 112; entrances 1: (2,70) 37 from green River, 72 from a spawn
+  cave 58 cols, x 32..43, z -131..-126, floor y median 17 (terrain 25), air volume 259, ores/precious in those columns 101; entrances 1: (31,-128) 22 from orange River, 38 from a spawn
+  cave 58 cols, x -43..-32, z 89..94, floor y median 17 (terrain 25), air volume 259, ores/precious in those columns 101; entrances 1: (-31,91) 23 from green River, 38 from a spawn
+  cave 57 cols, x 7..20, z -131..-125, floor y median 10 (terrain 22), air volume 237, ores/precious in those columns 114; entrances 0: 
+  cave 57 cols, x -20..-7, z 88..94, floor y median 10 (terrain 22), air volume 237, ores/precious in those columns 114; entrances 0: 
+  cave footprint total 7386 cols (20.6% of land)
+structures meeting terrain (built footprint >= 12 cols):
+  84 buildings; terrain range under footprint median 4; ring (1-4 out) range median 7, ring rises above footprint median 4, falls below 3; ring hillside share median 78%
+  buildings with terrain >= 3 above the footprint on some side: 74%; on a level footprint (range <= 1): 12%
+   building 190 cols at (-13,-205): footprint terrain range 20, ring range 8 (+5/-3), ring hillside 72%
+   building 190 cols at (13,168): footprint terrain range 20, ring range 8 (+5/-3), ring hillside 72%
+   building 163 cols at (-40,-162): footprint terrain range 3, ring range 4 (+1/-3), ring hillside 56%
+   building 163 cols at (40,125): footprint terrain range 3, ring range 4 (+1/-3), ring hillside 56%
+   building 154 cols at (34,-93): footprint terrain range 6, ring range 7 (+2/-5), ring hillside 77%
+   building 154 cols at (-34,56): footprint terrain range 6, ring range 7 (+2/-5), ring hillside 77%
+   building 128 cols at (26,-126): footprint terrain range 13, ring range 7 (+3/-4), ring hillside 79%
+   building 128 cols at (-26,89): footprint terrain range 13, ring range 7 (+3/-4), ring hillside 79%
+   building 124 cols at (0,-119): footprint terrain range 8, ring range 7 (+4/-3), ring hillside 48%
+   building 124 cols at (0,82): footprint terrain range 8, ring range 7 (+4/-3), ring hillside 48%
+   building 117 cols at (-38,-109): footprint terrain range 4, ring range 6 (+2/-4), ring hillside 72%
+   building 117 cols at (38,72): footprint terrain range 4, ring range 6 (+2/-4), ring hillside 72%
+path ends (centre line, spurs < 6 pruned) and what lies within reach of each:
+  building: 22, monument: 1 (of 23; first match in the order monument, spawn, building, cave entrance, water, edge)
