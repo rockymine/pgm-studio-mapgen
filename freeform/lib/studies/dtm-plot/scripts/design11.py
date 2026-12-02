@@ -70,7 +70,8 @@ BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[  
 
 # each stage's blocks in their own colour, in the world and the pictures: (id, data)
 STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5), "peaks": (35, 0),
-          "mesh": (35, 1), "painted path": (35, 4), "middle": (35, 10)}
+          "mesh": (35, 1), "painted path": (35, 4), "middle": (35, 10),
+          "cave": (35, 6)}
 STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
 
 
@@ -80,6 +81,8 @@ def stage_of(step_name):
         return "painted path"
     if "road" in n or "path" in n and "first pass" not in n:
         return "path"
+    if "cave" in n:
+        return "cave"
     if "middle" in n:
         return "middle"
     if "flat area" in n:
@@ -472,6 +475,31 @@ def cliffs(V, road):
     return sum(int((np.abs(a - b) >= 4).sum()) for a, b in ((h[1:], h[:-1]), (h[:, 1:], h[:, :-1])))
 
 
+def lay_road_turned(V, J, r):
+    """The road on a board with a middle: laid over both halves and joined with its own turned copy, so the seam's
+    road is the same seen from either half whatever the brush's rounding; then its bed, as B4.lay_road lays it."""
+    def lay():
+        W = A.Volume(x0=V.x0, z0=V.z0 - V.nz, nx=V.nx, nz=2 * V.nz, ny=V.ny)
+        A.road(W, r["knots"], A.PATH, width=r["width"], height=B4.ROAD_THICK, down=False)
+        p = W.a == A.PATH
+        p = (p | p[::-1, :, ::-1])[:, :, V.nz:]
+        V.a[p] = A.PATH
+        return int(p.sum())
+    J.step("road road", lay, intent="road")
+
+    def bed():
+        road = (V.a == A.PATH).any(axis=1)
+        n = 0
+        for i, k in zip(*np.nonzero(road)):
+            ys = np.flatnonzero(V.a[i, :, k] == A.PATH)
+            g = V.ground_below(i + V.x0, int(ys.min()) - 1, k + V.z0)
+            if g + 1 < ys.min():
+                V.a[i, g + 1:ys.min(), k] = A.TERRAIN
+                n += ys.min() - g - 1
+        return n
+    J.step("road road, its bed", bed, intent="road")
+
+
 def build():
     bd = Board11()
     V = bd.V
@@ -480,7 +508,10 @@ def build():
     V.fill_floor(FLOOR, A.TERRAIN)
     bd.mark("the rectangle")
     road = dict(knots=np.array(ROAD), width=D7.ROAD_WIDTH, c=B.curve(np.array(ROAD)), name="road")
-    B4.lay_road(V, bd.J, "road", road)
+    if SEAM:
+        lay_road_turned(V, bd.J, road)
+    else:
+        B4.lay_road(V, bd.J, "road", road)
     bd.mark("road")
     if D10.VILLAGE_PATH:                                     # only the main path is laid; others are painted at the end
         vp = dict(knots=np.array(D10.VILLAGE_PATH), width=3, c=B.curve(np.array(D10.VILLAGE_PATH)), name="village path")
@@ -570,6 +601,10 @@ def top_map(a, path, title, marks, s=6):
             for x, z, _y in Pm:
                 X_, Y_ = P(x + X0, z + Z0)
                 d.ellipse([X_ - 2, Y_ - 2, X_ + 2, Y_ + 2], fill=(255, 255, 255))
+            continue
+        if kind == "lines":                                  # (points [(x, z)], colour)
+            for pts, col in rest[0]:
+                d.line([P(x, z) for x, z in pts], fill=col, width=3)
             continue
         if kind == "spots":                                  # (x, z, label, colour, (dx, dz) or None)
             for x, z, label, col, dirn in rest[0]:

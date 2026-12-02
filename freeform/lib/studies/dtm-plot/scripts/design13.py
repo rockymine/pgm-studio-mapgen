@@ -197,11 +197,13 @@ def seam_check(a):
     h = V.top().astype(int)[:, 0]
     d = np.abs(h - h[::-1])
     road = (a == A.PATH).any(axis=1)[:, 0]
+    across = road[::-1]                                      # the other half's road in row -1
     return dict(steps1=int((d >= 1).sum()) // 2, steps2=int((d >= 2).sum()) // 2, worst=int(d.max()),
-                road_matches=bool((road == road[::-1]).all()))
+                road_matches=f"{int((road & across).sum())} of {int(road.sum())} columns go on across")
 
 
-PAINTED = []                    # paths other than the main one: painted onto the finished terrain, never laid
+PAINTED = []
+AFTER_BUILD = []                # functions(shots), run after the land and before the water (the caves are carved here)                    # paths other than the main one: painted onto the finished terrain, never laid
 
 
 def paint(V, stage, knots, radius=1.5):
@@ -284,6 +286,8 @@ def main():
         return ids, dat
     D11.blocks_of = blocks_of
     shots, passes, masks = D11.build()
+    for f in AFTER_BUILD:
+        f(shots)
     name, a, _m, stage = shots[-1]
     V = A.Volume(x0=X0, z0=Z0, nx=a.shape[0], nz=a.shape[2], ny=a.shape[1], a=a.copy())
     nw = D12.water(V, stage)
@@ -318,7 +322,7 @@ def main():
     if MIDDLE:
         sc = seam_check(shots[-1][1])
         print(f"the seam: {sc['steps1']} places differ from their turned copy by 1+, {sc['steps2']} by 2+, worst "
-              f"{sc['worst']}; the road meets itself: {sc['road_matches']}")
+              f"{sc['worst']}; the road: {sc['road_matches']}")
         a_, st_ = shots[-1][1], shots[-1][3]
         whole = np.concatenate([a_[::-1, :, ::-1], a_], axis=2)
         wst = np.concatenate([st_[::-1, :, ::-1], st_], axis=2)
