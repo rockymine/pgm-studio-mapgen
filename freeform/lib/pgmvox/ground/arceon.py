@@ -438,6 +438,10 @@ def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=F
                     continue
             key = (bx, bz)
             cols[key] = max(cols.get(key, -1), by)
+            if down:                                   # each sample stacks down at once, as the plugin does
+                g = vol.ground_below(bx, by - 1, bz)
+                for yy in range(g + 1, by):
+                    vol.set(bx, yy, bz, mat)
             vol.set(bx, by, bz, mat)
             placed += 1
     if outline:
@@ -445,11 +449,6 @@ def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=F
             P = rails[j].point(np.linspace(0, nfr, int(rails[j].length * per_block) + 2))
             for x, y, z in P:
                 vol.set(math.floor(x), math.floor(y), math.floor(z), mat)
-    if down:
-        for (bx, bz), by in cols.items():
-            g = vol.ground_below(bx, by - 1, bz)
-            for yy in range(g + 1, by):
-                vol.set(bx, yy, bz, mat)
     return placed
 
 
