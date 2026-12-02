@@ -1,0 +1,52 @@
+== design 5: design 4 with its road tilted, and three plateaus planned before the land
+   Alpine Mining II's bare ground: reads flat (slope 1 in 7 or less) on 15% of the land
+== design4: design 4 as built, read the same way
+   spikes 0, overhanging columns 0, curvature at 4 p90 0.7, grooves 15%, road edges flush 67% wall 9%
+   peaks: (-47,128) y 46 prominence 38 upper half 7997 flat top 0; (46,94) y 41 prominence 15 upper half 1376 flat top 5
+   loft the east side, z 0..52, along (clicks 18/5/4/4): +18461 blocks, raised 1625 cut 0
+   loft the east side, z 52..104, across (15 frames): +64627 blocks, raised 2767 cut 0
+   loft the east side, z 104..159, along (clicks 17/6/4/4): +54742 blocks, raised 1909 cut 0
+   loft the west side, z 0..52, along (clicks 18/4/4/4): +60630 blocks, raised 2890 cut 0
+   loft the west side, z 52..104, across (13 frames): +40556 blocks, raised 1705 cut 0
+   loft the west side, z 104..159, along (clicks 18/5/4/4): +77263 blocks, raised 2853 cut 0
+   relief coherence 0.13; straight creases of 15+ 6.3 per 1000 columns; ground that reads flat (slope 1 in 7 or less) 10% of the land
+   east of the road: a wall of 4+ within 3 blocks on 9%, the longest 19 blocks; reads flat on 55%; drops 2+ below on 2%
+   west of the road: a wall of 4+ within 3 blocks on 14%, the longest 29 blocks; reads flat on 34%; drops 2+ below on 1%
+   the road across its width (east edge less west): 99% level, 1% one block, 0% two or more
+== design5-tilt: the road tilted, nothing else changed
+   spikes 0, overhanging columns 0, curvature at 4 p90 0.7, grooves 14%, road edges flush 46% wall 13%
+   peaks: (-47,128) y 46 prominence 38 upper half 4437 flat top 0; (46,94) y 41 prominence 15 upper half 1457 flat top 5
+   loft the east side, z 0..52, along (clicks 18/5/4/4): +18199 blocks, raised 1612 cut 0
+   loft the east side, z 52..104, across (15 frames): +63886 blocks, raised 2732 cut 0
+   loft the east side, z 104..159, along (clicks 17/6/4/4): +54420 blocks, raised 1891 cut 0
+   loft the west side, z 0..52, along (clicks 18/4/4/4): +60464 blocks, raised 2868 cut 0
+   loft the west side, z 52..104, across (13 frames): +40327 blocks, raised 1690 cut 0
+   loft the west side, z 104..159, along (clicks 18/5/4/4): +76618 blocks, raised 2829 cut 0
+   relief coherence 0.14; straight creases of 15+ 6.6 per 1000 columns; ground that reads flat (slope 1 in 7 or less) 10% of the land
+   east of the road: a wall of 4+ within 3 blocks on 9%, the longest 19 blocks; reads flat on 50%; drops 2+ below on 8%
+   west of the road: a wall of 4+ within 3 blocks on 15%, the longest 30 blocks; reads flat on 31%; drops 2+ below on 0%
+   the road across its width (east edge less west): 29% level, 70% one block, 1% two or more
+== design5: the road tilted; spawn, village and monument plateaus lofted first, the land lofted round them, a fade round each
+   spikes 0, overhanging columns 0, curvature at 4 p90 0.8, grooves 16%, road edges flush 45% wall 14%
+   peaks: (-47,159) y 43 prominence 37 upper half 10108 flat top 15; (46,94) y 41 prominence 15 upper half 1459 flat top 5
+   loft the spawn plateau (5 frames): +1181 blocks, raised 167 cut 0
+   loft the village plateau (6 frames): +5292 blocks, raised 220 cut 0
+   loft the village plateau (5 frames): +3939 blocks, raised 159 cut 0
+   loft the village plateau (3 frames): +1824 blocks, raised 76 cut 0
+   loft the monument plateau (2 frames): +7480 blocks, raised 241 cut 0
+   loft the east side, z 0..52, along (clicks 18/5/4/4): +16648 blocks, raised 1445 cut 0
+   loft the east side, z 52..104, across (15 frames): +63886 blocks, raised 2732 cut 0
+   loft the east side, z 104..159, along (clicks 17/6/4/4): +54420 blocks, raised 1891 cut 0
+   loft the west side, z 0..52, along (clicks 18/4/4/4): +49605 blocks, raised 2392 cut 0
+   loft the west side, z 52..104, across (13 frames): +40327 blocks, raised 1690 cut 0
+   loft the west side, z 104..159, along (clicks 18/5/4/4): +69844 blocks, raised 2585 cut 0
+   loft a fade round the spawn plateau (21 frames): +45 blocks, raised 42 cut 0
+   loft a fade round the village plateau (29 frames): +445 blocks, raised 369 cut 0
+   loft a fade round the monument plateau (27 frames): +265 blocks, raised 234 cut 0
+   relief coherence 0.16; straight creases of 15+ 10.2 per 1000 columns; ground that reads flat (slope 1 in 7 or less) 13% of the land
+   east of the road: a wall of 4+ within 3 blocks on 9%, the longest 19 blocks; reads flat on 50%; drops 2+ below on 8%
+   west of the road: a wall of 4+ within 3 blocks on 14%, the longest 28 blocks; reads flat on 33%; drops 2+ below on 4%
+   the road across its width (east edge less west): 29% level, 70% one block, 1% two or more
+   spawn      167 columns, tilt 5.7 degrees (planned 4.6), height 11 read off the land (first guessed 12), off its plane sd 0.36, steps of 2+ inside 0; the ground round it within 1 of its edge on 68%, 4+ above it (a wall) on 15%, 4+ below (a drop) on 0%
+   village    476 columns, tilt 3.7 degrees (planned 3.8), height 28 read off the land (first guessed 21), off its plane sd 0.28, steps of 2+ inside 0; the ground round it within 1 of its edge on 50%, 4+ above it (a wall) on 14%, 4+ below (a drop) on 0%
+   monument   243 columns, tilt 3.7 degrees (planned 2.9), height 35 read off the land (first guessed 28), off its plane sd 0.64, steps of 2+ inside 11; the ground round it within 1 of its edge on 58%, 4+ above it (a wall) on 21%, 4+ below (a drop) on 0%

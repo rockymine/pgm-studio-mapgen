@@ -4,14 +4,75 @@ Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIE
 `../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
 the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
 
-**The passes run newest first: the seventh (a road in sections, few clicks), the sixth (a curving road, frames along it), the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
+**The passes run newest first: the eighth (a tilted road, plateaus planned first), the seventh (a road in sections, few clicks), the sixth (a curving road, frames along it), the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
 the clicks), the third (terraforming by design), the second (after the author's rulings), then the first night, each superseded where a later one says so.**
+
+## The eighth pass: a tilted road, and plateaus planned before the land
+
+**Design 5 is design 4 with its road tilted across its width and three places planned first:** a spawn, a village
+and a monument, each on a plateau lofted before the land, the land lofted round them (`../scripts/night_design5.py`,
+`renders/design5-readings.txt`).
+
+**The tilted road is lofted, not stamped.** Arceon's road tool lays every slice level, so the road is a loft of two
+frames, its two edges, clicked every 2 blocks with the east edge higher than the west by the tilt. It is path two
+blocks thick on a bed of terrain. The tilt follows the land the road passes: down toward the bay at the low end, into
+the bends on the climb, down toward the shallow bay at the high end, at most 0.3 a block across.
+
+**Across its width the road now steps a block on 70% of its length,** where design 4's was level on 99%. The land
+beside it hardly changes: the longest wall and the flat share move by a block or a few percent.
+
+**A plateau is a loft of a flat shape on a tilted plane.** The spawn is a disc of radius 7, lofted from chords 2.5
+to 3.5 blocks apart with their ends on the circle, tilted 1 in 12 down toward the bay. The village is three discs
+on one plane, a bean on the shoulder of the hill in the road's bulge. The monument stands on a half moon, its inner
+and outer arcs the loft's two frames, opening toward the road in the bay under the peak.
+
+**The land is lofted round the plateaus.** The section lofts leave their columns out, as a mask keeps a laid road,
+and every land click within 12 blocks of a plateau is eased toward the plateau's height, all of it at the rim and
+none at 12. A fade round each plateau, from its rim out 5 to 11 blocks, seats it.
+
+**A plateau's height has to come from the land plan, not be guessed.** At the heights first chosen, the village and
+the monument sat in pits: the ground round them stood 4 or more above their edge on 84% and 79% of their rims. Read
+off the land as lofted without them, so that the land over each outline lies as much above it as below, the village
+rose from 21 to 28 and the monument from 28 to 35.
+
+| design 5's plateaus | columns | tilt, built (planned) | off its plane, sd | the ground round it within 1 of its edge | a wall of 4+ round it |
+|---|---|---|---|---|---|
+| spawn, a disc | 167 | 5.7 degrees (4.6) | 0.36 | 68% | 15% |
+| village, three discs | 476 | 3.7 degrees (3.8) | 0.28 | 50% | 14% |
+| monument, a half moon | 243 | 3.7 degrees (2.9) | 0.64 | 58% | 21% |
+
+**The half moon has 11 steps of 2 inside it:** two arcs lofted 8 blocks apart carry the plane less evenly than chords
+do. The plateau's loft also misses columns inside its outline, which are set on its plane afterwards.
+
+| | relief coherence | straight creases per 1,000 columns | land that reads flat, slope 1 in 7 or less | road tilted a block |
+|---|---|---|---|---|
+| Alpine Mining II's bare ground | 0.17 | 3.5 | 15% | — |
+| design 4 | 0.13 | 6.3 | 10% | 1% |
+| design 5, the road tilted | 0.14 | 6.6 | 10% | 70% |
+| design 5, with the plateaus | 0.16 | 10.2 | 13% | 70% |
+
+**The plateaus add flat ground, and creases with it.** The share of the land that reads flat rises from 10% to 13%,
+toward Alpine Mining II's 15%. The plateaus' rims and the eased clicks round them are new straight breaks, 10.2 per
+1,000 columns against 6.6.
+
+![Design 5: the road tilted; the spawn disc by the low end, the village shelf on the hill west, the monument's half moon under the peak](renders/design-5.png)
+
+![The village's three discs and the spawn, close, from the south-west](renders/design5-village.png)
+
+![The monument's half moon in the bay under the peak, a shelf with the slope behind it](renders/design5-monument.png)
+
+![The road tilting on the climb, close, from the south-west](renders/design5-road.png)
+
+![The lofts as fire, the fades round the plateaus in pink](renders/design-5-frames.png)
+
+**Look:** `design5-monument.png`. Should a plateau cut into a slope keep a wall behind it, or should the fade round it
+also lower the ground above?
 
 ## The seventh pass: a road with a changing grade, in sections, few clicks away from it
 
 **Design 3's along lofts had too many clicks: 55 to 57 on every frame, the outer ones following every bend of the
-road.** The land beside it came out as the road's shape repeated outwards, a wall of 4 or more beside the road for 76
-blocks on one side and 88 on the other, everything ending at about one height. Where neighbouring clicks crowded
+road.** The land beside it came out as the road's shape repeated outwards, a wall of 4 or more beside the road for 99
+blocks on one side and 96 on the other, everything ending at about one height. Where neighbouring clicks crowded
 together, the frames folded into W-shaped gullies.
 
 **Design 4 keeps the clicks on the road and drops them everywhere else.** The road's edge is still clicked every 3
@@ -34,13 +95,17 @@ edge with one click per frame, and every loft on either side starts or ends on i
 | | relief coherence (streaks) | straight creases per 1,000 columns | longest wall of 4+ beside the road, east / west | road edge reading flat, east / west | road edge with the ground dropping 2+ below, east / west |
 |---|---|---|---|---|---|
 | Alpine Mining II | 0.17 | 3.5 | — | — | — |
-| design 3, across | 0.71 | 10.8 | 0 / 7 | 35% / 33% | 0% / 0% |
-| design 3, along | 0.50 | 8.0 | **76 / 88** | 12% / 21% | 0% / 1% |
-| design 4 | **0.13** | 6.3 | **8 / 18** | 24% / 28% | **38% / 15%** |
+| design 3, across | 0.71 | 10.8 | 3 / 16 | 14% / 15% | 0% / 0% |
+| design 3, along | 0.50 | 8.0 | **99 / 96** | 8% / 16% | 0% / 1% |
+| design 4 | **0.13** | 6.3 | **19 / 29** | **55% / 34%** | 2% / 1% |
 
 **Fewer clicks away from the road take the walls and the streaks away together.** The longest wall beside the road
-falls from 88 blocks to 18, and the relief's coherence from 0.50 to 0.13, under Alpine Mining II's own. The ground
-beside the road now drops below it along a third of the east side, where design 3 never let it fall.
+falls from 99 blocks to 29, and the relief's coherence from 0.50 to 0.13, under Alpine Mining II's own. The ground
+beside the road reads flat along half the east side and a third of the west, against a tenth on design 3.
+
+**The road's height in this table is read off the road itself,** a block in from its edge. A first reading took it a
+block too high, which had the flat ground at a quarter of the edge and the ground dropping below the road along a
+third of the east side; read off the road, the dropped bay lies level with it.
 
 **The board's edges are no longer one height:** the east edge ranges over 18 blocks, the west over 16, against 11 on
 design 3's east edge.

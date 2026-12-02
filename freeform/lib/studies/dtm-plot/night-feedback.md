@@ -94,3 +94,14 @@ where a measurement already answers one, it is given after it.
   interesting base, and each section of the road can be lofted its own way.
 - **The loft makes soft, connected base terrain;** steeper mountains are stacked on it.
 - **Design 4 looked good at its first build.**
+
+## After the seventh pass
+
+- **The road stays level across its width;** it goes up and down and curves but never tilts. A little tilt would let
+  it fit into the land better, though the land round it would change little.
+- **Design 4 is strong for its very flat areas and flanks one can walk up,** and for the hill plateau in one corner
+  that shows on the map as height lines, where most hills run to the edge.
+- **A real map would still want more flat places,** but that is the map's design.
+- **Plan ahead:** where the spawn is, where the objective is, other points of interest such as a village. Loft a
+  flatter plateau for each first, any shape (a circle, a tilted disc, a half moon, not one angle throughout), then
+  design the land's lofts round them as well as round the road.
