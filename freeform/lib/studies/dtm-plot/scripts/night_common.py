@@ -23,6 +23,13 @@ os.makedirs(RENDERS, exist_ok=True)
 
 from pgmvox.ground import arceon as A  # noqa: E402
 
+# the repository's world reader, loaded by file path: a pip package named `anvil` can shadow it
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("anvil", os.path.join(LIB, "..", "..", "tools", "anvil.py"))
+anvil = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(anvil)
+sys.modules["anvil"] = anvil
+
 REPOS = os.environ.get("REF_REPOS", r"C:/Users/Michael/source/repos")
 os.environ.setdefault("REF_SCRATCH", os.path.join(os.environ.get("TEMP", "/tmp"), "dtm-references-grids"))
 

@@ -41,7 +41,8 @@ from pgmvox.scenery.trees import Tree, plant
 from pgmvox.volume import under
 
 import importlib.util  # noqa: E402
-_spec = importlib.util.spec_from_file_location("anvil_tools", r"C:\Users\Michael\source\repos\pgm-studio-mapgen\tools\anvil.py")
+_ANVIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "tools", "anvil.py")
+_spec = importlib.util.spec_from_file_location("anvil_tools", _ANVIL)
 _anvil = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_anvil)
 parse_nbt = _anvil.parse_nbt                 # the repository's reader, not the pip package of the same name
