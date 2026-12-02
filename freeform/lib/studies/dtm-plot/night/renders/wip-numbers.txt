@@ -1,3 +1,4 @@
+== angled: amii-wip-main-paths.png
 the screenshot: 123495 road pixels on the slab
 by the corners as read off the picture: the slab at x 46..-46, z -24..210 (234 long); 51% of the road pixels within 2 of a final 3+ wide road block
 refined (corners moved by {'tl': (20, -23), 'tr': (-25, -25), 'br': (25, 19), 'bl': (-25, -14)} pixels): z -25..206 (231 long); 56% of the road pixels within 1 of a final road block, 66% within 2
@@ -7,3 +8,10 @@ refined (corners moved by {'tl': (20, -23), 'tr': (-25, -25), 'br': (25, 19), 'b
   lower (west, x-): length=181.0  width_median=4.7  turn10_median=33.3  turn10_p75=40.2  inflections_per100=3.9  straightest_run=7.0  sinuosity=1.3
       knots within 1 block: 14 (one per 13.9; spacing median 14, p25 10, p75 17)
       against the final world: the WIP centre line lies within 2 of a final 3+ wide road block for 52% of its length, median distance 1.4, p90 11.3
+== topdown: amii-wip-main-path-topdown.png
+the screenshot: 69989 road pixels on the slab
+by the corners as read off the picture: the slab at x 46..-46, z -27..203 (230 long); 76% of the road pixels within 2 of a final 3+ wide road block
+refined (corners moved by {'tl': (8, -12), 'tr': (-25, -25), 'br': (22, 6), 'bl': (6, 6)} pixels): z -26..199 (225 long); 82% of the road pixels within 1 of a final road block, 89% within 2
+  upper (east, x+): length=307.0  width_median=7.0  turn10_median=27.6  turn10_p75=41.1  inflections_per100=3.6  straightest_run=13.0  sinuosity=1.5
+      knots within 1 block: 22 (one per 14.6; spacing median 14, p25 12, p75 18)
+      against the final world: the WIP centre line lies within 2 of a final 3+ wide road block for 93% of its length, median distance 0.0, p90 1.0

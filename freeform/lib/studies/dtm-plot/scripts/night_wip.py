@@ -21,8 +21,15 @@ from skimage.morphology import skeletonize
 import night_common as C
 import night_mainroad as M
 
-SRC = os.path.join(C.NIGHT, "inputs", "amii-wip-main-paths.png")
-CORNERS = {"tl": (156, 340), "tr": (1404, 297), "br": (1507, 765), "bl": (39, 826)}   # the slab, in pixels
+SOURCES = {
+    # the angled view of both main paths, facing east from (-179, 125, 233)
+    "angled": dict(src="amii-wip-main-paths.png", corners={"tl": (156, 340), "tr": (1404, 297), "br": (1507, 765),
+                                                         "bl": (39, 826)}, mask_x=1530, paths=2),
+    # the main path nearly straight down, from (-159, 143, 182)
+    "topdown": dict(src="amii-wip-main-path-topdown.png", corners={"tl": (428, 295), "tr": (1640, 245),
+                                                                 "br": (1658, 683), "bl": (445, 731)}, mask_x=1660, paths=1),
+}
+SRC = CORNERS = None
 LIMIT = 25           # pixels a corner may move from where it was read: more fits the raised road, not the slab
 OUT = []
 
@@ -49,7 +56,7 @@ def pink_xy():
     a = np.asarray(Image.open(SRC).convert("RGB")).astype(int)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     pink = (r > g + 18) & (g > b + 3) & (r > 100) & (r < 235)
-    pink[:, 1530:] = False                         # the held axe
+    pink[:, MASK_X:] = False                       # the held item, and the road climbing off the slab
     ys, xs = np.nonzero(pink)
     return np.column_stack([xs, ys]).astype(float), a
 
@@ -132,7 +139,7 @@ def paths_of(uv, L, z0, G):
     m = ndi.binary_opening(m, np.ones((2, 2)))
     lab, n = ndi.label(m, np.ones((3, 3)))
     sizes = ndi.sum(m, lab, range(1, n + 1))
-    order = np.argsort(sizes)[::-1][:2]
+    order = np.argsort(sizes)[::-1][:NPATHS]
     out = []
     for k in order:
         comp = lab == k + 1
@@ -143,6 +150,20 @@ def paths_of(uv, L, z0, G):
 
 
 def main():
+    global SRC, CORNERS, MASK_X, NPATHS
+    allrows = {}
+    for tag, spec in SOURCES.items():
+        SRC = os.path.join(C.NIGHT, "inputs", spec["src"])
+        CORNERS, MASK_X, NPATHS = spec["corners"], spec["mask_x"], spec["paths"]
+        say(f"== {tag}: {spec['src']}")
+        allrows[tag] = one(tag)
+    with open(os.path.join(C.RENDERS, "wip-paths.json"), "w") as fh:
+        json.dump(allrows, fh, indent=1)
+    with open(os.path.join(C.RENDERS, "wip-numbers.txt"), "w") as fh:
+        fh.write("\n".join(OUT) + "\n")
+
+
+def one(tag):
     G, R = C.reference_grid("amii")
     raw, cl, wide, narrow = M.masks(G, R)
     xy, img = pink_xy()
@@ -174,11 +195,8 @@ def main():
             f"{np.median(sp):.0f}, p25 {np.percentile(sp, 25):.0f}, p75 {np.percentile(sp, 75):.0f})")
         say(f"      against the final world: the WIP centre line lies within 2 of a final 3+ wide road block for "
             f"{np.mean(d <= 2) * 100:.0f}% of its length, median distance {np.median(d):.1f}, p90 {np.percentile(d, 90):.1f}")
-    draw(G, R, wide, narrow, m, studied, img, Hm, os.path.join(C.RENDERS, "wip-on-final.png"))
-    with open(os.path.join(C.RENDERS, "wip-paths.json"), "w") as fh:
-        json.dump(dict(L=L, z0=z0, paths=rows), fh, indent=1)
-    with open(os.path.join(C.RENDERS, "wip-numbers.txt"), "w") as fh:
-        fh.write("\n".join(OUT) + "\n")
+    draw(G, R, wide, narrow, m, studied, img, Hm, os.path.join(C.RENDERS, f"wip-{tag}-on-final.png"))
+    return dict(L=L, z0=z0, corners=corners, paths=rows)
 
 
 def draw(G, R, wide, narrow, m, studied, img, Hm, path, s=3):
