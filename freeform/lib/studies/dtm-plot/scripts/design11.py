@@ -67,7 +67,8 @@ BACK_EAST = dict(name="back-east", cx=33, cz=133, turn=68, base=None, frames=[  
 
 
 # each stage's blocks in their own colour, in the world and the pictures: (id, data)
-STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5)}
+STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5), "peaks": (35, 0),
+          "mesh": (35, 1)}
 STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
 
 
@@ -79,6 +80,10 @@ def stage_of(step_name):
         return "flat"
     if "first pass" in n:
         return "first pass"
+    if "peak" in n:
+        return "peaks"
+    if "mesh" in n:
+        return "mesh"
     return "floor"
 
 
@@ -296,6 +301,126 @@ def crosses(f, g):
     return (o(a, b, c) * o(a, b, d) < 0) and (o(c, d, a) * o(c, d, b) < 0)
 
 
+# the peaks, as ridges along the board's edges: (x, z, rise over the land beside it, half-width across the edge, half-
+# length along it, turn). Each stands at or past the edge and is cut there.
+PEAKS = [(52, 26, 14, 12, 22, 0), (50, 96, 17, 11, 26, 0), (42, 164, 18, 14, 24, 60),
+         (-53, 68, 15, 11, 24, 0), (-52, 116, 17, 12, 22, 0), (-38, 164, 18, 14, 22, -60)]
+CLEAR = 6.0                     # a ridge keeps this far from anything already laid
+
+
+def peaks(bd, rng):
+    """Each a ridge along the board's edge, rising a stated height over the land laid beside it, its flanks concave so
+    they run out gently, its upper part in terraces of 3-4 blocks so its cliffs step. It stops CLEAR blocks short of
+    anything laid already."""
+    V = bd.V
+    laid = (V.top() > FLOOR) | RD.road_cols(V)
+    near = ndi.distance_transform_edt(~laid) <= CLEAR
+    h0 = V.top()
+    X, Z = np.meshgrid(np.arange(V.nx) + X0, np.arange(V.nz) + Z0, indexing="ij")
+    from pgmvox.geom import noise
+    wob = noise.fbm(X.shape, 9, 3, seed=31)
+
+    def lay():
+        n = 0
+        h = V.top()
+        for px, pz, rise, ra, rb, turn in PEAKS:
+            a = math.radians(turn)
+            dx, dz = X - px, Z - pz
+            u = (dx * math.cos(a) + dz * math.sin(a)) / ra   # across the edge
+            v = (-dx * math.sin(a) + dz * math.cos(a)) / rb  # along it
+            r = np.sqrt(u * u + v * v) * (1 + 0.15 * wob)
+            ring = (r < 1.6) & laid
+            ground = float(np.median(h0[ring])) if ring.any() else FLOOR + 14
+            H = ground + rise
+            hh = ground - 4 + (H - ground + 4) * np.clip(1 - r, 0, 1) ** 1.6   # concave flanks
+            top = hh > H - 9
+            hh = np.where(top, (H - 9) + np.floor((hh - (H - 9)) / 3.0) * 3.0 + 1, hh)
+            m = (r < 1) & ~near & (hh > h)
+            for i, k in zip(*np.nonzero(m)):
+                y = int(round(hh[i, k]))
+                if y > h[i, k]:
+                    V.a[i, h[i, k] + 1:y + 1, k] = A.TERRAIN
+                    n += 1
+        return n
+    bd.step("the peaks", lay)
+
+
+def mesh_points(V, laid, step=3):
+    """Points every `step` blocks along the edge of everything laid, at its actual height; and along the board's
+    edges where nothing is laid, at the height the nearest laid edge points give."""
+    h = V.top()
+    edge = laid & ndi.binary_dilation(~laid)
+    ii, kk = np.nonzero(edge)
+    pts = {}
+    for i, k in zip(ii, kk):
+        key = (i // step, k // step)
+        if key not in pts:
+            pts[key] = (i, k, int(h[i, k]))
+    P = np.array(list(pts.values()), float)
+    border = []
+    for i in range(0, V.nx, 6):
+        border += [(i, 0), (i, V.nz - 1)]
+    for k in range(0, V.nz, 6):
+        border += [(0, k), (V.nx - 1, k)]
+    extra = []
+    for i, k in border:
+        if laid[i, k]:
+            continue
+        d = np.hypot(P[:, 0] - i, P[:, 1] - k)
+        w = 1 / (d ** 2 + 1e-6)
+        extra.append((i, k, float((P[:, 2] * w).sum() / w.sum())))
+    return np.vstack([P, np.array(extra, float)]) if extra else P
+
+
+def mesh_fill(bd, P, laid):
+    """The land where nothing is laid yet, from the triangles of the mesh points; eased toward a smoothed surface away
+    from what is laid (none of it against it), so the triangles' edges do not show and no slim strip is cut."""
+    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+    V = bd.V
+    tri_f = LinearNDInterpolator(P[:, :2], P[:, 2])
+    near_f = NearestNDInterpolator(P[:, :2], P[:, 2])
+    I, K = np.meshgrid(np.arange(V.nx), np.arange(V.nz), indexing="ij")
+    f = tri_f(I, K)
+    f = np.where(np.isnan(f), near_f(I, K), f)
+    h = V.top()
+    f = np.where(laid, h, f)
+    smooth = ndi.gaussian_filter(f, 2.0)
+    dist = ndi.distance_transform_edt(~laid)
+    w = np.clip((dist - 1) / 4, 0, 1)                         # 0 against laid ground, 1 from 5 blocks out
+    target = np.round(f * (1 - w) + smooth * w).astype(int)
+
+    def lay():
+        n = 0
+        for i, k in zip(*np.nonzero(~laid)):
+            y = int(target[i, k])
+            if y > h[i, k]:
+                V.a[i, h[i, k] + 1:y + 1, k] = A.TERRAIN
+                n += 1
+        return n
+    bd.step("the land from the mesh", lay)
+
+
+def slivers(V, stage, least=5):
+    """Strips 1-2 blocks wide of one stage's top blocks between others: the noodles."""
+    h = V.top()
+    top_stage = stage[np.arange(V.nx)[:, None], h, np.arange(V.nz)[None, :]]
+    n = 0
+    for sid in np.unique(top_stage):
+        if sid == 0:
+            continue
+        m = top_stage == sid
+        thin = m & ~ndi.binary_opening(m, iterations=1)
+        lab, k = ndi.label(thin)
+        n += sum(1 for r in range(1, k + 1) if (lab == r).sum() >= least)
+    return n
+
+
+def cliffs(V, road):
+    """Single steps of 4+ between neighbouring columns."""
+    h = V.top().astype(int)
+    return sum(int((np.abs(a - b) >= 4).sum()) for a, b in ((h[1:], h[:-1]), (h[:, 1:], h[:, :-1])))
+
+
 def build():
     bd = Board11()
     V = bd.V
@@ -329,6 +454,15 @@ def build():
     for side, fr in passes.items():
         D10.small_lofts(bd, [f for f, _ in fr], f"the first pass, {side}", RD.road_cols(V) | flat_m)
     shots.append(("4 the first pass lofted", V.a.copy(), marks, bd.stage.copy()))
+    peaks(bd, rng)
+    shots.append(("5 the peaks", V.a.copy(), [], bd.stage.copy()))
+    laid = (V.top() > FLOOR) | RD.road_cols(V)
+    P = mesh_points(V, laid)
+    from scipy.spatial import Delaunay
+    tri = Delaunay(P[:, :2])
+    shots.append(("6 the mesh: its points and triangles", V.a.copy(), [("mesh", P, tri.simplices)], bd.stage.copy()))
+    mesh_fill(bd, P, laid)
+    shots.append(("7 the land from the mesh", V.a.copy(), [], bd.stage.copy()))
     return shots, passes, masks
 
 
@@ -368,6 +502,15 @@ def top_map(a, path, title, marks, s=6):
     def P(x, z):
         return ((z - Z0 + 0.5) * s, (nx - 1 - (x - X0) + 0.5) * s)
     for kind, *rest in marks:
+        if kind == "mesh":
+            Pm, simp = rest
+            for t in simp:
+                q = [P(Pm[j][0] + X0, Pm[j][1] + Z0) for j in t]
+                d.line(q + [q[0]], fill=(255, 150, 60), width=1)
+            for x, z, _y in Pm:
+                X_, Y_ = P(x + X0, z + Z0)
+                d.ellipse([X_ - 2, Y_ - 2, X_ + 2, Y_ + 2], fill=(255, 255, 255))
+            continue
         if kind == "pink":
             for f in rest[0]:
                 pts = [P(p[0], p[2]) for p in f]
@@ -431,6 +574,13 @@ def main():
         ids, dat = blocks_of(a, stage)
         TX.shoot_blocks(ids, dat, X0, Z0, os.path.join(OUTDIR, "textured"), name.split()[0])
     from collections import Counter
+    name, a, _m, stage = shots[-1]
+    Vt = A.Volume(x0=X0, z0=Z0, nx=a.shape[0], nz=a.shape[2], ny=a.shape[1], a=a.copy())
+    hh = Vt.top().astype(int)
+    road = (a == A.PATH).any(axis=1)
+    st2 = sum(int(((np.abs(p - q) >= 2) & ~rp & ~rq).sum()) for p, q, rp, rq in
+              ((hh[1:], hh[:-1], road[1:], road[:-1]), (hh[:, 1:], hh[:, :-1], road[:, 1:], road[:, :-1])))
+    print(f"after the mesh: steps of 2+ {st2}, steps of 4+ {cliffs(Vt, road)}, slim strips {slivers(Vt, stage)}")
     for side, fr in passes.items():
         print(side, len(fr), "frames:", dict(Counter(how for _, how in fr)))
     V_h = shots[-1][1]
