@@ -1,9 +1,10 @@
-rock over the courses: 23 mesh points added; under laid ground, short of cover at 0 points []
-carved 3800 blocks
-cave A: 63 blocks long, headroom least 3 (median 4), rock over the roof least 3 outside the mouths, holes to the sky 0, nearest the board's side 5, steepest floor 1 in 2.0
-cave B: 149 blocks long, headroom least 3 (median 4), rock over the roof least 3 outside the mouths, holes to the sky 0, nearest the board's side 11, steepest floor 1 in 3.1
-cave B, the branch: 21 blocks long, headroom least 3 (median 4), rock over the roof least 4 outside the mouths, holes to the sky 0, nearest the board's side 17, steepest floor 1 in 4.0
-columns whose top the carving lowered (the mouths included): 45
+rock over the courses: 49 mesh points added; under laid ground, short of cover at 0 points []
+carved 17237 blocks
+cave A: 85 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.6-7.5, rock over the roof least 2 outside the mouths, holes to the sky 0, nearest the board's side 4, steepest floor 1 in 2.2, turn per 10 blocks median 59 degrees
+cave B: 175 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.6-8.0, rock over the roof least 3 outside the mouths, holes to the sky 0, nearest the board's side 9, steepest floor 1 in 2.2, turn per 10 blocks median 31 degrees
+cave B, the branch: 23 blocks long, clear height over the floor least 4 (median 4, under 3 at 0 blocks), width 3.6-4.5, rock over the roof least 4 outside the mouths, holes to the sky 0, nearest the board's side 17, steepest floor 1 in 2.8, turn per 10 blocks median 22 degrees
+cave B, the loop: 30 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.3-4.1, rock over the roof least 3 outside the mouths, holes to the sky 0, nearest the board's side 10, steepest floor 1 in 2.2, turn per 10 blocks median 40 degrees
+columns whose top the carving lowered (the mouths included): 56
 mouth A1 (wall, the village's back wall): 9 from the village
 mouth A2 (wall, behind the monument): 10 from the monument
 mouth B1 (wall, west of the road by the spawn): 34 from the spawn

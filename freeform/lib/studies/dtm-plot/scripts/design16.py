@@ -98,8 +98,9 @@ MOUTHS = {
 }
 # passages: (x, floor y, z) knots, the floor being the first air block; each starts or ends at a mouth
 PASSAGES = {
-    "A": dict(mouths=("A1", "A2"), knots=[(37, 16, 46), (41, 15, 46), (40, 12, 52), (40, 13, 60), (40, 16, 72),
-                                           (40, 18, 84), (41, 21, 94), (38, 22, 99), (34, 23, 99)]),
+    "A": dict(mouths=("A1", "A2"), amp=2.0, knots=[(37, 16, 46), (41, 15, 46), (42, 12, 53), (34, 11, 60),
+                                                    (28, 13, 68), (34, 15, 76), (40, 17, 82), (33, 19, 88),
+                                                    (39, 21, 94), (38, 22, 99), (34, 23, 99)]),
     "B": dict(mouths=("B3", "B1"), knots=[(-6, 12, 7), (-12, 9, 14), (-20, 7, 22), (-28, 9, 34), (-34, 12, 48),
                                            (-36, 15, 62), (-34, 18, 78), (-30, 21, 94), (-30, 24, 110),
                                            (-28, 26, 124), (-26, 28, 134), (-22, 30, 139.5), (-18, 31, 140)]),
@@ -142,17 +143,105 @@ def mouth_points(m):
     return pts
 
 
-def course(knots, step):
-    """The passage's floor line through its knots, a point every `step` blocks: (x, floor y, z, distance along)."""
+# the passages' shape: winding round their knots, of varying size, with rooms; and loops off them
+WIND = dict(amp=3.5, waves=(13.0, 21.0, 34.0), vamp=0.8)    # sideways weave (blocks) and its wavelengths; up and down
+NARROW = (3.6, 4.2)             # a passage's width and height where nothing makes it bigger (height: floor to roof)
+ROOMS = {                       # (fraction along, width, height, length): chambers
+    "A": [(0.45, 7.5, 6.5, 7)],
+    "B": [(0.22, 8.0, 7.0, 8), (0.62, 6.5, 5.5, 6), (0.85, 7.0, 6.0, 6)],
+}
+LOOPS = {                       # a passage that leaves another and rejoins it, round a pillar of rock
+    "B, the loop": dict(on="B", span=(0.36, 0.50), side=-1, out=9.0, rise=2.5),
+}
+MAX_SLOPE = 0.45
+_COURSES = {}
+
+
+def _smooth_ramp(d, a=3.0, b=11.0):
+    t = np.clip((d - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def _line(knots, rng, amp, ends=(True, True)):
+    """A winding floor line round the knots, a point every 0.5 blocks: (x, y, z, distance). The weave fades out
+    toward each end, so mouths and joins stay where they were set."""
     sp = A.Spline(np.array(knots, float))
-    P = sp.point(np.linspace(0, len(knots) - 1, max(2, int(sp.length / 0.2))))
+    P = sp.point(np.linspace(0, len(knots) - 1, max(4, int(sp.length / 0.1))))
     d = np.concatenate([[0], np.cumsum(np.hypot(np.diff(P[:, 0]), np.diff(P[:, 2])))])
-    want = np.arange(0, d[-1] + 1e-9, step)
-    return np.column_stack([np.interp(want, d, P[:, j]) for j in range(3)] + [want]), d[-1]
+    s = np.arange(0, d[-1] + 1e-9, 0.5)
+    Q = np.column_stack([np.interp(s, d, P[:, j]) for j in range(3)])
+    t = np.gradient(Q[:, [0, 2]], axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+    n = np.column_stack([-t[:, 1], t[:, 0]])
+    ramp = np.minimum(_smooth_ramp(s) if ends[0] else 1, _smooth_ramp(s[-1] - s) if ends[1] else 1)
+    off = sum(rng.uniform(0.6, 1.0) * np.sin(2 * math.pi * s / w + rng.uniform(0, 2 * math.pi)) for w in WIND["waves"])
+    off = amp * off / len(WIND["waves"]) * 1.6 * ramp
+    Q[:, 0] += n[:, 0] * off
+    Q[:, 2] += n[:, 1] * off
+    Q[:, 1] += WIND["vamp"] * np.sin(2 * math.pi * s / 17.0 + rng.uniform(0, 6)) * ramp
+    ds = np.hypot(np.diff(Q[:, 0]), np.diff(Q[:, 2]))
+    for _ in range(3):                                        # the floor climbs at most MAX_SLOPE a block
+        for i in range(1, len(Q)):
+            Q[i, 1] = np.clip(Q[i, 1], Q[i - 1, 1] - MAX_SLOPE * ds[i - 1], Q[i - 1, 1] + MAX_SLOPE * ds[i - 1])
+        for i in range(len(Q) - 2, -1, -1):
+            Q[i, 1] = np.clip(Q[i, 1], Q[i + 1, 1] - MAX_SLOPE * ds[i], Q[i + 1, 1] + MAX_SLOPE * ds[i])
+    d2 = np.concatenate([[0], np.cumsum(ds)])
+    return np.column_stack([Q, d2])
+
+
+def _sizes(name, L, rng, ends):
+    """Width and height along a passage: the narrow size swelling a little and back, and the rooms; at a mouth the
+    narrow size."""
+    s = L[:, 3]
+    w = np.full(len(s), NARROW[0]) + 0.9 * (np.sin(2 * math.pi * s / 23 + rng.uniform(0, 6)) * 0.5 + 0.5)
+    h = np.full(len(s), NARROW[1]) + 0.8 * (np.sin(2 * math.pi * s / 29 + rng.uniform(0, 6)) * 0.5 + 0.5)
+    for f, W, H, R in ROOMS.get(name, []):
+        g = np.exp(-((s - f * s[-1]) / R) ** 2)
+        w = np.maximum(w, NARROW[0] + (W - NARROW[0]) * g)
+        h = np.maximum(h, NARROW[1] + (H - NARROW[1]) * g)
+    near = np.minimum(s if ends[0] else 99, (s[-1] - s) if ends[1] else 99)
+    k = np.clip(near / 6, 0, 1)
+    return NARROW[0] + (w - NARROW[0]) * k, NARROW[1] + (h - NARROW[1]) * k
+
+
+def courses():
+    """Every passage's winding line with its sizes: name -> rows of (x, floor y, z, distance, width, height)."""
+    if _COURSES:
+        return _COURSES
+    rng = np.random.default_rng(1616)
+    for name, pas in list(PASSAGES.items()):
+        L = _line(pas["knots"], rng, pas.get("amp", WIND["amp"]), (True, True))
+        w, h = _sizes(name, L, rng, tuple(m is not None for m in pas["mouths"]))
+        _COURSES[name] = np.column_stack([L, w, h])
+    for name, lp in LOOPS.items():
+        T = _COURSES[lp["on"]]
+        i0, i1 = (int(f * (len(T) - 1)) for f in lp["span"])
+        p0, p1 = T[i0], T[i1]
+        t = np.array([p1[0] - p0[0], p1[2] - p0[2]])
+        t /= np.linalg.norm(t)
+        n = np.array([-t[1], t[0]]) * lp["side"]
+        knots = [(p0[0], p0[1], p0[2])]
+        for f, o, r in ((0.25, 0.7, 0.6), (0.5, 1.0, 1.0), (0.75, 0.7, 0.6)):
+            q = T[int(i0 + f * (i1 - i0))]
+            knots.append((q[0] + n[0] * lp["out"] * o, q[1] + lp["rise"] * r, q[2] + n[1] * lp["out"] * o))
+        knots.append((p1[0], p1[1], p1[2]))
+        L = _line(knots, rng, 1.5, (True, True))
+        w, h = _sizes(name, L, rng, (False, False))
+        _COURSES[name] = np.column_stack([L, w * 0.92, h])
+        PASSAGES[name] = dict(mouths=(None, None), knots=knots)
+    return _COURSES
+
+
+def course(name, step):
+    """The passage's line, a point every `step` blocks: rows of (x, floor y, z, distance, width, height); and its
+    length."""
+    C = courses()[name]
+    want = np.arange(0, C[-1, 3] + 1e-9, step)
+    return np.column_stack([np.interp(want, C[:, 3], C[:, j]) for j in range(6)]), C[-1, 3]
 
 
 def zone_of(name, dist, total):
-    """How far into its mouth zone a point of a passage lies (True: the cover may be thin there)."""
+    """Whether a point of a passage lies in a mouth's zone (where the cover may be thin)."""
     m0, m1 = PASSAGES[name]["mouths"]
     for m, dd in ((m0, dist), (m1, total - dist)):
         if m is not None and dd <= ZONE[MOUTHS[m]["kind"]]:
@@ -166,19 +255,20 @@ def cover_points(V, laid, P):
     tri, near = LinearNDInterpolator(P[:, :2], P[:, 2]), NearestNDInterpolator(P[:, :2], P[:, 2])
     h = V.top()
     add, short = [], []
-    for name, pas in PASSAGES.items():
-        C, total = course(pas["knots"], 3.0)
-        for x, y, z, dist in C:
+    courses()
+    for name in PASSAGES:
+        C, total = course(name, 3.0)
+        for x, y, z, dist, _w, hh in C:
             if zone_of(name, dist, total):
                 continue
             i, k = x - X0, z - Z0
-            need = y + HEADROOM + COVER
-            ii, kk = int(round(i)), int(round(z - Z0))
+            need = y + hh + COVER
+            ii, kk = int(round(i)), int(round(k))
             if not (0 <= ii < V.nx and 0 <= kk < V.nz):
                 continue
             if laid[ii, kk]:
                 if h[ii, kk] < need:
-                    short.append((name, round(x), round(z), int(h[ii, kk] - y - HEADROOM)))
+                    short.append((name, round(x), round(z), int(h[ii, kk] - y - hh)))
                 continue
             f = tri(i, k)
             f = near(i, k) if np.isnan(f) else f
@@ -199,55 +289,65 @@ def cover_points(V, laid, P):
 
 
 def carve(V, rng):
-    """Air boulders every 2.5 blocks along every passage, sizes drawn from ranges; water and the road are kept."""
+    """Air boulders every block along every passage, each the passage's width and height there (a little drawn
+    either way), its bottom on the floor line; water and the road are kept."""
     n = 0
     keep = (A.WATER, A.PATH)
-    for pas in PASSAGES.values():
-        C, _t = course(pas["knots"], 2.5)
-        for x, y, z, _d in C:
-            n += A.boulder(V, (x - 0.5, y + 1.3, z - 0.5), A.AIR, size=(3.2, 4.0), smoothness=3, height=(3.0, 3.6),
-                           rng=rng, mask=lambda bx, by, bz: V.get(bx, by, bz) not in keep)
+    courses()
+    for name in PASSAGES:
+        C, _t = course(name, 1.0)
+        for x, y, z, _d, w, h in C:
+            j = rng.uniform(0.94, 1.06)
+            n += A.boulder(V, (x - 0.5, y + h / 2 - 0.5, z - 0.5), A.AIR, size=w * j / 1.2, smoothness=3,
+                           height=h / 1.2, rng=rng, mask=lambda bx, by, bz: V.get(bx, by, bz) not in keep)
     return n
 
 
 def check(V, before):
-    """Along every passage, a block at a time: the headroom, the rock over the roof (outside the mouths' zones),
-    holes to the sky where none should be, and the steepest floor."""
+    """Along every passage, a block at a time on the line players walk: the clear height over the floor, the rock
+    over the roof (outside the mouths' zones), holes to the sky, nearness to the board's side, the steepest floor,
+    and how much the line turns."""
+    import night_common as NC
     a = V.a
     top0 = A.Volume(x0=X0, z0=Z0, nx=V.nx, nz=V.nz, ny=V.ny, a=before).top()
     top1 = V.top()
     lines = []
-    for name, pas in PASSAGES.items():
-        C, total = course(pas["knots"], 1.0)
-        heads, covers, holes = [], [], 0
-        for x, y, z, dist in C:
+    for name in PASSAGES:
+        C, total = course(name, 1.0)
+        heads, covers, holes, low = [], [], 0, 0
+        for x, y, z, dist, _w, _h in C:
             i, k = int(math.floor(x)) - X0, int(math.floor(z)) - Z0
             if not (0 <= i < V.nx and 0 <= k < V.nz):
                 continue
             col = a[i, :, k]
-            fy = int(round(y))
-            ys = [yy for yy in range(fy - 1, fy + 3) if col[yy] == A.AIR]
+            fy = int(math.floor(y + 0.5))
+            ys = [yy for yy in range(fy - 1, fy + 2) if col[yy] == A.AIR and col[yy - 1] != A.AIR]
             if not ys:
                 heads.append(0)
+                low += 1
                 continue
-            lo = ys[0]
+            lo = ys[-1]
             hi = lo
             while hi + 1 < V.ny and col[hi + 1] == A.AIR:
                 hi += 1
             solid_above = np.flatnonzero(col[hi + 1:] != A.AIR)
-            heads.append(min(hi - lo + 1, 9))                # 9: open above (a mouth)
+            hd = min(hi - lo + 1, 12)                         # 12: open above (a mouth)
+            heads.append(hd)
+            low += hd < 3
             if zone_of(name, dist, total):
                 continue
             if len(solid_above) == 0:
                 holes += 1
             else:
                 covers.append(int(top1[i, k]) - hi)
-        side = min(min(x - X0, D11.X1 - x, D11.Z1 - z) for x, _y, z, _d in C)
-        ky = np.array(pas["knots"], float)
-        slope = max(abs(b[1] - a_[1]) / max(1e-9, math.hypot(b[0] - a_[0], b[2] - a_[2])) for a_, b in zip(ky, ky[1:]))
-        lines.append(f"cave {name}: {total:.0f} blocks long, headroom least {min(heads)} (median {int(np.median(heads))}), "
+        side = min(min(x - X0, D11.X1 - x, D11.Z1 - z) for x, _y, z, *_r in C)
+        dy = np.abs(np.diff(C[:, 1]))
+        m = NC.measures(C[:, [0, 2]])
+        lines.append(f"cave {name}: {total:.0f} blocks long, clear height over the floor least {min(heads)} (median "
+                     f"{int(np.median(heads))}, under 3 at {low} blocks), width {C[:, 4].min():.1f}-{C[:, 4].max():.1f}, "
                      f"rock over the roof least {min(covers) if covers else '-'} outside the mouths, holes to the sky "
-                     f"{holes}, nearest the board's side {side:.0f}, steepest floor 1 in {1 / slope:.1f}")
+                     f"{holes}, nearest the board's side {side:.0f}, steepest floor 1 in {1 / max(dy.max(), 1e-9):.1f}, "
+                     f"turn per 10 blocks median {m['turn10_median']:.0f} degrees")
     opened = int(((top1 < top0) & ~((a == A.WATER).any(axis=1))).sum())
     lines.append(f"columns whose top the carving lowered (the mouths included): {opened}")
     for k_, m in MOUTHS.items():
@@ -287,9 +387,9 @@ def main():
         report.extend(check(V, before))
         os.makedirs(os.path.join(OUTDIR, "textured"), exist_ok=True)
         lines = []
-        for nm, pas in PASSAGES.items():
-            C, _t = course(pas["knots"], 1.0)
-            lines.append(([(x, z) for x, _y, z, _d in C], (230, 40, 200)))
+        for nm in PASSAGES:
+            C, _t = course(nm, 1.0)
+            lines.append(([(x, z) for x, _y, z, *_r in C], (230, 40, 200)))
         spots = [(m["at"][0], m["at"][1], k, (230, 40, 200) if m["kind"] == "wall" else (255, 200, 0),
                   m.get("face")) for k, m in MOUTHS.items()]
         D11.top_map(V.a, os.path.join(OUTDIR, "0-cave-plan.png"), "the caves' courses and mouths (yellow: a shaft)",
