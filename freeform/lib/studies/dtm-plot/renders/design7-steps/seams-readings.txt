@@ -1,0 +1,24 @@
+seam blocks between lofts: 263 in 23 runs of 4+; straight creases inside a loft: 178 blocks; the board's edge rows off the row inside: 22 blocks
+the author's lapis: 84 blocks; 62 lie within 2 of a seam the reading found (74%)
+  lapis at x -45..-39, z 41..53 (11): village skirt | z 38-84 west
+  lapis at x -36..-29, z 34..38 (6): village skirt | z 0-38 west
+  lapis at x -27..-25, z 90..100 (7): monument skirt | z 84-102 west
+  lapis at x -15..-5, z 141..144 (7): spawn skirt | z 102-159 west
+  lapis at x -1..9, z 54..63 (11): a crease inside z 38-84 east
+  lapis at x -1..45, z 159..159 (21): an edge row inside z 102-159 east
+  lapis at x 8..44, z 147..147 (21): a crease inside z 102-159 east
+the seam runs the reading finds, longest first (on the author's lapis or not):
+   19 blocks, x -28..-26, z 88..96: monument skirt  |  z 84-102 west   << marked
+   19 blocks, x -23..-15, z 154..159: spawn plateau  |  spawn skirt
+   18 blocks, x -46..-45, z 45..53: village skirt  |  z 38-84 west   << marked
+   18 blocks, x -42..-35, z 36..42: village skirt  |  z 38-84 west   << marked
+   11 blocks, x -10..-5, z 141..144: spawn skirt  |  z 102-159 west   << marked
+   10 blocks, x -30..-26, z 83..86: monument skirt  |  z 38-84 west
+    8 blocks, x -44..-41, z 63..67: village skirt  |  z 38-84 west
+    8 blocks, x -15..-12, z 50..53: village skirt  |  z 38-84 west
+    8 blocks, x -15..-12, z 140..142: spawn skirt  |  z 102-159 west   << marked
+    6 blocks, x -46..-45, z 58..60: village skirt  |  z 38-84 west
+    6 blocks, x -41..-39, z 53..55: village plateau  |  village skirt
+    6 blocks, x -26..-24, z 64..66: village skirt  |  z 38-84 west
+    6 blocks, x -20..-18, z 144..145: spawn plateau  |  spawn skirt
+    6 blocks, x -19..-17, z 140..141: spawn skirt  |  z 102-159 west   << marked
