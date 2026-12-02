@@ -43,10 +43,10 @@ PAINTED = [                                                            # painted
 
 # the middle section: rows across the road (u across, v along, height over the road) from the centre outward; it is
 # laid turned as well, so the middle is the same seen from either half
-MIDDLE = dict(y=10, rows=[
-    [(-9, 0, 1), (-4.5, 0, 0), (0, 0, 0), (4.5, 0, 0), (9, 0, 1)],
-    [(-8, 3.5, 1), (-1, 4, 0), (7, 3, 0)],
-    [(-5, 6.5, 1), (4, 6, 1)],
+MIDDLE = dict(y=9, rows=[                                              # y: the road's top block at the centre
+    [(-10, 0, 1), (-6, 0, 0), (0, 0, 0), (6, 0, 0), (10, 0, 1)],
+    [(-9, 3.5, 1), (-4, 4, 0), (3, 3.5, 0), (8, 3, 1)],
+    [(-5, 6.5, 0), (4, 6, 0)],
 ])
 
 FLATS = [
