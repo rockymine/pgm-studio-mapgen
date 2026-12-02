@@ -34,7 +34,12 @@ ROAD = [(2, 10, 0), (6, 10, 8), (4, 11, 15), (-5, 12, 21), (-10, 13, 29), (-5, 1
         (5, 17, 57), (0, 18, 62), (2, 18, 67)]
 PLACES = {"middle": (0, 2, 10), "monument": (-15, 46, 15), "spawn": (3, 66, 18), "village": (-20, 17, 12),
           "lookout": (20, 60, 26)}
-PAINTED = [[(-6, 12, 21), (-10, 12, 20.5), (-14, 12, 19), (-19, 12, 18)]]          # to the camp: painted on, not laid
+PAINTED = [                                                            # painted on, never laid
+    [(-6, 12, 21), (-10, 12, 20.5), (-14, 12, 19), (-19, 12, 18)],      # to the camp
+    [(-9, 14, 31), (-12, 14, 33), (-14, 15, 37), (-15, 15, 41)],        # to the monument, from the road below it
+    [(3, 17, 57), (-2, 17, 55.5), (-7, 16, 53), (-12, 15, 50)],         # to the monument, from the road above it
+    [(6, 15, 44), (9, 14, 41), (12, 13, 37), (14, 12, 34)],             # down to the pond
+]
 
 FLATS = [
     dict(name="spawn", cx=4, cz=66, turn=10, base=18, frames=[

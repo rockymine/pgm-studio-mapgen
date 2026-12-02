@@ -164,6 +164,11 @@ def paint(V, stage, knots, radius=1.5):
                     continue
                 stage[ii, y, kk] = sid
                 done.add((ii, kk))
+    ys = [int(h[int(round(x)) - X0, int(round(z)) - Z0]) for x, _y, z in c
+          if 0 <= int(round(x)) - X0 < V.nx and 0 <= int(round(z)) - Z0 < V.nz]
+    steps = [abs(q - p) for p, q in zip(ys, ys[1:]) if q != p]
+    print(f"  painted path from {tuple(knots[0][::2])} to {tuple(knots[-1][::2])}: {len(done)} columns, "
+          f"height {min(ys)}..{max(ys)}, biggest step {max(steps, default=0)}")
     return len(done)
 
 
