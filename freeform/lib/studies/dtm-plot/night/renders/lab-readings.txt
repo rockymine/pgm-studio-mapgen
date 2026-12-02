@@ -1,0 +1,33 @@
+the stretch: the main road from z 60 to 205, 21 knots read off the world; the loft fills its north side to the board's edge
+
+== the author's way, and how many clicks it needs
+breaks-2pt-every4              frames  39 clicks   78 | error mean 1.6 p90 4 bias -0.5 within1 56% | spikes 0 pits 0 | seam flush 42% ditch 6% wall 10% | overhang cols 0 | left 0 | overshoot 301/203 (worst 5) | repeat 0.07@16 | curvature 0.16/0.7 single 99%
+breaks-3pt-every4              frames  39 clicks  117 | error mean 2.0 p90 5 bias -0.7 within1 58% | spikes 0 pits 0 | seam flush 33% ditch 9% wall 12% | overhang cols 0 | left 0 | overshoot 821/916 (worst 20) | repeat 0.14@16 | curvature 0.54/2.3 single 81%
+breaks-5pt-every4              frames  39 clicks  192 | error mean 1.0 p90 2 bias -0.1 within1 80% | spikes 0 pits 0 | seam flush 27% ditch 10% wall 35% | overhang cols 0 | left 0 | overshoot 583/444 (worst 12) | repeat 0.07@5 | curvature 0.48/1.8 single 88%
+breaks-8pt-every4              frames  39 clicks  275 | error mean 0.7 p90 2 bias +0.2 within1 89% | spikes 0 pits 4 | seam flush 22% ditch 7% wall 42% | overhang cols 0 | left 0 | overshoot 320/185 (worst 4) | repeat 0.07@5 | curvature 0.43/1.5 single 88%
+
+== frame spacing along the road
+breaks-5pt-every2              frames  77 clicks  375 | error mean 0.7 p90 2 bias +0.1 within1 87% | spikes 0 pits 1 | seam flush 22% ditch 8% wall 32% | overhang cols 0 | left 0 | overshoot 490/267 (worst 6) | repeat 0.15@4 | curvature 0.40/1.3 single 87%
+breaks-5pt-every8              frames  19 clicks   91 | error mean 0.8 p90 2 bias -0.1 within1 85% | spikes 0 pits 0 | seam flush 30% ditch 9% wall 27% | overhang cols 0 | left 0 | overshoot 644/515 (worst 7) | repeat 0.40@15 | curvature 0.42/1.6 single 92%
+breaks-5pt-every12             frames  13 clicks   63 | error mean 1.1 p90 3 bias -0.5 within1 72% | spikes 0 pits 0 | seam flush 34% ditch 11% wall 17% | overhang cols 0 | left 0 | overshoot 693/570 (worst 6) | repeat 0.45@15 | curvature 0.27/1.1 single 97%
+
+== deliberate mistakes
+even-5pt-every4                frames  39 clicks  195 | error mean 0.6 p90 1 bias +0.1 within1 91% | spikes 0 pits 0 | seam flush 26% ditch 7% wall 25% | overhang cols 0 | left 0 | overshoot 268/194 (worst 4) | repeat 0.19@15 | curvature 0.38/1.3 single 94%
+normal-5pt-every4              frames  39 clicks  194 | error mean 1.1 p90 2 bias -0.0 within1 73% | spikes 0 pits 1 | seam flush 31% ditch 7% wall 23% | overhang cols 0 | left 0 | overshoot 780/244 (worst 6) | repeat 0.10@15 | curvature 0.34/1.3 single 88%
+mismatch-5pt-every4            frames  39 clicks  215 | error mean 1.0 p90 2 bias +0.0 within1 82% | spikes 0 pits 1 | seam flush 23% ditch 8% wall 41% | overhang cols 0 | left 0 | overshoot 638/416 (worst 9) | repeat 0.08@5 | curvature 0.51/1.9 single 85%
+onedge-5pt-every4              frames  39 clicks  191 | error mean 1.0 p90 2 bias +0.1 within1 80% | spikes 0 pits 0 | seam flush 16% ditch 9% wall 49% | overhang cols 0 | left 0 | overshoot 511/393 (worst 12) | repeat 0.11@4 | curvature 0.52/2.2 single 87%
+keepclicks-5pt-every4          frames  39 clicks  195 | error mean 1.2 p90 3 bias +0.2 within1 73% | spikes 0 pits 4 | seam flush 21% ditch 7% wall 43% | overhang cols 0 | left 0 | overshoot 906/429 (worst 9) | repeat 0.09@5 | curvature 0.57/2.1 single 79%
+gap1-5pt-every4                frames  39 clicks  189 | error mean 1.0 p90 2 bias -0.3 within1 83% | spikes 0 pits 1 | seam flush 25% ditch 37% wall 2% | overhang cols 0 | left 4 | overshoot 557/452 (worst 12) | repeat 0.05@7 | curvature 0.51/2.2 single 86%
+low1-5pt-every4                frames  39 clicks  194 | error mean 1.1 p90 2 bias -0.1 within1 78% | spikes 0 pits 0 | seam flush 26% ditch 11% wall 11% | overhang cols 0 | left 0 | overshoot 505/496 (worst 12) | repeat 0.08@16 | curvature 0.48/1.8 single 87%
+nod-5pt-every4                 frames  39 clicks  192 | error mean 1.0 p90 2 bias -0.1 within1 80% | spikes 0 pits 0 | seam flush 27% ditch 10% wall 35% | overhang cols 5011 | left 0 | overshoot 583/444 (worst 12) | repeat 0.07@5 | curvature 0.48/1.8 single 88%
+lowpoly-5pt-every4             frames  39 clicks  192 | error mean 1.0 p90 2 bias -0.2 within1 80% | spikes 0 pits 0 | seam flush 27% ditch 9% wall 19% | overhang cols 0 | left 0 | overshoot 496/527 (worst 14) | repeat 0.06@16 | curvature 0.38/1.4 single 90%
+
+== cliffs: a click 2 out and 5 up from the road's edge, then a top held near +5 (each click +-1)
+cliff-one-loft                 frames  39 clicks  195 | error mean 3.9 p90 9 bias +1.1 within1 26% | spikes 0 pits 0 | seam flush 9% ditch 6% wall 60% | overhang cols 0 | left 0 | overshoot 118/32 (worst 3) | repeat 0.10@16 | curvature 0.23/0.9 single 98%
+                                face rise per block median 2 (max 5); lip above the top median +1 (max +3); top within 1 of +5: 76%
+cliff-one-loft-p               frames  39 clicks  195 | error mean 3.8 p90 8 bias +1.0 within1 28% | spikes 0 pits 0 | seam flush 12% ditch 5% wall 45% | overhang cols 0 | left 0 | overshoot 70/35 (worst 3) | repeat 0.10@16 | curvature 0.20/0.8 single 98%
+                                face rise per block median 1 (max 4); lip above the top median +0 (max +2); top within 1 of +5: 74%
+cliff-on-a-bend                frames  40 clicks  168 | error mean 4.1 p90 9 bias -1.1 within1 26% | spikes 0 pits 0 | seam flush 35% ditch 5% wall 19% | overhang cols 0 | left 0 | overshoot 139/116 (worst 4) | repeat 0.11@16 | curvature 0.24/0.8 single 96%
+                                face rise per block median 2 (max 3); lip above the top median +1 (max +1); top within 1 of +5: 90%
+cliff-layered                  frames  40 clicks   80 | error mean 2.9 p90 4 bias +2.9 within1 20% | spikes 0 pits 0 | seam flush 1% ditch 4% wall 82% | overhang cols 0 | left 0 | overshoot 0/0 (worst 0) | repeat 0.13@13 | curvature 0.42/1.1 single 44%
+                                face rise per block median 4 (max 24); lip above the top median +1 (max +2); top within 1 of +5: 100%

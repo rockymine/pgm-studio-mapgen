@@ -124,7 +124,7 @@ def cheapest(cost, start, targets):
     return None
 
 
-def anchored(G, wide, narrow, start_xz, zlo, zhi):
+def anchored(G, wide, narrow, start_xz, zlo, zhi):  # start_xz is unused: the main road is anchored at the middle
     """The main road: the cheapest walk from the spawn's nearest road block to the road block nearest the middle,
     on a grid where the wide road costs 1, a brushed path 4, other land 30 and water 60 (a bridge's gap is crossed,
     a field is not). The second road: from the far end of the wide road on the other side of the river to the main

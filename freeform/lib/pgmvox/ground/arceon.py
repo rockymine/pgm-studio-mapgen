@@ -404,15 +404,20 @@ def _resample(poly, m):
 
 
 def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=False, closed=False, down=False,
-         per_block=3, skip_cols=None):
+         per_block=3, skip_cols=None, resample=True):
     """`//loft set <mat> [count]` with `-p -o -c -d`. frames: polylines of clicked points (x, y, z), each a frame;
     the surface is lofted from the first frame to the last. skip_cols, an (nx, nz) bool array, is a mask the loft
-    may not write into (a laid road, as a `//gmask` would keep it). Returns the number of blocks placed."""
+    may not write into (a laid road, as a `//gmask` would keep it). resample=False keeps every click where it was
+    made (the frames must then have equal counts): not the plugin, which spaces each frame's points evenly along it,
+    but a way to see what that spacing costs. Returns the number of blocks placed."""
     fr = [np.asarray(f, float) + np.array([0.5, 0.5, 0.5]) for f in frames]
     if closed:
         fr = [np.vstack([f, f[:1]]) for f in fr]
     M = max(2, max(len(f) for f in fr))
-    fr = [_resample(f, M) for f in fr]
+    if resample:
+        fr = [_resample(f, M) for f in fr]
+    elif any(len(f) != M for f in fr):
+        raise ValueError("resample=False needs frames of equal counts")
     mk = polyline_spline if low_poly else Spline
     if len(fr) == 1:
         fr = fr * 2
