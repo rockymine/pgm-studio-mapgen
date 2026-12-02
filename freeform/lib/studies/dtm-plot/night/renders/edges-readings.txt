@@ -1,0 +1,8 @@
+Alpine Mining's blue half, z 80..320, x -46..50
+   the answer key: relief coherence 0.29 at +87 degrees; edges: fall -7, steep 67, cut 15
+   TIN 150: 4 lofts, 64 frames, clicks a frame median 13 | error mean 2.6, within 1 41% | relief coherence 0.06 at +20 | edges: fall -7, steep 87, cut 32
+   TIN 300: 4 lofts, 64 frames, clicks a frame median 19 | error mean 2.5, within 1 58% | relief coherence 0.02 at +64 | edges: fall -7, steep 91, cut 34
+
+== the edge readings: fall to the edge (negative falls away), % hillside within 10, % edge rows a cut-off peak
+   Alpine Mining II         fall 1, steep 71, cut 61
+   Alpine Mining            fall -7, steep 67, cut 18

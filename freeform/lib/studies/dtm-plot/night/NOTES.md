@@ -4,8 +4,117 @@ Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIE
 `../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
 the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
 
-**The passes run newest first: the fourth (triangles for the clicks), the third (terraforming by design), the second
-(after the author's rulings), then the first night, each superseded where a later one says so.**
+**The passes run newest first: the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
+the clicks), the third (terraforming by design), the second (after the author's rulings), then the first night, each superseded where a later one says so.**
+
+## The fifth pass: the creases beside the mountain, its edge, and the first Alpine Mining in triangles
+
+**The first crease was the apron's own, and it came from two places.** A straight slope break is found by blurring the
+ground over 1.5 blocks, keeping the columns whose curvature is in the top 8%, thinning them to lines and keeping the
+straight runs of 15 blocks or more (`night_read.creases`, `../scripts/night_crease.py`). Alpine Mining II's bare ground
+has 3.5 blocks of such runs per 1,000 columns. The ridge alone has 9.8; with the apron that dropped frames, 6.9, its
+longest a 25-block run where the loft bridged a 91-degree gap.
+
+**Keeping every frame left a 24-block crease where the inner click changed rule.** On the high flank it sat a share
+of the way up, on the low ends 2 blocks in from the foot, and the loft drew the switch as a straight line. One rule
+round the whole mountain, the inner click 4 blocks in from the foot everywhere, with the ring's rails closed smoothly
+through the seam, leaves 2.2 per 1,000 columns, under Alpine Mining II's.
+
+![The ridge with its apron: the slope's breaks in blue, the straight runs in red](renders/crease-ridge-apron.png)
+
+**The second crease is the one the author sees on the same side: the flank running straight along the board's edge.**
+Read across the band within 20 blocks of an edge, row by row square to it, the steepest place on each row after a
+1-block blur. Where it stays within a block of the row before, row after row, the break runs parallel to the edge
+(`../scripts/night_edge_band.py`, `renders/edge-band-readings.txt`).
+
+**Beside it, how alike the rows are:** the median correlation between each row's profile and the one 8 rows on, both
+less their straight-line rise. Near 1 is one shape repeated along the edge.
+
+| the band along an edge | longest straight run, rows | flank in runs of 12+ | rows alike |
+|---|---|---|---|
+| Alpine Mining II, west edge | 25 | 23% | 0.35 |
+| Alpine Mining II, east edge | 18 | 36% | 0.53 |
+| Alpine Mining, west edge | 70 | 52% | 0.93 |
+| Alpine Mining, east edge | 57 | 51% | 0.94 |
+| the ridge alone, east | 24 | 36% | 0.96 |
+| the ridge with its apron, east | **59**, z 53..112, 17 in from the edge | 57% | 0.79 |
+| the ridge, apron and hills, east | **59** | 64% | 0.85 |
+
+**The apron made it.** Every ridge frame ends at the same x, 40, so the mountain's east foot is a straight line, and
+the apron, lofted from 4 blocks inside that foot to clicks pulled back inside the board, turned the line into a
+59-row break 17 blocks in from the edge. The base under it rises to one height, 26, at the edge on every frame, so
+nothing along the band changes either.
+
+**The first Alpine Mining has the same fault at every edge, and the numbers say so.** Its median height across the
+board rises from 12 at the west edge to 32 in the middle and falls to 7 at the east: the ground falls 7 blocks over
+the last 12 to each edge, two thirds of the band within 10 of it is hillside, and a cut-off peak is the edge row only
+18% of the time.
+
+**Alpine Mining II is the other way round.** Its middle is the lowest, 22, its edges 27 to 32, the ground rises a block
+to the edge, and the edge row is the highest within 10 of it on 61% of rows: the peaks cut off by the
+map's edge that make its silhouette (`../scripts/night_am_tin.py`, `renders/edges-readings.txt`).
+
+**The first Alpine Mining lofted again from triangles, four lofts across its blue half.** It has no road to loft from,
+its path a one-block gravel line, so the frames run straight across the board, edge to edge, every 4 blocks plus or
+minus 1, clicked where they cross a TIN of its bare ground.
+
+| Alpine Mining's blue half, z 80..320 | clicks a frame | error mean | within 1 | relief coherence | hillside within 10 of the edges | edge rows a cut-off peak |
+|---|---|---|---|---|---|---|
+| the answer key | — | — | — | 0.29 at +87 degrees | 67% | 15% |
+| 150-vertex TIN, 64 frames | 13 | 2.6 | 41% | 0.06 | 87% | 32% |
+| 300-vertex TIN, 64 frames | 19 | 2.5 | 58% | 0.02 | 91% | 34% |
+
+**Its relief has a direction the lofts lose:** coherence 0.29, its ridges running along z, the map's length, and the
+rebuild has almost none. The error is twice Alpine Mining II's, because the map is a ridge down its middle with long
+flanks, and a frame 97 blocks across with 13 to 19 clicks smooths what a 50-block frame from a road keeps. The edge
+slopes come out steeper still.
+
+![The first Alpine Mining's blue half, bare: the answer key (the spikes are trees the bare layer kept)](renders/am-tin-truth.png)
+
+![Lofted again: four lofts of frames across the board, clicked at a 150-vertex TIN's edges](renders/am-tin-150.png)
+
+![The same at 300 vertices](renders/am-tin-300.png)
+
+**The mountains seated again: offset peaks, the largest cut off by the edge, a fade round each.** Three mountains,
+not in a line: at (54, 66), its centre 8 blocks beyond the east edge, at (6, 106) and at (32, 140). Each frame's
+half-width varies by a quarter, its crest moves side to side, and its 5 to 8 clicks sit at uneven places, so no foot
+is a straight line. A click past the edge is set on the edge at the height the mountain has there, so the edge
+column is the mountain's highest (`../scripts/night_design2.py`, `renders/design2-readings.txt`).
+
+**The hillier base:** the edge's height wanders between 22 and 36 along z, on random knots 14 to 30 blocks apart,
+each frame rises at its own rate, and two low swells and a hollow run through the land.
+
+**The fade round each mountain is a loft of its own:** radial frames from 3 to 6 blocks up its flank to the ground 6
+to 16 blocks beyond its foot, both drawn afresh for every frame. A direction that leaves the board has no frame, and
+the loop opens there, on the board's edge, so the gap is never inside the land.
+
+| east edge band, mountains' quarter | longest straight run | flank in runs of 12+ | rows alike | straight creases per 1,000 columns | edge rows a cut-off peak |
+|---|---|---|---|---|---|
+| the first design: ridge, apron, hills | 59 | 64% | 0.85 | 2.2 | — |
+| three offset mountains on the flat-edged base | 18 | 14% | 0.85 | 6.4 | 88% |
+| on the hillier base | 14 | 21% | 0.81 | 7.6 | 89% |
+| hillier base, a fade round each, three hills | **15** | **11%** | **0.65** | 4.3 | 76% |
+
+**The straight run along the edge goes as soon as the feet are uneven, and the base's sameness goes with the fades.**
+The offset mountains alone bring the longest run from 59 rows to 18, the hillier base to 14. The rows stay alike,
+0.81, until the fades and hills are on, 0.65, between Alpine Mining II's 0.35 to 0.53 and the first Alpine Mining's
+0.94.
+
+**One crease is left, and it is not the mountains':** a 44-block run across the board at z 155, 4 blocks short of
+its north end, where the base loft's last frames meet. The cut-off mountain stands 55 high on the edge at z 64,
+where it was designed for 64 at a centre the board does not reach.
+
+![Three offset mountains, the largest cut off by the east edge, on the hillier base with a fade round each and three hills](renders/design-2-faded.png)
+
+![The same from the north-east, the east edge and its cut-off peak in front](renders/design2-faded-ne.png)
+
+![The lofts as fire: the base (orange), the mountains (red), the fades (blue), the hills (green)](renders/design-2-faded-frames.png)
+
+**Look:** `design-2-faded.png` beside `design-ridge-integrated.png`. Does the cut-off peak on the edge read as Alpine
+Mining II's silhouette, and is the transition from the land to the mountains still noticeable?
+
+**Look:** `am-tin-150.png` beside `am-tin-truth.png`. Is this how the first map was built, frames straight across, or
+did its lofts run along its length?
 
 ## The fourth pass: triangles for the clicks, and gullies on a mountain
 

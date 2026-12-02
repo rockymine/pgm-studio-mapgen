@@ -1,0 +1,12 @@
+== the band within 20 of an edge, row by row: is the slope's break straight along the edge?
+   Alpine Mining II   edge x0: flank on  94% of rows; longest straight run  25 rows,  23% of the flank in runs of 12+; the break wanders 13.0 blocks; rows alike 0.35
+   Alpine Mining II   edge x1: flank on  75% of rows; longest straight run  18 rows,  36% of the flank in runs of 12+; the break wanders 12.0 blocks; rows alike 0.53
+   Alpine Mining      edge x0: flank on  99% of rows; longest straight run  70 rows,  52% of the flank in runs of 12+; the break wanders 15.0 blocks; rows alike 0.93
+   Alpine Mining      edge x1: flank on  91% of rows; longest straight run  57 rows,  51% of the flank in runs of 12+; the break wanders 13.0 blocks; rows alike 0.94
+   design ridge-alone        edge x1 (east, the mountain's side): flank on  64% of rows; longest straight run  24 rows,  36% of the flank in runs of 12+; the break wanders 16.0 blocks; rows alike 0.96
+   design base alone         edge x1: flank on  49% of rows; longest straight run   9 rows,   0% of the flank in runs of 12+; the break wanders 11.2 blocks; rows alike nan
+      straight runs of 12+ (z from..to, blocks in from the edge): z 55..79 at 19, z 83..96 at 14
+   design ridge-apron        edge x1 (east, the mountain's side): flank on  65% of rows; longest straight run  59 rows,  57% of the flank in runs of 12+; the break wanders 15.7 blocks; rows alike 0.79
+      straight runs of 12+ (z from..to, blocks in from the edge): z 53..112 at 17
+   design ridge-integrated   edge x1 (east, the mountain's side): flank on  71% of rows; longest straight run  59 rows,  64% of the flank in runs of 12+; the break wanders 13.0 blocks; rows alike 0.85
+      straight runs of 12+ (z from..to, blocks in from the edge): z 53..112 at 17, z 122..136 at 14
