@@ -1,0 +1,12 @@
+PASS  spline passes through every knot  max error 0.00e+00
+PASS  spline C2 at inner knots  jump in second derivative 0.031
+PASS  natural ends (second derivative ~0)  0.017, 0.033
+PASS  height interpolated between knots  y(0.5) = 11.43
+PASS  road 3 deep per sample (3-4 where samples at two heights overlap)  path ys at knot 2: [np.int64(9), np.int64(10), np.int64(11), np.int64(12)]
+PASS  road stands in the air without -d  
+PASS  road width ~4  max half-width 3.0
+PASS  -d fills down to the ground  [np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12)]
+PASS  -n wobble within 5*7/width  max offset 6.1 (cap 8.75/axis)
+PASS  river decline 0.3: bed never rises  width median 6, steepest bank step 8
+PASS  river decline 1.0: bed never rises  width median 4, steepest bank step 4
+PASS  river decline 3.0: bed never rises  width median 3, steepest bank step 5
