@@ -379,7 +379,8 @@ def case_gullies():
 
 
 def main():
-    cases = sys.argv[1:] or ["base", "mountains", "cliff", "dip", "gullies", "cliff-tapered", "ridge", "breaking"]
+    cases = sys.argv[1:] or ["base", "mountains", "cliff", "dip", "gullies", "cliff-tapered", "ridge", "breaking",
+                             "gullies-placed"]
     for c in cases:
         ({"base": case_base, "mountains": case_mountains, "cliff": case_cliff, "dip": case_dip,
           "gullies": case_gullies} | EXTRA)[c]()
@@ -504,7 +505,43 @@ def case_breaking():
             pictures(V, f"peak-{nf}x{npnt}-jag{jag:.0f}", [(fm, COLOURS[1])], corner="se", box=(-10, 46, 50, 110))
 
 
-EXTRA = {"cliff-tapered": case_cliff_tapered, "ridge": case_ridge, "breaking": case_breaking}
+def case_gullies_placed():
+    """Two gullies where they are wanted: frames down the hillside every 5 +- 2 blocks along it, on the hillside's
+    own height except the two frames at the gullies, 3 below it; each frame starts at the base's height at its foot,
+    so the hillside rises out of the base rather than standing on it."""
+    rng = np.random.default_rng(6)
+    V, J, road = setup()
+    fb = base_frames(road, np.random.default_rng(1), edge_y=lambda z: 16.0)
+    loft(V, J, "loft the base", fb)
+    h0 = V.top()
+    gullies = (52.0, 103.0)
+    zs, z = [], 10.0
+    while z <= 150:
+        zs.append(z)
+        z += 5 + rng.uniform(-2, 2)
+    zs = sorted(set([round(v, 1) for v in zs] + list(gullies)))
+    frames = []
+    for zf in zs:
+        foot = int(h0[0 - V.x0, int(zf) - V.z0])
+        low = 3.0 if any(abs(zf - g) < 0.5 for g in gullies) else 0.0
+        pts = []
+        for x in np.linspace(0, 44, 6):
+            t = x / 44
+            hill = foot + (40 - foot) * t ** 0.9 + rng.uniform(-0.5, 0.5)
+            pts.append((x, round(hill - low * min(1, t / 0.15)), zf))
+        frames.append(np.array(pts, float))
+    loft(V, J, "loft the hillside", frames)
+    gr = gully_read(V, 10, 150, 0, 44, list(gullies))
+    others = gully_read(V, 10, 150, 0, 44, [30.0, 78.0, 128.0])
+    read(V, J, "gullies-placed", "two gullies placed: frames down the slope every 5 +- 2, two of them 3 below the hillside",
+         extra="gullies: " + "; ".join(f"at z {g:.0f} depth {r['depth']:.1f}, held 2+ over {r['held']:.0f}%, width "
+                                       f"{r['width']:.0f}" for g, r in zip(gullies, gr))
+         + "; elsewhere (z 30, 78, 128): " + ", ".join(f"{r['depth']:.1f}" for r in others))
+    pictures(V, "gullies-placed", [(fb, COLOURS[0]), (frames, COLOURS[2])], corner="sw")
+
+
+EXTRA = {"cliff-tapered": case_cliff_tapered, "ridge": case_ridge, "breaking": case_breaking,
+         "gullies-placed": case_gullies_placed}
 
 
 if __name__ == "__main__":

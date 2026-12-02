@@ -82,11 +82,6 @@
    loft the base: +192339 blocks, raised 11134 cut 0
    loft the ridge, 15 frames x 21 clicks: +28921 blocks, raised 2791 cut 0
    summits of prominence 5+: 2
-   narrow jagged peak,  5 frames x  9 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.3, single steps 41%, grooves 49%
-   narrow jagged peak,  9 frames x 25 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.9, single steps 41%, grooves 49%
-   narrow jagged peak, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 43%, grooves 50%
-   narrow jagged peak, 25 frames x 49 clicks: top 62 (highest click 62), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 41%, grooves 52%
-   narrow jagged peak, 40 frames x 49 clicks: top 61 (highest click 61), spikes 0, pits 1, overhanging columns 0, curvature p90 4.1, single steps 42%, grooves 53%
    narrow peak, clicks +-3,  5 frames x  9 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.3, single steps 41%, grooves 49%
    narrow peak, clicks +-3,  9 frames x 25 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.9, single steps 41%, grooves 49%
    narrow peak, clicks +-3, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 43%, grooves 50%
@@ -95,3 +90,9 @@
    narrow peak, clicks +-0, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.3, single steps 41%, grooves 52%
    narrow peak, clicks +-0, 40 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.1, single steps 41%, grooves 52%
    narrow peak, clicks +-1, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 42%, grooves 53%
+== gullies-placed: two gullies placed: frames down the slope every 5 +- 2, two of them 3 below the hillside
+   spikes 0, overhanging columns 0, curvature at 4 p90 2.0, grooves 21%, road edges flush 45% wall 0%
+   peaks: (42,108) y 40 prominence 36 upper half 5117 flat top 0
+   loft the base: +131958 blocks, raised 11134 cut 0
+   loft the hillside: +80030 blocks, raised 6164 cut 0
+   gullies: at z 52 depth 2.3, held 2+ over 80%, width 4; at z 103 depth 4.0, held 2+ over 95%, width 5; elsewhere (z 30, 78, 128): 0.2, 0.0, 0.7

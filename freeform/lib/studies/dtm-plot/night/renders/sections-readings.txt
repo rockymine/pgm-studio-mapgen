@@ -1,0 +1,18 @@
+the green half z 40..221, the main road's 19 knots read off the world; lofts: the road's two sides, three stretches each (z cuts [44, 100, 158, 218])
+frames every 4, up to  3 clicks: 6 lofts, 118 frames, 352 clicks | error mean 2.7, p90 7, within 1 47%, bias -0.0 | spikes 0 | curvature p90 1.4 (truth 1.7) | grooves 20% (truth 24%) | gap fill 1422
+    peaks: truth y 63 prom 60 at (-20,221) -> gone; truth y 54 prom 19 at (-47,151) -> y 54 prom 48; truth y 45 prom 18 at (46,194) -> y 45 prom 14; truth y 32 prom 8 at (-44,59) -> y 32 prom 9
+frames every 4, up to  5 clicks: 6 lofts, 118 frames, 568 clicks | error mean 1.8, p90 5, within 1 60%, bias +0.4 | spikes 0 | curvature p90 1.4 (truth 1.7) | grooves 21% (truth 24%) | gap fill 1421
+    peaks: truth y 63 prom 60 at (-20,221) -> gone; truth y 54 prom 19 at (-47,151) -> y 54 prom 19; truth y 45 prom 18 at (46,194) -> y 45 prom 14; truth y 32 prom 8 at (-44,59) -> gone
+frames every 4, up to  9 clicks: 6 lofts, 118 frames, 939 clicks | error mean 1.2, p90 3, within 1 73%, bias +0.5 | spikes 0 | curvature p90 1.3 (truth 1.7) | grooves 21% (truth 24%) | gap fill 1421
+    peaks: truth y 63 prom 60 at (-20,221) -> y 59 prom 53; truth y 54 prom 19 at (-47,151) -> y 54 prom 19; truth y 45 prom 18 at (46,194) -> y 45 prom 15; truth y 32 prom 8 at (-44,59) -> gone
+frames every 4, up to 15 clicks: 6 lofts, 118 frames, 1334 clicks | error mean 1.0, p90 2, within 1 82%, bias +0.5 | spikes 0 | curvature p90 1.4 (truth 1.7) | grooves 22% (truth 24%) | gap fill 1421
+    peaks: truth y 63 prom 60 at (-20,221) -> y 59 prom 53; truth y 54 prom 19 at (-47,151) -> y 55 prom 20; truth y 45 prom 18 at (46,194) -> y 45 prom 15; truth y 32 prom 8 at (-44,59) -> gone
+frames every 4, up to 25 clicks: 6 lofts, 118 frames, 1639 clicks | error mean 0.9, p90 2, within 1 83%, bias +0.5 | spikes 0 | curvature p90 1.5 (truth 1.7) | grooves 23% (truth 24%) | gap fill 1421
+    peaks: truth y 63 prom 60 at (-20,221) -> y 60 prom 54; truth y 54 prom 19 at (-47,151) -> y 55 prom 20; truth y 45 prom 18 at (46,194) -> y 45 prom 15; truth y 32 prom 8 at (-44,59) -> gone
+frames every 8, up to  9 clicks: 6 lofts, 60 frames, 474 clicks | error mean 1.5, p90 4, within 1 69%, bias +0.5 | spikes 1 | curvature p90 1.1 (truth 1.7) | grooves 18% (truth 24%) | gap fill 2443
+    peaks: truth y 63 prom 60 at (-20,221) -> gone; truth y 54 prom 19 at (-47,151) -> y 54 prom 19; truth y 45 prom 18 at (46,194) -> y 45 prom 18; truth y 32 prom 8 at (-44,59) -> gone
+frames every 12, up to  9 clicks: 6 lofts, 40 frames, 317 clicks | error mean 1.8, p90 4, within 1 61%, bias +0.3 | spikes 0 | curvature p90 1.1 (truth 1.7) | grooves 18% (truth 24%) | gap fill 3124
+    peaks: truth y 63 prom 60 at (-20,221) -> gone; truth y 54 prom 19 at (-47,151) -> y 51 prom 14; truth y 45 prom 18 at (46,194) -> y 45 prom 17; truth y 32 prom 8 at (-44,59) -> gone
+frames every 2, up to  9 clicks: 6 lofts, 230 frames, 1837 clicks | error mean 1.1, p90 3, within 1 76%, bias +0.6 | spikes 0 | curvature p90 1.3 (truth 1.7) | grooves 23% (truth 24%) | gap fill 1149
+    peaks: truth y 63 prom 60 at (-20,221) -> y 59 prom 53; truth y 54 prom 19 at (-47,151) -> y 54 prom 19; truth y 45 prom 18 at (46,194) -> y 45 prom 15; truth y 32 prom 8 at (-44,59) -> y 32 prom 9
+stacked: the 5-click base and one loft of 9 frames (up to 15 clicks) over the back mountain: 7 lofts, 703 clicks | error mean 1.8, within 1 62% | spikes 0 | peaks: truth y 63 prom 60 -> y 61 prom 54; truth y 54 prom 19 -> y 54 prom 19; truth y 45 prom 18 -> y 45 prom 14

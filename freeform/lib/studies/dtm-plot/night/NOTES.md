@@ -4,8 +4,122 @@ Made unattended on branch `claude/dtm-landscape-study`, following `../NIGHT-BRIE
 `../night-feedback.md`. Placeholders only: terrain, path, water, markers. Every number comes from `../scripts/night_*.py`;
 the full readings are in `renders/*.txt`, and `index.html` is this text with the pictures inlined.
 
-**The second pass, after the author's rulings, comes first; the first night follows it and is superseded where this
-says so.** The second pass read the author's five building screenshots into coordinates and grids, built a block
+**The passes run newest first: the third (terraforming by design), the second (after the author's rulings), then the
+first night, each superseded where a later one says so.**
+
+## The third pass: terraforming by design with stacked lofts
+
+**A loft only adds, so a landscape is a base loft with others stacked on it, and a dip is planned into the base.**
+This pass built a design lab on one road and its land to the board's edge (`../scripts/night_loft_design.py`), then
+rebuilt Alpine Mining II's green half from its road in six to seven lofts and scored it against the real ground
+(`../scripts/night_amii_sections.py`). Roads are now two blocks of granite on a bed of ground, not a column of path,
+and the views are `pgmvox.read.render.iso`.
+
+**Three findings matter most.**
+
+- **A cliff that sits inside terrain is a loft of its own plane, and the ground is lofted against its edges.** A plane
+  of two-click frames, the ground lofted on from its top edge, keeps a face 9 blocks deep at the median. The same
+  cliff clicked into the base's frames comes out as single steps.
+- **Gullies come from the loft's spacing.** Frames running down a slope every 5 +- 2 blocks, two of them 3 below the
+  hillside, cut those two gullies 2.3 and 4.0 deep and leave the rest smooth. Notches clicked into frames across the
+  slope vanish, because the respacing spreads an 11-click frame's points 14 blocks apart.
+- **Alpine Mining II's half comes back to a block in six lofts with 9 to 15 clicks a frame; a peak needs 9.** With 5
+  clicks the back mountain is gone; one more loft stacked on the mountain alone brings it back to y 61 of 63.
+
+### The base, and what can be stacked on it
+
+| design | how it was lofted | what the readbacks say |
+|---|---|---|
+| the base | one loft of 37 frames, road to edge, 3 to 5 clicks | 0 spikes, 0 overhangs, no wall at the road |
+| a dip lofted afterwards | frames below the finished ground | 0 columns lowered |
+| a dip planned into the base | the hollow clicked into the base's frames, 9 deep | floor y 15 under a rim of 22 |
+| a cliff in the base's own frames | the base's clicks raised 11 east of a line | the face: single steps (median 1) |
+| a cliff as its own plane | two-click frames, foot and top, then the ground from its top | the face: median 9, least 6; its top joins flush |
+| the same, tapered | height and the ground above fading over 12 blocks each end | the face 8 in its middle; 1-block steps across its ends |
+| a mountain, cosine bell | 5 to 25 frames x 5 to 25 clicks | never over its highest click; a round cone |
+| a mountain, designed | a curving ridge, two summits, a saddle, steep west, a shoulder east | 9 x 11 clicks find both summits; 5 x 7 finds one |
+
+**A stacked loft that stops leaves a wall unless it tapers.** The first cliff's ground above it ended square at both
+ends and read as a table; tapered over its last 12 blocks, the steepest step across its ends is 1.
+
+**A smooth mountain did not fall apart within the plugin's 50 clicks a frame.** From 5 frames x 5 clicks to 40 x 49,
+no loft rose above its highest click and none left a spike. A narrow peak, 38 high over 12 blocks, is rough at any
+count (half its steps are multi-block), and jitter of +-3 on its clicks changed nothing measurable. More frames only
+flatten a round top (flat-top columns 1 to 10); the bell reads as the cone the author rejected on G, the ridge does not.
+
+![The base: one loft from the road to the board's edge, its frames as fire](renders/design-base-frames.png)
+
+![A cliff clicked into the base's frames: no face](renders/design-cliff-in-base.png)
+
+![A cliff as its own plane, the ground lofted on from its top, tapering at both ends](renders/design-cliff-tapered.png)
+
+![A dip planned into the base: a loft cannot take one out afterwards](renders/design-dip-planned.png)
+
+![A designed mountain stacked on the base: a curving ridge with two summits, 9 frames x 11 clicks](renders/design-ridge-9x11.png)
+
+![The cosine bell for comparison: a round cone](renders/design-mountain-5x9.png)
+
+### Gullies
+
+| gullies | depth | held 2+ deep | width |
+|---|---|---|---|
+| notches in frames across the slope, 11 clicks | 0.0 to 0.5 | 0% | — |
+| the same notches with 40 clicks a frame | 1.7 to 2.0 | 20 to 80% | 3 to 4 |
+| frames down the slope every 6, alternately +-2 | 3.5 | 88% | 7, every 12 blocks: a washboard |
+| two placed: frames every 5 +- 2, two of them 3 low | 2.3 and 4.0 | 80% and 95% | 4 and 5; elsewhere 0.0 to 0.7 |
+
+![Gullies from spacing, everywhere: a washboard, standing on the base with a step at its foot](renders/design-gullies-ridges.png)
+
+![Two gullies placed, the hillside rising out of the base](renders/design-gullies-placed.png)
+
+### Alpine Mining II's half, lofted again from its road
+
+**Six lofts, the road's two sides in three stretches each, frames every 4 blocks clicked where the real ground
+breaks.** The answer key is the bare ground, river channel and house foundations included; the error leaves the
+foundations out (`renders/sections-readings.txt`).
+
+| frames, clicks | clicks in all | error mean | within 1 | back mountain, y 63 prom 60 | the peak at (-47, 151), y 54 prom 19 |
+|---|---|---|---|---|---|
+| every 4, up to 3 | 352 | 2.7 | 47% | gone | y 54 prom 48 |
+| every 4, up to 5 | 568 | 1.8 | 60% | gone | y 54 prom 19 |
+| every 4, up to 9 | 939 | 1.2 | 73% | y 59 prom 53 | y 54 prom 19 |
+| every 4, up to 15 | 1,334 | 1.0 | 82% | y 59 prom 53 | y 55 prom 20 |
+| every 4, up to 25 | 1,639 | 0.9 | 83% | y 60 prom 54 | y 55 prom 20 |
+| every 8, up to 9 | 474 | 1.5 | 69% | gone | y 54 prom 19 |
+| every 12, up to 9 | 317 | 1.8 | 61% | gone | y 51 prom 14 |
+| the 5-click base and the mountain stacked on, 15 clicks | 703 | 1.8 | 62% | y 61 prom 54 | y 54 prom 19 |
+
+**The lofted ground is smoother than the real one at every count.** Its curvature p90 is 1.3 to 1.5 against the real
+ground's 1.7, and its grooves 18 to 23% against 24%. The real ground carries what came after the loft: the river, the
+houses' foundations, the boulders brushed on.
+
+**With few clicks, the slopes stripe along the frames.** At 5 clicks the render shows ridges running with every frame
+down the slopes; the groove reading does not see them (20% against 24%), so this one is read by eye.
+
+![The answer key: Alpine Mining II's bare ground, the green half](renders/sections-truth.png)
+
+![Lofted again: six lofts, frames every 4, up to 15 clicks](renders/sections-4x15.png)
+
+![Lofted again with up to 5 clicks: the back mountain gone, the slopes striped along the frames](renders/sections-4x5.png)
+
+![The 5-click base with the back mountain lofted onto it as a seventh loft](renders/sections-stacked.png)
+
+### What needs the author's eye
+
+**Look:** `design-cliff-tapered.png`. Is a cliff lofted as its own plane, the ground lofted against its top, how you made
+the walls in the mountains, or did you loft the ground first and the face against it?
+
+**Look:** `design-gullies-placed.png`. Are these gullies, or do yours run deeper and narrower than two frames 5 blocks
+apart can make?
+
+**Look:** `sections-4x15.png` beside `sections-truth.png`. Where does it still read as lofted rather than as your map?
+
+**Look:** `design-ridge-9x11.png`. Is a ridge with two summits and a shoulder a peak you would loft, and would you loft it
+in one loft or as a base and a summit stacked on?
+
+## The second pass, after the author's rulings
+
+**The second pass read the author's five building screenshots into coordinates and grids.** It built a block
 renderer and a set of readbacks, lofted Alpine Mining II's own ground again as an answer key, and rebuilt the board
 twice, area by area the second time.
 
@@ -19,7 +133,7 @@ twice, area by area the second time.
 - **A river clicked on its banks tunnels wherever the ground between two knots is higher than the spline.** The carve
   stops at the spline's height: 142 columns of water under a roof with knots on the bank, one with knots 2 above it.
 
-## What the author's screenshots say
+### What the author's screenshots say
 
 **The work-in-progress main path is the final main road.** The top-down screenshot, rectified by its slab's corners
 and placed on the final world, puts 89% of its road pixels within 2 blocks of a final road block, and 93% of its
@@ -46,7 +160,7 @@ a mountain wall a handful of frames climb steeply from the road and fan out, and
 
 ![The second screenshot: a wall in the mountains, a few frames fanning up from the road, the rails running along the wall](renders/fire-mountain-wall.png)
 
-## The loft lab: Alpine Mining II's own ground as the answer key
+### The loft lab: Alpine Mining II's own ground as the answer key
 
 **The lab lofts the north bank of Alpine Mining II's main road again, z 60 to 205, with every click taking the real
 ground's height.** The road is laid through the knots read off the world, stacked down. Each case is one change from
@@ -84,7 +198,7 @@ spacing either; the ground beside every road repeats at 13 to 16 blocks, as Alpi
 
 ![The same against the answer key: red too low, blue too high (6 blocks full)](renders/lab-breaks-5pt-every4-error.png)
 
-### Cliffs
+#### Cliffs
 
 **A cliff stands when its face is its own loft, or when the long frame's clicks are spread evenly enough that the
 respacing cannot move them.** The face rise is the steepest step within 6 blocks of the road, per frame; the top is the
@@ -106,14 +220,14 @@ furrow. Variety belongs inside a frame, not between neighbouring frames that dis
 
 ![The same cliff as its own two-click loft, the ground lofted on from its top](renders/lab-cliff-layered.png)
 
-## The path rule, again
+### The path rule, again
 
 **A walked path matches the main road where pushed knots could not.** The rule pushing knots off a line changes side
 3.5 to 5 times per 100 blocks at best. A walk whose heading turns 2 to 4 degrees per block for 20 to 50 blocks, then
 flips, steered into its waypoints, gives 22.4 degrees per 10 blocks (24.4), p75 39.8 (39.2), 2.5 changes of side per 100
 (2.5) and a knot every 12 blocks (9.3). It circled its waypoints until its bend faded near them.
 
-## The boards: what each fix changed
+### The boards: what each fix changed
 
 **Board 4 lofted each road's side in one long loft; board 5 lofts area by area.** Each row is one fault the readbacks
 found, its cause, and what the fix did to the reading (`renders/b4-readings.txt`, `renders/b5-readings.txt`).
@@ -146,7 +260,7 @@ difference shows.
 
 ![Board 5, the back mountain lofted as a fan of frames](renders/b5-areas-mountain.png)
 
-### Board 5 against Alpine Mining II
+#### Board 5 against Alpine Mining II
 
 | | Alpine Mining II | board 5 |
 |---|---|---|
@@ -158,7 +272,7 @@ difference shows.
 | cliff groups (whole map against one half) | 72, drop 9 | 11, drop 10 |
 | river: rises downstream / joins the lake / roofed water | — | 0 / yes / 1 column |
 
-## What needs the author's eye
+### What needs the author's eye
 
 **Look:** `b5-areas-fire.png` against your first fire screenshot. Do the frames between the roads sit and sag the way you
 clicked them, or are they still too many or too regular?
@@ -175,7 +289,7 @@ or did you loft it against a ridge line first?
 **Look:** your road in the first fire screenshot stands in the air as a ribbon. Did you run `//road` without `-d` and
 let the loft fill under it, or stack it down first?
 
-## What I assumed
+### What I assumed
 
 - **Arceon's loft respaces each frame's points evenly along its length,** as the brief's pseudocode says; every cliff
   finding rests on it, and one test in game settles it.
@@ -184,18 +298,20 @@ let the loft fill under it, or stack it down first?
 - **The levelling of the river and the lake's flooding are a person's cleanups, not the plugin;** both are their own
   steps in the journal.
 
-## What it is made of
+### What it is made of
 
 | script | what it does |
 |---|---|
 | `night_mainroad.py` | Alpine Mining II's road blocks split by width, its main road as one curve |
 | `night_wip.py` | the WIP screenshots rectified onto the final world |
 | `night_amii_view.py`, `night_fire.py` | the screenshot after the loft placed; the fire particles pulled out |
-| `night_blocks.py` | the block renderer |
+| `night_blocks.py` | the block renderer for frames drawn over blocks, and `studio_iso`, pgmvox's iso over the placeholders |
 | `night_read.py` | the readbacks: spikes, seams, overhangs, coverage, overshoot, repeat, waviness, grooves |
 | `night_amii_texture.py` | Alpine Mining II's bare ground by those readbacks |
 | `night_loft_lab.py` | the loft lab against Alpine Mining II's own ground |
 | `night_board4.py`, `night_board5.py` | the two rebuilds and their mistakes |
+| `night_loft_design.py` | the design lab: a base and the lofts stacked on it, cliffs, dips, gullies, peaks |
+| `night_amii_sections.py` | Alpine Mining II's half lofted again from its road in six lofts, scored |
 | `night_layout.py` | the board's places and both knot rules (`meander_knots`, `bend_knots`) |
 | `pgmvox/ground/arceon.py` | the spline, `//road`, `//river`, the loft, the boulder brush, the block journal |
 
