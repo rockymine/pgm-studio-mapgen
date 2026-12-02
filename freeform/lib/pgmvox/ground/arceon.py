@@ -395,7 +395,23 @@ def river(vol: Volume, knots, mat=WATER, start=3, end=7, decline=1.0, noise=Fals
 
 # ---------------------------------------------------------------- the loft
 
+def _resample_arceon(poly, m, smooth=True):
+    """Arceon's `Math3D.calcPoints(points, m, smooth)`, read from its code: a frame that already has m points is
+    returned as clicked; any other is sampled at m even steps of its spline's parameter (one unit per pair of
+    clicks), so every click is kept wherever a sample lands on it and each gap between clicks gets the same share of
+    samples, however long it is. `-p` (smooth False) does the same along straight segments."""
+    p = np.asarray(poly, float)
+    if len(p) == m:
+        return p
+    if len(p) == 1:
+        return np.repeat(p, m, axis=0)
+    curve = Spline(p) if smooth else polyline_spline(p)
+    return curve.point(np.linspace(0, len(p) - 1, m))
+
+
 def _resample(poly, m):
+    """Not the plugin: m points spaced evenly by length along straight segments between the clicks. The night
+    study's first loft used this; kept so its readings can be reproduced (`loft(..., resample="even")`)."""
     p = np.asarray(poly, float)
     if len(p) == 1:
         return np.repeat(p, m, axis=0)
@@ -409,17 +425,21 @@ def loft(vol: Volume, frames, mat=TERRAIN, count=None, low_poly=False, outline=F
          per_block=3, skip_cols=None, resample=True, ring=False):
     """`//loft set <mat> [count]` with `-p -o -c -d`. frames: polylines of clicked points (x, y, z), each a frame;
     the surface is lofted from the first frame to the last. skip_cols, an (nx, nz) bool array, is a mask the loft
-    may not write into (a laid road, as a `//gmask` would keep it). resample=False keeps every click where it was
-    made (the frames must then have equal counts): not the plugin, which spaces each frame's points evenly along it,
-    but a way to see what that spacing costs. ring=True takes the frames as a loop going round (the last joining the
+    may not write into (a laid road, as a `//gmask` would keep it). resample=True is the plugin
+    (`_resample_arceon`: the frame with the most clicks kept as clicked, the others sampled at even steps of their
+    spline's parameter, so their clicks are kept too). resample="even" is the night study's first reading, points
+    spaced evenly by length along straight segments, which moved clicks the plugin keeps; kept to reproduce it.
+    resample=False keeps every click where it was made (the frames must then have equal counts). ring=True takes the frames as a loop going round (the last joining the
     first) and closes the rails smoothly, so the loop has no seam where it began: `-c` as read for a loft round a
     mountain (assumed). Returns the number of blocks placed."""
     fr = [np.asarray(f, float) + np.array([0.5, 0.5, 0.5]) for f in frames]
     if closed:
         fr = [np.vstack([f, f[:1]]) for f in fr]
     M = max(2, max(len(f) for f in fr))
-    if resample:
+    if resample == "even":
         fr = [_resample(f, M) for f in fr]
+    elif resample:
+        fr = [_resample_arceon(f, M, smooth=not low_poly) for f in fr]
     elif any(len(f) != M for f in fr):
         raise ValueError("resample=False needs frames of equal counts")
     mk = polyline_spline if low_poly else Spline

@@ -7,6 +7,44 @@ the full readings are in `renders/*.txt`, and `index.html` is this text with the
 **The passes run newest first: the ninth (plateaus spanned as fabric), the eighth (a tilted road, plateaus planned first), the seventh (a road in sections, few clicks), the sixth (a curving road, frames along it), the fifth (the creases, the edge, the first Alpine Mining), the fourth (triangles for
 the clicks), the third (terraforming by design), the second (after the author's rulings), then the first night, each superseded where a later one says so.**
 
+## Checked against the plugin's code afterwards (2026-12-03)
+
+**Two of the night's readings of Arceon were not the plugin.** Both were checked in the decompiled code of Arceon
+0.3.1 (`Math3D.calcPoints`, `IcoSphere`, `RockBrush`) after the passes were done.
+
+**The loft does not space a frame's clicks evenly by length.** `calcPoints(points, M, smooth)` returns a frame that
+already has M points (the most any frame has) exactly as clicked. Any other frame is sampled at M even steps of its
+spline's parameter, one unit per pair of clicks: every click is kept where a sample lands on it, and each gap between
+two clicks gets the same share of samples however long it is. With `-p` the same is done along straight segments.
+`pgmvox.ground.arceon.loft` now does this by default; `resample="even"`, the night's reading, is kept to reproduce
+the passes.
+
+**The loft lab rerun with the plugin's resampling** (`breaks-*-every4`, the same frames, Alpine Mining II's north bank):
+
+| clicks a frame | error mean, even / plugin | within 1 | wall at the road | grooves |
+|---|---|---|---|---|
+| 2 | 1.64 / 1.64 | 56% / 56% | 10% / 10% | 19% / 19% |
+| 3 | 2.01 / 2.14 | 58% / 55% | 12% / **38%** | 22% / 26% |
+| 5 | 1.04 / 1.25 | 80% / 74% | 35% / 44% | 22% / 25% |
+| 8 | 0.65 / 0.88 | 89% / 84% | 42% / 42% | 22% / 24% |
+| 5, counts mismatched | 0.97 / 1.24 | 82% / 75% | 41% / 38% | 25% / 27% |
+
+**The night's loft numbers were about a fifth of a block too good, and its explanation for three clicks was wrong.**
+Three clicks are still worse than two, but not because the middle click moves to the frame's halfway point: the
+plugin keeps it. The short first gap, road edge to the next click, gets as many samples as the long gap out to the
+board's edge, so the ground rises steeply off the road and the wall along it triples. Readings from the passes that
+rest on even spacing, the cliffs above all, should be rerun before they are relied on.
+
+**The boulder's size was taken twice too large.** In `IcoSphere` the twelve base points lie 1.18 from the centre,
+each scaled by a random 0.75 to 1.25, and refining pushes each new point out by at most 1 / (2 + iterations²) of its
+neighbours' mean. `RockBrush` scales them by size / 2. So a boulder's radius is about 0.6 × size, at most about 0.8
+× size: size 3 is a radius of about 1.8, a boulder 4 to 5 blocks wide.
+
+**The night took 1.2 × size, 7 wide, to match the author's 7-wide band** (`radius=2.4` in `night_board.py` from
+version 3, and in `night_experiments.py`). The band is wider than one boulder because each click lands where the
+player looks, which wanders as the player flies. pgmvox's `boulder` follows the code at its default `radius=1.2`. Its
+boulders are smooth where the plugin's are lumpy.
+
 ## The ninth pass: plateaus spanned as fabric
 
 **Design 5's plateaus were walked round, not spanned.** A disc of chords with their ends on a circle, or a half moon
