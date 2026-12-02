@@ -148,3 +148,43 @@ def render(a, path, box=None, x0=0, z0=0, yaw=35, pitch=35, scale=6, title="", m
                      "grey terrain (lighter is higher), pink path, blue water, black monument", fill=(200, 200, 200))
     img.save(path)
     return img
+
+
+# ---------------------------------------------------------------- the repository's renderer
+
+# the placeholders as real blocks, so pgmvox's renderer draws them in the studio's colours: stone ground, a granite
+# road as on the author's slab, water, obsidian monuments, lapis for a sprayed path
+AS_BLOCK = {A.TERRAIN: (1, 0), A.PATH: (1, 1), A.WATER: (9, 0), A.MONUMENT: (49, 0), A.SPAWN: (35, 2),
+            A.MARK: (22, 0), A.STONE: (4, 0), A.TREE: (18, 1)}
+
+
+def studio_iso(a, path, x0=0, z0=0, box=None, corner="se", scale=3, ymin=None, title=""):
+    """pgmvox.read.render.iso over a placeholder volume; box = (x0, x1, z0, z1) in world coordinates; ymin defaults
+    to a few blocks under the lowest top, so the cut walls of a crop do not fill the picture."""
+    from pgmvox.read import render as RR
+    ids = np.zeros(a.shape, np.uint8)
+    dat = np.zeros(a.shape, np.uint8)
+    for m, (i, d) in AS_BLOCK.items():
+        sel = a == m
+        ids[sel] = i
+        dat[sel] = d
+    rbox = None
+    if box:
+        rbox = (box[0], box[2], box[1], box[3])
+        sub = a[box[0] - x0:box[1] - x0 + 1, :, box[2] - z0:box[3] - z0 + 1]
+    else:
+        sub = a
+    if ymin is None:
+        sol = A.SOLID[sub] | (sub == A.WATER)
+        has = sol.any(axis=1)
+        top = np.where(has, sub.shape[1] - 1 - np.argmax(sol[:, ::-1, :], axis=1), 0)
+        ymin = max(0, int(top[has].min()) - 3) if has.any() else 0
+    RR.iso(ids, dat, x0, z0, path, scale=scale, corner=corner, box=rbox, ymin=ymin)
+    RR.trim(path)
+    if title:
+        from PIL import Image, ImageDraw
+        im = Image.open(path)
+        out = Image.new("RGB", (im.width, im.height + 22), (20, 20, 25))
+        out.paste(im, (0, 22))
+        ImageDraw.Draw(out).text((6, 5), title, fill=(255, 255, 255))
+        out.save(path)

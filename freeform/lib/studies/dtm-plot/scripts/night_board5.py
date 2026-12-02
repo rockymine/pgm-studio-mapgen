@@ -195,7 +195,7 @@ def build(variant="areas", seed=3):
     J = A.BlockJournal(V)
     J.step("floor", lambda: V.fill_floor(4, A.TERRAIN), intent="base")
     for n, r in roads.items():
-        J.step(f"road {n}", lambda r=r: A.road(V, r["knots"], A.PATH, width=r["width"], down=True), intent="road")
+        B4.lay_road(V, J, n, r)
     skip = RD.road_cols(V)
     cuts = [26, 70, 120, 165, 210, 250] if variant != "one-band" else [26, 250]
     plan = []
@@ -260,8 +260,8 @@ def renders(b, tag):
         marks.append(dict(kind="points", pts=fire(frames, 1.2), color=col, r=1))
     for r in b["roads"].values():
         marks.append(dict(kind="points", pts=[(x, y, z) for x, y, z in r["knots"]], color=(0, 220, 255), r=3))
-    NB.render(V.a, os.path.join(C.RENDERS, f"b5-{tag}-view.png"), x0=V.x0, z0=V.z0, yaw=135, pitch=28, scale=4.5,
-              ylo=0, title=f"board 5, {tag}: the built half from the author's screenshot's side")
+    NB.studio_iso(V.a, os.path.join(C.RENDERS, f"b5-{tag}-view.png"), x0=V.x0, z0=V.z0, corner="se", scale=3,
+                  ymin=0, title=f"board 5, {tag}: the built half (pgmvox's iso, from the south-east)")
     NB.render(V.a, os.path.join(C.RENDERS, f"b5-{tag}-frames.png"), x0=V.x0, z0=V.z0, yaw=180.01, pitch=70,
               scale=4, ylo=0, marks=marks, title=f"board 5, {tag}: from above, every loft frame drawn as the plugin's "
                                                 f"fire particles (orange), cliffs' faces red, road knots cyan")
@@ -276,9 +276,9 @@ def renders(b, tag):
               yaw=180.01, pitch=30, scale=6, ylo=0, marks=fm,
               title=f"board 5, {tag}: the roads before the loft, its frames as fire, looking west as the author's "
                     "first screenshot does")
-    for nm, box, yaw, pitch in (("between", (-35, 35, 90, 150), 135, 40), ("mountain", (-47, 0, 190, 255), 200, 35)):
-        NB.render(V.a, os.path.join(C.RENDERS, f"b5-{tag}-{nm}.png"), x0=V.x0, z0=V.z0, box=box, yaw=yaw,
-                  pitch=pitch, scale=7, title=f"board 5, {tag}: {nm}, close")
+    for nm, box, corner in (("between", (-35, 35, 90, 150), "se"), ("mountain", (-47, 0, 190, 255), "nw")):
+        NB.studio_iso(V.a, os.path.join(C.RENDERS, f"b5-{tag}-{nm}.png"), x0=V.x0, z0=V.z0, box=box, corner=corner,
+                      scale=5, title=f"board 5, {tag}: {nm}, close (pgmvox's iso)")
 
 
 def main():

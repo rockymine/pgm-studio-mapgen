@@ -218,6 +218,29 @@ def runs(frames, gap=8.0):
     return [r for r in out if len(r) >= 2]
 
 
+ROAD_THICK = 2
+
+
+def lay_road(V, J, name, r):
+    """`//road granite <width> 2`: a ribbon two blocks thick at the road's own heights; then the ground under it
+    filled with terrain down to the floor, so it stands on something until the lofts come (the road itself stays
+    two blocks of path, not a column of it)."""
+    J.step(f"road {name}", lambda: A.road(V, r["knots"], A.PATH, width=r["width"], height=ROAD_THICK, down=False),
+           intent="road")
+
+    def bed():
+        road = (V.a == A.PATH).any(axis=1)
+        n = 0
+        for i, k in zip(*np.nonzero(road)):
+            ys = np.flatnonzero(V.a[i, :, k] == A.PATH)
+            g = V.ground_below(i + V.x0, int(ys.min()) - 1, k + V.z0)
+            if g + 1 < ys.min():
+                V.a[i, g + 1:ys.min(), k] = A.TERRAIN
+                n += ys.min() - g - 1
+        return n
+    J.step(f"road {name}, its bed", bed, intent="road")
+
+
 def lake_zone(V):
     X, Z = V.grids()
     return ((X - LAKE["cx"]) / LAKE["rx"]) ** 2 + ((Z - LAKE["cz"]) / LAKE["rz"]) ** 2 <= 1
@@ -230,7 +253,7 @@ def build(variant="author", seed=3):
     J = A.BlockJournal(V)
     J.step("floor", lambda: V.fill_floor(4, A.TERRAIN), intent="base")
     for n, r in roads.items():
-        J.step(f"road {n}", lambda r=r: A.road(V, r["knots"], A.PATH, width=r["width"], down=True), intent="road")
+        lay_road(V, J, n, r)
     skip = RD.road_cols(V)
     # cliffs first, so the outer lofts lean against their tops; the faces may be steep by intent
     for name, frames in plan.items():

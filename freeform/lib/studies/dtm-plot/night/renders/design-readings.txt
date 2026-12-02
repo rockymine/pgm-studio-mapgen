@@ -1,0 +1,97 @@
+== base: one loft of 37 frames, road to edge, 3-5 clicks each, rising to 26
+   spikes 0, overhanging columns 0, curvature at 4 p90 0.6, grooves 18%, road edges flush 45% wall 0%
+   peaks: (45,90) y 26 prominence 22 upper half 10970 flat top 1733
+   loft the base: +192339 blocks, raised 11134 cut 0
+   mountain  3 frames x  5 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 3, upper half 1545, spikes 0, curvature p90 1.3, steepest flank p95 2.0
+   mountain  5 frames x  5 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 1, upper half 1500, spikes 0, curvature p90 1.4, steepest flank p95 2.0
+   mountain  5 frames x  9 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 1, upper half 1347, spikes 0, curvature p90 1.3, steepest flank p95 2.5
+   mountain  9 frames x  9 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 3, upper half 1217, spikes 0, curvature p90 1.4, steepest flank p95 2.5
+   mountain  9 frames x 15 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 5, upper half 1222, spikes 0, curvature p90 1.5, steepest flank p95 2.5
+   mountain 15 frames x 15 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 7, upper half 1222, spikes 0, curvature p90 1.5, steepest flank p95 2.5
+   mountain 15 frames x 25 clicks: top y 59 (highest click 59, over +0), prominence 55, flat top 7, upper half 1197, spikes 0, curvature p90 1.5, steepest flank p95 2.7
+   mountain 25 frames x 25 clicks: top y 58 (highest click 58, over +0), prominence 54, flat top 10, upper half 1223, spikes 0, curvature p90 1.5, steepest flank p95 2.7
+== cliff: the base planned low, then a cliff's plane (two clicks a frame, 11 high), then the ground lofted on from its top edge
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.6, grooves 20%, road edges flush 45% wall 0%
+   peaks: (46,50) y 32 prominence 28 upper half 8262 flat top 1209
+   loft the base: +168041 blocks, raised 11134 cut 0
+   loft the cliff's plane: +1108 blocks, raised 121 cut 0
+   loft the ground above the cliff: +22574 blocks, raised 2183 cut 0
+   the face: steepest one-column step along the trace median 9, min 6; at the top edge the ground beyond steps +0 (median)
+== cliff-in-base: the same cliff clicked into the base's own frames
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.8, grooves 21%, road edges flush 45% wall 0%
+   peaks: (16,40) y 30 prominence 26 upper half 9286 flat top 883
+   loft the base with the cliff in its frames: +189353 blocks, raised 11134 cut 0
+   the face: steepest one-column step along the trace median 1, min 1
+== dip-after: a dip lofted onto the finished base
+   spikes 0, overhanging columns 0, curvature at 4 p90 0.6, grooves 18%, road edges flush 45% wall 0%
+   peaks: (45,90) y 26 prominence 22 upper half 10970 flat top 1733
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft a dip afterwards: +0 blocks, raised 0 cut 0
+   columns lowered: 0
+== dip-planned: the hollow clicked into the base's frames (9 deep at its middle, 14 wide each side)
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.0, grooves 18%, road edges flush 45% wall 0%
+   peaks: (45,86) y 26 prominence 22 upper half 10968 flat top 1000
+   loft the base with the dip planned in: +188364 blocks, raised 11134 cut 0
+   the hollow's floor y 15, its rim median y 22
+== gullies-notched: frames across a hillside every 4 blocks up it, each notched where three gullies cross (4 deep, 3 wide)
+   spikes 0, overhanging columns 0, curvature at 4 p90 2.0, grooves 13%, road edges flush 45% wall 0%
+   peaks: (42,126) y 40 prominence 36 upper half 4985 flat top 0
+   loft the base: +131958 blocks, raised 11134 cut 0
+   loft the hillside: +76612 blocks, raised 6106 cut 0
+   gullies: at z 40 median depth 0.5, held 2+ deep over 0% of the slope, width 0; at z 75 median depth 0.0, held 2+ deep over 0% of the slope, width 0; at z 110 median depth 0.2, held 2+ deep over 0% of the slope, width 0
+== gullies-notched-dense: the same notches clicked with 40 points a frame
+   spikes 0, overhanging columns 0, curvature at 4 p90 2.0, grooves 16%, road edges flush 45% wall 0%
+   peaks: (42,16) y 39 prominence 35 upper half 5053 flat top 0
+   loft the base: +131958 blocks, raised 11134 cut 0
+   loft the hillside: +77237 blocks, raised 6112 cut 0
+   gullies: at z 40 median depth 1.7, held 2+ deep over 20% of the slope, width 3; at z 75 median depth 2.0, held 2+ deep over 80% of the slope, width 4; at z 110 median depth 2.0, held 2+ deep over 73% of the slope, width 4
+== gullies-notched-every8: the same, frames every 8 up the slope
+   spikes 0, overhanging columns 0, curvature at 4 p90 2.4, grooves 11%, road edges flush 45% wall 0%
+   peaks: (38,58) y 37 prominence 33 upper half 4641 flat top 0
+   loft the base: +131958 blocks, raised 11134 cut 0
+   loft the hillside: +63294 blocks, raised 5539 cut 0
+   gullies: at z 40 median depth 0.5, held 2+ deep over 0% of the slope, width 0; at z 75 median depth 0.0, held 2+ deep over 0% of the slope, width 0; at z 110 median depth 0.0, held 2+ deep over 0% of the slope, width 0
+== gullies-ridges: frames down the slope every 6 blocks along it, alternately 2 above and 2 below the hillside
+   spikes 0, overhanging columns 0, curvature at 4 p90 2.1, grooves 20%, road edges flush 45% wall 0%
+   peaks: (42,143) y 41 prominence 37 upper half 4774 flat top 0
+   loft the base: +131958 blocks, raised 11134 cut 0
+   loft the hillside: +78384 blocks, raised 6056 cut 0
+   gullies: at z 16 median depth -0.3, held 2+ deep over 12% of the slope, width 1; at z 28 median depth 3.5, held 2+ deep over 88% of the slope, width 7; at z 40 median depth 3.5, held 2+ deep over 88% of the slope, width 7; at z 52 median depth 3.5, held 2+ deep over 88% of the slope, width 7; at z 64 median depth 3.5, held 2+ deep over 88% of the slope, width 7; at z 76 median depth 3.5, held 2+ deep over 88% of the slope, width 7
+== cliff-tapered: the cliff and the ground above it tapering into the base over 12 blocks each end
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.1, grooves 18%, road edges flush 45% wall 0%
+   peaks: (31,47) y 31 prominence 27 upper half 8718 flat top 686
+   loft the base: +168041 blocks, raised 11134 cut 0
+   loft the cliff's plane, tapered: +1098 blocks, raised 141 cut 0
+   loft the ground above it, tapered: +19424 blocks, raised 2460 cut 0
+   the face in its middle third: steepest step median 8; across the stacked loft's ends the steepest step along z: 1, 1
+== ridge-5x7: a designed mountain: a curving ridge, two summits and a saddle, a steep west side, a long east side with a shoulder
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.3, grooves 22%, road edges flush 45% wall 0%
+   peaks: (15,65) y 54 prominence 50 upper half 1686 flat top 1
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge, 5 frames x 7 clicks: +33147 blocks, raised 2836 cut 0
+   summits of prominence 5+: 1
+== ridge-9x11: a designed mountain: a curving ridge, two summits and a saddle, a steep west side, a long east side with a shoulder
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.3, grooves 24%, road edges flush 45% wall 0%
+   peaks: (12,65) y 57 prominence 53 upper half 1282 flat top 0; (22,94) y 50 prominence 11 upper half 77 flat top 0
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge, 9 frames x 11 clicks: +28389 blocks, raised 2762 cut 0
+   summits of prominence 5+: 2
+== ridge-15x21: a designed mountain: a curving ridge, two summits and a saddle, a steep west side, a long east side with a shoulder
+   spikes 0, overhanging columns 0, curvature at 4 p90 1.4, grooves 26%, road edges flush 45% wall 0%
+   peaks: (11,66) y 59 prominence 55 upper half 1223 flat top 1; (20,94) y 50 prominence 11 upper half 66 flat top 0
+   loft the base: +192339 blocks, raised 11134 cut 0
+   loft the ridge, 15 frames x 21 clicks: +28921 blocks, raised 2791 cut 0
+   summits of prominence 5+: 2
+   narrow jagged peak,  5 frames x  9 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.3, single steps 41%, grooves 49%
+   narrow jagged peak,  9 frames x 25 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.9, single steps 41%, grooves 49%
+   narrow jagged peak, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 43%, grooves 50%
+   narrow jagged peak, 25 frames x 49 clicks: top 62 (highest click 62), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 41%, grooves 52%
+   narrow jagged peak, 40 frames x 49 clicks: top 61 (highest click 61), spikes 0, pits 1, overhanging columns 0, curvature p90 4.1, single steps 42%, grooves 53%
+   narrow peak, clicks +-3,  5 frames x  9 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.3, single steps 41%, grooves 49%
+   narrow peak, clicks +-3,  9 frames x 25 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 3.9, single steps 41%, grooves 49%
+   narrow peak, clicks +-3, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 43%, grooves 50%
+   narrow peak, clicks +-3, 25 frames x 49 clicks: top 62 (highest click 62), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 41%, grooves 52%
+   narrow peak, clicks +-3, 40 frames x 49 clicks: top 61 (highest click 61), spikes 0, pits 1, overhanging columns 0, curvature p90 4.1, single steps 42%, grooves 53%
+   narrow peak, clicks +-0, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.3, single steps 41%, grooves 52%
+   narrow peak, clicks +-0, 40 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.1, single steps 41%, grooves 52%
+   narrow peak, clicks +-1, 15 frames x 49 clicks: top 60 (highest click 60), spikes 0, pits 1, overhanging columns 0, curvature p90 4.2, single steps 42%, grooves 53%
