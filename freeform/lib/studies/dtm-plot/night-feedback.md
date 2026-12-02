@@ -105,3 +105,13 @@ where a measurement already answers one, it is given after it.
 - **Plan ahead:** where the spawn is, where the objective is, other points of interest such as a village. Loft a
   flatter plateau for each first, any shape (a circle, a tilted disc, a half moon, not one angle throughout), then
   design the land's lofts round them as well as round the road.
+
+## After the eighth pass
+
+- **The plateaus were walked round, a circle, not spanned.** A loft is a piece of fabric: a few frames, two of three
+  clicks and two of two in the author's sketch (`night/inputs/fabric-sketch.jpg`), not all straight. Straight frames
+  give a flat plane; each click's height shapes it.
+- **The loft was made for organic structures,** a cloak hanging over a creature; the author uses it for terrain
+  because it makes shaping simple, and done properly it makes all kinds of shapes.
+- **A plateau joins the land through its corner points,** taken as if they were the path's: the lessons of the road
+  reapplied to one more shape.

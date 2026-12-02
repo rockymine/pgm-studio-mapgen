@@ -1,0 +1,20 @@
+== design 6: design 5's plateaus as fabric lofts of 2/3/3/2 clicks, a skirt from their corners to the land
+== design6: fabric plateaus, skirts from their corners, the land lofted round both
+   spikes 0, overhanging columns 5, curvature at 4 p90 0.7, grooves 16%, road edges flush 43% wall 13%
+   peaks: (-47,128) y 46 prominence 39 upper half 8632 flat top 0; (46,94) y 41 prominence 15 upper half 1457 flat top 5
+   loft the spawn plateau, four frames of 2/3/3/2 clicks: +1473 blocks, raised 204 cut 0
+   loft the spawn plateau's skirt, three loops of 8 corners: +2282 blocks, raised 235 cut 0
+   loft the village plateau, four frames of 2/3/3/2 clicks: +9895 blocks, raised 394 cut 0
+   loft the village plateau's skirt, three loops of 8 corners: +13302 blocks, raised 545 cut 0
+   loft the monument plateau, four frames of 2/3/3/2 clicks: +7210 blocks, raised 259 cut 0
+   loft the monument plateau's skirt, three loops of 8 corners: +13444 blocks, raised 473 cut 0
+   loft the east side, z 0..52, along (clicks 18/5/4/4): +14257 blocks, raised 1173 cut 0
+   loft the east side, z 52..104, across (15 frames): +63886 blocks, raised 2732 cut 0
+   loft the east side, z 104..159, along (clicks 17/6/4/4): +54420 blocks, raised 1891 cut 0
+   loft the west side, z 0..52, along (clicks 18/4/4/4): +37346 blocks, raised 1929 cut 0
+   loft the west side, z 52..104, across (13 frames): +40327 blocks, raised 1690 cut 0
+   loft the west side, z 104..159, along (clicks 18/5/4/4): +56205 blocks, raised 2097 cut 0
+   relief coherence 0.15; straight creases of 15+ 6.5 per 1000 columns, longest (40,23)->(35,47) 25, (43,41)->(20,46) 24, (19,47)->(4,51) 16; land that reads flat 12%
+   spawn      204 columns, base 11, heights 10..12, slope inside median 0.00 p95 0.71, steps of 2+ inside 0; the ground round it within 1 of its edge on 62%, a wall of 4+ on 21%
+   village    394 columns, base 28, heights 28..30, slope inside median 0.00 p95 0.71, steps of 2+ inside 0; the ground round it within 1 of its edge on 89%, a wall of 4+ on 0%
+   monument   259 columns, base 31, heights 31..36, slope inside median 0.00 p95 2.00, steps of 2+ inside 11; the ground round it within 1 of its edge on 83%, a wall of 4+ on 2%
