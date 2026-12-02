@@ -51,6 +51,33 @@ the flank.
 
 ![The designed ridge's east flank with three gullies planned in, close, from the north-east](renders/design-ridge-gullies-close-ne.png)
 
+**Seen as triangles, Alpine Mining II is a few large facets on the plain ground and many small ones where it turns.**
+The plan shows the 150-vertex TIN over the bare ground, and between z 100 and 160 the loft's frames with a click at
+every edge they cross: few on the valley floor, many over the mountains (`../scripts/night_tin_view.py`).
+
+![Alpine Mining II as 150 triangle vertices over its bare ground, the main road in red; the loft's frames between z 100 and 160 with their clicks at the triangles' edges](renders/tin-plan-150.png)
+
+![The same TIN flat-shaded, seen from the south-east: the back mountain upper left, the lake end lower right](renders/tin-poly-150.png)
+
+![300 vertices, flat-shaded](renders/tin-poly-300.png)
+
+**A mountain is seated in the land by a loft going round it, and by hills of their own nearby.** The apron is one
+loft of 31 radial frames, each from a point on the mountain's flank, a little under halfway up, out to the floor 9
+to 15 blocks beyond its foot, with a click between on a concave foot slope; ordered round the mountain and closed.
+The steepest step up to the mountain from the ground beside it falls from 5 blocks (p90) to 2, and the mountain's
+footprint widens from 2,640 to 4,546 columns.
+
+**Three hills of their own stand apart from it,** each a loft of five frames tapering into the ground under it, so the
+mountain does not rise out of a flat plain (`../scripts/night_loft_design.py`, `ridge-integrated`).
+
+**An apron with gaps creases.** With frames dropped wherever the outer click fell off the board, 22 of 40 were kept
+and the loft spanned the gaps with long flat facets; pulling the outer click back inside the board keeps 31 and the
+crease goes.
+
+![The gullied ridge on its own, rising out of the plain](renders/design-ridge-alone-close.png)
+
+![The same ridge with a loft round it and three hills of their own nearby](renders/design-ridge-integrated-close.png)
+
 **Look:** `tin-loft-tin-150.png` beside `sections-4x5.png`. Does the triangulated rebuild keep what you liked in the
 5-click one, without the shards?
 
@@ -363,6 +390,7 @@ let the loft fill under it, or stack it down first?
 | `night_loft_design.py` | the design lab: a base and the lofts stacked on it, cliffs, dips, gullies, peaks |
 | `night_amii_sections.py` | Alpine Mining II's half lofted again from its road in six lofts, scored |
 | `night_amii_tin.py` | the ground as a TIN, frames clicked at its edges, and the shard reading |
+| `night_tin_view.py` | the TIN drawn: in plan over the bare ground with the frames, and flat-shaded |
 | `night_layout.py` | the board's places and both knot rules (`meander_knots`, `bend_knots`) |
 | `pgmvox/ground/arceon.py` | the spline, `//road`, `//river`, the loft, the boulder brush, the block journal |
 

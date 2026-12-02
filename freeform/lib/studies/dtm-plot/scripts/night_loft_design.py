@@ -380,7 +380,7 @@ def case_gullies():
 
 def main():
     cases = sys.argv[1:] or ["base", "mountains", "cliff", "dip", "gullies", "cliff-tapered", "ridge", "breaking",
-                             "gullies-placed", "ridge-gullies"]
+                             "gullies-placed", "ridge-gullies", "ridge-integrated"]
     for c in cases:
         ({"base": case_base, "mountains": case_mountains, "cliff": case_cliff, "dip": case_dip,
           "gullies": case_gullies} | EXTRA)[c]()
@@ -605,8 +605,152 @@ def case_ridge_gullies():
                       title=f"design, the ridge's east flank with three gullies planned in, close (from the {corner})")
 
 
+def ridge_with_gullies(V, J, fb, seed=7):
+    """The base and the gullied ridge of `case_ridge_gullies`, built into V; returns the ridge's frames."""
+    rng = np.random.default_rng(seed)
+    loft(V, J, "loft the base", fb)
+    plain = mountain_ridge_frames(14, 80, rng, 15, 13)
+    gullies = [(66.0, 3.0), (84.0, 4.5), (97.0, 2.5)]
+    zf = np.array([f[:, 2].mean() for f in plain])
+    keep = [f for f, z in zip(plain, zf) if all(abs(z - g) > 3.0 for g, _d in gullies)]
+    extra = []
+    for g, depth in gullies:
+        for dz, dd in ((-2.0, 0.0), (0.0, depth), (2.0, 0.0)):
+            r2 = np.random.default_rng(int(g * 10 + dz))
+            j = int(np.argmin(np.abs(zf - (g + dz))))
+            fr = plain[j].copy()
+            fr[:, 2] = g + dz + r2.uniform(-0.3, 0.3, len(fr))
+            if dd:
+                crest = int(np.argmax(fr[:, 1]))
+                n = len(fr) - crest - 1
+                for m in range(crest + 1, len(fr)):
+                    t = (m - crest) / max(n, 1)
+                    fr[m, 1] -= round(dd * max(0.0, math.sin(math.pi * min(1.0, max(0.0, (t - 0.12) / 0.88)))))
+            extra.append(fr)
+    frames = sorted(keep + extra, key=lambda f: f[:, 2].mean())
+    loft(V, J, "loft the ridge with its gullies", frames, intent="peak")
+    return frames
+
+
+def apron_frames(V, base_h, rng, n=40, out=(9, 15), up=0.45):
+    """A loft round the whole mountain: radial frames, each from a point on the mountain's flank (a share `up` of
+    the way up from its foot) out to the floor ahead (9-15 blocks beyond the foot), with a click between on a
+    concave foot slope. Ordered round the mountain and closed, so it is one loft going all the way round."""
+    h = V.top()
+    rise = (h - base_h) >= 2
+    lab, k = ndi.label(rise)
+    sizes = ndi.sum(rise, lab, range(1, k + 1))
+    m = lab == 1 + int(np.argmax(sizes))
+    ii, kk = np.nonzero(m)
+    cx, cz = ii.mean() + V.x0, kk.mean() + V.z0
+    frames = []
+    for a in np.linspace(0, 2 * math.pi, n, endpoint=False) + rng.uniform(-0.04, 0.04, n):
+        u = np.array([math.cos(a), math.sin(a)])
+        # walk out from the centre to the mountain's foot
+        r, foot = 0.0, None
+        while r < 80:
+            x, z = cx + u[0] * r, cz + u[1] * r
+            i, k2 = int(math.floor(x)) - V.x0, int(math.floor(z)) - V.z0
+            if not (0 <= i < V.nx and 0 <= k2 < V.nz) or not m[i, k2]:
+                foot = r
+                break
+            r += 0.5
+        if foot is None or foot < 3:
+            continue
+        def ground(rr):
+            x, z = cx + u[0] * rr, cz + u[1] * rr
+            i = int(np.clip(math.floor(x) - V.x0, 0, V.nx - 1)); k2 = int(np.clip(math.floor(z) - V.z0, 0, V.nz - 1))
+            return x, z, int(h[i, k2]), int(base_h[i, k2])
+        # the inner click: back up the flank to where it has risen `up` of its height above the base
+        rr = foot
+        x, z, top, b = ground(foot - 1)
+        inner = None
+        for back in np.arange(1, foot, 0.5):
+            x, z, top, b = ground(foot - back)
+            if top - b >= max(3, up * (h[m].max() - b)):
+                inner = (x, top, z, foot - back)
+                break
+        if inner is None:
+            continue
+        o = rng.uniform(*out)
+        # an outer click beyond the board is pulled back inside it, so no frame is dropped and the loop has no gap
+        while o > 3:
+            xo, zo, _t, bo = ground(foot + o)
+            if V.x0 + 1 <= xo <= V.x0 + V.nx - 2 and V.z0 + 1 <= zo <= V.z0 + V.nz - 2:
+                break
+            o -= 1.0
+        xo, zo, _t, bo = ground(foot + o)
+        xm, zm, _t2, bm = ground(foot + o * 0.35)
+        ym = bm + (inner[1] - bm) * 0.28 + rng.uniform(-0.5, 0.5)
+        frames.append(np.array([(inner[0], inner[1], inner[2]), (xm, round(ym), zm), (xo, bo, zo)], float))
+    if frames:
+        frames.append(frames[0])
+    return frames
+
+
+def hill_frames(cx, cz, rise, half_x, half_z, base_h, V, rng, n=5, pts=5):
+    """A small hill on its own: n frames across it, its ends tapering into the ground under it."""
+    frames = []
+    for zf in np.linspace(cz - half_z, cz + half_z, n):
+        u = (zf - cz) / half_z
+        row = []
+        for xf in np.linspace(cx - half_x, cx + half_x, pts):
+            v = (xf - cx) / half_x
+            i = int(np.clip(math.floor(xf) - V.x0, 0, V.nx - 1)); k = int(np.clip(math.floor(zf) - V.z0, 0, V.nz - 1))
+            g = max(0.0, 1 - (u * u + v * v)) ** 1.2
+            row.append((xf + rng.uniform(-0.5, 0.5), round(base_h[i, k] + rise * g + rng.uniform(-0.4, 0.4)), zf))
+        frames.append(np.array(row, float))
+    return frames
+
+
+def case_ridge_integrated():
+    """The gullied ridge seated in the land: a loft round the whole mountain from points on its flank out to the floor
+    ahead, and three small hills of their own nearby so the mountain does not rise out of a flat plain."""
+    for tag, apron, hills in (("ridge-alone", False, False), ("ridge-apron", True, False),
+                              ("ridge-integrated", True, True)):
+        rng = np.random.default_rng(11)
+        V, J, road = setup()
+        fb = base_frames(road, np.random.default_rng(1))
+        base_only = V.copy()
+        J0 = A.BlockJournal(base_only)
+        loft(base_only, J0, "loft the base", fb)
+        base_h = base_only.top()
+        fr = ridge_with_gullies(V, J, fb)
+        marks = [(fb, COLOURS[0]), (fr, COLOURS[1])]
+        if apron:
+            fa = apron_frames(V, base_h, rng)
+            loft(V, J, f"loft round the mountain ({len(fa) - 1} frames)", fa)
+            marks.append((fa, COLOURS[2]))
+        if hills:
+            for (hx, hz, hr, ax, az) in ((-6, 36, 9, 11, 13), (38, 126, 8, 9, 11), (-8, 124, 7, 10, 10)):
+                fh = hill_frames(hx, hz, hr, ax, az, base_h, V, rng)
+                loft(V, J, f"loft a hill at ({hx}, {hz})", fh)
+                marks.append((fh, COLOURS[3]))
+        h = V.top()
+        rise = (h - base_h) >= 2
+        lab, k = ndi.label(rise)
+        sizes = ndi.sum(rise, lab, range(1, k + 1))
+        m = lab == 1 + int(np.argmax(sizes))
+        ring = ndi.binary_dilation(m, iterations=6) & ~ndi.binary_erosion(m, iterations=6)
+        gx, gz = np.gradient(h.astype(float))
+        sl = np.hypot(gx, gz)[ring]
+        edge = ndi.binary_dilation(m, iterations=1) & ~m
+        p = np.pad(h, 1, mode="edge")
+        nb = np.stack([p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]])
+        jump = (nb.max(axis=0) - h)[edge]
+        read(V, J, tag, "the gullied ridge" + (", a loft round it" if apron else "") + (", three small hills" if hills
+                                                                                       else ""),
+             extra=f"at the mountain's foot: steepest step to the mountain from the ground beside it median "
+                   f"{np.median(jump):.0f}, p90 {np.percentile(jump, 90):.0f}; slope within 6 of the foot median "
+                   f"{np.median(sl):.2f}, p90 {np.percentile(sl, 90):.2f}; the mountain's footprint {int(m.sum())} columns")
+        pictures(V, tag, marks, corner="se")
+        NB.studio_iso(V.a, os.path.join(C.RENDERS, f"design-{tag}-close.png"), x0=V.x0, z0=V.z0,
+                      box=(-24, 46, 24, 140), corner="ne", scale=5, title=f"design, {tag}, close (from the north-east)")
+
+
 EXTRA = {"cliff-tapered": case_cliff_tapered, "ridge": case_ridge, "breaking": case_breaking,
-         "gullies-placed": case_gullies_placed, "ridge-gullies": case_ridge_gullies}
+         "gullies-placed": case_gullies_placed, "ridge-gullies": case_ridge_gullies,
+         "ridge-integrated": case_ridge_integrated}
 
 
 if __name__ == "__main__":
