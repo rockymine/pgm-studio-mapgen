@@ -156,3 +156,24 @@ Transcript: `pgm-buildlog/voice/2026-12-02_195733/voice-placed.txt`, 51 sentence
 - **Where two lofts would meet, a loft spans the meeting.**
 - **A large area is lofted across its whole width from the road side to high points on its far side,** not as a
   rectangle with a skirt.
+
+## The author's account of the six lapis lofts
+
+1. **The village: small on purpose, mostly two-click frames, its clicks on the corners of the lofts already there.**
+   The bigger a loft, the more mistakes it brings down the line; small ones keep control. It does not go all the way
+   round the shelf: the entrance into the pit still holds design 9's failed first loft, left unfixed.
+2. **Between the two bowls: a ridge.** A small loft of mostly three-click frames spans the shortest distance between
+   the shapes already lofted in the stone, then joins the path, following it exactly.
+3. **Along the path, in two lofts,** following the path exactly, each frame's far click on a block of the terrain
+   already there: a smooth loft all the way.
+4. **The spawn's corner, where design 9's lofts collided and made the wall.** Lofted across, it no longer has the steep
+   walls the spawn had, nor those the village had before the first fix.
+5. **The far side of the path: the straight edge comes from the first loft of that flat area.** The flat area needed a
+   kink, a bend, so there are fewer straight lines. Long straight lines, about 50 blocks or more, should be found and
+   rounded off afterwards, as a hand would place blocks to curve them.
+6. **The largest loft, the back-east: it worked, with shortcomings, because it is so large.** Better: strictly
+   two-click frames along the path again, as in the first, each setting the angle of the ground beside that stretch (a
+   wall here, flat there), making one tilted sheet of fabric; the smaller area left behind it filled later.
+
+**The author's approach never gives the vertical walls design 9 made for itself.** The other side of the road was left,
+since lofting it means deciding where the mountain ridge runs, and the generated mountain ranges already look good.
