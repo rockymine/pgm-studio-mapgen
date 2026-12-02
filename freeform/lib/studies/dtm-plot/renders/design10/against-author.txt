@@ -1,0 +1,15 @@
+Design 10 against the author's own lapis lofts on design 9 (step 4), area by area.
+
+    python against_author10.py     # renders/design10/against-author.txt
+
+The author's lofts are read from the build log (`2026-12-02_195433`, WorldEdit rows, lapis placed on copy 4); the
+one loft the author undid is left out. For each of the author's six areas: the mean height difference between the
+author's lofted surface and design 9's and design 10's finished ground, over the columns the author lofted.
+
+the author's lapis columns: 2257 in 5 areas
+  x -46..-21, z 27..43 (189 columns): mean difference design 9 1.62, design 10 2.27
+  x -38..10, z 54..97 (901 columns): mean difference design 9 1.22, design 10 2.27
+  x -24..-6, z 118..147 (199 columns): mean difference design 9 1.12, design 10 1.41
+  x -3..12, z 106..136 (239 columns): mean difference design 9 1.19, design 10 1.12
+  x -1..30, z 123..159 (729 columns): mean difference design 9 1.20, design 10 1.95
+all of them: design 9 1.24, design 10 1.97; within 1 block: design 9 65%, design 10 51%
