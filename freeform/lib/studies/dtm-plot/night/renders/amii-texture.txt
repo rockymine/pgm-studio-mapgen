@@ -1,5 +1,6 @@
 Alpine Mining II's bare ground (top natural block; water, roads and 4 around buildings left out)
   waviness: lap1_median 1.0, lap1_p90 8.0, lap4_median 0.9, lap4_p90 6.1, level 56.5, single 84.2
+  grooves: of 8295 one-block steps on sloping ground, 30% run down the slope
   spikes (2+ above all four neighbours): 0 of 13209 columns (0.0 per 1000); pits 2
   beside the main road (side +1, 4/7/10 out): strongest repeat 0.31 at 16 blocks
   beside the main road (side -1, 4/7/10 out): strongest repeat 0.42 at 13 blocks

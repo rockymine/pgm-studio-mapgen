@@ -26,6 +26,8 @@ def main():
     out = ["Alpine Mining II's bare ground (top natural block; water, roads and 4 around buildings left out)"]
     w = RD.waviness(h, mask)
     out.append("  " + RD.fmt("waviness", w, ["lap1_median", "lap1_p90", "lap4_median", "lap4_p90", "level", "single"]))
+    gr = RD.grooves(h, mask)
+    out.append(f"  grooves: of {gr['steps']} one-block steps on sloping ground, {gr['groove']:.0f}% run down the slope")
     sp = RD.spikes(h, mask=mask)
     out.append(f"  spikes (2+ above all four neighbours): {sp['spikes']} of {int(mask.sum())} columns "
                f"({sp['spikes'] / mask.sum() * 1000:.1f} per 1000); pits {sp['pits']}")

@@ -184,7 +184,7 @@ def footprint(V, frames):
     return RD.polygon_mask((V.nx, V.nz), np.array(poly)[:, [0, 2]], V.x0, V.z0)
 
 
-def case(ref, name, why, frames, down=True, low_poly=False, render=True, extra=None, resample=True):
+def case(ref, name, why, frames, down=True, low_poly=False, render=True, extra=None, resample=True, view=(200, 50)):
     V, J = base(ref)
     skip = RD.road_cols(V)
     J.step("loft", lambda: A.loft(V, frames, A.TERRAIN, down=down, low_poly=low_poly, skip_cols=skip,
@@ -205,6 +205,7 @@ def case(ref, name, why, frames, down=True, low_poly=False, render=True, extra=N
     osh = RD.overshoot(V, frames, fp)
     pr = RD.periodicity(h, ref.chain[:, :2], x0=V.x0, z0=V.z0, side=1)
     wv = RD.waviness(h, fp)
+    gr = RD.grooves(h, fp)
     clicks = sum(len(f) for f in frames)
     r = dict(name=name, why=why, frames=len(frames), clicks=clicks, points_max=max(len(f) for f in frames),
              err_mean=float(np.mean(np.abs(err))), err_p90=float(np.percentile(np.abs(err), 90)),
@@ -213,19 +214,19 @@ def case(ref, name, why, frames, down=True, low_poly=False, render=True, extra=N
              seam_ditch=se.get("ditch", 0), seam_wall=se.get("wall", 0), overhang_cols=ov["columns"],
              left=co["left"], over_above=osh["above"], over_below=osh["below"], over_worst=osh["worst_above"],
              repeat=pr["peak"], repeat_lag=pr["lag"], lap4=wv["lap4_median"], lap4_p90=wv["lap4_p90"],
-             single=wv["single"], level=wv["level"], placed=J.rows[2].placed.get("terrain", 0))
+             single=wv["single"], level=wv["level"], groove=gr["groove"], placed=J.rows[2].placed.get("terrain", 0))
     RESULTS[name] = r
     say(f"{name:30s} frames {r['frames']:3d} clicks {clicks:4d} | error mean {r['err_mean']:.1f} p90 {r['err_p90']:.0f} "
         f"bias {r['err_bias']:+.1f} within1 {r['within1']:.0f}% | spikes {r['spikes']} pits {r['pits']} | seam flush "
         f"{r['seam_flush']:.0f}% ditch {r['seam_ditch']:.0f}% wall {r['seam_wall']:.0f}% | overhang cols "
         f"{r['overhang_cols']} | left {r['left']} | overshoot {r['over_above']}/{r['over_below']} (worst "
         f"{r['over_worst']:.0f}) | repeat {r['repeat']:.2f}@{r['repeat_lag']} | curvature {r['lap4']:.2f}/"
-        f"{r['lap4_p90']:.1f} single {r['single']:.0f}%")
+        f"{r['lap4_p90']:.1f} single {r['single']:.0f}% | grooves {r['groove']:.0f}%")
     if render:
         marks = [dict(kind="line", pts=[(x, y, z) for x, y, z in f], color=(255, 200, 0), width=1, dots=True, r=2)
                  for f in frames]
         NB.render(V.a, os.path.join(C.RENDERS, f"lab-{name}.png"), x0=V.x0, z0=V.z0, box=(0, 46, 58, 206),
-                  yaw=200, pitch=50, scale=5, title=f"{name}: {why}", marks=marks)
+                  yaw=view[0], pitch=view[1], scale=5, title=f"{name}: {why}", marks=marks)
         err_pic(V, truth, fp, os.path.join(C.RENDERS, f"lab-{name}-error.png"), name, frames, sp, se)
     return V, r
 
@@ -262,7 +263,13 @@ def err_pic(V, truth, fp, path, name, frames, sp, se, s=4):
 # ---------------------------------------------------------------- the cases
 
 def main():
+    import sys
     ref = Ref()
+    if "--cliffs" in sys.argv:
+        cliffs(ref)
+        with open(os.path.join(C.RENDERS, "lab-cliffs.txt"), "w") as fh:
+            fh.write("\n".join(OUT) + "\n")
+        return
     say(f"the stretch: the main road from z {STRETCH[0]} to {STRETCH[1]}, {len(ref.knots)} knots read off the world;"
         f" the loft fills its north side to the board's edge")
     T = ref.volume()
@@ -347,7 +354,7 @@ def cliff_read(V, frames, top_rel=5):
     within one block of the top click)."""
     h = V.top()
     faces, lips, flat = [], [], []
-    for f in frames:
+    for f in frames[2:-2]:                         # the stretch's ends meet the road's stacked ends
         z = int(math.floor(f[0][2])) - V.z0
         if not 0 <= z < V.nz:
             continue
@@ -374,8 +381,20 @@ def cliffs(ref):
         ("cliff-on-a-bend", "the cliff only where the road bends (z 120-150), gentle elsewhere",
          intent_frames(ref, prof, where=(120, 150), rest=gentle), False),
     ):
-        V, r = case(ref, name, why, frames, low_poly=lp)
+        V, r = case(ref, name, why, frames, low_poly=lp, view=(-25, 55))
         cr = cliff_read(V, frames if name != "cliff-on-a-bend" else [f for f in frames if 120 <= f[0][2] <= 150])
+        RESULTS[name].update(cr)
+        say(f"   {'':28s} face rise per block median {cr['face']:.0f} (max {cr['face_max']:.0f}); lip above the top "
+            f"median {cr['lip']:+.0f} (max {cr['lip_max']:+.0f}); top within 1 of +5: {cr['flat']:.0f}%")
+    many = [(0, 0), (2, 5), (6, 5), (10, 6), (14, 6), (18, 6), (22, 7), (26, 7), (30, 7), (None, 7)]
+    for name, why, frames, rs in (
+        ("cliff-one-loft-many", "one loft, the cliff's clicks followed by clicks every 4 out to the edge",
+         intent_frames(ref, many), True),
+        ("cliff-one-loft-kept", "not the plugin: the first case with every click kept where it was made",
+         [_pad(f, 5) for f in intent_frames(ref, prof)], False),
+    ):
+        V, r = case(ref, name, why, frames, resample=rs, view=(-25, 55))
+        cr = cliff_read(V, frames)
         RESULTS[name].update(cr)
         say(f"   {'':28s} face rise per block median {cr['face']:.0f} (max {cr['face_max']:.0f}); lip above the top "
             f"median {cr['lip']:+.0f} (max {cr['lip_max']:+.0f}); top within 1 of +5: {cr['flat']:.0f}%")
@@ -387,7 +406,7 @@ def cliffs(ref):
         skip = RD.road_cols(V)
         J.step("loft on the cliff's top", lambda: A.loft(V, tops, A.TERRAIN, down=True, skip_cols=skip), intent="terrain")
     V, r = case(ref, "cliff-layered", "two lofts: a two-click face, then a loft from its top edge outward", face,
-                extra=on_top)
+                extra=on_top, view=(-25, 55))
     cr = cliff_read(V, [np.vstack([f, [[X1, f[1][1] + 2, f[1][2]]]]) for f in face])
     RESULTS["cliff-layered"].update(cr)
     say(f"   {'':28s} face rise per block median {cr['face']:.0f} (max {cr['face_max']:.0f}); lip above the top "

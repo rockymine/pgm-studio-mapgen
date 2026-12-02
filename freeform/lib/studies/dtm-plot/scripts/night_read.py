@@ -173,5 +173,28 @@ def waviness(h, mask=None):
                 level=float(np.mean(steps == 0) * 100), single=float(np.mean(st == 1) * 100) if len(st) else 0.0)
 
 
+def grooves(h, mask=None, least=0.12):
+    """Of the one-block steps between neighbours on sloping ground (smoothed gradient of `least` or more), the share
+    that run down the slope rather than across it. A natural slope steps along its contours, so its steps face down
+    the gradient; a loft's cross-curves leave steps along the frames' direction, grooves down the slope."""
+    h = h.astype(float)
+    hs = ndi.gaussian_filter(h, 2.0)
+    gx, gz = np.gradient(hs)
+    mag = np.hypot(gx, gz)
+    m = np.ones(h.shape, bool) if mask is None else mask
+    groove = total = 0
+    for axis, (ux, uz) in ((0, (1.0, 0.0)), (1, (0.0, 1.0))):
+        d = np.abs(np.diff(h, axis=axis))
+        if axis == 0:
+            gxx, gzz, mm, mg = gx[:-1], gz[:-1], m[:-1] & m[1:], mag[:-1]
+        else:
+            gxx, gzz, mm, mg = gx[:, :-1], gz[:, :-1], m[:, :-1] & m[:, 1:], mag[:, :-1]
+        step = (d == 1) & mm & (mg >= least)
+        cos = np.abs(gxx * ux + gzz * uz) / (mg + 1e-9)       # 1: the step faces down the slope (a contour step)
+        total += int(step.sum())
+        groove += int((step & (cos < 0.5)).sum())             # within 30 degrees of across the slope
+    return dict(steps=total, groove=float(groove / max(total, 1) * 100))
+
+
 def fmt(name, d, keys):
     return f"{name}: " + ", ".join(f"{k} {d[k]:.1f}" if isinstance(d[k], float) else f"{k} {d[k]}" for k in keys if k in d)

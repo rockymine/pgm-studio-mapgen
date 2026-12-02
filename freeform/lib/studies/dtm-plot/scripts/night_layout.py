@@ -8,6 +8,8 @@ lake 8); see `night/NOTES.md`.
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 X0, X1 = -47, 46          # across
@@ -113,3 +115,65 @@ def network(seed=0, **kw):
 def turn(x, z):
     """The half's point under the 180-degree turn about the 2x2 centre."""
     return -1 - x, -1 - z
+
+
+def bend_knots(waypoints, seed=0, kappa=(2.0, 4.0), run=(20, 50), steer=0.06, shelf=0.6, margin=5):
+    """Waypoints (x, y, z) -> knots, by walking the path rather than pushing knots off a line:
+
+    1. the walk's heading turns at a steady rate drawn from `kappa` (degrees per block) for a run drawn from
+       `run` blocks, then the turn flips side: long bends one way, then the other (Alpine Mining II's main road
+       turns 24.4 degrees per 10 blocks and changes side 2.5 times per 100);
+    2. a steer of `steer` per block turns the heading toward the next waypoint, so the walk arrives;
+    3. heights come in shelves between the waypoints' heights, as `meander_knots`;
+    4. the knots are the fewest whose spline stays within a block of the walk: where a person would click.
+    """
+    import night_common as C
+    rng = np.random.default_rng(seed)
+    W = [np.asarray(w, float) for w in waypoints]
+    pos = W[0][[0, 2]].copy()
+    first = W[1][[0, 2]] - pos
+    head = math.atan2(first[1], first[0])
+    side = rng.choice([-1, 1])
+    k = math.radians(rng.uniform(*kappa)) * side
+    left = rng.uniform(*run)
+    pts, ys = [pos.copy()], [W[0][1]]
+    for a, b in zip(W[:-1], W[1:]):
+        target = b[[0, 2]]
+        L0 = np.hypot(*(target - a[[0, 2]]))
+        n_shelf = max(1, int(L0 / 12))
+        climb = rng.random(n_shelf) >= shelf
+        if not climb.any():
+            climb[rng.integers(n_shelf)] = True
+        w = np.where(climb, rng.uniform(0.6, 1.4, n_shelf), 0.0)
+        cum = np.concatenate([[0], np.cumsum(w / w.sum())])
+        steps = 0
+        last = b is W[-1]
+        while np.hypot(*(target - pos)) > (1.5 if last else 4.0) and steps < 3 * L0 + 50:
+            want = math.atan2(target[1] - pos[1], target[0] - pos[0])
+            err = (want - head + math.pi) % (2 * math.pi) - math.pi
+            dist = np.hypot(*(target - pos))
+            fade = min(1.0, dist / 18)                    # the bend fades out near a waypoint, so the walk
+            gain = steer + (1 - fade) * 0.25              # straightens in rather than circling it
+            head += k * fade + gain * err
+            pos = pos + np.array([math.cos(head), math.sin(head)])
+            pos[0] = np.clip(pos[0], X0 + margin, X1 - margin)
+            f = 1 - min(np.hypot(*(target - pos)) / max(L0, 1), 1)
+            ys.append(a[1] + (b[1] - a[1]) * float(np.interp(f, np.linspace(0, 1, n_shelf + 1), cum)))
+            pts.append(pos.copy())
+            left -= 1
+            steps += 1
+            if left <= 0:
+                side = -side
+                k = math.radians(rng.uniform(*kappa)) * side
+                left = rng.uniform(*run)
+        if last:
+            pts.append(target.copy()); ys.append(b[1])
+    P = np.array(pts)
+    from scipy import ndimage as ndi
+    P = np.column_stack([ndi.gaussian_filter1d(P[:, j], 3.0, mode="nearest") for j in range(2)])
+    P[0], P[-1] = W[0][[0, 2]], W[-1][[0, 2]]
+    chain = np.column_stack([P, ys])
+    chain, _ = C.resample(chain, step=2.0)
+    idx = C.fit_knots(chain[:, :2], tol=1.0)
+    K = np.column_stack([chain[idx, 0], np.round(chain[idx, 2]), chain[idx, 1]])
+    return np.round(K).astype(int)

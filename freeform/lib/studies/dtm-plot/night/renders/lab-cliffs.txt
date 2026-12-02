@@ -1,0 +1,14 @@
+
+== cliffs: a click 2 out and 5 up from the road's edge, then a top held near +5 (each click +-1)
+cliff-one-loft                 frames  39 clicks  195 | error mean 3.9 p90 9 bias +1.1 within1 26% | spikes 0 pits 0 | seam flush 9% ditch 6% wall 60% | overhang cols 0 | left 0 | overshoot 118/32 (worst 3) | repeat 0.10@16 | curvature 0.23/0.9 single 98%
+                                face rise per block median 2 (max 5); lip above the top median +1 (max +3); top within 1 of +5: 76%
+cliff-one-loft-p               frames  39 clicks  195 | error mean 3.8 p90 8 bias +1.0 within1 28% | spikes 0 pits 0 | seam flush 12% ditch 5% wall 45% | overhang cols 0 | left 0 | overshoot 70/35 (worst 3) | repeat 0.10@16 | curvature 0.20/0.8 single 98%
+                                face rise per block median 1 (max 4); lip above the top median +0 (max +2); top within 1 of +5: 74%
+cliff-on-a-bend                frames  40 clicks  168 | error mean 4.1 p90 9 bias -1.1 within1 26% | spikes 0 pits 0 | seam flush 35% ditch 5% wall 19% | overhang cols 0 | left 0 | overshoot 139/116 (worst 4) | repeat 0.11@16 | curvature 0.24/0.8 single 96%
+                                face rise per block median 2 (max 3); lip above the top median +1 (max +1); top within 1 of +5: 90%
+cliff-one-loft-many            frames  38 clicks  380 | error mean 4.0 p90 8 bias +1.5 within1 24% | spikes 0 pits 0 | seam flush 1% ditch 7% wall 91% | overhang cols 0 | left 0 | overshoot 3/1 (worst 1) | repeat 0.10@16 | curvature 0.33/1.1 single 97%
+                                face rise per block median 4 (max 25); lip above the top median +1 (max +3); top within 1 of +5: 90%
+cliff-one-loft-kept            frames  39 clicks  195 | error mean 4.4 p90 9 bias +1.1 within1 23% | spikes 0 pits 4 | seam flush 2% ditch 5% wall 92% | overhang cols 0 | left 42 | overshoot 115/64 (worst 3) | repeat 0.07@13 | curvature 0.35/1.7 single 91%
+                                face rise per block median 4 (max 6); lip above the top median +1 (max +3); top within 1 of +5: 84%
+cliff-layered                  frames  40 clicks   80 | error mean 2.9 p90 4 bias +2.9 within1 20% | spikes 0 pits 0 | seam flush 1% ditch 4% wall 82% | overhang cols 0 | left 0 | overshoot 0/0 (worst 0) | repeat 0.13@13 | curvature 0.42/1.1 single 44%
+                                face rise per block median 4 (max 24); lip above the top median +1 (max +2); top within 1 of +5: 100%
