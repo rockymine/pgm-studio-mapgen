@@ -1,0 +1,31 @@
+  painted path from (-6, 21) to (-19, 18): 38 columns, height 12..13, biggest step 1
+  painted path from (6, 44) to (14, 34): 37 columns, height 11..18, biggest step 1
+painted path columns: 75
+rock over the courses: 17 mesh points added; under laid ground, short of cover at 0 points []
+cover over the buried roofs: 1 mesh points added; under laid ground, short of cover at 0 points []
+single-block spikes and pits evened: 0
+carved 1237 blocks
+cave lane: 30 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.6-4.5, rock over the roof least 4 outside the mouths, holes to the sky 0, nearest the board's side 5, steepest floor 1 in 2.2, turn per 10 blocks median 54 degrees
+columns whose top the carving lowered (the mouths included): 9
+mouth L1 (wall, by the road): 22 from the village
+before the rocks:
+  mouth L1 (foot 14): the way in walkable
+the land without its rocks: steps of 2+ 67, steps of 4+ 7
+boxes opened: 199 blocks
+steps of 2+ 67, steps of 4+ 7, slim strips 2, water 98
+the seam: 11 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 6 of 6 columns go on across
+the road: turn per 10 blocks median 47.7 (p75 56.2, p90 68.3), changes side 3.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+box wool room (room): 9 x 9 x 6 at x -27..-19, z 60..68, floor 20, roof 25; held: 0 of its blocks taken by the land before the hollowing, 0 of 196 inside the walls solid at the end
+  cover over the buried roof: least 4, median 4, wanted 3; short at 0 of 49 columns
+  door front to the cave: open 3 deep; ground in front at the floor
+loft clicks: 109; inside a box 0; more than 2 outside the land 0
+objectives: Spawn red-team, Spawn blue-team, Wool blue-team, Wool red-team
+objectives' own checks: none wrong
+wool lime (kept by red-team, captured by blue-team):
+  WL13 spawn to its team's nearest wool: 63, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: one wool a team, not measured
+  WL19 a wool to the crossing: 67, band at least 59, holds (LayoutRules.cs:242)
+wool magenta (kept by blue-team, captured by red-team):
+  WL13 spawn to its team's nearest wool: 63, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: one wool a team, not measured
+  WL19 a wool to the crossing: 67, band at least 59, holds (LayoutRules.cs:242)

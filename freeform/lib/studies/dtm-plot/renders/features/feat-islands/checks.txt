@@ -1,0 +1,26 @@
+  painted path from (-6, 21) to (-19, 18): 38 columns, height 28..29, biggest step 1
+  painted path from (-9, 31) to (-15, 41): 33 columns, height 29..31, biggest step 1
+  painted path from (3, 57) to (-12, 50): 51 columns, height 32..35, biggest step 1
+  painted path from (6, 44) to (14, 34): 37 columns, height 27..34, biggest step 1
+painted path columns: 159
+undersides: 67261 blocks cut under the land
+steps of 2+ 31, steps of 4+ 4, slim strips 2, water 100
+the seam: 15 places differ from their turned copy by 1+, 2 by 2+, worst 2; the road: 6 of 6 columns go on across
+the road: turn per 10 blocks median 47.7 (p75 56.2, p90 68.3), changes side 3.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+build zones over the void (play.rules.void_bridges, written by play.rules.Build to build-zones.xml): [(-11, 73, -7, 77), (28, 30, 31, 34)]
+island 1: 87 columns, ground 32..36, underside 28..32, thickest 8
+island 2: 141 columns, ground 37..41, underside 29..37, thickest 10
+objectives: Spawn red-team, Spawn blue-team, Destroyable red-team, Destroyable blue-team
+objectives' own checks: destroyable red-monument: 1 of its columns have nothing at y 0, first (-15, 46): the void rule refuses breaking and placing there (mark_ground); destroyable blue-monument: 1 of its columns have nothing at y 0, first (14, -47): the void rule refuses breaking and placing there (mark_ground)
+monument red-monument: 3 of air under it (floats); 18 blocks within 4 of it from 3 under its bottom up, e.g. [(-19, 32, 46), (-18, 32, 45), (-18, 32, 46), (-18, 32, 47)]
+monument blue-monument: 3 of air under it (floats); 18 blocks within 4 of it from 3 under its bottom up, e.g. [(12, 32, -50), (13, 32, -50), (13, 32, -49), (14, 32, -51)]
+monument red-monument (red-team):
+  GO4 monument to its team's nearest spawn: 31, band 40-90, FAILS (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.61, band 3.0-4.0, holds (LayoutRules.cs:325) [112 over 31]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 98, band 85-150, holds (LayoutRules.cs:339)
+monument blue-monument (blue-team):
+  GO4 monument to its team's nearest spawn: 31, band 40-90, FAILS (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.61, band 3.0-4.0, holds (LayoutRules.cs:325) [112 over 31]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 98, band 85-150, holds (LayoutRules.cs:339)
