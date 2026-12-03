@@ -1,0 +1,8 @@
+steps of 2+ 370, steps of 4+ 193, slim strips 4, water 0
+steps apart (relief dramatic, markers left out): on designed faces 2+ 278, 4+ 188; stray 2+ 88, 4+ 1; faults (stray 6+) 0; band rises over 20: none; designed columns 428
+the seam: 11 places differ from their turned copy by 1+, 2 by 2+, worst 3; the road: 4 of 5 columns go on across
+the road: turn per 10 blocks median 20.3 (p75 24.3, p90 31.1), changes side 5.7 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+flat basin: 1 pieces, 17 frames; basin: 979 columns, 98% within 1 of its plane, heights 9..15
+wall scarp: 3 pieces, 9 frames; scarp face: steepest step 9
+flat high plateau: 1 pieces, 16 frames; high plateau: 906 columns, 100% within 1 of its plane, heights 29..29
+flat spawn: 1 pieces, 5 frames; spawn: 144 columns, 86% within 1 of its plane, heights 15..17

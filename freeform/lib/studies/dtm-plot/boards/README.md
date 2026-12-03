@@ -11,6 +11,7 @@ python build_board.py ../boards/<board>.json --out ../renders/<board>  # and eac
 python prove_boards.py                                              # the old design scripts against the files
                                                                     # (and combine16.py mesh against design16-mesh.json)
 python feature_boards.py                                            # feat-*.json: mirror, roads, gap, gap-edge, lake, quarter
+python feature_boards_c.py                                          # feat-shapes, feat-wall, feat-cliffs: shaped flats
 ```
 
 **The builder never writes a world and never calls the textured renderer.** Both live on the author's machine;
@@ -63,6 +64,8 @@ between facing edges that both have land, and prints them with the checks.
 | `places` | `{name: [x, z, y]}` | marker pillars; `spawn` and every name starting `monument` (`monument 2`, ...) also get their markers at the end; `wool slot` is where this half's team places the wool it captures |
 | `middle` | `{y, rows: [[[u, v, dh], ...], ...]}` or `null` | the middle section: rows across the path, u across, v along, dh over y; the first row at v 0, symmetric under a turn |
 | `flats` | `[{name, cx, cz, turn, base, frames, fill}]` | flat areas as fabrics: frames of `[u, v, dh]` clicks, turned by `turn` degrees round `(cx, cz)`, at `base`; `fill: false` keeps a ring's middle open (a pit's side) |
+| `flats`, shaped | `{name, outline, base, tilt}` or `{kind: cliff / rings / wall, ...}` | a flat of any outline, a stepped cliff, rings or a designed wall, its frames generated; see below |
+| `relief` | `relaxed` (default), `dramatic`, or `{of, key: value}` | the thresholds the first pass and the checks read; see below |
 | `band` | `{east: [[z, out, rise], ...], west: ...}` | the first pass by the path's z: how far out its far click lands and how far over the path's edge |
 | `crests` | `[[[x, z, y], ...], ...]` | mountains as crest lines from past the board's edge inward |
 | `edges` | `{east: [[z, y]], west: [[z, y]], back: [[x, y]]}`, or `{outline: [[share, y]]}` | the board's edges' heights for the mesh; with an outline, by the share of its length from its first corner |
@@ -184,6 +187,7 @@ therefore changes its shape; adding one at the end changes no other.
 | `carving` | 161 | each air boulder's size |
 | `rocks` | 1000 | the first rock; each next rock one more |
 | `landforms` | 40 | the first landform's noise; each next one more, unless it states its own `seed` |
+| `shapes` | 70 | a shaped flat's frames, plus its index among the flats, unless it states its own `seed` |
 
 **What stays in the steps is the method itself, not a board's choice.** The station spacing of 3 to 5 blocks, small
 lofts of 7 frames, the seat's reach of 3, the mesh's 3-block spacing, a basin's four rings, a mouth face's rows and
@@ -264,3 +268,78 @@ the board therefore carries the same landforms, under every `symmetry`.
 
 **A board that is not lofted takes the same changes on its heights.** `landform.apply(H, specs, X, Z, weight=w)`
 adds them where the weight allows, and `landform.changes` gives the field alone.
+
+## Flats of any size and shape
+
+**A flat given as an `outline` has its loft frames generated across the shape, so its size and shape are the
+board's.** The shapes are pgmvox's `ground.shaped`; the stepwise package only lays the pieces it returns, in the
+order the flats are listed. A flat of written `frames` is laid exactly as before, and the two forms mix freely in
+one list.
+
+| key | form | what it is |
+|---|---|---|
+| `outline` | `[[x, z], ...]` | the flat's edge, any polygon: a plateau 40 across, a long terrace, an L, a crescent |
+| `base` | y | its height, at the outline's centroid when it is tilted |
+| `tilt` | `{toward: [dx, dz], fall, from}` or `{corners: [[x, z, y], ...]}` | a plane: falling `fall` a block toward (dx, dz) from `base` at `from` (the centroid), or through three or more heights |
+| `spacing`, `clicks` | `[least, most]`, blocks | the stations' spacing along the long axis (3 to 5) and the clicks' along each frame (4) |
+| `seed` | int | the flat's own draw, in place of `seeds.shapes` plus its index |
+
+**The frames are chords across the outline's long axis, at stations drawn 3 to 5 blocks apart.** Each chord gets
+a click about every 4 blocks, jittered, its two ends pulled in by up to half a block, so no two flats share a
+fabric and the rim is uneven. A long terrace is therefore lofted along its length, its frames short.
+
+**A chord the outline cuts in two starts new lofts.** Where a chord crosses the outline twice (the arms of a C,
+the horns of a crescent), each part begins a chain of its own and the chains are lofted apart, so no loft bridges
+the notch. The columns between two chains are filled to their neighbours' height.
+
+**No loft of an outline's flat spills more than a block past it, and every column inside it is the flat's.** The
+outline itself is the flat's mask, so the first pass ends on its rim wherever the loft left a corner unreached. A
+plateau 28 by 40 laid this way had all of its 1,104 columns within a block of its height.
+
+## Cliffs, rings and walls
+
+**A stepped cliff, a stepped butte, a pit's rings and a designed wall are each one entry among the flats.** Each is
+laid as several pieces, one loft for every riser and every ledge, so a cliff of three risers is seven flat areas
+named after the entry. The pieces' names are the entry's name plus `foot`, `riser n`, `ledge n`, `top`, `floor`,
+`face` or `lip`.
+
+| `kind` | keys | what it is |
+|---|---|---|
+| `cliff` | `line`, `base`, `rises` `[4, 3, 2]`, `ledges` (one width or one per rise), `riser` 0.3, `ends` `[1, 2, 2]`, `foot` 1.2, `top`, `side` | risers and ledges rising on the left of the foot line as it is walked (`side: right` turns it); every row's end clicks lower by `ends`, so the cliff rounds off into the slopes |
+| `rings` | `way` `butte` or `pit`, `centre` with `radius` (or `[rx, rz]`) and `turn`, or `outline`; `base`, `rises`, `ledges`, `riser` 0.3, `low` `[angle, half, share]`, `n` | a butte stepped up inward from its foot ring to a flat top, or a pit stepped up outward from a flat floor; `low` lowers an arc of every ring to a share of its rise, the way up or in |
+| `wall` | `line`, `low`, `high`, `run` 3, `rows` 5, `bend`, `taper` 6, `end` 0.3, `foot` 1.5, `lip` 1.5, `wander` 0.6, `side` | one steep face from `low` to `high` across `run` blocks, high side on the left of the foot line; its whole section comes down to `end` of its rise over `taper` blocks at each end |
+
+**A riser 0.3 deep is what makes a step crisp, and it is the default.** It is what the DTM study's explorations
+found. With `riser: 0.35` the `cliff` kind lays the dry map's `stepped()` frame for frame, and the `rings` kind its
+`butte_rings()` and `pit_rings()` but for the top and the floor, which are now flats over the innermost ring.
+
+**A wall joins two levels about 20 apart with one lofted face, steep but not sheer.** A run of 3 blocks for 20 of
+rise came out with steps of up to 9 a block, every one on the face. The board lays the plateau above and the basin
+below as flats of their own, the plateau's outline drawn in where the wall comes down at its ends. A wall's face is
+where a cave's mouth or a pre-fitted hall goes.
+
+## Designed faces and the relief
+
+**Every designed face is marked in one board-wide mask, `Canvas.designed`, and the checks count steps on it apart
+from stray ones.** It is an (nx, nz) bool array over the drawn part's columns, kept on the canvas and given back
+as `Built.designed`. A cliff's or a ring's riser, a wall's face, a box's walls and a cave mouth's face mark into it,
+padded a block. Anything else that lays a steep face on purpose marks it with `cv.design(mask or [(x, z), ...])`.
+
+**A step between two neighbouring columns is designed when either column is in the mask.** The line `steps apart`
+gives steps of 2+ and 4+ on designed faces and stray, the stray steps over the relief's fault height with where
+they stand, and the band rises over its limit. The markers' columns are left out of it.
+
+**The line is printed only for a board with shaped flats or a `relief` key, so every older board's checks are the
+lines they were.** The mask is kept on every board all the same, boxes and cave mouths included.
+
+**A board's `relief` sets how much height it means to have.** `relaxed` is the method as it was tuned and changes
+nothing. `dramatic` is for boards with walls of about 20 blocks. A board's own `tuning.far_slope` wins over its
+relief's.
+
+| relief | `far_slope` | `band_rise` | `fault` |
+|---|---|---|---|
+| `relaxed` | 0.8 | 8 | 4 |
+| `dramatic` | 1.6 | 20 | 6 |
+
+`far_slope` is the first pass's climb between neighbouring far clicks a block apart. `band_rise` is the band rise
+over the path's edge above which the checks list it. `fault` is the height from which a stray step is a fault.

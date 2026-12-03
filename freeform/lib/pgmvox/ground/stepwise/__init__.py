@@ -21,5 +21,5 @@ The steps, in order, each in its own module:
 Every block carries the stage that placed it (`STAGES`, a wool colour each). A board file's format is described in
 the DTM study's `boards/README.md`.
 """
-from .board import STAGE_ID, STAGES, TUNING, blocks_of, load, stage_of  # noqa: F401
+from .board import RELIEF, STAGE_ID, STAGES, TUNING, blocks_of, load, stage_of  # noqa: F401
 from .build import STEPS, Built, build, closing_lines, whole  # noqa: F401

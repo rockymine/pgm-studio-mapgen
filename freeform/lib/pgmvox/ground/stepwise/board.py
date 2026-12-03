@@ -27,7 +27,16 @@ TUNING = dict(
     sliver_flat=8.0,       # nor a far click to a flat area under this: the frame runs on to its rim
     white=7.0,             # land within this of a crest is the mountains' stage
 )
-SEEDS = {"first pass": 11, "mouth faces": 16, "courses": 1616, "carving": 161, "rocks": 1000, "landforms": 40}
+SEEDS = {"first pass": 11, "mouth faces": 16, "courses": 1616, "carving": 161, "rocks": 1000, "landforms": 40,
+         "shapes": 70}
+# how much height a board means to have: the thresholds the first pass and the checks read. "relaxed" is the method
+# as it was tuned and changes nothing; "dramatic" is for boards with designed walls of about 20 blocks
+RELIEF = {
+    "relaxed": dict(far_slope=0.8,     # neighbouring far clicks of the first pass climb at most this a block
+                    band_rise=8,       # a band's rise over the path's edge above this is reported
+                    fault=4),          # a stray step (off every designed face) of this or more is a fault
+    "dramatic": dict(far_slope=1.6, band_rise=20, fault=6),
+}
 CAVES = dict(headroom=3, cover=3, zone={"wall": 5.0, "shaft": 14.0},
              wind=dict(amp=3.5, waves=[13.0, 21.0, 34.0], vamp=0.8), narrow=[3.6, 4.2], max_slope=0.45,
              mouths={}, passages={}, rooms={}, loops={})
@@ -65,13 +74,35 @@ def stage_of(step_name):
 
 
 class Canvas:
-    """The block volume and, for every block, the stage that placed it."""
+    """The block volume, for every block the stage that placed it, and the board's designed faces.
+
+    `designed` is an (nx, nz) bool mask over the volume's columns: True where a face the board means to be steep
+    stands (a cliff's or a ring's riser, a wall's face, a box's walls, a cave mouth's face). A step between two
+    neighbouring columns counts as designed when either is in it, and the checks count those apart from stray
+    steps. Anything that lays such a face marks it with `design`, a mask or (x, z) world columns, padded a block."""
 
     def __init__(self, box):
         x0, x1 = box["x"]
         z0, z1 = box["z"]
         self.V = A.Volume(x0=x0, z0=z0, nx=x1 - x0 + 1, nz=z1 - z0 + 1, ny=box["height"])
         self.stage = np.zeros(self.V.a.shape, np.uint8)
+        self.designed = np.zeros((self.V.nx, self.V.nz), bool)
+
+    def design(self, cols, pad=1):
+        """Mark a designed face: `cols` an (nx, nz) mask or (x, z) world columns; `pad` blocks round it too."""
+        from scipy import ndimage as ndi
+        if isinstance(cols, np.ndarray) and cols.shape == self.designed.shape and cols.dtype == bool:
+            m = cols.copy()
+        else:
+            m = np.zeros_like(self.designed)
+            for x, z in cols:
+                i, k = int(x) - self.V.x0, int(z) - self.V.z0
+                if 0 <= i < self.V.nx and 0 <= k < self.V.nz:
+                    m[i, k] = True
+        if pad and m.any():
+            m = ndi.binary_dilation(m, iterations=pad)
+        self.designed |= m
+        return int(m.sum())
 
     def mark(self, name):
         new = (self.V.a != 0) & (self.stage == 0)
@@ -147,6 +178,7 @@ def load(path_or_dict):
     bd["gap"] = int(raw.get("gap", 0))
     assert not (bd["gap"] and bd["middle"]), "a board with a gap has void in the middle, not a middle section"
     bd["flats"] = raw.get("flats", [])
+    bd["shaped"] = any(F.get("kind") or "outline" in F for F in bd["flats"])   # flats of pgmvox.ground.shaped
     bd["band"] = raw["band"]
     bd["crests"] = [[tuple(p) for p in c] for c in crests]
     bd["edges"] = raw["edges"]
@@ -154,7 +186,15 @@ def load(path_or_dict):
     bd["basins"] = [(b["at"][0], b["at"][1], b["bed"], b["radius"], b.get("water")) for b in raw.get("basins", [])]
     bd["knolls"] = [tuple(k) for k in raw.get("knolls", [])]
     bd["painted"] = [[tuple(k) for k in p] for p in painted]
-    bd["tuning"] = dict(TUNING, **raw.get("tuning", {}))
+    rel = raw.get("relief", "relaxed")                       # a profile's name, or {"of": name, key: value, ...}
+    if isinstance(rel, dict):
+        r = dict(rel)
+        nm = r.pop("of", "relaxed")
+        bd["relief"] = dict(RELIEF[nm], **r, name=nm + " (changed)" if r else nm)
+    else:
+        bd["relief"] = dict(RELIEF[rel], name=rel)
+    bd["relief_given"] = "relief" in raw
+    bd["tuning"] = dict(dict(TUNING, far_slope=bd["relief"]["far_slope"]), **raw.get("tuning", {}))
     bd["seeds"] = dict(SEEDS, **raw.get("seeds", {}))
     caves = raw.get("caves")
     if caves:

@@ -7,6 +7,7 @@ import numpy as np
 from scipy.spatial import Delaunay
 
 from pgmvox.ground import arceon as A
+from pgmvox.ground import shaped as SH
 
 from . import boxes as BX
 from . import caves as CV
@@ -45,6 +46,7 @@ class Built:
     sym: object = None
     roads: list = field(default_factory=list)
     build_zone: object = None
+    designed: np.ndarray = None
 
     def whole(self, i=-1):
         """Shot i of a symmetric board made whole, in the world's frame: (block array, stage array, x0, z0). A board
@@ -71,10 +73,20 @@ def _vol(V, a):
 
 
 def flat_list(bd, rng_faces):
-    """The flat areas in the order they are laid: the middle, the board's flats, then each wall mouth's face."""
-    out = [dict(F) for F in bd["flats"]]
+    """The flat areas in the order they are laid: the middle, the board's flats, then each wall mouth's face. A flat
+    given as a shape (an `outline`, or a `kind`: cliff, rings, wall) becomes the pieces `pgmvox.ground.shaped` lays
+    it with, drawn from its own `seed` or from `seeds.shapes` plus its index among the flats; a flat of written
+    frames is passed on as it is."""
+    out = []
+    for j, F in enumerate(bd["flats"]):
+        if F.get("kind") or "outline" in F:
+            rng = np.random.default_rng(F.get("seed", bd["seeds"]["shapes"] + j))
+            out += SH.pieces(F, rng)
+        else:
+            out.append(dict(F))
     if bd["caves"]:
-        out += [dict(name=f"cave mouth {k}", fr=wall_frames(m, rng_faces)) for k, m in CV.wall_mouths(bd["caves"])]
+        out += [dict(name=f"cave mouth {k}", fr=wall_frames(m, rng_faces), designed=True)
+                for k, m in CV.wall_mouths(bd["caves"])]
     return out
 
 
@@ -138,6 +150,9 @@ def build(board, say=print):
         fab += list(fr)
     if bd["boxes"]:                                          # held boxes, laid with the flat areas (boxes.py)
         fab += BX.lay(cv, bd, flat_m)
+        for F in BX.boxes(bd):                               # a box's walls are designed faces
+            cv.design([c for face in ("front", "back", "left", "right") for c in F.wall(face)])
+    out.designed = cv.designed
     shots.append((STEPS[1], V.a.copy(), [("pink", fab)], cv.stage.copy()))
 
     passes, breaks = {}, {}
@@ -282,6 +297,10 @@ def closing_lines(built):
     V = built.final()
     stage = built.shots[-1][3]
     lines = [CK.surface_line(V, stage, built.water)]
+    bd = built.board
+    if bd.get("shaped") or bd.get("relief_given"):           # designed faces apart from stray steps
+        bands = [bd["band"]] + [r["band"] for r in bd["roads"] if r["band"]]
+        lines.append(CK.apart_line(V, built.designed, bd["relief"], bands))
     if built.sym is not None:
         lines.append(CK.seam_line(V, built.sym))
     if built.build_zone is not None:

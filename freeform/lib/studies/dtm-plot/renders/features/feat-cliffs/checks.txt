@@ -1,0 +1,9 @@
+steps of 2+ 570, steps of 4+ 63, slim strips 4, water 0
+steps apart (relief relaxed, markers left out): on designed faces 2+ 521, 4+ 59; stray 2+ 45, 4+ 0; faults (stray 4+) 0; band rises over 8: none; designed columns 1186
+the seam: 12 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 4 of 5 columns go on across
+the road: turn per 10 blocks median 27.8 (p75 34.9, p90 42.6), changes side 3.2 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+cliff mesa: 7 pieces, 14 frames; mesa riser 1: steepest step 4; mesa riser 2: steepest step 3; mesa riser 3: steepest step 3
+flat mesa top: 1 pieces, 18 frames; mesa top: 1290 columns, 100% within 1 of its plane, heights 21..21
+rings butte: 6 pieces, 15 frames; butte riser 1: steepest step 4; butte riser 2: steepest step 5; butte riser 3: steepest step 6; butte top: 77 columns, 100% within 1 of its plane, heights 22..23
+rings pit: 7 pieces, 16 frames; pit floor: 109 columns, 81% within 1 of its plane, heights 8..11; pit riser 1: steepest step 3; pit riser 2: steepest step 3; pit riser 3: steepest step 2
+flat spawn: 1 pieces, 4 frames; spawn: 144 columns, 100% within 1 of its plane, heights 16..17

@@ -37,23 +37,40 @@ def flat_frames(F):
 
 def lay_flat(cv, F):
     """A flat area lofted over everything but the path, the columns it missed inside its outline filled to their
-    neighbours' height (inside its closed outline too, unless it says "fill": false). Returns its mask and frames."""
+    neighbours' height (inside its closed outline too, unless it says "fill": false). Returns its mask and frames.
+
+    A piece of `pgmvox.ground.shaped` (a flat over an outline, a cliff's riser, a wall's face) gives `chains`, each
+    lofted on its own in the one step; a `keep` outline, which no loft spills more than a block past and whose
+    every column is the flat's; and `designed`, which marks its face in the canvas's `designed` mask."""
     V = cv.V
-    fr = flat_frames(F)
+    chains = F.get("chains") or [flat_frames(F)]
     hb = V.top().copy()
     road_m = road_cols(V)
-    cv.step(f"the {F['name']} flat area", lambda: A.loft(V, fr, A.TERRAIN, down=True, per_block=4, skip_cols=road_m))
+    skip, keep = road_m, None
+    if F.get("keep") is not None:
+        from pgmvox.geom.shapes import inside
+        I, K = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
+        keep = inside(I, K, F["keep"])
+        skip = road_m | ~ndi.binary_dilation(keep, iterations=1)
+    cv.step(f"the {F['name']} flat area",
+            lambda: sum(A.loft(V, fr, A.TERRAIN, down=True, per_block=4, skip_cols=skip) for fr in chains))
     changed = V.top() != hb
     m = ndi.binary_closing(changed | (road_m & ndi.binary_dilation(changed, iterations=3)), iterations=1)
+    if keep is not None:
+        m |= keep
     if F.get("fill", True):                                  # a ring (a pit's side) says "fill": false: its middle stays
         m = ndi.binary_fill_holes(m)
     m = m & ~road_m
     h = V.top()
-    _d, idx = ndi.distance_transform_edt(~changed, return_indices=True)
-    for i, k in zip(*np.nonzero(m & ~changed)):
-        y = h[idx[0][i, k], idx[1][i, k]]
-        V.a[i, :y + 1, k] = np.where(V.a[i, :y + 1, k] == A.AIR, A.TERRAIN, V.a[i, :y + 1, k])
-    return m, fr
+    if changed.any():
+        _d, idx = ndi.distance_transform_edt(~changed, return_indices=True)
+        for i, k in zip(*np.nonzero(m & ~changed)):
+            y = h[idx[0][i, k], idx[1][i, k]]
+            V.a[i, :y + 1, k] = np.where(V.a[i, :y + 1, k] == A.AIR, A.TERRAIN, V.a[i, :y + 1, k])
+    if F.get("designed"):
+        from pgmvox.ground.shaped import face_cells
+        cv.design([c for ch in chains for c in face_cells(ch)])
+    return m, [f for ch in chains for f in ch]
 
 
 def wall_frames(m, rng):
