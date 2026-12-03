@@ -62,14 +62,18 @@ def _backward(prev_fr, new_fr):
     return float((new_fr[1][[0, 2]] - prev_fr[1][[0, 2]]) @ t) < 1.0
 
 
-def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, other=None):
+def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, other=None, breaks=None):
     """The frames of the first pass on one side, each with how its far click was chosen: on a flat area's rim, past
     the board's edge, across a flat area to the edge, at the band's distance, or in a bay. `seam`: the board's
     symmetry (`sym.Sym`) or None; a column behind a seam is the rest of the board, not an edge. `inside`: the
     board's land as a mask (an outline, a gap), for a board that is not a rectangle; a column outside it is past the
     edge. `other`: the columns of the board's other roads, which a frame ends on as on a flat area's rim; a frame
     that meets one closer than the shortest frame, or starts within 2 blocks of one, is left out, so a branch never
-    lofts across the road it leaves."""
+    lofts across the road it leaves.
+
+    `breaks`, a list, is given the index of every returned frame that follows a junction: frames were left out there
+    for another road, so the lofts stop before it and start again after it (`lay_first_pass`), and no loft spans the
+    junction from the frames either side."""
     T = tuning
 
     def off(qi, qk):
@@ -85,6 +89,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, othe
     bays = bay_apices(E)
     sts = sorted(set(sts) | set(bays))
     frames = []
+    junction = False                                         # frames were left out for another road since the last
     for s in sts:
         forced = s in bays
         i = at(E, s)
@@ -92,6 +97,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, othe
         if by_other is not None:                             # where two roads join, neither lofts from its edge
             ei, ek = int(round(e[0])) - X0, int(round(e[1])) - Z0
             if 0 <= ei < V.nx and 0 <= ek < V.nz and by_other[ei, ek]:
+                junction = True
                 continue
         d, rise = band_at(band, side, e[1])
         d += rng.uniform(-1, 1)
@@ -151,7 +157,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, othe
             if close and not forced:
                 continue
             while close and frames and not frames[-1][2]:    # a bay's frame has the right of way
-                frames.pop()
+                junction |= frames.pop()[3]
                 if not frames:
                     break
                 prev = frames[-1][0]
@@ -161,7 +167,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, othe
             if not forced:
                 continue
             while frames and not frames[-1][2] and _backward(frames[-1][0], fr):
-                frames.pop()
+                junction |= frames.pop()[3]
         if frames:                                           # neighbouring far clicks climb at most FAR_SLOPE a block
             prev = frames[-1][0]
             dist = float(np.hypot(*(fr[1][[0, 2]] - prev[1][[0, 2]])))
@@ -179,16 +185,23 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, othe
                 how = "at the band's distance" if how == "on a flat area's rim" else how
             if crosses(prev, fr) and not forced:
                 continue
-        frames.append((fr, how, forced))
-    out = [(f, ("in a bay" if forced else how)) for f, how, forced in frames]
-    keep = []                                                # a flat area is joined by a run of frames, or by none
+        frames.append((fr, how, forced, junction))
+        junction = False
+    out = [(f, ("in a bay" if forced else how)) for f, how, forced, _j in frames]
+    keep, after_junction, carry = [], [], False              # a flat area is joined by a run of frames, or by none
     for j, (f, how) in enumerate(out):
+        carry |= frames[j][3]
         if how == "on a flat area's rim":
             before = j > 0 and out[j - 1][1] == how
             after = j + 1 < len(out) and out[j + 1][1] == how
             if not (before or after):
                 continue
+        if carry and keep:
+            after_junction.append(len(keep))
+        carry = False
         keep.append((f, how))
+    if breaks is not None:
+        breaks.extend(after_junction)
     return keep
 
 
@@ -223,12 +236,16 @@ def seat(V, flat_m, floor, reach=3):
     return n
 
 
-def lay_first_pass(cv, passes, flat_m, floor):
+def lay_first_pass(cv, passes, flat_m, floor, breaks=None):
     """Both sides' frames lofted, east then west, never over the path or a flat area; then the pass seated round the
-    flat areas (the flat stage's top blocks, not the middle's or a mouth's)."""
+    flat areas (the flat stage's top blocks, not the middle's or a mouth's). `breaks` ({side: [index, ...]}, as
+    `first_pass` gives them) splits a side's frames into runs lofted apart, so no loft spans a junction."""
     V = cv.V
     for side, fr in passes.items():
-        small_lofts(cv, [f for f, _ in fr], f"the first pass, {side}", road_cols(V) | flat_m)
+        cuts = [0] + sorted((breaks or {}).get(side, [])) + [len(fr)]
+        for n, (a, b) in enumerate(zip(cuts, cuts[1:])):
+            name = f"the first pass, {side}" + (f", after junction {n}" if n else "")
+            small_lofts(cv, [f for f, _ in fr[a:b]], name, road_cols(V) | flat_m)
     top = V.top()
     st = cv.stage[np.arange(V.nx)[:, None], top, np.arange(V.nz)[None, :]]
     seated = st == STAGE_ID["flat"]
