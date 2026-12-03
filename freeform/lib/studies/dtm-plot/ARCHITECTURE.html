@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map system architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --paper:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecece8);
+  --plane:light-dark(#d8d8d4,#3a3a37);--soft:light-dark(#f3f3f0,#242422);
+  --mute:light-dark(#55554f,#a9a9a2);--rule:light-dark(#111111,#77776f);--accent:#ffe600}
+:root[data-theme=light]{color-scheme:light;--paper:#ffffff;--ink:#111111;--plane:#d8d8d4;--soft:#f3f3f0;--mute:#55554f;--rule:#111111}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1a1a19;--ink:#ecece8;--plane:#3a3a37;--soft:#242422;--mute:#a9a9a2;--rule:#77776f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:40px 20px 96px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 20px;font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:64px 0 12px;font-weight:700;border-top:2px solid var(--rule);padding-top:16px}
+h3{font-size:18px;margin:28px 0 8px;font-weight:600}
+p,li{max-width:76ch;overflow-wrap:anywhere}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin:0 0 6px}
+code{font:0.9em ui-monospace,Consolas,Menlo,monospace;background:var(--soft);padding:1px 4px;overflow-wrap:anywhere}
+.lead{font-size:19px;max-width:70ch}
+.mark{background:var(--accent);color:#111;padding:0 4px}
+.note{color:var(--mute);font-size:14px}
+.quote{border-left:6px solid var(--plane);background:var(--soft);padding:12px 16px;max-width:86ch}
+figure{margin:24px 0 8px}
+.draw{overflow-x:auto;border:1.5px solid var(--rule);background:var(--paper)}
+.draw svg{display:block;width:100%;min-width:940px;max-width:100%;height:auto;color:var(--ink)}
+@media (max-width:980px){.draw svg{max-width:none;width:940px}}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:86ch}
+figcaption b{color:var(--ink)}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--plane);overflow-wrap:anywhere}
+th{border-bottom:2px solid var(--rule);font-weight:600}
+td:first-child{font-weight:600;min-width:130px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin:16px 0}
+.card{background:var(--soft);padding:16px 18px;border-left:6px solid var(--plane)}
+.card.key{border-left-color:var(--accent)}
+.card h3{margin-top:0}
+.card ul{margin-bottom:0}
+svg text{font-family:inherit;fill:currentColor}
+svg .t{font-size:12px} svg .b{font-size:13px;font-weight:600} svg .s{font-size:11px} svg .h{font-size:13px;font-weight:700}
+svg .lb{font-size:11px;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+svg .bx{fill:var(--paper);stroke:currentColor;stroke-width:1.25}
+svg .pl{fill:var(--plane);stroke:currentColor;stroke-width:1.25}
+svg .ac{fill:var(--accent);stroke:#111;stroke-width:1.5}
+svg .on text{fill:#111}
+svg .ln{fill:none;stroke:currentColor;stroke-width:1.25}
+svg .dz{stroke-dasharray:5 4}
+svg .zone{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:2 4}
+</style>
+</head>
+<body>
+<main>
+<h1>Map system architecture</h1>
+<p class="lead">The engine exists twice and in two languages. The studio owns every rule and game piece in C#. pgmvox has grown a second, mostly untested copy of seven of them in Python, so a fault fixed in one comes back from the other. The fix has one seam and one end state. <span class="mark">The seam: split the studio's build after the ground stage</span>, so the ground can come from more than one source while everything after it stays one code path. The end state: the stepwise ground that pgmvox proved is written in C# as a second ground stage of the studio, boards are C# scripts, and nothing canonical is left in Python.</p>
+
+<h2>What the names mean</h2>
+<p>Several different things in <code>pgm-studio-mapgen/freeform/lib</code> were being called by one loose word. The page names them by path from here on.</p>
+<div class="tw"><table>
+<thead><tr><th>Name</th><th>Path</th><th>What it is</th><th>Size</th></tr></thead>
+<tbody>
+<tr><td>pgmvox</td><td><code>freeform/lib/pgmvox</code></td><td>The Python library: world, ground, surface, scenery, buildings, play pieces, reads. It also holds seven C# scripts in <code>data/</code> that call the studio.</td><td>91 files, about 22,700 lines</td></tr>
+<tr><td>Freeform boards</td><td><code>freeform/lib/boards/*</code></td><td>One folder per map, each with its own <code>gen.py</code> that builds the world using pgmvox. Built by <code>pgmvox/run.py</code>, which also writes a <code>map.xml</code>.</td><td>46 entries, about 77,600 lines</td></tr>
+<tr><td>Studies</td><td><code>freeform/lib/studies/*</code></td><td>Experiments on one question each. <code>studies/dtm-plot</code> is the stepwise work and the source of the seven maps of the last run.</td><td>8 studies, about 25,900 lines</td></tr>
+<tr><td>Stepwise pipeline</td><td><code>pgmvox/ground/stepwise</code></td><td>Road, flats, lofts, mesh, caves, rocks, in order, on a volume with a stage id per voxel. Used only by <code>studies/dtm-plot</code>. Not connected to <code>run.py</code>, so it writes no world and no XML.</td><td>about 3,200 lines</td></tr>
+<tr><td>Layer-document pipeline</td><td><code>pgmvox/document</code></td><td>A second, separate way to build a world inside pgmvox, from a layer document. Used by one board and one example.</td><td>about 1,400 lines</td></tr>
+</tbody></table></div>
+<p class="note">History, once: the studio's <code>docs/pgmvox-port.md</code> (15 October) introduced the word "laboratory" for pgmvox, meaning the place where an operation is tried on real boards before it moves to the studio. It is not a separate system, and this page does not use the word again.</p>
+
+<h2>Today both codebases build the whole board, and they meet nowhere</h2>
+<figure>
+<div class="draw">
+<svg viewBox="0 0 1280 800" role="img" aria-label="Current architecture. The studio pipeline on the left, the pgmvox stepwise pipeline on the right, and between them seven pgmvox copies of studio concepts, five held by no test. The stepwise path ends in pictures with no world and no map.xml.">
+<defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>
+<text class="h" x="40" y="40">Studio (C#): the engine</text>
+<text class="h" x="600" y="40">pgmvox copies of studio concepts</text>
+<text class="h" x="940" y="40">pgmvox (Python)</text>
+<line class="ln" x1="40" y1="50" x2="1240" y2="50"/>
+
+<!-- studio column -->
+<g>
+<rect class="pl" x="40" y="70" width="260" height="48"/><text class="b" x="52" y="90">Documents</text><text class="s" x="52" y="108">SketchLayout (ground), MapIntent (play)</text>
+<rect class="bx" x="40" y="142" width="260" height="48"/><text class="b" x="52" y="162">Ground stage</text><text class="s" x="52" y="180">rasterize layers, Landforms, TerrainBuilder</text>
+<rect class="bx" x="40" y="214" width="260" height="48"/><text class="b" x="52" y="234">Stamps</text><text class="s" x="52" y="252">rooms, monuments, walls, markers, goals</text>
+<rect class="bx" x="40" y="286" width="260" height="48"/><text class="b" x="52" y="306">Paint</text><text class="s" x="52" y="324">theme bands by slope; touches only stone</text>
+<rect class="bx" x="40" y="358" width="260" height="48"/><text class="b" x="52" y="378">Dressing</text><text class="s" x="52" y="396">trees, boulders, paths, HouseStamper</text>
+<rect class="bx" x="40" y="430" width="260" height="48"/><text class="b" x="52" y="450">Provenance</text><text class="s" x="52" y="468">per column: pass and owner; provenance.json</text>
+<rect class="bx" x="40" y="502" width="260" height="48"/><text class="b" x="52" y="522">XML composition</text><text class="s" x="52" y="540">IntentGenerator, MapXmlComposer, codec</text>
+<rect class="bx" x="40" y="574" width="260" height="48"/><text class="b" x="52" y="594">Gates</text><text class="s" x="52" y="612">Findings with rule ids; some other shapes</text>
+<rect class="pl" x="40" y="646" width="260" height="48"/><text class="b" x="52" y="666">Writer (in the web host only)</text><text class="s" x="52" y="684">region files, level.dat, map.xml, zip</text>
+<path class="ln" marker-end="url(#a1)" d="M170,118V142"/><text class="lb" x="178" y="134">read by</text>
+<path class="ln" marker-end="url(#a1)" d="M170,190V214"/><text class="lb" x="178" y="206">ground tops</text>
+<path class="ln" marker-end="url(#a1)" d="M170,262V286"/><text class="lb" x="178" y="278">placed cells</text>
+<path class="ln" marker-end="url(#a1)" d="M170,334V358"/><text class="lb" x="178" y="350">painted world</text>
+<path class="ln" marker-end="url(#a1)" d="M170,406V430"/><text class="lb" x="178" y="422">claims</text>
+<path class="ln" marker-end="url(#a1)" d="M170,478V502"/><text class="lb" x="178" y="494">resolved intent</text>
+<path class="ln" marker-end="url(#a1)" d="M170,550V574"/><text class="lb" x="178" y="566">map document</text>
+<path class="ln" marker-end="url(#a1)" d="M170,622V646"/><text class="lb" x="178" y="638">passes</text>
+</g>
+
+<!-- copies -->
+<g class="on">
+<rect class="ac" x="600" y="142" width="240" height="48"/><text class="b" x="612" y="162">Landforms</text><text class="s" x="612" y="180">ground/landform.py</text>
+<rect class="ac" x="600" y="214" width="240" height="48"/><text class="b" x="612" y="234">Markers, boxes, walls</text><text class="s" x="612" y="252">build_marker; three box builders</text>
+<rect class="ac" x="600" y="358" width="240" height="48"/><text class="b" x="612" y="378">Houses, roofs, claims</text><text class="s" x="612" y="396">build.py; roof untested when turned</text>
+<rect class="ac" x="600" y="430" width="240" height="48"/><text class="b" x="612" y="450">Provenance</text><text class="s" x="612" y="468">core/provenance.py; last claim wins</text>
+<rect class="ac" x="600" y="502" width="240" height="48"/><text class="b" x="612" y="522">Kit, build rule, map.xml</text><text class="s" x="612" y="540">play/rules.py, play/mapxml.py</text>
+<rect class="ac" x="600" y="574" width="240" height="48"/><text class="b" x="612" y="594">Rule numbers</text><text class="s" x="612" y="612">read/layout.py; cited by line number</text>
+</g>
+<rect class="bx" x="600" y="286" width="240" height="48"/><text class="b" x="612" y="306">Slope</text><text class="s" x="612" y="324">terrain.slope_deg; fixture test</text>
+<rect class="bx" x="600" y="646" width="240" height="48"/><text class="b" x="612" y="666">World writer</text><text class="s" x="612" y="684">write_world.cs calls the studio's</text>
+
+<!-- copy edges -->
+<g>
+<path class="ln dz" marker-end="url(#a1)" d="M300,166H600"/><path class="ln dz" marker-end="url(#a1)" d="M300,238H600"/>
+<path class="ln dz" marker-end="url(#a1)" d="M300,310H600"/><path class="ln dz" marker-end="url(#a1)" d="M300,382H600"/>
+<path class="ln dz" marker-end="url(#a1)" d="M300,454H600"/><path class="ln dz" marker-end="url(#a1)" d="M300,526H600"/>
+<path class="ln dz" marker-end="url(#a1)" d="M300,598H600"/><path class="ln" marker-end="url(#a1)" d="M600,670H300"/>
+</g>
+<g class="on">
+<rect class="ac" x="396" y="157" width="108" height="18"/><text class="s" x="450" y="170" text-anchor="middle">copy, no test</text>
+<rect class="ac" x="396" y="229" width="108" height="18"/><text class="s" x="450" y="242" text-anchor="middle">copy, no test</text>
+<rect class="ac" x="396" y="373" width="108" height="18"/><text class="s" x="450" y="386" text-anchor="middle">copy, weak test</text>
+<rect class="ac" x="396" y="445" width="108" height="18"/><text class="s" x="450" y="458" text-anchor="middle">copy, no test</text>
+<rect class="ac" x="396" y="517" width="108" height="18"/><text class="s" x="450" y="530" text-anchor="middle">copy, no test</text>
+<rect class="ac" x="396" y="589" width="108" height="18"/><text class="s" x="450" y="602" text-anchor="middle">numbers copied</text>
+</g>
+<text class="lb" x="450" y="314" text-anchor="middle">copy, tested</text>
+<text class="lb" x="450" y="674" text-anchor="middle">calls, not a copy</text>
+
+<!-- copies used by lab -->
+<g>
+<path class="ln" marker-end="url(#a1)" d="M840,166H940"/><text class="lb" x="890" y="160" text-anchor="middle">used by</text>
+<path class="ln" marker-end="url(#a1)" d="M840,238H940"/><text class="lb" x="890" y="232" text-anchor="middle">used by</text>
+<path class="ln" marker-end="url(#a1)" d="M840,310H940"/><text class="lb" x="890" y="304" text-anchor="middle">used by</text>
+<path class="ln" marker-end="url(#a1)" d="M840,382H940"/><text class="lb" x="890" y="376" text-anchor="middle">used by</text>
+<path class="ln" marker-end="url(#a1)" d="M840,454H940"/><text class="lb" x="890" y="448" text-anchor="middle">used by</text>
+<path class="ln" marker-end="url(#a1)" d="M840,526H940"/><text class="lb" x="890" y="520" text-anchor="middle">used by</text>
+<path class="ln" marker-end="url(#a1)" d="M840,598H940"/><text class="lb" x="890" y="592" text-anchor="middle">used by</text>
+</g>
+
+<!-- lab column -->
+<rect class="pl" x="940" y="70" width="240" height="48"/><text class="b" x="952" y="90">Board spec and study script</text><text class="s" x="952" y="108">board JSON, finish_hybrid.py</text>
+<rect class="bx" x="940" y="142" width="240" height="48"/><text class="b" x="952" y="162">Stepwise build</text><text class="s" x="952" y="180">Volume and a stage id per voxel; shots</text>
+<g class="on"><rect class="ac" x="940" y="214" width="240" height="48"/><text class="b" x="952" y="234">Objectives</text><text class="s" x="952" y="252">stamped into a second, rebuilt world</text></g>
+<rect class="bx" x="940" y="286" width="240" height="48"/><text class="b" x="952" y="306">Finish: routes and paint</text><text class="s" x="952" y="324">RouteRecord, PaintRecord, first World</text>
+<rect class="bx" x="940" y="358" width="240" height="48"/><text class="b" x="952" y="378">Finish: dress</text><text class="s" x="952" y="396">hamlets, woods, snow; two half-turns</text>
+<rect class="bx" x="940" y="430" width="240" height="48"/><text class="b" x="952" y="450">Records, in memory only</text><text class="s" x="952" y="468">three step records; none saved</text>
+<rect class="bx" x="940" y="502" width="240" height="48"/><text class="b" x="952" y="522">Layer-document pipeline</text><text class="s" x="952" y="540">layers.py, World, run.py, map.xml</text>
+<rect class="bx" x="940" y="574" width="240" height="48"/><text class="b" x="952" y="594">Checks</text><text class="s" x="952" y="612">text lines and tuples; no rule ids</text>
+<g class="on"><rect class="ac" x="940" y="646" width="240" height="48"/><text class="b" x="952" y="666">Stepwise output</text><text class="s" x="952" y="684">pictures, a report; no world, no XML</text></g>
+<path class="ln" marker-end="url(#a1)" d="M1060,118V142"/><text class="lb" x="1068" y="134">read by</text>
+<path class="ln" marker-end="url(#a1)" d="M1060,190V214"/><text class="lb" x="1068" y="206">stage colours</text>
+<path class="ln" marker-end="url(#a1)" d="M1180,166H1210V310H1180"/><text class="lb" x="1216" y="242">shot 8b</text>
+<path class="ln" marker-end="url(#a1)" d="M1060,334V358"/><text class="lb" x="1068" y="350">first World</text>
+<path class="ln" marker-end="url(#a1)" d="M1060,406V430"/><text class="lb" x="1068" y="422">claims</text>
+<path class="ln" marker-end="url(#a1)" d="M1180,454H1210V670H1180"/><text class="lb" x="1216" y="566">report</text>
+
+<!-- TC23 -->
+<rect class="pl dz" x="420" y="728" width="440" height="48"/><text class="b" x="640" y="748" text-anchor="middle">No entry: the engine builds only on its own sketch ground</text><text class="s" x="640" y="766" text-anchor="middle">TC23 (an uploaded world with its map.xml) is parked, and is a different thing</text>
+<path class="ln dz" d="M170,694V752H420"/><text class="lb" x="295" y="746" text-anchor="middle">no link</text>
+<path class="ln dz" d="M1060,694V752H860"/><text class="lb" x="960" y="746" text-anchor="middle">no link</text>
+</svg>
+</div>
+<figcaption><b>Seven studio concepts are re-implemented in pgmvox: one is held by a test, one weakly, five not at all.</b> Yellow marks a copy or a dead end. The stepwise path stamps its objectives into a different world than the one it finishes, and it writes neither a world folder nor a <code>map.xml</code>. Nothing hands a pgmvox ground to the engine.</figcaption>
+</figure>
+
+<h2>The same concept has two shapes in a dozen places</h2>
+<div class="tw"><table>
+<thead><tr><th>Concept</th><th>Studio original</th><th>pgmvox copy</th><th>Held by a test</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Column provenance</td><td><code>WorldProvenance</code>, saved as <code>provenance.json</code></td><td><code>core/provenance.py</code>, never saved, drawn half only</td><td>No</td><td>One record in the studio; Python copy deleted</td></tr>
+<tr><td>Claims and stand-off</td><td><code>GroundClaims</code>, <code>PlacementClaim</code>, DR rules</td><td><code>built/build.Claims</code>, <code>trees.claims</code>, <code>route_standoff</code></td><td>No</td><td>Studio only</td></tr>
+<tr><td>Build marker, monuments, walls</td><td><code>BuildMarkerStamper</code>, <code>MonumentStamper</code>, <code>StructureStamper</code></td><td><code>objectives.build_marker</code>, three box builders, walls redone</td><td>No</td><td>Studio only</td></tr>
+<tr><td>Houses and roofs</td><td><code>HouseStamper</code>, <code>Houses.RoofField</code></td><td><code>built/build.house</code>, <code>hamlet</code>, <code>RoofField</code></td><td>Roof only, and not when turned</td><td>Studio only</td></tr>
+<tr><td>Landforms and modifiers</td><td><code>Relief/Landforms</code>, <code>Modifiers</code></td><td><code>ground/landform.py</code></td><td>No</td><td>Studio only</td></tr>
+<tr><td>Slope</td><td><code>SurfaceGradient</code></td><td><code>terrain.slope_deg</code></td><td>Yes</td><td>Studio only; the fixture goes with the copy</td></tr>
+<tr><td>Layout rule numbers</td><td><code>LayoutRules</code> constants</td><td><code>read/layout.py</code>, cited by line number</td><td>No</td><td>Deleted; the studio measures</td></tr>
+<tr><td>Kit, drops, build rule, map.xml</td><td><code>MapStandards</code>, <code>IntentGenerator</code>, <code>MapXmlComposer</code></td><td><code>play/rules.py</code>, <code>play/mapxml.py</code></td><td>No</td><td>Deleted; a board states a <code>MapIntent</code></td></tr>
+</tbody></table></div>
+
+<h3>Common patterns that are broken</h3>
+<div class="tw"><table>
+<thead><tr><th>Pattern</th><th>Where it breaks</th><th>What it costs</th></tr></thead>
+<tbody>
+<tr><td>One concept, one shape</td><td>Every row above. pgmvox also holds two pipelines, two half-turns and three box builders of its own.</td><td>The roof fault was fixed once and came back from the other copy.</td></tr>
+<tr><td>A check answers Findings with a rule id</td><td>Studio: <code>Preflight</code> answers a status string, <code>MapValidity</code> an Issue, <code>Traversability</code> and <code>KitReach</code> a Result, the evaluator a Violation. pgmvox: text lines everywhere.</td><td>A reader needs one adapter per check, and a pgmvox fault has no id to look up.</td></tr>
+<tr><td>Provenance is written by the builder and saved</td><td>Studio does this. pgmvox derives it from stage colours after the fact, keeps it in memory and does not turn it with the world.</td><td>No read of a pgmvox world can say what a block belongs to.</td></tr>
+<tr><td>Claims come from what was placed</td><td>Studio stampers return the cells they placed. pgmvox hamlets ignore claims and rocks predict paint instead of reading it.</td><td>Houses collide, boulders are cut, trees overwrite each other.</td></tr>
+<tr><td>Which kinds may overlap</td><td>The studio's claim book knows kinds: a building ignores paving, a rock may stand in water. pgmvox's copy closes every held column to a path, whatever holds it.</td><td>A path stops short of the cave it was aimed at.</td></tr>
+<tr><td>One step history</td><td>Three in pgmvox: shots with stage ids, <code>layers.Step</code>, <code>journal.Diff</code>. None in the studio beyond the pass name.</td><td>"What changed this block" has no answer on either side.</td></tr>
+<tr><td>Checks are registered once</td><td>Rule ids register themselves by reflection. The checks that raise them are wired by hand into each caller: <code>MapFindings</code>, the export composer, endpoints, the lint list.</td><td>A new check runs only where someone remembered to add it.</td></tr>
+<tr><td>The build is reachable without the web host</td><td>The build is, but writing the world folder lives in an Api endpoint, and <code>WorldBuilder.Build</code> accepts only a sketch.</td><td>A script cannot build a board whose ground the sketch did not draw.</td></tr>
+</tbody></table></div>
+
+<h2>The target: the studio builds in full, on a ground stage with more than one source</h2>
+<figure>
+<div class="draw">
+<svg viewBox="0 0 1280 700" role="img" aria-label="Target architecture. Two ground sources feed one seam called build on ground: the sketch ground, and a new stepwise ground written in C# and stated by a board script. Below the seam one build record, the engine steps, the resolved intent, the XML composition, the checks and the world folder. An uploaded world enters only at the XML composition and its blocks are never changed.">
+<defs><marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>
+<text class="h" x="40" y="34">The studio builds every board in full. Only the ground stage has more than one source.</text>
+<rect class="bx" x="40" y="52" width="570" height="70"/><text class="b" x="52" y="74">Sketch ground</text><text class="s" x="52" y="92">SketchLayout, rasterize, TerrainBuilder: what the studio has today</text><text class="s" x="52" y="108">documents in specs/&lt;slug&gt;/, written through the page or the API</text>
+<rect class="bx" x="670" y="52" width="570" height="70"/><text class="b" x="682" y="74">Stepwise ground, in C#</text><text class="s" x="682" y="92">road, flats, lofts, mesh, caves, rocks, in the board's order; each step reads the record so far</text><text class="s" x="682" y="108">reads the approved places; stated by a C# board script in specs/&lt;slug&gt;/</text>
+<path class="ln" marker-end="url(#a2)" d="M325,122V176"/><text class="lb" x="333" y="153">ground and record</text>
+<path class="ln" marker-end="url(#a2)" d="M955,122V176"/><text class="lb" x="963" y="153">ground and record</text>
+
+<g class="on"><rect class="ac" x="40" y="176" width="1200" height="56"/><text class="h" x="640" y="199" text-anchor="middle">Build on ground: the one seam</text><text class="t" x="640" y="219" text-anchor="middle">BuildOn(ground, intent, record, options). Everything below this line is the same code for every ground source.</text></g>
+<path class="ln" marker-end="url(#a2)" d="M640,232V276"/><text class="lb" x="648" y="258">seeds the record</text>
+
+<rect class="pl" x="40" y="276" width="1200" height="48"/><text class="b" x="52" y="296">Build record</text><text class="s" x="52" y="314">one entry per step: what it read, and the column spans (x, z, floor, top) it placed and owns. Paint and routes are entries too. Saved as provenance.json.</text>
+
+<rect class="bx" x="40" y="376" width="250" height="60"/><text class="b" x="52" y="398">Game-piece stampers</text><text class="s" x="52" y="416">rooms, monuments, walls, markers, goals</text>
+<rect class="bx" x="350" y="376" width="250" height="60"/><text class="b" x="362" y="398">Paint</text><text class="s" x="362" y="416">theme bands by slope; touches only stone</text>
+<rect class="bx" x="660" y="376" width="250" height="60"/><text class="b" x="672" y="398">Dressing and house stampers</text><text class="s" x="672" y="416">trees, boulders, houses: a separate concern</text>
+<rect class="bx" x="970" y="376" width="250" height="60"/><text class="b" x="982" y="398">Final marks</text><text class="s" x="982" y="416">sky markers, biome, observer, spawn</text>
+<path class="ln" marker-start="url(#a2)" marker-end="url(#a2)" d="M165,324V376"/><text class="lb" x="173" y="354">reads, claims</text>
+<path class="ln" marker-start="url(#a2)" marker-end="url(#a2)" d="M475,324V376"/><text class="lb" x="483" y="354">reads, records paint</text>
+<path class="ln" marker-start="url(#a2)" marker-end="url(#a2)" d="M785,324V376"/><text class="lb" x="793" y="354">reads, claims</text>
+<path class="ln" marker-start="url(#a2)" marker-end="url(#a2)" d="M1095,324V376"/><text class="lb" x="1103" y="354">reads, claims</text>
+<path class="ln" marker-end="url(#a2)" d="M290,406H350"/><text class="lb" x="320" y="400" text-anchor="middle">then</text>
+<path class="ln" marker-end="url(#a2)" d="M600,406H660"/><text class="lb" x="630" y="400" text-anchor="middle">then</text>
+<path class="ln" marker-end="url(#a2)" d="M910,406H970"/><text class="lb" x="940" y="400" text-anchor="middle">then</text>
+
+<rect class="pl" x="40" y="492" width="250" height="60"/><text class="b" x="52" y="514">Resolved intent</text><text class="s" x="52" y="532">the shared object: where things now stand</text>
+<rect class="bx" x="350" y="492" width="250" height="60"/><text class="b" x="362" y="514">XML composition</text><text class="s" x="362" y="532">IntentGenerator, MapXmlComposer</text>
+<rect class="bx" x="660" y="492" width="250" height="60"/><text class="b" x="672" y="514">Checks at five stations</text><text class="s" x="672" y="532">one runner, Findings out (next drawing)</text>
+<rect class="pl" x="970" y="492" width="250" height="60"/><text class="b" x="982" y="514">World folder</text><text class="s" x="982" y="532">region files, level.dat, map.xml,</text><text class="s" x="982" y="545">provenance.json, findings.json</text>
+<path class="ln" marker-end="url(#a2)" d="M165,436V492"/><text class="lb" x="173" y="468">placed positions</text>
+<path class="ln" marker-end="url(#a2)" d="M785,436V492"/><text class="lb" x="793" y="468">built world</text>
+<path class="ln" marker-end="url(#a2)" d="M1095,436V492"/><text class="lb" x="1103" y="468">blocks</text>
+<path class="ln" marker-end="url(#a2)" d="M290,522H350"/><text class="lb" x="320" y="516" text-anchor="middle">projects</text>
+<path class="ln" marker-end="url(#a2)" d="M600,522H660"/><text class="lb" x="630" y="516" text-anchor="middle">map.xml</text>
+<path class="ln" marker-end="url(#a2)" d="M910,522H970"/><text class="lb" x="940" y="516" text-anchor="middle">findings</text>
+
+<rect class="pl" x="350" y="610" width="250" height="60"/><text class="b" x="362" y="632">Uploaded world</text><text class="s" x="362" y="650">built elsewhere; its blocks never change</text>
+<path class="ln" marker-end="url(#a2)" d="M475,610V552"/><text class="lb" x="483" y="586">intent configured on the page</text>
+<text class="h" x="660" y="632">The other way in</text>
+<text class="t" x="660" y="652">A world that was uploaded gets its XML composed and nothing else.</text>
+<text class="t" x="660" y="668">It never passes the seam, so the studio places no block in it.</text>
+</svg>
+</div>
+<figcaption><b>The ground may come from more than one stage, and every step after it is one code path.</b> Yellow is the one new seam. The world build and the XML composition stay separate and are joined only by the resolved intent, which the stampers fill in with the positions they actually placed.</figcaption>
+</figure>
+
+<div class="cols">
+<div class="card key"><h3>The cut sits after the ground</h3>
+<p>Ground is where boards differ. Game pieces are where boards must agree: a monument has to be a monument. So everything from the first stamp onward is one code path, and the ground stage is the only part with more than one implementation.</p></div>
+<div class="card"><h3>Three concerns, three owners</h3>
+<ul><li>The world build places blocks and records them.</li><li>The XML composition projects the resolved intent. It never reads blocks.</li><li>Stampers build one thing each (a room, a house, a tree) and return the cells they placed.</li></ul></div>
+<div class="card"><h3>One language for what is canonical</h3>
+<p>Every rule, game piece and ground step that a map depends on is C# in the studio. There is no service, no second rule set and, at the end, no second language to keep in step.</p></div>
+</div>
+
+<h3>Every step reads the record and writes to it</h3>
+<p>A step is a function of the world so far, the record so far and its own parameters. It returns one entry: its name, what it read, and the column spans it actually placed. A span is a column and a height range (x, z, floor, top), the shape the studio's ground already has in <code>ColumnSegment</code>.</p>
+<p>The lofts are the model. They were seated on the blocks the first step laid, because they asked the stage map where the road and the flats were. The record makes that the rule for every step, and it is what pgmvox's three step records and its stage colours collapse into.</p>
+<p><b>One block has one owner. This is decided.</b> A grass block belongs to the vegetation step or to the dressing step, not to both. The record says who that owner is, for every block, after the build.</p>
+<p><b>The record keeps the heights. This is decided too.</b> Because every entry holds its spans with floor and top, a loft over a road, a cave under a flat and a tree on a ledge stay distinguishable in one column, and "which step placed this block" has an answer for every block.</p>
+
+<h3>The record and the claims are two things, and both stay</h3>
+<p>An earlier version of this page called the studio's two books duplicates and proposed one policy for both. The author doubted that, and the source agrees with him.</p>
+<ul>
+<li><b><code>WorldProvenance</code> is the record.</b> It says what stands where when the build is done, so the last write wins. It is saved and every read uses it.</li>
+<li><b><code>GroundClaims</code> is the permission.</b> It is asked while dressing places things in priority order, so the first claimant keeps its cell. It is not saved and does not need to be.</li>
+</ul>
+<p>The owner of a block is settled by the record. Who may take or touch what is settled by the claim rule. The fault the author sees is in the claim rule, and it is a fault of pgmvox's copy, not of the idea.</p>
+
+<h3>Why a path stops short of a cave mouth</h3>
+<p>In <code>pgmvox/scenery/finish.py</code>, <code>path_network</code> marks a column as closed to paths when anything at all holds it: a box, a space, a stair, a house to come, a rock. It then widens that by one block, and by two blocks round every rock. A cave mouth is an opening of a space, and the space's apron is claimed. So the place a path is aimed at lies in closed ground, and the function moves the end of the path to the nearest open column. The path ends short by construction.</p>
+<p>Three things are wrong with that claim, and none of them is "first claimant wins":</p>
+<ul>
+<li><b>It is blind to kind.</b> A rock, a house and a doorway all close the ground in the same way.</li>
+<li><b>It holds whole columns.</b> A claim from the base up closes the ground in front of an opening as well as the wall beside it.</li>
+<li><b>It does not exempt the destination.</b> The thing a path runs to is treated as an obstacle to it.</li>
+</ul>
+<p>The studio's book is already kind-aware. A building ignores paving, because "a road is meant to run to its porch"; a building that cuts a road in two is DR-CROSS; a rock may stand in water. I found no studio rule that stops a path at a cave mouth, but I did not trace a stroke into a carved mouth.</p>
+
+<h3>Which kinds may overlap</h3>
+<p>The author's rule of what matters: a boulder slightly over a path is fine, a house touching a path is fine, path paint inside a house is the fault. As a table, read as "the first, meeting the second":</p>
+<div class="tw"><table>
+<thead><tr><th>Pair</th><th>Rule</th><th>Who owns the shared blocks</th><th>Today</th></tr></thead>
+<tbody>
+<tr><td>Path and its destination: a cave mouth, a door, a monument platform, a spawn</td><td>Allowed. The path runs onto it.</td><td>The destination; the path's line ends inside it</td><td>pgmvox forbids it. This is the cave fault.</td></tr>
+<tr><td>Path and house</td><td>Allowed at the edge, forbidden inside</td><td>The house. No path paint under a footprint.</td><td>Studio: a building ignores paving, DR-CROSS if it cuts the road</td></tr>
+<tr><td>Path and boulder</td><td>Allowed by one block at the edge, as long as the path stays passable (settled)</td><td>The boulder owns its blocks</td><td>Studio DR-ROAD keeps a boulder 2 blocks off a road; pgmvox the same</td></tr>
+<tr><td>Path and tree trunk</td><td>Forbidden; a crown over a path is allowed</td><td>None shared</td><td>DR-ROAD: 3 blocks</td></tr>
+<tr><td>Path and water</td><td>Forbidden without a bridge</td><td>None shared</td><td>Both sides forbid it</td></tr>
+<tr><td>House and house, boulder, tree or water</td><td>Forbidden, with the house's clearance ring</td><td>None shared</td><td>DR-CLAIM</td></tr>
+<tr><td>Boulder and water</td><td>Allowed</td><td>The boulder</td><td>Studio allows it</td></tr>
+<tr><td>Tree and tree</td><td>No shared block and no touching faces</td><td>None shared</td><td>DR-CLAIM tests a crown disc; the new rule tests blocks</td></tr>
+<tr><td>Anything but a path, and a cave mouth or a door</td><td>Forbidden. An opening stays open.</td><td>None shared</td><td>pgmvox keeps rocks off the space before a mouth</td></tr>
+<tr><td>Any prop and kept-clear ground: spawn, wool room, approach</td><td>Forbidden. A path is not a prop and may cross it.</td><td>None shared</td><td>DR-KEEP</td></tr>
+</tbody></table></div>
+<p>This reconciles with one owner per block. "Allowed at the edge" never means two owners: the later thing takes the blocks it replaces and the record says so. The table only decides whether it may.</p>
+<p>The design consequence is small. The table lives in one place as data, in the studio's claim book. Claims are held per span, as the record is, so an opening is not closed by the wall around it. A path's end place is exempt from every stand-off.</p>
+
+<h3>The order is a process, not a template</h3>
+<p>The record fixes what a step must report. It does not fix which steps exist, how many there are or in which order they run. A board with no caves, three roads or lofts before flats is as valid as any other. The checks on the ground test invariants, such as "a step never cuts ground another step laid", and never a shape. Sameness is enforced only where it is the point: the game pieces.</p>
+
+<h2>Places are the input of the stepwise ground</h2>
+<p>When the plan retired, places came in: a name over a shape, marking where a path, a spawn, a monument or a village goes. The author sees the same concept in the stepwise method, and the board files confirm it. Every input of a stepwise board is already a named shape.</p>
+<div class="tw"><table>
+<thead><tr><th>Stepwise input today</th><th>In the board JSON (<code>studies/dtm-plot/boards/*.json</code>)</th><th>As a place</th></tr></thead>
+<tbody>
+<tr><td>Road</td><td><code>road</code>: a list of knots [x, y, z]</td><td><code>line</code>, with a height per point</td></tr>
+<tr><td>Spawn, monument, middle</td><td><code>places</code>: name to [x, z, y]</td><td><code>point</code></td></tr>
+<tr><td>Flats, and a village's loft outline</td><td><code>flats</code>: name, centre, turn, base height, loft frames</td><td><code>ring</code>, with a base height</td></tr>
+<tr><td>Rooms</td><td><code>boxes</code>: name, position, size, turn, floor, doors, wool</td><td><code>box</code>, holding its play piece</td></tr>
+<tr><td>Underground halls and lanes</td><td><code>spaces</code>: name, kind, outline polygon, floor, height, cover, openings</td><td><code>ring</code>, with a floor height</td></tr>
+<tr><td>Crests and painted paths</td><td><code>crests</code>, <code>painted</code>: lines of knots</td><td><code>line</code></td></tr>
+<tr><td>The board's extent</td><td><code>box</code>, <code>outline</code></td><td>The places document's <code>area</code></td></tr>
+</tbody></table></div>
+<p><b>No new document type is needed.</b> The studio's places document (<code>PUT /api/map/{slug}/places</code>, kept in the map's history) already has the four shapes: <code>point</code>, <code>box</code>, <code>ring</code> and <code>line</code>. A ring is a polygon, which covers every outline above. It already carries the id of the play piece a place holds, and a verdict, with the rule that an agent builds only on places the author approved.</p>
+<p><b>What a place lacks for this job is two optional fields.</b></p>
+<ul>
+<li><b>A kind:</b> what the place is for, such as road, flat, room, hall, lane, crest or painted path. It tells the ground stage which step reads it.</li>
+<li><b>A height:</b> a base or floor for a ring or a box, or a third coordinate on a line's points. Places are [x, z] today.</li>
+</ul>
+<p>Everything else stays out of the document. Loft frames, cover thickness, openings and tuning are parameters of a step, and they live in the board script keyed by the place's id. That keeps a place what it is, a name over a shape, and keeps the variety in the script.</p>
+<p>One sentence in <code>docs/tools/sketch.md</code> changes: "places make no terrain". On a sketch board that stays true. On a stepwise board the ground stage reads the approved places and turns them from annotation into intended ground. Places are also what the overlap table needs: a path's destination is a place.</p>
+
+<h2>An uploaded world is not built on; every other board is built in full</h2>
+<p>The author's model has two ways in. Either the studio builds a board in full, or a world is uploaded and only its XML is composed; the studio never changes the blocks of an uploaded world. The design keeps exactly that, and the drawing above shows both.</p>
+<p>An earlier version of this page proposed handing a pgmvox-built ground to the engine for a while. <b>The author has ruled that out: no maps are made until the stepwise ground exists in C#.</b> So there is no handover, no script for one, and nothing that looks like an upload being built on.</p>
+<p>The stepwise ground moves into the studio as a ground stage. A board states its ground steps and its intent, and the studio builds all of it.</p>
+
+<h3>TC23, reworded. This is decided.</h3>
+<p>TC23 is a backlog entry in the studio's <code>BACKLOG.md</code>, not a rule. Its clause "the stamps run over it on export" is wrong under the author's model. The replacement wording, to land with the first studio change:</p>
+<p class="quote">TC23 — A world uploaded with its <code>map.xml</code>. <code>POST /map/upload</code> takes a zip of a world's <code>region/</code> and its <code>map.xml</code> from any member, refused over a size cap, scanned as <code>import-url</code> scans. The <code>map.xml</code> is read into an intent and configured in Configure as a scanned world is. On export the studio composes the <code>map.xml</code> and returns the world as it was uploaded: nothing is stamped, painted or dressed, and no block changes. A map the studio builds in full is a different thing; it may take its ground from a second ground source, the stepwise ground, and that is not an upload.</p>
+
+<h2>The engine turns coordinates, pieces and props, but never a built world</h2>
+<p>The author is right that rotation is in the geometry. It is there at every level except one. The engine never copies finished blocks to the other half. It builds each half from its source, turned.</p>
+<div class="tw"><table>
+<thead><tr><th>Level</th><th>What exists</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Coordinates</td><td>A point, a cell and a rectangle under every mode: four mirrors, the half turn, the quarter-turn orbit; the inverse; the canonical cell of an orbit.</td><td><code>Geom/Symmetry.cs</code> (<code>Point</code>, <code>Cell</code>, <code>ApplyCell</code>, <code>CellRect</code>, <code>Inverse</code>)</td></tr>
+<tr><td>Intent</td><td>Every play piece is fanned to each team's image. A stamp carries the number of its image.</td><td><code>SymmetryExpander.Expand</code>, <code>StampId.Image</code></td></tr>
+<tr><td>Sketch shapes</td><td>Each shape of a mirroring group is mirrored as a shape and then rasterized, so its edges stay clean.</td><td><code>SketchRasterizer.MirrorShape</code>, <code>SketchSolids.Mirror</code></td></tr>
+<tr><td>Ground columns</td><td>For a layer with no groups, the finished columns of the drawn half are copied cell by cell to each image, heights kept. This is the nearest thing to a ground turn.</td><td><code>SketchRasterizer</code>, the branch that calls <code>Symmetry.ApplyCell</code></td></tr>
+<tr><td>Modifier areas</td><td>An area is re-measured under each axis.</td><td><code>MaskArea.Image</code></td></tr>
+<tr><td>Props and houses</td><td>A prop is generated once in its own frame and placed at each image with its offsets turned. A house's door side is turned with it.</td><td><code>Decorator</code>, <code>DressingSymmetry.TurnOffset</code></td></tr>
+<tr><td>A single block</td><td>Log axis, stair facing, chests, ladders, wall signs, torches, fence gates and vines are turned. Doors, trapdoors, buttons, levers, beds, pistons and rails are not.</td><td><code>BlockGeometry.Turned</code></td></tr>
+<tr><td>Paint</td><td>A pattern turns its directional blocks per image.</td><td><code>TerrainTheme</code>, <code>TerrainPatterns</code></td></tr>
+<tr><td>Verification</td><td>A read that takes each column's solid spans, finds the column its orbit lands on and counts the ones that differ.</td><td><code>Render/MirrorReport.cs</code></td></tr>
+<tr><td>A whole built world</td><td>Nothing found. <code>VoxelWorld</code> offers set and get of a block, a biome and a tile entity, and no caller of the turn functions above walks a whole world.</td><td><code>Anvil/VoxelWorld.cs</code></td></tr>
+</tbody></table></div>
+<p><b>No whole-world turn is added. This is decided.</b> The studio turns every element properly at its source, and turning a finished world would be added functionality that nothing uses. Building half by hand and rotating everything gives the same result; turning each element is the safer way to get it.</p>
+<p>So the stepwise ground in C# fans its halves through the existing <code>Symmetry</code> machinery, as the sketch ground does: each step builds the drawn half and its columns are copied to each image with <code>Symmetry.ApplyCell</code>. Raw ground has no facing, so only positions turn. Everything with a facing is placed after the seam, by code that already turns it. pgmvox's two half-turns, one of which produced the roof wrong by heading, die with the Python.</p>
+
+<h2>A check attaches at one of five stations and runs for every board</h2>
+<figure>
+<div class="draw">
+<svg viewBox="0 0 1280 620" role="img" aria-label="Where checks attach. Four callers call one runner. The runner dispatches to five stations named by what they read: document, ground after each step, built world, composed XML and walk. All answer Findings, whose rule ids come from the rule catalogue.">
+<defs><marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="currentColor"/></marker></defs>
+<text class="h" x="40" y="34">Callers</text>
+<rect class="bx" x="40" y="46" width="280" height="48"/><text class="b" x="52" y="66">Studio page</text><text class="s" x="52" y="84">GET /findings while the author draws</text>
+<rect class="bx" x="346" y="46" width="280" height="48"/><text class="b" x="358" y="66">Studio export</text><text class="s" x="358" y="84">refusals stop the export</text>
+<rect class="bx" x="653" y="46" width="280" height="48"/><text class="b" x="665" y="66">Board scripts in specs/&lt;slug&gt;/</text><text class="s" x="665" y="84">writes findings.json beside the world</text>
+<rect class="bx" x="960" y="46" width="280" height="48"/><text class="b" x="972" y="66">Stepwise ground, per step</text><text class="s" x="972" y="84">runs the ground station after each step</text>
+<path class="ln" marker-end="url(#a3)" d="M180,94V146"/><text class="lb" x="188" y="124">calls</text>
+<path class="ln" marker-end="url(#a3)" d="M486,94V146"/><text class="lb" x="494" y="124">calls</text>
+<path class="ln" marker-end="url(#a3)" d="M793,94V146"/><text class="lb" x="801" y="124">calls</text>
+<path class="ln" marker-end="url(#a3)" d="M1100,94V146"/><text class="lb" x="1108" y="124">calls</text>
+
+<g class="on"><rect class="ac" x="40" y="146" width="1200" height="44"/><text class="h" x="52" y="173">Checks.Run(station, input): the one place a check is registered. It finds every method marked [Check(station)], as RuleCatalog finds every rule.</text></g>
+
+<path class="ln" marker-end="url(#a3)" d="M150,190V246"/><text class="lb" x="158" y="222">runs</text>
+<path class="ln" marker-end="url(#a3)" d="M395,190V246"/><text class="lb" x="403" y="222">runs</text>
+<path class="ln" marker-end="url(#a3)" d="M640,190V246"/><text class="lb" x="648" y="222">runs</text>
+<path class="ln" marker-end="url(#a3)" d="M885,190V246"/><text class="lb" x="893" y="222">runs</text>
+<path class="ln" marker-end="url(#a3)" d="M1130,190V246"/><text class="lb" x="1138" y="222">runs</text>
+
+<rect class="bx" x="40" y="246" width="220" height="124"/><text class="b" x="52" y="268">Document</text><text class="s" x="52" y="288">reads plan, sketch, intent</text><text class="s" x="52" y="316">New rule here:</text><text class="s" x="52" y="332">wool-room doors are not too close</text>
+<rect class="bx" x="285" y="246" width="220" height="124"/><text class="b" x="297" y="268">Ground, after each step</text><text class="s" x="297" y="288">reads the world so far and the record</text><text class="s" x="297" y="316">New rule here:</text><text class="s" x="297" y="332">a step never cuts ground that</text><text class="s" x="297" y="346">another step laid</text>
+<rect class="bx" x="530" y="246" width="220" height="124"/><text class="b" x="542" y="268">Built world</text><text class="s" x="542" y="288">reads blocks and the build record</text><text class="s" x="542" y="316">New rules here:</text><text class="s" x="542" y="332">tree blocks never overlap or touch</text><text class="s" x="542" y="346">no snow column taller than 2</text>
+<rect class="bx" x="775" y="246" width="220" height="124"/><text class="b" x="787" y="268">Composed XML</text><text class="s" x="787" y="288">reads map.xml and resolved intent</text><text class="s" x="787" y="316">New rule here:</text><text class="s" x="787" y="332">every region named in the XML</text><text class="s" x="787" y="346">lies on placed blocks</text>
+<rect class="bx" x="1020" y="246" width="220" height="124"/><text class="b" x="1032" y="268">Walk</text><text class="s" x="1032" y="288">reads the walk graph and sight lines</text><text class="s" x="1032" y="316">New rule here:</text><text class="s" x="1032" y="332">a spawn sees its objective's</text><text class="s" x="1032" y="346">approach</text>
+
+<path class="ln" marker-end="url(#a3)" d="M150,370V426"/><text class="lb" x="158" y="402">answers</text>
+<path class="ln" marker-end="url(#a3)" d="M395,370V426"/><text class="lb" x="403" y="402">answers</text>
+<path class="ln" marker-end="url(#a3)" d="M640,370V426"/><text class="lb" x="648" y="402">answers</text>
+<path class="ln" marker-end="url(#a3)" d="M885,370V426"/><text class="lb" x="893" y="402">answers</text>
+<path class="ln" marker-end="url(#a3)" d="M1130,370V426"/><text class="lb" x="1138" y="402">answers</text>
+
+<rect class="pl" x="40" y="426" width="1200" height="44"/><text class="b" x="52" y="453">Findings: one answer shape. Finding(Rule, Message, Severity, Field, Subjects, Cites, Edit, Measured)</text>
+
+<rect class="bx" x="40" y="526" width="560" height="60"/><text class="b" x="52" y="548">One rule format</text><text class="s" x="52" y="566">const id in a *Rules class, [Rule], summary (what it refuses), remarks (how to fix)</text>
+<rect class="bx" x="680" y="526" width="560" height="60"/><text class="b" x="692" y="548">Catalogue and policy</text><text class="s" x="692" y="566">RuleCatalog reads every id by reflection for GET /api/rules; RulePolicy sets severity</text>
+<path class="ln" marker-end="url(#a3)" d="M320,526V470"/><text class="lb" x="328" y="502">gives each finding its rule id</text>
+<path class="ln" marker-end="url(#a3)" d="M960,526V470"/><text class="lb" x="968" y="502">sets severity</text>
+<path class="ln" marker-end="url(#a3)" d="M600,556H680"/><text class="lb" x="640" y="550" text-anchor="middle">read by</text>
+</svg>
+</div>
+<figcaption><b>A station is named by what it reads, so a check declares its station by the input it takes.</b> Yellow is the one runner that replaces the hand-wiring in each caller. Because every caller uses the same runner, a rule added once runs on sketch boards and stepwise boards alike.</figcaption>
+</figure>
+
+<h3>Adding a rule is three edits in one codebase</h3>
+<ol>
+<li>Add the id as a <code>const</code> in a <code>*Rules</code> class with <code>[Rule]</code>, a summary and remarks. The catalogue and its tests pick it up.</li>
+<li>Write a static <code>Check</code> that takes the station's input and returns <code>Findings</code>, and mark it with the station.</li>
+<li>Add a test that raises it by name. No caller changes.</li>
+</ol>
+<p>This keeps the studio's stated position that there is no check interface, because gates read different things. Five stations are five input types, not one interface. The shapes that do not answer <code>Findings</code> today (<code>Preflight</code>, <code>MapValidity</code>, <code>Traversability</code>, <code>KitReach</code>) are folded into it as they are moved to a station.</p>
+
+<h3>Walked faults become complaints first. This is decided.</h3>
+<p><code>docs/pgmvox-port.md</code> says no phase of the programme adds a playtest check, because each check is a rule to maintain and a refusal to explain. The author has accepted the amendment, so that sentence is to be rewritten to say:</p>
+<ul>
+<li><b>A walked fault becomes a complaint, not a refusal.</b> It is listed and never blocks an export. Promoting it to a refusal stays the author's decision per rule, through <code>RulePolicy</code>.</li>
+<li><b>Every such rule cites the fault it came from.</b> The author remains the oracle for gameplay rules. No rule is invented from theory.</li>
+<li><b>A rule is added in one place.</b> The cost that sentence feared is what the runner removes.</li>
+</ul>
+
+<h2>Rules: the audit and the new rules</h2>
+<p>The rule format is sound and the catalogue registers itself. What the audit found is wording left behind by the plan, a hand-written list in <code>rules.md</code> that has drifted from the code, and that most of the author's walked faults fit existing families. Ids were checked by text search only; <code>GET /api/rules</code> was not called, so "free" below means free in the source.</p>
+<h3>The code is the one source of the rules</h3>
+<p>The author's reflex is right: a rule stated in <code>rules.md</code> and again in code is the same duplication this page is about, one level up. The drift listed below is its symptom. The code is the right source, and it already serves everything a reader needs: <code>RuleCatalog</code> reads every id with its category, concerns, summary and remarks, and <code>GET /api/rules</code> answers them. That list is generated on every request, so it cannot go stale.</p>
+<ul>
+<li><b>The reference of live rules is the endpoint, not a file.</b> No hand-written list, and no committed generated copy either, since a committed copy needs a gate to stay true. If a page to read is wanted, it is rendered from the endpoint.</li>
+<li><b>Prose that argues a live rule moves next to its constant</b>, into the remarks of the doc comment, where the catalogue picks it up.</li>
+<li><b>The rest of <code>rules.md</code> becomes history.</b> The frozen argument and its sixty amendments are kept as a dated record, renamed so nobody takes it for the rule list, and no longer amended.</li>
+<li><b>Ids that never reached code are decided once.</b> Each of the 58 becomes a backlog proposal or is deleted. Those that describe what the build does, such as the monument platform, get a constant and a check.</li>
+<li><b>Tags are dropped entirely.</b> Corpus, expert, open, guess, author, seed and new all go. A rule in the catalogue is a rule; an idea that is not yet a rule is a backlog item.</li>
+</ul>
+<p><b>What must change so nothing breaks.</b> Nothing reads <code>rules.md</code> at run time or in a test: the rule tests read the <code>.cs</code> sources and the catalogue. The references are all for people.</p>
+<ul>
+<li><b>The studio's <code>CLAUDE.md</code></b> has a row that makes <code>rules.md</code> the argument and requires an amendment to change the constant in the same commit. That row and the correction protocol are rewritten: a rule changes in code, once.</li>
+<li><b>Thirteen code comments</b> cite it, as in "rules.md ST5". They cite the id alone.</li>
+<li><b>About seventeen documents</b> link to it, among them <code>docs/refusals.md</code>, <code>model.md</code>, <code>evaluator.md</code>, <code>decoration.md</code> and <code>structures.md</code>. Links to a live rule point at the id; links to an argument point at the history file.</li>
+<li><b>The families table in <code>docs/refusals.md</code></b> is the last hand-kept list of families. It is generated from the catalogue too, for the same reason: a second hand-kept copy is a second source that can drift. This is decided.</li>
+</ul>
+
+<h3>Rules still written for the plan</h3>
+<p>The plan retired as a level on 18 October (RP131). Findings now read the sketch for ground and the intent for play, never the plan. <code>PlanValidator</code> is still live on two paths only: the one-way import (<code>POST /api/plan/compile</code>) and the layout generator.</p>
+<div class="tw"><table>
+<thead><tr><th>Group</th><th>Ids</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Plan-only, import and generator</td><td>PL1, PL4, PL5, PL6, PL7, PL11, PL12, PL15, PL16, PC-C, EL1</td><td>Keep, and say in the summary that they guard the import and the generator. Sketch twins exist for PL1 (SK7), PL4 (SK9, SK10), PL5 (SK3), PL12 (SK28).</td></tr>
+<tr><td>Live on sketch and intent, worded for the plan</td><td>PL3, PL9, PL10, PL13, PL14, PL17; also SP11, OB14, SK27</td><td>Reword summary and remarks to name the sketch or intent field. The id stays.</td></tr>
+<tr><td>Duplicates</td><td>PL2 says the same sentence as EX2; PL8 duplicates WX17</td><td>Decided: true duplicates are removed. EX2 and WX17 stay; PL2 and PL8 go, and their ids are not reused.</td></tr>
+<tr><td>Sketch rules whose code sits in <code>PlanValidator.cs</code></td><td>FR8, FR9, WL12, WL20, LN6, CT12, BZ9</td><td>Move the helpers (<code>BoardEdges</code>, <code>ZoneReach</code>) out, so the file name stops saying "plan" about live sketch checks.</td></tr>
+<tr><td>Words</td><td><code>RuleConcern.Plan</code>; <code>docs/refusals.md</code> lines 152 and 170; "plan" 42 times in <code>rules.md</code></td><td>Rename or annotate in the same pass.</td></tr>
+</tbody></table></div>
+
+<h3>The list and the code have drifted</h3>
+<ul>
+<li><b>58 ids are bulleted in <code>rules.md</code> with no constant.</b> Most are composer terms or stamping behaviour, by design. Three are retired but still bulleted: WL8, EL6 and MD3. HB is a whole family with no code and no row in the families table.</li>
+<li><b>13 constants have no bullet in <code>rules.md</code>:</b> CT13, CT14, LN5, MD8, SP11, ST11 and WL13 to WL19. WL17 and WL18 appear nowhere in it.</li>
+<li><b>Four constants are never raised:</b> WX1, WX5, WX7, WX9, allow-listed in a test.</li>
+<li><b>Two constant names exist in two classes:</b> <code>NoSpawn</code> (PL2, EX2) and <code>NamesNothing</code> (SK3, SR2).</li>
+<li><b>The families table has gaps:</b> the DR row lacks DR-CROSS and DR-WAY, the SK row skips SK25 and SK26, the EZ row is written as a closed range, and the PL and PC-C rows are stale.</li>
+<li><b>Ids that must not be reused:</b> SK1, SK14, SK29, SK30, OB10, OB21, BZ1, PC-S; the OB and DR section labels used in the docs, including DR-TR; and G9 upward, which is crowded by task ids.</li>
+</ul>
+
+<h3>The author's walked faults as rules</h3>
+<p>The next free amendment number is 61. Each row lands as a complaint first. Proposed ids follow the highest in use per family.</p>
+<p>The table carries no tag column, because tags are dropped.</p>
+<div class="tw"><table>
+<thead><tr><th>Fault from the walk</th><th>Family and class</th><th>Proposed id</th><th>Amends or sits beside</th></tr></thead>
+<tbody>
+<tr><td>Tree blocks overlap or touch faces</td><td>DR, <code>GroundClaims</code></td><td>Amend DR-CLAIM, or DR-TOUCH</td><td>DR-CLAIM tests a crown disc today, not blocks</td></tr>
+<tr><td>A wool has no wool monument</td><td>OB, <code>ObjectiveRules</code></td><td>None: OB34 exists</td><td>Also PL8 and WX17. The fault was that the pgmvox build never ran it.</td></tr>
+<tr><td>No spawn per team in the map.xml</td><td>EX, <code>ExportRules</code></td><td>EX7</td><td>Extends EX2 to EX4</td></tr>
+<tr><td>A spawn does not see its objective's approach</td><td>SP, <code>LayoutRules</code></td><td>Mint the constant for SP3</td><td>SP3 is prose only today; not a new SP12</td></tr>
+<tr><td>Bedrock floor under void</td><td>EZ, <code>EditZoneRules</code></td><td>EZ5</td><td>Bedrock kind (a) below. The export doc already says bedrock only under ground.</td></tr>
+<tr><td>Block 36 missing under ground on void boards</td><td>EZ, <code>EditZoneRules</code></td><td>EZ6, or amend EZ1</td><td>OB38 is the goals-only version</td></tr>
+<tr><td>A monument has no platform</td><td>ST, <code>LayoutRules</code></td><td>Mint the constant for ST6</td><td>ST6 is prose only today</td></tr>
+<tr><td>Snow on trees; a snow column taller than 2</td><td>PT, <code>TerrainThemeValidation</code></td><td>PT6</td><td>None</td></tr>
+<tr><td>Boulders fill only air, or are cut later</td><td>DR, <code>GroundClaims</code></td><td>Amend DR-CUT or DR-FILL</td><td>To check: whether the cave carver cuts props after paint</td></tr>
+<tr><td>Houses cut or colliding</td><td>DR, <code>GroundClaims</code></td><td>Amend DR-CUT, or DR-WHOLE</td><td>DR-CUT allows 8 blocks or 50% today; also DR-SITE, DR-DIG, HP3</td></tr>
+<tr><td>Defence walls off the open-air approaches</td><td>ST, <code>LayoutRules</code></td><td>ST12</td><td>Bedrock kind (b) below. ST4, ST8; PL13, PL17</td></tr>
+<tr><td>An underground section is not enclosed by bedrock</td><td>ST, <code>LayoutRules</code></td><td>ST13 (enclosed), ST14 (cover 1 to 2 blocks)</td><td>Bedrock kind (c) below. No conflict with amendment 29, which is about a wool room on the surface.</td></tr>
+<tr><td>No void beside CTW lanes</td><td>LN, <code>LayoutRules</code></td><td>LN7</td><td>LN3, CT12. Also covers the void gaps beside an underground lane.</td></tr>
+<tr><td>Wool-room entrances too close</td><td>WL, <code>LayoutRules</code></td><td>WL22</td><td>WL21, WX7, ST1</td></tr>
+<tr><td>A path ends nowhere</td><td>DR, <code>GroundClaims</code></td><td>DR-END</td><td>DR-ROAD. Places have no family of their own; their check uses RQ.</td></tr>
+<tr><td>Cave mouths closed, or fewer than two exits</td><td>SK, <code>SketchRules</code></td><td>SK32 (SK33 if split)</td><td>SK11, SK13. The cave carver has no rule today.</td></tr>
+<tr><td>Glowstone lighting</td><td>HS, <code>HouseStyleValidation</code></td><td>HS23</td><td>None</td></tr>
+<tr><td>Dirt and cobble checker floors</td><td>HS, <code>HouseStyleValidation</code></td><td>HS24</td><td>HS15, PT3</td></tr>
+<tr><td>Pillars missing at corners</td><td>HS, <code>HouseStyleValidation</code></td><td>HS25</td><td>HS11</td></tr>
+<tr><td>Interiors not symmetric</td><td>WX, <code>RoomFrames</code></td><td>WX18</td><td>WX15, WX16</td></tr>
+</tbody></table></div>
+<p class="note">Two class placements are worth a second look before minting. The audit puts the two bedrock rules in EZ, whose constants live in <code>EditZoneRules.cs</code>; and ST constants are split between <code>LayoutRules.cs</code> and <code>StructuralTerms.cs</code>.</p>
+<h3>Three kinds of bedrock</h3>
+<p>The walk's "walls backed with bedrock" read like a conflict with amendment 29, "a wool room lays no bedrock". The author's answer dissolves it: there are three kinds of bedrock, each with its own purpose and its own rule.</p>
+<div class="tw"><table>
+<thead><tr><th>Kind</th><th>What it is</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td>(a) Floor</td><td>A map needs a floor to be playable. A layout gets one bedrock layer at the bottom, thicker where needed. A floating island may get only some unbreakable blocks at its bottom. Bedrock lies under ground, never under void.</td><td>EZ5, with EZ6 for the unbreakable blocks under ground on void boards</td></tr>
+<tr><td>(b) Defence wall</td><td>A pre-placed bedrock wall about 12 blocks in front of a wool room, never at corners: the place where a defence starts.</td><td>ST4 and ST8 as they stand, and the seat rules in <code>model.md</code>; ST12 adds "only on open-air approaches"</td></tr>
+<tr><td>(c) Enclosure of an underground section</td><td>The hybrid case: play on the surface, then lanes that go underground to a staircase up into the wool room. The whole underground section is walled in. A bedrock roof with at least 1 and at most 2 blocks of other surface material above it, so nobody can hide in the roof and digging shows at once. The same for the walls around the lane. The lane itself floats free, with void gaps beside it. The purpose is to limit and stop player activity.</td><td>ST13: an underground section is enclosed by bedrock. ST14: the cover over that bedrock is 1 to 2 blocks. LN7 for the void beside the lane.</td></tr>
+</tbody></table></div>
+<p><b>Family: ST. This is decided.</b> Floor, defence walls and the underground enclosure all frame the build, and ST is the family of stamped structures. ST13 and ST14 stand, and no underground family is opened. ST12, ST13 and ST14 are free in the source. Amendment 29's sentence, where it is carried into the remarks of ST1, should gain the words "on the surface" so the two cannot be read against each other.</p>
+<p>Three of the twenty are not new rules: the wool monument (OB34), the monument platform (ST6) and spawn sight (SP3) already exist as a rule or as prose. For those the work is to mint the missing constant and to make sure every build runs it, which is what the one runner is for.</p>
+
+<h2>One language: where trying things out happens</h2>
+<p>The author's objection to parity tests is sound. A test that asserts Python and C# agree keeps both alive, and two implementations with a test between them are still two implementations. The cause is two languages, so the end state has one.</p>
+<h3>Trying a new step, in C#</h3>
+<ul>
+<li><b>A board is a C# script in <code>pgm-studio-mapgen</code>, at <code>specs/&lt;slug&gt;/</code>.</b> That folder already holds a map's <code>build-spec.py</code> and its intent, layout, refinement and provenance documents. The script sits beside them, opens with a <code>#:project</code> line that names <code>PgmStudio.Export</code>, states the board's ground steps in order and runs with <code>dotnet run</code>.</li>
+<li><b>The finished world goes where every world goes:</b> <code>maps/&lt;mode&gt;/&lt;name&gt;/</code>, with <code>region/</code>, <code>level.dat</code> and <code>map.xml</code>. Agents that build through the API write to the same two places.</li>
+<li><b>A new idea starts as a function in that board's script.</b> It takes the world and the record like any step. The pictures and reads per step come from the studio's own renders, which already exist in <code>Minecraft/Render</code>.</li>
+<li><b>The second board that needs it moves it into the engine</b>, with an ordinary test of what it does. This is pgmvox's own rule, "a thing written twice belongs in the library", with one library instead of two.</li>
+<li><b>Nothing is ever implemented twice</b>, so there is nothing to hold in parity.</li>
+</ul>
+<p><b>The studio's <code>tools/</code> gets nothing new. This is decided.</b> It bloated once with temporary scripts, and map code is not studio code. Throwaway probes stay in a scratchpad.</p>
+<p><b>A board script finds the studio by a path relative to its own file.</b> The two repositories are sibling checkouts, so a script in <code>specs/&lt;slug&gt;/</code> opens with <code>#:project ../../../pgm-studio/src/PgmStudio.Export/PgmStudio.Export.csproj</code>. There is no machine path and nothing to configure. The studio's own seven scripts already use relative <code>#:project</code> paths (<code>../src/…</code> and <code>../../src/…</code>), which is the evidence that file-based scripts accept them; a path that leaves the repository has not been run here. pgmvox's <code>studio_root()</code> already falls back to the same sibling layout.</p>
+<p>One consequence follows. A rename in the engine can leave a board script uncompilable with nothing saying so, so <code>pgm-studio-mapgen</code> needs a gate that compiles every script under <code>specs/</code>, beside <code>tools/boards-check.py</code>.</p>
+<h3>What happens to Python</h3>
+<ul>
+<li><b>Nothing canonical stays in Python.</b> pgmvox is archived at a tag once the stepwise ground and the finish steps it proved are in C#.</li>
+<li><b>The existing freeform boards are not ported.</b> Their worlds are already built. They stay as built worlds, and <code>freeform/lib/boards</code> is frozen.</li>
+<li><b>What may remain is a client.</b> <code>tools/drive.py</code> and a sketch board's <code>build-spec.py</code> drive the studio over HTTP and hold no rule, no game piece and no ground step, so they are not a copy of anything.</li>
+</ul>
+<h3>Parity, reduced to a one-time reading</h3>
+<p>When a pgmvox step is rewritten in C#, its output is compared with the Python output once, on one board, as an acceptance reading. The Python is deleted in the same change. The comparison is not committed as a test, and the existing fixture scripts (<code>export_roofs.cs</code>, <code>export_slopes.cs</code>, <code>export_blocks.cs</code>) go with the copies they hold.</p>
+<p><code>docs/pgmvox-port.md</code> says the opposite today: "every move lands with a parity test", and pgmvox "keeps its copy only as the reference the parity test reads". That paragraph needs replacing.</p>
+<p class="note">The cost, stated plainly: the stepwise pipeline is about 3,200 lines of Python that lean on numpy and scipy for distance fields, masks and noise. Where <code>PgmStudio.Geom</code> has no equivalent, one is written. This is the largest single piece of work on the page, and it has not been estimated.</p>
+
+<h2>What is ported from pgmvox</h2>
+<p>Each item was checked against the studio first. "Missing" means no code for it was found under the studio's <code>src</code>.</p>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Studio today</th><th>What to port, and from where</th></tr></thead>
+<tbody>
+<tr><td>The stepwise loft ground</td><td>Missing</td><td>Road, flats, lofts, crests and mesh from <code>pgmvox/ground/stepwise</code> and the volume in <code>ground/arceon.py</code>. This is the ground stage itself.</td></tr>
+<tr><td>What hybrid maps need</td><td>Partly: a cave carver (<code>Dressing/CaveCarver.cs</code>), stacked layers, room stampers</td><td>Underground halls and lanes with an outline, cover and openings (<code>stepwise/spaces.py</code>), stairs up into a room, and the bedrock enclosure of ST13 and ST14.</td></tr>
+<tr><td>Cumulus clouds in white glass</td><td>Missing</td><td>The four puff shapes in <code>tools/sculpt/models.py</code> (<code>cumulus</code>), laid by <code>pgmvox/surface/terrain.py</code> (<code>cumulus</code>), with the glass recipe of <code>boards/hollowcrown/scripts/dressing.py</code> (<code>clouds</code>): white stained glass at heart, light grey underneath, plain glass at the rim. A prop form with its lobes as data, like the boulder forms.</td></tr>
+<tr><td>Undersides of floating land</td><td>Exists: <code>Geom/Relief/Underside.cs</code>, with rim depth, taper, noise and a sheer side</td><td>Nothing. pgmvox's <code>stepwise/islands.py</code> does the same taper. The stepwise ground feeds the existing one.</td></tr>
+<tr><td>Boulders</td><td>Partly: four lobe forms (round, angular, outcrop, cairn) placed by <code>Decorator</code></td><td>The Arceon boulder brush (<code>ground/arceon.py</code>, <code>boulder</code> and <code>rock</code>), laid at the slope's angle (<code>stepwise/rocks.py</code>, <code>lie_on</code>), with stray blocks pruned. Laid at the slope's angle up to 45°; steeper is a face, refused by DR-STEEP (settled).</td></tr>
+<tr><td>Paint: slope bands, dipping beds, smoothed ground</td><td>Exists: <code>PaintRule</code> (slope, height, noise), <code>BedDip.cs</code>, <code>SmoothedGround.cs</code>, and a slope read over a window</td><td>Nothing. The slope window does the job of pgmvox's smoothing before the cut.</td></tr>
+<tr><td>Paint by place or line</td><td>Partly: a paint rule can be held to the ground near a modifier</td><td>The same limit, by a place. Small once places are the input.</td></tr>
+<tr><td>Small-patch removal</td><td>Missing</td><td>Patches under about 12 columns dropped after the cut (<code>studies/dtm-plot/NEXT-FEATURES.md</code>: 186 pieces of dirt became 11 patches of nearly the same area).</td></tr>
+<tr><td>Paint and route records</td><td>Missing</td><td>They become entries of the build record, so rocks and trees read where paint and paths went.</td></tr>
+<tr><td>Snow</td><td>Missing. The studio knows snow blocks and has HS17 against snow houses, but no snow pass.</td><td><code>terrain.smooth_snow</code> and the snow line of <code>lay</code>, as a finish step, with PT6 on it. Crown snow (<code>trees.snow_on_crowns</code>) only as a single layer.</td></tr>
+<tr><td>Houses: chimney</td><td>Missing; in the studio's backlog under Phase 6 of <code>docs/pgmvox-port.md</code></td><td>The small chimney that stands out of the roof.</td></tr>
+<tr><td>Houses: jettied upper storey</td><td>Missing; same backlog entry. Corner posts per storey exist (<code>Storey.Post</code>).</td><td>An upper storey wider than the one below, with wooden posts under the overhang.</td></tr>
+</tbody></table></div>
+<p><b>Not ported.</b> The stacked-disc clouds of the Mill Race variants (<code>specs/opus5-millrace/build.py</code>: flat discs at one height in a prop layer) and pgmvox's <code>cloud_deck</code> are the rejected kind. pgmvox's houses and hamlets, its <code>map.xml</code> writer, its half-turns, its landform copy and the layer-document pipeline are not ported either. The roof fault is the studio's own logic, already fixed, and is not a port item.</p>
+
+<h2>The seam, concretely</h2>
+<h3>What must change in the studio</h3>
+<ol>
+<li><b>Split <code>WorldBuilder.Build</code> after the ground stage.</b> <code>Build(layoutJson, intent)</code> becomes "ground from sketch" followed by <code>BuildOn(ground, intent, record, options)</code>. The sketch path calls both, so its behaviour and its tests do not change.</li>
+<li><b>Gather the sketch reads into one options record.</b> After the ground exists, <code>Build</code> still reads the layout eight times: room styles, symmetry, theme, carves, props, kept-clear cells, stacked water, biome. Each becomes a field that the sketch path fills and another ground source may fill differently or leave empty.</li>
+<li><b>Extend the provenance file into the record.</b> <code>WorldProvenanceFile</code> already reads and writes. It gains the step list, the spans with heights, paint and routes.</li>
+<li><b>Move the world-folder writing out of the web host.</b> <code>BuildWorldZip</code> is private to an Api endpoint. Its body moves to <code>PgmStudio.Export</code> so the endpoint and a board script share it.</li>
+<li><b>Give <code>BuildAndCompose</code> a form that takes a built world.</b> The sketch-only gates are skipped by station, not by a flag.</li>
+</ol>
+<h2>The migration, ending in one language</h2>
+<div class="tw"><table>
+<thead><tr><th>Step</th><th>What is built in the studio</th><th>What is deleted from Python</th></tr></thead>
+<tbody>
+<tr><td>1. The seam</td><td><code>BuildOn</code> and the options record; world-folder writing moved to Export. No behaviour change.</td><td>Nothing. Python is not touched.</td></tr>
+<tr><td>2. One record</td><td>Step entries with spans and heights, paint and routes, in <code>provenance.json</code>; the overlap table as data in the claim book, with claims held per span.</td><td>Nothing.</td></tr>
+<tr><td>3. One check runner</td><td><code>Checks.Run</code>, the five stations, the odd answer shapes folded into <code>Findings</code>; the rules audit applied, the duplicates removed, and <code>rules.md</code> retired to history.</td><td>Nothing.</td></tr>
+<tr><td>4. The walked faults as rules</td><td>The first complaints from the rules table: trees touching, snow depth, the three kinds of bedrock, spawn sight. OB34 and ST6 run on every build.</td><td>Nothing.</td></tr>
+<tr><td>5. Stepwise ground in C#</td><td>The stepwise ground stage, reading places, fanned by <code>Symmetry.ApplyCell</code>; what hybrid maps need; boards as C# scripts in <code>specs/&lt;slug&gt;/</code>; the gate that compiles them.</td><td><code>ground/stepwise</code>, <code>ground/arceon</code>, both half-turns, the second objectives world, <code>build_marker</code>, the three box builders, the wall re-implementation, the <code>studies/dtm-plot</code> scripts.</td></tr>
+<tr><td>6. The finish in C#</td><td>The port list: cumulus clouds in glass, the Arceon boulder, small-patch removal, paint by place, snow, the chimney and the jettied storey. Houses and trees come from the studio's own stampers.</td><td><code>scenery</code>, <code>surface</code>, <code>built</code>, <code>ground/landform.py</code>.</td></tr>
+<tr><td>7. Archive</td><td>Nothing.</td><td>The rest of pgmvox, with <code>play</code>, <code>read</code>, <code>core/provenance.py</code>, <code>document</code> and the seven scripts in <code>data/</code>, is tagged and frozen together with <code>freeform/lib/boards</code>. Python keeps only the HTTP clients.</td></tr>
+</tbody></table></div>
+<p><b>No maps are made in the meantime. This is decided.</b> Steps 1 to 4 are studio work and help the sketch boards at once. The first complete stepwise map comes out of step 5, which is the large one.</p>
+
+<h2>Decisions</h2>
+<h3>Settled by the author</h3>
+<ul>
+<li>Walked faults become automatic complaints first.</li>
+<li>One block has one owner, and the record keeps heights per step so everything can still be told apart. The record and the claims stay two things.</li>
+<li>C# is the main language; the end state has nothing canonical in Python.</li>
+<li>An uploaded world gets XML only and its blocks are never changed. TC23 is reworded to say so.</li>
+<li>The port list from pgmvox is fixed: see "What is ported from pgmvox".</li>
+<li>pgmvox is called pgmvox.</li>
+<li>No temporary handover of a pgmvox ground. No maps are made until the stepwise ground is in C#.</li>
+<li>Board scripts live in <code>pgm-studio-mapgen</code> at <code>specs/&lt;slug&gt;/</code>, worlds at <code>maps/&lt;mode&gt;/&lt;name&gt;/</code>. The studio's <code>tools/</code> gets nothing new.</li>
+<li>The code is the one source of the rules. The live list is <code>GET /api/rules</code>; <code>rules.md</code> becomes history; tags are dropped entirely.</li>
+<li>No whole-world turn is added. The stepwise ground fans its halves through <code>Symmetry</code>, and pgmvox's two half-turns die with the Python.</li>
+<li>The underground enclosure stays in ST as ST13 and ST14. No new family.</li>
+<li>A board script finds the studio by a relative <code>#:project</code> path to the sibling checkout. Settled unless the author objects.</li>
+<li>True duplicate rules are removed: EX2 and WX17 stay, PL2 and PL8 go.</li>
+<li>Bedrock has three kinds (floor, defence wall, enclosure of an underground section), so the walk's bedrock rule does not conflict with amendment 29.</li>
+<li>The rule families table in <code>docs/refusals.md</code> is generated from the catalogue, like the rule list itself.</li>
+<li>A boulder may overlap a path by one block at its edge. This amends the boulder half of DR-ROAD (2 blocks off a road today); the path stays passable.</li>
+<li>Places gain two optional fields, a kind and a height, and nothing else. Step parameters stay in the board script.</li>
+<li>Boulders lie on ground up to 45°; steeper ground is a face, where DR-STEEP refuses them. Measured on the seven walked maps, 16 of the 19 rocks laid at the slope's angle sat at 0-41°; the three over 45° (51°, 56°, 66°) would not be placed.</li>
+</ul>
+<h3>Still open</h3>
+<p>Nothing. The next step is the migration's first step in the studio.</p>
+</main>
+</body>
+</html>
