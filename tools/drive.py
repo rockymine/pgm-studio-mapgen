@@ -16,11 +16,10 @@ input and are never written over. A spec with no refinement states in its intent
 refinement would otherwise say about it -- `authors` and `created`. <base> is the directory's own name and,
 unless --slug says otherwise, the slug the map is stored under.
 
-**A spec written as a plan is imported, once per run.** A frozen spec holds <base>.plan.json beside its
-refinement instead of a drawing; its plan is compiled by `POST /plan/compile` into a layout and an intent,
-the refinement is stated on top of those, and the layout and intent the studio stored are written back
-beside the plan as the run's output. The plan is the only thing such a spec's drawing is read from, so a
-layout beside it is never read as input.
+**A spec written as a plan is built from the layout and intent its last import made.** A frozen spec holds
+<base>.plan.json beside its refinement; the studio no longer imports plans, so the plan is history and the
+<base>.layout.json and <base>.intent.json beside it -- the documents the import made, written back by the
+last run -- are what such a spec is built from, with the refinement stated on top of them.
 
 **The refinement is the studio's own document, and the studio applies it.** It carries everything a drawing
 does not state, keyed onto the layout, and `PUT /map/{slug}/source` applies it onto the layout and intent it
@@ -349,8 +348,8 @@ PICTURE = (1280, 720)
 
 def stated(specdir):
     """What a spec states: `(plan, layout, intent, refinement)`. A sketch spec's layout and intent are its own
-    files and its plan is None; a frozen plan spec's plan is compiled by `POST /plan/compile`, and the layout
-    beside it is the last run's output rather than anything read. The refinement is None where none is stated."""
+    files and its plan is None; a frozen plan spec is built from the layout and intent its last import wrote
+    beside the plan, which the studio no longer compiles. The refinement is None where none is stated."""
     base = os.path.basename(specdir.rstrip("/"))
 
     def document(suffix):
@@ -362,16 +361,15 @@ def stated(specdir):
 
     refinement = document("refinement")
     plan = document("plan") if refinement is not None else None
-    if plan is not None:
-        print("== the plan, imported")
-        _, compiled = call("POST", "/plan/compile", plan)
-        complaints(compiled)
-        return plan, compiled["layout"], compiled["intent"], refinement
     layout, intent = document("layout"), document("intent")
     if layout is None or intent is None:
-        raise SystemExit(f"{specdir}: needs {base}.layout.json and {base}.intent.json, "
-                         f"or {base}.plan.json beside {base}.refinement.json")
-    return None, layout, intent, refinement
+        if plan is not None:
+            raise SystemExit(f"{specdir}: a plan spec with no {base}.layout.json and {base}.intent.json beside it; "
+                             f"the studio no longer imports plans, so state the layout and the intent")
+        raise SystemExit(f"{specdir}: needs {base}.layout.json and {base}.intent.json")
+    if plan is not None:
+        print("== a plan spec, built from the layout and intent its import made")
+    return plan, layout, intent, refinement
 
 
 def build_spec(specdir):
