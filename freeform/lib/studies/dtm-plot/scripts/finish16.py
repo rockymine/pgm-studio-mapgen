@@ -1,26 +1,30 @@
-"""Design 16 finished: the surface painted by angle, depth and material, trees, and one house; no world is written.
+"""Design 16 finished: painted by angle, then a hamlet on paths, a forest of the corpus's spruces, pines, ground
+cover, a biome field and clouds, all from pgmvox; no world is written.
 
     python finish16.py              # design 16 as it stands
     python finish16.py mesh         # design 16 with the studio's landforms fed to its mesh (combine16.py)
 
-Writes `renders/design16-finished/<variant>/`: isometric views of the whole board in the blocks' own colours
-(pgmvox's renderer, not the game's textures, which live on the author's machine), a close view of the village, and
-`paint.txt` with the slope distribution, the share of every paint on each stage, and the trees and the house.
+Writes `renders/design16-finished/<variant>/`: isometric views of the whole board (both halves) from the south-east
+and the north-west, with the biome tint, the ground cover and the clouds (`iso-se.png`, `iso-nw.png`) and without
+the cover and the clouds (`iso-se-bare.png`); close views of the forest and the hamlet; a plan of the biome field;
+and `paint.txt` with every count. The pictures are pgmvox's flat colours, not the game's textures
+(`finish16_view.py` says what its tint approximates).
 
-**The paint follows the angle, not the stage.** A column's slope is read as the studio reads it (Horn's gradient over
-a window of 2, `pgmvox.surface.terrain.slope_deg`), and the cuts come from that distribution (`GRASS_TO`, `DIRT_TO`).
-Under a grass or dirt top lie `SOIL` blocks of dirt, then stone; the steep band is stone to the top. The stage only
-decides what is not ground: the road, the painted paths, the rocks, the lake's bed and the markers.
+**The paint follows the angle, not the stage, and the angle is smoothed before it is cut.** A column's slope is read
+as the studio reads it (Horn's gradient over a window of 2, `pgmvox.surface.terrain.slope_deg`), then blurred with
+a gaussian of sigma 1, so a terrace whose risers read 31° and treads 29° by turns no longer paints stripes. Dirt
+under 12 columns is opened away and given back to grass. Under a grass or dirt top lie `SOIL` blocks of dirt, then
+stone; the steep band is stone to the top. The stage only decides what is not ground: the road, the painted paths,
+the rocks, the lake's bed and the markers.
 
 **The blocks are Alpine Mining II's where the author's own recipes are known** (`AMII-MAKING-OF.md`): the road in
-granite, polished granite and hardened clay in cells of 4 (#24); the small paths in mushroom cap, granite and hardened
-clay (#41); the riverbed in gravel, cobblestone, andesite, dirt and coarse dirt in cells of 3 (#23, #29). The steep
-band is stone with andesite and at most 30% cobblestone (`WHAT-A-BOARD-IS-MADE-OF.md`, *A ground is a set*).
+granite, polished granite and hardened clay in cells of 4 (#24); the small paths, and the hamlet's, in mushroom cap,
+granite and hardened clay (#41); the riverbed in gravel, cobblestone, andesite, dirt and coarse dirt in cells of 3.
 
-**Trees: two species, spruce with a few oaks, placed by rules rather than scattered.** Pines first by the lake's shore,
-as the author planted Alpine Mining II; then small groups on the open slopes the mesh made, never within 4 of a path,
-on a flat area, a cave mouth or the middle, never where a crown would touch another's. One house stands on the
-village's flat area, its door toward the painted path that reaches it.
+**What is dressed on, and with what** (`finish16_dress.py`): six houses of one style on `built.build.site` and
+`house`, joined by `routes.network` and `pave`; spruces and pines from the corpus by `scenery.trees.plant` at the
+studio's DR-CLAIM distance; `scenery.green.ground_cover` under an fbm field; a biome byte a column; cumulus from
+`tools/sculpt/models.py`. The volume is raised from 64 to 112 so the tall spruces and the clouds fit.
 """
 from __future__ import annotations
 
@@ -39,6 +43,7 @@ if "textured" not in sys.modules:                   # the textured renderer is o
     _tx = types.ModuleType("textured")
     _tx.shoot_blocks = _tx.shoot = lambda *a, **k: None
     sys.modules["textured"] = _tx
+os.environ.setdefault("PGM_STUDIO_ROOT", "/home/user/rockymine/pgm-studio")   # the corpus's trees load offline
 
 import design11 as D11  # noqa: E402
 import design16 as D16  # noqa: E402
@@ -48,9 +53,11 @@ A = D11.A
 X0, Z0 = D11.X0, D11.Z0
 OUT = os.path.join(HERE, "..", "renders", "design16-finished")
 GRASS_TO, DIRT_TO = 30, 45          # degrees: grass under GRASS_TO, dirt and coarse dirt to DIRT_TO, stone above
+SIGMA, MIN_DIRT = 1.0, 12           # the slope's blur before the cut; dirt patches smaller than this go back to grass
 SOIL = 3                            # dirt under a grass or dirt top, then stone
+SY = 112                            # the volume's height once dressed: tall spruces stand 27, clouds sit at 90-105
 
-GRASS, DIRT, STONE_, LOG, LEAVES = 2, 3, 1, 17, 18
+GRASS, DIRT, STONE_ = 2, 3, 1
 SETS = {                            # (id, data, share) in cells of `cell` blocks
     "road": (4, [(1, 1, 35), (1, 2, 35), (172, 0, 30)]),
     "small path": (4, [(99, 14, 30), (1, 1, 40), (172, 0, 30)]),
@@ -98,6 +105,19 @@ def capture(variant):
     return halves[-2], report + buf.getvalue().splitlines()        # 8b, the paths painted on, before the markers
 
 
+
+
+def dirt_pieces(mask):
+    """How a dirt mask reads: its pieces (4-connected, as the lead counted them) and its one-wide columns, a column whose neighbours either
+    side along x, or along z, are both not dirt."""
+    _lab, n = ndi.label(mask)
+    p = np.pad(mask, 1)
+    c = p[1:-1, 1:-1]
+    thin_x = c & ~p[:-2, 1:-1] & ~p[2:, 1:-1]
+    thin_z = c & ~p[1:-1, :-2] & ~p[1:-1, 2:]
+    return dict(pieces=int(n), one_wide=int((thin_x | thin_z).sum()), columns=int(mask.sum()))
+
+
 def paint(a, st):
     """Block ids and data for the finished half, and the slope and paint maps for the report."""
     ny = a.shape[1]
@@ -107,22 +127,31 @@ def paint(a, st):
     land = ground & ~is_rock
     has = land.any(axis=1)
     top = np.where(has, ny - 1 - np.argmax(land[:, ::-1, :], axis=1), 0)
-    deg = slope_deg(top)
+    raw = slope_deg(top)
+    deg = ndi.gaussian_filter(raw, SIGMA)
     I, K = np.meshgrid(np.arange(a.shape[0]), np.arange(a.shape[2]), indexing="ij")
     top_stage = st[I, top, K]
     wet = (a == A.WATER).any(axis=1)
     road = top_stage == sid["path"]
     small = top_stage == sid["painted path"]
+    other = wet | road | small
+    before = dirt_pieces((raw >= GRASS_TO) & (raw < DIRT_TO) & has & ~other)
+    dirt = (deg >= GRASS_TO) & (deg < DIRT_TO) & has & ~other
+    dirt = ndi.binary_opening(dirt, structure=np.ones((3, 3)))          # nothing under 3 wide survives
+    lab, n = ndi.label(dirt)
+    size = ndi.sum(dirt, lab, range(1, n + 1))
+    dirt = np.isin(lab, 1 + np.nonzero(size >= MIN_DIRT)[0])
+    after = dirt_pieces(dirt)
     ids = np.zeros(a.shape, np.uint8)
     dat = np.zeros(a.shape, np.uint8)
     ids[ground] = STONE_                                               # the fill is stone
     kind = np.full(top.shape, "grass", object)
-    kind[deg >= GRASS_TO] = "dirt"
+    kind[dirt] = "dirt"
     kind[deg >= DIRT_TO] = "steep"
     kind[wet] = "bed"
     kind[road] = "road"
     kind[small] = "small path"
-    sets = {n: cells(n, top.shape, 160 + j) for j, n in enumerate(SETS)}
+    sets = {n_: cells(n_, top.shape, 160 + j) for j, n_ in enumerate(SETS)}
     for i, k in zip(*np.nonzero(has)):
         y = top[i, k]
         kd = kind[i, k]
@@ -142,122 +171,43 @@ def paint(a, st):
     ids[rk], dat[rk] = sets["rock"][0][rk[0], rk[2]], sets["rock"][1][rk[0], rk[2]]
     ids[a == A.WATER] = 9
     ids[:, 0, :] = 7
-    return ids, dat, dict(top=top, deg=deg, kind=kind, top_stage=top_stage, has=has, road=road, small=small,
-                          wet=wet)
+    return ids, dat, dict(top=top, deg=deg, raw=raw, kind=kind, top_stage=top_stage, has=has, road=road, small=small,
+                          wet=wet, rocky=is_rock.any(axis=1), stripes=(before, after),
+                          cave_face=top_stage == sid["cave"])
 
 
-def spruce(ids, dat, i, y, k, h):
-    """A spruce h blocks tall: trunk, and a cone of leaves in layers, every second one wider."""
-    out = []
-    for dy in range(h):
-        out.append((i, y + dy, k, LOG, 1))
-    r_of = []
-    for j, yy in enumerate(range(y + 2, y + h + 1)):
-        r = 0 if yy >= y + h else (1 if (h - (yy - y)) % 2 == 0 or yy > y + h - 3 else 2)
-        r_of.append((yy, r))
-    out.append((i, y + h, k, LEAVES, 1))
-    for yy, r in r_of:
-        for di in range(-r, r + 1):
-            for dk in range(-r, r + 1):
-                if (di or dk) and abs(di) + abs(dk) <= r + (r > 1):
-                    out.append((i + di, yy, k + dk, LEAVES, 1))
-    return out, 2
-
-
-def oak(ids, dat, i, y, k, h):
-    out = [(i, y + dy, k, LOG, 0) for dy in range(h)]
-    for yy, r in ((y + h - 2, 2), (y + h - 1, 2), (y + h, 1), (y + h + 1, 1)):
-        for di in range(-r, r + 1):
-            for dk in range(-r, r + 1):
-                if (di or dk or yy > y + h - 1) and not (abs(di) == r and abs(dk) == r and r > 1):
-                    out.append((i + di, yy, k + dk, LEAVES, 0))
-    return out, 2
-
-
-def plant(ids, dat, maps, st):
-    """Trees by rules: the shore first, then small groups on open slopes; returns the list placed."""
+def keep_off(m, w, foot, paved):
+    """Where a trunk may stand and where cover may grow, from the stages, the paving and the houses."""
     sid = D11.STAGE_ID
-    top, deg, top_stage = maps["top"], maps["deg"], maps["top_stage"]
-    walked = maps["road"] | maps["small"]
-    far_path = ndi.distance_transform_edt(~walked) >= 4
-    keep_off = np.isin(top_stage, [sid["flat"], sid["middle"], sid["cave"], sid["path"], sid["painted path"]])
-    rocky = (st == sid["rocks"]).any(axis=1)
-    far_off = ndi.distance_transform_edt(~(keep_off | rocky)) >= 3
-    I, K = np.meshgrid(np.arange(top.shape[0]) + X0, np.arange(top.shape[1]) + Z0, indexing="ij")
-    open_ = (maps["kind"] == "grass") & far_path & far_off & (K >= 14) & (deg <= 26)
-    wet = maps["wet"]
-    shore = (ndi.distance_transform_edt(~wet) <= 4) & (ndi.distance_transform_edt(~wet) >= 2) & open_
-    rng = np.random.default_rng(1617)
-    placed = []
-    crowns = np.zeros(top.shape, bool)
-
-    def try_at(i, k, kind):
-        if not open_[i, k] or crowns[max(0, i - 3):i + 4, max(0, k - 3):k + 4].any():
-            return False
-        y = int(top[i, k]) + 1
-        h = int(rng.integers(6, 9)) if kind == "spruce" else int(rng.integers(4, 6))
-        blocks, r = (spruce if kind == "spruce" else oak)(ids, dat, i, y, k, h)
-        if any(not (0 <= bi < ids.shape[0] and 0 <= bk < ids.shape[2] and by < ids.shape[1]) for bi, by, bk, *_ in blocks):
-            return False
-        for bi, by, bk, bid, bd in blocks:
-            if ids[bi, by, bk] == 0:
-                ids[bi, by, bk], dat[bi, by, bk] = bid, bd
-        crowns[max(0, i - r):i + r + 1, max(0, k - r):k + r + 1] = True
-        placed.append((kind, i + X0, k + Z0, h))
-        return True
-    for i, k in zip(*np.nonzero(shore)):                                 # pines by the shore first
-        if rng.random() < 0.08 and sum(1 for p in placed if p[0] == "spruce") < 5:
-            try_at(i, k, "spruce")
-    # groups on the open slopes: a few seeds where the land is open and rising, two to five trees round each
-    groups = [(-36, 66), (-30, 120), (40, 134), (42, 80), (-40, 150), (-14, 60), (36, 120)]
-    for gx, gz in groups:
-        n = int(rng.integers(2, 6))
-        for _ in range(40):
-            if n == 0:
-                break
-            i = int(gx - X0 + rng.normal(0, 3.5))
-            k = int(gz - Z0 + rng.normal(0, 3.5))
-            if 0 <= i < top.shape[0] and 0 <= k < top.shape[1]:
-                kind = "oak" if rng.random() < 0.2 else "spruce"
-                n -= try_at(i, k, kind)
-    return placed
+    ts = m["top_stage"]
+    X, Z = w.grid()
+    walked = m["road"] | m["small"] | paved
+    m["land"] = m["has"] & ~m["wet"]
+    m["cave_face"] = ts == sid["cave"]
+    mon = D16.PLACES["monument"]
+    spawn = D16.PLACES["spawn"]
+    m["monument_ring"] = np.hypot(X - mon[0], Z - mon[1]) <= 9
+    flats = np.isin(ts, [sid["flat"], sid["middle"]])
+    no = (flats | m["cave_face"] | m["rocky"] | walked | foot)
+    m["tree_ok"] = ((m["kind"] == "grass") | (m["kind"] == "dirt")) & m["land"] \
+        & (ndi.distance_transform_edt(~walked) >= 4) & (ndi.distance_transform_edt(~no) >= 3) \
+        & (ndi.distance_transform_edt(~foot) >= 4) \
+        & (np.hypot(X - mon[0], Z - mon[1]) > 14) & (np.hypot(X - spawn[0], Z - spawn[1]) > 16) \
+        & (Z >= 14) & (m["deg"] <= 38)
+    m["cover_ok"] = (m["kind"] == "grass") & ~walked & ~ndi.binary_dilation(foot, iterations=1) & m["land"] \
+        & (ndi.distance_transform_edt(~walked) >= 2)
+    return m
 
 
-def house(ids, dat, maps):
-    """One small house on the village's flat area: a cobblestone footing down to the ground, spruce planks between
-    spruce log corners, a door toward the painted path, a gable roof of spruce planks; 7 by 5."""
-    x0, z0 = 23, 41                     # west wall at x 23, toward the path that ends at (21, 43)
-    w, d = 7, 5
-    i0, k0 = x0 - X0, z0 - Z0
-    foot = maps["top"][i0:i0 + w, k0:k0 + d]
-    base = int(np.max(foot)) + 1
-    for di in range(w):
-        for dk in range(d):
-            i, k = i0 + di, k0 + dk
-            g = int(maps["top"][i, k])
-            ids[i, g + 1:base, k] = 4                                # the footing fills down to the ground
-            ids[i, base, k], dat[i, base, k] = 5, 1                  # the floor
-            edge = di in (0, w - 1) or dk in (0, d - 1)
-            corner = di in (0, w - 1) and dk in (0, d - 1)
-            for y in range(base + 1, base + 4):
-                if corner:
-                    ids[i, y, k], dat[i, y, k] = LOG, 1
-                elif edge:
-                    ids[i, y, k], dat[i, y, k] = 5, 1
-    ids[i0, base + 1:base + 3, k0 + 2] = 0                           # the door, west
-    for di, dk in ((3, 0), (3, d - 1), (w - 1, 2)):
-        ids[i0 + di, base + 2, k0 + dk] = 102                        # windows
-    for step in range(3):                                            # the gable, ridge along x
-        y = base + 4 + step
-        for di in range(-1, w + 1):
-            for dk in (step - 1, d - step):
-                if 0 <= k0 + dk < ids.shape[2]:
-                    ids[i0 + di, y, k0 + dk], dat[i0 + di, y, k0 + dk] = 5, 1
-        if step < 2:
-            for dk in range(step, d - step):
-                for di in (0, w - 1):
-                    ids[i0 + di, y, k0 + dk], dat[i0 + di, y, k0 + dk] = 5, 1
-    return dict(at=(x0, z0), size=(w, d), floor=base, footing_rows=int(base - 1 - foot.min()))
+def whole(w):
+    """Both halves: the other turned 180 degrees about the middle, its blocks' data turned with it."""
+    from pgmvox.core.orient import data_table
+    t = data_table("half")
+    ids, dat = w.ids, w.dat
+    tid, tdat = ids[::-1, :, ::-1], dat[::-1, :, ::-1]
+    tdat = t[np.minimum(tid, 255), tdat & 15]
+    return np.concatenate([tid, ids], axis=2), np.concatenate([tdat, dat], axis=2), \
+        np.concatenate([w.biome[::-1, ::-1], w.biome], axis=1)
 
 
 def main():
@@ -265,49 +215,118 @@ def main():
     out = os.path.join(OUT, variant)
     os.makedirs(out, exist_ok=True)
     (a, st), checks = capture(variant)
-    ids, dat, maps = paint(a, st)
-    trees = plant(ids, dat, maps, st)
-    hs = house(ids, dat, maps)
-    for nm in ("monument",):
-        x, z, _ = D16.PLACES[nm]
-        i, k = x - X0, z - Z0
-        y = int(maps["top"][i, k])
-        ids[i, y + 4:y + 7, k] = 49
+    ids, dat, m = paint(a, st)
+    import finish16_dress as DR
+    import finish16_view as VW
+    from pgmvox.core.world import World
+    from pgmvox.read import render as RR
+    w = World(X0, Z0, ids.shape[0], ids.shape[2], sy=SY)
+    w.ids[:, :ids.shape[1], :] = ids
+    w.dat[:, :ids.shape[1], :] = dat
+    x, z, _ = D16.PLACES["monument"]                                   # the monument's marker, as before
+    y = int(m["top"][x - X0, z - Z0])
+    w.ids[x - X0, y + 4:y + 7, z - Z0] = 49
+    rng = np.random.default_rng(1616)
+
+    houses, branches, foot, paved = DR.hamlet(w, m)
+    keep_off(m, w, foot, paved)
+    wd = DR.woods(w, m, rng)
+    copse_mask = np.zeros(foot.shape, bool)
+    X, Z = w.grid()
+    for px, pz, crown, name in wd["placed"]:
+        if not wd["forest"][px - X0, pz - Z0]:
+            copse_mask |= np.hypot(X - px, Z - pz) <= crown
+    cv = DR.cover(w, m, rng, wd["forest"])
+    bio = DR.biomes(w, m, wd["forest"], copse_mask)
+    bare_ids, bare_dat = w.ids.copy(), w.dat.copy()
+    cl = DR.clouds(w)
+
+    # ---- the report ----
     lines = [f"design 16 finished ({variant}); no world written"]
-    deg, has = maps["deg"], maps["has"]
-    land = has & ~maps["wet"] & ~maps["road"] & ~maps["small"]
-    hist = np.histogram(deg[land], bins=range(0, 100, 10))[0]
-    lines.append("slope, share of the land in each ten degrees (the incline reading): "
-                 + ", ".join(f"{b}-{b + 9}: {100 * n / land.sum():.0f}%" for b, n in zip(range(0, 90, 10), hist)))
-    kind = maps["kind"]
+    deg, has = m["deg"], m["has"]
+    land = has & ~m["wet"] & ~m["road"] & ~m["small"]
+    for nm, d in (("raw", m["raw"]), (f"smoothed (sigma {SIGMA})", deg)):
+        hist = np.histogram(d[land], bins=range(0, 100, 10))[0]
+        lines.append(f"slope {nm}, share of the land in each ten degrees: "
+                     + ", ".join(f"{b}-{b + 9}: {100 * n / land.sum():.0f}%" for b, n in zip(range(0, 90, 10), hist)))
+    b, af = m["stripes"]
     lines.append(f"cuts: grass under {GRASS_TO}, dirt and coarse dirt to {DIRT_TO}, stone above; soil {SOIL} deep")
+    lines.append(f"stripes: dirt cut on the raw slope {b['pieces']} pieces, {b['one_wide']} one-wide columns, "
+                 f"{b['columns']} columns; smoothed, opened and patches under {MIN_DIRT} dropped: {af['pieces']} pieces, "
+                 f"{af['one_wide']} one-wide columns, {af['columns']} columns")
+    kind = m["kind"]
     names = {v: k for k, v in D11.STAGE_ID.items()}
-    lines.append("each stage's top columns by paint (the stage colour against what the angle painted):")
-    for s in np.unique(maps["top_stage"][has]):
-        m = has & (maps["top_stage"] == s)
-        parts = {kd: int((kind[m] == kd).sum()) for kd in ("grass", "dirt", "steep", "bed", "road", "small path")}
-        tot = max(1, int(m.sum()))
+    lines.append("each stage's top columns by paint:")
+    for s in np.unique(m["top_stage"][has]):
+        msk = has & (m["top_stage"] == s)
+        parts = {kd: int((kind[msk] == kd).sum()) for kd in ("grass", "dirt", "steep", "bed", "road", "small path")}
+        tot = max(1, int(msk.sum()))
         lines.append(f"  {names.get(int(s), s):13s} {tot:5d} columns: "
                      + ", ".join(f"{kd} {100 * n / tot:.0f}%" for kd, n in parts.items() if n))
-    lines.append(f"trees: {len(trees)} ({sum(t[0] == 'spruce' for t in trees)} spruce, "
-                 f"{sum(t[0] == 'oak' for t in trees)} oak): " + "; ".join(f"{t[0]} at ({t[1]}, {t[2]}) {t[3]} high" for t in trees))
-    lines.append(f"house: 7 by 5 at {hs['at']}, floor at y {hs['floor']}, footing {hs['footing_rows']} rows at most; "
-                 "door west toward the painted path's end at (21, 43)")
-    lines.append("design 16's own checks, unchanged by the finish (it only paints and adds trees and a house):")
+    lines.append("the hamlet (one half; the board has it twice, turned): a herders' hamlet of six houses, "
+                 "five round a green at the end of the lane and a fisher's cottage on the tarn")
+    for h in houses:
+        lines.append(f"  {h['name']:9s} {h['size'][0]}x{h['size'][1]}, {h['storeys']} storey(s), heading {h['heading']}, "
+                     f"centre {h['at']}, floor y {h['floor']} (ground rose {h['rise']} under it), door {h['door']}: {h['why']}")
+    pv = int(paved.sum())
+    lines.append(f"  paths: {sum(1 for c in branches.values() if c)} of {len(branches)} branches found "
+                 f"(routes.network, width 3), {pv} columns paved in mushroom cap, granite and hardened clay"
+                 + ("" if all(branches.values()) else f"; not reached: {[k for k, c in branches.items() if not c]}"))
+    by = {}
+    for _x, _z, _c, nm in wd["placed"]:
+        k = nm.rsplit("-", 1)[0]
+        by[k] = by.get(k, 0) + 1
+    lines.append(f"trees (one half): {len(wd['placed'])}; by kind {by}; by place {wd['stats']}")
+    fa = wd["area"]
+    lines.append(f"  the forest: {fa} columns on the west slopes (x -47..-16, z 56..120), {wd['in_forest']} trees in it, "
+                 f"one per {fa / max(1, wd['in_forest']):.0f} columns ({1000 * wd['in_forest'] / max(1, fa):.0f} a thousand); "
+                 f"clearings at {[(c[0], c[1]) for c in wd['clearings']]}, {wd['clearing_area']} columns; props {wd['props']}")
+    lines.append(f"  copse centres {wd['copses']}; spacing by DR-CLAIM: trunks at least the larger crown apart")
+    lines.append(f"ground cover (one half): {cv['eligible']} eligible grass columns; {cv['wood']} in and by the forest "
+                 f"(fern 5, grass 3, large fern 1), {cv['open']} on the open ground (grass 12, tall grass 1, fern 1, bush "
+                 f"0.15): {100 * (cv['wood'] + cv['open']) / max(1, cv['eligible']):.1f}% covered; two-block plants "
+                 f"{cv['tall']}; flowers {cv['flowers']} in {cv['fields']} fields of two kinds each")
+    lines.append("biomes (columns, one half): " + ", ".join(f"{k} {v}" for k, v in bio.items())
+                 + "; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's")
+    lines.append(f"clouds: {len(cl['spots'])} cumulus a half at {[(c[0], c[1], c[2]) for c in cl['spots']]}, "
+                 f"{cl['blocks']} wool blocks a half")
+    lines.append("design 16's own checks, unchanged by the finish:")
     lines += [ln for ln in checks if ln.startswith(("steps of", "the seam", "noise"))]
     open(os.path.join(out, "paint.txt"), "w", encoding="utf8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    from pgmvox.read import render as RR
-    whole_ids = np.concatenate([ids[::-1, :, ::-1], ids], axis=2)
-    whole_dat = np.concatenate([dat[::-1, :, ::-1], dat], axis=2)
-    whole_ids[:, 0, :] = 0
+
+    # ---- the pictures ----
+    tint_of = {b_: c for b_, (_n, c) in DR.BIOMES.items()}
+    wi, wdt, wb = whole(w)
+    tint = VW.biome_tint(wb, tint_of)
+    zw = Z0 - a.shape[2]
     for corner in ("se", "nw"):
         p = os.path.join(out, f"iso-{corner}.png")
-        RR.iso(whole_ids, whole_dat, X0, Z0 - a.shape[2], p, scale=3, corner=corner, ymin=8)
+        VW.iso(wi, wdt, X0, zw, p, scale=3, corner=corner, ymin=8, tint=tint)
         RR.trim(p)
-    p = os.path.join(out, "village.png")
-    RR.iso(ids, dat, X0, Z0, p, scale=8, corner="sw", box=(5, 25, 46, 62), ymin=8)
+    w2 = World(X0, Z0, w.sx, w.sz, sy=SY)
+    w2.ids, w2.dat, w2.biome = bare_ids, bare_dat, w.biome
+    bi, bd, _ = whole(w2)
+    p = os.path.join(out, "iso-se-bare.png")
+    VW.iso(bi, bd, X0, zw, p, scale=3, corner="se", ymin=8, tint=tint, plants=False)
     RR.trim(p)
+    f = wd["forest"]
+    fx, fz = np.nonzero(f)
+    box = (int(fx.min()) + X0, int(fz.min()) + Z0 - 4, int(fx.max()) + X0 + 6, int(fz.max()) + Z0 + 4)
+    for nm, bx, corner, sc in (("forest", box, "se", 6), ("hamlet", (2, 16, 46, 64), "se", 8),
+                                ("hamlet-sw", (2, 16, 46, 64), "sw", 8)):
+        p = os.path.join(out, f"{nm}.png")
+        VW.iso(bare_ids, bare_dat, X0, Z0, p, scale=sc, corner=corner, box=bx, ymin=8,
+               tint=VW.biome_tint(w.biome, tint_of))
+        RR.trim(p)
+    from PIL import Image
+    pal = {1: (145, 189, 89), 4: (121, 192, 90), 3: (138, 182, 137), 7: (142, 185, 113)}
+    strong = {1: (220, 200, 90), 4: (40, 120, 40), 3: (120, 140, 170), 7: (60, 110, 220)}
+    img = np.zeros(wb.T.shape + (3,), np.uint8)
+    for b_, c in strong.items():
+        img[wb.T == b_] = c
+    Image.fromarray(img).resize((wb.shape[0] * 3, wb.shape[1] * 3), Image.NEAREST).save(os.path.join(out, "biomes.png"))
+    del pal
 
 
 if __name__ == "__main__":
