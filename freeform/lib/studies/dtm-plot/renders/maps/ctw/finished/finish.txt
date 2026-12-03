@@ -1,15 +1,15 @@
 map-ctw finished in the temperate theme; no world written
-slope raw, share of the land in each ten degrees: 0-9: 52%, 10-19: 20%, 20-29: 14%, 30-39: 5%, 40-49: 2%, 50-59: 2%, 60-69: 2%, 70-79: 2%, 80-89: 0%
+slope raw, share of the land in each ten degrees: 0-9: 52%, 10-19: 20%, 20-29: 14%, 30-39: 5%, 40-49: 2%, 50-59: 2%, 60-69: 2%, 70-79: 3%, 80-89: 0%
 slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 53%, 10-19: 20%, 20-29: 14%, 30-39: 5%, 40-49: 2%, 50-59: 3%, 60-69: 2%, 70-79: 1%, 80-89: 0%
 cuts: grass under 30, dirt and coarse dirt to 45, stone above; soil 3 deep
-stripes: dirt cut on the raw slope 93 pieces, 308 one-wide columns, 718 columns; smoothed, opened and patches under 12 dropped: 7 pieces, 0 one-wide columns, 407 columns
+stripes: dirt cut on the raw slope 97 pieces, 289 one-wide columns, 645 columns; smoothed, opened and patches under 12 dropped: 7 pieces, 0 one-wide columns, 320 columns
 each stage's top columns by paint:
-  floor            31 columns: grass 94%, steep 6%
+  floor            31 columns: grass 74%, steep 6%, small path 19%
   path            589 columns: road 100%
-  flat           6342 columns: grass 89%, dirt 1%, steep 10%
-  first pass      967 columns: grass 100%
-  peaks           280 columns: grass 66%, dirt 22%, steep 11%
-  mesh           4270 columns: grass 91%, dirt 7%, steep 2%
+  flat           6342 columns: grass 79%, dirt 1%, steep 10%, small path 10%
+  first pass      967 columns: grass 94%, small path 6%
+  peaks           280 columns: grass 61%, dirt 22%, steep 11%, small path 5%
+  mesh           4270 columns: grass 87%, dirt 5%, steep 2%, small path 5%
   middle          120 columns: grass 100%
   box             249 columns: grass 86%, steep 14%
   space             2 columns: steep 100%
@@ -17,12 +17,12 @@ the hamlet (one half; the board has it twice, turned): a row of three miners' ho
   pithead house 7x5, 1 storey(s), heading 0, centre (6, 70), floor y 38 (ground rose 1 under it), door (6, 72, 's'); 7 from the road, 99 from a cave face, 99 from water: the row's first, by the hall's ridge
   lamp house 7x5, 1 storey(s), heading 0, centre (6, 80), floor y 38 (ground rose 0 under it), door (6, 82, 's'); 5 from the road, 99 from a cave face, 99 from water: the row's middle
   miners' rest 7x5, 2 storey(s), heading 0, centre (6, 90), floor y 40 (ground rose 2 under it), door (6, 92, 's'); 3 from the road, 99 from a cave face, 99 from water: the row's last, toward the spawn
-  paths: 3 of 3 branches found (routes.network, width 3), 124 columns paved in mushroom cap, granite and hardened clay
-trees (one half): 50; by kind {'tall-spruce': 14, 'tiny-spruce': 35, 'large-pine': 1}; by place {'forest': 3, 'fringe': 14, 'copse': 32, 'shore': 0, 'knoll': 1}
-  the forest: 510 columns in its box (x 24..42, z 16..64), 17 trees in it, one per 30 columns (33 a thousand); clearings at [(33, 26)], 49 columns; props [('log pile', 33, 26), ('stump', 31, 23), ('stump', 36, 28), ('stump', 30, 26)]
+  paths: 3 of 3 branches found (routes.network, width 3), 103 columns paved in mushroom cap, granite and hardened clay
+trees (one half): 38; by kind {'tall-spruce': 17, 'tiny-spruce': 20, 'large-pine': 1}; by place {'forest': 3, 'fringe': 10, 'copse': 24, 'shore': 0, 'knoll': 1}
+  the forest: 510 columns in its box (x 24..42, z 16..64), 13 trees in it, one per 39 columns (25 a thousand); clearings at [(33, 26)], 49 columns; props [('log pile', 33, 26), ('stump', 31, 23), ('stump', 36, 28), ('stump', 30, 26)]
   copse centres [(-18, 84), (-14, 94), (-24, 70), (4, 44), (-2, 18), (36, 104), (10, 62), (-42, 80), (-42, 94)]; spacing by DR-CLAIM: trunks at least the larger crown apart
-ground cover (one half): 10459 eligible grass columns; 244 in and by the forest (fern 5, grass 3, large fern 1), 822 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 10.2% covered; two-block plants 89; flowers 216 in 17 fields of two kinds each
-biomes (columns, one half): Plains 8389, Forest 5428, Extreme hills 2556, River 11; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+ground cover (one half): 8852 eligible grass columns; 211 in and by the forest (fern 5, grass 3, large fern 1), 648 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 9.7% covered; two-block plants 69; flowers 180 in 20 fields of two kinds each
+biomes (columns, one half): Plains 8084, Forest 5678, Extreme hills 2611, River 11; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
 clouds: 4 cumulus over the whole board at [(-82, -60, 84), (82, 40, 86), (-82, 84, 84), (82, -104, 82)] (x, z, y of the base), 4048 wool blocks, three quarters of models.cumulus
 rocks laid on the finish's copy of step 8b (stepwise's place_rocks, the board untouched):
   scree at (-44,56), the great wall's foot, between the gates; laid with -a to the ground's 66 degrees: 27 blocks, 17 columns, top +3 over the ground, thickest column 2, ground relief round it 20
@@ -37,3 +37,34 @@ bedrock at y 0 taken out on 3600 columns the board leaves open (the void, the la
 defence wall lane, before the stair door: 14 columns, bedrock from 3 under the ground to 2 over it (84 blocks, this half)
 defence wall wool B's neck: 10 columns, bedrock from 3 under the ground to 2 over it (60 blocks, this half)
 defence wall wool A's neck: 14 columns, bedrock from 3 under the ground to 2 over it (84 blocks, this half)
+painted paths (routes.find over the tops, grade 0.3, steps at most 1, wander 2.5 every 14): 7 of 7 branches, 934 columns of small path
+  the hall gate: 54 blocks from (-23, 54) to network, 166 columns 3 wide, heights 29..31, steepest step 1, wandering 2.5
+  the lane gate: 33 blocks from (-55, 54) to network, 106 columns 3 wide, heights 30..30, steepest step 0, wandering 1.25
+  the shelf: 82 blocks from (-44, 86) to network, 249 columns 3 wide, heights 41..50, steepest step 1, wandering 2.5
+  wool A: 27 blocks from (-57, 108) to network, 61 columns 2 wide, heights 50..50, steepest step 0, wandering 2.5
+  the ridge top: 30 blocks from (-22, 80) to network, 65 columns 2 wide, heights 50..58, steepest step 1, wandering 2.5
+  wool B: 38 blocks from (46, 88) to network, 100 columns 3 wide, heights 37..39, steepest step 1, wandering 2.5
+  the east terrace: 71 blocks from (53, 57) to network, 205 columns 3 wide, heights 33..50, steepest step 1, wandering 2.5
+provenance (last claim a column): Ground 12347, Structure 375, Prop 128, unclaimed 3534
+  claimed by kind: box 244, space 2, stair 0, boulder 90, wall 24, house 105, tree 38
+  painted columns under or inside a building, a box, a rock or a tree: 2 [(-57, 109), (47, 87)]
+  path-coloured blocks on a column a structure or prop holds: 0; on a house's eaves: 0
+route record: 13 routes, surface 11, underground 2
+  road (surface, claims ground): 589 cells
+  the hall gate (surface, claims ground): 166 cells, 54 blocks, steepest step 1
+  the lane gate (surface, claims ground): 106 cells, 33 blocks, steepest step 0
+  the shelf (surface, claims ground): 249 cells, 82 blocks, steepest step 1
+  wool A (surface, claims ground): 61 cells, 27 blocks, steepest step 0
+  the ridge top (surface, claims ground): 65 cells, 30 blocks, steepest step 1
+  wool B (surface, claims ground): 100 cells, 38 blocks, steepest step 1
+  the east terrace (surface, claims ground): 205 cells, 71 blocks, steepest step 1
+  space lane (underground): 3 cells
+  space stair (underground): 2 cells
+  hamlet: lamp house (surface, claims ground): 7 cells
+  hamlet: pithead house (surface, claims ground): 7 cells
+  hamlet: miners' rest (surface, claims ground): 9 cells
+  tree columns nearer a claiming route than 3 (DR-ROAD): 0
+  boulder columns nearer a claiming route than 2 (DR-ROAD): 0
+paint record (how each column's top is textured):
+  finish: grass 9650, dirt 316, steep 768
+  path: road 579, the hall gate 160, the lane gate 106, the shelf 237, wool A 60, the ridge top 65, wool B 98, the east terrace 205, hamlet 103

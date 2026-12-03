@@ -360,6 +360,7 @@ def finish(built, out):
     the paint lays on every column's floor block taken out where the board has none (under the void and under the
     lane's hole, which `scenery.finish.paint` closes with bedrock at y 0), and the defence walls stamped."""
     import finish_hybrid as FH
+    from pgmvox.core.provenance import STRUCTURE
     from pgmvox.scenery import finish as F
     from pgmvox.surface import theme as TH
     plan = F.load_plan(os.path.join(BOARDS, "finish", "map-ctw.json"))
@@ -374,6 +375,9 @@ def finish(built, out):
         X, Z = w.grid()
         shelf_open = (X >= -48) & (X <= -36) & (Z >= 72) & (Z <= 100)
         m["flats"] = m["flats"] & ~shelf_open
+        for name, (cols, cap) in WALLS.items():              # each defence wall on the surface a structure in the
+            if cap is None:                                  # provenance; the lane's stands under the shelf
+                F.claim(m, w, cols, STRUCTURE, "wall", name)
         return ([f"trees allowed on {int(shelf_open.sum())} columns of the shelf's middle (a flat carries none by "
                  f"default)", f"bedrock at y 0 taken out on {int(open_floor.sum())} columns the board leaves open (the void, the "
                  f"lane's hole): the paint closes every column's floor"] + defence_walls(w, middle=False))

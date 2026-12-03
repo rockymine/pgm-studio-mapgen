@@ -1,16 +1,16 @@
 map-ridge finished, temperate with snow on the peaks; no world written
-slope raw, share of the land in each ten degrees: 0-9: 30%, 10-19: 26%, 20-29: 16%, 30-39: 10%, 40-49: 6%, 50-59: 4%, 60-69: 3%, 70-79: 5%, 80-89: 0%
-slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 30%, 10-19: 27%, 20-29: 18%, 30-39: 11%, 40-49: 6%, 50-59: 3%, 60-69: 3%, 70-79: 3%, 80-89: 0%
+slope raw, share of the land in each ten degrees: 0-9: 29%, 10-19: 26%, 20-29: 17%, 30-39: 10%, 40-49: 6%, 50-59: 4%, 60-69: 4%, 70-79: 5%, 80-89: 0%
+slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 28%, 10-19: 27%, 20-29: 18%, 30-39: 11%, 40-49: 6%, 50-59: 4%, 60-69: 3%, 70-79: 3%, 80-89: 0%
 cuts: grass under 30, dirt and coarse dirt to 45, stone above; soil 3 deep
-stripes: dirt cut on the raw slope 181 pieces, 512 one-wide columns, 1757 columns; smoothed, opened and patches under 12 dropped: 17 pieces, 0 one-wide columns, 1171 columns
+stripes: dirt cut on the raw slope 180 pieces, 518 one-wide columns, 1675 columns; smoothed, opened and patches under 12 dropped: 17 pieces, 0 one-wide columns, 1018 columns
 each stage's top columns by paint:
   floor            25 columns: grass 100%
   path            641 columns: road 100%
-  flat           5262 columns: grass 75%, dirt 1%, steep 25%
-  first pass      984 columns: grass 93%, dirt 5%, steep 2%
+  flat           5262 columns: grass 60%, dirt 1%, steep 25%, small path 10%
+  first pass      984 columns: grass 90%, dirt 5%, steep 2%, small path 3%
   peaks           320 columns: grass 92%, dirt 8%
-  mesh           6497 columns: grass 80%, dirt 16%, steep 3%
-  middle           81 columns: grass 100%
+  mesh           6497 columns: grass 78%, dirt 14%, steep 3%, small path 5%
+  middle           81 columns: grass 88%, small path 12%
   box             110 columns: grass 62%, steep 38%
 the hamlet (one half; the board has it twice, turned): a quarrymen's hamlet of five houses round the L-shaped green east of the monument: the quarry office and the mason's on the front arm, a smithy, the long house and a cottage on the east arm, the walls they cut standing over them
   quarry office 7x5, 1 storey(s), heading 0, centre (13, 29.5), floor y 45 (ground rose 0 under it), door (13, 31, 's'); 12 from the road, 99 from a cave face, 99 from water: on the front arm's south edge, door north onto the green
@@ -18,16 +18,74 @@ the hamlet (one half; the board has it twice, turned): a quarrymen's hamlet of f
   smithy    7x5, 1 storey(s), heading 90, centre (25, 41), floor y 45 (ground rose 0 under it), door (23, 41, 'w'); 19 from the road, 99 from a cave face, 99 from water: on the east arm's east edge, door west onto the green
   long house 9x6, 2 storey(s), heading 90, centre (25.5, 51), floor y 45 (ground rose 0 under it), door (22, 51, 'w'); 12 from the road, 99 from a cave face, 99 from water: the largest, on the east arm, door west onto the green
   cottage   7x5, 1 storey(s), heading 0, centre (20, 60), floor y 45 (ground rose 2 under it), door (20, 58, 'n'); 9 from the road, 99 from a cave face, 99 from water: at the east arm's north end, door south down the green
-  paths: 5 of 5 branches found (routes.network, width 3), 113 columns paved in mushroom cap, granite and hardened clay
-trees (one half): 64; by kind {'tall-spruce': 11, 'tiny-spruce': 52, 'large-pine': 1}; by place {'forest': 28, 'fringe': 18, 'copse': 17, 'shore': 0, 'knoll': 1}
-  the forest: 1863 columns over the crag behind the crag walk (x -58..-6, z 70..112), 46 trees in it, one per 40 columns (25 a thousand); clearings at [(-38, 93), (-18, 80)], 130 columns; props [('log pile', -38, 93), ('stump', -38, 97), ('stump', -35, 93), ('stump', -41, 93), ('log pile', -18, 80), ('stump', -17, 78), ('stump', -15, 79), ('stump', -16, 82)]
+  paths: 5 of 5 branches found (routes.network, width 3), 97 columns paved in mushroom cap, granite and hardened clay
+trees (one half): 68; by kind {'tall-spruce': 10, 'tiny-spruce': 57, 'large-pine': 1}; by place {'forest': 30, 'fringe': 20, 'copse': 17, 'shore': 0, 'knoll': 1}
+  the forest: 1863 columns over the crag behind the crag walk (x -58..-6, z 70..112), 50 trees in it, one per 37 columns (27 a thousand); clearings at [(-52, 97), (-30, 86)], 130 columns; props [('log pile', -52, 97), ('stump', -49, 97), ('stump', -53, 100), ('stump', -54, 98), ('log pile', -30, 86), ('stump', -33, 85), ('stump', -27, 87), ('stump', -30, 89)]
   copse centres [(44, 8), (54, 44), (-52, 18), (-56, 56), (52, 104), (40, 92)]; spacing by DR-CLAIM: trunks at least the larger crown apart
-ground cover (one half): 9807 eligible grass columns; 523 in and by the forest (fern 5, grass 3, large fern 1), 669 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 12.2% covered; two-block plants 123; flowers 155 in 12 fields of two kinds each
-biomes (columns, one half): Plains 5655, Forest 5038, Extreme hills 3219, River 8; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
-snow (one half): 184 columns under smooth snow above y 67 (bent by noise); 0 layers on the crowns
-clouds: 4 cumulus over the whole board at [(-70, -80, 94), (70, -20, 96), (-70, 60, 92), (70, 100, 95)] (x, z, y of the base), 4048 wool blocks, three quarters of models.cumulus
+ground cover (one half): 8099 eligible grass columns; 508 in and by the forest (fern 5, grass 3, large fern 1), 447 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 11.8% covered; two-block plants 94; flowers 97 in 15 fields of two kinds each
+biomes (columns, one half): Plains 5574, Forest 5069, Extreme hills 3269, River 8; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+snow (one half): 175 columns under smooth snow above y 67 (bent by noise); 0 layers on the crowns
+clouds: 4 cumulus over the whole board at [(-70, -80, 99), (70, -20, 99), (-70, 60, 99), (70, 100, 99)] (x, z, y of the base), 4048 wool blocks, three quarters of models.cumulus
 box stair house: detailed by volume.held.detail (room), 363 blocks changed
+rocks laid on the finish's copy of step 8b (stepwise's place_rocks, the board untouched):
+  big flat rock at (-40,12), a slab on the forecourt west of the gate, cover on the open valley; laid with -a to the ground's 0 degrees: 55 blocks, 55 columns, top +1 over the ground, thickest column 1, ground relief round it 0
+  cluster at (-16,6), three rounded rocks on the valley, apart: 34 blocks, 20 columns, top +2 over the ground, thickest column 2, ground relief round it 1
+  cluster at (-23,8), three rounded rocks on the valley, apart: 33 blocks, 22 columns, top +2 over the ground, thickest column 2, ground relief round it 0
+  cluster at (-21,1), three rounded rocks on the valley, apart: 9 blocks, 9 columns, top +1 over the ground, thickest column 1, ground relief round it 1
+  mouth rock at (-55,17), beside the cave under's mouth, west: 29 blocks, 20 columns, top +2 over the ground, thickest column 2, ground relief round it 7
+  mouth rock at (-46,17), beside the cave under's mouth, east; moved 1 to keep apart: 9 blocks, 9 columns, top +1 over the ground, thickest column 1, ground relief round it 8
+  mouth rock at (-41,43), beside the cave climb's mouth on the shelf: 44 blocks, 12 columns, top +2 over the ground, thickest column 5, ground relief round it 21
+  scree at (-6,17), the front wall's foot east of the gate; laid with -a to the ground's 56 degrees: 33 blocks, 21 columns, top +2 over the ground, thickest column 2, ground relief round it 16
+  scree at (-33,16), the front wall's foot west of the gate; moved 3 to keep apart; laid with -a to the ground's 14 degrees: 22 blocks, 20 columns, top +2 over the ground, thickest column 2, ground relief round it 6
+  scree at (-24,51), the crag wall's foot on the shelf; laid with -a to the ground's 41 degrees: 41 blocks, 26 columns, top +2 over the ground, thickest column 2, ground relief round it 15
+  rounded rock at (-30,92), on the crag behind the walk: 44 blocks, 26 columns, top +3 over the ground, thickest column 3, ground relief round it 5
+  rounded rock at (44,100), on the hill east of the spawn: 31 blocks, 17 columns, top +2 over the ground, thickest column 3, ground relief round it 6
+  12 rocks stand as 12 separate footprints; nearest neighbours 2 to 5 (median) blocks apart
+clouds: every base at least 20 over the highest ground (79), so at y 99 or over
+painted paths (routes.find over the tops, grade 0.3, steps at most 1, wander 2.5 every 14): 10 of 10 branches, 854 columns of small path
+  plaza round monument: 256 columns of worn ground, an outline bent 0.35 round radius 9, within 1 of its height, painted in the theme's `worn` set; no height changed
+  the road to the monument: 55 blocks from (38, 64) to monument, 133 columns 3 wide, heights 44..51, steepest step 1, wandering 0
+  the hamlet: 21 blocks from (18, 36) to network, 67 columns 3 wide, heights 44..45, steepest step 1, wandering 2.5
+  the stair house: 9 blocks from (-10, 38) to monument, 36 columns 3 wide, heights 44..44, steepest step 0, wandering 2.5
+  the cave climb: 28 blocks from (-34, 40) to network, 92 columns 3 wide, heights 44..44, steepest step 0, wandering 2.5
+  the cave under's shaft: 16 blocks from (-44, 30) to network, 58 columns 3 wide, heights 44..44, steepest step 0, wandering 2.5
+  the hall gate: 39 blocks from (-27, 16) to network, 107 columns 3 wide, heights 23..25, steepest step 1, wandering 2.5
+  the cave under: 32 blocks from (-50, 17) to network, 78 columns 3 wide, heights 24..24, steepest step 0, wandering 0
+  the lookout: 13 blocks from (-53, 7) to network, 31 columns 2 wide, heights 24..27, steepest step 1, wandering 2.5
+  the crag walk: 78 blocks from (-12, 72) to network, 236 columns 3 wide, heights 53..65, steepest step 1, wandering 0.625
+  the climbing cave's shaft: 44 blocks from (-47, 62) to crag walk, 95 columns 2 wide, heights 64..66, steepest step 1, wandering 2.5
+provenance (last claim a column): Ground 13290, Structure 305, Prop 325
+  claimed by kind: box 110, space 0, stair 0, boulder 257, destroyable 1, house 194, tree 68
+  painted columns under or inside a building, a box, a rock or a tree: 0
+  path-coloured blocks on a column a structure or prop holds: 0; on a house's eaves: 0
+route record: 19 routes, surface 16, underground 3
+  road (surface, claims ground): 641 cells
+  the road to the monument (surface, claims ground): 115 cells, 55 blocks, steepest step 1
+  the hamlet (surface, claims ground): 46 cells, 21 blocks, steepest step 1
+  the stair house (surface, claims ground): 31 cells, 9 blocks, steepest step 0
+  the cave climb (surface, claims ground): 92 cells, 28 blocks, steepest step 0
+  the cave under's shaft (surface, claims ground): 58 cells, 16 blocks, steepest step 0
+  the hall gate (surface, claims ground): 107 cells, 39 blocks, steepest step 1
+  the cave under (surface, claims ground): 78 cells, 32 blocks, steepest step 0
+  the lookout (surface, claims ground): 31 cells, 13 blocks, steepest step 1
+  the crag walk (surface, claims ground): 236 cells, 78 blocks, steepest step 1
+  the climbing cave's shaft (surface, claims ground): 95 cells, 44 blocks, steepest step 1
+  cave climb (underground): 36 cells, 35 blocks
+  cave under (underground): 37 cells, 37 blocks
+  space stair (underground): 2 cells
+  hamlet: mason (surface, claims ground): 2 cells
+  hamlet: smithy (surface, claims ground): 5 cells
+  hamlet: quarry office (surface, claims ground): 4 cells
+  hamlet: long house (surface, claims ground): 8 cells
+  hamlet: cottage (surface, claims ground): 5 cells
+  tree columns nearer a claiming route than 3 (DR-ROAD): 0
+  boulder columns nearer a claiming route than 2 (DR-ROAD): 0
+paint record (how each column's top is textured):
+  finish: grass 8962, dirt 991, steep 1491
+  brush: plaza 256
+  path: road 641, the road to the monument 115, the hamlet 44, the stair house 22, the cave climb 83, the cave under's shaft 58, the hall gate 97, the cave under 77, the lookout 31, the crag walk 230, the climbing cave's shaft 95, hamlet 97
+monument: columns within 4 of it whose ground changed height in the finish: 0 of 48; the plaza round it 256 columns
 snow: the snowy theme's smoothing, above y 67 (the 0.830 share of the land's heights), on grass, dirt, stone and cobble, off 2 round every tree, at most a block deep, none on crowns
 each house's floor and its rise under the footprint: quarry office 45 (rise 0), mason 45 (rise 0), smithy 45 (rise 0), long house 45 (rise 0), cottage 45 (rise 2)
 monument: columns within 7 of its centre (its 3 x 3 and 4 more) with a trunk, a crown, a house or a rock over the ground: 0
-the nearest trunks to the monument: [32, 34, 38, 40]; houses: quarry office 24, mason 30, smithy 26, long house 25, cottage 22
+the nearest trunks to the monument: [34, 35, 39, 39]; houses: quarry office 24, mason 30, smithy 26, long house 25, cottage 22

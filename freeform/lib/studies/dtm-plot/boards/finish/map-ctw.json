@@ -7,29 +7,97 @@
  "hamlets": [
   {
    "says": "a row of three miners' houses on the valley ground under the shelf's east cliff, their path off the road",
-   "start": [15, 80],
+   "start": [
+    15,
+    80
+   ],
    "houses": [
-    ["pithead house", 6, 70, 0, 7, 5, 1, 1, "the row's first, by the hall's ridge"],
-    ["lamp house", 6, 80, 0, 7, 5, 1, 1, "the row's middle"],
-    ["miners' rest", 6, 90, 0, 7, 5, 2, 1, "the row's last, toward the spawn"]
+    [
+     "pithead house",
+     6,
+     70,
+     0,
+     7,
+     5,
+     1,
+     1,
+     "the row's first, by the hall's ridge"
+    ],
+    [
+     "lamp house",
+     6,
+     80,
+     0,
+     7,
+     5,
+     1,
+     1,
+     "the row's middle"
+    ],
+    [
+     "miners' rest",
+     6,
+     90,
+     0,
+     7,
+     5,
+     2,
+     1,
+     "the row's last, toward the spawn"
+    ]
    ]
   }
  ],
  "forest": {
-  "box": [24, 16, 42, 64],
+  "box": [
+   24,
+   16,
+   42,
+   64
+  ],
   "seed": 3,
-  "clearings": [4, 3]
+  "clearings": [
+   4,
+   3
+  ]
  },
  "copses": [
-  [-18, 84],
-  [-14, 94],
-  [-24, 70],
-  [4, 44],
-  [-2, 18],
-  [36, 104],
-  [10, 62],
-  [-42, 80],
-  [-42, 94]
+  [
+   -18,
+   84
+  ],
+  [
+   -14,
+   94
+  ],
+  [
+   -24,
+   70
+  ],
+  [
+   4,
+   44
+  ],
+  [
+   -2,
+   18
+  ],
+  [
+   36,
+   104
+  ],
+  [
+   10,
+   62
+  ],
+  [
+   -42,
+   80
+  ],
+  [
+   -42,
+   94
+  ]
  ],
  "knoll": {
   "margin": 6
@@ -39,10 +107,30 @@
   "seam": 12
  },
  "no_trees": [
-  [44, 82, 63, 99],
-  [-62, 104, -48, 123],
-  [-34, 52, -12, 62],
-  [-62, 52, -50, 62]
+  [
+   44,
+   82,
+   63,
+   99
+  ],
+  [
+   -62,
+   104,
+   -48,
+   123
+  ],
+  [
+   -34,
+   52,
+   -12,
+   62
+  ],
+  [
+   -62,
+   52,
+   -50,
+   62
+  ]
  ],
  "rocks": {
   "gap": 2,
@@ -50,7 +138,10 @@
   "items": [
    {
     "what": "scree",
-    "at": [-44, 56],
+    "at": [
+     -44,
+     56
+    ],
     "brush": {
      "size": 4,
      "height": 2,
@@ -61,7 +152,10 @@
    },
    {
     "what": "scree",
-    "at": [-6, 57],
+    "at": [
+     -6,
+     57
+    ],
     "brush": {
      "size": 3,
      "smoothness": 1
@@ -70,7 +164,10 @@
    },
    {
     "what": "scree",
-    "at": [41, 60],
+    "at": [
+     41,
+     60
+    ],
     "brush": {
      "size": 4,
      "height": 2,
@@ -81,7 +178,10 @@
    },
    {
     "what": "ridge rock",
-    "at": [-20, 88],
+    "at": [
+     -20,
+     88
+    ],
     "brush": {
      "size": 4,
      "smoothness": 1
@@ -96,50 +196,179 @@
  "clouds": {
   "pad": 24,
   "spots": [
-   [-82, -60, 84, 0],
-   [82, 40, 86, 1],
-   [-82, 84, 84, 2],
-   [82, -104, 82, 3]
-  ]
+   [
+    -82,
+    -60,
+    84,
+    0
+   ],
+   [
+    82,
+    40,
+    86,
+    1
+   ],
+   [
+    -82,
+    84,
+    84,
+    2
+   ],
+   [
+    82,
+    -104,
+    82,
+    3
+   ]
+  ],
+  "clear": 20
  },
  "views": {
   "ymin": 1,
   "close": [
    [
     "hall-gate",
-    [-64, 44, 2, 100],
+    [
+     -64,
+     44,
+     2,
+     100
+    ],
     "ne",
     6
    ],
    [
     "lane-void",
-    [-64, 50, -30, 124],
+    [
+     -64,
+     50,
+     -30,
+     124
+    ],
     "sw",
     6
    ],
    [
     "wool-A",
-    [-64, 98, -24, 123],
+    [
+     -64,
+     98,
+     -24,
+     123
+    ],
     "ne",
     8
    ],
    [
     "wool-B",
-    [22, 56, 63, 112],
+    [
+     22,
+     56,
+     63,
+     112
+    ],
     "ne",
     7
    ],
    [
     "wool-B-nw",
-    [22, 56, 63, 112],
+    [
+     22,
+     56,
+     63,
+     112
+    ],
     "nw",
     7
    ],
    [
     "spawn",
-    [-30, 90, 40, 127],
+    [
+     -30,
+     90,
+     40,
+     127
+    ],
     "ne",
     6
+   ]
+  ]
+ },
+ "paths": {
+  "says": "the walks a player makes, painted: from the spawn and the road to both gates in the great wall, up the back ramp onto the shelf and along it to wool A's neck, onto the ridge over the hall, across the court to wool B's neck, up the east ramp to the terrace; the miners' houses keep the hamlet's own paths off the road",
+  "width": 3,
+  "max_grade": 0.3,
+  "max_step": 1,
+  "wander": 2.5,
+  "wander_length": 14,
+  "seed": 7373,
+  "places": {
+   "hall gate": [
+    -23,
+    54
+   ],
+   "lane gate": [
+    -55,
+    54
+   ],
+   "shelf": [
+    -44,
+    86
+   ],
+   "wool A's neck": [
+    -57,
+    108
+   ],
+   "ridge top": [
+    -22,
+    80
+   ],
+   "wool B's neck": [
+    48,
+    90
+   ],
+   "east terrace": [
+    53,
+    57
+   ]
+  },
+  "branches": [
+   [
+    "the hall gate",
+    "hall gate",
+    "network"
+   ],
+   [
+    "the lane gate",
+    "lane gate",
+    "network"
+   ],
+   [
+    "the shelf",
+    "shelf",
+    "network"
+   ],
+   [
+    "wool A",
+    "wool A's neck",
+    "network",
+    2
+   ],
+   [
+    "the ridge top",
+    "ridge top",
+    "network",
+    2
+   ],
+   [
+    "wool B",
+    "wool B's neck",
+    "network"
+   ],
+   [
+    "the east terrace",
+    "east terrace",
+    "network"
    ]
   ]
  }
