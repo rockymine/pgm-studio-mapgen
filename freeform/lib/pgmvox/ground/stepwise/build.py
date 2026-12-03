@@ -230,6 +230,9 @@ def build(board, say=print):
         _n, a, _m, st = shots[-1]
         V, st = _vol(V, a), st.copy()
         out.report.append(f"boxes opened: {BX.hollow(V, st, bd)} blocks")
+        cut = BX.undersides(V, st, bd)
+        if cut is not None:
+            out.report.append(f"box undersides: {cut} blocks cut under the boxes with `under`")
         shots.append((STEPS[13], V.a.copy(), [], st))
     if bd["spaces"]:                                         # the spaces carved after the boxes (spaces.py)
         _n, a, _m, st = shots[-1]

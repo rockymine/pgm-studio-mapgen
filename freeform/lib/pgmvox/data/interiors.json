@@ -1,0 +1,64 @@
+{
+ "notes": "The styles `pgmvox.volume.dress` reads: `spaces` for the inside of a held space (a hall, a lane, a stair tower), `buildings` for a held box built as a small building. Blocks are theme names (`surface.theme.block`). `t` counts courses up from the first one over the floor; a negative `t` counts down from the course under the ceiling. Every space style's keys fall back to `sober`'s. The stripes are polished diorite, granite and andesite against stone brick, because stone brick, cobble and chiseled brick read as one grey at a distance.",
+ "spaces": {
+  "sober": {
+   "says": "stone brick in courses: a polished-andesite plinth, a stripe of polished diorite at the fifth course, an andesite cornice under a smooth ceiling; pilasters every 8 with a lamp in each; a stone-brick floor in andesite plates; glowstone in the ceiling every 7; gates framed in polished diorite; a flush andesite kerb along the void",
+   "wall": "STONEBRICK",
+   "bands": [{"t": 0, "block": "STONE:6"}, {"t": 4, "block": "STONE:4"}, {"t": -1, "block": "STONE:6"}],
+   "ceiling": "DSLAB:8",
+   "floor": {"field": "plates", "every": 5, "line": "STONE:6", "fill": "STONEBRICK", "border": "STONE:6"},
+   "pillars": {"every": 8, "block": "STONEBRICK", "base": "STONE:6", "cap": "STONE:4", "lamp": {"t": 3, "block": "GLOWSTONE"}},
+   "lights": {"every": 7, "block": "GLOWSTONE"},
+   "frame": "STONE:4",
+   "kerb": "STONE:6",
+   "rail": null,
+   "stair": {"band_every": 6, "band": "STONE:4", "core": "STONE:6", "lamp_every": 5, "lamp": "GLOWSTONE"}
+  },
+  "mine": {
+   "says": "a worked mine: stone brick on a mossy-cobble plinth, a wale of spruce planks at the fifth course, a spruce beam under a plank ceiling, spruce posts every 6 with a lamp, a checker of cobble and coarse dirt underfoot; for a lane under a mining valley",
+   "wall": "STONEBRICK",
+   "bands": [{"t": 0, "block": "MOSSY"}, {"t": 4, "block": "PLANKS:1"}, {"t": -1, "block": "LOG:1"}],
+   "ceiling": "PLANKS:1",
+   "floor": {"field": "tiles", "size": 2, "a": "COBBLE", "b": "DIRT:1", "border": "STONE:6"},
+   "pillars": {"every": 6, "block": "LOG:1", "base": "MOSSY", "cap": "PLANKS:1", "lamp": {"t": 3, "block": "GLOWSTONE"}},
+   "lights": {"every": 6, "block": "GLOWSTONE"},
+   "frame": "LOG:1"
+  },
+  "hall": {
+   "says": "a great hall: stone brick over a plinth of two andesite courses, a stripe of polished diorite over polished granite at the sixth and seventh, an andesite and diorite cornice under a smooth ceiling, a floor of andesite plates seamed in granite inside a diorite border, pilasters every 7 with a lamp, glowstone in the ceiling every 6",
+   "wall": "STONEBRICK",
+   "bands": [{"t": 0, "block": "STONE:6"}, {"t": 1, "block": "STONE:6"}, {"t": 5, "block": "STONE:4"}, {"t": 6, "block": "STONE:2"}, {"t": -2, "block": "STONE:6"}, {"t": -1, "block": "STONE:4"}],
+   "floor": {"field": "plates", "every": 4, "line": "STONE:2", "fill": "STONE:6", "border": "STONE:4"},
+   "pillars": {"every": 7, "block": "STONEBRICK", "base": "STONE:6", "cap": "STONE:4", "lamp": {"t": 3, "block": "GLOWSTONE"}},
+   "lights": {"every": 6, "block": "GLOWSTONE"}
+  }
+ },
+ "buildings": {
+  "keep": {
+   "says": "a small keep: stone brick on a mossy-cobble plinth, quoins of polished diorite and stone brick at the corners, pilasters of mossy brick every 4, a string course of polished andesite, slit windows in the team's glass, a crenellated parapet with corner turrets capped in slab, the door framed in diorite under a lintel",
+   "wall": "STONEBRICK",
+   "plinth": "MOSSY",
+   "quoins": ["STONE:4", "STONEBRICK"],
+   "pilasters": {"every": 4, "block": "STONEBRICK:1"},
+   "band": {"t": 3, "block": "STONE:6"},
+   "windows": {"t": [1, 2], "every": 4, "block": "STAINED_PANE", "width": 1},
+   "roof": {"kind": "parapet", "block": "STONEBRICK", "merlons": "STONEBRICK", "turrets": 2, "cap": "SLAB:5"},
+   "frame": "STONE:4",
+   "floor": {"field": "plates", "every": 3, "line": "STONE:6", "fill": "STONEBRICK", "border": "STONE:4"},
+   "light": "GLOWSTONE"
+  },
+  "gatehouse": {
+   "says": "a gatehouse over a stair: a polished-andesite plinth, stone brick with quoins of polished diorite and andesite, pilasters of andesite every 5, a string course of polished granite, paired windows, a stone roof stepping in a block a course and capped in slab, the door framed in diorite",
+   "wall": "STONEBRICK",
+   "plinth": "STONE:6",
+   "quoins": ["STONE:4", "STONE:6"],
+   "pilasters": {"every": 5, "block": "STONE:6"},
+   "band": {"t": 3, "block": "STONE:2"},
+   "windows": {"t": [1, 2], "every": 5, "block": "PANE", "width": 2},
+   "roof": {"kind": "stepped", "block": "STONEBRICK", "cap": "SLAB:5", "eave": "STONE:6"},
+   "frame": "STONE:4",
+   "floor": {"field": "plates", "every": 3, "line": "STONE:6", "fill": "STONEBRICK", "border": "STONE:4"},
+   "light": "GLOWSTONE"
+  }
+ }
+}

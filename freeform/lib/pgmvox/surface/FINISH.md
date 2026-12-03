@@ -66,6 +66,33 @@ studio's table (`pgmvox/data/biomes.json`, read off `Biome.cs`). `cover` holds t
 stands on, `flowers` the pairs a field is made of, `snow` the line, the smoothing and the share of crowns, and
 `house` a style dict `built.build.house` takes.
 
+## Held volumes: buildings and interiors
+
+**A held box or space is finished by `pgmvox.volume.dress`, in a style from `pgmvox/data/interiors.json`.** The
+styles are a third file beside the theme and the plan: like a theme they name blocks and no coordinate. The plan
+says which style each volume wears, by name. The DTM study's `finish_hybrid.py` reads the plan keys `buildings`
+(box name to style) and `interiors` (space name to style, or one style for all).
+
+| piece | pgmvox | what it lays |
+|---|---|---|
+| a space's inside | `volume/dress.space` | wall courses (plinth, stripes, cornice), ceiling and lights, pilasters with lamps, a floor field, kerbs at a hole and a void side, framed gates and doors |
+| a stair tower | `dress.space` on a `stair` | the well's faces banded every few blocks up, inside and where it stands in the air, the core with lamps |
+| a box as a building | `volume/dress.building` | floor, walls in courses (plinth, quoins, pilasters, string course, windows), a parapet with turrets or a stepped roof, a framed door, a light |
+| who holds a column | `dress.ColumnClaims` | a pass (Ground, Structure, Made, Prop) and an owner a column, the last claim winning |
+
+**A space writes only on the blocks it registered, and a box only inside its footprint.** `HeldSpace.cells()` and
+`held()` bound the first and `HeldBox.cols()` from the floor up bounds the second. So a plinth, a parapet or a
+frame cannot land on a path, the ground round a gate or the land over a hall's roof.
+
+**Every building claims its footprint as Structure under its own name, after the studio's `WorldProvenance`.** A
+space claims as Structure only the columns its gates and doors cut; the ground over a hall stays open ground. Every
+write asks `ColumnClaims.free` first, so a column another owner holds is left alone at and over its base height.
+`m["claims"].mask()` is what a later path or paint step reads to keep off them.
+
+**The underground's routes are read off the board, not the world.** `ground/stepwise/spaces.underground_routes`
+returns each space's walk line (gate, middle or the line its floor climbs, doors), each stair's foot and head, and
+each cave passage's seeded course, named and kinded, for a route graph to take in.
+
 ## What is proved and what is not
 
 **The temperate theme reproduces the finish it was lifted from, to the byte.** `finish16.py` is now a thin caller
