@@ -70,6 +70,45 @@ def cliffs(h):
     return sum(int(((np.abs(a - b) >= 4) & (a >= 0) & (b >= 0)).sum()) for a, b in ((h[1:], h[:-1]), (h[:, 1:], h[:, :-1])))
 
 
+def steps_apart(h, road, designed, skip=None, fault=4):
+    """Steps between neighbouring columns counted apart: on a designed face (either column in `designed`) or stray.
+    Neither column empty (-1) nor in `skip` (the markers' columns); steps of 2+ also leave out the path, as `steps2`
+    does. Returns {designed2, designed4, stray2, stray4, faults: [(i, k, rise), ...] stray steps of `fault`+}, the
+    faults by index into h, the steepest first."""
+    skip = np.zeros(h.shape, bool) if skip is None else skip
+    out = dict(designed2=0, designed4=0, stray2=0, stray4=0, faults=[])
+    for di, dk in ((1, 0), (0, 1)):
+        a, b = h[di:, dk:], h[:h.shape[0] - di, :h.shape[1] - dk]
+        ok = (a >= 0) & (b >= 0) & ~skip[di:, dk:] & ~skip[:h.shape[0] - di, :h.shape[1] - dk]
+        on = designed[di:, dk:] | designed[:h.shape[0] - di, :h.shape[1] - dk]
+        off_road = ~road[di:, dk:] & ~road[:h.shape[0] - di, :h.shape[1] - dk]
+        d = np.abs(a - b)
+        out["designed2"] += int((ok & on & off_road & (d >= 2)).sum())
+        out["stray2"] += int((ok & ~on & off_road & (d >= 2)).sum())
+        out["designed4"] += int((ok & on & (d >= 4)).sum())
+        out["stray4"] += int((ok & ~on & (d >= 4)).sum())
+        out["faults"] += [(int(i), int(k), int(d[i, k])) for i, k in np.argwhere(ok & ~on & (d >= fault))]
+    out["faults"].sort(key=lambda f: -f[2])
+    return out
+
+
+def apart_line(V, designed, relief, bands=()):
+    """The steps on designed faces and stray ones, apart, with the relief profile's faults and band rises: one line.
+    `bands`: the first pass's bands ({east: [[z, out, rise], ...], ...}), whose rises over `relief["band_rise"]` are
+    listed."""
+    h = V.top().astype(int)
+    road = (V.a == A.PATH).any(axis=1)
+    marks = np.isin(V.a, (A.MARK, A.MONUMENT, A.SPAWN)).any(axis=1)
+    s = steps_apart(h, road, designed, marks, relief["fault"])
+    f = [(i + V.x0, k + V.z0, r) for i, k, r in s["faults"]]
+    over = [(side, z, rise) for b in bands for side, st in b.items() for z, _o, rise in st
+            if abs(rise) > relief["band_rise"]]
+    return (f"steps apart (relief {relief['name']}, markers left out): on designed faces 2+ {s['designed2']}, 4+ "
+            f"{s['designed4']}; stray 2+ {s['stray2']}, 4+ {s['stray4']}; faults (stray {relief['fault']}+) {len(f)}"
+            + (f" {f[:8]}" if f else "") + f"; band rises over {relief['band_rise']}: "
+            + (f"{over}" if over else "none") + f"; designed columns {int(designed.sum())}")
+
+
 def slivers(V, stage, least=5):
     """Strips 1-2 blocks wide of one stage's top blocks between others: the noodles."""
     h = V.top()

@@ -3065,3 +3065,96 @@ class Finish(unittest.TestCase):
             self.assertEqual(open(a, "rb").read(), open(b, "rb").read())
             render.iso(ids, dat, 0, 0, b, scale=4, plants="small")
             self.assertNotEqual(open(a, "rb").read(), open(b, "rb").read())
+
+
+class ShapedGround(unittest.TestCase):
+    """pgmvox.ground.shaped: flats of any outline, cliffs, rings and walls as loft frames; the stepwise hooks."""
+
+    def setUp(self):
+        from pgmvox.ground import shaped
+        self.SH = shaped
+
+    def test_a_flat_is_cut_across_its_long_axis_and_stays_inside(self):
+        poly = [(0, 0), (8, 0), (8, 40), (0, 40)]                  # a terrace 8 by 40, long along z
+        chains = self.SH.frames_across(poly, lambda x, z: 12.0, np.random.default_rng(3))
+        self.assertEqual(len(chains), 1)
+        fr = chains[0]
+        self.assertGreaterEqual(len(fr), 8)                          # stations 3 to 5 apart over 40
+        for f in fr:
+            xs, ys, zs = zip(*f)
+            self.assertLess(max(zs) - min(zs), 0.01)                 # each frame square to the long axis
+            self.assertTrue(all(0 < x < 8 for x in xs) and set(ys) == {12.0})
+
+    def test_two_flats_of_one_outline_do_not_share_a_fabric(self):
+        poly = [(0, 0), (20, 0), (20, 14), (0, 14)]
+        a = self.SH.frames_across(poly, lambda x, z: 0.0, np.random.default_rng(1))
+        b = self.SH.frames_across(poly, lambda x, z: 0.0, np.random.default_rng(2))
+        self.assertNotEqual([f[0] for f in a[0]], [f[0] for f in b[0]])
+
+    def test_a_chord_cut_in_two_starts_separate_chains(self):
+        poly = [(0, 0), (30, 0), (30, 20), (0, 20), (0, 14), (22, 14), (22, 6), (0, 6)]   # a C, open west
+        chains = self.SH.frames_across(poly, lambda x, z: 0.0, np.random.default_rng(5))
+        self.assertGreaterEqual(len(chains), 2)
+
+    def test_a_tilt_falls_toward_its_direction(self):
+        h = self.SH.plane(20, {"toward": [1, 0], "fall": 0.5}, (0, 0))
+        self.assertEqual(h(4, 7), 18.0)
+        h = self.SH.plane(0, {"corners": [[0, 0, 10], [10, 0, 10], [0, 10, 20]]})
+        self.assertAlmostEqual(h(5, 5), 15.0)
+
+    def test_a_cliff_lays_a_riser_and_a_ledge_per_rise(self):
+        ps = self.SH.cliff(dict(name="c", line=[[0, 0], [0, 20]], base=10, rises=[4, 3, 2], ledges=1.5))
+        self.assertEqual([p["name"] for p in ps], ["c foot", "c riser 1", "c ledge 1", "c riser 2", "c ledge 2",
+                                                   "c riser 3", "c ledge 3"])
+        r1 = ps[1]["chains"][0]
+        self.assertTrue(ps[1]["designed"] and not ps[2]["designed"])
+        self.assertAlmostEqual(abs(r1[1][1][0] - r1[0][1][0]), 0.3, places=2)   # 0.3 deep, rising west of +z
+        self.assertLess(r1[1][1][0], r1[0][1][0])
+        self.assertEqual(r1[1][1][1], 14)
+        self.assertEqual(r1[1][0][1], 13)                                     # its ends lowered by 1
+
+    def test_rings_of_a_butte_rise_inward_and_a_pit_outward(self):
+        rng = np.random.default_rng(0)
+        b = self.SH.rings(dict(name="b", way="butte", centre=[0, 0], radius=10, base=5, rises=[4, 3]), rng)
+        self.assertEqual(b[-1]["name"], "b top")
+        self.assertEqual(b[-1]["chains"][0][0][0][1], 12)
+        p = self.SH.rings(dict(name="p", way="pit", outline=[[-5, -5], [5, -5], [5, 5], [-5, 5]], base=5,
+                               rises=[4, 3]), rng)
+        self.assertEqual(p[0]["name"], "p floor")
+        outer = np.hypot(*np.array([(x, z) for x, _y, z in p[-1]["chains"][0][1]]).T).min()
+        self.assertGreater(outer, 5)
+        self.assertFalse(p[1]["fill"])
+
+    def test_a_wall_is_steep_and_comes_down_at_its_ends(self):
+        ps = self.SH.wall(dict(name="w", line=[[0, 0], [0, 40]], low=10, high=30, run=3, taper=8, end=0.25),
+                          np.random.default_rng(0))
+        face = ps[1]["chains"][0]
+        self.assertTrue(ps[1]["designed"])
+        top = face[-1]
+        mid = len(top) // 2
+        self.assertAlmostEqual(top[mid][1], 30, delta=0.01)
+        self.assertAlmostEqual(top[0][1], 15, delta=0.01)            # a quarter of its rise at the end
+        self.assertLessEqual(abs(top[mid][0] - face[0][mid][0]), 3 * 1.2 + 0.01)
+
+    def test_face_cells_cover_the_strip_between_frames(self):
+        cells = self.SH.face_cells([[(0, 0, 0), (0, 0, 10)], [(3, 5, 0), (3, 5, 10)]])
+        self.assertTrue({(0, 0), (1, 5), (3, 10), (2, 2)} <= cells)
+        self.assertNotIn((5, 5), cells)
+
+    def test_old_flats_pass_through_unchanged(self):
+        F = {"name": "spawn", "cx": 0, "cz": 0, "turn": 0, "base": 10, "frames": [[[0, 0, 0], [4, 0, 0]]]}
+        self.assertIs(self.SH.pieces(F, None)[0], F)
+        with self.assertRaises(ValueError):
+            self.SH.pieces({"name": "x", "kind": "spiral"}, None)
+
+    def test_relief_defaults_are_the_tuned_numbers_and_steps_split(self):
+        from pgmvox.ground.stepwise import board as SB, checks as CK
+        self.assertEqual(SB.RELIEF["relaxed"]["far_slope"], SB.TUNING["far_slope"])
+        cv = SB.Canvas({"x": [0, 9], "z": [0, 9], "height": 20})
+        self.assertEqual(cv.designed.shape, (10, 10))
+        cv.design([(5, 5)], pad=0)
+        h = np.full((10, 10), 5)
+        h[5, 5] = 15
+        h[1, 1] = 10
+        s = CK.steps_apart(h, np.zeros((10, 10), bool), cv.designed, fault=4)
+        self.assertEqual((s["designed4"], s["stray4"], len(s["faults"])), (4, 4, 4))
