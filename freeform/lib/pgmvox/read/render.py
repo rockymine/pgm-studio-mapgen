@@ -3,6 +3,7 @@ elevation, an x-ray of what lines its caves and rooms, a true-scale cutaway alon
 cuts the empty sky from a render.
 
     iso(w.ids, w.dat, w.x0, w.z0, "out.png", scale=4, corner="sw", box=(x0, z0, x1, z1), ymin=40, ymax=90)
+    iso(..., tint=biome_tint(w.biome, colours), plants="small", bark=True)   # a finished board: see `iso`
     elevation(w.ids, w.dat, w.x0, w.z0, "out.png", box, ymin, ymax, look="north")
     cutaway(w, "out.png", [(x, z), ...], ymin, ymax)
     trim("out.png")
@@ -40,20 +41,49 @@ def xray_shell(ids):
 
 
 
-def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, ymax=None, xray=False):
+PLANT_IDS = (31, 32, 37, 38, 175)              # tall grass and fern, dead bush, flowers, double plants
+# the blocks the game tints by the column's biome: grass, tall grass and fern, the grassy double plants, oak, spruce,
+# jungle leaves and both kinds of leaves2 (data None: every data)
+TINTED = {2: None, 31: None, 175: (2, 3, 10, 11), 18: (0, 3, 4, 7, 8, 11, 12, 15), 161: None}
+FOREST_GRASS = np.array((0x79, 0xC0, 0x5A), float)   # the colour table's grass is the Forest biome's
+
+
+def biome_tint(biome, colours):
+    """(x, z, 3) multipliers for `iso(tint=)`: each column's biome grass colour, from `colours` {biome id: 0xRRGGBB},
+    over the Forest grass the colour table is drawn in. An approximation: the game lays the biome's colour over a
+    grey texture and blends a column with its neighbours; this scales a flat colour channel by channel."""
+    out = np.ones(biome.shape + (3,), np.float32)
+    for b, hexcol in colours.items():
+        rgb = np.array(((hexcol >> 16) & 255, (hexcol >> 8) & 255, hexcol & 255), float)
+        out[biome == b] = rgb / FOREST_GRASS
+    return out
+
+
+def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, ymax=None, xray=False, tint=None,
+        plants="cube", bark=False):
     """Every exposed block a small cube in the studio's colour, seen from a corner, cropped to box
-    (x0, z0, x1, z1) and to heights ymin..ymax; xray keeps only what lines a roofed void."""
+    (x0, z0, x1, z1) and to heights ymin..ymax; xray keeps only what lines a roofed void.
+
+    Three options draw a finished board, and left at their defaults the picture is as it always was. `tint`, an
+    (x, z, 3) array over the same columns (`biome_tint`), scales the tinted blocks of each column. `plants` is
+    "cube" (a plant is a whole cube), "small" (a small square on its block's floor, so ground cover reads as
+    cover and not as a field of cubes) or "none" (left out). `bark` draws acacia log grey, as its bark shows on a
+    trunk: the corpus's spruces are acacia log under birch leaves."""
     sx, sy, sz = ids.shape
     if box:
         bx0, bz0, bx1, bz1 = box
         ids = ids[bx0 - x0:bx1 - x0 + 1, :, bz0 - z0:bz1 - z0 + 1]
         dat = dat[bx0 - x0:bx1 - x0 + 1, :, bz0 - z0:bz1 - z0 + 1]
+        if tint is not None:
+            tint = tint[bx0 - x0:bx1 - x0 + 1, bz0 - z0:bz1 - z0 + 1]
     if xray:
         ids = xray_shell(ids)
     if ymax is not None:
         ids = ids.copy(); ids[:, ymax + 1:, :] = 0
     if ymin:
         ids = ids.copy(); ids[:, :ymin, :] = 0
+    if plants == "none":
+        ids = ids.copy(); ids[np.isin(ids, PLANT_IDS)] = 0
     # rotate so the camera always looks from +x +z
     if corner == "sw":
         ids, dat = ids[::-1, :, :], dat[::-1, :, :]
@@ -63,8 +93,15 @@ def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, ymax=None
     elif corner == "ne":
         ids, dat = ids[:, :, ::-1], dat[:, :, ::-1]
         ids, dat = np.transpose(ids, (2, 1, 0)), np.transpose(dat, (2, 1, 0))
+    if tint is not None:                             # the same turn, on the columns
+        tint = {"sw": lambda t: np.swapaxes(t[::-1], 0, 1), "nw": lambda t: t[::-1, ::-1],
+                "ne": lambda t: np.swapaxes(t[:, ::-1], 0, 1)}.get(corner, lambda t: t)(tint)
+        tint = np.ascontiguousarray(tint)
     nx, ny, nz = ids.shape
     table = K.COLOURS.astype(np.float32)
+    if bark:
+        table = table.copy()
+        table[162, [0, 4, 8, 12]] = (104, 98, 88)                            # acacia log: its grey bark
     trans = np.zeros(256, bool)
     trans[sorted(SEE_PAST)] = True
     solid = ~trans[ids]
@@ -77,6 +114,11 @@ def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, ymax=None
     X, Y, Z = np.nonzero(vis)
     I = ids[X, Y, Z]; D = dat[X, Y, Z]
     col = table[I, D & 15]
+    if tint is not None:
+        tinted = np.zeros(len(I), bool)
+        for bid, datas in TINTED.items():
+            tinted |= (I == bid) & (np.isin(D, datas) if datas else True)
+        col[tinted] *= tint[X[tinted], Z[tinted]]
     # texture: a fixed per-block brightness jitter, so a wall of one block reads as blocks
     hsh = ((X * 73856093) ^ (Y * 19349663) ^ (Z * 83492791)) & 1023
     col = col * (0.93 + 0.14 * (hsh / 1023.0))[:, None]
@@ -93,6 +135,9 @@ def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, ymax=None
     light = 0.82 + 0.18 * (Y / max(1, ny))
     # the cube sprite: top face s rows, then the +z (left) and +x (right) faces s rows
     keys, deps, cols = [], [], []
+    small_plants = plants == "small"
+    plant = np.isin(I, PLANT_IDS) if small_plants else None
+    half = max(1, s // 2)
     for dy in range(2 * s):
         for dx in range(2 * s):
             if dy < s:
@@ -105,10 +150,15 @@ def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, ymax=None
                 shade *= 0.82
             py = v + dy; pxx = u + dx
             ok = (py >= 0) & (py < Hh) & (pxx >= 0) & (pxx < W)
+            if small_plants:     # a plant is a small square where its block's floor is: the sprite's lower middle
+                ok &= ~plant | ((s // 2 <= dx < s // 2 + s) and (s <= dy < s + half))
             keys.append(py[ok] * W + pxx[ok])
             # a face is nearer than the top it hangs under, and a near block's face beats a far block's top
             deps.append(depth[ok] * 4 + (0 if dy < s else 1))
-            cols.append(col[ok] * (shade * light[ok])[:, None])
+            if small_plants:
+                cols.append(col[ok] * (np.where(plant[ok], 0.9, shade) * light[ok])[:, None])
+            else:
+                cols.append(col[ok] * (shade * light[ok])[:, None])
     keys = np.concatenate(keys); deps = np.concatenate(deps); cols = np.concatenate(cols)
     order = np.argsort(deps, kind="stable")
     flat = img.reshape(-1, 3)

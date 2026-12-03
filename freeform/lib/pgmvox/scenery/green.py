@@ -6,7 +6,9 @@ and a field of flowers in rows.
     round_oak(w, x, z, ground, rng)           a trunk under a three by three core two deep, a 1 by 2 by 3 piece on
                                               each side with a corner bitten off now and then, a plus on top
     flower_rows(w, cells, ground, flowers)    rows of flowers across a shape, two rows a kind, every cell filled
-    ground_cover(w, cells, rng, kinds)        grass, ferns, their tall kinds and low leaf bushes, one pick a cell
+    ground_cover(w, cells, rng, kinds)        grass, ferns, their tall kinds, low leaf bushes and dead bushes, one
+                                              pick a cell, each on a ground it grows on
+    flower_fields(w, meadow, rng, pairs)      flowers in a few fields where a broad noise peaks, two kinds a field
 """
 import math
 
@@ -164,29 +166,78 @@ def boulder(w, x, z, ground, r, rng, rz=None, height=None, angle=0.0, sink=0.3, 
 
 COVER = {"grass": ((B.TALLGRASS, 1),), "fern": ((B.TALLGRASS, 2),),
          "tall_grass": ((B.DOUBLE_PLANT, 2), (B.DOUBLE_PLANT, 8)), "large_fern": ((B.DOUBLE_PLANT, 3), (B.DOUBLE_PLANT, 8)),
-         "bush": (LEAVES,), "tall_bush": (LEAVES, LEAVES)}
+         "bush": (LEAVES,), "tall_bush": (LEAVES, LEAVES), "dead_bush": ((B.DEADBUSH, 0),)}
+# what each kind may stand on in 1.8; a kind not named grows on grass and dirt
+GROWS_ON = {"dead_bush": {B.SAND, B.HARDENED_CLAY, B.STAINED_CLAY, B.DIRT},
+            "bush": {B.GRASS, B.DIRT, B.SAND, B.HARDENED_CLAY, B.STAINED_CLAY, B.STONE, B.GRAVEL},
+            "tall_bush": {B.GRASS, B.DIRT, B.SAND, B.HARDENED_CLAY, B.STAINED_CLAY, B.STONE, B.GRAVEL}}
+PLANTED = {B.GRASS, B.DIRT}
 
 
-def ground_cover(w, cells, rng, kinds, low=None):
-    """Ground cover on `cells` [(x, ground_y, z)], each standing on grass under air: one kind a cell, drawn by the
-    weights in `kinds` ({name: weight} over COVER), stacked only where the air above it is free. `low(x, z)` says
-    where nothing over a block may stand (the ground round a monument): there a tall pick becomes plain grass and a
-    bush is skipped. Returns the columns covered, (x, z) each."""
+def grows(kind, ground):
+    """Whether a cover kind may stand on the block id `ground`."""
+    return ground in GROWS_ON.get(kind, PLANTED)
+
+
+def ground_cover(w, cells, rng, kinds, low=None, on=(B.GRASS,)):
+    """Ground cover on `cells` [(x, ground_y, z)], each standing on a block of `on` (grass, by default) under air:
+    one kind a cell, drawn by the weights in `kinds` ({name: weight} over COVER), stacked only where the air above
+    it is free. A kind drawn where it cannot grow (`GROWS_ON`: a dead bush on sand, clay or dirt, grass on grass or
+    dirt) is drawn again from the kinds that can. `low(x, z)` says where nothing over a block may stand (the ground
+    round a monument): there a tall pick becomes the one-block kind and a bush is skipped. Returns the columns
+    covered, (x, z) each."""
     names = [k for k in kinds if k in COVER]
     p = np.array([kinds[k] for k in names], float)
     p /= p.sum()
     out = []
     for x, y, z in cells:
-        if w.id(x, y, z) != B.GRASS or w.id(x, y + 1, z) != B.AIR:
+        g = w.id(x, y, z)
+        if g not in on or w.id(x, y + 1, z) != B.AIR:
             continue
-        stack = COVER[names[int(rng.choice(len(names), p=p))]]
+        name = names[int(rng.choice(len(names), p=p))]
+        if not grows(name, g):
+            fit = [j for j, n in enumerate(names) if grows(n, g)]
+            if not fit:
+                continue
+            q = p[fit] / p[fit].sum()
+            name = names[fit[int(rng.choice(len(fit), p=q))]]
+        stack = COVER[name]
+        short = COVER["grass"] if grows("grass", g) else COVER["dead_bush"]
         if low is not None and low(x, z) and len(stack) + (stack[0] == LEAVES) > 1:
             if stack[0] == LEAVES:
                 continue
-            stack = COVER["grass"]
+            stack = short
         if any(w.id(x, y + 1 + k, z) != B.AIR for k in range(len(stack))):
-            stack = COVER["grass"]
+            stack = short
         for k, b in enumerate(stack):
             w.set(x, y + 1 + k, z, *b)
         out.append((x, z))
     return out
+
+
+def flower_fields(w, meadow, rng, pairs, on=(B.GRASS,), seeds=(1818, 1919), cell=22, which_cell=40, peak=0.35,
+                  gain=1.6, cap=0.35, second=0.35, hm=None):
+    """Flowers in a few fields rather than confetti: where a broad fbm (`cell` across) rises past `peak` on the
+    `meadow` mask, a flower stands with a chance growing to `cap` at the field's heart. Each field is two kinds, a
+    pair of `pairs` [((id, data), (id, data)), ...] chosen by a broader field, the second kind `second` of the time.
+    `hm` is the ground's height (the world's heightmap if None). Returns (flowers, the fields' count)."""
+    from scipy import ndimage
+    from pgmvox.geom import noise
+    X, Z = w.grid()
+    hm = w.heightmap() if hm is None else hm
+    sx, sz = hm.shape
+    field = noise.fbm((sx, sz), cell, 2, seed=seeds[0])
+    which = noise.fbm((sx, sz), which_cell, 1, seed=seeds[1])
+    pf = np.clip((field - peak) * gain, 0, cap)
+    _lab, nf = ndimage.label(meadow & (pf > 0))
+    flowers = 0
+    if not pairs:
+        return 0, 0
+    for i, k in np.argwhere(meadow & (rng.random((sx, sz)) < pf)):
+        x, y, z = int(X[i, k]), int(hm[i, k]), int(Z[i, k])
+        if w.id(x, y, z) not in on or w.id(x, y + 1, z) != B.AIR:
+            continue
+        pair = pairs[int((which[i, k] + 1) * 1.5) % len(pairs)]
+        w.set(x, y + 1, z, *pair[int(rng.random() < second)])
+        flowers += 1
+    return flowers, nf

@@ -11,7 +11,14 @@ undersides of floating ground, and a sea of cloud. The landforms that shape the 
     cloud_deck(w, y, mask, seed)                  # a deck of cloud with billows and breaks
 
 The numbers that give a board its look stay in the board's plan; nothing here is a recipe.
+
+A finished board's paint (`scenery.finish` drives it from a theme):
+
+    band, raw, deg, counts = slope_bands(top, has, cuts=(30, 45))   # the slope smoothed, the stripes opened away
+    paint_tops(ids, dat, top, has, kind, theme["sets"])  # each column's top from its part's set, soil under it
+    cumulus(w, [(x, z, y, puff), ...])            # tools/sculpt's cumulus laid as blocks
 """
+import os
 from dataclasses import dataclass
 
 import numpy as np
@@ -459,3 +466,131 @@ def smooth_snow(w, smoothness=6, mask=None, on=None, added=0.4, overlay=False, m
             ids[i, y, k], w.dat[i, y, k] = layer[0], part - 1
         covered += 1
     return covered
+
+
+# ---- a finished board's paint: slope bands with the stripes taken out, block sets in cells -------------------
+def cell_pattern(blocks, cell, shape, seed):
+    """A `#cell[n][...]` pattern as WorldEdit lays it: one draw a cell of `cell` by `cell` columns from `blocks`
+    [((id, data), share), ...]. Returns (ids, data) over `shape`."""
+    rng = np.random.default_rng(seed)
+    sx, sz = shape
+    w = np.array([p for _b, p in blocks], float)
+    pick = rng.choice(len(blocks), size=(sx // cell + 1, sz // cell + 1), p=w / w.sum())
+    full = np.kron(pick, np.ones((cell, cell), int))[:sx, :sz]
+    ids = np.array([b[0] for b, _p in blocks])[full]
+    dat = np.array([b[1] for b, _p in blocks])[full]
+    return ids, dat
+
+
+def patch_count(mask):
+    """How a band's mask reads: its pieces (4-connected) and its one-wide columns, a column whose neighbours either
+    side along x, or along z, are both outside it."""
+    from scipy import ndimage
+    _lab, n = ndimage.label(mask)
+    p = np.pad(mask, 1)
+    c = p[1:-1, 1:-1]
+    thin_x = c & ~p[:-2, 1:-1] & ~p[2:, 1:-1]
+    thin_z = c & ~p[1:-1, :-2] & ~p[1:-1, 2:]
+    return dict(pieces=int(n), one_wide=int((thin_x | thin_z).sum()), columns=int(mask.sum()))
+
+
+def slope_bands(top, has, cuts=(30, 45), sigma=1.0, opening=3, min_patch=12, keep=None):
+    """Each column's band by its slope, read smoothed and with the stripes taken out: the stripe fix.
+
+    The slope is read as the studio reads it (`slope_deg`), then blurred by a gaussian of `sigma` (in whole degrees,
+    as the integer slope blurs), because ground quantised to whole blocks reads 29 and 31 degrees by turns on one
+    even hillside and a cut at 30 paints it in stripes.
+
+    A middle band is then opened by an `opening` square, so nothing narrower survives, and its pieces under
+    `min_patch` columns go back to the band below. Band 0 is under cuts[0], band n past cuts[-1]. `keep` marks
+    columns no middle band may take (water, paths). Returns (band, raw degrees, smoothed degrees, each middle
+    band's patch counts on the raw slope and as laid: [(before, after), ...])."""
+    from scipy import ndimage
+    raw = slope_deg(top)
+    deg = gaussian_filter(raw, sigma) if sigma else raw
+    keep = np.zeros(top.shape, bool) if keep is None else keep
+    band = np.zeros(top.shape, int)
+    counts = []
+    for j in range(1, len(cuts)):
+        lo, hi = cuts[j - 1], cuts[j]
+        before = patch_count((raw >= lo) & (raw < hi) & has & ~keep)
+        m = (deg >= lo) & (deg < hi) & has & ~keep
+        if opening:
+            m = ndimage.binary_opening(m, structure=np.ones((opening, opening)))
+        lab, n = ndimage.label(m)
+        size = ndimage.sum(m, lab, range(1, n + 1))
+        m = np.isin(lab, 1 + np.nonzero(size >= min_patch)[0])
+        counts.append((before, patch_count(m)))
+        band[m] = j
+    band[deg >= cuts[-1]] = len(cuts)
+    return band, raw, deg, counts
+
+
+def paint_tops(ids, dat, top, has, kind, sets, seed=160, fill=(B.STONE, 0), ground=None):
+    """Lay each column's top from its part's block set, with the part's soil under it.
+
+    `kind` names each column's part (an object array: "grass", "road", ...); `sets` is a theme's {part: {cell,
+    blocks, soil, inset}}, each drawn as a `cell_pattern` seeded `seed` plus its place in `sets`. A part with
+    `soil` ((id, data), depth) lays that many blocks of it under the top, never at y 0.
+
+    A set's `inset` is a patch inside the ground: a set of its own with a `noise` {cell, above, seed}, taking the
+    columns where an fbm field rises over `above`. `ground` (3D) marks the fill, laid first as `fill`, an (id,
+    data) or a callable y -> (id, data) such as a `Strata`. Returns {part: (ids, data)} as drawn, so the caller
+    can paint the rocks from the same patterns."""
+    if ground is not None:
+        if callable(fill):
+            for y in range(ids.shape[1]):
+                g = ground[:, y, :]
+                if g.any():
+                    b, d = fill(y)
+                    ids[:, y, :][g] = b
+                    dat[:, y, :][g] = d
+        else:
+            ids[ground] = fill[0]
+            if fill[1]:
+                dat[ground] = fill[1]
+    drawn = {}
+    for j, (name, s) in enumerate(sets.items()):
+        bi, bd = cell_pattern(s["blocks"], s["cell"], top.shape, seed + j)
+        if s.get("inset"):
+            ins = s["inset"]
+            ii, idd = cell_pattern(ins["blocks"], ins["cell"], top.shape, seed + 50 + j)
+            nz = ins["noise"]
+            f = noise.fbm(top.shape, nz["cell"], 2, seed=nz.get("seed", seed + 60 + j))
+            m = f > nz["above"]
+            bi, bd = np.where(m, ii, bi), np.where(m, idd, bd)
+        drawn[name] = (bi, bd)
+    for i, k in zip(*np.nonzero(has)):
+        y = top[i, k]
+        kd = kind[i, k]
+        s = sets.get(kd)
+        if s is None:
+            continue
+        if s.get("soil"):
+            (sb, sd), depth = s["soil"]
+            lo = max(1, y - depth)
+            ids[i, lo:y, k], dat[i, lo:y, k] = sb, sd
+        ids[i, y, k], dat[i, y, k] = drawn[kd][0][i, k], drawn[kd][1][i, k]
+    return drawn
+
+
+def cumulus(w, spots, scale=0.75, block=(B.WOOL, 0)):
+    """Cumulus clouds, `tools/sculpt/models.cumulus`'s four puffs, laid as blocks where the sky is air: `spots`
+    [(x, z, y of the base, which puff), ...], each scaled by `scale`. Fills only air, as `cloud_deck` does; pass a
+    world widened past the board's edges so a cloud over an edge is not cut. The sculpt tools are found beside
+    freeform/, or at PGM_SCULPT. Returns the blocks laid."""
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    sculpt = os.environ.get("PGM_SCULPT") or os.path.normpath(os.path.join(here, "..", "..", "..", "..", "tools",
+                                                                            "sculpt"))
+    if sculpt not in sys.path:
+        sys.path.insert(0, sculpt)
+    import models
+    n = 0
+    for cx, cz, cy, seed in spots:
+        cells = {(int(round(x * scale)), int(round(y * scale)), int(round(z * scale))) for x, y, z in models.cumulus(seed)}
+        for x, y, z in cells:
+            if w.id(cx + x, cy + y, cz + z) == B.AIR:
+                w.set(cx + x, cy + y, cz + z, *block)
+                n += 1
+    return n

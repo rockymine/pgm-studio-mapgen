@@ -1,0 +1,25 @@
+{
+ "board": "feat-lake",
+ "notes": "Where feat-lake's finish stands, whatever its theme: three houses on the village flat at the end of the camp path, a forest on the east rise between the road and the board's edge, copses on the west and the back, two trees on the lake's landward shore, clouds over the long edges. Read off the drawn half's height and slope map (x -30..29, z 0..71); the lake lies across the seam at z 0..10.",
+ "title": "feat-lake finished",
+ "seed": 4242,
+ "marker": [-15, 46, 3, "OBSIDIAN"],
+ "hamlet": {
+  "says": "a hamlet of three houses on the village flat, at the end of the path from the road, one on the lake's shore",
+  "start": [-18, 19],
+  "houses": [
+   ["hall", -23.5, 14, 0, 7, 5, 2, 1, "the largest, on the flat's north edge, its door south onto it"],
+   ["barn", -22, 23.5, 0, 7, 5, 1, -1, "on the flat's south edge, its door north onto it"],
+   ["shore", -11.5, 13, 90, 7, 5, 1, 1, "by the lake, east of the flat"]
+  ]
+ },
+ "forest": {"box": [6, 22, 29, 54], "slack": [0, 8, 0, 0], "seed": 4242, "clearings": [4],
+            "says": "on the east rise"},
+ "copses": [[-25, 54], [-22, 36], [20, 68], [-6, 66]],
+ "shore": {"side": "south", "n": 2},
+ "knoll": {"margin": 10},
+ "keep": {"monument": 12, "spawn": 14, "seam": 12},
+ "biomes": {"high_share": 0.75},
+ "clouds": {"pad": 24, "spots": [[-48, -50, 80, 0], [47, -12, 84, 1], [-47, 28, 78, 2], [48, 58, 82, 3]]},
+ "views": {"ymin": 3, "close": [["hamlet", [-30, 6, -4, 30], "se", 8]]}
+}

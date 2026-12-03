@@ -1,0 +1,29 @@
+feat-lake finished in the snowy theme; no world written
+slope raw, share of the land in each ten degrees: 0-9: 8%, 10-19: 41%, 20-29: 32%, 30-39: 15%, 40-49: 4%, 50-59: 0%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 8%, 10-19: 45%, 20-29: 31%, 30-39: 14%, 40-49: 2%, 50-59: 0%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+cuts: grass under 28, coarse dirt and podzol to 42, stone and andesite above; soil 3 deep
+stripes: dirt cut on the raw slope 63 pieces, 150 one-wide columns, 829 columns; smoothed, opened and patches under 12 dropped: 4 pieces, 0 one-wide columns, 604 columns
+each stage's top columns by paint:
+  floor            32 columns: grass 50%, dirt 50%
+  path            301 columns: road 100%
+  flat            286 columns: grass 100%
+  first pass      615 columns: grass 98%, dirt 2%
+  peaks           433 columns: grass 24%, dirt 64%, steep 11%
+  mesh           2527 columns: grass 78%, dirt 12%, steep 0%, bed 11%
+  painted path    126 columns: small path 100%
+the hamlet (one half; the board has it twice, turned): a hamlet of three houses on the village flat, at the end of the path from the road, one on the lake's shore
+  hall      7x5, 2 storey(s), heading 0, centre (-23.5, 14), floor y 12 (ground rose 1 under it), door (-24, 16, 's'); 13 from the road, 99 from a cave face, 14 from water: the largest, on the flat's north edge, its door south onto it
+  barn      7x5, 1 storey(s), heading 0, centre (-22, 23.5), floor y 14 (ground rose 5 under it), door (-22, 21, 'n'); 8 from the road, 99 from a cave face, 19 from water: on the flat's south edge, its door north onto it
+  shore     7x5, 1 storey(s), heading 90, centre (-11.5, 13), floor y 12 (ground rose 3 under it), door (-14, 13, 'w'); 5 from the road, 99 from a cave face, 5 from water: by the lake, east of the flat
+  paths: 3 of 3 branches found (routes.network, width 3), 55 columns paved in coarse dirt, spruce planks and dirt
+trees (one half): 22; by kind {'large-pine': 3, 'tiny-spruce': 19}; by place {'forest': 5, 'fringe': 7, 'copse': 8, 'shore': 2, 'knoll': 0}
+  the forest: 482 columns on the east rise (x 6..29, z 22..54), 12 trees in it, one per 40 columns (25 a thousand); clearings at [(19, 36)], 49 columns; props [('log pile', 19, 36), ('stump', 22, 35), ('stump', 17, 35), ('stump', 16, 37)]
+  copse centres [(-25, 54), (-22, 36), (20, 68), (-6, 66)]; spacing by DR-CLAIM: trunks at least the larger crown apart
+ground cover (one half): 2507 eligible grass columns; 153 in and by the forest (fern 4, grass 2), 132 on the open ground (grass 6, fern 2): 11.4% covered; two-block plants 0; flowers 0 in 0 fields of two kinds each
+biomes (columns, one half): Ice plains 1068, Cold taiga 2099, Ice mountains 662, Frozen river 491; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+snow (one half): 1932 columns under smooth snow above y 12 (bent by noise); 732 layers on the crowns
+clouds: 4 cumulus over the whole board at [(-48, -50, 80), (47, -12, 84), (-47, 28, 78), (48, 58, 82)] (x, z, y of the base), 4048 wool blocks, three quarters of models.cumulus
+the board's own checks:
+steps of 2+ 42, steps of 4+ 5, slim strips 2, water 266
+the seam: 8 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 0 of 0 columns go on across
+the road: turn per 10 blocks median 44.6 (p75 57.3, p90 69.3), changes side 2.9 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5

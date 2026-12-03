@@ -886,3 +886,61 @@ def _tangent(pts, x, z):
         if best is None or d < best[0]:
             best = (d, vx / math.sqrt(n), vz / math.sqrt(n))
     return best[1], best[2]
+
+
+# ---- a hamlet: houses of one style, sited level, joined by paths --------------------------------------------
+def hamlet(w, houses, style, start, avoid=None, path=((B.STONE, 1),), path_weights=(1,), width=3, seed=41,
+           site_top=(B.GRASS, 0), site_under=(B.DIRT, 0), site_fill=(B.STONE, 0), measure=None):
+    """Houses of one `style`, each sited level on its footprint, joined to `start` (x, z) by a network of paths.
+
+    `houses` is [(name, centre x, z, heading, L, W, storeys, door side, why), ...]. Each floor is the median of
+    the ground under its footprint, read before any house was sited, and `site` levels the footprint two wider
+    and eases the ground round it over two blocks, topped with `site_top` over `site_under`. The paths run from
+    `start` to a block two in front of every door (`routes.network`, `width` wide, a node a block, round `avoid`
+    and the houses) and are paved with `path` by `path_weights`, two blocks of air over them.
+
+    `measure` {name: mask} adds each house's least distance to that mask as `to_<name>`. Returns (the houses as
+    dicts, the network's branches {name: cells}, the footprints' mask, the paved mask)."""
+    from scipy import ndimage
+    from pgmvox.routes import route as RT
+    hm0 = w.heightmap()
+    ground = lambda x, z: int(hm0[x - w.x0, z - w.z0])                                     # noqa: E731
+    out, foot = [], np.zeros((w.sx, w.sz), bool)
+    for name, cx, cz, hd, L, W, n, door, why in houses:
+        fr = Frame(cx, cz, hd)
+        gs = [ground(x, z) for x, z in fr.cells(L, W)]
+        floor = int(round(np.median(gs)))
+        site(w, fr.cells(L + 2, W + 2), floor, ground, margin=2, fill=site_fill, top=site_top, under=site_under)
+        hm = w.heightmap()
+        r = house(w, House(cx, cz, hd, L=L, W=W, floor=floor, storeys=n, style=style, door=door),
+                  ground_at=lambda x, z, hm=hm: int(hm[x - w.x0, z - w.z0]))
+        fm = np.zeros((w.sx, w.sz), bool)
+        for x, z in r["footprint"]:
+            fm[x - w.x0, z - w.z0] = True
+        foot |= fm
+        h = dict(name=name, at=(cx, cz), heading=hd, size=(L, W), storeys=n, floor=floor, door=r["door"], why=why,
+                 rise=max(gs) - min(gs))
+        for k, mask in (measure or {}).items():
+            h["to_" + k] = int(ndimage.distance_transform_edt(~mask)[fm].min()) if mask.any() else 99
+        out.append(h)
+    hm = w.heightmap()
+    X, Z = w.grid()
+    places = {"start": tuple(start)}
+    for h in out:
+        x, z, face = h["door"]
+        dx, dz = {"n": (0, -1), "s": (0, 1), "e": (1, 0), "w": (-1, 0)}[face]
+        places[h["name"]] = (x + 2 * dx, z + 2 * dz)
+    keep_off = ndimage.binary_dilation(foot, iterations=1)
+    if avoid is not None:
+        keep_off |= avoid
+    branches, _roads = RT.network(hm.astype(float), X, Z, places, width=width, max_grade=0.2, avoid=keep_off,
+                                  water=None, cell=1, reach=3)          # short paths: a node a block
+    paved = np.zeros_like(foot)
+    for name, cells in branches.items():
+        if not cells:
+            continue
+        x, z, _face = next(h["door"] for h in out if h["name"] == name)
+        pts = RT.smooth(RT.simplify(cells)) + [(x, z)]
+        RT.pave(w, hm, X, Z, pts, width=width, surface=path, weights=path_weights, keep=foot, seed=seed, clear=2)
+        paved |= RT.footprint(X, Z, pts, width) & ~foot
+    return out, branches, foot, paved

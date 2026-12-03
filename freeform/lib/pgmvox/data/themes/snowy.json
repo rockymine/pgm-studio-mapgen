@@ -1,0 +1,44 @@
+{
+ "name": "snowy",
+ "notes": "A cold upland: smooth snow over the ground above a low line, bare rock on the steep, pines with tiny spruces among them and snow on their crowns, a frozen lake, timber huts. Every biome a cold one, so the grass the snow leaves agrees with it (WHAT-A-BOARD-IS-MADE-OF.md: a cold board takes a cold biome).",
+ "biomes": {"open": 12, "wood": 30, "high": 13, "water": 11},
+ "slope": {"bands": ["grass", "dirt", "steep"], "cuts": [28, 42], "sigma": 1.0, "opening": 3, "min_patch": 12},
+ "fill": "STONE",
+ "water_surface": "ICE",
+ "sets": {
+  "road": {"cell": 4, "blocks": [["GRAVEL", 35], ["STONE:5", 35], ["COBBLE", 30]], "soil": ["DIRT", 2],
+           "says": "gravel, andesite and cobblestone"},
+  "small path": {"cell": 3, "blocks": [["DIRT:1", 34], ["PLANKS:1", 33], ["DIRT", 33]],
+                 "says": "coarse dirt, spruce planks and dirt"},
+  "bed": {"cell": 3, "blocks": [["GRAVEL", 45], ["STONE:5", 25], ["CLAY", 30]], "says": "gravel, andesite and clay"},
+  "rock": {"cell": 3, "blocks": [["STONE", 45], ["STONE:5", 35], ["COBBLE", 20]], "says": "stone, andesite and cobblestone"},
+  "steep": {"cell": 3, "blocks": [["STONE", 50], ["STONE:5", 35], ["COBBLE", 15]], "says": "stone and andesite"},
+  "dirt": {"cell": 2, "blocks": [["DIRT:1", 50], ["DIRT:2", 50]], "soil": ["DIRT", 2], "says": "coarse dirt and podzol"},
+  "grass": {"cell": 1, "blocks": [["GRASS", 1]], "soil": ["DIRT", 3], "says": "grass"}
+ },
+ "trees": {
+  "canopy": "large-pine", "canopy_max_crown": 9, "gaps": "tiny-spruce", "canopy_apart": 11,
+  "copse": [["tiny-spruce", 0.6], ["large-pine", 0.4]],
+  "shore": {"kind": "tiny-spruce", "max_crown": 5},
+  "lone": {"kind": "large-pine", "max_crown": 9},
+  "density": 1.0,
+  "says": "pines and spruces"
+ },
+ "cover": {
+  "wood": {"fern": 4, "grass": 2},
+  "open": {"grass": 6, "fern": 2},
+  "on": ["GRASS"]
+ },
+ "flowers": [],
+ "snow": {"above": 0.15, "bend": 4, "smoothness": 6, "added": 0.4, "jitter": 0.5, "crowns": 0.7,
+          "on": ["GRASS", "DIRT"]},
+ "house": {
+  "says": "spruce plank walls between dark oak posts, a brown plaster upper storey, a dark oak roof and a cobble chimney",
+  "ground": ["PLANKS:1"], "upper": ["STAINED_CLAY:12"], "log": "LOG2", "post": 1, "gable": "PLANKS:1",
+  "floor": "PLANKS:1", "roof": "PLANKS:5", "stair": "DARK_OAK_STAIRS", "slab": "WOOD_SLAB:5",
+  "door": "SPRUCE_DOOR", "window": "PANE:0", "chimney": "COBBLE:0", "beam_ends": true,
+  "sill_in": ["SPRUCE_STAIRS", "SPRUCE_STAIRS"]
+ },
+ "props": {"log": "LOG:1"},
+ "clouds": {"block": "WOOL", "scale": 0.75}
+}
