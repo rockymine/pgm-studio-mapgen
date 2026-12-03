@@ -22,7 +22,8 @@ with the library; a plan belongs to one board, so it sits with the board.
 
 1. **Columns.** `columns` reads the ground, its rocks and its water as 3D masks, and the road, the painted paths,
    the flat areas and the cave faces as column masks from the stage of each top. A world with no stages comes
-   through `columns_of_world` with its road and paths given as masks.
+   through `columns_of_world` with its road and paths given as masks. The provenance starts here, and a plan's
+   `paths` and plaza are found on the columns (`lay_paths`).
 2. **Paint.** `terrain.slope_bands` cuts the smoothed slope into the theme's bands and opens the stripes away;
    `terrain.paint_tops` lays each column's top from its part's set, soil under it and the fill (or the theme's
    `strata`) below.
@@ -65,6 +66,73 @@ when the ground is sand or clay.
 studio's table (`pgmvox/data/biomes.json`, read off `Biome.cs`). `cover` holds the two mixes and the blocks cover
 stands on, `flowers` the pairs a field is made of, `snow` the line, the smoothing and the share of crowns, and
 `house` a style dict `built.build.house` takes.
+
+## Three records: who owns a block, how it is textured, where players go
+
+**A finished board keeps three records, and each answers one question.** They live in `pgmvox/core/provenance.py`
+and ride in the finish's maps as `m["prov"]`, `m["paint"]` and `m["routes"]`. None of them is a world block; each
+is written beside the voxels, as the studio writes its provenance beside an exported world.
+
+| record | answers | the studio's concept |
+|---|---|---|
+| `Provenance` | which pass owns a column, last: `GROUND`, `STRUCTURE`, `MADE` or `PROP`, with an owner | `WorldProvenance`, `ProvenancePass` |
+| `PaintRecord` | how a column's top is textured: `finish` (by slope band), `noise`, `brush` (a named shape) or `path` (by route) | a theme's band axis, a noise mask, a shape's `theme`, a stroke |
+| `RouteRecord` | where players are meant to go: every route by name with its cells, surface or underground | strokes with `claimsGround`, and a board's caves and spaces |
+
+**The provenance is composited in placement order.** `columns` claims every column with ground as `GROUND` from
+the stepwise stages, a box, a space's apron or a stair as `STRUCTURE`, and a rock as a `PROP` boulder. The finish
+then claims each house's footprint (`claim_houses`), each trunk (`claim_trees`), a marker and each detailed box. A
+later claim overwrites an earlier one, so the last claim is the answer.
+
+**Painting is texturing, and it claims nothing.** A path, a plaza and the slope finish re-texture blocks the terrain
+already owns, so `paint` lays a path or worn ground only where the last claim is `GROUND`. A house sited across a
+painted column stands: its claim takes the column, the path ends at its wall, and the paint record forgets it. This
+is the studio's stroke with `claimsGround` off, its default.
+
+**A house's paths never lie on its eaves.** `built.build.hamlet` paves on the sited ground and never on a column
+the house's walls or roof hold, but for the two rows under the eave before its door. It used to pave at the
+heightmap, which over an eave is the roof, and laid path blocks on the roof's edge.
+
+**Every board with a hamlet was finished again for it, and only its finish changed.** Design 16's paved columns
+fell from 238 to 183 a half, the snow map's from 89 to 72 and the dry map's from 79 to 71. Their pictures and
+reports under `renders/` are remade; no board's own checks moved.
+
+**The route record is what readings and standoffs consult.** The road and every found path are claiming surface
+routes; a trunk keeps 3 off one and a boulder 2, the studio's `DR-ROAD` and `PlacedProp.RouteStandoff`. A cave's
+course and a space's walk line go in as underground routes (`finish_hybrid.record_underground`), so one route
+graph holds both.
+
+**The check is two counts that must read 0.** `paint_lines` counts the planned path columns whose last claim is
+not `GROUND` and that still carry a path block, and the path blocks lying on a house's eaves. `RouteRecord.lines`
+counts the trees and boulders nearer a claiming route than their standoff.
+
+## The painted path network, the plaza and the clouds
+
+**A plan's `paths` key joins named places with painted paths found on the finished surface.** `lay_paths` runs
+before the paint and adds them to the columns, so the slope bands, the cover and the trees all see them. Each branch
+is `routes.find` over the tops, refused any step over `max_step`, so a path never climbs a wall it cannot walk.
+
+| key in `paths` | what it says |
+|---|---|
+| `places` | `{name: [x, z]}`, added to the board's own places |
+| `branches` | `[[name, from, to, width?, wander?], ...]`: `to` is `"network"` (the road and the paths so far), `"road"`, a place, or the plaza's place |
+| `width`, `max_grade`, `max_step` | the painted width (3), the grade the search prefers (0.3) and the step it refuses past (1) |
+| `wander`, `wander_length`, `seed` | the bend from side to side (2.5) every so many blocks (14), eased to nothing at both ends |
+| `plaza` | `{at, radius, rough, level, seed, keep}`: worn ground round a place |
+| `keep_off` | `[[x0, z0, x1, z1], ...]`: columns to route round; the plan's houses are added by themselves |
+
+**A branch is painted only on the terrain's own columns.** It never crosses the void or water, keeps a block off
+every column a stamp holds and two off every rock, and no column of it lies more than a block off its line's
+height. The report gives each branch's length, its heights and its steepest step.
+
+**A plaza is a worn shape, not a disc.** `plaza` takes the open ground within `level` of the place's height inside
+a radius bent by four low harmonics, keeps the piece joined to the place and opens its spurs away. It is painted
+in the theme's `worn` set, dirt and coarse dirt half and half, as worn ground is ruled to be. Its height never
+changes, so nothing within 4 of a monument moves.
+
+**A plan's `clouds.clear` holds every cloud's base that far over the board's highest ground.** `sky` reads it when
+it is given the maps, and raises each spot that sits lower; a plan without it is laid as before. The two maps hold
+their clouds 20 over their peaks.
 
 ## What is proved and what is not
 

@@ -19,7 +19,7 @@ the hamlet (one half; the board has it twice, turned): three houses on the walke
   cottage   7x5, 1 storey(s), heading 90, centre (-3, 51.5), floor y 18 (ground rose 3 under it), door (-1, 51, 'e'); 2 from the road, 6 from a cave face, 28 from water: west of the main path north of the branch, door east (+x) to the path
   lodge     7x5, 2 storey(s), heading 0, centre (0.5, 89), floor y 26 (ground rose 4 under it), door (0, 87, 'n'); 6 from the road, 32 from a cave face, 55 from water: west of the spawn on the mountain's foot, door toward the main path (-z)
   store     7x5, 1 storey(s), heading 90, centre (25, 91), floor y 27 (ground rose 3 under it), door (23, 91, 'w'); 10 from the road, 47 from a cave face, 51 from water: east of the spawn on the ridge's foot, door west (-x) to the spawn
-  paths: 5 of 5 branches found (routes.network, width 3), 337 columns paved in mushroom cap, granite and hardened clay
+  paths: 5 of 5 branches found (routes.network, width 3), 320 columns paved in mushroom cap, granite and hardened clay
 trees (one half): 27; by kind {'tall-spruce': 5, 'tiny-spruce': 21, 'large-pine': 1}; by place {'forest': 0, 'fringe': 0, 'copse': 26, 'shore': 0, 'knoll': 1}
   copse centres [(33, 40), (34, 55), (31, 61), (-28, 24), (-21, 31), (-30, 37), (-24, 17), (29, 80), (-14, 90), (32, 20)]; spacing by DR-CLAIM: trunks at least the larger crown apart
 ground cover (one half): 3488 eligible grass columns; 0 in and by the forest (fern 5, grass 3, large fern 1), 283 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 8.1% covered; two-block plants 20; flowers 99 in 7 fields of two kinds each

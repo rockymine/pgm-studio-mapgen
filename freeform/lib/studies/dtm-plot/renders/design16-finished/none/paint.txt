@@ -20,11 +20,11 @@ the hamlet (one half; the board has it twice, turned): a herders' hamlet of six 
   upper     9x5, 2 storey(s), heading 0, centre (17.5, 59), floor y 18 (ground rose 1 under it), door (17, 57, 'n'); 16 from the road, 16 from a cave face, 30 from water: up the slope south-west of the green, door north down to it
   byre      9x5, 1 storey(s), heading 90, centre (11.5, 51), floor y 16 (ground rose 2 under it), door (9, 51, 'w'); 5 from the road, 24 from a cave face, 26 from water: the byre, out toward the pasture west of the lane, door west to its track
   fisher    7x5, 1 storey(s), heading 0, centre (25.5, 29), floor y 14 (ground rose 2 under it), door (25, 27, 'n'); 6 from the road, 12 from a cave face, 2 from water: on the tarn's west shore, door north to the tarn path
-  paths: 6 of 6 branches found (routes.network, width 3), 238 columns paved in mushroom cap, granite and hardened clay
+  paths: 6 of 6 branches found (routes.network, width 3), 183 columns paved in mushroom cap, granite and hardened clay
 trees (one half): 54; by kind {'tall-spruce': 17, 'tiny-spruce': 34, 'large-pine': 3}; by place {'forest': 17, 'fringe': 13, 'copse': 21, 'shore': 2, 'knoll': 1}
   the forest: 1428 columns on the west slopes (x -47..-16, z 56..120), 30 trees in it, one per 48 columns (21 a thousand); clearings at [(-37, 91), (-38, 67)], 130 columns; props [('log pile', -37, 91), ('stump', -33, 91), ('stump', -40, 92), ('stump', -34, 89), ('log pile', -38, 67), ('stump', -40, 69), ('stump', -37, 70), ('stump', -36, 65)]
   copse centres [(40, 80), (39, 133), (-33, 136), (-38, 28), (-6, 150), (43, 104)]; spacing by DR-CLAIM: trunks at least the larger crown apart
-ground cover (one half): 10135 eligible grass columns; 491 in and by the forest (fern 5, grass 3, large fern 1), 488 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 9.7% covered; two-block plants 89; flowers 319 in 6 fields of two kinds each
+ground cover (one half): 10136 eligible grass columns; 491 in and by the forest (fern 5, grass 3, large fern 1), 488 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 9.7% covered; two-block plants 89; flowers 319 in 6 fields of two kinds each
 biomes (columns, one half): Plains 5385, Forest 6169, Extreme hills 3199, River 287; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
 clouds: 5 cumulus over the whole board at [(-57, -118, 102), (55, -52, 106), (-58, 44, 100), (57, 92, 104), (-55, 140, 103)] (x, z, y of the base), 5141 wool blocks, three quarters of models.cumulus
 design 16's own checks, unchanged by the finish:

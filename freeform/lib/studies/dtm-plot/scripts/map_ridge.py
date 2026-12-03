@@ -498,6 +498,50 @@ def iso(w, path, **kw):
 
 
 # ---- the finish ---------------------------------------------------------------------------------------------------
+RIDGE_PATHS = {
+    "says": ("the walks a player makes, painted: from the road along the green to a worn plaza round the monument, "
+             "from the stair house's door to the plaza, to both mouths of the caves on the shelf, from the valley's "
+             "road to the hall's gate, the cave under's mouth and the lookout, and on the crag from the walk to the "
+             "climbing cave's shaft"),
+    "width": 3, "max_grade": 0.3, "max_step": 1, "wander": 2.5, "wander_length": 14, "seed": 6565,
+    "places": {"the road on the shelf": [38, 64], "the hamlet": [21, 36], "stair house door": [-10, 38],
+               "cave climb's mouth": [-34, 40], "cave under's shaft": [-44, 30], "hall gate": [-27, 16],
+               "cave under's mouth": [-50, 17], "lookout": [-53, 7], "crag walk": [-12, 72],
+               "cave climb's shaft": [-47, 62]},
+    "plaza": {"at": "monument", "radius": 9, "rough": 0.35, "level": 1, "seed": 6666, "keep": 4},
+    "branches": [["the road to the monument", "the road on the shelf", "monument"],
+                 ["the hamlet", "the hamlet", "network"],
+                 ["the stair house", "stair house door", "monument"],
+                 ["the cave climb", "cave climb's mouth", "network"],
+                 ["the cave under's shaft", "cave under's shaft", "network"],
+                 ["the hall gate", "hall gate", "network"],
+                 ["the cave under", "cave under's mouth", "network"],
+                 ["the lookout", "lookout", "network", 2],
+                 ["the crag walk", "crag walk", "network"],
+                 ["the climbing cave's shaft", "cave climb's shaft", "crag walk", 2]]}
+RIDGE_ROCKS = {"gap": 2, "seed": 6800, "items": [
+    {"what": "big flat rock", "at": [-40, 12], "brush": {"size": 6, "height": 2, "smoothness": 2, "lie": True},
+     "why": "a slab on the forecourt west of the gate, cover on the open valley"},
+    {"what": "cluster", "ring": {"centre": [-20, 5], "radius": 4, "angles": [20, 140, 260]},
+     "brush": {"size": [2, 3], "smoothness": 2}, "why": "three rounded rocks on the valley, apart"},
+    {"what": "mouth rock", "at": [-55, 17], "brush": {"size": 3, "smoothness": 2},
+     "why": "beside the cave under's mouth, west"},
+    {"what": "mouth rock", "at": [-45, 16], "brush": {"size": 2, "smoothness": 2},
+     "why": "beside the cave under's mouth, east"},
+    {"what": "mouth rock", "at": [-41, 43], "brush": {"size": 3, "smoothness": 2},
+     "why": "beside the cave climb's mouth on the shelf"},
+    {"what": "scree", "at": [-6, 17], "brush": {"size": 4, "height": 2, "smoothness": 2, "lie": True},
+     "why": "the front wall's foot east of the gate"},
+    {"what": "scree", "at": [-36, 16], "brush": {"size": 3, "height": 2, "smoothness": 2, "lie": True},
+     "why": "the front wall's foot west of the gate"},
+    {"what": "scree", "at": [-24, 51], "brush": {"size": 4, "height": 2, "smoothness": 2, "lie": True},
+     "why": "the crag wall's foot on the shelf"},
+    {"what": "rounded rock", "at": [-30, 92], "brush": {"size": 4, "smoothness": 3},
+     "why": "on the crag behind the walk"},
+    {"what": "rounded rock", "at": [44, 100], "brush": {"size": 3, "smoothness": 3},
+     "why": "on the hill east of the spawn"}]}
+
+
 def finish_plan():
     return {
         "board": "map-ridge",
@@ -527,7 +571,10 @@ def finish_plan():
         "knoll": {"margin": 10},
         "keep": {"monument": 12, "spawn": 12, "seam": 10},
         "biomes": {"high_above": 58},
-        "clouds": {"pad": 24, "spots": [[-70, -80, 94, 0], [70, -20, 96, 1], [-70, 60, 92, 2], [70, 100, 95, 3]]},
+        "clouds": {"pad": 24, "clear": 20,
+                   "spots": [[-70, -80, 94, 0], [70, -20, 96, 1], [-70, 60, 92, 2], [70, 100, 95, 3]]},
+        "paths": RIDGE_PATHS,
+        "rocks": RIDGE_ROCKS,
         "views": {"ymin": 10, "close": [
             ["gate", [-52, 2, 6, 44], "nw", 7], ["gate-ne", [-52, 2, 6, 44], "ne", 7],
             ["monument", [-26, 26, 28, 72], "ne", 6], ["monument-se", [-26, 26, 28, 72], "se", 6],
@@ -564,21 +611,31 @@ def finish(built, out):
     os.makedirs(out, exist_ok=True)
     bd = built.board
     box = bd["box"]
-    a, st, _carved = FH.shot_8b(built)
+    from pgmvox.core import provenance as PV
+    a, st, carved = FH.shot_8b(built)
     places = {k: tuple(v) for k, v in bd["places"].items()}
     plan = finish_plan()
     with open(os.path.join(BOARDS, "finish", "map-ridge.json"), "w", encoding="utf8") as f:
         json.dump(plan, f, indent=1)
     names = {v: k for k, v in SW.STAGE_ID.items()}
     th = TH.load("temperate")
-    cols = F.columns(a, st, SW.STAGE_ID)
+    rock_lines = ["rocks laid on the finish's copy of step 8b (stepwise's place_rocks, the board untouched):"]
+    rock_lines += FH.rocks(built, a, st, carved, plan["rocks"], plan["rocks"]["seed"])
+    x0, z0 = box["x"][0], box["z"][0]
+    cols = F.columns(a, st, SW.STAGE_ID, origin=(x0, z0))
+    cols["prov"].claim_cells([places["monument"][:2]], PV.STRUCTURE, "destroyable", "monument")
+    cols, paths = F.lay_paths(cols, plan, places, x0, z0, keep=FH.held_mask(bd, cols["has"].shape, x0, z0))
+    FH.record_underground(cols["routes"], bd)
+    top0 = cols["top"].copy()
     ids, dat, m = F.paint(cols, th)
     land = m["has"]
     share = float((m["top"][land] < SNOW_LINE).mean())
     sn = dict(TH.load("snowy")["snow"], above=round(share, 3), crowns=0,
               on=tuple(TH.block(n)[0] for n in ("GRASS", "DIRT", "STONE", "COBBLE")))
-    w = F.world(ids, dat, box["x"][0], box["z"][0], SY)
+    w = F.world(ids, dat, box["x"][0], box["z"][0], SY + 20)  # the clouds 20 over the peaks at 79 fit
     lines = FH.boxes(w, bd)
+    for b_ in bd["boxes"]:
+        F.claim(m, w, HeldBox(b_).cols(), PV.STRUCTURE, "box", b_["name"])
     for s_ in bd["spaces"]:
         open_in(w, HeldSpace(s_))
     rng = np.random.default_rng(plan["seed"])
@@ -601,8 +658,24 @@ def finish(built, out):
     y = int(m["top"][x - w.x0, z - w.z0])
     w.ids[x - w.x0, y + 4:y + 7, z - w.z0] = 49              # the monument, as the board's markers stand it
     wi, wdt, wb = F.half_turn(w)
-    sky_w, pad, cl = F.sky(w, wi, wdt, plan, th)
-    lines = F.report(m, th, plan, done, cl, names, plan["title"]) + lines
+    sky_w, pad, cl = F.sky(w, wi, wdt, plan, th, m)
+    lines = F.report(m, th, plan, done, cl, names, plan["title"]) + lines + rock_lines
+    _p, least = F.cloud_floor(plan, m["top"], m["has"])
+    lines.append(f"clouds: every base at least {plan['clouds']['clear']} over the highest ground "
+                 f"({int(m['top'][m['has']].max())}), so at y {least} or over")
+    roofs = np.zeros(m["has"].shape, bool)
+    for h in done["houses"]:
+        roofs |= h.get("roof", roofs)
+    planned = cols["small"] | cols["worn"] | done["paved"]
+    lines += paths["lines"] + F.paint_lines(w, m, th, planned, roofs) + m["routes"].lines(m["prov"]) \
+        + m["paint"].lines()
+    mx, mz = places["monument"][:2]
+    X_, Z_ = w.grid()
+    ring = (np.hypot(X_ - mx, Z_ - mz) <= 4) & ~((X_ == mx) & (Z_ == mz))
+    hm = w.heightmap()
+    lines.append(f"monument: columns within 4 of it whose ground changed height in the finish: "
+                 f"{int((ring & (hm != top0)).sum())} of {int(ring.sum())}; the plaza round it "
+                 f"{int(cols['worn'].sum())} columns")
     lines.append(f"snow: the snowy theme's smoothing, above y {SNOW_LINE} (the {share:.3f} share of the land's heights), "
                  f"on grass, dirt, stone and cobble, off 2 round every tree, at most a block deep, none on crowns")
     lines.append("each house's floor and its rise under the footprint: " + ", ".join(

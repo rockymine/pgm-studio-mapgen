@@ -228,6 +228,24 @@ the wool somewhere on the floor other than the room's middle, on whatever stands
 **Each rock draws from its own seed, `seeds.rocks` plus its index in the expanded list.** Moving a rock in the list
 therefore changes its shape; adding one at the end changes no other.
 
+**A finish plan's `rocks` takes the same form and leaves the board alone.** `finish_hybrid.rocks` lays them with
+`place_rocks` on the finish's copy of step 8b, so the board's checks and readings do not move. The rocks then reach
+the paint as rock and the provenance as boulders, and the finish's paths are routed two blocks off them.
+
+### Painted paths: the board's and the finish's
+
+**A board's `painted` paths are strokes through knots the author placed.** Step 8b paints them onto the surface,
+and the rocks keep off them. They change no height and the checks read them as ground.
+
+**A finish plan's `paths` are found rather than drawn, and only join places.** `scenery.finish.path_network` routes
+each branch over the finished tops with `routes.find`, at most a block's step a block and round every column a
+stamp holds. Each branch wanders, and is painted on the terrain's columns in the theme's `small path` set. The
+plan names the places and the branches; `pgmvox/surface/FINISH.md` gives the keys.
+
+**Neither kind of painted path claims its ground.** Painting re-textures blocks the terrain already owns, so a house
+or a box placed across one stands, and the path ends at its wall. The finish still keeps every trunk 4 off a painted
+path, and its route record holds the found paths, against which trees keep 3 and boulders 2 (`DR-ROAD`).
+
 ## Defaults
 
 **A seed or tuning value left out takes the value the method was tuned with on the large board.** They are in

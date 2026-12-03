@@ -145,6 +145,52 @@ and village ground, and grass and stone read them right. The crag and the back m
 as height only if their top changes too. Snow above 67 lies on 184 columns a half, only on the peaks and the crag's
 back, and the biomes are Plains, Forest and Extreme hills.
 
+## Paths, a plaza, boulders and the clouds
+
+**The author asked for more painted paths, a way on the surface that leads to the monument, a plaza round it, a
+path into the tunnel and boulders.** All of it is in the finish plan (`paths`, `rocks`, `clouds.clear`) and is laid
+by `scenery.finish.lay_paths` and stepwise's `place_rocks` on the finish's copy of the board. The board, its checks
+and its readings are unchanged.
+
+**Ten branches join the places a player walks to, each found by `routes.find` with no step over a block.** They
+are painted three wide (two on the lookout and to the climbing cave's shaft) in the theme's small path set, and
+none changes a height. Branches join the road or the paths laid before them, so the shelf's paths meet at the
+plaza and the valley's at the road.
+
+| branch | length | heights | steepest step |
+|---|---|---|---|
+| the road to the monument, from the road's arrival on the shelf along the green | 55 | 44..51 | 1 |
+| the hamlet, from the green's corner | 21 | 44..45 | 1 |
+| the stair house's door to the plaza | 9 | 44 | 0 |
+| the cave climb's mouth on the shelf | 28 | 44 | 0 |
+| the cave under's shaft on the shelf | 16 | 44 | 0 |
+| the hall's gate, on the valley | 39 | 23..25 | 1 |
+| the cave under's mouth, on the valley | 32 | 24 | 0 |
+| the lookout | 13 | 24..27 | 1 |
+| the crag walk, round the spawn cliff's north end | 78 | 53..65 | 1 |
+| the crag walk to the climbing cave's shaft | 44 | 64..66 | 1 |
+
+**The plaza is 256 columns of worn ground round the monument, an irregular outline and not a disc.** It holds the
+shelf's open ground within a block of the monument's 44 inside a radius of 9 bent by four harmonics, painted dirt
+and coarse dirt half and half. Within 4 of the monument 0 of 48 columns changed height. The column under the
+monument is the destroyable's and stays grass.
+
+**Twelve rocks stand as twelve footprints, 2 to 5 blocks apart.** A big flat rock lies on the forecourt west of the
+gate, three rounded ones stand in a cluster on the valley, two flank the cave under's mouth and one the cave climb's.
+Scree lies at both walls' feet, and two rounded rocks stand on the crag and on the hill east of the spawn. No rock
+is nearer a path than 2, and no trunk nearer than 3.
+
+**The clouds stand 20 over the highest ground.** The peaks reach 79, so every base is at y 99 or over; the lowest
+was at 92, the cloud the author found low. The finish's volume is 124 high so the clouds fit.
+
+**The three records read clean.** The provenance holds 1 destroyable, 110 columns of box, 194 of houses, 257 of
+boulders and 68 trunks. No path-coloured block lies on a column a structure or prop holds, and none on a house's
+eaves. The route record holds the road, the ten branches and the hamlet's five paths, and both caves' courses and
+the stair as underground routes.
+
+**The crag walk's path is a walkable way up from the road's end, 78 blocks round the spawn cliff's north end.** No
+step on it is over a block. It is the defenders' side of the crag; the attackers' way up stays the two caves.
+
 ## What the package lacked
 
 **A stair cannot come out onto open ground at its top.** `volume/held.py`'s `HeldSpace.aprons` reads a gate's floor

@@ -45,7 +45,7 @@ def _index(X, Z, p):
 
 
 def find(H, X, Z, start, goal, max_grade=0.15, cell=3, reach=4, turn=6.0, climb=2.0, steep=40.0, water=None,
-         bridge=6.0, avoid=None, prefer=None, reuse=0.35, goals=None):
+         bridge=6.0, avoid=None, prefer=None, reuse=0.35, goals=None, max_step=None):
     """The cheapest route from start to goal (world (x, z)), or to the nearest cell of `goals` (a mask): a list of
     world points, start first, through nodes `cell` blocks apart. Returns None when nothing reaches.
 
@@ -54,7 +54,8 @@ def find(H, X, Z, start, goal, max_grade=0.15, cell=3, reach=4, turn=6.0, climb=
     and falls over on the way, steeply more for a grade past `max_grade`, and `turn` for a turn about, less for a
     smaller one: so a route that cannot climb straight runs long legs joined by hairpins rather than zig-zagging.
     Water costs `bridge` a block, or is refused with bridge=None; `avoid` is refused; ground in `prefer` (roads
-    already laid) costs `reuse` of what it would."""
+    already laid) costs `reuse` of what it would. `max_step` refuses a step that rises or falls more than that
+    between neighbouring blocks along it: a painted path changes no height, so it must not climb a wall."""
     sx, sz = H.shape
     xs, zs = np.arange(0, sx, cell), np.arange(0, sz, cell)
     nx, nz = len(xs), len(zs)
@@ -96,6 +97,9 @@ def find(H, X, Z, start, goal, max_grade=0.15, cell=3, reach=4, turn=6.0, climb=
         c = L * (1 + (bridge - 1) * wet.mean()) if wet.any() else L
         if dry.sum() >= 2:
             hd = h[dry]
+            if max_step is not None and np.abs(np.diff(hd)).max() > max_step:
+                cache[key] = None
+                return None
             g = abs(hd[-1] - hd[0]) / L
             rough = float(np.abs(np.diff(hd)).sum()) - abs(hd[-1] - hd[0])
             c += L * climb * g + climb * rough

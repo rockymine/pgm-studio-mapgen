@@ -145,6 +145,40 @@ walls' feet; the forecourt stays open, the ground the gates face.
 **Each half has 50 trees, 10% of its grass covered and three biomes.** They are 14 tall spruces, 35 small and a pine.
 The grass is under fern, grass and flowers, and the biomes are Plains, Forest and Extreme hills.
 
+## Paths between the halls, the hills and the wool rooms
+
+**The author found the map short of paths joining the halls, the hilltops and the wool rooms.** The finish plan's
+`paths` key now joins them, laid by `scenery.finish.lay_paths` before the paint. Each branch is found by
+`routes.find` over the finished tops with no step over a block, and painted in the theme's small path set. The
+board, its checks and its readings are unchanged.
+
+| branch | length | heights | steepest step |
+|---|---|---|---|
+| the hall's gate, along the forecourt to the road | 54 | 29..31 | 1 |
+| the lane's gate, to the hall gate's path | 33 | 30 | 0 |
+| the shelf, up the back ramp to the spawn | 82 | 41..50 | 1 |
+| wool A's neck, along the shelf (2 wide) | 27 | 50 | 0 |
+| the ridge top over the hall (2 wide) | 30 | 50..58 | 1 |
+| wool B's neck, across the court to the road | 38 | 37..39 | 1 |
+| the east terrace, up the east ramp | 71 | 33..50 | 1 |
+
+**The miners' houses keep the hamlet's own paths, which leave the road at their start.** A branch from there would
+have been 0 blocks long, so the plan has none.
+
+**A path never paints over a house, a box or a wall.** The finish's provenance holds the wool rooms (244 columns),
+the defence walls on the surface (24), the houses (105), the rocks (90) and the trunks (38). No path-coloured block
+lies on any of them or on a house's eaves. The lane's defence wall stands under the shelf, so the shelf's ground
+over it stays the terrain's.
+
+**The hamlet's paths had been laid on the eaves.** `built.build.hamlet` paved at the heightmap, which over a
+roof's overhang is the roof, and the path's blocks lay on the eave's edge. It now paves the sited ground and keeps
+off every column a house's walls or roof hold, but for the two rows under the eave before its door.
+
+**The route record holds both kinds of route.** It has the road, the seven branches and the hamlet's three paths
+on the surface, and the lane's walk line and the stair as underground routes. No trunk stands nearer a path than
+3 and no rock nearer than 2. The clouds already stood more than 20 over the ridge's 58, and `clouds.clear` keeps
+them there.
+
 ## What the package lacked
 
 | where | gap | what the script did |
