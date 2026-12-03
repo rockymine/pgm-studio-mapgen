@@ -1,0 +1,26 @@
+map-dry finished in the dry theme; no world written
+slope raw, share of the land in each ten degrees: 0-9: 21%, 10-19: 30%, 20-29: 17%, 30-39: 12%, 40-49: 7%, 50-59: 7%, 60-69: 4%, 70-79: 3%, 80-89: 0%
+slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 22%, 10-19: 28%, 20-29: 18%, 30-39: 13%, 40-49: 8%, 50-59: 9%, 60-69: 2%, 70-79: 0%, 80-89: 0%
+cuts: red sand, orange clay and red sandstone under 24, coarse dirt and hardened clay to 40, hardened and stained clay above; soil 3 deep
+stripes: dirt cut on the raw slope 109 pieces, 402 one-wide columns, 2047 columns; smoothed, opened and patches under 12 dropped: 13 pieces, 0 one-wide columns, 1167 columns
+each stage's top columns by paint:
+  path            502 columns: road 100%
+  flat           2488 columns: grass 59%, dirt 2%, steep 39%
+  first pass      652 columns: grass 92%, dirt 5%, steep 3%
+  mesh           5205 columns: grass 67%, dirt 21%, steep 12%
+  painted path    201 columns: small path 100%
+  cave             24 columns: grass 50%, steep 50%
+the hamlet (one half; the board has it twice, turned): a waystation of four white-plastered houses on the outpost yard, at the ford where the road from the crossing meets the wash: a cistern house, a trader's, a stable and a watch house
+  cistern   7x5, 1 storey(s), heading 0, centre (22.5, 19), floor y 14 (ground rose 1 under it), door (22, 21, 's'); 3 from the road, 30 from a cave face, 99 from water: the cistern house on the yard's gap side, its door onto the yard
+  trader    9x6, 2 storey(s), heading 0, centre (29, 17.5), floor y 14 (ground rose 1 under it), door (29, 19, 's'); 2 from the road, 36 from a cave face, 99 from water: the trader's, the largest, on the yard's gap side, its door onto the yard
+  stable    7x5, 1 storey(s), heading 90, centre (17.5, 28), floor y 14 (ground rose 1 under it), door (19, 28, 'e'); 0 from the road, 20 from a cave face, 99 from water: the stable on the yard's west, door east onto the yard
+  watch     7x5, 2 storey(s), heading 0, centre (33, 30.5), floor y 14 (ground rose 4 under it), door (33, 28, 'n'); 0 from the road, 33 from a cave face, 99 from water: the watch house above the street, looking down the wash, door to the street
+  paths: 4 of 4 branches found (routes.network, width 3), 79 columns paved in sandstone, smooth sandstone and sand
+trees (one half): 23; by kind {'acacia': 10, 'olive': 13}; by place {'forest': 5, 'fringe': 6, 'copse': 11, 'shore': 0, 'knoll': 1}
+  the forest: 902 columns on the west table mountain's slopes (x -66..-24, z 36..70), 11 trees in it, one per 82 columns (12 a thousand); clearings at [(-51, 60)], 81 columns; props [('log pile', -51, 60), ('stump', -51, 64), ('stump', -51, 57), ('stump', -54, 59)]
+  copse centres [(-20, 14), (-36, 14), (64, 32), (42, 58), (66, 66), (-54, 20), (20, 40)]; spacing by DR-CLAIM: trunks at least the larger crown apart
+ground cover (one half): 4963 eligible grass columns; 220 in and by the forest (grass 3, dead bush 2), 316 on the open ground (dead bush 3, grass 2): 10.8% covered; two-block plants 0; flowers 0 in 0 fields of two kinds each
+biomes (columns, one half): Savanna 7363, Mesa 2992, River 13; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+clouds: 4 cumulus over the whole board at [(-70, -40, 84), (70, -10, 86), (-70, 30, 82), (70, 60, 85)] (x, z, y of the base), 4048 wool blocks, three quarters of models.cumulus
+monument: columns within 11 of its centre (its disc and 4 more) with a trunk, a crown or a house over the ground: 0
+monument 2: columns within 11 of its centre (its disc and 4 more) with a trunk, a crown or a house over the ground: 2 [(34, 20), (37, 27)]

@@ -180,3 +180,42 @@ built only for the wool would not need the depth that GO1 and GO4 force here.
 the first pass on each side of a branch separately now, so the land beside the main road at the branch to
 the wool lane no longer rises across it. Steps of 2+ fell from 340 to 338, GO1 went from 3.18 (140 over 44)
 to 3.20 (141 over 44), and WL13 from 109 to 107; the numbers above are the rebuilt board's.
+
+## Finished
+
+**The hybrid is finished in the temperate theme, and its own checks read as before.** `scripts/finish_hybrid.py`
+builds `boards/map-hybrid.json` afresh, finishes a copy of step 8b with the plan in `boards/finish/map-hybrid.json`,
+and appends the board's checks and readings to `renders/maps/hybrid-finished/finish.txt`. They match
+`renders/maps/hybrid/checks.txt` line for line from the cave cover on.
+
+**Temperate was chosen because the dressing notes ask for its pieces.** A herders' hamlet on paths, spruce copses as
+cover and grey scree are what it carries. The board's heights run from 12 to 46, so snowy peaks would whiten only
+the west mountain, and a dry theme thins its trees to 0.7, where the trees here are the monument's cover.
+
+**What the finish placed, one half:**
+
+| piece | where | what came out |
+|---|---|---|
+| houses by the branch | south of the road branch west of the monument, and one west of the main path | byre, inn and cottage, floors 15-18; the inn, nearest, stands about 5 blocks off the monument's flat |
+| houses by the spawn | a lodge up the slope west of it, a store on its east side | floors 26 and 27, paths to both |
+| paths | `routes.network` from each hamlet's start | 5 of 5 branches, 337 columns paved |
+| trees | copses on the east ridge's foot, the west slope south of the mouth, behind the hall and the spawn | 27 trees in ten copses and one on the knoll |
+| rocks | a boulder and a slab at the cave mouth, five scree stones at the stepped cliff's foot, two on the shelf | 9 rocks, laid by stepwise's own `place_rocks` on the finish's copy |
+| boxes | the wool room and the hall | built by `volume.held.detail`, the lime wool on the room's floor |
+| cover, biomes, clouds | the theme's | 8.1% of the open grass covered, 99 flowers in 7 fields, four cumulus |
+
+**The east ridge holds copses, not a forest.** `trees.forest_area` keeps only pieces of 120 columns under 42
+degrees, and the ridge's foot outside the monument's keep has about 50. Three copses stand there instead, on the
+monument's east side as its cover.
+
+**The shelf's second rock moved 4 blocks off the stray 4-step it was meant for.** The rocks keep 2 apart, and the
+first shelf rock stood within 2 of it, so it was stepped away to (-27, 82).
+
+**Four things needed work-rounds in the script.** `scenery.finish.dress` sites one hamlet, so the script's own
+`dress` sites several. The box walls reach the paint as ground and `held.detail` writes only into air, so they are
+cleared first. `rocks.place_rocks` fails when a rock lays no blocks, which a rock on a path does, and when it lays
+only one rock. The slope at a cut edge reads against the void, so every edge column painted as stone until
+`level_past_edges` gave the void its nearest land's height.
+
+**Pictures:** `iso-se.png` and `iso-sw.png` the whole board with the biome tint, `iso-se-bare.png` without cover
+and clouds, and close views of the branch hamlet, the spawn, the cave mouth, the hall and the wool room.

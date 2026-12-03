@@ -1,0 +1,66 @@
+{
+ "board": "map-isles",
+ "notes": "Where the isles map's finish stands, in a mixed theme (temperate below, snow on the east mountain's peaks; map_isles.py makes it from the temperate and snowy themes): a miners' row of two houses on the walked level south of the mine head, copses on the west front ridge, the back of the main island and each wool island, scree at the mountain's south foot and a rock on the west ridge, clouds over the long edges and two low off the wool islands' outer sides. Read off the drawn half's height map (x -40..39, z 0..72); the gap is z 0..7. `hamlets`, `rocks` and `boxes` are finish_hybrid.py's keys.",
+ "title": "map-isles finished",
+ "seed": 5151,
+ "boxes": true,
+ "hamlets": [
+  {
+   "says": "a miners' row of two houses on the walked level south of the mine head, on the path from the branch to its door",
+   "start": [1, 41],
+   "houses": [
+    ["office", 7.5, 33, 0, 7, 5, 1, 1, "south of the mine head's branch, door toward it (+z)"],
+    ["bunkhouse", 9.5, 25, 0, 7, 5, 2, 1, "the row's second, toward the mountain's south foot, door +z"]
+   ]
+  }
+ ],
+ "copses": [[-12, 22], [-12, 30], [-13, 50], [-32, 50], [8, 62], [-4, 18], [15, 19], [-31, 48], [30, 47], [33, 52]],
+ "knoll": {"margin": 6},
+ "keep": {"spawn": 12, "seam": 12},
+ "no_trees": [[16, 30, 21, 56], [2, 38, 16, 50], [12, 54, 20, 62], [-37, 58, -30, 63], [30, 58, 37, 63]],
+ "rocks": {
+  "gap": 2,
+  "seed": 5200,
+  "items": [
+   {
+    "what": "scree",
+    "at": [15, 31],
+    "brush": {"size": 4, "height": 2, "smoothness": 2, "lie": true},
+    "why": "the mountain's south foot"
+   },
+   {
+    "what": "scree",
+    "at": [17, 27],
+    "brush": {"size": 3, "smoothness": 1},
+    "why": "the mountain's south foot"
+   },
+   {
+    "what": "ridge rock",
+    "at": [-17, 21],
+    "brush": {"size": 5, "smoothness": 1},
+    "why": "on the west front ridge's crest"
+   },
+   {
+    "what": "mouth rock",
+    "at": [11, 61],
+    "brush": {"size": 4, "height": 3, "smoothness": 2},
+    "why": "beside the lane's mouth, toward the spawn"
+   }
+  ]
+ },
+ "biomes": {"high_above": 45},
+ "clouds": {
+  "pad": 24,
+  "spots": [[-55, -40, 76, 0], [55, 20, 80, 1], [-55, 50, 78, 2], [-48, 62, 16, 3], [47, -63, 16, 3]]
+ },
+ "views": {
+  "ymin": 1,
+  "close": [
+   ["mine-head", [0, 34, 22, 64], "sw", 9],
+   ["mine-head-nw", [0, 34, 22, 64], "nw", 9],
+   ["west-isle", [-40, 42, -18, 72], "se", 8],
+   ["east-isle", [18, 38, 39, 72], "sw", 8],
+   ["spawn", [-18, 46, 6, 68], "se", 8]
+  ]
+ }
+}

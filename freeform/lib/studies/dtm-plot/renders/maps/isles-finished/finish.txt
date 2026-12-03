@@ -1,0 +1,34 @@
+map-isles finished in temperate with snowy peaks; no world written
+slope raw, share of the land in each ten degrees: 0-9: 23%, 10-19: 30%, 20-29: 19%, 30-39: 12%, 40-49: 9%, 50-59: 6%, 60-69: 2%, 70-79: 0%, 80-89: 0%
+slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 24%, 10-19: 30%, 20-29: 20%, 30-39: 14%, 40-49: 10%, 50-59: 2%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+cuts: grass under 30, dirt and coarse dirt to 45, stone above; soil 3 deep
+stripes: dirt cut on the raw slope 29 pieces, 85 one-wide columns, 393 columns; smoothed, opened and patches under 12 dropped: 7 pieces, 0 one-wide columns, 292 columns
+each stage's top columns by paint:
+  floor            12 columns: grass 50%, dirt 42%, steep 8%
+  path            445 columns: road 100%
+  flat            100 columns: grass 100%
+  first pass      412 columns: grass 100%
+  peaks           241 columns: grass 49%, dirt 46%, steep 6%
+  mesh           1201 columns: grass 85%, dirt 12%, steep 3%
+  cave             75 columns: grass 32%, dirt 40%, steep 28%
+  box             197 columns: grass 73%, steep 27%
+the hamlet (one half; the board has it twice, turned): a miners' row of two houses on the walked level south of the mine head, on the path from the branch to its door
+  office    7x5, 1 storey(s), heading 0, centre (7.5, 33), floor y 38 (ground rose 2 under it), door (7, 35, 's'); 0 from the road, 18 from a cave face, 99 from water: south of the mine head's branch, door toward it (+z)
+  bunkhouse 7x5, 2 storey(s), heading 0, centre (9.5, 25), floor y 36 (ground rose 4 under it), door (9, 27, 's'); 4 from the road, 26 from a cave face, 99 from water: the row's second, toward the mountain's south foot, door +z
+  paths: 2 of 2 branches found (routes.network, width 3), 97 columns paved in mushroom cap, granite and hardened clay
+trees (one half): 15; by kind {'tiny-spruce': 8, 'tall-spruce': 7}; by place {'forest': 0, 'fringe': 0, 'copse': 15, 'shore': 0, 'knoll': 0}
+  copse centres [(-12, 22), (-12, 30), (-13, 50), (-32, 50), (8, 62), (-4, 18), (15, 19), (-31, 48), (30, 47), (33, 52)]; spacing by DR-CLAIM: trunks at least the larger crown apart
+ground cover (one half): 1523 eligible grass columns; 0 in and by the forest (fern 5, grass 3, large fern 1), 105 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 6.9% covered; two-block plants 9; flowers 22 in 6 fields of two kinds each
+biomes (columns, one half): Plains 2635, Forest 2632, Ice mountains 560, River 13; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+snow (one half): 180 columns under smooth snow above y 45 (bent by noise); 0 layers on the crowns
+clouds: 5 cumulus over the whole board at [(-55, -40, 76), (55, 20, 80), (-55, 50, 78), (-48, 62, 16), (47, -63, 16)] (x, z, y of the base), 5118 wool blocks, three quarters of models.cumulus
+rocks laid on the finish's copy of step 8b (stepwise's place_rocks, the board untouched):
+  scree at (15,31), the mountain's south foot; laid with -a to the ground's 51 degrees; 1 stray blocks trimmed: 48 blocks, 19 columns, top +2 over the ground, thickest column 4, ground relief round it 10
+  scree at (18,26), the mountain's south foot; moved 1 to keep apart: 43 blocks, 19 columns, top +2 over the ground, thickest column 4, ground relief round it 47
+  ridge rock at (-17,21), on the west front ridge's crest; 1 stray blocks trimmed: 148 blocks, 40 columns, top +3 over the ground, thickest column 7, ground relief round it 43
+  mouth rock at (11,61), beside the lane's mouth, toward the spawn: 31 blocks, 20 columns, top +2 over the ground, thickest column 2, ground relief round it 7
+  4 rocks stand as 4 separate footprints; nearest neighbours 2 to 15 (median) blocks apart
+box mine head: detailed by volume.held.detail (room), 307 blocks changed
+box west wool room: detailed by volume.held.detail (room), 188 blocks changed; the lime wool at (-34, 37, 66)
+box east wool room: detailed by volume.held.detail (room), 188 blocks changed; the yellow wool at (34, 40, 66)
+mine head detailed: grammar.rules.dress laid foundry's edge face on 17 wall columns facing ['n', 's', 'w']; built.facade.extrude poured a headframe 3 x 3 from y 46 to 52 at (11, 44); 146 blocks changed

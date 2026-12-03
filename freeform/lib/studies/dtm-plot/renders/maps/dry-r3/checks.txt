@@ -1,0 +1,54 @@
+  painted path from (2, 13) to (-8, 56): 146 columns, height 11..17, biggest step 1
+  painted path from (37, 25) to (51, 32): 44 columns, height 13..16, biggest step 1
+painted path columns: 190
+landforms fed to the mesh: 233 points added at up to 12 over the mesh, 0 mesh points on open ground given way
+rock over the courses: 0 mesh points added; under laid ground, short of cover at 0 points []
+undersides: 7472 blocks cut under the land
+single-block spikes and pits evened: 1
+carved 917 blocks
+cave working: 25 blocks long, clear height over the floor least 4 (median 4, under 3 at 0 blocks), width 3.6-4.3, rock over the roof least 4 outside the mouths, holes to the sky 0, nearest the board's side 7, steepest floor 1 in 2.2, turn per 10 blocks median 86 degrees
+columns whose top the carving lowered (the mouths included): 9
+mouth C1 (wall, the old working's mouth at the canyon's east foot, under the mesa): 17 from the monument
+mouth C2 (shaft, the working's shaft on the mesa top, 10 from the monument): 10 from the monument
+before the rocks:
+  mouth C1 (foot 17): the way in walkable
+the land without its rocks: steps of 2+ 817, steps of 4+ 182
+steps of 2+ 825, steps of 4+ 190, slim strips 11, water 0
+the facing edges across the 18-block gap: 23 places differ from their turned copy by 1+, 4 by 2+, worst 2; the road: 2 of 4 columns go on across
+the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-72, -9, 71, 8)]
+road 2: 18 blocks, too short to measure its turns
+road 3: turn per 10 blocks median 6.6 (p75 10.2, p90 12.4), changes side 0.0 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+the road: turn per 10 blocks median 6.3 (p75 9.2, p90 11.4), changes side 1.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+blocks of a branch's first pass given back from the path's stage to the first pass's: 4636
+steps of 4+ by where they stand: designed faces 171, landform cliffs 7, elsewhere 4 [(32, 45, 4), (32, 46, 4), (32, 46, 4), (33, 44, 5)]
+landform butte at [-50, 54]: steepest step 4, top 33, columns of 3+ steps 30
+landform butte at [-62, 32]: steepest step 3, top 27, columns of 3+ steps 3
+landform butte at [66, 46]: steepest step 2, top 26, columns of 3+ steps 0
+objectives: Spawn , Spawn , Destroyable red-monument, Destroyable blue-monument, Destroyable red-monument-2, Destroyable blue-monument-2
+objectives' own checks: none wrong
+monument red-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument blue-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument red-monument-2: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument blue-monument-2: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+walked with the build zone bridged (feet 12..16; the land's edge at the gap is 11..14 high)
+monument red-monument (red-team):
+  GO4 monument to its team's nearest spawn: 45, band 40-90, holds (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.18, band 3.0-4.0, holds (LayoutRules.cs:325) [143 over 45]
+  GO2 between two monuments of one team: 52, band 35-65, holds (LayoutRules.cs:332)
+  GO3 monument to an enemy monument: 104, band 85-150, holds (LayoutRules.cs:339)
+monument blue-monument (blue-team):
+  GO4 monument to its team's nearest spawn: 45, band 40-90, holds (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.18, band 3.0-4.0, holds (LayoutRules.cs:325) [143 over 45]
+  GO2 between two monuments of one team: 52, band 35-65, holds (LayoutRules.cs:332)
+  GO3 monument to an enemy monument: 104, band 85-150, holds (LayoutRules.cs:339)
+monument red-monument-2 (red-team):
+  GO4 monument to its team's nearest spawn: 39, band 40-90, FAILS (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.95, band 3.0-4.0, holds (LayoutRules.cs:325) [154 over 39]
+  GO2 between two monuments of one team: 64, band 35-65, holds (LayoutRules.cs:332)
+  GO3 monument to an enemy monument: 121, band 85-150, holds (LayoutRules.cs:339)
+monument blue-monument-2 (blue-team):
+  GO4 monument to its team's nearest spawn: 39, band 40-90, FAILS (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.95, band 3.0-4.0, holds (LayoutRules.cs:325) [154 over 39]
+  GO2 between two monuments of one team: 64, band 35-65, holds (LayoutRules.cs:332)
+  GO3 monument to an enemy monument: 121, band 85-150, holds (LayoutRules.cs:339)
+spawn to the enemy spawn, bridged: 165

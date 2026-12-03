@@ -1,0 +1,58 @@
+rock over the courses: 4 mesh points added; under laid ground, short of cover at 1 points [('lane', 19, 53, 1)]
+cover over the buried roofs: 0 mesh points added; under laid ground, short of cover at 0 points []
+undersides: 72033 blocks cut under the land
+single-block spikes and pits evened: 8
+carved 773 blocks
+cave lane: 21 blocks long, clear height over the floor least 0 (median 0, under 3 at 15 blocks), width 3.6-4.3, rock over the roof least 3 outside the mouths, holes to the sky 0, nearest the board's side 13, steepest floor 1 in 2.8, turn per 10 blocks median 44 degrees
+columns whose top the carving lowered (the mouths included): 9
+mouth L1 (wall, the lane's mouth on the mountain's back, toward the east island's bridge): 17 from the wool slot 2
+before the rocks:
+  mouth L1 (foot 40): the way in walkable
+the land without its rocks: steps of 2+ 140, steps of 4+ 50
+boxes opened: 462 blocks
+steps of 2+ 140, steps of 4+ 50, slim strips 4, water 0
+the facing edges across the 16-block gap: 9 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 2 of 4 columns go on across
+the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-16, -8, 15, 7)]
+road 2: 8 blocks, too short to measure its turns
+road 3: 15 blocks, too short to measure its turns
+the road: turn per 10 blocks median 40.6 (p75 57.8, p90 76.5), changes side 3.6 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+steps of 4+ by where they stand: box walls 45, the cave mouth 4, elsewhere 1 [(9, 50, 4)]
+island 1 (): 256 columns, ground 35..41, underside 22..32, thickest 15
+island 2 (): 282 columns, ground 38..44, underside 25..36, thickest 15
+the main island: 2145 columns, underside 15..48
+box mine head (room): 7 x 9 x 9 at x 7..13, z 40..48, floor 37, roof 45; held: 604 of its blocks taken by the land before the hollowing, 0 of 245 inside the walls solid at the end
+  roof open: ground over the roof at 0 columns inside the walls
+  door front: 2 blocks shut it, e.g. [(4, 38, 44), (4, 38, 45)] 3 deep; ground in front at the floor
+  door back to the cave: 1 blocks shut it, e.g. [(15, 38, 45)] 3 deep; ground in front off the floor by [-38] at 2 columns
+box west wool room (room): 7 x 7 x 6 at x -37..-31, z 61..67, floor 36, roof 41; held: 477 of its blocks taken by the land before the hollowing, 0 of 100 inside the walls solid at the end
+  roof open: ground over the roof at 0 columns inside the walls
+  door back: open 3 deep; ground in front at the floor
+box east wool room (room): 7 x 7 x 6 at x 31..37, z 59..65, floor 39, roof 44; held: 601 of its blocks taken by the land before the hollowing, 0 of 100 inside the walls solid at the end
+  roof open: ground over the roof at 0 columns inside the walls
+  door back: open 3 deep; ground in front at the floor
+loft clicks: 86; inside a box 0; more than 2 outside the land 1, e.g. [(np.float64(22.69), np.float64(57.86))]
+box mine head: 0 of its blocks from its floor to its roof taken by the land before the hollowing
+box west wool room: 0 of its blocks from its floor to its roof taken by the land before the hollowing
+box east wool room: 0 of its blocks from its floor to its roof taken by the land before the hollowing
+mine head detailed: grammar.rules.dress laid foundry's edge face on 17 wall columns facing ['n', 's', 'w']; built.facade.extrude poured a headframe 3 x 3 from y 46 to 52 at (11, 44); 146 blocks changed
+objectives: Spawn red-team, Spawn blue-team, Wool blue-team, Wool red-team, Wool blue-team, Wool red-team
+objectives' own checks: none wrong
+build zones: over the gap [(-16, -8, 15, 7)]; the void bridges of this half (islands.zones) [(20, 40, 27, 44), (-28, 43, -20, 47)], turned [(-28, -45, -21, -41), (19, -48, 27, -44)]; walked with MoveRules.build, feet 34..53
+the crossing is the main path at the land's edge, [(0, 34, 9), (-1, 34, -10)]
+wool lime (kept by red-team, captured by blue-team):
+  WL13 spawn to its team's nearest wool: 46, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 91, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 64, band at least 59, holds (LayoutRules.cs:242)
+wool magenta (kept by blue-team, captured by red-team):
+  WL13 spawn to its team's nearest wool: 46, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 91, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 64, band at least 59, holds (LayoutRules.cs:242)
+wool yellow (kept by red-team, captured by blue-team):
+  WL13 spawn to its team's nearest wool: 52, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 93, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 59, band at least 59, holds (LayoutRules.cs:242)
+wool orange (kept by blue-team, captured by red-team):
+  WL13 spawn to its team's nearest wool: 52, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 93, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 59, band at least 59, holds (LayoutRules.cs:242)
+without the bridges: spawn to the enemy spawn None; red's spawn to its own wools [None, None]
