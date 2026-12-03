@@ -44,11 +44,11 @@ the finish (renders .../finish/paint.txt):
     smokehouse 7x5, 1 storey(s), heading 0, centre (21, 36.5), floor y 13 (ground rose 1 under it), door (21, 34, 'n'); 16 from the road, 99 from a cave face, 11 from water: the green's south side, door north onto it
     net shed  7x5, 1 storey(s), heading 90, centre (15.5, 27), floor y 13 (ground rose 2 under it), door (17, 27, 'e'); 13 from the road, 99 from a cave face, 1 from water: by the path from the causeway, door east onto the green
     cottage   7x5, 2 storey(s), heading 0, centre (13, 36), floor y 14 (ground rose 2 under it), door (13, 34, 'n'); 9 from the road, 99 from a cave face, 11 from water: a fisher's cottage up the bank west of the green, door north toward the water
-    paths: 5 of 5 branches found (routes.network, width 3), 89 columns paved in coarse dirt, spruce planks and dirt
+    paths: 5 of 5 branches found (routes.network, width 3), 72 columns paved in coarse dirt, spruce planks and dirt
   trees (one half): 43; by kind {'tall-spruce': 12, 'tiny-spruce': 28, 'large-pine': 3}; by place {'forest': 15, 'fringe': 13, 'copse': 11, 'shore': 3, 'knoll': 1}
     the forest: 1589 columns on the long slope from the monument's level to the back east corner (x 14..46, z 56..117), 28 trees in it, one per 57 columns (18 a thousand); clearings at [(28, 67), (36, 88)], 130 columns; props [('log pile', 28, 67), ('stump', 30, 63), ('stump', 32, 68), ('stump', 31, 66), ('log pile', 36, 88), ('stump', 33, 88), ('stump', 34, 85), ('stump', 38, 91)]
     copse centres [(-30, 24), (-12, 32), (-14, 66), (-36, 70), (-28, 94), (40, 40), (-40, 48)]; spacing by DR-CLAIM: trunks at least the larger crown apart
-  ground cover (one half): 4179 eligible grass columns; 341 in and by the forest (fern 4, grass 2), 242 on the open ground (grass 6, fern 2): 14.0% covered; two-block plants 0; flowers 0 in 0 fields of two kinds each
+  ground cover (one half): 4180 eligible grass columns; 341 in and by the forest (fern 4, grass 2), 242 on the open ground (grass 6, fern 2): 13.9% covered; two-block plants 0; flowers 0 in 0 fields of two kinds each
   biomes (columns, one half): Ice plains 1985, Cold taiga 4708, Ice mountains 2319, Frozen river 2080; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
   snow (one half): 4009 columns under smooth snow above y 14 (bent by noise); 1724 layers on the crowns
   clouds: 5 cumulus over the whole board at [(-50, -92, 88), (49, -34, 92), (-49, 30, 90), (50, 92, 86), (2, -4, 94)] (x, z, y of the base), 5141 wool blocks, three quarters of models.cumulus

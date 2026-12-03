@@ -3219,3 +3219,68 @@ class ShapedGround(unittest.TestCase):
         h[1, 1] = 10
         s = CK.steps_apart(h, np.zeros((10, 10), bool), cv.designed, fault=4)
         self.assertEqual((s["designed4"], s["stray4"], len(s["faults"])), (4, 4, 4))
+
+
+class Provenance(unittest.TestCase):
+    """The three records: the last claim wins, paint lands only on the terrain, a found path never climbs a wall."""
+
+    def _cols(self):
+        from pgmvox.core import provenance as PV
+        n = 40
+        top = np.full((n, n), 10)
+        top[:, 20:] = 18                                     # a wall 8 high across the middle, z 20
+        top[5:9, 22:26] = 18
+        has = np.ones((n, n), bool)
+        z = np.zeros((n, n), bool)
+        road = z.copy()
+        road[30:34, :20] = True                              # a road on the low side
+        c = dict(top=top, has=has, wet=z, road=road, small=z, rocky=z, flats=z, cave_face=z,
+                 top_stage=np.zeros((n, n), int))
+        p = PV.Provenance(n, n)
+        p.claim(has, PV.GROUND)
+        c["prov"] = p
+        return c, PV
+
+    def test_last_claim_wins_and_paint_targets_ground(self):
+        c, PV = self._cols()
+        p = c["prov"]
+        p.claim_rect(2, 2, 6, 6, PV.STRUCTURE, "house", "a")
+        p.claim_cells([(4, 4)], PV.PROP, "tree", "t")
+        self.assertEqual(p.pass_at(4, 4), PV.PROP)
+        self.assertEqual(p.owner_at(3, 3), ("house", "a"))
+        self.assertFalse(p.ground()[3, 3])
+        self.assertTrue(p.taken()[4, 4] and p.taken()[3, 3])
+
+    def test_path_network_steps_and_stamps(self):
+        from pgmvox.scenery import finish as FIN
+        c, PV = self._cols()
+        c["prov"].claim_rect(10, 4, 16, 10, PV.STRUCTURE, "house", "h")
+        spec = {"places": {"a": [12, 2], "b": [12, 14], "up": [12, 30]}, "wander": 1.5, "max_step": 1,
+                "branches": [["low", "a", "network"], ["high", "up", "network"]]}
+        res = FIN.path_network(c, spec, x0=0, z0=0)
+        low, high = res["branches"]
+        self.assertTrue(low["found"])
+        self.assertFalse(high["found"])                      # the wall is 8: no way under a step of 1
+        self.assertEqual(int((res["small"] & c["prov"].taken()).sum()), 0)
+        self.assertLessEqual(low["steepest"], 1)
+
+    def test_plaza_is_level_and_irregular(self):
+        from pgmvox.scenery import finish as FIN
+        c, PV = self._cols()
+        m = FIN.plaza(c, (12, 12), radius=6, rough=0.4, seed=3)
+        self.assertTrue(m[12, 12])
+        self.assertTrue((c["top"][m] == 10).all())
+        edge = m & ~ndimage.binary_erosion(m)
+        ii, kk = np.nonzero(edge)
+        d = np.hypot(ii - 12, kk - 12)
+        self.assertGreater(d.max() - d.min(), 1.5)           # not a disc: its rim is not one distance out
+
+    def test_route_record_standoff(self):
+        c, PV = self._cols()
+        r = PV.RouteRecord(40, 40)
+        r.add("p", [(10, z) for z in range(0, 20)])
+        r.add("cave", [(1, 5, 1), (2, 5, 2)], kind="underground", claims_ground=False)
+        self.assertTrue(r.standoff("tree")[12, 5] and not r.standoff("tree")[13, 5])
+        self.assertTrue(r.standoff("boulder")[11, 5] and not r.standoff("boulder")[12, 5])
+        self.assertFalse(r.mask("surface")[1, 1])
+        self.assertTrue(r.mask("underground")[1, 1])

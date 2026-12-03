@@ -31,6 +31,7 @@ sys.path.insert(0, LIB)
 os.environ.setdefault("PGM_STUDIO_ROOT", "/home/user/rockymine/pgm-studio")   # the corpus's trees load offline
 
 from pgmvox.built import build as BB  # noqa: E402
+from pgmvox.core import provenance as PV  # noqa: E402
 from pgmvox.core.blocks import B  # noqa: E402
 from pgmvox.ground import arceon as A  # noqa: E402
 from pgmvox.ground import stepwise as S  # noqa: E402
@@ -77,6 +78,46 @@ def level_past_edges(c):
     return dict(c, top=np.where(c["has"], c["top"], c["top"][ii, kk]))
 
 
+def held_mask(bd, shape, x0, z0):
+    """The columns the board's held boxes stand on, one block round: what a path is routed round."""
+    m = np.zeros(shape, bool)
+    for b in bd["boxes"]:
+        for x, z in HeldBox(b).cols():
+            i, k = x - x0, z - z0
+            if 0 <= i < shape[0] and 0 <= k < shape[1]:
+                m[i, k] = True
+    return m
+
+
+def record_underground(routes, bd):
+    """The board's carved routes in the route record beside the surface paths: each cave passage's course (its
+    floor line a block a point) and each space whose floor is a walk line (`floor.along`) or a stair (`from`, `to`
+    at its well's middle). Returns how many were added."""
+    from pgmvox.ground.stepwise import caves as CV
+    n = 0
+    if bd.get("caves"):
+        cs = CV.courses(bd["caves"], bd["seeds"]["courses"])
+        for nm in cs:
+            rows, length = CV.course(cs, nm, 1.0)
+            routes.add(f"cave {nm}", [(round(x), round(y), round(z)) for x, y, z, *_r in rows], kind="underground",
+                       claims_ground=False, length=float(length), ends=tuple(cs[nm].get("mouths", ())))
+            n += 1
+    for s in bd.get("spaces", []):
+        fl = s.get("floor")
+        if isinstance(fl, dict) and fl.get("along"):
+            pts = fl["along"]
+            routes.add(f"space {s['name']}", [tuple(int(round(v)) for v in p) for p in pts], kind="underground",
+                       claims_ground=False, line=[(p[0], p[2]) for p in pts])
+            n += 1
+        elif s.get("kind") == "stair":
+            xs, zs = [p[0] for p in s["outline"]], [p[1] for p in s["outline"]]
+            cx, cz = round(sum(xs) / len(xs)), round(sum(zs) / len(zs))
+            routes.add(f"space {s['name']}", [(cx, s["from"], cz), (cx, s["to"], cz)], kind="underground",
+                       claims_ground=False)
+            n += 1
+    return n
+
+
 def boxes(w, bd):
     """Every held box built by pgmvox's builders (`volume.held.detail`), the wool on a wool room's floor."""
     out = []
@@ -117,11 +158,14 @@ def dress(w, m, th, plan, places, rng):
         branches.update(br)
         foot |= ft
         paved |= pv
+    F.claim_houses(m, w, houses)
+    F.record_hamlet(m, w, branches, paved)
     F.keep_off(m, w, foot, paved, places, plan.get("keep"))
     if plan.get("no_trees"):                                 # boxes the plan keeps every trunk off
         for x0, z0, x1, z1 in plan["no_trees"]:
             m["tree_ok"][max(x0 - w.x0, 0):x1 - w.x0 + 1, max(z0 - w.z0, 0):z1 - w.z0 + 1] = False
     wd = F.woods(w, m, rng, th, plan)
+    F.claim_trees(m, w, wd["placed"])
     X, Z = w.grid()
     copse_mask = np.zeros(foot.shape, bool)
     for px, pz, crown, _name in wd["placed"]:
@@ -151,21 +195,35 @@ def finish(built, th, plan, out, sy=96, title=None, before_dress=None):
         lines += rocks(built, a, st, carved, plan["rocks"], plan["rocks"].get("seed", 1000))
     places = {k: tuple(v) for k, v in bd["places"].items()}
     names = {v: k for k, v in S.STAGE_ID.items()}
-    cols = F.columns(a, st, S.STAGE_ID)
+    cols = F.columns(a, st, S.STAGE_ID, origin=(box["x"][0], box["z"][0]))
+    held = held_mask(bd, cols["has"].shape, box["x"][0], box["z"][0])
+    cols, paths = F.lay_paths(cols, plan, places, box["x"][0], box["z"][0], keep=held)
+    if paths:
+        record_underground(cols["routes"], bd)
     ids, dat, m = F.paint(level_past_edges(cols), th)
     m["top"] = cols["top"]
     w = F.world(ids, dat, box["x"][0], box["z"][0], sy)
     if plan.get("boxes"):
         lines += boxes(w, bd)
+        for b_ in bd["boxes"]:
+            F.claim(m, w, HeldBox(b_).cols(), PV.STRUCTURE, "box", b_["name"])
     if before_dress:
         lines += before_dress(w, m) or []
     rng = np.random.default_rng(plan.get("seed", 1616))
     done = dress(w, m, th, plan, places, rng)
     wi, wdt, wb = F.half_turn(w)
-    sky_w, pad, cl = F.sky(w, wi, wdt, plan, th)
+    sky_w, pad, cl = F.sky(w, wi, wdt, plan, th, m)
     hs = plan.get("hamlets", [])
     plan_r = dict(plan, hamlet=dict(says="; ".join(h["says"] for h in hs))) if hs else plan
     lines = F.report(m, th, plan_r, done, cl, names, title or plan.get("title", bd["name"])) + lines
+    if paths:                                                # a plan with a path network reports the three records
+        roofs = np.zeros(m["has"].shape, bool)
+        for h in done["houses"]:
+            roofs |= h.get("roof", roofs)
+        planned = cols["small"] | cols["worn"] | done["paved"]
+        lines += paths["lines"] + F.paint_lines(w, m, th, planned, roofs) + m["routes"].lines(m["prov"]) \
+            + m["paint"].lines()
+    done["paths"] = paths
     if out:
         os.makedirs(out, exist_ok=True)
         F.pictures(out, w, sky_w, pad, wi, wdt, wb, th, plan, done["woods"]["forest"])

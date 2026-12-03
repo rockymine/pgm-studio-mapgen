@@ -14,7 +14,9 @@
   "rock": {"cell": 3, "blocks": [["STONE", 45], ["STONE:5", 35], ["COBBLE", 20]], "says": "stone, andesite and cobblestone"},
   "steep": {"cell": 3, "blocks": [["STONE", 50], ["STONE:5", 30], ["COBBLE", 20]], "says": "stone"},
   "dirt": {"cell": 2, "blocks": [["DIRT", 50], ["DIRT:1", 50]], "soil": ["DIRT", 3], "says": "dirt and coarse dirt"},
-  "grass": {"cell": 1, "blocks": [["GRASS", 1]], "soil": ["DIRT", 3], "says": "grass"}
+  "grass": {"cell": 1, "blocks": [["GRASS", 1]], "soil": ["DIRT", 3], "says": "grass"},
+  "worn": {"cell": 1, "blocks": [["DIRT", 50], ["DIRT:1", 50]], "soil": ["DIRT", 3],
+           "says": "worn ground, dirt and coarse dirt half and half"}
  },
  "trees": {
   "canopy": "tall-spruce", "gaps": "tiny-spruce", "canopy_apart": 13,

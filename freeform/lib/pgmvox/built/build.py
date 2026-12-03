@@ -897,7 +897,12 @@ def hamlet(w, houses, style, start, avoid=None, path=((B.STONE, 1),), path_weigh
     the ground under its footprint, read before any house was sited, and `site` levels the footprint two wider
     and eases the ground round it over two blocks, topped with `site_top` over `site_under`. The paths run from
     `start` to a block two in front of every door (`routes.network`, `width` wide, a node a block, round `avoid`
-    and the houses) and are paved with `path` by `path_weights`, two blocks of air over them.
+    and the houses) and are paved with `path` by `path_weights`, two blocks of air over them, on the sited ground.
+
+    A house wins over its path: no column its stamp holds (its walls and the roof over them) is paved, but for the
+    two rows under the eave before its door, so a path ends at the wall and never lies on an eave. Each house's
+    dict carries its `claim`, the footprint it claims as a structure in the board's provenance
+    (`core.provenance`), and `roof`, the columns its eaves overhang.
 
     `measure` {name: mask} adds each house's least distance to that mask as `to_<name>`. Returns (the houses as
     dicts, the network's branches {name: cells}, the footprints' mask, the paved mask)."""
@@ -906,20 +911,29 @@ def hamlet(w, houses, style, start, avoid=None, path=((B.STONE, 1),), path_weigh
     hm0 = w.heightmap()
     ground = lambda x, z: int(hm0[x - w.x0, z - w.z0])                                     # noqa: E731
     out, foot = [], np.zeros((w.sx, w.sz), bool)
+    held = np.zeros_like(foot)                       # every column a house's stamp holds: walls and roof over them
+    under = hm0.copy()                               # the ground, sited, under every roof: what a path is laid on
     for name, cx, cz, hd, L, W, n, door, why in houses:
         fr = Frame(cx, cz, hd)
         gs = [ground(x, z) for x, z in fr.cells(L, W)]
         floor = int(round(np.median(gs)))
+        before = w.heightmap()
         site(w, fr.cells(L + 2, W + 2), floor, ground, margin=2, fill=site_fill, top=site_top, under=site_under)
         hm = w.heightmap()
+        under = np.where(hm != before, hm, under)
         r = house(w, House(cx, cz, hd, L=L, W=W, floor=floor, storeys=n, style=style, door=door),
                   ground_at=lambda x, z, hm=hm: int(hm[x - w.x0, z - w.z0]))
         fm = np.zeros((w.sx, w.sz), bool)
         for x, z in r["footprint"]:
             fm[x - w.x0, z - w.z0] = True
         foot |= fm
+        hold = fm.copy()
+        for x, z in r["roof"].cells():
+            if 0 <= x - w.x0 < w.sx and 0 <= z - w.z0 < w.sz:
+                hold[x - w.x0, z - w.z0] = True
+        held |= hold
         h = dict(name=name, at=(cx, cz), heading=hd, size=(L, W), storeys=n, floor=floor, door=r["door"], why=why,
-                 rise=max(gs) - min(gs))
+                 rise=max(gs) - min(gs), claim=fm, roof=hold & ~fm)
         for k, mask in (measure or {}).items():
             h["to_" + k] = int(ndimage.distance_transform_edt(~mask)[fm].min()) if mask.any() else 99
         out.append(h)
@@ -936,11 +950,22 @@ def hamlet(w, houses, style, start, avoid=None, path=((B.STONE, 1),), path_weigh
     branches, _roads = RT.network(hm.astype(float), X, Z, places, width=width, max_grade=0.2, avoid=keep_off,
                                   water=None, cell=1, reach=3)          # short paths: a node a block
     paved = np.zeros_like(foot)
+    approach = np.zeros_like(foot)                   # under the eave before each door: the path reaches the door
+    for h in out:
+        if h["door"]:
+            x, z, face = h["door"]
+            dx, dz = {"n": (0, -1), "s": (0, 1), "e": (1, 0), "w": (-1, 0)}[face]
+            for j in (-1, 0, 1):
+                for s in (1, 2):
+                    i, k = x + s * dx + j * abs(dz) - w.x0, z + s * dz + j * abs(dx) - w.z0
+                    if 0 <= i < w.sx and 0 <= k < w.sz and not foot[i, k]:
+                        approach[i, k] = True
+    keep = (held & ~approach) | foot                 # a house wins over its path: the path ends at its wall
     for name, cells in branches.items():
         if not cells:
             continue
         x, z, _face = next(h["door"] for h in out if h["name"] == name)
         pts = RT.smooth(RT.simplify(cells)) + [(x, z)]
-        RT.pave(w, hm, X, Z, pts, width=width, surface=path, weights=path_weights, keep=foot, seed=seed, clear=2)
-        paved |= RT.footprint(X, Z, pts, width) & ~foot
+        RT.pave(w, under, X, Z, pts, width=width, surface=path, weights=path_weights, keep=keep, seed=seed, clear=2)
+        paved |= RT.footprint(X, Z, pts, width) & ~keep
     return out, branches, foot, paved

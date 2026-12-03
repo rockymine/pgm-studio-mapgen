@@ -37,7 +37,8 @@ The plan's keys, each optional unless the piece is wanted:
 | `knoll` | `{margin}`: the lone tree's knoll kept that far inside the volume's sides |
 | `keep` | `{monument, spawn, seam}`: no trunk within that many blocks of the place, or nearer the seam |
 | `biomes` | `{high_above, seed}`: the height over which the high biome lies |
-| `clouds` | `{spots: [[x, z, y, puff], ...], pad}` |
+| `clouds` | `{spots: [[x, z, y, puff], ...], pad, clear}`: `clear` holds every base that far over the highest ground |
+| `paths` | `{places, branches, width, max_grade, max_step, wander, plaza, ...}`: the painted path network (`lay_paths`) |
 | `views` | `{ymin, close: [[name, [x0, z0, x1, z1], corner, scale], ...]}` |
 """
 from __future__ import annotations
@@ -48,6 +49,7 @@ import numpy as np
 from scipy import ndimage as ndi
 
 from pgmvox.built import build as BB
+from pgmvox.core import provenance as PV
 from pgmvox.core.blocks import B
 from pgmvox.geom import noise
 from pgmvox.scenery import green as GR
@@ -65,11 +67,12 @@ def load_plan(path):
 
 
 # ---- the columns -----------------------------------------------------------------------------------------------
-def columns(a, st, stage_id, codes=None):
+def columns(a, st, stage_id, codes=None, origin=(0, 0)):
     """A staged block array read as the finish needs it. `a` holds the arceon codes (`ground.arceon`'s AIR,
     WATER, MONUMENT, SPAWN, MARK) and `st` the stage of every block, numbered by `stage_id`. The top is the highest
     ground that is not a rock, and a column's part is read from the stage of its top: the road (`path`), the
-    painted paths, the flat areas and the middle (no trees there), the cave mouths' faces."""
+    painted paths, the flat areas and the middle (no trees there), the cave mouths' faces. `prov` is the columns'
+    provenance as the stages record it (`core.provenance.Provenance.of_stages`), its corner at `origin`."""
     if codes is None:
         from pgmvox.ground import arceon as codes
     A = codes
@@ -83,10 +86,12 @@ def columns(a, st, stage_id, codes=None):
     I, K = np.meshgrid(np.arange(a.shape[0]), np.arange(a.shape[2]), indexing="ij")
     top_stage = st[I, top, K]
     water = a == A.WATER
-    return dict(ground=ground, rock=is_rock, water=water, top=top, has=has, top_stage=top_stage,
-                wet=water.any(axis=1), road=top_stage == sid["path"], small=top_stage == sid["painted path"],
-                rocky=is_rock.any(axis=1), flats=np.isin(top_stage, [sid["flat"], sid["middle"]]),
-                cave_face=top_stage == sid["cave"])
+    c = dict(ground=ground, rock=is_rock, water=water, top=top, has=has, top_stage=top_stage,
+             wet=water.any(axis=1), road=top_stage == sid["path"], small=top_stage == sid["painted path"],
+             rocky=is_rock.any(axis=1), flats=np.isin(top_stage, [sid["flat"], sid["middle"]]),
+             cave_face=top_stage == sid["cave"])
+    c["prov"] = PV.Provenance.of_stages(c, sid, *origin)
+    return c
 
 
 def columns_of_world(w, road=None, small=None, flats=None, ignore=(B.WATER, B.WATER_FLOW)):
@@ -98,9 +103,12 @@ def columns_of_world(w, road=None, small=None, flats=None, ignore=(B.WATER, B.WA
     has = ground.any(axis=1)
     top = np.where(has, ids.shape[1] - 1 - np.argmax(ground[:, ::-1, :], axis=1), 0)
     z = np.zeros(has.shape, bool)
+    prov = PV.Provenance(*has.shape, x0=w.x0, z0=w.z0)
+    prov.claim(has, PV.GROUND)
     return dict(ground=ground, rock=np.zeros_like(ground), water=water, top=top, has=has,
                 top_stage=np.zeros(has.shape, int), wet=water.any(axis=1), road=z if road is None else road,
-                small=z if small is None else small, rocky=z, flats=z if flats is None else flats, cave_face=z)
+                small=z if small is None else small, rocky=z, flats=z if flats is None else flats, cave_face=z,
+                prov=prov)
 
 
 # ---- the paint -------------------------------------------------------------------------------------------------
@@ -110,13 +118,20 @@ def paint(c, th, seed=160):
     (`terrain.slope_bands`); the stage decides only what is not ground: the road, the paths, the bed, the rocks."""
     sl = th["slope"]
     top, has = c["top"], c["has"]
-    other = c["wet"] | c["road"] | c["small"]
+    owned = c["prov"].ground() if "prov" in c else has          # painting targets only the terrain's columns
+    c = dict(c, small=c["small"] & owned)
+    worn = c.get("worn")
+    if worn is not None:
+        c["worn"] = worn = worn & owned & ~c["small"] & ~c["road"] & ~c["wet"]
+    other = c["wet"] | c["road"] | c["small"] | (worn if worn is not None else False)
     band, raw, deg, counts = T.slope_bands(top, has, sl["cuts"], sl["sigma"], sl.get("opening", 3),
                                            sl.get("min_patch", 12), keep=other)
     kind = np.array(sl["bands"], object)[band]
     kind[c["wet"]] = "bed"
     kind[c["road"]] = "road"
     kind[c["small"]] = "small path"
+    if worn is not None:
+        kind[worn] = "worn" if "worn" in th["sets"] else "dirt"
     shape = c["ground"].shape
     ids = np.zeros(shape, np.uint8)
     dat = np.zeros(shape, np.uint8)
@@ -133,7 +148,26 @@ def paint(c, th, seed=160):
         ids[wi, wtop[wi, wk], wk], dat[wi, wtop[wi, wk], wk] = TH.block(th["water_surface"])
     ids[:, 0, :] = 7
     m = dict(c, raw=raw, deg=deg, band=band, kind=kind, stripes=counts)
+    m["paint"] = paint_record(m, sl["bands"], worn)
     return ids, dat, m
+
+
+def paint_record(m, bands, worn=None):
+    """The paint record of the painted columns (`core.provenance.PaintRecord`): the finish by its band, the lake's
+    bed as a brush, the road and every painted path as a path by its route's name, the plaza as a brush."""
+    prov = m.get("prov")
+    x0, z0 = (prov.x0, prov.z0) if prov is not None else (0, 0)
+    pr = PV.PaintRecord(*m["has"].shape, x0=x0, z0=z0)
+    for j, b in enumerate(bands):
+        pr.paint(m["has"] & (m["band"] == j), "finish", b)
+    pr.paint(m["wet"], "brush", "bed")
+    pr.paint(m["road"], "path", "road")
+    pr.paint(m["small"], "path", "painted path")
+    for name, mask in m.get("path_marks", []):
+        pr.paint(mask & m["small"], "path", name)
+    if worn is not None:
+        pr.paint(worn, "brush", "plaza")
+    return pr
 
 
 def world(ids, dat, x0, z0, sy):
@@ -152,6 +186,8 @@ def keep_off(m, w, foot, paved, places, keep=None):
     keep = dict(dict(monument=14, spawn=16, seam=14), **(keep or {}))
     X, Z = w.grid()
     walked = m["road"] | m["small"] | paved
+    if m.get("worn") is not None:                    # a plaza is walked ground too
+        walked = walked | m["worn"]
     m["land"] = m["has"] & ~m["wet"]
     no = (m["flats"] | m["cave_face"] | m["rocky"] | walked | foot)
     ok = ((m["kind"] == "grass") | (m["kind"] == "dirt")) & m["land"] \
@@ -170,6 +206,301 @@ def keep_off(m, w, foot, paved, places, keep=None):
     m["cover_ok"] = (m["kind"] == "grass") & ~walked & ~ndi.binary_dilation(foot, iterations=1) & m["land"] \
         & (ndi.distance_transform_edt(~walked) >= 2)
     return m
+
+
+# ---- provenance: which pass holds a column ---------------------------------------------------------------------
+def claim(m, w, cells, pass_, kind, name):
+    """Claim world columns in the maps' provenance (`m["prov"]`, if there is one), its corner set to the world's.
+    A structure or a prop that stands as a volume takes the column from any painted path or worn ground: the
+    stroke ends where the stamp begins, and the stamp's blocks are what stands there."""
+    prov = m.get("prov")
+    if prov is None:
+        return 0
+    prov.x0, prov.z0 = w.x0, w.z0
+    n = prov.claim_cells(cells, pass_, kind, name)
+    _ends_at_stamps(m)
+    return n
+
+
+def _ends_at_stamps(m):
+    taken = m["prov"].taken()
+    for k in ("small", "worn"):
+        if m.get(k) is not None:
+            m[k] = m[k] & ~taken
+    if m.get("paint") is not None:                   # a stamp's column is textured by the stamp, not the paint
+        m["paint"].kind[taken] = -1
+        m["paint"].name[taken] = -1
+
+
+def record_hamlet(m, w, branches, paved):
+    """The hamlet's paths in the route record (a claiming surface route each, to its house's door) and their
+    columns in the paint record as a path named for the hamlet."""
+    if m.get("routes") is not None:
+        for name, cells in branches.items():
+            if cells:
+                m["routes"].add(f"hamlet: {name}", [(int(round(x)), int(round(z))) for x, z in cells], width=3,
+                                ends=("hamlet", name))
+    if m.get("paint") is not None and paved is not None:
+        m["paint"].paint(paved & ~m["prov"].taken() if m.get("prov") is not None else paved, "path", "hamlet")
+
+
+def claim_houses(m, w, houses):
+    """Each house's footprint (`built.build.hamlet`'s `claim`) as a structure in the provenance."""
+    prov = m.get("prov")
+    if prov is None:
+        return
+    prov.x0, prov.z0 = w.x0, w.z0
+    for h in houses:
+        if h.get("claim") is not None:
+            prov.claim(h["claim"], PV.STRUCTURE, "house", h["name"])
+    _ends_at_stamps(m)
+
+
+def claim_trees(m, w, placed):
+    """Each trunk's column as a prop, a tree, in the provenance."""
+    for x, z, _c, name in placed:
+        claim(m, w, [(x, z)], PV.PROP, "tree", name)
+
+
+# ---- the painted path network ----------------------------------------------------------------------------------
+PATHS = dict(width=3, max_grade=0.3, max_step=1, wander=2.5, wander_length=14, cell=2, reach=4, seed=5151,
+             stand_off=1)
+
+
+def _resample(pts, step=1.0):
+    p = np.array(pts, float)
+    seg = np.hypot(*np.diff(p, axis=0).T)
+    s = np.concatenate([[0], np.cumsum(seg)])
+    if s[-1] == 0:
+        return p, s
+    t = np.arange(0, s[-1] + 1e-9, step)
+    if t[-1] < s[-1]:
+        t = np.append(t, s[-1])
+    return np.column_stack([np.interp(t, s, p[:, 0]), np.interp(t, s, p[:, 1])]), t
+
+
+def _wander(pts, amp, length, phase, ok):
+    """A route bent from side to side, `amp` blocks every `length` along it, eased to nothing at both ends so it
+    still arrives where it was found to (the studio's stroke `wander` and `wanderLength`). Each bent point must be
+    `ok(x, z, previous)`; where one is not, the bend is halved, twice, and then dropped."""
+    p, s = _resample(pts)
+    if len(p) < 3 or amp <= 0:
+        return [tuple(q) for q in p], 0.0
+    d = np.gradient(p, axis=0)
+    n = np.column_stack([-d[:, 1], d[:, 0]]) / np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-9)[:, None]
+    ease = np.clip(np.minimum(s, s[-1] - s) / (length / 2), 0, 1)
+    for a in (amp, amp / 2, amp / 4):
+        q = p + n * (a * ease * np.sin(2 * np.pi * s / length + phase))[:, None]
+        prev = None
+        good = True
+        for x, z in q:
+            if not ok(x, z, prev):
+                good = False
+                break
+            prev = (x, z)
+        if good:
+            return [tuple(v) for v in q], a
+    return [tuple(v) for v in p], 0.0
+
+
+def plaza(c, at, radius=8, rough=0.3, level=1, seed=1, keep=4, x0=0, z0=0):
+    """Worn ground round a place: an irregular outline (a radius bent by four low harmonics, `rough` of it) round
+    the open ground level with the place (within `level` blocks of its height), joined to it, on the terrain's own
+    columns, never water, the road or the void, spurs opened away. Returns the mask; no height changes."""
+    X, Z = np.meshgrid(np.arange(c["has"].shape[0]) + x0, np.arange(c["has"].shape[1]) + z0, indexing="ij")
+    rng = np.random.default_rng(seed)
+    th = np.arctan2(Z - at[1], X - at[0])
+    r = np.ones(X.shape)
+    for k in (2, 3, 4, 5):
+        r += rough / (k - 1) * rng.uniform(0.4, 1.0) * np.cos(k * th + rng.uniform(0, 2 * np.pi))
+    d = np.hypot(X - at[0], Z - at[1])
+    i, k = int(at[0]) - x0, int(at[1]) - z0
+    y = int(c["top"][i, k])
+    owned = c["prov"].ground() if "prov" in c else c["has"]
+    ok = owned & c["has"] & ~c["wet"] & ~c["road"] & (np.abs(c["top"].astype(int) - y) <= level)
+    ok |= (d <= keep) & c["has"] & ~c["wet"]                          # the monument's own ring stays whole
+    if "prov" in c:
+        ok &= ~c["prov"].taken()
+    m = (d <= radius * r) & ok
+    m = ndi.binary_opening(m, iterations=1) | (m & (d <= keep))
+    lab, _n = ndi.label(m)
+    keep_lab = lab[i, k] if lab[i, k] else (np.bincount(lab[lab > 0]).argmax() if lab.max() else 0)
+    return lab == keep_lab if keep_lab else m
+
+
+def path_network(c, spec, places=None, keep=None, x0=0, z0=0):
+    """The plan's `paths`: a network of painted paths joining named places on the finished surface. Each branch
+    is found by `routes.find` over the tops (grade limited, no step over `max_step`), from its place to the road or
+    the paths already laid (`to` "network", the default), to the road, or to another place, wanders a little, and
+    is painted `width` wide on the terrain's own columns: never across the void or water, nor on a column a box, a
+    space's apron, a rock, a tree or a house holds, nor more than a block off its line's height. Painting changes
+    no height and claims nothing; routing round the stamps is layout. A `plaza` is laid first (`plaza`) and the
+    paths to its place meet it. Returns {small, worn, branches: [...], lines}."""
+    from pgmvox.geom.shapes import polyline, walk_cells
+    from pgmvox.routes import route as RT
+    sp = dict(PATHS, **{k: v for k, v in spec.items() if k in PATHS})
+    has, wet, top = c["has"], c["wet"], c["top"].astype(int)
+    H = top.astype(float)
+    sx, sz = has.shape
+    X, Z = np.meshgrid(np.arange(sx) + x0, np.arange(sz) + z0, indexing="ij")
+    prov = c.get("prov")
+    owned = prov.ground() if prov is not None else has.copy()
+    held = prov.taken() if prov is not None else np.zeros_like(has)
+    rocks = prov.prop_volume() if prov is not None else c["rocky"]
+    hard = ~has | wet | ~owned | held
+    for x0_, z0_, x1_, z1_ in spec.get("keep_off", []):                   # houses to come, and the like
+        hard[max(x0_ - x0, 0):max(x1_ - x0 + 1, 0), max(z0_ - z0, 0):max(z1_ - z0 + 1, 0)] = True
+    if keep is not None:
+        hard |= keep
+    blocked = ndi.binary_dilation(hard, iterations=sp["stand_off"]) | \
+        PV.route_standoff(rocks, "boulder") | ~has | wet
+    pts_of = dict(places or {})
+    pts_of.update({k: tuple(v) for k, v in spec.get("places", {}).items()})
+
+    def where(p):
+        if isinstance(p, str):
+            p = pts_of[p]
+        return float(p[0]), float(p[1])
+
+    def snap(p):
+        """The nearest open column to a place (a door's apron, a mouth's floor), so a route can leave it."""
+        i, k = int(round(p[0])) - x0, int(round(p[1])) - z0
+        i, k = min(max(i, 0), sx - 1), min(max(k, 0), sz - 1)
+        if not blocked[i, k]:
+            return (i + x0, k + z0)
+        d, (ii, kk) = ndi.distance_transform_edt(blocked, return_indices=True)
+        return (int(ii[i, k]) + x0, int(kk[i, k]) + z0)
+
+    lines = []
+    small = np.zeros_like(has)
+    worn = np.zeros_like(has)
+    net = c["road"].copy()
+    pz = spec.get("plaza")
+    plaza_at = None
+    if pz:
+        plaza_at = pz["at"]
+        worn = plaza(c, where(plaza_at), pz.get("radius", 8), pz.get("rough", 0.3), pz.get("level", 1),
+                     pz.get("seed", 1), pz.get("keep", 4), x0, z0)
+        net |= worn
+        lines.append(f"  plaza round {plaza_at}: {int(worn.sum())} columns of worn ground, an outline bent "
+                     f"{pz.get('rough', 0.3):g} round radius {pz.get('radius', 8)}, within {pz.get('level', 1)} of "
+                     f"its height, painted in the theme's `worn` set; no height changed")
+    rng = np.random.default_rng(sp["seed"])
+    on_grid = np.zeros_like(has)
+    on_grid[::sp["cell"], ::sp["cell"]] = True
+    branches = []
+    for br in spec.get("branches", []):
+        name, frm, to = br[0], br[1], (br[2] if len(br) > 2 else "network")
+        width = br[3] if len(br) > 3 else sp["width"]
+        a = snap(where(frm))
+        kw = dict(max_grade=sp["max_grade"], cell=sp["cell"], reach=sp["reach"], avoid=blocked, water=None,
+                  bridge=None, max_step=sp["max_step"], prefer=net, reuse=0.5)
+        if to == "network" or to == "road" or (plaza_at is not None and to == plaza_at):
+            goals = {"network": net, "road": c["road"]}.get(to, worn)
+            on_nodes = goals & on_grid                   # find rounds a goal cell to its node: keep the exact ones
+            cells = RT.find(H, X, Z, a, None, goals=on_nodes if on_nodes.any() else goals, **kw)
+        else:
+            cells = RT.find(H, X, Z, a, snap(where(to)), **kw)
+        if not cells:
+            branches.append(dict(name=name, to=to, found=False))
+            lines.append(f"  {name}: from {a} to {to}: no way found under a step of {sp['max_step']}")
+            continue
+        base = RT.smooth(RT.simplify(cells, 1.0))
+
+        def ok(x, z, prev):
+            i, k = int(round(x)) - x0, int(round(z)) - z0
+            if not (0 <= i < sx and 0 <= k < sz) or blocked[i, k]:
+                return False
+            if prev is not None:
+                pi, pk = int(round(prev[0])) - x0, int(round(prev[1])) - z0
+                return abs(top[i, k] - top[pi, pk]) <= sp["max_step"]
+            return True
+        bent, amp = _wander(base, br[4] if len(br) > 4 else sp["wander"], sp["wander_length"],
+                            rng.uniform(0, 2 * np.pi), ok)
+        line = RT.simplify(bent, 0.25)
+        d, s = polyline(X.astype(float), Z.astype(float), line if len(line) > 1 else line * 2)
+        rp, rs = _resample(line)
+        ri = np.clip(np.round(rp[:, 0]).astype(int) - x0, 0, sx - 1)
+        rk = np.clip(np.round(rp[:, 1]).astype(int) - z0, 0, sz - 1)
+        hline = np.interp(s, rs, top[ri, rk].astype(float))
+        band = (d <= max(width / 2, 0.71)) & owned & has & ~wet & ~held & ~c["road"] & ~blocked
+        band &= np.abs(top - hline) <= 1
+        small |= band & ~worn
+        net |= band
+        wc = walk_cells([(int(round(x)), int(round(z))) for x, z in line])
+        hs = [int(top[x - x0, z - z0]) for x, z in wc if 0 <= x - x0 < sx and 0 <= z - z0 < sz] \
+            or [int(top[int(a[0]) - x0, int(a[1]) - z0])]
+        steep = max((abs(q - p) for p, q in zip(hs, hs[1:])), default=0)
+        L = float(rs[-1]) if len(rs) else 0.0
+        branches.append(dict(name=name, to=to, found=True, line=line, length=L, steepest=steep, mask=band & ~worn,
+                             columns=int(band.sum()), rise=(max(hs) - min(hs)) if hs else 0, wander=amp,
+                             width=width, **{"from": a}))
+        lines.append(f"  {name}: {L:.0f} blocks from {a} to {to}, {int(band.sum())} columns {width} wide, heights "
+                     f"{min(hs)}..{max(hs)}, steepest step {steep}, wandering {amp:g}")
+    ok_n = sum(1 for b in branches if b["found"])
+    head = (f"painted paths (routes.find over the tops, grade {sp['max_grade']:g}, steps at most {sp['max_step']}, "
+            f"wander {sp['wander']:g} every {sp['wander_length']}): {ok_n} of {len(branches)} branches, "
+            f"{int(small.sum())} columns of small path")
+    return dict(small=small, worn=worn, branches=branches, lines=[head] + lines)
+
+
+def paint_lines(w, m, th, painted=None, roofs=None):
+    """The check that paint lands only on the terrain: the planned path columns whose last claim is not Ground
+    (a house, a box, a space's apron, a rock, a tree, a marker) that still carry a block of the theme's small path
+    set at the painted height, and the small path blocks lying on a house's eaves (`roofs`, a mask). Both are 0 on
+    a board finished in order."""
+    prov = m.get("prov")
+    if prov is None:
+        return []
+    painted = (m["small"] | (m["worn"] if m.get("worn") is not None else False)) if painted is None else painted
+    blocks = {b for b, _s in th["sets"]["small path"]["blocks"]}
+    taken = prov.taken()
+    bad = []
+    for i, k in np.argwhere(painted & taken):
+        y = int(m["top"][i, k])
+        if (int(w.ids[i, y, k]), int(w.dat[i, y, k])) in blocks:
+            bad.append((int(i) + w.x0, int(k) + w.z0))
+    on_roof = 0
+    if roofs is not None and roofs.any():
+        for i, k in np.argwhere(roofs):
+            col = list(zip(w.ids[i, int(m["top"][i, k]) + 2:, k].tolist(), w.dat[i, int(m["top"][i, k]) + 2:, k].tolist()))
+            on_roof += sum(1 for b in col if b in blocks)
+    return prov.lines(painted=painted, label="painted columns") + [
+        f"  path-coloured blocks on a column a structure or prop holds: {len(bad)}" + (f" {bad[:6]}" if bad else "")
+        + f"; on a house's eaves: {on_roof}"]
+
+
+def lay_paths(c, plan, places, x0, z0, keep=None):
+    """The plan's `paths` found on the columns and added to them before the paint: the branches to `small`, the
+    plaza to `worn`. Returns (the columns, the network's result or None)."""
+    routes = PV.RouteRecord(*c["has"].shape, x0=x0, z0=z0)
+    routes.add_mask("road", c["road"], width=4)
+    if not plan.get("paths"):
+        return dict(c, routes=routes), None
+    spec = dict(plan["paths"])                       # the plan's houses, still to come: routing steers round them
+    hs = ([plan["hamlet"]] if plan.get("hamlet") else []) + list(plan.get("hamlets", []))
+    spec["keep_off"] = list(spec.get("keep_off", [])) + [
+        [int(h[1] - r), int(h[2] - r), int(h[1] + r), int(h[2] + r)]
+        for hp in hs for h in hp["houses"] for r in [max(h[4], h[5]) / 2 + 1]]
+    res = path_network(c, spec, places, keep=keep, x0=x0, z0=z0)
+    marks = []
+    for b in res["branches"]:
+        if b["found"]:
+            routes.add_mask(b["name"], b["mask"], width=b["width"], line=b["line"], ends=(b["from"], b["to"]),
+                            length=b["length"], steepest=b["steepest"])
+            marks.append((b["name"], b["mask"]))
+    return dict(c, small=c["small"] | res["small"], worn=res["worn"], routes=routes, path_marks=marks), res
+
+
+def cloud_floor(plan, top, has):
+    """The plan's clouds raised so each base stands `clouds.clear` over the board's highest ground (the rule for a
+    board whose peaks reach the cloud line). Returns the plan with its spots raised and the line it held to."""
+    cp = plan.get("clouds", {})
+    if not cp.get("clear") or not has.any():
+        return plan, None
+    least = int(top[has].max()) + int(cp["clear"])
+    spots = [[x, z, max(y, least), p] for x, z, y, p in cp.get("spots", [])]
+    return dict(plan, clouds=dict(cp, spots=spots)), least
 
 
 # ---- the dressing ----------------------------------------------------------------------------------------------
@@ -287,6 +618,7 @@ def dress(w, m, th, plan, places, rng):
         mx, mz, hgt, blk = plan["marker"]
         y = int(m["top"][mx - w.x0, mz - w.z0])
         w.ids[mx - w.x0, y + 4:y + 4 + hgt, mz - w.z0] = TH.block(blk)[0]
+        claim(m, w, [(mx, mz)], PV.STRUCTURE, "marker", "marker")
     hp = plan.get("hamlet")
     foot = np.zeros((w.sx, w.sz), bool)
     paved = np.zeros_like(foot)
@@ -300,8 +632,11 @@ def dress(w, m, th, plan, places, rng):
             path_weights=tuple(s for _b, s in ps["blocks"]), site_top=gs["blocks"][0][0],
             site_under=gs["soil"][0] if gs.get("soil") else th["fill"],
             site_fill=th["fill"], measure={"road": m["road"], "face": m["cave_face"], "water": m["wet"]})
+    claim_houses(m, w, houses)
+    record_hamlet(m, w, branches, paved)
     keep_off(m, w, foot, paved, places, plan.get("keep"))
     wd = woods(w, m, rng, th, plan)
+    claim_trees(m, w, wd["placed"])
     X, Z = w.grid()
     copse_mask = np.zeros(foot.shape, bool)
     for px, pz, crown, _name in wd["placed"]:
@@ -330,10 +665,13 @@ def half_turn(w):
         np.concatenate([w.biome[::-1, ::-1], w.biome], axis=1)
 
 
-def sky(w, wi, wdt, plan, th):
-    """The whole board widened by the plan's pad on x, with the theme's clouds over it at the plan's spots.
+def sky(w, wi, wdt, plan, th, m=None):
+    """The whole board widened by the plan's pad on x, with the theme's clouds over it at the plan's spots; given
+    the maps `m` and a plan's `clouds.clear`, every base at least that far over the highest ground (`cloud_floor`).
     Returns (the sky world, its pad, the blocks laid)."""
     from pgmvox.core.world import World
+    if m is not None:
+        plan, _line = cloud_floor(plan, m["top"], m["has"])
     cp = plan.get("clouds", {})
     pad = cp.get("pad", 24)
     s = World(w.x0 - pad, w.z0 - w.sz, w.sx + 2 * pad, 2 * w.sz, sy=w.sy)
@@ -481,17 +819,22 @@ def pictures(out, w, sky_w, pad, wi, wdt, wb, th, plan, forest):
 def finish(c, th, plan, places, x0, z0, sy, title, stage_names, out=None):
     """The whole finish of one drawn half: paint, dress, make whole, sky, report and, given `out`, the pictures.
     Returns (the report's lines, the half's world, the maps, what was dressed)."""
+    if "prov" in c:
+        c["prov"].x0, c["prov"].z0 = x0, z0
+    c, _paths = lay_paths(c, plan, places, x0, z0)
     ids, dat, m = paint(c, th)
     w = world(ids, dat, x0, z0, sy)
     rng = np.random.default_rng(plan.get("seed", 1616))
     done = dress(w, m, th, plan, places, rng)
     wi, wdt, wb = half_turn(w)
-    sky_w, pad, cl = sky(w, wi, wdt, plan, th)
+    sky_w, pad, cl = sky(w, wi, wdt, plan, th, m)
     lines = report(m, th, plan, done, cl, stage_names, title)
     if out:
         pictures(out, w, sky_w, pad, wi, wdt, wb, th, plan, done["woods"]["forest"])
     return lines, w, m, done
 
 
-__all__ = ["load_plan", "columns", "columns_of_world", "paint", "world", "keep_off", "woods", "cover", "biome_field",
-           "snow", "dress", "half_turn", "sky", "report", "pictures", "finish"]
+__all__ = ["load_plan", "columns", "columns_of_world", "paint", "paint_record", "world", "claim", "claim_houses",
+           "claim_trees", "record_hamlet", "plaza", "path_network", "lay_paths", "paint_lines", "cloud_floor",
+           "keep_off", "woods", "cover", "biome_field", "snow", "dress", "half_turn", "sky", "report", "pictures",
+           "finish"]
