@@ -1,0 +1,82 @@
+# What the next boards need, what exists, and what is missing
+
+Written after the author's review of the reflection session (3 December), from two read-only inventories of this
+repository, pgmvox and the studio. The author asked for: design 16 finished properly; layouts with more height,
+a void gap or a large lake in the middle; snowy, dry and mixed themes; a square board with two monuments a team;
+a capture-the-wool board; floating islands; and structures merged with terrain as "a box" planned before the lofts.
+
+**Most of it exists already, and the gaps are all in the stepwise package.** pgmvox has the trees, houses, paths,
+ground cover, clouds, snow, biomes, symmetries, islands, levels, carves, rooms and objectives as plain Python. The
+stepwise package knows none of them: it builds one half turned 180°, with one road and one monument, on a solid
+floor. So the work is to teach the package to hand off, never to write a second copy of any of these.
+
+## The author's verdicts that set the direction
+
+| tried | verdict |
+|---|---|
+| noise stamped on after the mesh | does not work: pasted, does not fit the map |
+| noise fed to the mesh as points | works, looks decent, gives the hills variation |
+| the turned polygon island, the planned height, the stepped pit | good; the pit reads interesting |
+| design 16 finished | underwhelming: too few trees and the wrong ones, no forest, one house is no settlement, no ground cover, little biome variation; three dirt stripes in the grass by the big flat rock |
+
+**The dirt stripes are a cut placed on a common slope, not a fault in the land.** The ground there runs at about
+30°, exactly where grass ended, and the staircase of whole blocks makes neighbouring columns read 29° and 31° by
+turns. With the slope smoothed (σ 1) before the cut and patches under 12 columns dropped, the dirt falls from 186
+pieces with 716 one-wide columns to 11 patches with none, holding nearly the same area (2,255 columns of 2,277).
+
+## Finishing: everything exists
+
+| need | what exists | how it is called | gap |
+|---|---|---|---|
+| real trees, two species a board | `pgmvox/scenery/trees.py`: 94 corpus trees in 16 kinds from the studio's `Library/trees.json` | `library()`, `plant(w, x, z, tree, turn)`, `scatter(w, mask, by_kind, weights, rng, spacing)`; set `PGM_STUDIO_ROOT` to the studio checkout | no forest density field; spacing is not the studio's DR-CLAIM distance |
+| a forest | the copse pattern of `boards/exp-abbeymoor-pgmvox/scripts/dress.py:446`; the DR-CLAIM rule in `techniques/trees-and-boulders/build.py:113` | copse centres, `scatter` round each | a density field over the open slopes |
+| a settlement | `pgmvox/built/build.py`: `House` and `house()` (the studio's roof, any heading, plate filled to the ground), `site()` levels a footprint | Chantry Gill's `scripts/town.py:81-127`: 12 houses in two styles | only four generic styles; studio house styles cannot be stamped from Python |
+| paths between houses | `pgmvox/routes/route.py`: `network`, `pave`, `steps` | places in, branches and a mask out | none |
+| ground cover | `pgmvox/scenery/green.py`: `ground_cover`, `COVER`, `flower_rows` | grass, fern, tall grass, large fern, bushes on grass under air | single scattered flowers; dead bush and cactus for a dry board |
+| biome variation | `World.biome`, one byte a column, carried to the world by `write_world.cs` | a field from `geom/noise.fbm` | the field itself, a few lines |
+| clouds | `surface/terrain.py:375 cloud_deck`; `tools/sculpt/models.py:826 cumulus` | a deck that fills only air; cumulus cells | an adapter from cumulus cells to blocks |
+| snow, dry ground | `terrain.smooth_snow`, `lay(snow_above=)`, hoarfrost's snow on crowns; Redwash Mesa, Sandreach, the studio's `dunes`, `ashfall`, `claybed` themes | | the studio themes re-expressed as block sets |
+| a tinted picture | `read/render.textured` passes biomes to EyeScene | needs the game's jar, on the author's machine | the iso render has no biome tint |
+
+**`finish16.py`'s hand-drawn spruce, oak and box house are the duplications to remove.** The rebuild uses
+`trees.library`, `built.build.house` with `site`, `routes.network` with `pave`, `green.ground_cover`, a biome field
+and `cumulus`.
+
+## Layouts: the stepwise package has to learn these
+
+| need | what exists | what the package lacks |
+|---|---|---|
+| a symmetry other than the half turn (mirror, quarter turn) | `plan/raster.Symmetry` (`point`, `image`, `field`, `whole`), `core/orient.turn_world`; the studio's `Symmetry.cs` | a `symmetry` key; the seam rule, `middle_plan`, `lay_road_turned`, `mesh.turned`, the first pass's "behind the seam", `whole()` and the seam check all follow it; today each is written for 180° only |
+| two monuments a team, a square board | `play/objectives.Objectives.add` fans an objective to order 2 or 4; Hollowstack and Chantry Gill have two a team | a **road tree**: several roads from the spawn, one to each objective, each laid as the main path |
+| a void gap between the halves | `outline`; `play/rules.Build` and Chantry Gill's `zone.py` for build zones over void | land starting at a `gap` from the seam, or an outline with holes; build zones as an output |
+| a very large lake in the middle | `basins`, `finish.water` | the water test refuses a hollow touching the seam row; the lake needs testing on the whole board, its basin turned with it |
+| floating islands | `geom/shapes.island`, the layer document's `levels` and `underside` (`surface/terrain.island_bottom`) | several outlines, each with a tapered underside instead of straight sides to the floor |
+| a structure as a box planned before the lofts | the layer document's `made` mask held through the ground; `scenery/forms.placed_box`; detail by `grammar/rules`, `built/segments`, `built/bunker`, `built/build.house` | a **box step** with the flat areas: a held footprint with a floor, a roof and doors, whose rim the first pass and the mesh read as laid ground; covered to a depth where it sits in a mountain (the caves' `cover_points` already do this for a passage) |
+| a CTW board, an underground lane to the wool room | `play/objectives.Wool`, `wool_rooms`; `plan/approach.emit` (I, L, Z, U, donut…); `built/bunker.room`; the caves step's passages with rooms and mouths | a wool room as a box (2-3 faces on void), its lane a cave passage ending in it |
+| the objectives and the distances that judge them | `play/objectives` (`Destroyable`, `Wool`, `Spawn`); `read/walk.walk`, `plan/graph.arrivals`; GO1-GO4 and WL thresholds in the studio's `LayoutRules.cs` | emitting objectives from `places`, and a walk reading of GO and WL on the finished volume |
+
+**Fire and Ice's gate is the rule set for a box in a mountain, nearly word for word.** Its `variants/kit.py`
+`cover_rules` holds the cover on the building's columns down to a floor, keeps the roof and the mountain flush,
+keeps the doors open 3 deep, and refuses loft points outside the span. The author rejected that study's earlier
+composition, which fitted the mountain round the structures afterwards; the box step plans the structure first.
+
+**The gameplay rules the layouts are held to** (pgm-studio `docs/gameplay/approaches.md`, `match-flow.md`):
+
+- a monument floats at least 3 over open, flat ground, with several different approaches round it and nothing
+  within 4 blocks; a team reaches its own in 40-90 blocks and the enemy's in 85-150, 3-4 times as far;
+- void belongs between the teams, never across a team's approach; a hole in a team's ground becomes a pond or a
+  depression;
+- a wool room sits in a corner with 2-3 faces on void, its door onto ground or a build area, apart from the spawn;
+  one narrow defence wall per approach;
+- a storey or a tunnel is a real route and needs a join; water never joins the two teams.
+
+## The order of work
+
+1. **Finish design 16 again** from what exists: a forest, a settlement of several houses on paths, ground cover,
+   biome variation, clouds, the stripe fix. Nothing in the package changes.
+2. **Teach the package, in two parts that touch different steps.** Symmetry, the road tree, the void gap and the
+   central lake in one; the box step, islands with undersides and the objectives' readings in the other. Each
+   keeps the proof of designs 14 and 16 identical.
+3. **Build the boards on it:** a snowy board with a large lake in the middle and more height; a dry square board
+   with two monuments a team; a small CTW board with its wool room as a box half inside a mountain and an
+   underground lane; floating islands joined to structures.
