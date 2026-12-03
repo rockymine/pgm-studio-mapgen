@@ -1,0 +1,12 @@
+  painted path from (-6, 21) to (-19, 18): 42 columns, height 11..13, biggest step 1
+  painted path from (-9, 31) to (-15, 41): 33 columns, height 13..15, biggest step 1
+  painted path from (3, 57) to (-12, 50): 51 columns, height 16..19, biggest step 1
+painted path columns: 126
+steps of 2+ 42, steps of 4+ 5, slim strips 2, water 266
+the seam: 8 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 0 of 0 columns go on across
+the road: turn per 10 blocks median 44.6 (p75 57.3, p90 69.3), changes side 2.9 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+the drawn half: land columns 4320; ground over 30 degrees 17.1%, over 45 1.0%; heights 5..30
+the first pass's frames by how the far click was chosen: across a flat area to the board's edge 3, at the band's distance 19, in a bay 3, on a flat area's rim 2
+the whole board: 60 x 144 columns from (-30, -72), land 8640
+the whole board's heights equal their half image: True
+the lake: 532 columns, x -18..17 (36 across), z -12..11 (24 across); it crosses the seam: True

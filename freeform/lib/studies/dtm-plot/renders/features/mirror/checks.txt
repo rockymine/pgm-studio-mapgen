@@ -1,0 +1,13 @@
+  painted path from (-6, 21) to (-19, 18): 38 columns, height 12..13, biggest step 1
+  painted path from (-9, 31) to (-15, 41): 33 columns, height 13..15, biggest step 1
+  painted path from (3, 57) to (-12, 50): 51 columns, height 16..19, biggest step 1
+  painted path from (6, 44) to (14, 34): 37 columns, height 11..18, biggest step 3
+painted path columns: 159
+steps of 2+ 63, steps of 4+ 4, slim strips 3, water 99
+the seam: 0 places differ from their mirrored copy by 1+, 0 by 2+, worst 0; the road: 4 of 4 columns go on across
+the road: turn per 10 blocks median 44.0 (p75 59.9, p90 64.4), changes side 3.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+the drawn half: land columns 4320; ground over 30 degrees 32.2%, over 45 3.3%; heights 8..30
+the first pass's frames by how the far click was chosen: across a flat area to the board's edge 3, at the band's distance 23, in a bay 2, on a flat area's rim 2
+the whole board: 60 x 144 columns from (-30, -72), land 8640
+the whole board's heights equal their mirror_z image: True
+built as mirror_x: the whole board 144 x 60 from (-72, -30), its heights equal their mirror_x image: True, and are the mirror_z board's turned a quarter: True
