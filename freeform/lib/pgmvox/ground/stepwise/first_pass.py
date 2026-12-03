@@ -62,11 +62,14 @@ def _backward(prev_fr, new_fr):
     return float((new_fr[1][[0, 2]] - prev_fr[1][[0, 2]]) @ t) < 1.0
 
 
-def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None):
+def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None, other=None):
     """The frames of the first pass on one side, each with how its far click was chosen: on a flat area's rim, past
-    the board's edge, across a flat area to the edge, at the band's distance, or in a bay. `seam`: the z = 0 side is
-    the middle's seam, not an edge. `inside`: the board's outline as a mask, for a board that is not a rectangle;
-    a column outside it is past the edge."""
+    the board's edge, across a flat area to the edge, at the band's distance, or in a bay. `seam`: the board's
+    symmetry (`sym.Sym`) or None; a column behind a seam is the rest of the board, not an edge. `inside`: the
+    board's land as a mask (an outline, a gap), for a board that is not a rectangle; a column outside it is past the
+    edge. `other`: the columns of the board's other roads, which a frame ends on as on a flat area's rim; a frame
+    that meets one closer than the shortest frame, or starts within 2 blocks of one, is left out, so a branch never
+    lofts across the road it leaves."""
     T = tuning
 
     def off(qi, qk):
@@ -76,6 +79,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None):
     X0, Z0 = V.x0, V.z0
     E = edge_line(road, side)
     road_m = road_cols(V)
+    by_other = ndi.binary_dilation(other, iterations=2) if other is not None else None
     h = V.top()
     sts = list(stations(E["s"][0], E["s"][-1], rng, step=(3.0, 5.0)))
     bays = bay_apices(E)
@@ -85,6 +89,10 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None):
         forced = s in bays
         i = at(E, s)
         e, y, nrm = E["e"][i], E["y"][i], np.asarray(E["n"][i], float)
+        if by_other is not None:                             # where two roads join, neither lofts from its edge
+            ei, ek = int(round(e[0])) - X0, int(round(e[1])) - Z0
+            if 0 <= ei < V.nx and 0 <= ek < V.nz and by_other[ei, ek]:
+                continue
         d, rise = band_at(band, side, e[1])
         d += rng.uniform(-1, 1)
         rise = round(rise + rng.uniform(-0.6, 0.6))
@@ -93,18 +101,20 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None):
         while t <= d + max(SLIVER, SLIVER_FLAT):
             q = e + nrm * t
             qi, qk = int(round(q[0])) - X0, int(round(q[1])) - Z0
-            if seam and qk < 0:                              # behind the seam is the other half: the middle has it
+            if seam and not seam.drawn(qi + X0, qk + Z0):    # behind the seam is the other half: the middle has it
                 behind = True
                 break
             if off(qi, qk):
                 edge_at = t - 0.5
                 break
-            if flat_m[qi, qk]:
+            if flat_m[qi, qk] or (other is not None and other[qi, qk]):
                 hit = (t, qi, qk)
                 break
             t += 0.5
         if behind:
             continue
+        if hit is not None and other is not None and other[hit[1], hit[2]] and hit[0] < MIN_LEN:
+            continue                                         # another road hugs this one: no frame between them
         if hit is not None and hit[0] < MIN_LEN:             # a flat area hugs the path: aim across it to the edge
             t2 = hit[0]
             while True:

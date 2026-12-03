@@ -54,8 +54,8 @@ def run(path, out=None, fingerprint=False, say=print):
     closing = S.closing_lines(built)
     for line in closing[:-1]:
         say(line)
-    if fingerprint and bd["middle"]:
-        ids, dat = S.blocks_of(*S.whole(built.shots[-1][1], built.shots[-1][3]), water=False)
+    if fingerprint and built.sym is not None:
+        ids, dat = S.blocks_of(*built.whole()[:2], water=False)
         say(f"  BLOCKS {_sha(ids, dat)}")
     say(closing[-1])
     for line in built.report:

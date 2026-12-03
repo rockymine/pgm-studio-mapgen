@@ -78,7 +78,7 @@ def mark_places(V, places, floor):
     """Each place as a 3 x 3 pillar up to its height; a marker never replaces the path or ground."""
     for name, (x, z, y) in places.items():
         i, k = x - V.x0, z - V.z0
-        mat = {"monument": A.MONUMENT, "spawn": A.SPAWN}.get(name, A.MARK)
+        mat = A.MONUMENT if name.startswith("monument") else {"spawn": A.SPAWN}.get(name, A.MARK)
         box = V.a[i - 1:i + 2, floor + 1:y + 1, k - 1:k + 2]
         box[box == A.AIR] = mat
 
@@ -88,13 +88,15 @@ def clear_marks(V):
 
 
 def markers(V, places):
-    """The monument floating three high, its bottom 4 over the ground; the spawn pad 5 x 5 on the ground."""
-    for nm in ("monument", "spawn"):
+    """Each monument (a place named "monument", "monument 2", ...) floating three high, its bottom 4 over the
+    ground; the spawn pad 5 x 5 on the ground."""
+    names = ["monument"] + sorted(n for n in places if n.startswith("monument") and n != "monument") + ["spawn"]
+    for nm in names:
         x, z, _ = places[nm]
         i, k = x - V.x0, z - V.z0
         g = (V.a[i, :, k] != 0) & (V.a[i, :, k] != A.WATER)
         y = int(np.max(np.nonzero(g)[0]))
-        if nm == "monument":
+        if nm.startswith("monument"):
             V.a[i, y + 4:y + 7, k] = A.MONUMENT
         else:
             V.a[i - 2:i + 3, y, k - 2:k + 3] = A.SPAWN

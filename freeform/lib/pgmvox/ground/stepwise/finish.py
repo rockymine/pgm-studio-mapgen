@@ -3,33 +3,38 @@ finished surface as a colour that changes no height."""
 from __future__ import annotations
 
 import numpy as np
-from scipy import ndimage as ndi
 
 from pgmvox.ground import arceon as A
+from pgmvox.ground.landform import hollow
 
 from .board import STAGE_ID
 from .road import curve
 
 
-def water(V, basins):
-    """Each lake: water from the bed up to its level, only over the hollow closed round below that level."""
+def water(V, basins, sym=None):
+    """Each lake: water from the bed up to its level, only over the hollow closed round below that level. On a
+    symmetric board (`sym`, a `sym.Sym`) the hollow is read on the whole board, so a lake across a seam fills when it
+    is closed there; its image fills with the whole. The hollow is `landform.hollow`'s: one that reaches the board's
+    edge or its void, or runs past 2.2 radii, spills."""
     h = V.top()
+    X0, Z0 = V.x0, V.z0
+    if sym is not None:
+        h = sym.whole(h, V.x0, V.z0, -1)
+        X0, Z0 = sym.wx0, sym.wz0
     n = 0
     for x, z, _bed, r, level in basins:
         if level is None:
             continue
-        low = h < level
-        lab, _k = ndi.label(low)
-        i0, k0 = x - V.x0, z - V.z0
-        sid = lab[i0, k0]
-        if sid == 0:
-            continue
-        m = lab == sid
-        X, Z = np.meshgrid(np.arange(V.nx), np.arange(V.nz), indexing="ij")
-        if (m & (np.hypot(X - i0, Z - k0) > 2.2 * r)).any() or m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any():
+        m = hollow(h, (x - X0, z - Z0), level, reach=2.2 * r)
+        if m is None:
             continue                                         # it would spill: no water
+        if sym is not None:
+            m = sym.drawn_slice(m, V.x0, V.z0, V.nx, V.nz)
+            hv = sym.drawn_slice(h, V.x0, V.z0, V.nx, V.nz)
+        else:
+            hv = h
         for i, k in zip(*np.nonzero(m)):
-            V.a[i, h[i, k] + 1:level + 1, k] = A.WATER
+            V.a[i, hv[i, k] + 1:level + 1, k] = A.WATER
             n += 1
     return n
 

@@ -93,29 +93,46 @@ def surface_line(V, stage, nw):
             f"water {nw}")
 
 
-def seam_check(V):
-    """The seam's row against its own turned copy: across the seam, block (x, 0) meets the other half's block
-    (x, -1), which is this half's block (-1 - x, 0)."""
-    a = V.a
-    h = V.top().astype(int)[:, 0]
-    d = np.abs(h - h[::-1])
-    road = (a == A.PATH).any(axis=1)[:, 0]
-    across = road[::-1]
-    return dict(steps1=int((d >= 1).sum()) // 2, steps2=int((d >= 2).sum()) // 2, worst=int(d.max()),
-                road_matches=f"{int((road & across).sum())} of {int(road.sum())} columns go on across")
+def seam_check(V, sym=None):
+    """Each seam's facing rows against each other on the whole board (`sym`, a `sym.Sym`; left out, the half turn):
+    across the seam, block (x, 0) meets block (x, -1), which under the half turn is this half's block (-1 - x, 0).
+    With a gap the facing rows are the land's first rows either side of the void. Under a turn every place is
+    counted once up to the symmetry; under a mirror the seam meets its own image and every place is counted."""
+    if sym is None:
+        from .road import _half
+        sym = _half(V)
+    h = sym.whole(V.top().astype(int), V.x0, V.z0, -1)
+    road = sym.whole((V.a == A.PATH).any(axis=1), V.x0, V.z0, False)
+    ia, ka, ib, kb = sym.seam_pairs()
+    d = np.abs(h[ia, ka] - h[ib, kb])
+    per = sym.order if not sym.op.startswith("mirror") else 1
+    ra, rb = road[ia, ka], road[ib, kb]
+    if sym.op == "cw":                                       # the drawn quadrant's own two seam rows
+        own = sym.drawn(ia + sym.wx0, ka + sym.wz0)
+    else:
+        own = np.ones(len(ra), bool)
+    return dict(steps1=int((d >= 1).sum()) // per, steps2=int((d >= 2).sum()) // per, worst=int(d.max()),
+                road_matches=f"{int((ra & rb & own).sum())} of {int((ra & own).sum())} columns go on across")
 
 
-def seam_line(V):
-    sc = seam_check(V)
-    return (f"the seam: {sc['steps1']} places differ from their turned copy by 1+, {sc['steps2']} by 2+, worst "
+def seam_line(V, sym=None):
+    sc = seam_check(V, sym)
+    what = "the seam" if sym is None or not sym.gap else f"the facing edges across the {2 * sym.gap}-block gap"
+    image = "turned copy" if sym is None or not sym.op.startswith("mirror") else "mirrored copy"
+    return (f"{what}: {sc['steps1']} places differ from their {image} by 1+, {sc['steps2']} by 2+, worst "
             f"{sc['worst']}; the road: {sc['road_matches']}")
 
 
-def road_line(c):
-    """How much the main path turns, on this half (z >= 0), against Alpine Mining II's road."""
-    c = c[c[:, 2] >= 0]
+def road_line(c, sym=None, name="the road"):
+    """How much a path turns, on the drawn part (z >= 0, or the drawn quadrant), against Alpine Mining II's road."""
+    if sym is not None and sym.op == "cw":
+        c = c[(c[:, 0] >= 0) & (c[:, 2] >= 0)]
+    else:
+        c = c[c[:, 2] >= 0]
     m = measures(c[:, [0, 2]])
-    return (f"the road: turn per 10 blocks median {m['turn10_median']:.1f} (p75 {m['turn10_p75']:.1f}, p90 "
+    if "turn10_median" not in m:
+        return f"{name}: {m['length']:.0f} blocks, too short to measure its turns"
+    return (f"{name}: turn per 10 blocks median {m['turn10_median']:.1f} (p75 {m['turn10_p75']:.1f}, p90 "
             f"{m['turn10_p90']:.1f}), changes side {m['inflections_per100']:.1f} per 100; {AMII_ROAD}")
 
 

@@ -202,6 +202,40 @@ class Plan(unittest.TestCase):
             keep[:4] = True
             self.assertTrue(np.array_equal(S.field(np.vstack([half, np.zeros((4, 8))]), keep=keep), whole), op)
 
+    def test_a_part_drawn_is_completed_by_every_image_and_a_volume_turns_with_its_columns(self):
+        xs = np.arange(-4, 4)
+        X, Z = np.meshgrid(xs, xs, indexing="ij")
+        rng = np.random.default_rng(5)
+        for op, have in (("half", Z >= 0), ("mirror_z", Z >= 0), ("cw", (X >= 0) & (Z >= 0))):
+            S = Symmetry(op)
+            a = np.where(have[:, :, None], rng.random(X.shape + (3,)), 0.0)
+            whole = S.complete(a, have)
+            self.assertTrue(np.array_equal(whole, S.image(whole)), op)
+            self.assertTrue(np.array_equal(whole[have], a[have]), op)
+            for (px, pz), (qx, qz) in zip(S.images(1.5, 2.25), [S.point(1.5, 2.25)]):
+                self.assertEqual((float(px), float(pz)), (qx, qz), op)
+        self.assertEqual(len(Symmetry("cw").images(np.zeros(3), np.zeros(3))), 3)
+
+    def test_a_hollow_holds_water_only_when_it_is_closed(self):
+        from pgmvox.ground.landform import hollow
+        H = np.full((9, 9), 10)
+        H[3:6, 3:6] = 6
+        self.assertEqual(int(hollow(H, (4, 4), 8).sum()), 9)
+        self.assertIsNone(hollow(H, (4, 4), 11))             # over the rim: it runs off the grid
+        H[5, 6:] = -1                                        # a channel to the void
+        H[5, 5] = 6
+        self.assertIsNone(hollow(H, (4, 4), 8))
+        self.assertIsNone(hollow(np.full((9, 9), 10), (4, 4), 8))
+
+    def test_a_build_zone_spans_the_void_between_facing_edges(self):
+        from pgmvox.play.rules import Build, areas_across
+        land = np.ones((10, 20), bool)                       # x -5..4, z -10..9
+        land[:, 6:14] = False                                # void at z -4..3
+        land[7:, 14] = False                                 # x 2..4 has no land on one edge
+        areas = areas_across(land, -5, -10, 4, -5)
+        self.assertEqual(areas, [(-5, -4, 1, 3)])
+        self.assertEqual(Build(areas=areas).areas, areas)
+
     def raster(self):
         R = Raster((-20, 19), (-10, 9), ["wall", "floor", "stair", "gap"], base_h=6, base_kind="gap",
                    symmetry=Symmetry("half"))

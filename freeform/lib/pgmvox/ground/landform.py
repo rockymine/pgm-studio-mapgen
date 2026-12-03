@@ -185,6 +185,27 @@ def lake(H, X, Z, centre, r, level, depth=3, shore=3, rz=None, jag=0.2, seed=0):
     return Hn, Water(mask, np.where(mask, float(level), -1), [])
 
 
+def hollow(H, at, level, reach=None):
+    """The closed hollow below `level` that holds the column `at` (grid indices, rounded to the nearest column), as
+    a mask, or None where water there would spill: the hollow runs off the grid, into void (a column under 0), or
+    further than `reach` from `at`. Read on the whole board, a hollow across a seam is closed or not as it is in the
+    world, not as one half sees it."""
+    H = np.asarray(H)
+    lab, _n = ndimage.label(H < level)
+    i0, k0 = at
+    sid = lab[int(np.floor(i0 + 0.5)), int(np.floor(k0 + 0.5))]
+    if sid == 0:
+        return None
+    m = lab == sid
+    if m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any() or (m & (H < 0)).any():
+        return None
+    if reach is not None:
+        X, Z = np.meshgrid(np.arange(H.shape[0]), np.arange(H.shape[1]), indexing="ij")
+        if (m & (np.hypot(X - i0, Z - k0) > reach)).any():
+            return None
+    return m
+
+
 def hold(H, *waters):
     """Raise every dry cell beside water to that water's surface, so nothing laid after a river or a lake (a road
     graded down to a bridge, a path) leaves water standing over its bank. Call it last, with every Water."""
