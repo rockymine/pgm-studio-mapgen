@@ -115,3 +115,38 @@ has the detail and the work-round.
 | finish | nothing checks a house floor against the water; `keep_off` keeps trees off one monument only; the finish starts before the markers and details no box; one hamlet per finish; slope read against the void on a cut edge | snowy, dry, isles, hybrid |
 | built | no flat roof, so a dry theme's houses are timber-framed, not adobe | dry |
 | rocks | `place_rocks` fails when a rock lays no blocks or when there is only one rock | hybrid |
+
+## The author's verdict on the themed maps, and what follows
+
+**No layout has shown big height differences yet, and every flat area is the same size and blob.** The flats
+all come from one copied fabric of four frames about 12 across, so none is larger or of another shape. The
+walked levels of the maps span about 12 blocks over 100.
+
+**The next layouts plan height differences of about 20 blocks in close proximity.** Such walls are steep but
+can still be lofted. They will raise alarms in checks set up for the relaxed maps (steps of 4+, the far clicks'
+climb of 0.8 a block), so a board says where its designed walls are and the checks read them apart. The walls
+are where cave entrances and large pre-fitted halls go.
+
+**The CTW board should be an ordinary composed layout, not floating islands, and the DTM and CTW hybrid did not
+work.** The reference is Fire and Ice's underground section (`git show
+origin/claude/compassionate-cerf-fg7m17:sketches/fire-and-ice/study/labels/labels.json`), measured below.
+
+| Fire and Ice, underground | size |
+|---|---|
+| the wool lane | floor y 4-8, 12-25 wide, about 34 by 48, its ceiling about 15 over the walk; entrances west (6 wide) and south; an 8 by 8 void hole in it; its long east side open to the void |
+| the lane's west arm | 13 wide |
+| the great hall | L-shaped, about 30 by 30, floor y 23, ceiling y 37; its gate onto the valley 3 by 27 by 12 |
+| the stair tower to the wool room | 2 wide, y 10 to 50 |
+| the levels | valley floor y 30, shelf y 50, lane y 4-14, mountains to y 70 |
+
+**What the package needs for it:**
+
+- **Flat areas of any size and shape:** an outline (any polygon, an L, a long terrace, a plateau 40 across), a
+  height or a tilt, and the loft frames generated across it, instead of one template.
+- **Designed walls:** two levels about 20 apart joined by a steep lofted face, registered as designed so the
+  checks count stray steps apart from it, and a relief profile on the board that sets the thresholds.
+- **Large underground spaces:** halls and wool lanes of the Fire and Ice sizes, L-shaped or irregular, with a
+  side open to the void or a void hole, stair shafts between levels, held through the terrain as the boxes are.
+
+Then two maps: an ordinary composed CTW board with its wool lanes underground at those sizes, and a DTM board
+with 20-block walls carrying cave entrances and a pre-fitted hall, its flats of varied size and shape.
