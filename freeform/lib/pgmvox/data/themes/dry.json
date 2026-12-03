@@ -1,0 +1,49 @@
+{
+ "name": "dry",
+ "notes": "A badlands savanna: an orange floor of red sand, red sandstone and orange clay with patches of savanna grass inset, coarse dirt ringed by hardened clay on the middle slopes, terracotta in beds on the cliffs, acacias with olives among them, dead bushes, white-plastered houses. The floor and the beds are the studio's claybed and dunes themes re-expressed as sets (WHAT-A-BOARD-IS-MADE-OF.md: a ground of several tones is a main set with other sets inset in it).",
+ "biomes": {"open": 35, "wood": 35, "high": 37, "water": 7},
+ "slope": {"bands": ["grass", "dirt", "steep"], "cuts": [24, 40], "sigma": 1.0, "opening": 3, "min_patch": 12},
+ "fill": "HARDENED_CLAY",
+ "strata": [["HARDENED_CLAY", 3, 4], ["STAINED_CLAY:1", 2.5, 3], ["STAINED_CLAY:0", 0.8, 1], ["STAINED_CLAY:4", 1, 2],
+            ["STAINED_CLAY:12", 1.5, 2], ["STAINED_CLAY:14", 0.6, 1]],
+ "sets": {
+  "road": {"cell": 4, "blocks": [["STONE:1", 35], ["STONE:2", 35], ["HARDENED_CLAY", 30]], "soil": ["HARDENED_CLAY", 2],
+           "says": "granite, polished granite and hardened clay"},
+  "small path": {"cell": 3, "blocks": [["SANDSTONE", 34], ["SANDSTONE:2", 33], ["SAND", 33]],
+                 "says": "sandstone, smooth sandstone and sand"},
+  "bed": {"cell": 3, "blocks": [["SAND", 45], ["CLAY", 35], ["HARDENED_CLAY", 20]], "says": "sand, clay and hardened clay"},
+  "rock": {"cell": 3, "blocks": [["RED_SANDSTONE", 50], ["RED_SANDSTONE:2", 30], ["HARDENED_CLAY", 20]],
+           "says": "red sandstone, smooth red sandstone and hardened clay"},
+  "steep": {"cell": 3, "blocks": [["HARDENED_CLAY", 40], ["STAINED_CLAY:1", 35], ["STAINED_CLAY:12", 25]],
+            "says": "hardened and stained clay"},
+  "dirt": {"cell": 2, "blocks": [["DIRT:1", 55], ["HARDENED_CLAY", 45]], "soil": ["HARDENED_CLAY", 2],
+           "says": "coarse dirt and hardened clay"},
+  "grass": {"cell": 2, "blocks": [["SAND:1", 50], ["STAINED_CLAY:1", 25], ["RED_SANDSTONE", 25]],
+            "soil": ["RED_SANDSTONE", 3], "says": "red sand, orange clay and red sandstone",
+            "inset": {"cell": 1, "blocks": [["GRASS", 1]], "noise": {"cell": 10, "above": 0.2, "seed": 303}}}
+ },
+ "trees": {
+  "canopy": "acacia", "gaps": "olive", "canopy_apart": 14,
+  "copse": [["olive", 0.6], ["acacia", 0.4]],
+  "shore": {"kind": "olive", "max_crown": 7},
+  "lone": {"kind": "acacia", "max_crown": 11},
+  "density": 0.7,
+  "gives_way": ["SAND", "RED_SANDSTONE", "HARDENED_CLAY", "STAINED_CLAY", "CLAY"],
+  "says": "acacias and olives"
+ },
+ "cover": {
+  "wood": {"grass": 3, "dead_bush": 2},
+  "open": {"dead_bush": 3, "grass": 2},
+  "on": ["GRASS", "SAND", "STAINED_CLAY", "HARDENED_CLAY", "DIRT"]
+ },
+ "flowers": [],
+ "snow": null,
+ "house": {
+  "says": "white plaster between dark oak posts on both storeys, dark oak gables and roof, a brick chimney",
+  "ground": ["STAINED_CLAY:0"], "upper": ["STAINED_CLAY:0"], "log": "LOG2", "post": 1, "gable": "PLANKS:5",
+  "floor": "PLANKS:5", "roof": "PLANKS:5", "stair": "DARK_OAK_STAIRS", "slab": "WOOD_SLAB:5",
+  "door": "ACACIA_DOOR", "window": "PANE:0", "chimney": "BRICK:0", "beam_ends": true
+ },
+ "props": {"log": "LOG2:0"},
+ "clouds": {"block": "WOOL", "scale": 0.75}
+}

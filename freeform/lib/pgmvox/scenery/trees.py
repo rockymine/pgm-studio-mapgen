@@ -191,10 +191,11 @@ def dead_tree(w, x, y, z, rng, h, log=B.LOG2, kind=1):
 # ---- a board's trees: a forest with clearings, copses, a shore, a knoll ---------------------------------------
 class Stand:
     """The trees of one board, planted under DR-CLAIM where `ok` (a mask over the world's columns) allows a trunk.
-    `placed` is [(x, z, crown, name), ...] in planting order and `stats` counts them by where they stand."""
+    `placed` is [(x, z, crown, name), ...] in planting order and `stats` counts them by where they stand.
+    `gives_way` is the ground a crown meeting a hillside gives way to; a ground of sand or clay names its own."""
 
-    def __init__(self, w, ok, rng, where=("forest", "fringe", "copse", "shore", "knoll")):
-        self.w, self.ok, self.rng = w, ok, rng
+    def __init__(self, w, ok, rng, where=("forest", "fringe", "copse", "shore", "knoll"), gives_way=GIVES_WAY):
+        self.w, self.ok, self.rng, self.gives_way = w, ok, rng, gives_way
         self.placed = []
         self.stats = {k: 0 for k in where}
 
@@ -204,7 +205,7 @@ class Stand:
         i, k = x - w.x0, z - w.z0
         if not (0 <= i < w.sx and 0 <= k < w.sz) or not self.ok[i, k] or not claims(self.placed, x, z, tree.crown):
             return False
-        if plant(w, x, z, tree, int(self.rng.integers(4)), lambda X_, Z_: True):
+        if plant(w, x, z, tree, int(self.rng.integers(4)), lambda X_, Z_: True, gives_way=self.gives_way):
             self.placed.append((x, z, tree.crown, tree.name))
             self.stats[where] = self.stats.get(where, 0) + 1
             return True
@@ -352,9 +353,11 @@ def shore(stand, wet, trees, n=2, band=(7, 10), side="north"):
             done += stand.put(int(X[i, k]), int(Z[i, k]), t, "shore")
 
 
-def knoll(stand, top, deg, tree, away=None, window=9, around=21, max_deg=22):
+def knoll(stand, top, deg, tree, away=None, window=9, around=21, max_deg=22, margin=0):
     """One tree alone on the most prominent knoll that is open ground: the highest column in a `window` square,
-    ranked by how far it rises over the mean of an `around` square; `away` masks ground it keeps off (a forest)."""
+    ranked by how far it rises over the mean of an `around` square; `away` masks ground it keeps off (a forest).
+    `margin` keeps the knoll that many blocks inside the volume's sides, where a board's highest ground is its
+    edge and a crown there would leave the volume."""
     from scipy import ndimage
     w, ok = stand.w, stand.ok
     X, Z = w.grid()
@@ -363,6 +366,10 @@ def knoll(stand, top, deg, tree, away=None, window=9, around=21, max_deg=22):
     m = (hm == ndimage.maximum_filter(hm, window)) & ok & (deg < max_deg)
     if away is not None:
         m &= ~away
+    if margin:
+        inner = np.zeros_like(m)
+        inner[margin:-margin, margin:-margin] = True
+        m &= inner
     for i, k in sorted(np.argwhere(m).tolist(), key=lambda c: -prom[c[0], c[1]]):
         if stand.put(int(X[i, k]), int(Z[i, k]), tree, "knoll"):
             return True

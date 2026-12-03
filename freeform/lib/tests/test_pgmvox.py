@@ -3007,3 +3007,61 @@ class Bunker(unittest.TestCase):
         d = walk(w.ids, [(fx, 28, fz)], w.x0, w.z0, rules)
         self.assertIsNotNone(nearest(d, w.x0, w.z0, *goal, r=1))
         self.assertEqual(w.id(*got.spawns[0]["at"]), B.AIR)
+
+
+class Finish(unittest.TestCase):
+    """A board's finish: themes as data, the stripe fix, DR-CLAIM, cover by its ground, the tinted iso."""
+
+    def test_themes_load(self):
+        from pgmvox.surface import theme as TH
+        self.assertTrue({"temperate", "snowy", "dry"} <= set(TH.names()))
+        for name in ("temperate", "snowy", "dry"):
+            th = TH.load(name)
+            for role in ("grass", "dirt", "steep", "bed", "road", "small path", "rock"):
+                self.assertIn(role, th["sets"])
+            self.assertEqual(set(th["biomes"]), {"open", "wood", "high", "water"})
+            self.assertTrue(all(b in TH.biomes() for b in th["biomes"].values()))
+        t = TH.load("temperate")["house"]
+        self.assertEqual(t["ground"], [(B.PLANKS, 1)])
+        self.assertEqual(t["stair"], B.DARK_OAK_STAIRS)
+        self.assertEqual(t["sill_in"], (B.SPRUCE_STAIRS, B.SPRUCE_STAIRS))
+
+    def test_slope_bands_open_the_stripes(self):
+        # an even hillside climbing 2 blocks every 3 columns: risers and treads read either side of 30 degrees
+        top = np.tile((10 + np.cumsum(([2, 0, 0] * 20)[:60]))[:, None], (1, 40))
+        has = np.ones(top.shape, bool)
+        _band, _raw, _deg, counts = terrain.slope_bands(top, has, (30, 45))
+        before, after = counts[0]
+        self.assertGreater(before["one_wide"], 0)
+        self.assertEqual(after["one_wide"], 0)
+
+    def test_claims(self):
+        from pgmvox.scenery import trees as TR
+        placed = [(0, 0, 5, "a")]
+        self.assertFalse(TR.claims(placed, 4, 0, 3))
+        self.assertTrue(TR.claims(placed, 5, 0, 3))
+        self.assertFalse(TR.claims(placed, 6, 0, 7))
+
+    def test_dead_bush_on_sand(self):
+        from pgmvox.scenery import green as GR
+        w = World(0, 0, 4, 4, sy=8)
+        w.ids[:, 0:3, :] = B.SAND
+        w.ids[0, 2, 0] = B.GRASS
+        rng = np.random.default_rng(0)
+        cells = [(x, 2, z) for x in range(4) for z in range(4)]
+        GR.ground_cover(w, cells, rng, {"dead_bush": 1, "grass": 1}, on=(B.GRASS, B.SAND))
+        self.assertEqual(w.id(0, 3, 0), B.TALLGRASS)
+        self.assertTrue(all(w.id(x, 3, z) == B.DEADBUSH for x, _y, z in cells[1:]))
+
+    def test_iso_options_off_draw_as_before(self):
+        ids = np.zeros((6, 6, 6), np.uint16)
+        dat = np.zeros_like(ids, dtype=np.uint8)
+        ids[:, :3, :] = B.GRASS
+        ids[2, 3, 2] = B.TALLGRASS
+        with tempfile.TemporaryDirectory() as d:
+            a, b = os.path.join(d, "a.png"), os.path.join(d, "b.png")
+            render.iso(ids, dat, 0, 0, a, scale=4)
+            render.iso(ids, dat, 0, 0, b, scale=4, tint=np.ones((6, 6, 3), np.float32), plants="cube")
+            self.assertEqual(open(a, "rb").read(), open(b, "rb").read())
+            render.iso(ids, dat, 0, 0, b, scale=4, plants="small")
+            self.assertNotEqual(open(a, "rb").read(), open(b, "rb").read())

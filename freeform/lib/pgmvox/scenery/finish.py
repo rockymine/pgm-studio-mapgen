@@ -34,6 +34,7 @@ The plan's keys, each optional unless the piece is wanted:
 | `forest` | `{box: [x0, z0, x1, z1], slack: [w, e, n, s], seed, clearings: [r, ...], says}` |
 | `copses` | `[[x, z], ...]`: a copse's centre each |
 | `shore` | `{side, n}`: the shore trees, on the side of the lake named |
+| `knoll` | `{margin}`: the lone tree's knoll kept that far inside the volume's sides |
 | `keep` | `{monument, spawn, seam}`: no trunk within that many blocks of the place, or nearer the seam |
 | `biomes` | `{high_above, seed}`: the height over which the high biome lies |
 | `clouds` | `{spots: [[x, z, y, puff], ...], pad}` |
@@ -42,7 +43,6 @@ The plan's keys, each optional unless the piece is wanted:
 from __future__ import annotations
 
 import json
-import math
 
 import numpy as np
 from scipy import ndimage as ndi
@@ -125,6 +125,12 @@ def paint(c, th, seed=160):
     rk = np.nonzero(c["rock"])
     ids[rk], dat[rk] = drawn["rock"][0][rk[0], rk[2]], drawn["rock"][1][rk[0], rk[2]]
     ids[c["water"]] = 9
+    if th.get("water_surface"):                      # a frozen lake: the top of every water column
+        wet = c["water"]
+        ny = wet.shape[1]
+        wtop = ny - 1 - np.argmax(wet[:, ::-1, :], axis=1)
+        wi, wk = np.nonzero(c["wet"])
+        ids[wi, wtop[wi, wk], wk], dat[wi, wtop[wi, wk], wk] = TH.block(th["water_surface"])
     ids[:, 0, :] = 7
     m = dict(c, raw=raw, deg=deg, band=band, kind=kind, stripes=counts)
     return ids, dat, m
@@ -182,7 +188,8 @@ def woods(w, m, rng, th, plan, by=None):
     def kinds(name, max_crown=None):
         return [t for t in by[name] if max_crown is None or t.crown <= max_crown]
     X, Z = w.grid()
-    stand = TR.Stand(w, m["tree_ok"], rng)
+    gives = TR.GIVES_WAY | {TH.block(b)[0] for b in tt.get("gives_way", [])}
+    stand = TR.Stand(w, m["tree_ok"], rng, gives_way=gives)
     fp = plan.get("forest")
     forest = np.zeros((w.sx, w.sz), bool)
     out = dict(clearings=[], clear=forest.copy(), props=[])
@@ -190,7 +197,12 @@ def woods(w, m, rng, th, plan, by=None):
         box = tuple(fp["box"])
         slack = tuple(fp.get("slack", (0, 0, 0, 0)))
         forest = TR.forest_area(w, box, m["land"], m["deg"], fp.get("seed", 0), slack=slack)
-        heart_off = X < box[0] + slack[0] + 1 if slack[0] else None
+        sw, se, sn, ss = slack                       # a clearing keeps off a side that is the board's own edge
+        heart_off = np.zeros(forest.shape, bool)
+        for s_, m_ in ((sw, X < box[0] + sw + 1), (se, X > box[2] - se - 1), (sn, Z < box[1] + sn + 1),
+                       (ss, Z > box[3] - ss - 1)):
+            if s_:
+                heart_off |= m_
         groups = {tt["canopy"]: kinds(tt["canopy"], tt.get("canopy_max_crown")), tt["gaps"]: kinds(tt["gaps"])}
         out = TR.forest(stand, forest, groups, tt["canopy"], tt["gaps"], m["deg"],
                         radii=tuple(fp.get("clearings", (5, 4))), canopy_apart=tt.get("canopy_apart", 13),
@@ -203,7 +215,7 @@ def woods(w, m, rng, th, plan, by=None):
              side=sp.get("side", "north"))
     lone = tt["lone"]
     TR.knoll(stand, m["top"], m["deg"], kinds(lone["kind"], lone.get("max_crown"))[0],
-             away=ndi.binary_dilation(forest, iterations=10))
+             away=ndi.binary_dilation(forest, iterations=10), margin=plan.get("knoll", {}).get("margin", 0))
     area = int(forest.sum())
     in_forest = sum(1 for x, z, _c, _n in stand.placed if forest[x - w.x0, z - w.z0])
     return dict(placed=stand.placed, stats=stand.stats, forest=forest, clear=out["clear"], area=area,
@@ -482,4 +494,4 @@ def finish(c, th, plan, places, x0, z0, sy, title, stage_names, out=None):
 
 
 __all__ = ["load_plan", "columns", "columns_of_world", "paint", "world", "keep_off", "woods", "cover", "biome_field",
-           "snow", "dress", "half_turn", "sky", "report", "pictures", "finish", "math"]
+           "snow", "dress", "half_turn", "sky", "report", "pictures", "finish"]
