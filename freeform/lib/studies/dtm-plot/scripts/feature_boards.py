@@ -7,6 +7,8 @@
 - **roads:** a road tree (`"roads"`): the main path from the middle, and a branch from it to each of two monuments.
 - **gap:** no middle section; the land begins 9 blocks from the seam (`"gap": 9`), so the halves face each other
   across 18 blocks of void, and the build zone over it is given as `play.rules.Build` areas.
+- **gap-edge:** the gap board with an `underside`, so the land facing the void is a cliff with rock tapering under
+  it, not a wall standing on the floor.
 - **lake:** no middle section; a basin centred on the board's centre, about 30 across, filled from the whole board.
 - **quarter:** a quarter turn (`"symmetry": "cw"`) for four teams, the file drawing one square quadrant.
 
@@ -95,6 +97,16 @@ def gap():
     return b
 
 
+def gap_edge():
+    b = gap()
+    b["name"] = "feat-gap-edge"
+    b["notes"] = ("The gap board with its cut edges given an underside: the land facing the void is a cliff 5 blocks "
+                  "deep, the rock under it tapering in 0.8 a block, so the edge reads as a cliff over the void and "
+                  "not as a block standing on the floor.")
+    b["underside"] = {"taper": [5, 0.8], "rough": 1.5, "seed": 9}
+    return b
+
+
 def lake():
     b = base()
     b["name"] = "feat-lake"
@@ -168,10 +180,19 @@ def readings(b, built):
             mx, mz, _ = b["places"][nm]
             lines.append(f"{nm}: {np.hypot(mx - sx, mz - sz):.0f} blocks straight from the spawn; to the enemy's "
                          f"(turned) {nm}, {np.hypot(-1 - mx - sx, -1 - mz - sz):.0f}")
-    if b["name"] == "feat-gap":
+    if b["name"].startswith("feat-gap"):
         g = b["gap"]
         void = ~land[:, (-g - z0):(g - z0)]
         lines.append(f"rows z {-g}..{g - 1}: {int(void.sum())} of {void.size} columns void")
+    if b["name"].startswith("feat-gap") and b.get("underside"):    # the cut edge: a cliff, rock tapering under it
+        g = b["gap"]
+        solid = (a != A.AIR) & (a != A.WATER)
+        low = np.where(solid.any(axis=1), np.argmax(solid, axis=1), -1)
+        k = g - z0                                           # the land's first row facing the gap, and rows in
+        rows = [(n, low[:, k + n][land[:, k + n]]) for n in (0, 4, 8, 12)]
+        lines.append("the land facing the gap, its lowest block by rows in from the edge: "
+                     + ", ".join(f"{n} in: y {int(np.median(r))} (median), {int(r.min())}..{int(r.max())}"
+                                 for n, r in rows))
     if b["name"] == "feat-lake":
         wet = (a == A.WATER).any(axis=1)
         xs, zs = np.nonzero(wet)
@@ -186,7 +207,7 @@ def readings(b, built):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for make in (mirror, roads, gap, lake, quarter):
+    for make in (mirror, roads, gap, gap_edge, lake, quarter):
         b = make()
         path = os.path.join(BOARDS, f"{b['name']}.json")
         with open(path, "w", encoding="utf8") as f:

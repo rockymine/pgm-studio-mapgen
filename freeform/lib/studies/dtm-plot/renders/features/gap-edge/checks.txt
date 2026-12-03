@@ -1,0 +1,16 @@
+  painted path from (-6, 21) to (-19, 18): 38 columns, height 12..13, biggest step 1
+  painted path from (-9, 31) to (-15, 41): 33 columns, height 13..15, biggest step 1
+  painted path from (3, 57) to (-12, 50): 51 columns, height 16..19, biggest step 1
+  painted path from (6, 44) to (14, 34): 37 columns, height 11..18, biggest step 3
+painted path columns: 159
+undersides: 1926 blocks cut under the land
+steps of 2+ 68, steps of 4+ 8, slim strips 3, water 101
+the facing edges across the 18-block gap: 14 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 2 of 5 columns go on across
+the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-30, -9, 29, 8)]
+the road: turn per 10 blocks median 40.9 (p75 60.6, p90 68.0), changes side 3.8 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+the drawn half: land columns 3780; ground over 30 degrees 29.5%, over 45 1.7%; heights 8..30
+the first pass's frames by how the far click was chosen: across a flat area to the board's edge 2, at the band's distance 18, in a bay 2, on a flat area's rim 4, past the board's edge 2
+the whole board: 60 x 144 columns from (-30, -72), land 7560
+the whole board's heights equal their half image: True
+rows z -9..8: 1080 of 1080 columns void
+the land facing the gap, its lowest block by rows in from the edge: 0 in: y 6 (median), 4..9, 4 in: y 3 (median), 2..7, 8 in: y 1 (median), 0..3, 12 in: y 0 (median), 0..0

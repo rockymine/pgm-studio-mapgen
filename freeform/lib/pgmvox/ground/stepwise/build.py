@@ -11,6 +11,7 @@ from pgmvox.ground import arceon as A
 from . import boxes as BX
 from . import caves as CV
 from . import islands as IS
+from . import landforms as LFM
 from . import checks as CK
 from .board import Canvas, load
 from .finish import paint, water
@@ -139,15 +140,16 @@ def build(board, say=print):
         fab += BX.lay(cv, bd, flat_m)
     shots.append((STEPS[1], V.a.copy(), [("pink", fab)], cv.stage.copy()))
 
-    passes = {}
+    passes, breaks = {}, {}
     for j, r in enumerate(roads):                            # each road seen by the first pass on both sides
         other = _other_roads(V, roads, j) if len(roads) > 1 else None
         for side in ("east", "west"):
             key = side if j == 0 else f"{r['name']}, {side}"
-            passes[key] = first_pass(V, r, side, flat_m, rng, r["band"], T, seam, inside, other)
+            breaks[key] = []
+            passes[key] = first_pass(V, r, side, flat_m, rng, r["band"], T, seam, inside, other, breaks[key])
     marks = [("frames", [f for f, _ in fr], [how for _, how in fr]) for fr in passes.values()]
     shots.append((STEPS[2], V.a.copy(), marks, cv.stage.copy()))
-    lay_first_pass(cv, passes, flat_m, floor)
+    lay_first_pass(cv, passes, flat_m, floor, breaks)
     shots.append((STEPS[3], V.a.copy(), marks, cv.stage.copy()))
 
     peaks(cv, bd["crests"])
@@ -166,6 +168,9 @@ def build(board, say=print):
     if bd["islands"]:
         P = IS.points(V, P, bd)
     P = with_basins(V, P, bd["basins"])
+    if bd["landforms"]:                                      # the studio's landforms as mesh points (landforms.py)
+        P, line = LFM.points(V, P, laid, bd, seam, inside)
+        out.report.append(line)
     if cave:                                                 # knolls, and rock over the caves' courses
         P = np.vstack([P, knoll_points(V, bd["knolls"])])
         Q, short = CV.cover_points(V, laid, P, cave, cs)
