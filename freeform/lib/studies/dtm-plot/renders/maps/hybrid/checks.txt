@@ -9,9 +9,9 @@ columns whose top the carving lowered (the mouths included): 7
 mouth L1 (wall, the lane's mouth at the west mountain's foot, facing the surface lane): 33 from the monument
 before the rocks:
   mouth L1 (foot 15): the way in walkable
-the land without its rocks: steps of 2+ 336, steps of 4+ 49
+the land without its rocks: steps of 2+ 334, steps of 4+ 49
 boxes opened: 556 blocks
-steps of 2+ 340, steps of 4+ 53, slim strips 5, water 54
+steps of 2+ 338, steps of 4+ 53, slim strips 5, water 54
 the facing edges across the 18-block gap: 15 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 2 of 4 columns go on across
 the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-34, -9, 33, 8)]
 road 2: 15 blocks, too short to measure its turns
@@ -32,20 +32,20 @@ monument blue-monument: 3 of air under it (floats); 0 blocks within 4 of it from
 walked with the build zone bridged (MoveRules.build over [(-34, -9, 33, 8)], feet 12..15; the land's edge at the gap is 11..13 high); the crossing is the main path at the land's edge, [(0, 12, 10), (-1, 12, -11)]
 monument red-monument (red-team):
   GO4 monument to its team's nearest spawn: 44, band 40-90, holds (LayoutRules.cs:347)
-  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.18, band 3.0-4.0, holds (LayoutRules.cs:325) [140 over 44]
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.20, band 3.0-4.0, holds (LayoutRules.cs:325) [141 over 44]
   GO2 between two monuments of one team: one monument a team, not measured
   GO3 monument to an enemy monument: 107, band 85-150, holds (LayoutRules.cs:339)
 monument blue-monument (blue-team):
   GO4 monument to its team's nearest spawn: 44, band 40-90, holds (LayoutRules.cs:347)
-  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.18, band 3.0-4.0, holds (LayoutRules.cs:325) [140 over 44]
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.20, band 3.0-4.0, holds (LayoutRules.cs:325) [141 over 44]
   GO2 between two monuments of one team: one monument a team, not measured
   GO3 monument to an enemy monument: 107, band 85-150, holds (LayoutRules.cs:339)
 wool lime (kept by red-team, captured by blue-team):
-  WL13 spawn to its team's nearest wool: 109, band 29-176, holds (LayoutRules.cs:202)
+  WL13 spawn to its team's nearest wool: 107, band 29-176, holds (LayoutRules.cs:202)
   WL7 between a team's two nearest wools: one wool a team, not measured
   WL19 a wool to the crossing: 87, band at least 59, holds (LayoutRules.cs:242)
 wool magenta (kept by blue-team, captured by red-team):
-  WL13 spawn to its team's nearest wool: 109, band 29-176, holds (LayoutRules.cs:202)
+  WL13 spawn to its team's nearest wool: 107, band 29-176, holds (LayoutRules.cs:202)
   WL7 between a team's two nearest wools: one wool a team, not measured
   WL19 a wool to the crossing: 87, band at least 59, holds (LayoutRules.cs:242)
 without the bridge: spawn to the enemy spawn None (the gap is not walked)
