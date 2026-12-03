@@ -1,0 +1,43 @@
+{
+ "name": "temperate",
+ "notes": "Design 16's finish: an upland pasture of grass over dirt over stone, spruce and pine, a herders' hamlet of spruce and plaster. The road and paths are Alpine Mining II's own recipes (AMII-MAKING-OF.md #24, #41).",
+ "biomes": {"open": 1, "wood": 4, "high": 3, "water": 7},
+ "slope": {"bands": ["grass", "dirt", "steep"], "cuts": [30, 45], "sigma": 1.0, "opening": 3, "min_patch": 12},
+ "fill": "STONE",
+ "sets": {
+  "road": {"cell": 4, "blocks": [["STONE:1", 35], ["STONE:2", 35], ["HARDENED_CLAY", 30]], "soil": ["DIRT", 2],
+           "says": "granite, polished granite and hardened clay"},
+  "small path": {"cell": 4, "blocks": [["BROWN_CAP:14", 30], ["STONE:1", 40], ["HARDENED_CLAY", 30]],
+                 "says": "mushroom cap, granite and hardened clay"},
+  "bed": {"cell": 3, "blocks": [["GRAVEL", 40], ["COBBLE", 5], ["STONE:5", 10], ["DIRT", 15], ["DIRT:1", 30]],
+          "says": "gravel, cobblestone, andesite, dirt and coarse dirt"},
+  "rock": {"cell": 3, "blocks": [["STONE", 45], ["STONE:5", 35], ["COBBLE", 20]], "says": "stone, andesite and cobblestone"},
+  "steep": {"cell": 3, "blocks": [["STONE", 50], ["STONE:5", 30], ["COBBLE", 20]], "says": "stone"},
+  "dirt": {"cell": 2, "blocks": [["DIRT", 50], ["DIRT:1", 50]], "soil": ["DIRT", 3], "says": "dirt and coarse dirt"},
+  "grass": {"cell": 1, "blocks": [["GRASS", 1]], "soil": ["DIRT", 3], "says": "grass"}
+ },
+ "trees": {
+  "canopy": "tall-spruce", "gaps": "tiny-spruce", "canopy_apart": 13,
+  "copse": [["tiny-spruce", 0.5], ["tall-spruce", 0.5]],
+  "shore": {"kind": "large-pine", "max_crown": 7},
+  "lone": {"kind": "large-pine", "max_crown": 9},
+  "density": 1.0,
+  "says": "spruces and pines"
+ },
+ "cover": {
+  "wood": {"fern": 5, "grass": 3, "large_fern": 1},
+  "open": {"grass": 12, "tall_grass": 1, "fern": 1, "bush": 0.15},
+  "on": ["GRASS"]
+ },
+ "flowers": [["DANDELION", "FLOWER:8"], ["FLOWER:2", "FLOWER:3"], ["FLOWER", "DANDELION"]],
+ "snow": null,
+ "house": {
+  "says": "spruce plank walls between dark oak posts, a laid dark oak course at each storey's head with its beam ends out, white plaster on the upper storey, spruce gables under a dark oak roof",
+  "ground": ["PLANKS:1"], "upper": ["STAINED_CLAY:0"], "log": "LOG2", "post": 1, "gable": "PLANKS:1",
+  "floor": "PLANKS:1", "roof": "PLANKS:5", "stair": "DARK_OAK_STAIRS", "slab": "WOOD_SLAB:5",
+  "door": "SPRUCE_DOOR", "window": "PANE:0", "chimney": "COBBLE:0", "beam_ends": true,
+  "sill_in": ["SPRUCE_STAIRS", "SPRUCE_STAIRS"]
+ },
+ "props": {"log": "LOG2:0"},
+ "clouds": {"block": "WOOL", "scale": 0.75}
+}
