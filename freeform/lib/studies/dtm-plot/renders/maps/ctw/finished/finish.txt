@@ -30,10 +30,13 @@ rocks laid on the finish's copy of step 8b (stepwise's place_rocks, the board un
   scree at (41,60), the terrace wall's foot; laid with -a to the ground's 28 degrees: 37 blocks, 28 columns, top +2 over the ground, thickest column 2, ground relief round it 8
   ridge rock at (-20,88), on the ridge over the hall: 67 blocks, 32 columns, top +3 over the ground, thickest column 4, ground relief round it 4
   4 rocks stand as 4 separate footprints; nearest neighbours 30 to 32 (median) blocks apart
-box wool room A: detailed by volume.held.detail (room), 401 blocks changed; the lime wool at (-57, 51, 116)
-box wool room B: detailed by volume.held.detail (room), 431 blocks changed; the yellow wool at (55, 39, 90)
+box wool room A: built by volume.dress.building as a keep: floor 76, walls 190, roof 214, doors 20, refused 68; the lime wool at (-57, 51, 116)
+box wool room B: built by volume.dress.building as a keep: floor 120, walls 200, roof 227, doors 20, refused 0; the yellow wool at (55, 39, 90)
+space hall: dressed in the hall style (0 cells opened again): wall courses 1283, ceiling and lights 602, pillars 91, floor 588, gate and door frames 36, refused 0
+space lane: dressed in the mine style (120 cells opened again): wall courses 1105, ceiling and lights 863, pillars 91, floor 779, gate and door frames 62, refused 0
+space stair: dressed in the sober style (0 cells opened again): stair well courses 792, stair core and lamps 306, gate and door frames 0, refused 236
 trees allowed on 377 columns of the shelf's middle (a flat carries none by default)
-bedrock at y 0 taken out on 3600 columns the board leaves open (the void, the lane's hole): the paint closes every column's floor
+bedrock at y 0 taken out on 3957 columns the board leaves open (the void, the lane's hole): the paint closes every column's floor
 defence wall lane, before the stair door: 14 columns, bedrock from 3 under the ground to 2 over it (84 blocks, this half)
 defence wall wool B's neck: 10 columns, bedrock from 3 under the ground to 2 over it (60 blocks, this half)
 defence wall wool A's neck: 14 columns, bedrock from 3 under the ground to 2 over it (84 blocks, this half)

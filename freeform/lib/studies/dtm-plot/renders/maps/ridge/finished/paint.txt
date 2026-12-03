@@ -26,7 +26,9 @@ ground cover (one half): 9807 eligible grass columns; 523 in and by the forest (
 biomes (columns, one half): Plains 5655, Forest 5038, Extreme hills 3219, River 8; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
 snow (one half): 184 columns under smooth snow above y 67 (bent by noise); 0 layers on the crowns
 clouds: 4 cumulus over the whole board at [(-70, -80, 94), (70, -20, 96), (-70, 60, 92), (70, 100, 95)] (x, z, y of the base), 4048 wool blocks, three quarters of models.cumulus
-box stair house: detailed by volume.held.detail (room), 363 blocks changed
+box stair house: built by volume.dress.building as a gatehouse: floor 76, walls 152, roof 355, doors 20, refused 68
+space hall: dressed in the hall style (0 cells opened again): wall courses 1127, ceiling and lights 496, pillars 91, floor 484, gate and door frames 44, refused 0
+space stair: dressed in the sober style (0 cells opened again): stair well courses 320, stair core and lamps 180, gate and door frames 0, refused 146
 snow: the snowy theme's smoothing, above y 67 (the 0.830 share of the land's heights), on grass, dirt, stone and cobble, off 2 round every tree, at most a block deep, none on crowns
 each house's floor and its rise under the footprint: quarry office 45 (rise 0), mason 45 (rise 0), smithy 45 (rise 0), long house 45 (rise 0), cottage 45 (rise 2)
 monument: columns within 7 of its centre (its 3 x 3 and 4 more) with a trunk, a crown, a house or a rock over the ground: 0

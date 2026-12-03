@@ -814,7 +814,14 @@
      1
     ]
    },
-   "notes": "the front faces the middle (-z) onto the neck; its back (z 121), its right (x -62) and its left (x -52, past the notch) on the void"
+   "notes": "the front faces the middle (-z) onto the neck; its back (z 121), its right (x -62) and its left (x -52, past the notch) on the void",
+   "under": {
+    "taper": [
+     3,
+     1.1
+    ],
+    "reach": 7
+   }
   },
   {
    "name": "wool room B",
@@ -859,7 +866,14 @@
      1
     ]
    },
-   "notes": "the front faces west onto the neck; east on the edge, south on the bay, north on the cut corner"
+   "notes": "the front faces west onto the neck; east on the edge, south on the bay, north on the cut corner",
+   "under": {
+    "taper": [
+     3,
+     1.1
+    ],
+    "reach": 7
+   }
   }
  ],
  "spaces": [

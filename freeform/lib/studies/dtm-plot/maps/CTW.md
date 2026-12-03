@@ -145,6 +145,31 @@ walls' feet; the forecourt stays open, the ground the gates face.
 **Each half has 50 trees, 10% of its grass covered and three biomes.** They are 14 tall spruces, 35 small and a pine.
 The grass is under fern, grass and flowers, and the biomes are Plains, Forest and Extreme hills.
 
+## The interiors and the wool rooms
+
+**The author's words were that the wool rooms are still just boxes, and the walls inside the underground are bare.**
+Stripes along the walls were the suggestion. Both are now built by `pgmvox.volume.dress` in the finish, in styles
+from `pgmvox/data/interiors.json`, named by the finish plan's `buildings` and `interiors` keys.
+
+**Both wool rooms are keeps, because a wool room is the fortified store of a mining valley.** Each stands on a
+mossy-cobble plinth, with diorite quoins, mossy-brick pilasters every 4, an andesite string course and slit windows
+in its wool's glass. A crenellated parapet with corner turrets crowns it, and its door is framed in diorite.
+Everything lies inside the room's footprint, which it claims as a Structure column (`ColumnClaims`).
+
+**The rooms no longer stand on columns to the floor.** Each box carries `under` (`taper` 3 and 1.1, `reach` 7), so
+the rock under it ends where an island's underside would, eased into the land within 7 blocks. Room B sits on a
+tapering knob over the bay. Under room A the stair tower keeps its rock, and its outside is dressed in stone brick
+banded in diorite every 6 blocks, so the keep reads as standing on its tower.
+
+**The hall is a great hall, the lane a worked mine, the stair a lit tower.** The hall has two andesite courses, a
+diorite-over-granite stripe at its sixth and seventh, a cornice, granite-seamed plates and pilasters with lamps. The
+lane has a mossy plinth, a spruce wale and beam, spruce posts with lamps and a checker of cobble and coarse dirt.
+The stair's well is banded and its core lit every 5 blocks.
+
+**The readings did not move.** The checks are line for line as before, plus one line, `box undersides: 7499 blocks
+cut`. The closure still reads 5 openings and 0 leaks, the gates and the doors stay open, and the WL numbers are the
+same.
+
 ## What the package lacked
 
 | where | gap | what the script did |
@@ -152,10 +177,10 @@ The grass is under fern, grass and flowers, and the biomes are Plains, Forest an
 | `ground/stepwise/mesh.py` `edge_points` | fails with no crests (`IndexError` on an empty array) | rounds 1 and 2 carry a stub crest far past the board |
 | no key | no defence wall | `defence_walls()` stamps bedrock on the read world after the readings, so the WL numbers do not see them |
 | `ground/shaped.py` `wall` | one `high` for the whole face, so it cannot run beside a tilted flat | the east terrace split into a tilted ramp and a flat top, the wall only along the top |
-| `ground/stepwise/boxes.py` | a box with faces on void stands on the box's stage to the floor | left as it is: both rooms read as stone towers over the void |
+| `ground/stepwise/boxes.py` | a box with faces on void stands on the box's stage to the floor | fixed in the package: the opt-in `under` key, set on both rooms (see the interiors below) |
 | `scenery/finish.py` `keep_off` | no trunk on any flat area, so a plateau carries no wood | the shelf's middle (377 columns) taken off the flats mask before the dressing |
 | `scenery/finish.py` `paint` | bedrock at y 0 on every column, closing the void's floor and the lane's hole | taken out on the 3,600 columns the board leaves open |
-| finish | the spaces are not detailed: the hall and the lane are the theme's fill, no floor, light or trim | left as it is |
+| finish | the spaces are not detailed: the hall and the lane are the theme's fill, no floor, light or trim | fixed in the package: `volume.dress`, called by the plan's `interiors` |
 | `ground/stepwise/objectives.py` readings | no measure of a route's narrowest cut (the funnel) and no notion of a spawn an attacker cannot cross | the cuts (6, 7, 10, 12, 16, 18) read off the plan by hand |
 | `scripts/feature_boards_c.py` `shape_lines` | a face's steepest step counts the step to the void at the outline (45, 42) | read the step map instead |
 
@@ -169,9 +194,9 @@ and the numbers are right as they stand. If not, the back ramp wants moving away
 under a roof more than a room with a purpose. Fire and Ice's hall was the spawn's hall; here nothing but the lane
 starts from it.
 
-**The rooms over the void, and the void edges.** Every cut edge stands straight to the bottom of the world, so each
-room is a stone tower 40 to 52 blocks high at the board's edge. An underside would taper it, but it has to clear the
-lane's floor at 16 on the same edge.
+**The void edges away from the rooms.** The rooms now taper, but every other cut edge still stands straight to the
+bottom of the world, so 7 blocks off each room the ground meets a sheer face again. A board-wide underside would
+have to clear the lane's floor at 16 on the same edge.
 
 **Whether wool B's terrace is a threat or a balcony.** From the terrace's top an attacker is 12 over the room's
 floor and 18 across the bay, a bridge in plain view. Whether that is the approach from above the law wants is a
@@ -189,4 +214,8 @@ judgement on the bay's width.
 | `renders/maps/ctw/near-wall-ne.png`, `near-lane-sw.png`, `near-woolB-ne.png`, `near-woolB-nw.png` | the great wall and its gates, the lane's void side, wool B's promontory |
 | `renders/maps/ctw/finished/iso-se.png`, `iso-sw.png`, `iso-se-bare.png` | the finished board, with and without cover and clouds |
 | `renders/maps/ctw/finished/hall-gate.png`, `lane-void.png`, `wool-A.png`, `wool-B.png`, `wool-B-nw.png`, `spawn.png`, `forest.png` | finished close views |
-| `renders/maps/ctw/finished/cutaway-*.png` | the finished underground and wool B's approach in section |
+| `renders/maps/ctw/finished/cutaway-*.png` | the finished underground and wool B's approach in section; `cutaway-hall-wall`, `cutaway-lane-wall` and `cutaway-woolA` are the dressed walls and wool A's keep on its tower |
+| `renders/maps/ctw/finished/open-hall-sw.png`, `open-hall-ne.png` | the hall cut level under its ceiling: the floor plates, the stripes, the pilasters, the lane's door |
+| `renders/maps/ctw/finished/open-lane-sw.png`, `open-lane-north-sw.png`, `open-lane-arm-nw.png` | the lane through its void side, its north end and its arm, dressed as a mine |
+| `renders/maps/ctw/finished/xray-sw.png`, `xray-ne.png` | the finished underground without its ground |
+| `renders/maps/ctw/finished/wool-A.png`, `wool-A-sw.png`, `wool-B.png`, `wool-B-nw.png` | both keeps, each from two corners |

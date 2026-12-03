@@ -1,6 +1,7 @@
 cover over the buried roofs: 0 mesh points added; under laid ground, short of cover at 0 points []
 cover over the spaces' roofs: 0 mesh points added; under laid ground, short of cover at 1 points [('lane', -62, 62, 3)]
 boxes opened: 778 blocks
+box undersides: 7499 blocks cut under the boxes with `under`
 spaces carved: 21448 blocks; 30 blocks of floor, roof, wall and steps held
 steps of 2+ 545, steps of 4+ 301, slim strips 9, water 0
 steps apart (relief dramatic, markers left out): on designed faces 2+ 464, 4+ 294; stray 2+ 81, 4+ 7; faults (stray 6+) 0; band rises over 20: none; designed columns 1162

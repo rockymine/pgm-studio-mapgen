@@ -523,6 +523,8 @@ def finish_plan():
         "forest": {"box": [-58, 70, -6, 112], "slack": [4, 0, 0, 4], "seed": 6464, "clearings": [5, 4],
                    "says": "over the crag behind the crag walk"},
         "copses": [[44, 8], [54, 44], [-52, 18], [-56, 56], [52, 104], [40, 92]],
+        "buildings": {"stair house": "gatehouse"},
+        "interiors": {"hall": "hall", "stair": "sober"},
         "shore": {"side": "south", "n": 0},
         "knoll": {"margin": 10},
         "keep": {"monument": 12, "spawn": 12, "seam": 10},
@@ -560,7 +562,8 @@ def finish(built, out):
     theme's snow laid on the back mountains above SNOW_LINE (a share of the land's heights, as the theme reads it);
     the held box detailed (`volume.held.detail`) and the stair opened through its floor again before the dressing."""
     import finish_hybrid as FH
-    from pgmvox.volume.held import HeldBox, HeldSpace, open_in
+    from pgmvox.volume import dress as DR
+    from pgmvox.volume.held import HeldBox
     os.makedirs(out, exist_ok=True)
     bd = built.board
     box = bd["box"]
@@ -578,9 +581,9 @@ def finish(built, out):
     sn = dict(TH.load("snowy")["snow"], above=round(share, 3), crowns=0,
               on=tuple(TH.block(n)[0] for n in ("GRASS", "DIRT", "STONE", "COBBLE")))
     w = F.world(ids, dat, box["x"][0], box["z"][0], SY)
-    lines = FH.boxes(w, bd)
-    for s_ in bd["spaces"]:
-        open_in(w, HeldSpace(s_))
+    # the stair house built as a gatehouse over the stair, the hall and the stair dressed, each claiming its columns
+    m["claims"] = DR.ColumnClaims(w)
+    lines = FH.boxes(w, bd, plan, m["claims"]) + FH.interiors(w, bd, plan, m["claims"])
     rng = np.random.default_rng(plan["seed"])
     held = [HeldBox(b_) for b_ in bd["boxes"]]
     orig = F.keep_off
@@ -623,9 +626,21 @@ def finish(built, out):
                title="finished, north along x -25: valley 24, the gate and hall, shelf 44, crag wall, crag 64")
     RR.cutaway(w, os.path.join(out, "cutaway-stair.png"), [(-27, 10), (-27, 36), (-10, 30), (-10, 44), (0, 50)],
                ymin=14, ymax=60, scale=8, title="finished: the gate, the hall, the stair, its house, the monument")
+    interior_views(w, out)
     with open(os.path.join(out, "paint.txt"), "w", encoding="utf8") as f:
         f.write("\n".join(lines) + "\n")
     return lines
+
+
+def interior_views(w, out):
+    """The dressed hall and stair seen with their ceilings taken off, and the stair house from two corners."""
+    iso(w, os.path.join(out, "open-hall-sw.png"), scale=9, corner="sw", box=(-41, 25, -5, 51), ymin=23, ymax=37)
+    iso(w, os.path.join(out, "open-hall-ne.png"), scale=9, corner="ne", box=(-41, 25, -5, 51), ymin=23, ymax=37)
+    iso(w, os.path.join(out, "xray-hall-se.png"), scale=7, corner="se", box=(-46, 14, 0, 56), ymax=50, xray=True)
+    iso(w, os.path.join(out, "stair-house-ne.png"), scale=10, corner="ne", box=(-20, 20, 0, 42), ymin=36)
+    iso(w, os.path.join(out, "stair-house-sw.png"), scale=10, corner="sw", box=(-20, 20, 0, 42), ymin=36)
+    RR.cutaway(w, os.path.join(out, "cutaway-hall-wall.png"), [(-39, 27), (-39, 49)], ymin=20, ymax=42, scale=14,
+               title="finished: along the hall's west arm at x -39, a block in from its wall")
 
 
 # ---- one round ----------------------------------------------------------------------------------------------------

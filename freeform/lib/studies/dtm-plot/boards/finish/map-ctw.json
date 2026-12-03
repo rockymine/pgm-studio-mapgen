@@ -1,9 +1,11 @@
 {
  "board": "map-ctw",
- "notes": "Where the CTW map's finish stands, in pgmvox's temperate theme: a forest on the valley's east side between the road and the terrace wall (cover on the way to wool B's court, most worth having early), a row of three miners' houses on the valley ground under the shelf's east cliff, copses on the ridge over the hall, on the shelf's middle and on the slopes by the road, scree at the great wall's foot and the terrace wall's, and clouds off the long edges. The forecourt, the terrace, the court and the spawn are flat areas and carry no trunk (scenery.finish keeps trees off every flat); map_ctw.py gives the shelf's middle back to the dressing. Read off the drawn half (x -64..63, z 0..127). `hamlets`, `rocks` and `boxes` are finish_hybrid.py's keys.",
+ "notes": "Where the CTW map's finish stands, in pgmvox's temperate theme: a forest on the valley's east side between the road and the terrace wall (cover on the way to wool B's court, most worth having early), a row of three miners' houses on the valley ground under the shelf's east cliff, copses on the ridge over the hall, on the shelf's middle and on the slopes by the road, scree at the great wall's foot and the terrace wall's, and clouds off the long edges. The forecourt, the terrace, the court and the spawn are flat areas and carry no trunk (scenery.finish keeps trees off every flat); map_ctw.py gives the shelf's middle back to the dressing. Read off the drawn half (x -64..63, z 0..127). `hamlets`, `rocks` and `boxes` are finish_hybrid.py's keys. So are `buildings` and `interiors` (volume.dress): both wool rooms are keeps, the fortified stores of a mining valley, and the lane is dressed as a worked mine under the hall's stone.",
  "title": "map-ctw finished",
  "seed": 7171,
  "boxes": true,
+ "buildings": {"wool room A": "keep", "wool room B": "keep"},
+ "interiors": {"hall": "hall", "lane": "mine", "stair": "sober"},
  "hamlets": [
   {
    "says": "a row of three miners' houses on the valley ground under the shelf's east cliff, their path off the road",
@@ -121,6 +123,12 @@
     "wool-A",
     [-64, 98, -24, 123],
     "ne",
+    8
+   ],
+   [
+    "wool-A-sw",
+    [-64, 98, -24, 123],
+    "sw",
     8
    ],
    [

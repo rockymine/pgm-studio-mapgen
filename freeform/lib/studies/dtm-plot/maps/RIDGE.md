@@ -145,6 +145,33 @@ and village ground, and grass and stone read them right. The crag and the back m
 as height only if their top changes too. Snow above 67 lies on 184 columns a half, only on the peaks and the crag's
 back, and the biomes are Plains, Forest and Extreme hills.
 
+## The interiors and the stair house
+
+**The hall, the stair and the stair house are built places now, by `pgmvox.volume.dress` in the finish.** The styles
+are in `pgmvox/data/interiors.json`, named by the finish plan's `buildings` and `interiors` keys
+(`finish_plan()` in the script). Nothing in the board changed, so the checks and readings are as they were.
+
+**The stair house is a gatehouse, because it stands free on the shelf as the head of a stair.** It has a
+polished-andesite plinth, diorite and andesite quoins, andesite pilasters every 5 and a granite string course.
+Paired windows sit between the pilasters, a stone roof steps in a block a course under a slab cap, and the door is
+framed in diorite. The quarrymen's hamlet beside it is timber and plaster, so cut stone marks it as the works'.
+
+**The hall is a great hall and the stair a lit tower.** The hall has two andesite courses at its foot, a stripe of
+diorite over granite at the sixth and seventh, a cornice, a floor of andesite plates seamed in granite inside a
+diorite border, and pilasters every 7 with a lamp. Glowstone is set in its ceiling every 6. The stair's well is
+banded in diorite every 6 blocks and its core carries a lamp every 5.
+
+**Every piece claims its columns, and the stair's head stays open.** The stair house claims its footprint as a
+Structure column under its own name (`ColumnClaims`), and the hall its gate's columns. The building leaves the
+stair's cells in its floor alone, so the stair needs no `open_in` afterwards (0 cells opened again).
+
+| file | what it shows |
+|---|---|
+| `renders/maps/ridge/finished/open-hall-sw.png`, `open-hall-ne.png` | the hall cut level under its ceiling |
+| `renders/maps/ridge/finished/xray-hall-se.png` | the dressed hall, the stair tower and the stair house without the ground |
+| `renders/maps/ridge/finished/stair-house-ne.png`, `stair-house-sw.png` | the gatehouse from two corners |
+| `renders/maps/ridge/finished/cutaway-hall-wall.png` | along the hall's west arm, a block in from its wall |
+
 ## What the package lacked
 
 **A stair cannot come out onto open ground at its top.** `volume/held.py`'s `HeldSpace.aprons` reads a gate's floor
@@ -161,8 +188,8 @@ a stepped bank.
 
 **The finish details no box.** `scenery.finish` paints the stair house as ground, and `keep_off` keeps trunks off
 flat areas but not off a box. The knoll's lone pine chose the house's roof as the most prominent open knoll. The
-script details the box with `finish_hybrid.boxes`, opens the stair again with `held.open_in`, and wraps `keep_off`
-to keep trunks 3 off every box.
+script builds the box with `finish_hybrid.boxes` (now `volume.dress.building`, which keeps the stair's head open),
+and wraps `keep_off` to keep trunks 3 off every box.
 
 **A theme cannot borrow another's snow, and the smoothing reads crowns as ground.** `finish.snow` takes the line as a
 share of heights, and `terrain.smooth_snow` smooths over the tops of every column, leaves included. Beside a trunk it
@@ -188,8 +215,9 @@ the approach from above an attacker's.
 **The crag wall's north-east end stands as a thin fin of rock over the village.** The wall tapers to 0.3 of its rise
 and the ground either side of its end is lower, so the end reads as a needle in `finished/village.png`.
 
-**The hall is bare stone inside.** It is 26 by 24 and 13 high, its west arm a dead end under the shelf. A second way
-out of the arm, to the cave under, would make it a junction rather than a corridor to the stair.
+**The hall's west arm is a dead end.** It is dressed now, but it is 26 by 24 and 13 high and its arm leads nowhere
+under the shelf. A second way out of the arm, to the cave under, would make it a junction rather than a corridor to
+the stair.
 
 **The stair is Fire and Ice's 2-wide spiral, so the way from below is a single file.** It is the route that makes GO3
 hold, and its width sets how many can come up at once.

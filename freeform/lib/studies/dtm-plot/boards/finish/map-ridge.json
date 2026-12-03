@@ -113,6 +113,13 @@
    92
   ]
  ],
+ "buildings": {
+  "stair house": "gatehouse"
+ },
+ "interiors": {
+  "hall": "hall",
+  "stair": "sober"
+ },
  "shore": {
   "side": "south",
   "n": 0
