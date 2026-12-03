@@ -11,6 +11,7 @@ from pgmvox.ground import arceon as A
 from . import boxes as BX
 from . import caves as CV
 from . import islands as IS
+from . import landforms as LFM
 from . import checks as CK
 from .board import Canvas, load
 from .finish import paint, water
@@ -166,6 +167,9 @@ def build(board, say=print):
     if bd["islands"]:
         P = IS.points(V, P, bd)
     P = with_basins(V, P, bd["basins"])
+    if bd["landforms"]:                                      # the studio's landforms as mesh points (landforms.py)
+        P, line = LFM.points(V, P, laid, bd, seam, inside)
+        out.report.append(line)
     if cave:                                                 # knolls, and rock over the caves' courses
         P = np.vstack([P, knoll_points(V, bd["knolls"])])
         Q, short = CV.cover_points(V, laid, P, cave, cs)

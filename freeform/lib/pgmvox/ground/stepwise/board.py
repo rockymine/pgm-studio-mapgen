@@ -27,7 +27,7 @@ TUNING = dict(
     sliver_flat=8.0,       # nor a far click to a flat area under this: the frame runs on to its rim
     white=7.0,             # land within this of a crest is the mountains' stage
 )
-SEEDS = {"first pass": 11, "mouth faces": 16, "courses": 1616, "carving": 161, "rocks": 1000}
+SEEDS = {"first pass": 11, "mouth faces": 16, "courses": 1616, "carving": 161, "rocks": 1000, "landforms": 40}
 CAVES = dict(headroom=3, cover=3, zone={"wall": 5.0, "shaft": 14.0},
              wind=dict(amp=3.5, waves=[13.0, 21.0, 34.0], vamp=0.8), narrow=[3.6, 4.2], max_slope=0.45,
              mouths={}, passages={}, rooms={}, loops={})
@@ -170,6 +170,8 @@ def load(path_or_dict):
     bd["boxes"] = raw.get("boxes", [])
     bd["islands"] = raw.get("islands", [])
     bd["underside"] = raw.get("underside")
+    from .landforms import load as _landforms
+    bd["landforms"] = _landforms(raw.get("landforms"))
     rocks = raw.get("rocks")
     if rocks:
         r = dict(ROCKS, **rocks)

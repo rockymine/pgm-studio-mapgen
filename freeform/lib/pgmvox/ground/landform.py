@@ -543,3 +543,127 @@ def spire_field(H, X, Z, sites, needle=1.3, hoodoo=5.0):
         H = np.where(prof > 0.02, np.maximum(H, base + rise * prof), H)
     return H
 
+
+# --- the studio's modifiers as changes: what each adds to a column, for a caller that feeds them somewhere ---------
+#
+#     spec = {"op": "ridge", "line": [[x, z], ...], "half": 12, "rise": [22, 8], "power": 2, "wander": 4}
+#     c = change(spec, X, Z)                              # blocks added over each column, 0 off the form
+#     c = changes([spec, hill, butte], X, Z, ground=H)    # several: the greater change where they overlap
+#     H = apply(H, specs, X, Z, weight=w)                 # a heightfield board takes them directly
+#
+# The shapes are pgm-studio's (`src/PgmStudio.Geom/Relief/Landforms.cs`, `Modifiers.cs`): a Ridge is
+# rise * (1 - across ** power) with its foot wandering in by noise, a Hill rise * (1 - e ** power), a Butte and a
+# Spire the forms above. Noise is pgmvox's fbm on the grid's own shape, where the studio reads ValueNoise at the
+# drawn point: the shapes match, the grain does not.
+
+def along_share(X, Z, pts):
+    """Distance from a polyline, and the share of its length (0 at its first point, 1 at its last) of the nearest
+    point on it."""
+    P = np.array(pts, float)
+    seg = np.diff(P, axis=0)
+    L = np.hypot(seg[:, 0], seg[:, 1])
+    cum = np.concatenate([[0], np.cumsum(L)])
+    best = np.full(np.shape(X), np.inf)
+    share = np.zeros(np.shape(X))
+    for i, ((ax, az), (sx, sz), l) in enumerate(zip(P[:-1], seg, L)):
+        t = np.clip(((X - ax) * sx + (Z - az) * sz) / max(l * l, 1e-9), 0, 1)
+        d = np.hypot(X - ax - t * sx, Z - az - t * sz)
+        nearer = d < best
+        best = np.where(nearer, d, best)
+        share = np.where(nearer, (cum[i] + t * l) / cum[-1], share)
+    return best, share
+
+
+def mound_change(e, rise, power=1.6):
+    """A Hill's change over the distance field `e` (0 at its middle, 1 on its rim): rise * (1 - e ** power), nothing
+    at or past the rim (`Modifiers.MoundChange`). A power under 1 is a peak and over 2 a plateau; a negative rise
+    is a hollow."""
+    return np.where(e < 1, rise * (1 - np.clip(e, 0, 1) ** power), 0)
+
+
+def ridge_change(X, Z, line, half, rise, power=2.0, wander=2.0, seed=0, rough=0.0, rough_seed=0, cell=10):
+    """A Ridge's change along `line` ([(x, z), ...]): rise * (1 - across ** power), across being the distance from
+    the line in half widths `half`, its foot wandering in by up to `wander` blocks by noise (`Landforms.Ridge`,
+    whose power is 2). `rise` is a height, or (first, last) eased along the line by the share of its length.
+
+    `rough` adds broken ground on the flanks, which the studio's Ridge has not: that many blocks of ridged noise
+    where the change is over 1, in full from 6."""
+    d, s = along_share(X, Z, line)
+    wandering = 0.5 + 0.5 * noise.fbm(np.shape(X), cell, 2, seed=seed)
+    across = d / half * (1 + wander / half * wandering)
+    if np.ndim(rise):
+        rise = rise[0] + (rise[1] - rise[0]) * s
+    ch = np.where(across < 1, rise * (1 - np.clip(across, 0, 1) ** power), 0)
+    if rough:
+        ch = ch + rough * noise.ridged(np.shape(X), 7, 3, seed=rough_seed) * smoothstep(1, 6, ch)
+    return ch
+
+
+def _radii(spec):
+    r = spec["radius"]
+    return (float(r), float(r)) if not np.ndim(r) else (float(r[0]), float(r[1]))
+
+
+def change(spec, X, Z, ground=None, crests=(), seed=0):
+    """The change one studio modifier makes to every column of X, Z (world coordinates), as a field. `spec`:
+
+        {"op": "ridge", "line": [[x, z], ...] or "crest": i, "half", "rise": y or [first, last], "power", "wander",
+         "rough", "rough_seed"}
+        {"op": "hill", "at": [x, z], "radius": r or [rx, rz], "turn", "rise", "power", "jag"}
+        {"op": "butte", "at", "radius", "turn", "top" or "height", "cliff", "talus", "apron", "jag"}
+        {"op": "spire", "at", "radius", "turn", "top" or "height", "taper", "jag"}
+
+    Each takes an optional "seed", `seed` where it is left out. A ridge's `crest` is the index of a line in `crests`
+    ([[x, z, ...], ...]). A butte and a spire stand on `ground` (the heights over X, Z), their top `height` over the
+    median ground inside them where no `top` is stated; a ridge and a hill need no ground. The defaults are the
+    studio's (`ModifierDefaults`). Every change only lifts."""
+    op = spec["op"]
+    seed = spec.get("seed", seed)
+    if op == "ridge":
+        line = spec.get("line")
+        if line is None:
+            line = crests[spec["crest"]]
+        return ridge_change(X, Z, [(p[0], p[1]) for p in line], spec.get("half", 8.0), spec.get("rise", 8.0),
+                            spec.get("power", 2.0), spec.get("wander", 2.0), seed, spec.get("rough", 0.0),
+                            spec.get("rough_seed", seed + 37))
+    rx, rz = _radii(spec)
+    turn = spec.get("turn", 0.0)
+    if op in ("hill", "mound"):
+        e = ellipse_distance(X, Z, tuple(spec["at"]), rx, rz, angle=turn)
+        if spec.get("jag"):
+            e = e + spec["jag"] * noise.fbm(np.shape(X), 5, 2, seed=seed)
+        return mound_change(e, spec.get("rise", 8.0), spec.get("power", 1.6))
+    if op in ("butte", "spire"):
+        assert ground is not None, f"a {op} stands on the ground: pass ground="
+        H = np.asarray(ground, float)
+        top = spec.get("top")
+        if top is None:
+            inner = ellipse_distance(X, Z, tuple(spec["at"]), rx, rz, angle=turn) < 1
+            top = float(np.median(H[inner])) + spec.get("height", 12.0 if op == "butte" else 20.0)
+        if op == "butte":
+            shaped = butte(H, X, Z, tuple(spec["at"]), rx, top, cliff=spec.get("cliff", 1.5),
+                           talus=spec.get("talus", 6.0), talus_height=spec.get("apron", 0.3),
+                           jag=spec.get("jag", 0.12), seed=seed, rz=rz, angle=turn)
+        else:
+            shaped = spire(H, X, Z, tuple(spec["at"]), rx, top, taper=spec.get("taper", 1.6),
+                           jag=spec.get("jag", 0.15), seed=seed, rz=rz, angle=turn)
+        return shaped - H
+    raise ValueError(f"unknown landform {op!r}: ridge, hill, butte or spire")
+
+
+def changes(specs, X, Z, ground=None, crests=(), seed=0):
+    """Several modifiers' changes as one, the greatest on each column (`join` with p 0). A spec without a "seed"
+    takes `seed` plus its index in the list."""
+    out = np.zeros(np.shape(X))
+    for j, spec in enumerate(specs):
+        out = np.maximum(out, change(spec, X, Z, ground, crests, seed + j))
+    return out
+
+
+def apply(H, specs, X, Z, weight=1.0, crests=(), seed=0):
+    """The ground with modifiers added, each change scaled by `weight` (a field: 0 where the ground must stay, 1
+    where a form stands in full). A heightfield board takes them this way; a lofted board feeds the same changes to
+    its mesh instead (`stepwise.landforms`)."""
+    H = np.asarray(H, float)
+    return H + changes(specs, X, Z, H, crests, seed) * weight
+
