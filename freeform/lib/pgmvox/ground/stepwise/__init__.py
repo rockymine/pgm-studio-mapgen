@@ -13,6 +13,8 @@ The steps, in order, each in its own module:
     mesh        5-7 crest lines; mesh points and fill, eased round basins; single blocks evened (7a)
     landforms   6   the studio's Ridges, Hills, Buttes and Spires (`ground.landform.change`) as mesh points
     caves       7b  cover points, carving with air boulders, the cave and mouth checks
+    boxes       2-7c held boxes (`volume.held.HeldBox`): laid with the flats, covered by the mesh, opened
+    spaces      2-7e held spaces under the ground (`volume.held.HeldSpace`): halls, lanes, stairs; the closure
     rocks       7d  the Arceon boulder brush (`pgmvox.ground.arceon.rock`), kept apart
     finish      8   water in closed basins; secondary paths painted on
     checks          steps of 2+ and 4+, slim strips, the seam, the path's turns

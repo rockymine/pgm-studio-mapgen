@@ -45,7 +45,7 @@ ROCKS = dict(gap=2, items=[], seen_from_road=None)
 # each stage's blocks in their own colour, in the world and the pictures: (id, data)
 STAGES = {"floor": (35, 8), "path": (172, 0), "flat": (35, 3), "first pass": (35, 5), "peaks": (35, 0),
           "mesh": (35, 1), "painted path": (35, 4), "middle": (35, 10),
-          "cave": (35, 6), "rocks": (1, 0), "box": (35, 7)}
+          "cave": (35, 6), "rocks": (1, 0), "box": (35, 7), "space": (35, 2), "stair": (35, 9)}
 STAGE_ID = {name: i + 1 for i, name in enumerate(STAGES)}
 
 
@@ -54,6 +54,8 @@ def stage_of(step_name):
     n = step_name.lower()
     if n.startswith("box "):                                 # a held box (held.py), laid with the flat areas
         return "box"
+    if n.startswith("space "):                               # a held space (held.py): its gates' aprons
+        return "space"
     if "painted" in n:
         return "painted path"
     if "road" in n or "path" in n and "first pass" not in n:
@@ -208,6 +210,7 @@ def load(path_or_dict):
     else:
         bd["caves"] = None
     bd["boxes"] = raw.get("boxes", [])
+    bd["spaces"] = raw.get("spaces", [])
     bd["islands"] = raw.get("islands", [])
     bd["underside"] = raw.get("underside")
     from .landforms import load as _landforms

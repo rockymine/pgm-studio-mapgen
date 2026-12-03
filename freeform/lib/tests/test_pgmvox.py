@@ -1952,6 +1952,67 @@ class Underground(unittest.TestCase):
         self.assertIsNotNone(walk.nearest(d, 0, 0, 5, 41, 5, r=2))         # into the well and up its ladder
 
 
+class HeldSpaces(unittest.TestCase):
+    """volume.held.HeldSpace: a hall with a gate and a hole, a spiral stair, and the closure reading."""
+
+    def build(self, specs, roof_hole=False):
+        from pgmvox.volume.held import HeldSpace
+        SS = [HeldSpace(s) for s in specs]
+        w = World(-6, -6, 40, 40, sy=60)
+        w.ids[:, :50, :] = B.STONE
+        air = set().union(*[set(S.cells()) for S in SS])
+        for c in air:
+            w.set(*c, B.AIR)
+        for S in SS:
+            for c in S.held():
+                if c not in air:
+                    w.set(*c, B.STONE)
+        for x in range(0, 12):                                  # open ground in front of the gate, down to its floor
+            for z in range(-6, -1):
+                w.ids[x + 6, 11:, z + 6] = B.AIR
+        if roof_hole:
+            w.ids[4 + 6, 16:, 6 + 6] = B.AIR                     # through the roof block
+        return SS, w
+
+    HALL = {"name": "hall", "outline": [[0, 0], [12, 0], [12, 10], [0, 10]], "floor": 10, "height": 5,
+            "openings": [{"kind": "gate", "side": 0, "width": 4, "height": 3},
+                         {"kind": "hole", "outline": [[8, 6], [10, 6], [10, 8], [8, 8]]},
+                         {"kind": "door", "side": 1, "width": 3, "height": 3, "to": "stair"}]}
+    STAIR = {"name": "stair", "kind": "stair", "outline": [[13, 0], [20, 0], [20, 7], [13, 7]], "from": 10,
+             "to": 40, "entry": [-1, 0], "height": 4}
+
+    def test_a_spiral_climbs_a_block_a_row_with_headroom_and_is_walked_to_its_top(self):
+        SS, w = self.build([self.HALL, self.STAIR])
+        st = SS[1]
+        self.assertEqual(st.top - st.bottom, 30)
+        self.assertTrue(all(b - a >= 4 for ys in st._steps.values() for a, b in zip(ys, ys[1:])))   # 3 clear over
+        rows = sorted({tuple(ys) for ys in st._steps.values()})
+        self.assertTrue(all(b - a == 12 for ys in rows for a, b in zip(ys[1:], ys[2:])))           # a turn climbs 12
+        d = walk.walk(w.ids, [(2, 11, -3)], w.x0, w.z0)
+        top = next(c for c, ys in st._steps.items() if ys[-1] == st.top)
+        self.assertIsNotNone(walk.nearest(d, w.x0, w.z0, top[0], st.top + 1, top[1]))           # through the gate,
+        self.assertIsNotNone(walk.nearest(d, w.x0, w.z0, 5, 11, 5))                              # the hall, the door
+
+    def test_closure_names_every_opening_and_finds_a_leak(self):
+        from pgmvox.volume.held import closure
+        SS, w = self.build([self.HALL, self.STAIR])
+        lines, leaks = closure(w.ids != B.AIR, w.x0, w.z0, SS)
+        self.assertEqual(leaks, 0, lines)
+        self.assertTrue(any("hall, the gate" in ln and "walkable" in ln for ln in lines), lines)
+        self.assertTrue(any("hall, the hole" in ln and "void" in ln for ln in lines), lines)
+        SS, w = self.build([self.HALL, self.STAIR], roof_hole=True)
+        _lines, leaks = closure(w.ids != B.AIR, w.x0, w.z0, SS)
+        self.assertEqual(leaks, 1)
+
+    def test_a_climbing_floor_and_a_void_side(self):
+        from pgmvox.volume.held import HeldSpace
+        S = HeldSpace({"name": "lane", "outline": [[0, 0], [6, 0], [6, 30], [0, 30]], "height": 6,
+                       "floor": {"along": [[3, 0, 20], [3, 30, 10]]}, "openings": [{"kind": "void", "side": 1}]})
+        self.assertEqual((S.floor_at(3, 0), S.floor_at(3, 29)), (20, 10))
+        self.assertFalse(any(x == 6 and 0 <= z < 30 for x, z in S.shell_cols()))       # no wall on the void side
+        self.assertTrue(any(x == -1 for x, _z in S.shell_cols()))
+
+
 class Bore(unittest.TestCase):
     def test_a_bore_is_open_from_top_to_bottom_within_its_radius(self):
         from pgmvox.volume import under as U

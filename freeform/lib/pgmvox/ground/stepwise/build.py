@@ -13,6 +13,7 @@ from . import boxes as BX
 from . import caves as CV
 from . import islands as IS
 from . import landforms as LFM
+from . import spaces as SP
 from . import checks as CK
 from .board import Canvas, load
 from .finish import paint, water
@@ -28,7 +29,7 @@ STEPS = ["1 the path and the places at their heights", "2 the flat areas (their 
          "3 the first pass along the path: its clicks", "4 the first pass lofted", "5 the mountains' crests",
          "6 the mesh: its points and triangles", "7 the land from the mesh", "7a single blocks evened",
          "7b the caves carved", "7d the rocks", "8 water in the lake", "8b paths painted on", "9 markers",
-         "7c the boxes opened, their doors cut"]
+         "7c the boxes opened, their doors cut", "7e the underground spaces carved, their walls and roofs held"]
 
 
 @dataclass
@@ -152,8 +153,11 @@ def build(board, say=print):
         fab += BX.lay(cv, bd, flat_m)
         for F in BX.boxes(bd):                               # a box's walls are designed faces
             cv.design([c for face in ("front", "back", "left", "right") for c in F.wall(face)])
+    marks2 = [("pink", fab)]
+    if bd["spaces"]:                                         # underground spaces' gate aprons (spaces.py)
+        marks2.append(("lines", SP.lay(cv, bd, flat_m)))
     out.designed = cv.designed
-    shots.append((STEPS[1], V.a.copy(), [("pink", fab)], cv.stage.copy()))
+    shots.append((STEPS[1], V.a.copy(), marks2, cv.stage.copy()))
 
     passes, breaks = {}, {}
     for j, r in enumerate(roads):                            # each road seen by the first pass on both sides
@@ -172,11 +176,14 @@ def build(board, say=print):
 
     if bd["boxes"]:                                          # the boxes raised to their roofs (boxes.py)
         BX.rise(cv, bd)
+    fresh = SP.rise(cv, bd) if bd["spaces"] else None       # the spaces held solid to their roofs (spaces.py)
     if bd["islands"]:                                        # the islands are the mesh's alone (islands.py)
         IS.clear(cv, bd, floor)
     laid = (V.top() > floor) | road_cols(V)
     if bd["boxes"]:
         laid = BX.unlaid(V, laid, bd)
+    if fresh is not None:                                    # a space's columns nothing laid stay the mesh's
+        laid &= ~fresh
     P = edge_points(V, laid, bd["crests"], bd["edges"], outline=bd["outline"], seam=seam)
     if bd["boxes"]:
         P = BX.rim(V, P, bd)
@@ -199,6 +206,11 @@ def build(board, say=print):
         out.report.append(f"cover over the buried roofs: {len(Q)} mesh points added; under laid ground, short of "
                           f"cover at {len(short)} points {short[:8]}")
         P = np.vstack([P, Q]) if len(Q) else P
+    if bd["spaces"]:                                         # rock over the spaces' roofs, as over the courses
+        Q, short = SP.cover(V, laid, P, bd)
+        out.report.append(f"cover over the spaces' roofs: {len(Q)} mesh points added; under laid ground, short of "
+                          f"cover at {len(short)} points {short[:8]}")
+        P = np.vstack([P, Q]) if len(Q) else P
     if seam is not None:
         P = turned(V, P, seam)
     tri = Delaunay(P[:, :2])
@@ -219,6 +231,12 @@ def build(board, say=print):
         V, st = _vol(V, a), st.copy()
         out.report.append(f"boxes opened: {BX.hollow(V, st, bd)} blocks")
         shots.append((STEPS[13], V.a.copy(), [], st))
+    if bd["spaces"]:                                         # the spaces carved after the boxes (spaces.py)
+        _n, a, _m, st = shots[-1]
+        V, st = _vol(V, a), st.copy()
+        n, held = SP.carve(V, st, bd)
+        out.report.append(f"spaces carved: {n} blocks; {held} blocks of floor, roof, wall and steps held")
+        shots.append((STEPS[14], V.a.copy(), [], st))
 
     _n, a, _m, stage = shots[-1]
     V = _vol(V, a)
