@@ -4,11 +4,12 @@ cover, a biome field and clouds, all from pgmvox; no world is written.
     python finish16.py              # design 16 as it stands
     python finish16.py mesh         # design 16 with the studio's landforms fed to its mesh (combine16.py)
 
-Writes `renders/design16-finished/<variant>/`: isometric views of the whole board (both halves) from the south-east
-and the north-west, with the biome tint, the ground cover and the clouds (`iso-se.png`, `iso-nw.png`) and without
-the cover and the clouds (`iso-se-bare.png`); close views of the forest and the hamlet; a plan of the biome field;
-and `paint.txt` with every count. The pictures are pgmvox's flat colours, not the game's textures
-(`finish16_view.py` says what its tint approximates).
+Writes `renders/design16-finished/<variant>/`: isometric views of the whole board (both halves) with the biome
+tint, the ground cover and the clouds from the south-east and the south-west (`iso-se.png`, `iso-sw.png`; the
+north-west view of a board turned about its middle is the south-east view block for block), the south-east one
+again without cover or clouds (`iso-se-bare.png`), close views of the forest and the hamlet (`forest.png`,
+`hamlet.png`, `hamlet-sw.png`), the biome field as a plan (`biomes.png`), and `paint.txt` with every count. The
+pictures are pgmvox's flat colours, not the game's textures; `finish16_view.py` says what its tint approximates.
 
 **The paint follows the angle, not the stage, and the angle is smoothed before it is cut.** A column's slope is read
 as the studio reads it (Horn's gradient over a window of 2, `pgmvox.surface.terrain.slope_deg`), then blurred with
@@ -193,7 +194,7 @@ def keep_off(m, w, foot, paved):
         & (ndi.distance_transform_edt(~walked) >= 4) & (ndi.distance_transform_edt(~no) >= 3) \
         & (ndi.distance_transform_edt(~foot) >= 4) \
         & (np.hypot(X - mon[0], Z - mon[1]) > 14) & (np.hypot(X - spawn[0], Z - spawn[1]) > 16) \
-        & (Z >= 14) & (m["deg"] <= 38)
+        & (Z >= 14) & (m["deg"] <= 40)
     m["cover_ok"] = (m["kind"] == "grass") & ~walked & ~ndi.binary_dilation(foot, iterations=1) & m["land"] \
         & (ndi.distance_transform_edt(~walked) >= 2)
     return m
@@ -238,8 +239,11 @@ def main():
             copse_mask |= np.hypot(X - px, Z - pz) <= crown
     cv = DR.cover(w, m, rng, wd["forest"])
     bio = DR.biomes(w, m, wd["forest"], copse_mask)
-    bare_ids, bare_dat = w.ids.copy(), w.dat.copy()
-    cl = DR.clouds(w)
+    wi, wdt, wb = whole(w)                                             # both halves, then the sky over them
+    PAD = 24
+    sky = World(X0 - PAD, Z0 - w.sz, w.sx + 2 * PAD, 2 * w.sz, sy=SY)
+    sky.ids[PAD:PAD + w.sx], sky.dat[PAD:PAD + w.sx] = wi, wdt
+    cl = DR.clouds(sky)
 
     # ---- the report ----
     lines = [f"design 16 finished ({variant}); no world written"]
@@ -264,10 +268,11 @@ def main():
         lines.append(f"  {names.get(int(s), s):13s} {tot:5d} columns: "
                      + ", ".join(f"{kd} {100 * n / tot:.0f}%" for kd, n in parts.items() if n))
     lines.append("the hamlet (one half; the board has it twice, turned): a herders' hamlet of six houses, "
-                 "five round a green at the end of the lane and a fisher's cottage on the tarn")
+                 "four round a green at the end of the lane, a byre toward the pasture and a fisher's cottage on the tarn")
     for h in houses:
         lines.append(f"  {h['name']:9s} {h['size'][0]}x{h['size'][1]}, {h['storeys']} storey(s), heading {h['heading']}, "
-                     f"centre {h['at']}, floor y {h['floor']} (ground rose {h['rise']} under it), door {h['door']}: {h['why']}")
+                     f"centre {h['at']}, floor y {h['floor']} (ground rose {h['rise']} under it), door {h['door']}; "
+                     f"{h['to_road']} from the road, {h['to_face']} from a cave face, {h['to_water']} from water: {h['why']}")
     pv = int(paved.sum())
     lines.append(f"  paths: {sum(1 for c in branches.values() if c)} of {len(branches)} branches found "
                  f"(routes.network, width 3), {pv} columns paved in mushroom cap, granite and hardened clay"
@@ -288,45 +293,43 @@ def main():
                  f"{cv['tall']}; flowers {cv['flowers']} in {cv['fields']} fields of two kinds each")
     lines.append("biomes (columns, one half): " + ", ".join(f"{k} {v}" for k, v in bio.items())
                  + "; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's")
-    lines.append(f"clouds: {len(cl['spots'])} cumulus a half at {[(c[0], c[1], c[2]) for c in cl['spots']]}, "
-                 f"{cl['blocks']} wool blocks a half")
+    lines.append(f"clouds: {len(cl['spots'])} cumulus over the whole board at {[(c[0], c[1], c[2]) for c in cl['spots']]} "
+                 f"(x, z, y of the base), {cl['blocks']} wool blocks, three quarters of models.cumulus")
     lines.append("design 16's own checks, unchanged by the finish:")
     lines += [ln for ln in checks if ln.startswith(("steps of", "the seam", "noise"))]
     open(os.path.join(out, "paint.txt"), "w", encoding="utf8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
     # ---- the pictures ----
+    # The board is a half turn of one half, so its north-west view is its south-east view block for block; the
+    # second whole view is from the south-west instead, which shows the other faces.
     tint_of = {b_: c for b_, (_n, c) in DR.BIOMES.items()}
-    wi, wdt, wb = whole(w)
     tint = VW.biome_tint(wb, tint_of)
+    tint_sky = np.ones((sky.sx, sky.sz, 3), np.float32)
+    tint_sky[PAD:PAD + w.sx] = tint
     zw = Z0 - a.shape[2]
-    for corner in ("se", "nw"):
+    for corner in ("se", "sw"):
         p = os.path.join(out, f"iso-{corner}.png")
-        VW.iso(wi, wdt, X0, zw, p, scale=3, corner=corner, ymin=8, tint=tint)
+        VW.iso(sky.ids, sky.dat, sky.x0, zw, p, scale=3, corner=corner, ymin=8, tint=tint_sky)
         RR.trim(p)
-    w2 = World(X0, Z0, w.sx, w.sz, sy=SY)
-    w2.ids, w2.dat, w2.biome = bare_ids, bare_dat, w.biome
-    bi, bd, _ = whole(w2)
     p = os.path.join(out, "iso-se-bare.png")
-    VW.iso(bi, bd, X0, zw, p, scale=3, corner="se", ymin=8, tint=tint, plants=False)
+    VW.iso(wi, wdt, X0, zw, p, scale=3, corner="se", ymin=8, tint=tint, plants=False)
     RR.trim(p)
     f = wd["forest"]
     fx, fz = np.nonzero(f)
     box = (int(fx.min()) + X0, int(fz.min()) + Z0 - 4, int(fx.max()) + X0 + 6, int(fz.max()) + Z0 + 4)
-    for nm, bx, corner, sc in (("forest", box, "se", 6), ("hamlet", (2, 16, 46, 64), "se", 8),
-                                ("hamlet-sw", (2, 16, 46, 64), "sw", 8)):
+    for nm, bx, corner, sc in (("forest", box, "se", 6), ("hamlet", (4, 20, 40, 66), "se", 9),
+                                ("hamlet-sw", (4, 20, 40, 66), "sw", 9)):
         p = os.path.join(out, f"{nm}.png")
-        VW.iso(bare_ids, bare_dat, X0, Z0, p, scale=sc, corner=corner, box=bx, ymin=8,
+        VW.iso(w.ids, w.dat, X0, Z0, p, scale=sc, corner=corner, box=bx, ymin=8,
                tint=VW.biome_tint(w.biome, tint_of))
         RR.trim(p)
     from PIL import Image
-    pal = {1: (145, 189, 89), 4: (121, 192, 90), 3: (138, 182, 137), 7: (142, 185, 113)}
     strong = {1: (220, 200, 90), 4: (40, 120, 40), 3: (120, 140, 170), 7: (60, 110, 220)}
     img = np.zeros(wb.T.shape + (3,), np.uint8)
     for b_, c in strong.items():
         img[wb.T == b_] = c
     Image.fromarray(img).resize((wb.shape[0] * 3, wb.shape[1] * 3), Image.NEAREST).save(os.path.join(out, "biomes.png"))
-    del pal
 
 
 if __name__ == "__main__":

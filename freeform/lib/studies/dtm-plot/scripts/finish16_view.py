@@ -67,7 +67,7 @@ def iso(ids, dat, x0, z0, out, scale=2, corner="se", box=None, ymin=0, tint=None
         tint = np.ascontiguousarray(_orient(tint[:, None, :, :], corner)[:, 0])
     nx, ny, nz = ids.shape
     table = K.COLOURS.astype(np.float32).copy()
-    table[162, 0] = table[162, 4] = table[162, 8] = (104, 98, 88)         # acacia log: its grey bark
+    table[162, [0, 4, 8, 12]] = (104, 98, 88)                            # acacia log: its grey bark
     trans = np.zeros(256, bool)
     trans[sorted(SEE_PAST)] = True
     solid = ~trans[ids]

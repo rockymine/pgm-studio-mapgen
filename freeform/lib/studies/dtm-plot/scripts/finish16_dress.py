@@ -5,7 +5,7 @@ field and clouds. Every piece is pgmvox's; this file only decides where.
     woods(w, m, rng)   the corpus's spruces and pines (`scenery.trees`), planted by the studio's DR-CLAIM distance
     cover(w, m, rng)   `scenery.green.ground_cover` under an fbm density, and flower fields in clusters
     biomes(m)          a byte a column from height, the forest and the lake, its edges bent by fbm
-    clouds(w)          `cumulus` from tools/sculpt, laid as white wool high over the board's flanks
+    clouds(w)          `cumulus` from tools/sculpt, laid as white wool high over the board's long edges
 
 `m` is the dict of maps `finish16.paint` returns, in the half's own (i, k) indices; world x is i + X0, z is k + Z0.
 """
@@ -36,12 +36,12 @@ HAMLET = dict(ground=[(B.PLANKS, 1)], upper=[(B.STAINED_CLAY, 0)], log=B.LOG2, p
 
 # (name, centre x, z, heading, L, W, storeys, door side, why)
 HOUSES = [
-    ("longhouse", 26.5, 38, 0, 11, 6, 2, 1, "the hamlet's largest, its door south onto the green"),
-    ("west", 20, 49.5, 90, 9, 6, 1, -1, "west of the green, door east to it"),
+    ("longhouse", 27, 39, 0, 9, 6, 2, 1, "the hamlet's largest, on the green's north side, its door south onto it"),
+    ("west", 20, 49.5, 90, 9, 6, 1, -1, "west of the green where the lane ends, its door east to the green"),
     ("south", 27.5, 55, 0, 7, 5, 1, -1, "the green's south side, door north"),
-    ("lane", 18.5, 33, 0, 9, 5, 2, 1, "north of the lane where it leaves the road, door to the lane"),
-    ("byre", 11.5, 51, 90, 9, 5, 1, 1, "a byre toward the road, door west to the track"),
-    ("fisher", 22.5, 29, 0, 7, 5, 1, -1, "on the tarn's west shore, door north to the tarn path"),
+    ("upper", 17.5, 59, 0, 9, 5, 2, -1, "up the slope south-west of the green, door north down to it"),
+    ("byre", 11.5, 51, 90, 9, 5, 1, 1, "the byre, out toward the pasture west of the lane, door west to its track"),
+    ("fisher", 25.5, 29, 0, 7, 5, 1, -1, "on the tarn's west shore, door north to the tarn path"),
 ]
 PATH_SET = ((99, 14), (B.STONE, 1), (172, 0))        # the painted paths' set: mushroom cap, granite, hardened clay
 
@@ -67,8 +67,13 @@ def hamlet(w, m):
                      ground_at=lambda x, z, hm=hm: int(hm[x - w.x0, z - w.z0]))
         for x, z in r["footprint"]:
             foot[x - w.x0, z - w.z0] = True
+        fm = np.zeros((w.sx, w.sz), bool)
+        for x, z in r["footprint"]:
+            fm[x - w.x0, z - w.z0] = True
+        gap = lambda mask: int(ndi.distance_transform_edt(~mask)[fm].min()) if mask.any() else 99   # noqa: E731
         out.append(dict(name=name, at=(cx, cz), heading=hd, size=(L, W), storeys=n, floor=floor, door=r["door"],
-                        why=why, rise=max(gs) - min(gs)))
+                        why=why, rise=max(gs) - min(gs), to_road=gap(m["road"]), to_face=gap(m["cave_face"]),
+                        to_water=gap(m["wet"])))
     # the paths: from the painted path's end to a block in front of every door
     hm = w.heightmap()
     X, Z = w.grid()
@@ -99,7 +104,7 @@ def _claim(placed, x, z, crown):
 
 def woods(w, m, rng, forest_box=(-47, 56, -16, 120), clearing_r=(5, 4)):
     """One forest on the west slopes between the village side and the monument, a fringe of tiny spruces at its
-    edge, two clearings with stumps and a log pile; copses on the flanks; pines on the tarn's shore; a lone pine on
+    edge, up to two clearings with stumps and a log pile; copses on the flanks; pines on the tarn's shore; a lone pine on
     the highest knoll. Two species: spruce (the corpus's tall and tiny spruce) and pine (large-pine)."""
     os.environ.setdefault("PGM_STUDIO_ROOT", "/home/user/rockymine/pgm-studio")
     by = TR.kinds(TR.library())
@@ -127,13 +132,14 @@ def woods(w, m, rng, forest_box=(-47, 56, -16, 120), clearing_r=(5, 4)):
     edge = noise.fbm((w.sx, w.sz), 14, 3, seed=1616)
     inside = (X >= x0) & (X <= x1) & (Z >= z0) & (Z <= z1)
     d_box = np.minimum.reduce([X - x0 + 8, x1 - X, Z - z0, z1 - Z]).astype(float)   # the board's edge is not an edge
-    forest = inside & (d_box + 7 * edge > 3) & (deg < 38) & m["land"]
-    forest = ndi.binary_opening(forest, iterations=2)
+    forest = inside & (d_box + 7 * edge > 3) & (deg < 42) & m["land"]
+    forest = ndi.binary_opening(forest, iterations=1)
     lab, n = ndi.label(forest)
-    if n:
-        forest = lab == (1 + int(np.argmax(ndi.sum(forest, lab, range(1, n + 1)))))
+    if n:                                                           # the wood and any large piece of it, no specks
+        size = ndi.sum(forest, lab, range(1, n + 1))
+        forest = np.isin(lab, 1 + np.nonzero(size >= 120)[0])
     depth = ndi.distance_transform_edt(forest)
-    heart = np.argwhere(forest & (depth >= 6) & (deg < 22) & ok)          # a clearing where the wood is deep
+    heart = np.argwhere(forest & (depth >= 6) & (deg < 22) & ok & (X >= x0 + 9))   # deep in the wood, off the edge
     rng.shuffle(heart)
     clearings = []
     for i, k in heart:
@@ -149,30 +155,36 @@ def woods(w, m, rng, forest_box=(-47, 56, -16, 120), clearing_r=(5, 4)):
     cells = np.argwhere(wood)
     rng.shuffle(cells)
     order = sorted(cells.tolist(), key=lambda c: -depth[c[0], c[1]] + rng.normal(0, 4))   # fill from the heart
-    for i, k in order:
-        x, z = int(X[i, k]), int(Z[i, k])
-        fringe = depth[i, k] < 4
-        kind = "tiny-spruce" if (fringe or rng.random() < 0.45) else "tall-spruce"
+    for kind, where in (("tall-spruce", "heart"), ("tiny-spruce", "gaps")):   # the canopy first, then its gaps
         group = spruce[kind]
-        put(x, z, group[int(rng.integers(len(group)))], "fringe" if fringe else "forest")
+        for i, k in order:
+            fringe = depth[i, k] < 4
+            if kind == "tall-spruce" and (fringe or any(math.hypot(X[i, k] - px, Z[i, k] - pz) < 13
+                                                         for px, pz, _c, nm in placed if nm.startswith("tall"))):
+                continue                    # the edge is the tiny spruces', and the tall stand out of them, apart
+            put(int(X[i, k]), int(Z[i, k]), group[int(rng.integers(len(group)))], "fringe" if fringe else "forest")
     props = []
-    for cx, cz, r in clearings:                                     # stumps and one log pile in each clearing
+    for cx, cz, r in clearings:                     # a log pile at the heart of each clearing, stumps round it
         hm = w.heightmap()
+        g = lambda x, z: int(hm[x - w.x0, z - w.z0])                                         # noqa: E731
+        y = max(g(cx + a, cz + b) for a in (-1, 0, 1) for b in (0, 1)) + 1
+        for a in (-1, 0, 1):
+            for b in (0, 1):
+                for yy in range(g(cx + a, cz + b) + 1, y + 1):
+                    w.set(cx + a, yy, cz + b, B.LOG2, 4)                 # logs lying along x, bedded to the slope
+        for a in (-1, 0):
+            w.set(cx + a, y + 1, cz, B.LOG2, 4)                          # two more on top
+        props.append(("log pile", cx, cz))
         for _ in range(3):
-            a, d = rng.uniform(0, 2 * math.pi), rng.uniform(1, r - 1)
-            x, z = int(round(cx + d * math.cos(a))), int(round(cz + d * math.sin(a)))
-            y = int(hm[x - w.x0, z - w.z0])
-            w.set(x, y + 1, z, B.LOG2, 0)
+            for _try in range(20):
+                t, d = rng.uniform(0, 2 * math.pi), rng.uniform(2.5, r - 0.5)
+                x, z = int(round(cx + d * math.cos(t))), int(round(cz + d * math.sin(t)))
+                if all(abs(x - px) + abs(z - pz) > 2 for _n, px, pz in props):
+                    break
+            w.set(x, g(x, z) + 1, z, B.LOG2, 0)
             if rng.random() < 0.4:
-                w.set(x, y + 2, z, B.LOG2, 0)
+                w.set(x, g(x, z) + 2, z, B.LOG2, 0)
             props.append(("stump", x, z))
-        x, z = cx - 1, cz + 1
-        y = int(min(hm[x - w.x0 + a, z - w.z0] for a in range(3)))
-        for a in range(3):
-            for yy in range(int(hm[x - w.x0 + a, z - w.z0]) + 1, y + 2):
-                w.set(x + a, yy, z, B.LOG2, 4)                       # logs lying along x, two high
-            w.set(x + a, y + 1, z + 1, B.LOG2, 4)
-        props.append(("log pile", x, z))
 
     # copses on the flanks: a centre each, a handful of spruces within six of it
     copses = [(40, 80), (39, 133), (-33, 136), (-38, 28), (-6, 150), (43, 104)]
@@ -186,15 +198,15 @@ def woods(w, m, rng, forest_box=(-47, 56, -16, 120), clearing_r=(5, 4)):
             group = spruce[kind]
             want -= put(x, z, group[int(rng.integers(len(group)))], "copse")
 
-    # two pines on the tarn's north shore, three to six from the water, away from the hamlet on its south-west
+    # two pines on the tarn's north shore, standing back so their crowns reach the bank and not the water
     dw = ndi.distance_transform_edt(~m["wet"])
     wz = Z[m["wet"]].mean()
-    shore = np.argwhere((dw >= 3) & (dw <= 6) & ok & (Z < wz))
-    rng.shuffle(shore)
-    for i, k in shore:
+    for i, k in sorted(np.argwhere(ok & (Z < wz) & (dw >= 7) & (dw <= 10)).tolist(), key=lambda c: dw[c[0], c[1]]):
         if stats["shore"] >= 2:
             break
-        put(int(X[i, k]), int(Z[i, k]), small_pine[int(rng.integers(len(small_pine)))], "shore")
+        t = small_pine[int(rng.integers(len(small_pine)))]
+        if dw[i, k] > t.crown:
+            put(int(X[i, k]), int(Z[i, k]), t, "shore")
 
     # one pine alone on the most prominent knoll that is open ground
     hm = m["top"].astype(float)
@@ -212,7 +224,7 @@ def woods(w, m, rng, forest_box=(-47, 56, -16, 120), clearing_r=(5, 4)):
 
 
 # ---- ground cover ----------------------------------------------------------------------------------------------
-FLOWER_PAIRS = [((B.FLOWER, 3), (B.FLOWER, 8)), ((B.DANDELION, 0), (B.FLOWER, 8)), ((B.FLOWER, 2), (B.FLOWER, 3))]
+FLOWER_PAIRS = [((B.DANDELION, 0), (B.FLOWER, 8)), ((B.FLOWER, 2), (B.FLOWER, 3)), ((B.FLOWER, 0), (B.DANDELION, 0))]
 
 
 def cover(w, m, rng, forest):
@@ -237,7 +249,7 @@ def cover(w, m, rng, forest):
     field = noise.fbm((sx, sz), 22, 2, seed=1818)
     which = noise.fbm((sx, sz), 40, 1, seed=1919)
     meadow = eligible & ~near_wood & (m["deg"] < 20)
-    pf = np.clip((field - 0.35) * 2.2, 0, 0.55)
+    pf = np.clip((field - 0.35) * 1.6, 0, 0.35)
     flowers = 0
     lab, nf = ndi.label(meadow & (pf > 0))
     for i, k in np.argwhere(meadow & (rng.random((sx, sz)) < pf)):
@@ -263,7 +275,7 @@ def biomes(w, m, forest, copse_mask):
     top = m["top"].astype(float)
     hi = (top + 7 * bend > 27) | ndi.binary_dilation(m["kind"] == "steep", iterations=2)
     bio = np.where(hi, 3, 1).astype(np.uint8)
-    woodish = ndi.distance_transform_edt(~(forest | copse_mask)) + 3 * bend < 4
+    woodish = ndi.distance_transform_edt(~(forest | copse_mask)) + 6 * bend < 5
     bio[woodish] = 4
     bio[ndi.distance_transform_edt(~m["wet"]) + 2 * bend < 4] = 7
     w.biome[:] = bio
@@ -271,9 +283,13 @@ def biomes(w, m, forest, copse_mask):
 
 
 # ---- clouds ----------------------------------------------------------------------------------------------------
-def clouds(w, spots=((-36, 44, 92, 0), (38, 96, 98, 1), (-34, 140, 95, 2)), scale=0.75):
+CLOUDS = ((-57, -118, 102, 0), (55, -52, 106, 1), (-58, 44, 100, 2), (57, 92, 104, 3), (-55, 140, 103, 1))
+
+
+def clouds(w, spots=CLOUDS, scale=0.75):
     """Cumulus from tools/sculpt (`models.cumulus`), scaled to three quarters and laid in white wool where the sky
-    is air, high over the flanks and never over the middle or the lane."""
+    is air, 55 to 60 blocks over the ground and hung over the board's long edges, never over the middle or the lane.
+    `w` is the whole board widened past its edges, so a cloud is not cut by the volume."""
     here = os.path.dirname(os.path.abspath(__file__))
     sculpt = os.path.normpath(os.path.join(here, "..", "..", "..", "..", "..", "tools", "sculpt"))
     if sculpt not in sys.path:

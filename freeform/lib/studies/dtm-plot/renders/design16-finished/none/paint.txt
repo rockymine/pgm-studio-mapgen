@@ -1,18 +1,32 @@
 design 16 finished (none); no world written
-slope, share of the land in each ten degrees (the incline reading): 0-9: 13%, 10-19: 44%, 20-29: 22%, 30-39: 13%, 40-49: 6%, 50-59: 2%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+slope raw, share of the land in each ten degrees: 0-9: 13%, 10-19: 44%, 20-29: 22%, 30-39: 13%, 40-49: 6%, 50-59: 2%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 14%, 10-19: 46%, 20-29: 21%, 30-39: 14%, 40-49: 5%, 50-59: 1%, 60-69: 0%, 70-79: 0%, 80-89: 0%
 cuts: grass under 30, dirt and coarse dirt to 45, stone above; soil 3 deep
-each stage's top columns by paint (the stage colour against what the angle painted):
-  floor            40 columns: grass 52%, dirt 48%
+stripes: dirt cut on the raw slope 186 pieces, 468 one-wide columns, 2277 columns; smoothed, opened and patches under 12 dropped: 14 pieces, 0 one-wide columns, 2068 columns
+each stage's top columns by paint:
+  floor            40 columns: grass 80%, dirt 20%
   path           1066 columns: road 100%
-  flat            606 columns: grass 98%, dirt 2%, steep 0%
-  first pass     2734 columns: grass 91%, dirt 6%, steep 3%
-  peaks           801 columns: grass 59%, dirt 28%, steep 14%
-  mesh           9159 columns: grass 77%, dirt 18%, steep 3%, bed 1%
+  flat            606 columns: grass 99%, dirt 1%
+  first pass     2734 columns: grass 94%, dirt 4%, steep 2%
+  peaks           801 columns: grass 69%, dirt 20%, steep 11%
+  mesh           9159 columns: grass 81%, dirt 17%, steep 1%, bed 1%
   painted path    145 columns: small path 100%
   middle          108 columns: grass 100%
-  cave            381 columns: grass 12%, dirt 58%, steep 30%
-trees: 21 (17 spruce, 4 oak): spruce at (31, 30) 8 high; oak at (-42, 70) 4 high; spruce at (-40, 64) 8 high; spruce at (-34, 60) 7 high; spruce at (-34, 66) 6 high; spruce at (-33, 125) 8 high; spruce at (-42, 123) 6 high; spruce at (41, 142) 7 high; spruce at (41, 134) 7 high; spruce at (31, 137) 7 high; spruce at (34, 130) 7 high; oak at (41, 81) 4 high; spruce at (34, 83) 6 high; spruce at (-43, 152) 6 high; spruce at (-37, 145) 7 high; spruce at (-45, 146) 6 high; spruce at (-37, 151) 7 high; spruce at (-15, 60) 6 high; spruce at (-8, 62) 8 high; oak at (-7, 55) 4 high; oak at (27, 120) 5 high
-house: 7 by 5 at (23, 41), floor at y 16, footing 0 rows at most; door west toward the painted path's end at (21, 43)
-design 16's own checks, unchanged by the finish (it only paints and adds trees and a house):
+  cave            381 columns: grass 26%, dirt 62%, steep 12%
+the hamlet (one half; the board has it twice, turned): a herders' hamlet of six houses, four round a green at the end of the lane, a byre toward the pasture and a fisher's cottage on the tarn
+  longhouse 9x6, 2 storey(s), heading 0, centre (27, 39), floor y 15 (ground rose 0 under it), door (27, 41, 's'); 8 from the road, 6 from a cave face, 7 from water: the hamlet's largest, on the green's north side, its door south onto it
+  west      9x6, 1 storey(s), heading 90, centre (20, 49.5), floor y 16 (ground rose 2 under it), door (22, 49, 'e'); 8 from the road, 15 from a cave face, 19 from water: west of the green where the lane ends, its door east to the green
+  south     7x5, 1 storey(s), heading 0, centre (27.5, 55), floor y 18 (ground rose 2 under it), door (27, 53, 'n'); 19 from the road, 7 from a cave face, 23 from water: the green's south side, door north
+  upper     9x5, 2 storey(s), heading 0, centre (17.5, 59), floor y 18 (ground rose 1 under it), door (17, 57, 'n'); 16 from the road, 16 from a cave face, 30 from water: up the slope south-west of the green, door north down to it
+  byre      9x5, 1 storey(s), heading 90, centre (11.5, 51), floor y 16 (ground rose 2 under it), door (9, 51, 'w'); 5 from the road, 24 from a cave face, 26 from water: the byre, out toward the pasture west of the lane, door west to its track
+  fisher    7x5, 1 storey(s), heading 0, centre (25.5, 29), floor y 14 (ground rose 2 under it), door (25, 27, 'n'); 6 from the road, 12 from a cave face, 2 from water: on the tarn's west shore, door north to the tarn path
+  paths: 6 of 6 branches found (routes.network, width 3), 238 columns paved in mushroom cap, granite and hardened clay
+trees (one half): 54; by kind {'tall-spruce': 17, 'tiny-spruce': 34, 'large-pine': 3}; by place {'forest': 17, 'fringe': 13, 'copse': 21, 'shore': 2, 'knoll': 1}
+  the forest: 1428 columns on the west slopes (x -47..-16, z 56..120), 30 trees in it, one per 48 columns (21 a thousand); clearings at [(-37, 91), (-38, 67)], 130 columns; props [('log pile', -37, 91), ('stump', -33, 91), ('stump', -40, 92), ('stump', -34, 89), ('log pile', -38, 67), ('stump', -40, 69), ('stump', -37, 70), ('stump', -36, 65)]
+  copse centres [(40, 80), (39, 133), (-33, 136), (-38, 28), (-6, 150), (43, 104)]; spacing by DR-CLAIM: trunks at least the larger crown apart
+ground cover (one half): 10135 eligible grass columns; 491 in and by the forest (fern 5, grass 3, large fern 1), 488 on the open ground (grass 12, tall grass 1, fern 1, bush 0.15): 9.7% covered; two-block plants 89; flowers 319 in 6 fields of two kinds each
+biomes (columns, one half): Plains 5385, Forest 6169, Extreme hills 3199, River 287; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+clouds: 5 cumulus over the whole board at [(-57, -118, 102), (55, -52, 106), (-58, 44, 100), (57, 92, 104), (-55, 140, 103)] (x, z, y of the base), 5141 wool blocks, three quarters of models.cumulus
+design 16's own checks, unchanged by the finish:
 steps of 2+ 655, steps of 4+ 124, slim strips 11, water 113
 the seam: 4 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 6 of 7 columns go on across
