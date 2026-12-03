@@ -1,0 +1,37 @@
+<map proto="1.5.0">
+    <name>feat-islands</name>
+    <version>0.1</version>
+    <objective>a test of the build zones</objective>
+    <filters>
+        <not id="block-place-void-filter">
+            <void/>
+        </not>
+        <any id="block-break-void-filter">
+            <all>
+                <any>
+                    <material>log</material>
+                    <material>log 2</material>
+                    <material>leaves</material>
+                    <material>leaves 2</material>
+                    <material>long grass</material>
+                    <material>yellow flower</material>
+                    <material>red rose</material>
+                    <material>double plant</material>
+                    <material>water lily</material>
+                    <material>vine</material>
+                </any>
+                <void/>
+            </all>
+            <filter id="block-place-void-filter"/>
+        </any>
+    </filters>
+    <regions>
+        <negative id="not-build-area">
+            <union>
+                <rectangle min="-11,73" max="-6,78"/>
+                <rectangle min="28,30" max="32,35"/>
+            </union>
+        </negative>
+        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
+    </regions>
+</map>

@@ -89,9 +89,11 @@ def clear_marks(V):
 
 def markers(V, places):
     """Each monument (a place named "monument", "monument 2", ...) floating three high, its bottom 4 over the
-    ground; the spawn pad 5 x 5 on the ground."""
+    ground; the spawn pad 5 x 5 on the ground. A capture-the-wool board has no monument."""
     names = ["monument"] + sorted(n for n in places if n.startswith("monument") and n != "monument") + ["spawn"]
     for nm in names:
+        if nm not in places:
+            continue
         x, z, _ = places[nm]
         i, k = x - V.x0, z - V.z0
         g = (V.a[i, :, k] != 0) & (V.a[i, :, k] != A.WATER)

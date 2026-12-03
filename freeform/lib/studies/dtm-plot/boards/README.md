@@ -59,13 +59,16 @@ between facing edges that both have land, and prints them with the checks.
 | `roads` | `[[[x, y, z], ...], ...]` or `{knots, band}` each | in place of `road`: a road tree, the first the main path, each next a branch whose first knot is moved onto the nearest point of a road before it |
 | `symmetry` | `half`, `mirror_z`, `mirror_x`, `cw` | how the half drawn makes the board; see Coordinates |
 | `gap` | blocks | the land begins this far from the seam: void of twice this between the halves |
-| `places` | `{name: [x, z, y]}` | marker pillars; `spawn` and every name starting `monument` (`monument 2`, ...) also get their markers at the end |
+| `places` | `{name: [x, z, y]}` | marker pillars; `spawn` and every name starting `monument` (`monument 2`, ...) also get their markers at the end; `wool slot` is where this half's team places the wool it captures |
 | `middle` | `{y, rows: [[[u, v, dh], ...], ...]}` or `null` | the middle section: rows across the path, u across, v along, dh over y; the first row at v 0, symmetric under a turn |
 | `flats` | `[{name, cx, cz, turn, base, frames, fill}]` | flat areas as fabrics: frames of `[u, v, dh]` clicks, turned by `turn` degrees round `(cx, cz)`, at `base`; `fill: false` keeps a ring's middle open (a pit's side) |
 | `band` | `{east: [[z, out, rise], ...], west: ...}` | the first pass by the path's z: how far out its far click lands and how far over the path's edge |
 | `crests` | `[[[x, z, y], ...], ...]` | mountains as crest lines from past the board's edge inward |
 | `edges` | `{east: [[z, y]], west: [[z, y]], back: [[x, y]]}`, or `{outline: [[share, y]]}` | the board's edges' heights for the mesh; with an outline, by the share of its length from its first corner |
 | `outline` | `[[x, z], ...]` or left out | a board that is not a rectangle: the half board's land as a polygon inside the box; beyond it is void |
+| `underside` | `{taper: [edge, per block], rough, seed}` or left out | the outline's land tapered underneath instead of standing on the floor |
+| `islands` | see below, or left out | floating pieces of land beside the outline, each with its own underside |
+| `boxes` | see below, or left out | held boxes: structures planned with the flat areas, the land built round and over them |
 | `basins` | `[{at: [x, z], bed, radius, water}]` | bowls in the mesh; `water` is the lake's level, or `null` for a dry pit; `at` may be the centre, `[-0.5, -0.5]` |
 | `knolls` | `[[x, z, y]]` | single mesh points that lift ground the mesh would leave flat |
 | `painted` | `[{knots: [[x, y, z], ...]}]` | secondary paths, painted onto the surface at the end, never laid |
@@ -90,6 +93,57 @@ needs a note is written as an object, `{"notes": ..., "knots": [...]}` or `{"not
 | `passages` | `{name: {mouths: [id or null, id or null], knots: [[x, y, z]], amp}}` | floor lines from mouth to mouth; `amp` overrides the weave |
 | `rooms` | `{passage: [[fraction along, width, height, length]]}` | chambers along a passage |
 | `loops` | `{name: {on, span: [from, to], side, out, rise}}` | a passage leaving another and rejoining it round a pillar of rock |
+
+### Boxes
+
+**A box is a held volume: planned with the flat areas, never lofted over, the land built round it and, where it
+is buried, over it.** The box itself is pgmvox's (`pgmvox/volume/held.py`, `HeldBox`); `pgmvox/ground/stepwise/
+boxes.py` only puts it into the steps. It is the studio sketch's `relief_scope: hold` with a floor, faces and doors.
+
+| key | form | what it is |
+|---|---|---|
+| `name`, `kind` | text | `room` (a box laid by `scenery.forms.placed_box`, flat roof, any face buried) or `house` (`built.build.house`, standing free) |
+| `at`, `size`, `turn` | `[x, z]`, `[w, d, h]`, degrees | its centre, its width along u, depth along v and height from the floor block to the roof block; quarter turns only, the front facing +v (south at 0) |
+| `floor` | y | the floor block; the roof is `floor + h - 1` |
+| `faces` | `{front, back, left, right: mode}` | `open` (the ground meets its foot at the floor), `buried` (at the roof and its cover), `half` (from one neighbour's height to the other's), `void` (nothing meets it) |
+| `doors` | `[{face, at, width, height, to}]` | a doorway centred on the face plus `at`; on an open face it gets a flat apron 3 deep; `"to": "cave"` leaves it to a passage carved up to it |
+| `bury` | `{roof: true, cover: n}` | the roof held under `n` blocks of land, as a cave's course is |
+| `wool` | `{color, image}` | the box is a wool room: the wool on its floor, kept by this half's team; `image` is the turned copy's colour |
+| `blocks` | `{floor, wall, post, roof: [id, data]}` | a room's blocks, stone brick where left out |
+
+**The footprint is laid at the box's floor in step 2, so a first-pass frame that meets it ends at the floor.** It
+joins the flat areas' mask, so no loft crosses it, and it is raised solid to the roof after the passes (5b). In
+step 6 a buried roof comes off the laid ground, the edge points on the footprint give way to the box's rim at each
+face's height, and mesh points hold the cover over the roof. The inside and the doors are opened after the caves
+(7c), and the box is detailed by pgmvox's builder after step 9.
+
+**The box's gate is Fire and Ice's, as check lines.** Its blocks taken by the land before the opening and solid
+inside the walls at the end must both be 0. The cover over a buried roof is read on every column inside the walls,
+and each door must be open 3 deep with ground at its floor in front (`door_blocks`). No loft click may lie inside a
+box or more than 2 blocks outside the land (`mesh_outside`).
+
+### Islands
+
+**An island is a floating piece of land beside the outline, with a tapered underside.** The taper is pgmvox's
+`surface.terrain.island_bottom`, the one the layer document's `underside` and `levels` use. The first pass sees only
+the outline's land, so a loft never reaches an island; its columns are the mesh's alone.
+
+| key | form | what it is |
+|---|---|---|
+| `outline` | `[[x, z], ...]` | the island's land; keep it a few blocks off the outline and off the seam |
+| `rim`, `top` | y | the mesh's height a block and a half inside its outline, and toward its middle |
+| `underside` | `{taper, rough, seed}` | as the board's own `underside` |
+
+**The build zones over the void between the pieces are an output, not a key.** `play.rules.void_bridges` lays one
+rectangle 5 across on the shortest line from each island to the land nearest it. They are written as
+`play.rules.Build` areas, the studio's build regions in `zones`.
+
+### Objectives and their readings
+
+**The places become `play.objectives` objects after step 9, this half's team red and the turned half blue.**
+`monument` is a `Destroyable` at its floating marker and `spawn` a `Spawn` on its pad. A box with `wool` is a `Wool`
+kept in the room, captured at the image of `wool slot`. They are read by `read.layout` on both halves:
+GO1-GO4 or WL7, WL13 and WL19, walked with `read.walk.walk`, with the bands of the studio's `LayoutRules.cs`.
 
 ### Rocks
 
