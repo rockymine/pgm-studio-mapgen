@@ -77,6 +77,11 @@ def build(board, say=print):
 
     cv = Canvas(box)
     V = cv.V
+    inside = None
+    if bd["outline"]:                                        # a board that is not a rectangle
+        from pgmvox.geom.shapes import inside as _inside
+        I, K = np.meshgrid(np.arange(V.nx) + V.x0 + 0.5, np.arange(V.nz) + V.z0 + 0.5, indexing="ij")
+        inside = _inside(I, K, bd["outline"])
     rng = np.random.default_rng(seeds["first pass"])
     V.fill_floor(floor, A.TERRAIN)
     cv.mark("the rectangle")
@@ -95,7 +100,7 @@ def build(board, say=print):
         fab += list(fr)
     shots.append((STEPS[1], V.a.copy(), [("pink", fab)], cv.stage.copy()))
 
-    passes = {side: first_pass(V, road, side, flat_m, rng, bd["band"], T, seam) for side in ("east", "west")}
+    passes = {side: first_pass(V, road, side, flat_m, rng, bd["band"], T, seam, inside) for side in ("east", "west")}
     marks = [("frames", [f for f, _ in fr], [how for _, how in fr]) for fr in passes.values()]
     shots.append((STEPS[2], V.a.copy(), marks, cv.stage.copy()))
     lay_first_pass(cv, passes, flat_m, floor)
@@ -105,7 +110,7 @@ def build(board, say=print):
     shots.append((STEPS[4], V.a.copy(), [("crest", bd["crests"])], cv.stage.copy()))
 
     laid = (V.top() > floor) | road_cols(V)
-    P = edge_points(V, laid, bd["crests"], bd["edges"])
+    P = edge_points(V, laid, bd["crests"], bd["edges"], outline=bd["outline"], seam=seam)
     P = with_basins(V, P, bd["basins"])
     if cave:                                                 # knolls, and rock over the caves' courses
         P = np.vstack([P, knoll_points(V, bd["knolls"])])
@@ -121,6 +126,9 @@ def build(board, say=print):
     shots.append((STEPS[5], V.a.copy(), [("mesh", P, tri.simplices)], cv.stage.copy()))
     mesh_fill(cv, P, laid, bd["crests"], T["white"])
     cv.step("the mesh, eased round the basins", lambda: bowl(V, laid, bd["basins"]))
+    if inside is not None:                                   # the lofts and the mesh are cut at the outline: void past it
+        V.a[~inside[:, None, :].repeat(V.ny, axis=1)] = A.AIR
+        cv.stage[V.a == A.AIR] = 0
     shots.append((STEPS[6], V.a.copy(), [], cv.stage.copy()))
 
     if cave:

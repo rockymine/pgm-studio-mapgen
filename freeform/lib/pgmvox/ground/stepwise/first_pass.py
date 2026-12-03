@@ -62,11 +62,15 @@ def _backward(prev_fr, new_fr):
     return float((new_fr[1][[0, 2]] - prev_fr[1][[0, 2]]) @ t) < 1.0
 
 
-def first_pass(V, road, side, flat_m, rng, band, tuning, seam):
+def first_pass(V, road, side, flat_m, rng, band, tuning, seam, inside=None):
     """The frames of the first pass on one side, each with how its far click was chosen: on a flat area's rim, past
     the board's edge, across a flat area to the edge, at the band's distance, or in a bay. `seam`: the z = 0 side is
-    the middle's seam, not an edge."""
+    the middle's seam, not an edge. `inside`: the board's outline as a mask, for a board that is not a rectangle;
+    a column outside it is past the edge."""
     T = tuning
+
+    def off(qi, qk):
+        return not (0 <= qi < V.nx and 0 <= qk < V.nz) or (inside is not None and not inside[qi, qk])
     MIN_LEN, SLIVER, SLIVER_FLAT, OVERSHOOT = T["min_len"], T["sliver"], T["sliver_flat"], T["overshoot"]
     AIM_EDGE, FAR_SLOPE, MIN_FAR, MIN_NEAR = T["aim_edge"], T["far_slope"], T["min_far"], T["min_near"]
     X0, Z0 = V.x0, V.z0
@@ -92,7 +96,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam):
             if seam and qk < 0:                              # behind the seam is the other half: the middle has it
                 behind = True
                 break
-            if not (0 <= qi < V.nx and 0 <= qk < V.nz):
+            if off(qi, qk):
                 edge_at = t - 0.5
                 break
             if flat_m[qi, qk]:
@@ -106,7 +110,7 @@ def first_pass(V, road, side, flat_m, rng, band, tuning, seam):
             while True:
                 q = e + nrm * t2
                 qi, qk = int(round(q[0])) - X0, int(round(q[1])) - Z0
-                if not (0 <= qi < V.nx and 0 <= qk < V.nz):
+                if off(qi, qk):
                     break
                 t2 += 0.5
             if t2 - 0.5 > MIN_LEN and t2 - 0.5 <= AIM_EDGE:

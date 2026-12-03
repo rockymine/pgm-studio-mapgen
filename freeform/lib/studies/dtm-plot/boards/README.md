@@ -31,10 +31,11 @@ Its x range must be symmetric round that corner (`x1 = -1 - x0`), and the side a
 | `road` | `[[x, y, z], ...]` | the main path's knots from the middle to the spawn; with a middle the first is replaced by the centre |
 | `places` | `{name: [x, z, y]}` | marker pillars; `monument` and `spawn` also get their markers at the end |
 | `middle` | `{y, rows: [[[u, v, dh], ...], ...]}` or `null` | the middle section: rows across the path, u across, v along, dh over y; the first row at v 0 and symmetric |
-| `flats` | `[{name, cx, cz, turn, base, frames}]` | flat areas as fabrics: frames of `[u, v, dh]` clicks, turned by `turn` degrees round `(cx, cz)`, at `base` |
+| `flats` | `[{name, cx, cz, turn, base, frames, fill}]` | flat areas as fabrics: frames of `[u, v, dh]` clicks, turned by `turn` degrees round `(cx, cz)`, at `base`; `fill: false` keeps a ring's middle open (a pit's side) |
 | `band` | `{east: [[z, out, rise], ...], west: ...}` | the first pass by the path's z: how far out its far click lands and how far over the path's edge |
 | `crests` | `[[[x, z, y], ...], ...]` | mountains as crest lines from past the board's edge inward |
-| `edges` | `{east: [[z, y]], west: [[z, y]], back: [[x, y]]}` | the board's edges' heights for the mesh |
+| `edges` | `{east: [[z, y]], west: [[z, y]], back: [[x, y]]}`, or `{outline: [[share, y]]}` | the board's edges' heights for the mesh; with an outline, by the share of its length from its first corner |
+| `outline` | `[[x, z], ...]` or left out | a board that is not a rectangle: the half board's land as a polygon inside the box; beyond it is void |
 | `basins` | `[{at: [x, z], bed, radius, water}]` | bowls in the mesh; `water` is the lake's level, or `null` for a dry pit |
 | `knolls` | `[[x, z, y]]` | single mesh points that lift ground the mesh would leave flat |
 | `painted` | `[{knots: [[x, y, z], ...]}]` | secondary paths, painted onto the surface at the end, never laid |
@@ -100,3 +101,13 @@ therefore changes its shape; adding one at the end changes no other.
 **What stays in the steps is the method itself, not a board's choice.** The station spacing of 3 to 5 blocks, small
 lofts of 7 frames, the seat's reach of 3, the mesh's 3-block spacing, a basin's four rings, a mouth face's rows and
 the step order and stage colours are the same on every board.
+
+## A board that is not a rectangle
+
+**An `outline` makes the half board a polygon, and three things change with it.** The first pass treats a column
+outside the outline as past the board's edge, so its frames aim past the outline where it is near. The mesh rises
+to points pushed 4 blocks past the outline at `edges.outline`'s heights. After the mesh, everything outside the
+outline is cut to air, floor included, and the checks count no step against an empty column.
+
+**With a middle, the outline's side along z 0 must run symmetric round the centre.** Its corners there are
+`[-n, 0]` and `[n, 0]`, so the seam's row is its own turned copy; `explore-island.json` is the worked case.

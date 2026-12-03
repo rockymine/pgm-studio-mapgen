@@ -37,15 +37,17 @@ def flat_frames(F):
 
 def lay_flat(cv, F):
     """A flat area lofted over everything but the path, the columns it missed inside its outline filled to their
-    neighbours' height. Returns its mask and its frames."""
+    neighbours' height (inside its closed outline too, unless it says "fill": false). Returns its mask and frames."""
     V = cv.V
     fr = flat_frames(F)
     hb = V.top().copy()
     road_m = road_cols(V)
     cv.step(f"the {F['name']} flat area", lambda: A.loft(V, fr, A.TERRAIN, down=True, per_block=4, skip_cols=road_m))
     changed = V.top() != hb
-    m = ndi.binary_fill_holes(ndi.binary_closing(changed | (road_m & ndi.binary_dilation(changed, iterations=3)),
-                                                 iterations=1)) & ~road_m
+    m = ndi.binary_closing(changed | (road_m & ndi.binary_dilation(changed, iterations=3)), iterations=1)
+    if F.get("fill", True):                                  # a ring (a pit's side) says "fill": false: its middle stays
+        m = ndi.binary_fill_holes(m)
+    m = m & ~road_m
     h = V.top()
     _d, idx = ndi.distance_transform_edt(~changed, return_indices=True)
     for i, k in zip(*np.nonzero(m & ~changed)):

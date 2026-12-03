@@ -1,0 +1,9 @@
+  painted path from (-5, 34) to (-19, 28): 43 columns, height 12..15, biggest step 1
+  painted path from (-3, 52) to (11, 46): 44 columns, height 15..18, biggest step 2
+painted path columns: 87
+steps of 2+ 104, steps of 4+ 14, slim strips 0, water 60
+the seam: 5 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 4 of 5 columns go on across
+the road: turn per 10 blocks median 28.8 (p75 50.4, p90 60.0), changes side 3.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+land columns 4716; ground over 30 degrees 19.2%, over 45 2.4%; heights 8..28
+the first pass's frames by how the far click was chosen: across a flat area to the board's edge 3, at the band's distance 28, in a bay 2
+the outline: columns inside it 4716, outside it void

@@ -1,0 +1,12 @@
+  painted path from (-6, 21) to (-19, 18): 38 columns, height 12..13, biggest step 1
+  painted path from (-9, 31) to (-15, 41): 33 columns, height 13..15, biggest step 1
+  painted path from (3, 57) to (-12, 50): 51 columns, height 16..19, biggest step 1
+  painted path from (6, 44) to (8, 31): 38 columns, height 10..15, biggest step 3
+painted path columns: 160
+steps of 2+ 224, steps of 4+ 23, slim strips 4, water 0
+the seam: 11 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 6 of 6 columns go on across
+the road: turn per 10 blocks median 47.7 (p75 56.2, p90 68.3), changes side 3.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+land columns 4320; ground over 30 degrees 36.9%, over 45 4.8%; heights 6..30
+the first pass's frames by how the far click was chosen: across a flat area to the board's edge 3, at the band's distance 17, in a bay 3, on a flat area's rim 9
+across the pit west to east (the walked side first): heights [13, 12, 12, 11, 11, 10, 10, 10, 8, 8, 8, 6, 6, 6, 6, 6, 6, 6, 6, 6, 10, 10, 10, 13, 13, 13, 15, 15]; steps [-1, -1, -1, -2, -2, 4, 3, 2]
+across the pit south to north: heights [13, 13, 14, 15, 15, 13, 13, 13, 10, 10, 10, 6, 6, 6, 6, 6, 6, 6, 6, 6, 10, 10, 10, 13, 13, 13, 15, 15, 15, 16, 17]; steps [1, 1, -2, -3, -4, 4, 3, 2, 1, 1]

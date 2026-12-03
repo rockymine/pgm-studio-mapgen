@@ -41,7 +41,29 @@ def peaks(cv, crests):
     cv.step("the mountains' crests", lay)
 
 
-def edge_points(V, laid, crests, edges, step=3):
+def outline_points(V, outline, heights, seam, out=4.0, every=5.0):
+    """Points along a board's outline pushed `out` blocks past it, at heights given by the share of the outline's
+    length ([[share, y], ...], 0 at its first corner); on a board with a middle, none near the seam (z under 4)."""
+    P = np.array(list(outline) + [outline[0]], float)
+    seg = np.diff(P, axis=0)
+    L = np.hypot(seg[:, 0], seg[:, 1])
+    cum = np.concatenate([[0], np.cumsum(L)])
+    area = 0.5 * float(np.sum(P[:-1, 0] * P[1:, 1] - P[1:, 0] * P[:-1, 1]))
+    sgn = 1.0 if area > 0 else -1.0                           # the outward normal's side, whichever way it runs
+    pts = []
+    for s in np.arange(0, cum[-1], every):
+        j = min(int(np.searchsorted(cum, s, side="right") - 1), len(L) - 1)
+        t = (s - cum[j]) / max(L[j], 1e-9)
+        x, z = P[j] + seg[j] * t
+        nx_, nz_ = seg[j, 1] / L[j] * sgn, -seg[j, 0] / L[j] * sgn
+        if seam and z < 4:
+            continue
+        y = float(np.interp(s / cum[-1], [p[0] for p in heights], [p[1] for p in heights]))
+        pts.append((x + nx_ * out - V.x0, z + nz_ * out - V.z0, y))
+    return np.array(pts, float)
+
+
+def edge_points(V, laid, crests, edges, step=3, outline=None, seam=False):
     """Points every `step` blocks along the edge of everything laid, at its height; the crests; and the board's edges
     at their heights, a few blocks past them, so the land rises to them and is cut there. Grid coordinates (i, k)."""
     X0, Z0 = V.x0, V.z0
@@ -57,14 +79,19 @@ def edge_points(V, laid, crests, edges, step=3):
     C = crest_points(crests, step)
     P.append(np.column_stack([C[:, 0] - X0, C[:, 1] - Z0, C[:, 2]]))
     out = []
-    for z in range(-4, V.nz + 4, 6):
+    if outline is not None:                                   # a board that is not a rectangle: its outline instead
+        P.append(outline_points(V, outline, edges["outline"], seam))
+        z_range, x_range = [], []
+    else:
+        z_range, x_range = range(-4, V.nz + 4, 6), range(-4, V.nx + 4, 6)
+    for z in z_range:
         for side, x in (("east", V.nx - 1 + 4), ("west", -4)):
             st = edges[side]
             out.append((x, z, float(np.interp(z, [p[0] for p in st], [p[1] for p in st]))))
-    for x in range(-4, V.nx + 4, 6):
+    for x in x_range:
         st = edges["back"]
         out.append((x, V.nz - 1 + 4, float(np.interp(x + X0, [p[0] for p in st], [p[1] for p in st]))))
-    P.append(np.array(out, float))
+    P.append(np.array(out, float).reshape(-1, 3))
     P = np.vstack(P)
     keep = [True] * len(P)                                    # crest and edge points never land on laid ground
     for j, (x, z, _y) in enumerate(P):

@@ -60,14 +60,14 @@ def measures(pts):
 
 
 def steps2(h, road):
-    """Steps of 2+ between neighbouring columns, neither of them the path."""
-    return sum(int(((np.abs(p - q) >= 2) & ~rp & ~rq).sum()) for p, q, rp, rq in
+    """Steps of 2+ between neighbouring columns, neither of them the path nor empty (off an island's outline)."""
+    return sum(int(((np.abs(p - q) >= 2) & ~rp & ~rq & (p >= 0) & (q >= 0)).sum()) for p, q, rp, rq in
                ((h[1:], h[:-1], road[1:], road[:-1]), (h[:, 1:], h[:, :-1], road[:, 1:], road[:, :-1])))
 
 
 def cliffs(h):
-    """Single steps of 4+ between neighbouring columns."""
-    return sum(int((np.abs(a - b) >= 4).sum()) for a, b in ((h[1:], h[:-1]), (h[:, 1:], h[:, :-1])))
+    """Single steps of 4+ between neighbouring columns, neither of them empty."""
+    return sum(int(((np.abs(a - b) >= 4) & (a >= 0) & (b >= 0)).sum()) for a, b in ((h[1:], h[:-1]), (h[:, 1:], h[:, :-1])))
 
 
 def slivers(V, stage, least=5):

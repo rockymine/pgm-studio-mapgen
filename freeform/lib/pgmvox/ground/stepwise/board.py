@@ -142,6 +142,7 @@ def load(path_or_dict):
     bd["band"] = raw["band"]
     bd["crests"] = [[tuple(p) for p in c] for c in crests]
     bd["edges"] = raw["edges"]
+    bd["outline"] = [tuple(p) for p in raw["outline"]] if raw.get("outline") else None
     bd["basins"] = [(b["at"][0], b["at"][1], b["bed"], b["radius"], b.get("water")) for b in raw.get("basins", [])]
     bd["knolls"] = [tuple(k) for k in raw.get("knolls", [])]
     bd["painted"] = [[tuple(k) for k in p] for p in painted]

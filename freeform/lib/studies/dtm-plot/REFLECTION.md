@@ -44,7 +44,7 @@ small ones keep control" (`design8-notes.md`, the author's account of the six la
 
 **Each row is one design: what changed, the feedback that settled it, and the numbers its script prints.** The
 numbers are taken by running each design at its own commit with the textured renderer stubbed out; the commands are
-in §9. Steps are counted between neighbouring columns off the road; "slim strips" are noodles of one stage 1-2 wide.
+in §12. Steps are counted between neighbouring columns off the road; "slim strips" are noodles of one stage 1-2 wide.
 
 | design | commit | what changed | settled by | printed checks |
 |---|---|---|---|---|
@@ -225,7 +225,63 @@ mountains from noise.
 - **A density reading** like Fire and Ice's (points per 100 square blocks, tilt by stage) would say how close a board
   is to the author's own hand.
 
-## 9. How the numbers were taken
+## 10. Explorations
+
+**Three boards were built from data with the new builder, each changing design 14's file only where the
+exploration asks.** `scripts/explore_boards.py` writes `boards/explore-island.json`, `explore-height.json` and
+`explore-pit.json`, builds them, and writes `renders/explore/<board>/` with a map per step, isometric views and
+`checks.txt`. Two small additions to the package made them possible, and the proof of designs 14 and 16 still
+matches line for line after both.
+
+### A board that is not a rectangle
+
+**The half board is a ten-cornered polygon turned about 20 degrees off the axes, an island in void.** Its side along
+the seam runs from `[-26, 0]` to `[26, 0]`, symmetric round the centre, so its turned copy closes the island.
+
+**Three things change for a polygon, and the path is not one of them.** The road, the places and the first pass
+read no axis: the road runs diagonally across the island as easily as along a rectangle. What changes:
+
+- **The first pass's aim at the edge** asks whether a column is inside the outline instead of inside the box
+  (`first_pass(…, inside=…)`). On this island no frame reached the outline: 28 landed at the band's distance, 2 in
+  bays, 3 across a flat area to the edge. A board whose road runs nearer its coast would aim past it as before.
+- **The mesh's edge points** follow the outline, pushed 4 blocks past it, at heights given by the share of its length
+  (`edges.outline`), where a rectangle has three lists, one per side.
+- **The cut:** after the mesh, everything outside the outline is void, floor included, and the checks count no step
+  against an empty column.
+
+**The island passes the same checks as the rectangles.** Steps of 2+ 104 and of 4+ 14 on 4,716 columns of land,
+no slim strip, the seam 5 places off by 1 and none by 2. The island's sides stand straight from the floor to the
+ground; a coast that falls away (a beach, a cliff into water) is not part of the method yet.
+
+### Height planned into the layout
+
+**West of the road a plateau stands 9 above the cliff's foot behind a stepped cliff; east of it a low meadow lies 4-5
+below the road.** Both are flat areas laid in step 2, so the first pass meets the cliff's foot and the meadow's rim
+as it meets any flat area, and the mesh rises to high west edges and falls to low east ones.
+
+**A stepped cliff has to be laid as one loft per riser and per ledge, each riser 0.3 blocks deep.** A loft through
+all the rows rounded the steps into a ramp, and a riser a block deep split each step in two. Laid piece by piece, the
+cliff's middle reads 4, 3, 2 from its foot exactly, and its lowered ends 3, 3, 3 and 3, 3, 2, so it does not just
+end. Its foot needs a ledge of its own: without one, the road ran under the cliff and the drop was 6.
+
+**From the road the meadow is reached by steps of 1, five in a row.** Over the board 26% of the land is over 30° and
+4.5% over 45°, against 3.6% over 45° on design 16. The seam has 16 places off by 1 and none by 2.
+
+### A pit
+
+**A dry pit 9 deep where design 14's pond was, laid as rings with the flat areas: a floor, a riser of 4, a ledge,
+3, a ledge, 2, the rim.** A ring is a flat area whose frames are closed rings of 16 clicks. It needs `"fill": false`,
+the second addition to the package, because a flat area otherwise fills the hole inside its outline.
+
+**Measured across it, the pit's sides step 4, 3, 2 from the floor on three sides, and 1-2 on the side facing the
+road.** On that side each ring's riser is halved, so the pit can be walked into from the painted path that reaches
+it. Its floor is at 6, the land round it at 13-15.
+
+**What the three say about the method.** Height and pits plan in the same place the caves did, with the flat areas,
+before the first pass. The loft makes clean steps only when each step is its own loft, which is also how the author
+clicks a cliff: "few points make a face".
+
+## 12. How the numbers were taken
 
 **Every number in this document comes from a script in `scripts/` run with the textured renderer stubbed out and no
 world directory.** The textured renderer and the build server are on the author's machine. Each design was also run
