@@ -135,9 +135,15 @@ def load(path_or_dict):
     box.setdefault("floor", 4)
     box.setdefault("height", 64)
     bd["box"] = box
-    bd["road"] = [tuple(k) for k in raw["road"]]
+    roads = raw.get("roads") or [raw["road"]]
+    bd["roads"] = [dict(knots=[tuple(k) for k in _knots(r)], band=r.get("band") if isinstance(r, dict) else None)
+                   for r in roads]
+    bd["road"] = bd["roads"][0]["knots"]
     bd["places"] = {k: tuple(v) for k, v in raw["places"].items()}
     bd["middle"] = raw.get("middle")
+    bd["symmetry"] = raw.get("symmetry", "half" if bd["middle"] else None)
+    bd["gap"] = int(raw.get("gap", 0))
+    assert not (bd["gap"] and bd["middle"]), "a board with a gap has void in the middle, not a middle section"
     bd["flats"] = raw.get("flats", [])
     bd["band"] = raw["band"]
     bd["crests"] = [[tuple(p) for p in c] for c in crests]

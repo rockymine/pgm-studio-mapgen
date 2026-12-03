@@ -78,39 +78,60 @@ def lay_road(V, r):
     return _bed(V)
 
 
-def lay_road_turned(V, r):
-    """The path on a board with a middle: laid over both halves and joined with its own turned copy, so the seam's
-    path is the same seen from either half whatever the brush's rounding; then its bed."""
-    W = A.Volume(x0=V.x0, z0=V.z0 - V.nz, nx=V.nx, nz=2 * V.nz, ny=V.ny)
+def lay_road_turned(V, r, sym=None):
+    """The path on a symmetric board: laid over the whole board and joined with every image of itself, so a path
+    that meets a seam is the same seen from either side whatever the brush's rounding; then its bed. `sym` is the
+    board's symmetry (`sym.Sym`); left out, the half turn."""
+    sym = sym or _half(V)
+    nx, nz = sym.shape()
+    W = A.Volume(x0=sym.wx0, z0=sym.wz0, nx=nx, nz=nz, ny=V.ny)
     A.road(W, r["knots"], A.PATH, width=r["width"], height=ROAD_THICK, down=False)
     p = W.a == A.PATH
-    p = (p | p[::-1, :, ::-1])[:, :, V.nz:]
+    q = p
+    for _ in range(sym.order - 1):
+        q = sym.image(q)
+        p = p | q
+    p = sym.drawn_slice(p, V.x0, V.z0, V.nx, V.nz)
     V.a[p] = A.PATH
     return _bed(V)
 
 
-def rot(x, z):
-    """The other half's point for a click (x, z): turned 180 degrees round the map's centre, the corner where blocks
-    -1 and 0 meet on both axes, so block x becomes block -1 - x."""
-    return -1.0 - x, -1.0 - z
+def _half(V):
+    from .sym import Sym
+    return Sym("half", dict(x=[V.x0, V.x0 + V.nx - 1], z=[V.z0, V.z0 + V.nz - 1]))
 
 
-def middle_plan(road, middle):
-    """The path through the centre, and the middle section's frames, both symmetric under the turn.
+def rot(x, z, op="half"):
+    """The other half's point for a click (x, z): its image under the board's operation (`Symmetry.point`); under
+    the half turn round the corner where blocks -1 and 0 meet, block x becomes block -1 - x."""
+    from pgmvox.plan.raster import Symmetry
+    return Symmetry(op).point(x, z)
 
-    The path: the half's knots, its first at the centre (-0.5, y, -0.5), with the turned knots ahead of it. The
-    middle: rows of (u across the path, v along it, height over y) for v >= 0, the first row at v = 0 symmetric in
-    itself; each row of v > 0 is also laid turned, so the loft from the first frame to the last is the same surface
-    turned."""
-    c = np.array([-0.5, -0.5])
-    knots = [(-0.5, float(road[0][1]), -0.5)] + [tuple(map(float, k)) for k in road[1:]]
+
+def middle_plan(road, middle, sym=None):
+    """The path through the centre, and the middle section's frames, both symmetric under the board's operation.
+
+    The path: the half's knots, its first on the seam ((-0.5, y, -0.5) under a turn; (x, y, -0.5) at the first knot's
+    x under a mirror), with the knots' images ahead of it. The middle: rows of (u across the path, v along it,
+    height over y) for v >= 0, the first row at v = 0; each row of v > 0 is also laid as its image, so the loft from
+    the first frame to the last is the same surface turned. Under a turn the first row must be symmetric in itself
+    and the rows run along the path's first leg; under a mirror they run square to the seam, which the mirror
+    leaves in place. A quarter-turn board lays these frames and their quarter turn (`quarter_frames`)."""
+    op = sym.op if sym else "half"
+    mirror = op.startswith("mirror")
+    cx = float(road[0][0]) if mirror else -0.5
+    c = np.array([cx, -0.5])
+    knots = [(cx, float(road[0][1]), -0.5)] + [tuple(map(float, k)) for k in road[1:]]
     full = []
     for x, y, z in reversed(knots[1:]):
-        rx, rz = rot(x, z)
+        rx, rz = rot(x, z, op)
         full.append((rx, y, rz))
     full += knots
-    d = np.array([knots[1][0], knots[1][2]]) - c
-    d /= np.linalg.norm(d)
+    if mirror:
+        d = np.array([0.0, 1.0])
+    else:
+        d = np.array([knots[1][0], knots[1][2]]) - c
+        d /= np.linalg.norm(d)
     n = np.array([d[1], -d[0]])
     y0 = middle["y"]
 
@@ -123,14 +144,45 @@ def middle_plan(road, middle):
     rows = middle["rows"]
     first = rows[0]
     assert all(abs(v) < 1e-9 for _u, v, _dh in first), "the middle's first row lies on v = 0"
-    assert sorted((round(-u, 6), dh) for u, _v, dh in first) == sorted((round(u, 6), dh) for u, _v, dh in first), \
-        "the middle's first row must be symmetric in itself"
+    if not mirror:
+        assert sorted((round(-u, 6), dh) for u, _v, dh in first) == sorted((round(u, 6), dh) for u, _v, dh in first), \
+            "the middle's first row must be symmetric in itself"
     half = [world(r) for r in rows]
     turned = []
     for r in reversed(half[1:]):
         row = []
         for x, y, z in reversed(r):
-            rx, rz = rot(x, z)
+            rx, rz = rot(x, z, op)
             row.append((rx, y, rz))
         turned.append(row)
     return full, turned + half
+
+
+def quarter_frames(frames):
+    """A quarter-turn board's middle: the half-turn middle's frames turned a quarter (`Symmetry("cw").point`)."""
+    from pgmvox.plan.raster import Symmetry
+    S = Symmetry("cw")
+    out = []
+    for fr in frames:
+        row = []
+        for x, y, z in fr:
+            px, pz = S.point(x, z)
+            row.append((px, y, pz))
+        out.append(row)
+    return out
+
+
+def snap_to(knots, roads, sym=None):
+    """A branch's knots with its first moved onto the nearest point of the centre lines of the roads before it (on
+    the drawn side of every seam), so it leaves an earlier road exactly where it meets it."""
+    best, at = None, None
+    for r in roads:
+        c = r["c"]
+        if sym is not None:
+            c = c[sym.drawn(c[:, 0], c[:, 2])]
+        d = np.hypot(c[:, 0] - (knots[0][0] + 0.5), c[:, 2] - (knots[0][2] + 0.5))
+        j = int(np.argmin(d))
+        if best is None or d[j] < best:
+            best, at = d[j], c[j]
+    first = (float(at[0]) - 0.5, float(np.floor(at[1])), float(at[2]) - 0.5)   # curve points sit at block centres
+    return [first] + [tuple(map(float, k)) for k in knots[1:]]

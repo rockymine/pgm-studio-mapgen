@@ -43,13 +43,25 @@ class Symmetry:
         dx, dz = OPS[self.op](x - cx, z - cz)
         return cx + dx, cz + dz
 
+    def images(self, x, z):
+        """Every image of points (x, z), scalars or arrays, other than themselves, in turn: one under a mirror or the
+        half turn, three under a quarter turn (cw, then the half turn, then ccw). Exact, never rounded to a block."""
+        cx, cz = self.axis
+        out, px, pz = [], np.asarray(x, float), np.asarray(z, float)
+        for _ in range(self.order - 1):
+            dx, dz = OPS[self.op](px - cx, pz - cz)
+            px, pz = cx + dx, cz + dz
+            out.append((px, pz))
+        return out
+
     def direction(self, d):
         dx, dz = vec(d)
         return NAMES[vec(OPS[self.op](dx, dz))]
 
     def image(self, a):
         """The image of a field over a board grid whose middle is the axis, indexed (x, z): where every column's
-        value goes under the symmetry. A quarter turn needs a square grid."""
+        value goes under the symmetry. A quarter turn needs a square grid. Axes after the first two (a block
+        volume's (x, z, y), say) go with their column."""
         a = np.asarray(a)
         if self.op == "half":
             return a[::-1, ::-1]
@@ -58,7 +70,7 @@ class Symmetry:
         if self.op == "mirror_z":
             return a[:, ::-1]
         assert a.shape[0] == a.shape[1], "a quarter turn of a field needs a square grid"
-        return a[:, ::-1].T
+        return np.swapaxes(a[:, ::-1], 0, 1)
 
     def field(self, a, keep=None):
         """A field made symmetric: the mean of it and its images, or, on a two-team board with `keep` (a mask of
@@ -73,6 +85,19 @@ class Symmetry:
             turned = self.image(turned)
             total = total + turned
         return total / self.order
+
+    def complete(self, a, have):
+        """A field over a board grid whose middle is the axis, of which only the columns `have` (a mask) are drawn,
+        made whole: every other column takes its value from the image that lands on it, in turn. Axes after the
+        first two go with their column, so a block volume indexed (x, z, y) is completed the same way."""
+        a, have = np.array(a), np.asarray(have, bool)
+        img, got = a, have
+        for _ in range(self.order - 1):
+            img, got = self.image(img), self.image(got)
+            new = got & ~have
+            a[new] = img[new]
+            have = have | got
+        return a
 
     def whole(self, half):
         """A two-team board's field from the half drawn (the low x half for "half" and "mirror_x", the low z half

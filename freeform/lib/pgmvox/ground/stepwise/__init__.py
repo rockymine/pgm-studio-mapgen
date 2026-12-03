@@ -6,7 +6,8 @@
 
 The steps, in order, each in its own module:
 
-    road        1   the main path, joined with its own turned copy on a board with a middle; the middle section
+    sym             the board's symmetry (half, mirror_z, mirror_x, cw) and gap, through `plan.raster.Symmetry`
+    road        1   the main path and its branches, joined with their images on a symmetric board; the middle
     flats       2   flat areas as lofted fabrics, the middle, cave mouth faces; the places' markers
     first_pass  3-4 two-click lofts from the path's edge, seated against the flat areas
     mesh        5-7 crest lines; mesh points and fill, eased round basins; single blocks evened (7a)

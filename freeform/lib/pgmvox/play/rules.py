@@ -268,6 +268,32 @@ class Build:
 MARK = 36                                # block 36 at y 0: PGM removes it on load and remembers the column as ground
 
 
+def areas_across(land, x0, z0, a, b, along="x"):
+    """Build areas over the void between two facing edges: rows z = a and z = b of a land mask over the world grid
+    at (x0, z0) (or columns x = a and x = b with along="z"). Every run where both edges have land gives the
+    rectangle of void between them, (x0, z0, x1, z1) inclusive, for `Build(areas=...)`."""
+    land = np.asarray(land, bool)
+    lo, hi = sorted((a, b))
+    if along == "x":
+        ok, base = land[:, a - z0] & land[:, b - z0], x0
+    else:
+        ok, base = land[a - x0, :] & land[b - x0, :], z0
+    out, j = [], 0
+    while j < len(ok):
+        if not ok[j]:
+            j += 1
+            continue
+        e = j
+        while e + 1 < len(ok) and ok[e + 1]:
+            e += 1
+        if along == "x":
+            out.append((j + base, lo + 1, e + base, hi - 1))
+        else:
+            out.append((lo + 1, j + base, hi - 1, e + base))
+        j = e + 1
+    return out
+
+
 def mark_ground(w):
     """Lay the mark PGM's void filter reads under every column holding a block that is neither air nor liquid, so a
     player may place and break blocks there: block 36 at y 0. A column with only a core or a monument in it is marked

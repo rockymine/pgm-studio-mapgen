@@ -43,7 +43,8 @@ def peaks(cv, crests):
 
 def outline_points(V, outline, heights, seam, out=4.0, every=5.0):
     """Points along a board's outline pushed `out` blocks past it, at heights given by the share of the outline's
-    length ([[share, y], ...], 0 at its first corner); on a board with a middle, none near the seam (z under 4)."""
+    length ([[share, y], ...], 0 at its first corner); on a symmetric board (`seam`, its `sym.Sym`), none within 4
+    of a seam."""
     P = np.array(list(outline) + [outline[0]], float)
     seg = np.diff(P, axis=0)
     L = np.hypot(seg[:, 0], seg[:, 1])
@@ -56,7 +57,7 @@ def outline_points(V, outline, heights, seam, out=4.0, every=5.0):
         t = (s - cum[j]) / max(L[j], 1e-9)
         x, z = P[j] + seg[j] * t
         nx_, nz_ = seg[j, 1] / L[j] * sgn, -seg[j, 0] / L[j] * sgn
-        if seam and z < 4:
+        if seam and seam.near(x, z, 4):
             continue
         y = float(np.interp(s / cum[-1], [p[0] for p in heights], [p[1] for p in heights]))
         pts.append((x + nx_ * out - V.x0, z + nz_ * out - V.z0, y))
@@ -86,6 +87,8 @@ def edge_points(V, laid, crests, edges, step=3, outline=None, seam=False):
         z_range, x_range = range(-4, V.nz + 4, 6), range(-4, V.nx + 4, 6)
     for z in z_range:
         for side, x in (("east", V.nx - 1 + 4), ("west", -4)):
+            if side not in edges:                             # a quarter-turn board's west side is a seam
+                continue
             st = edges[side]
             out.append((x, z, float(np.interp(z, [p[0] for p in st], [p[1] for p in st]))))
     for x in x_range:
@@ -136,12 +139,18 @@ def knoll_points(V, knolls):
     return np.array([(x - V.x0, z - V.z0, y) for x, z, y in knolls], float).reshape(-1, 3)
 
 
-def turned(V, P):
-    """The mesh sees the other half: the points on this half, and every one turned across the seam."""
+def turned(V, P, sym=None):
+    """The mesh sees the rest of the board: the points on the drawn side of every seam, and each image of them
+    under the board's operation (`sym.Sym.turn_points`; left out, the half turn). Grid coordinates in and out."""
     X0, Z0 = V.x0, V.z0
-    P = P[P[:, 1] >= 0]
-    Q = np.column_stack([-1 - (P[:, 0] + X0) - X0, -1 - (P[:, 1] + Z0) - Z0, P[:, 2]])
-    return np.vstack([P, Q])
+    if sym is None:
+        from .road import _half
+        sym = _half(V)
+    P = P[sym.drawn(P[:, 0] + X0, P[:, 1] + Z0)]
+    out = [P]
+    for x, z in sym.turn_points(P[:, 0] + X0, P[:, 1] + Z0):
+        out.append(np.column_stack([x - X0, z - Z0, P[:, 2]]))
+    return np.vstack(out)
 
 
 def mesh_fill(cv, P, laid, crests, white):
@@ -183,10 +192,14 @@ def mesh_fill(cv, P, laid, crests, white):
         col[col == mesh_id] = peak_id
 
 
-def bowl(V, laid, basins):
-    """The land within 1.4 basin radii eased strongly (cut or filled), only where nothing was laid before the mesh."""
+def bowl(V, laid, basins, sym=None):
+    """The land within 1.4 basin radii eased strongly (cut or filled), only where nothing was laid before the mesh.
+    On a symmetric board the easing reads the whole board, so a basin across a seam is eased as one bowl."""
     h = V.top().astype(float)
-    sm = ndi.gaussian_filter(h, 2.2)
+    if sym is not None:
+        sm = sym.drawn_slice(ndi.gaussian_filter(sym.whole(h, V.x0, V.z0, -1.0), 2.2), V.x0, V.z0, V.nx, V.nz)
+    else:
+        sm = ndi.gaussian_filter(h, 2.2)
     X, Z = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
     n = 0
     for x, z, _bed, r, _w in basins:

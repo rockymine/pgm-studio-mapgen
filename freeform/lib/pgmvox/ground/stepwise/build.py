@@ -15,8 +15,9 @@ from .finish import paint, water
 from .first_pass import first_pass, lay_first_pass
 from .flats import clear_marks, lay_flat, mark_places, markers, wall_frames
 from .mesh import bowl, edge_points, knoll_points, mesh_fill, peaks, tidy, turned, with_basins
-from .road import lay_road, lay_road_turned, middle_plan, road_cols, road_of
+from .road import lay_road, lay_road_turned, middle_plan, quarter_frames, road_cols, road_of, snap_to
 from .rocks import place_rocks
+from .sym import of as symmetry_of
 
 # the steps' names, in order; a shot's name starts with its number
 STEPS = ["1 the path and the places at their heights", "2 the flat areas (their clicks in pink)",
@@ -37,6 +38,22 @@ class Built:
     report: list = field(default_factory=list)
     water: int = 0
     road_c: np.ndarray = None
+    sym: object = None
+    roads: list = field(default_factory=list)
+    build_zone: object = None
+
+    def whole(self, i=-1):
+        """Shot i of a symmetric board made whole, in the world's frame: (block array, stage array, x0, z0). A board
+        drawn whole is returned as it is."""
+        _n, a, _m, st = self.shots[i]
+        b = self.board["box"]
+        if self.sym is None:
+            return a, st, b["x"][0], b["z"][0]
+        S = self.sym
+        wa, ws = S.whole(a, b["x"][0], b["z"][0]), S.whole(st, b["x"][0], b["z"][0])
+        a2, x0, z0 = S.world(wa, S.wx0, S.wz0)
+        s2, _x, _z = S.world(ws, S.wx0, S.wz0)
+        return a2, s2, x0, z0
 
     def final(self):
         """The last shot as a volume."""
@@ -67,12 +84,15 @@ def build(board, say=print):
     shots = out.shots
     cave = bd["caves"]
     flats_ = flat_list(bd, np.random.default_rng(seeds["mouth faces"]) if cave else None)
-    seam = bool(bd["middle"])
+    seam = symmetry_of(bd)                                   # None, or the board's symmetry (sym.Sym)
+    out.sym = seam
     knots = bd["road"]
-    if seam:
-        assert box["x"][1] == -1 - box["x"][0], "the board's x must run symmetric round the centre"
-        knots, mfr = middle_plan(bd["road"], bd["middle"])
-        flats_ = [dict(name="middle", fr=mfr)] + flats_
+    if bd["middle"]:
+        knots, mfr = middle_plan(bd["road"], bd["middle"], seam)
+        mid = [dict(name="middle", fr=mfr)]
+        if seam.op == "cw":                                  # a quarter-turn middle: the half-turn one and its quarter
+            mid.append(dict(name="middle, a quarter turned", fr=quarter_frames(mfr)))
+        flats_ = mid + flats_
     cs = CV.courses(cave, seeds["courses"]) if cave else None
 
     cv = Canvas(box)
@@ -82,11 +102,24 @@ def build(board, say=print):
         from pgmvox.geom.shapes import inside as _inside
         I, K = np.meshgrid(np.arange(V.nx) + V.x0 + 0.5, np.arange(V.nz) + V.z0 + 0.5, indexing="ij")
         inside = _inside(I, K, bd["outline"])
+    if seam is not None and seam.gap:                        # the land begins `gap` blocks from every seam
+        I, K = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
+        land = ~seam.near(I, K, seam.gap)
+        inside = land if inside is None else inside & land
     rng = np.random.default_rng(seeds["first pass"])
     V.fill_floor(floor, A.TERRAIN)
     cv.mark("the rectangle")
-    road = road_of(knots, T["road_width"])
-    (lay_road_turned if seam else lay_road)(V, road)
+    roads = [road_of(knots, T["road_width"])]               # the main path, then each branch from a road before it
+    for R in bd["roads"][1:]:
+        roads.append(road_of(snap_to(R["knots"], roads, seam), T["road_width"]))
+    for j, r in enumerate(roads):
+        r["band"] = bd["roads"][j]["band"] or bd["band"]
+        r["name"] = "road" if j == 0 else f"road {j + 1}"
+        if seam is not None:
+            lay_road_turned(V, r, seam)
+        else:
+            lay_road(V, r)
+    out.roads = roads
     cv.mark("road")
     mark_places(V, bd["places"], floor)
     shots.append((STEPS[0], V.a.copy(), [], cv.stage.copy()))
@@ -100,7 +133,12 @@ def build(board, say=print):
         fab += list(fr)
     shots.append((STEPS[1], V.a.copy(), [("pink", fab)], cv.stage.copy()))
 
-    passes = {side: first_pass(V, road, side, flat_m, rng, bd["band"], T, seam, inside) for side in ("east", "west")}
+    passes = {}
+    for j, r in enumerate(roads):                            # each road seen by the first pass on both sides
+        other = _other_roads(V, roads, j) if len(roads) > 1 else None
+        for side in ("east", "west"):
+            key = side if j == 0 else f"{r['name']}, {side}"
+            passes[key] = first_pass(V, r, side, flat_m, rng, r["band"], T, seam, inside, other)
     marks = [("frames", [f for f, _ in fr], [how for _, how in fr]) for fr in passes.values()]
     shots.append((STEPS[2], V.a.copy(), marks, cv.stage.copy()))
     lay_first_pass(cv, passes, flat_m, floor)
@@ -120,12 +158,12 @@ def build(board, say=print):
         P = np.vstack([P, Q]) if len(Q) else P
     elif bd["knolls"]:
         P = np.vstack([P, knoll_points(V, bd["knolls"])])
-    if seam:
-        P = turned(V, P)
+    if seam is not None:
+        P = turned(V, P, seam)
     tri = Delaunay(P[:, :2])
     shots.append((STEPS[5], V.a.copy(), [("mesh", P, tri.simplices)], cv.stage.copy()))
     mesh_fill(cv, P, laid, bd["crests"], T["white"])
-    cv.step("the mesh, eased round the basins", lambda: bowl(V, laid, bd["basins"]))
+    cv.step("the mesh, eased round the basins", lambda: bowl(V, laid, bd["basins"], seam))
     if inside is not None:                                   # the lofts and the mesh are cut at the outline: void past it
         V.a[~inside[:, None, :].repeat(V.ny, axis=1)] = A.AIR
         cv.stage[V.a == A.AIR] = 0
@@ -136,7 +174,7 @@ def build(board, say=print):
 
     _n, a, _m, stage = shots[-1]
     V = _vol(V, a)
-    out.water = water(V, bd["basins"])
+    out.water = water(V, bd["basins"], seam)
     shots.append((STEPS[10], V.a.copy(), [], stage.copy()))
     if bd["painted"]:
         stage = stage.copy()
@@ -153,7 +191,21 @@ def build(board, say=print):
     markers(V, bd["places"])
     shots.append((STEPS[12], V.a.copy(), [], stage.copy()))
     out.road_c = road_of(bd["road"], T["road_width"])["c"]
+    if seam is not None and seam.gap:
+        from pgmvox.play.rules import Build
+        land = seam.whole(V.top() >= 0, V.x0, V.z0, False)
+        out.build_zone = Build(areas=seam.gap_rects(land))
     return out
+
+
+def _other_roads(V, roads, j):
+    """The columns of every road but road j: the path's columns less those within road j's half width of its line."""
+    from scipy.spatial import cKDTree
+    c = roads[j]["c"]
+    I, K = np.meshgrid(np.arange(V.nx) + V.x0 + 0.5, np.arange(V.nz) + V.z0 + 0.5, indexing="ij")
+    d, _ = cKDTree(c[:, [0, 2]]).query(np.column_stack([I.ravel(), K.ravel()]))
+    own = d.reshape(I.shape) <= roads[j]["width"] / 2 + 1.0
+    return road_cols(V) & ~own
 
 
 def _caves_and_rocks(bd, out, cs):
@@ -197,12 +249,22 @@ def closing_lines(built):
     V = built.final()
     stage = built.shots[-1][3]
     lines = [CK.surface_line(V, stage, built.water)]
-    if built.board["middle"]:
-        lines.append(CK.seam_line(V))
-    lines.append(CK.road_line(built.road_c))
+    if built.sym is not None:
+        lines.append(CK.seam_line(V, built.sym))
+    if built.build_zone is not None:
+        lines.append(f"the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): {built.build_zone.areas}")
+    for r in built.roads[1:]:
+        lines.append(CK.road_line(r["c"], built.sym, r["name"]))
+    lines.append(CK.road_line(built.road_c, built.sym))
     return lines
 
 
-def whole(a, stage):
-    """Both halves of a board with a middle: the half turned 180 degrees placed before it in z."""
-    return (np.concatenate([a[::-1, :, ::-1], a], axis=2), np.concatenate([stage[::-1, :, ::-1], stage], axis=2))
+def whole(a, stage, sym=None):
+    """Both halves of a symmetric board in the board's frame: the drawn part and every image of it (`sym.Sym.whole`;
+    left out, the half turn, the half turned 180 degrees placed before it in z)."""
+    if sym is None:
+        from .sym import Sym
+        n = a.shape[0]
+        sym = Sym("half", dict(x=[-n // 2, n // 2 - 1], z=[0, a.shape[2] - 1]))
+    x0, z0 = sym.box[0], sym.box[2]
+    return sym.whole(a, x0, z0), sym.whole(stage, x0, z0)
