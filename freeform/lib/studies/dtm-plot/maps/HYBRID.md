@@ -47,7 +47,7 @@ climbs to bridge in from above.
 
 **The wool is reached through the mountain.** An attacker crosses the build zone, walks the main path to z 32, takes
 the branch west to the mouth and climbs the passage 10 blocks over 51 to the room's door. The defenders come down the
-same main path from their spawn and into the same passage, 109 moves in all.
+same main path from their spawn and into the same passage, 107 moves in all.
 
 ## Its size, against the studio's bands
 
@@ -55,8 +55,8 @@ same main path from their spawn and into the same passage, 109 moves in all.
 the enemy spawn 3-4 times as far, so the two spawns are at least about 160 walked moves apart. Round 1's half of 81
 blocks read GO4 36 with GO1 already at 3.31, so moving the monument could mend one only by breaking the other.
 
-**At 98 deep both hold with room to spare on the wool side.** GO4 reads 44 and GO1 3.18, the lower ends of both
-bands, so the board is no deeper than it needs to be. The wool's bands are met far inside: WL13 109 in a band of
+**At 98 deep both hold with room to spare on the wool side.** GO4 reads 44 and GO1 3.20, the lower ends of both
+bands, so the board is no deeper than it needs to be. The wool's bands are met far inside: WL13 107 in a band of
 29-176 and WL19 87 against at least 59.
 
 **The width of 74 is the one-objective board's.** A board a hundred blocks or less across takes one monument a team,
@@ -91,8 +91,8 @@ sky, not openings in a passage's wall, so it read 0.
 | hall gate | 0 taken, 0 of 350 solid; roof cover least 4 (median 4); door open 3 deep, ground at the floor |
 | the cave lane | 51 long, headroom least 4 (median 5), width 3.6-4.5, rock over the roof least 3, holes to the sky 0, 5 from the board's side, steepest 1 in 2.2 |
 | the monument | 3 of air under it, floats; 0 blocks within 4 of it from 3 under its bottom up |
-| GO4 / GO1 / GO3 | 44 (40-90) / 3.18, 140 over 44 (3-4) / 107 (85-150): all hold |
-| WL13 / WL19 | 109 (29-176) / 87 (at least 59): both hold |
+| GO4 / GO1 / GO3 | 44 (40-90) / 3.20, 141 over 44 (3-4) / 107 (85-150): all hold |
+| WL13 / WL19 | 107 (29-176) / 87 (at least 59): both hold |
 | water | 54 blocks in the pond |
 
 **The 2+ steps are the mountains', and their count rose with them.** They went from 260 to 340 when round 3 raised
@@ -156,7 +156,7 @@ area, or a way down from the shelf.
 **Where the defence wall stands is not decided.** The law wants one narrow bedrock wall per approach on an interface
 nothing runs past. The passage's last straight before the room, or the mouth, are the two candidates.
 
-**The defenders reach their own wool through the attackers' tunnel.** From the spawn it is 109 moves by the same
+**The defenders reach their own wool through the attackers' tunnel.** From the spawn it is 107 moves by the same
 mouth, so the two routes collide along the whole lane. A short way from the spawn over the back of the mountain
 would change that.
 
@@ -173,3 +173,10 @@ mountain corner should look from across the gap is a finishing question.
 **The method does carry to a smaller CTW layout.** Planning the boxes and the lane before the lofts held on this
 board: every box gate reads 0, no loft click lies in a box, and the lane met its door on the fourth round. A board
 built only for the wool would not need the depth that GO1 and GO4 force here.
+
+## Rebuilt after the junction fix
+
+**The road-tree junction fix changed this board's first pass, and every band still holds.** The board lofts
+the first pass on each side of a branch separately now, so the land beside the main road at the branch to
+the wool lane no longer rises across it. Steps of 2+ fell from 340 to 338, GO1 went from 3.18 (140 over 44)
+to 3.20 (141 over 44), and WL13 from 109 to 107; the numbers above are the rebuilt board's.
