@@ -80,3 +80,18 @@ composition, which fitted the mountain round the structures afterwards; the box 
 3. **Build the boards on it:** a snowy board with a large lake in the middle and more height; a dry square board
    with two monuments a team; a small CTW board with its wool room as a box half inside a mountain and an
    underground lane; floating islands joined to structures.
+
+## Gaps the first real map found
+
+**Building the hybrid board (`maps/HYBRID.md`) found seven things the package should do and did not.** Its
+script works round each; each is a small change to the package.
+
+| gap | what the map did instead |
+|---|---|
+| a gap board has no enemy half: `objectives.world` makes the board whole only when it has a `middle` | turned the half itself with `core.orient.turn_world` |
+| the walk readings never cross the build zone over a gap | walked with `MoveRules(build=…)` over the board's build zone |
+| a basin the outline refuses gives water 0 and no reason | traced it by hand: the bowl reached the outline |
+| the cave check counts holes to the sky only, not openings in a passage's side | found a second way into the wool room by tracing the walk |
+| steps of 4+ mix designed faces (box walls, cliff risers, mouths) with stray ones | grouped them in its own `steps4()` |
+| a stepped cliff is seven flat areas written by hand | a `cliff()` helper writes them; a cliff kind among the flats would be one entry |
+| a box with faces on void stands on the box's stage down to the floor | a sheer face where rock or a tapered underside belongs |
