@@ -11,6 +11,7 @@ python build_board.py ../boards/<board>.json --out ../renders/<board>  # and eac
 python prove_boards.py                                              # the old design scripts against the files
                                                                     # (and combine16.py mesh against design16-mesh.json)
 python feature_boards.py                                            # feat-*.json: mirror, roads, gap, gap-edge, lake, quarter
+python feature_boards_d.py                                          # feat-underground.json: a hall, a wool lane, a stair
 ```
 
 **The builder never writes a world and never calls the textured renderer.** Both live on the author's machine;
@@ -70,6 +71,7 @@ between facing edges that both have land, and prints them with the checks.
 | `underside` | `{taper: [edge, per block], rough, seed}` or left out | the land past an outline or a gap tapered underneath instead of standing on the floor |
 | `islands` | see below, or left out | floating pieces of land beside the outline, each with its own underside |
 | `boxes` | see below, or left out | held boxes: structures planned with the flat areas, the land built round and over them |
+| `spaces` | see below, or left out | held spaces: halls, lanes and stair wells under the ground, the land built round and over them |
 | `basins` | `[{at: [x, z], bed, radius, water}]` | bowls in the mesh; `water` is the lake's level, or `null` for a dry pit; `at` may be the centre, `[-0.5, -0.5]` |
 | `knolls` | `[[x, z, y]]` | single mesh points that lift ground the mesh would leave flat |
 | `landforms` | `[{op, ...}]` or `{items, fade, seam, every, clear}` | the studio's Ridges, Hills, Buttes and Spires fed to the mesh as points; see below |
@@ -124,6 +126,66 @@ inside the walls at the end must both be 0. The cover over a buried roof is read
 and each door must be open 3 deep with ground at its floor in front (`door_blocks`). No loft click may lie inside a
 box or more than 2 blocks outside the land (`mesh_outside`).
 
+### Spaces
+
+**A space is a large held volume under the ground: a hall, a wool lane or a stair well, the land built round and
+over it.** The space is pgmvox's (`pgmvox/volume/held.py`, `HeldSpace`); `pgmvox/ground/stepwise/spaces.py` only
+puts it into the steps. It is Fire and Ice's underground written as data: every cell it carves is registered, the
+ground is held solid round it, and the closure is read back.
+
+**It is a key of its own and not a kind of box, because none of a box's rules is the one it needs.** A box is a
+rectangle in quarter turns that stands on the ground, is detailed by a builder, and says by its faces how the ground
+meets it. A space is any outline under the ground, its floor may climb, and its openings say what meets it.
+
+| key | form | what it is |
+|---|---|---|
+| `name`, `kind` | text | `stair`, or any word (`hall`, `lane`), read back as given |
+| `outline` | `[[x, z], ...]` | any polygon of block corners: an L, a long lane with an arm |
+| `floor` | y, or `{along: [[x, z, y], ...]}` | the floor block: level, or climbing along a line, each column at its nearest point's height |
+| `height` | blocks | the clear height over the floor; the roof block is `floor + height + 1` |
+| `cover`, `wall` | blocks | the ground wanted over the roof (3), and the wall's thickness round the outline (1) |
+| `openings` | `[{kind, ...}]` | see below |
+| `wool` | `{color, image, slot, at}` | the space keeps a wool, as a box does |
+
+| opening | keys | what it is |
+|---|---|---|
+| `gate` | `side`, `at`, `width`, `height`, `depth` | the wall cut onto open ground, with a flat apron `depth` (3) deep in front at the floor; walkable |
+| `door` | `side`, `at`, `width`, `height`, `to`, `depth` | the wall cut into another space or a box; walkable; between two spaces it is inside the underground |
+| `void` | `side`, `at`, `width` | no wall: the side open to the void, where the board's outline must run; not walkable |
+| `hole` | `outline`, `bottom` | a pit through the floor to the bottom of the world; not walkable |
+
+**`side` i is the outline's edge from corner i to corner i + 1.** An opening on it spans `width` blocks centred on
+the edge's middle plus `at`, and the whole edge when no width is given.
+
+**A stair is a space of kind `stair`: a rectangular well climbing from the floor `from` to the floor `to`.** Its
+flight is `width` (2) wide round a solid core, rises a block a row and is level on each corner's landing, so each
+turn climbs the core's perimeter and keeps that much headroom over every step. A 7 by 7 well climbs 12 a turn.
+
+**The stair's side facing `entry` (an outward `[dx, dz]`) is level at `from`, for a door from below.** `turn` is
+`left` or `right`. With `into` naming a box that stands on `to`, the well opens through the box's floor and its last
+landing is that floor; without one it has a roof `height` over its top landing.
+
+**In step 2 each gate's apron is laid at its floor and joins the flat areas' mask.** After the passes (5b) the
+footprint, inside and standing wall, is filled solid to the roof. Columns nothing had laid stay open to the mesh, and
+mesh points hold the cover over the roof (`cover_over`), as over a cave's course.
+
+**After the boxes are opened (7e), every registered cell is carved with `volume.under.carve`.** The floor, the roof,
+the wall and a stair's steps and core are then held solid; a cell one space holds and another carves, a door
+through a shared wall, stays carved. A box detailed over a stair's top is opened again when the world is made
+(`held.open_in`).
+
+**The space's gate is Fire and Ice's, as check lines.** Its registered cells left solid and its held cells left
+open must both be 0. The cover over the roof is read on every column, and each gate must be open with its apron at
+the floor.
+
+**The closure reading floods the sky's air inward and names every place it meets a space.** The sky enters from the
+top, the bottom of the world and the sides, not from a seam. Each place is matched to the opening it touches and
+listed as walkable or void, or reported as a `LEAK`; a named opening the sky never reaches is listed too.
+
+**The walk through the spaces is read with the objectives.** It gives the moves to each space's floor, and to a
+stair's foot and top, from this half's spawn, from the crossing and from the wool this half keeps. The CTW readings
+are then taken again with every space shut. `feat-underground.json` is the worked case.
+
 ### Islands
 
 **An island is a floating piece of land beside the outline, with a tapered underside.** The taper is pgmvox's
@@ -143,9 +205,13 @@ rectangle 5 across on the shortest line from each island to the land nearest it.
 ### Objectives and their readings
 
 **The places become `play.objectives` objects after step 9, this half's team red and the turned half blue.**
-`monument` is a `Destroyable` at its floating marker and `spawn` a `Spawn` on its pad. A box with `wool` is a `Wool`
-kept in the room, captured at the image of `wool slot`. They are read by `read.layout` on both halves:
-GO1-GO4 or WL7, WL13 and WL19, walked with `read.walk.walk`, with the bands of the studio's `LayoutRules.cs`.
+`monument` is a `Destroyable` at its floating marker and `spawn` a `Spawn` on its pad. A box or a space with `wool`
+is a `Wool` kept in it. They are read by `read.layout` on both halves: GO1-GO4 or WL7, WL13 and WL19, walked with
+`read.walk.walk`, with the bands of the studio's `LayoutRules.cs`.
+
+**Each wool is captured at the image of its own slot.** A wool's `slot` names the place (`"wool slot 2"`) or gives
+`[x, z]`, and is `wool slot` when left out, so a board with two wools a team has two slots. Its `at` (`[x, z]`) puts
+the wool somewhere on the floor other than the room's middle, on whatever stands highest there under the roof.
 
 ### Rocks
 

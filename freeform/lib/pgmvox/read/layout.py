@@ -4,6 +4,7 @@ holds. Any board that ends in a pgmvox World with its `Objectives` stamped can b
 
     r = Reader(w, O, crossing=[(x, y, z), ...])   # the walk from every spawn and objective, once
     r.dtm()  r.ctw()                           # one line a rule: the distances, the band, whether it holds
+    r.to(o, (x, y, z))                         # moves from an objective to a place: a hall's floor, a stair's top
     monument_room(w, d)                        # a monument's float and what stands within 4 of it
 
 **The bands are the studio's, cited, not tuned here.** They are the summaries of the rules in pgm-studio
@@ -95,6 +96,18 @@ class Reader:
         if ka not in self.dist:
             self.dist[ka] = walk(self.w.ids, self.at[ka], self.w.x0, self.w.z0, self.rules)
         got = [v for v in (nearest(self.dist[ka], self.w.x0, self.w.z0, *c, r=1) for c in self.at[kb]) if v is not None]
+        return min(got) if got else None
+
+    def to(self, a, p, r=3):
+        """Moves from objective a (or "crossing") to the standing places nearest the point p (x, y, z), None where
+        unreached: how a route through a hall or up a stair is read."""
+        ka = a if a == "crossing" else id(a)
+        ends = stand_near(self.st, self.w.x0, self.w.z0, p, r)
+        if not self.at.get(ka) or not ends:
+            return None
+        if ka not in self.dist:
+            self.dist[ka] = walk(self.w.ids, self.at[ka], self.w.x0, self.w.z0, self.rules)
+        got = [v for v in (nearest(self.dist[ka], self.w.x0, self.w.z0, *c, r=1) for c in ends) if v is not None]
         return min(got) if got else None
 
     def _near(self, a, others):
