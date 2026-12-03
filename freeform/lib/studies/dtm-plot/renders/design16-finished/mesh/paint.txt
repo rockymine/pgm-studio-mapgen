@@ -1,0 +1,19 @@
+design 16 finished (mesh); no world written
+slope, share of the land in each ten degrees (the incline reading): 0-9: 12%, 10-19: 35%, 20-29: 24%, 30-39: 16%, 40-49: 9%, 50-59: 4%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+cuts: grass under 30, dirt and coarse dirt to 45, stone above; soil 3 deep
+each stage's top columns by paint (the stage colour against what the angle painted):
+  floor            40 columns: grass 65%, dirt 35%
+  path           1066 columns: road 100%
+  flat            606 columns: grass 98%, dirt 2%, steep 0%
+  first pass     2734 columns: grass 92%, dirt 6%, steep 3%
+  peaks           801 columns: grass 64%, dirt 32%, steep 4%
+  mesh           9159 columns: grass 65%, dirt 24%, steep 9%, bed 1%
+  painted path    145 columns: small path 100%
+  middle          108 columns: grass 100%
+  cave            381 columns: grass 11%, dirt 57%, steep 32%
+trees: 18 (14 spruce, 4 oak): spruce at (31, 30) 8 high; oak at (-42, 70) 4 high; spruce at (-40, 64) 8 high; spruce at (-34, 60) 7 high; spruce at (-34, 54) 6 high; spruce at (-31, 127) 7 high; spruce at (-36, 117) 7 high; oak at (33, 132) 4 high; spruce at (44, 132) 6 high; spruce at (41, 141) 8 high; spruce at (38, 78) 7 high; spruce at (44, 78) 7 high; spruce at (-39, 146) 8 high; spruce at (-40, 153) 7 high; spruce at (-14, 59) 7 high; spruce at (-13, 65) 8 high; oak at (30, 115) 4 high; oak at (29, 123) 4 high
+house: 7 by 5 at (23, 41), floor at y 16, footing 0 rows at most; door west toward the painted path's end at (21, 43)
+design 16's own checks, unchanged by the finish (it only paints and adds trees and a house):
+noise (mesh): 402 points added at up to 8 over the mesh, 0 mesh points on open ground given way
+steps of 2+ 895, steps of 4+ 134, slim strips 9, water 113
+the seam: 4 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 6 of 7 columns go on across

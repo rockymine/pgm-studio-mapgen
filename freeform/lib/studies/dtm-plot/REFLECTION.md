@@ -217,8 +217,8 @@ mountains from noise.
 
 ## 8. What is open
 
-- **Rivers, pits and varied hilltops** are still missing; the combination gives varied hilltops a route, and §10
-  has the pit and the planned height.
+- **Rivers** are still missing. Pits and planned height now have a way (§10), and the combination gives varied
+  hilltops one (§6).
 - **The 7 cover points under laid ground** on design 16 and cave A's 2 blocks of rock over its roof at (39, 54).
 - **Design 14's committed height maps differ from a fresh run in 22 pixels**, because later steps shared with design
   16 changed after they were made; design 16's are identical.
@@ -281,6 +281,49 @@ it. Its floor is at 6, the land round it at 13-15.
 before the first pass. The loft makes clean steps only when each step is its own loft, which is also how the author
 clicks a cliff: "few points make a face".
 
+## 11. Design 16 finished
+
+**Design 16 is painted by angle, depth and material, with 21 trees and one house, by `scripts/finish16.py`.** It
+writes no world. The pictures are pgmvox's isometric renders in the blocks' own colours, since the game's textures
+live on the author's machine: `renders/design16-finished/none/iso-se.png`, `iso-nw.png` and `village.png`, and
+`mesh/` for the board with the landforms fed to its mesh.
+
+**The cuts come from the board's own slope reading, as the `pgm-board` skill asks.** Read as the studio reads slope
+(Horn's gradient over a window of 2), design 16's land is 13% under 10°, 44% at 10-19°, 22% at 20-29°, 13% at
+30-39°, 6% at 40-49° and 2% steeper. Grass ends at 30°, dirt with coarse dirt half and half runs to 45°, and stone
+with andesite and at most 30% cobblestone is above. Under grass or dirt lie 3 blocks of dirt, then stone.
+
+**Where the author's own Alpine Mining II recipes are known, they are used.** The road is granite, polished granite
+and hardened clay in cells of 4 (making-of #24); the painted paths mushroom cap, granite and hardened clay (#41); the
+lake's bed gravel, cobblestone, andesite, dirt and coarse dirt in cells of 3 (#23). The rocks are stone, andesite and
+cobblestone.
+
+**Trees are two species, 17 spruces and 4 oaks, placed by rule.** Pines go by the lake's shore first, as the author
+planted Alpine Mining II, then groups of two to five on open slopes under 26°. None stands within 4 of a path, on a
+flat area, a cave face or the middle, or with its crown in another's. The house is 7 by 5 of spruce planks between
+spruce log corners on the village's flat area, its door west toward the painted path's end.
+
+**How the stage colours relate to the paint: the stage says what a column is, the angle says what it is covered
+with.** Only the road, the painted paths, the rocks and the lake's bed are painted by stage. Every other stage is
+painted by its slope, and the share each gets reads back what the stage made:
+
+| stage | columns | grass | dirt | stone |
+|---|---|---|---|---|
+| flat areas | 606 | 98% | 2% | 0% |
+| the middle | 108 | 100% | 0% | 0% |
+| first pass | 2,734 | 91% | 6% | 3% |
+| mesh | 9,159 | 77% | 18% | 3% |
+| crests | 801 | 59% | 28% | 14% |
+| cave faces | 381 | 12% | 58% | 30% |
+
+**The steepest stages are the crests and the cave faces, and the first pass is nearly all grass.** With the
+landforms fed to the mesh, the mesh's stone share rises from 3% to 9% and its grass falls to 65%, which is the
+combination's mountains showing in the paint.
+
+**What needs the author's eye.** The dirt band shows on the mesh's slopes as stripes along the height lines, where
+each terrace's riser reads over 30° and its tread under it; a wider window, or a cut nearer 35°, would calm it. The
+trees are simple shapes, not the corpus's, and the house is a placeholder for a style from the studio's presets.
+
 ## 12. How the numbers were taken
 
 **Every number in this document comes from a script in `scripts/` run with the textured renderer stubbed out and no
@@ -288,5 +331,7 @@ world directory.** The textured renderer and the build server are on the author'
 from an export of its own commit, so §3 records what the design printed when it was made.
 
 - `python combine16.py none|crests|ground|both|mesh`: §6, written to `renders/design16-combine/<variant>.txt`.
+- `python build_board.py ../boards/<board>.json` and `python prove_boards.py`: the boards as data (task 2).
+- `python explore_boards.py`: §10. `python finish16.py none|mesh`: §11.
 - `python score_terrain.py`'s `measure`: §4 and §6.
 - Stage shares and click counts: §7, by wrapping `road`, `loft`, `boulder` and `rock` in a run of design 16.
