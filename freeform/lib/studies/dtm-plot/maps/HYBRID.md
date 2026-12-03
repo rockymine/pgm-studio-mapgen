@@ -1,0 +1,175 @@
+# A destroy-the-monument and capture-the-wool hybrid
+
+**The map is one half turned 180 degrees, 74 blocks across and 98 deep, facing its copy across 18 blocks of void with a
+build zone over it.** Each team defends one monument on open flat ground forward of its spawn and one wool kept in a
+room in its back west corner. The room is a box let into the west mountain, two faces on the void past the board's
+edge, and its only door opens onto a cave passage. The lane to it runs on the surface from the main path to the
+mountain's foot, then 51 blocks underground to the room.
+
+```
+cd freeform/lib/studies/dtm-plot/scripts
+PGM_STUDIO_ROOT=/home/user/rockymine/pgm-studio python map_hybrid.py      # the last round; `... 1` for round 1
+```
+
+**The board is data and the steps are the package's.** `scripts/map_hybrid.py` writes `boards/map-hybrid-r<n>.json`
+for each round and `boards/map-hybrid.json` for the last, builds it with `pgmvox.ground.stepwise`, and reads it. The
+last round's pictures and `checks.txt` are in `renders/maps/hybrid/`, the earlier rounds' in `hybrid-r1` to
+`hybrid-r3`. No world was written and no textured render was made.
+
+## Places and routes
+
+**The paths and the points of interest were laid before any loft.** Step 2's map (`2-map.png`) is the plan: the road
+tree, the two flat discs, the stepped cliff and the shelf above it, the mouth's face, and the two boxes.
+
+| place | where (this half) | what it is |
+|---|---|---|
+| spawn | (14, 88), y 24 | a flat disc of radius 6 at the back east; the wool slot is its west rim, (9, 89) |
+| monument | (20, 48), ground 16 | a flat disc of radius 7, the monument floating 3 over it |
+| wool room | x -35..-27, z 88..96, floor 24 | a box 9 x 9 x 6 in the back west corner: its back and west faces on void, front and east buried, roof under 4-8 of rock |
+| hall | x 23..31, z 62..73, floor 20 | a mine head 12 x 9 x 7 let into the east ridge: back buried, sides half, roof under 4, a door 3 wide west onto the walked level |
+| stepped cliff | x -16 to -22, z 53..75 | risers of 4, 3 and 2 from the walked level at 17 to a shelf at 26 |
+| cave mouth | (-13, 46), foot 15 | a stepped wall face at the west mountain's foot, facing the surface lane |
+| pond | (27, 34), water 12 | a small depression beside the monument's flat |
+| the gap | z -9..8 | 18 blocks of void, a build zone over the whole width |
+
+**The ground has three levels.** The walked level runs from 12 at the gap up to 20 by the hall and 24 at the spawn.
+The west mountain carries the shelf at 26 and rises to 46 on the back west edge, over the room. The east ridge
+stands 26 to 38 along the east edge and holds the hall in its foot.
+
+**Three roads make the road tree.** The main path winds from the land's edge at the gap (x 0, z 9) to the spawn,
+3.4 changes of side per 100 blocks. One branch leaves it at z 40 east to the monument's flat. The other leaves at
+z 32 west to the cave mouth, and that branch is the lane's surface part.
+
+**The monument has four approaches that differ.** From the south it is open ground straight off the gap, the
+attackers' first sight of it. From the west the road branch arrives through the ground where a village would stand.
+The pond to its south-east is an entrance from below, and the east ridge's foot behind it is the hill an attacker
+climbs to bridge in from above.
+
+**The wool is reached through the mountain.** An attacker crosses the build zone, walks the main path to z 32, takes
+the branch west to the mouth and climbs the passage 10 blocks over 51 to the room's door. The defenders come down the
+same main path from their spawn and into the same passage, 109 moves in all.
+
+## Its size, against the studio's bands
+
+**The depth is set by GO1 and GO4 together, not chosen.** GO4 wants a monument 40-90 from its own spawn and GO1 wants
+the enemy spawn 3-4 times as far, so the two spawns are at least about 160 walked moves apart. Round 1's half of 81
+blocks read GO4 36 with GO1 already at 3.31, so moving the monument could mend one only by breaking the other.
+
+**At 98 deep both hold with room to spare on the wool side.** GO4 reads 44 and GO1 3.18, the lower ends of both
+bands, so the board is no deeper than it needs to be. The wool's bands are met far inside: WL13 109 in a band of
+29-176 and WL19 87 against at least 59.
+
+**The width of 74 is the one-objective board's.** A board a hundred blocks or less across takes one monument a team,
+and 74 leaves the walked level 40 blocks wide between the two mountains.
+
+## The rounds
+
+| round | what changed | what it read |
+|---|---|---|
+| 1 | the first layout: a half 81 deep, the spawn at z 72, the monument at z 40 | GO4 36, FAILS; the pond empty (water 0); rock over the lane least 1; the passage broke out of the shelf's side 20 blocks short of the room, so WL13 read 54 by a way nobody planned; 4+ steps 73, 21 of them stray (a 10-block wall where the shelf met the mountain) |
+| 2 | the half made 98 deep, the spawn at z 88, the monument at z 48; the passage routed under the shelf and the spine; the room lowered to floor 25 | every GO and WL band holds; rock over the lane least 3; still water 0; the door's ground 2 under the floor at one column; 3 stray 4+ steps where the spine's crest ended on the shelf |
+| 3 | the pond moved in to (27, 34); the passage's last climb started earlier; the spine's end moved out and down; the west mountain's edges 4 higher | water 54; stray 4+ steps 2; but rock over the lane fell to least 2 and one block of passage floor shut the room's door |
+| 4 | the passage a block lower past the shelf's north end, climbing its last 14 blocks at 3 in 7; the room at floor 24 | rock over the lane least 3, the door open 3 deep, every band holding |
+
+**Round 1's pond failed silently.** The package printed water 0 and no reason. Its bowl reached the outline at x 35.8,
+and the test refuses a hollow that runs off the land; finding that took the mesh map.
+
+**Round 1's second way into the room was found by tracing the walk, not by any check.** WL13 read 54, about half the
+way through the mouth, and the route ran over the shelf into the passage's open side. The cave check counts holes to the
+sky, not openings in a passage's wall, so it read 0.
+
+## The readings, last round
+
+| check | reading |
+|---|---|
+| steps of 2+ / 4+ | 340 / 53 |
+| the 4+ steps by where they stand | box walls 20, the stepped cliff 23, the cave mouth 4, elsewhere 2, at (-31, 74) and (-30, 77) |
+| slim strips | 5 |
+| the seam | the facing edges across the 18-block gap: 15 places differ from their turned copy by 1, none by 2 |
+| loft clicks | 146; inside a box 0; more than 2 outside the land 0 |
+| wool room gate | 0 of its blocks taken by the land, 0 of 196 inside the walls solid; roof cover least 4 (median 8, wanted 3); door to the cave open 3 deep, ground at the floor |
+| hall gate | 0 taken, 0 of 350 solid; roof cover least 4 (median 4); door open 3 deep, ground at the floor |
+| the cave lane | 51 long, headroom least 4 (median 5), width 3.6-4.5, rock over the roof least 3, holes to the sky 0, 5 from the board's side, steepest 1 in 2.2 |
+| the monument | 3 of air under it, floats; 0 blocks within 4 of it from 3 under its bottom up |
+| GO4 / GO1 / GO3 | 44 (40-90) / 3.18, 140 over 44 (3-4) / 107 (85-150): all hold |
+| WL13 / WL19 | 109 (29-176) / 87 (at least 59): both hold |
+| water | 54 blocks in the pond |
+
+**The 2+ steps are the mountains', and their count rose with them.** They went from 260 to 340 when round 3 raised
+the west mountain's edges by 4. 279 of them stand west of x -14, on the cliff, the shelf and the mountain; the walked level between the
+two mountains carries 37 and the east ridge 24.
+
+**The two stray 4+ steps are where the spine's crest meets the shelf's north end.** They are one riser of 4 on a
+slope nobody walks, and a rock there would turn them into a feature.
+
+**The GO and WL readings walk the build zone bridged.** Unbridged, spawn to enemy spawn is unreached, as it should be
+across void. The crossing WL19 measures to is the main path at the land's edge.
+
+## Where the dressing goes
+
+**The dressing follows the circulation, so the routes and a margin either side stay clear.** Nothing below is placed
+yet; it is where the finishing pass should put things.
+
+**Trees belong on the east ridge's lower slopes between the pond and the hall, and on the west mountain's slope
+south of the mouth.** The first is the monument's cover from the east, the attacker's early way in. The second
+half-hides the mouth from the main path, and both keep 4 blocks off the monument's disc.
+
+**Houses belong along the road branch west of the monument, and two or three by the spawn.** The first group is the
+approach "through" and wants its street on the branch, not across it. A house is not allowed within 4 of the
+monument's ground.
+
+**Rock belongs at the cave mouth, at the cliff's foot and on the mountain faces.** A boulder half-hides the mouth, a
+scree at the foot reads the cliff as broken ground, and bare stone goes on the west mountain's steep faces and the
+crest stages. The shelf takes a few rocks too, where the two stray 4-steps are.
+
+## What the package lacked
+
+**`objectives.world` makes a board whole only when it has a middle.** A gap board has none, so it returns the drawn
+half alone and `emit` gives no symmetry: no blue team, nothing for GO1 or GO3. The script makes the half-turn image
+itself (`core.orient.turn_world`) and hands `emit` the board with `middle` set.
+
+**`objectives.readings` walks without the build zone and takes its crossing only from a `middle` place.** Across a
+gap every reading between the teams is unreached. The script walks with `read.walk.MoveRules(build=...)` over
+`built.build_zone.areas`, at the heights of the land's edge, and gives the crossing as the main path's first column.
+
+**A basin refused for running off the land says nothing.** `water` reads 0 and the reason is not printed; the
+refusal should name the basin and where its hollow ran out.
+
+**The cave check does not see a passage open in its side.** It counts holes to the sky; a passage that runs out of a
+slope's face is a second way in that only a walk finds.
+
+**The 4+ step count mixes the designed with the stray.** Box walls, cliff risers and a mouth's face are 4+ by design.
+The script groups them (`steps4`), and the package's own line could carry that split.
+
+**A stepped cliff is seven flat areas written by hand.** The script's `cliff()` writes them from a foot line, a base
+and the risers; a `cliff` kind among the flats would make it one entry.
+
+**A box with faces on void stands on a column of box stage down to the floor.** Under the wool room that is a sheer
+face of 20 blocks in the box's colour, where the mountain's rock or a tapered underside belongs.
+
+## What needs the author's eye
+
+**The wool room has one way in, and it is a 51-block tunnel.** That is the room at the end of a spur that the law
+calls defensible and one queue. A second approach is the obvious next decision: a door on the void face onto a build
+area, or a way down from the shelf.
+
+**Where the defence wall stands is not decided.** The law wants one narrow bedrock wall per approach on an interface
+nothing runs past. The passage's last straight before the room, or the mouth, are the two candidates.
+
+**The defenders reach their own wool through the attackers' tunnel.** From the spawn it is 109 moves by the same
+mouth, so the two routes collide along the whole lane. A short way from the spawn over the back of the mountain
+would change that.
+
+**The monument is about halfway between the gap and the spawn.** It is forward of the spawn and of the wool, as the
+law has a core and a wool, but the bands place it at the lower end of GO4 and GO1. Whether that is forward enough is
+the author's call.
+
+**The hall is a structure without a job yet.** It shows how a box meets a ridge, door on the walked level and roof
+under cover. It could hold a second way onto the east ridge, or the spawn-side defenders' armoury.
+
+**The underside of the room on the void is a sheer wall in the stage colours.** How a room standing over void at a
+mountain corner should look from across the gap is a finishing question.
+
+**The method does carry to a smaller CTW layout.** Planning the boxes and the lane before the lofts held on this
+board: every box gate reads 0, no loft click lies in a box, and the lane met its door on the fourth round. A board
+built only for the wool would not need the depth that GO1 and GO4 force here.

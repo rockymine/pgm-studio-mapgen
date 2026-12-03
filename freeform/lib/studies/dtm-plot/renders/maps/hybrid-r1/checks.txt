@@ -1,0 +1,51 @@
+  painted path from (8, 56) to (19, 58): 34 columns, height 18..20, biggest step 1
+painted path columns: 34
+rock over the courses: 11 mesh points added; under laid ground, short of cover at 7 points [('lane', -18, 43, 0), ('lane', -20, 43, 2), ('lane', -25, 45, 3), ('lane', -26, 47, 2), ('lane', -27, 49, 1), ('lane', -28, 50, 0), ('lane', -29, 52, 0)]
+cover over the buried roofs: 35 mesh points added; under laid ground, short of cover at 0 points []
+single-block spikes and pits evened: 6
+carved 1543 blocks
+cave lane: 40 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.6-4.5, rock over the roof least 1 outside the mouths, holes to the sky 0, nearest the board's side 6, steepest floor 1 in 2.2, turn per 10 blocks median 29 degrees; thin at [(-18, 43, 1), (-27, 49, 2), (-28, 49, 2), (-28, 50, 2)]
+columns whose top the carving lowered (the mouths included): 14
+mouth L1 (wall, the lane's mouth at the west mountain's foot, facing the surface lane): 32 from the monument
+before the rocks:
+  mouth L1 (foot 15): the way in walkable
+the land without its rocks: steps of 2+ 304, steps of 4+ 69
+boxes opened: 561 blocks
+steps of 2+ 308, steps of 4+ 73, slim strips 5, water 0
+the facing edges across the 18-block gap: 13 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 2 of 4 columns go on across
+the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-34, -9, 33, 8)]
+road 2: 13 blocks, too short to measure its turns
+road 3: 11 blocks, too short to measure its turns
+the road: turn per 10 blocks median 36.3 (p75 48.0, p90 59.0), changes side 4.1 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+steps of 4+ by where they stand: box walls 20, the stepped cliff 27, the cave mouth 1, elsewhere 21 [(-31, 63, 4), (-31, 64, 4), (-30, 54, 4), (-30, 55, 5), (-30, 56, 10), (-30, 57, 10), (-30, 58, 10), (-30, 59, 10), (-30, 60, 10), (-30, 61, 8), (-30, 62, 5), (-30, 63, 4)]
+box wool room (room): 9 x 9 x 6 at x -35..-27, z 71..79, floor 27, roof 32; held: 0 of its blocks taken by the land before the hollowing, 0 of 196 inside the walls solid at the end
+  cover over the buried roof: least 4, median 6, wanted 3; short at 0 of 49 columns
+  door front to the cave: open 3 deep; ground in front at the floor
+box hall (room): 9 x 12 x 7 at x 23..31, z 52..63, floor 18, roof 24; held: 0 of its blocks taken by the land before the hollowing, 0 of 350 inside the walls solid at the end
+  cover over the buried roof: least 4, median 4, wanted 3; short at 0 of 70 columns
+  door front: open 3 deep; ground in front at the floor
+loft clicks: 126; inside a box 0; more than 2 outside the land 0
+objectives: Spawn red-team, Spawn blue-team, Destroyable red-team, Destroyable blue-team, Wool blue-team, Wool red-team
+objectives' own checks: none wrong
+monument red-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument blue-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+walked with the build zone bridged (MoveRules.build over [(-34, -9, 33, 8)], feet 12..16; the land's edge at the gap is 11..14 high); the crossing is the main path at the land's edge, [(0, 12, 10), (-1, 12, -11)]
+monument red-monument (red-team):
+  GO4 monument to its team's nearest spawn: 36, band 40-90, FAILS (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.31, band 3.0-4.0, holds (LayoutRules.cs:325) [119 over 36]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 96, band 85-150, holds (LayoutRules.cs:339)
+monument blue-monument (blue-team):
+  GO4 monument to its team's nearest spawn: 36, band 40-90, FAILS (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.31, band 3.0-4.0, holds (LayoutRules.cs:325) [119 over 36]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 96, band 85-150, holds (LayoutRules.cs:339)
+wool lime (kept by red-team, captured by blue-team):
+  WL13 spawn to its team's nearest wool: 54, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: one wool a team, not measured
+  WL19 a wool to the crossing: 69, band at least 59, holds (LayoutRules.cs:242)
+wool magenta (kept by blue-team, captured by red-team):
+  WL13 spawn to its team's nearest wool: 54, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: one wool a team, not measured
+  WL19 a wool to the crossing: 69, band at least 59, holds (LayoutRules.cs:242)
+without the bridge: spawn to the enemy spawn None (the gap is not walked)
