@@ -150,3 +150,18 @@ origin/claude/compassionate-cerf-fg7m17:sketches/fire-and-ice/study/labels/label
 
 Then two maps: an ordinary composed CTW board with its wool lanes underground at those sizes, and a DTM board
 with 20-block walls carrying cave entrances and a pre-fitted hall, its flats of varied size and shape.
+
+## Gaps the CTW and ridge maps found
+
+**The ordinary CTW board and the big-height DTM board each worked round the package, and their gaps point at
+the next round.** Each map's write-up (`maps/CTW.md`, `maps/RIDGE.md`) has the detail.
+
+| where | gap | found by |
+|---|---|---|
+| walls | a `wall` has one `low` and one `high`: no road can climb along its foot and no tilted flat can run beside it; a wall line cannot run past the board's edge to keep its height there | ridge, CTW |
+| spaces | a stair cannot open onto open ground at its top (its apron is laid at the stair's foot); a gate's apron cuts a designed wall only by a depth set by hand | ridge |
+| spaces | the finish does not detail spaces: halls and lanes are plain fill, with no floor, light or trim | CTW, ridge |
+| objectives | no defence-wall key, so the walk readings do not see the walls; no reading of a route's narrowest cut or of spawn ground an attacker cannot cross; no reading says which way a walk went | CTW, ridge |
+| boxes | a box with faces on void still stands in its stage down to the floor, so wool rooms read as stone towers | CTW, ridge |
+| mesh | `edge_points` still fails with no crests | CTW |
+| finish | `paint` lays bedrock at y 0 on every column, closing void floors and holes; `keep_off` treats a box as open ground; snow smooths over leaf tops and a theme's snow `on` takes ids, not names | CTW, ridge |
