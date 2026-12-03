@@ -1,0 +1,9 @@
+steps of 2+ 48, steps of 4+ 4, slim strips 6, water 0
+steps apart (relief relaxed, markers left out): on designed faces 2+ 0, 4+ 0; stray 2+ 44, 4+ 0; faults (stray 4+) 0; band rises over 8: none; designed columns 0
+the seam: 12 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 4 of 5 columns go on across
+the road: turn per 10 blocks median 27.8 (p75 34.9, p90 42.6), changes side 3.2 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+flat plateau: 1 pieces, 12 frames; plateau: 1104 columns, 100% within 1 of its plane, heights 21..21
+flat terrace: 1 pieces, 13 frames; terrace: 315 columns, 100% within 1 of its plane, heights 14..18
+flat the L: 1 pieces, 11 frames; the L: 444 columns, 100% within 1 of its plane, heights 12..12
+flat shelf: 1 pieces, 4 frames; shelf: 91 columns, 100% within 1 of its plane, heights 12..14
+flat spawn: 1 pieces, 4 frames; spawn: 144 columns, 100% within 1 of its plane, heights 16..17
