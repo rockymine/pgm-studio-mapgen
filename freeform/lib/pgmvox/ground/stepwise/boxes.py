@@ -7,7 +7,15 @@ this module only puts them into the steps.
     5b  after the passes, the footprint raised solid to the roof
     6   a buried roof comes off the laid ground; edge points on a footprint give way to the box's rim; the cover
         over a buried roof is held by mesh points (`cover_over`), as a cave's course is
-    7c  after the caves, the inside and the doors opened
+    7c  after the caves, the inside and the doors opened; a box with `under` given rock under it shaped like an
+        island's underside instead of a column in its stage down to the floor (`undersides`)
+
+**`under` is opt-in, one key on a box:** `"under": {"taper": [4, 0.9], "reach": 6}`. Under the box's floor the rock
+ends where `surface.terrain.island_bottom` puts it, `taper` blocks at the void plus that much a block in; the land
+within `reach` blocks of the footprint is cut the same way, eased to nothing at `reach`, so the box and the ground
+it stands on taper together and meet the board's sheer edge further off. A held space's footprint keeps its rock
+down from its lowest held block, so a stair tower or a lane under the box is never opened. What stays under the
+floor is given the floor's stage, not the box's. A box without the key is built as before.
 """
 from __future__ import annotations
 
@@ -119,6 +127,47 @@ def hollow(V, stage, bd):
             n += int((V.a[i, F.floor + 1:y1 + 1, k] != A.AIR).sum())
             V.a[i, F.floor + 1:y1 + 1, k] = A.AIR
             stage[i, F.floor + 1:y1 + 1, k] = 0
+    return n
+
+
+def undersides(V, stage, bd):
+    """Step 7c: under every box with `under`, the rock cut to an island's underside (module notes). Returns the
+    blocks cut, or None when no box asks for it."""
+    from scipy import ndimage as ndi
+    from pgmvox.surface.terrain import island_bottom
+    from pgmvox.volume.held import HeldSpace
+    asked = [F for F in boxes(bd) if F.b.get("under")]
+    if not asked:
+        return None
+    floor = bd["box"]["floor"]
+    top = V.top().astype(int)
+    land = top > floor
+    hold = np.full(top.shape, 10 ** 6, int)                 # the lowest held block of a space in each column
+    for s in bd.get("spaces", []):
+        S = HeldSpace(s)
+        for (x, y, z) in S.held():
+            i, k = x - V.x0, z - V.z0
+            if 0 <= i < V.nx and 0 <= k < V.nz:
+                hold[i, k] = min(hold[i, k], y)
+    n = 0
+    for F in asked:
+        u = F.b["under"]
+        taper, reach = tuple(u.get("taper", (4, 0.9))), float(u.get("reach", 6))
+        foot = _mask(V, F.cols())
+        eff = np.where(foot, F.floor, top)
+        eff = np.minimum(eff, hold)
+        bottom = island_bottom(eff, land, np.zeros(land.shape, bool), taper=taper, floor=floor)
+        d = ndi.distance_transform_edt(~foot)
+        wgt = np.clip(1.0 - d / max(reach, 1e-6), 0.0, 1.0)
+        cut = np.floor(floor + wgt * (bottom - floor)).astype(int)
+        for i, k in np.argwhere(land & (wgt > 0)):
+            b = int(cut[i, k])
+            if b > floor + 1:                                # the board's floor goes too: no plate left in the air
+                n += int((V.a[i, :b, k] != A.AIR).sum())
+                V.a[i, :b, k] = A.AIR
+                stage[i, :b, k] = 0
+        under_floor = foot[:, None, :] & (np.arange(V.ny)[None, :, None] < F.floor) & (V.a != A.AIR)
+        stage[under_floor & (stage == STAGE_ID["box"])] = STAGE_ID["floor"]
     return n
 
 

@@ -2538,6 +2538,72 @@ class HouseDetails(unittest.TestCase):
         self.assertEqual(w.id(2, 30, 2), B.STONEBRICK)
         self.assertFalse((w.ids == B.LOG).any())
 
+
+class Dressing(unittest.TestCase):
+    """volume.dress: a space lined on its own blocks with its openings left open, a box built inside its footprint,
+    and both kept off columns another owner holds."""
+
+    def setUp(self):
+        from pgmvox.volume import dress as DR
+        from pgmvox.volume.held import HeldBox, HeldSpace
+        self.DR, self.HeldBox, self.HeldSpace = DR, HeldBox, HeldSpace
+
+    def hall(self):
+        sp = self.HeldSpace({"name": "hall", "outline": [[0, 0], [20, 0], [20, 12], [0, 12]], "floor": 10,
+                             "height": 8, "openings": [{"kind": "gate", "side": 0, "width": 4, "height": 4}]})
+        w = World(-4, -4, 30, 22, 40)
+        w.ids[:, :30, :] = B.STONE
+        for x, y, z in sp.cells():
+            w.set(x, y, z, B.AIR)
+        return w, sp
+
+    def test_a_space_is_lined_and_its_gate_stays_open(self):
+        w, sp = self.hall()
+        before = w.ids.copy()
+        done = self.DR.space(w, sp, self.DR.space_style("hall"))
+        self.assertGreater(done["wall courses"], 100)
+        mine = set(sp.cells()) | set(sp.held())
+        changed = np.argwhere(w.ids != before)
+        self.assertTrue(all((int(i) + w.x0, int(y), int(k) + w.z0) in mine for i, y, k in changed))
+        cut = [c for c, p in sp.cells().items() if p.startswith("gate")]
+        self.assertTrue(cut and all(w.id(*c) == B.AIR for c in cut))
+        self.assertEqual(w.id(3, 19, 9), B.GLOWSTONE)               # a ceiling light every 6
+
+    def test_a_box_is_built_inside_its_footprint_and_claims_it(self):
+        box = self.HeldBox({"name": "keep", "at": [0, 0], "size": [9, 8, 7], "floor": 10,
+                            "doors": [{"face": "front", "width": 3, "height": 3}]})
+        w = World(-10, -10, 20, 20, 30)
+        w.ids[:, :11, :] = B.GRASS
+        prov = self.DR.Provenance.of_world(w)
+        prov.claim_cells([(box.x0 - 1, z) for z in range(-10, 10)], self.DR.STRUCTURE, "house", "a neighbour")
+        before = w.ids.copy()
+        self.DR.building(w, box, self.DR.building_style("keep"), prov=prov, dye=4)
+        foot = set(box.cols())
+        changed = {(int(i) + w.x0, int(k) + w.z0) for i, _y, k in np.argwhere(w.ids != before)}
+        self.assertTrue(changed and changed <= foot)
+        self.assertEqual(int(prov.mask(self.DR.STRUCTURE, ("box", "keep")).sum()), len(foot))
+        door = box.door_cols(box.doors[0])
+        self.assertTrue(all(w.id(x, 11, z) == B.AIR for x, z in door))
+        self.assertTrue((w.ids == B.STAINED_PANE).any())
+        self.assertFalse(prov.free(box.x0 - 1, 12, 0, ("box", "keep")))
+        self.assertTrue(prov.free(box.x0, 9, 0, ("space", "a stair under it")))   # under the keep's floor
+        self.assertFalse(prov.free(box.x0, 10, 0, ("space", "a stair under it")))
+
+    def test_a_space_takes_its_stage_apron_and_writes_under_a_rock(self):
+        from pgmvox.core import provenance as PV
+        w, sp = self.hall()
+        c = dict(has=np.ones((w.sx, w.sz), bool), top=np.full((w.sx, w.sz), 29), rocky=np.zeros((w.sx, w.sz), bool),
+                 top_stage=np.zeros((w.sx, w.sz), int))
+        c["top_stage"][4:8, 4:8] = 5                                 # a space's apron, as the stages hold it
+        c["rocky"][10, 10] = True                                    # a boulder over the hall's roof
+        prov = PV.Provenance.of_stages(c, {"space": 5}, w.x0, w.z0)
+        self.DR.claim_space(prov, sp)
+        self.assertEqual(prov.owner_at(1, 1), ("space", "hall"))
+        self.assertTrue(prov.free(6, 15, 6, ("space", "hall")))      # under the rock, which holds from 30 up
+        self.assertFalse(prov.free(6, 30, 6, ("space", "hall")))
+        done = self.DR.space(w, sp, self.DR.space_style("hall"), prov=prov)
+        self.assertEqual(done["refused"], 0)
+
 if __name__ == "__main__":
     unittest.main()
 

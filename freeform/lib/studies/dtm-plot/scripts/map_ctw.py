@@ -160,6 +160,16 @@ def board(rnd):
          "entry": [0, -1], "into": "wool room A"}]
     for f in (None, round2, round3, round4, round5)[1:rnd]:
         b = f(b)
+    if rnd == LAST:
+        b = undersides(b)
+    return b
+
+
+def undersides(b):
+    """The wool rooms off their stone towers: rock under each shaped like an island's underside, the land within 7
+    eased into it (`boxes.undersides`, opt-in by `under`); the stair tower and the lane under room A keep theirs."""
+    for x in b["boxes"]:
+        x["under"] = {"taper": [3, 1.1], "reach": 7}
     return b
 
 
@@ -390,9 +400,32 @@ def finish(built, out):
                title="finished: across the lane at z 98, the void side, the hole, the ridge")
     RR.cutaway(w, os.path.join(out, "cutaway-woolB.png"), [(14, 86), (63, 90)], ymin=10, ymax=70, scale=7,
                title="finished: the road, the court, the neck and its wall, wool B's room over the void")
+    interior_views(w, out)
     with open(os.path.join(out, "finish.txt"), "w", encoding="utf8") as f:
         f.write("\n".join(lines) + "\n")
     return lines
+
+
+def interior_views(w, out):
+    """The dressed underground seen without its ground (x-ray) and in close sections, and the wool rooms' keeps."""
+    under = (-64, 50, -4, 127)
+    for corner in ("sw", "ne"):                              # under the shelf's lip, so no tree reads as a roof
+        iso(w, os.path.join(out, f"xray-{corner}.png"), scale=6, corner=corner, box=under, ymax=46, xray=True)
+    # the ceilings taken off: each place cut level just under its ceiling and seen from above
+    iso(w, os.path.join(out, "open-hall-sw.png"), scale=9, corner="sw", box=(-37, 61, -10, 92), ymin=29, ymax=43)
+    iso(w, os.path.join(out, "open-hall-ne.png"), scale=9, corner="ne", box=(-37, 61, -10, 92), ymin=29, ymax=43)
+    # the lane seen through its side open to the void, its north end cut level under its ceiling
+    iso(w, os.path.join(out, "open-lane-sw.png"), scale=8, corner="sw", box=(-64, 60, -46, 112), ymin=12, ymax=46)
+    iso(w, os.path.join(out, "open-lane-north-sw.png"), scale=10, corner="sw", box=(-64, 90, -46, 112), ymin=12,
+        ymax=28)
+    iso(w, os.path.join(out, "open-lane-arm-nw.png"), scale=9, corner="nw", box=(-62, 62, -34, 86), ymin=24,
+        ymax=43)
+    RR.cutaway(w, os.path.join(out, "cutaway-hall-wall.png"), [(-35, 64), (-35, 90)], ymin=26, ymax=48, scale=14,
+               title="finished: along the hall's west side at x -35, a block in from its wall")
+    RR.cutaway(w, os.path.join(out, "cutaway-lane-wall.png"), [(-49, 64), (-49, 111)], ymin=12, ymax=48, scale=10,
+               title="finished: along the lane's east side at x -49, a block in from its wall")
+    RR.cutaway(w, os.path.join(out, "cutaway-woolA.png"), [(-57, 100), (-57, 126)], ymin=1, ymax=64, scale=10,
+               title="finished: north through wool A's neck, its keep, the stair tower and the rock under it")
 
 
 def build(rnd, quiet=False):

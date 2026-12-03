@@ -186,3 +186,61 @@ def check(built):
     cl, _leaks = closure(solid, V.x0, V.z0, SS, seam_z0=bool(bd["middle"]))
     lines += cl
     return lines
+
+
+# ---- the underground as routes ---------------------------------------------------------------------------------
+def underground_routes(bd, step=2.0):
+    """The board's underground routes as plain records, for a route graph to take in beside the surface paths:
+    [{"name", "kind" (hall | lane | stair | cave), "line": [(x, y, z), ...] at a player's feet, "links": [names]}],
+    a cave's also with its `mouths` and its `length`.
+
+    A space's walk line runs from its gates through its middle (a lane: along the line its floor climbs by) to its
+    doors, each at the floor over the column it crosses; a stair's from its entry at the foot to its head, linked to
+    the box it opens into; a cave passage's is its winding course (`caves.course`, the same seeded course the carve
+    cut). Only reads the board; nothing is built."""
+    out = []
+    for S in spaces(bd):
+        def at(x, z, S=S):
+            c = S.nearest(int(round(x - 0.5)), int(round(z - 0.5)))
+            return (round(float(x), 1), S.floor_at(*c) + 1, round(float(z), 1))
+        links = [op["to"] for op in S.openings if op.get("to")] + ([S.into] if S.into else [])
+        if S.kind == "stair":
+            xs, zs = [c[0] for c in S.cols()], [c[1] for c in S.cols()]
+            ex, ez = S.s.get("entry", (0, -1))
+            cx, cz = (min(xs) + max(xs) + 1) / 2, (min(zs) + max(zs) + 1) / 2
+            foot = (cx + ex * (max(xs) - min(xs) + 1) / 2, S.bottom + 1, cz + ez * (max(zs) - min(zs) + 1) / 2)
+            out.append(dict(name=S.name, kind="stair", line=[foot, (cx, S.top + 1, cz)], links=links))
+            continue
+        ends = {}
+        for op in S.openings:
+            if op["kind"] in ("gate", "door"):
+                cs = S.opening_cols(op)
+                if cs:
+                    ends.setdefault(op["kind"], []).append((float(np.mean([c[0] + 0.5 for c in cs])),
+                                                           float(np.mean([c[1] + 0.5 for c in cs]))))
+        fl = S.s["floor"]
+        middle = [(p[0], p[1]) for p in fl["along"]] if isinstance(fl, dict) else [S._c]
+        pts = list(ends.get("gate", [])) + middle
+        def d(a, b):
+            return float(np.hypot(a[0] - b[0], a[1] - b[1]))
+
+        def detour(j, door):                                 # what putting the door before point j adds to the line
+            if j == len(pts):
+                return d(pts[-1], door)
+            return d(pts[j - 1], door) + d(door, pts[j]) - d(pts[j - 1], pts[j])
+        for door in ends.get("door", []):                    # each door where it lengthens the line least
+            pts.insert(min(range(1, len(pts) + 1), key=lambda j: detour(j, door)), door)
+        out.append(dict(name=S.name, kind=S.kind if S.kind in ("hall", "lane") else "hall",
+                        line=[at(x, z) for x, z in pts], links=links))
+    for r in out:                                            # a door is a link both ways
+        r["links"] += [o["name"] for o in out if r["name"] in o["links"] and o["name"] not in r["links"]]
+    if bd.get("caves") and bd["caves"].get("passages"):
+        from .board import SEEDS
+        from .caves import course, courses
+        cs = courses(bd["caves"], (bd.get("seeds") or {}).get("courses", SEEDS["courses"]))
+        for name in cs:
+            C, total = course(cs, name, step)
+            out.append(dict(name=name, kind="cave", line=[(round(float(r[0]), 1), round(float(r[1]) + 1, 1),
+                                                          round(float(r[2]), 1)) for r in C], links=[],
+                            mouths=tuple(cs[name].get("mouths", ())), length=float(total)))
+    return out

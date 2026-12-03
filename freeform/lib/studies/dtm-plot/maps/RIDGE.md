@@ -183,13 +183,45 @@ is nearer a path than 2, and no trunk nearer than 3.
 **The clouds stand 20 over the highest ground.** The peaks reach 79, so every base is at y 99 or over; the lowest
 was at 92, the cloud the author found low. The finish's volume is 124 high so the clouds fit.
 
-**The three records read clean.** The provenance holds 1 destroyable, 110 columns of box, 194 of houses, 257 of
-boulders and 68 trunks. No path-coloured block lies on a column a structure or prop holds, and none on a house's
-eaves. The route record holds the road, the ten branches and the hamlet's five paths, and both caves' courses and
-the stair as underground routes.
+**The three records read clean.** The provenance holds 1 destroyable, 104 columns of the stair house, 22 of the
+hall's gate and the stair, 194 of houses, 257 of boulders and 68 trunks. No path-coloured block lies on a column a
+structure or prop holds, none on a house's eaves and none anywhere in the gatehouse's footprint. No trunk stands
+nearer a path than 3 and no rock nearer than 2.
+
+**The route record holds the surface and the underground in one graph.** On the surface it has the road, the ten
+branches and the hamlet's five paths. Underground it has the hall's walk line from its gate to the stair, the stair
+from its foot to the stair house, and both caves' courses, each linked to the route it opens into.
 
 **The crag walk's path is a walkable way up from the road's end, 78 blocks round the spawn cliff's north end.** No
 step on it is over a block. It is the defenders' side of the crag; the attackers' way up stays the two caves.
+
+## The interiors and the stair house
+
+**The hall, the stair and the stair house are built places now, by `pgmvox.volume.dress` in the finish.** The styles
+are in `pgmvox/data/interiors.json`, named by the finish plan's `buildings` and `interiors` keys
+(`finish_plan()` in the script). Nothing in the board changed, so the checks and readings are as they were.
+
+**The stair house is a gatehouse, because it stands free on the shelf as the head of a stair.** It has a
+polished-andesite plinth, diorite and andesite quoins, andesite pilasters every 5 and a granite string course.
+Paired windows sit between the pilasters, a stone roof steps in a block a course under a slab cap, and the door is
+framed in diorite. The quarrymen's hamlet beside it is timber and plaster, so cut stone marks it as the works'.
+
+**The hall is a great hall and the stair a lit tower.** The hall has two andesite courses at its foot, a stripe of
+diorite over granite at the sixth and seventh, a cornice, a floor of andesite plates seamed in granite inside a
+diorite border, and pilasters every 7 with a lamp. Glowstone is set in its ceiling every 6. The stair's well is
+banded in diorite every 6 blocks and its core carries a lamp every 5.
+
+**Every piece claims its columns before the paths are found, and the stair's head stays open.** The stair house
+claims its footprint as a Structure column under its own name in the finish's provenance, and the hall its gate's
+columns. The path from the stair house's door to the plaza ends at its wall, and the building leaves the stair's
+cells in its floor alone, so the stair needs no `open_in` afterwards (0 cells opened again).
+
+| file | what it shows |
+|---|---|
+| `renders/maps/ridge/finished/open-hall-sw.png`, `open-hall-ne.png` | the hall cut level under its ceiling |
+| `renders/maps/ridge/finished/xray-hall-se.png` | the dressed hall, the stair tower and the stair house without the ground |
+| `renders/maps/ridge/finished/stair-house-ne.png`, `stair-house-sw.png` | the gatehouse from two corners |
+| `renders/maps/ridge/finished/cutaway-hall-wall.png` | along the hall's west arm, a block in from its wall |
 
 ## What the package lacked
 
@@ -207,8 +239,8 @@ a stepped bank.
 
 **The finish details no box.** `scenery.finish` paints the stair house as ground, and `keep_off` keeps trunks off
 flat areas but not off a box. The knoll's lone pine chose the house's roof as the most prominent open knoll. The
-script details the box with `finish_hybrid.boxes`, opens the stair again with `held.open_in`, and wraps `keep_off`
-to keep trunks 3 off every box.
+script builds the box with `finish_hybrid.boxes` (now `volume.dress.building`, which keeps the stair's head open),
+and wraps `keep_off` to keep trunks 3 off every box.
 
 **A theme cannot borrow another's snow, and the smoothing reads crowns as ground.** `finish.snow` takes the line as a
 share of heights, and `terrain.smooth_snow` smooths over the tops of every column, leaves included. Beside a trunk it
@@ -234,8 +266,9 @@ the approach from above an attacker's.
 **The crag wall's north-east end stands as a thin fin of rock over the village.** The wall tapers to 0.3 of its rise
 and the ground either side of its end is lower, so the end reads as a needle in `finished/village.png`.
 
-**The hall is bare stone inside.** It is 26 by 24 and 13 high, its west arm a dead end under the shelf. A second way
-out of the arm, to the cave under, would make it a junction rather than a corridor to the stair.
+**The hall's west arm is a dead end.** It is dressed now, but it is 26 by 24 and 13 high and its arm leads nowhere
+under the shelf. A second way out of the arm, to the cave under, would make it a junction rather than a corridor to
+the stair.
 
 **The stair is Fire and Ice's 2-wide spiral, so the way from below is a single file.** It is the route that makes GO3
 hold, and its width sets how many can come up at once.

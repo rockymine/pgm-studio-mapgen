@@ -30,10 +30,13 @@ rocks laid on the finish's copy of step 8b (stepwise's place_rocks, the board un
   scree at (41,60), the terrace wall's foot; laid with -a to the ground's 28 degrees: 37 blocks, 28 columns, top +2 over the ground, thickest column 2, ground relief round it 8
   ridge rock at (-20,88), on the ridge over the hall: 67 blocks, 32 columns, top +3 over the ground, thickest column 4, ground relief round it 4
   4 rocks stand as 4 separate footprints; nearest neighbours 30 to 32 (median) blocks apart
-box wool room A: detailed by volume.held.detail (room), 401 blocks changed; the lime wool at (-57, 51, 116)
-box wool room B: detailed by volume.held.detail (room), 431 blocks changed; the yellow wool at (55, 39, 90)
+box wool room A: built by volume.dress.building as a keep: floor 76, walls 190, roof 214, doors 20, refused 68; the lime wool at (-57, 51, 116)
+box wool room B: built by volume.dress.building as a keep: floor 120, walls 200, roof 227, doors 20, refused 0; the yellow wool at (55, 39, 90)
+space hall: dressed in the hall style (0 cells opened again): wall courses 1283, ceiling and lights 602, pillars 91, floor 588, gate and door frames 36, refused 0
+space lane: dressed in the mine style (120 cells opened again): wall courses 1105, ceiling and lights 863, pillars 91, floor 779, gate and door frames 62, refused 0
+space stair: dressed in the sober style (0 cells opened again): stair well courses 792, stair core and lamps 306, gate and door frames 0, refused 236
 trees allowed on 377 columns of the shelf's middle (a flat carries none by default)
-bedrock at y 0 taken out on 3600 columns the board leaves open (the void, the lane's hole): the paint closes every column's floor
+bedrock at y 0 taken out on 3957 columns the board leaves open (the void, the lane's hole): the paint closes every column's floor
 defence wall lane, before the stair door: 14 columns, bedrock from 3 under the ground to 2 over it (84 blocks, this half)
 defence wall wool B's neck: 10 columns, bedrock from 3 under the ground to 2 over it (60 blocks, this half)
 defence wall wool A's neck: 14 columns, bedrock from 3 under the ground to 2 over it (84 blocks, this half)
@@ -45,11 +48,11 @@ painted paths (routes.find over the tops, grade 0.3, steps at most 1, wander 2.5
   the ridge top: 30 blocks from (-22, 80) to network, 65 columns 2 wide, heights 50..58, steepest step 1, wandering 2.5
   wool B: 38 blocks from (46, 88) to network, 100 columns 3 wide, heights 37..39, steepest step 1, wandering 2.5
   the east terrace: 71 blocks from (53, 57) to network, 205 columns 3 wide, heights 33..50, steepest step 1, wandering 2.5
-provenance (last claim a column): Ground 12347, Structure 375, Prop 128, unclaimed 3534
-  claimed by kind: box 244, space 2, stair 0, boulder 90, wall 24, house 105, tree 38
+provenance (last claim a column): Ground 12313, Structure 409, Prop 128, unclaimed 3534
+  claimed by kind: box 237, space 43, stair 0, boulder 90, wall 24, house 105, tree 38
   painted columns under or inside a building, a box, a rock or a tree: 2 [(-57, 109), (47, 87)]
-  path-coloured blocks on a column a structure or prop holds: 0; on a house's eaves: 0
-route record: 13 routes, surface 11, underground 2
+  path-coloured blocks on a column a structure or prop holds: 0; on a house's eaves: 0; in a held box's footprint (a keep, a gatehouse), at any height: 0
+route record: 14 routes, surface 11, underground 3
   road (surface, claims ground): 589 cells
   the hall gate (surface, claims ground): 166 cells, 54 blocks, steepest step 1
   the lane gate (surface, claims ground): 106 cells, 33 blocks, steepest step 0
@@ -58,13 +61,14 @@ route record: 13 routes, surface 11, underground 2
   the ridge top (surface, claims ground): 65 cells, 30 blocks, steepest step 1
   wool B (surface, claims ground): 100 cells, 38 blocks, steepest step 1
   the east terrace (surface, claims ground): 205 cells, 71 blocks, steepest step 1
-  space lane (underground): 3 cells
-  space stair (underground): 2 cells
+  space hall (underground hall): 14 cells, 13 blocks, links space lane
+  space lane (underground lane): 75 cells, 79 blocks, links space hall, space stair
+  space stair (underground stair): 5 cells, 4 blocks, links box wool room A, space lane
   hamlet: lamp house (surface, claims ground): 7 cells
   hamlet: pithead house (surface, claims ground): 7 cells
   hamlet: miners' rest (surface, claims ground): 9 cells
   tree columns nearer a claiming route than 3 (DR-ROAD): 0
   boulder columns nearer a claiming route than 2 (DR-ROAD): 0
 paint record (how each column's top is textured):
-  finish: grass 9650, dirt 316, steep 768
+  finish: grass 9642, dirt 316, steep 742
   path: road 579, the hall gate 160, the lane gate 106, the shelf 237, wool A 60, the ridge top 65, wool B 98, the east terrace 205, hamlet 103

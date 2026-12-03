@@ -11,6 +11,15 @@ script's, because `scenery.finish.dress` does not take them:
     rocks     the board file's `rocks` section (`{gap, items}`), laid with stepwise's `place_rocks` on a copy of
               the 8b shot, so the board and its checks are untouched and the rocks reach the paint as rock
     boxes     true: the board's held boxes detailed (`volume.held.detail`) and the wool laid in its room
+    buildings {box name: style}: those boxes built by `volume.dress.building` in that style from
+              `pgmvox/data/interiors.json` instead of `held.detail`; a wool room's glass takes its wool's dye
+    interiors {space name: style}, or one style for every space: each held space opened again
+              (`held.open_in`, since a box's floor closes a stair's head) and dressed by `volume.dress.space`
+
+Every box and every dressed space claims its columns in the board's one provenance (`m["prov"]`,
+`core.provenance.Provenance`) before the paths are found and the paint is laid (`claim_held`), so the paint resolves
+its targets with the buildings already standing; the hamlets' houses claim theirs as they are sited. The route
+record (`m["routes"]`) takes the underground's routes beside the painted paths (`record_underground`).
 
 Writes `renders/maps/hybrid-finished/`: the whole board from the south-east and the south-west with the biome
 tint, the cover and the clouds, the south-east view bare, close views, the biome field, and `finish.txt` with the
@@ -31,7 +40,6 @@ sys.path.insert(0, LIB)
 os.environ.setdefault("PGM_STUDIO_ROOT", "/home/user/rockymine/pgm-studio")   # the corpus's trees load offline
 
 from pgmvox.built import build as BB  # noqa: E402
-from pgmvox.core import provenance as PV  # noqa: E402
 from pgmvox.core.blocks import B  # noqa: E402
 from pgmvox.ground import arceon as A  # noqa: E402
 from pgmvox.ground import stepwise as S  # noqa: E402
@@ -90,49 +98,99 @@ def held_mask(bd, shape, x0, z0):
 
 
 def record_underground(routes, bd):
-    """The board's carved routes in the route record beside the surface paths: each cave passage's course (its
-    floor line a block a point) and each space whose floor is a walk line (`floor.along`) or a stair (`from`, `to`
-    at its well's middle). Returns how many were added."""
-    from pgmvox.ground.stepwise import caves as CV
+    """The board's carved routes in the route record beside the surface paths, as `ground.stepwise.spaces.
+    underground_routes` reads them off the board: each cave passage's course, each hall's and lane's walk line
+    (gates, middle or the line its floor climbs, doors) and each stair's foot and head, with the routes each links
+    to. One record a route: a cave is `cave <name>`, a space `space <name>`. Returns how many were added."""
+    from pgmvox.ground.stepwise.spaces import underground_routes
+    spaces = {s_["name"] for s_ in bd.get("spaces", [])}
     n = 0
-    if bd.get("caves"):
-        cs = CV.courses(bd["caves"], bd["seeds"]["courses"])
-        for nm in cs:
-            rows, length = CV.course(cs, nm, 1.0)
-            routes.add(f"cave {nm}", [(round(x), round(y), round(z)) for x, y, z, *_r in rows], kind="underground",
-                       claims_ground=False, length=float(length), ends=tuple(cs[nm].get("mouths", ())))
-            n += 1
-    for s in bd.get("spaces", []):
-        fl = s.get("floor")
-        if isinstance(fl, dict) and fl.get("along"):
-            pts = fl["along"]
-            routes.add(f"space {s['name']}", [tuple(int(round(v)) for v in p) for p in pts], kind="underground",
-                       claims_ground=False, line=[(p[0], p[2]) for p in pts])
-            n += 1
-        elif s.get("kind") == "stair":
-            xs, zs = [p[0] for p in s["outline"]], [p[1] for p in s["outline"]]
-            cx, cz = round(sum(xs) / len(xs)), round(sum(zs) / len(zs))
-            routes.add(f"space {s['name']}", [(cx, s["from"], cz), (cx, s["to"], cz)], kind="underground",
-                       claims_ground=False)
-            n += 1
+    for r in underground_routes(bd, step=1.0):
+        name = f"{'cave' if r['kind'] == 'cave' else 'space'} {r['name']}"
+        cells = []
+        for p, q in zip(r["line"], r["line"][1:] or r["line"]):    # the line a block a point
+            k = max(int(np.ceil(max(abs(q[0] - p[0]), abs(q[2] - p[2])))), 1)
+            for t in np.linspace(0, 1, k, endpoint=False):
+                c = tuple(int(np.floor(p[j] + t * (q[j] - p[j]))) for j in range(3))
+                if not cells or cells[-1] != c:
+                    cells.append(c)
+        last = tuple(int(np.floor(v)) for v in r["line"][-1])
+        if not cells or cells[-1] != last:
+            cells.append(last)
+        L = r.get("length") or float(sum(np.hypot(q[0] - p[0], q[2] - p[2]) for p, q in zip(r["line"], r["line"][1:])))
+        routes.add(name, cells, kind="underground", claims_ground=False, line=r["line"], form=r["kind"],
+                   links=[f"space {x}" if x in spaces else f"box {x}" for x in r["links"]], length=L,
+                   ends=r.get("mouths"))
+        n += 1
     return n
 
 
-def boxes(w, bd):
-    """Every held box built by pgmvox's builders (`volume.held.detail`), the wool on a wool room's floor."""
+def claim_held(prov, bd, plan):
+    """The board's held volumes claimed in the provenance before any path or paint resolves its targets: every
+    box's footprint as Structure from its floor (`volume.dress.claim_building`), and every space the plan's
+    `interiors` dresses, its gates' and doors' columns and its stage-claimed apron (`volume.dress.claim_space`).
+    Returns the columns claimed."""
+    from pgmvox.volume import dress as DR
+    from pgmvox.volume.held import HeldSpace
+    n = sum(DR.claim_building(prov, HeldBox(b)) for b in bd["boxes"])
+    want = plan.get("interiors")
+    for s_ in bd.get("spaces", []):
+        if want if isinstance(want, str) else (want or {}).get(s_["name"]):
+            n += DR.claim_space(prov, HeldSpace(s_))
+    return n
+
+
+def boxes(w, bd, plan=None, prov=None):
+    """Every held box built by pgmvox's builders (`volume.held.detail`), or by `volume.dress.building` in the
+    style the plan's `buildings` names for it; the wool on a wool room's floor."""
+    from pgmvox.volume import dress as DR
+    from pgmvox.volume.held import HeldSpace
     out = []
+    styles = (plan or {}).get("buildings") or {}
     for b in bd["boxes"]:
         F_ = HeldBox(b)
         for x, z in F_.cols():                               # the painted ground in its walls, cleared for the builder
             w.ids[x - w.x0, F_.floor:F_.roof + 1, z - w.z0] = B.AIR
             w.dat[x - w.x0, F_.floor:F_.roof + 1, z - w.z0] = 0
-        n = detail(w, F_)
-        line = f"box {F_.name}: detailed by volume.held.detail ({F_.kind}), {n} blocks changed"
+        if F_.name in styles:
+            dye = WOOL_DYE.get(b["wool"]["color"]) if "wool" in b else None
+            well = {c for s_ in bd.get("spaces", []) if s_.get("into") == F_.name
+                    for c in HeldSpace(s_).cells() if c[1] >= F_.floor}
+            done = DR.building(w, F_, DR.building_style(styles[F_.name]), prov=prov, dye=dye, keep_open=well)
+            line = (f"box {F_.name}: built by volume.dress.building as a {styles[F_.name]}: "
+                    + ", ".join(f"{k} {v}" for k, v in done.items()))
+        else:
+            n = detail(w, F_)
+            line = f"box {F_.name}: detailed by volume.held.detail ({F_.kind}), {n} blocks changed"
+            if prov is not None:
+                DR.claim_building(prov, F_)
         if "wool" in b:
             fx, fz = (F_.x0 + F_.x1) // 2, (F_.z0 + F_.z1) // 2
             w.set(fx, F_.floor + 1, fz, B.WOOL, WOOL_DYE.get(b["wool"]["color"], 0))
             line += f"; the {b['wool']['color']} wool at ({fx}, {F_.floor + 1}, {fz})"
         out.append(line)
+    return out
+
+
+def interiors(w, bd, plan, prov=None):
+    """Every held space opened again and dressed by `volume.dress.space` in the style the plan's `interiors`
+    names for it (one name: every space), in the board's order: a space writes its own blocks in the columns of the
+    spaces dressed after it, as if they had not claimed yet. Returns the report lines."""
+    from pgmvox.volume import dress as DR
+    from pgmvox.volume.held import HeldSpace, open_in
+    want = plan.get("interiors")
+    out = []
+    names = [s_["name"] for s_ in bd.get("spaces", [])]
+    for j, s_ in enumerate(bd.get("spaces", [])):
+        sp = HeldSpace(s_)
+        n_open = open_in(w, sp)
+        name = want if isinstance(want, str) else (want or {}).get(sp.name)
+        if not name:
+            continue
+        later = tuple(("space", n) for n in names[j + 1:])    # claimed before the paint, dressed after this one
+        done = DR.space(w, sp, DR.space_style(name), prov=prov, share=later)
+        out.append(f"space {sp.name}: dressed in the {name} style ({n_open} cells opened again): "
+                   + ", ".join(f"{k} {v}" for k, v in done.items()))
     return out
 
 
@@ -196,6 +254,8 @@ def finish(built, th, plan, out, sy=96, title=None, before_dress=None):
     places = {k: tuple(v) for k, v in bd["places"].items()}
     names = {v: k for k, v in S.STAGE_ID.items()}
     cols = F.columns(a, st, S.STAGE_ID, origin=(box["x"][0], box["z"][0]))
+    if plan.get("boxes") or plan.get("interiors"):           # the held volumes' claims come before any paint
+        claim_held(cols["prov"], bd, plan)
     held = held_mask(bd, cols["has"].shape, box["x"][0], box["z"][0])
     cols, paths = F.lay_paths(cols, plan, places, box["x"][0], box["z"][0], keep=held)
     if paths:
@@ -203,10 +263,11 @@ def finish(built, th, plan, out, sy=96, title=None, before_dress=None):
     ids, dat, m = F.paint(level_past_edges(cols), th)
     m["top"] = cols["top"]
     w = F.world(ids, dat, box["x"][0], box["z"][0], sy)
+    F.ends_at_stamps(m)                                      # a held volume's column is its own, not the paint's
     if plan.get("boxes"):
-        lines += boxes(w, bd)
-        for b_ in bd["boxes"]:
-            F.claim(m, w, HeldBox(b_).cols(), PV.STRUCTURE, "box", b_["name"])
+        lines += boxes(w, bd, plan, m["prov"])
+    if plan.get("interiors"):
+        lines += interiors(w, bd, plan, m["prov"])
     if before_dress:
         lines += before_dress(w, m) or []
     rng = np.random.default_rng(plan.get("seed", 1616))

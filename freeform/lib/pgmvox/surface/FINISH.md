@@ -81,8 +81,18 @@ is written beside the voxels, as the studio writes its provenance beside an expo
 
 **The provenance is composited in placement order.** `columns` claims every column with ground as `GROUND` from
 the stepwise stages, a box, a space's apron or a stair as `STRUCTURE`, and a rock as a `PROP` boulder. The finish
-then claims each house's footprint (`claim_houses`), each trunk (`claim_trees`), a marker and each detailed box. A
-later claim overwrites an earlier one, so the last claim is the answer.
+then claims each held box and dressed space (`finish_hybrid.claim_held`), each house's footprint (`claim_houses`),
+each trunk (`claim_trees`) and a marker. A later claim overwrites an earlier one, so the last claim is the answer.
+
+**A claim holds its column from a base height up.** A box holds from its floor, a space's gate from the gate's foot,
+a stage's structure from its top and a rock from the block over the ground. So a gatehouse and the stair under it
+share a column, and a hall dressed under a boulder is not refused. `Provenance.free(x, y, z, owner)` is the
+question every write in `volume.dress` asks.
+
+**The held volumes are claimed before the paths and the paint.** A box's footprint and a dressed space's gates,
+doors and apron are claimed on the columns, so `lay_paths` routes round them and `paint` never resolves a target
+on them. A path to a keep ends at its wall, and the building laid after the paint finds its columns already its
+own.
 
 **Painting is texturing, and it claims nothing.** A path, a plaza and the slope finish re-texture blocks the terrain
 already owns, so `paint` lays a path or worn ground only where the last claim is `GROUND`. A house sited across a
@@ -98,13 +108,17 @@ fell from 238 to 183 a half, the snow map's from 89 to 72 and the dry map's from
 reports under `renders/` are remade; no board's own checks moved.
 
 **The route record is what readings and standoffs consult.** The road and every found path are claiming surface
-routes; a trunk keeps 3 off one and a boulder 2, the studio's `DR-ROAD` and `PlacedProp.RouteStandoff`. A cave's
-course and a space's walk line go in as underground routes (`finish_hybrid.record_underground`), so one route
-graph holds both.
+routes; a trunk keeps 3 off one and a boulder 2, the studio's `DR-ROAD` and `PlacedProp.RouteStandoff`. The
+underground goes in beside them (`finish_hybrid.record_underground`), so one route graph holds both.
 
-**The check is two counts that must read 0.** `paint_lines` counts the planned path columns whose last claim is
-not `GROUND` and that still carry a path block, and the path blocks lying on a house's eaves. `RouteRecord.lines`
-counts the trees and boulders nearer a claiming route than their standoff.
+**The underground's routes are read off the board, not the world.** `ground/stepwise/spaces.underground_routes`
+returns each space's walk line (gate, middle or the line its floor climbs, doors), each stair's foot and head, and
+each cave passage's seeded course, named and kinded (hall, lane, stair, cave) with the routes each links to. The
+record holds each once, as `space <name>` or `cave <name>`, carved and claiming no ground.
+
+**The check is counts that must read 0.** `paint_lines` counts the planned path columns whose last claim is not
+`GROUND` and that still carry a path block, the path blocks lying on a house's eaves, and those anywhere in a held
+box's footprint. `RouteRecord.lines` counts the trees and boulders nearer a claiming route than their standoff.
 
 ## The painted path network, the plaza and the clouds
 
@@ -133,6 +147,30 @@ changes, so nothing within 4 of a monument moves.
 **A plan's `clouds.clear` holds every cloud's base that far over the board's highest ground.** `sky` reads it when
 it is given the maps, and raises each spot that sits lower; a plan without it is laid as before. The two maps hold
 their clouds 20 over their peaks.
+
+## Held volumes: buildings and interiors
+
+**A held box or space is finished by `pgmvox.volume.dress`, in a style from `pgmvox/data/interiors.json`.** The
+styles are a third file beside the theme and the plan: like a theme they name blocks and no coordinate. The plan
+says which style each volume wears, by name. The DTM study's `finish_hybrid.py` reads the plan keys `buildings`
+(box name to style) and `interiors` (space name to style, or one style for all).
+
+| piece | pgmvox | what it lays |
+|---|---|---|
+| a space's inside | `volume/dress.space` | wall courses (plinth, stripes, cornice), ceiling and lights, pilasters with lamps, a floor field, kerbs at a hole and a void side, framed gates and doors |
+| a stair tower | `dress.space` on a `stair` | the well's faces banded every few blocks up, inside and where it stands in the air, the core with lamps |
+| a box as a building | `volume/dress.building` | floor, walls in courses (plinth, quoins, pilasters, string course, windows), a parapet with turrets or a stepped roof, a framed door, a light |
+| who holds a column | `core.provenance.Provenance`, the finish's `m["prov"]` | a pass (Ground, Structure, Made, Prop), an owner and a base height a column, the last claim winning |
+
+**A space writes only on the blocks it registered, and a box only inside its footprint.** `HeldSpace.cells()` and
+`held()` bound the first and `HeldBox.cols()` from the floor up bounds the second. So a plinth, a parapet or a
+frame cannot land on a path, the ground round a gate or the land over a hall's roof.
+
+**Every building claims its footprint as Structure under its own name, after the studio's `WorldProvenance`.** It
+claims in the board's one provenance. A space claims as Structure only the columns its gates and doors cut, and its
+stage apron; the ground over a hall stays open ground. Every write asks `Provenance.free` first, so a column another
+owner holds is left alone at and over its base height, and `m["prov"].ground()` is what a later path or paint step
+reads to keep to the terrain.
 
 ## What is proved and what is not
 

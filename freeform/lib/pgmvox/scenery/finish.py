@@ -218,11 +218,13 @@ def claim(m, w, cells, pass_, kind, name):
         return 0
     prov.x0, prov.z0 = w.x0, w.z0
     n = prov.claim_cells(cells, pass_, kind, name)
-    _ends_at_stamps(m)
+    ends_at_stamps(m)
     return n
 
 
-def _ends_at_stamps(m):
+def ends_at_stamps(m):
+    """Every painted path, worn ground and paint record entry taken off the columns a stamp holds (a structure, a
+    made thing, a rock or a tree): what a finish calls once its held volumes are claimed and the paint is laid."""
     taken = m["prov"].taken()
     for k in ("small", "worn"):
         if m.get(k) is not None:
@@ -253,7 +255,7 @@ def claim_houses(m, w, houses):
     for h in houses:
         if h.get("claim") is not None:
             prov.claim(h["claim"], PV.STRUCTURE, "house", h["name"])
-    _ends_at_stamps(m)
+    ends_at_stamps(m)
 
 
 def claim_trees(m, w, placed):
@@ -447,8 +449,8 @@ def path_network(c, spec, places=None, keep=None, x0=0, z0=0):
 def paint_lines(w, m, th, painted=None, roofs=None):
     """The check that paint lands only on the terrain: the planned path columns whose last claim is not Ground
     (a house, a box, a space's apron, a rock, a tree, a marker) that still carry a block of the theme's small path
-    set at the painted height, and the small path blocks lying on a house's eaves (`roofs`, a mask). Both are 0 on
-    a board finished in order."""
+    set at the painted height, the small path blocks lying on a house's eaves (`roofs`, a mask), and those anywhere
+    in a held box's footprint (a keep, a gatehouse). All are 0 on a board finished in order."""
     prov = m.get("prov")
     if prov is None:
         return []
@@ -465,9 +467,17 @@ def paint_lines(w, m, th, painted=None, roofs=None):
         for i, k in np.argwhere(roofs):
             col = list(zip(w.ids[i, int(m["top"][i, k]) + 2:, k].tolist(), w.dat[i, int(m["top"][i, k]) + 2:, k].tolist()))
             on_roof += sum(1 for b in col if b in blocks)
+    boxed = prov.of_kind("box") & (prov.passes == PV.STRUCTURE)
+    in_box = 0
+    if boxed.any():                                  # a held box built (a keep, a gatehouse): no path block at any height
+        sel = np.zeros(w.ids.shape, bool)
+        for b, d in blocks:
+            sel |= (w.ids == b) & (w.dat == d)
+        in_box = int((sel & boxed[:, None, :]).sum())
     return prov.lines(painted=painted, label="painted columns") + [
         f"  path-coloured blocks on a column a structure or prop holds: {len(bad)}" + (f" {bad[:6]}" if bad else "")
-        + f"; on a house's eaves: {on_roof}"]
+        + f"; on a house's eaves: {on_roof}"
+        + (f"; in a held box's footprint (a keep, a gatehouse), at any height: {in_box}" if boxed.any() else "")]
 
 
 def lay_paths(c, plan, places, x0, z0, keep=None):
@@ -835,6 +845,6 @@ def finish(c, th, plan, places, x0, z0, sy, title, stage_names, out=None):
 
 
 __all__ = ["load_plan", "columns", "columns_of_world", "paint", "paint_record", "world", "claim", "claim_houses",
-           "claim_trees", "record_hamlet", "plaza", "path_network", "lay_paths", "paint_lines", "cloud_floor",
-           "keep_off", "woods", "cover", "biome_field", "snow", "dress", "half_turn", "sky", "report", "pictures",
+           "claim_trees", "ends_at_stamps", "record_hamlet", "plaza", "path_network", "lay_paths", "paint_lines",
+           "cloud_floor", "keep_off", "woods", "cover", "biome_field", "snow", "dress", "half_turn", "sky", "report", "pictures",
            "finish"]

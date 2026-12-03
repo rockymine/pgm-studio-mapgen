@@ -117,12 +117,26 @@ boxes.py` only puts it into the steps. It is the studio sketch's `relief_scope: 
 | `bury` | `{roof: true, cover: n}` | the roof held under `n` blocks of land, as a cave's course is |
 | `wool` | `{color, image}` | the box is a wool room: the wool on its floor, kept by this half's team; `image` is the turned copy's colour |
 | `blocks` | `{floor, wall, post, roof: [id, data]}` | a room's blocks, stone brick where left out |
+| `under` | `{taper: [a, b], reach: r}` or left out | rock under the box shaped like an island's underside instead of a column to the floor (7c); opt-in |
 
 **The footprint is laid at the box's floor in step 2, so a first-pass frame that meets it ends at the floor.** It
 joins the flat areas' mask, so no loft crosses it, and it is raised solid to the roof after the passes (5b). In
 step 6 a buried roof comes off the laid ground, the edge points on the footprint give way to the box's rim at each
 face's height, and mesh points hold the cover over the roof. The inside and the doors are opened after the caves
 (7c), and the box is detailed by pgmvox's builder after step 9.
+
+**A box with `under` stops standing in its stage down to the floor.** In 7c the rock under its floor is cut to
+`surface.terrain.island_bottom`: `a` blocks thick at the void and `b` more a block in. The land within `reach` is
+cut the same way, eased to nothing at `reach`, so box and ground taper together. A space's footprint keeps its rock
+from its lowest held block down, so a stair tower or a lane under the box stays shut.
+
+**What is left under the floor takes the floor's stage, and the box's gate reads as before.** The gate reads the
+shot before 7c, so its numbers do not move; the build reports one line more, `box undersides: n blocks cut`. A box
+without the key builds exactly as before, which keeps feat-box, feat-ctw and feat-islands unchanged.
+
+**A finish plan may build a box as a building rather than detail it.** Its `buildings` key names a style from
+`pgmvox/data/interiors.json` (`keep`, `gatehouse`) for a box by name, and `volume.dress.building` lays it inside the
+footprint (`pgmvox/surface/FINISH.md`).
 
 **The box's gate is Fire and Ice's, as check lines.** Its blocks taken by the land before the opening and solid
 inside the walls at the end must both be 0. The cover over a buried roof is read on every column inside the walls,
@@ -188,6 +202,14 @@ listed as walkable or void, or reported as a `LEAK`; a named opening the sky nev
 **The walk through the spaces is read with the objectives.** It gives the moves to each space's floor, and to a
 stair's foot and top, from this half's spawn, from the crossing and from the wool this half keeps. The CTW readings
 are then taken again with every space shut. `feat-underground.json` is the worked case.
+
+**A finish plan dresses the spaces with its `interiors` key.** It names a style from `pgmvox/data/interiors.json`
+(`sober`, `hall`, `mine`) for each space, or one for all, and `volume.dress.space` lines the walls, floor and
+ceiling on the space's own blocks. The gates, doors, void sides and holes stay as the closure reading wants them.
+
+**`spaces.underground_routes(board)` gives the underground as routes.** Each record is a name, a kind (`hall`,
+`lane`, `stair`, `cave`), a line at a player's feet and the names it links to, read off the board alone. A finish
+with paths takes them into its route record beside the painted paths (`finish_hybrid.record_underground`).
 
 ### Islands
 
