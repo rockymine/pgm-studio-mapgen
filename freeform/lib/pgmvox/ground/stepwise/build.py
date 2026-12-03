@@ -8,7 +8,9 @@ from scipy.spatial import Delaunay
 
 from pgmvox.ground import arceon as A
 
+from . import boxes as BX
 from . import caves as CV
+from . import islands as IS
 from . import checks as CK
 from .board import Canvas, load
 from .finish import paint, water
@@ -22,7 +24,8 @@ from .rocks import place_rocks
 STEPS = ["1 the path and the places at their heights", "2 the flat areas (their clicks in pink)",
          "3 the first pass along the path: its clicks", "4 the first pass lofted", "5 the mountains' crests",
          "6 the mesh: its points and triangles", "7 the land from the mesh", "7a single blocks evened",
-         "7b the caves carved", "7d the rocks", "8 water in the lake", "8b paths painted on", "9 markers"]
+         "7b the caves carved", "7d the rocks", "8 water in the lake", "8b paths painted on", "9 markers",
+         "7c the boxes opened, their doors cut"]
 
 
 @dataclass
@@ -82,6 +85,7 @@ def build(board, say=print):
         from pgmvox.geom.shapes import inside as _inside
         I, K = np.meshgrid(np.arange(V.nx) + V.x0 + 0.5, np.arange(V.nz) + V.z0 + 0.5, indexing="ij")
         inside = _inside(I, K, bd["outline"])
+        land = np.any([inside] + IS.masks(V, bd), axis=0) if bd["islands"] else inside
     rng = np.random.default_rng(seeds["first pass"])
     V.fill_floor(floor, A.TERRAIN)
     cv.mark("the rectangle")
@@ -98,6 +102,8 @@ def build(board, say=print):
         masks[F["name"]] = m
         flat_m |= m
         fab += list(fr)
+    if bd["boxes"]:                                          # held boxes, laid with the flat areas (boxes.py)
+        fab += BX.lay(cv, bd, flat_m)
     shots.append((STEPS[1], V.a.copy(), [("pink", fab)], cv.stage.copy()))
 
     passes = {side: first_pass(V, road, side, flat_m, rng, bd["band"], T, seam, inside) for side in ("east", "west")}
@@ -109,8 +115,18 @@ def build(board, say=print):
     peaks(cv, bd["crests"])
     shots.append((STEPS[4], V.a.copy(), [("crest", bd["crests"])], cv.stage.copy()))
 
+    if bd["boxes"]:                                          # the boxes raised to their roofs (boxes.py)
+        BX.rise(cv, bd)
+    if bd["islands"]:                                        # the islands are the mesh's alone (islands.py)
+        IS.clear(cv, bd, floor)
     laid = (V.top() > floor) | road_cols(V)
+    if bd["boxes"]:
+        laid = BX.unlaid(V, laid, bd)
     P = edge_points(V, laid, bd["crests"], bd["edges"], outline=bd["outline"], seam=seam)
+    if bd["boxes"]:
+        P = BX.rim(V, P, bd)
+    if bd["islands"]:
+        P = IS.points(V, P, bd)
     P = with_basins(V, P, bd["basins"])
     if cave:                                                 # knolls, and rock over the caves' courses
         P = np.vstack([P, knoll_points(V, bd["knolls"])])
@@ -120,6 +136,11 @@ def build(board, say=print):
         P = np.vstack([P, Q]) if len(Q) else P
     elif bd["knolls"]:
         P = np.vstack([P, knoll_points(V, bd["knolls"])])
+    if bd["boxes"]:                                          # rock over the buried roofs, as over the courses
+        Q, short = BX.cover(V, laid, P, bd)
+        out.report.append(f"cover over the buried roofs: {len(Q)} mesh points added; under laid ground, short of "
+                          f"cover at {len(short)} points {short[:8]}")
+        P = np.vstack([P, Q]) if len(Q) else P
     if seam:
         P = turned(V, P)
     tri = Delaunay(P[:, :2])
@@ -127,12 +148,19 @@ def build(board, say=print):
     mesh_fill(cv, P, laid, bd["crests"], T["white"])
     cv.step("the mesh, eased round the basins", lambda: bowl(V, laid, bd["basins"]))
     if inside is not None:                                   # the lofts and the mesh are cut at the outline: void past it
-        V.a[~inside[:, None, :].repeat(V.ny, axis=1)] = A.AIR
+        V.a[~land[:, None, :].repeat(V.ny, axis=1)] = A.AIR
         cv.stage[V.a == A.AIR] = 0
+        if bd["underside"] or bd["islands"]:
+            out.report.append(f"undersides: {IS.undersides(cv, bd, inside, seam)} blocks cut under the land")
     shots.append((STEPS[6], V.a.copy(), [], cv.stage.copy()))
 
     if cave:
         _caves_and_rocks(bd, out, cs)
+    if bd["boxes"]:                                          # the boxes opened after the caves (boxes.py)
+        _n, a, _m, st = shots[-1]
+        V, st = _vol(V, a), st.copy()
+        out.report.append(f"boxes opened: {BX.hollow(V, st, bd)} blocks")
+        shots.append((STEPS[13], V.a.copy(), [], st))
 
     _n, a, _m, stage = shots[-1]
     V = _vol(V, a)

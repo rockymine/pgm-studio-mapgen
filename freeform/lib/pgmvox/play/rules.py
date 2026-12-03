@@ -265,6 +265,35 @@ class Build:
             doc.add(E("maxbuildheight", text=self.max_height))
 
 
+def void_bridges(land, x0, z0, width=5):
+    """Build areas over the void between pieces of land, for `Build.areas`: for every piece but the largest, a
+    rectangle (x0, z0, x1, z1) `width` across over the void on the shortest line from it to the nearest other
+    piece, its ends a block onto each. `land` is a mask over the world's columns (land[x - x0, z - z0]). The
+    studio's build regions in `zones` across a gap are the same rectangles."""
+    from scipy import ndimage as ndi
+    lab, n = ndi.label(land)
+    if n < 2:
+        return []
+    sizes = ndi.sum(land, lab, range(1, n + 1))
+    order = [int(j) + 1 for j in np.argsort(-sizes)]
+    out = []
+    for p in order[1:]:
+        others = land & (lab != p)
+        d, (ii, kk) = ndi.distance_transform_edt(~others, return_indices=True)
+        cells = np.argwhere(lab == p)
+        a = cells[np.argmin(d[cells[:, 0], cells[:, 1]])]
+        b = (ii[a[0], a[1]], kk[a[0], a[1]])
+        (ax, az), (bx, bz) = (a[0] + x0, a[1] + z0), (b[0] + x0, b[1] + z0)
+        half = width // 2
+        if abs(bx - ax) >= abs(bz - az):
+            mz = (az + bz) // 2
+            out.append(tuple(int(v) for v in (min(ax, bx), mz - half, max(ax, bx), mz - half + width - 1)))
+        else:
+            mx = (ax + bx) // 2
+            out.append(tuple(int(v) for v in (mx - half, min(az, bz), mx - half + width - 1, max(az, bz))))
+    return out
+
+
 MARK = 36                                # block 36 at y 0: PGM removes it on load and remembers the column as ground
 
 

@@ -127,40 +127,21 @@ def mouth_points(m, headroom, cover):
 
 def cover_points(V, laid, P, caves, cs):
     """Mesh points over the courses where the mesh as it stands would leave less than `cover` over the roof, and
-    behind each wall mouth; and the places under laid ground that are short of cover."""
-    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
-    X0, Z0 = V.x0, V.z0
-    tri, near = LinearNDInterpolator(P[:, :2], P[:, 2]), NearestNDInterpolator(P[:, :2], P[:, 2])
-    h = V.top()
-    add, short = [], []
+    behind each wall mouth; and the places under laid ground that are short of cover. The courses are held volumes,
+    asked the question a buried box's roof is (`pgmvox.volume.held.cover_over`)."""
+    from pgmvox.volume.held import cover_over, mesh_height
+    needs = []
     for name in cs:
         C, total = course(cs, name, 2.0)
         for x, y, z, dist, _w, hh in C:
             if zone_of(caves, cs, name, dist, total):
                 continue
-            i, k = x - X0, z - Z0
             need = y + hh + caves["cover"] + 1                # one more: the mesh's easing takes some off
-            ii, kk = int(round(i)), int(round(k))
-            if not (0 <= ii < V.nx and 0 <= kk < V.nz):
-                continue
-            if laid[ii, kk]:
-                if h[ii, kk] < need:
-                    short.append((name, round(x), round(z), int(h[ii, kk] - y - hh)))
-                continue
-            f = tri(i, k)
-            f = near(i, k) if np.isnan(f) else f
-            if f < need:
-                add.append((i, k, need))
+            needs.append((x, z, need, lambda h, name=name, x=x, y=y, z=z, hh=hh: (name, round(x), round(z),
+                                                                                  int(h - y - hh))))
     for _k, m in wall_mouths(caves):
-        for x, z, need in mouth_points(m, caves["headroom"], caves["cover"]):
-            i, k = x - X0, z - Z0
-            ii, kk = int(round(i)), int(round(k))
-            if 0 <= ii < V.nx and 0 <= kk < V.nz and not laid[ii, kk]:
-                f = tri(i, k)
-                f = near(i, k) if np.isnan(f) else f
-                if f < need:
-                    add.append((i, k, need))
-    return np.array(add, float).reshape(-1, 3), short
+        needs += [(x, z, need, None) for x, z, need in mouth_points(m, caves["headroom"], caves["cover"])]
+    return cover_over(V.top(), laid, mesh_height(P), needs, V.x0, V.z0)
 
 
 def carve(V, cs, rng):
