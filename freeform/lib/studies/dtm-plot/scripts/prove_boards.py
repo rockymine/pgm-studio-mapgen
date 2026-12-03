@@ -65,7 +65,9 @@ def old_fingerprint(script, variant=None):
     if variant is not None:
         assert variant == "mesh", "only combine16's mesh variant is a board"
         import combine16 as C16
+        import tempfile
         C16.mesh_hook(_IntoDesign16())
+        C16.D16.OUTDIR = tempfile.mkdtemp()             # its caves.txt is not design 16's
         C16.D16.main()
         return
     runpy.run_path(here, run_name="__main__")

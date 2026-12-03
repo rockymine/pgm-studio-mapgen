@@ -11,6 +11,7 @@ The steps, in order, each in its own module:
     flats       2   flat areas as lofted fabrics, the middle, cave mouth faces; the places' markers
     first_pass  3-4 two-click lofts from the path's edge, seated against the flat areas
     mesh        5-7 crest lines; mesh points and fill, eased round basins; single blocks evened (7a)
+    landforms   6   the studio's Ridges, Hills, Buttes and Spires (`ground.landform.change`) as mesh points
     caves       7b  cover points, carving with air boulders, the cave and mouth checks
     rocks       7d  the Arceon boulder brush (`pgmvox.ground.arceon.rock`), kept apart
     finish      8   water in closed basins; secondary paths painted on

@@ -9,7 +9,8 @@ cd ../scripts
 python build_board.py ../boards/<board>.json                       # the checks
 python build_board.py ../boards/<board>.json --out ../renders/<board>  # and each step's height-line map
 python prove_boards.py                                              # the old design scripts against the files
-python feature_boards.py                                            # feat-*.json: mirror, roads, gap, lake, quarter
+                                                                    # (and combine16.py mesh against design16-mesh.json)
+python feature_boards.py                                            # feat-*.json: mirror, roads, gap, gap-edge, lake, quarter
 ```
 
 **The builder never writes a world and never calls the textured renderer.** Both live on the author's machine;
@@ -66,11 +67,12 @@ between facing edges that both have land, and prints them with the checks.
 | `crests` | `[[[x, z, y], ...], ...]` | mountains as crest lines from past the board's edge inward |
 | `edges` | `{east: [[z, y]], west: [[z, y]], back: [[x, y]]}`, or `{outline: [[share, y]]}` | the board's edges' heights for the mesh; with an outline, by the share of its length from its first corner |
 | `outline` | `[[x, z], ...]` or left out | a board that is not a rectangle: the half board's land as a polygon inside the box; beyond it is void |
-| `underside` | `{taper: [edge, per block], rough, seed}` or left out | the outline's land tapered underneath instead of standing on the floor |
+| `underside` | `{taper: [edge, per block], rough, seed}` or left out | the land past an outline or a gap tapered underneath instead of standing on the floor |
 | `islands` | see below, or left out | floating pieces of land beside the outline, each with its own underside |
 | `boxes` | see below, or left out | held boxes: structures planned with the flat areas, the land built round and over them |
 | `basins` | `[{at: [x, z], bed, radius, water}]` | bowls in the mesh; `water` is the lake's level, or `null` for a dry pit; `at` may be the centre, `[-0.5, -0.5]` |
 | `knolls` | `[[x, z, y]]` | single mesh points that lift ground the mesh would leave flat |
+| `landforms` | `[{op, ...}]` or `{items, fade, seam, every, clear}` | the studio's Ridges, Hills, Buttes and Spires fed to the mesh as points; see below |
 | `painted` | `[{knots: [[x, y, z], ...]}]` | secondary paths, painted onto the surface at the end, never laid |
 | `caves` | see below, or left out | mouths, passages, rooms and loops |
 | `rocks` | see below, or left out | the rocks, laid after the caves |
@@ -181,6 +183,7 @@ therefore changes its shape; adding one at the end changes no other.
 | `courses` | 1616 | the passages' weave and sizes, then the loops' |
 | `carving` | 161 | each air boulder's size |
 | `rocks` | 1000 | the first rock; each next rock one more |
+| `landforms` | 40 | the first landform's noise; each next one more, unless it states its own `seed` |
 
 **What stays in the steps is the method itself, not a board's choice.** The station spacing of 3 to 5 blocks, small
 lofts of 7 frames, the seat's reach of 3, the mesh's 3-block spacing, a basin's four rings, a mouth face's rows and
@@ -196,6 +199,11 @@ its own `band`; without one it takes the board's.
 road, or meets one closer than the shortest frame, is left out. A frame that meets another road further out ends on
 it, as on a flat area's rim.
 
+**Where a branch leaves a road, the first pass on that road stops before the junction and starts again after it.**
+The frames that would start beside the branch are left out, and the frames either side of the gap are lofted
+apart, so no loft spans the junction from one side of it to the other. The mesh fills the junction from the roads'
+edges. A loft that spanned it lifted the ground beside the road 4 blocks over it.
+
 ## A lake in the middle
 
 **A basin's water is tested on the whole board, so a lake across the seam fills.** The test is
@@ -210,5 +218,49 @@ outside the outline as past the board's edge, so its frames aim past the outline
 to points pushed 4 blocks past the outline at `edges.outline`'s heights. After the mesh, everything outside the
 outline is cut to air, floor included, and the checks count no step against an empty column.
 
+**An `underside` gives the land past an outline or a gap a cliff with rock tapering under it.** Without one the land
+is cut straight down to the bottom of the world, a block standing on the floor. With one, the rock under each column
+ends `taper[0]` blocks under the ground at the cut edge and `taper[1]` blocks a block further down going in, which
+is pgmvox's `surface.terrain.island_bottom`. `feat-gap-edge.json` is the worked case.
+
+**The taper is read on the whole board under every symmetry, so each image of an edge is cut alike.** The board's
+own rectangle is not a cut edge and stays a wall to the floor.
+
 **With a middle, the outline's side along z 0 must run symmetric round the centre.** Its corners there are
 `[-n, 0]` and `[n, 0]`, so the seam's row is its own turned copy; `explore-island.json` is the worked case.
+
+## Landforms fed to the mesh
+
+**A `landforms` entry is one of the studio's modifiers, and the mesh carries it as points.** The changes are
+pgmvox's `ground.landform.change`, the studio's formulas (`Landforms.cs`, `Modifiers.cs`). On ground nobody laid, a
+point every `every` blocks is added at the mesh's own height plus the change there, and the mesh points already
+there give way. The triangles then carry the form into the land.
+
+**Stamping a landform on after the mesh is what this replaces.** A stamp knows nothing of the triangles under it,
+so its foot meets the mesh along a line and reads as pasted on. The DTM study's REFLECTION.md, section 6, measured
+both on design 16.
+
+| op | keys | what it is |
+|---|---|---|
+| `ridge` | `line: [[x, z], ...]` or `crest: i`, `half`, `rise: y` or `[first, last]`, `power`, `wander`, `rough`, `rough_seed` | `rise * (1 - across ** power)` along a line or along `crests[i]`, `half` blocks either side, its foot wandering in by up to `wander` blocks; `rough` blocks of ridged noise on its flanks |
+| `hill` | `at: [x, z]`, `radius: r` or `[rx, rz]`, `turn`, `rise`, `power`, `jag` | `rise * (1 - e ** power)` on an ellipse turned `turn` degrees; a power under 1 is a peak and over 2 a plateau |
+| `butte` | `at`, `radius`, `turn`, `top` or `height`, `cliff`, `talus`, `apron`, `jag` | a flat top, a cliff and a talus apron, standing on the mesh's surface |
+| `spire` | `at`, `radius`, `turn`, `top` or `height`, `taper`, `jag` | a needle from the mesh's surface to `top` |
+
+**Every op takes an optional `seed`, and its defaults are the studio's.** A ridge rises 8 with a wander of 2, a
+hill rises 8 with a power of 1.6. A butte stands 12 over the median ground inside it and a spire 20, where no `top`
+is given.
+
+**The change is faded so the laid ground stays the loft's.** It is 0 within `fade[0]` blocks of anything laid before
+the mesh and full from `fade[1]` out. It also fades in from the seam over `seam`, stays `clear` basin radii off every
+basin's centre, and stays inside the land. The defaults are `fade: [3, 10]`, `seam: [6, 18]`, `every: 2` and
+`clear: 2`.
+
+**The points are added before the knolls and the cave cover and are turned with every other point.** Each image of
+the board therefore carries the same landforms, under every `symmetry`.
+
+**`design16-mesh.json` is the proof.** It is design 16 with combine16.py's `mesh` variant written as data, and
+`prove_boards.py` finds its every block and check identical to that script's.
+
+**A board that is not lofted takes the same changes on its heights.** `landform.apply(H, specs, X, Z, weight=w)`
+adds them where the weight allows, and `landform.changes` gives the field alone.
