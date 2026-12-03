@@ -1,0 +1,1375 @@
+{
+ "name": "map-ridge",
+ "notes": "A DTM board with big height: a valley at 24, a shelf at 44 behind a 20-block front wall with a hall in it, a crag at 64 behind a second 20-block wall; one monument a team on the shelf, its approaches round the open shelf, from the crag above, from the hall's stair below and through the village. Half turn, 120 across and 116 deep a half.",
+ "box": {
+  "x": [
+   -60,
+   59
+  ],
+  "z": [
+   0,
+   115
+  ],
+  "floor": 4,
+  "height": 88
+ },
+ "relief": "dramatic",
+ "road": [
+  [
+   -0.5,
+   24,
+   -0.5
+  ],
+  [
+   8,
+   24,
+   10
+  ],
+  [
+   22,
+   25,
+   13
+  ],
+  [
+   36,
+   27,
+   17
+  ],
+  [
+   46,
+   30,
+   25
+  ],
+  [
+   50,
+   34,
+   37
+  ],
+  [
+   49,
+   38,
+   49
+  ],
+  [
+   44,
+   42,
+   59
+  ],
+  [
+   37,
+   46,
+   66
+  ],
+  [
+   29,
+   50,
+   72
+  ],
+  [
+   21,
+   53,
+   78
+  ]
+ ],
+ "places": {
+  "middle": [
+   0,
+   2,
+   24
+  ],
+  "spawn": [
+   16,
+   82,
+   54
+  ],
+  "monument": [
+   0,
+   50,
+   44
+  ]
+ },
+ "middle": {
+  "y": 24,
+  "rows": [
+   [
+    [
+     -10,
+     0,
+     1
+    ],
+    [
+     -6,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     6,
+     0,
+     0
+    ],
+    [
+     10,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     -9,
+     3.5,
+     1
+    ],
+    [
+     -4,
+     4,
+     0
+    ],
+    [
+     3,
+     3.5,
+     0
+    ],
+    [
+     8,
+     3,
+     1
+    ]
+   ],
+   [
+    [
+     -5,
+     6.5,
+     0
+    ],
+    [
+     4,
+     6,
+     0
+    ]
+   ]
+  ]
+ },
+ "flats": [
+  {
+   "name": "forecourt",
+   "notes": "the big valley floor in front of the hall's gate, 60 by 18",
+   "outline": [
+    [
+     -54,
+     9
+    ],
+    [
+     -30,
+     6
+    ],
+    [
+     -10,
+     9
+    ],
+    [
+     2,
+     15
+    ],
+    [
+     4,
+     21
+    ],
+    [
+     -10,
+     23.5
+    ],
+    [
+     -30,
+     23
+    ],
+    [
+     -50,
+     23.5
+    ],
+    [
+     -57,
+     17
+    ]
+   ],
+   "base": 24
+  },
+  {
+   "kind": "wall",
+   "name": "front wall",
+   "notes": "valley to shelf, walked east, the shelf on its left (north)",
+   "line": [
+    [
+     -61,
+     20
+    ],
+    [
+     -48,
+     21
+    ],
+    [
+     -32,
+     19.5
+    ],
+    [
+     -16,
+     20.5
+    ],
+    [
+     -4,
+     19.5
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     24,
+     20.5
+    ],
+    [
+     34,
+     24
+    ],
+    [
+     40,
+     30
+    ]
+   ],
+   "low": 24,
+   "high": 44,
+   "run": 3,
+   "taper": 10,
+   "end": 0.3
+  },
+  {
+   "name": "shelf",
+   "notes": "the monument's plateau, a wedge between the front wall's lip and the crag wall",
+   "outline": [
+    [
+     -46,
+     26
+    ],
+    [
+     -30,
+     25
+    ],
+    [
+     -12,
+     26
+    ],
+    [
+     6,
+     25.5
+    ],
+    [
+     6,
+     40
+    ],
+    [
+     16,
+     40
+    ],
+    [
+     16,
+     60
+    ],
+    [
+     6,
+     64
+    ],
+    [
+     1.1,
+     65.4
+    ],
+    [
+     -0.9,
+     64.8
+    ],
+    [
+     -2.6,
+     64.3
+    ],
+    [
+     -4.3,
+     63.6
+    ],
+    [
+     -6.1,
+     62.7
+    ],
+    [
+     -7.9,
+     61.9
+    ],
+    [
+     -9.8,
+     61.1
+    ],
+    [
+     -11.6,
+     60.2
+    ],
+    [
+     -13.2,
+     59.5
+    ],
+    [
+     -14.6,
+     58.6
+    ],
+    [
+     -16.2,
+     57.4
+    ],
+    [
+     -17.9,
+     56.2
+    ],
+    [
+     -19.5,
+     55.0
+    ],
+    [
+     -21.1,
+     53.8
+    ],
+    [
+     -22.7,
+     52.7
+    ],
+    [
+     -24.3,
+     51.5
+    ],
+    [
+     -25.8,
+     50.3
+    ],
+    [
+     -27.4,
+     49.0
+    ],
+    [
+     -29.0,
+     47.8
+    ],
+    [
+     -30.6,
+     46.5
+    ],
+    [
+     -32.1,
+     45.2
+    ],
+    [
+     -33.8,
+     43.9
+    ],
+    [
+     -35.4,
+     42.7
+    ],
+    [
+     -37.1,
+     41.5
+    ],
+    [
+     -38.7,
+     40.3
+    ],
+    [
+     -40.3,
+     39.1
+    ],
+    [
+     -42.0,
+     37.9
+    ],
+    [
+     -48,
+     33
+    ]
+   ],
+   "base": 44
+  },
+  {
+   "kind": "wall",
+   "name": "crag wall",
+   "notes": "shelf to crag, walked north-east, the crag on its left",
+   "line": [
+    [
+     -47,
+     38
+    ],
+    [
+     -36,
+     46
+    ],
+    [
+     -26,
+     54
+    ],
+    [
+     -15,
+     62
+    ],
+    [
+     -4,
+     67
+    ],
+    [
+     6,
+     70
+    ]
+   ],
+   "low": 44,
+   "high": 64,
+   "run": 3,
+   "taper": 10,
+   "end": 0.3
+  },
+  {
+   "name": "crag walk",
+   "notes": "a long narrow terrace along the crag wall's top, the way above the monument",
+   "outline": [
+    [
+     -43.7,
+     47.2
+    ],
+    [
+     -42.1,
+     48.4
+    ],
+    [
+     -40.5,
+     49.5
+    ],
+    [
+     -39.0,
+     50.7
+    ],
+    [
+     -37.5,
+     51.9
+    ],
+    [
+     -35.9,
+     53.1
+    ],
+    [
+     -34.3,
+     54.4
+    ],
+    [
+     -32.7,
+     55.7
+    ],
+    [
+     -31.2,
+     56.9
+    ],
+    [
+     -29.5,
+     58.3
+    ],
+    [
+     -27.8,
+     59.5
+    ],
+    [
+     -26.1,
+     60.7
+    ],
+    [
+     -24.5,
+     61.9
+    ],
+    [
+     -22.9,
+     63.1
+    ],
+    [
+     -21.2,
+     64.3
+    ],
+    [
+     -19.5,
+     65.5
+    ],
+    [
+     -17.4,
+     66.9
+    ],
+    [
+     -15.1,
+     68.0
+    ],
+    [
+     -13.3,
+     68.8
+    ],
+    [
+     -11.5,
+     69.6
+    ],
+    [
+     -9.6,
+     70.5
+    ],
+    [
+     -7.7,
+     71.3
+    ],
+    [
+     -5.5,
+     72.3
+    ],
+    [
+     -3.3,
+     72.9
+    ],
+    [
+     -1.4,
+     73.5
+    ],
+    [
+     -3.2,
+     79.8
+    ],
+    [
+     -5.2,
+     79.2
+    ],
+    [
+     -7.7,
+     78.4
+    ],
+    [
+     -10.3,
+     77.3
+    ],
+    [
+     -12.3,
+     76.4
+    ],
+    [
+     -14.2,
+     75.6
+    ],
+    [
+     -16.0,
+     74.7
+    ],
+    [
+     -17.8,
+     73.9
+    ],
+    [
+     -20.6,
+     72.6
+    ],
+    [
+     -23.3,
+     70.8
+    ],
+    [
+     -25.1,
+     69.5
+    ],
+    [
+     -26.7,
+     68.3
+    ],
+    [
+     -28.3,
+     67.2
+    ],
+    [
+     -29.9,
+     66.0
+    ],
+    [
+     -31.6,
+     64.8
+    ],
+    [
+     -33.4,
+     63.4
+    ],
+    [
+     -35.2,
+     62.0
+    ],
+    [
+     -36.8,
+     60.7
+    ],
+    [
+     -38.4,
+     59.5
+    ],
+    [
+     -39.9,
+     58.2
+    ],
+    [
+     -41.5,
+     57.0
+    ],
+    [
+     -42.9,
+     55.8
+    ],
+    [
+     -44.3,
+     54.8
+    ],
+    [
+     -45.9,
+     53.6
+    ],
+    [
+     -47.5,
+     52.5
+    ]
+   ],
+   "base": 64
+  },
+  {
+   "name": "village green",
+   "notes": "an L: a front arm along the shelf's edge and an east arm back toward the spawn",
+   "outline": [
+    [
+     8,
+     26
+    ],
+    [
+     26,
+     27
+    ],
+    [
+     28,
+     62
+    ],
+    [
+     18,
+     62
+    ],
+    [
+     18,
+     38
+    ],
+    [
+     8,
+     38
+    ]
+   ],
+   "base": 45
+  },
+  {
+   "kind": "cliff",
+   "name": "village bank",
+   "notes": "the green's east side down to the road, walked north, the green on its left",
+   "line": [
+    [
+     35,
+     30
+    ],
+    [
+     35,
+     40
+    ],
+    [
+     34,
+     48
+    ]
+   ],
+   "base": 32,
+   "rises": [
+    4,
+    4,
+    5
+   ],
+   "ledges": 1.5,
+   "top": 1.0
+  },
+  {
+   "name": "lookout",
+   "notes": "a small shelf over the forecourt's west end, falling east toward it",
+   "outline": [
+    [
+     -58,
+     3
+    ],
+    [
+     -50,
+     2
+    ],
+    [
+     -48,
+     10
+    ],
+    [
+     -57,
+     12
+    ]
+   ],
+   "base": 27,
+   "tilt": {
+    "toward": [
+     1,
+     0
+    ],
+    "fall": 0.3
+   }
+  },
+  {
+   "name": "spawn",
+   "outline": [
+    [
+     6,
+     74
+    ],
+    [
+     22,
+     70
+    ],
+    [
+     30,
+     76
+    ],
+    [
+     28,
+     90
+    ],
+    [
+     16,
+     94
+    ],
+    [
+     4,
+     88
+    ]
+   ],
+   "base": 54
+  },
+  {
+   "kind": "cliff",
+   "name": "spawn cliff",
+   "notes": "the crag's east end over the spawn, walked north, the crag on its left",
+   "line": [
+    [
+     4,
+     70
+    ],
+    [
+     2,
+     80
+    ],
+    [
+     2,
+     90
+    ],
+    [
+     5,
+     98
+    ]
+   ],
+   "base": 54,
+   "rises": [
+    4,
+    3,
+    3
+   ],
+   "ledges": 1.5,
+   "top": 1.5
+  },
+  {
+   "kind": "cliff",
+   "name": "south-west cliff",
+   "notes": "the shelf's west end up to the crag, stepped",
+   "line": [
+    [
+     -61,
+     31.5
+    ],
+    [
+     -56,
+     33
+    ],
+    [
+     -49,
+     36
+    ]
+   ],
+   "base": 44,
+   "rises": [
+    5,
+    5,
+    4,
+    4,
+    2
+   ],
+   "ledges": 1.4,
+   "top": 2.0,
+   "ends": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "spaces": [
+  {
+   "name": "hall",
+   "kind": "hall",
+   "notes": "L-shaped, 26 by 24, set into the front wall, its gate on the forecourt, its arm west under the shelf",
+   "outline": [
+    [
+     -40,
+     26
+    ],
+    [
+     -14,
+     26
+    ],
+    [
+     -14,
+     40
+    ],
+    [
+     -28,
+     40
+    ],
+    [
+     -28,
+     50
+    ],
+    [
+     -40,
+     50
+    ]
+   ],
+   "floor": 24,
+   "height": 13,
+   "cover": 3,
+   "openings": [
+    {
+     "kind": "gate",
+     "side": 0,
+     "at": 0,
+     "width": 14,
+     "height": 10,
+     "depth": 6
+    },
+    {
+     "kind": "door",
+     "side": 1,
+     "at": -3,
+     "width": 4,
+     "height": 5,
+     "to": "stair"
+    }
+   ]
+  },
+  {
+   "name": "stair",
+   "kind": "stair",
+   "notes": "from the hall up 20 into the stair house on the shelf",
+   "outline": [
+    [
+     -13,
+     27
+    ],
+    [
+     -6,
+     27
+    ],
+    [
+     -6,
+     34
+    ],
+    [
+     -13,
+     34
+    ]
+   ],
+   "from": 24,
+   "to": 44,
+   "width": 2,
+   "entry": [
+    -1,
+    0
+   ],
+   "into": "stair house"
+  }
+ ],
+ "boxes": [
+  {
+   "name": "stair house",
+   "at": [
+    -10,
+    30.5
+   ],
+   "size": [
+    11,
+    10,
+    6
+   ],
+   "turn": 0,
+   "floor": 44,
+   "kind": "room",
+   "faces": {
+    "front": "open",
+    "back": "open",
+    "left": "open",
+    "right": "open"
+   },
+   "doors": [
+    {
+     "face": "front",
+     "at": 0,
+     "width": 3,
+     "height": 3
+    }
+   ],
+   "notes": "the stair's head just behind the front wall's lip, its door north toward the monument"
+  }
+ ],
+ "caves": {
+  "headroom": 4,
+  "cover": 3,
+  "max_slope": 0.5,
+  "mouths": {
+   "C1": {
+    "kind": "wall",
+    "at": [
+     -37.4,
+     43.7
+    ],
+    "y": 44,
+    "face": [
+     0.58,
+     -0.81
+    ],
+    "why": "a cleft at the crag wall's foot on the shelf"
+   },
+   "C2": {
+    "kind": "shaft",
+    "at": [
+     -50,
+     64
+    ],
+    "y": 66,
+    "why": "comes up behind the crag walk"
+   },
+   "C3": {
+    "kind": "wall",
+    "at": [
+     -50,
+     19.5
+    ],
+    "y": 24,
+    "face": [
+     0,
+     -1
+    ],
+    "why": "a mouth in the front wall west of the hall, on the valley"
+   },
+   "C4": {
+    "kind": "shaft",
+    "at": [
+     -47,
+     32
+    ],
+    "y": 44,
+    "why": "comes up on the shelf's west end, under the stepped cliff"
+   }
+  },
+  "passages": {
+   "climb": {
+    "mouths": [
+     "C1",
+     "C2"
+    ],
+    "knots": [
+     [
+      -37.4,
+      44,
+      43.7
+     ],
+     [
+      -43,
+      47,
+      48
+     ],
+     [
+      -50,
+      53,
+      50
+     ],
+     [
+      -55,
+      57,
+      56
+     ],
+     [
+      -54,
+      62,
+      62
+     ],
+     [
+      -50,
+      66,
+      64
+     ]
+    ]
+   },
+   "under": {
+    "mouths": [
+     "C3",
+     "C4"
+    ],
+    "knots": [
+     [
+      -50,
+      24,
+      19.5
+     ],
+     [
+      -52,
+      27,
+      26
+     ],
+     [
+      -53,
+      31,
+      34
+     ],
+     [
+      -52,
+      35,
+      39
+     ],
+     [
+      -46,
+      39,
+      38
+     ],
+     [
+      -47,
+      44,
+      32
+     ]
+    ]
+   }
+  }
+ },
+ "band": {
+  "east": [
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    20,
+    5,
+    1
+   ],
+   [
+    40,
+    5,
+    2
+   ],
+   [
+    60,
+    4,
+    2
+   ],
+   [
+    115,
+    4,
+    1
+   ]
+  ],
+  "west": [
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    20,
+    5,
+    1
+   ],
+   [
+    40,
+    5,
+    2
+   ],
+   [
+    60,
+    4,
+    2
+   ],
+   [
+    115,
+    4,
+    1
+   ]
+  ]
+ },
+ "crests": [
+  {
+   "notes": "the back mountains",
+   "points": [
+    [
+     -70,
+     100,
+     76
+    ],
+    [
+     -52,
+     98,
+     74
+    ],
+    [
+     -38,
+     96,
+     72
+    ]
+   ]
+  },
+  {
+   "notes": "the west mountain",
+   "points": [
+    [
+     -70,
+     64,
+     70
+    ],
+    [
+     -62,
+     62,
+     68
+    ]
+   ]
+  },
+  {
+   "notes": "the east shoulder over the lookout",
+   "points": [
+    [
+     70,
+     30,
+     40
+    ],
+    [
+     60,
+     32,
+     38
+    ]
+   ]
+  },
+  {
+   "notes": "the east range behind the spawn",
+   "points": [
+    [
+     70,
+     96,
+     66
+    ],
+    [
+     58,
+     100,
+     62
+    ]
+   ]
+  }
+ ],
+ "edges": {
+  "east": [
+   [
+    0,
+    26
+   ],
+   [
+    20,
+    32
+   ],
+   [
+    40,
+    38
+   ],
+   [
+    60,
+    46
+   ],
+   [
+    80,
+    54
+   ],
+   [
+    115,
+    62
+   ]
+  ],
+  "west": [
+   [
+    0,
+    30
+   ],
+   [
+    20,
+    40
+   ],
+   [
+    40,
+    58
+   ],
+   [
+    60,
+    66
+   ],
+   [
+    115,
+    72
+   ]
+  ],
+  "back": [
+   [
+    -60,
+    74
+   ],
+   [
+    -30,
+    72
+   ],
+   [
+    0,
+    70
+   ],
+   [
+    20,
+    62
+   ],
+   [
+    40,
+    60
+   ],
+   [
+    59,
+    62
+   ]
+  ]
+ },
+ "landforms": {
+  "items": [
+   {
+    "notes": "the back ridge over the crag",
+    "op": "ridge",
+    "line": [
+     [
+      -56,
+      104
+     ],
+     [
+      -30,
+      100
+     ],
+     [
+      -6,
+      98
+     ]
+    ],
+    "half": 10,
+    "rise": 6,
+    "rough": 1.5,
+    "seed": 81
+   },
+   {
+    "notes": "the west mountain's shoulder",
+    "op": "ridge",
+    "line": [
+     [
+      -58,
+      50
+     ],
+     [
+      -56,
+      80
+     ]
+    ],
+    "half": 6,
+    "rise": 5,
+    "rough": 1.2,
+    "seed": 82
+   },
+   {
+    "notes": "a knoll on the crag behind the walk",
+    "op": "hill",
+    "at": [
+     -24,
+     88
+    ],
+    "radius": [
+     8,
+     6
+    ],
+    "rise": 5,
+    "power": 1.4,
+    "jag": 0.12,
+    "seed": 83
+   },
+   {
+    "notes": "the east shoulder",
+    "op": "hill",
+    "at": [
+     52,
+     48
+    ],
+    "radius": [
+     8,
+     12
+    ],
+    "rise": 6,
+    "power": 1.5,
+    "jag": 0.12,
+    "seed": 84
+   },
+   {
+    "notes": "the hill east of the spawn",
+    "op": "hill",
+    "at": [
+     52,
+     104
+    ],
+    "radius": 8,
+    "rise": 6,
+    "power": 1.6,
+    "jag": 0.12,
+    "seed": 85
+   }
+  ]
+ },
+ "basins": [],
+ "knolls": [],
+ "painted": [],
+ "seeds": {
+  "first pass": 11
+ },
+ "tuning": {
+  "road_width": 4,
+  "aim_edge": 15.0,
+  "sliver_flat": 5.0,
+  "white": 5.0
+ }
+}

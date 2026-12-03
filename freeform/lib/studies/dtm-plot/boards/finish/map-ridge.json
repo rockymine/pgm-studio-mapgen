@@ -1,0 +1,253 @@
+{
+ "board": "map-ridge",
+ "notes": "Where map-ridge's finish stands: a quarrymen's hamlet of five houses round the L-shaped green east of the monument, on paths from the green's corner; a spruce forest over the crag behind the crag walk, the cover an attacker crosses from the climbing cave's shaft to the walk above the monument; copses on the east slope, by the lookout, on the west mountain and the east hill; a lone pine on the most prominent knoll; snow on the back mountains above 67. Read off the drawn half (x -60..59, z 0..115).",
+ "title": "map-ridge finished, temperate with snow on the peaks",
+ "seed": 6464,
+ "hamlet": {
+  "says": "a quarrymen's hamlet of five houses round the L-shaped green east of the monument: the quarry office and the mason's on the front arm, a smithy, the long house and a cottage on the east arm, the walls they cut standing over them",
+  "start": [
+   21,
+   36
+  ],
+  "houses": [
+   [
+    "quarry office",
+    13,
+    29.5,
+    0,
+    7,
+    5,
+    1,
+    1,
+    "on the front arm's south edge, door north onto the green"
+   ],
+   [
+    "mason",
+    22,
+    29.5,
+    0,
+    7,
+    5,
+    2,
+    1,
+    "beside it, two storeys, door north onto the green"
+   ],
+   [
+    "smithy",
+    25,
+    41,
+    90,
+    7,
+    5,
+    1,
+    1,
+    "on the east arm's east edge, door west onto the green"
+   ],
+   [
+    "long house",
+    25.5,
+    51,
+    90,
+    9,
+    6,
+    2,
+    1,
+    "the largest, on the east arm, door west onto the green"
+   ],
+   [
+    "cottage",
+    20,
+    60,
+    0,
+    7,
+    5,
+    1,
+    -1,
+    "at the east arm's north end, door south down the green"
+   ]
+  ]
+ },
+ "forest": {
+  "box": [
+   -58,
+   70,
+   -6,
+   112
+  ],
+  "slack": [
+   4,
+   0,
+   0,
+   4
+  ],
+  "seed": 6464,
+  "clearings": [
+   5,
+   4
+  ],
+  "says": "over the crag behind the crag walk"
+ },
+ "copses": [
+  [
+   44,
+   8
+  ],
+  [
+   54,
+   44
+  ],
+  [
+   -52,
+   18
+  ],
+  [
+   -56,
+   56
+  ],
+  [
+   52,
+   104
+  ],
+  [
+   40,
+   92
+  ]
+ ],
+ "shore": {
+  "side": "south",
+  "n": 0
+ },
+ "knoll": {
+  "margin": 10
+ },
+ "keep": {
+  "monument": 12,
+  "spawn": 12,
+  "seam": 10
+ },
+ "biomes": {
+  "high_above": 58
+ },
+ "clouds": {
+  "pad": 24,
+  "spots": [
+   [
+    -70,
+    -80,
+    94,
+    0
+   ],
+   [
+    70,
+    -20,
+    96,
+    1
+   ],
+   [
+    -70,
+    60,
+    92,
+    2
+   ],
+   [
+    70,
+    100,
+    95,
+    3
+   ]
+  ]
+ },
+ "views": {
+  "ymin": 10,
+  "close": [
+   [
+    "gate",
+    [
+     -52,
+     2,
+     6,
+     44
+    ],
+    "nw",
+    7
+   ],
+   [
+    "gate-ne",
+    [
+     -52,
+     2,
+     6,
+     44
+    ],
+    "ne",
+    7
+   ],
+   [
+    "monument",
+    [
+     -26,
+     26,
+     28,
+     72
+    ],
+    "ne",
+    6
+   ],
+   [
+    "monument-se",
+    [
+     -26,
+     26,
+     28,
+     72
+    ],
+    "se",
+    6
+   ],
+   [
+    "village",
+    [
+     0,
+     20,
+     40,
+     70
+    ],
+    "ne",
+    7
+   ],
+   [
+    "crag",
+    [
+     -60,
+     28,
+     10,
+     90
+    ],
+    "ne",
+    5
+   ],
+   [
+    "spawn",
+    [
+     -4,
+     58,
+     40,
+     104
+    ],
+    "nw",
+    6
+   ],
+   [
+    "valley",
+    [
+     -60,
+     0,
+     59,
+     40
+    ],
+    "nw",
+    4
+   ]
+  ]
+ }
+}
