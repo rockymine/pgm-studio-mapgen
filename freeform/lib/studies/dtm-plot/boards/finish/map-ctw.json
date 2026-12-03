@@ -1,0 +1,146 @@
+{
+ "board": "map-ctw",
+ "notes": "Where the CTW map's finish stands, in pgmvox's temperate theme: a forest on the valley's east side between the road and the terrace wall (cover on the way to wool B's court, most worth having early), a row of three miners' houses on the valley ground under the shelf's east cliff, copses on the ridge over the hall, on the shelf's middle and on the slopes by the road, scree at the great wall's foot and the terrace wall's, and clouds off the long edges. The forecourt, the terrace, the court and the spawn are flat areas and carry no trunk (scenery.finish keeps trees off every flat); map_ctw.py gives the shelf's middle back to the dressing. Read off the drawn half (x -64..63, z 0..127). `hamlets`, `rocks` and `boxes` are finish_hybrid.py's keys.",
+ "title": "map-ctw finished",
+ "seed": 7171,
+ "boxes": true,
+ "hamlets": [
+  {
+   "says": "a row of three miners' houses on the valley ground under the shelf's east cliff, their path off the road",
+   "start": [15, 80],
+   "houses": [
+    ["pithead house", 6, 70, 0, 7, 5, 1, 1, "the row's first, by the hall's ridge"],
+    ["lamp house", 6, 80, 0, 7, 5, 1, 1, "the row's middle"],
+    ["miners' rest", 6, 90, 0, 7, 5, 2, 1, "the row's last, toward the spawn"]
+   ]
+  }
+ ],
+ "forest": {
+  "box": [24, 16, 42, 64],
+  "seed": 3,
+  "clearings": [4, 3]
+ },
+ "copses": [
+  [-18, 84],
+  [-14, 94],
+  [-24, 70],
+  [4, 44],
+  [-2, 18],
+  [36, 104],
+  [10, 62],
+  [-42, 80],
+  [-42, 94]
+ ],
+ "knoll": {
+  "margin": 6
+ },
+ "keep": {
+  "spawn": 12,
+  "seam": 12
+ },
+ "no_trees": [
+  [44, 82, 63, 99],
+  [-62, 104, -48, 123],
+  [-34, 52, -12, 62],
+  [-62, 52, -50, 62]
+ ],
+ "rocks": {
+  "gap": 2,
+  "seed": 7200,
+  "items": [
+   {
+    "what": "scree",
+    "at": [-44, 56],
+    "brush": {
+     "size": 4,
+     "height": 2,
+     "smoothness": 2,
+     "lie": true
+    },
+    "why": "the great wall's foot, between the gates"
+   },
+   {
+    "what": "scree",
+    "at": [-6, 57],
+    "brush": {
+     "size": 3,
+     "smoothness": 1
+    },
+    "why": "the great wall's east end, by the cliff"
+   },
+   {
+    "what": "scree",
+    "at": [41, 60],
+    "brush": {
+     "size": 4,
+     "height": 2,
+     "smoothness": 2,
+     "lie": true
+    },
+    "why": "the terrace wall's foot"
+   },
+   {
+    "what": "ridge rock",
+    "at": [-20, 88],
+    "brush": {
+     "size": 4,
+     "smoothness": 1
+    },
+    "why": "on the ridge over the hall"
+   }
+  ]
+ },
+ "biomes": {
+  "high_above": 47
+ },
+ "clouds": {
+  "pad": 24,
+  "spots": [
+   [-82, -60, 84, 0],
+   [82, 40, 86, 1],
+   [-82, 84, 84, 2],
+   [82, -104, 82, 3]
+  ]
+ },
+ "views": {
+  "ymin": 1,
+  "close": [
+   [
+    "hall-gate",
+    [-64, 44, 2, 100],
+    "ne",
+    6
+   ],
+   [
+    "lane-void",
+    [-64, 50, -30, 124],
+    "sw",
+    6
+   ],
+   [
+    "wool-A",
+    [-64, 98, -24, 123],
+    "ne",
+    8
+   ],
+   [
+    "wool-B",
+    [22, 56, 63, 112],
+    "ne",
+    7
+   ],
+   [
+    "wool-B-nw",
+    [22, 56, 63, 112],
+    "nw",
+    7
+   ],
+   [
+    "spawn",
+    [-30, 90, 40, 127],
+    "ne",
+    6
+   ]
+  ]
+ }
+}

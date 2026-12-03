@@ -1,0 +1,1002 @@
+{
+ "name": "map-ctw-r2",
+ "notes": "An ordinary composed CTW half: a valley at 30, a shelf at 50 behind a 20-block wall with the hall and the wool lane let into it, wool A on the shelf over a stair from the lane, wool B on a promontory at the east edge behind a bay. Relief dramatic.",
+ "box": {
+  "x": [
+   -64,
+   63
+  ],
+  "z": [
+   0,
+   127
+  ],
+  "floor": 4,
+  "height": 90
+ },
+ "relief": "dramatic",
+ "outline": [
+  [
+   -14,
+   0
+  ],
+  [
+   14,
+   0
+  ],
+  [
+   26,
+   14
+  ],
+  [
+   56,
+   18
+  ],
+  [
+   62,
+   26
+  ],
+  [
+   62,
+   66
+  ],
+  [
+   46,
+   67
+  ],
+  [
+   43,
+   76
+  ],
+  [
+   46,
+   86
+  ],
+  [
+   62,
+   86
+  ],
+  [
+   62,
+   96
+  ],
+  [
+   46,
+   96
+  ],
+  [
+   44,
+   104
+  ],
+  [
+   40,
+   112
+  ],
+  [
+   34,
+   124
+  ],
+  [
+   -62,
+   124
+  ],
+  [
+   -62,
+   63
+  ],
+  [
+   -62,
+   58
+  ],
+  [
+   -62,
+   20
+  ],
+  [
+   -26,
+   14
+  ]
+ ],
+ "road": [
+  [
+   -0.5,
+   30,
+   -0.5
+  ],
+  [
+   6,
+   30,
+   12
+  ],
+  [
+   14,
+   31,
+   26
+  ],
+  [
+   20,
+   32,
+   40
+  ],
+  [
+   22,
+   34,
+   54
+  ],
+  [
+   20,
+   36,
+   68
+  ],
+  [
+   17,
+   38,
+   82
+  ],
+  [
+   14,
+   40,
+   96
+  ],
+  [
+   13,
+   42,
+   106
+  ]
+ ],
+ "places": {
+  "middle": [
+   0,
+   2,
+   30
+  ],
+  "spawn": [
+   16,
+   110,
+   42
+  ],
+  "wool slot": [
+   6,
+   118,
+   42
+  ],
+  "wool slot 2": [
+   24,
+   118,
+   42
+  ]
+ },
+ "middle": {
+  "y": 30,
+  "rows": [
+   [
+    [
+     -12,
+     0,
+     1
+    ],
+    [
+     -6,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     6,
+     0,
+     0
+    ],
+    [
+     12,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     -11,
+     4,
+     1
+    ],
+    [
+     -4,
+     4.5,
+     0
+    ],
+    [
+     4,
+     4,
+     0
+    ],
+    [
+     10,
+     3.5,
+     1
+    ]
+   ],
+   [
+    [
+     -6,
+     7.5,
+     0
+    ],
+    [
+     5,
+     7,
+     0
+    ]
+   ]
+  ]
+ },
+ "flats": [
+  {
+   "name": "forecourt",
+   "notes": "the valley floor before the wall, about 56 by 36, the hall's and the lane's gates on its north side",
+   "outline": [
+    [
+     -60,
+     22
+    ],
+    [
+     -30,
+     18
+    ],
+    [
+     -10,
+     24
+    ],
+    [
+     -4,
+     36
+    ],
+    [
+     -6,
+     50
+    ],
+    [
+     -12,
+     56
+    ],
+    [
+     -40,
+     57
+    ],
+    [
+     -60,
+     56
+    ]
+   ],
+   "base": 30
+  },
+  {
+   "kind": "wall",
+   "name": "great wall",
+   "notes": "walked east, the shelf on its left (north): 30 to 50 over 3",
+   "line": [
+    [
+     -63,
+     58
+    ],
+    [
+     -40,
+     57
+    ],
+    [
+     -20,
+     58
+    ],
+    [
+     0,
+     58
+    ]
+   ],
+   "low": 30,
+   "high": 50,
+   "run": 3,
+   "taper": 1.5,
+   "end": 0.4
+  },
+  {
+   "name": "shelf",
+   "notes": "the high ground over the back west, wool A's room in its far corner",
+   "outline": [
+    [
+     -62,
+     63
+    ],
+    [
+     -12,
+     63
+    ],
+    [
+     -10,
+     74
+    ],
+    [
+     -10,
+     102
+    ],
+    [
+     -24,
+     104
+    ],
+    [
+     -24,
+     124
+    ],
+    [
+     -51,
+     124
+    ],
+    [
+     -51,
+     113
+    ],
+    [
+     -62,
+     113
+    ]
+   ],
+   "base": 50
+  },
+  {
+   "kind": "cliff",
+   "name": "shelf east cliff",
+   "notes": "walked north, rising west from the valley to the shelf",
+   "line": [
+    [
+     -2,
+     62
+    ],
+    [
+     -1,
+     80
+    ],
+    [
+     -2,
+     100
+    ]
+   ],
+   "base": 38,
+   "rises": [
+    4,
+    4,
+    4
+   ],
+   "ledges": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "top": 2.0
+  },
+  {
+   "name": "back ramp",
+   "notes": "from the spawn's plateau up 8 to the shelf, falling east",
+   "outline": [
+    [
+     -24,
+     104
+    ],
+    [
+     -6,
+     104
+    ],
+    [
+     -6,
+     123
+    ],
+    [
+     -24,
+     123
+    ]
+   ],
+   "base": 46,
+   "tilt": {
+    "toward": [
+     1,
+     0
+    ],
+    "fall": 0.44
+   }
+  },
+  {
+   "name": "spawn",
+   "notes": "an L: the back arm along the edge, the front arm toward the road",
+   "outline": [
+    [
+     -6,
+     114
+    ],
+    [
+     6,
+     114
+    ],
+    [
+     6,
+     100
+    ],
+    [
+     28,
+     100
+    ],
+    [
+     28,
+     123
+    ],
+    [
+     -6,
+     123
+    ]
+   ],
+   "base": 42
+  },
+  {
+   "name": "east ramp",
+   "notes": "the long terrace's ramp up the east edge, from 34 at the front to 50",
+   "outline": [
+    [
+     44,
+     22
+    ],
+    [
+     54,
+     19
+    ],
+    [
+     60,
+     26
+    ],
+    [
+     60,
+     50
+    ],
+    [
+     48,
+     51
+    ]
+   ],
+   "base": 42,
+   "tilt": {
+    "toward": [
+     0,
+     -1
+    ],
+    "fall": 0.53
+   }
+  },
+  {
+   "kind": "wall",
+   "name": "terrace wall",
+   "notes": "walked north, the terrace on its right (east): from the road at 34 to the terrace at 50",
+   "line": [
+    [
+     44,
+     49
+    ],
+    [
+     44,
+     57
+    ],
+    [
+     45,
+     66
+    ]
+   ],
+   "low": 35,
+   "high": 50,
+   "run": 3,
+   "taper": 4,
+   "end": 0.4,
+   "side": "right"
+  },
+  {
+   "name": "east terrace",
+   "notes": "the long terrace's top, over the bay at 50, across from wool B's roof",
+   "outline": [
+    [
+     48,
+     51
+    ],
+    [
+     60,
+     50
+    ],
+    [
+     60,
+     64
+    ],
+    [
+     49,
+     64
+    ]
+   ],
+   "base": 50
+  },
+  {
+   "name": "court",
+   "notes": "the defended ground before wool B's neck",
+   "outline": [
+    [
+     30,
+     76
+    ],
+    [
+     44,
+     78
+    ],
+    [
+     46,
+     96
+    ],
+    [
+     40,
+     100
+    ],
+    [
+     32,
+     96
+    ]
+   ],
+   "base": 38
+  }
+ ],
+ "band": {
+  "east": [
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    30,
+    5,
+    1
+   ],
+   [
+    60,
+    5,
+    2
+   ],
+   [
+    90,
+    4,
+    1
+   ],
+   [
+    127,
+    4,
+    0
+   ]
+  ],
+  "west": [
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    30,
+    5,
+    0
+   ],
+   [
+    60,
+    5,
+    1
+   ],
+   [
+    90,
+    4,
+    1
+   ],
+   [
+    127,
+    4,
+    0
+   ]
+  ]
+ },
+ "crests": [
+  {
+   "notes": "a stub far past the board: edge_points fails with no crests (gap)",
+   "points": [
+    [
+     96,
+     150,
+     40
+    ],
+    [
+     94,
+     148,
+     40
+    ]
+   ]
+  }
+ ],
+ "edges": {
+  "outline": [
+   [
+    0.0,
+    30
+   ],
+   [
+    0.057,
+    30
+   ],
+   [
+    0.095,
+    31
+   ],
+   [
+    0.156,
+    34
+   ],
+   [
+    0.177,
+    36
+   ],
+   [
+    0.258,
+    50
+   ],
+   [
+    0.291,
+    50
+   ],
+   [
+    0.311,
+    40
+   ],
+   [
+    0.332,
+    38
+   ],
+   [
+    0.364,
+    38
+   ],
+   [
+    0.385,
+    38
+   ],
+   [
+    0.418,
+    38
+   ],
+   [
+    0.434,
+    40
+   ],
+   [
+    0.453,
+    42
+   ],
+   [
+    0.48,
+    42
+   ],
+   [
+    0.676,
+    50
+   ],
+   [
+    0.8,
+    50
+   ],
+   [
+    0.81,
+    30
+   ],
+   [
+    0.888,
+    30
+   ],
+   [
+    0.962,
+    30
+   ],
+   [
+    1,
+    30
+   ]
+  ]
+ },
+ "basins": [],
+ "knolls": [],
+ "painted": [],
+ "seeds": {
+  "first pass": 11
+ },
+ "tuning": {
+  "road_width": 4,
+  "aim_edge": 15.0,
+  "sliver_flat": 5.0,
+  "white": 5.0
+ },
+ "boxes": [
+  {
+   "name": "wool room A",
+   "at": [
+    -57,
+    118.5
+   ],
+   "size": [
+    11,
+    10,
+    7
+   ],
+   "turn": 180,
+   "floor": 50,
+   "kind": "room",
+   "faces": {
+    "front": "open",
+    "back": "void",
+    "left": "open",
+    "right": "void"
+   },
+   "doors": [
+    {
+     "face": "front",
+     "at": 0,
+     "width": 3,
+     "height": 3
+    }
+   ],
+   "wool": {
+    "color": "lime",
+    "image": "magenta",
+    "at": [
+     -57,
+     118
+    ]
+   },
+   "blocks": {
+    "floor": [
+     5,
+     1
+    ],
+    "post": [
+     17,
+     1
+    ]
+   },
+   "notes": "the front faces the middle (-z) onto the shelf; its back (z 123) and its right (x -62) on the void"
+  },
+  {
+   "name": "wool room B",
+   "at": [
+    55.5,
+    90.5
+   ],
+   "size": [
+    10,
+    12,
+    7
+   ],
+   "turn": 90,
+   "floor": 38,
+   "kind": "room",
+   "faces": {
+    "front": "open",
+    "back": "void",
+    "left": "void",
+    "right": "void"
+   },
+   "doors": [
+    {
+     "face": "front",
+     "at": 0,
+     "width": 3,
+     "height": 3
+    }
+   ],
+   "wool": {
+    "color": "yellow",
+    "image": "light_blue",
+    "slot": "wool slot 2"
+   },
+   "blocks": {
+    "floor": [
+     5,
+     1
+    ],
+    "post": [
+     17,
+     1
+    ]
+   },
+   "notes": "the front faces west onto the neck; east on the edge, south on the bay, north on the cut corner"
+  }
+ ],
+ "spaces": [
+  {
+   "name": "hall",
+   "kind": "hall",
+   "notes": "L-shaped, 26 by 30, set into the great wall, its gate on the forecourt",
+   "outline": [
+    [
+     -36,
+     62
+    ],
+    [
+     -10,
+     62
+    ],
+    [
+     -10,
+     76
+    ],
+    [
+     -22,
+     76
+    ],
+    [
+     -22,
+     92
+    ],
+    [
+     -36,
+     92
+    ]
+   ],
+   "floor": 30,
+   "height": 13,
+   "cover": 3,
+   "openings": [
+    {
+     "kind": "gate",
+     "side": 0,
+     "at": 0,
+     "width": 16,
+     "height": 10,
+     "depth": 3
+    }
+   ]
+  },
+  {
+   "name": "lane",
+   "kind": "lane",
+   "notes": "the wool lane: 14 wide along the west edge from its gate in the wall to the stair, an arm 13 wide east to the hall",
+   "outline": [
+    [
+     -62,
+     62
+    ],
+    [
+     -48,
+     62
+    ],
+    [
+     -48,
+     70
+    ],
+    [
+     -37,
+     70
+    ],
+    [
+     -37,
+     83
+    ],
+    [
+     -48,
+     83
+    ],
+    [
+     -48,
+     114
+    ],
+    [
+     -62,
+     114
+    ]
+   ],
+   "floor": {
+    "along": [
+     [
+      -38,
+      76,
+      30
+     ],
+     [
+      -55,
+      76,
+      30
+     ],
+     [
+      -55,
+      113,
+      16
+     ]
+    ]
+   },
+   "height": 13,
+   "cover": 3,
+   "openings": [
+    {
+     "kind": "gate",
+     "side": 0,
+     "at": 0,
+     "width": 6,
+     "height": 6,
+     "depth": 3
+    },
+    {
+     "kind": "door",
+     "side": 3,
+     "width": 7,
+     "height": 8,
+     "to": "hall"
+    },
+    {
+     "kind": "void",
+     "side": 7
+    },
+    {
+     "kind": "hole",
+     "outline": [
+      [
+       -60,
+       94
+      ],
+      [
+       -52,
+       94
+      ],
+      [
+       -52,
+       102
+      ],
+      [
+       -60,
+       102
+      ]
+     ]
+    },
+    {
+     "kind": "door",
+     "side": 6,
+     "at": 1,
+     "width": 5,
+     "height": 5,
+     "to": "stair"
+    }
+   ]
+  },
+  {
+   "name": "stair",
+   "kind": "stair",
+   "notes": "the stair tower to wool room A, Fire and Ice's 2 wide",
+   "outline": [
+    [
+     -60,
+     115
+    ],
+    [
+     -53,
+     115
+    ],
+    [
+     -53,
+     122
+    ],
+    [
+     -60,
+     122
+    ]
+   ],
+   "from": 16,
+   "to": 50,
+   "width": 2,
+   "entry": [
+    0,
+    -1
+   ],
+   "into": "wool room A"
+  }
+ ]
+}

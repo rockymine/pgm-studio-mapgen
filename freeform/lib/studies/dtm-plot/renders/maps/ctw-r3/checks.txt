@@ -1,0 +1,89 @@
+cover over the buried roofs: 0 mesh points added; under laid ground, short of cover at 0 points []
+cover over the spaces' roofs: 0 mesh points added; under laid ground, short of cover at 1 points [('lane', -62, 62, 3)]
+boxes opened: 778 blocks
+spaces carved: 21836 blocks; 30 blocks of floor, roof, wall and steps held
+steps of 2+ 610, steps of 4+ 309, slim strips 7, water 0
+steps apart (relief dramatic, markers left out): on designed faces 2+ 473, 4+ 303; stray 2+ 137, 4+ 6; faults (stray 6+) 0; band rises over 20: none; designed columns 1164
+the seam: 4 places differ from their turned copy by 1+, 4 by 2+, worst 2; the road: 6 of 6 columns go on across
+the road: turn per 10 blocks median 3.9 (p75 8.8, p90 11.9), changes side 0.0 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+stray steps of 4+ (not on a designed face): 6, worst [(-12, 94, 5), (47, 47, 5), (51, 64, 5), (46, 46, 4), (2, 57, 4), (47, 46, 4)]
+flat forecourt: 1 pieces, 16 frames; forecourt: 1926 columns, 100% within 1 of its plane, heights 30..30
+wall great wall: 3 pieces, 9 frames; great wall face: steepest step 45
+flat shelf: 1 pieces, 18 frames; shelf: 1731 columns, 100% within 1 of its plane, heights 50..51
+cliff shelf east cliff: 7 pieces, 14 frames; shelf east cliff riser 1: steepest step 9; shelf east cliff riser 2: steepest step 5; shelf east cliff riser 3: steepest step 4
+flat back ramp: 1 pieces, 6 frames; back ramp: 342 columns, 100% within 1 of its plane, heights 43..50
+flat spawn: 1 pieces, 10 frames; spawn: 614 columns, 99% within 1 of its plane, heights 40..42
+flat east ramp: 1 pieces, 8 frames; east ramp: 400 columns, 100% within 1 of its plane, heights 34..50
+wall terrace wall: 3 pieces, 9 frames; terrace wall face: steepest step 42
+flat east terrace: 1 pieces, 4 frames; east terrace: 144 columns, 100% within 1 of its plane, heights 50..50
+flat court: 1 pieces, 8 frames; court: 290 columns, 100% within 1 of its plane, heights 38..38
+flat areas by size:
+  forecourt: 1926 columns, 56 by 39, base 30
+  shelf: 1731 columns, 34 by 61, base 50
+  back ramp: 342 columns, 18 by 19, base 46, tilted
+  spawn: 614 columns, 34 by 23, base 42
+  east ramp: 400 columns, 16 by 32, base 42, tilted
+  east terrace: 144 columns, 12 by 14, base 50
+  court: 292 columns, 16 by 24, base 38
+box wool room A (room): 11 x 10 x 7 at x -62..-52, z 114..123, floor 50, roof 56; held: 0 of its blocks taken by the land before the hollowing, 0 of 360 inside the walls solid at the end
+  roof open: ground over the roof at 0 columns inside the walls
+  door front: open 3 deep; ground in front at the floor
+box wool room B (room): 12 x 10 x 7 at x 50..61, z 86..95, floor 38, roof 44; held: 0 of its blocks taken by the land before the hollowing, 0 of 400 inside the walls solid at the end
+  roof open: ground over the roof at 0 columns inside the walls
+  door front: open 3 deep; ground in front at the floor
+loft clicks: 1005; inside a box 0; more than 2 outside the land 0
+space hall: hall, 588 columns in x -36..-11 (26), z 62..91 (30), floor 30, clear height 13; 7804 cells registered, 0 of them solid at the end; 2756 held solid, 0 of them open at the end
+  cover over the roof: least 6, median 9, wanted 3; short at 0 of 588 columns
+  gate on side 0, 16 wide, 10 high: open; apron at the floor
+space lane: lane, 871 columns in x -62..-38 (25), z 62..113 (52), floor 16..30, clear height 13; 12888 cells registered, 0 of them solid at the end; 3151 held solid, 0 of them open at the end
+  cover over the roof: least 3, median 8, wanted 3; short at 0 of 871 columns
+  gate on side 0, 6 wide, 6 high: open; apron at the floor
+space stair: stair 2 wide round a core of 9 columns, well x -60..-54, z 115..121, floor 16 to 50 (34 up), opening into wool room A; 1144 cells registered, 0 of them solid at the end; 1691 held solid, 0 of them open at the end
+closure: the sky reaches the spaces at 5 places, 0 of them not a named opening (LEAK); inside the underground (a door between two spaces): ['lane, the door to hall', 'lane, the door to stair']
+  void       676 cells, x -62..-62, y 17..43, z 62..113: lane, the side open to the void
+  void        64 cells, x -60..-53, y 0..0, z 94..101: lane, the hole through the floor to the void
+  walkable    34 cells, x -60..-54, y 50..50, z 115..121: stair, up through the floor of wool room A
+  walkable    36 cells, x -58..-53, y 31..36, z 61..61: lane, the gate onto open ground
+  walkable   160 cells, x -31..-16, y 31..40, z 61..61: hall, the gate onto open ground
+objectives: Spawn red-team, Spawn blue-team, Wool blue-team, Wool red-team, Wool blue-team, Wool red-team
+objectives' own checks: none wrong
+wool lime (kept by red-team, captured by blue-team):
+  WL13 spawn to its team's nearest wool: 76, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 115, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 147, band at least 59, holds (LayoutRules.cs:242)
+wool magenta (kept by blue-team, captured by red-team):
+  WL13 spawn to its team's nearest wool: 76, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 115, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 147, band at least 59, holds (LayoutRules.cs:242)
+wool yellow (kept by red-team, captured by blue-team):
+  WL13 spawn to its team's nearest wool: 52, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 124, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 104, band at least 59, holds (LayoutRules.cs:242)
+wool light_blue (kept by blue-team, captured by red-team):
+  WL13 spawn to its team's nearest wool: 52, band 29-176, holds (LayoutRules.cs:202)
+  WL7 between a team's two nearest wools: 124, band 50-227, holds (LayoutRules.cs:155)
+  WL19 a wool to the crossing: 104, band at least 59, holds (LayoutRules.cs:242)
+the walk through the spaces (moves; this half's spaces):
+  hall floor at (-25, 31, 75): from this half's spawn 90, from the crossing 90, from the lime wool 93, from the yellow wool 107
+  lane floor at (-53, 27, 86): from this half's spawn 119, from the crossing 123, from the lime wool 54, from the yellow wool 143
+  stair foot at (-57, 17, 116): from this half's spawn 101, from the crossing 152, from the lime wool 25, from the yellow wool 146
+  stair top at (-58, 51, 116): from this half's spawn 78, from the crossing 175, from the lime wool 1, from the yellow wool 123
+with every space shut:
+  wool lime (kept by red-team, captured by blue-team):
+    WL13 spawn to its team's nearest wool: 76, band 29-176, holds (LayoutRules.cs:202)
+    WL7 between a team's two nearest wools: 115, band 50-227, holds (LayoutRules.cs:155)
+    WL19 a wool to the crossing: 147, band at least 59, holds (LayoutRules.cs:242)
+  wool magenta (kept by blue-team, captured by red-team):
+    WL13 spawn to its team's nearest wool: 76, band 29-176, holds (LayoutRules.cs:202)
+    WL7 between a team's two nearest wools: 115, band 50-227, holds (LayoutRules.cs:155)
+    WL19 a wool to the crossing: 147, band at least 59, holds (LayoutRules.cs:242)
+  wool yellow (kept by red-team, captured by blue-team):
+    WL13 spawn to its team's nearest wool: 52, band 29-176, holds (LayoutRules.cs:202)
+    WL7 between a team's two nearest wools: 124, band 50-227, holds (LayoutRules.cs:155)
+    WL19 a wool to the crossing: 104, band at least 59, holds (LayoutRules.cs:242)
+  wool light_blue (kept by blue-team, captured by red-team):
+    WL13 spawn to its team's nearest wool: 52, band 29-176, holds (LayoutRules.cs:202)
+    WL7 between a team's two nearest wools: 124, band 50-227, holds (LayoutRules.cs:155)
+    WL19 a wool to the crossing: 104, band at least 59, holds (LayoutRules.cs:242)
+defence wall lane, before the stair door: 14 columns, bedrock from 3 under the ground to 2 over it (168 blocks on both halves)
+defence wall wool B's neck: 10 columns, bedrock from 3 under the ground to 2 over it (120 blocks on both halves)
