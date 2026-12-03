@@ -1,6 +1,30 @@
 # Reflection: the stepwise lofted terrain, looked back on
 
-<!-- REPORT -->
+## Report of the reflection session (3 December)
+
+**All four tasks of `REFLECTION-BRIEF.md` are done, one commit each, on branch `claude/dtm-reflection`.** Nothing
+was merged, nothing written to pgmstudio.de, no world written and no textured render made; every picture is a
+height-line map or pgmvox's isometric render.
+
+| task | what was done | the measurement | open first |
+|---|---|---|---|
+| 1. write-up | this document: the method, its history design by design with each design's checks run at its own commit, the comparison, the combination, the bot question | stamped noise doubles steps of 4+ (23 to 45); fed to the mesh, 23 to 30, ground over 45° 3.6% to 6.9%, caves, mouths, rocks and seam unchanged | §6, `renders/design16-combine/mesh/iso-se.png` beside `none/iso-se.png` |
+| 2. clean-up | `pgmvox.ground.stepwise` (12 modules, a function per step, no rebinding, nothing from the studies) and `boards/design14.json`, `design16.json` | `scripts/prove_boards.py`: every block hash, stage hash and check line identical, 29 lines for 14 and 87 for 16 | `boards/README.md` |
+| 3. explorations | an island turned 20°, a plateau behind a stepped cliff with a low meadow, a stepped pit, all as board files | the cliff's middle 4, 3, 2 from its foot; the pit's sides 4, 3, 2 on three sides and 1-2 on the walked side; the island's seam 5 places off by 1, none by 2 | §10, `renders/explore/*/iso-se.png` |
+| 4. finishing | design 16 painted by angle, depth and material, 21 trees, one house | cuts from the board's own slope reading: grass under 30°, dirt to 45°, stone above | §11, `renders/design16-finished/none/iso-se.png` and `village.png` |
+
+**The answer to the author's question: the ways combine, at the mesh and not after it.** The lofted steps keep the
+ground a player walks; noise landforms may own the ground nobody laid, if they enter as mesh points (§6). About two
+fifths of design 16's surface is clicks a bot could repeat; the mesh is the three fifths that is not (§7).
+
+**What needs the author's eye, in order.**
+
+1. The combined board, `renders/design16-combine/mesh/iso-se.png`: do these read as mountains standing on the land?
+2. The stepped cliff and the pit, `renders/explore/height/iso-nw.png` and `renders/explore/pit/iso-se.png`.
+3. The finish's dirt stripes along the height lines on the mesh's slopes (§11), and whether grass should end nearer 35°.
+4. Two colouring faults the clean-up found in the old scripts (§8): the seat's blocks are coloured as flat area and
+   the crest line's as floor. Fixing either changes design 16's hashes, so the package keeps them for now.
+
 
 ## 1. What the method is
 
@@ -222,6 +246,25 @@ mountains from noise.
 - **The 7 cover points under laid ground** on design 16 and cave A's 2 blocks of rock over its roof at (39, 54).
 - **Design 14's committed height maps differ from a fresh run in 22 pixels**, because later steps shared with design
   16 changed after they were made; design 16's are identical.
+- **Faults the clean-up found in the old scripts, kept so the proof holds.** The seat step's name contains "flat
+  area", so its blocks take the flat area's colour and the tidy skips them; the crest line's step contains no "peak",
+  so its blocks take the floor's colour. Each rock draws from seed 1000 plus its place in the list, so moving a rock
+  in the list changes its shape. The seat reads only the flat stage, so the middle and the cave faces are never
+  seated against. The full list, each found while porting and left as it is in the old scripts:
+
+| where | what |
+|---|---|
+| `design11.py:88` | the seat's step name contains "flat area", so its blocks take the flat stage, and the tidy skips them |
+| `design11.py:377` | the crest step's name contains no "peak", so the crest line's blocks take the floor stage |
+| `design13.py:255-264` | the seat reads its mask from the flat stage only: the middle and the cave faces are never seated against |
+| `design16.py:520`, `:658` | each rock draws from `default_rng(1000 + j)`; the `default_rng(162)` passed in is never used |
+| `design16.py:600-605` | the hidden-mouth check names mouth B2 and the road's x 5 in the code, and its caller drops a line by position |
+| `design16.py:160`, `:234` | `courses()` caches in a module global and adds the loop to `PASSAGES` as a side effect |
+| `design14.py:68-75` | `resize()` rebinds the box on seven modules; `design13` and `design16` copied it at import |
+| `design12.py:63` | `mesh_points` fails on a board with no basins (the package guards it) |
+| `design16.py:574` | `min()` of an empty list when only one rock is placed (the package keeps it) |
+| `design7.py:140` | a marker whose box reaches past the board's corner is dropped without a word |
+
 - **A density reading** like Fire and Ice's (points per 100 square blocks, tilt by stage) would say how close a board
   is to the author's own hand.
 
