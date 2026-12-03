@@ -95,3 +95,23 @@ script works round each; each is a small change to the package.
 | steps of 4+ mix designed faces (box walls, cliff risers, mouths) with stray ones | grouped them in its own `steps4()` |
 | a stepped cliff is seven flat areas written by hand | a `cliff()` helper writes them; a cliff kind among the flats would be one entry |
 | a box with faces on void stands on the box's stage down to the floor | a sheer face where rock or a tapered underside belongs |
+
+## Gaps the themed maps found
+
+**The snowy, floating-isles and dry-square maps each worked round the package in their scripts, and several
+gaps came up more than once.** They are grouped here by where the fix belongs; each map's write-up in `maps/`
+has the detail and the work-round.
+
+| where | gap | found by |
+|---|---|---|
+| flats | a stepped cliff, stepped butte or ring of a pit is several flat areas written by hand; a `cliff` and a `rings` kind among the flats would make each one entry | hybrid, snowy, dry |
+| flats | buttes and spires fed to the mesh as points soften; every cliff a player meets had to be laid as flat areas | dry |
+| objectives | `emit` only emits the place `monument` and gives every wool one `wool slot`; a gap board has no enemy half and no bridged walk | hybrid, isles, dry |
+| mesh | `edge_points` crashes with no crests; the gap's side gets no edge points; a lake across the seam must list each basin with its turned copy | dry, snowy |
+| stages | `stage_of` gives a branch road's first pass the path's stage, so the finish paves it | dry |
+| islands and boxes | `islands.clear` cuts away a box on an island; island points drop a box's rim; the box gate counts from the board's floor, so a box over an underside reads as taken | isles |
+| caves | `check` fails on a passage under 20 blocks; `mouth_ways` fails on void before a mouth; no check sees an opening in a passage's side | isles, hybrid |
+| finish | a plan cannot leave a lake open or choose its own tree roles; trees keep 3 off every flat, so a plateau carries no wood; one theme cannot borrow another's snow line or biome; snow line is a share of heights, not a height | snowy, isles |
+| finish | nothing checks a house floor against the water; `keep_off` keeps trees off one monument only; the finish starts before the markers and details no box; one hamlet per finish; slope read against the void on a cut edge | snowy, dry, isles, hybrid |
+| built | no flat roof, so a dry theme's houses are timber-framed, not adobe | dry |
+| rocks | `place_rocks` fails when a rock lays no blocks or when there is only one rock | hybrid |
