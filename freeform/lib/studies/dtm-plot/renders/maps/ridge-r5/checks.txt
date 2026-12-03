@@ -1,0 +1,88 @@
+landforms fed to the mesh: 322 points added at up to 7 over the mesh, 0 mesh points on open ground given way
+rock over the courses: 0 mesh points added; under laid ground, short of cover at 0 points []
+cover over the buried roofs: 0 mesh points added; under laid ground, short of cover at 0 points []
+cover over the spaces' roofs: 0 mesh points added; under laid ground, short of cover at 0 points []
+single-block spikes and pits evened: 3
+carved 2998 blocks
+cave climb: 35 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.6-4.5, rock over the roof least 6 outside the mouths, holes to the sky 0, nearest the board's side 5, steepest floor 1 in 2.0, turn per 10 blocks median 52 degrees
+cave under: 40 blocks long, clear height over the floor least 4 (median 5, under 3 at 0 blocks), width 3.6-4.5, rock over the roof least 8 outside the mouths, holes to the sky 0, nearest the board's side 2, steepest floor 1 in 2.0, turn per 10 blocks median 56 degrees
+columns whose top the carving lowered (the mouths included): 13
+mouth C1 (wall, a cleft at the crag wall's foot on the shelf): 38 from the monument
+mouth C2 (shaft, comes up behind the crag walk): 52 from the monument
+mouth C3 (wall, a mouth in the front wall west of the hall, on the valley): 53 from the middle
+mouth C4 (shaft, comes up on the shelf's west end, under the stepped cliff): 50 from the monument
+before the rocks:
+  mouth C1 (foot 44): the way in walkable
+  mouth C3 (foot 24): the way in walkable
+the land without its rocks: steps of 2+ 1370, steps of 4+ 651
+boxes opened: 297 blocks
+spaces carved: 7084 blocks; 0 blocks of floor, roof, wall and steps held
+steps of 2+ 1374, steps of 4+ 655, slim strips 14, water 0
+steps apart (relief dramatic, markers left out): on designed faces 2+ 1174, 4+ 637; stray 2+ 196, 4+ 14; faults (stray 6+) 1 [(-53, 46, 6)]; band rises over 20: none; designed columns 1722
+the seam: 19 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 6 of 6 columns go on across
+the road: turn per 10 blocks median 18.1 (p75 21.2, p90 27.2), changes side 0.8 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+flat forecourt: 1 pieces, 17 frames; forecourt: 841 columns, 82% within 1 of its plane, heights 23..44
+wall front wall: 3 pieces, 9 frames; front wall face: steepest step 20
+flat shelf: 1 pieces, 19 frames; shelf: 1655 columns, 93% within 1 of its plane, heights 39..49
+wall crag wall: 3 pieces, 9 frames; crag wall face: steepest step 11
+flat crag walk: 1 pieces, 13 frames; crag walk: 331 columns, 100% within 1 of its plane, heights 64..64
+flat village green: 1 pieces, 10 frames; village green: 441 columns, 100% within 1 of its plane, heights 45..45
+cliff village bank: 7 pieces, 14 frames; village bank riser 1: steepest step 4; village bank riser 2: steepest step 5; village bank riser 3: steepest step 5
+flat lookout: 1 pieces, 4 frames; lookout: 74 columns, 100% within 1 of its plane, heights 26..28
+flat spawn: 1 pieces, 8 frames; spawn: 466 columns, 92% within 1 of its plane, heights 51..54
+cliff spawn cliff: 7 pieces, 14 frames; spawn cliff riser 1: steepest step 11; spawn cliff riser 2: steepest step 9; spawn cliff riser 3: steepest step 11
+cliff south-west cliff: 11 pieces, 22 frames; south-west cliff riser 1: steepest step 5; south-west cliff riser 2: steepest step 5; south-west cliff riser 3: steepest step 5; south-west cliff riser 4: steepest step 5; south-west cliff riser 5: steepest step 4
+stray steps of 4+ by place (x, z, columns, largest): 4 places [(-48, 32, 10, 5), (-53, 46, 4, 6), (-55, 11, 2, 4), (44, 31, 2, 4)]
+height profile (ground under the markers):
+  forecourt: 821 columns, heights 23..44, median 24
+  front wall: foot 3 out median 24, top 7 in median 44; difference across 10 blocks median 20, max 25, 44 of 52 stations 18+
+  shelf: 1657 columns, heights 39..49, median 44
+  crag wall: foot 3 out median 44, top 7 in median 64; difference across 10 blocks median 20, max 20, 25 of 32 stations 18+
+  crag walk: 334 columns, heights 61..64, median 64
+  village green: 434 columns, heights 45..45, median 45
+  lookout: 75 columns, heights 26..28, median 27
+  spawn: 462 columns, heights 51..54, median 54
+  the drawn half: lowest ground 23, highest 79
+box stair house (room): 11 x 10 x 6 at x -15..-5, z 26..35, floor 44, roof 49; held: 0 of its blocks taken by the land before the hollowing, 0 of 288 inside the walls solid at the end
+  roof open: ground over the roof at 0 columns inside the walls
+  door front: open 3 deep; ground in front at the floor
+loft clicks: 1296; inside a box 3; more than 2 outside the land 4, e.g. [(-64.02, 41.56), (-63.04, 38.3), (-62.95, 38.01), (-62.55, 36.67)]
+space hall: hall, 484 columns in x -40..-15 (26), z 26..49 (24), floor 24, clear height 13; 6452 cells registered, 0 of them solid at the end; 2368 held solid, 0 of them open at the end
+  cover over the roof: least 5, median 6, wanted 3; short at 0 of 484 columns
+  gate on side 0, 14 wide, 10 high: open; apron at the floor
+space stair: stair 2 wide round a core of 9 columns, well x -13..-7, z 27..33, floor 24 to 44 (20 up), opening into stair house; 632 cells registered, 0 of them solid at the end; 1069 held solid, 0 of them open at the end
+closure: the sky reaches the spaces at 2 places, 0 of them not a named opening (LEAK); inside the underground (a door between two spaces): ['hall, the door to stair']
+  walkable   140 cells, x -34..-21, y 25..34, z 25..25: hall, the gate onto open ground
+  walkable    34 cells, x -13..-7, y 44..44, z 27..33: stair, up through the floor of stair house
+objectives: Spawn red-team, Spawn blue-team, Destroyable red-team, Destroyable blue-team
+objectives' own checks: none wrong
+monument red-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument blue-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument red-monument (red-team):
+  GO4 monument to its team's nearest spawn: 46, band 40-90, holds (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.70, band 3.0-4.0, holds (LayoutRules.cs:325) [170 over 46]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 143, band 85-150, holds (LayoutRules.cs:339)
+monument blue-monument (blue-team):
+  GO4 monument to its team's nearest spawn: 46, band 40-90, holds (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.70, band 3.0-4.0, holds (LayoutRules.cs:325) [170 over 46]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 143, band 85-150, holds (LayoutRules.cs:339)
+the walk through the spaces (moves; this half's spaces):
+  hall floor at (-29, 25, 36): from this half's spawn 94, from the crossing 55
+  stair foot at (-12, 25, 30): from this half's spawn 75, from the crossing 51
+  stair top at (-10, 45, 32): from this half's spawn 64, from the crossing 76
+with every space shut:
+monument at (0, 50): obsidian y 48..50, ground 44, air under it 3
+  columns within 5.5 of it with anything over its ground + 1: 0
+  ground within 6: 44..50 (its own 44)
+the monument's approaches (moves, red half):
+  crossing to the monument 101, the monument to the crossing 47, the spawn to the crossing 79
+  with the stair shut: crossing to the monument 116, GO3 164
+  with cave climb shut: crossing to the monument 101, GO3 143
+  with cave under shut: crossing to the monument 101, GO3 143
+  the stair house's door (-10, 45, 37): from the monument 21, from the crossing 80, from the spawn 59
+  the crag walk over it (-12, 65, 72): from the monument 109, from the crossing 193, from the spawn 69
+  the village's front (12, 46, 32): from the monument 28, from the crossing 103, from the spawn 49
+  the cave C4's shaft (-47, 45, 32): from the monument 54, from the crossing 119, from the spawn 83
+  the cave C1's mouth (-36, 45, 42): from the monument 40, from the crossing 111, from the spawn 69
