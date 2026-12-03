@@ -82,11 +82,12 @@ def undersides(cv, bd, main, seam):
         if u.get("rough"):
             from pgmvox.geom.noise import fbm
             rough = u["rough"] * fbm(land.shape, 12, 2, seed=u.get("seed", 0))
-        if seam and land is main:
-            L = np.concatenate([land[::-1, ::-1], land], axis=1)
-            T = np.concatenate([top[::-1, ::-1], top], axis=1)
-            R = np.concatenate([rough[::-1, ::-1], rough], axis=1) if np.ndim(rough) else rough
-            bottom = island_bottom(T, L, np.zeros(L.shape, bool), taper=taper, rough=R)[:, V.nz:]
+        if seam and land is main:                            # the whole board, every image of the drawn part
+            L = seam.whole(land, V.x0, V.z0, False)
+            T = seam.whole(top, V.x0, V.z0, -1)
+            R = seam.whole(rough, V.x0, V.z0, 0.0) if np.ndim(rough) else rough
+            bottom = seam.drawn_slice(island_bottom(T, L, np.zeros(L.shape, bool), taper=taper, rough=R),
+                                      V.x0, V.z0, V.nx, V.nz)
         else:
             bottom = island_bottom(top, land, np.zeros(land.shape, bool), taper=taper, rough=rough)
         for i, k in np.argwhere(land):
