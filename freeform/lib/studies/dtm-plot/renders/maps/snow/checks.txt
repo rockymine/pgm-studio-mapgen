@@ -1,0 +1,57 @@
+  painted path from (0, 13) to (18, 29): 66 columns, height 11..13, biggest step 1
+  painted path from (2, 61) to (8, 64): 19 columns, height 19..19, biggest step 0
+  painted path from (-3, 46) to (20, 51): 56 columns, height 14..19, biggest step 1
+painted path columns: 141
+landforms fed to the mesh: 206 points added at up to 7 over the mesh, 0 mesh points on open ground given way
+steps of 2+ 844, steps of 4+ 56, slim strips 9, water 1530
+the seam: 8 places differ from their turned copy by 1+, 1 by 2+, worst 2; the road: 6 of 6 columns go on across
+the road: turn per 10 blocks median 25.9 (p75 29.1, p90 34.0), changes side 3.6 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+steps of 4+ by where they stand: the stepped cliff 32, the pit 18, elsewhere 2 [(-7, 2, 4), (-1, 113, 4)]
+water: 3060 columns on the whole board in 2 bodies [1530, 1530], x -45..44, z -30..29; the causeway's land across rows z -1..1 within 16 of the centre: [16, 16, 15] columns; the main path's line at least 6.3 from the water
+objectives: Spawn red-team, Spawn blue-team, Destroyable red-team, Destroyable blue-team
+objectives' own checks: none wrong
+monument red-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument blue-monument: 3 of air under it (floats); 0 blocks within 4 of it from 3 under its bottom up
+monument red-monument (red-team):
+  GO4 monument to its team's nearest spawn: 53, band 40-90, holds (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.21, band 3.0-4.0, holds (LayoutRules.cs:325) [170 over 53]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 128, band 85-150, holds (LayoutRules.cs:339)
+monument blue-monument (blue-team):
+  GO4 monument to its team's nearest spawn: 53, band 40-90, holds (LayoutRules.cs:347)
+  GO1 monument to the nearest enemy spawn over to its own nearest spawn: 3.21, band 3.0-4.0, holds (LayoutRules.cs:325) [170 over 53]
+  GO2 between two monuments of one team: one monument a team, not measured
+  GO3 monument to an enemy monument: 128, band 85-150, holds (LayoutRules.cs:339)
+spawn to the enemy spawn: 212 walked (swimming allowed), 212 with the lake cut out (no swimming); monument to the enemy monument 128 / 128; spawn to the crossing 102
+the finish (renders .../finish/paint.txt):
+  map-snow finished in the snowy theme; no world written
+  slope raw, share of the land in each ten degrees: 0-9: 11%, 10-19: 18%, 20-29: 20%, 30-39: 21%, 40-49: 17%, 50-59: 12%, 60-69: 1%, 70-79: 0%, 80-89: 0%
+  slope smoothed (sigma 1.0), share of the land in each ten degrees: 0-9: 11%, 10-19: 19%, 20-29: 20%, 30-39: 22%, 40-49: 19%, 50-59: 9%, 60-69: 0%, 70-79: 0%, 80-89: 0%
+  cuts: grass under 28, coarse dirt and podzol to 42, stone and andesite above; soil 3 deep
+  stripes: dirt cut on the raw slope 141 pieces, 503 one-wide columns, 2489 columns; smoothed, opened and patches under 12 dropped: 17 pieces, 0 one-wide columns, 1844 columns
+  each stage's top columns by paint:
+    floor            34 columns: grass 32%, dirt 41%, steep 26%
+    path            586 columns: road 100%
+    flat           1727 columns: grass 71%, dirt 6%, steep 23%
+    first pass     1061 columns: grass 96%, dirt 2%, steep 0%, bed 1%
+    peaks           594 columns: grass 26%, dirt 26%, steep 48%
+    mesh           6885 columns: grass 35%, dirt 23%, steep 21%, bed 22%
+    painted path    141 columns: small path 100%
+    middle           64 columns: grass 100%
+  the hamlet (one half; the board has it twice, turned): a fishing hamlet of five houses round a green on the lake shore, a boathouse at the water
+    boathouse 7x5, 1 storey(s), heading 0, centre (24, 23.5), floor y 13 (ground rose 2 under it), door (24, 25, 's'); 19 from the road, 99 from a cave face, 1 from water: on the green's lake edge, its back to the water, its door south onto the green
+    longhouse 9x6, 2 storey(s), heading 90, centre (33, 31.5), floor y 13 (ground rose 4 under it), door (30, 31, 'w'); 28 from the road, 99 from a cave face, 0 from water: the largest, on the green's east side, its door west onto it
+    smokehouse 7x5, 1 storey(s), heading 0, centre (21, 36.5), floor y 13 (ground rose 1 under it), door (21, 34, 'n'); 16 from the road, 99 from a cave face, 11 from water: the green's south side, door north onto it
+    net shed  7x5, 1 storey(s), heading 90, centre (15.5, 27), floor y 13 (ground rose 2 under it), door (17, 27, 'e'); 13 from the road, 99 from a cave face, 1 from water: by the path from the causeway, door east onto the green
+    cottage   7x5, 2 storey(s), heading 0, centre (13, 36), floor y 14 (ground rose 2 under it), door (13, 34, 'n'); 9 from the road, 99 from a cave face, 11 from water: a fisher's cottage up the bank west of the green, door north toward the water
+    paths: 5 of 5 branches found (routes.network, width 3), 89 columns paved in coarse dirt, spruce planks and dirt
+  trees (one half): 43; by kind {'tall-spruce': 12, 'tiny-spruce': 28, 'large-pine': 3}; by place {'forest': 15, 'fringe': 13, 'copse': 11, 'shore': 3, 'knoll': 1}
+    the forest: 1589 columns on the long slope from the monument's level to the back east corner (x 14..46, z 56..117), 28 trees in it, one per 57 columns (18 a thousand); clearings at [(28, 67), (36, 88)], 130 columns; props [('log pile', 28, 67), ('stump', 30, 63), ('stump', 32, 68), ('stump', 31, 66), ('log pile', 36, 88), ('stump', 33, 88), ('stump', 34, 85), ('stump', 38, 91)]
+    copse centres [(-30, 24), (-12, 32), (-14, 66), (-36, 70), (-28, 94), (40, 40), (-40, 48)]; spacing by DR-CLAIM: trunks at least the larger crown apart
+  ground cover (one half): 4179 eligible grass columns; 341 in and by the forest (fern 4, grass 2), 242 on the open ground (grass 6, fern 2): 14.0% covered; two-block plants 0; flowers 0 in 0 fields of two kinds each
+  biomes (columns, one half): Ice plains 1985, Cold taiga 4708, Ice mountains 2319, Frozen river 2080; the iso tint scales grass, ferns and oak leaves by each biome's grass colour over Forest's
+  snow (one half): 4009 columns under smooth snow above y 14 (bent by noise); 1724 layers on the crowns
+  clouds: 5 cumulus over the whole board at [(-50, -92, 88), (49, -34, 92), (-49, 30, 90), (50, 92, 86), (2, -4, 94)] (x, z, y of the base), 5141 wool blocks, three quarters of models.cumulus
+  each house's floor over the lake's level (11): boathouse +2, longhouse +2, smokehouse +2, net shed +2, cottage +3
+  the trees' roles set by the board, not the theme: {'canopy': 'tall-spruce', 'canopy_max_crown': 7, 'canopy_apart': 9, 'copse': [['tiny-spruce', 0.5], ['tall-spruce', 0.25], ['large-pine', 0.25]]}
+  the lake left open (the theme's water_surface ICE set aside), ice on 242 columns along its shore (one half)
