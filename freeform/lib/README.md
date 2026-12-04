@@ -532,18 +532,9 @@ run straight and meet. A spanning tree pruned back to the needed cells had left 
 
 ## Approaches
 
-**A goal's approach is the studio's: a handful of rectangles, each named for what it does, ending in a room.**
-`plan.approach.emit` writes the eight forms of `pgm-studio/docs/generator/model.md` §4.6 (I, L, Z, scythe, clamp, U,
-H, donut) as ordered templates of `entry`, `run`, `bar`, `leg`, `room-run` and the `room`, last. `classify` reads
-the form back off the cells alone by the generator's decision tree, and agrees with the template on every form.
-
-**A way in gets a wall, and two ways in a pair.** `doors` counts the ways in, one plus every void they go round with
-the host drawn across the mouth; `walls` seats a bedrock wall on a seam with void past both its ends, two to four
-cells before the room, and a ring's pair across its two legs (model.md §5.14).
-
-**An approach can be laid on its side, and the author ruled it out.** `built.chambers.lay` turns each part into a
-chamber, the chain a storey lower a part from its host to its room; it is kept for the approach study, and a board
-under a roof is drawn with `plan.bunker` instead.
+**A goal's approach is the studio's, and pgmvox does not carry it.** The eight forms, their classification, the ways in
+and the defence walls that close them are `ShapeEmitter`, `ShapeClassifier`, `CompoundForm` and `ApproachWalls` in
+`pgm-studio`; a board script that needs one composes it through the studio's shape catalog.
 
 **A goal is read in the four phases of a long match.** `read.late.phases` walks to it on the ground, with the build
 zone bridged, on the sky over every column with ground under it, and with every block a player may break taken

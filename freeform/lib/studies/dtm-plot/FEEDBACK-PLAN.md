@@ -82,7 +82,7 @@ parity test reads, and its README names where the studio's lives. Known copies, 
 | A, B: monument | studio ST6 bedrock plate 3 under the goal and a defence chest (`StructureStamper.StampPlatform`), ST7 sky marker, GO1-GO4; pgmvox `Destroyable` float and ground checks | a 1×3 obsidian column; no plate, no chest | partly |
 | A, B, F: wool room | studio `WoolStructureStamper` (pad, entrance line, shell, corner chests), `MonumentStamper` (the wool monument), WL1-WL21, ST9/ST10; pgmvox `Wool`, `wool_rooms` | "keep" and "gatehouse" boxes dressed from `data/interiors.json` | yes |
 | F: defence walls | studio ST4 (2 thick, level top, chests), ST8 (about 15 before the entrance, across a 10-20 mouth), model.md §5.14, approaches.md:112 | `map_ctw.defence_walls`: 1 thick, following the ground, inside an encased lane | yes |
-| F, G: lanes | studio composer (`Composer`, `WoolBoxEmitter`, `SpawnBoxEmitter`, `ShapeCatalog`; forms I, L, Z, U, donut…); pgmvox `plan/approach.py` | hand-drawn spaces | yes |
+| F, G: lanes | studio composer (`Composer`, `WoolBoxEmitter`, `SpawnBoxEmitter`, `ShapeCatalog`; forms I, L, Z, U, donut…) | hand-drawn spaces | yes |
 | C: roofs | studio commits 47ddca63, 279b52bb; pgmvox `built/build._stair_top` ports both | the port probes world axes in a turned frame, a likely cause of "it depends on the heading" (not verified) | bug in the port |
 | C: house claims | studio DR-HO: the claim is the stamped extent with its eaves plus a ring of one; 3 apart in a street; DR-CUT | `hamlet()` levels each site without looking at earlier houses; the claim book is the studio's `GroundClaims`, pgmvox keeps none | yes |
 | C: tree crowns | studio DR-CLAIM and pgmvox `trees.claims`: apart by the larger crown, measured as discs | the same, which lets one tree's blocks overwrite another's | the author's rule is on blocks, not discs: no block of a tree overlaps or touches another tree's by a face; a diagonal touch is fine; trees may group, but each must read as its own tree |
@@ -125,7 +125,7 @@ copies (`rules.Map` and the rest) serve only until the bridge carries them, and 
   every cave reaches two exits; no bare stone at the surface under a house or a monument.
 
 **4. Gameplay: routes and objectives (theme E).** The structure of routes exists already (the studio's walk,
-`LayoutRules`, GO and WL; pgmvox `plan/graph`, `plan/approach`, `read/walk`); the work is to run it on these boards
+`LayoutRules`, GO and WL; pgmvox `plan/graph`, `read/walk`); the work is to run it on these boards
 through the bridge, not to write it. What a spawn can actually *see* is the new part.
 
 - Every path ends at an objective, a cave or a spawn.

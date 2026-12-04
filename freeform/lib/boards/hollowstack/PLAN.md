@@ -88,5 +88,5 @@ between the corridors stays solid.
 
 - The Shrine is close to even: 128 on foot for its keepers against 158 for its takers. It is the front monument by
   design, but the defence leans on the drops into water to get there first.
-- The board is a fun map, not one to play many times; a board composed from `plan.approach` under one roof is the
+- The board is a fun map, not one to play many times; a board composed from the studio's shape forms under one roof is the
   serious form of it.

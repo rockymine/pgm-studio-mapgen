@@ -27,14 +27,12 @@ an attacker chooses between them; ground all round a room leaves nothing to hold
 
 | Module | What it does |
 |---|---|
-| `plan.approach` | the eight forms as part-named templates; `classify` reads a form back from its cells by the generator's own decision tree; `doors` counts the ways in; `walls` seats the defence walls by §5.14's rule |
-| `built.chambers` | **the rejected way down**: lays an approach as a chain of chambers stepping down a storey a part; kept for the study in §6, not for boards (§5) |
 | `plan.bunker`, `built.bunker` | a board the studio composed, read as a bunker under a roof and laid: its land islands, its build regions void, its holes pillars, its rooms sealed (§5) |
 | `read.late` | a goal's walk in a long match's four phases (ground, bridged, sky, dug), and in each whether walling the room's doors shuts it off |
 | `play.rules` | `Build(break_only=...)` keeps the void rule and lets a player break only those materials; `Crafting(disable=...)` takes recipes away; `Renewables(...)` makes ground grow back |
 
-**A goal's approach is now a plan an author or a board script can state and check.** `classify` agrees with the
-template on all eight forms at three sizes, `walls` closes every way in on all eight, and both are tests.
+**A goal's approach is a plan an author or a board script states and checks in the studio.** The forms, their
+classification and the walls that close every way in are `ShapeEmitter`, `ShapeClassifier` and `ApproachWalls`.
 
 ## 3. Why the late game leaves the map
 
@@ -97,7 +95,7 @@ route that is not a bridge. The seal is the door, and only a blast breaks it.
 column that is not void built on to the build height, the sky; and with every block a player may break taken out,
 the dug limit. In each it walls the room's doors and walks again: a door holds where the goal is then shut off.
 
-The approach study (`freeform/lib/studies/approaches/`) lays all eight forms as the rejected chamber chains in one
+The approach study (`freeform/lib/studies/approaches/renders/`, its scripts retired) laid all eight forms as the rejected chamber chains in one
 block of rock, its roof at y 72, and walks each from its host's floor to its room under CTW's usual rules
 (everything breaks, building to y 96) and held rules (nothing of the rock breaks, building to the roof):
 
