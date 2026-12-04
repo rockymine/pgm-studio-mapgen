@@ -1,0 +1,747 @@
+{
+ "name": "map-hybrid-r6",
+ "notes": "A DTM + CTW hybrid half, half turn, round 4's land; the wool in a flat-roofed bedrock section whose lane runs along the west edge and turns east to the room, entered by an attackers' flight from the east and a defenders' flight from the south.",
+ "box": {
+  "x": [
+   -37,
+   36
+  ],
+  "z": [
+   0,
+   97
+  ],
+  "floor": 4,
+  "height": 64
+ },
+ "symmetry": "half",
+ "gap": 9,
+ "outline": [
+  [
+   -34,
+   0
+  ],
+  [
+   34,
+   0
+  ],
+  [
+   34,
+   18
+  ],
+  [
+   36,
+   40
+  ],
+  [
+   36,
+   74
+  ],
+  [
+   31,
+   97
+  ],
+  [
+   -37,
+   97
+  ],
+  [
+   -37,
+   30
+  ],
+  [
+   -34,
+   16
+  ]
+ ],
+ "edges": {
+  "outline": [
+   [
+    0,
+    12
+   ],
+   [
+    0.207,
+    12
+   ],
+   [
+    0.262,
+    14
+   ],
+   [
+    0.329,
+    18
+   ],
+   [
+    0.38,
+    26
+   ],
+   [
+    0.432,
+    30
+   ],
+   [
+    0.504,
+    32
+   ],
+   [
+    0.556,
+    28
+   ],
+   [
+    0.614,
+    32
+   ],
+   [
+    0.66,
+    44
+   ],
+   [
+    0.705,
+    50
+   ],
+   [
+    0.817,
+    44
+   ],
+   [
+    0.89,
+    24
+   ],
+   [
+    0.951,
+    15
+   ],
+   [
+    1,
+    12
+   ]
+  ]
+ },
+ "roads": [
+  {
+   "notes": "the main road, from the land's edge at the gap up the east side past the monument onto the spawn's flat",
+   "knots": [
+    [
+     -0.5,
+     12,
+     9
+    ],
+    [
+     6,
+     13,
+     12
+    ],
+    [
+     12,
+     14,
+     18
+    ],
+    [
+     15,
+     15,
+     26
+    ],
+    [
+     16,
+     16,
+     34
+    ],
+    [
+     16,
+     17,
+     44
+    ],
+    [
+     17,
+     19,
+     54
+    ],
+    [
+     18,
+     21,
+     64
+    ],
+    [
+     18,
+     23,
+     74
+    ],
+    [
+     17,
+     24,
+     80
+    ],
+    [
+     16,
+     24,
+     85
+    ]
+   ]
+  }
+ ],
+ "places": {
+  "spawn": [
+   16,
+   86,
+   24
+  ],
+  "monument": [
+   26,
+   34,
+   16
+  ],
+  "wool slot": [
+   11,
+   87,
+   24
+  ]
+ },
+ "flats": [
+  {
+   "name": "spawn",
+   "cx": 16,
+   "cz": 86,
+   "turn": 10,
+   "base": 24,
+   "frames": [
+    [
+     [
+      -3.5999999999999996,
+      -6,
+      0
+     ],
+     [
+      3.5999999999999996,
+      -6,
+      0
+     ]
+    ],
+    [
+     [
+      -6,
+      -2.4000000000000004,
+      0
+     ],
+     [
+      0,
+      -1.7999999999999998,
+      0
+     ],
+     [
+      6,
+      -2.4000000000000004,
+      0
+     ]
+    ],
+    [
+     [
+      -6,
+      2.4000000000000004,
+      0
+     ],
+     [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     [
+      6,
+      2.4000000000000004,
+      1
+     ]
+    ],
+    [
+     [
+      -3.5999999999999996,
+      6,
+      1
+     ],
+     [
+      3.5999999999999996,
+      6,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "monument",
+   "cx": 26,
+   "cz": 34,
+   "turn": -20,
+   "base": 16,
+   "frames": [
+    [
+     [
+      -4.2,
+      -7,
+      0
+     ],
+     [
+      4.2,
+      -7,
+      0
+     ]
+    ],
+    [
+     [
+      -7,
+      -2.8000000000000003,
+      0
+     ],
+     [
+      0,
+      -2.1,
+      0
+     ],
+     [
+      7,
+      -2.8000000000000003,
+      0
+     ]
+    ],
+    [
+     [
+      -7,
+      2.8000000000000003,
+      0
+     ],
+     [
+      0,
+      2.1,
+      0
+     ],
+     [
+      7,
+      2.8000000000000003,
+      0
+     ]
+    ],
+    [
+     [
+      -4.2,
+      7,
+      0
+     ],
+     [
+      4.2,
+      7,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "attackers' plateau",
+   "outline": [
+    [
+     -6,
+     16
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     30
+    ],
+    [
+     -6,
+     30
+    ]
+   ],
+   "base": 14,
+   "notes": "the attackers' flat place: the flight's width, as long east of its head as the flight"
+  },
+  {
+   "name": "defenders' flat place",
+   "outline": [
+    [
+     -22,
+     78
+    ],
+    [
+     -7,
+     78
+    ],
+    [
+     -7,
+     88
+    ],
+    [
+     -22,
+     88
+    ]
+   ],
+   "base": 17,
+   "notes": "at the head of the defenders' flight; the wall at its south end drops from the spawn's level"
+  },
+  {
+   "name": "ramp head",
+   "outline": [
+    [
+     7,
+     78
+    ],
+    [
+     13,
+     78
+    ],
+    [
+     13,
+     91
+    ],
+    [
+     7,
+     91
+    ]
+   ],
+   "base": 24,
+   "notes": "the spawn's level at the head of the ramp"
+  },
+  {
+   "name": "spawn's level",
+   "outline": [
+    [
+     -22,
+     91
+    ],
+    [
+     13,
+     91
+    ],
+    [
+     13,
+     97
+    ],
+    [
+     -22,
+     97
+    ]
+   ],
+   "base": 24,
+   "notes": "the level the wall behind the flat place drops from"
+  }
+ ],
+ "band": {
+  "east": [
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    15,
+    5,
+    1
+   ],
+   [
+    30,
+    4,
+    1
+   ],
+   [
+    45,
+    4,
+    2
+   ],
+   [
+    60,
+    4,
+    2
+   ],
+   [
+    75,
+    5,
+    1
+   ],
+   [
+    97,
+    4,
+    1
+   ]
+  ],
+  "west": [
+   [
+    0,
+    4,
+    0
+   ],
+   [
+    15,
+    5,
+    0
+   ],
+   [
+    30,
+    5,
+    1
+   ],
+   [
+    45,
+    4,
+    2
+   ],
+   [
+    60,
+    4,
+    2
+   ],
+   [
+    75,
+    4,
+    2
+   ],
+   [
+    97,
+    4,
+    1
+   ]
+  ]
+ },
+ "crests": [
+  {
+   "notes": "the east ridge, south of the hall",
+   "points": [
+    [
+     46,
+     56,
+     30
+    ],
+    [
+     39,
+     58,
+     28
+    ],
+    [
+     34,
+     57,
+     26
+    ]
+   ]
+  },
+  {
+   "notes": "the east ridge, north of the hall",
+   "points": [
+    [
+     46,
+     82,
+     38
+    ],
+    [
+     39,
+     80,
+     35
+    ],
+    [
+     34,
+     78,
+     31
+    ]
+   ]
+  },
+  {
+   "notes": "the west mountain's back, beside the defenders' flat place",
+   "points": [
+    [
+     -46,
+     86,
+     46
+    ],
+    [
+     -40,
+     84,
+     42
+    ],
+    [
+     -32,
+     82,
+     38
+    ]
+   ]
+  },
+  {
+   "notes": "the hill over the section, from its north-west corner along the edge and over the corner",
+   "points": [
+    [
+     -34,
+     14,
+     31
+    ],
+    [
+     -28,
+     30,
+     34
+    ],
+    [
+     -26,
+     46,
+     37
+    ],
+    [
+     -22,
+     62,
+     37
+    ],
+    [
+     -30,
+     72,
+     39
+    ]
+   ]
+  },
+  {
+   "notes": "the hill over the turned leg and the room",
+   "points": [
+    [
+     -16,
+     48,
+     33
+    ],
+    [
+     -6,
+     56,
+     31
+    ],
+    [
+     6,
+     58,
+     27
+    ]
+   ]
+  },
+  {
+   "notes": "the hill's front edge over the attackers' face",
+   "points": [
+    [
+     -16,
+     12,
+     31
+    ],
+    [
+     -15,
+     24,
+     34
+    ],
+    [
+     -15,
+     40,
+     33
+    ]
+   ]
+  },
+  {
+   "notes": "the land south of the wide gap, falling to the road",
+   "points": [
+    [
+     -6,
+     42,
+     24
+    ],
+    [
+     3,
+     47,
+     23
+    ],
+    [
+     9,
+     52,
+     23
+    ]
+   ]
+  },
+  {
+   "notes": "the land against the defenders' west cheek",
+   "points": [
+    [
+     -30,
+     66,
+     34
+    ],
+    [
+     -27,
+     76,
+     32
+    ]
+   ]
+  }
+ ],
+ "basins": [],
+ "knolls": [],
+ "painted": [
+  {
+   "notes": "from the main road onto the attackers' plateau",
+   "knots": [
+    [
+     12,
+     14,
+     18
+    ],
+    [
+     9,
+     14,
+     21
+    ],
+    [
+     5,
+     14,
+     22
+    ]
+   ]
+  },
+  {
+   "notes": "from the main road onto the monument's plate",
+   "knots": [
+    [
+     16,
+     16,
+     34
+    ],
+    [
+     20,
+     16,
+     34
+    ],
+    [
+     24,
+     16,
+     34
+    ]
+   ]
+  },
+  {
+   "notes": "from the spawn to the head of the ramp",
+   "knots": [
+    [
+     14,
+     24,
+     88
+    ],
+    [
+     11,
+     24,
+     86
+    ],
+    [
+     8,
+     24,
+     83
+    ]
+   ]
+  }
+ ],
+ "boxes": [],
+ "seeds": {
+  "first pass": 11,
+  "mouth faces": 16,
+  "courses": 1616
+ },
+ "tuning": {
+  "road_width": 3,
+  "aim_edge": 15.0,
+  "sliver_flat": 5.0,
+  "white": 5.0
+ },
+ "spaces": []
+}

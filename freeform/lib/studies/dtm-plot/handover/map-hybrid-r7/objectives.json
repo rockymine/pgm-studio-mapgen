@@ -1,0 +1,312 @@
+{
+ "mode": "dtm+ctw",
+ "teams": 2,
+ "spawn": {
+  "at": [
+   -26,
+   24,
+   82
+  ],
+  "faces": [
+   0,
+   0
+  ],
+  "flat": "spawn-flat"
+ },
+ "monuments": [
+  {
+   "at": [
+    -20,
+    15,
+    30
+   ],
+   "flat": "monument-flat"
+  }
+ ],
+ "wools": [
+  {
+   "at": [
+    22,
+    11,
+    90
+   ],
+   "room": "wool-room",
+   "room_box": [
+    [
+     18,
+     10,
+     84
+    ],
+    [
+     26,
+     17,
+     92
+    ]
+   ],
+   "doors": [
+    {
+     "at": [
+      22,
+      10,
+      81
+     ],
+     "faces": [
+      0,
+      -1
+     ],
+     "width": 9,
+     "height": 6,
+     "why": "the door through the end wall, where the run arrives"
+    }
+   ]
+  }
+ ],
+ "wool_monuments": [
+  {
+   "at": [
+    -31,
+    24,
+    83
+   ],
+   "near": "spawn"
+  }
+ ],
+ "void": [
+  {
+   "box": [
+    [
+     -37,
+     -9
+    ],
+    [
+     36,
+     8
+    ]
+   ],
+   "why": "the gap between the teams"
+  },
+  {
+   "box": [
+    [
+     5,
+     20
+    ],
+    [
+     12,
+     46
+    ]
+   ],
+   "why": "the wide gap west of the attackers' flight, running into the inside void"
+  },
+  {
+   "box": [
+    [
+     30,
+     59
+    ],
+    [
+     36,
+     63
+    ]
+   ],
+   "why": "the east opening in line with the build gap"
+  },
+  {
+   "box": [
+    [
+     30,
+     70
+    ],
+    [
+     36,
+     78
+    ]
+   ],
+   "why": "the east opening in line with the defenders' flight"
+  },
+  {
+   "box": [
+    [
+     18,
+     59
+    ],
+    [
+     26,
+     63
+    ]
+   ],
+   "why": "the build gap across the lane, in line with the east opening"
+  }
+ ],
+ "build_zones": [
+  {
+   "box": [
+    [
+     -16,
+     -9
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "over": "void",
+   "why": "the middle third of the gap between the teams"
+  },
+  {
+   "id": "build-gap",
+   "box": [
+    [
+     18,
+     59
+    ],
+    [
+     26,
+     63
+    ]
+   ],
+   "over": "void",
+   "floor_either_side": [
+    10,
+    10
+   ],
+   "place": "build-gap",
+   "why": "the build gap across the lane, in line with the east opening; open void down through the floor, no bedrock under it"
+  }
+ ],
+ "entrances": [
+  {
+   "at": [
+    19,
+    14,
+    20
+   ],
+   "place": "the-attackers-flight",
+   "faces": [
+    0,
+    -1
+   ],
+   "why": "the attackers' flight's head on the forecourt"
+  },
+  {
+   "at": [
+    -2,
+    17,
+    74
+   ],
+   "place": "the-defenders-flight",
+   "faces": [
+    -1,
+    0
+   ],
+   "why": "the defenders' flight's head on their flat place"
+  },
+  {
+   "at": [
+    -8,
+    24,
+    92
+   ],
+   "place": "ramp",
+   "faces": [
+    0,
+    1
+   ],
+   "why": "the ramp's head on the spawn's level"
+  }
+ ],
+ "bedrock_box": {
+  "outline": [
+   [
+    30,
+    31
+   ],
+   [
+    30,
+    41
+   ],
+   [
+    33,
+    41
+   ],
+   [
+    33,
+    56
+   ],
+   [
+    37,
+    56
+   ],
+   [
+    37,
+    81
+   ],
+   [
+    33,
+    81
+   ],
+   [
+    33,
+    84
+   ],
+   [
+    12,
+    84
+   ],
+   [
+    12,
+    81
+   ],
+   [
+    9,
+    81
+   ],
+   [
+    9,
+    67
+   ],
+   [
+    12,
+    67
+   ],
+   [
+    12,
+    50
+   ],
+   [
+    2,
+    50
+   ],
+   [
+    2,
+    31
+   ]
+  ],
+  "roof": 24,
+  "cover": 2,
+  "bands": {
+   "void": 3,
+   "fill": 2,
+   "bed": 1
+  },
+  "room": {
+   "box": [
+    [
+     18,
+     84
+    ],
+    [
+     26,
+     92
+    ]
+   ],
+   "roof": 17
+  },
+  "openings": [
+   "attackers-flight",
+   "defenders-flight",
+   "wool-door"
+  ]
+ },
+ "drawn": "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"
+}

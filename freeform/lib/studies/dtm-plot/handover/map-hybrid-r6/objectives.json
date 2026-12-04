@@ -1,0 +1,279 @@
+{
+ "mode": "dtm+ctw",
+ "teams": 2,
+ "spawn": {
+  "at": [
+   16,
+   24,
+   86
+  ],
+  "faces": [
+   0,
+   0
+  ],
+  "flat": "spawn-flat"
+ },
+ "monuments": [
+  {
+   "at": [
+    26,
+    16,
+    34
+   ],
+   "flat": "monument-flat"
+  }
+ ],
+ "wools": [
+  {
+   "at": [
+    -2,
+    11,
+    56
+   ],
+   "room": "wool-room",
+   "room_box": [
+    [
+     -6,
+     10,
+     52
+    ],
+    [
+     2,
+     17,
+     60
+    ]
+   ],
+   "doors": [
+    {
+     "at": [
+      -9,
+      10,
+      56
+     ],
+     "faces": [
+      -1,
+      0
+     ],
+     "width": 9,
+     "height": 6,
+     "why": "the door through the end wall, where the run arrives"
+    }
+   ]
+  }
+ ],
+ "wool_monuments": [
+  {
+   "at": [
+    11,
+    24,
+    87
+   ],
+   "near": "spawn"
+  }
+ ],
+ "void": [
+  {
+   "box": [
+    [
+     -37,
+     -9
+    ],
+    [
+     36,
+     8
+    ]
+   ],
+   "why": "the gap between the teams"
+  },
+  {
+   "box": [
+    [
+     -20,
+     30
+    ],
+    [
+     -7,
+     37
+    ]
+   ],
+   "why": "the wide gap south of the attackers' flight, running into the inside void"
+  },
+  {
+   "box": [
+    [
+     -37,
+     16
+    ],
+    [
+     -30,
+     24
+    ]
+   ],
+   "why": "the west opening in line with the attackers' entry"
+  },
+  {
+   "box": [
+    [
+     -37,
+     52
+    ],
+    [
+     -30,
+     60
+    ]
+   ],
+   "why": "the west opening on the run's corner, in line with the turned leg"
+  }
+ ],
+ "build_zones": [
+  {
+   "box": [
+    [
+     -16,
+     -9
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "over": "void",
+   "why": "the middle third of the gap between the teams"
+  }
+ ],
+ "entrances": [
+  {
+   "at": [
+    -7,
+    14,
+    22
+   ],
+   "place": "the-attackers-flight",
+   "faces": [
+    1,
+    0
+   ],
+   "why": "the attackers' flight's head on their plateau"
+  },
+  {
+   "at": [
+    -16,
+    17,
+    77
+   ],
+   "place": "the-defenders-flight",
+   "faces": [
+    0,
+    1
+   ],
+   "why": "the defenders' flight's head on their flat place"
+  },
+  {
+   "at": [
+    6,
+    24,
+    82
+   ],
+   "place": "ramp",
+   "faces": [
+    1,
+    0
+   ],
+   "why": "the ramp's head on the spawn's level"
+  }
+ ],
+ "bedrock_box": {
+  "outline": [
+   [
+    -11,
+    13
+   ],
+   [
+    -11,
+    46
+   ],
+   [
+    -6,
+    46
+   ],
+   [
+    -6,
+    67
+   ],
+   [
+    -8,
+    67
+   ],
+   [
+    -8,
+    70
+   ],
+   [
+    -23,
+    70
+   ],
+   [
+    -23,
+    67
+   ],
+   [
+    -35,
+    67
+   ],
+   [
+    -35,
+    64
+   ],
+   [
+    -37,
+    64
+   ],
+   [
+    -37,
+    49
+   ],
+   [
+    -35,
+    49
+   ],
+   [
+    -35,
+    28
+   ],
+   [
+    -37,
+    28
+   ],
+   [
+    -37,
+    13
+   ]
+  ],
+  "roof": 24,
+  "cover": 2,
+  "bands": {
+   "void": 3,
+   "fill": 2,
+   "bed": 1
+  },
+  "room": {
+   "box": [
+    [
+     -6,
+     52
+    ],
+    [
+     2,
+     60
+    ]
+   ],
+   "roof": 17
+  },
+  "openings": [
+   "attackers-flight",
+   "defenders-flight",
+   "wool-door"
+  ]
+ },
+ "drawn": "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"
+}

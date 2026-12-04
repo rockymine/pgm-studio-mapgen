@@ -1,0 +1,214 @@
+{
+ "name": "map-hybrid-r7",
+ "symmetry": "rot_180",
+ "centre": [
+  -0.5,
+  -0.5
+ ],
+ "origin": [
+  -37,
+  0,
+  -98
+ ],
+ "size": [
+  74,
+  64,
+  196
+ ],
+ "palette": [
+  [
+   0,
+   0
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   35,
+   8
+  ],
+  [
+   41,
+   0
+  ],
+  [
+   49,
+   0
+  ],
+  [
+   159,
+   14
+  ],
+  [
+   172,
+   0
+  ],
+  [
+   35,
+   0
+  ],
+  [
+   35,
+   1
+  ],
+  [
+   35,
+   2
+  ],
+  [
+   35,
+   3
+  ],
+  [
+   35,
+   4
+  ],
+  [
+   35,
+   5
+  ],
+  [
+   35,
+   12
+  ],
+  [
+   35,
+   15
+  ],
+  [
+   35,
+   6
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   35,
+   13
+  ],
+  [
+   35,
+   14
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   2
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   35,
+   9
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "steps": [
+  {
+   "name": "1 the path and the places at their heights",
+   "file": "step-01.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "1b the wool section's plan marked: floor, flights, void, fill, bedrock, room, lips, the roof's outline",
+   "file": "step-02.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "2 the flat areas (their clicks in pink)",
+   "file": "step-03.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "3 the first pass along the path: its clicks",
+   "file": "step-04.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "4 the first pass lofted",
+   "file": "step-05.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "5 the mountains' crests",
+   "file": "step-06.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "6 the mesh: its points and triangles",
+   "file": "step-07.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "7 the land from the mesh",
+   "file": "step-08.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "8 water in the lake",
+   "file": "step-09.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "8b paths painted on",
+   "file": "step-10.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "10a the section's floor: the run, the landing and the crossing cut into the block the outline stands for, the land over it kept",
+   "file": "step-11.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10b the void: 3 round the inside floor, the wide gap beside the attackers' flight, the openings",
+   "file": "step-12.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face",
+   "file": "step-13.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10d the flat roof with 2 of cover, and a lip 3 deep over each entry",
+   "file": "step-14.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10e the wool room in the end wall: its own bedrock box, its door the run's width",
+   "file": "step-15.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10f the flights: the attackers' from their plateau, the defenders' from their flat place, the ramp from the spawn's level",
+   "file": "step-16.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut",
+   "file": "step-17.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "11 the spawn, the monument, each flight's head and the wool's place marked; the build gap x 18..26, z 59..63 ringed in orange at y 11",
+   "file": "step-18.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "12 the bare ground the build stands on",
+   "file": "step-19.bin.gz",
+   "kind": "ground"
+  }
+ ],
+ "version": "1: r5 turned east for west, one build gap across the lane in line with an east opening"
+}

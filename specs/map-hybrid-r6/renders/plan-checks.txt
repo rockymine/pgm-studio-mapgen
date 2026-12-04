@@ -1,0 +1,26 @@
+map-hybrid-r6: the system's rules, read off the plan
+rule                                                                                                                        | holds | reading
+----------------------------------------------------------------------------------------------------------------------------+-------+--------
+the attackers' entry: width at the wall line (lane 9, about 14)                                                             | yes   | 14..14 wide, 0 void columns across it
+the defenders' entry: width at the wall line (lane 9 or more)                                                               | yes   | 9..9 wide, 0 void columns across it
+the attackers' flight: bridges 7 or less, rises of 1, steps 2 deep                                                          | yes   | 14 to 7 along x (-20, 22)..(-7, 22), bridges 7 (ends 7 and 14), rises [1], step depths [1, 2, 2, 2, 2, 2, 2, 1]
+the defenders' flight: bridges 7 or less, rises of 1, steps 2 deep                                                          | yes   | 17 to 10 along z (-16, 64)..(-16, 77), bridges 7 (ends 10 and 17), rises [1], step depths [1, 2, 2, 2, 2, 2, 2, 1]
+the ramp to the defenders' flat place: bridges 7 or less, rises of 1, steps 2 deep                                          | yes   | 24 to 17 along x (-7, 82)..(6, 82), bridges 7 (ends 17 and 24), rises [1], step depths [1, 2, 2, 2, 2, 2, 2, 1]
+the two near flights (defenders, ramp) do not run the same way                                                              | yes   | falling toward (0, -1) and (-1, 0)
+the defenders' entry lands on the run in front of the room, never into it                                                   | yes   | 11 run columns met by the crossing, 0 in the room or its door; the nearest 2 from the door
+the lane's surface 6 to 12 over the bedrock floor at y 0, 12 wide at most                                                   | yes   | 7..10 over y 0, 9 wide
+one height change of about 3 along the lane                                                                                 | yes   | changes [(7, 10)] along its centre line
+one flat roof height; 13 or more clear over the run's highest point                                                         | yes   | roof underside y 24 over 1506 columns, 13 clear over the run's highest floor
+lip 1, over the attackers' entry, its flight and the wide gap, wall to wall: 2 to 3 down, spanning the opening wall to wall | yes   | x -14..-12, z 16..37, 3 deep; the opening under it 22 columns
+lip 2, over the defenders' entry: 2 to 3 down, spanning the opening wall to wall                                            | yes   | x -20..-12, z 67..69, 3 deep; the opening under it 9 columns
+fill 2 at most, bedrock 1                                                                                                   | yes   | plan fill 2, bed 1, void 3
+opening x -37..-30, z 16..24: starts on a wall corner or in line with an entry                                              | yes   | in line with the attackers' entry (z 16..29); on the floor's corner between z 15 and 16
+opening x -37..-30, z 52..60: starts on a wall corner or in line with an entry                                              | yes   | on the floor's corner between z 51 and 52; on the floor's corner between z 60 and 61
+a flat plateau at the attackers' entry's outer end                                                                          | yes   | attackers' plateau x -6..7, z 16..29 at [14]; meets the flight's head: True
+a flat plateau at the defenders' entry's outer end                                                                          | yes   | defenders' flat place x -22..-8, z 78..87 at [17]; meets the flight's head: True
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the attackers', north: x -11..-7, z 13..15, cut from 30 to 14
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the attackers', south, on the wide gap's far edge: x -11..-7, z 38..40, cut from 30 to 14
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the defenders', west: x -23..-21, z 70..77, cut from 27 to 17
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the defenders', east: x -11..-9, z 70..77, cut from 27 to 17
+the wall beside the spawn's stair, a block over its top                                                                     | yes   | x -22..6, z 88..90, top 25; the ramp's top 24
+22 of 22 rows hold

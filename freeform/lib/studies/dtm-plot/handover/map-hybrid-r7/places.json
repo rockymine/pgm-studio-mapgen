@@ -1,0 +1,908 @@
+{
+ "places": [
+  {
+   "id": "the-road",
+   "name": "the road",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -0.5,
+     9.0,
+     12.0
+    ],
+    [
+     -5.0,
+     14.0,
+     13.0
+    ],
+    [
+     -10.0,
+     20.0,
+     14.0
+    ],
+    [
+     -11.0,
+     30.0,
+     15.0
+    ],
+    [
+     -12.0,
+     40.0,
+     17.0
+    ],
+    [
+     -14.0,
+     50.0,
+     19.0
+    ],
+    [
+     -18.0,
+     58.0,
+     22.0
+    ],
+    [
+     -19.0,
+     66.0,
+     24.0
+    ],
+    [
+     -20.0,
+     74.0,
+     24.0
+    ],
+    [
+     -23.0,
+     80.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-1",
+   "name": "crest 1",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -46.0,
+     56.0,
+     30.0
+    ],
+    [
+     -39.0,
+     58.0,
+     28.0
+    ],
+    [
+     -34.0,
+     57.0,
+     26.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-2",
+   "name": "crest 2",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -46.0,
+     82.0,
+     38.0
+    ],
+    [
+     -39.0,
+     80.0,
+     35.0
+    ],
+    [
+     -34.0,
+     78.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-3",
+   "name": "crest 3",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     46.0,
+     86.0,
+     46.0
+    ],
+    [
+     40.0,
+     84.0,
+     42.0
+    ],
+    [
+     37.0,
+     82.0,
+     38.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-4",
+   "name": "crest 4",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     34.0,
+     38.0,
+     31.0
+    ],
+    [
+     28.0,
+     48.0,
+     34.0
+    ],
+    [
+     22.0,
+     62.0,
+     37.0
+    ],
+    [
+     24.0,
+     76.0,
+     36.0
+    ],
+    [
+     32.0,
+     84.0,
+     39.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-5",
+   "name": "crest 5",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     37.0,
+     34.0,
+     33.0
+    ],
+    [
+     28.0,
+     35.0,
+     35.0
+    ],
+    [
+     20.0,
+     35.0,
+     35.0
+    ],
+    [
+     11.0,
+     35.0,
+     34.0
+    ],
+    [
+     4.0,
+     34.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-6",
+   "name": "crest 6",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     3.0,
+     23.0,
+     21.0
+    ],
+    [
+     1.0,
+     33.0,
+     29.0
+    ],
+    [
+     4.0,
+     46.0,
+     32.0
+    ],
+    [
+     7.0,
+     54.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-7",
+   "name": "crest 7",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -2.0,
+     27.0,
+     18.0
+    ],
+    [
+     -3.0,
+     36.0,
+     21.0
+    ],
+    [
+     -2.0,
+     46.0,
+     22.0
+    ],
+    [
+     0.0,
+     53.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-8",
+   "name": "crest 8",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     34.0,
+     21.0,
+     17.0
+    ],
+    [
+     34.0,
+     28.0,
+     21.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-9",
+   "name": "crest 9",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     7.0,
+     85.0,
+     30.0
+    ],
+    [
+     6.0,
+     90.0,
+     32.0
+    ],
+    [
+     9.0,
+     95.0,
+     34.0
+    ]
+   ]
+  },
+  {
+   "id": "path-1",
+   "name": "path 1",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     -5.0,
+     14.0,
+     13.0
+    ],
+    [
+     3.0,
+     13.0,
+     14.0
+    ],
+    [
+     11.0,
+     13.0,
+     14.0
+    ],
+    [
+     18.0,
+     15.0,
+     14.0
+    ]
+   ]
+  },
+  {
+   "id": "path-2",
+   "name": "path 2",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     -11.0,
+     30.0,
+     15.0
+    ],
+    [
+     -15.0,
+     30.0,
+     15.0
+    ],
+    [
+     -20.0,
+     30.0,
+     15.0
+    ]
+   ]
+  },
+  {
+   "id": "path-3",
+   "name": "path 3",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     -22.0,
+     88.0,
+     24.0
+    ],
+    [
+     -17.0,
+     94.0,
+     24.0
+    ],
+    [
+     -8.0,
+     94.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn-flat",
+   "name": "the spawn's flat",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     -32,
+     83
+    ],
+    [
+     -31,
+     79
+    ],
+    [
+     -29,
+     75
+    ],
+    [
+     -21,
+     77
+    ],
+    [
+     -20,
+     81
+    ],
+    [
+     -21,
+     85
+    ],
+    [
+     -23,
+     89
+    ],
+    [
+     -31,
+     87
+    ]
+   ]
+  },
+  {
+   "id": "monument-flat",
+   "name": "the monument's flat",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -26,
+     35
+    ],
+    [
+     -28,
+     30
+    ],
+    [
+     -26,
+     25
+    ],
+    [
+     -18,
+     22
+    ],
+    [
+     -14,
+     25
+    ],
+    [
+     -12,
+     30
+    ],
+    [
+     -14,
+     35
+    ],
+    [
+     -22,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "forecourt",
+   "name": "forecourt",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 14,
+   "points": [
+    [
+     13,
+     9
+    ],
+    [
+     27,
+     9
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     13,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "defenders-flat-place",
+   "name": "defenders' flat place",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -12,
+     64
+    ],
+    [
+     -2,
+     64
+    ],
+    [
+     -2,
+     79
+    ],
+    [
+     -12,
+     79
+    ]
+   ]
+  },
+  {
+   "id": "ramp-head",
+   "name": "ramp head",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     -15,
+     93
+    ],
+    [
+     -2,
+     93
+    ],
+    [
+     -2,
+     96
+    ],
+    [
+     -15,
+     96
+    ]
+   ]
+  },
+  {
+   "id": "spawn-s-level",
+   "name": "spawn's level",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     -24,
+     60
+    ],
+    [
+     -15,
+     60
+    ],
+    [
+     -15,
+     96
+    ],
+    [
+     -24,
+     96
+    ]
+   ]
+  },
+  {
+   "id": "spawn",
+   "name": "the spawn",
+   "shape": "point",
+   "points": [
+    [
+     -26.0,
+     82.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "monument",
+   "name": "the monument",
+   "shape": "point",
+   "points": [
+    [
+     -20.0,
+     30.0,
+     15.0
+    ]
+   ]
+  },
+  {
+   "id": "wool-slot",
+   "name": "the wool's monument",
+   "shape": "point",
+   "points": [
+    [
+     -31.0,
+     83.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "wool-section",
+   "name": "the wool section under its flat roof",
+   "shape": "ring",
+   "kind": "hall",
+   "floor": 10,
+   "points": [
+    [
+     30,
+     31
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     33,
+     41
+    ],
+    [
+     33,
+     56
+    ],
+    [
+     37,
+     56
+    ],
+    [
+     37,
+     81
+    ],
+    [
+     33,
+     81
+    ],
+    [
+     33,
+     84
+    ],
+    [
+     12,
+     84
+    ],
+    [
+     12,
+     81
+    ],
+    [
+     9,
+     81
+    ],
+    [
+     9,
+     67
+    ],
+    [
+     12,
+     67
+    ],
+    [
+     12,
+     50
+    ],
+    [
+     2,
+     50
+    ],
+    [
+     2,
+     31
+    ]
+   ]
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     13,
+     34
+    ],
+    [
+     26,
+     43
+    ]
+   ],
+   "id": "the-landing-inside-the-attackers-entry",
+   "name": "the landing inside the attackers' entry",
+   "kind": "lane",
+   "floor": 7
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     44
+    ],
+    [
+     26,
+     49
+    ]
+   ],
+   "id": "the-lane-low",
+   "name": "the lane, low",
+   "kind": "lane",
+   "floor": 7
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     50
+    ],
+    [
+     26,
+     55
+    ]
+   ],
+   "id": "the-lane-s-one-change-3-up",
+   "name": "the lane's one change, 3 up",
+   "kind": "lane",
+   "floor": 8
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     56
+    ],
+    [
+     26,
+     58
+    ]
+   ],
+   "id": "the-lane-high-before-the-build-gap",
+   "name": "the lane, high, before the build gap",
+   "kind": "lane",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     64
+    ],
+    [
+     26,
+     80
+    ]
+   ],
+   "id": "the-lane-high-past-the-build-gap",
+   "name": "the lane, high, past the build gap",
+   "kind": "lane",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     12,
+     70
+    ],
+    [
+     17,
+     78
+    ]
+   ],
+   "id": "the-crossing-over-the-west-void",
+   "name": "the crossing over the west void",
+   "kind": "lane",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     13,
+     20
+    ],
+    [
+     26,
+     33
+    ]
+   ],
+   "id": "the-attackers-flight",
+   "name": "the attackers' flight",
+   "kind": "stair",
+   "floor": 8
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -2,
+     70
+    ],
+    [
+     11,
+     78
+    ]
+   ],
+   "id": "the-defenders-flight",
+   "name": "the defenders' flight",
+   "kind": "stair",
+   "floor": 11
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -12,
+     79
+    ],
+    [
+     -3,
+     92
+    ]
+   ],
+   "id": "ramp",
+   "name": "the ramp from the spawn's level down onto the defenders' flat place",
+   "kind": "stair",
+   "floor": 17
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     84
+    ],
+    [
+     26,
+     92
+    ]
+   ],
+   "id": "wool-room",
+   "name": "wool room",
+   "kind": "room",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     81
+    ],
+    [
+     26,
+     83
+    ]
+   ],
+   "id": "wool-door",
+   "name": "the wool room's door through the end wall"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     5,
+     20
+    ],
+    [
+     12,
+     46
+    ]
+   ],
+   "id": "the-wide-gap-west-of-the-attackers-flight-running-into-the-inside-void",
+   "name": "the wide gap west of the attackers' flight, running into the inside void"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     30,
+     59
+    ],
+    [
+     36,
+     63
+    ]
+   ],
+   "id": "the-east-opening-in-line-with-the-build-gap",
+   "name": "the east opening in line with the build gap"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     30,
+     70
+    ],
+    [
+     36,
+     78
+    ]
+   ],
+   "id": "the-east-opening-in-line-with-the-defenders-flight",
+   "name": "the east opening in line with the defenders' flight"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     18,
+     59
+    ],
+    [
+     26,
+     63
+    ]
+   ],
+   "id": "build-gap",
+   "name": "the build gap across the lane, in line with the east opening",
+   "kind": "build",
+   "floor": 10
+  }
+ ],
+ "verdict": "proposed",
+ "drawn": "one team's half (team red); the other's places follow by rot_180 about (-0.5, -0.5)"
+}

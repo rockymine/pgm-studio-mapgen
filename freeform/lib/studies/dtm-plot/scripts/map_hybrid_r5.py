@@ -778,7 +778,8 @@ def handover_docs(built, sec):
 
 
 # ---- the pictures -------------------------------------------------------------------------------------------------
-def annotate(path, x0, z0, nx, nz, s=6, top=58):
+def annotate(path, x0, z0, nx, nz, s=6, top=58, caption="north is -z (left, toward the middle), south +z (right, the "
+                                                          "back), east +x (up), west -x (down, the map's edge)"):
     """Axis numbers every 10 blocks and a compass on a map `top_map` wrote: north is -z (left), east +x (up)."""
     from PIL import Image, ImageDraw
     im = Image.open(path).convert("RGB")
@@ -804,8 +805,7 @@ def annotate(path, x0, z0, nx, nz, s=6, top=58):
         d.line([cx, cy, cx + dx * 34, cy + dy * 34], fill=(255, 255, 255), width=3 if dx < 0 else 1)
         d.text((cx + dx * 36 - (26 if dx < 0 else 0) - (6 if dx > 0 else 14) * (dx >= 0), cy + dy * 46 - 6), t,
                fill=(255, 90, 90) if dx < 0 else (255, 255, 255))
-    d.text((pad_l, H + 30), "north is -z (left, toward the middle), south +z (right, the back), east +x (up), "
-                            "west -x (down, the map's edge)", fill=(220, 220, 220))
+    d.text((pad_l, H + 30), caption, fill=(220, 220, 220))
     out.save(path)
 
 

@@ -118,16 +118,28 @@ class Section:
         self.bed = self.grow(shape, nf + nb) & ~self.grow(shape, nf) & ~shape & keep
         self.bed |= self._any(p.get("cores", []))
         self.fill &= ~self.bed
-        # the end wall across the run's end: lining, then bedrock, over the band's span at the last row
+        # the end wall across the run's end: lining, then bedrock, over the band's span at the run's last row or
+        # column; the door runs along z when it is as wide as the room in x, along x otherwise
         R = p["room"]
         self.room = self.M(R)
         self.door = self.M(R["door"])
-        e0, e1 = R["door"]["z"]
-        last = (shape | self.fill | self.bed)[:, e0 - 1 - self.z0]
-        xs = np.nonzero(last)[0]
-        span = dict(x=(int(xs.min()) + self.x0, int(xs.max()) + self.x0), z=(e0, e1))
-        self.end_bed = (self.M(dict(span, z=(e1, e1))) | self.M(dict(span, x=(span["x"][0],) * 2))
-                        | self.M(dict(span, x=(span["x"][1],) * 2))) & ~self.door
+        along = "z" if tuple(R["door"]["x"]) == tuple(R["x"]) else "x"
+        across = "x" if along == "z" else "z"
+        e0, e1 = R["door"][along]
+        after = R[along][0] > e1                             # the room lies past the door's far side
+        outer, inner = (e0 - 1, e1) if after else (e1 + 1, e0)
+        o0 = self.x0 if along == "x" else self.z0
+        a0 = self.z0 if along == "x" else self.x0
+        rim = (shape | self.fill | self.bed) & self.grow(inside | (void & ~self.openings), nf + nb)  # the run's own band
+        last = rim[outer - o0, :] if along == "x" else rim[:, outer - o0]
+        lo = hi = (R["door"][across][0] + R["door"][across][1]) // 2 - a0   # the band's stretch through the door
+        while lo > 0 and last[lo - 1]:
+            lo -= 1
+        while hi < len(last) - 1 and last[hi + 1]:
+            hi += 1
+        span = {across: (lo + a0, hi + a0), along: (e0, e1)}
+        self.end_bed = (self.M(dict(span, **{along: (inner, inner)})) | self.M(dict(span, **{across: (span[across][0],) * 2}))
+                        | self.M(dict(span, **{across: (span[across][1],) * 2}))) & ~self.door
         self.end_fill = self.M(span) & ~self.end_bed & ~self.door
         self.room_bed = self.grow(self.room, 1) & ~self.room & ~self.door & ~self.M(span)
         # the roof: the band's span across the run's axis in every row, and the outline with its notches pushed out

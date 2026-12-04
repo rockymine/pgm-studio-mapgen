@@ -1,0 +1,848 @@
+{
+ "places": [
+  {
+   "id": "the-road",
+   "name": "the road",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -0.5,
+     9.0,
+     12.0
+    ],
+    [
+     6.0,
+     12.0,
+     13.0
+    ],
+    [
+     12.0,
+     18.0,
+     14.0
+    ],
+    [
+     15.0,
+     26.0,
+     15.0
+    ],
+    [
+     16.0,
+     34.0,
+     16.0
+    ],
+    [
+     16.0,
+     44.0,
+     17.0
+    ],
+    [
+     17.0,
+     54.0,
+     19.0
+    ],
+    [
+     18.0,
+     64.0,
+     21.0
+    ],
+    [
+     18.0,
+     74.0,
+     23.0
+    ],
+    [
+     17.0,
+     80.0,
+     24.0
+    ],
+    [
+     16.0,
+     85.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-1",
+   "name": "crest 1",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     46.0,
+     56.0,
+     30.0
+    ],
+    [
+     39.0,
+     58.0,
+     28.0
+    ],
+    [
+     34.0,
+     57.0,
+     26.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-2",
+   "name": "crest 2",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     46.0,
+     82.0,
+     38.0
+    ],
+    [
+     39.0,
+     80.0,
+     35.0
+    ],
+    [
+     34.0,
+     78.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-3",
+   "name": "crest 3",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -46.0,
+     86.0,
+     46.0
+    ],
+    [
+     -40.0,
+     84.0,
+     42.0
+    ],
+    [
+     -32.0,
+     82.0,
+     38.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-4",
+   "name": "crest 4",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -34.0,
+     14.0,
+     31.0
+    ],
+    [
+     -28.0,
+     30.0,
+     34.0
+    ],
+    [
+     -26.0,
+     46.0,
+     37.0
+    ],
+    [
+     -22.0,
+     62.0,
+     37.0
+    ],
+    [
+     -30.0,
+     72.0,
+     39.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-5",
+   "name": "crest 5",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -16.0,
+     48.0,
+     33.0
+    ],
+    [
+     -6.0,
+     56.0,
+     31.0
+    ],
+    [
+     6.0,
+     58.0,
+     27.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-6",
+   "name": "crest 6",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -16.0,
+     12.0,
+     31.0
+    ],
+    [
+     -15.0,
+     24.0,
+     34.0
+    ],
+    [
+     -15.0,
+     40.0,
+     33.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-7",
+   "name": "crest 7",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -6.0,
+     42.0,
+     24.0
+    ],
+    [
+     3.0,
+     47.0,
+     23.0
+    ],
+    [
+     9.0,
+     52.0,
+     23.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-8",
+   "name": "crest 8",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -30.0,
+     66.0,
+     34.0
+    ],
+    [
+     -27.0,
+     76.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "id": "path-1",
+   "name": "path 1",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     12.0,
+     18.0,
+     14.0
+    ],
+    [
+     9.0,
+     21.0,
+     14.0
+    ],
+    [
+     5.0,
+     22.0,
+     14.0
+    ]
+   ]
+  },
+  {
+   "id": "path-2",
+   "name": "path 2",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     16.0,
+     34.0,
+     16.0
+    ],
+    [
+     20.0,
+     34.0,
+     16.0
+    ],
+    [
+     24.0,
+     34.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "id": "path-3",
+   "name": "path 3",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     14.0,
+     88.0,
+     24.0
+    ],
+    [
+     11.0,
+     86.0,
+     24.0
+    ],
+    [
+     8.0,
+     83.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn-flat",
+   "name": "the spawn's flat",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     10,
+     87
+    ],
+    [
+     11,
+     83
+    ],
+    [
+     13,
+     79
+    ],
+    [
+     21,
+     81
+    ],
+    [
+     22,
+     85
+    ],
+    [
+     21,
+     89
+    ],
+    [
+     19,
+     93
+    ],
+    [
+     11,
+     91
+    ]
+   ]
+  },
+  {
+   "id": "monument-flat",
+   "name": "the monument's flat",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 16,
+   "points": [
+    [
+     18,
+     34
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     28,
+     26
+    ],
+    [
+     32,
+     29
+    ],
+    [
+     34,
+     34
+    ],
+    [
+     32,
+     39
+    ],
+    [
+     24,
+     42
+    ],
+    [
+     20,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "attackers-plateau",
+   "name": "attackers' plateau",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 14,
+   "points": [
+    [
+     -6,
+     16
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     8,
+     30
+    ],
+    [
+     -6,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "defenders-flat-place",
+   "name": "defenders' flat place",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -22,
+     78
+    ],
+    [
+     -7,
+     78
+    ],
+    [
+     -7,
+     88
+    ],
+    [
+     -22,
+     88
+    ]
+   ]
+  },
+  {
+   "id": "ramp-head",
+   "name": "ramp head",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     7,
+     78
+    ],
+    [
+     13,
+     78
+    ],
+    [
+     13,
+     91
+    ],
+    [
+     7,
+     91
+    ]
+   ]
+  },
+  {
+   "id": "spawn-s-level",
+   "name": "spawn's level",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     -22,
+     91
+    ],
+    [
+     13,
+     91
+    ],
+    [
+     13,
+     97
+    ],
+    [
+     -22,
+     97
+    ]
+   ]
+  },
+  {
+   "id": "spawn",
+   "name": "the spawn",
+   "shape": "point",
+   "points": [
+    [
+     16.0,
+     86.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "monument",
+   "name": "the monument",
+   "shape": "point",
+   "points": [
+    [
+     26.0,
+     34.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "id": "wool-slot",
+   "name": "the wool's monument",
+   "shape": "point",
+   "points": [
+    [
+     11.0,
+     87.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "wool-section",
+   "name": "the wool section under its flat roof",
+   "shape": "ring",
+   "kind": "hall",
+   "floor": 10,
+   "points": [
+    [
+     -11,
+     13
+    ],
+    [
+     -11,
+     46
+    ],
+    [
+     -6,
+     46
+    ],
+    [
+     -6,
+     67
+    ],
+    [
+     -8,
+     67
+    ],
+    [
+     -8,
+     70
+    ],
+    [
+     -23,
+     70
+    ],
+    [
+     -23,
+     67
+    ],
+    [
+     -35,
+     67
+    ],
+    [
+     -35,
+     64
+    ],
+    [
+     -37,
+     64
+    ],
+    [
+     -37,
+     49
+    ],
+    [
+     -35,
+     49
+    ],
+    [
+     -35,
+     28
+    ],
+    [
+     -37,
+     28
+    ],
+    [
+     -37,
+     13
+    ]
+   ]
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -29,
+     16
+    ],
+    [
+     -21,
+     29
+    ]
+   ],
+   "id": "the-landing-inside-the-attackers-entry",
+   "name": "the landing inside the attackers' entry",
+   "kind": "lane",
+   "floor": 7
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -29,
+     30
+    ],
+    [
+     -21,
+     35
+    ]
+   ],
+   "id": "the-lane-low",
+   "name": "the lane, low",
+   "kind": "lane",
+   "floor": 7
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -29,
+     36
+    ],
+    [
+     -21,
+     41
+    ]
+   ],
+   "id": "the-lane-s-one-change-3-up",
+   "name": "the lane's one change, 3 up",
+   "kind": "lane",
+   "floor": 8
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -29,
+     42
+    ],
+    [
+     -21,
+     51
+    ]
+   ],
+   "id": "the-lane-high-along-the-edge",
+   "name": "the lane, high, along the edge",
+   "kind": "lane",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -29,
+     52
+    ],
+    [
+     -10,
+     60
+    ]
+   ],
+   "id": "the-turned-leg-toward-the-room",
+   "name": "the turned leg, toward the room",
+   "kind": "lane",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -20,
+     61
+    ],
+    [
+     -12,
+     63
+    ]
+   ],
+   "id": "the-crossing-over-the-turned-leg-s-south-void",
+   "name": "the crossing over the turned leg's south void",
+   "kind": "lane",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -20,
+     16
+    ],
+    [
+     -7,
+     29
+    ]
+   ],
+   "id": "the-attackers-flight",
+   "name": "the attackers' flight",
+   "kind": "stair",
+   "floor": 8
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -20,
+     64
+    ],
+    [
+     -12,
+     77
+    ]
+   ],
+   "id": "the-defenders-flight",
+   "name": "the defenders' flight",
+   "kind": "stair",
+   "floor": 11
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -7,
+     78
+    ],
+    [
+     6,
+     87
+    ]
+   ],
+   "id": "ramp",
+   "name": "the ramp from the ramp head down onto the defenders' flat place",
+   "kind": "stair",
+   "floor": 17
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -6,
+     52
+    ],
+    [
+     2,
+     60
+    ]
+   ],
+   "id": "wool-room",
+   "name": "wool room",
+   "kind": "room",
+   "floor": 10
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -9,
+     52
+    ],
+    [
+     -7,
+     60
+    ]
+   ],
+   "id": "wool-door",
+   "name": "the wool room's door through the end wall"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -20,
+     30
+    ],
+    [
+     -7,
+     37
+    ]
+   ],
+   "id": "the-wide-gap-south-of-the-attackers-flight-running-into-the-inside-void",
+   "name": "the wide gap south of the attackers' flight, running into the inside void"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -37,
+     16
+    ],
+    [
+     -30,
+     24
+    ]
+   ],
+   "id": "the-west-opening-in-line-with-the-attackers-entry",
+   "name": "the west opening in line with the attackers' entry"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -37,
+     52
+    ],
+    [
+     -30,
+     60
+    ]
+   ],
+   "id": "the-west-opening-on-the-run-s-corner-in-line-with-the-turned-leg",
+   "name": "the west opening on the run's corner, in line with the turned leg"
+  }
+ ],
+ "verdict": "proposed",
+ "drawn": "one team's half (team red); the other's places follow by rot_180 about (-0.5, -0.5)"
+}

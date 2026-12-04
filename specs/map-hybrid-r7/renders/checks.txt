@@ -1,0 +1,52 @@
+  painted path from (-5, 14) to (18, 15): 62 columns, height 12..14, biggest step 1
+  painted path from (-11, 30) to (-20, 30): 25 columns, height 15..15, biggest step 0
+  painted path from (-22, 88) to (-8, 94): 61 columns, height 24..25, biggest step 1
+painted path columns: 148
+steps of 2+ 432, steps of 4+ 15, slim strips 18, water 0
+steps apart (relief relaxed, markers left out): on designed faces 2+ 0, 4+ 0; stray 2+ 428, 4+ 11; faults (stray 4+) 11 [(-33, 79, 4), (-4, 32, 4), (-4, 33, 4), (-4, 34, 4), (-4, 35, 4), (-4, 36, 4), (-4, 37, 4), (-4, 38, 4)]; band rises over 8: none; designed columns 0
+the facing edges across the 18-block gap: 14 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 2 of 4 columns go on across
+the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-34, -9, 33, 8)]
+the road: turn per 10 blocks median 13.1 (p75 18.9, p90 22.4), changes side 3.9 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+10a the section's floor: 482 floor columns under the roof; the outline 1617 columns, its ground 26..43
+10b the void: 560 void columns
+10c the bands: 228 fill columns, 101 bedrock columns
+10d the flat roof with 2 of cover, and a lip 3 deep over each entry: 1415 roofed columns
+10e the wool room in the end wall: 81 room columns, 29 of its bedrock ring
+10f the flights: 462 flight columns
+10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut: 8 blocks laid against the faces, 219 cheek wall columns, 59 columns evened out of a run of one-block steps (the longest left 3)
+map-hybrid-r7: the system's rules, read off the bare ground
+rule                                                                                                                        | holds | reading
+----------------------------------------------------------------------------------------------------------------------------+-------+--------
+the attackers' entry: width at the wall line (lane 9, about 14)                                                             | yes   | 14..14 wide, 0 void columns across it
+the defenders' entry: width at the wall line (lane 9 or more)                                                               | yes   | 9..9 wide, 0 void columns across it
+the attackers' flight: bridges 7 or less, rises of 1, steps 2 deep                                                          | yes   | 14 to 7 along z (19, 20)..(19, 33), bridges 7 (ends 14 and 7), rises [1], step depths [1, 2, 2, 2, 2, 2, 2, 1]
+the defenders' flight: bridges 7 or less, rises of 1, steps 2 deep                                                          | yes   | 17 to 10 along x (-2, 74)..(11, 74), bridges 7 (ends 17 and 10), rises [1], step depths [1, 2, 2, 2, 2, 2, 2, 1]
+the ramp to the defenders' flat place: bridges 7 or less, rises of 1, steps 2 deep                                          | yes   | 24 to 17 along z (-8, 79)..(-8, 92), bridges 7 (ends 17 and 24), rises [1], step depths [1, 2, 2, 2, 2, 2, 2, 1]
+the two near flights (defenders, ramp) do not run the same way                                                              | yes   | falling toward (1, 0) and (0, -1)
+the defenders' entry lands on the run in front of the room, never into it                                                   | yes   | 11 run columns met by the crossing, 0 in the room or its door; the nearest 2 from the door
+the lane's surface 6 to 12 over the bedrock floor at y 0, 12 wide at most                                                   | yes   | 7..10 over y 0, 9 wide
+one height change of about 3 along the lane                                                                                 | yes   | changes [(7, 10)] along its centre line
+one flat roof height; 13 or more clear over the run's highest point                                                         | yes   | roof underside y 24 over 1415 columns, 13 clear over the run's highest floor
+lip 1, over the attackers' entry, its flight and the wide gap, wall to wall: 2 to 3 down, spanning the opening wall to wall | yes   | x 5..26, z 31..33, solid y 21..23: True; solid wall at both ends, at its height True and under it True
+lip 2, over the defenders' entry: 2 to 3 down, spanning the opening wall to wall                                            | yes   | x 9..11, z 70..78, solid y 21..23: True; solid wall at both ends, at its height True and under it True
+fill 2 at most, bedrock 1                                                                                                   | yes   | plan fill 2, bed 1, void 3
+opening x 30..36, z 59..63: starts on a wall corner or in line with an entry                                                | yes   | on the floor's corner between z 58 and 59; on the floor's corner between z 63 and 64
+opening x 30..36, z 70..78: starts on a wall corner or in line with an entry                                                | yes   | in line with the defenders' entry (z 70..78); on the floor's corner between z 69 and 70; on the floor's corner between z 78 and 79
+a flat plateau at the attackers' entry's outer end                                                                          | yes   | forecourt x 13..26, z 9..19 at [14]; meets the flight's head: True
+a flat plateau at the defenders' entry's outer end                                                                          | yes   | defenders' flat place x -12..-3, z 64..78 at [17]; meets the flight's head: True
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the attackers', east: x 27..29, z 20..30, cut from 30 to 14; laid to its line: True; outer ground within 3 of its top along 100% of it
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the attackers', west, on the wide gap's west edge: x 2..4, z 20..30, cut from 30 to 14; laid to its line: True; outer ground within 3 of its top along 91% of it
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the defenders', north: x -2..8, z 67..69, cut from 27 to 17; laid to its line: True; outer ground within 3 of its top along 100% of it
+a cheek wall beside a flight, cut into risen ground                                                                         | yes   | the defenders', south: x -2..8, z 79..81, cut from 27 to 17; laid to its line: True; outer ground within 3 of its top along 100% of it
+the wall beside the spawn's stair, a block over its top                                                                     | yes   | x -15..-13, z 64..92, top 25; the ramp's top 24; laid tops [25]
+one main road by the path method, the other paths painted; spawn and road placed after the section, off it                  | yes   | 1 road, 3 painted; road columns on the outline 0, on the entries' plateaus 0; it ends at (-23, 80), on the spawn's claim: True
+real terrain over the roof                                                                                                  | yes   | ground 26 (at (9, 67)) to 43, median 34, 18 heights; roof's cover top 26
+the lane solid to bedrock (bar the build gap)                                                                               | yes   | 0 air blocks under the surface of 804 floor columns
+the build gap open void down through the floor, no bedrock under it                                                         | yes   | 45 of 45 gap columns air from y 0 to the roof
+no bedrock under void                                                                                                       | yes   | 0 bedrock blocks at y 0 with air over them
+fill 2 at most from the hall, read off the blocks                                                                           | yes   | farthest 2 at (-37, 1, -81)
+bedrock 1 round the fill, read off the blocks                                                                               | yes   | 101 bedrock band columns, 0 not bedrock to the roof
+a walk from the spawn (-26, 25, 82) to the wool by the attackers' entry alone (drop 3 at most, the build zones bridged)     | yes   | 143 moves
+a walk from the spawn (-26, 25, 82) to the wool by the defenders' entry alone (drop 3 at most, the build zones bridged)     | yes   | 56 moves
+a walk from the spawn to the monument's flat                                                                                | yes   | 49 moves
+32 of 32 rows hold
