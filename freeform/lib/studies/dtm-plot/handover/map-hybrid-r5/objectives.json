@@ -56,7 +56,21 @@
      ],
      "width": 9,
      "height": 13,
-     "why": "the lane's mouth: the room's one way in"
+     "why": "the lane's mouth"
+    },
+    {
+     "at": [
+      -15,
+      10,
+      88
+     ],
+     "faces": [
+      1,
+      0
+     ],
+     "width": 5,
+     "height": 4,
+     "why": "the second gate, to the stair up to the spawn's side"
     }
    ]
   }
@@ -172,6 +186,19 @@
     1
    ],
    "why": "the stair's head, where the road to the stair down ends"
+  },
+  {
+   "at": [
+    4,
+    24,
+    88
+   ],
+   "place": "wool-stair-2",
+   "faces": [
+    1,
+    0
+   ],
+   "why": "the second stair's head, beside the main road below the spawn"
   }
  ],
  "bedrock_box": {
@@ -196,7 +223,8 @@
   ],
   "roof": "two blocks under the ground, at least y 24",
   "openings": [
-   "wool-gate"
+   "wool-gate",
+   "wool-gate-2"
   ]
  },
  "drawn": "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"

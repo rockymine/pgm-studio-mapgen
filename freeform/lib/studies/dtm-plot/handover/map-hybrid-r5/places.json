@@ -281,6 +281,38 @@
    ]
   },
   {
+   "id": "wool-stair-2",
+   "name": "stair up from the wool room to the spawn's side",
+   "shape": "box",
+   "kind": "stair",
+   "floor": 10,
+   "points": [
+    [
+     -10,
+     86
+    ],
+    [
+     4,
+     90
+    ]
+   ]
+  },
+  {
+   "id": "wool-gate-2",
+   "name": "the wool room's second gate",
+   "shape": "box",
+   "points": [
+    [
+     -15,
+     86
+    ],
+    [
+     -11,
+     90
+    ]
+   ]
+  },
+  {
    "id": "void-gap",
    "name": "the void gap where the ground changes to the wool section",
    "shape": "box",

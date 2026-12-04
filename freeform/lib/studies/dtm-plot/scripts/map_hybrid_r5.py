@@ -22,8 +22,10 @@ The section, in the drawn half (team red), floor block y 10 (a player stands at 
     the gate       south wall, x -27..-19, z 31..35, 6 high
     the void gap   x -30..-16, z 36..39: across the whole section, 4 long, a build zone
     the lane       x -27..-19, z 40..76 (37 long, 9 wide), void x -30..-28 and -18..-16 beside it
-    the wool room  x -30..-16, z 77..91 (15 by 15), its one way in the lane's mouth
-    the stair      x -27..-19 from the apron (z 28..30, y 10) up to the road's end at about z 22
+    the wool room  x -30..-16, z 77..91 (15 by 15): the lane's mouth on its south, a gate on its east
+    the stair      x -27..-19 from a landing at z 30 (y 10) up to the ground at the road's end, about z 24
+    the stair 2    z 86..90 from a landing at x -10 (y 10) east up to the ground below the spawn
+    the gate 2     east wall, x -15..-11, z 86..90, 4 high
     the box        walls 5 rings round the inside: fill, fill, bedrock, cover, cover
 """
 from __future__ import annotations
@@ -65,6 +67,9 @@ GAP = dict(z=(36, 39))
 ROOM = dict(x=(-30, -16), z=(77, 91))
 GATE = dict(x=(-27, -19), z=(31, 35), height=6)
 STAIR = dict(x=(-27, -19), foot=30)      # the landing's row, in front of the gate's cut
+GATE2 = dict(x=(-15, -11), z=(86, 90), height=4)   # the room's second way in, on its east side
+STAIR2 = dict(z=(86, 90), foot=-10)      # its landing's column; it climbs east toward the spawn
+GATES = (GATE, GATE2)
 RINGS = ("fill", "fill", "bedrock", "cover", "cover")
 SLAB = 4                                 # the lane's and the room's floor, blocks thick
 COVER = 2                                # ground over the roof
@@ -105,7 +110,9 @@ def board():
                     "notes": "the lane, its voids, the gap and the room as one space; walls 5 rings",
                     "outline": _poly(INSIDE), "floor": L, "height": CLEAR, "cover": COVER, "wall": len(RINGS),
                     "openings": [dict(kind="gate", side=0, at=0, width=9, height=GATE["height"], depth=0,
-                                      why="the gate from the stair")] + holes}]
+                                      why="the gate from the stair"),
+                                 dict(kind="gate", side=1, at=24, width=5, height=GATE2["height"], depth=0,
+                                      why="the room's second gate, from the stair up to the spawn's side")] + holes}]
     return b
 
 
@@ -118,6 +125,14 @@ def _rings(V):
     d = np.maximum(np.maximum(dx, dz), 0)
     d[d > len(RINGS)] = -1
     return d
+
+
+def _gate_cut(V):
+    """Each column's gate cut as (lo, hi) heights open in the wall, or None: a mask and the heights."""
+    m = np.zeros((V.nx, V.nz), np.int16)
+    for G in GATES:
+        m[_box(V, G)] = G["height"]
+    return m
 
 
 def _box(V, r):
@@ -151,13 +166,13 @@ def outer_cover(V, st, roof):
     ring = _rings(V)
     want = ndi.grey_dilation(np.where(ring == 3, roof, -1), size=(5, 5)) + 1
     laid = 0
-    gate = _box(V, dict(x=GATE["x"], z=GATE["z"]))
+    gate = _gate_cut(V)
     for i, k in np.argwhere((ring >= 4) & (want > 0)):
         col = V.a[i, :, k]
         short = col[:want[i, k] + 1] == A.AIR
         short[:1] = False
         if gate[i, k]:                                       # the gate's cut stays open
-            short[L + 1:L + 1 + GATE["height"]] = False
+            short[L + 1:L + 1 + gate[i, k]] = False
         laid += int(short.sum())
         col[:want[i, k] + 1][short] = A.TERRAIN
         st[i, :want[i, k] + 1, k][short] = STAGE_ID["space"]
@@ -229,20 +244,42 @@ def step_stair(V, st):
     return rows
 
 
+def step_stair2(V, st):
+    """10c, the second stair: from a landing at the room's floor in front of its east gate, a block up a column
+    eastward until it meets the ground, 5 wide, open to the sky. Returns the columns as (x, y)."""
+    z0, z1 = STAIR2["z"]
+    x, y = STAIR2["foot"], L
+    top = _top(V.a)
+    cols = []
+    while True:
+        i = x - V.x0
+        k0, k1 = z0 - V.z0, z1 - V.z0 + 1
+        ground = int(np.median(top[i, k0:k1]))
+        V.a[i, :y + 1, k0:k1] = np.where(V.a[i, :y + 1, k0:k1] == A.AIR, A.TERRAIN, V.a[i, :y + 1, k0:k1])
+        st[i, :y + 1, k0:k1][st[i, :y + 1, k0:k1] == 0] = STAGE_ID["stair"]
+        V.a[i, y + 1:, k0:k1] = A.AIR
+        st[i, y + 1:, k0:k1] = 0
+        cols.append((x, y))
+        if y >= ground:
+            break
+        x, y = x + 1, y + 1
+    return cols
+
+
 def step_bedrock(V, st, extra):
     """10d: the bedrock box. The middle ring of the wall bedrock from y 1 to its roof, the roof bedrock over the
     inside and the two fill rings, the fill rings stone to their roofs; the gate's cut left open. Returns the
     bedrock count."""
     ring = _rings(V)
     roof = roofs(V)
-    gate = _box(V, dict(x=GATE["x"], z=GATE["z"]))
+    gate = _gate_cut(V)
     for i, k in np.argwhere((ring >= 0) & (ring <= 3)):
         r = roof[i, k]
         col = V.a[i, :, k]
         if ring[i, k] in (1, 2, 3):                          # the wall: solid from 1 to the roof, bar the gate's cut
             keep = np.zeros(V.ny, bool)
             if gate[i, k]:
-                keep[L + 1:L + 1 + GATE["height"]] = True
+                keep[L + 1:L + 1 + gate[i, k]] = True
             fill = (np.arange(V.ny) >= 1) & (np.arange(V.ny) <= r) & ~keep
             col[fill & (col == A.AIR)] = A.TERRAIN
             st[i, :, k][fill & (st[i, :, k] == 0)] = STAGE_ID["space"]
@@ -277,7 +314,7 @@ def bare(built, a, extra):
     return ids, dat
 
 
-def place_marks(built, ids, dat, st_rows):
+def place_marks(built, ids, dat, st_rows, cols2=()):
     """1b: the wool section's places marked at their heights in wool over the first step's blocks: the box's
     outline (white), the gap (black), the lane (lime), its voids (light blue), the room (yellow), the stair
     (orange), the gate (red). Both halves."""
@@ -292,15 +329,18 @@ def place_marks(built, ids, dat, st_rows):
             if edge:
                 marks.append((x, L + CLEAR + 1, z, 0))
     for r, colour in ((dict(x=INSIDE["x"], z=GAP["z"]), 15), (LANE, 5), (ROOM, 4),
-                      (dict(x=GATE["x"], z=GATE["z"]), 14)):
+                      (dict(x=GATE["x"], z=GATE["z"]), 14), (dict(x=GATE2["x"], z=GATE2["z"]), 14)):
         for x in range(r["x"][0], r["x"][1] + 1):
             for z in range(r["z"][0], r["z"][1] + 1):
                 marks.append((x, L, z, colour))
     for x in list(range(INSIDE["x"][0], LANE["x"][0])) + list(range(LANE["x"][1] + 1, INSIDE["x"][1] + 1)):
         for z in range(GAP["z"][1] + 1, LANE["z"][1] + 1):
-            marks.append((x, 1, z, 3))
+            marks.append((x, L, z, 3))
     for z, y in st_rows:
         for x in range(STAIR["x"][0], STAIR["x"][1] + 1):
+            marks.append((x, y, z, 1))
+    for x, y in cols2:
+        for z in range(STAIR2["z"][0], STAIR2["z"][1] + 1):
             marks.append((x, y, z, 1))
     for x, y, z, c in marks:
         for px, pz in [(x, z)] + ([tuple(map(int, p)) for p in S.images_of(x, z)] if S else []):
@@ -310,14 +350,16 @@ def place_marks(built, ids, dat, st_rows):
     return out_i, out_d
 
 
-def entrance_marks(built, ids, dat, head):
-    """11: the stair's head marked with a ring of gold on the ground round it, both halves, over the markers."""
+def entrance_marks(built, ids, dat, head, head2):
+    """11: each stair's head marked with a line of gold on the ground across it, both halves, over the markers."""
     out_i, out_d = ids.copy(), dat.copy()
     z, y = head
     x0, z0 = HO.origin_of(built)
     S = built.sym
-    for x in range(STAIR["x"][0] - 1, STAIR["x"][1] + 2):
-        for zz in (z - 1,):
+    line = [(x, z - 1) for x in range(STAIR["x"][0] - 1, STAIR["x"][1] + 2)]
+    line += [(head2[0] + 1, zz) for zz in range(STAIR2["z"][0] - 1, STAIR2["z"][1] + 2)]
+    for x, zz in line:
+        if True:
             for px, pz in [(x, zz)] + ([tuple(map(int, p)) for p in S.images_of(x, zz)] if S else []):
                 i, k = px - x0, pz - z0
                 col = ids[i, :, k]
@@ -379,11 +421,7 @@ def checks(built, ids, rows):
     bed = ids == 7                                           # the inside is what lies under each column's roof
     roof_y = np.where(bed.any(axis=1), ids.shape[1] - 1 - np.argmax(bed[:, ::-1, :], axis=1), -1)
     inside_m &= np.arange(ids.shape[1])[None, :, None] < roof_y[:, None, :]
-    gate_m = np.zeros(ids.shape, bool)
-    for px in range(GATE["x"][0], GATE["x"][1] + 1):
-        for pz in range(GATE["z"][0], GATE["z"][1] + 1):
-            for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
-                gate_m[I(qx), L + 1:L + 1 + GATE["height"], K(qz)] = True
+    gate_m = gate_cells(built, ids.shape, GATES)
     for shut in (True, False):
         reach = flood((air & ~gate_m) if shut else air, seeds_of(air))
         n = int((reach & inside_m).sum())
@@ -416,6 +454,18 @@ def checks(built, ids, rows):
     return lines
 
 
+def gate_cells(built, shape, gates):
+    """The gates' cuts as a mask over the whole board's blocks, both halves."""
+    x0, z0 = HO.origin_of(built)
+    m = np.zeros(shape, bool)
+    for G in gates:
+        for px in range(G["x"][0], G["x"][1] + 1):
+            for pz in range(G["z"][0], G["z"][1] + 1):
+                for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
+                    m[qx - x0, L + 1:L + 1 + G["height"], qz - z0] = True
+    return m
+
+
 def roofs_of_world(built, ids):
     x0, z0 = HO.origin_of(built)
     gaps, roofs_open = [], []
@@ -426,8 +476,10 @@ def roofs_of_world(built, ids):
             b = np.nonzero(col == 7)[0]
             if d == 3:
                 r = b.max() if len(b) else -1
-                gate = GATE["x"][0] <= x <= GATE["x"][1] and GATE["z"][0] <= z <= GATE["z"][1]
-                want = set(range(1, r + 1)) - (set(range(L + 1, L + 1 + GATE["height"])) if gate else set())
+                want = set(range(1, r + 1))
+                for G in GATES:
+                    if G["x"][0] <= x <= G["x"][1] and G["z"][0] <= z <= G["z"][1]:
+                        want -= set(range(L + 1, L + 1 + G["height"]))
                 if r < 0 or not want <= set(b.tolist()):
                     gaps.append((x, z))
             elif not len(b):
@@ -493,10 +545,20 @@ def walks(built, ids, rows):
            f"  to the stair's head ({hx}, {hy + 1}, {hz}): {near(d, hx, hz, hy + 1)} moves",
            f"  to the gate's foot ({hx}, {L + 1}, {GATE['z'][1]}): {near(d, hx, GATE['z'][1], L + 1)} moves",
            f"  to the lane's start ({hx}, {L + 1}, {LANE['z'][0]}): {near(d, hx, LANE['z'][0], L + 1)} moves "
-           f"(unbridged {near(plain, hx, LANE['z'][0], L + 1)}: the gap is 4 long)",
+           f"(unbridged {near(plain, hx, LANE['z'][0], L + 1)}: the gap is 4 long, so unbridged it is reached back from the room)",
            f"  to the wool room's middle ({rx}, {L + 1}, {rz}): {near(d, rx, rz, L + 1)} moves"]
     ex, ez = -1 - rx, -1 - rz
     out.append(f"  to the enemy's wool room ({ex}, {L + 1}, {ez}), across the teams' gap: {near(d, ex, ez, L + 1)} moves")
+    shut = ids.copy()
+    shut[gate_cells(built, ids.shape, (GATE2,))] = 1
+    d2 = walk(shut, start, x0, z0, rules)
+    out.append(f"  to the wool room's middle with its second gate shut, by the stair, the gap and the lane alone: "
+               f"{near(d2, rx, rz, L + 1)} moves")
+    foe = [(-1 - sxp, top(-1 - sxp, -1 - szp), -1 - szp)]
+    df = walk(ids, foe, x0, z0, rules)
+    df2 = walk(shut, foe, x0, z0, rules)
+    out.append(f"from the enemy's spawn {foe[0]} to this wool room: {near(df, rx, rz, L + 1)} moves; by the lane alone "
+               f"{near(df2, rx, rz, L + 1)}")
     return out
 
 
@@ -530,7 +592,10 @@ def build(handover_dirs=(), version=None):
     rows = step_stair(V, st)
     lines.append(f"10c the stair: {len(rows)} rows from z {rows[0][0]} (stand at {rows[0][1] + 1}) to z {rows[-1][0]} "
                  f"(stand at {rows[-1][1] + 1}), x {STAIR['x']}")
-    mine.append(("10c the stair down from the road's end to the gate", V.a.copy(), st.copy(), extra.copy()))
+    cols2 = step_stair2(V, st)
+    lines.append(f"10c the second stair: {len(cols2)} columns from x {cols2[0][0]} (stand at {cols2[0][1] + 1}) to x "
+                 f"{cols2[-1][0]} (stand at {cols2[-1][1] + 1}), z {STAIR2['z']}")
+    mine.append(("10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side", V.a.copy(), st.copy(), extra.copy()))
     nb = step_bedrock(V, st, extra)
     lines.append(f"10d the bedrock box: {nb} blocks of bedrock (one half)")
     mine.append(("10d the bedrock box: walls, roof, fill inside, cover outside", V.a.copy(), st.copy(), extra.copy()))
@@ -549,7 +614,7 @@ def build(handover_dirs=(), version=None):
         ids, dat = coloured(built, a_, st_, np.zeros(a_.shape, np.uint8))
         steps.append(HO.step(nm, ids, dat, "ground"))
         if j == 0:
-            mi, md = place_marks(built, ids, dat, rows)
+            mi, md = place_marks(built, ids, dat, rows, cols2)
             steps.append(HO.step("1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair",
                                  mi, md, "marks"))
     steps[3]["kind"] = "marks"                              # 3: the first pass's clicks lay nothing
@@ -557,13 +622,13 @@ def build(handover_dirs=(), version=None):
         ids, dat = coloured(built, a_, st_, ex_)
         steps.append(HO.step(nm, ids, dat, "ground"))
     ids, dat = coloured(built, with_marks, st, extra)
-    ids, dat = entrance_marks(built, ids, dat, rows[-1])
+    ids, dat = entrance_marks(built, ids, dat, rows[-1], cols2[-1])
     steps.append(HO.step("11 the spawn, the monument and the stair's head marked", ids, dat, "marks"))
     bids, bdat = bare(built, fin, extra)
     steps.append(HO.step("12 the bare ground the build stands on", bids, bdat, "ground"))
     lines += checks(built, bids, rows)
 
-    places, objectives = handover_docs(built, rows)
+    places, objectives = handover_docs(built, rows, cols2)
     targets = [os.path.join(HANDOVER, NAME)] + list(handover_dirs)
     for t in targets:
         g = HO.write(t, built, steps, places, objectives, name=NAME, version=version)
@@ -579,9 +644,10 @@ def build(handover_dirs=(), version=None):
     return built, steps
 
 
-def handover_docs(built, rows):
+def handover_docs(built, rows, cols2):
     bd = built.board
     hz, hy = rows[-1]
+    h2x, h2y = cols2[-1]
     extra = [
         dict(id="spawn-flat", name="the spawn's flat", shape="point", points=[[14.0, 88.0, 24.0]]),
         dict(id="wool-section", name="the wool section: its bedrock box", shape="box", kind="hall", floor=L,
@@ -590,6 +656,10 @@ def handover_docs(built, rows):
              points=[[STAIR["x"][0], hz], [STAIR["x"][1], STAIR["foot"] + 3]]),
         dict(id="wool-gate", name="the gate into the wool section", shape="box",
              points=[[GATE["x"][0], GATE["z"][0]], [GATE["x"][1], GATE["z"][1]]]),
+        dict(id="wool-stair-2", name="stair up from the wool room to the spawn's side", shape="box", kind="stair",
+             floor=L, points=[[STAIR2["foot"], STAIR2["z"][0]], [h2x, STAIR2["z"][1]]]),
+        dict(id="wool-gate-2", name="the wool room's second gate", shape="box",
+             points=[[GATE2["x"][0], GATE2["z"][0]], [GATE2["x"][1], GATE2["z"][1]]]),
         dict(id="void-gap", name="the void gap where the ground changes to the wool section", shape="box",
              points=[[INSIDE["x"][0], GAP["z"][0]], [INSIDE["x"][1], GAP["z"][1]]]),
         dict(id="wool-lane", name="wool lane", shape="box", kind="lane", floor=L,
@@ -622,9 +692,14 @@ def handover_docs(built, rows):
                        room_box=[[ROOM["x"][0], L, ROOM["z"][0]], [ROOM["x"][1], L + CLEAR + 1, ROOM["z"][1]]],
                        doors=[dict(at=[(LANE["x"][0] + LANE["x"][1]) // 2, L, ROOM["z"][0]], faces=[0, -1],
                                    width=LANE["x"][1] - LANE["x"][0] + 1, height=CLEAR,
-                                   why="the lane's mouth: the room's one way in")])]
+                                   why="the lane's mouth"),
+                              dict(at=[GATE2["x"][0], L, (GATE2["z"][0] + GATE2["z"][1]) // 2], faces=[1, 0],
+                                   width=GATE2["z"][1] - GATE2["z"][0] + 1, height=GATE2["height"],
+                                   why="the second gate, to the stair up to the spawn's side")])]
     O["entrances"] = [dict(at=[(STAIR["x"][0] + STAIR["x"][1]) // 2, hy, hz], place="wool-stair", faces=[0, 1],
-                           why="the stair's head, where the road to the stair down ends")]
+                           why="the stair's head, where the road to the stair down ends"),
+                      dict(at=[h2x, h2y, (STAIR2["z"][0] + STAIR2["z"][1]) // 2], place="wool-stair-2", faces=[1, 0],
+                           why="the second stair's head, beside the main road below the spawn")]
     O["build_zones"] = [dict(box=[[MID_BUILD[0], -g], [MID_BUILD[1], g - 1]], over="void",
                              why="the middle third of the gap between the teams"),
                         dict(box=[[INSIDE["x"][0], GAP["z"][0]], [INSIDE["x"][1], GAP["z"][1]]], over="void",
@@ -636,7 +711,7 @@ def handover_docs(built, rows):
                  dict(box=[[LANE["x"][1] + 1, LANE["z"][0]], [INSIDE["x"][1], LANE["z"][1]]], why="beside the lane, east")]
     O["bedrock_box"] = dict(inside=[[INSIDE["x"][0], L, INSIDE["z"][0]], [INSIDE["x"][1], None, INSIDE["z"][1]]],
                             rings=list(RINGS), roof="two blocks under the ground, at least y %d" % (L + CLEAR + 1),
-                            openings=["wool-gate"])
+                            openings=["wool-gate", "wool-gate-2"])
     O["drawn"] = "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"
     return P, O
 
@@ -651,7 +726,7 @@ def renders(built, steps, mine, out, rows):
         top_map(a, os.path.join(out, f"{nm.split()[0]}-map.png"), f"{bd['name']}, {nm}", [], X0, Z0,
                 bd["box"]["floor"])
     x0, z0 = HO.origin_of(built)
-    sec = (INSIDE["x"][0] - 8, INSIDE["z"][0] - 18, INSIDE["x"][1] + 8, INSIDE["z"][1] + 6)
+    sec = (max(INSIDE["x"][0] - 8, x0), INSIDE["z"][0] - 18, INSIDE["x"][1] + 24, INSIDE["z"][1] + 6)
     for s in steps:
         stem = s["name"].split()[0]
         ids8 = np.minimum(s["ids"], 255).astype(np.uint8)

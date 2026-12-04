@@ -583,6 +583,15 @@
      "why": "the gate from the stair"
     },
     {
+     "kind": "gate",
+     "side": 1,
+     "at": 24,
+     "width": 5,
+     "height": 4,
+     "depth": 0,
+     "why": "the room's second gate, from the stair up to the spawn's side"
+    },
+    {
      "kind": "hole",
      "outline": [
       [

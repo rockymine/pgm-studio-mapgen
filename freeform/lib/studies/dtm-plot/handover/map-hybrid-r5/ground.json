@@ -154,7 +154,7 @@
    "kind": "ground"
   },
   {
-   "name": "10c the stair down from the road's end to the gate",
+   "name": "10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side",
    "file": "step-12.bin.gz",
    "kind": "ground"
   },
@@ -173,5 +173,6 @@
    "file": "step-15.bin.gz",
    "kind": "ground"
   }
- ]
+ ],
+ "version": "2: the room's second gate and stair to the spawn's side"
 }
