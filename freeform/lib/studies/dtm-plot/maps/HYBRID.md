@@ -241,7 +241,7 @@ is the top block a player stands on, all of it in team red's half; team blue's i
 
 | place | where | what it is |
 |---|---|---|
-| the forecourt | x -36..-4, z 9..19, and x -36..-28, z 20..30 | a flat at y 14 in front of the north face, out to the map's edge |
+| the forecourt | x -27..-14, z 9..19 | a plateau at y 14, the flight's width, 11 deep north of its head; natural ground round it |
 | the attackers' flight | x -27..-14, z 20..33 | 14 wide, from 14 at its head down to 8, steps 2 deep, then the landing |
 | the landing | x -27..-14, z 34..43 | y 7, inside the entry |
 | the wide gap | x -13..-6, z 20..46 | void to the bottom beside the flight, open to the sky outside, into the inside void |
@@ -251,7 +251,8 @@ is the top block a player stands on, all of it in team red's half; team blue's i
 | the wool room | x -27..-19, z 84..92 | floor 10, 6 clear, its own bedrock box; the wool at (-23, 11, 90) |
 | the door | x -27..-19, z 81..83 | the lane's width, 6 high, through the end wall |
 | the west openings | x -37..-31, z 44..52 and z 62..70 | void out to the map's edge under the roof; the pillar between on a bedrock core x -37..-34, z 56..58 |
-| the roof | every roofed column | bedrock at y 24, cover 25..26, a block of ground at 27; lips y 21..23 over each entry |
+| the roof | every roofed column | bedrock at y 24, cover 25..26, the hill over it from 26 to 43; lips y 21..23 over each entry |
+| the cheek walls | x -30..-28, z 20..30; x -9..1, z 59..61 and 71..73 | structure, red in the pictures, stone in the bare step, no bedrock |
 | the defenders' flat place | x 2..11, z 59..73 | a flat at 17; the wall at x 12 rises to the spawn's level, 24 |
 | the ramp | x 2..10, z 74..87 | down from 24 at the spawn's level to 18, running north, onto the flat place |
 | the spawn | (22, 89), flat at 24 | moved to the south-east, beside the ramp's head |
@@ -269,25 +270,34 @@ masks match the eighth drawn plan block for block: floor 849, void 543, fill 248
 
 **The roof spans the band across the run's axis in every row, and the outline pushes its notches out.** A notch no
 deeper than the wall is pushed out until no face moves, which leaves an L: x -37..-3 over z 31..49 and x -37..-10
-over z 50..83. The outline stands solid to 27, so the box reads as one block in the land.
+over z 50..83. The outline stands solid up to the land the build laid over it and never under the roof's cover.
 
 **Steps 10a to 10g lay it in the order the system derives it.** 10a the floor in the block the outline stands
 for, 10b the void, 10c the bands, 10d the roof and the lips, 10e the room, 10f the flights and the ramp, cut open
 to the sky outside the roof, and 10g shapes the ground outside.
 
-**Step 10g lofts the ground up to the hidden faces.** It reaches 27 at the east and south faces, a block lower a
-block out, never over what a flat, the road, a painted path, a flight or a void allows. It stands the cheek walls
-at z 59..61 and 71..73, x -9..1, their tops cut from 27 at the face to 17 at the flight's head.
+**The land over and round the section is the land's own.** Crests raise a hill over the roof from its north-west
+corner to the west mountain, a shoulder east of the wide gap with a foot that falls to the road as a steep bank,
+land against the east face south of the defenders' flight, and ground west of the attackers' flight rising to the
+north face. The mesh lays them with the rest, and 10a keeps what it laid over the outline, raising it to the
+roof's cover where it is lower and a block or two proud along the north face's first two rows.
+
+**Step 10g stands the cheek walls and evens the ground near the outline.** The cheeks are x -30..-28, z 20..30, cut
+from 27 at the face to 14 at the flight's head, and x -9..1 at z 59..61 and 71..73, cut from 27 to 17. Where the
+land comes to a hidden face lower than its top, it is raised there as a steep, irregular cut; this run raised
+none, because the hill and the land beside it meet as one. In every run of 4 or more one-block steps within 12 of
+the outline, every third column takes its neighbour's height, so an even slope becomes an uneven one.
 
 **One road is laid by the path method, and three paths are painted.** The main road runs from the gap's edge east
 of the section, along the top of the wall at the spawn's level, onto the spawn's flat. The painted paths run from
-it across the forecourt to the attackers' flight's head, from it onto the monument's plate, and from the spawn to
+it across the natural ground north of the section onto the forecourt plateau, from it onto the monument's plate, and from the spawn to
 the ramp's head.
 
-**The hand-over is the whole board after every step, version 8.** Its nineteen steps are the package's 1 to 8b, a
+**The hand-over is the whole board after every step, version 9.** Its nineteen steps are the package's 1 to 8b, a
 marks step 1b that draws the plan in wool at its heights, 10a to 10g, a marks step 11 with the spawn, the monument,
-a gold line at each flight's head and the wool, and step 12, the bare ground the studio stands on. The bare ground
-holds stone, water and bedrock only. Places and objectives are team red's half.
+a gold line across each flight's head and a red wool on a gold block at the wool's place, and step 12, the bare ground the studio stands on. The bare ground
+holds stone, water and bedrock only. Only step 11 carries those marks; the pictures of the finished ground are
+drawn from 10g. Places and objectives are team red's half.
 
 **The package's steps carry their own marks as wool.** A flat's frame points are pink, the first pass's clicks
 white and yellow, the crests' points light grey and the mesh's points orange, each a block over its height.
@@ -307,17 +317,21 @@ white and yellow, the crests' points light grey and the mesh's points orange, ea
 | clear height over the lane, 333 columns | least 13 at (-27, 10, 54), most 16 at (-19, 7, 49) |
 | fill under the roof | no stone block farther than 2 from the hall's air or floor |
 | the hidden faces | 0 of 80 columns a block outside the east and south faces below y 25 |
+| one-block steps in a row within 12 of the outline | the longest run is 3, from (4, 35) to (7, 35) |
+| the ground over the roof | least 26 at (-37, 41), most 43 at (-35, 63), median 34 |
+| the forecourt plateau | x -27..-14, z 9..19, 14 by 11, every column at 14 |
+| the land east of the wide gap, x -5..10, z 20..46 | least 12 at (-5, 20), median 18, most 30 |
 | bedrock at y 0 with air over it; block 36 | 0 columns; 0 blocks |
-| the spawn to the wool; by the attackers' entry; by the defenders' | 67; 148; 67 moves |
-| the middle to the wool; by the attackers' entry; by the defenders' | 90; 90; 91 moves |
-| the enemy's spawn to this wool | 179 moves, by the attackers' entry too |
-| the spawn to the monument's flat; the middle to it | 38; 45 moves |
+| the spawn to the wool; by the attackers' entry; by the defenders' | 67; 150; 67 moves |
+| the middle to the wool; by the attackers' entry; by the defenders' | 90; 90; 94 moves |
+| the enemy's spawn to this wool | 180 moves, by the attackers' entry too |
+| the spawn to the monument's flat; the middle to it | 39; 48 moves |
 | the main road | ends at block (20, 24, 88) on the spawn's protection; 0 columns in the outline or on the two flat places |
 
 **The walks drop at most 3 and bridge one build zone.** It is the middle third of the gap between the teams,
 x -16..15, as the ruling that the middle is not all build zone has it.
 
 **What the board does not do.** The forecourt is 11 deep, short of the flight's 14, because the land begins at
-z 9 behind the gap between the teams. The ground against the east and south faces falls a block a block, which
-reads as terraces, and the ground over the roof is one level plate at 27. Nothing is dressed and no tree is placed,
+z 9 behind the gap between the teams. The hill over the roof stands up to 19 over it at the map's west edge, a
+sheer face over the two openings. Nothing is dressed and no tree is placed,
 which is the author's ruling for this review.

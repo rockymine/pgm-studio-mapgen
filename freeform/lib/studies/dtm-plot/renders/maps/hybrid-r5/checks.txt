@@ -1,35 +1,39 @@
-  painted path from (2, 15) to (-20, 19): 71 columns, height 12..14, biggest step 1
+  painted path from (2, 15) to (-20, 15): 64 columns, height 12..14, biggest step 1
   painted path from (12, 48) to (20, 48): 21 columns, height 19..20, biggest step 1
   painted path from (20, 90) to (6, 88): 55 columns, height 24..24, biggest step 0
-painted path columns: 147
-steps of 2+ 94, steps of 4+ 31, slim strips 4, water 47
-steps apart (relief relaxed, markers left out): on designed faces 2+ 0, 4+ 0; stray 2+ 90, 4+ 27; faults (stray 4+) 27 [(11, 61, 7), (11, 62, 7), (11, 63, 7), (11, 64, 7), (11, 65, 7), (11, 66, 7), (11, 67, 7), (11, 68, 7)]; band rises over 8: none; designed columns 0
-the facing edges across the 18-block gap: 32 places differ from their turned copy by 1+, 5 by 2+, worst 2; the road: 4 of 4 columns go on across
+painted path columns: 140
+steps of 2+ 366, steps of 4+ 47, slim strips 20, water 47
+steps apart (relief relaxed, markers left out): on designed faces 2+ 0, 4+ 0; stray 2+ 362, 4+ 43; faults (stray 4+) 43 [(-3, 23, 8), (11, 61, 7), (11, 62, 7), (11, 63, 7), (11, 64, 7), (11, 65, 7), (11, 66, 7), (11, 67, 7)]; band rises over 8: none; designed columns 0
+the facing edges across the 18-block gap: 28 places differ from their turned copy by 1+, 0 by 2+, worst 1; the road: 4 of 4 columns go on across
 the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-34, -9, 33, 8)]
 the road: turn per 10 blocks median 9.4 (p75 13.9, p90 16.4), changes side 3.6 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
-10a the section's floor: 527 floor columns under the roof; the outline 1617 columns
+10a the section's floor: 527 floor columns under the roof; the outline 1617 columns, its ground 26..43
 10b the void: 543 void columns
 10c the bands: 228 fill columns, 108 bedrock columns
 10d the flat roof at y 24 with 2 of cover, and a lip 3 deep over each entry: 1450 roofed columns
 10e the wool room in the end wall: 81 room columns, 29 of its bedrock ring
 10f the flights: 448 flight columns
-10g the ground lofted against the hidden faces, and the cheek walls beside the defenders' flight: 1938 blocks laid against the faces, 66 cheek wall columns
+10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut: 0 blocks laid against the faces, 99 cheek wall columns, 71 columns evened out of a run of one-block steps (the longest left 3)
 the attackers' entry at the wall line (z 31..33): floor width least 14 (at z 31), most 14; void across it: 0 columns
 the defenders' entry at the wall line (x -12..-10): floor width least 9 (at x -12), most 9; void across it: 0 columns
 the attackers' flight, along z 20..33 at x -21: heights 14..7, bridges 7 (at most 7), rises [1], step depths [2, 2, 2, 2, 2, 2] between a head of 1 and a foot of 1
 the defenders' flight, along x -12..1 at z 66: heights 10..17, bridges 7 (at most 7), rises [1], step depths [2, 2, 2, 2, 2, 2] between a head of 1 and a foot of 1
 the ramp to the defenders' flat place, along z 74..87 at x 6: heights 17..24, bridges 7 (at most 7), rises [1], step depths [2, 2, 2, 2, 2, 2] between a head of 1 and a foot of 1
 the floor solid to the bottom: 0 air blocks under the surface of 1914 floor columns (the lane, the landing, the crossing, the flights, the door and the room, both halves)
-the roof over 1450 roofed columns: bedrock at y 24 in 1450; ground over it: least 3 blocks (at (-37, 41)), most 3
+the roof over 1450 roofed columns: bedrock at y 24 in 1450; ground over it: least 2 blocks (at (-37, 41)), most 19
 the clear height over the lane, 333 columns: least 13 (at (-27, 10, 54)), most 16 (at (-19, 7, 49))
 the fill under the roof, 11408 stone blocks neither floor nor bedrock: the farthest lies 2 from the hall's air or floor (at (-37, 1, 42); at most 2)
 the hidden faces: 80 columns a block outside the outline (bar the north face's front, the flights, the voids and the map's edge), 0 with ground below y 25
+one-block steps in a row, along x or z, within 12 of the outline (flights, ramp, cheek walls and voids left out): the longest run is 3, from (4, 35) to (7, 35) (fewer than 4 wanted)
+the ground over the roof: least 26 at (-37, 41), most 43 at (-35, 63), median 34
+the forecourt plateau x -27..-14, z 9..19 (14 by 11): ground [14]
+the land east of the wide gap, x -5..10, z 20..46 outside the outline: least ground 12 at (-5, 20), median 18, most 30
 no bedrock under void: bedrock at y 0 in 11400 columns, 0 of them with air over them
 block 36 on the whole board: 0
 walks on foot, dropping at most 3, the middle third of the teams' gap bridged:
-  from the spawn (22, 25, 89): to the monument's flat 38; to the wool 67; by the attackers' entry alone 148; by the defenders' entry alone 67 moves
-  from the middle (0, 13, 9): to the monument's flat 45; to the wool 90; by the attackers' entry alone 90; by the defenders' entry alone 91 moves
-  from the enemy's spawn (-23, 25, -90): to this wool 179 moves, by the attackers' entry alone 179
+  from the spawn (22, 25, 89): to the monument's flat 39; to the wool 67; by the attackers' entry alone 150; by the defenders' entry alone 67 moves
+  from the middle (0, 13, 9): to the monument's flat 48; to the wool 90; by the attackers' entry alone 90; by the defenders' entry alone 94 moves
+  from the enemy's spawn (-23, 25, -90): to this wool 180 moves, by the attackers' entry alone 180
 the main road ends at block (20, 24, 88): on the spawn's claimed ground (x 19..27, z 86..94)
 the main road on the section's outline: 0 columns
 the main road on the forecourt and the defenders' flat place: 0 columns

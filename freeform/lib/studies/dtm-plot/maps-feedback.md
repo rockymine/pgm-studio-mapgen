@@ -152,6 +152,22 @@ Settled on a drawn plan of one section, draft by draft, on 4 December. The words
   can drop ends it.
 - **The spawn, the main road and the painted paths are placed after the section and reach each flat place.**
 - **A void hole outside the section is a separate decision.**
+- **The land over the roof is real terrain.** It is made by the steps that make the rest of the land, flats,
+  crests and the mesh, with relief, and it may stand well above the roof; the roof's cover is only its least height.
+- **At the north face the ground stands a block or two proud over the face's top edge.** As ground does over a cut,
+  so the face does not end in a clean box edge.
+- **Where the land meets a hidden face it is a steep cut or one hill.** Near vertical, or a steep cliff with some
+  irregularity, or land that is high there because the land over the roof and beside it are one hill; never a
+  regular terrace of one block per block.
+- **The structural outline is read like a path's edge.** The land comes to it at the height it needs, by its own
+  shape.
+- **Land lies east of the attackers' wide gap.** It rises toward the section's north-east corner and the east face.
+- **The attackers' flat place is a plateau, not a flattened field.** It is the flight's width and about its length
+  north of the head, as deep as the land allows; the rest of the land north of the section undulates, and a painted
+  path crosses it to the plateau.
+- **West of the attackers' flight the ground rises to meet the wall, behind a cheek wall.** The cheek runs along the
+  flight's west side outside the building, its top cut from the face's height down to the flight's head.
+- **A cheek wall is structure, not terrain.** It has its own material, and no bedrock.
 
 ## CTW
 

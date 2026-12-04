@@ -19,8 +19,9 @@ once. The end wall across the run's end is the same two bands, lining then bedro
 **The roof spans the band across the run's axis in every row, so it leaves no bay.** The structural outline is that
 roof with its notches on the edge side pushed out to the edge: a few straight faces the ground is shaped against.
 
-**The ground over the roof is level.** The outline stands solid to `ground`, the roof's cover and whatever the plan
-lays over it, so the box reads as one block in the land and the ground outside is lofted up to it.
+**The ground over the roof is the land's own.** The outline stands solid up to the land the build laid over it,
+never under the roof's cover, and a block or two proud over the north face's edge; where the land beside a hidden
+face comes to it lower, it meets the face as a steep, irregular cut.
 
 **A column of the section is one of five things, and its blocks follow from which.** Floor stands solid from the
 bottom to its surface with the hall's air over it to the roof's underside; void is air from the bottom to the
@@ -156,16 +157,18 @@ class Section:
         return [(int(i) + self.x0, int(k) + self.z0) for i, k in np.argwhere(m)]
 
     def parts(self, ny):
-        """Each block of the section by what it is, for the pictures: 1 floor, 2 fill, 3 the ground over the roof,
-        4 a lip, 5 the room's floor; 0 elsewhere. An (nx, ny, nz) array over the drawn half."""
+        """Each block of the section by what it is, for the pictures: 1 floor, 2 fill, 3 the roof's cover, 4 a lip,
+        5 the room's floor, 6 a cheek wall; 0 elsewhere. An (nx, ny, nz) array over the drawn half."""
         out = np.zeros((self.nx, ny, self.nz), np.uint8)
         for i, k in np.argwhere(self.floor & ~self.flight):
             out[i, :int(self.H[i, k]) + 1, k] = 1
         for m in (self.fill, self.end_fill):
             out[:, :self.roof_y, :][np.broadcast_to(m[:, None, :], (self.nx, self.roof_y, self.nz))] = 2
-        top = int(self.p.get("ground", self.roof_y + self.cover))
-        out[:, self.roof_y + 1:top + 1, :][np.broadcast_to(self.outline[:, None, :],
-                                                            (self.nx, top - self.roof_y, self.nz))] = 3
+        out[:, self.roof_y + 1:self.roof_y + self.cover + 1, :][np.broadcast_to(
+            self.roofed[:, None, :], (self.nx, self.cover, self.nz))] = 3
+        for c in self.p.get("cheeks", []):
+            for i, k in np.argwhere(self.M(c)):
+                out[i, :self.cheek_top(c, i + self.x0, k + self.z0) + 1, k] = 6
         n = self.p.get("lip", 3)
         for lip in self.lips:
             out[:, self.roof_y - n:self.roof_y, :][np.broadcast_to(lip[:, None, :], (self.nx, n, self.nz))] = 4
@@ -181,17 +184,26 @@ class Section:
         st[i, lo:hi + 1, k] = STAGE_ID[stage] if solid else 0
 
     def lay_floor(self, V, st, extra):
-        """The block the outline stands for, solid from the bottom to the ground over the roof (`ground`, the roof's
-        cover by default) with nothing over it, then the floor of the run, the landing and the crossing with the
-        hall's air over it to the roof's underside. Returns the floor columns."""
-        top = int(self.p.get("ground", self.roof_y + self.cover))
+        """The block the outline stands for, solid from the bottom up to the land the build laid over it and never
+        under the roof's cover (`ground`, the least height of the ground over the roof); along the north face (the
+        rows the plan names `proud`) a block or two more, so the ground stands proud over the face's edge. Then the
+        floor of the run, the landing and the crossing with the hall's air over it to the roof's underside. Returns
+        (floor columns, least and most ground height over the outline)."""
+        least = int(self.p.get("ground", self.roof_y + self.cover))
+        top = V.top()
+        proud = self._any(self.p.get("proud", []))
+        rng = np.random.default_rng(self.p.get("seed", 9))
         for i, k in np.argwhere(self.outline):
-            self._set(V, st, i, k, 0, top, True)
-            self._set(V, st, i, k, top + 1, V.ny - 1, False)
+            y = max(int(top[i, k]), least)
+            if proud[i, k]:
+                y = max(y, least + 1 + int(rng.integers(0, 2)))
+            self._set(V, st, i, k, 0, y, True, "mesh")
+            self._set(V, st, i, k, y + 1, V.ny - 1, False)
         m = self.floor & ~self.flight & self.roofed
         for i, k in np.argwhere(m):
             self._set(V, st, i, k, int(self.H[i, k]) + 1, self.roof_y - 1, False)
-        return int(m.sum())
+        g = V.top()[self.outline]
+        return int(m.sum()), int(g.min()), int(g.max())
 
     def lay_void(self, V, st, extra):
         """The void: air from the bottom to the roof's underside under the roof, and to the sky outside it."""
@@ -259,32 +271,99 @@ class Section:
                 self._set(V, st, i, k, self.roof_y - self.p.get("lip", 3), self.roof_y - 1, True)
         return n
 
-    def lay_outside(self, V, st, extra, rise_to, zone, protect, cheeks=()):
-        """The ground outside the outline lofted against its hidden faces: `rise_to` at the face, a block lower a
-        block out, never over what a protected column (a flat, a road, a path, a flight, a void) allows at a block
-        a block, and only in `zone`. Each cheek wall (a rectangle, its axis, the face's and the head's coordinate
-        and height) stands solid up to a line cut from the face's height to the head's. Returns (blocks laid,
-        cheek columns)."""
+    def cheek_top(self, c, x, z):
+        """A cheek wall's top over column (x, z): a line from the face's height at the face to the head's."""
+        u = x if c["along"] == "x" else z
+        t = (u - c["face"]) / (c["head"] - c["face"])
+        return int(round(c["face_y"] + t * (c["head_y"] - c["face_y"])))
+
+    def cheeks(self):
+        m = np.zeros((self.nx, self.nz), bool)
+        for c in self.p.get("cheeks", []):
+            m |= self.M(c)
+        return m
+
+    def lay_outside(self, V, st, extra, zone, protect):
+        """The cheek walls, and the ground outside the outline where it meets a hidden face. A cheek wall (a
+        rectangle beside a flight outside the building, its axis, the face's and the head's coordinate and height)
+        stands solid up to a line cut from the face's height to the head's. Where the land in `zone` comes to the
+        face lower than the face's top, the column against the face is raised to it and the next to a few blocks
+        under it, irregularly, so the land meets the face as a steep cut and not a slope. Protected columns (a flat,
+        a road, a path, a flight, a void) are left as they are. Returns (blocks laid, cheek columns)."""
         from scipy import ndimage as ndi
-        laid = 0
         nc = 0
-        for c in cheeks:
-            m = self.M(c)
-            for i, k in np.argwhere(m):
-                u = (i + self.x0) if c["along"] == "x" else (k + self.z0)
-                t = (u - c["face"]) / (c["head"] - c["face"])
-                y = int(round(c["face_y"] + t * (c["head_y"] - c["face_y"])))
-                self._set(V, st, i, k, 0, y, True, "middle")
+        for c in self.p.get("cheeks", []):
+            for i, k in np.argwhere(self.M(c)):
+                y = self.cheek_top(c, i + self.x0, k + self.z0)
+                self._set(V, st, i, k, 0, y, True, "box")
                 self._set(V, st, i, k, y + 1, V.ny - 1, False)
                 nc += 1
-            protect = protect | m
+        protect = protect | self.cheeks()
+        face = int(self.p.get("ground", self.roof_y + self.cover)) + 1
+        rng = np.random.default_rng(self.p.get("seed", 9) + 1)
         top = V.top()
         d = ndi.distance_transform_cdt(~self.outline, metric="chessboard")
-        target = rise_to - (d - 1)
-        dp, idx = ndi.distance_transform_edt(~protect, return_indices=True)
-        cap = top[idx[0], idx[1]] + np.floor(dp).astype(int)
-        want = np.minimum(target, cap)
-        for i, k in np.argwhere(zone & ~self.outline & ~protect & (top >= 1) & (want > top)):
-            self._set(V, st, i, k, max(top[i, k], 0), int(want[i, k]), True, "middle")
-            laid += int(want[i, k] - top[i, k])
+        laid = 0
+        for i, k in np.argwhere(zone & ~self.outline & ~protect & (top >= 1) & (d <= 2)):
+            want = face - int(rng.integers(0, 2)) if d[i, k] == 1 else face - 3 - int(rng.integers(0, 3))
+            if want > top[i, k]:
+                self._set(V, st, i, k, int(top[i, k]), want, True, "mesh")
+                laid += int(want - top[i, k])
         return laid, nc
+
+    def break_runs(self, V, st, protect, leave_out=None, reach=12, longest=3, passes=8):
+        """The land within `reach` of the outline left with no run of more than `longest` one-block steps in a row
+        along x or z: in such a run every third column takes the next one's height, so an even slope becomes an
+        uneven one with the same fall (the nearest column of the run that may change, when that one may not).
+        Protected columns are left as they are but counted in a run; `leave_out` columns (flights, a ramp, cheek
+        walls) are neither; the ground over the roof never goes under its cover. Returns (columns changed, the
+        longest run left)."""
+        from scipy import ndimage as ndi
+        least = int(self.p.get("ground", self.roof_y + self.cover))
+        near = ndi.distance_transform_cdt(~self.outline, metric="chessboard") <= reach
+        if leave_out is None:
+            leave_out = np.zeros_like(near)
+        changed = 0
+
+        def runs(h, ok):
+            out = []
+            for axis in (0, 1):
+                H, N = (h, ok) if axis == 0 else (h.T, ok.T)
+                for j in range(H.shape[1]):
+                    i = 1
+                    while i < H.shape[0]:
+                        d = int(H[i, j] - H[i - 1, j])
+                        if N[i, j] and N[i - 1, j] and abs(d) == 1:
+                            s0 = i - 1
+                            while i < H.shape[0] and N[i, j] and N[i - 1, j] and H[i, j] - H[i - 1, j] == d:
+                                i += 1
+                            out.append((i - 1 - s0, axis, j, s0))
+                        else:
+                            i += 1
+            return out
+        for _ in range(passes):
+            h = V.top()
+            ok = near & ~leave_out & (h >= 1)
+            long = [r for r in runs(h, ok) if r[0] > longest]
+            if not long:
+                break
+            for n, axis, j, s0 in long:
+                for t0 in range(s0 + 2, s0 + n, 3):
+                    free = [t for t in (t0, t0 - 1, t0 + 1) if s0 < t < s0 + n
+                            and not (protect[t, j] if axis == 0 else protect[j, t])]
+                    if not free:
+                        continue
+                    t = free[0]
+                    i, k = (t, j) if axis == 0 else (j, t)
+                    i2, k2 = (t + 1, j) if axis == 0 else (j, t + 1)
+                    y, y2 = int(V.top()[i, k]), int(V.top()[i2, k2])
+                    if self.outline[i, k] and y2 < least:
+                        continue
+                    if y2 > y:
+                        self._set(V, st, i, k, y + 1, y2, True, "mesh")
+                    elif y2 < y:
+                        self._set(V, st, i, k, y2 + 1, y, False)
+                    changed += 1
+        h = V.top()
+        ok = near & ~leave_out & (h >= 1)
+        return changed, max([r[0] for r in runs(h, ok)], default=0)

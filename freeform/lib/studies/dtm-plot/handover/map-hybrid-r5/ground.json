@@ -86,11 +86,15 @@
   ],
   [
    7,
-   2
+   1
   ],
   [
    35,
    13
+  ],
+  [
+   35,
+   14
   ],
   [
    7,
@@ -98,23 +102,15 @@
   ],
   [
    7,
-   9
-  ],
-  [
-   35,
-   9
+   2
   ],
   [
    7,
-   10
+   9
   ],
   [
    35,
-   10
-  ],
-  [
-   35,
-   14
+   9
   ],
   [
    1,
@@ -173,7 +169,7 @@
    "kind": "marks"
   },
   {
-   "name": "10a the section's floor: the lane with its one change, the landing and the crossing cut into the block the outline stands for",
+   "name": "10a the section's floor: the lane with its one change, the landing and the crossing cut into the block the outline stands for, the land over it kept",
    "file": "step-11.bin.gz",
    "kind": "ground"
   },
@@ -203,7 +199,7 @@
    "kind": "ground"
   },
   {
-   "name": "10g the ground lofted against the hidden faces, and the cheek walls beside the defenders' flight",
+   "name": "10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut",
    "file": "step-17.bin.gz",
    "kind": "ground"
   },
@@ -218,5 +214,5 @@
    "kind": "ground"
   }
  ],
- "version": "8: the section rebuilt to the geometry the author settled on 4 December"
+ "version": "9: the section as in version 8; the land over and round it made by the land's own steps"
 }

@@ -1,6 +1,6 @@
 """The destroy-the-monument and capture-the-wool hybrid with its wool section as a structure designed before the
-ground round it: a flat-roofed bedrock box under dead ground, entered by the attackers' flight from a forecourt at
-its north face and by the defenders' flight from a flat place on its east side, a 9-wide lane solid down to the
+ground round it: a flat-roofed bedrock box under a hill, entered by the attackers' flight from a plateau at its
+north face and by the defenders' flight from a flat place on its east side, a 9-wide lane solid down to the
 bottom with void beside it, and the wool room in the end wall.
 
     python map_hybrid_r5.py [--handover <dir>] [--version <line>]
@@ -8,18 +8,21 @@ bottom with void beside it, and the wool room in the end wall.
         # and the hand-over to the studio's build in handover/map-hybrid-r5/ (and <dir> when given)
 
 The land is round 4 of `map_hybrid.py` less its cave, its boxes and its side roads, with the flats the section
-needs (the forecourt at y 14, the defenders' flat place at y 17, the spawn's level at y 24) and one main road that
-keeps east of the section. Only the section's floor is drawn (`PLAN`); `pgmvox.ground.stepwise.section` derives
+needs (the forecourt plateau at y 14, the defenders' flat place at y 17, the spawn's level at y 24), crests that
+raise a hill over the section and land east of the wide gap and west of the attackers' flight, and one main road
+that keeps east of the section. Only the section's floor is drawn (`PLAN`); `pgmvox.ground.stepwise.section` derives
 the rest from it and lays it as steps of their own after the package's last step, on the drawn half:
 
-    10a  the floor: the block the outline stands for, the lane, the landing and the crossing cut into it
+    10a  the floor: the block the outline stands for, solid up to the land over it, never under the roof's cover
+         and a block or two proud along the north face; the lane, the landing and the crossing cut into it
     10b  the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings
     10c  the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face
     10d  the roof at y 24 with 2 of cover, and a lip 3 deep over each entry
     10e  the wool room in the end wall: its own bedrock box, its door the lane's width
     10f  the flights: the attackers' down from the forecourt, the defenders' down from their flat place, the ramp
          from the spawn's level down onto that flat place
-    10g  the ground outside lofted against the hidden faces, and the cheek walls beside the defenders' flight
+    10g  the three cheek walls, the land met against a hidden face as a steep cut where it comes lower, and every
+         run of 4 or more one-block steps within 12 of the outline broken
 
 The section, in the drawn half (team red), a floor's height the top block a player stands on:
 
@@ -70,7 +73,7 @@ def R(x0, x1, z0, z1, **kw):
 ROOF = 24
 COVER = 2
 PLAN = dict(
-    roof=ROOF, cover=COVER, ground=27, void=3, fill=2, bed=1, lip=3,
+    roof=ROOF, cover=COVER, ground=ROOF + COVER, proud=[R(-37, -3, 31, 32)], seed=9, void=3, fill=2, bed=1, lip=3,
     floor=[R(-27, -14, 34, 43, y=7, kind="landing", name="the landing inside the attackers' entry"),
            R(-27, -19, 44, 49, y=7, kind="run", name="the lane, low"),
            R(-27, -19, 50, 55, y=dict(along="z", **{"from": 50}, y=8, step=1, deep=2), kind="run",
@@ -93,10 +96,10 @@ PLAN = dict(
     lips=[R(-27, -14, 31, 33, why="over the attackers' entry"), R(-12, -10, 62, 70, why="over the defenders' entry")])
 RAMP = R(2, 10, 74, 87, y=dict(along="z", **{"from": 87}, sign=-1, y=24, step=-1, deep=2),
          name="the ramp from the spawn's level down onto the defenders' flat place")
-CHEEKS = [R(-9, 1, 59, 61, along="x", face=-10, head=1, face_y=27, head_y=17),
-          R(-9, 1, 71, 73, along="x", face=-10, head=1, face_y=27, head_y=17)]
-RISE = 27                                   # the outside ground against the hidden faces
-FRONT = R(-37, -2, 0, 30)                   # the attackers' face reads as a wall: no ground lofted in front of it
+PLAN["cheeks"] = [R(-9, 1, 59, 61, along="x", face=-10, head=1, face_y=27, head_y=17, why="the defenders', north"),
+                  R(-9, 1, 71, 73, along="x", face=-10, head=1, face_y=27, head_y=17, why="the defenders', south"),
+                  R(-30, -28, 20, 30, along="z", face=31, head=20, face_y=27, head_y=14, why="the attackers', west")]
+FRONT = R(-37, -2, 0, 30)                   # the attackers' face reads as a wall: the ground in front is not raised
 ENTRIES = (dict(name="the attackers' entry", wall=R(-27, -14, 31, 33), across="x", y=None),
            dict(name="the defenders' entry", wall=R(-12, -10, 62, 70), across="z", y=None))
 FLIGHTS = (dict(name="the attackers' flight", r=R(-27, -14, 20, 33), along="z"),
@@ -117,20 +120,31 @@ def _poly(r):
     return [[x0, z0], [x1 + 1, z0], [x1 + 1, z1 + 1], [x0, z1 + 1]]
 
 
-FLATS = [dict(name="forecourt", outline=_poly(R(-36, -4, 9, 19)), base=14,
-              notes="in front of the north face; the attackers' flight starts at its south edge"),
-         dict(name="forecourt west", outline=_poly(R(-36, -28, 20, 30)), base=14,
-              notes="the forecourt beside the flight to the map's edge, so the edge side has no strip"),
+FORECOURT = R(-27, -14, 9, 19)
+FLATS = [dict(name="forecourt", outline=_poly(FORECOURT), base=14,
+              notes="the attackers' flat place: the flight's width, as deep north of its head as the land allows"),
          dict(name="defenders' flat place", outline=_poly(R(2, 11, 59, 73)), base=17,
               notes="at the head of the defenders' flight; the wall at its east end drops from the spawn's level"),
          dict(name="spawn's level", outline=_poly(R(12, 21, 57, 88)), base=24,
               notes="the top of the wall east of the defenders' flat place, the main road along it"),
          dict(name="ramp head", outline=_poly(R(2, 11, 88, 90)), base=24,
               notes="the spawn's level at the head of the ramp")]
+CRESTS = [{"notes": "the west mountain's back, beside the room", "points": [[-46, 86, 46], [-40, 84, 42],
+                                                                          [-37, 82, 38]]},
+          {"notes": "the hill over the section, from its north-west corner to the west mountain",
+           "points": [[-34, 38, 31], [-28, 48, 34], [-22, 62, 37], [-24, 76, 36], [-32, 84, 39]]},
+          {"notes": "the shoulder east of the wide gap, rising to the section's north-east corner",
+           "points": [[-3, 23, 21], [-1, 33, 29], [-4, 46, 32], [-7, 54, 32]]},
+          {"notes": "the shoulder's foot, so it falls to the road as a steep bank and not an even slope",
+           "points": [[2, 27, 18], [3, 36, 21], [2, 46, 22], [0, 53, 24]]},
+          {"notes": "the land against the east face, south of the defenders' flight",
+           "points": [[-7, 76, 31], [-6, 82, 32], [-9, 90, 34]]},
+          {"notes": "the ground west of the attackers' flight, rising to the north face",
+           "points": [[-34, 21, 17], [-34, 28, 21]]}]
 ROAD = [[-0.5, 12, 9], [4, 13, 18], [10, 15, 28], [12, 17, 38], [12, 19, 47], [13, 22, 56], [15, 24, 63],
         [16, 24, 72], [17, 24, 80], [20, 24, 88]]
-PAINTED = [dict(notes="from the main road to the head of the attackers' flight, across the forecourt",
-                knots=[[2, 13, 15], [-6, 14, 14], [-16, 14, 14], [-20, 14, 19]]),
+PAINTED = [dict(notes="from the main road across the natural ground north of the section onto the forecourt",
+                knots=[[2, 13, 15], [-6, 14, 13], [-14, 14, 13], [-20, 14, 15]]),
            dict(notes="from the main road onto the monument's plate", knots=[[12, 19, 48], [16, 20, 48], [20, 20, 48]]),
            dict(notes="from the spawn to the head of the ramp down to the defenders' flat place",
                 knots=[[20, 24, 90], [12, 24, 89], [6, 24, 89], [6, 24, 88]])]
@@ -154,19 +168,19 @@ def board():
                    "wool slot": [SPAWN[0] - 5, SPAWN[1] + 1, SPAWN[2]]}
     b["flats"] = [MH.disc("spawn", SPAWN[0], SPAWN[1], SPAWN[2], 6, turn=10, rim=1),
                   MH.disc("monument", MONUMENT[0], MONUMENT[1], MONUMENT[2], 7, turn=-20)] + copy.deepcopy(FLATS)
-    b["crests"] = [c for c in b["crests"] if "east ridge" in c["notes"]] + [
-        {"notes": "the west mountain's back, beside the room", "points": [[-46, 86, 46], [-40, 84, 42],
-                                                                         [-37, 82, 38]]}]
+    b["crests"] = [c for c in b["crests"] if "east ridge" in c["notes"]] + copy.deepcopy(CRESTS)
     return b
 
 
 # ---- the world blocks of a step --------------------------------------------------------------------------------
-PART_COLOUR = {1: (35, 5), 2: (35, 12), 3: (35, 13), 4: (35, 2), 5: (35, 4)}   # floor, fill, ground over, lip, room
+PART_COLOUR = {1: (35, 5), 2: (35, 12), 3: (35, 13), 4: (35, 2), 5: (35, 4), 6: (35, 14)}
+# floor lime, fill brown, the roof's cover green, a lip magenta, the room's floor yellow, a cheek wall red
 
 
 def coloured(built, a, st, extra, parts=None):
     """A step's blocks in its stages' colours, bedrock as bedrock; with `parts` (`Section.parts`), the section's
-    floor lime, its fill brown, the ground over its roof green, its lips magenta and the room's floor yellow."""
+    floor lime, its fill brown, the roof's cover green, its lips magenta, the room's floor yellow and the cheek
+    walls red."""
     wa, _x, _z = HO._whole(built, a)
     ws, _x, _z = HO._whole(built, st)
     we, _x, _z = HO._whole(built, extra)
@@ -393,6 +407,51 @@ def checks(built, ids, sec):
     lines.append(f"the hidden faces: {int(ring.sum())} columns a block outside the outline (bar the north face's front, the flights, the voids "
                  f"and the map's edge), {len(shown)} with ground below y {ROOF + 1}"
                  + (f"; lowest {min(shown)[0]} at {min(shown)[1]}, e.g. {sorted(shown)[:6]}" if shown else ""))
+    # the ground round the section: no regular terrace, the land over the roof, the forecourt, the land east of the gap
+    h = np.full((sec.nx, sec.nz), -1)
+    for i in range(sec.nx):
+        for k in range(sec.nz):
+            h[i, k] = surface(i + sec.x0, k + sec.z0, 64)
+    dist = ndi.distance_transform_cdt(~sec.outline, metric="chessboard")
+    skip = ((sec.flight | sec.void) & ~sec.roofed) | sec.M(RAMP) | sec.cheeks() | (h < 1)
+    near = (dist <= 12) & ~skip
+    best = (0, None)
+    for axis in (0, 1):
+        H2, N2 = (h, near) if axis == 0 else (h.T, near.T)
+        for j in range(H2.shape[1]):
+            run, sign, start = 0, 0, 0
+            for i in range(1, H2.shape[0]):
+                dd = int(H2[i, j] - H2[i - 1, j])
+                if N2[i, j] and N2[i - 1, j] and abs(dd) == 1 and (dd == sign or run == 0):
+                    if run == 0:
+                        start = i - 1
+                    run, sign = run + 1, dd
+                else:
+                    run, sign = (1, dd) if N2[i, j] and N2[i - 1, j] and abs(dd) == 1 else (0, 0)
+                    start = i - 1
+                if run > best[0]:
+                    a_, b_ = (start, j), (i, j)
+                    if axis == 1:
+                        a_, b_ = (j, start), (j, i)
+                    best = (run, (a_[0] + sec.x0, a_[1] + sec.z0), (b_[0] + sec.x0, b_[1] + sec.z0))
+    lines.append(f"one-block steps in a row, along x or z, within 12 of the outline (flights, ramp, cheek walls and voids "
+                 f"left out): the longest run is {best[0]}" + (f", from {best[1]} to {best[2]}" if best[1] else "")
+                 + " (fewer than 4 wanted)")
+    ro = sec.roofed
+    hr = np.where(ro, h, 999)
+    i, k = np.unravel_index(np.argmin(hr), hr.shape)
+    i2, k2 = np.unravel_index(np.argmax(np.where(ro, h, -1)), hr.shape)
+    lines.append(f"the ground over the roof: least {int(h[i, k])} at ({i + sec.x0}, {k + sec.z0}), most {int(h[i2, k2])} "
+                 f"at ({i2 + sec.x0}, {k2 + sec.z0}), median {int(np.median(h[ro]))}")
+    fc = sec.M(FORECOURT)
+    lines.append(f"the forecourt plateau x {FORECOURT['x'][0]}..{FORECOURT['x'][1]}, z {FORECOURT['z'][0]}..{FORECOURT['z'][1]}"
+                 f" ({FORECOURT['x'][1] - FORECOURT['x'][0] + 1} by {FORECOURT['z'][1] - FORECOURT['z'][0] + 1}): "
+                 f"ground {sorted(set(h[fc].tolist()))}")
+    ea = sec.M(R(-5, 10, 20, 46)) & ~sec.outline
+    he = np.where(ea, h, 999)
+    i, k = np.unravel_index(np.argmin(he), he.shape)
+    lines.append(f"the land east of the wide gap, x -5..10, z 20..46 outside the outline: least ground {int(h[i, k])} at "
+                 f"({i + sec.x0}, {k + sec.z0}), median {int(np.median(h[ea]))}, most {int(h[ea].max())}")
     lines.append(f"no bedrock under void: bedrock at y 0 in {int((ids[:, 0, :] == 7).sum())} columns, "
                  f"{int(((ids[:, 0, :] == 7) & (ids[:, 1, :] == 0)).sum())} of them with air over them")
     lines.append(f"block 36 on the whole board: {int((ids == 36).sum())}")
@@ -474,14 +533,14 @@ def road_clear(built, sec, flat_cols):
 # ---- the build ----------------------------------------------------------------------------------------------------
 STEP_NAMES = {
     "a": "10a the section's floor: the lane with its one change, the landing and the crossing cut into the block "
-         "the outline stands for",
+         "the outline stands for, the land over it kept",
     "b": "10b the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings",
     "c": "10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face",
     "d": "10d the flat roof at y 24 with 2 of cover, and a lip 3 deep over each entry",
     "e": "10e the wool room in the end wall: its own bedrock box, its door the lane's width",
     "f": "10f the flights: the attackers' from the forecourt, the defenders' from their flat place, the ramp from the "
          "spawn's level",
-    "g": "10g the ground lofted against the hidden faces, and the cheek walls beside the defenders' flight"}
+    "g": "10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut"}
 
 
 def _flat_mask(sec, names):
@@ -515,7 +574,8 @@ def build(handover_dirs=(), version=None):
     def shot(key, line):
         lines.append(f"{STEP_NAMES[key].split(':')[0]}: {line}")
         mine.append((STEP_NAMES[key], V.a.copy(), st.copy(), extra.copy()))
-    shot("a", f"{sec.lay_floor(V, st, extra)} floor columns under the roof; the outline {int(sec.outline.sum())} columns")
+    nfl, glo, ghi = sec.lay_floor(V, st, extra)
+    shot("a", f"{nfl} floor columns under the roof; the outline {int(sec.outline.sum())} columns, its ground {glo}..{ghi}")
     shot("b", f"{sec.lay_void(V, st, extra)} void columns")
     nf, nb = sec.lay_bands(V, st, extra)
     shot("c", f"{nf} fill columns, {nb} bedrock columns")
@@ -531,8 +591,11 @@ def build(handover_dirs=(), version=None):
         if "cx" in F:
             I, K = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
             protect |= (I + 0.5 - F["cx"]) ** 2 + (K + 0.5 - F["cz"]) ** 2 <= 7 ** 2
-    laid, nc = sec.lay_outside(V, st, extra, RISE, ~sec.M(FRONT), protect, CHEEKS)
-    shot("g", f"{laid} blocks laid against the faces, {nc} cheek wall columns")
+    laid, nc = sec.lay_outside(V, st, extra, ~sec.M(FRONT), protect)
+    out_ = ((sec.flight | sec.void) & ~sec.roofed) | sec.M(RAMP) | sec.cheeks()
+    nb_, left = sec.break_runs(V, st, (protect & ~sec.roofed) | out_, leave_out=out_)
+    shot("g", f"{laid} blocks laid against the faces, {nc} cheek wall columns, {nb_} columns evened out of a run of "
+              f"one-block steps (the longest left {left})")
     st[V.a == A.AIR] = 0
     a_m = built.shots[names.index(SW.STEPS[12])][1]
     fin = V.a.copy()
@@ -566,7 +629,7 @@ def build(handover_dirs=(), version=None):
     steps.append(HO.step("12 the bare ground the build stands on", bids, bdat, "ground"))
     lines += checks(built, bids, sec)
     lines += road_end(built)
-    lines += road_clear(built, sec, _flat_mask(sec, ["forecourt", "forecourt west", "defenders' flat place"]))
+    lines += road_clear(built, sec, _flat_mask(sec, ["forecourt", "defenders' flat place"]))
 
     places, objectives = handover_docs(built, sec)
     targets = [os.path.join(HANDOVER, NAME)] + list(handover_dirs)
@@ -721,14 +784,18 @@ def renders(built, steps, mine, out, sec, fin):
         if stem[:2] in ("10", "11", "12") or stem == "1b":
             iso_(ids8, s["dat"], x0, z0, os.path.join(out, f"{stem}-section-se.png"), scale=6, corner="se", ymin=0,
                  box=secbox)
-    last = steps[-2]                                         # the marked step: the stages' colours, bedrock, the marks
+    last = steps[-3]                                         # 10g: the stages' colours and bedrock, no marks
     ids8 = np.minimum(last["ids"], 255).astype(np.uint8)
     for corner in ("ne", "sw"):
         iso_(ids8, last["dat"], x0, z0, os.path.join(out, f"open-y23-{corner}.png"), scale=6, corner=corner,
              box=secbox, ymin=0, ymax=ROOF - 1)
     iso_(ids8, last["dat"], x0, z0, os.path.join(out, "xray-section-se.png"), scale=6, corner="se", box=secbox,
          xray=True)
-    iso_(ids8, last["dat"], x0, z0, os.path.join(out, "half-se.png"), scale=4, corner="se", box=(x0, 0, x0 + 73, 97))
+    for corner in ("se", "nw", "ne"):
+        iso_(ids8, last["dat"], x0, z0, os.path.join(out, f"half-{corner}.png"), scale=4, corner=corner,
+             box=(x0, 0, x0 + 73, 97))
+    iso_(ids8, last["dat"], x0, z0, os.path.join(out, "face-north.png"), scale=7, corner="nw", box=(x0, 6, 6, 50))
+    iso_(ids8, last["dat"], x0, z0, os.path.join(out, "face-east.png"), scale=6, corner="ne", box=(-16, 26, 18, 95))
     marked = steps[-2]
     iso_(np.minimum(marked["ids"], 255).astype(np.uint8), marked["dat"], x0, z0,
          os.path.join(out, "wool-room-open.png"), scale=10, corner="sw", box=(-30, 74, -15, 95), ymin=0, ymax=12)

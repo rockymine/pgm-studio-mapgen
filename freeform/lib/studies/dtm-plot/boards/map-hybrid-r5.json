@@ -334,47 +334,24 @@
    "name": "forecourt",
    "outline": [
     [
-     -36,
+     -27,
      9
     ],
     [
-     -3,
+     -13,
      9
     ],
     [
-     -3,
-     20
-    ],
-    [
-     -36,
-     20
-    ]
-   ],
-   "base": 14,
-   "notes": "in front of the north face; the attackers' flight starts at its south edge"
-  },
-  {
-   "name": "forecourt west",
-   "outline": [
-    [
-     -36,
+     -13,
      20
     ],
     [
      -27,
      20
-    ],
-    [
-     -27,
-     31
-    ],
-    [
-     -36,
-     31
     ]
    ],
    "base": 14,
-   "notes": "the forecourt beside the flight to the map's edge, so the edge side has no strip"
+   "notes": "the attackers' flat place: the flight's width, as deep north of its head as the land allows"
   },
   {
    "name": "defenders' flat place",
@@ -582,6 +559,121 @@
      38
     ]
    ]
+  },
+  {
+   "notes": "the hill over the section, from its north-west corner to the west mountain",
+   "points": [
+    [
+     -34,
+     38,
+     31
+    ],
+    [
+     -28,
+     48,
+     34
+    ],
+    [
+     -22,
+     62,
+     37
+    ],
+    [
+     -24,
+     76,
+     36
+    ],
+    [
+     -32,
+     84,
+     39
+    ]
+   ]
+  },
+  {
+   "notes": "the shoulder east of the wide gap, rising to the section's north-east corner",
+   "points": [
+    [
+     -3,
+     23,
+     21
+    ],
+    [
+     -1,
+     33,
+     29
+    ],
+    [
+     -4,
+     46,
+     32
+    ],
+    [
+     -7,
+     54,
+     32
+    ]
+   ]
+  },
+  {
+   "notes": "the shoulder's foot, so it falls to the road as a steep bank and not an even slope",
+   "points": [
+    [
+     2,
+     27,
+     18
+    ],
+    [
+     3,
+     36,
+     21
+    ],
+    [
+     2,
+     46,
+     22
+    ],
+    [
+     0,
+     53,
+     24
+    ]
+   ]
+  },
+  {
+   "notes": "the land against the east face, south of the defenders' flight",
+   "points": [
+    [
+     -7,
+     76,
+     31
+    ],
+    [
+     -6,
+     82,
+     32
+    ],
+    [
+     -9,
+     90,
+     34
+    ]
+   ]
+  },
+  {
+   "notes": "the ground west of the attackers' flight, rising to the north face",
+   "points": [
+    [
+     -34,
+     21,
+     17
+    ],
+    [
+     -34,
+     28,
+     21
+    ]
+   ]
   }
  ],
  "basins": [
@@ -599,7 +691,7 @@
  "knolls": [],
  "painted": [
   {
-   "notes": "from the main road to the head of the attackers' flight, across the forecourt",
+   "notes": "from the main road across the natural ground north of the section onto the forecourt",
    "knots": [
     [
      2,
@@ -609,17 +701,17 @@
     [
      -6,
      14,
-     14
+     13
     ],
     [
-     -16,
+     -14,
      14,
-     14
+     13
     ],
     [
      -20,
      14,
-     19
+     15
     ]
    ]
   },
