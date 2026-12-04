@@ -22,7 +22,7 @@ The walk (EX1): every spawn and objective stands on one walkable ground; 1 groun
   spawn 'blue-team' of blue-team at (-15, 26, -89): ground 1
   wool 'orange' of red-team at (-23, 10, 87): ground 1; from red-team's spawn reached, from blue-team's spawn reached
   wool 'light_blue' of blue-team at (22, 10, -88): ground 1; from red-team's spawn reached, from blue-team's spawn reached
-  destroyable 'Monument A' of red-team at (21, 21, 49): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  destroyable 'Monument A' of red-team at (20, 21, 48): ground 1; from red-team's spawn reached, from blue-team's spawn reached
   destroyable 'Monument A' of blue-team at (-20, 21, -48): ground 1; from red-team's spawn reached, from blue-team's spawn reached
   kit of red-team (spawn-kit, 96 blocks): wool orange of red-team at (-23, 87) no path from spawn, since the ground between is void, no-build, or barred to this team by an enter rule
   kit of red-team (spawn-kit, 96 blocks): wool light_blue of blue-team at (22, -88) 25 block(s) to place over 211 walked; kit gives 96
@@ -32,13 +32,17 @@ The walk (EX1): every spawn and objective stands on one walkable ground; 1 groun
 Where the pieces stand (resolved):
   spawn red at (15, 26, 89) yaw 171
   spawn blue at (-15, 26, -89) yaw -9
-  monument 'Monument A' of red: box BlockBox { MinX = 21, MinY = 21, MinZ = 49, MaxX = 21, MaxY = 23, MaxZ = 49, Width = 1, Height = 3, Depth = 1, CentreX = 21.5, CentreZ = 49.5, CuboidMax = (22, 24, 50) }
+  monument 'Monument A' of red: box BlockBox { MinX = 20, MinY = 21, MinZ = 48, MaxX = 20, MaxY = 23, MaxZ = 48, Width = 1, Height = 3, Depth = 1, CentreX = 20.5, CentreZ = 48.5, CuboidMax = (21, 24, 49) }
   monument 'Monument A' of blue: box BlockBox { MinX = -21, MinY = 21, MinZ = -49, MaxX = -21, MaxY = 23, MaxZ = -49, Width = 1, Height = 3, Depth = 1, CentreX = -20.5, CentreZ = -48.5, CuboidMax = (-20, 24, -48) }
   wool of red at (-22.5, 10, 87.5) on layer 'wool-room', region Rect { MinX = -30, MinZ = 77, MaxX = -15, MaxZ = 92 }
     wool monument for blue at (-13, 27, -87)
   wool of blue at (22.5, 10, -87.5) on layer 'wool-room 2', region Rect { MinX = 15, MinZ = -92, MaxX = 30, MaxZ = -77 }
     wool monument for red at (12, 27, 86)
   world spawn (observer) at (0, 73, 0)
+  wool room of red: blocks x -29..-17, z 78..90; pad x -24..-22, z 86..88 (centre -22.5, 87.5); doors NegZ from -24 for 3 on line 77, PosX from 87 for 3 on line -16
+  wool room of blue: blocks x 16..28, z -91..-79; pad x 21..23, z -89..-87 (centre 22.5, -87.5); doors PosZ from 21 for 3 on line -78, NegX from -90 for 3 on line 15
+  spawn room of red: blocks x 12..17, z 86..91; pad x 14..15, z 88..89 (centre 15, 89); doors NegZ from 14 for 2
+  spawn room of blue: blocks x -18..-13, z -92..-87; pad x -16..-15, z -90..-89 (centre -15, -89); doors PosZ from -16 for 2
   route stroke:the-road#0: from (0, 9) to (12, 86), 79 points, 268 courses paved
   route stroke:the-road#1: from (0, -10) to (-13, -87), 80 points, 268 courses paved
   route stroke:road-2#0: from (-2, 40) to (14, 47), 17 points, 63 courses paved

@@ -87,10 +87,13 @@ for (var image = 0; image < Math.Min(images, teamIds.Length); image++)
     });
 
     var monumentIndex = 0;
+    var monumentStyle = new DestroyableIntent().Style;
+    DestroyableStyles.TryParse(monumentStyle, out var parsedStyle);
+    var (monumentWidth, _, monumentDepth) = ObjectiveFootprint.Destroyable(parsedStyle);
     foreach (var monument in Each("monuments"))
     {
         var at = Xyz(monument.GetProperty("at"));
-        var (mx, mz) = Fan(at.X + 0.5, at.Z + 0.5, image);
+        var (mx, mz) = ObjectiveFootprint.ImageAnchor(at.X, at.Z, mode, centreX, centreZ, image, monumentWidth, monumentDepth);
         destroyables.Add(new DestroyableIntent
         {
             Id = $"monument-{(char)('a' + monumentIndex)}-{team}", Owner = team,
@@ -248,6 +251,10 @@ foreach (var placed in built.ResolvedIntent.Wools ?? [])
         report.AppendLine($"    wool monument for {seat.Team} at ({seat.Location.X}, {seat.Location.Y}, {seat.Location.Z})");
 }
 report.AppendLine($"  world spawn (observer) at ({built.SpawnX}, {built.SpawnY}, {built.SpawnZ})");
+foreach (var placed in built.ResolvedIntent.Wools ?? [])
+    report.AppendLine($"  wool room of {placed.Owner}: {Frame(WorldBuilder.WoolFrame(placed, options.Shells.Wool))}");
+foreach (var placed in built.ResolvedIntent.Spawns)
+    report.AppendLine($"  spawn room of {placed.Team}: {Frame(WorldBuilder.SpawnRoom(placed, options.Shells.Spawn).Frame)}");
 foreach (var route in built.Provenance.Routes)
     report.AppendLine($"  route {route.Owner}: from ({route.From.X}, {route.From.Z}) to ({route.To.X}, {route.To.Z}), {route.Line.Count} points, {route.Paved.Count} courses paved");
 
@@ -419,6 +426,11 @@ HashSet<(int X, int Y, int Z)> SkyReach(VoxelWorld world)
     }
     return reached;
 }
+
+static string Frame(RoomFrame frame) =>
+    $"blocks x {frame.MinX}..{frame.MaxX - 1}, z {frame.MinZ}..{frame.MaxZ - 1}; pad x {frame.Pad.MinX}..{frame.Pad.MinX + frame.Pad.Size - 1}, "
+    + $"z {frame.Pad.MinZ}..{frame.Pad.MinZ + frame.Pad.Size - 1} (centre {frame.Pad.CenterX}, {frame.Pad.CenterZ}); doors "
+    + string.Join(", ", frame.Doors.Select(door => $"{door.Edge} from {door.Lo} for {door.Width}{(door.Line is { } line ? $" on line {line}" : "")}"));
 
 void Section(string title, Findings findings)
 {
