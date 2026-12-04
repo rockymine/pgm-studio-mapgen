@@ -1,13 +1,9 @@
 map-hybrid-r5, built over the stepwise ground 'map-hybrid-r5' from /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/handover/map-hybrid-r5
 
-Station World: 9
+Station World: 5
   [Complaint] EZ7 layer 'ground' has 580 columns of ground with nothing at y 0 under them, first at (-30, 0, 36) under ground from y 25
   [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (11, 88), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (-12, -89), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (18, 48), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (-19, -49), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (-15, 23), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (14, -24), on no objective, spawn, building, cave mouth or other road
 
@@ -23,15 +19,11 @@ What the build could not raise as authored: 3
   [Complaint] WX14 2 spawn rooms have no house of their own
   [Complaint] EX6 the map has no author in `meta.authors`
 
-Everything the export carried on the composition: 10
+Everything the export carried on the composition: 6
   [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
   [Complaint] EZ7 layer 'ground' has 580 columns of ground with nothing at y 0 under them, first at (-30, 0, 36) under ground from y 25
   [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (11, 88), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (-12, -89), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (18, 48), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (-19, -49), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (-15, 23), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (14, -24), on no objective, spawn, building, cave mouth or other road
 
