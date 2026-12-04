@@ -590,6 +590,11 @@ def walks(built, ids, rows):
     df2 = walk(shut, foe, x0, z0, rules)
     out.append(f"from the enemy's spawn {foe[0]} to this wool room: {near(df, rx, rz, L + 1)} moves; by the lane alone "
                f"{near(df2, rx, rz, L + 1)}")
+    cross = [(0, top(0, g), g)]
+    dc = walk(ids, cross, x0, z0, rules)
+    out.append(f"from the crossing {cross[0]} (the main road at the land's edge) to this wool room: "
+               f"{near(dc, rx, rz, L + 1)} moves (WL19 wants at least 59, WL18 25 to 130); to the monument's flat "
+               f"{near(dc, mx, mz, r=3)}")
     return out
 
 
