@@ -61,6 +61,9 @@ foreach (var place in placesDoc.RootElement.GetProperty("places").EnumerateArray
     }
 }
 
+spaces.Sort((first, second) =>
+    (first.Box.Width * first.Box.Depth).CompareTo(second.Box.Width * second.Box.Depth));
+
 // ── The intent: both teams' pieces, the second fanned by the board's symmetry ──────────────────────────────
 var spawn = objectives.GetProperty("spawn");
 var spawnAt = Xyz(spawn.GetProperty("at"));
@@ -69,7 +72,6 @@ var spawns = new List<SpawnIntent>();
 var destroyables = new List<DestroyableIntent>();
 var wools = new List<WoolIntent>();
 var areas = new List<PieceArea>();
-var holes = new List<Rect>();
 for (var image = 0; image < Math.Min(images, teamIds.Length); image++)
 {
     var team = teamIds[image];
@@ -111,7 +113,15 @@ for (var image = 0; image < Math.Min(images, teamIds.Length); image++)
             var doorAt = Xyz(door.GetProperty("at"));
             var outward = door.GetProperty("faces");
             var edge = RoomEdges.Nearest((outward[0].GetInt32(), outward[1].GetInt32()), RoomEdges.All)!.Value;
-            return StatedDoor.At(edge, doorAt.X + 0.5, doorAt.Z + 0.5).Fanned(mode, centreX, centreZ, image);
+            var drawn = new Rect(low.X, low.Z, high.X + 1, high.Z + 1);
+            var (onX, onZ) = edge switch
+            {
+                RoomEdge.NegZ => (doorAt.X + 0.5, drawn.MinZ),
+                RoomEdge.PosZ => (doorAt.X + 0.5, drawn.MaxZ),
+                RoomEdge.NegX => (drawn.MinX, doorAt.Z + 0.5),
+                _ => (drawn.MaxX, doorAt.Z + 0.5),
+            };
+            return StatedDoor.At(edge, onX, onZ).Fanned(mode, centreX, centreZ, image);
         }).ToList();
         wools.Add(new WoolIntent
         {
@@ -127,8 +137,6 @@ for (var image = 0; image < Math.Min(images, teamIds.Length); image++)
         var rect = FannedRect(zone.GetProperty("box"), image);
         areas.Add(new PieceArea(rect.MinX, rect.MinZ, rect.MaxX, rect.MaxZ));
     }
-    foreach (var gap in Each("void"))
-        holes.Add(FannedRect(gap.GetProperty("box"), image));
 }
 
 var top = steps.Origin.Y + steps.Size.Y;
@@ -139,7 +147,7 @@ var intent = new MapIntent
     Spawns = spawns,
     Destroyables = destroyables.Count > 0 ? destroyables : null,
     Wools = wools.Count > 0 ? wools : null,
-    Build = new BuildIntent { Areas = areas, Holes = holes.Where(hole => areas.Any(area => Overlaps(area.Rect, hole))).ToList() },
+    Build = new BuildIntent { Areas = areas },
     Observer = new ObserverIntent { Point = new Pt(Math.Floor(centreX), Math.Min(top + 8, 200), Math.Floor(centreZ)) },
     Symmetry = mode is null ? null : new SymmetryIntent { Mode = mode, CenterX = centreX, CenterZ = centreZ },
     Meta = new MetaIntent { Name = Name },
@@ -175,6 +183,29 @@ foreach (var probe in (Environment.GetEnvironmentVariable("HYBRID_SECTION") ?? "
         }
         Console.WriteLine(line);
     }
+}
+if (Environment.GetEnvironmentVariable("HYBRID_WALK") is not null)
+{
+    var probeDoc = new Dictionary<string, object?>(doc);
+    IntentGenerator.Apply(probeDoc, built.ResolvedIntent);
+    var verdict = PgmStudio.Analysis.Playability.Traversability.Check(probeDoc, BuiltWalk.Ground(built, probeDoc));
+    foreach (var landing in verdict.Points) Console.WriteLine($"walk: {landing.Point} -> component {landing.Component}");
+    foreach (var (x0, z0, flip) in new[] { (-32, 75, false), (31, -76, true) })
+        for (var y = 10; y <= 13; y++)
+        {
+            Console.WriteLine($"plan y{y} from ({x0},{z0}) {(flip ? "turned" : "")}");
+            for (var j = 0; j <= 18; j++)
+            {
+                var line = new StringBuilder();
+                for (var i = 0; i <= 20; i++)
+                {
+                    var (x, z) = flip ? (x0 - i, z0 - j) : (x0 + i, z0 + j);
+                    var id = built.World.GetBlock(x, y, z).Id;
+                    line.Append(id switch { 0 => '.', 1 => '#', 7 => 'B', 36 => 'U', 35 => 'w', 2 => 'g', 3 => 'd', 54 => 'C', 52 => 'S', _ => (char)('a' + id % 26) });
+                }
+                Console.WriteLine(line);
+            }
+        }
 }
 var composed = MapExportComposer.ComposeBuilt(doc, built, intent);
 var report = new StringBuilder();
@@ -273,9 +304,6 @@ Rect FannedRect(JsonElement box, int image)
     var (bx, bz) = Cell(box[1][0].GetInt32(), box[1][1].GetInt32(), image);
     return new Rect(Math.Min(ax, bx), Math.Min(az, bz), Math.Max(ax, bx) + 1, Math.Max(az, bz) + 1);
 }
-
-static bool Overlaps(Rect first, Rect second) =>
-    first.MinX < second.MaxX && second.MinX < first.MaxX && first.MinZ < second.MaxZ && second.MinZ < first.MaxZ;
 
 static string SpaceLayer(string placeId, int image) => image == 0 ? placeId : $"{placeId} {image + 1}";
 
