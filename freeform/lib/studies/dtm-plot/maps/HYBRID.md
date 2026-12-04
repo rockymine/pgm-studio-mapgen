@@ -240,7 +240,7 @@ whenever it runs, so a second board under that name would be lost the next time.
 |---|---|---|
 | the spawn | (14, 88), stands at 25 | round 4's flat; it sees the monument and the road's end at the gap |
 | the monument | (20, 48), flat at 16 | round 4's flat; the east road now ends on it at (14, 47) |
-| the road to the stair down | (2, 24) to (-15, 19) | leaves the main road and ends at the stair's head |
+| the road to the stair down | (2, 24) to (-15, 23) | leaves the main road; its edge meets the stair's head row |
 | the stair down | x -19..-11, z 25..30 | 9 wide, open to the sky, from 16 down to a landing at the floor, 11 |
 | the gate | x -19..-11, z 31..35 | the cut through the south wall, 6 high |
 | the void gap | x -30..-11, z 36..39 | void to the bottom of the world across the whole first arm, 4 long |
@@ -291,7 +291,8 @@ white and yellow, the crests' points light grey and the mesh's points orange, ea
 | spawn to the monument's flat | 37 moves |
 | spawn to the wool room, by the second stair; by the lane alone | 35; 120 |
 | the enemy's spawn to this wool room | 171, by the lane alone too |
-| the crossing to the wool room; to the monument | 80; 42 |
+| the crossing to the wool room; to the monument | 79; 43 |
+| the road to the stair down; the road to the monument | its edge 0.5 short of the head row; ends 6.1 from the monument, on its flat |
 
 **The walks drop at most 3 and bridge two build zones.** One is the middle third of the gap between the teams,
 x -16..15; the other is the void gap at the floor's height, which a player has to bridge.

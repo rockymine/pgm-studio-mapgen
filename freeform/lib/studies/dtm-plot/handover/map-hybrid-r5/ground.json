@@ -85,6 +85,10 @@
    0
   ],
   [
+   35,
+   9
+  ],
+  [
    7,
    0
   ],
@@ -174,5 +178,5 @@
    "kind": "ground"
   }
  ],
- "version": "5: the lane turns a corner: west from over the gap, then north to the room"
+ "version": "6: the road to the stair down reaches its head"
 }

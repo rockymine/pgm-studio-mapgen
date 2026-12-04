@@ -104,7 +104,7 @@ def board():
         b["roads"][0],
         {"notes": "east, to the monument's flat, ending on it", "knots": [[-2, 15, 40], [6, 16, 44], [14, 16, 47]]},
         {"notes": "west, from the main path to the head of the stair down to the wool section",
-         "knots": [[2, 13, 24], [-6, 14, 21], [-15, 15, 19]]}]
+         "knots": [[2, 13, 24], [-6, 14, 22], [-15, 15, 23]]}]
     b["flats"] = [F for F in b["flats"] if F["name"] in ("spawn", "monument")]
     b["crests"] = [c for c in b["crests"] if "east ridge" in c["notes"]] + [
         {"notes": "the west mountain's back, beside the room", "points": [[-46, 86, 46], [-40, 84, 42],
@@ -543,6 +543,28 @@ def gate_cells(built, shape, gates):
     return m
 
 
+def road_ends(built, rows):
+    """Where each branch road ends: the gap from its last centre-line point, less its half width, to what it is
+    for (the stair's head row; the monument's flat)."""
+    out = []
+    hz, _hy = rows[-1]
+    head = np.array([(x + 0.5, hz + 0.5) for x in range(STAIR["x"][0], STAIR["x"][1] + 1)])
+    for r in built.roads[1:]:
+        c = r["c"]
+        end = np.array([c[-1][0], c[-1][2]])
+        half = r["width"] / 2
+        mx, mz, _my = built.board["places"]["monument"]
+        to_head = float(np.min(np.hypot(*(head - end).T))) - half
+        to_mon = float(np.hypot(end[0] - mx - 0.5, end[1] - mz - 0.5))
+        if to_mon < to_head:
+            out.append(f"{r['name']} ends at ({end[0]:.1f}, {end[1]:.1f}), {to_mon:.1f} from the monument's place: on "
+                       f"its flat, whose radius is 7")
+        else:
+            out.append(f"{r['name']} ends at ({end[0]:.1f}, {end[1]:.1f}): its edge {max(to_head, 0):.1f} blocks short "
+                       f"of the stair's head row")
+    return out
+
+
 def roofs_of_world(built, ids):
     x0, z0 = HO.origin_of(built)
     gaps, roofs_open, n_ring = [], [], 0
@@ -720,6 +742,7 @@ def build(handover_dirs=(), version=None):
     bids, bdat = bare(built, fin, extra)
     steps.append(HO.step("12 the bare ground the build stands on", bids, bdat, "ground"))
     lines += checks(built, bids, rows)
+    lines += road_ends(built, rows)
 
     places, objectives = handover_docs(built, rows, cols2)
     targets = [os.path.join(HANDOVER, NAME)] + list(handover_dirs)
