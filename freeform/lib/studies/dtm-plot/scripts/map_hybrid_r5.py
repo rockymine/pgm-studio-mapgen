@@ -350,6 +350,34 @@ def place_marks(built, ids, dat, st_rows, cols2=()):
     return out_i, out_d
 
 
+def clicks(built, ids, dat, marks):
+    """A step's clicks as wool blocks a block over the height they state, both halves: a flat's frame points pink,
+    the first pass's road-edge clicks white and far clicks yellow, a crest's points light grey, the mesh's points
+    orange. The pictures draw the same marks as lines on the step's map."""
+    x0, z0 = HO.origin_of(built)
+    bx0, bz0 = built.board["box"]["x"][0], built.board["box"]["z"][0]
+    S = built.sym
+    pts = []
+    for kind, *rest in marks:
+        if kind == "pink":
+            pts += [(p[0], p[1], p[2], 6) for f in rest[0] for p in f]
+        elif kind == "frames":
+            for f in rest[0]:
+                pts += [(f[0][0], f[0][1], f[0][2], 0), (f[1][0], f[1][1], f[1][2], 4)]
+        elif kind == "crest":
+            pts += [(x, y, z, 8) for line in rest[0] for x, z, y in line]
+        elif kind == "mesh":
+            pts += [(x + bx0, y, z + bz0, 1) for x, z, y in rest[0]]
+    out_i, out_d = ids.copy(), dat.copy()
+    for x, y, z, c in pts:
+        xi, zi, yi = int(np.floor(x)), int(np.floor(z)), int(round(y)) + 1
+        for px, pz in [(xi, zi)] + ([tuple(map(int, q)) for q in S.images_of(xi, zi)] if S else []):
+            i, k = px - x0, pz - z0
+            if 0 <= i < ids.shape[0] and 0 <= k < ids.shape[2] and 0 < yi < ids.shape[1]:
+                out_i[i, yi, k], out_d[i, yi, k] = 35, c
+    return out_i, out_d
+
+
 def entrance_marks(built, ids, dat, head, head2):
     """11: each stair's head marked with a line of gold on the ground across it, both halves, over the markers."""
     out_i, out_d = ids.copy(), dat.copy()
@@ -598,6 +626,11 @@ def walks(built, ids, rows):
     return out
 
 
+# the package's step names where this board's reader needs to know what else the step shows
+RENAME = {SW.STEPS[5]: "6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta",
+          SW.STEPS[14]: "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane"}
+
+
 # ---- the build ----------------------------------------------------------------------------------------------------
 def build(handover_dirs=(), version=None):
     b = board()
@@ -646,9 +679,10 @@ def build(handover_dirs=(), version=None):
 
     # the steps as the hand-over has them
     steps = []
-    for j, (nm, a_, _mk, st_) in enumerate(built.shots[:i7e + 1]):
+    for j, (nm, a_, mk_, st_) in enumerate(built.shots[:i7e + 1]):
         ids, dat = coloured(built, a_, st_, np.zeros(a_.shape, np.uint8))
-        steps.append(HO.step(nm, ids, dat, "ground"))
+        ids, dat = clicks(built, ids, dat, mk_)
+        steps.append(HO.step(RENAME.get(nm, nm), ids, dat, "ground"))
         if j == 0:
             mi, md = place_marks(built, ids, dat, rows, cols2)
             steps.append(HO.step("1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair",

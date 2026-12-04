@@ -77,6 +77,10 @@
    2
   ],
   [
+   35,
+   6
+  ],
+  [
    36,
    0
   ],
@@ -129,7 +133,7 @@
    "kind": "ground"
   },
   {
-   "name": "6 the mesh: its points and triangles",
+   "name": "6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta",
    "file": "step-07.bin.gz",
    "kind": "ground"
   },
@@ -139,7 +143,7 @@
    "kind": "ground"
   },
   {
-   "name": "7e the underground spaces carved, their walls and roofs held",
+   "name": "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane",
    "file": "step-09.bin.gz",
    "kind": "ground"
   },
@@ -174,5 +178,5 @@
    "kind": "ground"
   }
  ],
- "version": "3: the flats named as places, the spawn's sight and the crossing read"
+ "version": "4: clicks, crests and mesh points as wool in their steps; steps 6 and 7e named for the section"
 }

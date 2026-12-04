@@ -1,5 +1,5 @@
 /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/scripts/../handover/map-hybrid-r5
-board map-hybrid-r5, version 3: the flats named as places, the spawn's sight and the crossing read (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)
+board map-hybrid-r5, version 4: clicks, crests and mesh points as wool in their steps; steps 6 and 7e named for the section (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)
 the studio stands on the last ground step; places.json and objectives.json are team red's half (z >= 0), team blue's follows by rot_180
 size [74, 64, 196] origin [-37, 0, -98] symmetry rot_180 centre [-0.5, -0.5]
 step-01.bin.gz ground 1 the path and the places at their heights
@@ -8,9 +8,9 @@ step-03.bin.gz ground 2 the flat areas (their clicks in pink)
 step-04.bin.gz marks 3 the first pass along the path: its clicks
 step-05.bin.gz ground 4 the first pass lofted
 step-06.bin.gz ground 5 the mountains' crests
-step-07.bin.gz ground 6 the mesh: its points and triangles
+step-07.bin.gz ground 6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta
 step-08.bin.gz ground 7 the land from the mesh
-step-09.bin.gz ground 7e the underground spaces carved, their walls and roofs held
+step-09.bin.gz ground 7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane
 step-10.bin.gz ground 10a the wool section's height: its roof two blocks under the ground over it
 step-11.bin.gz ground 10b the lane and the wool room floating over the void
 step-12.bin.gz ground 10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side
