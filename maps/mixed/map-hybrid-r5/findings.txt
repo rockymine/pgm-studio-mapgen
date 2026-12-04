@@ -1,19 +1,13 @@
 map-hybrid-r5, built over the stepwise ground 'map-hybrid-r5' from /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/handover/map-hybrid-r5
 
-Station World: 15
+Station World: 9
   [Complaint] EZ7 layer 'ground' has 580 columns of ground with nothing at y 0 under them, first at (-30, 0, 36) under ground from y 25
-  [Complaint] EZ7 layer 'wool-lane-1' has 153 columns of ground with nothing at y 0 under them, first at (-27, 0, 40) under ground from y 7
-  [Complaint] EZ7 layer 'wool-lane-1 2' has 153 columns of ground with nothing at y 0 under them, first at (10, 0, -49) under ground from y 7
-  [Complaint] EZ7 layer 'wool-lane-2' has 252 columns of ground with nothing at y 0 under them, first at (-27, 0, 49) under ground from y 7
-  [Complaint] EZ7 layer 'wool-lane-2 2' has 252 columns of ground with nothing at y 0 under them, first at (18, 0, -77) under ground from y 7
-  [Complaint] EZ7 layer 'wool-room' has 225 columns of ground with nothing at y 0 under them, first at (-30, 0, 77) under ground from y 7
-  [Complaint] EZ7 layer 'wool-room 2' has 225 columns of ground with nothing at y 0 under them, first at (15, 0, -92) under ground from y 7
   [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (12, 86), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (11, 88), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (-13, -87), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (14, 47), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (-15, -48), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (-12, -89), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (18, 48), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (-19, -49), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (-15, 23), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (14, -24), on no objective, spawn, building, cave mouth or other road
 
@@ -29,21 +23,15 @@ What the build could not raise as authored: 3
   [Complaint] WX14 2 spawn rooms have no house of their own
   [Complaint] EX6 the map has no author in `meta.authors`
 
-Everything the export carried on the composition: 16
+Everything the export carried on the composition: 10
   [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
   [Complaint] EZ7 layer 'ground' has 580 columns of ground with nothing at y 0 under them, first at (-30, 0, 36) under ground from y 25
-  [Complaint] EZ7 layer 'wool-lane-1' has 153 columns of ground with nothing at y 0 under them, first at (-27, 0, 40) under ground from y 7
-  [Complaint] EZ7 layer 'wool-lane-1 2' has 153 columns of ground with nothing at y 0 under them, first at (10, 0, -49) under ground from y 7
-  [Complaint] EZ7 layer 'wool-lane-2' has 252 columns of ground with nothing at y 0 under them, first at (-27, 0, 49) under ground from y 7
-  [Complaint] EZ7 layer 'wool-lane-2 2' has 252 columns of ground with nothing at y 0 under them, first at (18, 0, -77) under ground from y 7
-  [Complaint] EZ7 layer 'wool-room' has 225 columns of ground with nothing at y 0 under them, first at (-30, 0, 77) under ground from y 7
-  [Complaint] EZ7 layer 'wool-room 2' has 225 columns of ground with nothing at y 0 under them, first at (15, 0, -92) under ground from y 7
   [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (12, 86), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (11, 88), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'the-road' ends at (-13, -87), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (14, 47), on no objective, spawn, building, cave mouth or other road
-  [Complaint] DR-END road 'road-2' ends at (-15, -48), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (-12, -89), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (18, 48), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (-19, -49), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (-15, 23), on no objective, spawn, building, cave mouth or other road
   [Complaint] DR-END road 'road-3' ends at (14, -24), on no objective, spawn, building, cave mouth or other road
 
@@ -73,18 +61,18 @@ Where the pieces stand (resolved):
   wool room of blue: blocks x 16..28, z -91..-79; pad x 21..23, z -89..-87 (centre 22.5, -87.5); doors PosZ from 21 for 3 on line -78, NegX from -90 for 3 on line 15
   spawn room of red: blocks x 12..17, z 86..91; pad x 14..15, z 88..89 (centre 15, 89); doors NegZ from 14 for 2
   spawn room of blue: blocks x -18..-13, z -92..-87; pad x -16..-15, z -90..-89 (centre -15, -89); doors PosZ from -16 for 2
-  route stroke:the-road#0: from (0, 9) to (12, 86), 79 points, 268 courses paved
+  route stroke:the-road#0: from (0, 9) to (11, 88), 81 points, 275 courses paved
     end (0, 9): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 37 blocks off
-    end (12, 86): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (11, 88) of spawn:spawn#0, 2 blocks off
-  route stroke:the-road#1: from (0, -10) to (-13, -87), 80 points, 268 courses paved
+    end (11, 88): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (11, 90) of spawn:spawn#0, 2 blocks off
+  route stroke:the-road#1: from (0, -10) to (-12, -89), 82 points, 275 courses paved
     end (0, -10): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-23, -47) of destroyable:monument-0#1, 37 blocks off
-    end (-13, -87): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-15, -89) of spawn:spawn#1, 2 blocks off
-  route stroke:road-2#0: from (-2, 40) to (14, 47), 17 points, 63 courses paved
+    end (-12, -89): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-14, -91) of spawn:spawn#1, 2 blocks off
+  route stroke:road-2#0: from (-2, 40) to (18, 48), 21 points, 75 courses paved
     end (-2, 40): the record claims it for Prop stroke:road-2#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 20 blocks off
-    end (14, 47): the record claims it for Prop stroke:road-2#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 4 blocks off
-  route stroke:road-2#1: from (1, -41) to (-15, -48), 17 points, 63 courses paved
+    end (18, 48): the record claims it for Prop stroke:road-2#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 2 blocks off
+  route stroke:road-2#1: from (1, -41) to (-19, -49), 21 points, 75 courses paved
     end (1, -41): the record claims it for Prop stroke:road-2#1; nearest objective or spawn column (-19, -51) of destroyable:monument-0#1, 20 blocks off
-    end (-15, -48): the record claims it for Prop stroke:road-2#1; nearest objective or spawn column (-19, -51) of destroyable:monument-0#1, 4 blocks off
+    end (-19, -49): the record claims it for Prop stroke:road-2#1; nearest objective or spawn column (-21, -51) of destroyable:monument-0#1, 2 blocks off
   route stroke:road-3#0: from (2, 24) to (-15, 23), 18 points, 62 courses paved
     end (2, 24): the record claims it for Prop stroke:road-3#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 22 blocks off
     end (-15, 23): the record claims it for Prop stroke:road-3#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 33 blocks off
@@ -96,9 +84,14 @@ map.xml read back by MapParser: 2 wools, 2 destroyables, 2 spawns, gamemodes ctw
 
 Verification:
   objectives stated 2 wools + 2 monuments + 2 spawns; in the XML 2 + 2 + 2
-  world read back from region/: 240226 blocks against 240226 built, 0 differing
+  world read back from region/: 238584 blocks against 238584 built, 0 differing
   bedrock of the hand-over not bedrock after the build: 0
-  air the sky reaches inside the wool sections: 127782 on the hand-over, 126816 after the build, 0 reached only after it
+  block 36: 1260 on the hand-over; after the build 1260 at y 0 and 0 above it
+  road paving in red's spawn hall (x 12..17, z 86..91): 6 courses on its footprint, 1 inside its walls: (12, 24, 86) 13 under 7 (13, 24, 86) 13 under 7 (13, 24, 87) inside 13 under 7 (12, 24, 87) 13 under 7 (12, 24, 88) 13 under 7 (12, 24, 89) 13 under 7
+  road paving in blue's spawn hall (x -18..-13, z -92..-87): 6 courses on its footprint, 1 inside its walls: (-13, 24, -87) 13 under 7 (-14, 24, -87) 13 under 7 (-14, 24, -88) inside 13 under 7 (-13, 24, -88) 13 under 7 (-13, 24, -89) 13 under 7 (-13, 24, -90) 13 under 7
+  red's monument at (20, 48): bedrock under it by course y 13: 25; road paving over the plate's 5 by 5: 6 courses, at y 16
+  blue's monument at (-21, -49): bedrock under it by course y 13: 25; road paving over the plate's 5 by 5: 6 courses, at y 16
+  air the sky reaches inside the wool sections: 127078 on the hand-over, 126112 after the build, 0 reached only after it
 
 The row (stage, x offset):
    1. 1 the path and the places at their heights  +0
@@ -111,7 +104,7 @@ The row (stage, x offset):
    8. 7 the land from the mesh  +784
    9. 7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane  +896
   10. 10a the wool section's height: its roof two blocks under the ground over it  +1008
-  11. 10b the lane and the wool room floating over the void  +1120
+  11. 10b the lane and the wool room floating over the void, block 36 at y 0 under them  +1120
   12. 10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side  +1232
   13. 10d the bedrock box: walls, roof, fill inside, cover outside  +1344
   14. 11 the spawn, the monument and the stair's head marked  +1456

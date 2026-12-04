@@ -305,6 +305,46 @@ foreach (var (x, z) in steps.Cells())
 report.AppendLine($"  bedrock of the hand-over not bedrock after the build: {lost.Count}"
     + string.Concat(lost.Take(12).Select(block => $" ({block.X}, {block.Y}, {block.Z})->{block.Id}")));
 
+long markersAtZero = 0, markersAbove = 0, markersHanded = 0;
+foreach (var (x, z) in steps.Cells())
+    for (var y = steps.Origin.Y; y < top; y++)
+    {
+        if (steps.BlockAt(laid, x, y, z).Id == 36) markersHanded++;
+        if (built.World.GetBlock(x, y, z).Id != 36) continue;
+        if (y == 0) markersAtZero++; else markersAbove++;
+    }
+report.AppendLine($"  block 36: {markersHanded} on the hand-over; after the build {markersAtZero} at y 0 and {markersAbove} above it");
+
+foreach (var placed in built.ResolvedIntent.Spawns)
+{
+    var hall = WorldBuilder.SpawnRoom(placed, options.Shells.Spawn).Frame;
+    bool InHall((int X, int Y, int Z) course, bool interior) => interior
+        ? course.X >= hall.InteriorMinX && course.X < hall.InteriorMaxX && course.Z >= hall.InteriorMinZ && course.Z < hall.InteriorMaxZ
+        : course.X >= hall.MinX && course.X < hall.MaxX && course.Z >= hall.MinZ && course.Z < hall.MaxZ;
+    var paved = built.Provenance.Routes.SelectMany(route => route.Paved).ToList();
+    report.AppendLine($"  road paving in {placed.Team}'s spawn hall (x {hall.MinX}..{hall.MaxX - 1}, z {hall.MinZ}..{hall.MaxZ - 1}): "
+        + $"{paved.Count(course => InHall(course, false))} courses on its footprint, {paved.Count(course => InHall(course, true))} inside its walls: "
+        + string.Join(" ", paved.Where(course => InHall(course, false)).Select(course => $"({course.X}, {course.Y}, {course.Z}){(InHall(course, true) ? " inside" : "")} {built.World.GetBlock(course.X, course.Y, course.Z).Id} under {built.World.GetBlock(course.X, course.Y + 1, course.Z).Id}")));
+}
+foreach (var placed in built.ResolvedIntent.Destroyables ?? [])
+{
+    if (placed.Box is not { } box) continue;
+    var (cx, cz) = (box.MinX, box.MinZ);
+    var plateBlocks = new List<(int Y, int Count)>();
+    for (var y = box.MinY - 1; y >= Math.Max(0, box.MinY - 12); y--)
+    {
+        var count = 0;
+        for (var x = cx - 2; x <= cx + 2; x++)
+            for (var z = cz - 2; z <= cz + 2; z++)
+                if (built.World.GetBlock(x, y, z).Id == 7) count++;
+        if (count > 0) plateBlocks.Add((y, count));
+    }
+    var onPlate = built.Provenance.Routes.SelectMany(route => route.Paved)
+        .Where(course => Math.Abs(course.X - cx) <= 2 && Math.Abs(course.Z - cz) <= 2).ToList();
+    report.AppendLine($"  {placed.Owner}'s monument at ({cx}, {cz}): bedrock under it by course {string.Join(", ", plateBlocks.Select(entry => $"y {entry.Y}: {entry.Count}"))}; "
+        + $"road paving over the plate's 5 by 5: {onPlate.Count} courses, at y {string.Join("/", onPlate.Select(course => course.Y).Distinct().Order())}");
+}
+
 var sections = spaces.Where(space => space.Layer.StartsWith("wool-section", StringComparison.Ordinal)).ToList();
 var handedReach = SkyReach(steps.World(laid));
 var builtReach = SkyReach(built.World);
