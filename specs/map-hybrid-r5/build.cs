@@ -2,11 +2,11 @@
 #:property TreatWarningsAsErrors=true
 #:property PublishAot=false
 
-// map-hybrid-r4: the studio's build over a stepwise ground handed over as files.
+// map-hybrid-r5: the studio's build over a stepwise ground handed over as files.
 //   dotnet run build.cs [handover-dir]
-// The hand-over directory defaults to freeform/lib/studies/dtm-plot/handover/map-hybrid-r4/. Writes
-// maps/mixed/map-hybrid-r4/ (world + map.xml + findings.txt), maps/mixed/map-hybrid-r4-stages/ (every step
-// and every build stage in a row) and specs/map-hybrid-r4/renders/.
+// The hand-over directory defaults to freeform/lib/studies/dtm-plot/handover/map-hybrid-r5/. Writes
+// maps/mixed/map-hybrid-r5/ (world + map.xml + findings.txt), maps/mixed/map-hybrid-r5-stages/ (every step
+// and every build stage in a row) and specs/map-hybrid-r5/renders/.
 
 using System.Text;
 using System.Text.Json;
@@ -24,12 +24,13 @@ using PgmStudio.Vocabulary;
 
 var here = (string)AppContext.GetData("EntryPointFileDirectoryPath")!;
 var repository = Path.GetFullPath(Path.Combine(here, "..", ".."));
+var handovers = Path.Combine(repository, "freeform", "lib", "studies", "dtm-plot", "handover");
 var handover = Path.GetFullPath(args.Length > 0 ? args[0]
-    : Path.Combine(repository, "freeform", "lib", "studies", "dtm-plot", "handover", "map-hybrid-r4"));
+    : Path.Combine(handovers, "map-hybrid-r5"));
 var renders = Path.Combine(here, "renders");
-var mapDir = Path.Combine(repository, "maps", "mixed", "map-hybrid-r4");
-var stagesDir = Path.Combine(repository, "maps", "mixed", "map-hybrid-r4-stages");
-const string Name = "map-hybrid-r4";
+var mapDir = Path.Combine(repository, "maps", "mixed", "map-hybrid-r5");
+var stagesDir = Path.Combine(repository, "maps", "mixed", "map-hybrid-r5-stages");
+const string Name = "map-hybrid-r5";
 
 Console.WriteLine($"hand-over: {handover}");
 var steps = StepwiseGround.Read(handover);
@@ -169,44 +170,6 @@ var doc = new Dictionary<string, object?>
     ["name"] = Name, ["version"] = "1.0.0",
     ["objective"] = "Destroy the enemy's monuments and capture the wool from under their side of the board.",
 };
-foreach (var probe in (Environment.GetEnvironmentVariable("HYBRID_SECTION") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
-{
-    var p = probe.Split(',').Select(int.Parse).ToArray();
-    Console.WriteLine($"section {probe} (axis {(p[0] == 0 ? "x along, z fixed" : "z along, x fixed")})");
-    for (var y = p[5]; y >= p[4]; y--)
-    {
-        var line = new StringBuilder($"{y,3} ");
-        for (var a = p[1]; a <= p[2]; a++)
-        {
-            var (id, _) = p[0] == 0 ? built.World.GetBlock(a, y, p[3]) : built.World.GetBlock(p[3], y, a);
-            line.Append(id switch { 0 => '.', 1 => '#', 7 => 'B', 36 => 'U', 35 => 'w', 2 => 'g', 3 => 'd', 4 => 'c', 98 => 'b', _ => '?' });
-        }
-        Console.WriteLine(line);
-    }
-}
-if (Environment.GetEnvironmentVariable("HYBRID_WALK") is not null)
-{
-    var probeDoc = new Dictionary<string, object?>(doc);
-    IntentGenerator.Apply(probeDoc, built.ResolvedIntent);
-    var verdict = PgmStudio.Analysis.Playability.Traversability.Check(probeDoc, BuiltWalk.Ground(built, probeDoc));
-    foreach (var landing in verdict.Points) Console.WriteLine($"walk: {landing.Point} -> component {landing.Component}");
-    foreach (var (x0, z0, flip) in new[] { (-32, 75, false), (31, -76, true) })
-        for (var y = 10; y <= 13; y++)
-        {
-            Console.WriteLine($"plan y{y} from ({x0},{z0}) {(flip ? "turned" : "")}");
-            for (var j = 0; j <= 18; j++)
-            {
-                var line = new StringBuilder();
-                for (var i = 0; i <= 20; i++)
-                {
-                    var (x, z) = flip ? (x0 - i, z0 - j) : (x0 + i, z0 + j);
-                    var id = built.World.GetBlock(x, y, z).Id;
-                    line.Append(id switch { 0 => '.', 1 => '#', 7 => 'B', 36 => 'U', 35 => 'w', 2 => 'g', 3 => 'd', 54 => 'C', 52 => 'S', _ => (char)('a' + id % 26) });
-                }
-                Console.WriteLine(line);
-            }
-        }
-}
 var composed = MapExportComposer.ComposeBuilt(doc, built, intent);
 var report = new StringBuilder();
 report.AppendLine($"{Name}, built over the stepwise ground '{steps.Name}' from {handover}");
@@ -250,6 +213,45 @@ if (composed.Xml is { } xml)
     report.AppendLine($"map.xml read back by MapParser: {parsed.Wools.Count} wools, {parsed.Destroyables.Count} destroyables, {parsed.Spawns.Count} spawns, gamemodes {string.Join(" ", parsed.DeclaredGamemode)}");
 }
 
+// ── Verification by numbers ───────────────────────────────────────────────────────────────────────────────
+report.AppendLine();
+report.AppendLine("Verification:");
+if (composed.Xml is { } written)
+{
+    var parsedBack = MapParser.ParseXmlString(written);
+    report.AppendLine($"  objectives stated {intent.Wools?.Count ?? 0} wools + {intent.Destroyables?.Count ?? 0} monuments + {intent.Spawns.Count} spawns; "
+        + $"in the XML {parsedBack.Wools.Count} + {parsedBack.Destroyables.Count} + {parsedBack.Spawns.Count}");
+}
+long readBack = 0, differing = 0;
+foreach (var mca in Directory.GetFiles(Path.Combine(mapDir, "region"), "*.mca"))
+    foreach (var chunk in AnvilRegion.ReadChunks(mca))
+        foreach (var block in AnvilRegion.Blocks(chunk))
+        {
+            readBack++;
+            if (built.World.GetBlock(block.X, block.Y, block.Z) != (block.Id, block.Data)) differing++;
+        }
+var builtBlocks = AnvilRegion.FromWorld(built.World).Sum(chunk => AnvilRegion.Blocks(chunk).LongCount());
+report.AppendLine($"  world read back from region/: {readBack} blocks against {builtBlocks} built, {differing} differing");
+
+var laid = steps.Laid;
+var lost = new List<(int X, int Y, int Z, int Id)>();
+foreach (var (x, z) in steps.Cells())
+    for (var y = steps.Origin.Y; y < top; y++)
+        if (steps.BlockAt(laid, x, y, z).Id == 7 && built.World.GetBlock(x, y, z).Id != 7)
+            lost.Add((x, y, z, built.World.GetBlock(x, y, z).Id));
+report.AppendLine($"  bedrock of the hand-over not bedrock after the build: {lost.Count}"
+    + string.Concat(lost.Take(12).Select(block => $" ({block.X}, {block.Y}, {block.Z})->{block.Id}")));
+
+var sections = spaces.Where(space => space.Layer.StartsWith("wool-section", StringComparison.Ordinal)).ToList();
+var handedReach = SkyReach(steps.World(laid));
+var builtReach = SkyReach(built.World);
+bool InSection((int X, int Y, int Z) cell) => sections.Any(space =>
+    cell.X >= space.Box.MinX && cell.X <= space.Box.MaxX && cell.Z >= space.Box.MinZ && cell.Z <= space.Box.MaxZ);
+var newlyReached = builtReach.Where(cell => InSection(cell) && !handedReach.Contains(cell)).ToList();
+report.AppendLine($"  air the sky reaches inside the wool sections: {handedReach.Count(InSection)} on the hand-over, "
+    + $"{builtReach.Count(InSection)} after the build, {newlyReached.Count} reached only after it"
+    + string.Concat(newlyReached.Take(8).Select(cell => $" ({cell.X}, {cell.Y}, {cell.Z})")));
+
 // ── The row: every step, then every stage of the build ────────────────────────────────────────────────────
 var stages = StagedWorld.StagesOf(steps);
 var staged = StagedWorld.SideBySide(stages, stage => StagedWorld.BuildAt(steps, spaces, intent, options, stage));
@@ -267,9 +269,17 @@ for (var i = 0; i < staged.Copies.Count; i++)
 // ── Pictures: each stage from above and from the south-east, and the finished map's hollows ──────────────
 Directory.CreateDirectory(renders);
 foreach (var stale in Directory.GetFiles(renders, "*.png")) File.Delete(stale);
+var overlaps = 0;
+(int MinX, int MaxX)? previous = null;
 for (var i = 0; i < stages.Count; i++)
 {
     var stood = StagedWorld.BuildAt(steps, spaces, intent, options, stages[i]);
+    if (stood.World.ChunkBounds is { } bounds)
+    {
+        var extent = (MinX: bounds.MinX + staged.Copies[i].OffsetX, MaxX: bounds.MaxX + staged.Copies[i].OffsetX);
+        if (previous is { } last && extent.MinX <= last.MaxX) overlaps++;
+        previous = extent;
+    }
     var asBuilt = new BuiltWorld(stood.World, stood.SpawnX, stood.SpawnY, stood.SpawnZ, intent, new WorldProvenance(), options.Shells);
     var label = $"{i + 1:00}-{Slug(stages[i])}";
     if (TopDownRender.Png(stood.World, null, 4, null, $"{Name} {stages[i]}") is { } plan)
@@ -277,6 +287,7 @@ for (var i = 0; i < stages.Count; i++)
     if (BoardIsometric.Isometric(asBuilt, 0, 3, $"{Name} {stages[i]}") is { } iso)
         File.WriteAllBytes(Path.Combine(renders, $"{label}-iso.png"), iso);
 }
+report.AppendLine($"  copies in the row that overlap the one before: {overlaps}");
 if (BoardIsometric.XRay(built, 0, 3, $"{Name} finished") is { } xray)
     File.WriteAllBytes(Path.Combine(renders, "finished-xray.png"), xray.Png);
 
@@ -308,6 +319,29 @@ Rect FannedRect(JsonElement box, int image)
 static string SpaceLayer(string placeId, int image) => image == 0 ? placeId : $"{placeId} {image + 1}";
 
 static string Slug(string stage) => new([.. stage.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '-')]);
+
+HashSet<(int X, int Y, int Z)> SkyReach(VoxelWorld world)
+{
+    var (minX, minZ) = (steps.Origin.X - 1, steps.Origin.Z - 1);
+    var (maxX, maxZ) = (steps.Origin.X + steps.Size.X, steps.Origin.Z + steps.Size.Z);
+    var reached = new HashSet<(int X, int Y, int Z)>();
+    var frontier = new Queue<(int X, int Y, int Z)>();
+    for (var x = minX; x <= maxX; x++)
+        for (var z = minZ; z <= maxZ; z++)
+            if (reached.Add((x, top, z))) frontier.Enqueue((x, top, z));
+    while (frontier.Count > 0)
+    {
+        var (x, y, z) = frontier.Dequeue();
+        foreach (var (dx, dy, dz) in new[] { (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1) })
+        {
+            var next = (X: x + dx, Y: y + dy, Z: z + dz);
+            if (next.X < minX || next.X > maxX || next.Z < minZ || next.Z > maxZ || next.Y < 0 || next.Y > top) continue;
+            if (world.GetBlock(next.X, next.Y, next.Z).Id != 0 || !reached.Add(next)) continue;
+            frontier.Enqueue(next);
+        }
+    }
+    return reached;
+}
 
 void Section(string title, Findings findings)
 {

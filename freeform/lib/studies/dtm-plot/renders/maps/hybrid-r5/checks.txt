@@ -1,41 +1,44 @@
-cover over the spaces' roofs: 126 mesh points added; under laid ground, short of cover at 0 points []
-spaces carved: 14392 blocks; 0 blocks of floor, roof, wall and steps held
-steps of 2+ 94, steps of 4+ 38, slim strips 6, water 54
-the facing edges across the 18-block gap: 32 places differ from their turned copy by 1+, 22 by 2+, worst 3; the road: 2 of 4 columns go on across
+cover over the spaces' roofs: 135 mesh points added; under laid ground, short of cover at 2 points [('wool section', -11, 36, 0), ('wool section', -11, 38, 0)]
+spaces carved: 15520 blocks; 0 blocks of floor, roof, wall and steps held
+steps of 2+ 94, steps of 4+ 36, slim strips 5, water 54
+the facing edges across the 18-block gap: 33 places differ from their turned copy by 1+, 24 by 2+, worst 3; the road: 2 of 4 columns go on across
 the build zone over the gap (play.rules.Build areas, x0 z0 x1 z1): [(-34, -9, 33, 8)]
 road 2: 17 blocks, too short to measure its turns
-road 3: turn per 10 blocks median 7.8 (p75 7.8, p90 7.8), changes side 0.0 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
+road 3: 17 blocks, too short to measure its turns
 the road: turn per 10 blocks median 37.5 (p75 45.3, p90 52.6), changes side 3.4 per 100; Alpine Mining II 24.4 (p75 39.2), 2.5
-space wool section: hall, 840 columns in x -30..-16 (15), z 36..91 (56), floor 10, clear height 13; 14392 cells registered, 0 of them solid at the end; 13178 held solid, 0 of them open at the end
-  cover over the roof: least 3, median 8, wanted 2; short at 0 of 840 columns
+space wool section: hall, 920 columns in x -30..-11 (20), z 36..91 (56), floor 10, clear height 13; 15520 cells registered, 0 of them solid at the end; 14080 held solid, 0 of them open at the end
+  cover over the roof: least 0, median 7, wanted 2; short at 3 of 920 columns, e.g. [((-11, 36), 0), ((-11, 37), 0), ((-11, 38), 0)]
   gate on side 0, 45 wide, 6 high: open; apron at the floor
-  gate on side 1, 25 wide, 4 high: open; apron at the floor
-closure: the sky reaches the spaces at 1 places, 0 of them not a named opening (LEAK); named openings it never reaches: ['wool section, the gate from the stair', "wool section, the room's second gate, from the stair up to the spawn's side"]
-  void       282 cells, x -30..-16, y 0..0, z 36..76: wool section, the void gap; wool section, the void west of the lane; wool section, the void east of the lane
-10a the section's height: 5127 blocks cut over the section and inside it, 958 laid, the roof two under the ground
-10b the lane and the room floating: 558 floor columns 4 thick, 558 blocks of block 36 under them
-10c the stair: 7 rows from z 30 (stand at 11) to z 24 (stand at 17), x (-27, -19)
+  gate on side 3, 25 wide, 4 high: open; apron at the floor
+closure: the sky reaches the spaces at 2 places, 0 of them not a named opening (LEAK); named openings it never reaches: ['wool section, the gate from the stair', "wool section, the room's second gate, from the stair up to the spawn's side"]
+  void       191 cells, x -30..-11, y 0..0, z 36..76: wool section, the void gap; wool section, the void west of the lane
+  void        99 cells, x -18..-11, y 0..0, z 49..76: wool section, the void north of the lane's first leg; wool section, the void east of the lane's second leg
+10a the section's height: 5273 blocks cut over the section and inside it, 1048 laid, the roof two under the ground
+10b the lane and the room floating: 630 floor columns 4 thick, 630 blocks of block 36 under them
+10c the stair: 6 rows from z 30 (stand at 11) to z 25 (stand at 16), x (-19, -11)
 10c the second stair: 15 columns from x -10 (stand at 11) to x 4 (stand at 25), z (86, 90)
-10d the bedrock box: 6095 blocks of bedrock (one half)
-lane x (-27, -19), z (40, 76): clear height over the floor least 14, median 19, most 25 (wanted at least 13); floor width across every row least 9, most 9 (wanted 9)
-void beside the lane: 222 of 222 side columns air from y 0 to 22
-the void gap z (36, 39): air from y 0 across its whole width
-air flooded from the sky and the board's sides with the gate shut: reaches 0 of 45918 air blocks inside the two sections
-air flooded from the sky and the board's sides: reaches 45918 of 45918 air blocks inside the two sections
-bedrock: the wall's ring (162 columns) bedrock from y 1 to the roof bar the gate's cut: every column; the roof bedrock over the inside and the fill: every column
-cover over the bedrock roof, solid blocks over each column's highest bedrock (inside, fill and bedrock rings, 1302 columns): 2 blocks at 1302
-no bedrock under void: bedrock at y 0 in 10628 columns, 0 of them with air over them
+10d the bedrock box: 6452 blocks of bedrock (one half)
+the lane, 405 floor columns: clear height over the floor least 14, median 17, most 25 (wanted at least 13)
+the lane's the first leg, east-west, 8 rows across z 40..48: floor width least 9, most 9 (wanted 9); void beside it: 48 of 48 side columns (3 each side) air from y 0 to 22
+the lane's the second leg, north, 28 rows across x -27..-19: floor width least 9, most 9 (wanted 9); void beside it: 168 of 168 side columns (3 each side) air from y 0 to 22
+the void gap x (-30, -11), z (36, 39): air from y 0 across its whole width
+air flooded from the sky and the board's sides with the gate shut: reaches 0 of 49476 air blocks inside the two sections
+air flooded from the sky and the board's sides: reaches 49476 of 49476 air blocks inside the two sections
+bedrock: the wall's ring (172 columns) bedrock from y 1 to the roof bar the gate's cut: every column; the roof bedrock over the inside and the fill: every column
+cover over the bedrock roof, solid blocks over each column's highest bedrock (inside, fill and bedrock rings, 1412 columns): 2 blocks at 1412
+no bedrock under void: bedrock at y 0 in 10468 columns, 0 of them with air over them
 walks from the spawn (14, 25, 88), on foot, dropping at most 3, the void gap and the middle third of the teams' gap bridged:
   to the monument's flat by (20, 48): 37 moves (unbridged 37)
-  to the stair's head (-23, 17, 24): 71 moves
-  to the gate's foot (-23, 11, 35): 73 moves
-  to the lane's start (-23, 11, 40): 76 moves (unbridged 76: the gap is 4 long, so unbridged it is reached back from the room)
+  to the stair's head (-15, 16, 25): 66 moves
+  to the gate's foot (-15, 11, 35): 69 moves
+  to the lane's start over the gap (-15, 11, 40): 76 moves (unbridged 77: the gap is 4 long, so unbridged it is reached back from the room)
+  to the lane's corner (-23, 11, 44): 76 moves
   to the wool room's middle (-23, 11, 84): 35 moves
-  to the enemy's wool room (22, 11, -85), across the teams' gap: 172 moves
-  to the wool room's middle with its second gate shut, by the stair, the gap and the lane alone: 122 moves
-from the enemy's spawn (-15, 25, -89) to this wool room: 172 moves; by the lane alone 172
-from the crossing (0, 13, 9) (the main road at the land's edge) to this wool room: 87 moves (WL19 wants at least 59, WL18 25 to 130); to the monument's flat 43
+  to the enemy's wool room (22, 11, -85), across the teams' gap: 171 moves
+  to the wool room's middle with its second gate shut, by the stair, the gap and the lane alone: 120 moves
+from the enemy's spawn (-15, 25, -89) to this wool room: 171 moves; by the lane alone 171
+from the crossing (0, 13, 9) (the main road at the land's edge) to this wool room: 80 moves (WL19 wants at least 59, WL18 25 to 130); to the monument's flat 42
 sight from the spawn's eye (14.5, 26.6, 88.5):
   to the monument (its middle block, 5 over the ground) at (20, 21, 48): 40 blocks away, clear
-  to the head of the stair down at (-23, 17, 23): 75 blocks away, through 37 solid blocks, e.g. [(-19, 18, 31), (-18, 18, 31), (-18, 18, 32)]
+  to the head of the stair down at (-15, 16, 24): 70 blocks away, through 20 solid blocks, e.g. [(-12, 17, 31), (-12, 17, 32), (-11, 17, 32)]
   to the road's end at the gap at (0, 12, 10): 80 blocks away, clear

@@ -106,7 +106,7 @@
      36
     ],
     [
-     -16,
+     -11,
      39
     ]
    ],
@@ -123,20 +123,33 @@
      76
     ]
    ],
-   "why": "beside the lane, west"
+   "why": "the void west of the lane"
   },
   {
    "box": [
     [
      -18,
-     40
+     49
+    ],
+    [
+     -11,
+     51
+    ]
+   ],
+   "why": "the void north of the lane's first leg"
+  },
+  {
+   "box": [
+    [
+     -18,
+     52
     ],
     [
      -16,
      76
     ]
    ],
-   "why": "beside the lane, east"
+   "why": "the void east of the lane's second leg"
   }
  ],
  "build_zones": [
@@ -161,7 +174,7 @@
      36
     ],
     [
-     -16,
+     -11,
      39
     ]
    ],
@@ -176,9 +189,9 @@
  "entrances": [
   {
    "at": [
-    -23,
-    16,
-    24
+    -15,
+    15,
+    25
    ],
    "place": "wool-stair",
    "faces": [
@@ -205,15 +218,30 @@
   "inside": [
    [
     -30,
-    10,
     36
    ],
    [
-    -16,
-    null,
-    91
+    -10,
+    36
+   ],
+   [
+    -10,
+    52
+   ],
+   [
+    -15,
+    52
+   ],
+   [
+    -15,
+    92
+   ],
+   [
+    -30,
+    92
    ]
   ],
+  "floor": 10,
   "rings": [
    "fill",
    "fill",

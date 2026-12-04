@@ -206,24 +206,19 @@
    "notes": "west, from the main path to the head of the stair down to the wool section",
    "knots": [
     [
-     -4,
+     2,
+     13,
+     24
+    ],
+    [
+     -6,
      14,
-     32
+     21
     ],
     [
-     -12,
+     -15,
      15,
-     26
-    ],
-    [
-     -19,
-     15,
-     22
-    ],
-    [
-     -23,
-     15,
-     20
+     19
     ]
    ]
   }
@@ -556,8 +551,16 @@
      36
     ],
     [
-     -15,
+     -10,
      36
+    ],
+    [
+     -10,
+     52
+    ],
+    [
+     -15,
+     52
     ],
     [
      -15,
@@ -576,7 +579,7 @@
     {
      "kind": "gate",
      "side": 0,
-     "at": 0,
+     "at": 5.5,
      "width": 9,
      "height": 6,
      "depth": 0,
@@ -584,8 +587,8 @@
     },
     {
      "kind": "gate",
-     "side": 1,
-     "at": 24,
+     "side": 3,
+     "at": 16.5,
      "width": 5,
      "height": 4,
      "depth": 0,
@@ -599,11 +602,11 @@
        36
       ],
       [
-       -15,
+       -10,
        36
       ],
       [
-       -15,
+       -10,
        40
       ],
       [
@@ -640,11 +643,33 @@
      "outline": [
       [
        -18,
-       40
+       49
+      ],
+      [
+       -10,
+       49
+      ],
+      [
+       -10,
+       52
+      ],
+      [
+       -18,
+       52
+      ]
+     ],
+     "why": "the void north of the lane's first leg"
+    },
+    {
+     "kind": "hole",
+     "outline": [
+      [
+       -18,
+       52
       ],
       [
        -15,
-       40
+       52
       ],
       [
        -15,
@@ -655,7 +680,7 @@
        77
       ]
      ],
-     "why": "the void east of the lane"
+     "why": "the void east of the lane's second leg"
     }
    ]
   }

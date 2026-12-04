@@ -85,10 +85,6 @@
    0
   ],
   [
-   35,
-   9
-  ],
-  [
    7,
    0
   ],
@@ -178,5 +174,5 @@
    "kind": "ground"
   }
  ],
- "version": "4: clicks, crests and mesh points as wool in their steps; steps 6 and 7e named for the section"
+ "version": "5: the lane turns a corner: west from over the gap, then north to the room"
 }

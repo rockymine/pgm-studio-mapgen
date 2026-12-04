@@ -1,5 +1,5 @@
 /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/scripts/../handover/map-hybrid-r5
-board map-hybrid-r5, version 4: clicks, crests and mesh points as wool in their steps; steps 6 and 7e named for the section (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)
+board map-hybrid-r5, version 5: the lane turns a corner: west from over the gap, then north to the room (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)
 the studio stands on the last ground step; places.json and objectives.json are team red's half (z >= 0), team blue's follows by rot_180
 size [74, 64, 196] origin [-37, 0, -98] symmetry rot_180 centre [-0.5, -0.5]
 step-01.bin.gz ground 1 the path and the places at their heights

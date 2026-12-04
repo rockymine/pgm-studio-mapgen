@@ -14,18 +14,19 @@ its gate and its voids (`hole` openings). What the package has no key for is don
 
     10a  the section's height: the roof follows the ground, two blocks under it, and the inside is cut up to it
     10b  the lane and the room floating: 4 blocks of floor, block 36 at the bottom, void under them
-    10c  the stair down from the road's end to the gate, cut open to the sky
+    10c  the two stairs, cut open to the sky: down from the road's end to the gate, up from the room's east gate
     10d  the bedrock box: the wall's middle ring and the roof bedrock, two rings of fill inside, cover outside
 
 The section, in the drawn half (team red), floor block y 10 (a player stands at 11):
 
-    the gate       south wall, x -27..-19, z 31..35, 6 high
-    the void gap   x -30..-16, z 36..39: across the whole section, 4 long, a build zone
-    the lane       x -27..-19, z 40..76 (37 long, 9 wide), void x -30..-28 and -18..-16 beside it
+    the stair      x -19..-11 from a landing at z 30 (y 10) up to the ground at the road's end, about z 25
+    the gate       south wall, x -19..-11, z 31..35, 6 high
+    the void gap   x -30..-11, z 36..39: across the whole first arm, 4 long, a build zone
+    the lane       9 wide: its first leg x -27..-11, z 40..48, west to the corner at x -27..-19; its second leg
+                   x -27..-19, z 49..76, north; void 3 wide beside both legs
     the wool room  x -30..-16, z 77..91 (15 by 15): the lane's mouth on its south, a gate on its east
-    the stair      x -27..-19 from a landing at z 30 (y 10) up to the ground at the road's end, about z 24
-    the stair 2    z 86..90 from a landing at x -10 (y 10) east up to the ground below the spawn
     the gate 2     east wall, x -15..-11, z 86..90, 4 high
+    the stair 2    z 86..90 from a landing at x -10 (y 10) east up to the ground below the spawn
     the box        walls 5 rings round the inside: fill, fill, bedrock, cover, cover
 """
 from __future__ import annotations
@@ -61,12 +62,21 @@ import map_hybrid as MH  # noqa: E402
 NAME = "map-hybrid-r5"
 L = 10                                   # the section's floor block; a player stands at L + 1
 CLEAR = 13                               # the clear height over the lane, at the least
-INSIDE = dict(x=(-30, -16), z=(36, 91))  # the section's inside, inclusive
-LANE = dict(x=(-27, -19), z=(40, 76))
-GAP = dict(z=(36, 39))
+ARMS = (dict(x=(-30, -11), z=(36, 51)),  # the section's inside, inclusive: the first leg's arm, east-west
+        dict(x=(-30, -16), z=(36, 91)))  # and the second's with the room, north
+INSIDE = dict(x=(-30, -11), z=(36, 91))  # the inside's bounds
+LANE_A = dict(x=(-27, -11), z=(40, 48))  # the lane's first leg, from over the gap west to the corner
+LANE_B = dict(x=(-27, -19), z=(40, 76))  # its second, from the corner north to the room
+LANES = (LANE_A, LANE_B)
+LANE = LANE_B
+GAP = dict(x=(-30, -11), z=(36, 39))     # the void gap between the gate and the lane, across the whole arm
+VOIDS = (dict(x=(-30, -28), z=(40, 76), why="the void west of the lane"),
+         dict(x=(-18, -11), z=(49, 51), why="the void north of the lane's first leg"),
+         dict(x=(-18, -16), z=(52, 76), why="the void east of the lane's second leg"))
 ROOM = dict(x=(-30, -16), z=(77, 91))
-GATE = dict(x=(-27, -19), z=(31, 35), height=6)
-STAIR = dict(x=(-27, -19), foot=30)      # the landing's row, in front of the gate's cut
+GATE = dict(x=(-19, -11), z=(31, 35), height=6)
+STAIR = dict(x=(-19, -11), foot=30)      # the landing's row, in front of the gate's cut
+INSIDE_POLY = [[-30, 36], [-10, 36], [-10, 52], [-15, 52], [-15, 92], [-30, 92]]
 GATE2 = dict(x=(-15, -11), z=(86, 90), height=4)   # the room's second way in, on its east side
 STAIR2 = dict(z=(86, 90), foot=-10)      # its landing's column; it climbs east toward the spawn
 GATES = (GATE, GATE2)
@@ -94,24 +104,19 @@ def board():
         b["roads"][0],
         {"notes": "east, to the monument's flat, ending on it", "knots": [[-2, 15, 40], [6, 16, 44], [14, 16, 47]]},
         {"notes": "west, from the main path to the head of the stair down to the wool section",
-         "knots": [[-4, 14, 32], [-12, 15, 26], [-19, 15, 22], [-23, 15, 20]]}]
+         "knots": [[2, 13, 24], [-6, 14, 21], [-15, 15, 19]]}]
     b["flats"] = [F for F in b["flats"] if F["name"] in ("spawn", "monument")]
     b["crests"] = [c for c in b["crests"] if "east ridge" in c["notes"]] + [
         {"notes": "the west mountain's back, beside the room", "points": [[-46, 86, 46], [-40, 84, 42],
                                                                          [-37, 82, 38]]}]
-    holes = [dict(kind="hole", outline=_poly(dict(x=INSIDE["x"], z=GAP["z"])), why="the void gap"),
-             dict(kind="hole", outline=_poly(dict(x=(INSIDE["x"][0], LANE["x"][0] - 1), z=(GAP["z"][1] + 1,
-                                                                                         LANE["z"][1]))),
-                  why="the void west of the lane"),
-             dict(kind="hole", outline=_poly(dict(x=(LANE["x"][1] + 1, INSIDE["x"][1]), z=(GAP["z"][1] + 1,
-                                                                                         LANE["z"][1]))),
-                  why="the void east of the lane")]
+    holes = [dict(kind="hole", outline=_poly(GAP), why="the void gap")] + [
+        dict(kind="hole", outline=_poly(v), why=v["why"]) for v in VOIDS]
     b["spaces"] = [{"name": "wool section", "kind": "hall",
                     "notes": "the lane, its voids, the gap and the room as one space; walls 5 rings",
-                    "outline": _poly(INSIDE), "floor": L, "height": CLEAR, "cover": COVER, "wall": len(RINGS),
-                    "openings": [dict(kind="gate", side=0, at=0, width=9, height=GATE["height"], depth=0,
+                    "outline": INSIDE_POLY, "floor": L, "height": CLEAR, "cover": COVER, "wall": len(RINGS),
+                    "openings": [dict(kind="gate", side=0, at=5.5, width=9, height=GATE["height"], depth=0,
                                       why="the gate from the stair"),
-                                 dict(kind="gate", side=1, at=24, width=5, height=GATE2["height"], depth=0,
+                                 dict(kind="gate", side=3, at=16.5, width=5, height=GATE2["height"], depth=0,
                                       why="the room's second gate, from the stair up to the spawn's side")] + holes}]
     return b
 
@@ -120,11 +125,20 @@ def board():
 def _rings(V):
     """Each column's ring round the inside (1 .. 5), 0 inside, -1 beyond: a square ring, as the space's wall."""
     I, K = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
-    dx = np.maximum(INSIDE["x"][0] - I, I - INSIDE["x"][1])
-    dz = np.maximum(INSIDE["z"][0] - K, K - INSIDE["z"][1])
-    d = np.maximum(np.maximum(dx, dz), 0)
+    d = dist(I, K)
     d[d > len(RINGS)] = -1
     return d
+
+
+def dist(x, z):
+    """The square distance of a column (or arrays of them) from the inside: 0 inside."""
+    out = None
+    for r in ARMS:
+        dx = np.maximum(r["x"][0] - np.asarray(x), np.asarray(x) - r["x"][1])
+        dz = np.maximum(r["z"][0] - np.asarray(z), np.asarray(z) - r["z"][1])
+        d = np.maximum(np.maximum(dx, dz), 0)
+        out = d if out is None else np.minimum(out, d)
+    return out
 
 
 def _gate_cut(V):
@@ -209,8 +223,8 @@ def step_height(V, st):
 def step_floating(V, st, extra):
     """10b: the lane's and the room's floor SLAB thick, block 36 in its bottom layer, void from it to the bottom of
     the world; the rest of the inside void to the bottom. Returns (floor columns, block-36 blocks)."""
-    inside = _box(V, dict(x=INSIDE["x"], z=INSIDE["z"]))
-    floor = _box(V, LANE) | _box(V, ROOM)
+    inside = _rings(V) == 0
+    floor = _box(V, LANE_A) | _box(V, LANE_B) | _box(V, ROOM)
     for i, k in np.argwhere(inside):
         col = V.a[i, :, k]
         col[:L + 1] = A.AIR
@@ -325,17 +339,13 @@ def place_marks(built, ids, dat, st_rows, cols2=()):
     n = len(RINGS)
     for x in range(ix0 - n, ix1 + n + 1):
         for z in range(iz0 - n, iz1 + n + 1):
-            edge = x in (ix0 - n, ix1 + n) or z in (iz0 - n, iz1 + n)
-            if edge:
+            if dist(x, z) == n:
                 marks.append((x, L + CLEAR + 1, z, 0))
-    for r, colour in ((dict(x=INSIDE["x"], z=GAP["z"]), 15), (LANE, 5), (ROOM, 4),
-                      (dict(x=GATE["x"], z=GATE["z"]), 14), (dict(x=GATE2["x"], z=GATE2["z"]), 14)):
+    for r, colour in ([(v, 3) for v in VOIDS] + [(GAP, 15), (LANE_A, 5), (LANE_B, 5), (ROOM, 4),
+                      (dict(x=GATE["x"], z=GATE["z"]), 14), (dict(x=GATE2["x"], z=GATE2["z"]), 14)]):
         for x in range(r["x"][0], r["x"][1] + 1):
             for z in range(r["z"][0], r["z"][1] + 1):
                 marks.append((x, L, z, colour))
-    for x in list(range(INSIDE["x"][0], LANE["x"][0])) + list(range(LANE["x"][1] + 1, INSIDE["x"][1] + 1)):
-        for z in range(GAP["z"][1] + 1, LANE["z"][1] + 1):
-            marks.append((x, L, z, 3))
     for z, y in st_rows:
         for x in range(STAIR["x"][0], STAIR["x"][1] + 1):
             marks.append((x, y, z, 1))
@@ -411,39 +421,47 @@ def checks(built, ids, rows):
 
     def K(z):
         return z - z0
-    # the lane: clear height over every column, width of standable floor across every row
-    hs, widths = [], []
-    for z in range(LANE["z"][0], LANE["z"][1] + 1):
-        w = 0
-        for x in range(LANE["x"][0] - 3, LANE["x"][1] + 4):
+    # the lane, leg by leg: clear height over every column, standable floor across every row, void beside it
+    legs = (("the first leg, east-west", LANE_A, "x", range(LANE_A["x"][0] + 9, LANE_A["x"][1] + 1)),
+            ("the second leg, north", LANE_B, "z", range(LANE_A["z"][1] + 1, LANE_B["z"][1] + 1)))
+    hs = []
+    for x in range(LANE_A["x"][0], LANE_A["x"][1] + 1):
+        for z in range(LANE_B["z"][0], LANE_B["z"][1] + 1):
+            if not any(r["x"][0] <= x <= r["x"][1] and r["z"][0] <= z <= r["z"][1] for r in LANES):
+                continue
             col = ids[I(x), :, K(z)]
-            if col[L] != 0 and col[L + 1] == 0:
-                w += 1
-                above = np.nonzero(col[L + 1:])[0]
-                if LANE["x"][0] <= x <= LANE["x"][1]:
-                    hs.append(int(above[0]) if len(above) else ids.shape[1] - L - 1)
-        widths.append(w)
-    lines.append(f"lane x {LANE['x']}, z {LANE['z']}: clear height over the floor least {min(hs)}, median "
-                 f"{int(np.median(hs))}, most {max(hs)} (wanted at least {CLEAR}); floor width across every row "
-                 f"least {min(widths)}, most {max(widths)} (wanted 9)")
-    # the void beside: on each side of every lane row, the three columns air from y 0 to the lane's floor
-    short = []
-    for z in range(LANE["z"][0], LANE["z"][1] + 1):
-        for xs in (range(LANE["x"][0] - 3, LANE["x"][0]), range(LANE["x"][1] + 1, LANE["x"][1] + 4)):
-            for x in xs:
-                if not air[I(x), :L + CLEAR, K(z)].all():
-                    short.append((x, z))
-    lines.append(f"void beside the lane: {2 * 3 * (LANE['z'][1] - LANE['z'][0] + 1) - len(short)} of "
-                 f"{2 * 3 * (LANE['z'][1] - LANE['z'][0] + 1)} side columns air from y 0 to {L + CLEAR - 1}"
-                 + (f"; not at {short[:6]}" if short else ""))
-    g = [(x, z) for z in range(GAP["z"][0], GAP["z"][1] + 1) for x in range(INSIDE["x"][0], INSIDE["x"][1] + 1)
+            above = np.nonzero(col[L + 1:])[0]
+            hs.append(int(above[0]) if len(above) else ids.shape[1] - L - 1)
+    lines.append(f"the lane, {len(hs)} floor columns: clear height over the floor least {min(hs)}, median "
+                 f"{int(np.median(hs))}, most {max(hs)} (wanted at least {CLEAR})")
+    for name, lane, axis, rows_ in legs:
+        widths, short, n_side = [], [], 0
+        across = "z" if axis == "x" else "x"
+        lo, hi = lane[across]
+        for u in rows_:
+            w = 0
+            for v in range(lo - 3, hi + 4):
+                x, z = (u, v) if axis == "x" else (v, u)
+                col = ids[I(x), :, K(z)]
+                if col[L] != 0 and col[L + 1] == 0:
+                    w += 1
+                if v < lo or v > hi:
+                    n_side += 1
+                    if not air[I(x), :L + CLEAR, K(z)].all():
+                        short.append((x, z))
+            widths.append(w)
+        lines.append(f"the lane's {name}, {len(rows_)} rows across {across} {lo}..{hi}: floor width least {min(widths)}, "
+                     f"most {max(widths)} (wanted 9); void beside it: {n_side - len(short)} of {n_side} side columns "
+                     f"(3 each side) air from y 0 to {L + CLEAR - 1}" + (f"; not at {short[:6]}" if short else ""))
+    g = [(x, z) for z in range(GAP["z"][0], GAP["z"][1] + 1) for x in range(GAP["x"][0], GAP["x"][1] + 1)
          if not air[I(x), :L + CLEAR, K(z)].all()]
-    lines.append(f"the void gap z {GAP['z']}: {'air from y 0 across its whole width' if not g else f'shut at {g[:6]}'}")
+    lines.append(f"the void gap x {GAP['x']}, z {GAP['z']}: "
+                 f"{'air from y 0 across its whole width' if not g else f'shut at {g[:6]}'}")
     # the closure: air flooded from the sky and the board's sides, the gate's cut shut; how much inside it reaches
     ring = _rings(built.final())
     inside_m = np.zeros(ids.shape, bool)
     for px, pz in [(x, z) for x in range(INSIDE["x"][0], INSIDE["x"][1] + 1)
-                   for z in range(INSIDE["z"][0], INSIDE["z"][1] + 1)]:
+                   for z in range(INSIDE["z"][0], INSIDE["z"][1] + 1) if dist(x, z) == 0]:
         for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
             inside_m[I(qx), :, K(qz)] = True
     bed = ids == 7                                           # the inside is what lies under each column's roof
@@ -470,7 +488,7 @@ def checks(built, ids, rows):
         for z in range(INSIDE["z"][0] - 3, INSIDE["z"][1] + 4):
             col = ids[I(x), :, K(z)]
             b = np.nonzero(col == 7)[0]
-            if not len(b):
+            if not len(b) or dist(x, z) > 3:
                 continue
             cov.append(int(solid[I(x), b.max() + 1:, K(z)].sum()))
     c = np.bincount(cov)
@@ -527,13 +545,16 @@ def gate_cells(built, shape, gates):
 
 def roofs_of_world(built, ids):
     x0, z0 = HO.origin_of(built)
-    gaps, roofs_open = [], []
+    gaps, roofs_open, n_ring = [], [], 0
     for x in range(INSIDE["x"][0] - 3, INSIDE["x"][1] + 4):
         for z in range(INSIDE["z"][0] - 3, INSIDE["z"][1] + 4):
             col = ids[x - x0, :, z - z0]
-            d = max(INSIDE["x"][0] - x, x - INSIDE["x"][1], INSIDE["z"][0] - z, z - INSIDE["z"][1], 0)
+            d = int(dist(x, z))
+            if d > 3:
+                continue
             b = np.nonzero(col == 7)[0]
             if d == 3:
+                n_ring += 1
                 r = b.max() if len(b) else -1
                 want = set(range(1, r + 1))
                 for G in GATES:
@@ -543,8 +564,7 @@ def roofs_of_world(built, ids):
                     gaps.append((x, z))
             elif not len(b):
                 roofs_open.append((x, z))
-    return (f"bedrock: the wall's ring ({2 * (INSIDE['x'][1] - INSIDE['x'][0] + 7) + 2 * (INSIDE['z'][1] - INSIDE['z'][0] + 5)}"
-            f" columns) bedrock from y 1 to the roof bar the gate's cut: {'every column' if not gaps else f'not at {gaps[:6]}'}"
+    return (f"bedrock: the wall's ring ({n_ring} columns) bedrock from y 1 to the roof bar the gate's cut: {'every column' if not gaps else f'not at {gaps[:6]}'}"
             f"; the roof bedrock over the inside and the fill: {'every column' if not roofs_open else f'open at {roofs_open[:6]}'}")
 
 
@@ -573,7 +593,7 @@ def walks(built, ids, rows):
     m = np.zeros((sx, sz), bool)
     g = bd["gap"]
     m[MID_BUILD[0] - x0:MID_BUILD[1] - x0 + 1, -g - z0:g - z0] = True
-    for px in range(INSIDE["x"][0], INSIDE["x"][1] + 1):
+    for px in range(GAP["x"][0], GAP["x"][1] + 1):
         for pz in range(GAP["z"][0], GAP["z"][1] + 1):
             for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
                 m[qx - x0, qz - z0] = True
@@ -603,8 +623,11 @@ def walks(built, ids, rows):
            f"  to the monument's flat by ({mx}, {mz}): {near(d, mx, mz, r=3)} moves (unbridged {near(plain, mx, mz, r=3)})",
            f"  to the stair's head ({hx}, {hy + 1}, {hz}): {near(d, hx, hz, hy + 1)} moves",
            f"  to the gate's foot ({hx}, {L + 1}, {GATE['z'][1]}): {near(d, hx, GATE['z'][1], L + 1)} moves",
-           f"  to the lane's start ({hx}, {L + 1}, {LANE['z'][0]}): {near(d, hx, LANE['z'][0], L + 1)} moves "
-           f"(unbridged {near(plain, hx, LANE['z'][0], L + 1)}: the gap is 4 long, so unbridged it is reached back from the room)",
+           f"  to the lane's start over the gap ({hx}, {L + 1}, {LANE_A['z'][0]}): {near(d, hx, LANE_A['z'][0], L + 1, r=0)} "
+           f"moves (unbridged {near(plain, hx, LANE_A['z'][0], L + 1, r=0)}: the gap is 4 long, so unbridged it is "
+           f"reached back from the room)",
+           f"  to the lane's corner ({(LANE_B['x'][0] + LANE_B['x'][1]) // 2}, {L + 1}, 44): "
+           f"{near(d, (LANE_B['x'][0] + LANE_B['x'][1]) // 2, 44, L + 1, r=0)} moves",
            f"  to the wool room's middle ({rx}, {L + 1}, {rz}): {near(d, rx, rz, L + 1)} moves"]
     ex, ez = -1 - rx, -1 - rz
     out.append(f"  to the enemy's wool room ({ex}, {L + 1}, {ez}), across the teams' gap: {near(d, ex, ez, L + 1)} moves")
@@ -717,13 +740,17 @@ def build(handover_dirs=(), version=None):
     return built, steps
 
 
+def slug_(text):
+    return HO.slug(text)
+
+
 def handover_docs(built, rows, cols2):
     bd = built.board
     hz, hy = rows[-1]
     h2x, h2y = cols2[-1]
     extra = [
-        dict(id="wool-section", name="the wool section: its bedrock box", shape="box", kind="hall", floor=L,
-             points=[[INSIDE["x"][0] - 3, INSIDE["z"][0] - 3], [INSIDE["x"][1] + 3, INSIDE["z"][1] + 3]]),
+        dict(id="wool-section", name="the wool section's inside, walled and roofed in bedrock", shape="ring",
+             kind="hall", floor=L, points=INSIDE_POLY),
         dict(id="wool-stair", name="stair down to the wool lane", shape="box", kind="stair", floor=L,
              points=[[STAIR["x"][0], hz], [STAIR["x"][1], STAIR["foot"] + 3]]),
         dict(id="wool-gate", name="the gate into the wool section", shape="box",
@@ -733,13 +760,13 @@ def handover_docs(built, rows, cols2):
         dict(id="wool-gate-2", name="the wool room's second gate", shape="box",
              points=[[GATE2["x"][0], GATE2["z"][0]], [GATE2["x"][1], GATE2["z"][1]]]),
         dict(id="void-gap", name="the void gap where the ground changes to the wool section", shape="box",
-             points=[[INSIDE["x"][0], GAP["z"][0]], [INSIDE["x"][1], GAP["z"][1]]]),
-        dict(id="wool-lane", name="wool lane", shape="box", kind="lane", floor=L,
-             points=[[LANE["x"][0], LANE["z"][0]], [LANE["x"][1], LANE["z"][1]]]),
-        dict(id="lane-void-west", name="the void west of the lane", shape="box",
-             points=[[INSIDE["x"][0], LANE["z"][0]], [LANE["x"][0] - 1, LANE["z"][1]]]),
-        dict(id="lane-void-east", name="the void east of the lane", shape="box",
-             points=[[LANE["x"][1] + 1, LANE["z"][0]], [INSIDE["x"][1], LANE["z"][1]]]),
+             points=[[GAP["x"][0], GAP["z"][0]], [GAP["x"][1], GAP["z"][1]]]),
+        dict(id="wool-lane-1", name="wool lane, its first leg, west from over the gap", shape="box", kind="lane",
+             floor=L, points=[[LANE_A["x"][0], LANE_A["z"][0]], [LANE_A["x"][1], LANE_A["z"][1]]]),
+        dict(id="wool-lane-2", name="wool lane, its second leg, from the corner north to the room", shape="box",
+             kind="lane", floor=L, points=[[LANE_B["x"][0], LANE_B["z"][0]], [LANE_B["x"][1], LANE_B["z"][1]]]),
+    ] + [dict(id=slug_(v["why"]), name=v["why"], shape="box",
+              points=[[v["x"][0], v["z"][0]], [v["x"][1], v["z"][1]]]) for v in VOIDS] + [
         dict(id="wool-room", name="wool room", shape="box", kind="room", floor=L,
              points=[[ROOM["x"][0], ROOM["z"][0]], [ROOM["x"][1], ROOM["z"][1]]])]
     bd2 = copy.deepcopy(bd)
@@ -772,14 +799,13 @@ def handover_docs(built, rows, cols2):
                            why="the second stair's head, beside the main road below the spawn")]
     O["build_zones"] = [dict(box=[[MID_BUILD[0], -g], [MID_BUILD[1], g - 1]], over="void",
                              why="the middle third of the gap between the teams"),
-                        dict(box=[[INSIDE["x"][0], GAP["z"][0]], [INSIDE["x"][1], GAP["z"][1]]], over="void",
+                        dict(box=[[GAP["x"][0], GAP["z"][0]], [GAP["x"][1], GAP["z"][1]]], over="void",
                              y=[L + 1, L + 1], why="the void gap at the wool section's start, bridged at the lane's floor")]
     O["void"] = [dict(box=[[x0, -g], [x1, g - 1]], why="the gap between the teams"),
-                 dict(box=[[INSIDE["x"][0], GAP["z"][0]], [INSIDE["x"][1], GAP["z"][1]]],
+                 dict(box=[[GAP["x"][0], GAP["z"][0]], [GAP["x"][1], GAP["z"][1]]],
                       why="the gap where the DTM ground meets the wool section"),
-                 dict(box=[[INSIDE["x"][0], LANE["z"][0]], [LANE["x"][0] - 1, LANE["z"][1]]], why="beside the lane, west"),
-                 dict(box=[[LANE["x"][1] + 1, LANE["z"][0]], [INSIDE["x"][1], LANE["z"][1]]], why="beside the lane, east")]
-    O["bedrock_box"] = dict(inside=[[INSIDE["x"][0], L, INSIDE["z"][0]], [INSIDE["x"][1], None, INSIDE["z"][1]]],
+                 ] + [dict(box=[[v["x"][0], v["z"][0]], [v["x"][1], v["z"][1]]], why=v["why"]) for v in VOIDS]
+    O["bedrock_box"] = dict(inside=INSIDE_POLY, floor=L,
                             rings=list(RINGS), roof="two blocks under the ground, at least y %d" % (L + CLEAR + 1),
                             openings=["wool-gate", "wool-gate-2"])
     O["drawn"] = "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"
@@ -804,6 +830,13 @@ def renders(built, steps, mine, out, rows):
         if stem[:2] in ("10", "11", "12") or stem == "1b":
             iso_(ids8, s["dat"], x0, z0, os.path.join(out, f"{stem}-section-se.png"), scale=6, corner="se", ymin=0,
                  box=sec)
+    near = steps[-2]                                         # the marked step: the stairs and their heads
+    ids8 = np.minimum(near["ids"], 255).astype(np.uint8)
+    for stem, box in (("stair", (STAIR["x"][0] - 10, rows[-1][0] - 12, STAIR["x"][1] + 10, GATE["z"][1] + 8)),
+                      ("stair2", (GATE2["x"][0] - 6, STAIR2["z"][0] - 12, STAIR2["foot"] + 22, STAIR2["z"][1] + 6))):
+        for corner in ("sw", "nw", "ne", "se"):
+            iso_(ids8, near["dat"], x0, z0, os.path.join(out, f"near-{stem}-{corner}.png"), scale=9, corner=corner,
+                 ymin=0, box=(max(box[0], x0), box[1], box[2], box[3]))
     last = steps[-1]
     ids8 = np.minimum(last["ids"], 255).astype(np.uint8)
     for corner in ("se", "sw", "ne"):
@@ -814,12 +847,16 @@ def renders(built, steps, mine, out, rows):
     from pgmvox.core.world import World
     w = World(x0, z0, last["ids"].shape[0], last["ids"].shape[2], sy=last["ids"].shape[1])
     w.ids[:], w.dat[:] = last["ids"], last["dat"]
-    cx = (LANE["x"][0] + LANE["x"][1]) // 2
+    cx = (LANE_B["x"][0] + LANE_B["x"][1]) // 2
+    sx_ = (STAIR["x"][0] + STAIR["x"][1]) // 2
     hz = rows[-1][0]
-    RR.cutaway(w, os.path.join(out, "cutaway-along.png"), [(cx, hz - 6), (cx, INSIDE["z"][1] + 8)], ymin=0, ymax=50,
-               scale=6, title="along the lane at x -23: the road's end, the stair, the gate, the gap, the lane, the room")
+    RR.cutaway(w, os.path.join(out, "cutaway-along.png"), [(sx_, hz - 6), (sx_, 44), (cx, 44), (cx, INSIDE["z"][1] + 8)],
+               ymin=0, ymax=50, scale=6, title="along the way in: the road's end, the stair, the gate, the gap, the lane's "
+                                                "first leg west, its corner, its second leg north, the room")
     RR.cutaway(w, os.path.join(out, "cutaway-across.png"), [(INSIDE["x"][0] - 9, 58), (INSIDE["x"][1] + 12, 58)],
                ymin=0, ymax=50, scale=8, title="across the lane at z 58: the bedrock box, the voids, the lane floating")
+    RR.cutaway(w, os.path.join(out, "cutaway-first-leg.png"), [(-14, hz - 6), (-14, 60)], ymin=0, ymax=50, scale=8,
+               title="across the lane's first leg at x -14: the stair, the gate, the gap, the leg, the void north of it")
     RR.cutaway(w, os.path.join(out, "cutaway-room.png"), [(INSIDE["x"][0] - 9, 84), (INSIDE["x"][1] + 12, 84)],
                ymin=0, ymax=50, scale=8, title="across the wool room at z 84")
 

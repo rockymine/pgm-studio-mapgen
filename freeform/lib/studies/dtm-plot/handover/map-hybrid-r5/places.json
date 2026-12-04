@@ -93,23 +93,18 @@
    "kind": "road",
    "points": [
     [
-     -4.0,
-     32.0,
+     2.0,
+     24.0,
+     13.0
+    ],
+    [
+     -6.0,
+     21.0,
      14.0
     ],
     [
-     -12.0,
-     26.0,
-     15.0
-    ],
-    [
-     -19.0,
-     22.0,
-     15.0
-    ],
-    [
-     -23.0,
-     20.0,
+     -15.0,
+     19.0,
      15.0
     ]
    ]
@@ -303,18 +298,34 @@
   },
   {
    "id": "wool-section",
-   "name": "the wool section: its bedrock box",
-   "shape": "box",
+   "name": "the wool section's inside, walled and roofed in bedrock",
+   "shape": "ring",
    "kind": "hall",
    "floor": 10,
    "points": [
     [
-     -33,
-     33
+     -30,
+     36
     ],
     [
-     -13,
-     94
+     -10,
+     36
+    ],
+    [
+     -10,
+     52
+    ],
+    [
+     -15,
+     52
+    ],
+    [
+     -15,
+     92
+    ],
+    [
+     -30,
+     92
     ]
    ]
   },
@@ -326,11 +337,11 @@
    "floor": 10,
    "points": [
     [
-     -27,
-     24
+     -19,
+     25
     ],
     [
-     -19,
+     -11,
      33
     ]
    ]
@@ -341,11 +352,11 @@
    "shape": "box",
    "points": [
     [
-     -27,
+     -19,
      31
     ],
     [
-     -19,
+     -11,
      35
     ]
    ]
@@ -392,14 +403,31 @@
      36
     ],
     [
-     -16,
+     -11,
      39
     ]
    ]
   },
   {
-   "id": "wool-lane",
-   "name": "wool lane",
+   "id": "wool-lane-1",
+   "name": "wool lane, its first leg, west from over the gap",
+   "shape": "box",
+   "kind": "lane",
+   "floor": 10,
+   "points": [
+    [
+     -27,
+     40
+    ],
+    [
+     -11,
+     48
+    ]
+   ]
+  },
+  {
+   "id": "wool-lane-2",
+   "name": "wool lane, its second leg, from the corner north to the room",
    "shape": "box",
    "kind": "lane",
    "floor": 10,
@@ -415,7 +443,7 @@
    ]
   },
   {
-   "id": "lane-void-west",
+   "id": "the-void-west-of-the-lane",
    "name": "the void west of the lane",
    "shape": "box",
    "points": [
@@ -430,13 +458,28 @@
    ]
   },
   {
-   "id": "lane-void-east",
-   "name": "the void east of the lane",
+   "id": "the-void-north-of-the-lane-s-first-leg",
+   "name": "the void north of the lane's first leg",
    "shape": "box",
    "points": [
     [
      -18,
-     40
+     49
+    ],
+    [
+     -11,
+     51
+    ]
+   ]
+  },
+  {
+   "id": "the-void-east-of-the-lane-s-second-leg",
+   "name": "the void east of the lane's second leg",
+   "shape": "box",
+   "points": [
+    [
+     -18,
+     52
     ],
     [
      -16,
