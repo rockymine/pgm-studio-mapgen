@@ -28,7 +28,7 @@ map.xml read back by MapParser: 2 wools, 2 destroyables, 2 spawns, gamemodes ctw
 
 Verification:
   objectives stated 2 wools + 2 monuments + 2 spawns; in the XML 2 + 2 + 2
-  world read back from region/: 239914 blocks against 239914 built, 0 differing
+  world read back from region/: 240226 blocks against 240226 built, 0 differing
   bedrock of the hand-over not bedrock after the build: 0
   air the sky reaches inside the wool sections: 127782 on the hand-over, 126816 after the build, 0 reached only after it
 

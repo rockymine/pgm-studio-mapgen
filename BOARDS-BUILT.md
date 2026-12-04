@@ -850,7 +850,7 @@ stepwise Python steps laid the ground and wrote every step's whole board to `fre
 the studio's C# read that hand-over (`BuildGround.OfSteps`), stood every piece on it with its own stampers
 (`WorldBuilder.BuildOn`) and wrote the `map.xml` through its own composer (`MapExportComposer.ComposeBuilt`). The
 script is `specs/map-hybrid-r5/build.cs`, a C# file that references the studio's export project; it rebuilds from
-whatever version of the hand-over is there. **The world to walk is `mixed/map-hybrid-r5-stages`**: every ground step
+whatever version of the hand-over is there, and the worlds here stand on version 6 ("the road to the stair down reaches its head"). **The world to walk is `mixed/map-hybrid-r5-stages`**: every ground step
 and then every stage of the studio's build in one row along x, 112 blocks apart, each signed on a bedrock block past
 its south edge, from "1 the path and the places at their heights" to "observer".
 
