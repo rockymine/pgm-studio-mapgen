@@ -116,6 +116,10 @@
       "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
     },
     {
+      "stage": "snow",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    },
+    {
       "stage": "score boxes",
       "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
     }

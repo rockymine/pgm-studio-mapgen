@@ -256,7 +256,18 @@ foreach (var placed in built.ResolvedIntent.Wools ?? [])
 foreach (var placed in built.ResolvedIntent.Spawns)
     report.AppendLine($"  spawn room of {placed.Team}: {Frame(WorldBuilder.SpawnRoom(placed, options.Shells.Spawn).Frame)}");
 foreach (var route in built.Provenance.Routes)
+{
     report.AppendLine($"  route {route.Owner}: from ({route.From.X}, {route.From.Z}) to ({route.To.X}, {route.To.Z}), {route.Line.Count} points, {route.Paved.Count} courses paved");
+    foreach (var end in new[] { route.From, route.To })
+    {
+        var nearest = built.Provenance.Claims
+            .Where(claim => claim.Pass == ProvenancePass.Structure && claim.Owner is { Kind: "spawn" or "wool" or "destroyable" })
+            .Select(claim => (claim.Cell, claim.Owner, Reach: Math.Max(Math.Abs(claim.Cell.X - end.X), Math.Abs(claim.Cell.Z - end.Z))))
+            .OrderBy(claim => claim.Reach).FirstOrDefault();
+        report.AppendLine($"    end ({end.X}, {end.Z}): the record claims it for {built.Provenance.PassAt(end.X, end.Z)} {built.Provenance.OwnerAt(end.X, end.Z)}; "
+            + (nearest.Owner is { } owner ? $"nearest objective or spawn column ({nearest.Cell.X}, {nearest.Cell.Z}) of {owner}, {nearest.Reach} blocks off" : "no objective or spawn column"));
+    }
+}
 
 if (composed.Xml is { } xml)
 {

@@ -1,6 +1,21 @@
 map-hybrid-r5, built over the stepwise ground 'map-hybrid-r5' from /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/handover/map-hybrid-r5
 
-Station World: 0
+Station World: 15
+  [Complaint] EZ7 layer 'ground' has 580 columns of ground with nothing at y 0 under them, first at (-30, 0, 36) under ground from y 25
+  [Complaint] EZ7 layer 'wool-lane-1' has 153 columns of ground with nothing at y 0 under them, first at (-27, 0, 40) under ground from y 7
+  [Complaint] EZ7 layer 'wool-lane-1 2' has 153 columns of ground with nothing at y 0 under them, first at (10, 0, -49) under ground from y 7
+  [Complaint] EZ7 layer 'wool-lane-2' has 252 columns of ground with nothing at y 0 under them, first at (-27, 0, 49) under ground from y 7
+  [Complaint] EZ7 layer 'wool-lane-2 2' has 252 columns of ground with nothing at y 0 under them, first at (18, 0, -77) under ground from y 7
+  [Complaint] EZ7 layer 'wool-room' has 225 columns of ground with nothing at y 0 under them, first at (-30, 0, 77) under ground from y 7
+  [Complaint] EZ7 layer 'wool-room 2' has 225 columns of ground with nothing at y 0 under them, first at (15, 0, -92) under ground from y 7
+  [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (12, 86), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (-13, -87), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (14, 47), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (-15, -48), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-3' ends at (-15, 23), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-3' ends at (14, -24), on no objective, spawn, building, cave mouth or other road
 
 Station Xml: 0
 
@@ -14,8 +29,23 @@ What the build could not raise as authored: 3
   [Complaint] WX14 2 spawn rooms have no house of their own
   [Complaint] EX6 the map has no author in `meta.authors`
 
-Everything the export carried on the composition: 1
+Everything the export carried on the composition: 16
   [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
+  [Complaint] EZ7 layer 'ground' has 580 columns of ground with nothing at y 0 under them, first at (-30, 0, 36) under ground from y 25
+  [Complaint] EZ7 layer 'wool-lane-1' has 153 columns of ground with nothing at y 0 under them, first at (-27, 0, 40) under ground from y 7
+  [Complaint] EZ7 layer 'wool-lane-1 2' has 153 columns of ground with nothing at y 0 under them, first at (10, 0, -49) under ground from y 7
+  [Complaint] EZ7 layer 'wool-lane-2' has 252 columns of ground with nothing at y 0 under them, first at (-27, 0, 49) under ground from y 7
+  [Complaint] EZ7 layer 'wool-lane-2 2' has 252 columns of ground with nothing at y 0 under them, first at (18, 0, -77) under ground from y 7
+  [Complaint] EZ7 layer 'wool-room' has 225 columns of ground with nothing at y 0 under them, first at (-30, 0, 77) under ground from y 7
+  [Complaint] EZ7 layer 'wool-room 2' has 225 columns of ground with nothing at y 0 under them, first at (15, 0, -92) under ground from y 7
+  [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (12, 86), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (-13, -87), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (14, 47), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-2' ends at (-15, -48), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-3' ends at (-15, 23), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'road-3' ends at (14, -24), on no objective, spawn, building, cave mouth or other road
 
 The walk (EX1): every spawn and objective stands on one walkable ground; 1 grounds
   spawn 'red-team' of red-team at (15, 26, 89): ground 1
@@ -44,11 +74,23 @@ Where the pieces stand (resolved):
   spawn room of red: blocks x 12..17, z 86..91; pad x 14..15, z 88..89 (centre 15, 89); doors NegZ from 14 for 2
   spawn room of blue: blocks x -18..-13, z -92..-87; pad x -16..-15, z -90..-89 (centre -15, -89); doors PosZ from -16 for 2
   route stroke:the-road#0: from (0, 9) to (12, 86), 79 points, 268 courses paved
+    end (0, 9): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 37 blocks off
+    end (12, 86): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (11, 88) of spawn:spawn#0, 2 blocks off
   route stroke:the-road#1: from (0, -10) to (-13, -87), 80 points, 268 courses paved
+    end (0, -10): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-23, -47) of destroyable:monument-0#1, 37 blocks off
+    end (-13, -87): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-15, -89) of spawn:spawn#1, 2 blocks off
   route stroke:road-2#0: from (-2, 40) to (14, 47), 17 points, 63 courses paved
+    end (-2, 40): the record claims it for Prop stroke:road-2#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 20 blocks off
+    end (14, 47): the record claims it for Prop stroke:road-2#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 4 blocks off
   route stroke:road-2#1: from (1, -41) to (-15, -48), 17 points, 63 courses paved
+    end (1, -41): the record claims it for Prop stroke:road-2#1; nearest objective or spawn column (-19, -51) of destroyable:monument-0#1, 20 blocks off
+    end (-15, -48): the record claims it for Prop stroke:road-2#1; nearest objective or spawn column (-19, -51) of destroyable:monument-0#1, 4 blocks off
   route stroke:road-3#0: from (2, 24) to (-15, 23), 18 points, 62 courses paved
+    end (2, 24): the record claims it for Prop stroke:road-3#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 22 blocks off
+    end (-15, 23): the record claims it for Prop stroke:road-3#0; nearest objective or spawn column (18, 46) of destroyable:monument-0#0, 33 blocks off
   route stroke:road-3#1: from (-3, -25) to (14, -24), 18 points, 62 courses paved
+    end (-3, -25): the record claims it for Prop stroke:road-3#1; nearest objective or spawn column (-23, -47) of destroyable:monument-0#1, 22 blocks off
+    end (14, -24): the record claims it for Prop stroke:road-3#1; nearest objective or spawn column (-19, -51) of destroyable:monument-0#1, 33 blocks off
 
 map.xml read back by MapParser: 2 wools, 2 destroyables, 2 spawns, gamemodes ctw dtm
 
@@ -80,5 +122,5 @@ The row (stage, x offset):
   19. paint  +2016
   20. props  +2128
   21. observer  +2240
-  left out, writing nothing on this map: carves, spawner pads, score boxes
+  left out, writing nothing on this map: carves, spawner pads, snow, score boxes
   copies in the row that overlap the one before: 0
