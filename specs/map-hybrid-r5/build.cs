@@ -10,6 +10,7 @@
 
 using System.Text;
 using System.Text.Json;
+using PgmStudio.Analysis.Playability;
 using PgmStudio.Domain;
 using PgmStudio.Export;
 using PgmStudio.Geom;
@@ -159,9 +160,26 @@ var slope = TerrainThemeJson.DeserializeMaterial(
     """{"kind":"layered","axis":"slope","stack":{"ending":"hold","bands":[{"material":{"kind":"solid","id":2,"data":0},"thickness":35},{"material":{"kind":"solid","id":3,"data":1},"thickness":15},{"material":{"kind":"solid","id":1,"data":0},"thickness":45}]}}""");
 var theme = new TerrainTheme { Surface = new TopBand(slope, Depth: 1), Rim = new TopBand(slope, Depth: 1) };
 var paint = new CellPaint(theme);
+var bare = new CellPaint(TerrainTheme.Default);
+
+// Every road and path of the hand-over, paved by the studio's own stroke at the road's width, in the stroke's own
+// gravel; the dressing fans each through the symmetry.
+var roadWidth = 3.0;
+var roads = new List<PlacedProp>();
+uint roadSeed = 1;
+foreach (var place in placesDoc.RootElement.GetProperty("places").EnumerateArray())
+{
+    var kind = place.TryGetProperty("kind", out var stated) ? stated.GetString() : null;
+    if (kind is not ("road" or "path")) continue;
+    roads.Add(new StrokeProp
+    {
+        Id = place.GetProperty("id").GetString()!, Seed = roadSeed++, Radius = roadWidth / 2, ClaimsGround = true,
+        Points = [.. place.GetProperty("points").EnumerateArray().Select(point => new[] { point[0].GetDouble() + 0.5, point[1].GetDouble() + 0.5 })],
+    });
+}
 var options = new BuildOptions(
     RoomStyleScope.StylesOf((SketchLayout?)null), new DressingSymmetry(mode, centreX, centreZ),
-    (_, _, _) => paint, [], [], [], null, null);
+    (layer, _, _) => layer == SketchLayer.GroundId ? paint : bare, [], roads, [], null, null);
 
 // ── The finished map ───────────────────────────────────────────────────────────────────────────────────────
 var built = WorldBuilder.BuildOn(BuildGround.OfSteps(steps, spaces), intent, options);
@@ -188,10 +206,35 @@ if (composed.Refusal is { } refusal)
 else
     WorldFolder.Write(mapDir, Name, composed.Xml!, built, null, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
 
-Section("Checks, station World", Checks.Run(CheckStation.World, built));
-Section("Checks, station Document", Checks.Run(CheckStation.Document, new MapDocuments(intent, null)));
+var composedDoc = composed.Doc ?? doc;
+var walk = MapWalk.Built(built, composedDoc);
+Section("Station World", Checks.Run(CheckStation.World, built));
+Section("Station Xml", Checks.Run(CheckStation.Xml, new ComposedMap(composedDoc, built.ResolvedIntent, Authored: true)));
+Section("Station Walk", Checks.Run(CheckStation.Walk, walk));
+Section("Station Document", Checks.Run(CheckStation.Document, new MapDocuments(intent, null)));
 Section("What the build could not raise as authored", new Findings(built.Declines));
-Section("What the export remarked", new Findings(composed.Remarks ?? []));
+Section("Everything the export carried on the composition", new Findings(composed.Remarks ?? []));
+
+// ── The walk the Walk station makes: every spawn and objective, the ground it landed on, and whether it is
+// the ground its team's spawn stands on; then the bridge each team's kit pays for to each wool ──────────────
+var traversal = Traversability.Check(composedDoc, walk.Ground);
+report.AppendLine();
+report.AppendLine($"The walk (EX1): {traversal.Message}; {traversal.ComponentCount} grounds");
+var spawnGround = traversal.Points.Where(landing => landing.Point.Kind == "spawn")
+    .ToDictionary(landing => landing.Point.Owner, landing => landing.Component);
+foreach (var landing in traversal.Points)
+{
+    var point = landing.Point;
+    var reached = point.Kind == "spawn" ? "" : string.Join(", ", spawnGround.Select(spawnOf =>
+        $"from {spawnOf.Key}'s spawn {(spawnOf.Value == landing.Component ? "reached" : "NOT reached")}"));
+    report.AppendLine($"  {point.Kind} '{point.Name}' of {point.Owner} at ({point.X}, {point.Y?.ToString() ?? "-"}, {point.Z}): ground {landing.Component}{(reached.Length > 0 ? "; " + reached : "")}");
+}
+foreach (var isolated in traversal.Isolated)
+    report.AppendLine($"  cut off: {isolated.Kind} '{isolated.Name}'{(isolated.For is { } team ? $" for {team}" : "")}");
+var kits = KitReach.Check(composedDoc, walk.Ground);
+foreach (var team in kits.Teams)
+    foreach (var wool in team.Wools)
+        report.AppendLine($"  kit of {team.Team} ({team.Kit}, {team.Budget} blocks): wool {wool.Color} of {wool.Owner} at ({wool.X}, {wool.Z}) {wool.Reading}");
 report.AppendLine();
 report.AppendLine("Where the pieces stand (resolved):");
 foreach (var placed in built.ResolvedIntent.Spawns)
@@ -205,6 +248,8 @@ foreach (var placed in built.ResolvedIntent.Wools ?? [])
         report.AppendLine($"    wool monument for {seat.Team} at ({seat.Location.X}, {seat.Location.Y}, {seat.Location.Z})");
 }
 report.AppendLine($"  world spawn (observer) at ({built.SpawnX}, {built.SpawnY}, {built.SpawnZ})");
+foreach (var route in built.Provenance.Routes)
+    report.AppendLine($"  route {route.Owner}: from ({route.From.X}, {route.From.Z}) to ({route.To.X}, {route.To.Z}), {route.Line.Count} points, {route.Paved.Count} courses paved");
 
 if (composed.Xml is { } xml)
 {
@@ -253,18 +298,29 @@ report.AppendLine($"  air the sky reaches inside the wool sections: {handedReach
     + string.Concat(newlyReached.Take(8).Select(cell => $" ({cell.X}, {cell.Y}, {cell.Z})")));
 
 // ── The row: every step, then every stage of the build ────────────────────────────────────────────────────
-var stages = StagedWorld.StagesOf(steps);
+// A stage of the build the record shows writing nothing on this map stands in the row as a copy of the one before
+// it, so it is left out; every step of the hand-over stands, its marks included.
+var wroteSomething = built.Provenance.Steps.Where(step => step.Spans.Count > 0).Select(step => step.Stage).ToHashSet();
+var leftOut = StagedWorld.Stages.Where(stage => !wroteSomething.Contains(stage)).ToList();
+var stages = StagedWorld.StagesOf(steps).Where(stage => !leftOut.Contains(stage)).ToList();
 var staged = StagedWorld.SideBySide(stages, stage => StagedWorld.BuildAt(steps, spaces, intent, options, stage));
 if (Directory.Exists(stagesDir)) Directory.Delete(stagesDir, recursive: true);
 WorldFolder.WriteWorld(stagesDir, $"{Name} stages", staged.World, (staged.SpawnX, staged.SpawnY, staged.SpawnZ),
                        DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-File.WriteAllText(Path.Combine(stagesDir, "stages.json"),
-    JsonSerializer.Serialize(staged.Copies.Select(copy => new { stage = copy.Stage, offsetX = copy.OffsetX }),
-                             new JsonSerializerOptions { WriteIndented = true }));
+File.WriteAllText(Path.Combine(stagesDir, "stages.json"), JsonSerializer.Serialize(new
+{
+    stages = staged.Copies.Select((copy, i) => new { number = i + 1, stage = copy.Stage, offsetX = copy.OffsetX }),
+    leftOut = leftOut.Select(stage => new
+    {
+        stage,
+        why = "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it",
+    }),
+}, new JsonSerializerOptions { WriteIndented = true }));
 report.AppendLine();
 report.AppendLine("The row (stage, x offset):");
 for (var i = 0; i < staged.Copies.Count; i++)
     report.AppendLine($"  {i + 1,2}. {staged.Copies[i].Stage}  +{staged.Copies[i].OffsetX}");
+report.AppendLine($"  left out, writing nothing on this map: {(leftOut.Count == 0 ? "none" : string.Join(", ", leftOut))}");
 
 // ── Pictures: each stage from above and from the south-east, and the finished map's hollows ──────────────
 Directory.CreateDirectory(renders);
@@ -290,6 +346,27 @@ for (var i = 0; i < stages.Count; i++)
 report.AppendLine($"  copies in the row that overlap the one before: {overlaps}");
 if (BoardIsometric.XRay(built, 0, 3, $"{Name} finished") is { } xray)
     File.WriteAllBytes(Path.Combine(renders, "finished-xray.png"), xray.Png);
+
+// ── Pictures of the finished map for the walk: the way in, cut by cut; across the lane; the section's
+// hollows; the entrance stair; the spawn and the stair up beside it (team red's half) ────────────────────
+(string File, SectionAxis Axis, int From, int To, int At)[] cuts =
+[
+    ("way-in-1-road-end-stair-gate-gap-first-leg", SectionAxis.AlongZ, 16, 52, -15),
+    ("way-in-2-first-leg-to-the-corner", SectionAxis.AlongX, -36, -6, 44),
+    ("way-in-3-second-leg-and-room", SectionAxis.AlongZ, 36, 98, -23),
+    ("across-the-lane", SectionAxis.AlongX, -40, -6, 62),
+];
+foreach (var (file, axis, from, to, at) in cuts)
+    if (SectionRender.Png(built.World, axis, from, to, at, 8, 0, 48) is { } cut)
+        File.WriteAllBytes(Path.Combine(renders, $"finished-section-{file}.png"), cut);
+var sectionBox = new BlockBox(-40, 0, 18, -4, 48, 98);
+if (BoardIsometric.XRay(built, 0, 5, $"{Name} the wool section", sectionBox) is { } sectionXray)
+    File.WriteAllBytes(Path.Combine(renders, "finished-xray-wool-section.png"), sectionXray.Png);
+foreach (var quarter in new[] { 0, 3 })
+    if (BoardIsometric.Isometric(built, quarter, 7, $"{Name} the entrance stair", new BlockBox(-22, 6, 16, -8, 30, 38)) is { } stair)
+        File.WriteAllBytes(Path.Combine(renders, $"finished-iso-entrance-stair-{BoardIsometric.Corners[quarter]}.png"), stair);
+if (BoardIsometric.Isometric(built, 0, 6, $"{Name} the spawn and the stair up", new BlockBox(-18, 0, 76, 26, 60, 98)) is { } spawnIso)
+    File.WriteAllBytes(Path.Combine(renders, "finished-iso-spawn-and-second-stair.png"), spawnIso);
 
 File.WriteAllText(Path.Combine(mapDir, "findings.txt"), report.ToString());
 Console.WriteLine(report);

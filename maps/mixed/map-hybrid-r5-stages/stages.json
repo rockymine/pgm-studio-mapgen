@@ -1,98 +1,123 @@
-[
-  {
-    "stage": "1 the path and the places at their heights",
-    "offsetX": 0
-  },
-  {
-    "stage": "1b the wool section\u0027s places marked: box, gap, gate, lane, its voids, room, stair",
-    "offsetX": 112
-  },
-  {
-    "stage": "2 the flat areas (their clicks in pink)",
-    "offsetX": 224
-  },
-  {
-    "stage": "3 the first pass along the path: its clicks",
-    "offsetX": 336
-  },
-  {
-    "stage": "4 the first pass lofted",
-    "offsetX": 448
-  },
-  {
-    "stage": "5 the mountains\u0027 crests",
-    "offsetX": 560
-  },
-  {
-    "stage": "6 the mesh: its points and triangles; the wool section\u0027s held volume stands solid in magenta",
-    "offsetX": 672
-  },
-  {
-    "stage": "7 the land from the mesh",
-    "offsetX": 784
-  },
-  {
-    "stage": "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane",
-    "offsetX": 896
-  },
-  {
-    "stage": "10a the wool section\u0027s height: its roof two blocks under the ground over it",
-    "offsetX": 1008
-  },
-  {
-    "stage": "10b the lane and the wool room floating over the void",
-    "offsetX": 1120
-  },
-  {
-    "stage": "10c the stairs: down from the road\u0027s end to the gate, and up from the room to the spawn\u0027s side",
-    "offsetX": 1232
-  },
-  {
-    "stage": "10d the bedrock box: walls, roof, fill inside, cover outside",
-    "offsetX": 1344
-  },
-  {
-    "stage": "11 the spawn, the monument and the stair\u0027s head marked",
-    "offsetX": 1456
-  },
-  {
-    "stage": "12 the bare ground the build stands on",
-    "offsetX": 1568
-  },
-  {
-    "stage": "ground",
-    "offsetX": 1680
-  },
-  {
-    "stage": "structures",
-    "offsetX": 1792
-  },
-  {
-    "stage": "gameplay",
-    "offsetX": 1904
-  },
-  {
-    "stage": "paint",
-    "offsetX": 2016
-  },
-  {
-    "stage": "carves",
-    "offsetX": 2128
-  },
-  {
-    "stage": "spawner pads",
-    "offsetX": 2240
-  },
-  {
-    "stage": "props",
-    "offsetX": 2352
-  },
-  {
-    "stage": "score boxes",
-    "offsetX": 2464
-  },
-  {
-    "stage": "observer",
-    "offsetX": 2576
-  }
-]
+{
+  "stages": [
+    {
+      "number": 1,
+      "stage": "1 the path and the places at their heights",
+      "offsetX": 0
+    },
+    {
+      "number": 2,
+      "stage": "1b the wool section\u0027s places marked: box, gap, gate, lane, its voids, room, stair",
+      "offsetX": 112
+    },
+    {
+      "number": 3,
+      "stage": "2 the flat areas (their clicks in pink)",
+      "offsetX": 224
+    },
+    {
+      "number": 4,
+      "stage": "3 the first pass along the path: its clicks",
+      "offsetX": 336
+    },
+    {
+      "number": 5,
+      "stage": "4 the first pass lofted",
+      "offsetX": 448
+    },
+    {
+      "number": 6,
+      "stage": "5 the mountains\u0027 crests",
+      "offsetX": 560
+    },
+    {
+      "number": 7,
+      "stage": "6 the mesh: its points and triangles; the wool section\u0027s held volume stands solid in magenta",
+      "offsetX": 672
+    },
+    {
+      "number": 8,
+      "stage": "7 the land from the mesh",
+      "offsetX": 784
+    },
+    {
+      "number": 9,
+      "stage": "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane",
+      "offsetX": 896
+    },
+    {
+      "number": 10,
+      "stage": "10a the wool section\u0027s height: its roof two blocks under the ground over it",
+      "offsetX": 1008
+    },
+    {
+      "number": 11,
+      "stage": "10b the lane and the wool room floating over the void",
+      "offsetX": 1120
+    },
+    {
+      "number": 12,
+      "stage": "10c the stairs: down from the road\u0027s end to the gate, and up from the room to the spawn\u0027s side",
+      "offsetX": 1232
+    },
+    {
+      "number": 13,
+      "stage": "10d the bedrock box: walls, roof, fill inside, cover outside",
+      "offsetX": 1344
+    },
+    {
+      "number": 14,
+      "stage": "11 the spawn, the monument and the stair\u0027s head marked",
+      "offsetX": 1456
+    },
+    {
+      "number": 15,
+      "stage": "12 the bare ground the build stands on",
+      "offsetX": 1568
+    },
+    {
+      "number": 16,
+      "stage": "ground",
+      "offsetX": 1680
+    },
+    {
+      "number": 17,
+      "stage": "structures",
+      "offsetX": 1792
+    },
+    {
+      "number": 18,
+      "stage": "gameplay",
+      "offsetX": 1904
+    },
+    {
+      "number": 19,
+      "stage": "paint",
+      "offsetX": 2016
+    },
+    {
+      "number": 20,
+      "stage": "props",
+      "offsetX": 2128
+    },
+    {
+      "number": 21,
+      "stage": "observer",
+      "offsetX": 2240
+    }
+  ],
+  "leftOut": [
+    {
+      "stage": "carves",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    },
+    {
+      "stage": "spawner pads",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    },
+    {
+      "stage": "score boxes",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    }
+  ]
+}

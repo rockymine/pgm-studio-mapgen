@@ -1,8 +1,12 @@
 map-hybrid-r5, built over the stepwise ground 'map-hybrid-r5' from /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/handover/map-hybrid-r5
 
-Checks, station World: 0
+Station World: 0
 
-Checks, station Document: 1
+Station Xml: 0
+
+Station Walk: 0
+
+Station Document: 1
   [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
 
 What the build could not raise as authored: 3
@@ -10,8 +14,20 @@ What the build could not raise as authored: 3
   [Complaint] WX14 2 spawn rooms have no house of their own
   [Complaint] EX6 the map has no author in `meta.authors`
 
-What the export remarked: 1
+Everything the export carried on the composition: 1
   [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
+
+The walk (EX1): every spawn and objective stands on one walkable ground; 1 grounds
+  spawn 'red-team' of red-team at (15, 26, 89): ground 1
+  spawn 'blue-team' of blue-team at (-15, 26, -89): ground 1
+  wool 'orange' of red-team at (-23, 10, 87): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  wool 'light_blue' of blue-team at (22, 10, -88): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  destroyable 'Monument A' of red-team at (21, 21, 49): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  destroyable 'Monument A' of blue-team at (-20, 21, -48): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  kit of red-team (spawn-kit, 96 blocks): wool orange of red-team at (-23, 87) no path from spawn, since the ground between is void, no-build, or barred to this team by an enter rule
+  kit of red-team (spawn-kit, 96 blocks): wool light_blue of blue-team at (22, -88) 25 block(s) to place over 211 walked; kit gives 96
+  kit of blue-team (spawn-kit, 96 blocks): wool orange of red-team at (-23, 87) 25 block(s) to place over 210 walked; kit gives 96
+  kit of blue-team (spawn-kit, 96 blocks): wool light_blue of blue-team at (22, -88) no path from spawn, since the ground between is void, no-build, or barred to this team by an enter rule
 
 Where the pieces stand (resolved):
   spawn red at (15, 26, 89) yaw 171
@@ -23,6 +39,12 @@ Where the pieces stand (resolved):
   wool of blue at (22.5, 10, -87.5) on layer 'wool-room 2', region Rect { MinX = 15, MinZ = -92, MaxX = 30, MaxZ = -77 }
     wool monument for red at (12, 27, 86)
   world spawn (observer) at (0, 73, 0)
+  route stroke:the-road#0: from (0, 9) to (12, 86), 79 points, 268 courses paved
+  route stroke:the-road#1: from (0, -10) to (-13, -87), 80 points, 268 courses paved
+  route stroke:road-2#0: from (-2, 40) to (14, 47), 17 points, 63 courses paved
+  route stroke:road-2#1: from (1, -41) to (-15, -48), 17 points, 63 courses paved
+  route stroke:road-3#0: from (2, 24) to (-15, 23), 18 points, 62 courses paved
+  route stroke:road-3#1: from (-3, -25) to (14, -24), 18 points, 62 courses paved
 
 map.xml read back by MapParser: 2 wools, 2 destroyables, 2 spawns, gamemodes ctw dtm
 
@@ -52,9 +74,7 @@ The row (stage, x offset):
   17. structures  +1792
   18. gameplay  +1904
   19. paint  +2016
-  20. carves  +2128
-  21. spawner pads  +2240
-  22. props  +2352
-  23. score boxes  +2464
-  24. observer  +2576
+  20. props  +2128
+  21. observer  +2240
+  left out, writing nothing on this map: carves, spawner pads, score boxes
   copies in the row that overlap the one before: 0
