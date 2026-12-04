@@ -123,6 +123,36 @@ Stated after the first stepwise hybrid board was rendered. Where a line here and
 - **One main road is laid by the path method, and every other path is painted on the ground.** A painted path
   reaches each entrance, and the main road does not run into the box.
 
+### The section as a system
+
+Settled on a drawn plan of one section, draft by draft, on 4 December. The words are the generator's: an approach is
+`entry · run · room`, a stair is a flight.
+
+- **Only the floor is drawn.** A run with its heights, a room at its end, and one or more entries, each with its
+  flight or none and a flat place at its outer end.
+- **Each entry ends outside on a flat place the length of its flight.** Fighting happens there. It is the same kind
+  of flat place a spawn or a monument stands on, kept straight.
+- **Everything else is derived from the floor, outward.** Void 3 round the floor inside the hall; fill 2 round floor
+  and void; bedrock 1 round the fill. A band turns once where the floor turns once.
+- **The bands end 3 blocks past the hall's face along an entry, on both of its sides alike.** The rest of a flight
+  is cut into the ground.
+- **The attackers' flight has void beside it on the side away from the map's edge.** That gap is the wide one, about
+  8, and it runs into the void inside. The side toward the edge has none, so no thin strip of ground is left.
+- **A defenders' flight needs no void beside it.**
+- **An opening in the edge-side wall starts on a wall corner or in line with an entry.** Its side faces carry the
+  lining and the bedrock out to the map's edge.
+- **The roof is flat, reaches the ends of the bands along each entry, and leaves no bay.**
+- **A lip hangs over each entry.** 2 to 3 blocks down from the roof, as thick as the wall.
+- **The structural outline is the roof's outline with its notches pushed out.** A few straight faces, here an L. The
+  ground is shaped against it.
+- **The attackers' face reads as a wall.** The ground in front of it is flat and may pull up as it nears the wall.
+- **The other faces are hidden by risen ground.** A flight cut into it has a cheek wall on each side, its top cut at
+  an angle from the roof's cover down to the flight's head. A cheek wall is for looks and holds no bedrock.
+- **Two flights near each other do not run the same way.** A flat place lies between them, and a wall the players
+  can drop ends it.
+- **The spawn, the main road and the painted paths are placed after the section and reach each flat place.**
+- **A void hole outside the section is a separate decision.**
+
 ## CTW
 
 - Walls too straight and placed wrongly; one section was already better.
