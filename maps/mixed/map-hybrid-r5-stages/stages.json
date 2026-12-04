@@ -7,7 +7,7 @@
     },
     {
       "number": 2,
-      "stage": "1b the wool section\u0027s places marked: box, gap, gate, lane, its voids, room, stair",
+      "stage": "1b the wool section\u0027s plan marked: floor, flights, void, fill, bedrock, room, lips, the roof\u0027s outline",
       "offsetX": 112
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "number": 7,
-      "stage": "6 the mesh: its points and triangles; the wool section\u0027s held volume stands solid in magenta",
+      "stage": "6 the mesh: its points and triangles",
       "offsetX": 672
     },
     {
@@ -42,68 +42,93 @@
     },
     {
       "number": 9,
-      "stage": "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane",
+      "stage": "8 water in the lake",
       "offsetX": 896
     },
     {
       "number": 10,
-      "stage": "10a the wool section\u0027s height: its roof two blocks under the ground over it",
+      "stage": "8b paths painted on",
       "offsetX": 1008
     },
     {
       "number": 11,
-      "stage": "10b the lane and the wool room floating over the void, block 36 at y 0 under them",
+      "stage": "10a the section\u0027s floor: the lane with its one change, the landing and the crossing cut into the block the outline stands for, the land over it kept",
       "offsetX": 1120
     },
     {
       "number": 12,
-      "stage": "10c the stairs: down from the road\u0027s end to the gate, and up from the room to the spawn\u0027s side",
+      "stage": "10b the void: 3 round the inside floor, the wide gap beside the attackers\u0027 flight, the two west openings",
       "offsetX": 1232
     },
     {
       "number": 13,
-      "stage": "10d the bedrock box: walls, roof, fill inside, cover outside",
+      "stage": "10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry\u0027s face",
       "offsetX": 1344
     },
     {
       "number": 14,
-      "stage": "11 the spawn, the monument and the stair\u0027s head marked",
+      "stage": "10d the flat roof at y 24 with 2 of cover, and a lip 3 deep over each entry",
       "offsetX": 1456
     },
     {
       "number": 15,
-      "stage": "12 the bare ground the build stands on",
+      "stage": "10e the wool room in the end wall: its own bedrock box, its door the lane\u0027s width",
       "offsetX": 1568
     },
     {
       "number": 16,
-      "stage": "ground",
+      "stage": "10f the flights: the attackers\u0027 from the forecourt, the defenders\u0027 from their flat place, the ramp from the spawn\u0027s level",
       "offsetX": 1680
     },
     {
       "number": 17,
-      "stage": "structures",
+      "stage": "10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut",
       "offsetX": 1792
     },
     {
       "number": 18,
-      "stage": "gameplay",
+      "stage": "11 the spawn, the monument, each flight\u0027s head and the wool\u0027s place marked",
       "offsetX": 1904
     },
     {
       "number": 19,
-      "stage": "paint",
+      "stage": "12 the bare ground the build stands on",
       "offsetX": 2016
     },
     {
       "number": 20,
-      "stage": "props",
+      "stage": "ground",
       "offsetX": 2128
     },
     {
       "number": 21,
-      "stage": "observer",
+      "stage": "structures",
       "offsetX": 2240
+    },
+    {
+      "number": 22,
+      "stage": "gameplay",
+      "offsetX": 2352
+    },
+    {
+      "number": 23,
+      "stage": "paint",
+      "offsetX": 2464
+    },
+    {
+      "number": 24,
+      "stage": "props",
+      "offsetX": 2576
+    },
+    {
+      "number": 25,
+      "stage": "snow",
+      "offsetX": 2688
+    },
+    {
+      "number": 26,
+      "stage": "observer",
+      "offsetX": 2800
     }
   ],
   "leftOut": [
@@ -113,10 +138,6 @@
     },
     {
       "stage": "spawner pads",
-      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
-    },
-    {
-      "stage": "snow",
       "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
     },
     {

@@ -850,25 +850,30 @@ stepwise Python steps laid the ground and wrote every step's whole board to `fre
 the studio's C# read that hand-over (`BuildGround.OfSteps`), stood every piece on it with its own stampers
 (`WorldBuilder.BuildOn`) and wrote the `map.xml` through its own composer (`MapExportComposer.ComposeBuilt`). The
 script is `specs/map-hybrid-r5/build.cs`, a C# file that references the studio's export project; it rebuilds from
-whatever version of the hand-over is there, and the worlds here stand on version 7 (the roads end on the spawn's ground and the monument's plate; block 36 marks the lane and room at y 0). **The world to walk is `mixed/map-hybrid-r5-stages`**: every ground step
-and then every stage of the studio's build that wrote something on this map in one row along x, 112 blocks apart,
-each signed with its whole name over as many signs as it takes past its south edge, from "1 the path and the places
-at their heights" to "observer"; `stages.json` names the four stages left out (carves, spawner pads, snow, score boxes).
+whatever version of the hand-over is there, and the worlds here stand on version 10, which
+`freeform/lib/studies/dtm-plot/maps/HYBRID.md` describes.
 
-**Versions 8 to 10 of the hand-over rebuild the section to the geometry the author settled on 4 December, and
-these worlds stand on version 7.** Version 8 has no void gap across the way in, a lane solid to the bottom with no block
-36 under it, a flat roof at y 24, the attackers' flight from a forecourt at the north face and the defenders' flight
-from a flat place on the east side.
+**The world to walk is `mixed/map-hybrid-r5-stages`**: every
+ground step and then every stage of the studio's build that wrote something on this map in one row along x, 112 blocks
+apart, each signed with its whole name over as many signs as it takes past its south edge, from "1 the path and the
+places at their heights" to "observer"; `stages.json` names the three stages left out (carves, spawner pads, score
+boxes).
 
-**Version 9 keeps that section and makes the land over and round it the land's own.** Version
-10, the hand-over there now, adds the wall beside the ramp and a second attackers' cheek, spans the attackers'
-lip wall to wall, thickens the hill over the north face and runs the west land to the map's edge;
-`freeform/lib/studies/dtm-plot/maps/HYBRID.md` describes it. The rows below describe
-the worlds as they were built.
+**The finish is kept plain, so the author can lay his own over it.** Inside the section one wall material, stone
+bricks, lines the hall, the lips and the end wall, with one band of team clay round the hall at y 18; the floors of
+the lane, the landing, the crossing and the three flights are polished andesite; the bedrock behind the lining stays
+bedrock. The cheek walls and the wall beside the ramp are the columns the hand-over's step 10g lays in its own colour,
+built of the same stone bricks.
+
+**The pieces and the dressing are the studio's, placed on the drawn half and fanned.** The spawn stands in the
+library's `spruce-roofed-stone-cottage`, and two more houses stand east of the main road. The wool room keeps its
+bedrock box with a five-course stone-brick shell inside it. Trees and boulders stand on a jittered lattice off the
+flat places, the flights, the roads and the houses, the boulders cycling round, `arceon` at two sizes and outcrop.
+Snow lies on ground whose top stands at y 35 or higher.
 
 | Folder | Mode | Author | What it is |
 |---|---|---|---|
-| `map-hybrid-r5` | ctw, dtm | Opus 5.5 | **74 × 196, `rot_180`, one monument and one wool a team: destroy the monument on the open surface, capture the wool from a bedrock-boxed section underneath.** A team's spawn hall stands on its flat at y 24 at the back of its half, looking at the middle; its monument floats over a flat at y 16 halfway forward, on the studio's buried plate. A stair down from the end of a side road reaches the section's gate, a void gap bridged by a build zone at the lane's floor marks where the open ground stops, and a 9-wide lane at y 10 turns one corner over the void to the wool room, which floats on block 36 inside the box; the studio's wool cage stands inside the room with its door where the lane arrives and a second door to the gate and stair up to the spawn's side. Paint is one grass-to-rock slope stack on the open ground and bare stone underground; the hand-over's three roads are the studio's own gravel strokes, three wide, from the gap to the spawn, to the monument and to the stair's head; no trees. Read back: 2 wools, 2 monuments, 2 spawns in the XML; 0 bedrock blocks of the hand-over lost to the stampers and no air the sky did not already reach inside the section; every spawn and objective on one walkable ground, each team's kit paying 25 of its 96 blocks to the enemy wool; the export raised complaints only (`WX14` the studio's default shells, `EX6` no author, `WX4` both wool pads moved in a block, named for the authored one, `EZ7` the ground over the section's voids standing over columns with nothing at y 0, which PGM's void filter reads as void, and `DR-END` four road ends: the bridgehead at the middle gap and the stair's head, places the rule does not know) |
+| `map-hybrid-r5` | ctw, dtm | Opus 5.5 | **74 × 196, `rot_180`, one monument and one wool a team: destroy the monument on the open surface, capture the wool from a bedrock-boxed section underneath.** A team's spawn stands in a library house on its flat at y 24 in the south-east of its half; its monument floats over a flat at y 20 halfway forward, on the studio's buried plate. The attackers enter the section from a forecourt plateau at y 14 down a 14-wide flight at the north face, between two stone-brick cheek walls, onto a lane solid to the world's bottom that steps up once to y 10 and runs to the wool room in the end wall; the defenders come down the ramp beside the spawn's level, across their flat place at y 17 and down a flight from the east onto the lane in front of the room. One main road of gravel runs from the gap between the teams past the monument to the spawn's flat; three painted paths of coarse dirt reach the forecourt, the monument's plate and the ramp's head. Read back: 2 wools, 2 monuments, 2 spawns in the XML; 0 bedrock blocks of the hand-over lost; every spawn and objective on one walkable ground, each team's kit paying 18 of its 96 blocks to the enemy wool; 16 trees, 14 boulders and 4 houses standing over both halves. The export raised complaints only: `EX6` no author, `WX4` both wool pads moved in a block, `ED5` an include the studio does not hold, `EZ7` the roof over the west openings standing over columns with nothing at y 0, `DR-END` the main road's end at the gap between the teams, `DR-PASS` the two houses' passage to the map's edge, and `DR-CUT` on seven boulders whose missing blocks hold the painted ground. The props the studio turned away, trees touching trees among them, are listed in `findings.txt` |
 
 ## Not boards
 

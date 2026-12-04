@@ -6,6 +6,9 @@
     <objective>Capture the wool and destroy the enemy's monument!</objective>
     <phase>development</phase>
     <include id="gapple-kill-reward"/>
+    <contributors>
+        <contributor contribution="Original builder of the copied trees">rockymine</contributor>
+    </contributors>
     <teams>
         <team id="red-team" color="red" max="24">Red</team>
         <team id="blue-team" color="blue" max="24">Blue</team>
@@ -47,12 +50,12 @@
     </kits>
     <spawns>
         <default region="observer-spawn"/>
-        <spawn team="red-team" kit="spawn-kit" yaw="170.96051719664487" region="red-spawn-point"/>
-        <spawn team="blue-team" kit="spawn-kit" yaw="-9.03948280335512" region="blue-spawn-point"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="166.1153323147418" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="-13.88466768525817" region="blue-spawn-point"/>
     </spawns>
     <wools>
-        <wool team="blue-team" color="orange" location="-23,10,87" monument="orange-blue-monument"/>
-        <wool team="red-team" color="light_blue" location="22,10,-88" monument="light_blue-red-monument"/>
+        <wool team="blue-team" color="orange" location="-23,10,88" monument="orange-blue-monument"/>
+        <wool team="red-team" color="light_blue" location="22,10,-89" monument="light_blue-red-monument"/>
     </wools>
     <modes>
         <mode id="mode-gold-block" after="15m" material="gold block"/>
@@ -115,29 +118,25 @@
         </any>
     </filters>
     <regions>
-        <point id="red-spawn-point">15,26,89</point>
-        <point id="blue-spawn-point">-15,26,-89</point>
-        <point id="orange-wool-spawn">-22.5,10,87.5</point>
-        <point id="light_blue-wool-spawn">22.5,10,-87.5</point>
+        <point id="red-spawn-point">23,26,90</point>
+        <point id="blue-spawn-point">-23,26,-90</point>
+        <point id="orange-wool-spawn">-22.5,10,88.5</point>
+        <point id="light_blue-wool-spawn">22.5,10,-88.5</point>
         <point id="observer-spawn">0,73,0</point>
-        <block id="orange-blue-monument">-13,27,-87</block>
-        <block id="light_blue-red-monument">12,27,86</block>
-        <rectangle id="red-spawn" min="11,85" max="19,93"/>
-        <rectangle id="blue-spawn" min="-19,-93" max="-11,-85"/>
-        <rectangle id="orange-wool" min="-30,77" max="-15,92"/>
-        <rectangle id="light_blue-wool" min="15,-92" max="30,-77"/>
-        <cuboid id="monument-a-region" min="20,21,48" max="21,24,49"/>
-        <cuboid id="monument-a-2-region" min="-21,21,-49" max="-20,24,-48"/>
+        <block id="orange-blue-monument">-21,27,-88</block>
+        <block id="light_blue-red-monument">20,27,87</block>
+        <rectangle id="red-spawn" min="19,86" max="27,94"/>
+        <rectangle id="blue-spawn" min="-27,-94" max="-19,-86"/>
+        <rectangle id="orange-wool" min="-27,84" max="-18,93"/>
+        <rectangle id="light_blue-wool" min="18,-93" max="27,-84"/>
+        <cuboid id="monument-a-region" min="22,25,48" max="23,28,49"/>
+        <cuboid id="monument-a-2-region" min="-23,25,-49" max="-22,28,-48"/>
         <union id="woolrooms">
             <region id="orange-wool"/>
             <region id="light_blue-wool"/>
         </union>
         <negative id="not-build-area">
-            <union id="build-area">
-                <rectangle id="build-area-1" min="-16,-9" max="16,9"/>
-                <rectangle id="build-area-2" min="-30,36" max="-10,40"/>
-                <rectangle id="build-area-3" min="10,-40" max="30,-36"/>
-            </union>
+            <rectangle id="build-area-1" min="-16,-9" max="16,9"/>
         </negative>
         <complement id="spawns">
             <union id="spawn-areas">
@@ -218,5 +217,5 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>43</maxbuildheight>
+    <maxbuildheight>46</maxbuildheight>
 </map>
