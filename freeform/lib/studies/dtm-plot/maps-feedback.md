@@ -75,15 +75,53 @@ Whisper's mishearings put right: "Wurrung", "war room" are *wool room*; "volume"
 - **What makes a hybrid, shown by digging** (16:21-16:33, `//set 0` and `//move` on about 25,000 blocks): the wool is
   reached by a proper entrance, not a noodly cave, "because capture the wool maps are more about structure". The
   author cut a room and a lane segment 9 wide, boxed it in like a dungeon (bedrock where it meets void), and opened a
-  void gap where the DTM ground changes to the CTW section, so it reads as a switch between layouts.
-- The tunnel needs void beside it to knock players into; its height at least 13. Walls keep 1-2 blocks of fill
-  behind them so they can be dressed. The section must not be entered or broken into from outside: the terrain over
+  void gap in the outside ground on the way toward the section, so it reads as a switch between layouts. That gap
+  lies outside the lane and never across the way in.
+- The tunnel needs void beside it to knock players into; its height at least 13. Inside, walls keep 1-2 blocks of
+  fill against the bedrock so they can be dressed. The geometry is stated in full under "The underground wool
+  section" below. The section must not be entered or broken into from outside: the terrain over
   it is dead ground that hides a separate part of the map. A stair down from above, as the other mixed maps and the
   author's own example map have, is an alternative.
 - The middle cannot be all build zone, or the way to the wool is too direct; the author moved part of the board to
   show the rotation point. Take down many of the trees.
 - If the marked spot is the spawn, the area behind it adds nothing; without it the land's shape gets more
   interesting. "How do you compress this into an algorithm? That's for you to figure out, or into steps."
+
+## The underground wool section: its geometry, as the author stated it on 4 December
+
+Stated after the first stepwise hybrid board was rendered. Where a line here and a line above disagree, this governs.
+
+- **The section is designed before the ground round it.** A straight-walled bedrock box with a flat roof, in stark
+  contrast to the organic ground, and everything else resolves round it.
+- **The roof is flat and never follows the terrain.** It stands 13 to 15 blocks over the lane's smoothed surface. It
+  may hold one ramp.
+- **The lane stands on bedrock at the world's bottom.** It is solid from its surface down. A board with a bedrock
+  floor has it under its lanes too; block 36 at y 0 is for floating islands only.
+- **The lane's surface is 6 to 12 blocks over the bottom.** Defenders dig a lane away down to the bedrock, so a tall
+  lane is a deep pit.
+- **The lane is at most 12 wide.** A wider one needs bedrock following it inside, to limit what can be dug.
+- **The lane may change height once.** Flat, one change of about 3 blocks, flat again.
+- **Inside the box, 1 to 2 blocks of fill lie against the bedrock and no more.** A tunnel there shows at once, and
+  the lane is what limits movement.
+- **Outside the box there is no such limit.** The ground may be lofted against the box as against a path, so the box
+  is hidden in the terrain.
+- **An entry is part of the lane and has a lane's width.** The attackers' entry is about 14 wide. A thin entry
+  cannot be left once it is held.
+- **Where the entry passes the wall, its whole width is floor.** The void beside the lane begins only inside the
+  walled perimeter.
+- **An entry stair has void beside it on at least one side.** One side may be 3 wide and the other up to 8; two
+  sides of 8 look too symmetric. This is for looks and for dressing the stair and the wall as one.
+- **A stair bridges at most 7 blocks of height.** A step two blocks deep is better than one, and the change should
+  ease in rather than happen over the least distance.
+- **The attackers' and the defenders' entries are on opposite sides.**
+- **The defenders' entry lands in front of the wool room, never in it.** Defence is set up in front of the room.
+- **The wool room is a room in the wall at the lane's end.** A plain rectangle about 9 across, boxed in, lower than
+  the lane's hall. The lane keeps its void beside it up to the room.
+- **One side of the box is open to the outside void.** A slot 20 to 30 long, or openings of 9 with pillars of 5
+  between, never the whole length. The void there may reach about 10 from the lane, for sight and light.
+- **A void hole may lie outside the section, by the way to it.** Never across the way in.
+- **One main road is laid by the path method, and every other path is painted on the ground.** A painted path
+  reaches each entrance, and the main road does not run into the box.
 
 ## CTW
 
