@@ -240,19 +240,20 @@ whenever it runs, so a second board under that name would be lost the next time.
 |---|---|---|
 | the spawn | (14, 88), stands at 25 | round 4's flat; it sees the monument and the road's end at the gap |
 | the monument | (20, 48), flat at 16 | round 4's flat; the east road now ends on it at (14, 47) |
-| the road to the stair down | (-4, 32) to (-23, 20) | leaves the main road and ends at the stair's head |
-| the stair down | x -27..-19, z 24..30 | 9 wide, open to the sky, from 17 down to a landing at the floor, 11 |
-| the gate | x -27..-19, z 31..35 | the cut through the south wall, 6 high |
-| the void gap | x -30..-16, z 36..39 | void to the bottom of the world across the whole section, 4 long |
-| the wool lane | x -27..-19, z 40..76 | 9 wide and 37 long, floor block 10, void 3 wide on both sides |
-| the wool room | x -30..-16, z 77..91 | 15 by 15 on the same floor; the lane's mouth on its south, a gate on its east |
+| the road to the stair down | (2, 24) to (-15, 19) | leaves the main road and ends at the stair's head |
+| the stair down | x -19..-11, z 25..30 | 9 wide, open to the sky, from 16 down to a landing at the floor, 11 |
+| the gate | x -19..-11, z 31..35 | the cut through the south wall, 6 high |
+| the void gap | x -30..-11, z 36..39 | void to the bottom of the world across the whole first arm, 4 long |
+| the lane's first leg | x -27..-11, z 40..48 | 9 wide, west from over the gap to the corner; void north of it, the gap south |
+| the lane's second leg | x -27..-19, z 49..76 | 9 wide, north from the corner to the room; void 3 wide on both sides |
+| the wool room | x -30..-16, z 77..91 | 15 by 15 on the floor, block 10; the lane's mouth on its south, a gate on its east |
 | the second gate and stair | x -15..-11 and -10..4, z 86..90 | 5 wide, up 14 to the ground below the spawn |
-| the bedrock box | x -33..-13, z 33..94 | the inside walled by 5 rings: fill, fill, bedrock, cover, cover |
+| the bedrock box | 3 rings round the L-shaped inside | fill, fill, bedrock; two rings of cover outside them |
 
-**The section's inside is one held space, and the package carves it.** The space is the rectangle x -30..-16,
-z 36..91 at floor 10 with clear height 13, cover 2 and a wall of 5 rings. Step 6 holds its footprint solid and
-the mesh covers it; step 7e carves it with its two gates and three `hole` openings, which are the gap and the
-voids beside the lane. Steps 10a to 10d are the board script's own, because the package has no key for them.
+**The section's inside is one held space, and the package carves it.** The space is an L at floor 10 with clear
+height 13, cover 2 and a wall of 5 rings: the first arm x -30..-11, z 36..51, and the second x -30..-16, z 36..91.
+Step 6 holds its footprint solid and the mesh covers it; step 7e carves it with its two gates and four `hole`
+openings, which are the gap and the voids beside the lane. Steps 10a to 10d are the board script's own.
 
 **Step 10a gives the section its height from the ground over it.** The roof follows the ground two blocks under
 it and never comes lower than 24, so the inside is 14 to 25 clear over the lane. The ground over the inside and
@@ -269,34 +270,36 @@ y 1 to the roof bar the gate cuts, and the roof is bedrock over the inside and t
 1b after the first that draws the section's places in wool at their heights, 10a to 10d, a marks step 11 with the
 spawn, the monument and a gold line at each stair's head, and step 12, the bare ground the studio stands on:
 stone, water, bedrock and block 36, hollow where the section is. Places and objectives are team red's half.
-`pgmvox.ground.stepwise.handover` writes it, and `scripts/handover.py` hands over any stored board the same way.
+
+**The package's steps carry their own marks as wool.** A flat's frame points are pink, the first pass's clicks
+white and yellow, the crests' points light grey and the mesh's points orange, each a block over its height.
+`pgmvox.ground.stepwise.handover` writes the directory, and `scripts/handover.py` hands over any stored board.
 
 **The readings, last run:**
 
 | reading | value |
 |---|---|
-| the lane's clear height over every column | least 14, median 19, most 25; wanted 13 |
-| the lane's floor width across every row | 9 in every one of 37 rows |
-| void beside the lane | 222 of 222 side columns air from y 0 to 22 |
+| the lane's clear height, 405 floor columns | least 14, median 17, most 25; wanted 13 |
+| the first leg's floor width, 8 rows | 9 in every row; 48 of 48 side columns void |
+| the second leg's floor width, 28 rows | 9 in every row; 168 of 168 side columns void |
 | the void gap | air from y 0 across its whole width |
-| air from the sky and the board's sides, both gates shut | reaches 0 of 45,918 air blocks inside the two sections |
-| the same with the gates open | reaches all 45,918 |
-| the bedrock ring, the roof | every one of 162 wall columns bedrock from 1 to its roof; every roof column bedrock |
-| cover over the bedrock roof | 2 blocks at all 1,302 columns |
+| air from the sky and the board's sides, both gates shut | reaches 0 of 49,476 air blocks inside the two sections |
+| the same with the gates open | reaches all 49,476 |
+| the bedrock ring, the roof | every one of 172 wall columns bedrock from 1 to its roof; every roof column bedrock |
+| cover over the bedrock roof | 2 blocks at all 1,412 columns |
 | bedrock at y 0 with air over it | 0 columns |
 | spawn to the monument's flat | 37 moves |
-| spawn to the wool room, by the second stair; by the lane alone | 35; 122 |
-| the enemy's spawn to this wool room | 172, by the lane alone too |
-| the crossing to the wool room; to the monument | 87; 43 |
+| spawn to the wool room, by the second stair; by the lane alone | 35; 120 |
+| the enemy's spawn to this wool room | 171, by the lane alone too |
+| the crossing to the wool room; to the monument | 80; 42 |
 
 **The walks drop at most 3 and bridge two build zones.** One is the middle third of the gap between the teams,
 x -16..15; the other is the void gap at the floor's height, which a player has to bridge.
 
-**What the board does not do.** The lane runs straight: between the board's west edge and the main road the
-valley leaves no room to turn it without moving the road. The section's dead ground reads as a flat-topped block
-with straight edges where round 4 had its stepped cliff and shelf. The room's ceiling follows the west mountain
-up to 37, because the cover rule keeps the roof two under the ground. Nothing here is dressed and no tree is
-placed, which is the author's ruling for this review.
+**What the board does not do.** The section's dead ground reads as a flat-topped block with straight sheer edges
+where round 4 had its stepped cliff and shelf. The room's ceiling follows the west mountain up to 37, because the
+cover rule keeps the roof two under the ground. The spawn does not see the stair down, which is the other team's
+way in. Nothing is dressed and no tree is placed, which is the author's ruling for this review.
 
 **Decisions the author's words left open.** The void gap is a full cut 4 long, so it is bridged rather than jumped,
 and the objectives name it a build zone. The voids beside the lane are 3 wide. The room's second gate is on its
