@@ -20,8 +20,8 @@ closure: the sky reaches the spaces at 3 places, 0 of them not a named opening (
 10c the second stair: 15 columns from x -10 (stand at 11) to x 4 (stand at 25), z (86, 90)
 10d the bedrock box: 6452 blocks of bedrock (one half)
 the lane, 405 floor columns: clear height over the floor least 14, median 17, most 25 (wanted at least 13)
-the lane's the first leg, east-west, 8 rows across z 40..48: floor width least 9, most 9 (wanted 9); void beside it: 48 of 48 side columns (3 each side) air from y 0 to 22
-the lane's the second leg, north, 28 rows across x -27..-19: floor width least 9, most 9 (wanted 9); void beside it: 168 of 168 side columns (3 each side) air from y 0 to 22
+the lane's first leg, east-west, 8 rows across z 40..48: floor width least 9, most 9 (wanted 9); void beside it: 48 of 48 side columns (3 each side) air from y 0 to 22
+the lane's second leg, north, 28 rows across x -27..-19: floor width least 9, most 9 (wanted 9); void beside it: 168 of 168 side columns (3 each side) air from y 0 to 22
 the void gap x (-30, -11), z (36, 39): air from y 0 across its whole width
 air flooded from the sky and the board's sides with the gate shut: reaches 0 of 49476 air blocks inside the two sections
 air flooded from the sky and the board's sides: reaches 49476 of 49476 air blocks inside the two sections

@@ -35,7 +35,6 @@ import copy
 import json
 import os
 import sys
-from collections import deque
 
 import numpy as np
 
@@ -55,7 +54,6 @@ from pgmvox.ground.stepwise.board import STAGE_ID, blocks_of  # noqa: E402
 from pgmvox.ground.stepwise.maps import top_map  # noqa: E402
 from pgmvox.read import render as RR  # noqa: E402
 from pgmvox.read.walk import MoveRules, walk  # noqa: E402
-from pgmvox.volume.held import HeldSpace  # noqa: E402
 
 import map_hybrid as MH  # noqa: E402
 
@@ -422,8 +420,8 @@ def checks(built, ids, rows):
     def K(z):
         return z - z0
     # the lane, leg by leg: clear height over every column, standable floor across every row, void beside it
-    legs = (("the first leg, east-west", LANE_A, "x", range(LANE_A["x"][0] + 9, LANE_A["x"][1] + 1)),
-            ("the second leg, north", LANE_B, "z", range(LANE_A["z"][1] + 1, LANE_B["z"][1] + 1)))
+    legs = (("first leg, east-west", LANE_A, "x", range(LANE_A["x"][0] + 9, LANE_A["x"][1] + 1)),
+            ("second leg, north", LANE_B, "z", range(LANE_A["z"][1] + 1, LANE_B["z"][1] + 1)))
     hs = []
     for x in range(LANE_A["x"][0], LANE_A["x"][1] + 1):
         for z in range(LANE_B["z"][0], LANE_B["z"][1] + 1):
@@ -458,7 +456,6 @@ def checks(built, ids, rows):
     lines.append(f"the void gap x {GAP['x']}, z {GAP['z']}: "
                  f"{'air from y 0 across its whole width' if not g else f'shut at {g[:6]}'}")
     # the closure: air flooded from the sky and the board's sides, the gate's cut shut; how much inside it reaches
-    ring = _rings(built.final())
     inside_m = np.zeros(ids.shape, bool)
     for px, pz in [(x, z) for x in range(INSIDE["x"][0], INSIDE["x"][1] + 1)
                    for z in range(INSIDE["z"][0], INSIDE["z"][1] + 1) if dist(x, z) == 0]:
@@ -479,7 +476,6 @@ def checks(built, ids, rows):
         lines.append(f"air flooded from the sky and the board's sides{' with the gate shut' if shut else ''}: "
                      f"reaches {n} of {int((air & inside_m).sum())} air blocks inside the two sections")
     # the bedrock: every wall-ring column bedrock from 1 to its roof bar the gate, every roof column bedrock
-    V = built.final()
     roof = roofs_of_world(built, ids)
     lines.append(roof)
     # the cover over the roof: solid blocks over the highest bedrock in every column of the inside and fill rings
