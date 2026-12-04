@@ -62,7 +62,7 @@ since PGM holds it still. A bare zone is outlined in cobwebs at y 1 as the studi
 | Face | `cap()` and its `panel` | course order, panel geometry, the five-block rule |
 | House | `house()` | wall courses, eave pattern, terrace, beacon |
 | Hollow | `_under()`, `_pillars()` | deck depth, pillar motif |
-| Zones | `build()`, `objectives.build_marker()` | the studio's outline: two blocks out, a block clear |
+| Zones | `build()`, block 36 at y 0 | the outline is the studio's `BuildMarkerStamper` (rule ST5), not pgmvox's |
 
 **Every row of that table is a choice of blocks over a rule that would serve any style.** The rules (sections,
 exposure, alternation per cell, storeys of cells, roofs as sections) are the reusable part. The blocks and their

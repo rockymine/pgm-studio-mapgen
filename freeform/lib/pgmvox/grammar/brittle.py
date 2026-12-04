@@ -15,9 +15,9 @@ A cell is one of a handful of pieces, its y the floor block:
               the deck, the deck's edge capped without black clay, a dark-oak pillar mid-way along a long open side
     stair     one level up, three blocks in five, toward `rises`, from a floor at y: a stone-brick slab and a stone-brick
               block in turn, half a block a row
-    gap       void a player builds over: block 36 at y 0, and its outline in cobwebs at y 1 as the studio marks a
-              build region: two blocks out from every edge facing the void, a block clear of the land
-    water     a gap with water at its foot, no kerb and no cobwebs: the water marks it, and PGM holds it still
+    gap       void a player builds over: block 36 at y 0; the outline at y 1 is the studio's to lay
+              (BuildMarkerStamper, rule ST5)
+    water     a gap with water at its foot, no kerb: the water marks it, and PGM holds it still
     void      nothing
 
 Every column of ground is four courses of stone over bedrock to y 3, an obsidian sheet at y 1 and 2, block 36 at
@@ -34,7 +34,6 @@ import numpy as np
 from scipy import ndimage
 
 from pgmvox.grammar import rules as G
-from pgmvox.play.objectives import build_marker
 from pgmvox.core.blocks import B
 from pgmvox.core.orient import stair
 
@@ -299,7 +298,6 @@ def build(w, cells, only=None, rng=None, dye=14, fill=None, style=STYLE, grown=N
     def cell_of(x, z):
         return (x // CELL, z // CELL)
 
-    zone = set()
     for (cx, cz) in sorted(only):                                          # the zones, the hollows, the stairs
         c = cells[(cx, cz)]
         x0, z0 = cx * CELL, cz * CELL
@@ -307,11 +305,9 @@ def build(w, cells, only=None, rng=None, dye=14, fill=None, style=STYLE, grown=N
         if c.kind in ("gap", "water"):
             for x, z in cols:
                 w.set(x, 0, z, 36)
-            if c.kind == "water":                  # water marks itself: no cobwebs, no kerb; PGM holds it still
+            if c.kind == "water":                  # water marks itself: no kerb; PGM holds it still
                 for x, z in cols:
                     w.set(x, 1, z, B.WATER)
-            else:
-                zone.update(cols)
         elif c.kind == "stacked" and c.under:
             _under(w, c, x0, z0, cells, Gr, T, rng)
         elif c.kind == "stair":
@@ -351,12 +347,6 @@ def build(w, cells, only=None, rng=None, dye=14, fill=None, style=STYLE, grown=N
         c = cells[p]
         if c.kind == "stacked" and c.under:
             _pillars(w, c, p[0] * CELL, p[1] * CELL, cells)
-    every = {(cx * CELL + i, cz * CELL + k) for (cx, cz), c in cells.items() if c.kind == "gap"
-             for i in range(CELL) for k in range(CELL)}
-    near = {(x + dx, z + dz) for x, z in zone for dx in range(-2, 3) for dz in range(-2, 3)}
-    for x, z in build_marker(every, T):                                    # the build region's outline
-        if (x, z) in near and w.id(x, 1, z) == B.AIR:
-            w.set(x, 1, z, B.COBWEB)
 
 
 

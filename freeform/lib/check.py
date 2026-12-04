@@ -46,6 +46,11 @@ EXAMPLES = {
     "hold": ["gen", "renders"],
 }
 READS = {"plan_check": "plan-check.txt", "gen": "gen.txt", "walk": "walks.txt"}   # what each step reads back
+# boards whose generator imports a piece the studio owns and the library no longer carries: they are built worlds,
+# kept as they are, and are neither rebuilt nor hashed
+NOT_REBUILT = {
+    "boards/blastworks": "gen.py stamped the build outline with pgmvox's build_marker; the studio's BuildMarkerStamper is the one",
+}
 DOCS = ["README.md", "AGENT-GUIDE.md"]
 FAILED = []
 
@@ -125,7 +130,7 @@ def boards():
     found = []
     for top, dirs, _ in os.walk(HERE):
         dirs[:] = sorted(d for d in dirs if not d.startswith((".", "__")) and d != "pgmvox")
-        if os.path.isfile(os.path.join(top, "scripts", "gen.py")):
+        if os.path.isfile(os.path.join(top, "scripts", "gen.py")) and os.path.relpath(top, HERE) not in NOT_REBUILT:
             found.append(os.path.relpath(top, HERE))
             dirs[:] = []
     return found

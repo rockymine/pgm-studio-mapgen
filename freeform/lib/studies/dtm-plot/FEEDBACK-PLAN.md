@@ -56,7 +56,7 @@ once, in the studio.
 
 **What pgmvox does with its own copies.** Each copy of a studio concept is deleted, or kept only as the reference a
 parity test reads, and its README names where the studio's lives. Known copies, from this walk: `play/rules.Map`,
-`Build`, `mark_ground`, `objectives.build_marker`, `built/build` roofs and houses, `scenery/trees.claims`,
+`Build`, `mark_ground`, `built/build` roofs and houses, `scenery/trees.claims`,
 `map_ctw.defence_walls`, `volume/dress` room styles.
 
 ## The themes
@@ -77,7 +77,7 @@ parity test reads, and its README names where the studio's lives. Known copies, 
 
 | theme | exists already | what the maps used | conflict |
 |---|---|---|---|
-| A, B: XML, build zone | pgmvox `play/rules.Map.xml` (rules.py:710), `Build` with void filter and `maxbuildheight` (:212), `mark_ground` lays block 36 (:326), `objectives.build_marker` ports the studio's outline marker (objectives.py:809); studio ST5, G6 | `finish.paint` lays bedrock at y0 under every column (finish.py:149); `to_worlds.py` writes no XML | yes |
+| A, B: XML, build zone | pgmvox `play/rules.Map.xml` (rules.py:710), `Build` with void filter and `maxbuildheight` (:212), `mark_ground` lays block 36 (:326); the outline marker is the studio's `BuildMarkerStamper` alone; studio ST5, G6 | `finish.paint` lays bedrock at y0 under every column (finish.py:149); `to_worlds.py` writes no XML | yes |
 | A, B: spawn | studio `SpawnStructureStamper` (pad, shell, open door, wool seats), SP1-SP10 (rules.md:105: faces the enemy, at the back of its lane) | a 5×5 colour pad, dropped by the finish; `Spawn(yaw=180)` hard-coded | yes |
 | A, B: monument | studio ST6 bedrock plate 3 under the goal and a defence chest (`StructureStamper.StampPlatform`), ST7 sky marker, GO1-GO4; pgmvox `Destroyable` float and ground checks | a 1×3 obsidian column; no plate, no chest | partly |
 | A, B, F: wool room | studio `WoolStructureStamper` (pad, entrance line, shell, corner chests), `MonumentStamper` (the wool monument), WL1-WL21, ST9/ST10; pgmvox `Wool`, `wool_rooms` | "keep" and "gatehouse" boxes dressed from `data/interiors.json` | yes |
@@ -97,7 +97,7 @@ every later check stands on. It is done through the bridge, by the studio's stam
 copies (`rules.Map` and the rest) serve only until the bridge carries them, and are then retired.
 
 - Emit map.xml: teams, spawns, objectives, build zone, gamerules with grass spread off.
-- Drop the bedrock floor. Mark the ground with block 36 and the outline with `build_marker`.
+- Drop the bedrock floor. Mark the ground with block 36; the outline is the studio's `BuildMarkerStamper`.
 - Stamp the monument's ST6 plate and the wool monument on every objective.
 - Make the spawn visible as the studio's spawn structure. Write its yaw toward the enemy, not 180.
 - **Checks:** the XML parses and names every objective; every wool has a monument; every objective has a platform; the

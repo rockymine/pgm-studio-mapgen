@@ -340,10 +340,11 @@ cells or more each way is grass inside two rings of sandstone stairs, the outer 
 with a birch when the grass is wide enough. `build(..., fill=)` may choose a rectangle's fill instead: a bed and its
 birch, grass alone, or sand.
 
-**Water marks itself; a gap is marked by cobwebs.** A water cell lays water at the foot of the void, with no cobweb
-and no kerb, since PGM holds the water still. A gap cell lays block 36 at y 0, and the build zone is outlined in
-cobwebs at y 1 the way the studio marks a build region (`objectives.build_marker`, rule ST5): two blocks out from every
-edge facing the void, a block clear of the zone and of all land, a corner turned where two free edges meet.
+**Water marks itself; a gap is marked by block 36.** A water cell lays water at the foot of the void, with no kerb,
+since PGM holds the water still. A gap cell lays block 36 at y 0.
+
+**The build region's outline is the studio's, and pgmvox lays none.** Rule ST5's line two blocks out from every edge
+facing the void is stamped by `PgmStudio.Minecraft/Stamping/BuildMarkerStamper.cs` when the studio builds the world.
 
 **A stacked cell with `under=True` is hollow under its deck, as Brittlebush I's island beside the middle is.**
 The deck's edge over the hollow is the cap without its black band, and its lower floor lies `DECK`, eight blocks,
