@@ -44,6 +44,16 @@ from pgmvox.play.mapxml import Doc, E, duration, point  # noqa: E402
 from pgmvox.plan.raster import Raster, Symmetry  # noqa: E402
 from pgmvox.read.sketch import TEAM, SectionPanel, Sheet  # noqa: E402
 
+
+def written(objectives=None, *parts, gamemode=None):
+    """A map document holding `objectives` and then each of `parts`, as the element tree they write."""
+    doc = Doc("T", "1.0.0", "t", gamemode)
+    if objectives:
+        objectives.write(doc)
+    for part in parts:
+        part.write(doc)
+    return xml.dom.minidom.parseString(doc.tostring())
+
 FIXTURES = os.path.join(HERE, "fixtures")
 
 
@@ -739,29 +749,6 @@ class Capture(unittest.TestCase):
         w.fill(0, 5, 0, 19, 5, 0, B.STONE)                                  # a floor below the kill height
         d = walk.walk(w.ids, [(0, 21, 0)], w.x0, w.z0, walk.MoveRules(jumps=False, kill_y=10))
         self.assertEqual(d[8 - w.x0, 6, 0 - w.z0], -1)
-
-    def test_a_kit_and_what_follows_from_it(self):
-        from pgmvox.play.rules import Item, Kit, KillHeight, Map
-        M = Map("T", "1", "t", kit=Kit(Item("iron sword", 0, unbreakable=True), Item("wood", 4, 64),
-                                       Item("stained clay", 5, 32, team_color=True), Item("cooked beef", 8, 16),
-                                       Item("leather boots", team_color=True, wear="boots")), kill=KillHeight(40),
-                terrain={1, 18, 13, 31})
-        x = xml.dom.minidom.parseString(M.xml())
-        text = lambda tag: [e.firstChild.data for e in x.getElementsByTagName(tag)[0].childNodes      # noqa: E731
-                            if e.nodeType == e.ELEMENT_NODE]
-        self.assertEqual(len(x.getElementsByTagName("kit")), 1)                       # the fall is no kit
-        portal = x.getElementsByTagName("portal")[0]                                  # a fall goes into the void
-        self.assertEqual((portal.getAttribute("y"), portal.getElementsByTagName("below")[0].getAttribute("y")),
-                         ("@-64", "40"))
-        self.assertEqual(text("itemkeep"), ["iron sword", "wood", "stained clay", "cooked beef"])
-        self.assertEqual(text("itemremove"), ["leather boots", "flint", "gravel", "sapling", "apple", "seeds",
-                                              "long grass"])                          # the world's own drops
-        self.assertEqual(text("toolrepair"), ["iron sword"])
-        rewards = [(e.getAttribute("material"), e.getAttribute("amount"))
-                   for e in x.getElementsByTagName("kill-reward")[0].getElementsByTagName("item")]
-        self.assertEqual(rewards, [("wood", "16"), ("stained clay", "8")])          # blocks, not the beef
-        self.assertEqual(x.getElementsByTagName("include")[0].getAttribute("id"), "gapple-kill-reward")
-        self.assertEqual(x.getElementsByTagName("depletion")[0].firstChild.data, "off")
 
 
 class Forms(unittest.TestCase):
@@ -1710,69 +1697,44 @@ class WorldAndOutput(unittest.TestCase):
         self.assertEqual((w.ids[1, 0, 1], w.ids[3, 0, 3]), (MARK, MARK))          # the core's column is ground
         self.assertEqual((w.ids[0, 0, 0], w.ids[7, 0, 7]), (0, 0))                # the fall and the sky are not
 
-    def test_a_map_is_written_from_its_parts(self):
-        from pgmvox.play.objectives import Box, Objectives
-        from pgmvox.play.rules import Build, JumpPad, Map, Match, Spawner
-        from pgmvox.play.objectives import Teams
+    def test_a_jump_pad_turns_with_the_board(self):
+        from pgmvox.play.objectives import Box, Objectives, Teams
+        from pgmvox.play.rules import JumpPad
         O = Objectives(Teams(("red-team", "Red", "red"), ("blue-team", "Blue", "blue")), Symmetry("half"))
         O.add(JumpPad("red-pad", Box(2, 20, 0, 3, 21, 1), (0.5, 1.2, 0.0), team="red-team"))
-        O.add(Spawner("apples", (0, 20, 0), [("golden apple", 1)]), mirror=False)
-        M = Map("T", "1.0.0", "Win", "koth", objectives=O, build=Build(areas=[(-2, -2, 1, 1)], max_height=120),
-                match=Match(time=90, score=50))
-        x = xml.dom.minidom.parseString(M.xml())
+        x = written(O)
         velocities = sorted(a.getAttribute("velocity") for a in x.getElementsByTagName("apply") if a.getAttribute("velocity"))
         self.assertEqual(velocities, ["-0.5,1.2,-0", "0.5,1.2,0"])                   # turned with the board
-        nb = [e for e in x.getElementsByTagName("negative") if e.getAttribute("id") == "not-build-area"][0]
-        r = nb.getElementsByTagName("rectangle")[0]
-        self.assertEqual((r.getAttribute("min"), r.getAttribute("max")), ("-2,-2", "2,2"))
-        self.assertEqual(x.getElementsByTagName("maxbuildheight")[0].firstChild.data, "120")
-        self.assertEqual(x.getElementsByTagName("time")[0].firstChild.data, "1m30s")
-        self.assertEqual(x.getElementsByTagName("spawner")[0].getAttribute("spawn-region"), "apples")
         self.assertEqual(duration(90), "1m30s")
-
 
     def test_the_arcade_and_flag_parts(self):
         from pgmvox.play.objectives import Box, Flag, Objectives, Portal, Spawn, Teams, TouchPoint
-        from pgmvox.play.rules import (Build, Effect, ForEveryone, Item, JumpPad, KillHeight, Kit, Map, Match,
-                                       Respawn, Zone)
+        from pgmvox.play.rules import JumpPad
         O = Objectives(Teams(("red-team", "Red", "red"), ("blue-team", "Blue", "blue")))
         flag = Flag("flag", "Flag", "purple", [("a", (0, 20, 0), None)], hold_respawn=True, compass=True)
         O.add(flag)
         O.add(Spawn("red-team", (0, 20, -9), filter="flag-free"), mirror=False)
         O.add(TouchPoint("hill-1", "Hill", Box(0, 20, 0, 2, 22, 2)))
-        O.add(Zone("court", [Box(-5, 18, -5, 5, 30, 5)], place=False, damage=False))
         O.add(Portal("way", Box(9, 20, 9, 9, 21, 9), yaw=0, to_box=Box(0, 20, 0, 1, 20, 1)))
         O.add(JumpPad("pad-a", Box(4, 20, 4, 5, 21, 5), (0, 1, 1), safe=True))
         O.add(JumpPad("pad-b", Box(6, 20, 6, 7, 21, 7), (0, 1, -1), safe=True))
-        kit = Kit(Item("stone sword", 0, unbreakable=True), Item("leather boots", wear="boots"), clear=True,
-                  effects=[Effect("resistance", "3s", 5)], reward=[Item("arrow", amount=6)])
-        M = Map("T", "1", "t", "kotf", includes=[], objectives=O, kit=kit,
-                kits=[Kit(id="carry", force=True, max_health=8,
-                          actions=[ForEveryone("all(alive)", Kit(effects=[Effect("regeneration", "4s", 3)]))])],
-                build=Build(only=("water",), physics=False), kill=[KillHeight(boxes=[Box(-9, 0, -9, 9, 10, 9)], to=-150)],
-                match=Match(score=200, respawn=Respawn(auto=True), time_of_day=6000))
-        x = xml.dom.minidom.parseString(M.xml())
+        x = written(O, gamemode="kotf")
         ids = {e.getAttribute("id"): e for e in x.getElementsByTagName("*") if e.getAttribute("id")}
         self.assertEqual(ids["flag-free"].getElementsByTagName("carrying-flag")[0].getAttribute("id"), "flag-carrier")
         self.assertEqual(x.getElementsByTagName("compass")[0].getElementsByTagName("player")[0].getAttribute("filter"),
                          "flag-carrier")
-        self.assertIn("banner", [e.firstChild.data for e in x.getElementsByTagName("itemremove")[0].childNodes
-                                 if e.nodeType == e.ELEMENT_NODE])                     # a flag's banner never kept
-        self.assertEqual([e.getAttribute("id") for e in ids["jump-pads"].childNodes if e.nodeType == e.ELEMENT_NODE],
+        union = [e for e in x.getElementsByTagName("union") if e.getAttribute("id") == "jump-pads"][0]
+        self.assertEqual([e.getAttribute("id") for e in union.childNodes if e.nodeType == e.ELEMENT_NODE],
                          ["pad-a", "pad-b"])                                      # both pads named in one union
         self.assertEqual(len(x.getElementsByTagName("variables")), 1)              # the shared machinery once
         cp = x.getElementsByTagName("control-point")[0]
         self.assertEqual((cp.getAttribute("capture"), cp.getAttribute("player-filter")), ("hill-1-box", "holding-hill-1"))
         self.assertEqual(x.getElementsByTagName("portal")[0].getAttribute("destination"), "way-to")
-        self.assertEqual(x.getElementsByTagName("include").length, 0)
-        self.assertEqual(x.getElementsByTagName("max-health")[0].firstChild.data, "8")
-        self.assertEqual(x.getElementsByTagName("timeset")[0].firstChild.data, "6000")
 
     def test_a_staged_match_written_from_its_logic(self):
         from pgmvox.play.logic import (After, All, Completed, ControlPoint, Fill, MatchStarted, Message, Named, Not,
                                        Ref, Trigger)
         from pgmvox.play.objectives import Box, Objectives, Portal, Spawn, Teams, Wool
-        from pgmvox.play.rules import Blitz, Build, Item, Kit, Map, Match, Respawn, Zone
         O = Objectives(Teams(("attackers", "Attackers", "red", 16, {"plural": True}),
                              ("defenders", "Defenders", "blue", 16)))
         O.add(Spawn("attackers", (0, 20, -30), kit="attacker-kit", filter="stage-1", pitch=10))
@@ -1780,28 +1742,12 @@ class WorldAndOutput(unittest.TestCase):
         O.add(ControlPoint("gate", "the Gate", Box(-3, 20, -3, 3, 25, 3), progress=Box(-3, 20, -3, 3, 20, 3),
                            capture_filter="only-attackers", initial_owner="defenders", permanent=True))
         O.add(Wool("attackers", "purple", (0, 20, 0), found=(0, 30, 40), spawner=False, open_slot=True, renew=True))
-        O.add(Zone("shrine", [Box(9, 20, 9, 10, 22, 10)], kit="heal"))
-        O.add(Zone("hall", [Box(-9, 20, 9, -8, 22, 10)], enter="never"))
         O.add(Portal("swap", Box(20, 0, 0, 20, 255, 9), by=(-40, 0, 0)))
-        base = Kit(Item("iron sword", 0), Item("arrow", 8, 16), id="base-kit", reward=[Item("arrow", amount=4)])
-        M = Map("T", "1", "t", "ad", includes=[], objectives=O, kit=base,
-                kits=[Kit(Item("diamond pickaxe", 4), id="attacker-kit", parents=[base]), Kit(id="heal", health=20)],
-                parts=[Named("gate-taken", Completed("gate")),
-                       Named("stage-1", Not(Ref("gate-taken"))),
-                       Named("open", All(After("20s", MatchStarted()), Ref("gate-taken"))),
-                       Trigger("open", [Fill([Box(0, 20, 5, 2, 22, 5)]), Message("Open!")])],
-                build=Build(breakable=("obsidian", "wool:10"), message="No."),
-                match=Match(time="15m", result="defenders", blitz=Blitz(2, "only-attackers", broadcast=True),
-                            respawn=[Respawn("5s", filter="only-attackers"), Respawn("7s", filter="only-defenders")],
-                            broadcasts=[("tip", 2, "Go!", "only-attackers")]))
-        x = xml.dom.minidom.parseString(M.xml())
+        x = written(O, Named("gate-taken", Completed("gate")),
+                    Named("stage-1", Not(Ref("gate-taken"))),
+                    Named("open", All(After("20s", MatchStarted()), Ref("gate-taken"))),
+                    Trigger("open", [Fill([Box(0, 20, 5, 2, 22, 5)]), Message("Open!")]), gamemode="ad")
         tags = lambda t: x.getElementsByTagName(t)                                       # noqa: E731
-        ids = {e.getAttribute("id"): e for e in tags("*") if e.getAttribute("id")}
-        self.assertEqual(ids["attacker-kit"].getAttribute("parents"), "base-kit")
-        keep = [e.firstChild.data for e in tags("itemkeep")[0].childNodes if e.nodeType == e.ELEMENT_NODE]
-        self.assertIn("diamond pickaxe", keep)                       # a spawn kit's own item is kept and repaired
-        self.assertIn("diamond pickaxe", [e.firstChild.data for e in tags("tool")])
-        self.assertNotIn("health", keep)
         self.assertEqual(tags("message")[0].getAttribute("text"), "Open!")       # PGM reads the attribute
         self.assertEqual(tags("fill")[0].getAttribute("region"), "fill-1")
         self.assertEqual(tags("trigger")[0].getAttribute("filter"), "open")
@@ -1810,19 +1756,10 @@ class WorldAndOutput(unittest.TestCase):
         self.assertEqual(tags("score").length, 0)                    # a control point alone keeps no score
         always = [a.getAttribute("region") for a in tags("apply") if a.getAttribute("block-place") == "always"]
         self.assertEqual(always, ["purple-attackers-monument", "purple-wool-block"])
-        self.assertEqual(tags("replacement")[0].firstChild.data, "wool:10")
-        self.assertEqual(ids["breakable"].tagName, "any")
-        self.assertIn("never", [a.getAttribute("enter") for a in tags("apply")])
-        self.assertIn("heal", [a.getAttribute("kit") for a in tags("apply")])
         self.assertEqual(tags("portal")[0].getAttribute("x"), "-40")
         self.assertEqual([s.getAttribute("pitch") for s in tags("spawn")], ["10", ""])
         self.assertEqual(tags("spawn")[1].getElementsByTagName("regions")[0].getElementsByTagName("cuboid").length, 2)
         self.assertEqual(tags("team")[0].getAttribute("plural"), "true")
-        self.assertEqual([r.getAttribute("filter") for r in tags("respawn")], ["only-attackers", "only-defenders"])
-        self.assertEqual(tags("blitz")[0].getAttribute("filter"), "only-attackers")
-        self.assertEqual(tags("broadcastLives").length, 1)
-        self.assertEqual(tags("tip")[0].getAttribute("filter"), "only-attackers")
-        self.assertEqual(tags("time")[0].firstChild.data, "15m")
 
 
 class Underground(unittest.TestCase):
@@ -2889,30 +2826,28 @@ class LateGame(unittest.TestCase):
 
     def test_the_late_game_rules_are_written(self):
         from pgmvox.play.objectives import Box
-        from pgmvox.play.rules import Build, Crafting, Map, Renewables
-        xml = Map("T", "1.0.0", "x", "ctw", build=Build(areas=[(0, 0, 3, 3)], break_only=("wood",)),
-                  parts=[Crafting(), Renewables([Box(0, 0, 0, 9, 9, 9)])]).xml()
-        self.assertIn("<disable>crafting table</disable>", xml)
-        self.assertIn('avoid-players="3"', xml)
-        self.assertLess(xml.index('block-break="break-only"'), xml.index("block-place-void-filter\" block-break"))
+        from pgmvox.play.rules import Crafting, Renewables
+        text = written(None, Crafting(), Renewables([Box(0, 0, 0, 9, 9, 9)])).toxml()
+        self.assertIn("<disable>crafting table</disable>", text)
+        self.assertIn('avoid-players="3"', text)
 
     def test_a_seal_and_its_blast(self):
         from pgmvox.play.logic import Completed, Fill, Trigger
         from pgmvox.play.objectives import Box, Destroyable, Objectives, Teams
-        from pgmvox.play.rules import Map, Tnt
+        from pgmvox.play.rules import Tnt
         O = Objectives(Teams(("blue-team", "Blue", "blue"), ("red-team", "Red", "red")))
         O.add(Destroyable("seal", "Seal", "blue-team", Box(0, 1, 0, 2, 3, 2), (B.END_STONE, 0), "end stone", "90%",
                           required=False))
         O.add(Destroyable("core", "Core", "blue-team", Box(5, 1, 0, 5, 1, 0)))
-        xml = Map("T", "1.0.0", "x", "ctw", objectives=O,
-                  parts=[Tnt(), Trigger(Completed("seal"), [Fill([Box(0, 4, 0, 1, 7, 0)], "air")])]).xml()
-        self.assertIn('completion="90%"', xml)
-        self.assertEqual(xml.count('required="false"'), 1)            # the seal is not the match's
-        self.assertIn("<instantignite>on</instantignite>", xml)
-        self.assertIn("<blockdamage>on</blockdamage>", xml)
-        self.assertNotIn("<yield>", xml)
-        self.assertIn('<fill region="fill-1" material="air"', xml)
-        self.assertIn("<fuse>3s</fuse>", Map("T", "1.0.0", "x", parts=[Tnt(instant=False, fuse="3s")]).xml())
+        text = written(O, Tnt(), Trigger(Completed("seal"), [Fill([Box(0, 4, 0, 1, 7, 0)], "air")]),
+                       gamemode="ctw").toxml()
+        self.assertIn('completion="90%"', text)
+        self.assertEqual(text.count('required="false"'), 1)            # the seal is not the match's
+        self.assertIn("<instantignite>on</instantignite>", text)
+        self.assertIn("<blockdamage>on</blockdamage>", text)
+        self.assertNotIn("<yield>", text)
+        self.assertIn('<fill region="fill-1" material="air"', text)
+        self.assertIn("<fuse>3s</fuse>", written(None, Tnt(instant=False, fuse="3s")).toxml())
 
 
 class Bunker(unittest.TestCase):

@@ -1,4 +1,4 @@
-"""The element builder the typed parts of a map write through: `play.rules.Map` and `play.objectives` call it, a
+"""The element builder the typed parts of a map write through: `play.objectives` and `play.rules` call it, a
 board does not.
 
     d = Doc("Spark", "1.0.0", "Knock the other players off!", "blitz")

@@ -8,7 +8,6 @@ after `plan.py` has put `freeform/lib` and this folder on the path.
     via(E, starts, waypoint, targets)  the cheapest walk that passes a waypoint: an approach measured by its way
     set_paint(...)           a ground painted as a set of one tone with inset patches (the look ruling's recipe)
     cell_pick(...)           a built floor or path: even shares of three or four blocks in cells of about three
-    kit()                    the kit every board here gives, as a typed Kit
     table(rows)              the plan check's rows printed with value, measurement, target and a mark
 """
 import math
@@ -23,7 +22,6 @@ import numpy as np  # noqa: E402
 
 from pgmvox import B  # noqa: E402
 from pgmvox.plan import graph as G  # noqa: E402
-from pgmvox.play.rules import Item, Kit  # noqa: E402
 from pgmvox.geom.noise import fbm  # noqa: E402
 
 
@@ -121,22 +119,6 @@ def set_paint(stops, field, v=0.0):
 def grain(shape, seed, cell=3):
     """Ground noise with patches about five blocks across: two octaves at a small cell."""
     return fbm(shape, cell, 2, seed=seed) * 1.4
-
-
-# ---- map.xml -----------------------------------------------------------------------------------------------
-def kit(wood=64, extra=(), pick="iron pickaxe"):
-    """The kit every board here gives: sword, bow, pickaxe, axe, wood, the team's clay, a golden apple, water,
-    food, arrows, leather in team colour with iron chest. A board whose goal is obsidian passes
-    pick="diamond pickaxe", the only pickaxe that breaks it."""
-    return Kit(Item("iron sword", 0, unbreakable=True), Item("bow", 1, enchant=[("infinity", 1)], unbreakable=True),
-               Item(pick, 2, enchant=[("efficiency", 1)], unbreakable=True),
-               Item("iron axe", 3, unbreakable=True), Item("wood", 4, wood),
-               Item("stained clay", 5, 48, team_color=True), Item("golden apple", 6), Item("water bucket", 7),
-               Item("cooked beef", 8, 16), Item("arrow", 28), *extra,
-               Item("leather helmet", unbreakable=True, team_color=True, wear="helmet"),
-               Item("iron chestplate", unbreakable=True, wear="chestplate"),
-               Item("chainmail leggings", unbreakable=True, wear="leggings"),
-               Item("leather boots", unbreakable=True, team_color=True, wear="boots"))
 
 
 # ---- blocks the boards share ---------------------------------------------------------------------------------

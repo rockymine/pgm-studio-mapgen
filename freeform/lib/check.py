@@ -35,9 +35,10 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SNAPSHOT = os.path.join(HERE, "check", "snapshot.json")
 HASHES = os.path.join(HERE, "check", "boards.json")
 BUILT = ["volume.bin", "tiles.json", "level.json"]                 # what a board's gen.py saves
-# each example and the steps it runs; "write" needs the studio's toolchain and is never needed to compare
+# each example and the steps it runs; "write" needs the studio's toolchain and is never needed to compare; islets'
+# `mapxml` step is not run, its script wrote the map through parts the studio now owns (its committed map.xml is read by --studio)
 EXAMPLES = {
-    "islets": ["plan_check", "sketch", "gen", "mapxml", "renders", "walk"],
+    "islets": ["plan_check", "sketch", "gen", "renders", "walk"],
     "drop": ["plan_check", "sketch", "gen"],
     "parts": ["gen", "renders"],
     "vale": ["plan_check", "gen", "renders", "walk"],

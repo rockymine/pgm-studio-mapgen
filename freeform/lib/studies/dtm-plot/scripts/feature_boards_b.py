@@ -146,14 +146,7 @@ def build(b, corner="nw"):
         V = built.final()
         land = (V.a != 0).any(axis=1)
         rects = IS.zones(V, land)
-        from pgmvox.play.mapxml import Doc
-        from pgmvox.play.rules import Build
-        doc = Doc(bd["name"], "0.1", "a test of the build zones")
-        Build(areas=rects).write(doc)
-        with open(os.path.join(out, "build-zones.xml"), "w", encoding="utf8") as f:
-            f.write(doc.tostring())
-        lines.append(f"build zones over the void (play.rules.void_bridges, written by play.rules.Build to "
-                     f"build-zones.xml): {rects}")
+        lines.append(f"build zones over the void (the studio's build regions across a gap): {rects}")
         h = V.top()
         for j, m in enumerate(IS.masks(V, bd)):
             bottoms = [int(np.argmax(V.a[i, :, k] != 0)) for i, k in np.argwhere(m & land)]
