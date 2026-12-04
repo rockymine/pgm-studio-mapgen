@@ -1,0 +1,203 @@
+{
+ "mode": "dtm+ctw",
+ "teams": 2,
+ "spawn": {
+  "at": [
+   14,
+   24,
+   88
+  ],
+  "faces": [
+   0,
+   0
+  ],
+  "flat": "spawn"
+ },
+ "monuments": [
+  {
+   "at": [
+    20,
+    16,
+    48
+   ],
+   "flat": "monument"
+  }
+ ],
+ "wools": [
+  {
+   "at": [
+    -23,
+    11,
+    88
+   ],
+   "room": "wool-room",
+   "room_box": [
+    [
+     -30,
+     10,
+     77
+    ],
+    [
+     -16,
+     24,
+     91
+    ]
+   ],
+   "doors": [
+    {
+     "at": [
+      -23,
+      10,
+      77
+     ],
+     "faces": [
+      0,
+      -1
+     ],
+     "width": 9,
+     "height": 13,
+     "why": "the lane's mouth: the room's one way in"
+    }
+   ]
+  }
+ ],
+ "wool_monuments": [
+  {
+   "at": [
+    9,
+    24,
+    89
+   ],
+   "near": "spawn"
+  }
+ ],
+ "void": [
+  {
+   "box": [
+    [
+     -37,
+     -9
+    ],
+    [
+     36,
+     8
+    ]
+   ],
+   "why": "the gap between the teams"
+  },
+  {
+   "box": [
+    [
+     -30,
+     36
+    ],
+    [
+     -16,
+     39
+    ]
+   ],
+   "why": "the gap where the DTM ground meets the wool section"
+  },
+  {
+   "box": [
+    [
+     -30,
+     40
+    ],
+    [
+     -28,
+     76
+    ]
+   ],
+   "why": "beside the lane, west"
+  },
+  {
+   "box": [
+    [
+     -18,
+     40
+    ],
+    [
+     -16,
+     76
+    ]
+   ],
+   "why": "beside the lane, east"
+  }
+ ],
+ "build_zones": [
+  {
+   "box": [
+    [
+     -16,
+     -9
+    ],
+    [
+     15,
+     8
+    ]
+   ],
+   "over": "void",
+   "why": "the middle third of the gap between the teams"
+  },
+  {
+   "box": [
+    [
+     -30,
+     36
+    ],
+    [
+     -16,
+     39
+    ]
+   ],
+   "over": "void",
+   "y": [
+    11,
+    11
+   ],
+   "why": "the void gap at the wool section's start, bridged at the lane's floor"
+  }
+ ],
+ "entrances": [
+  {
+   "at": [
+    -23,
+    16,
+    24
+   ],
+   "place": "wool-stair",
+   "faces": [
+    0,
+    1
+   ],
+   "why": "the stair's head, where the road to the stair down ends"
+  }
+ ],
+ "bedrock_box": {
+  "inside": [
+   [
+    -30,
+    10,
+    36
+   ],
+   [
+    -16,
+    null,
+    91
+   ]
+  ],
+  "rings": [
+   "fill",
+   "fill",
+   "bedrock",
+   "cover",
+   "cover"
+  ],
+  "roof": "two blocks under the ground, at least y 24",
+  "openings": [
+   "wool-gate"
+  ]
+ },
+ "drawn": "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"
+}

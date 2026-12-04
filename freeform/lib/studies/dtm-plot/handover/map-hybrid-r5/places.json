@@ -1,0 +1,365 @@
+{
+ "places": [
+  {
+   "id": "the-road",
+   "name": "the road",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -0.5,
+     9.0,
+     12.0
+    ],
+    [
+     4.0,
+     16.0,
+     12.0
+    ],
+    [
+     2.0,
+     24.0,
+     13.0
+    ],
+    [
+     -4.0,
+     32.0,
+     14.0
+    ],
+    [
+     -2.0,
+     40.0,
+     15.0
+    ],
+    [
+     4.0,
+     48.0,
+     16.0
+    ],
+    [
+     8.0,
+     56.0,
+     17.0
+    ],
+    [
+     7.0,
+     64.0,
+     19.0
+    ],
+    [
+     4.0,
+     72.0,
+     20.0
+    ],
+    [
+     8.0,
+     80.0,
+     22.0
+    ],
+    [
+     12.0,
+     86.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "road-2",
+   "name": "the road to the monument",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -2.0,
+     40.0,
+     15.0
+    ],
+    [
+     6.0,
+     44.0,
+     16.0
+    ],
+    [
+     14.0,
+     47.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "id": "road-3",
+   "name": "the road to the stair down",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -4.0,
+     32.0,
+     14.0
+    ],
+    [
+     -12.0,
+     26.0,
+     15.0
+    ],
+    [
+     -19.0,
+     22.0,
+     15.0
+    ],
+    [
+     -23.0,
+     20.0,
+     15.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-1",
+   "name": "crest 1",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     46.0,
+     56.0,
+     30.0
+    ],
+    [
+     39.0,
+     58.0,
+     28.0
+    ],
+    [
+     34.0,
+     57.0,
+     26.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-2",
+   "name": "crest 2",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     46.0,
+     82.0,
+     38.0
+    ],
+    [
+     39.0,
+     80.0,
+     35.0
+    ],
+    [
+     34.0,
+     78.0,
+     31.0
+    ]
+   ]
+  },
+  {
+   "id": "crest-3",
+   "name": "crest 3",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -46.0,
+     86.0,
+     46.0
+    ],
+    [
+     -40.0,
+     84.0,
+     42.0
+    ],
+    [
+     -37.0,
+     82.0,
+     38.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn",
+   "name": "spawn",
+   "shape": "point",
+   "points": [
+    [
+     14.0,
+     88.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "monument",
+   "name": "monument",
+   "shape": "point",
+   "points": [
+    [
+     20.0,
+     48.0,
+     16.0
+    ]
+   ]
+  },
+  {
+   "id": "wool-slot",
+   "name": "wool slot",
+   "shape": "point",
+   "points": [
+    [
+     9.0,
+     89.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn-flat",
+   "name": "the spawn's flat",
+   "shape": "point",
+   "points": [
+    [
+     14.0,
+     88.0,
+     24.0
+    ]
+   ]
+  },
+  {
+   "id": "wool-section",
+   "name": "the wool section: its bedrock box",
+   "shape": "box",
+   "kind": "hall",
+   "floor": 10,
+   "points": [
+    [
+     -33,
+     33
+    ],
+    [
+     -13,
+     94
+    ]
+   ]
+  },
+  {
+   "id": "wool-stair",
+   "name": "stair down to the wool lane",
+   "shape": "box",
+   "kind": "stair",
+   "floor": 10,
+   "points": [
+    [
+     -27,
+     24
+    ],
+    [
+     -19,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "wool-gate",
+   "name": "the gate into the wool section",
+   "shape": "box",
+   "points": [
+    [
+     -27,
+     31
+    ],
+    [
+     -19,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "void-gap",
+   "name": "the void gap where the ground changes to the wool section",
+   "shape": "box",
+   "points": [
+    [
+     -30,
+     36
+    ],
+    [
+     -16,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "wool-lane",
+   "name": "wool lane",
+   "shape": "box",
+   "kind": "lane",
+   "floor": 10,
+   "points": [
+    [
+     -27,
+     40
+    ],
+    [
+     -19,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "lane-void-west",
+   "name": "the void west of the lane",
+   "shape": "box",
+   "points": [
+    [
+     -30,
+     40
+    ],
+    [
+     -28,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "lane-void-east",
+   "name": "the void east of the lane",
+   "shape": "box",
+   "points": [
+    [
+     -18,
+     40
+    ],
+    [
+     -16,
+     76
+    ]
+   ]
+  },
+  {
+   "id": "wool-room",
+   "name": "wool room",
+   "shape": "box",
+   "kind": "room",
+   "floor": 10,
+   "points": [
+    [
+     -30,
+     77
+    ],
+    [
+     -16,
+     91
+    ]
+   ]
+  }
+ ],
+ "verdict": "proposed",
+ "drawn": "one team's half (team red); the other's places follow by rot_180 about (-0.5, -0.5)"
+}

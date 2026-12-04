@@ -1,0 +1,177 @@
+{
+ "name": "map-hybrid-r5",
+ "symmetry": "rot_180",
+ "centre": [
+  -0.5,
+  -0.5
+ ],
+ "origin": [
+  -37,
+  0,
+  -98
+ ],
+ "size": [
+  74,
+  64,
+  196
+ ],
+ "palette": [
+  [
+   0,
+   0
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   35,
+   8
+  ],
+  [
+   41,
+   0
+  ],
+  [
+   49,
+   0
+  ],
+  [
+   159,
+   14
+  ],
+  [
+   172,
+   0
+  ],
+  [
+   35,
+   0
+  ],
+  [
+   35,
+   1
+  ],
+  [
+   35,
+   3
+  ],
+  [
+   35,
+   4
+  ],
+  [
+   35,
+   5
+  ],
+  [
+   35,
+   14
+  ],
+  [
+   35,
+   15
+  ],
+  [
+   35,
+   2
+  ],
+  [
+   36,
+   0
+  ],
+  [
+   35,
+   9
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   9,
+   0
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "steps": [
+  {
+   "name": "1 the path and the places at their heights",
+   "file": "step-01.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair",
+   "file": "step-02.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "2 the flat areas (their clicks in pink)",
+   "file": "step-03.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "3 the first pass along the path: its clicks",
+   "file": "step-04.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "4 the first pass lofted",
+   "file": "step-05.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "5 the mountains' crests",
+   "file": "step-06.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "6 the mesh: its points and triangles",
+   "file": "step-07.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "7 the land from the mesh",
+   "file": "step-08.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "7e the underground spaces carved, their walls and roofs held",
+   "file": "step-09.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10a the wool section's height: its roof two blocks under the ground over it",
+   "file": "step-10.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10b the lane and the wool room floating over the void",
+   "file": "step-11.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10c the stair down from the road's end to the gate",
+   "file": "step-12.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10d the bedrock box: walls, roof, fill inside, cover outside",
+   "file": "step-13.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "11 the spawn, the monument and the stair's head marked",
+   "file": "step-14.bin.gz",
+   "kind": "marks"
+  },
+  {
+   "name": "12 the bare ground the build stands on",
+   "file": "step-15.bin.gz",
+   "kind": "ground"
+  }
+ ]
+}
