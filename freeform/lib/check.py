@@ -47,10 +47,14 @@ EXAMPLES = {
     "hold": ["gen", "renders"],
 }
 READS = {"plan_check": "plan-check.txt", "gen": "gen.txt", "walk": "walks.txt"}   # what each step reads back
-# boards whose generator imports a piece the studio owns and the library no longer carries: they are built worlds,
-# kept as they are, and are neither rebuilt nor hashed
+# boards whose generator needs a piece the studio owns and the library no longer carries, or builds a layer it no longer
+# lays: they are built worlds, kept as they are, and are neither rebuilt nor hashed
+WITHOUT_OUTLINE = "the grammar no longer lays the build region's outline in cobwebs (the studio's BuildMarkerStamper does)"
 NOT_REBUILT = {
     "boards/blastworks": "gen.py stamped the build outline with pgmvox's build_marker; the studio's BuildMarkerStamper is the one",
+    "boards/brittlebush-iii": WITHOUT_OUTLINE,
+    "boards/brittlebush-koth": WITHOUT_OUTLINE,
+    "boards/sandreach": WITHOUT_OUTLINE,
 }
 DOCS = ["README.md", "AGENT-GUIDE.md"]
 FAILED = []
