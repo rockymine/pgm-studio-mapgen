@@ -1,0 +1,24 @@
+{
+  "why": "what the studio's build lays on this board besides the hand-over: the spawn's house, the houses beside it, the snow line, the clay band's height and the pictures",
+  "renders": "renders",
+  "spawnHouse": "spruce-roofed-stone-cottage",
+  "houses": [
+    { "style": "andesite-gabled-house", "corners": [[28, 62], [35, 67]] },
+    { "style": "dark-oak-roofed-stone-brick-house", "corners": [[28, 73], [33, 81]] }
+  ],
+  "snowLine": 35,
+  "bandY": 18,
+  "views": [
+    { "file": "finished-north-face-attackers-entry", "corner": "north-east", "scale": 7, "box": [-37, 0, 5, 8, 50, 46] },
+    { "file": "finished-hall-roof-off", "corner": "north-west", "scale": 6, "box": [-37, 0, 28, -2, 23, 94] },
+    { "file": "finished-spawn-and-houses", "corner": "north-west", "scale": 7, "box": [8, 0, 56, 36, 60, 97] },
+    { "file": "finished-trees-close", "corner": "north-east", "scale": 9, "box": [-6, 0, 9, 36, 50, 44] },
+    { "file": "finished-snow-on-the-hill", "corner": "north-east", "scale": 6, "box": [-37, 0, 28, 2, 63, 92] }
+  ],
+  "cuts": [
+    { "file": "along-the-attackers-entry-and-lane", "axis": "AlongZ", "from": 5, "to": 98, "at": -23 },
+    { "file": "across-the-hall-at-the-corner", "axis": "AlongX", "from": -40, "to": 2, "at": 46 },
+    { "file": "across-the-lane-and-the-defenders-flight", "axis": "AlongX", "from": -40, "to": 14, "at": 66 }
+  ],
+  "xray": [-40, 0, 18, -4, 48, 98]
+}

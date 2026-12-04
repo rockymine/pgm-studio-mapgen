@@ -1,0 +1,22 @@
+{
+  "why": "what the studio's build lays on this board besides the hand-over: the spawn's house, the houses beside it, the snow line, the clay band's height and the pictures",
+  "renders": "renders/studio",
+  "spawnHouse": "spruce-roofed-stone-cottage",
+  "houses": [
+    { "style": "andesite-gabled-house", "corners": [[-10, 54], [-3, 59]] },
+    { "style": "brick-roofed-stone-cottage", "corners": [[-29, 50], [-24, 57]] }
+  ],
+  "bouldersOffRoof": true,
+  "snowLine": 35,
+  "bandY": 18,
+  "views": [
+    { "file": "finished-hall-roof-off", "corner": "north-west", "scale": 6, "box": [1, 0, 28, 36, 23, 94] },
+    { "file": "finished-spawn-and-houses", "corner": "north-east", "scale": 7, "box": [-36, 0, 46, 0, 60, 97] },
+    { "file": "finished-build-gap-with-its-markers", "corner": "south-east", "scale": 10, "box": [12, 0, 53, 36, 14, 69] }
+  ],
+  "cuts": [
+    { "file": "along-the-lane-through-the-build-gap", "axis": "AlongZ", "from": 5, "to": 98, "at": 22 },
+    { "file": "across-the-build-gap-and-the-east-opening", "axis": "AlongX", "from": 0, "to": 37, "at": 61 }
+  ],
+  "xray": [0, 0, 18, 38, 48, 98]
+}

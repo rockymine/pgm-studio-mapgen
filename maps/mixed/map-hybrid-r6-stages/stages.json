@@ -1,0 +1,148 @@
+{
+  "stages": [
+    {
+      "number": 1,
+      "stage": "1 the path and the places at their heights",
+      "offsetX": 0
+    },
+    {
+      "number": 2,
+      "stage": "1b the wool section\u0027s plan marked: floor, flights, void, fill, bedrock, room, lips, the roof\u0027s outline",
+      "offsetX": 112
+    },
+    {
+      "number": 3,
+      "stage": "2 the flat areas (their clicks in pink)",
+      "offsetX": 224
+    },
+    {
+      "number": 4,
+      "stage": "3 the first pass along the path: its clicks",
+      "offsetX": 336
+    },
+    {
+      "number": 5,
+      "stage": "4 the first pass lofted",
+      "offsetX": 448
+    },
+    {
+      "number": 6,
+      "stage": "5 the mountains\u0027 crests",
+      "offsetX": 560
+    },
+    {
+      "number": 7,
+      "stage": "6 the mesh: its points and triangles",
+      "offsetX": 672
+    },
+    {
+      "number": 8,
+      "stage": "7 the land from the mesh",
+      "offsetX": 784
+    },
+    {
+      "number": 9,
+      "stage": "8 water in the lake",
+      "offsetX": 896
+    },
+    {
+      "number": 10,
+      "stage": "8b paths painted on",
+      "offsetX": 1008
+    },
+    {
+      "number": 11,
+      "stage": "10a the section\u0027s floor: the run, the landing and the crossing cut into the block the outline stands for, the land over it kept",
+      "offsetX": 1120
+    },
+    {
+      "number": 12,
+      "stage": "10b the void: 3 round the inside floor, the wide gap beside the attackers\u0027 flight, the openings",
+      "offsetX": 1232
+    },
+    {
+      "number": 13,
+      "stage": "10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry\u0027s face",
+      "offsetX": 1344
+    },
+    {
+      "number": 14,
+      "stage": "10d the flat roof with 2 of cover, and a lip 3 deep over each entry",
+      "offsetX": 1456
+    },
+    {
+      "number": 15,
+      "stage": "10e the wool room in the end wall: its own bedrock box, its door the run\u0027s width",
+      "offsetX": 1568
+    },
+    {
+      "number": 16,
+      "stage": "10f the flights: the attackers\u0027 from their plateau, the defenders\u0027 from their flat place, the ramp from the spawn\u0027s level",
+      "offsetX": 1680
+    },
+    {
+      "number": 17,
+      "stage": "10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut",
+      "offsetX": 1792
+    },
+    {
+      "number": 18,
+      "stage": "11 the spawn, the monument, each flight\u0027s head and the wool\u0027s place marked",
+      "offsetX": 1904
+    },
+    {
+      "number": 19,
+      "stage": "12 the bare ground the build stands on",
+      "offsetX": 2016
+    },
+    {
+      "number": 20,
+      "stage": "ground",
+      "offsetX": 2128
+    },
+    {
+      "number": 21,
+      "stage": "structures",
+      "offsetX": 2240
+    },
+    {
+      "number": 22,
+      "stage": "gameplay",
+      "offsetX": 2352
+    },
+    {
+      "number": 23,
+      "stage": "paint",
+      "offsetX": 2464
+    },
+    {
+      "number": 24,
+      "stage": "props",
+      "offsetX": 2576
+    },
+    {
+      "number": 25,
+      "stage": "snow",
+      "offsetX": 2688
+    },
+    {
+      "number": 26,
+      "stage": "observer",
+      "offsetX": 2800
+    }
+  ],
+  "leftOut": [
+    {
+      "stage": "carves",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    },
+    {
+      "stage": "spawner pads",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    },
+    {
+      "stage": "score boxes",
+      "why": "the build record shows this stage writing no block on this map, so its copy would stand identical to the one before it"
+    }
+  ]
+}

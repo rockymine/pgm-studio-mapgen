@@ -2,11 +2,11 @@
 #:property TreatWarningsAsErrors=true
 #:property PublishAot=false
 
-// map-hybrid-r5: the studio's build over a stepwise ground handed over as files.
-//   dotnet run build.cs [handover-dir]
-// The hand-over directory defaults to freeform/lib/studies/dtm-plot/handover/map-hybrid-r5/. Writes
-// maps/mixed/map-hybrid-r5/ (world + map.xml + findings.txt), maps/mixed/map-hybrid-r5-stages/ (every step
-// and every build stage in a row) and specs/map-hybrid-r5/renders/.
+// The studio's build of a hybrid board over a stepwise ground handed over as files.
+//   dotnet run build.cs [board]
+// The board defaults to map-hybrid-r5. Reads the hand-over in freeform/lib/studies/dtm-plot/handover/<board>/ and
+// the finish in specs/<board>/finish.json; writes maps/mixed/<board>/ (world + map.xml + findings.txt),
+// maps/mixed/<board>-stages/ (every step and every build stage in a row) and the pictures under specs/<board>/.
 
 using System.Text;
 using System.Text.Json;
@@ -28,12 +28,14 @@ using PgmStudio.Vocabulary;
 var here = (string)AppContext.GetData("EntryPointFileDirectoryPath")!;
 var repository = Path.GetFullPath(Path.Combine(here, "..", ".."));
 var handovers = Path.Combine(repository, "freeform", "lib", "studies", "dtm-plot", "handover");
-var handover = Path.GetFullPath(args.Length > 0 ? args[0]
-    : Path.Combine(handovers, "map-hybrid-r5"));
-var renders = Path.Combine(here, "renders");
-var mapDir = Path.Combine(repository, "maps", "mixed", "map-hybrid-r5");
-var stagesDir = Path.Combine(repository, "maps", "mixed", "map-hybrid-r5-stages");
-const string Name = "map-hybrid-r5";
+var Name = args.Length > 0 ? args[0] : "map-hybrid-r5";
+var handover = Path.GetFullPath(Path.Combine(handovers, Name));
+var boardSpec = Path.Combine(repository, "specs", Name);
+using var finishDoc = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(boardSpec, "finish.json")));
+var finish = finishDoc.RootElement;
+var renders = Path.Combine(boardSpec, finish.GetProperty("renders").GetString()!);
+var mapDir = Path.Combine(repository, "maps", "mixed", Name);
+var stagesDir = Path.Combine(repository, "maps", "mixed", $"{Name}-stages");
 
 Console.WriteLine($"hand-over: {handover}");
 var steps = StepwiseGround.Read(handover);
@@ -165,18 +167,18 @@ var intent = new MapIntent
 var stone = new SolidMaterial(1, 0);
 var wallBlock = new SolidMaterial(98, 0);
 var floorBlock = new SolidMaterial(1, 6);
-const int BandY = 18;
-const int SnowLine = 35;
+var bandY = finish.GetProperty("bandY").GetInt32();
+var snowLine = finish.GetProperty("snowLine").GetInt32();
 var slope = TerrainThemeJson.DeserializeMaterial(
     """{"kind":"layered","axis":"slope","stack":{"ending":"hold","bands":[{"material":{"kind":"solid","id":2,"data":0},"thickness":35},{"material":{"kind":"solid","id":3,"data":1},"thickness":15},{"material":{"kind":"solid","id":1,"data":0},"thickness":45}]}}""");
-var snow = new SnowFall { Above = SnowLine };
+var snow = new SnowFall { Above = snowLine };
 var land = new CellPaint(new TerrainTheme { Surface = new TopBand(slope, Depth: 1), Rim = new TopBand(slope, Depth: 1), Snow = snow });
 var roofTop = objectives.GetProperty("bedrock_box").GetProperty("roof").GetInt32() + objectives.GetProperty("bedrock_box").GetProperty("cover").GetInt32();
 var lining = new LayeredMaterial(new BandStack(
 [
-    new Band(wallBlock, BandY),
+    new Band(wallBlock, bandY),
     new Band(new TeamTintedMaterial(159, wallBlock)),
-    new Band(wallBlock, roofTop - BandY),
+    new Band(wallBlock, roofTop - bandY),
     new Band(stone),
 ]), BandAxis.Height);
 var structure = new CellPaint(new TerrainTheme
@@ -226,13 +228,12 @@ foreach (var place in places)
     });
 }
 
-// Two houses east of the main road and of the ground kept clear before the spawn's door, one long east to west
-// and one long north to south.
-(string Style, int MinX, int MinZ, int MaxX, int MaxZ)[] houses =
-[
-    ("andesite-gabled-house", 28, 62, 35, 67),
-    ("dark-oak-roofed-stone-brick-house", 28, 73, 33, 81),
-];
+// The houses the finish places beside the spawn, each on its two corners.
+(string Style, int MinX, int MinZ, int MaxX, int MaxZ)[] houses = [.. finish.GetProperty("houses").EnumerateArray().Select(house =>
+{
+    var corners = house.GetProperty("corners");
+    return (house.GetProperty("style").GetString()!, corners[0][0].GetInt32(), corners[0][1].GetInt32(), corners[1][0].GetInt32(), corners[1][1].GetInt32());
+})];
 foreach (var (style, minX, minZ, maxX, maxZ) in houses)
     props.Add(new HouseProp
     {
@@ -276,6 +277,9 @@ bool KeptOff(int x, int z)
             if (!laidTop.TryGetValue((x + dx, z + dz), out var near) || Math.Abs(near - height) > 3) return true;
     return false;
 }
+// A boulder bedded into the land over the roof can reach through its cover into the roof's bedrock; a finish that
+// says so keeps boulders three blocks off the roof's outline.
+var bouldersOffRoof = finish.TryGetProperty("bouldersOffRoof", out var offRoof) && offRoof.GetBoolean();
 const int Lattice = 6;
 var standing = 0;
 for (var cx = steps.Origin.X + 2; cx < steps.Origin.X + steps.Size.X - 2; cx += Lattice)
@@ -286,6 +290,7 @@ for (var cx = steps.Origin.X + 2; cx < steps.Origin.X + steps.Size.X - 2; cx += 
         if (KeptOff(x, z)) continue;
         if (standing++ % 3 == 2)
         {
+            if (bouldersOffRoof && Near(x, z, 3, (px, pz) => Inside(outline, px, pz))) continue;
             var (name, style) = boulderStyles[standing / 3 % boulderStyles.Length];
             props.Add(new BoulderProp { Id = $"boulder-{seed}", Seed = seed++, X = x, Z = z, StyleKey = name, Style = style });
         }
@@ -306,9 +311,9 @@ var woolShell = new HouseStyle
     Post = null,
     Doorway = new Doorway { Door = DoorMaterial.Air, Height = 4 },
 };
-const string SpawnHouse = "spruce-roofed-stone-cottage";
+var spawnHouse = finish.GetProperty("spawnHouse").GetString()!;
 var options = new BuildOptions(
-    new RoomShells(woolShell, SeedFolder.House(SpawnHouse)), new DressingSymmetry(mode, centreX, centreZ),
+    new RoomShells(woolShell, SeedFolder.House(spawnHouse)), new DressingSymmetry(mode, centreX, centreZ),
     ThemeAt, [], props, [], null, null);
 var statedProps = (Trees: props.Count(prop => prop is TreeProp), Boulders: props.Count(prop => prop is BoulderProp), Houses: houses.Length);
 
@@ -347,7 +352,7 @@ Section("What the build could not raise as authored", new Findings(built.Decline
 Section("Everything the export carried on the composition", new Findings(composed.Remarks ?? []));
 report.AppendLine();
 report.AppendLine($"Props stated on the drawn half: {statedProps.Trees} trees, {statedProps.Boulders} boulders, {statedProps.Houses} houses; standing over both halves: "
-    + $"{built.Dressing.Trees} trees, {built.Dressing.Boulders} boulders, {built.Dressing.Houses} houses; spawn house '{SpawnHouse}', wool room shell in stone bricks");
+    + $"{built.Dressing.Trees} trees, {built.Dressing.Boulders} boulders, {built.Dressing.Houses} houses; spawn house '{spawnHouse}', wool room shell in stone bricks");
 foreach (var prop in props.Where(prop => prop is TreeProp or BoulderProp or HouseProp))
     report.AppendLine(prop switch
     {
@@ -512,6 +517,12 @@ report.AppendLine($"  left out, writing nothing on this map: {(leftOut.Count == 
 
 // ── Pictures: each stage from above and from the south-east, and the finished map's hollows ──────────────
 Directory.CreateDirectory(renders);
+var pictures = new List<(string File, string Facing)>();
+void Picture(string file, byte[] png, string facing)
+{
+    File.WriteAllBytes(Path.Combine(renders, file), png);
+    pictures.Add((file, facing));
+}
 foreach (var stale in Directory.GetFiles(renders, "*.png")) File.Delete(stale);
 var overlaps = 0;
 (int MinX, int MaxX)? previous = null;
@@ -527,13 +538,13 @@ for (var i = 0; i < stages.Count; i++)
     var asBuilt = new BuiltWorld(stood.World, stood.SpawnX, stood.SpawnY, stood.SpawnZ, intent, new WorldProvenance(), options.Shells);
     var label = $"{i + 1:00}-{Slug(stages[i])}";
     if (TopDownRender.Png(stood.World, null, 4, null, $"{Name} {stages[i]}") is { } plan)
-        File.WriteAllBytes(Path.Combine(renders, $"{label}-top.png"), plan);
+        Picture($"{label}-top.png", plan, "top");
     if (BoardIsometric.Isometric(asBuilt, 0, 3, $"{Name} {stages[i]}") is { } iso)
-        File.WriteAllBytes(Path.Combine(renders, $"{label}-iso.png"), iso);
+        Picture($"{label}-iso.png", iso, $"iso:{BoardIsometric.Corners[0]}");
 }
 report.AppendLine($"  copies in the row that overlap the one before: {overlaps}");
 if (BoardIsometric.XRay(built, 0, 3, $"{Name} finished") is { } xray)
-    File.WriteAllBytes(Path.Combine(renders, "finished-xray.png"), xray.Png);
+    Picture("finished-xray.png", xray.Png, $"iso:{BoardIsometric.Corners[0]}");
 
 // ── Pictures of the finished map (team red's half): from the north-west and the north-east, the north face with
 // the attackers' entry, the hall with its roof taken off, the spawn and its houses, trees close, the snow on the
@@ -543,32 +554,36 @@ var half = new BlockBox(steps.Origin.X, 0, 0, steps.Origin.X + steps.Size.X - 1,
 [
     ("finished-half-from-north-west", 2, 4, half),
     ("finished-half-from-north-east", 1, 4, half),
-    ("finished-north-face-attackers-entry", 1, 7, new BlockBox(-37, 0, 5, 8, 50, 46)),
-    ("finished-hall-roof-off", 2, 6, new BlockBox(-37, 0, 28, -2, roofTop - 3, 94)),
-    ("finished-spawn-and-houses", 2, 7, new BlockBox(8, 0, 56, 36, 60, 97)),
-    ("finished-trees-close", 1, 9, new BlockBox(-6, 0, 9, 36, 50, 44)),
-    ("finished-snow-on-the-hill", 1, 6, new BlockBox(-37, 0, 28, 2, 63, 92)),
+    .. finish.GetProperty("views").EnumerateArray().Select(view => (view.GetProperty("file").GetString()!,
+        BoardIsometric.Corners.ToList().IndexOf(view.GetProperty("corner").GetString()!), view.GetProperty("scale").GetInt32(), BoxOf6(view.GetProperty("box")))),
 ];
 foreach (var (file, quarter, scale, box) in views)
     if (BoardIsometric.Isometric(built, quarter, scale, $"{Name} {file}", box) is { } view)
-        File.WriteAllBytes(Path.Combine(renders, $"{file}.png"), view);
+        Picture($"{file}.png", view, $"iso:{BoardIsometric.Corners[quarter]}");
 if (TopDownRender.Png(staged.World, null, 1, null, $"{Name} the row of stages") is { } row)
-    File.WriteAllBytes(Path.Combine(renders, "row-of-stages-top.png"), row);
+    Picture("row-of-stages-top.png", row, "top");
 if (BoardIsometric.Isometric(new BuiltWorld(staged.World, staged.SpawnX, staged.SpawnY, staged.SpawnZ, intent, new WorldProvenance(), options.Shells),
         1, 1, $"{Name} the row of stages") is { } rowIso)
-    File.WriteAllBytes(Path.Combine(renders, "row-of-stages-iso.png"), rowIso);
-(string File, SectionAxis Axis, int From, int To, int At)[] cuts =
-[
-    ("along-the-attackers-entry-and-lane", SectionAxis.AlongZ, 5, 98, -23),
-    ("across-the-hall-at-the-corner", SectionAxis.AlongX, -40, 2, 46),
-    ("across-the-lane-and-the-defenders-flight", SectionAxis.AlongX, -40, 14, 66),
-];
+    Picture("row-of-stages-iso.png", rowIso, $"iso:{BoardIsometric.Corners[1]}");
+(string File, SectionAxis Axis, int From, int To, int At)[] cuts = [.. finish.GetProperty("cuts").EnumerateArray().Select(cut =>
+    (cut.GetProperty("file").GetString()!, Enum.Parse<SectionAxis>(cut.GetProperty("axis").GetString()!),
+     cut.GetProperty("from").GetInt32(), cut.GetProperty("to").GetInt32(), cut.GetProperty("at").GetInt32()))];
 foreach (var (file, axis, from, to, at) in cuts)
     if (SectionRender.Png(built.World, axis, from, to, at, 8, 0, 48) is { } cut)
-        File.WriteAllBytes(Path.Combine(renders, $"finished-section-{file}.png"), cut);
-var sectionBox = new BlockBox(-40, 0, 18, -4, 48, 98);
+        Picture($"finished-section-{file}.png", cut, $"section:{axis}");
+var sectionBox = BoxOf6(finish.GetProperty("xray"));
 if (BoardIsometric.XRay(built, 0, 5, $"{Name} the wool section", sectionBox) is { } sectionXray)
-    File.WriteAllBytes(Path.Combine(renders, "finished-xray-wool-section.png"), sectionXray.Png);
+    Picture("finished-xray-wool-section.png", sectionXray.Png, $"iso:{BoardIsometric.Corners[0]}");
+
+// Every picture takes a compass: the board's north on it, as the view turns it.
+var compass = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("python3", Path.Combine(here, "compass.py"))
+{
+    RedirectStandardInput = true,
+})!;
+foreach (var (file, facing) in pictures) compass.StandardInput.WriteLine($"{Path.Combine(renders, file)}\t{facing}");
+compass.StandardInput.Close();
+compass.WaitForExit();
+if (compass.ExitCode != 0) exit = 1;
 
 File.WriteAllText(Path.Combine(mapDir, "findings.txt"), report.ToString());
 Console.WriteLine(report);
@@ -677,8 +692,12 @@ static double Distance(double x, double z, (double X, double Z) from, (double X,
 
 (int X, int Z) Red(int x, int z) => z >= 0 ? (x, z) : steps.Board.Image(x, z, 1);
 
+static BlockBox BoxOf6(JsonElement box) =>
+    new(box[0].GetInt32(), box[1].GetInt32(), box[2].GetInt32(), box[3].GetInt32(), box[4].GetInt32(), box[5].GetInt32());
+
 readonly record struct Cells(int MinX, int MinZ, int MaxX, int MaxZ)
 {
     public bool Holds(int x, int z) => x >= MinX && x <= MaxX && z >= MinZ && z <= MaxZ;
     public Cells Grown(int by) => new(MinX - by, MinZ - by, MaxX + by, MaxZ + by);
 }
+

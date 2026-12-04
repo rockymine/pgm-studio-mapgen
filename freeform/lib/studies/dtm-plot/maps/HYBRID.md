@@ -348,3 +348,16 @@ x -16..15, as the ruling that the middle is not all build zone has it.
 z 9 behind the gap between the teams. The hill over the roof stands up to 19 over it at the map's west edge, x -37,
 a sheer face over the two openings. Nothing is dressed and no tree is placed,
 which is the author's ruling for this review.
+
+## The studio's builds of r5, r6 and r7
+
+**Each hand-over here is built by the studio into a world under `maps/mixed/`.** `specs/map-hybrid-r5/build.cs
+<board>` reads `handover/<board>/` and the board's `specs/<board>/finish.json`, and writes `maps/mixed/<board>/` with
+its `map.xml` and `findings.txt`, the row of stages beside it, and the pictures. `BOARDS-BUILT.md` says what each
+world turned out to be.
+
+| board | the studio's world | its pictures |
+|---|---|---|
+| `map-hybrid-r5` | `maps/mixed/map-hybrid-r5/` | `specs/map-hybrid-r5/renders/` |
+| `map-hybrid-r6` | `maps/mixed/map-hybrid-r6/` | `specs/map-hybrid-r6/renders/studio/` |
+| `map-hybrid-r7` | `maps/mixed/map-hybrid-r7/` | `specs/map-hybrid-r7/renders/studio/` |

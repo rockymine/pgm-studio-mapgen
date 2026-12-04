@@ -1,0 +1,199 @@
+map-hybrid-r6, built over the stepwise ground 'map-hybrid-r6' from /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/handover/map-hybrid-r6
+
+Station World: 13
+  [Complaint] EZ7 layer 'ground' has 810 columns of ground with nothing at y 0 under them, first at (-37, 0, 16) under ground from y 24
+  [Complaint] DR-CUT boulder 'boulder-11' has 15 blocks of its 1298 missing against its stamp, first at (-34, 39, 82)
+  [Complaint] DR-CUT boulder 'boulder-11' has 15 blocks of its 1298 missing against its stamp, first at (33, 39, -83)
+  [Complaint] DR-CUT boulder 'boulder-18' has 41 blocks of its 252 missing against its stamp, first at (-1, 26, 65)
+  [Complaint] DR-CUT boulder 'boulder-18' has 41 blocks of its 252 missing against its stamp, first at (0, 26, -66)
+  [Complaint] DR-CUT boulder 'boulder-30' has 27 blocks of its 249 missing against its stamp, first at (22, 14, 11)
+  [Complaint] DR-CUT boulder 'boulder-30' has 27 blocks of its 249 missing against its stamp, first at (-23, 14, -12)
+  [Complaint] DR-CUT boulder 'boulder-42' has 38 blocks of its 254 missing against its stamp, first at (31, 25, 58)
+  [Complaint] DR-CUT boulder 'boulder-42' has 38 blocks of its 254 missing against its stamp, first at (-32, 25, -59)
+  [Complaint] DR-CUT boulder 'boulder-45' has 150 blocks of its 1225 missing against its stamp, first at (23, 20, 87)
+  [Complaint] DR-CUT boulder 'boulder-45' has 150 blocks of its 1225 missing against its stamp, first at (-24, 20, -88)
+  [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
+
+Station Xml: 0
+
+Station Walk: 0
+
+Station Document: 0
+
+What the build could not raise as authored: 22
+  [Complaint] EX6 the map has no author in `meta.authors`
+  [Complaint] DR-PASS building 'house-5' has a side with a passage less than 8 blocks wide
+  [Decline] DR-CLAIM boulder 'boulder-21' rests on (8, 39), a cell building 'house-6' claims
+  [Decline] DR-CLAIM boulder 'boulder-24' rests on (2, 64), a cell prop 'boulder-18' claims
+  [Decline] DR-KEEP boulder 'boulder-27' rests on (15, 66), a cell kept clear in front of a door
+  [Decline] OB19 boulder 'boulder-33' rests on (26, 39), inside the clearance of an objective
+  [Decline] DR-KEEP boulder 'boulder-36' rests on (19, 78), a cell kept clear in front of a door
+  [Decline] OB19 boulder 'boulder-39' rests on (30, 36), inside the clearance of an objective
+  [Decline] DR-CLAIM tree 'tree-10' rests on (-35, 71), a cell prop 'boulder-11' claims
+  [Decline] DR-CLAIM tree 'tree-12' rests on (-34, 81), a cell prop 'boulder-11' claims
+  [Decline] DR-TOUCH tree 'tree-13' would stand a block on or beside (-31, 40, 62), a block of tree 'tree-9' at (-33, 64)
+  [Decline] DR-TOUCH tree 'tree-15' would stand a block on or beside (-18, 37, 48), a block of tree 'tree-14' at (-15, 44)
+  [Decline] DR-KEEP tree 'tree-17' rests on (3, 50), a cell kept clear for a wool room
+  [Decline] DR-TOUCH tree 'tree-20' would stand a block on or beside (-3, 27, 48), a block of tree 'tree-16' at (-5, 48)
+  [Decline] DR-TOUCH tree 'tree-23' would stand a block on or beside (7, 28, 55), a block of tree 'tree-22' at (9, 54)
+  [Decline] DR-TOUCH tree 'tree-25' would stand a block on or beside (3, 29, 72), a block of tree 'tree-19' at (-1, 71)
+  [Decline] DR-KEEP tree 'tree-26' rests on (13, 66), a cell kept clear in front of a door
+  [Decline] DR-TOUCH tree 'tree-29' would stand a block on or beside (22, 18, 19), a block of tree 'tree-28' at (20, 12)
+  [Decline] DR-TOUCH tree 'tree-31' would stand a block on or beside (26, 19, 10), a block of tree 'tree-28' at (20, 12)
+  [Decline] DR-TOUCH tree 'tree-35' would stand a block on or beside (28, 24, 59), a block of tree 'tree-34' at (25, 56)
+  [Decline] DR-CLAIM tree 'tree-41' rests on (30, 55), a cell prop 'boulder-42' claims
+  [Decline] DR-CLAIM tree 'tree-44' rests on (30, 77), a cell prop 'boulder-45' claims
+
+Everything the export carried on the composition: 14
+  [Complaint] ED5 the include 'gapple-kill-reward' is referenced and its body is not in the studio
+  [Complaint] EZ7 layer 'ground' has 810 columns of ground with nothing at y 0 under them, first at (-37, 0, 16) under ground from y 24
+  [Complaint] DR-CUT boulder 'boulder-11' has 15 blocks of its 1298 missing against its stamp, first at (-34, 39, 82)
+  [Complaint] DR-CUT boulder 'boulder-11' has 15 blocks of its 1298 missing against its stamp, first at (33, 39, -83)
+  [Complaint] DR-CUT boulder 'boulder-18' has 41 blocks of its 252 missing against its stamp, first at (-1, 26, 65)
+  [Complaint] DR-CUT boulder 'boulder-18' has 41 blocks of its 252 missing against its stamp, first at (0, 26, -66)
+  [Complaint] DR-CUT boulder 'boulder-30' has 27 blocks of its 249 missing against its stamp, first at (22, 14, 11)
+  [Complaint] DR-CUT boulder 'boulder-30' has 27 blocks of its 249 missing against its stamp, first at (-23, 14, -12)
+  [Complaint] DR-CUT boulder 'boulder-42' has 38 blocks of its 254 missing against its stamp, first at (31, 25, 58)
+  [Complaint] DR-CUT boulder 'boulder-42' has 38 blocks of its 254 missing against its stamp, first at (-32, 25, -59)
+  [Complaint] DR-CUT boulder 'boulder-45' has 150 blocks of its 1225 missing against its stamp, first at (23, 20, 87)
+  [Complaint] DR-CUT boulder 'boulder-45' has 150 blocks of its 1225 missing against its stamp, first at (-24, 20, -88)
+  [Complaint] DR-END road 'the-road' ends at (0, 9), on no objective, spawn, building, cave mouth or other road
+  [Complaint] DR-END road 'the-road' ends at (0, -10), on no objective, spawn, building, cave mouth or other road
+
+Props stated on the drawn half: 28 trees, 11 boulders, 2 houses; standing over both halves: 28 trees, 10 boulders, 4 houses; spawn house 'dark-oak-roofed-stone-cottage', wool room shell in stone bricks
+  house-5 house 'spruce-roofed-stone-longhouse' on x 23..28, z 65..72
+  house-6 house 'granite-hipped-house' on x 5..12, z 34..39
+  tree-7 tree 'large-pine-1' at (-34, 30)
+  tree-8 tree 'dark-oak-1' at (-33, 44)
+  tree-9 tree 'small-olive-1' at (-33, 64)
+  tree-10 tree 'tiny-spruce-1' at (-35, 71)
+  boulder-11 boulder 'arceon-large' (Arceon, size 6) at (-34, 76)
+  tree-12 tree 'tiny-oak-4' at (-35, 82)
+  tree-13 tree 'tiny-oak-1' at (-29, 66)
+  tree-14 tree 'dark-oak-1' at (-15, 44)
+  tree-15 tree 'tall-spruce-1' at (-18, 49)
+  tree-16 tree 'tiny-spruce-1' at (-5, 48)
+  tree-17 tree 'acacia-1' at (2, 49)
+  boulder-18 boulder 'erratic' (Round, size 4) at (1, 66)
+  tree-19 tree 'tiny-oak-1' at (-1, 71)
+  tree-20 tree 'large-pine-1' at (5, 43)
+  boulder-21 boulder 'arceon-large' (Arceon, size 6) at (6, 48)
+  tree-22 tree 'tall-spruce-1' at (9, 54)
+  tree-23 tree 'small-olive-1' at (9, 61)
+  boulder-24 boulder 'outcrop' (Outcrop, size 5) at (6, 65)
+  tree-25 tree 'acacia-1' at (6, 72)
+  tree-26 tree 'tiny-oak-4' at (12, 67)
+  boulder-27 boulder 'arceon' (Arceon, size 4) at (14, 71)
+  tree-28 tree 'large-pine-1' at (20, 12)
+  tree-29 tree 'dark-oak-1' at (20, 20)
+  boulder-30 boulder 'erratic' (Round, size 4) at (25, 12)
+  tree-31 tree 'small-olive-1' at (27, 16)
+  tree-32 tree 'tiny-spruce-1' at (27, 23)
+  boulder-33 boulder 'arceon-large' (Arceon, size 6) at (27, 48)
+  tree-34 tree 'tiny-oak-4' at (25, 56)
+  tree-35 tree 'tiny-oak-1' at (27, 60)
+  boulder-36 boulder 'outcrop' (Outcrop, size 5) at (23, 79)
+  tree-37 tree 'dark-oak-1' at (24, 92)
+  tree-38 tree 'tall-spruce-1' at (31, 11)
+  boulder-39 boulder 'arceon' (Arceon, size 4) at (33, 41)
+  tree-40 tree 'tiny-spruce-1' at (33, 46)
+  tree-41 tree 'acacia-1' at (29, 55)
+  boulder-42 boulder 'erratic' (Round, size 4) at (32, 58)
+  tree-43 tree 'tiny-oak-1' at (32, 65)
+  tree-44 tree 'large-pine-1' at (31, 77)
+  boulder-45 boulder 'arceon-large' (Arceon, size 6) at (30, 82)
+Walls outside the hall: 165 columns of the drawn half, from the step '10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut'
+
+The walk (EX1): every spawn and objective stands on one walkable ground; 1 grounds
+  spawn 'red-team' of red-team at (17, 26, 87): ground 1
+  spawn 'blue-team' of blue-team at (-17, 26, -87): ground 1
+  wool 'orange' of red-team at (-2, 10, 56): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  wool 'light_blue' of blue-team at (1, 10, -57): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  destroyable 'Monument A' of red-team at (26, 21, 34): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  destroyable 'Monument A' of blue-team at (-26, 21, -34): ground 1; from red-team's spawn reached, from blue-team's spawn reached
+  kit of red-team (spawn-kit, 96 blocks): wool orange of red-team at (-2, 56) no path from spawn, since the ground between is void, no-build, or barred to this team by an enter rule
+  kit of red-team (spawn-kit, 96 blocks): wool light_blue of blue-team at (1, -57) 18 block(s) to place over 190 walked; kit gives 96
+  kit of blue-team (spawn-kit, 96 blocks): wool orange of red-team at (-2, 56) 18 block(s) to place over 189 walked; kit gives 96
+  kit of blue-team (spawn-kit, 96 blocks): wool light_blue of blue-team at (1, -57) no path from spawn, since the ground between is void, no-build, or barred to this team by an enter rule
+
+Where the pieces stand (resolved):
+  spawn red at (17, 26, 87) yaw 169
+  spawn blue at (-17, 26, -87) yaw -11
+  monument 'Monument A' of red: box BlockBox { MinX = 26, MinY = 21, MinZ = 34, MaxX = 26, MaxY = 23, MaxZ = 34, Width = 1, Height = 3, Depth = 1, CentreX = 26.5, CentreZ = 34.5, CuboidMax = (27, 24, 35) }
+  monument 'Monument A' of blue: box BlockBox { MinX = -27, MinY = 21, MinZ = -35, MaxX = -27, MaxY = 23, MaxZ = -35, Width = 1, Height = 3, Depth = 1, CentreX = -26.5, CentreZ = -34.5, CuboidMax = (-26, 24, -34) }
+  wool of red at (-1.5, 10, 56.5) on layer 'wool-room', region Rect { MinX = -6, MinZ = 52, MaxX = 3, MaxZ = 61 }
+    wool monument for blue at (-15, 27, -85)
+  wool of blue at (1.5, 10, -56.5) on layer 'wool-room 2', region Rect { MinX = -3, MinZ = -61, MaxX = 6, MaxZ = -52 }
+    wool monument for red at (14, 27, 84)
+  world spawn (observer) at (0, 73, 0)
+  wool room of red: blocks x -5..1, z 53..59; pad x -3..-1, z 55..57 (centre -1.5, 56.5); doors NegX from 55 for 3 on line -6
+  wool room of blue: blocks x -2..4, z -60..-54; pad x 0..2, z -58..-56 (centre 1.5, -56.5); doors PosX from -58 for 3 on line 5
+  spawn room of red: blocks x 14..19, z 84..89; pad x 16..17, z 86..87 (centre 17, 87); doors NegZ from 16 for 2
+  spawn room of blue: blocks x -20..-15, z -90..-85; pad x -18..-17, z -88..-87 (centre -17, -87); doors PosZ from -18 for 2
+  route stroke:the-road#0: from (0, 9) to (16, 85), 82 points, 245 courses paved
+    end (0, 9): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (24, 32) of destroyable:monument-0#0, 24 blocks off
+    end (16, 85): the record claims it for Prop stroke:the-road#0; nearest objective or spawn column (14, 83) of spawn:spawn#0, 2 blocks off
+  route stroke:the-road#1: from (0, -10) to (-17, -86), 83 points, 245 courses paved
+    end (0, -10): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-25, -33) of destroyable:monument-0#1, 25 blocks off
+    end (-17, -86): the record claims it for Prop stroke:the-road#1; nearest objective or spawn column (-19, -88) of spawn:spawn#1, 2 blocks off
+  route stroke:path-1#0: from (12, 18) to (5, 22), 8 points, 23 courses paved
+    end (12, 18): the record claims it for Prop tree:tree-28#0; nearest objective or spawn column (24, 32) of destroyable:monument-0#0, 14 blocks off
+    end (5, 22): the record claims it for Prop stroke:path-1#0; nearest objective or spawn column (24, 32) of destroyable:monument-0#0, 19 blocks off
+  route stroke:path-1#1: from (-13, -19) to (-6, -23), 8 points, 23 courses paved
+    end (-13, -19): the record claims it for Prop tree:tree-28#1; nearest objective or spawn column (-27, -33) of destroyable:monument-0#1, 14 blocks off
+    end (-6, -23): the record claims it for Prop stroke:path-1#1; nearest objective or spawn column (-25, -37) of destroyable:monument-0#1, 19 blocks off
+  route stroke:path-2#0: from (16, 34) to (24, 34), 9 points, 27 courses paved
+    end (16, 34): the record claims it for Prop stroke:path-2#0; nearest objective or spawn column (24, 32) of destroyable:monument-0#0, 8 blocks off
+    end (24, 34): the record claims it for Prop stroke:path-2#0; nearest objective or spawn column (25, 33) of destroyable:monument-0#0, 1 blocks off
+  route stroke:path-2#1: from (-17, -35) to (-25, -35), 9 points, 27 courses paved
+    end (-17, -35): the record claims it for Prop stroke:path-2#1; nearest objective or spawn column (-25, -37) of destroyable:monument-0#1, 8 blocks off
+    end (-25, -35): the record claims it for Prop stroke:path-2#1; nearest objective or spawn column (-26, -36) of destroyable:monument-0#1, 1 blocks off
+  route stroke:path-3#0: from (14, 88) to (8, 83), 8 points, 21 courses paved
+    end (14, 88): the record claims it for Prop stroke:path-3#0; nearest objective or spawn column (13, 89) of spawn:spawn#0, 1 blocks off
+    end (8, 83): the record claims it for Prop stroke:path-3#0; nearest objective or spawn column (13, 83) of spawn:spawn#0, 5 blocks off
+  route stroke:path-3#1: from (-15, -89) to (-9, -84), 8 points, 21 courses paved
+    end (-15, -89): the record claims it for Prop stroke:path-3#1; nearest objective or spawn column (-16, -90) of spawn:spawn#1, 1 blocks off
+    end (-9, -84): the record claims it for Prop stroke:path-3#1; nearest objective or spawn column (-14, -87) of spawn:spawn#1, 5 blocks off
+
+map.xml read back by MapParser: 2 wools, 2 destroyables, 2 spawns, gamemodes ctw dtm
+
+Verification:
+  objectives stated 2 wools + 2 monuments + 2 spawns; in the XML 2 + 2 + 2
+  world read back from region/: 294200 blocks against 294200 built, 0 differing
+  bedrock of the hand-over not bedrock after the build: 0
+  road paving in red's spawn hall (x 14..19, z 84..89): 13 courses on its footprint, 7 inside its walls: (17, 24, 84) 13 under 5 (16, 24, 84) 13 under 5 (15, 24, 84) 13 under 5 (17, 24, 85) inside 13 under 5 (15, 24, 85) inside 13 under 5 (15, 24, 86) inside 13 under 5 (16, 24, 85) inside 13 under 5 (16, 24, 86) inside 13 under 35 (17, 24, 86) inside 13 under 35 (14, 24, 89) 3 under 5 (15, 24, 88) inside 3 under 5 (14, 24, 88) 3 under 5 (14, 24, 87) 3 under 5
+  road paving in blue's spawn hall (x -20..-15, z -90..-85): 13 courses on its footprint, 7 inside its walls: (-18, 24, -85) 13 under 5 (-17, 24, -85) 13 under 5 (-16, 24, -85) 13 under 5 (-18, 24, -86) inside 13 under 5 (-16, 24, -86) inside 13 under 5 (-16, 24, -87) inside 13 under 5 (-17, 24, -86) inside 13 under 5 (-17, 24, -87) inside 13 under 35 (-18, 24, -87) inside 13 under 35 (-15, 24, -90) 3 under 5 (-16, 24, -89) inside 3 under 5 (-15, 24, -89) 3 under 5 (-15, 24, -88) 3 under 5
+  red's monument at (26, 34): bedrock under it by course y 13: 25; road paving over the plate's 5 by 5: 4 courses, at y 16
+  blue's monument at (-27, -35): bedrock under it by course y 13: 25; road paving over the plate's 5 by 5: 4 courses, at y 16
+  air the sky reaches inside the wool sections: 162386 on the hand-over, 158884 after the build, 0 reached only after it
+
+The row (stage, x offset):
+   1. 1 the path and the places at their heights  +0
+   2. 1b the wool section's plan marked: floor, flights, void, fill, bedrock, room, lips, the roof's outline  +112
+   3. 2 the flat areas (their clicks in pink)  +224
+   4. 3 the first pass along the path: its clicks  +336
+   5. 4 the first pass lofted  +448
+   6. 5 the mountains' crests  +560
+   7. 6 the mesh: its points and triangles  +672
+   8. 7 the land from the mesh  +784
+   9. 8 water in the lake  +896
+  10. 8b paths painted on  +1008
+  11. 10a the section's floor: the run, the landing and the crossing cut into the block the outline stands for, the land over it kept  +1120
+  12. 10b the void: 3 round the inside floor, the wide gap beside the attackers' flight, the openings  +1232
+  13. 10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face  +1344
+  14. 10d the flat roof with 2 of cover, and a lip 3 deep over each entry  +1456
+  15. 10e the wool room in the end wall: its own bedrock box, its door the run's width  +1568
+  16. 10f the flights: the attackers' from their plateau, the defenders' from their flat place, the ramp from the spawn's level  +1680
+  17. 10g the cheek walls beside the flights, and the land met against the hidden faces as a steep cut  +1792
+  18. 11 the spawn, the monument, each flight's head and the wool's place marked  +1904
+  19. 12 the bare ground the build stands on  +2016
+  20. ground  +2128
+  21. structures  +2240
+  22. gameplay  +2352
+  23. paint  +2464
+  24. props  +2576
+  25. snow  +2688
+  26. observer  +2800
+  left out, writing nothing on this map: carves, spawner pads, score boxes
+  copies in the row that overlap the one before: 0

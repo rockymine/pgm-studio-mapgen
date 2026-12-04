@@ -261,6 +261,10 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `mixed/hollowbank` | `opus5-hollowbank` | `specs/archive/opus5-hollowbank` |
 | `mixed/map-hybrid-r5` | `map-hybrid-r5` | `specs/map-hybrid-r5` |
 | `mixed/map-hybrid-r5-stages` | `map-hybrid-r5` | `specs/map-hybrid-r5` |
+| `mixed/map-hybrid-r6` | `map-hybrid-r6` | `specs/map-hybrid-r6` |
+| `mixed/map-hybrid-r6-stages` | `map-hybrid-r6` | `specs/map-hybrid-r6` |
+| `mixed/map-hybrid-r7` | `map-hybrid-r7` | `specs/map-hybrid-r7` |
+| `mixed/map-hybrid-r7-stages` | `map-hybrid-r7` | `specs/map-hybrid-r7` |
 | `mixed/overwall` | `opus5-overwall` | `specs/archive/opus5-overwall` |
 | `mixed/probe_ashfield` | `paint-ashfield` | `specs/paint-ashfield` |
 | `mixed/probe_ashfield_1` | `probe-ashfield-1` | `specs/archive/probe-ashfield-1` |
