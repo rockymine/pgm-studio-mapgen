@@ -1,0 +1,15 @@
+map-snow-r8, built by the studio's export from the stored layout and intent
+
+What the export answered on Pgm-Warnings: 4 ED5 LN5 SP11 WX14
+
+The ground, stage by stage (GS1, GS2, GS3): 0
+
+The layout and the intent (GET findings): 2
+  [Complaint] SP11 the map has no build area
+  [Complaint] LN5 the layout has 49.54 percent of its ground off every route between waypoints, more than 12 percent
+
+The map document (GET preflight): 1
+  [Complaint] ED5 the include 'gapple-kill-reward' is referenced and its body is not in the studio
+
+What the build could not raise as authored (region/dressing-report.json): 1
+  [Complaint] WX14 2 spawn rooms have no house of their own (roomStyles.spawn)

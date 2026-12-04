@@ -1,0 +1,125 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 0
+   },
+   "team": "red",
+   "yaw": 180,
+   "iron": [],
+   "point": {
+    "x": -4,
+    "y": 29,
+    "z": 106
+   },
+   "protection": [
+    {
+     "minX": -8,
+     "minZ": 102,
+     "maxX": 0,
+     "maxZ": 110
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 1
+   },
+   "team": "blue",
+   "yaw": 0,
+   "iron": [],
+   "point": {
+    "x": 3,
+    "y": 29,
+    "z": -107
+   },
+   "protection": [
+    {
+     "minX": -1,
+     "minZ": -111,
+     "maxX": 7,
+     "maxZ": -103
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 70,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "destroyables": [
+  {
+   "id": "destroyable-red",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "monument",
+    "image": 0
+   },
+   "owner": "red",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": 14,
+    "y": 19,
+    "z": 64
+   }
+  },
+  {
+   "id": "destroyable-blue",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "monument",
+    "image": 1
+   },
+   "owner": "blue",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": -15,
+    "y": 19,
+    "z": -65
+   }
+  }
+ ],
+ "wools": [],
+ "gamemodes": [
+  "dtm"
+ ],
+ "meta": {
+  "name": "Map Snow R8",
+  "created": "2026-12-04",
+  "authors": [
+   {
+    "name": "the dtm-plot study"
+   }
+  ],
+  "contributors": []
+ }
+}

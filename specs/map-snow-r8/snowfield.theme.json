@@ -1,0 +1,284 @@
+{
+ "themes": {
+  "snowfield": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallOnTerrainFaces": true,
+   "rim": {
+    "material": {
+     "kind": "layered",
+     "stack": {
+      "bands": [
+       {
+        "material": {
+         "kind": "noise",
+         "seed": 301,
+         "scale": 3,
+         "octaves": 1,
+         "stops": [
+          {
+           "kind": "solid",
+           "id": 174,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 80,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 80,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 80,
+           "data": 0
+          }
+         ],
+         "rise": 0
+        },
+        "thickness": 40
+       }
+      ],
+      "ending": "handOver"
+     },
+     "axis": "slope",
+     "beyond": {
+      "kind": "noise",
+      "seed": 302,
+      "scale": 3,
+      "octaves": 1,
+      "stops": [
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       }
+      ],
+      "rise": 0
+     }
+    },
+    "depth": 1,
+    "enabled": false
+   },
+   "surface": {
+    "material": {
+     "kind": "layered",
+     "stack": {
+      "bands": [
+       {
+        "material": {
+         "kind": "layered",
+         "stack": {
+          "bands": [
+           {
+            "material": {
+             "kind": "noise",
+             "seed": 301,
+             "scale": 3,
+             "octaves": 1,
+             "stops": [
+              {
+               "kind": "solid",
+               "id": 174,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 80,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 80,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 80,
+               "data": 0
+              }
+             ],
+             "rise": 0
+            },
+            "thickness": 40
+           }
+          ],
+          "ending": "handOver"
+         },
+         "axis": "slope",
+         "beyond": {
+          "kind": "noise",
+          "seed": 302,
+          "scale": 3,
+          "octaves": 1,
+          "stops": [
+           {
+            "kind": "solid",
+            "id": 4,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 0
+           }
+          ],
+          "rise": 0
+         }
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "cell",
+         "seed": 303,
+         "cellSize": 2,
+         "jitter": 1,
+         "warp": 1,
+         "palette": [
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 1
+          }
+         ],
+         "rise": 0
+        },
+        "thickness": 2
+       }
+      ],
+      "ending": "handOver"
+     },
+     "axis": "depth",
+     "beyond": {
+      "kind": "noise",
+      "seed": 302,
+      "scale": 3,
+      "octaves": 1,
+      "stops": [
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       }
+      ],
+      "rise": 0
+     }
+    },
+    "depth": 4,
+    "enabled": true
+   },
+   "wall": {
+    "kind": "noise",
+    "seed": 302,
+    "scale": 3,
+    "octaves": 1,
+    "stops": [
+     {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
+    ],
+    "rise": 3
+   },
+   "wallEnabled": true,
+   "fill": {
+    "kind": "voronoi",
+    "seed": 304,
+    "cellSize": 9,
+    "bands": [
+     {
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      },
+      "depth": 1
+     },
+     {
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 0
+      },
+      "depth": 4
+     }
+    ],
+    "rise": 3
+   },
+   "edgesFromGround": false
+  }
+ },
+ "mapTheme": "snowfield",
+ "biome": {
+  "kind": "solid",
+  "id": 30
+ }
+}
