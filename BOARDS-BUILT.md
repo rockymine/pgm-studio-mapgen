@@ -843,6 +843,21 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 |---|---|---|---|
 | `freeform/lib/boards/blastworks` | ctw | Opus 5.5 | **One wool a team, sealed in the concept's bedrock box behind a roof door and a side door of end stone, each a destroyable that does not count to win and breaks by a blast alone.** The box's walls are bedrock to y 13 with slits at y 5, 8 and 11; a line of bedrock across its top keeps its own team off it. From the spawn a stair climbs to the box's deck and a stair falls to the void; the bridge beyond it is a bedrock slab under three courses of deck with a build zone under all of it. The east block stands eight over the bridge with a tunnel through it and an arm over the bridge; the descent beside it is the main way down. The spawn and the front are natural ground solid to the world's floor; everything made is one grammar of diorite and spruce with quartz details and iron-bar windows. The spawn is a hollow hall of that grammar set into the ground, the spawn on a 2x2 pad of the wool to fetch, the monument open against the quartz post by the door and left out of the spawn's protection; the wool room has the studio's chests stacked in its four inner corners, shut to the team keeping it, a checkerboard floor, and a pad of the wool's colour over whose middle PGM's spawner hands the wool out, no wool block in the room. The middle holds two stones 14 by 14 with quartz-capped pillars and a TNT spawner on the axis. Build zones are ringed by redstone at y 1. Walks: 3 to a team's own monument, 173 and 187 to the enemy's doors bridging, 110 to the TNT; a door blown, 187 to 196 to the wool and home; with both doors standing the wool is reached in no phase. The studio reads the map.xml as valid. |
 
+### Opus 5.5 — the hybrid, its ground handed over in steps and its pieces stood by the studio
+
+The first board whose ground and whose game pieces were made by two different systems and met at a file. pgmvox's
+stepwise Python steps laid the ground and wrote every step's whole board to `freeform/lib/studies/dtm-plot/handover/map-hybrid-r5/`;
+the studio's C# read that hand-over (`BuildGround.OfSteps`), stood every piece on it with its own stampers
+(`WorldBuilder.BuildOn`) and wrote the `map.xml` through its own composer (`MapExportComposer.ComposeBuilt`). The
+script is `specs/map-hybrid-r5/build.cs`, a C# file that references the studio's export project; it rebuilds from
+whatever version of the hand-over is there. **The world to walk is `mixed/map-hybrid-r5-stages`**: every ground step
+and then every stage of the studio's build in one row along x, 112 blocks apart, each signed on a bedrock block past
+its south edge, from "1 the path and the places at their heights" to "observer".
+
+| Folder | Mode | Author | What it is |
+|---|---|---|---|
+| `map-hybrid-r5` | ctw, dtm | Opus 5.5 | **74 × 196, `rot_180`, one monument and one wool a team: destroy the monument on the open surface, capture the wool from a bedrock-boxed section underneath.** A team's spawn hall stands on its flat at y 24 at the back of its half, looking at the middle; its monument floats over a flat at y 16 halfway forward, on the studio's buried plate. A stair down from the end of a side road reaches the section's gate, a void gap bridged by a build zone at the lane's floor marks where the open ground stops, and a 9-wide lane at y 10 turns one corner over the void to the wool room, which floats on block 36 inside the box; the studio's wool cage stands inside the room with its door where the lane arrives and a second door to the gate and stair up to the spawn's side. Paint is one grass-to-rock slope stack, no props, no trees. Read back: 2 wools, 2 monuments, 2 spawns in the XML; 0 bedrock blocks of the hand-over lost to the stampers and no air the sky did not already reach inside the section; the export raised complaints only (`WX14` the studio's default shells, `EX6` no author, `WX4` one pad moved in a block) |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

@@ -1,0 +1,60 @@
+map-hybrid-r5, built over the stepwise ground 'map-hybrid-r5' from /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/handover/map-hybrid-r5
+
+Checks, station World: 0
+
+Checks, station Document: 1
+  [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
+
+What the build could not raise as authored: 3
+  [Complaint] WX14 2 wool rooms have no house of their own
+  [Complaint] WX14 2 spawn rooms have no house of their own
+  [Complaint] EX6 the map has no author in `meta.authors`
+
+What the export remarked: 1
+  [Complaint] WX4 the wool room of 'wool-0-red' has its pad moved inward to keep 1 block from its walls
+
+Where the pieces stand (resolved):
+  spawn red at (15, 26, 89) yaw 171
+  spawn blue at (-15, 26, -89) yaw -9
+  monument 'Monument A' of red: box BlockBox { MinX = 21, MinY = 21, MinZ = 49, MaxX = 21, MaxY = 23, MaxZ = 49, Width = 1, Height = 3, Depth = 1, CentreX = 21.5, CentreZ = 49.5, CuboidMax = (22, 24, 50) }
+  monument 'Monument A' of blue: box BlockBox { MinX = -21, MinY = 21, MinZ = -49, MaxX = -21, MaxY = 23, MaxZ = -49, Width = 1, Height = 3, Depth = 1, CentreX = -20.5, CentreZ = -48.5, CuboidMax = (-20, 24, -48) }
+  wool of red at (-22.5, 10, 87.5) on layer 'wool-room', region Rect { MinX = -30, MinZ = 77, MaxX = -15, MaxZ = 92 }
+    wool monument for blue at (-13, 27, -87)
+  wool of blue at (22.5, 10, -87.5) on layer 'wool-room 2', region Rect { MinX = 15, MinZ = -92, MaxX = 30, MaxZ = -77 }
+    wool monument for red at (12, 27, 86)
+  world spawn (observer) at (0, 73, 0)
+
+map.xml read back by MapParser: 2 wools, 2 destroyables, 2 spawns, gamemodes ctw dtm
+
+Verification:
+  objectives stated 2 wools + 2 monuments + 2 spawns; in the XML 2 + 2 + 2
+  world read back from region/: 239914 blocks against 239914 built, 0 differing
+  bedrock of the hand-over not bedrock after the build: 0
+  air the sky reaches inside the wool sections: 127782 on the hand-over, 126816 after the build, 0 reached only after it
+
+The row (stage, x offset):
+   1. 1 the path and the places at their heights  +0
+   2. 1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair  +112
+   3. 2 the flat areas (their clicks in pink)  +224
+   4. 3 the first pass along the path: its clicks  +336
+   5. 4 the first pass lofted  +448
+   6. 5 the mountains' crests  +560
+   7. 6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta  +672
+   8. 7 the land from the mesh  +784
+   9. 7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane  +896
+  10. 10a the wool section's height: its roof two blocks under the ground over it  +1008
+  11. 10b the lane and the wool room floating over the void  +1120
+  12. 10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side  +1232
+  13. 10d the bedrock box: walls, roof, fill inside, cover outside  +1344
+  14. 11 the spawn, the monument and the stair's head marked  +1456
+  15. 12 the bare ground the build stands on  +1568
+  16. ground  +1680
+  17. structures  +1792
+  18. gameplay  +1904
+  19. paint  +2016
+  20. carves  +2128
+  21. spawner pads  +2240
+  22. props  +2352
+  23. score boxes  +2464
+  24. observer  +2576
+  copies in the row that overlap the one before: 0
