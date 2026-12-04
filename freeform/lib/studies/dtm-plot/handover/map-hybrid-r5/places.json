@@ -184,8 +184,90 @@
    ]
   },
   {
+   "id": "spawn-flat",
+   "name": "the spawn's flat",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     8,
+     89
+    ],
+    [
+     9,
+     85
+    ],
+    [
+     11,
+     81
+    ],
+    [
+     19,
+     83
+    ],
+    [
+     20,
+     87
+    ],
+    [
+     19,
+     91
+    ],
+    [
+     17,
+     95
+    ],
+    [
+     9,
+     93
+    ]
+   ]
+  },
+  {
+   "id": "monument-flat",
+   "name": "the monument's flat",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 16,
+   "points": [
+    [
+     12,
+     48
+    ],
+    [
+     14,
+     43
+    ],
+    [
+     22,
+     40
+    ],
+    [
+     26,
+     43
+    ],
+    [
+     28,
+     48
+    ],
+    [
+     26,
+     53
+    ],
+    [
+     18,
+     56
+    ],
+    [
+     14,
+     53
+    ]
+   ]
+  },
+  {
    "id": "spawn",
-   "name": "spawn",
+   "name": "the spawn",
    "shape": "point",
    "points": [
     [
@@ -197,7 +279,7 @@
   },
   {
    "id": "monument",
-   "name": "monument",
+   "name": "the monument",
    "shape": "point",
    "points": [
     [
@@ -209,24 +291,12 @@
   },
   {
    "id": "wool-slot",
-   "name": "wool slot",
+   "name": "the wool's monument",
    "shape": "point",
    "points": [
     [
      9.0,
      89.0,
-     24.0
-    ]
-   ]
-  },
-  {
-   "id": "spawn-flat",
-   "name": "the spawn's flat",
-   "shape": "point",
-   "points": [
-    [
-     14.0,
-     88.0,
      24.0
     ]
    ]

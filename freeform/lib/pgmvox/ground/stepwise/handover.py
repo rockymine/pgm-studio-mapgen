@@ -164,6 +164,16 @@ def _ring(outline):
     return [[int(round(x)), int(round(z))] for x, z in outline]
 
 
+def _frames_ring(F):
+    """A flat written as frames round a centre, as the hull of its frame points turned by its `turn`."""
+    from scipy.spatial import ConvexHull
+    t = np.radians(F.get("turn", 0))
+    c, s_ = np.cos(t), np.sin(t)
+    pts = np.array([(F["cx"] + u * c - v * s_, F["cz"] + u * s_ + v * c) for fr in F["frames"] for u, v, *_d in fr])
+    hull = pts[ConvexHull(pts).vertices]
+    return [[int(round(x)), int(round(z))] for x, z in hull]
+
+
 def box_corners(b):
     """A held box's footprint as its two corners [[x0, z0], [x1, z1]], inclusive."""
     from pgmvox.volume.held import HeldBox
@@ -207,8 +217,9 @@ def places_of(bd, extra=()):
                      points=_ring(F["outline"])))
         elif "line" in F:
             put(dict(id=slug(nm), name=nm, shape="line", points=_ring(F["line"])))
-        elif "fr" in F or "frames" in F:
-            pass
+        elif "frames" in F and "cx" in F:
+            put(dict(id=slug(nm) + "-flat", name=f"the {nm}'s flat", shape="ring", kind="flat", floor=int(F["base"]),
+                     points=_frames_ring(F)))
     for b in bd.get("boxes", []):
         put(dict(id=slug(b["name"]), name=b["name"], shape="box", kind="room", floor=int(b["floor"]),
                  points=box_corners(b)))

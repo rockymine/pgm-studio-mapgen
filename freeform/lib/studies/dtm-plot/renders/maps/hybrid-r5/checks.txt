@@ -34,3 +34,7 @@ walks from the spawn (14, 25, 88), on foot, dropping at most 3, the void gap and
   to the enemy's wool room (22, 11, -85), across the teams' gap: 172 moves
   to the wool room's middle with its second gate shut, by the stair, the gap and the lane alone: 122 moves
 from the enemy's spawn (-15, 25, -89) to this wool room: 172 moves; by the lane alone 172
+sight from the spawn's eye (14.5, 26.6, 88.5):
+  to the monument (its middle block, 5 over the ground) at (20, 21, 48): 40 blocks away, clear
+  to the head of the stair down at (-23, 17, 23): 75 blocks away, through 37 solid blocks, e.g. [(-19, 18, 31), (-18, 18, 31), (-18, 18, 32)]
+  to the road's end at the gap at (0, 12, 10): 80 blocks away, clear

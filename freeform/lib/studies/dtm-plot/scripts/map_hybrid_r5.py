@@ -451,7 +451,38 @@ def checks(built, ids, rows):
     lines.append(f"no bedrock under void: bedrock at y 0 in {int((ids[:, 0, :] == 7).sum())} columns, "
                  f"{int(((ids[:, 0, :] == 7) & (ids[:, 1, :] == 0)).sum())} of them with air over them")
     lines += walks(built, ids, rows)
+    lines += sight(built, ids, rows)
     return lines
+
+
+def sight(built, ids, rows):
+    """Whether the spawn sees its way: the line from a player's eye on the spawn to each place, sampled every
+    quarter block, and the solid blocks it passes through."""
+    bd = built.board
+    x0, z0 = HO.origin_of(built)
+    sx_, sz_, _sy = bd["places"]["spawn"]
+
+    def ground(x, z):
+        return int(np.nonzero(ids[x - x0, :, z - z0])[0].max())
+    eye = np.array([sx_ + 0.5, ground(sx_, sz_) + 2.6, sz_ + 0.5])
+    mx, mz, _my = bd["places"]["monument"]
+    hz, hy = rows[-1]
+    hx = (STAIR["x"][0] + STAIR["x"][1]) // 2
+    goals = {"the monument (its middle block, 5 over the ground)": (mx, ground(mx, mz) + 5, mz),
+             "the head of the stair down": (hx, hy + 1, hz - 1),
+             "the road's end at the gap": (0, ground(0, 10) + 1, 10)}
+    out = [f"sight from the spawn's eye {tuple(round(float(v), 1) for v in eye)}:"]
+    for name, (x, y, z) in goals.items():
+        to = np.array([x + 0.5, y + 0.5, z + 0.5])
+        n = int(np.linalg.norm(to - eye) * 4)
+        hit = set()
+        for t in np.linspace(0, 1, n)[1:-1]:
+            p = np.floor(eye + t * (to - eye)).astype(int)
+            if ids[p[0] - x0, p[1], p[2] - z0] != 0:
+                hit.add(tuple(int(v) for v in p))
+        out.append(f"  to {name} at ({x}, {y}, {z}): {int(np.linalg.norm(to - eye))} blocks away, "
+                   + ("clear" if not hit else f"through {len(hit)} solid blocks, e.g. {sorted(hit)[:3]}"))
+    return out
 
 
 def gate_cells(built, shape, gates):
@@ -633,7 +664,10 @@ def build(handover_dirs=(), version=None):
     for t in targets:
         g = HO.write(t, built, steps, places, objectives, name=NAME, version=version)
         with open(os.path.join(t, "READY"), "w", encoding="utf8") as f:
-            f.write("\n".join([t, f"board {NAME}" + (f", version {version}" if version else ""),
+            f.write("\n".join([t, f"board {NAME}" + (f", version {version}" if version else "")
+                               + " (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)",
+                               "the studio stands on the last ground step; places.json and objectives.json are team "
+                               "red's half (z >= 0), team blue's follows by rot_180",
                                f"size {g['size']} origin {g['origin']} symmetry {g['symmetry']} centre {g['centre']}",
                                *[f"{s['file']} {s['kind']} {s['name']}" for s in g["steps"]]]) + "\n")
 
@@ -649,7 +683,6 @@ def handover_docs(built, rows, cols2):
     hz, hy = rows[-1]
     h2x, h2y = cols2[-1]
     extra = [
-        dict(id="spawn-flat", name="the spawn's flat", shape="point", points=[[14.0, 88.0, 24.0]]),
         dict(id="wool-section", name="the wool section: its bedrock box", shape="box", kind="hall", floor=L,
              points=[[INSIDE["x"][0] - 3, INSIDE["z"][0] - 3], [INSIDE["x"][1] + 3, INSIDE["z"][1] + 3]]),
         dict(id="wool-stair", name="stair down to the wool lane", shape="box", kind="stair", floor=L,
@@ -677,17 +710,15 @@ def handover_docs(built, rows, cols2):
     for p in P["places"]:
         if p["id"] in names:
             p["name"] = names[p["id"]]
-        if p["id"] == "spawn" and p.get("kind") == "flat":
-            p["name"] = "the spawn's flat"
-        if p["id"] == "monument" and p.get("kind") == "flat":
-            p["name"] = "the monument's flat"
+        if p["shape"] == "point" and p["id"] in ("spawn", "monument", "wool-slot"):
+            p["name"] = {"spawn": "the spawn", "monument": "the monument", "wool-slot": "the wool's monument"}[p["id"]]
     rx, rz = (ROOM["x"][0] + ROOM["x"][1]) // 2, (ROOM["z"][0] + ROOM["z"][1]) // 2
     g = bd["gap"]
     x0, x1 = bd["box"]["x"]
     O = HO.objectives_of(bd, mode="dtm+ctw")
-    O["spawn"]["flat"] = "spawn"
+    O["spawn"]["flat"] = "spawn-flat"
     for m in O["monuments"]:
-        m["flat"] = "monument"
+        m["flat"] = "monument-flat"
     O["wools"] = [dict(at=[rx, L + 1, rz + 4], room="wool-room",
                        room_box=[[ROOM["x"][0], L, ROOM["z"][0]], [ROOM["x"][1], L + CLEAR + 1, ROOM["z"][1]]],
                        doors=[dict(at=[(LANE["x"][0] + LANE["x"][1]) // 2, L, ROOM["z"][0]], faces=[0, -1],

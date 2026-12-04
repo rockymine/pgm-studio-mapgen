@@ -11,7 +11,7 @@
    0,
    0
   ],
-  "flat": "spawn"
+  "flat": "spawn-flat"
  },
  "monuments": [
   {
@@ -20,7 +20,7 @@
     16,
     48
    ],
-   "flat": "monument"
+   "flat": "monument-flat"
   }
  ],
  "wools": [
