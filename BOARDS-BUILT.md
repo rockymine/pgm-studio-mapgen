@@ -855,11 +855,15 @@ and then every stage of the studio's build that wrote something on this map in o
 each signed with its whole name over as many signs as it takes past its south edge, from "1 the path and the places
 at their heights" to "observer"; `stages.json` names the four stages left out (carves, spawner pads, snow, score boxes).
 
-**Versions 8 and 9 of the hand-over rebuild the section to the geometry the author settled on 4 December, and
+**Versions 8 to 10 of the hand-over rebuild the section to the geometry the author settled on 4 December, and
 these worlds stand on version 7.** Version 8 has no void gap across the way in, a lane solid to the bottom with no block
 36 under it, a flat roof at y 24, the attackers' flight from a forecourt at the north face and the defenders' flight
-from a flat place on the east side. Version 9, the hand-over there now, keeps that section and makes the land over
-and round it the land's own; `freeform/lib/studies/dtm-plot/maps/HYBRID.md` describes it. The rows below describe
+from a flat place on the east side.
+
+**Version 9 keeps that section and makes the land over and round it the land's own.** Version
+10, the hand-over there now, adds the wall beside the ramp and a second attackers' cheek, spans the attackers'
+lip wall to wall, thickens the hill over the north face and runs the west land to the map's edge;
+`freeform/lib/studies/dtm-plot/maps/HYBRID.md` describes it. The rows below describe
 the worlds as they were built.
 
 | Folder | Mode | Author | What it is |

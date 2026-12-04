@@ -8,20 +8,21 @@ bottom with void beside it, and the wool room in the end wall.
         # and the hand-over to the studio's build in handover/map-hybrid-r5/ (and <dir> when given)
 
 The land is round 4 of `map_hybrid.py` less its cave, its boxes and its side roads, with the flats the section
-needs (the forecourt plateau at y 14, the defenders' flat place at y 17, the spawn's level at y 24), crests that
-raise a hill over the section and land east of the wide gap and west of the attackers' flight, and one main road
-that keeps east of the section. Only the section's floor is drawn (`PLAN`); `pgmvox.ground.stepwise.section` derives
+needs (the forecourt plateau at y 14, the defenders' flat place at y 17, the spawn's level at y 24), its west side
+out to the map's edge at x -37 beside the section, crests that raise a hill over the section, thick over its north
+face, and land east of the wide gap and west of the attackers' flight, and one main road that keeps east of the
+section and of the wall beside the ramp. Only the section's floor is drawn (`PLAN`); `pgmvox.ground.stepwise.section` derives
 the rest from it and lays it as steps of their own after the package's last step, on the drawn half:
 
     10a  the floor: the block the outline stands for, solid up to the land over it, never under the roof's cover
-         and a block or two proud along the north face; the lane, the landing and the crossing cut into it
+         and 4 or 5 blocks over it along the north face; the lane, the landing and the crossing cut into it
     10b  the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings
     10c  the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face
-    10d  the roof at y 24 with 2 of cover, and a lip 3 deep over each entry
+    10d  the roof at y 24 with 2 of cover, and a lip 3 deep over each entry, the attackers' from wall to wall
     10e  the wool room in the end wall: its own bedrock box, its door the lane's width
     10f  the flights: the attackers' down from the forecourt, the defenders' down from their flat place, the ramp
          from the spawn's level down onto that flat place
-    10g  the three cheek walls, the land met against a hidden face as a steep cut where it comes lower, and every
+    10g  the five cheek walls, the land met against a hidden face as a steep cut where it comes lower, and every
          run of 4 or more one-block steps within 12 of the outline broken
 
 The section, in the drawn half (team red), a floor's height the top block a player stands on:
@@ -32,7 +33,11 @@ The section, in the drawn half (team red), a floor's height the top block a play
     the defenders' flight  x 1 down to -12, z 62..70, y 17 at its head down to 11, steps 2 deep, then the crossing
                            x -18..-13 over the east void at y 10, onto the lane 11 blocks north of the room
     the wool room          x -27..-19, z 84..92, floor 10, 6 clear; its door z 81..83 through the end wall
-    the roof               underside y 24 over every roofed column, cover y 25..26; lips y 21..23
+    the roof               underside y 24 over every roofed column, cover y 25..26; lips y 21..23, the attackers'
+                           x -27..-6 at z 31..33 over the flight and the wide gap
+    the cheek walls        red, as structure: the attackers' x -30..-28 and x -5..-3 at z 20..30, cut from y 30
+                           at the face to 14; the defenders' x -9..1 at z 59..61 and 71..73; the wall x 12..14,
+                           z 59..87 at y 25, ending the defenders' flat place and running beside the ramp x 2..11
     the west openings      x -37..-31, z 44..52 and z 62..70, the pillar between them on a bedrock core
 """
 from __future__ import annotations
@@ -73,7 +78,7 @@ def R(x0, x1, z0, z1, **kw):
 ROOF = 24
 COVER = 2
 PLAN = dict(
-    roof=ROOF, cover=COVER, ground=ROOF + COVER, proud=[R(-37, -3, 31, 32)], seed=9, void=3, fill=2, bed=1, lip=3,
+    roof=ROOF, cover=COVER, ground=ROOF + COVER, proud=[R(-37, -3, 31, 32, over=4)], seed=9, void=3, fill=2, bed=1, lip=3,
     floor=[R(-27, -14, 34, 43, y=7, kind="landing", name="the landing inside the attackers' entry"),
            R(-27, -19, 44, 49, y=7, kind="run", name="the lane, low"),
            R(-27, -19, 50, 55, y=dict(along="z", **{"from": 50}, y=8, step=1, deep=2), kind="run",
@@ -93,12 +98,19 @@ PLAN = dict(
     keep=[R(-37, 36, 31, 80)], keep_not=[R(-9, 36, 50, 97)],
     cores=[R(-37, -34, 56, 58, why="the pillar's core")],
     room=R(-27, -19, 84, 92, floor=10, clear=6, door=R(-27, -19, 81, 83)),
-    lips=[R(-27, -14, 31, 33, why="over the attackers' entry"), R(-12, -10, 62, 70, why="over the defenders' entry")])
-RAMP = R(2, 10, 74, 87, y=dict(along="z", **{"from": 87}, sign=-1, y=24, step=-1, deep=2),
+    lips=[R(-27, -6, 31, 33, why="over the attackers' entry, its flight and the wide gap, wall to wall"), R(-12, -10, 62, 70, why="over the defenders' entry")])
+RAMP = R(2, 11, 74, 87, y=dict(along="z", **{"from": 87}, sign=-1, y=24, step=-1, deep=2),
          name="the ramp from the spawn's level down onto the defenders' flat place")
 PLAN["cheeks"] = [R(-9, 1, 59, 61, along="x", face=-10, head=1, face_y=27, head_y=17, why="the defenders', north"),
                   R(-9, 1, 71, 73, along="x", face=-10, head=1, face_y=27, head_y=17, why="the defenders', south"),
-                  R(-30, -28, 20, 30, along="z", face=31, head=20, face_y=27, head_y=14, why="the attackers', west")]
+                  R(-30, -28, 20, 30, along="z", face=31, head=20, face_y=30, head_y=14, why="the attackers', west"),
+                  R(-5, -3, 20, 30, along="z", face=31, head=20, face_y=30, head_y=14,
+                    why="the attackers', east, on the wide gap's east edge"),
+                  R(12, 14, 59, 87, along="z", face=59, head=87, face_y=25, head_y=25,
+                    why="the wall ending the defenders' flat place on its east and running beside the ramp, its top a "
+                        "block over the ramp's top")]
+OUTLINE = [[-34, 0], [34, 0], [34, 18], [36, 40], [36, 74], [31, 97], [-37, 97], [-37, 30], [-34, 16]]
+# round 4's outline with its west side out to x -37 beside the section, so the land meets the map's edge there
 FRONT = R(-37, -2, 0, 30)                   # the attackers' face reads as a wall: the ground in front is not raised
 ENTRIES = (dict(name="the attackers' entry", wall=R(-27, -14, 31, 33), across="x", y=None),
            dict(name="the defenders' entry", wall=R(-12, -10, 62, 70), across="z", y=None))
@@ -125,9 +137,9 @@ FLATS = [dict(name="forecourt", outline=_poly(FORECOURT), base=14,
               notes="the attackers' flat place: the flight's width, as deep north of its head as the land allows"),
          dict(name="defenders' flat place", outline=_poly(R(2, 11, 59, 73)), base=17,
               notes="at the head of the defenders' flight; the wall at its east end drops from the spawn's level"),
-         dict(name="spawn's level", outline=_poly(R(12, 21, 57, 88)), base=24,
+         dict(name="spawn's level", outline=_poly(R(15, 21, 57, 88)), base=24,
               notes="the top of the wall east of the defenders' flat place, the main road along it"),
-         dict(name="ramp head", outline=_poly(R(2, 11, 88, 90)), base=24,
+         dict(name="ramp head", outline=_poly(R(2, 14, 88, 90)), base=24,
               notes="the spawn's level at the head of the ramp")]
 CRESTS = [{"notes": "the west mountain's back, beside the room", "points": [[-46, 86, 46], [-40, 84, 42],
                                                                           [-37, 82, 38]]},
@@ -139,10 +151,12 @@ CRESTS = [{"notes": "the west mountain's back, beside the room", "points": [[-46
            "points": [[2, 27, 18], [3, 36, 21], [2, 46, 22], [0, 53, 24]]},
           {"notes": "the land against the east face, south of the defenders' flight",
            "points": [[-7, 76, 31], [-6, 82, 32], [-9, 90, 34]]},
+          {"notes": "the hill's front edge, over the attackers' entry, so the roof lies deep under it",
+           "points": [[-37, 34, 33], [-28, 35, 35], [-20, 35, 35], [-11, 35, 34], [-4, 34, 31]]},
           {"notes": "the ground west of the attackers' flight, rising to the north face",
            "points": [[-34, 21, 17], [-34, 28, 21]]}]
-ROAD = [[-0.5, 12, 9], [4, 13, 18], [10, 15, 28], [12, 17, 38], [12, 19, 47], [13, 22, 56], [15, 24, 63],
-        [16, 24, 72], [17, 24, 80], [20, 24, 88]]
+ROAD = [[-0.5, 12, 9], [4, 13, 18], [10, 15, 28], [12, 17, 38], [13, 19, 47], [16, 22, 56], [17, 24, 63],
+        [18, 24, 72], [18, 24, 80], [20, 24, 88]]
 PAINTED = [dict(notes="from the main road across the natural ground north of the section onto the forecourt",
                 knots=[[2, 13, 15], [-6, 14, 13], [-14, 14, 13], [-20, 14, 15]]),
            dict(notes="from the main road onto the monument's plate", knots=[[12, 19, 48], [16, 20, 48], [20, 20, 48]]),
@@ -169,6 +183,7 @@ def board():
     b["flats"] = [MH.disc("spawn", SPAWN[0], SPAWN[1], SPAWN[2], 6, turn=10, rim=1),
                   MH.disc("monument", MONUMENT[0], MONUMENT[1], MONUMENT[2], 7, turn=-20)] + copy.deepcopy(FLATS)
     b["crests"] = [c for c in b["crests"] if "east ridge" in c["notes"]] + copy.deepcopy(CRESTS)
+    b["outline"] = copy.deepcopy(OUTLINE)
     return b
 
 
@@ -379,10 +394,16 @@ def checks(built, ids, sec):
     for x, z in sec.xz(floor):
         for px, pz in _images(built, x, z):
             fl[px - x0, pz - z0] = True
+    lp = np.zeros_like(rf)                                   # the lips: the opening's edge, neither fill nor floor
+    for lip in sec.lips:
+        for x, z in sec.xz(lip):
+            for px, pz in _images(built, x, z):
+                lp[px - x0, pz - z0] = True
     for y in range(1, ROOF):
         lay = ids[:, y, :]
-        hall = rf & ((lay == 0) | fl)
-        stone = rf & ~fl & (lay != 0) & (lay != 7)
+        fl_ = fl | lp if y >= ROOF - PLAN["lip"] else fl
+        hall = rf & ((lay == 0) | fl_)
+        stone = rf & ~fl_ & (lay != 0) & (lay != 7)
         if not stone.any():
             continue
         d = ndi.distance_transform_cdt(~hall, metric="chessboard")
@@ -452,6 +473,39 @@ def checks(built, ids, sec):
     i, k = np.unravel_index(np.argmin(he), he.shape)
     lines.append(f"the land east of the wide gap, x -5..10, z 20..46 outside the outline: least ground {int(h[i, k])} at "
                  f"({i + sec.x0}, {k + sec.z0}), median {int(np.median(h[ea]))}, most {int(h[ea].max())}")
+    # the lip over the attackers' entry: its x extent, row by row, from the wall west of the flight to the gap's east
+    lo_ = PLAN["lip"]
+    xs = {}
+    for z in range(31, 34):
+        xs[z] = [x for x in range(-40, 10) if (x - x0) in range(ids.shape[0])
+                 and all(ids[x - x0, y, z - z0] != 0 for y in range(ROOF - lo_, ROOF))]
+    lipm = sec.lips[0]
+    lx = sorted({x for x, _z in sec.xz(lipm)})
+    holes = sorted({(x, z) for z, v in xs.items() for x in range(-27, -5) if x not in v})
+    walls = all(x in xs[z] for z in xs for x in (-28, -5))
+    lines.append(f"the lip over the attackers' entry: drawn x {lx[0]}..{lx[-1]}, z 31..33, solid y {ROOF - lo_}..{ROOF - 1}; "
+                 f"columns across the opening x -27..-6 (the flight x -27..-14, the wide gap x -13..-6) not solid there: "
+                 f"{len(holes)}{' ' + str(holes[:6]) if holes else ''}; meets solid wall at x -28 and x -5 in every row: "
+                 f"{'yes' if walls else 'no'}")
+    # the ground over the roof near the north face
+    nf = sec.roofed & sec.M(R(-40, 40, 31, 36))
+    hn = np.where(nf, h, 999)
+    i, k = np.unravel_index(np.argmin(hn), hn.shape)
+    lines.append(f"the ground over the roof within 6 of the north face (z 31..36): least {int(h[i, k]) - ROOF} above the "
+                 f"roof (ground {int(h[i, k])}) at ({i + sec.x0}, {k + sec.z0}), median {int(np.median(h[nf])) - ROOF}, "
+                 f"over {int(nf.sum())} columns")
+    # the west edge: every x -37 column over the outline, bar the openings, has ground over the roof
+    bare_ = []
+    for k in range(sec.nz):
+        z = k + sec.z0
+        i = -37 - sec.x0
+        if not (0 <= i < sec.nx) or not sec.outline[i, k] or any(sec.M(o)[i, k] for o in PLAN["openings"]):
+            continue
+        if h[i, k] <= ROOF + COVER:
+            bare_.append((z, int(h[i, k])))
+    n37 = sum(1 for k in range(sec.nz) if 0 <= -37 - sec.x0 < sec.nx and sec.outline[-37 - sec.x0, k])
+    lines.append(f"the west edge, x -37: {n37} columns over the outline, {len(bare_)} outside the two openings with no "
+                 f"ground above the roof's cover" + (f": {bare_[:12]}" if bare_ else "") + " (0 wanted)")
     lines.append(f"no bedrock under void: bedrock at y 0 in {int((ids[:, 0, :] == 7).sum())} columns, "
                  f"{int(((ids[:, 0, :] == 7) & (ids[:, 1, :] == 0)).sum())} of them with air over them")
     lines.append(f"block 36 on the whole board: {int((ids == 36).sum())}")

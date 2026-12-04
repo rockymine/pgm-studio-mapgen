@@ -168,6 +168,13 @@ Settled on a drawn plan of one section, draft by draft, on 4 December. The words
 - **West of the attackers' flight the ground rises to meet the wall, behind a cheek wall.** The cheek runs along the
   flight's west side outside the building, its top cut from the face's height down to the flight's head.
 - **A cheek wall is structure, not terrain.** It has its own material, and no bedrock.
+- **The wall that ends a flat place below a higher level is structure, and runs the length of the stair beside it.**
+  It is 2 to 3 blocks wide, coloured as a cheek wall, and its top stands a block over the stair's top block, as a
+  lip.
+- **The attackers' entry has a cheek wall on each side, outside the building.** The east one stands on the wide
+  gap's east edge, its top cut at an angle like the west one's.
+- **The lip over the attackers' entry spans the whole opening.** It runs over the wide gap's void as well as the
+  flight, and meets the walls on both sides.
 
 ## CTW
 

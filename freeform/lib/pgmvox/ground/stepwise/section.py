@@ -186,17 +186,20 @@ class Section:
     def lay_floor(self, V, st, extra):
         """The block the outline stands for, solid from the bottom up to the land the build laid over it and never
         under the roof's cover (`ground`, the least height of the ground over the roof); along the north face (the
-        rows the plan names `proud`) a block or two more, so the ground stands proud over the face's edge. Then the
+        rows the plan names `proud`) its `over` blocks more (1 unless stated) and at random one beyond, so the ground
+        stands proud over the face's edge. Then the
         floor of the run, the landing and the crossing with the hall's air over it to the roof's underside. Returns
         (floor columns, least and most ground height over the outline)."""
         least = int(self.p.get("ground", self.roof_y + self.cover))
         top = V.top()
-        proud = self._any(self.p.get("proud", []))
+        over = np.zeros((self.nx, self.nz), int)
+        for r in self.p.get("proud", []):
+            over[self.M(r)] = np.maximum(over[self.M(r)], int(r.get("over", 1)))
         rng = np.random.default_rng(self.p.get("seed", 9))
         for i, k in np.argwhere(self.outline):
             y = max(int(top[i, k]), least)
-            if proud[i, k]:
-                y = max(y, least + 1 + int(rng.integers(0, 2)))
+            if over[i, k]:
+                y = max(y, least + int(over[i, k]) + int(rng.integers(0, 2)))
             self._set(V, st, i, k, 0, y, True, "mesh")
             self._set(V, st, i, k, y + 1, V.ny - 1, False)
         m = self.floor & ~self.flight & self.roofed
