@@ -1,6 +1,6 @@
 {
  "name": "map-hybrid-r5",
- "notes": "A DTM + CTW hybrid half, half turn, round 4's land; the wool reached by a marked stair, a void gap, a lane floating between voids and a room, walled and roofed in bedrock.",
+ "notes": "A DTM + CTW hybrid half, half turn, round 4's land; the wool in a flat-roofed bedrock section under dead ground, entered by an attackers' flight from a forecourt and a defenders' flight from a flat place on its east side.",
  "box": {
   "x": [
    -37,
@@ -123,7 +123,7 @@
  },
  "roads": [
   {
-   "notes": "the main path, from the land's edge at the gap onto the spawn's flat",
+   "notes": "the main road, from the land's edge at the gap along the top of the wall onto the spawn's flat",
    "knots": [
     [
      -0.5,
@@ -132,124 +132,74 @@
     ],
     [
      4,
-     12,
-     16
-    ],
-    [
-     2,
      13,
-     24
+     18
     ],
     [
-     -4,
-     14,
-     32
-    ],
-    [
-     -2,
+     10,
      15,
-     40
+     28
     ],
     [
-     4,
-     16,
-     48
-    ],
-    [
-     8,
+     12,
      17,
+     38
+    ],
+    [
+     12,
+     19,
+     47
+    ],
+    [
+     13,
+     22,
      56
     ],
     [
-     7,
-     19,
-     64
+     15,
+     24,
+     63
     ],
     [
-     4,
-     20,
+     16,
+     24,
      72
     ],
     [
-     8,
-     22,
+     17,
+     24,
      80
     ],
     [
-     12,
-     24,
-     86
-    ],
-    [
-     11,
+     20,
      24,
      88
-    ]
-   ]
-  },
-  {
-   "notes": "east, onto the monument's plate",
-   "knots": [
-    [
-     -2,
-     15,
-     40
-    ],
-    [
-     6,
-     16,
-     44
-    ],
-    [
-     18,
-     16,
-     48
-    ]
-   ]
-  },
-  {
-   "notes": "west, from the main path to the head of the stair down to the wool section",
-   "knots": [
-    [
-     2,
-     13,
-     24
-    ],
-    [
-     -6,
-     14,
-     22
-    ],
-    [
-     -15,
-     15,
-     23
     ]
    ]
   }
  ],
  "places": {
   "spawn": [
-   14,
-   88,
+   22,
+   89,
    24
   ],
   "monument": [
-   20,
+   22,
    48,
-   16
+   20
   ],
   "wool slot": [
-   9,
-   89,
+   17,
+   90,
    24
   ]
  },
  "flats": [
   {
    "name": "spawn",
-   "cx": 14,
-   "cz": 88,
+   "cx": 22,
+   "cz": 89,
    "turn": 10,
    "base": 24,
    "frames": [
@@ -315,10 +265,10 @@
   },
   {
    "name": "monument",
-   "cx": 20,
+   "cx": 22,
    "cz": 48,
    "turn": -20,
-   "base": 16,
+   "base": 20,
    "frames": [
     [
      [
@@ -379,6 +329,121 @@
      ]
     ]
    ]
+  },
+  {
+   "name": "forecourt",
+   "outline": [
+    [
+     -36,
+     9
+    ],
+    [
+     -3,
+     9
+    ],
+    [
+     -3,
+     20
+    ],
+    [
+     -36,
+     20
+    ]
+   ],
+   "base": 14,
+   "notes": "in front of the north face; the attackers' flight starts at its south edge"
+  },
+  {
+   "name": "forecourt west",
+   "outline": [
+    [
+     -36,
+     20
+    ],
+    [
+     -27,
+     20
+    ],
+    [
+     -27,
+     31
+    ],
+    [
+     -36,
+     31
+    ]
+   ],
+   "base": 14,
+   "notes": "the forecourt beside the flight to the map's edge, so the edge side has no strip"
+  },
+  {
+   "name": "defenders' flat place",
+   "outline": [
+    [
+     2,
+     59
+    ],
+    [
+     12,
+     59
+    ],
+    [
+     12,
+     74
+    ],
+    [
+     2,
+     74
+    ]
+   ],
+   "base": 17,
+   "notes": "at the head of the defenders' flight; the wall at its east end drops from the spawn's level"
+  },
+  {
+   "name": "spawn's level",
+   "outline": [
+    [
+     12,
+     57
+    ],
+    [
+     22,
+     57
+    ],
+    [
+     22,
+     89
+    ],
+    [
+     12,
+     89
+    ]
+   ],
+   "base": 24,
+   "notes": "the top of the wall east of the defenders' flat place, the main road along it"
+  },
+  {
+   "name": "ramp head",
+   "outline": [
+    [
+     2,
+     88
+    ],
+    [
+     12,
+     88
+    ],
+    [
+     12,
+     91
+    ],
+    [
+     2,
+     91
+    ]
+   ],
+   "base": 24,
+   "notes": "the spawn's level at the head of the ramp"
   }
  ],
  "band": {
@@ -532,7 +597,78 @@
   }
  ],
  "knolls": [],
- "painted": [],
+ "painted": [
+  {
+   "notes": "from the main road to the head of the attackers' flight, across the forecourt",
+   "knots": [
+    [
+     2,
+     13,
+     15
+    ],
+    [
+     -6,
+     14,
+     14
+    ],
+    [
+     -16,
+     14,
+     14
+    ],
+    [
+     -20,
+     14,
+     19
+    ]
+   ]
+  },
+  {
+   "notes": "from the main road onto the monument's plate",
+   "knots": [
+    [
+     12,
+     19,
+     48
+    ],
+    [
+     16,
+     20,
+     48
+    ],
+    [
+     20,
+     20,
+     48
+    ]
+   ]
+  },
+  {
+   "notes": "from the spawn to the head of the ramp down to the defenders' flat place",
+   "knots": [
+    [
+     20,
+     24,
+     90
+    ],
+    [
+     12,
+     24,
+     89
+    ],
+    [
+     6,
+     24,
+     89
+    ],
+    [
+     6,
+     24,
+     88
+    ]
+   ]
+  }
+ ],
  "boxes": [],
  "seeds": {
   "first pass": 11,
@@ -545,149 +681,5 @@
   "sliver_flat": 5.0,
   "white": 5.0
  },
- "spaces": [
-  {
-   "name": "wool section",
-   "kind": "hall",
-   "notes": "the lane, its voids, the gap and the room as one space; walls 5 rings",
-   "outline": [
-    [
-     -30,
-     36
-    ],
-    [
-     -10,
-     36
-    ],
-    [
-     -10,
-     52
-    ],
-    [
-     -15,
-     52
-    ],
-    [
-     -15,
-     92
-    ],
-    [
-     -30,
-     92
-    ]
-   ],
-   "floor": 10,
-   "height": 13,
-   "cover": 2,
-   "wall": 5,
-   "openings": [
-    {
-     "kind": "gate",
-     "side": 0,
-     "at": 5.5,
-     "width": 9,
-     "height": 6,
-     "depth": 0,
-     "why": "the gate from the stair"
-    },
-    {
-     "kind": "gate",
-     "side": 3,
-     "at": 16.5,
-     "width": 5,
-     "height": 4,
-     "depth": 0,
-     "why": "the room's second gate, from the stair up to the spawn's side"
-    },
-    {
-     "kind": "hole",
-     "outline": [
-      [
-       -30,
-       36
-      ],
-      [
-       -10,
-       36
-      ],
-      [
-       -10,
-       40
-      ],
-      [
-       -30,
-       40
-      ]
-     ],
-     "why": "the void gap"
-    },
-    {
-     "kind": "hole",
-     "outline": [
-      [
-       -30,
-       40
-      ],
-      [
-       -27,
-       40
-      ],
-      [
-       -27,
-       77
-      ],
-      [
-       -30,
-       77
-      ]
-     ],
-     "why": "the void west of the lane"
-    },
-    {
-     "kind": "hole",
-     "outline": [
-      [
-       -18,
-       49
-      ],
-      [
-       -10,
-       49
-      ],
-      [
-       -10,
-       52
-      ],
-      [
-       -18,
-       52
-      ]
-     ],
-     "why": "the void north of the lane's first leg"
-    },
-    {
-     "kind": "hole",
-     "outline": [
-      [
-       -18,
-       52
-      ],
-      [
-       -15,
-       52
-      ],
-      [
-       -15,
-       77
-      ],
-      [
-       -18,
-       77
-      ]
-     ],
-     "why": "the void east of the lane's second leg"
-    }
-   ]
-  }
- ]
+ "spaces": []
 }

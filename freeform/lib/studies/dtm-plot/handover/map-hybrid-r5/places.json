@@ -13,104 +13,48 @@
     ],
     [
      4.0,
-     16.0,
-     12.0
-    ],
-    [
-     2.0,
-     24.0,
+     18.0,
      13.0
     ],
     [
-     -4.0,
-     32.0,
-     14.0
-    ],
-    [
-     -2.0,
-     40.0,
+     10.0,
+     28.0,
      15.0
-    ],
-    [
-     4.0,
-     48.0,
-     16.0
-    ],
-    [
-     8.0,
-     56.0,
-     17.0
-    ],
-    [
-     7.0,
-     64.0,
-     19.0
-    ],
-    [
-     4.0,
-     72.0,
-     20.0
-    ],
-    [
-     8.0,
-     80.0,
-     22.0
     ],
     [
      12.0,
-     86.0,
+     38.0,
+     17.0
+    ],
+    [
+     12.0,
+     47.0,
+     19.0
+    ],
+    [
+     13.0,
+     56.0,
+     22.0
+    ],
+    [
+     15.0,
+     63.0,
      24.0
     ],
     [
-     11.0,
+     16.0,
+     72.0,
+     24.0
+    ],
+    [
+     17.0,
+     80.0,
+     24.0
+    ],
+    [
+     20.0,
      88.0,
      24.0
-    ]
-   ]
-  },
-  {
-   "id": "road-2",
-   "name": "the road to the monument",
-   "shape": "line",
-   "kind": "road",
-   "points": [
-    [
-     -2.0,
-     40.0,
-     15.0
-    ],
-    [
-     6.0,
-     44.0,
-     16.0
-    ],
-    [
-     18.0,
-     48.0,
-     16.0
-    ]
-   ]
-  },
-  {
-   "id": "road-3",
-   "name": "the road to the stair down",
-   "shape": "line",
-   "kind": "road",
-   "points": [
-    [
-     2.0,
-     24.0,
-     13.0
-    ],
-    [
-     -6.0,
-     22.0,
-     14.0
-    ],
-    [
-     -15.0,
-     23.0,
-     15.0
     ]
    ]
   },
@@ -184,6 +128,85 @@
    ]
   },
   {
+   "id": "path-1",
+   "name": "path 1",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     2.0,
+     15.0,
+     13.0
+    ],
+    [
+     -6.0,
+     14.0,
+     14.0
+    ],
+    [
+     -16.0,
+     14.0,
+     14.0
+    ],
+    [
+     -20.0,
+     19.0,
+     14.0
+    ]
+   ]
+  },
+  {
+   "id": "path-2",
+   "name": "path 2",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     12.0,
+     48.0,
+     19.0
+    ],
+    [
+     16.0,
+     48.0,
+     20.0
+    ],
+    [
+     20.0,
+     48.0,
+     20.0
+    ]
+   ]
+  },
+  {
+   "id": "path-3",
+   "name": "path 3",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     20.0,
+     90.0,
+     24.0
+    ],
+    [
+     12.0,
+     89.0,
+     24.0
+    ],
+    [
+     6.0,
+     89.0,
+     24.0
+    ],
+    [
+     6.0,
+     88.0,
+     24.0
+    ]
+   ]
+  },
+  {
    "id": "spawn-flat",
    "name": "the spawn's flat",
    "shape": "ring",
@@ -191,36 +214,36 @@
    "floor": 24,
    "points": [
     [
-     8,
-     89
-    ],
-    [
-     9,
-     85
-    ],
-    [
-     11,
-     81
-    ],
-    [
-     19,
-     83
-    ],
-    [
-     20,
-     87
-    ],
-    [
-     19,
-     91
+     16,
+     90
     ],
     [
      17,
-     95
+     86
     ],
     [
-     9,
-     93
+     19,
+     82
+    ],
+    [
+     27,
+     84
+    ],
+    [
+     28,
+     88
+    ],
+    [
+     27,
+     92
+    ],
+    [
+     25,
+     96
+    ],
+    [
+     17,
+     94
     ]
    ]
   },
@@ -229,39 +252,164 @@
    "name": "the monument's flat",
    "shape": "ring",
    "kind": "flat",
-   "floor": 16,
+   "floor": 20,
    "points": [
     [
-     12,
+     14,
      48
     ],
     [
-     14,
+     16,
      43
     ],
     [
-     22,
+     24,
      40
     ],
     [
-     26,
+     28,
      43
     ],
     [
-     28,
+     30,
      48
     ],
     [
-     26,
+     28,
      53
     ],
     [
-     18,
+     20,
      56
     ],
     [
-     14,
+     16,
      53
+    ]
+   ]
+  },
+  {
+   "id": "forecourt",
+   "name": "forecourt",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 14,
+   "points": [
+    [
+     -36,
+     9
+    ],
+    [
+     -3,
+     9
+    ],
+    [
+     -3,
+     20
+    ],
+    [
+     -36,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "forecourt-west",
+   "name": "forecourt west",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 14,
+   "points": [
+    [
+     -36,
+     20
+    ],
+    [
+     -27,
+     20
+    ],
+    [
+     -27,
+     31
+    ],
+    [
+     -36,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "defenders-flat-place",
+   "name": "defenders' flat place",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     2,
+     59
+    ],
+    [
+     12,
+     59
+    ],
+    [
+     12,
+     74
+    ],
+    [
+     2,
+     74
+    ]
+   ]
+  },
+  {
+   "id": "spawn-s-level",
+   "name": "spawn's level",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     12,
+     57
+    ],
+    [
+     22,
+     57
+    ],
+    [
+     22,
+     89
+    ],
+    [
+     12,
+     89
+    ]
+   ]
+  },
+  {
+   "id": "ramp-head",
+   "name": "ramp head",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     2,
+     88
+    ],
+    [
+     12,
+     88
+    ],
+    [
+     12,
+     91
+    ],
+    [
+     2,
+     91
     ]
    ]
   },
@@ -271,8 +419,8 @@
    "shape": "point",
    "points": [
     [
-     14.0,
-     88.0,
+     22.0,
+     89.0,
      24.0
     ]
    ]
@@ -283,9 +431,9 @@
    "shape": "point",
    "points": [
     [
-     20.0,
+     22.0,
      48.0,
-     16.0
+     20.0
     ]
    ]
   },
@@ -295,219 +443,255 @@
    "shape": "point",
    "points": [
     [
-     9.0,
-     89.0,
+     17.0,
+     90.0,
      24.0
     ]
    ]
   },
   {
    "id": "wool-section",
-   "name": "the wool section's inside, walled and roofed in bedrock",
+   "name": "the wool section under its flat roof",
    "shape": "ring",
    "kind": "hall",
    "floor": 10,
    "points": [
     [
-     -30,
-     36
-    ],
-    [
-     -10,
-     36
-    ],
-    [
-     -10,
-     52
-    ],
-    [
-     -15,
-     52
-    ],
-    [
-     -15,
-     92
-    ],
-    [
-     -30,
-     92
-    ]
-   ]
-  },
-  {
-   "id": "wool-stair",
-   "name": "stair down to the wool lane",
-   "shape": "box",
-   "kind": "stair",
-   "floor": 10,
-   "points": [
-    [
-     -19,
-     25
-    ],
-    [
-     -11,
-     33
-    ]
-   ]
-  },
-  {
-   "id": "wool-gate",
-   "name": "the gate into the wool section",
-   "shape": "box",
-   "points": [
-    [
-     -19,
+     -2,
      31
     ],
     [
-     -11,
-     35
-    ]
-   ]
-  },
-  {
-   "id": "wool-stair-2",
-   "name": "stair up from the wool room to the spawn's side",
-   "shape": "box",
-   "kind": "stair",
-   "floor": 10,
-   "points": [
-    [
-     -10,
-     86
+     -2,
+     50
     ],
     [
-     4,
-     90
-    ]
-   ]
-  },
-  {
-   "id": "wool-gate-2",
-   "name": "the wool room's second gate",
-   "shape": "box",
-   "points": [
-    [
-     -15,
-     86
+     -12,
+     50
     ],
     [
-     -11,
-     90
-    ]
-   ]
-  },
-  {
-   "id": "void-gap",
-   "name": "the void gap where the ground changes to the wool section",
-   "shape": "box",
-   "points": [
+     -12,
+     59
+    ],
+    [
+     -9,
+     59
+    ],
+    [
+     -9,
+     74
+    ],
+    [
+     -12,
+     74
+    ],
+    [
+     -12,
+     84
+    ],
+    [
+     -33,
+     84
+    ],
+    [
+     -33,
+     74
+    ],
+    [
+     -37,
+     74
+    ],
+    [
+     -37,
+     41
+    ],
     [
      -30,
-     36
+     41
     ],
     [
-     -11,
-     39
+     -30,
+     31
     ]
    ]
   },
   {
-   "id": "wool-lane-1",
-   "name": "wool lane, its first leg, west from over the gap",
    "shape": "box",
-   "kind": "lane",
-   "floor": 10,
    "points": [
     [
      -27,
-     40
+     34
     ],
     [
-     -11,
-     48
+     -14,
+     43
     ]
-   ]
+   ],
+   "id": "wool-landing",
+   "name": "the landing inside the attackers' entry",
+   "kind": "lane",
+   "floor": 7
   },
   {
-   "id": "wool-lane-2",
-   "name": "wool lane, its second leg, from the corner north to the room",
    "shape": "box",
-   "kind": "lane",
-   "floor": 10,
    "points": [
     [
      -27,
-     40
+     44
     ],
     [
      -19,
-     76
+     80
     ]
-   ]
+   ],
+   "id": "wool-lane",
+   "name": "the wool lane: y 7 to z 49, 3 up over z 50..55, y 10 on",
+   "kind": "lane",
+   "floor": 10
   },
   {
-   "id": "the-void-west-of-the-lane",
-   "name": "the void west of the lane",
    "shape": "box",
    "points": [
     [
-     -30,
-     40
+     -27,
+     20
     ],
     [
-     -28,
-     76
+     -14,
+     33
     ]
-   ]
+   ],
+   "id": "attackers-flight",
+   "name": "the attackers' flight, from the forecourt",
+   "kind": "stair",
+   "floor": 7
   },
   {
-   "id": "the-void-north-of-the-lane-s-first-leg",
-   "name": "the void north of the lane's first leg",
+   "shape": "box",
+   "points": [
+    [
+     -12,
+     62
+    ],
+    [
+     1,
+     70
+    ]
+   ],
+   "id": "defenders-flight",
+   "name": "the defenders' flight, from their flat place",
+   "kind": "stair",
+   "floor": 10
+  },
+  {
    "shape": "box",
    "points": [
     [
      -18,
-     49
+     62
     ],
     [
-     -11,
-     51
+     -13,
+     70
     ]
-   ]
+   ],
+   "id": "defenders-crossing",
+   "name": "the crossing over the east void",
+   "kind": "lane",
+   "floor": 10
   },
   {
-   "id": "the-void-east-of-the-lane-s-second-leg",
-   "name": "the void east of the lane's second leg",
    "shape": "box",
    "points": [
     [
-     -18,
-     52
+     2,
+     74
     ],
     [
-     -16,
-     76
+     10,
+     87
     ]
-   ]
+   ],
+   "id": "ramp",
+   "name": "the ramp from the spawn's level onto the defenders' flat place",
+   "kind": "stair",
+   "floor": 17
   },
   {
+   "shape": "box",
+   "points": [
+    [
+     -27,
+     84
+    ],
+    [
+     -19,
+     92
+    ]
+   ],
    "id": "wool-room",
    "name": "wool room",
-   "shape": "box",
    "kind": "room",
-   "floor": 10,
+   "floor": 10
+  },
+  {
+   "shape": "box",
    "points": [
     [
-     -30,
-     77
+     -27,
+     81
     ],
     [
-     -16,
-     91
+     -19,
+     83
     ]
-   ]
+   ],
+   "id": "wool-door",
+   "name": "the wool room's door through the end wall"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -13,
+     20
+    ],
+    [
+     -6,
+     46
+    ]
+   ],
+   "id": "the-wide-gap-east-of-the-attackers-flight-running-into-the-inside-void",
+   "name": "the wide gap east of the attackers' flight, running into the inside void"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -37,
+     44
+    ],
+    [
+     -31,
+     52
+    ]
+   ],
+   "id": "the-west-opening-on-the-lane-s-corner",
+   "name": "the west opening on the lane's corner"
+  },
+  {
+   "shape": "box",
+   "points": [
+    [
+     -37,
+     62
+    ],
+    [
+     -31,
+     70
+    ]
+   ],
+   "id": "the-west-opening-in-line-with-the-defenders-flight",
+   "name": "the west opening in line with the defenders' flight"
   }
  ],
  "verdict": "proposed",

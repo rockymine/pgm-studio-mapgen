@@ -54,6 +54,10 @@
   ],
   [
    35,
+   2
+  ],
+  [
+   35,
    3
   ],
   [
@@ -66,7 +70,7 @@
   ],
   [
    35,
-   14
+   12
   ],
   [
    35,
@@ -74,23 +78,43 @@
   ],
   [
    35,
+   6
+  ],
+  [
+   9,
+   0
+  ],
+  [
+   7,
    2
   ],
   [
    35,
-   6
-  ],
-  [
-   36,
-   0
+   13
   ],
   [
    7,
    0
   ],
   [
-   9,
-   0
+   7,
+   9
+  ],
+  [
+   35,
+   9
+  ],
+  [
+   7,
+   10
+  ],
+  [
+   35,
+   10
+  ],
+  [
+   35,
+   14
   ],
   [
    1,
@@ -104,7 +128,7 @@
    "kind": "ground"
   },
   {
-   "name": "1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair",
+   "name": "1b the wool section's plan marked: floor, flights, void, fill, bedrock, room, lips, the roof's outline",
    "file": "step-02.bin.gz",
    "kind": "marks"
   },
@@ -129,7 +153,7 @@
    "kind": "ground"
   },
   {
-   "name": "6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta",
+   "name": "6 the mesh: its points and triangles",
    "file": "step-07.bin.gz",
    "kind": "ground"
   },
@@ -139,40 +163,60 @@
    "kind": "ground"
   },
   {
-   "name": "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane",
+   "name": "8 water in the lake",
    "file": "step-09.bin.gz",
    "kind": "ground"
   },
   {
-   "name": "10a the wool section's height: its roof two blocks under the ground over it",
+   "name": "8b paths painted on",
    "file": "step-10.bin.gz",
-   "kind": "ground"
+   "kind": "marks"
   },
   {
-   "name": "10b the lane and the wool room floating over the void, block 36 at y 0 under them",
+   "name": "10a the section's floor: the lane with its one change, the landing and the crossing cut into the block the outline stands for",
    "file": "step-11.bin.gz",
    "kind": "ground"
   },
   {
-   "name": "10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side",
+   "name": "10b the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings",
    "file": "step-12.bin.gz",
    "kind": "ground"
   },
   {
-   "name": "10d the bedrock box: walls, roof, fill inside, cover outside",
+   "name": "10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face",
    "file": "step-13.bin.gz",
    "kind": "ground"
   },
   {
-   "name": "11 the spawn, the monument and the stair's head marked",
+   "name": "10d the flat roof at y 24 with 2 of cover, and a lip 3 deep over each entry",
    "file": "step-14.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10e the wool room in the end wall: its own bedrock box, its door the lane's width",
+   "file": "step-15.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10f the flights: the attackers' from the forecourt, the defenders' from their flat place, the ramp from the spawn's level",
+   "file": "step-16.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "10g the ground lofted against the hidden faces, and the cheek walls beside the defenders' flight",
+   "file": "step-17.bin.gz",
+   "kind": "ground"
+  },
+  {
+   "name": "11 the spawn, the monument, each flight's head and the wool's place marked",
+   "file": "step-18.bin.gz",
    "kind": "marks"
   },
   {
    "name": "12 the bare ground the build stands on",
-   "file": "step-15.bin.gz",
+   "file": "step-19.bin.gz",
    "kind": "ground"
   }
  ],
- "version": "7: the main road ends on the spawn's ground, road 2 on the monument's plate; block 36 at y 0 under the lane and the room"
+ "version": "8: the section rebuilt to the geometry the author settled on 4 December"
 }

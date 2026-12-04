@@ -1,33 +1,36 @@
-"""The destroy-the-monument and capture-the-wool hybrid with its wool section as a structure: round 4's land, a
-marked stair down from the end of a road, a void gap across the section's start, a lane 9 wide floating between
-two voids, the wool room at its end, and the whole section walled and roofed in bedrock under dead ground.
+"""The destroy-the-monument and capture-the-wool hybrid with its wool section as a structure designed before the
+ground round it: a flat-roofed bedrock box under dead ground, entered by the attackers' flight from a forecourt at
+its north face and by the defenders' flight from a flat place on its east side, a 9-wide lane solid down to the
+bottom with void beside it, and the wool room in the end wall.
 
     python map_hybrid_r5.py [--handover <dir>] [--version <line>]
         # writes boards/map-hybrid-r5.json, renders/maps/hybrid-r5/ (the per-step maps, the pictures, checks.txt)
         # and the hand-over to the studio's build in handover/map-hybrid-r5/ (and <dir> when given)
 
-The board is round 4 of `map_hybrid.py` (`board(4)`) less its cave, its boxes and the hall's painted path, with
-the west road branch ending at the stair's head and the section given to the stepwise build as one held space
-(`spaces`, kind `hall`): its footprint is held solid to its roof, the mesh covers it, and step 7e carves it with
-its gate and its voids (`hole` openings). What the package has no key for is done here as steps of its own, after
-7e, on the drawn half:
+The land is round 4 of `map_hybrid.py` less its cave, its boxes and its side roads, with the flats the section
+needs (the forecourt at y 14, the defenders' flat place at y 17, the spawn's level at y 24) and one main road that
+keeps east of the section. Only the section's floor is drawn (`PLAN`); `pgmvox.ground.stepwise.section` derives
+the rest from it and lays it as steps of their own after the package's last step, on the drawn half:
 
-    10a  the section's height: the roof follows the ground, two blocks under it, and the inside is cut up to it
-    10b  the lane and the room floating: 4 blocks of floor, block 36 at the bottom, void under them
-    10c  the two stairs, cut open to the sky: down from the road's end to the gate, up from the room's east gate
-    10d  the bedrock box: the wall's middle ring and the roof bedrock, two rings of fill inside, cover outside
+    10a  the floor: the block the outline stands for, the lane, the landing and the crossing cut into it
+    10b  the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings
+    10c  the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face
+    10d  the roof at y 24 with 2 of cover, and a lip 3 deep over each entry
+    10e  the wool room in the end wall: its own bedrock box, its door the lane's width
+    10f  the flights: the attackers' down from the forecourt, the defenders' down from their flat place, the ramp
+         from the spawn's level down onto that flat place
+    10g  the ground outside lofted against the hidden faces, and the cheek walls beside the defenders' flight
 
-The section, in the drawn half (team red), floor block y 10 (a player stands at 11):
+The section, in the drawn half (team red), a floor's height the top block a player stands on:
 
-    the stair      x -19..-11 from a landing at z 30 (y 10) up to the ground at the road's end, about z 25
-    the gate       south wall, x -19..-11, z 31..35, 6 high
-    the void gap   x -30..-11, z 36..39: across the whole first arm, 4 long, a build zone
-    the lane       9 wide: its first leg x -27..-11, z 40..48, west to the corner at x -27..-19; its second leg
-                   x -27..-19, z 49..76, north; void 3 wide beside both legs
-    the wool room  x -30..-16, z 77..91 (15 by 15): the lane's mouth on its south, a gate on its east
-    the gate 2     east wall, x -15..-11, z 86..90, 4 high
-    the stair 2    z 86..90 from a landing at x -10 (y 10) east up to the ground below the spawn
-    the box        walls 5 rings round the inside: fill, fill, bedrock, cover, cover
+    the attackers' flight  x -27..-14, z 20..33, y 14 at its head down to 8, steps 2 deep; the landing x -27..-14,
+                           z 34..43 at y 7; the wide void beside it x -13..-6, z 20..46
+    the lane               x -27..-19, z 44..80: y 7 to z 49, a block up every 2 rows over z 50..55, y 10 from z 56
+    the defenders' flight  x 1 down to -12, z 62..70, y 17 at its head down to 11, steps 2 deep, then the crossing
+                           x -18..-13 over the east void at y 10, onto the lane 11 blocks north of the room
+    the wool room          x -27..-19, z 84..92, floor 10, 6 clear; its door z 81..83 through the end wall
+    the roof               underside y 24 over every roofed column, cover y 25..26; lips y 21..23
+    the west openings      x -37..-31, z 44..52 and z 62..70, the pillar between them on a bedrock core
 """
 from __future__ import annotations
 
@@ -49,40 +52,64 @@ HANDOVER = os.path.join(HERE, "..", "handover")
 from pgmvox.ground import arceon as A  # noqa: E402
 from pgmvox.ground import stepwise as SW  # noqa: E402
 from pgmvox.ground.stepwise import handover as HO  # noqa: E402
-from pgmvox.ground.stepwise import spaces as SP  # noqa: E402
-from pgmvox.ground.stepwise.board import STAGE_ID, blocks_of  # noqa: E402
+from pgmvox.ground.stepwise.board import blocks_of  # noqa: E402
 from pgmvox.ground.stepwise.maps import top_map  # noqa: E402
+from pgmvox.ground.stepwise.section import BEDROCK, Section  # noqa: E402
 from pgmvox.read import render as RR  # noqa: E402
 from pgmvox.read.walk import MoveRules, walk  # noqa: E402
 
 import map_hybrid as MH  # noqa: E402
 
 NAME = "map-hybrid-r5"
-L = 10                                   # the section's floor block; a player stands at L + 1
-CLEAR = 13                               # the clear height over the lane, at the least
-ARMS = (dict(x=(-30, -11), z=(36, 51)),  # the section's inside, inclusive: the first leg's arm, east-west
-        dict(x=(-30, -16), z=(36, 91)))  # and the second's with the room, north
-INSIDE = dict(x=(-30, -11), z=(36, 91))  # the inside's bounds
-LANE_A = dict(x=(-27, -11), z=(40, 48))  # the lane's first leg, from over the gap west to the corner
-LANE_B = dict(x=(-27, -19), z=(40, 76))  # its second, from the corner north to the room
-LANES = (LANE_A, LANE_B)
-LANE = LANE_B
-GAP = dict(x=(-30, -11), z=(36, 39))     # the void gap between the gate and the lane, across the whole arm
-VOIDS = (dict(x=(-30, -28), z=(40, 76), why="the void west of the lane"),
-         dict(x=(-18, -11), z=(49, 51), why="the void north of the lane's first leg"),
-         dict(x=(-18, -16), z=(52, 76), why="the void east of the lane's second leg"))
-ROOM = dict(x=(-30, -16), z=(77, 91))
-GATE = dict(x=(-19, -11), z=(31, 35), height=6)
-STAIR = dict(x=(-19, -11), foot=30)      # the landing's row, in front of the gate's cut
-INSIDE_POLY = [[-30, 36], [-10, 36], [-10, 52], [-15, 52], [-15, 92], [-30, 92]]
-GATE2 = dict(x=(-15, -11), z=(86, 90), height=4)   # the room's second way in, on its east side
-STAIR2 = dict(z=(86, 90), foot=-10)      # its landing's column; it climbs east toward the spawn
-GATES = (GATE, GATE2)
-RINGS = ("fill", "fill", "bedrock", "cover", "cover")
-SLAB = 4                                 # the lane's and the room's floor, blocks thick
-COVER = 2                                # ground over the roof
-BEDROCK, UNBREAKABLE = 1, 2              # the extra layer's codes
-MID_BUILD = (-16, 15)                    # the build zone's x over the gap between the teams: the middle third
+
+
+def R(x0, x1, z0, z1, **kw):
+    return dict(x=(x0, x1), z=(z0, z1), **kw)
+
+
+ROOF = 24
+COVER = 2
+PLAN = dict(
+    roof=ROOF, cover=COVER, ground=27, void=3, fill=2, bed=1, lip=3,
+    floor=[R(-27, -14, 34, 43, y=7, kind="landing", name="the landing inside the attackers' entry"),
+           R(-27, -19, 44, 49, y=7, kind="run", name="the lane, low"),
+           R(-27, -19, 50, 55, y=dict(along="z", **{"from": 50}, y=8, step=1, deep=2), kind="run",
+             name="the lane's one change, 3 up"),
+           R(-27, -19, 56, 80, y=10, kind="run", name="the lane, high"),
+           R(-18, -13, 62, 70, y=10, kind="cross", name="the crossing over the east void"),
+           R(-27, -14, 20, 33, y=dict(along="z", **{"from": 20}, y=14, step=-1, deep=2), kind="flight",
+             name="the attackers' flight"),
+           R(-12, 1, 62, 70, y=dict(along="x", **{"from": 1}, sign=-1, y=17, step=-1, deep=2), kind="flight",
+             name="the defenders' flight")],
+    no_void=[R(-37, 36, 81, 97, why="the end wall and the room"),
+             R(-37, 36, 0, 33, why="none across the attackers' entry"),
+             R(-37, -28, 0, 43, why="none on the edge side of the attackers' flight")],
+    void_add=[R(-13, -6, 20, 46, why="the wide gap east of the attackers' flight, running into the inside void")],
+    openings=[R(-37, -31, 44, 52, why="the west opening on the lane's corner"),
+              R(-37, -31, 62, 70, why="the west opening in line with the defenders' flight")],
+    keep=[R(-37, 36, 31, 80)], keep_not=[R(-9, 36, 50, 97)],
+    cores=[R(-37, -34, 56, 58, why="the pillar's core")],
+    room=R(-27, -19, 84, 92, floor=10, clear=6, door=R(-27, -19, 81, 83)),
+    lips=[R(-27, -14, 31, 33, why="over the attackers' entry"), R(-12, -10, 62, 70, why="over the defenders' entry")])
+RAMP = R(2, 10, 74, 87, y=dict(along="z", **{"from": 87}, sign=-1, y=24, step=-1, deep=2),
+         name="the ramp from the spawn's level down onto the defenders' flat place")
+CHEEKS = [R(-9, 1, 59, 61, along="x", face=-10, head=1, face_y=27, head_y=17),
+          R(-9, 1, 71, 73, along="x", face=-10, head=1, face_y=27, head_y=17)]
+RISE = 27                                   # the outside ground against the hidden faces
+FRONT = R(-37, -2, 0, 30)                   # the attackers' face reads as a wall: no ground lofted in front of it
+ENTRIES = (dict(name="the attackers' entry", wall=R(-27, -14, 31, 33), across="x", y=None),
+           dict(name="the defenders' entry", wall=R(-12, -10, 62, 70), across="z", y=None))
+FLIGHTS = (dict(name="the attackers' flight", r=R(-27, -14, 20, 33), along="z"),
+           dict(name="the defenders' flight", r=R(-12, 1, 62, 70), along="x"),
+           dict(name="the ramp to the defenders' flat place", r=RAMP, along="z"))
+LANE = R(-27, -19, 44, 80)
+ROOM = PLAN["room"]
+WOOL = (-23, 11, 90)                        # the wool, on the room's floor toward its back wall
+SPAWN = (22, 89, 24)                        # x, z, ground
+MONUMENT = (22, 48, 20)
+SPAWN_CLAIM = R(SPAWN[0] - 3, SPAWN[0] + 5, SPAWN[1] - 3, SPAWN[1] + 5)   # the studio's protection round its hall
+PLATE = R(MONUMENT[0] - 2, MONUMENT[0] + 2, MONUMENT[1] - 2, MONUMENT[1] + 2)
+MID_BUILD = (-16, 15)                       # the build zone's x over the gap between the teams: the middle third
 
 
 def _poly(r):
@@ -90,234 +117,67 @@ def _poly(r):
     return [[x0, z0], [x1 + 1, z0], [x1 + 1, z1 + 1], [x0, z1 + 1]]
 
 
+FLATS = [dict(name="forecourt", outline=_poly(R(-36, -4, 9, 19)), base=14,
+              notes="in front of the north face; the attackers' flight starts at its south edge"),
+         dict(name="forecourt west", outline=_poly(R(-36, -28, 20, 30)), base=14,
+              notes="the forecourt beside the flight to the map's edge, so the edge side has no strip"),
+         dict(name="defenders' flat place", outline=_poly(R(2, 11, 59, 73)), base=17,
+              notes="at the head of the defenders' flight; the wall at its east end drops from the spawn's level"),
+         dict(name="spawn's level", outline=_poly(R(12, 21, 57, 88)), base=24,
+              notes="the top of the wall east of the defenders' flat place, the main road along it"),
+         dict(name="ramp head", outline=_poly(R(2, 11, 88, 90)), base=24,
+              notes="the spawn's level at the head of the ramp")]
+ROAD = [[-0.5, 12, 9], [4, 13, 18], [10, 15, 28], [12, 17, 38], [12, 19, 47], [13, 22, 56], [15, 24, 63],
+        [16, 24, 72], [17, 24, 80], [20, 24, 88]]
+PAINTED = [dict(notes="from the main road to the head of the attackers' flight, across the forecourt",
+                knots=[[2, 13, 15], [-6, 14, 14], [-16, 14, 14], [-20, 14, 19]]),
+           dict(notes="from the main road onto the monument's plate", knots=[[12, 19, 48], [16, 20, 48], [20, 20, 48]]),
+           dict(notes="from the spawn to the head of the ramp down to the defenders' flat place",
+                knots=[[20, 24, 90], [12, 24, 89], [6, 24, 89], [6, 24, 88]])]
+
+
 def board():
     b = MH.board(4)
     b["name"] = NAME
-    b["notes"] = ("A DTM + CTW hybrid half, half turn, round 4's land; the wool reached by a marked stair, a void gap, "
-                  "a lane floating between voids and a room, walled and roofed in bedrock.")
+    b["notes"] = ("A DTM + CTW hybrid half, half turn, round 4's land; the wool in a flat-roofed bedrock section "
+                  "under dead ground, entered by an attackers' flight from a forecourt and a defenders' flight from "
+                  "a flat place on its east side.")
     b.pop("caves")
     b["boxes"] = []
-    b["painted"] = []
+    b["spaces"] = []
+    b["painted"] = copy.deepcopy(PAINTED)
     main = copy.deepcopy(b["roads"][0])
-    main["notes"] = "the main path, from the land's edge at the gap onto the spawn's flat"
-    main["knots"].append([11, 24, 88])                       # its end on the spawn's claimed ground
-    b["roads"] = [
-        main,
-        {"notes": "east, onto the monument's plate", "knots": [[-2, 15, 40], [6, 16, 44], [18, 16, 48]]},
-        {"notes": "west, from the main path to the head of the stair down to the wool section",
-         "knots": [[2, 13, 24], [-6, 14, 22], [-15, 15, 23]]}]
-    b["flats"] = [F for F in b["flats"] if F["name"] in ("spawn", "monument")]
+    main["notes"] = "the main road, from the land's edge at the gap along the top of the wall onto the spawn's flat"
+    main["knots"] = copy.deepcopy(ROAD)
+    b["roads"] = [main]
+    b["places"] = {"spawn": [SPAWN[0], SPAWN[1], SPAWN[2]], "monument": [MONUMENT[0], MONUMENT[1], MONUMENT[2]],
+                   "wool slot": [SPAWN[0] - 5, SPAWN[1] + 1, SPAWN[2]]}
+    b["flats"] = [MH.disc("spawn", SPAWN[0], SPAWN[1], SPAWN[2], 6, turn=10, rim=1),
+                  MH.disc("monument", MONUMENT[0], MONUMENT[1], MONUMENT[2], 7, turn=-20)] + copy.deepcopy(FLATS)
     b["crests"] = [c for c in b["crests"] if "east ridge" in c["notes"]] + [
         {"notes": "the west mountain's back, beside the room", "points": [[-46, 86, 46], [-40, 84, 42],
                                                                          [-37, 82, 38]]}]
-    holes = [dict(kind="hole", outline=_poly(GAP), why="the void gap")] + [
-        dict(kind="hole", outline=_poly(v), why=v["why"]) for v in VOIDS]
-    b["spaces"] = [{"name": "wool section", "kind": "hall",
-                    "notes": "the lane, its voids, the gap and the room as one space; walls 5 rings",
-                    "outline": INSIDE_POLY, "floor": L, "height": CLEAR, "cover": COVER, "wall": len(RINGS),
-                    "openings": [dict(kind="gate", side=0, at=5.5, width=9, height=GATE["height"], depth=0,
-                                      why="the gate from the stair"),
-                                 dict(kind="gate", side=3, at=16.5, width=5, height=GATE2["height"], depth=0,
-                                      why="the room's second gate, from the stair up to the spawn's side")] + holes}]
     return b
 
 
-# ---- the steps after 7e, on the drawn half ---------------------------------------------------------------------
-def _rings(V):
-    """Each column's ring round the inside (1 .. 5), 0 inside, -1 beyond: a square ring, as the space's wall."""
-    I, K = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
-    d = dist(I, K)
-    d[d > len(RINGS)] = -1
-    return d
-
-
-def dist(x, z):
-    """The square distance of a column (or arrays of them) from the inside: 0 inside."""
-    out = None
-    for r in ARMS:
-        dx = np.maximum(r["x"][0] - np.asarray(x), np.asarray(x) - r["x"][1])
-        dz = np.maximum(r["z"][0] - np.asarray(z), np.asarray(z) - r["z"][1])
-        d = np.maximum(np.maximum(dx, dz), 0)
-        out = d if out is None else np.minimum(out, d)
-    return out
-
-
-def _gate_cut(V):
-    """Each column's gate cut as (lo, hi) heights open in the wall, or None: a mask and the heights."""
-    m = np.zeros((V.nx, V.nz), np.int16)
-    for G in GATES:
-        m[_box(V, G)] = G["height"]
-    return m
-
-
-def _box(V, r):
-    m = np.zeros((V.nx, V.nz), bool)
-    m[r["x"][0] - V.x0:r["x"][1] - V.x0 + 1, r["z"][0] - V.z0:r["z"][1] - V.z0 + 1] = True
-    return m
-
-
-def _top(a):
-    g = np.isin(a, [A.TERRAIN, A.PATH, A.STONE])
-    return np.where(g.any(axis=1), a.shape[1] - 1 - np.argmax(g[:, ::-1, :], axis=1), -1)
-
-
-def roofs(V):
-    """Each column of the inside and its fill and bedrock rings: its roof block, two under the ground, never under
-    L + CLEAR + 1."""
-    from scipy import ndimage as ndi
-    ring = _rings(V)
-    top = _top(V.a)
-    roof = np.maximum(top - COVER, L + CLEAR + 1)
-    roof[ring != 0] = -1
-    wall = ndi.grey_dilation(roof, size=(7, 7))             # a wall stands as high as the inside it closes
-    roof = np.where((ring >= 1) & (ring <= 3), np.maximum(wall, L + CLEAR + 1), roof)
-    roof[(ring < 0) | (ring > 3)] = -1
-    return roof
-
-
-def outer_cover(V, st, roof):
-    """The two rings outside the bedrock raised to a block over its roof, so its outer face is under ground."""
-    from scipy import ndimage as ndi
-    ring = _rings(V)
-    want = ndi.grey_dilation(np.where(ring == 3, roof, -1), size=(5, 5)) + 1
-    laid = 0
-    gate = _gate_cut(V)
-    for i, k in np.argwhere((ring >= 4) & (want > 0)):
-        col = V.a[i, :, k]
-        short = col[:want[i, k] + 1] == A.AIR
-        short[:1] = False
-        if gate[i, k]:                                       # the gate's cut stays open
-            short[L + 1:L + 1 + gate[i, k]] = False
-        laid += int(short.sum())
-        col[:want[i, k] + 1][short] = A.TERRAIN
-        st[i, :want[i, k] + 1, k][short] = STAGE_ID["space"]
-    return laid
-
-
-def step_height(V, st):
-    """10a: the ground over the section brought to exactly COVER over a roof that follows it, and the inside cut
-    up to the roof. Returns (blocks cut, blocks laid)."""
-    ring = _rings(V)
-    roof = roofs(V)
-    cut = laid = 0
-    for i, k in np.argwhere(roof >= 0):
-        r = roof[i, k]
-        col = V.a[i, :, k]
-        want = r + COVER
-        above = col[want + 1:] != A.AIR
-        cut += int(above.sum())
-        col[want + 1:] = A.AIR
-        short = col[r + 1:want + 1] == A.AIR
-        laid += int(short.sum())
-        col[r + 1:want + 1][short] = A.TERRAIN
-        st[i, r + 1:want + 1, k][short] = STAGE_ID["space"]
-        if ring[i, k] == 0:                                  # the inside: air from the carved top to under the roof
-            n = int((col[L + CLEAR + 1:r] != A.AIR).sum())
-            col[L + CLEAR + 1:r] = A.AIR
-            st[i, L + CLEAR + 1:r, k] = 0
-            cut += n
-    laid += outer_cover(V, st, roof)
-    st[V.a == A.AIR] = 0
-    return cut, laid
-
-
-def step_floating(V, st, extra):
-    """10b: the lane's and the room's floor SLAB thick, void under it, and block 36 at y 0 under every floor column,
-    which PGM keeps as the mark that the column is ground; the rest of the inside void to the bottom with no mark.
-    Returns (floor columns, block-36 blocks)."""
-    inside = _rings(V) == 0
-    floor = _box(V, LANE_A) | _box(V, LANE_B) | _box(V, ROOM)
-    for i, k in np.argwhere(inside):
-        col = V.a[i, :, k]
-        col[:L + 1] = A.AIR
-        st[i, :L + 1, k] = 0
-        if floor[i, k]:
-            col[L - SLAB + 1:L + 1] = A.TERRAIN
-            st[i, L - SLAB + 1:L + 1, k] = STAGE_ID["space"]
-            extra[i, 0, k] = UNBREAKABLE
-    return int(floor.sum()), int((extra == UNBREAKABLE).sum())
-
-
-def step_stair(V, st):
-    """10c: the stair from a landing at the gate's floor, in front of its cut, up to the ground, a block up a row,
-    9 wide, cut open to the sky; the trench's sides are the ground. Returns the rows and the head's (z, y)."""
-    x0, x1 = STAIR["x"]
-    z, y = STAIR["foot"], L
-    top = _top(V.a)
-    rows = []
-    while True:
-        i0, i1 = x0 - V.x0, x1 - V.x0 + 1
-        k = z - V.z0
-        ground = int(np.median(top[i0:i1, k]))
-        V.a[i0:i1, :y + 1, k] = np.where(V.a[i0:i1, :y + 1, k] == A.AIR, A.TERRAIN, V.a[i0:i1, :y + 1, k])
-        st[i0:i1, :y + 1, k][st[i0:i1, :y + 1, k] == 0] = STAGE_ID["stair"]
-        V.a[i0:i1, y + 1:, k] = A.AIR
-        st[i0:i1, y + 1:, k] = 0
-        rows.append((z, y))
-        if y >= ground:
-            break
-        z, y = z - 1, y + 1
-    return rows
-
-
-def step_stair2(V, st):
-    """10c, the second stair: from a landing at the room's floor in front of its east gate, a block up a column
-    eastward until it meets the ground, 5 wide, open to the sky. Returns the columns as (x, y)."""
-    z0, z1 = STAIR2["z"]
-    x, y = STAIR2["foot"], L
-    top = _top(V.a)
-    cols = []
-    while True:
-        i = x - V.x0
-        k0, k1 = z0 - V.z0, z1 - V.z0 + 1
-        ground = int(np.median(top[i, k0:k1]))
-        V.a[i, :y + 1, k0:k1] = np.where(V.a[i, :y + 1, k0:k1] == A.AIR, A.TERRAIN, V.a[i, :y + 1, k0:k1])
-        st[i, :y + 1, k0:k1][st[i, :y + 1, k0:k1] == 0] = STAGE_ID["stair"]
-        V.a[i, y + 1:, k0:k1] = A.AIR
-        st[i, y + 1:, k0:k1] = 0
-        cols.append((x, y))
-        if y >= ground:
-            break
-        x, y = x + 1, y + 1
-    return cols
-
-
-def step_bedrock(V, st, extra):
-    """10d: the bedrock box. The middle ring of the wall bedrock from y 1 to its roof, the roof bedrock over the
-    inside and the two fill rings, the fill rings stone to their roofs; the gate's cut left open. Returns the
-    bedrock count."""
-    ring = _rings(V)
-    roof = roofs(V)
-    gate = _gate_cut(V)
-    for i, k in np.argwhere((ring >= 0) & (ring <= 3)):
-        r = roof[i, k]
-        col = V.a[i, :, k]
-        if ring[i, k] in (1, 2, 3):                          # the wall: solid from 1 to the roof, bar the gate's cut
-            keep = np.zeros(V.ny, bool)
-            if gate[i, k]:
-                keep[L + 1:L + 1 + gate[i, k]] = True
-            fill = (np.arange(V.ny) >= 1) & (np.arange(V.ny) <= r) & ~keep
-            col[fill & (col == A.AIR)] = A.TERRAIN
-            st[i, :, k][fill & (st[i, :, k] == 0)] = STAGE_ID["space"]
-            if ring[i, k] == 3:
-                extra[i, 1:r + 1, k][fill[1:r + 1]] = BEDROCK
-            else:
-                extra[i, r, k] = BEDROCK
-        else:
-            col[r] = A.TERRAIN
-            extra[i, r, k] = BEDROCK
-    return int((extra == BEDROCK).sum())
-
-
 # ---- the world blocks of a step --------------------------------------------------------------------------------
-def coloured(built, a, st, extra):
+PART_COLOUR = {1: (35, 5), 2: (35, 12), 3: (35, 13), 4: (35, 2), 5: (35, 4)}   # floor, fill, ground over, lip, room
+
+
+def coloured(built, a, st, extra, parts=None):
+    """A step's blocks in its stages' colours, bedrock as bedrock; with `parts` (`Section.parts`), the section's
+    floor lime, its fill brown, the ground over its roof green, its lips magenta and the room's floor yellow."""
     wa, _x, _z = HO._whole(built, a)
     ws, _x, _z = HO._whole(built, st)
     we, _x, _z = HO._whole(built, extra)
     ids, dat = blocks_of(wa, ws, water=True)
     ids[:, 0, :][wa[:, 0, :] == A.AIR] = 0
+    if parts is not None:
+        wp, _x, _z = HO._whole(built, parts)
+        for code, (bid, d) in PART_COLOUR.items():
+            m = (wp == code) & (ids != 0)
+            ids[m], dat[m] = bid, d
     ids[we == BEDROCK], dat[we == BEDROCK] = 7, 0
-    ids[we == UNBREAKABLE], dat[we == UNBREAKABLE] = 36, 0
     return ids, dat
 
 
@@ -326,37 +186,33 @@ def bare(built, a, extra):
     we, _x, _z = HO._whole(built, extra)
     ids, dat = HO.bare(wa)
     ids[we == BEDROCK] = 7
-    ids[we == UNBREAKABLE] = 36
     return ids, dat
 
 
-def place_marks(built, ids, dat, st_rows, cols2=()):
-    """1b: the wool section's places marked at their heights in wool over the first step's blocks: the box's
-    outline (white), the gap (black), the lane (lime), its voids (light blue), the room (yellow), the stair
-    (orange), the gate (red). Both halves."""
+def _images(built, x, z):
+    return [(x, z)] + [tuple(map(int, p)) for p in built.sym.images_of(x, z)]
+
+
+def place_marks(built, ids, dat, sec):
+    """1b: the section's plan marked in wool over the first step's blocks, both halves: floor lime at its height,
+    flights orange, void light blue, fill brown and bedrock black at the floor's height, the room yellow, the lips
+    magenta and the roof's outline white at the roof's height."""
     out_i, out_d = ids.copy(), dat.copy()
-    S = built.sym
+    x0, z0 = HO.origin_of(built)
     marks = []
-    (ix0, ix1), (iz0, iz1) = INSIDE["x"], INSIDE["z"]
-    n = len(RINGS)
-    for x in range(ix0 - n, ix1 + n + 1):
-        for z in range(iz0 - n, iz1 + n + 1):
-            if dist(x, z) == n:
-                marks.append((x, L + CLEAR + 1, z, 0))
-    for r, colour in ([(v, 3) for v in VOIDS] + [(GAP, 15), (LANE_A, 5), (LANE_B, 5), (ROOM, 4),
-                      (dict(x=GATE["x"], z=GATE["z"]), 14), (dict(x=GATE2["x"], z=GATE2["z"]), 14)]):
-        for x in range(r["x"][0], r["x"][1] + 1):
-            for z in range(r["z"][0], r["z"][1] + 1):
-                marks.append((x, L, z, colour))
-    for z, y in st_rows:
-        for x in range(STAIR["x"][0], STAIR["x"][1] + 1):
-            marks.append((x, y, z, 1))
-    for x, y in cols2:
-        for z in range(STAIR2["z"][0], STAIR2["z"][1] + 1):
-            marks.append((x, y, z, 1))
+    for (x, z) in sec.xz(sec.floor):
+        marks.append((x, int(sec.H[x - sec.x0, z - sec.z0]), z, 1 if sec.flight[x - sec.x0, z - sec.z0] else 5))
+    for m, c, y in ((sec.void, 3, 7), (sec.fill, 12, 7), (sec.bed, 15, 7), (sec.end_fill, 12, 10),
+                    (sec.end_bed, 15, 10), (sec.room_bed, 15, 10), (sec.room, 4, 10), (sec.door, 4, 10)):
+        marks += [(x, y, z, c) for x, z in sec.xz(m)]
+    for lip in sec.lips:
+        marks += [(x, ROOF - 1, z, 2) for x, z in sec.xz(lip)]
+    edge = sec.roofed & ~np.pad(sec.roofed, 1)[2:, 1:-1] | sec.roofed & ~np.pad(sec.roofed, 1)[:-2, 1:-1] | \
+        sec.roofed & ~np.pad(sec.roofed, 1)[1:-1, 2:] | sec.roofed & ~np.pad(sec.roofed, 1)[1:-1, :-2]
+    marks += [(x, ROOF, z, 0) for x, z in sec.xz(edge)]
     for x, y, z, c in marks:
-        for px, pz in [(x, z)] + ([tuple(map(int, p)) for p in S.images_of(x, z)] if S else []):
-            i, k = px - HO.origin_of(built)[0], pz - HO.origin_of(built)[1]
+        for px, pz in _images(built, x, z):
+            i, k = px - x0, pz - z0
             if 0 <= i < ids.shape[0] and 0 <= k < ids.shape[2]:
                 out_i[i, y, k], out_d[i, y, k] = 35, c
     return out_i, out_d
@@ -365,10 +221,9 @@ def place_marks(built, ids, dat, st_rows, cols2=()):
 def clicks(built, ids, dat, marks):
     """A step's clicks as wool blocks a block over the height they state, both halves: a flat's frame points pink,
     the first pass's road-edge clicks white and far clicks yellow, a crest's points light grey, the mesh's points
-    orange. The pictures draw the same marks as lines on the step's map."""
+    orange."""
     x0, z0 = HO.origin_of(built)
     bx0, bz0 = built.board["box"]["x"][0], built.board["box"]["z"][0]
-    S = built.sym
     pts = []
     for kind, *rest in marks:
         if kind == "pink":
@@ -383,313 +238,261 @@ def clicks(built, ids, dat, marks):
     out_i, out_d = ids.copy(), dat.copy()
     for x, y, z, c in pts:
         xi, zi, yi = int(np.floor(x)), int(np.floor(z)), int(round(y)) + 1
-        for px, pz in [(xi, zi)] + ([tuple(map(int, q)) for q in S.images_of(xi, zi)] if S else []):
+        for px, pz in _images(built, xi, zi):
             i, k = px - x0, pz - z0
             if 0 <= i < ids.shape[0] and 0 <= k < ids.shape[2] and 0 < yi < ids.shape[1]:
                 out_i[i, yi, k], out_d[i, yi, k] = 35, c
     return out_i, out_d
 
 
-def entrance_marks(built, ids, dat, head, head2):
-    """11: each stair's head marked with a line of gold on the ground across it, both halves, over the markers."""
+def head_marks(built, ids, dat):
+    """11: a line of gold across each flight's head on the ground beyond it, and the wool's place as a red wool
+    block on the room's floor with a gold block under it, both halves."""
     out_i, out_d = ids.copy(), dat.copy()
-    z, y = head
     x0, z0 = HO.origin_of(built)
-    S = built.sym
-    line = [(x, z - 1) for x in range(STAIR["x"][0] - 1, STAIR["x"][1] + 2)]
-    line += [(head2[0] + 1, zz) for zz in range(STAIR2["z"][0] - 1, STAIR2["z"][1] + 2)]
-    for x, zz in line:
-        if True:
-            for px, pz in [(x, zz)] + ([tuple(map(int, p)) for p in S.images_of(x, zz)] if S else []):
-                i, k = px - x0, pz - z0
-                col = ids[i, :, k]
-                g = np.nonzero(col)[0]
-                if len(g):
-                    out_i[i, g.max() + 1, k], out_d[i, g.max() + 1, k] = 41, 0
+    line = [(x, 19) for x in range(-27, -13)] + [(2, z) for z in range(62, 71)] + [(x, 88) for x in range(2, 11)]
+    for x, z in line:
+        for px, pz in _images(built, x, z):
+            i, k = px - x0, pz - z0
+            g = np.nonzero(ids[i, :, k])[0]
+            if len(g):
+                out_i[i, g.max() + 1, k], out_d[i, g.max() + 1, k] = 41, 0
+    wx, wy, wz = WOOL
+    for px, pz in _images(built, wx, wz):
+        out_i[px - x0, wy, pz - z0], out_d[px - x0, wy, pz - z0] = 35, 14
+        out_i[px - x0, wy - 1, pz - z0], out_d[px - x0, wy - 1, pz - z0] = 41, 0
     return out_i, out_d
 
 
 # ---- the checks, by numbers ------------------------------------------------------------------------------------
-def checks(built, ids, rows):
-    """The section read on the bare ground (both halves, world ids): the lane's clear height and width, the void
-    beside it, the box's closure from the sky, the cover over the roof, the walks."""
+def checks(built, ids, sec):
+    """The section read off the bare ground (both halves, world ids), each with the coordinates of its worst case."""
     lines = []
     x0, z0 = HO.origin_of(built)
     air = ids == 0
-    solid = ~air
 
-    def I(x):
-        return x - x0
+    def col(x, z):
+        return ids[x - x0, :, z - z0]
 
-    def K(z):
-        return z - z0
-    # the lane, leg by leg: clear height over every column, standable floor across every row, void beside it
-    legs = (("first leg, east-west", LANE_A, "x", range(LANE_A["x"][0] + 9, LANE_A["x"][1] + 1)),
-            ("second leg, north", LANE_B, "z", range(LANE_A["z"][1] + 1, LANE_B["z"][1] + 1)))
-    hs = []
-    for x in range(LANE_A["x"][0], LANE_A["x"][1] + 1):
-        for z in range(LANE_B["z"][0], LANE_B["z"][1] + 1):
-            if not any(r["x"][0] <= x <= r["x"][1] and r["z"][0] <= z <= r["z"][1] for r in LANES):
-                continue
-            col = ids[I(x), :, K(z)]
-            above = np.nonzero(col[L + 1:])[0]
-            hs.append(int(above[0]) if len(above) else ids.shape[1] - L - 1)
-    lines.append(f"the lane, {len(hs)} floor columns: clear height over the floor least {min(hs)}, median "
-                 f"{int(np.median(hs))}, most {max(hs)} (wanted at least {CLEAR})")
-    for name, lane, axis, rows_ in legs:
-        widths, short, n_side = [], [], 0
-        across = "z" if axis == "x" else "x"
-        lo, hi = lane[across]
-        for u in rows_:
+    def step_of(x, z):
+        """A flight's step: the block under the first air up from the bottom."""
+        return int(np.argmax(col(x, z) == 0)) - 1
+
+    def surface(x, z, below=ROOF):
+        c = col(x, z)[:below]
+        s = np.nonzero(c)[0]
+        return int(s.max()) if len(s) else -1
+    # every entry's width at the wall line: columns standable at the floor's height across it, and void across it
+    for E in ENTRIES:
+        r = E["wall"]
+        rows = range(r["z"][0], r["z"][1] + 1) if E["across"] == "x" else range(r["x"][0], r["x"][1] + 1)
+        ws, voids = [], []
+        for u in rows:
             w = 0
-            for v in range(lo - 3, hi + 4):
-                x, z = (u, v) if axis == "x" else (v, u)
-                col = ids[I(x), :, K(z)]
-                if col[L] != 0 and col[L + 1] == 0:
+            span = range(r["x"][0] - 3, r["x"][1] + 4) if E["across"] == "x" else range(r["z"][0] - 3, r["z"][1] + 4)
+            for v in span:
+                x, z = (v, u) if E["across"] == "x" else (u, v)
+                c = col(x, z)
+                s = surface(x, z, ROOF - 3)
+                inside = (r["x"][0] <= x <= r["x"][1]) and (r["z"][0] <= z <= r["z"][1])
+                if s > 0 and c[s + 1] == 0 and c[s + 2] == 0 and inside:
                     w += 1
-                if v < lo or v > hi:
-                    n_side += 1
-                    if not air[I(x), :L + CLEAR, K(z)].all():
-                        short.append((x, z))
-            widths.append(w)
-        lines.append(f"the lane's {name}, {len(rows_)} rows across {across} {lo}..{hi}: floor width least {min(widths)}, "
-                     f"most {max(widths)} (wanted 9); void beside it: {n_side - len(short)} of {n_side} side columns "
-                     f"(3 each side) air from y 0 to {L + CLEAR - 1}" + (f"; not at {short[:6]}" if short else ""))
-    floors = [(x, z) for r in (LANE_A, LANE_B, ROOM) for x in range(r["x"][0], r["x"][1] + 1)
-              for z in range(r["z"][0], r["z"][1] + 1)]
-    floors = sorted(set(floors))
-    bad = [(x, z) for x, z in floors
-           if not (ids[I(x), 0, K(z)] == 36 and air[I(x), 1:L - SLAB + 1, K(z)].all()
-                   and (ids[I(x), L - SLAB + 1:L + 1, K(z)] == 1).all())]
-    lines.append(f"under the lane and the room, {len(floors)} floor columns: block 36 at y 0, air from 1 to "
-                 f"{L - SLAB}, the floor {L - SLAB + 1}..{L} stone in "
-                 + (f"every one" if not bad else f"all but {len(bad)}, e.g. {bad[:6]}"))
-    m36 = ids == 36
-    lines.append(f"block 36 on the whole board: {int(m36.sum())} blocks, {int(m36[:, 1:, :].sum())} of them above y 0")
-    g = [(x, z) for z in range(GAP["z"][0], GAP["z"][1] + 1) for x in range(GAP["x"][0], GAP["x"][1] + 1)
-         if not air[I(x), :L + CLEAR, K(z)].all()]
-    lines.append(f"the void gap x {GAP['x']}, z {GAP['z']}: "
-                 f"{'air from y 0 across its whole width' if not g else f'shut at {g[:6]}'}")
-    # the closure: air flooded from the sky and the board's sides, the gate's cut shut; how much inside it reaches
-    inside_m = np.zeros(ids.shape, bool)
-    for px, pz in [(x, z) for x in range(INSIDE["x"][0], INSIDE["x"][1] + 1)
-                   for z in range(INSIDE["z"][0], INSIDE["z"][1] + 1) if dist(x, z) == 0]:
-        for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
-            inside_m[I(qx), :, K(qz)] = True
-    bed = ids == 7                                           # the inside is what lies under each column's roof
-    roof_y = np.where(bed.any(axis=1), ids.shape[1] - 1 - np.argmax(bed[:, ::-1, :], axis=1), -1)
-    inside_m &= np.arange(ids.shape[1])[None, :, None] < roof_y[:, None, :]
-    gate_m = gate_cells(built, ids.shape, GATES)
-    for shut in (True, False):
-        reach = flood((air & ~gate_m) if shut else air, seeds_of(air))
-        n = int((reach & inside_m).sum())
-        if shut and n:
-            from scipy import ndimage as ndi
-            edge = reach & ~inside_m & ndi.binary_dilation(reach & inside_m)
-            pts = np.argwhere(edge)[:8]
-            lines.append(f"  where the sky's air meets the inside: {[(int(i + x0), int(y), int(k + z0)) for i, y, k in pts]}")
-        lines.append(f"air flooded from the sky and the board's sides{' with the gate shut' if shut else ''}: "
-                     f"reaches {n} of {int((air & inside_m).sum())} air blocks inside the two sections")
-    # the bedrock: every wall-ring column bedrock from 1 to its roof bar the gate, every roof column bedrock
-    roof = roofs_of_world(built, ids)
-    lines.append(roof)
-    # the cover over the roof: solid blocks over the highest bedrock in every column of the inside and fill rings
-    cov = []
-    for x in range(INSIDE["x"][0] - 3, INSIDE["x"][1] + 4):
-        for z in range(INSIDE["z"][0] - 3, INSIDE["z"][1] + 4):
-            col = ids[I(x), :, K(z)]
-            b = np.nonzero(col == 7)[0]
-            if not len(b) or dist(x, z) > 3:
-                continue
-            cov.append(int(solid[I(x), b.max() + 1:, K(z)].sum()))
-    c = np.bincount(cov)
-    lines.append(f"cover over the bedrock roof, solid blocks over each column's highest bedrock (inside, fill and "
-                 f"bedrock rings, {len(cov)} columns): " + ", ".join(f"{v} blocks at {int(n)}" for v, n in enumerate(c) if n))
+                if inside and not c[:s + 1].all():
+                    voids.append((x, z))
+            ws.append((w, u))
+        least = min(ws)
+        lines.append(f"{E['name']} at the wall line ({'z' if E['across'] == 'x' else 'x'} {rows.start}..{rows.stop - 1}): "
+                     f"floor width least {least[0]} (at {'z' if E['across'] == 'x' else 'x'} {least[1]}), most "
+                     f"{max(ws)[0]}; void across it: {len(voids)} columns" + (f", e.g. {voids[:4]}" if voids else ""))
+    # each flight: the height it bridges and its steps' depths, read off the blocks along its middle line
+    for F in FLIGHTS:
+        r = F["r"]
+        mid = (r["x"][0] + r["x"][1]) // 2 if F["along"] == "z" else (r["z"][0] + r["z"][1]) // 2
+        us = range(r["z"][0], r["z"][1] + 1) if F["along"] == "z" else range(r["x"][0], r["x"][1] + 1)
+        hs = [step_of(mid, u) if F["along"] == "z" else step_of(u, mid) for u in us]
+        runs, n = [], 1
+        for a, b_ in zip(hs, hs[1:]):
+            if a == b_:
+                n += 1
+            else:
+                runs.append(n)
+                n = 1
+        runs.append(n)
+        rises = sorted({abs(b_ - a) for a, b_ in zip(hs, hs[1:]) if a != b_})
+        lines.append(f"{F['name']}, along {F['along']} {us.start}..{us.stop - 1} at {'x' if F['along'] == 'z' else 'z'} "
+                     f"{mid}: heights {hs[0]}..{hs[-1]}, bridges {max(hs) - min(hs)} (at most 7), rises {rises}, step "
+                     f"depths {runs[1:-1]} between a head of {runs[0]} and a foot of {runs[-1]}")
+    # the floor solid to the bottom: air under the surface of every floor column of the section
+    holes, n_cols = [], 0
+    floor = sec.floor | sec.room | sec.door
+    for x, z in sec.xz(floor):
+        i, k = x - sec.x0, z - sec.z0
+        h = int(sec.H[i, k]) if sec.floor[i, k] else ROOM["floor"]
+        for px, pz in _images(built, x, z):
+            n_cols += 1
+            holes += [(px, int(y), pz) for y in np.nonzero(col(px, pz)[:h + 1] == 0)[0]]
+    lines.append(f"the floor solid to the bottom: {len(holes)} air blocks under the surface of {n_cols} floor columns "
+                 f"(the lane, the landing, the crossing, the flights, the door and the room, both halves)"
+                 + (f", e.g. {holes[:4]}" if holes else ""))
+    # the roof: its underside's height in every roofed column, and the ground over it
+    unders, covers = {}, {}
+    for x, z in sec.xz(sec.roofed):
+        c = col(x, z)
+        b = np.nonzero(c == 7)[0]
+        y = int(b.max()) if len(b) else -1
+        unders.setdefault(y, []).append((x, z))
+        covers.setdefault(int((c[y + 1:] != 0).sum()) if y >= 0 else -1, []).append((x, z))
+    lines.append(f"the roof over {int(sec.roofed.sum())} roofed columns: bedrock at y "
+                 + ", ".join(f"{y} in {len(v)}" + (f" (e.g. {v[:3]})" if len(unders) > 1 else "") for y, v in sorted(unders.items()))
+                 + f"; ground over it: least {min(covers)} blocks (at {covers[min(covers)][0]}), most {max(covers)}")
+    # the clear height over the lane
+    hs = []
+    for x, z in sec.xz(sec.M(LANE)):
+        s = surface(x, z, ROOF - 3)
+        above = np.nonzero(col(x, z)[s + 1:])[0]
+        hs.append((int(above[0]) if len(above) else -1, (x, s, z)))
+    lines.append(f"the clear height over the lane, {len(hs)} columns: least {min(hs)[0]} (at {min(hs)[1]}), most "
+                 f"{max(hs)[0]} (at {max(hs)[1]})")
+    # the fill: every stone block under the roof that is neither floor nor bedrock, and how far it lies (square
+    # distance, along its own layer) from the hall's side, its air or its floor; 2 means a run of 2 to the bedrock
+    from scipy import ndimage as ndi
+    worst, n_fill = (0, None), 0
+    rf = np.zeros((ids.shape[0], ids.shape[2]), bool)
+    fl = np.zeros_like(rf)
+    for x, z in sec.xz(sec.roofed):
+        for px, pz in _images(built, x, z):
+            rf[px - x0, pz - z0] = True
+    for x, z in sec.xz(floor):
+        for px, pz in _images(built, x, z):
+            fl[px - x0, pz - z0] = True
+    for y in range(1, ROOF):
+        lay = ids[:, y, :]
+        hall = rf & ((lay == 0) | fl)
+        stone = rf & ~fl & (lay != 0) & (lay != 7)
+        if not stone.any():
+            continue
+        d = ndi.distance_transform_cdt(~hall, metric="chessboard")
+        n_fill += int(stone.sum())
+        dm = np.where(stone, d, 0)
+        if dm.max() > worst[0]:
+            i, k = np.unravel_index(np.argmax(dm), dm.shape)
+            worst = (int(dm.max()), (int(i) + x0, y, int(k) + z0))
+    lines.append(f"the fill under the roof, {n_fill} stone blocks neither floor nor bedrock: the farthest lies "
+                 f"{worst[0]} from the hall's air or floor (at {worst[1]}; at most 2)")
+    # the outside ground against the hidden faces: columns beside the outline whose ground stops below the cover
+    shown = []
+    from scipy import ndimage as ndi
+    ring = ndi.binary_dilation(sec.outline, np.ones((3, 3), bool)) & ~sec.outline & ~sec.M(FRONT) & ~sec.floor \
+        & ~sec.void & ~sec.M(RAMP)
+    for x, z in sec.xz(ring):
+        if x < -36 or surface(x, z, 64) < 0:              # the map's edge, and the void past the land's outline
+            continue
+        s = surface(x, z, 64)
+        if s < ROOF + 1:
+            shown.append((s, (x, z)))
+    lines.append(f"the hidden faces: {int(ring.sum())} columns a block outside the outline (bar the north face's front, the flights, the voids "
+                 f"and the map's edge), {len(shown)} with ground below y {ROOF + 1}"
+                 + (f"; lowest {min(shown)[0]} at {min(shown)[1]}, e.g. {sorted(shown)[:6]}" if shown else ""))
     lines.append(f"no bedrock under void: bedrock at y 0 in {int((ids[:, 0, :] == 7).sum())} columns, "
                  f"{int(((ids[:, 0, :] == 7) & (ids[:, 1, :] == 0)).sum())} of them with air over them")
-    lines += walks(built, ids, rows)
-    lines += sight(built, ids, rows)
+    lines.append(f"block 36 on the whole board: {int((ids == 36).sum())}")
+    lines += walks(built, ids, sec)
     return lines
 
 
-def sight(built, ids, rows):
-    """Whether the spawn sees its way: the line from a player's eye on the spawn to each place, sampled every
-    quarter block, and the solid blocks it passes through."""
-    bd = built.board
-    x0, z0 = HO.origin_of(built)
-    sx_, sz_, _sy = bd["places"]["spawn"]
-
-    def ground(x, z):
-        return int(np.nonzero(ids[x - x0, :, z - z0])[0].max())
-    eye = np.array([sx_ + 0.5, ground(sx_, sz_) + 2.6, sz_ + 0.5])
-    mx, mz, _my = bd["places"]["monument"]
-    hz, hy = rows[-1]
-    hx = (STAIR["x"][0] + STAIR["x"][1]) // 2
-    goals = {"the monument (its middle block, 5 over the ground)": (mx, ground(mx, mz) + 5, mz),
-             "the head of the stair down": (hx, hy + 1, hz - 1),
-             "the road's end at the gap": (0, ground(0, 10) + 1, 10)}
-    out = [f"sight from the spawn's eye {tuple(round(float(v), 1) for v in eye)}:"]
-    for name, (x, y, z) in goals.items():
-        to = np.array([x + 0.5, y + 0.5, z + 0.5])
-        n = int(np.linalg.norm(to - eye) * 4)
-        hit = set()
-        for t in np.linspace(0, 1, n)[1:-1]:
-            p = np.floor(eye + t * (to - eye)).astype(int)
-            if ids[p[0] - x0, p[1], p[2] - z0] != 0:
-                hit.add(tuple(int(v) for v in p))
-        out.append(f"  to {name} at ({x}, {y}, {z}): {int(np.linalg.norm(to - eye))} blocks away, "
-                   + ("clear" if not hit else f"through {len(hit)} solid blocks, e.g. {sorted(hit)[:3]}"))
-    return out
-
-
-def gate_cells(built, shape, gates):
-    """The gates' cuts as a mask over the whole board's blocks, both halves."""
-    x0, z0 = HO.origin_of(built)
-    m = np.zeros(shape, bool)
-    for G in gates:
-        for px in range(G["x"][0], G["x"][1] + 1):
-            for pz in range(G["z"][0], G["z"][1] + 1):
-                for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
-                    m[qx - x0, L + 1:L + 1 + G["height"], qz - z0] = True
-    return m
-
-
-SPAWN_CLAIM = dict(x=(11, 19), z=(85, 93))  # the studio's spawn protection round its hall (x 12..17, z 86..91)
-PLATE = dict(x=(18, 22), z=(46, 50))       # the monument's bedrock plate under (20, 48)
-
-
-def road_ends(built, rows):
-    """Where each road ends: its last centre-line block and whether it lies on what the road leads to (the main
-    road the spawn's claimed ground, the east road the monument's plate, the west road the stair's head row)."""
-    out = []
-    hz, _hy = rows[-1]
-    targets = (("the spawn's claimed ground", SPAWN_CLAIM),
-               ("the monument's plate", PLATE),
-               ("the stair's head row, less the road's half width", dict(x=STAIR["x"], z=(hz - 2, hz))))
-    for r, (what, box) in zip(built.roads, targets):
-        c = r["c"]
-        bx, bz = int(np.floor(c[-1][0])), int(np.floor(c[-1][2]))
-        dx = max(box["x"][0] - bx, bx - box["x"][1], 0)
-        dz = max(box["z"][0] - bz, bz - box["z"][1], 0)
-        d = max(dx, dz)
-        out.append(f"{r['name']} ends at block ({bx}, {round(float(c[-1][1]))}, {bz}): "
-                   + (f"on {what}" if d == 0 else f"{d} blocks short of {what}")
-                   + f" (x {box['x'][0]}..{box['x'][1]}, z {box['z'][0]}..{box['z'][1]})")
-    return out
-
-
-def roofs_of_world(built, ids):
-    x0, z0 = HO.origin_of(built)
-    gaps, roofs_open, n_ring = [], [], 0
-    for x in range(INSIDE["x"][0] - 3, INSIDE["x"][1] + 4):
-        for z in range(INSIDE["z"][0] - 3, INSIDE["z"][1] + 4):
-            col = ids[x - x0, :, z - z0]
-            d = int(dist(x, z))
-            if d > 3:
-                continue
-            b = np.nonzero(col == 7)[0]
-            if d == 3:
-                n_ring += 1
-                r = b.max() if len(b) else -1
-                want = set(range(1, r + 1))
-                for G in GATES:
-                    if G["x"][0] <= x <= G["x"][1] and G["z"][0] <= z <= G["z"][1]:
-                        want -= set(range(L + 1, L + 1 + G["height"]))
-                if r < 0 or not want <= set(b.tolist()):
-                    gaps.append((x, z))
-            elif not len(b):
-                roofs_open.append((x, z))
-    return (f"bedrock: the wall's ring ({n_ring} columns) bedrock from y 1 to the roof bar the gate's cut: {'every column' if not gaps else f'not at {gaps[:6]}'}"
-            f"; the roof bedrock over the inside and the fill: {'every column' if not roofs_open else f'open at {roofs_open[:6]}'}")
-
-
-def seeds_of(air):
-    """The sky's air: the top layer, and every air block on the four sides of the world."""
-    s = np.zeros(air.shape, bool)
-    s[:, -1, :] = True
-    s[0], s[-1], s[:, :, 0], s[:, :, -1] = True, True, True, True
-    return s & air
-
-
-def flood(passable, seeds):
-    from scipy import ndimage as ndi
-    lab, _n = ndi.label(passable)
-    keep = np.unique(lab[seeds & passable])
-    keep = keep[keep > 0]
-    return np.isin(lab, keep)
-
-
-def walks(built, ids, rows):
-    """The walks on foot, with the void gap and the gap between the teams bridged as build zones: from the spawn to
-    the monument, to the stair's head, down the stair and along the lane to the wool room."""
+def walks(built, ids, sec):
+    """The walks on foot, dropping at most 3, the middle third of the teams' gap bridged: from the spawn and from
+    the middle to the wool room by each entry (the other shut), and from the spawn to the monument."""
     bd = built.board
     x0, z0 = HO.origin_of(built)
     sx, sy, sz = ids.shape
     m = np.zeros((sx, sz), bool)
     g = bd["gap"]
     m[MID_BUILD[0] - x0:MID_BUILD[1] - x0 + 1, -g - z0:g - z0] = True
-    for px in range(GAP["x"][0], GAP["x"][1] + 1):
-        for pz in range(GAP["z"][0], GAP["z"][1] + 1):
-            for qx, qz in [(px, pz)] + [tuple(map(int, p)) for p in built.sym.images_of(px, pz)]:
-                m[qx - x0, qz - z0] = True
-    rules = MoveRules(build=(m, (L + 1, 14)), max_drop=3)
-    sxp, szp, syp = bd["places"]["spawn"]
+    rules = MoveRules(build=(m, (11, 14)), max_drop=3)
     top = lambda x, z: int(np.nonzero(ids[x - x0, :, z - z0])[0].max()) + 1  # noqa: E731
-    start = [(sxp, top(sxp, szp), szp)]
-    d = walk(ids, start, x0, z0, rules)
-    plain = walk(ids, start, x0, z0, MoveRules(max_drop=3))
-    mx, mz, _my = bd["places"]["monument"]
 
-    def near(dist, x, z, y=None, r=2):
+    def near(d, x, z, y=None, r=1):
         best = None
         for xx in range(x - r, x + r + 1):
             for zz in range(z - r, z + r + 1):
-                ys = range(sy) if y is None else range(y - 1, y + 2)
-                for yy in ys:
-                    v = dist[xx - x0, yy, zz - z0]
+                for yy in (range(sy) if y is None else range(y - 1, y + 2)):
+                    v = d[xx - x0, yy, zz - z0]
                     if v >= 0 and (best is None or v < best):
                         best = v
         return best
-    hz, hy = rows[-1]
-    hx = (STAIR["x"][0] + STAIR["x"][1]) // 2
-    rx, rz = (ROOM["x"][0] + ROOM["x"][1]) // 2, (ROOM["z"][0] + ROOM["z"][1]) // 2
-    out = [f"walks from the spawn ({sxp}, {start[0][1]}, {szp}), on foot, dropping at most 3, the void gap and the middle third of the "
-           f"teams' gap bridged:",
-           f"  to the monument's flat by ({mx}, {mz}): {near(d, mx, mz, r=3)} moves (unbridged {near(plain, mx, mz, r=3)})",
-           f"  to the stair's head ({hx}, {hy + 1}, {hz}): {near(d, hx, hz, hy + 1)} moves",
-           f"  to the gate's foot ({hx}, {L + 1}, {GATE['z'][1]}): {near(d, hx, GATE['z'][1], L + 1)} moves",
-           f"  to the lane's start over the gap ({hx}, {L + 1}, {LANE_A['z'][0]}): {near(d, hx, LANE_A['z'][0], L + 1, r=0)} "
-           f"moves (unbridged {near(plain, hx, LANE_A['z'][0], L + 1, r=0)}: the gap is 4 long, so unbridged it is "
-           f"reached back from the room)",
-           f"  to the lane's corner ({(LANE_B['x'][0] + LANE_B['x'][1]) // 2}, {L + 1}, 44): "
-           f"{near(d, (LANE_B['x'][0] + LANE_B['x'][1]) // 2, 44, L + 1, r=0)} moves",
-           f"  to the wool room's middle ({rx}, {L + 1}, {rz}): {near(d, rx, rz, L + 1)} moves"]
-    ex, ez = -1 - rx, -1 - rz
-    out.append(f"  to the enemy's wool room ({ex}, {L + 1}, {ez}), across the teams' gap: {near(d, ex, ez, L + 1)} moves")
-    shut = ids.copy()
-    shut[gate_cells(built, ids.shape, (GATE2,))] = 1
-    d2 = walk(shut, start, x0, z0, rules)
-    out.append(f"  to the wool room's middle with its second gate shut, by the stair, the gap and the lane alone: "
-               f"{near(d2, rx, rz, L + 1)} moves")
-    foe = [(-1 - sxp, top(-1 - sxp, -1 - szp), -1 - szp)]
-    df = walk(ids, foe, x0, z0, rules)
-    df2 = walk(shut, foe, x0, z0, rules)
-    out.append(f"from the enemy's spawn {foe[0]} to this wool room: {near(df, rx, rz, L + 1)} moves; by the lane alone "
-               f"{near(df2, rx, rz, L + 1)}")
-    cross = [(0, top(0, g), g)]
-    dc = walk(ids, cross, x0, z0, rules)
-    out.append(f"from the crossing {cross[0]} (the main road at the land's edge) to this wool room: "
-               f"{near(dc, rx, rz, L + 1)} moves (WL19 wants at least 59, WL18 25 to 130); to the monument's flat "
-               f"{near(dc, mx, mz, r=3)}")
+
+    def shut(E):
+        out = ids.copy()
+        r = E["wall"]
+        for x in range(r["x"][0], r["x"][1] + 1):
+            for z in range(r["z"][0], r["z"][1] + 1):
+                for px, pz in _images(built, x, z):
+                    out[px - x0, :ROOF, pz - z0] = 1
+        return out
+    starts = {"the spawn": (SPAWN[0], top(SPAWN[0], SPAWN[1]), SPAWN[1]), "the middle": (0, top(0, g), g)}
+    wx, wy, wz = WOOL
+    out = ["walks on foot, dropping at most 3, the middle third of the teams' gap bridged:"]
+    for name, s in starts.items():
+        d_all = walk(ids, [s], x0, z0, rules)
+        parts = [f"to the monument's flat {near(d_all, MONUMENT[0], MONUMENT[1], r=3)}",
+                 f"to the wool {near(d_all, wx, wz, wy)}"]
+        for E, other in ((ENTRIES[0], ENTRIES[1]), (ENTRIES[1], ENTRIES[0])):
+            d = walk(shut(other), [s], x0, z0, rules)
+            parts.append(f"by {E['name']} alone {near(d, wx, wz, wy)}")
+        out.append(f"  from {name} {s}: " + "; ".join(parts) + " moves")
+    foe = (-1 - SPAWN[0], top(-1 - SPAWN[0], -1 - SPAWN[1]), -1 - SPAWN[1])
+    d = walk(ids, [foe], x0, z0, rules)
+    da = walk(shut(ENTRIES[1]), [foe], x0, z0, rules)
+    out.append(f"  from the enemy's spawn {foe}: to this wool {near(d, wx, wz, wy)} moves, by the attackers' entry "
+               f"alone {near(da, wx, wz, wy)}")
     return out
 
 
-# the package's step names where this board's reader needs to know what else the step shows
-RENAME = {SW.STEPS[5]: "6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta",
-          SW.STEPS[14]: "7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane"}
+def road_end(built):
+    """Where the main road ends, and whether it is on the spawn's claimed ground."""
+    c = built.roads[0]["c"]
+    bx, bz = int(np.floor(c[-1][0])), int(np.floor(c[-1][2]))
+    b = SPAWN_CLAIM
+    d = max(b["x"][0] - bx, bx - b["x"][1], b["z"][0] - bz, bz - b["z"][1], 0)
+    return [f"the main road ends at block ({bx}, {round(float(c[-1][1]))}, {bz}): "
+            + ("on" if d == 0 else f"{d} blocks short of") + f" the spawn's claimed ground (x {b['x'][0]}..{b['x'][1]}, "
+            f"z {b['z'][0]}..{b['z'][1]})"]
+
+
+def road_clear(built, sec, flat_cols):
+    """The main road's columns inside the section's outline or on the forecourt or the defenders' flat place."""
+    a = built.shots[-1][1]
+    road = (a == A.PATH).any(axis=1)
+    out = []
+    for nm, m in (("the section's outline", sec.outline), ("the forecourt and the defenders' flat place", flat_cols)):
+        hit = sec.xz(road & m)
+        out.append(f"the main road on {nm}: {len(hit)} columns" + (f", e.g. {hit[:4]}" if hit else ""))
+    return out
 
 
 # ---- the build ----------------------------------------------------------------------------------------------------
+STEP_NAMES = {
+    "a": "10a the section's floor: the lane with its one change, the landing and the crossing cut into the block "
+         "the outline stands for",
+    "b": "10b the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings",
+    "c": "10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face",
+    "d": "10d the flat roof at y 24 with 2 of cover, and a lip 3 deep over each entry",
+    "e": "10e the wool room in the end wall: its own bedrock box, its door the lane's width",
+    "f": "10f the flights: the attackers' from the forecourt, the defenders' from their flat place, the ramp from the "
+         "spawn's level",
+    "g": "10g the ground lofted against the hidden faces, and the cheek walls beside the defenders' flight"}
+
+
+def _flat_mask(sec, names):
+    m = np.zeros((sec.nx, sec.nz), bool)
+    for F in FLATS:
+        if F["name"] in names:
+            (a, b), (c, d) = (F["outline"][0][0], F["outline"][1][0] - 1), (F["outline"][0][1], F["outline"][2][1] - 1)
+            m |= sec.M(R(a, b, c, d))
+    return m
+
+
 def build(handover_dirs=(), version=None):
     b = board()
     path = os.path.join(BOARDS, f"{NAME}.json")
@@ -700,67 +503,78 @@ def build(handover_dirs=(), version=None):
     lines = []
     built = SW.build(path, say=lines.append)
     lines += built.report + SW.closing_lines(built)
-    lines += SP.check(built)
     names = [s[0] for s in built.shots]
-    i7e = names.index(SW.STEPS[14])
-    _n, a, _m, st = built.shots[i7e]
+    base = names.index(SW.STEPS[11])                         # 8b: the land with its water and painted paths
+    _n, a, _m, st = built.shots[base]
     a, st = a.copy(), st.copy()
     extra = np.zeros(a.shape, np.uint8)
     V = A.Volume(x0=built.board["box"]["x"][0], z0=0, nx=a.shape[0], nz=a.shape[2], ny=a.shape[1], a=a)
+    sec = Section(PLAN, V.x0, V.z0, V.nx, V.nz)
     mine = []
-    n_cut, n_laid = step_height(V, st)
-    lines.append(f"10a the section's height: {n_cut} blocks cut over the section and inside it, {n_laid} laid, the "
-                 f"roof two under the ground")
-    mine.append(("10a the wool section's height: its roof two blocks under the ground over it", V.a.copy(), st.copy(),
-                 extra.copy()))
-    nf, n36 = step_floating(V, st, extra)
-    lines.append(f"10b the lane and the room floating: {nf} floor columns {SLAB} thick, {n36} blocks of block 36 at y 0 "
-                 f"under them (one half)")
-    mine.append(("10b the lane and the wool room floating over the void, block 36 at y 0 under them", V.a.copy(), st.copy(), extra.copy()))
-    rows = step_stair(V, st)
-    lines.append(f"10c the stair: {len(rows)} rows from z {rows[0][0]} (stand at {rows[0][1] + 1}) to z {rows[-1][0]} "
-                 f"(stand at {rows[-1][1] + 1}), x {STAIR['x']}")
-    cols2 = step_stair2(V, st)
-    lines.append(f"10c the second stair: {len(cols2)} columns from x {cols2[0][0]} (stand at {cols2[0][1] + 1}) to x "
-                 f"{cols2[-1][0]} (stand at {cols2[-1][1] + 1}), z {STAIR2['z']}")
-    mine.append(("10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side", V.a.copy(), st.copy(), extra.copy()))
-    nb = step_bedrock(V, st, extra)
-    lines.append(f"10d the bedrock box: {nb} blocks of bedrock (one half)")
-    mine.append(("10d the bedrock box: walls, roof, fill inside, cover outside", V.a.copy(), st.copy(), extra.copy()))
-    # the pond's water and the markers, as steps 8 and 9 laid them, over the section's steps
-    a_w = built.shots[names.index(SW.STEPS[10])][1]
+
+    def shot(key, line):
+        lines.append(f"{STEP_NAMES[key].split(':')[0]}: {line}")
+        mine.append((STEP_NAMES[key], V.a.copy(), st.copy(), extra.copy()))
+    shot("a", f"{sec.lay_floor(V, st, extra)} floor columns under the roof; the outline {int(sec.outline.sum())} columns")
+    shot("b", f"{sec.lay_void(V, st, extra)} void columns")
+    nf, nb = sec.lay_bands(V, st, extra)
+    shot("c", f"{nf} fill columns, {nb} bedrock columns")
+    shot("d", f"{sec.lay_roof(V, st, extra)} roofed columns")
+    shot("e", f"{sec.lay_room(V, st, extra)} room columns, {int(sec.room_bed.sum())} of its bedrock ring")
+    ramp_h = Section(dict(PLAN, floor=[dict(RAMP, kind="flight")]), V.x0, V.z0, V.nx, V.nz)
+    shot("f", f"{sec.lay_flights(V, st, extra, more=[(ramp_h.floor, ramp_h.H)])} flight columns")
+    road = (V.a == A.PATH).any(axis=1)
+    from pgmvox.ground.stepwise.finish import painted_cols
+    protect = (road | painted_cols(V, built.board["painted"]) | sec.floor | ramp_h.floor | sec.void
+               | _flat_mask(sec, [F["name"] for F in FLATS]) | sec.room | sec.room_bed | sec.door)
+    for F in built.board["flats"]:
+        if "cx" in F:
+            I, K = np.meshgrid(np.arange(V.nx) + V.x0, np.arange(V.nz) + V.z0, indexing="ij")
+            protect |= (I + 0.5 - F["cx"]) ** 2 + (K + 0.5 - F["cz"]) ** 2 <= 7 ** 2
+    laid, nc = sec.lay_outside(V, st, extra, RISE, ~sec.M(FRONT), protect, CHEEKS)
+    shot("g", f"{laid} blocks laid against the faces, {nc} cheek wall columns")
+    st[V.a == A.AIR] = 0
     a_m = built.shots[names.index(SW.STEPS[12])][1]
     fin = V.a.copy()
-    fin[(a_w == A.WATER) & (fin == A.AIR)] = A.WATER
     with_marks = fin.copy()
     mk = np.isin(a_m, (A.MONUMENT, A.SPAWN))
     with_marks[mk] = a_m[mk]
 
-    # the steps as the hand-over has them
+    # the steps as the hand-over has them: the package's up to 8b, the plan's marks, the section's, the marks, bare
     steps = []
-    for j, (nm, a_, mk_, st_) in enumerate(built.shots[:i7e + 1]):
+    for j, (nm, a_, mk_, st_) in enumerate(built.shots[:base + 1]):
         ids, dat = coloured(built, a_, st_, np.zeros(a_.shape, np.uint8))
         ids, dat = clicks(built, ids, dat, mk_)
-        steps.append(HO.step(RENAME.get(nm, nm), ids, dat, "ground"))
-        if j == 0:
-            mi, md = place_marks(built, ids, dat, rows, cols2)
-            steps.append(HO.step("1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair",
-                                 mi, md, "marks"))
-    steps[3]["kind"] = "marks"                              # 3: the first pass's clicks lay nothing
-    for nm, a_, st_, ex_ in mine:
-        ids, dat = coloured(built, a_, st_, ex_)
         steps.append(HO.step(nm, ids, dat, "ground"))
-    ids, dat = coloured(built, with_marks, st, extra)
-    ids, dat = entrance_marks(built, ids, dat, rows[-1], cols2[-1])
-    steps.append(HO.step("11 the spawn, the monument and the stair's head marked", ids, dat, "marks"))
+        if j == 0:
+            mi, md = place_marks(built, ids, dat, sec)
+            steps.append(HO.step("1b the wool section's plan marked: floor, flights, void, fill, bedrock, room, lips, "
+                                 "the roof's outline", mi, md, "marks"))
+    steps[3]["kind"] = "marks"                              # 3: the first pass's clicks lay nothing
+    for j in range(4, len(steps)):                          # a step whose blocks are the step before's lays nothing
+        if steps[j]["kind"] == "ground" and np.array_equal(steps[j]["ids"] != 0, steps[j - 1]["ids"] != 0):
+            steps[j]["kind"] = "marks"
+    parts = sec.parts(V.ny)
+    for nm, a_, st_, ex_ in mine:
+        ids, dat = coloured(built, a_, st_, ex_, parts)
+        steps.append(HO.step(nm, ids, dat, "ground"))
+    ids, dat = coloured(built, with_marks, st, extra, parts)
+    ids, dat = head_marks(built, ids, dat)
+    steps.append(HO.step("11 the spawn, the monument, each flight's head and the wool's place marked", ids, dat,
+                         "marks"))
     bids, bdat = bare(built, fin, extra)
     steps.append(HO.step("12 the bare ground the build stands on", bids, bdat, "ground"))
-    lines += checks(built, bids, rows)
-    lines += road_ends(built, rows)
+    lines += checks(built, bids, sec)
+    lines += road_end(built)
+    lines += road_clear(built, sec, _flat_mask(sec, ["forecourt", "forecourt west", "defenders' flat place"]))
 
-    places, objectives = handover_docs(built, rows, cols2)
+    places, objectives = handover_docs(built, sec)
     targets = [os.path.join(HANDOVER, NAME)] + list(handover_dirs)
     for t in targets:
+        os.makedirs(t, exist_ok=True)
+        for fn in os.listdir(t):
+            if fn.startswith("step-"):
+                os.remove(os.path.join(t, fn))
         g = HO.write(t, built, steps, places, objectives, name=NAME, version=version)
         with open(os.path.join(t, "READY"), "w", encoding="utf8") as f:
             f.write("\n".join([t, f"board {NAME}" + (f", version {version}" if version else "")
@@ -769,133 +583,167 @@ def build(handover_dirs=(), version=None):
                                "red's half (z >= 0), team blue's follows by rot_180",
                                f"size {g['size']} origin {g['origin']} symmetry {g['symmetry']} centre {g['centre']}",
                                *[f"{s['file']} {s['kind']} {s['name']}" for s in g["steps"]]]) + "\n")
-
-    renders(built, steps, mine, out, rows)
+    renders(built, steps, mine, out, sec, fin)
     with open(os.path.join(out, "checks.txt"), "w", encoding="utf8") as f:
         f.write("\n".join(lines) + "\n")
     print("\n".join(lines))
     return built, steps
 
 
-def slug_(text):
-    return HO.slug(text)
-
-
-def handover_docs(built, rows, cols2):
+def handover_docs(built, sec):
     bd = built.board
-    hz, hy = rows[-1]
-    h2x, h2y = cols2[-1]
-    extra = [
-        dict(id="wool-section", name="the wool section's inside, walled and roofed in bedrock", shape="ring",
-             kind="hall", floor=L, points=INSIDE_POLY),
-        dict(id="wool-stair", name="stair down to the wool lane", shape="box", kind="stair", floor=L,
-             points=[[STAIR["x"][0], hz], [STAIR["x"][1], STAIR["foot"] + 3]]),
-        dict(id="wool-gate", name="the gate into the wool section", shape="box",
-             points=[[GATE["x"][0], GATE["z"][0]], [GATE["x"][1], GATE["z"][1]]]),
-        dict(id="wool-stair-2", name="stair up from the wool room to the spawn's side", shape="box", kind="stair",
-             floor=L, points=[[STAIR2["foot"], STAIR2["z"][0]], [h2x, STAIR2["z"][1]]]),
-        dict(id="wool-gate-2", name="the wool room's second gate", shape="box",
-             points=[[GATE2["x"][0], GATE2["z"][0]], [GATE2["x"][1], GATE2["z"][1]]]),
-        dict(id="void-gap", name="the void gap where the ground changes to the wool section", shape="box",
-             points=[[GAP["x"][0], GAP["z"][0]], [GAP["x"][1], GAP["z"][1]]]),
-        dict(id="wool-lane-1", name="wool lane, its first leg, west from over the gap", shape="box", kind="lane",
-             floor=L, points=[[LANE_A["x"][0], LANE_A["z"][0]], [LANE_A["x"][1], LANE_A["z"][1]]]),
-        dict(id="wool-lane-2", name="wool lane, its second leg, from the corner north to the room", shape="box",
-             kind="lane", floor=L, points=[[LANE_B["x"][0], LANE_B["z"][0]], [LANE_B["x"][1], LANE_B["z"][1]]]),
-    ] + [dict(id=slug_(v["why"]), name=v["why"], shape="box",
-              points=[[v["x"][0], v["z"][0]], [v["x"][1], v["z"][1]]]) for v in VOIDS] + [
-        dict(id="wool-room", name="wool room", shape="box", kind="room", floor=L,
-             points=[[ROOM["x"][0], ROOM["z"][0]], [ROOM["x"][1], ROOM["z"][1]]])]
+
+    def box(r, **kw):
+        return dict(shape="box", points=[[r["x"][0], r["z"][0]], [r["x"][1], r["z"][1]]], **kw)
+    ring = []                                                # the roof's outline as a ring of corners
+    xs = [(k + sec.z0, int(np.nonzero(sec.roofed[:, k])[0].min()) + sec.x0,
+           int(np.nonzero(sec.roofed[:, k])[0].max()) + sec.x0) for k in range(sec.nz) if sec.roofed[:, k].any()]
+    for z, lo, hi in xs:
+        ring.append([hi + 1, z])
+        ring.append([hi + 1, z + 1])
+    for z, lo, hi in reversed(xs):
+        ring.append([lo, z + 1])
+        ring.append([lo, z])
+    pts = [p for j, p in enumerate(ring) if not (0 < j < len(ring) - 1 and (ring[j - 1][0] == p[0] == ring[j + 1][0]
+                                                                           or ring[j - 1][1] == p[1] == ring[j + 1][1]))]
+    extra = [dict(id="wool-section", name="the wool section under its flat roof", shape="ring", kind="hall",
+                  floor=10, points=pts),
+             box(PLAN["floor"][0], id="wool-landing", name="the landing inside the attackers' entry", kind="lane", floor=7),
+             box(LANE, id="wool-lane", name="the wool lane: y 7 to z 49, 3 up over z 50..55, y 10 on", kind="lane",
+                 floor=10),
+             box(FLIGHTS[0]["r"], id="attackers-flight", name="the attackers' flight, from the forecourt", kind="stair",
+                 floor=7),
+             box(FLIGHTS[1]["r"], id="defenders-flight", name="the defenders' flight, from their flat place",
+                 kind="stair", floor=10),
+             box(PLAN["floor"][4], id="defenders-crossing", name="the crossing over the east void", kind="lane",
+                 floor=10),
+             box(RAMP, id="ramp", name="the ramp from the spawn's level onto the defenders' flat place", kind="stair",
+                 floor=17),
+             box(ROOM, id="wool-room", name="wool room", kind="room", floor=10),
+             box(ROOM["door"], id="wool-door", name="the wool room's door through the end wall")]
+    extra += [box(v, id=HO.slug(v["why"]), name=v["why"]) for v in PLAN["void_add"] + PLAN["openings"]]
     bd2 = copy.deepcopy(bd)
-    bd2["spaces"] = []                                       # the section is stated by the places above
     P = HO.places_of(bd2, extra)
-    names = {"road": "the road", "road-2": "the road to the monument", "road-3": "the road to the stair down"}
     for p in P["places"]:
-        if p["id"] in names:
-            p["name"] = names[p["id"]]
+        if p["id"] == "road":
+            p["name"] = "the main road"
         if p["shape"] == "point" and p["id"] in ("spawn", "monument", "wool-slot"):
             p["name"] = {"spawn": "the spawn", "monument": "the monument", "wool-slot": "the wool's monument"}[p["id"]]
-    rx, rz = (ROOM["x"][0] + ROOM["x"][1]) // 2, (ROOM["z"][0] + ROOM["z"][1]) // 2
     g = bd["gap"]
     x0, x1 = bd["box"]["x"]
     O = HO.objectives_of(bd, mode="dtm+ctw")
     O["spawn"]["flat"] = "spawn-flat"
     for m in O["monuments"]:
         m["flat"] = "monument-flat"
-    O["wools"] = [dict(at=[rx, L + 1, rz + 4], room="wool-room",
-                       room_box=[[ROOM["x"][0], L, ROOM["z"][0]], [ROOM["x"][1], L + CLEAR + 1, ROOM["z"][1]]],
-                       doors=[dict(at=[(LANE["x"][0] + LANE["x"][1]) // 2, L, ROOM["z"][0]], faces=[0, -1],
-                                   width=LANE["x"][1] - LANE["x"][0] + 1, height=CLEAR,
-                                   why="the lane's mouth"),
-                              dict(at=[GATE2["x"][0], L, (GATE2["z"][0] + GATE2["z"][1]) // 2], faces=[1, 0],
-                                   width=GATE2["z"][1] - GATE2["z"][0] + 1, height=GATE2["height"],
-                                   why="the second gate, to the stair up to the spawn's side")])]
-    O["entrances"] = [dict(at=[(STAIR["x"][0] + STAIR["x"][1]) // 2, hy, hz], place="wool-stair", faces=[0, 1],
-                           why="the stair's head, where the road to the stair down ends"),
-                      dict(at=[h2x, h2y, (STAIR2["z"][0] + STAIR2["z"][1]) // 2], place="wool-stair-2", faces=[1, 0],
-                           why="the second stair's head, beside the main road below the spawn")]
+    D = ROOM["door"]
+    O["wools"] = [dict(at=list(WOOL), room="wool-room",
+                       room_box=[[ROOM["x"][0], ROOM["floor"], ROOM["z"][0]],
+                                 [ROOM["x"][1], ROOM["floor"] + ROOM["clear"] + 1, ROOM["z"][1]]],
+                       doors=[dict(at=[(D["x"][0] + D["x"][1]) // 2, ROOM["floor"], D["z"][0]], faces=[0, -1],
+                                   width=D["x"][1] - D["x"][0] + 1, height=ROOM["clear"],
+                                   why="the door through the end wall, where the lane arrives")])]
+    O["entrances"] = [dict(at=[-21, 14, 20], place="attackers-flight", faces=[0, -1],
+                           why="the attackers' flight's head on the forecourt"),
+                      dict(at=[1, 17, 66], place="defenders-flight", faces=[1, 0],
+                           why="the defenders' flight's head on their flat place"),
+                      dict(at=[6, 24, 87], place="ramp", faces=[0, 1], why="the ramp's head on the spawn's level")]
     O["build_zones"] = [dict(box=[[MID_BUILD[0], -g], [MID_BUILD[1], g - 1]], over="void",
-                             why="the middle third of the gap between the teams"),
-                        dict(box=[[GAP["x"][0], GAP["z"][0]], [GAP["x"][1], GAP["z"][1]]], over="void",
-                             y=[L + 1, L + 1], why="the void gap at the wool section's start, bridged at the lane's floor")]
-    O["void"] = [dict(box=[[x0, -g], [x1, g - 1]], why="the gap between the teams"),
-                 dict(box=[[GAP["x"][0], GAP["z"][0]], [GAP["x"][1], GAP["z"][1]]],
-                      why="the gap where the DTM ground meets the wool section"),
-                 ] + [dict(box=[[v["x"][0], v["z"][0]], [v["x"][1], v["z"][1]]], why=v["why"]) for v in VOIDS]
-    O["bedrock_box"] = dict(inside=INSIDE_POLY, floor=L,
-                            rings=list(RINGS), roof="two blocks under the ground, at least y %d" % (L + CLEAR + 1),
-                            openings=["wool-gate", "wool-gate-2"])
+                             why="the middle third of the gap between the teams")]
+    O["void"] = [dict(box=[[x0, -g], [x1, g - 1]], why="the gap between the teams")] + [
+        dict(box=[[v["x"][0], v["z"][0]], [v["x"][1], v["z"][1]]], why=v["why"])
+        for v in PLAN["void_add"] + PLAN["openings"]]
+    O["bedrock_box"] = dict(outline=pts, roof=ROOF, cover=COVER, bands=dict(void=3, fill=2, bed=1),
+                            room=dict(box=[[ROOM["x"][0], ROOM["z"][0]], [ROOM["x"][1], ROOM["z"][1]]],
+                                      roof=ROOM["floor"] + ROOM["clear"] + 1),
+                            openings=["attackers-flight", "defenders-flight", "wool-door"])
     O["drawn"] = "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"
     return P, O
 
 
-def renders(built, steps, mine, out, rows):
+# ---- the pictures -------------------------------------------------------------------------------------------------
+def annotate(path, x0, z0, nx, nz, s=6, top=58):
+    """Axis numbers every 10 blocks and a compass on a map `top_map` wrote: north is -z (left), east +x (up)."""
+    from PIL import Image, ImageDraw
+    im = Image.open(path).convert("RGB")
+    W, H = im.size
+    pad_l, pad_b = 46, 70
+    out = Image.new("RGB", (W + pad_l + 170, H + pad_b), (24, 24, 30))
+    out.paste(im, (pad_l, 0))
+    d = ImageDraw.Draw(out)
+    for z in range(z0 - z0 % 10, z0 + nz, 10):
+        if z < z0:
+            continue
+        X = pad_l + (z - z0 + 0.5) * s
+        d.line([X, H, X, H + 6], fill=(255, 255, 255))
+        d.text((X - 10, H + 8), f"z {z}", fill=(255, 255, 255))
+    for x in range(x0 - x0 % 10, x0 + nx, 10):
+        if x < x0:
+            continue
+        Y = top + (nx - 1 - (x - x0) + 0.5) * s
+        d.line([pad_l - 6, Y, pad_l, Y], fill=(255, 255, 255))
+        d.text((2, Y - 6), f"x {x}", fill=(255, 255, 255))
+    cx, cy = W + pad_l + 80, top + 70
+    for dx, dy, t in ((-1, 0, "N (-z)"), (1, 0, "S (+z)"), (0, -1, "E (+x)"), (0, 1, "W (-x)")):
+        d.line([cx, cy, cx + dx * 34, cy + dy * 34], fill=(255, 255, 255), width=3 if dx < 0 else 1)
+        d.text((cx + dx * 36 - (26 if dx < 0 else 0) - (6 if dx > 0 else 14) * (dx >= 0), cy + dy * 46 - 6), t,
+               fill=(255, 90, 90) if dx < 0 else (255, 255, 255))
+    d.text((pad_l, H + 30), "north is -z (left, toward the middle), south +z (right, the back), east +x (up), "
+                            "west -x (down, the map's edge)", fill=(220, 220, 220))
+    out.save(path)
+
+
+def renders(built, steps, mine, out, sec, fin):
     bd = built.board
     X0, Z0 = bd["box"]["x"][0], bd["box"]["z"][0]
+    nx, nz = fin.shape[0], fin.shape[2]
+
+    def tmap(a, stem, title, marks=()):
+        p = os.path.join(out, f"{stem}-map.png")
+        top_map(a, p, f"{bd['name']}, {title}", list(marks), X0, Z0, bd["box"]["floor"])
+        annotate(p, X0, Z0, nx, nz)
+    for fn in os.listdir(out):                               # last round's pictures that no step makes any more
+        if fn.endswith(".png"):
+            os.remove(os.path.join(out, fn))
     for nm, a, marks, _st in built.shots:
-        top_map(a, os.path.join(out, f"{nm.split()[0]}-map.png"), f"{bd['name']}, {nm}", marks, X0, Z0,
-                bd["box"]["floor"])
+        tmap(a, nm.split()[0], nm, marks)
     for nm, a, _st, _ex in mine:
-        top_map(a, os.path.join(out, f"{nm.split()[0]}-map.png"), f"{bd['name']}, {nm}", [], X0, Z0,
-                bd["box"]["floor"])
+        tmap(a, nm.split()[0], nm)
+    for y in (13, 23):
+        cut = fin.copy()
+        cut[:, y + 1:, :] = A.AIR
+        tmap(cut, f"plan-y{y}", f"the board cut at y {y} and seen from above")
     x0, z0 = HO.origin_of(built)
-    sec = (max(INSIDE["x"][0] - 8, x0), INSIDE["z"][0] - 18, INSIDE["x"][1] + 24, INSIDE["z"][1] + 6)
+    secbox = (max(-37, x0), 14, 16, 97)
     for s in steps:
         stem = s["name"].split()[0]
         ids8 = np.minimum(s["ids"], 255).astype(np.uint8)
         iso_(ids8, s["dat"], x0, z0, os.path.join(out, f"{stem}-iso.png"), scale=3, corner="se", ymin=1)
         if stem[:2] in ("10", "11", "12") or stem == "1b":
             iso_(ids8, s["dat"], x0, z0, os.path.join(out, f"{stem}-section-se.png"), scale=6, corner="se", ymin=0,
-                 box=sec)
-    near = steps[-2]                                         # the marked step: the stairs and their heads
-    ids8 = np.minimum(near["ids"], 255).astype(np.uint8)
-    for stem, box in (("stair", (STAIR["x"][0] - 10, rows[-1][0] - 12, STAIR["x"][1] + 10, GATE["z"][1] + 8)),
-                      ("stair2", (GATE2["x"][0] - 6, STAIR2["z"][0] - 12, STAIR2["foot"] + 22, STAIR2["z"][1] + 6))):
-        for corner in ("sw", "nw", "ne", "se"):
-            iso_(ids8, near["dat"], x0, z0, os.path.join(out, f"near-{stem}-{corner}.png"), scale=9, corner=corner,
-                 ymin=0, box=(max(box[0], x0), box[1], box[2], box[3]))
-    last = steps[-1]
+                 box=secbox)
+    last = steps[-2]                                         # the marked step: the stages' colours, bedrock, the marks
     ids8 = np.minimum(last["ids"], 255).astype(np.uint8)
-    for corner in ("se", "sw", "ne"):
-        iso_(ids8, last["dat"], x0, z0, os.path.join(out, f"xray-section-{corner}.png"), scale=6, corner=corner,
-             box=sec, xray=True)
-    iso_(ids8, last["dat"], x0, z0, os.path.join(out, "open-section-se.png"), scale=6, corner="se", box=sec,
-         ymin=0, ymax=L + CLEAR)
+    for corner in ("ne", "sw"):
+        iso_(ids8, last["dat"], x0, z0, os.path.join(out, f"open-y23-{corner}.png"), scale=6, corner=corner,
+             box=secbox, ymin=0, ymax=ROOF - 1)
+    iso_(ids8, last["dat"], x0, z0, os.path.join(out, "xray-section-se.png"), scale=6, corner="se", box=secbox,
+         xray=True)
+    iso_(ids8, last["dat"], x0, z0, os.path.join(out, "half-se.png"), scale=4, corner="se", box=(x0, 0, x0 + 73, 97))
+    marked = steps[-2]
+    iso_(np.minimum(marked["ids"], 255).astype(np.uint8), marked["dat"], x0, z0,
+         os.path.join(out, "wool-room-open.png"), scale=10, corner="sw", box=(-30, 74, -15, 95), ymin=0, ymax=12)
     from pgmvox.core.world import World
     w = World(x0, z0, last["ids"].shape[0], last["ids"].shape[2], sy=last["ids"].shape[1])
     w.ids[:], w.dat[:] = last["ids"], last["dat"]
-    cx = (LANE_B["x"][0] + LANE_B["x"][1]) // 2
-    sx_ = (STAIR["x"][0] + STAIR["x"][1]) // 2
-    hz = rows[-1][0]
-    RR.cutaway(w, os.path.join(out, "cutaway-along.png"), [(sx_, hz - 6), (sx_, 44), (cx, 44), (cx, INSIDE["z"][1] + 8)],
-               ymin=0, ymax=50, scale=6, title="along the way in: the road's end, the stair, the gate, the gap, the lane's "
-                                                "first leg west, its corner, its second leg north, the room")
-    RR.cutaway(w, os.path.join(out, "cutaway-across.png"), [(INSIDE["x"][0] - 9, 58), (INSIDE["x"][1] + 12, 58)],
-               ymin=0, ymax=50, scale=8, title="across the lane at z 58: the bedrock box, the voids, the lane floating")
-    RR.cutaway(w, os.path.join(out, "cutaway-first-leg.png"), [(-14, hz - 6), (-14, 60)], ymin=0, ymax=50, scale=8,
-               title="across the lane's first leg at x -14: the stair, the gate, the gap, the leg, the void north of it")
-    RR.cutaway(w, os.path.join(out, "cutaway-room.png"), [(INSIDE["x"][0] - 9, 84), (INSIDE["x"][1] + 12, 84)],
-               ymin=0, ymax=50, scale=8, title="across the wool room at z 84")
+    RR.cutaway(w, os.path.join(out, "cutaway-lane.png"), [(-21, 9), (-21, 96)], ymin=0, ymax=40, scale=6,
+               title="along the attackers' flight and the lane's centre line, x -21, looking east: the forecourt, the "
+                     "flight, the lip, the landing, the change, the end wall, the door, the room")
+    RR.cutaway(w, os.path.join(out, "cutaway-defenders.png"), [(-37, 66), (16, 66)], ymin=0, ymax=40, scale=8,
+               title="through the defenders' flight, z 66, looking south: the west opening, the lane, the crossing, "
+                     "the lip, the flight, the flat place, the wall up to the spawn's level")
+    RR.cutaway(w, os.path.join(out, "cutaway-across.png"), [(-37, 58), (10, 58)], ymin=0, ymax=40, scale=8,
+               title="across the lane at z 58, looking south: the pillar's core, the west void, the lane, the east "
+                     "void, the bands, the risen ground")
 
 
 def iso_(ids, dat, x0, z0, path, **kw):

@@ -3,9 +3,9 @@
  "teams": 2,
  "spawn": {
   "at": [
-   14,
+   22,
    24,
-   88
+   89
   ],
   "faces": [
    0,
@@ -16,8 +16,8 @@
  "monuments": [
   {
    "at": [
+    22,
     20,
-    16,
     48
    ],
    "flat": "monument-flat"
@@ -28,19 +28,19 @@
    "at": [
     -23,
     11,
-    88
+    90
    ],
    "room": "wool-room",
    "room_box": [
     [
-     -30,
+     -27,
      10,
-     77
+     84
     ],
     [
-     -16,
-     24,
-     91
+     -19,
+     17,
+     92
     ]
    ],
    "doors": [
@@ -48,29 +48,15 @@
      "at": [
       -23,
       10,
-      77
+      81
      ],
      "faces": [
       0,
       -1
      ],
      "width": 9,
-     "height": 13,
-     "why": "the lane's mouth"
-    },
-    {
-     "at": [
-      -15,
-      10,
-      88
-     ],
-     "faces": [
-      1,
-      0
-     ],
-     "width": 5,
-     "height": 4,
-     "why": "the second gate, to the stair up to the spawn's side"
+     "height": 6,
+     "why": "the door through the end wall, where the lane arrives"
     }
    ]
   }
@@ -78,9 +64,9 @@
  "wool_monuments": [
   {
    "at": [
-    9,
+    17,
     24,
-    89
+    90
    ],
    "near": "spawn"
   }
@@ -102,54 +88,41 @@
   {
    "box": [
     [
-     -30,
-     36
+     -13,
+     20
     ],
     [
-     -11,
-     39
+     -6,
+     46
     ]
    ],
-   "why": "the gap where the DTM ground meets the wool section"
+   "why": "the wide gap east of the attackers' flight, running into the inside void"
   },
   {
    "box": [
     [
-     -30,
-     40
+     -37,
+     44
     ],
     [
-     -28,
-     76
-    ]
-   ],
-   "why": "the void west of the lane"
-  },
-  {
-   "box": [
-    [
-     -18,
-     49
-    ],
-    [
-     -11,
-     51
-    ]
-   ],
-   "why": "the void north of the lane's first leg"
-  },
-  {
-   "box": [
-    [
-     -18,
+     -31,
      52
-    ],
-    [
-     -16,
-     76
     ]
    ],
-   "why": "the void east of the lane's second leg"
+   "why": "the west opening on the lane's corner"
+  },
+  {
+   "box": [
+    [
+     -37,
+     62
+    ],
+    [
+     -31,
+     70
+    ]
+   ],
+   "why": "the west opening in line with the defenders' flight"
   }
  ],
  "build_zones": [
@@ -166,93 +139,132 @@
    ],
    "over": "void",
    "why": "the middle third of the gap between the teams"
-  },
-  {
-   "box": [
-    [
-     -30,
-     36
-    ],
-    [
-     -11,
-     39
-    ]
-   ],
-   "over": "void",
-   "y": [
-    11,
-    11
-   ],
-   "why": "the void gap at the wool section's start, bridged at the lane's floor"
   }
  ],
  "entrances": [
   {
    "at": [
-    -15,
-    15,
-    25
+    -21,
+    14,
+    20
    ],
-   "place": "wool-stair",
+   "place": "attackers-flight",
    "faces": [
     0,
-    1
+    -1
    ],
-   "why": "the stair's head, where the road to the stair down ends"
+   "why": "the attackers' flight's head on the forecourt"
   },
   {
    "at": [
-    4,
-    24,
-    88
+    1,
+    17,
+    66
    ],
-   "place": "wool-stair-2",
+   "place": "defenders-flight",
    "faces": [
     1,
     0
    ],
-   "why": "the second stair's head, beside the main road below the spawn"
+   "why": "the defenders' flight's head on their flat place"
+  },
+  {
+   "at": [
+    6,
+    24,
+    87
+   ],
+   "place": "ramp",
+   "faces": [
+    0,
+    1
+   ],
+   "why": "the ramp's head on the spawn's level"
   }
  ],
  "bedrock_box": {
-  "inside": [
+  "outline": [
+   [
+    -2,
+    31
+   ],
+   [
+    -2,
+    50
+   ],
+   [
+    -12,
+    50
+   ],
+   [
+    -12,
+    59
+   ],
+   [
+    -9,
+    59
+   ],
+   [
+    -9,
+    74
+   ],
+   [
+    -12,
+    74
+   ],
+   [
+    -12,
+    84
+   ],
+   [
+    -33,
+    84
+   ],
+   [
+    -33,
+    74
+   ],
+   [
+    -37,
+    74
+   ],
+   [
+    -37,
+    41
+   ],
    [
     -30,
-    36
-   ],
-   [
-    -10,
-    36
-   ],
-   [
-    -10,
-    52
-   ],
-   [
-    -15,
-    52
-   ],
-   [
-    -15,
-    92
+    41
    ],
    [
     -30,
-    92
+    31
    ]
   ],
-  "floor": 10,
-  "rings": [
-   "fill",
-   "fill",
-   "bedrock",
-   "cover",
-   "cover"
-  ],
-  "roof": "two blocks under the ground, at least y 24",
+  "roof": 24,
+  "cover": 2,
+  "bands": {
+   "void": 3,
+   "fill": 2,
+   "bed": 1
+  },
+  "room": {
+   "box": [
+    [
+     -27,
+     84
+    ],
+    [
+     -19,
+     92
+    ]
+   ],
+   "roof": 17
+  },
   "openings": [
-   "wool-gate",
-   "wool-gate-2"
+   "attackers-flight",
+   "defenders-flight",
+   "wool-door"
   ]
  },
  "drawn": "team red's half; team blue's follows by rot_180 about (-0.5, -0.5)"

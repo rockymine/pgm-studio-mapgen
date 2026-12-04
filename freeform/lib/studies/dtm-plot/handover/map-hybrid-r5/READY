@@ -1,19 +1,23 @@
 /home/user/wt/hybrid-mapgen/freeform/lib/studies/dtm-plot/scripts/../handover/map-hybrid-r5
-board map-hybrid-r5, version 7: the main road ends on the spawn's ground, road 2 on the monument's plate; block 36 at y 0 under the lane and the room (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)
+board map-hybrid-r5, version 8: the section rebuilt to the geometry the author settled on 4 December (the hybrid hand-over; boards/map-hybrid-r4.json is the walked round 4 and stays)
 the studio stands on the last ground step; places.json and objectives.json are team red's half (z >= 0), team blue's follows by rot_180
 size [74, 64, 196] origin [-37, 0, -98] symmetry rot_180 centre [-0.5, -0.5]
 step-01.bin.gz ground 1 the path and the places at their heights
-step-02.bin.gz marks 1b the wool section's places marked: box, gap, gate, lane, its voids, room, stair
+step-02.bin.gz marks 1b the wool section's plan marked: floor, flights, void, fill, bedrock, room, lips, the roof's outline
 step-03.bin.gz ground 2 the flat areas (their clicks in pink)
 step-04.bin.gz marks 3 the first pass along the path: its clicks
 step-05.bin.gz ground 4 the first pass lofted
 step-06.bin.gz ground 5 the mountains' crests
-step-07.bin.gz ground 6 the mesh: its points and triangles; the wool section's held volume stands solid in magenta
+step-07.bin.gz ground 6 the mesh: its points and triangles
 step-08.bin.gz ground 7 the land from the mesh
-step-09.bin.gz ground 7e the wool section carved: its inside, its two gates, the void gap and the voids beside the lane
-step-10.bin.gz ground 10a the wool section's height: its roof two blocks under the ground over it
-step-11.bin.gz ground 10b the lane and the wool room floating over the void, block 36 at y 0 under them
-step-12.bin.gz ground 10c the stairs: down from the road's end to the gate, and up from the room to the spawn's side
-step-13.bin.gz ground 10d the bedrock box: walls, roof, fill inside, cover outside
-step-14.bin.gz marks 11 the spawn, the monument and the stair's head marked
-step-15.bin.gz ground 12 the bare ground the build stands on
+step-09.bin.gz ground 8 water in the lake
+step-10.bin.gz marks 8b paths painted on
+step-11.bin.gz ground 10a the section's floor: the lane with its one change, the landing and the crossing cut into the block the outline stands for
+step-12.bin.gz ground 10b the void: 3 round the inside floor, the wide gap beside the attackers' flight, the two west openings
+step-13.bin.gz ground 10c the bands: 2 of fill round floor and void, 1 of bedrock round the fill, ending 3 past each entry's face
+step-14.bin.gz ground 10d the flat roof at y 24 with 2 of cover, and a lip 3 deep over each entry
+step-15.bin.gz ground 10e the wool room in the end wall: its own bedrock box, its door the lane's width
+step-16.bin.gz ground 10f the flights: the attackers' from the forecourt, the defenders' from their flat place, the ramp from the spawn's level
+step-17.bin.gz ground 10g the ground lofted against the hidden faces, and the cheek walls beside the defenders' flight
+step-18.bin.gz marks 11 the spawn, the monument, each flight's head and the wool's place marked
+step-19.bin.gz ground 12 the bare ground the build stands on
