@@ -8,7 +8,7 @@ holds. Any board that ends in a pgmvox World with its `Objectives` stamped can b
     monument_room(w, d)                        # a monument's float and what stands within 4 of it
 
 **The bands are the studio's, cited, not tuned here.** They are the summaries of the rules in pgm-studio
-`src/PgmStudio.Domain/LayoutRules.cs` (line of each constant in `RULES`). The studio measures on its plan's walk
+`src/PgmStudio.Domain/LayoutRules.cs`, each under its rule id in `RULES`. The studio measures on its plan's walk
 graph; this reads moves on blocks (`walk`: a step a move, a jump as many moves as blocks it crosses), so a number
 near a band's end is near it, not across it.
 """
@@ -20,26 +20,26 @@ from pgmvox.core.blocks import B
 from pgmvox.play.objectives import Destroyable, Spawn, Wool, float_problems
 from pgmvox.read.walk import MoveRules, nearest, standing, walk
 
-# rule: (what, low, high, LayoutRules.cs line of its constant)
+# rule id: (what, low, high)
 RULES = {
-    "GO1": ("monument to the nearest enemy spawn over to its own nearest spawn", 3.0, 4.0, 325),
-    "GO2": ("between two monuments of one team", 35, 65, 332),
-    "GO3": ("monument to an enemy monument", 85, 150, 339),
-    "GO4": ("monument to its team's nearest spawn", 40, 90, 347),
-    "WL7": ("between a team's two nearest wools", 50, 227, 155),
-    "WL13": ("spawn to its team's nearest wool", 29, 176, 202),
-    "WL19": ("a wool to the crossing", 59, None, 242),
+    "GO1": ("monument to the nearest enemy spawn over to its own nearest spawn", 3.0, 4.0),
+    "GO2": ("between two monuments of one team", 35, 65),
+    "GO3": ("monument to an enemy monument", 85, 150),
+    "GO4": ("monument to its team's nearest spawn", 40, 90),
+    "WL7": ("between a team's two nearest wools", 50, 227),
+    "WL13": ("spawn to its team's nearest wool", 29, 176),
+    "WL19": ("a wool to the crossing", 59, None),
 }
 
 
 def _band(rule, v):
-    what, lo, hi, line = RULES[rule]
+    what, lo, hi = RULES[rule]
     if v is None:
-        return f"{rule} {what}: unreached (LayoutRules.cs:{line})"
+        return f"{rule} {what}: unreached"
     ok = (lo is None or v >= lo) and (hi is None or v <= hi)
     band = f"{lo}-{hi}" if hi is not None else f"at least {lo}"
     val = f"{v:.2f}" if isinstance(v, float) else str(v)
-    return f"{rule} {what}: {val}, band {band}, {'holds' if ok else 'FAILS'} (LayoutRules.cs:{line})"
+    return f"{rule} {what}: {val}, band {band}, {'holds' if ok else 'FAILS'}"
 
 
 def stand_near(st, x0, z0, p, r=3):
