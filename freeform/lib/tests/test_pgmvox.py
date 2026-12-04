@@ -1494,13 +1494,6 @@ class Houses(unittest.TestCase):
         self.assertIn(w.id(x, 3, z), blocks.DOORS)
         self.assertEqual(r["roof"].peak, r["eave"] + 1 + 2)     # a pitch-1 gable over six: two courses up
 
-    def test_claims(self):
-        c = BLD.Claims()
-        c.claim("a", {(0, 0), (1, 0)})
-        c.claim("b", {(1, 0)})
-        c.claim("c", {(1, 0)}, layer="sky")
-        self.assertEqual(c.overlaps(), [("ground", "a", "b", 1)])
-
 
 class Facades(unittest.TestCase):
     def test_a_word_reads_left_to_right_from_outside(self):

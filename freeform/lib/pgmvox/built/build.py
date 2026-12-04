@@ -755,26 +755,6 @@ def stairs(w, x, z, rises, y0, n, block, width=1, under=None):
                     w.set(X, yy, Z, *under)
 
 
-class Claims:
-    """What stands where, by layer, so overlaps are listed rather than overwritten unseen."""
-
-    def __init__(self):
-        self.by_layer = {}
-
-    def claim(self, name, cells, layer="ground"):
-        self.by_layer.setdefault(layer, []).append((name, set(cells)))
-
-    def overlaps(self):
-        out = []
-        for layer, items in self.by_layer.items():
-            for i, (a, ca) in enumerate(items):
-                for b, cb in items[i + 1:]:
-                    both = ca & cb
-                    if both:
-                        out.append((layer, a, b, len(both)))
-        return out
-
-
 CROWNS = ("follow", "level", "grade")
 
 
