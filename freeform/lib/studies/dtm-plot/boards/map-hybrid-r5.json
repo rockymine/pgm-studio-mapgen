@@ -123,7 +123,7 @@
  },
  "roads": [
   {
-   "notes": "the main path, from the land's edge at the gap to the spawn",
+   "notes": "the main path, from the land's edge at the gap onto the spawn's flat",
    "knots": [
     [
      -0.5,
@@ -179,11 +179,16 @@
      12,
      24,
      86
+    ],
+    [
+     11,
+     24,
+     88
     ]
    ]
   },
   {
-   "notes": "east, to the monument's flat, ending on it",
+   "notes": "east, onto the monument's plate",
    "knots": [
     [
      -2,
@@ -196,9 +201,9 @@
      44
     ],
     [
-     14,
+     18,
      16,
-     47
+     48
     ]
    ]
   },

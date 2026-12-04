@@ -98,9 +98,12 @@ def board():
     b.pop("caves")
     b["boxes"] = []
     b["painted"] = []
+    main = copy.deepcopy(b["roads"][0])
+    main["notes"] = "the main path, from the land's edge at the gap onto the spawn's flat"
+    main["knots"].append([11, 24, 88])                       # its end on the spawn's claimed ground
     b["roads"] = [
-        b["roads"][0],
-        {"notes": "east, to the monument's flat, ending on it", "knots": [[-2, 15, 40], [6, 16, 44], [14, 16, 47]]},
+        main,
+        {"notes": "east, onto the monument's plate", "knots": [[-2, 15, 40], [6, 16, 44], [18, 16, 48]]},
         {"notes": "west, from the main path to the head of the stair down to the wool section",
          "knots": [[2, 13, 24], [-6, 14, 22], [-15, 15, 23]]}]
     b["flats"] = [F for F in b["flats"] if F["name"] in ("spawn", "monument")]
@@ -219,8 +222,9 @@ def step_height(V, st):
 
 
 def step_floating(V, st, extra):
-    """10b: the lane's and the room's floor SLAB thick, block 36 in its bottom layer, void from it to the bottom of
-    the world; the rest of the inside void to the bottom. Returns (floor columns, block-36 blocks)."""
+    """10b: the lane's and the room's floor SLAB thick, void under it, and block 36 at y 0 under every floor column,
+    which PGM keeps as the mark that the column is ground; the rest of the inside void to the bottom with no mark.
+    Returns (floor columns, block-36 blocks)."""
     inside = _rings(V) == 0
     floor = _box(V, LANE_A) | _box(V, LANE_B) | _box(V, ROOM)
     for i, k in np.argwhere(inside):
@@ -230,7 +234,7 @@ def step_floating(V, st, extra):
         if floor[i, k]:
             col[L - SLAB + 1:L + 1] = A.TERRAIN
             st[i, L - SLAB + 1:L + 1, k] = STAGE_ID["space"]
-            extra[i, L - SLAB + 1, k] = UNBREAKABLE
+            extra[i, 0, k] = UNBREAKABLE
     return int(floor.sum()), int((extra == UNBREAKABLE).sum())
 
 
@@ -451,6 +455,17 @@ def checks(built, ids, rows):
         lines.append(f"the lane's {name}, {len(rows_)} rows across {across} {lo}..{hi}: floor width least {min(widths)}, "
                      f"most {max(widths)} (wanted 9); void beside it: {n_side - len(short)} of {n_side} side columns "
                      f"(3 each side) air from y 0 to {L + CLEAR - 1}" + (f"; not at {short[:6]}" if short else ""))
+    floors = [(x, z) for r in (LANE_A, LANE_B, ROOM) for x in range(r["x"][0], r["x"][1] + 1)
+              for z in range(r["z"][0], r["z"][1] + 1)]
+    floors = sorted(set(floors))
+    bad = [(x, z) for x, z in floors
+           if not (ids[I(x), 0, K(z)] == 36 and air[I(x), 1:L - SLAB + 1, K(z)].all()
+                   and (ids[I(x), L - SLAB + 1:L + 1, K(z)] == 1).all())]
+    lines.append(f"under the lane and the room, {len(floors)} floor columns: block 36 at y 0, air from 1 to "
+                 f"{L - SLAB}, the floor {L - SLAB + 1}..{L} stone in "
+                 + (f"every one" if not bad else f"all but {len(bad)}, e.g. {bad[:6]}"))
+    m36 = ids == 36
+    lines.append(f"block 36 on the whole board: {int(m36.sum())} blocks, {int(m36[:, 1:, :].sum())} of them above y 0")
     g = [(x, z) for z in range(GAP["z"][0], GAP["z"][1] + 1) for x in range(GAP["x"][0], GAP["x"][1] + 1)
          if not air[I(x), :L + CLEAR, K(z)].all()]
     lines.append(f"the void gap x {GAP['x']}, z {GAP['z']}: "
@@ -539,25 +554,27 @@ def gate_cells(built, shape, gates):
     return m
 
 
+SPAWN_CLAIM = dict(x=(11, 19), z=(85, 93))  # the studio's spawn protection round its hall (x 12..17, z 86..91)
+PLATE = dict(x=(18, 22), z=(46, 50))       # the monument's bedrock plate under (20, 48)
+
+
 def road_ends(built, rows):
-    """Where each branch road ends: the gap from its last centre-line point, less its half width, to what it is
-    for (the stair's head row; the monument's flat)."""
+    """Where each road ends: its last centre-line block and whether it lies on what the road leads to (the main
+    road the spawn's claimed ground, the east road the monument's plate, the west road the stair's head row)."""
     out = []
     hz, _hy = rows[-1]
-    head = np.array([(x + 0.5, hz + 0.5) for x in range(STAIR["x"][0], STAIR["x"][1] + 1)])
-    for r in built.roads[1:]:
+    targets = (("the spawn's claimed ground", SPAWN_CLAIM),
+               ("the monument's plate", PLATE),
+               ("the stair's head row, less the road's half width", dict(x=STAIR["x"], z=(hz - 2, hz))))
+    for r, (what, box) in zip(built.roads, targets):
         c = r["c"]
-        end = np.array([c[-1][0], c[-1][2]])
-        half = r["width"] / 2
-        mx, mz, _my = built.board["places"]["monument"]
-        to_head = float(np.min(np.hypot(*(head - end).T))) - half
-        to_mon = float(np.hypot(end[0] - mx - 0.5, end[1] - mz - 0.5))
-        if to_mon < to_head:
-            out.append(f"{r['name']} ends at ({end[0]:.1f}, {end[1]:.1f}), {to_mon:.1f} from the monument's place: on "
-                       f"its flat, whose radius is 7")
-        else:
-            out.append(f"{r['name']} ends at ({end[0]:.1f}, {end[1]:.1f}): its edge {max(to_head, 0):.1f} blocks short "
-                       f"of the stair's head row")
+        bx, bz = int(np.floor(c[-1][0])), int(np.floor(c[-1][2]))
+        dx = max(box["x"][0] - bx, bx - box["x"][1], 0)
+        dz = max(box["z"][0] - bz, bz - box["z"][1], 0)
+        d = max(dx, dz)
+        out.append(f"{r['name']} ends at block ({bx}, {round(float(c[-1][1]))}, {bz}): "
+                   + (f"on {what}" if d == 0 else f"{d} blocks short of {what}")
+                   + f" (x {box['x'][0]}..{box['x'][1]}, z {box['z'][0]}..{box['z'][1]})")
     return out
 
 
@@ -697,8 +714,9 @@ def build(handover_dirs=(), version=None):
     mine.append(("10a the wool section's height: its roof two blocks under the ground over it", V.a.copy(), st.copy(),
                  extra.copy()))
     nf, n36 = step_floating(V, st, extra)
-    lines.append(f"10b the lane and the room floating: {nf} floor columns {SLAB} thick, {n36} blocks of block 36 under them")
-    mine.append(("10b the lane and the wool room floating over the void", V.a.copy(), st.copy(), extra.copy()))
+    lines.append(f"10b the lane and the room floating: {nf} floor columns {SLAB} thick, {n36} blocks of block 36 at y 0 "
+                 f"under them (one half)")
+    mine.append(("10b the lane and the wool room floating over the void, block 36 at y 0 under them", V.a.copy(), st.copy(), extra.copy()))
     rows = step_stair(V, st)
     lines.append(f"10c the stair: {len(rows)} rows from z {rows[0][0]} (stand at {rows[0][1] + 1}) to z {rows[-1][0]} "
                  f"(stand at {rows[-1][1] + 1}), x {STAIR['x']}")

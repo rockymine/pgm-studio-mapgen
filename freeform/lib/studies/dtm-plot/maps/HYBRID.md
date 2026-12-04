@@ -238,8 +238,8 @@ whenever it runs, so a second board under that name would be lost the next time.
 
 | place | where (team red's half) | what it is |
 |---|---|---|
-| the spawn | (14, 88), stands at 25 | round 4's flat; it sees the monument and the road's end at the gap |
-| the monument | (20, 48), flat at 16 | round 4's flat; the east road now ends on it at (14, 47) |
+| the spawn | (14, 88), stands at 25 | round 4's flat, sees the monument; the main road now ends on it at block (11, 88) |
+| the monument | (20, 48), flat at 16 | round 4's flat; the east road ends on its plate at block (18, 48) |
 | the road to the stair down | (2, 24) to (-15, 23) | leaves the main road; its edge meets the stair's head row |
 | the stair down | x -19..-11, z 25..30 | 9 wide, open to the sky, from 16 down to a landing at the floor, 11 |
 | the gate | x -19..-11, z 31..35 | the cut through the south wall, 6 high |
@@ -256,11 +256,12 @@ Step 6 holds its footprint solid and the mesh covers it; step 7e carves it with 
 openings, which are the gap and the voids beside the lane. Steps 10a to 10d are the board script's own.
 
 **Step 10a gives the section its height from the ground over it.** The roof follows the ground two blocks under
-it and never comes lower than 24, so the inside is 14 to 25 clear over the lane. The ground over the inside and
+it and never comes lower than 24, so the inside is 14 to 23 clear over the lane. The ground over the inside and
 the wall is cut or raised to exactly two over the roof, and the two outer rings to a block over the bedrock.
 
-**Step 10b floats the lane and the room.** Their floor is four blocks thick with block 36 in the bottom layer,
-and everything under it and beside it is void to the bottom of the world.
+**Step 10b floats the lane and the room.** Their floor is four blocks of stone with air under it, and every floor
+column has one block 36 at y 0. PGM keeps only the block 36 at y 0, and that mark is what makes a column ground for
+its void filter, so players may build and break in the lane and the room. The gap and the voids get no mark.
 
 **Step 10c cuts the two stairs and step 10d lays the bedrock.** The stair down climbs a block a row from the
 landing until it meets the ground; the second climbs east the same way. The wall's middle ring is bedrock from
@@ -279,20 +280,21 @@ white and yellow, the crests' points light grey and the mesh's points orange, ea
 
 | reading | value |
 |---|---|
-| the lane's clear height, 405 floor columns | least 14, median 17, most 25; wanted 13 |
+| the lane's clear height, 405 floor columns | least 14, median 16, most 23; wanted 13 |
+| under the lane and the room, 630 floor columns | block 36 at y 0, air 1..6, stone 7..10 in every one; no block 36 above y 0 |
 | the first leg's floor width, 8 rows | 9 in every row; 48 of 48 side columns void |
 | the second leg's floor width, 28 rows | 9 in every row; 168 of 168 side columns void |
 | the void gap | air from y 0 across its whole width |
-| air from the sky and the board's sides, both gates shut | reaches 0 of 49,476 air blocks inside the two sections |
-| the same with the gates open | reaches all 49,476 |
+| air from the sky and the board's sides, both gates shut | reaches 0 of 46,830 air blocks inside the two sections |
+| the same with the gates open | reaches all 46,830 |
 | the bedrock ring, the roof | every one of 172 wall columns bedrock from 1 to its roof; every roof column bedrock |
 | cover over the bedrock roof | 2 blocks at all 1,412 columns |
 | bedrock at y 0 with air over it | 0 columns |
 | spawn to the monument's flat | 37 moves |
 | spawn to the wool room, by the second stair; by the lane alone | 35; 120 |
 | the enemy's spawn to this wool room | 171, by the lane alone too |
-| the crossing to the wool room; to the monument | 79; 43 |
-| the road to the stair down; the road to the monument | its edge 0.5 short of the head row; ends 6.1 from the monument, on its flat |
+| the crossing to the wool room; to the monument | 81; 42 |
+| where the roads end | the main road at block (11, 88), on the spawn's protection; road 2 at (18, 48), on the monument's plate; road 3's edge on the stair's head row |
 
 **The walks drop at most 3 and bridge two build zones.** One is the middle third of the gap between the teams,
 x -16..15; the other is the void gap at the floor's height, which a player has to bridge.
@@ -300,7 +302,7 @@ x -16..15; the other is the void gap at the floor's height, which a player has t
 **What the board does not do.** The section's dead ground reads as a flat-topped block with straight sheer edges
 where round 4 had its stepped cliff and shelf. The room's ceiling follows the west mountain up to 37, because the
 cover rule keeps the roof two under the ground. The spawn does not see the stair down, which is the other team's
-way in. Nothing is dressed and no tree is placed, which is the author's ruling for this review.
+way in, and its line to the road's end at the gap grazes 3 blocks of ground near (5, 17, 37). Nothing is dressed and no tree is placed, which is the author's ruling for this review.
 
 **Decisions the author's words left open.** The void gap is a full cut 4 long, so it is bridged rather than jumped,
 and the objectives name it a build zone. The voids beside the lane are 3 wide. The room's second gate is on its

@@ -85,10 +85,6 @@
    0
   ],
   [
-   35,
-   9
-  ],
-  [
    7,
    0
   ],
@@ -153,7 +149,7 @@
    "kind": "ground"
   },
   {
-   "name": "10b the lane and the wool room floating over the void",
+   "name": "10b the lane and the wool room floating over the void, block 36 at y 0 under them",
    "file": "step-11.bin.gz",
    "kind": "ground"
   },
@@ -178,5 +174,5 @@
    "kind": "ground"
   }
  ],
- "version": "6: the road to the stair down reaches its head"
+ "version": "7: the main road ends on the spawn's ground, road 2 on the monument's plate; block 36 at y 0 under the lane and the room"
 }
