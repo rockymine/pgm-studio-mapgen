@@ -163,7 +163,96 @@
  },
  "mapTheme": "land",
  "roomStyles": {
-  "wool": null
+  "wool": {
+   "wall": {
+    "extent": 6,
+    "stack": {
+     "ending": "hold",
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 7,
+        "data": 0
+       },
+       "thickness": 3
+      },
+      {
+       "material": {
+        "kind": "teamTint",
+        "blockId": 35,
+        "neutral": {
+         "kind": "solid",
+         "id": 7,
+         "data": 0
+        }
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 7,
+        "data": 0
+       },
+       "thickness": 2
+      }
+     ]
+    }
+   },
+   "foundation": {
+    "plate": {
+     "extent": 1,
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 7,
+         "data": 0
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    },
+    "footing": null
+   },
+   "roof": {
+    "form": "flat",
+    "overhang": 0,
+    "hole": false,
+    "body": {
+     "kind": "solid",
+     "id": 7,
+     "data": 0
+    },
+    "verge": {
+     "kind": "solid",
+     "id": 7,
+     "data": 0
+    }
+   },
+   "post": null,
+   "head": null,
+   "windows": {
+    "form": "none"
+   },
+   "storeys": [],
+   "porch": null,
+   "front": null,
+   "beams": {
+    "block": -1,
+    "data": 0,
+    "reach": 1,
+    "any": false
+   },
+   "doorway": {
+    "door": "stainedGlassPane",
+    "height": 3
+   }
+  }
  },
  "layers": [
   {
@@ -1779,7 +1868,7 @@
       "override": false,
       "keepClear": false,
       "min_x": -27,
-      "min_z": 84,
+      "min_z": 81,
       "max_x": -18,
       "max_z": 93,
       "role": "woolRoom",
@@ -1791,10 +1880,10 @@
       "operation": "add",
       "override": false,
       "keepClear": false,
-      "min_x": -26,
-      "min_z": 85,
-      "max_x": -19,
-      "max_z": 92,
+      "min_x": -27,
+      "min_z": 81,
+      "max_x": -18,
+      "max_z": 93,
       "role": "building",
       "color": "orange"
      },
@@ -1807,7 +1896,7 @@
       "min_x": 18,
       "min_z": -93,
       "max_x": 27,
-      "max_z": -84,
+      "max_z": -81,
       "role": "woolRoom",
       "color": "light_blue"
      },
@@ -1817,10 +1906,10 @@
       "operation": "add",
       "override": false,
       "keepClear": false,
-      "min_x": 19,
-      "min_z": -92,
-      "max_x": 26,
-      "max_z": -85,
+      "min_x": 18,
+      "min_z": -93,
+      "max_x": 27,
+      "max_z": -81,
       "role": "building",
       "color": "light_blue"
      }

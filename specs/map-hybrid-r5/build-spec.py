@@ -14,8 +14,9 @@ The section is stated as the floor pgmvox's `PLAN` draws, five polygons that enc
 adds and holds back, the two west openings and the pillar's core; the build derives the void, the surround, the
 roof, the lips, the two flights with their flat places and their cheek walls. The wool room is the lane's end:
 a sixth polygon at the lane's height under a lower roof of its own, 6 over its floor as pgmvox's room, the end
-wall held back round it. The enclosure is the room, so the wool stands on a pad with no building stamped over it
-(`roomStyles.wool` null), its doorway open as pgmvox's is.
+wall held back round it. The wool room is stamped into that whole cavity: the shipped bedrock shell with its
+wool band (`roomStyles.wool`), its walls six courses so its lid is the lower roof, its glass-pane door to the
+lane.
 
 The script drives the studio: it stores the land, the ramp and the section, writes the places, has the studio
 take the flats, the crests and the road over as shapes, states the road's sides, and writes the layout the
@@ -51,8 +52,22 @@ FIRST_PASS_SEED = 11
 POND = {"at": [27, 34], "bed": 8, "radius": 4, "water": 12}
 SPAWN = (22, 89, 24)                     # x, z, ground
 MONUMENT = (22, 48, 20)
-WOOL = (-23, 11, 90)                     # x, y, z: on the room's floor toward its back wall
-ROOM = (-27, -19, 84, 92)                # x and z, inclusive
+WOOL = (-23, 11, 89)                     # x, y, z: on the room's floor toward its back wall
+ROOM = (-27, -19, 81, 92)                # x and z, inclusive: the whole cavity under the lower roof
+BEDROCK = {"kind": "solid", "id": 7, "data": 0}
+# The shipped wool shell fitted to the cavity: its walls six courses, so its flat lid is the section's lower roof.
+WOOL_SHELL = {
+    "wall": {"extent": 6, "stack": {"ending": "hold", "bands": [
+        {"material": BEDROCK, "thickness": 3},
+        {"material": {"kind": "teamTint", "blockId": 35, "neutral": BEDROCK}, "thickness": 1},
+        {"material": BEDROCK, "thickness": 2}]}},
+    "foundation": {"plate": {"extent": 1, "stack": {"ending": "hold", "bands": [{"material": BEDROCK, "thickness": 1}]}},
+                   "footing": None},
+    "roof": {"form": "flat", "overhang": 0, "hole": False, "body": BEDROCK, "verge": BEDROCK},
+    "post": None, "head": None, "windows": {"form": "none"}, "storeys": [], "porch": None, "front": None,
+    "beams": {"block": -1, "data": 0, "reach": 1, "any": False},
+    "doorway": {"door": "stainedGlassPane", "height": 3},
+}
 
 
 def disc(name, cx, cz, base, r, turn=0, rim=0):
@@ -244,7 +259,8 @@ def intent():
                 "color": colour, "layer": "enclosure landing", "reflected": False,
                 "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],
                 "spawn": {"x": wx + 0.5, "y": wy, "z": wz + 0.5}, "monuments": [],
-                "doors": [{"edge": "+z" if image else "-z"}]}
+                "doors": [{"edge": "+z" if image else "-z"}],
+                "house": {"wings": [{"corners": [[x0, z0], [x1, z1]]}]}}
 
     return {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
             "maxPlayers": 24,
@@ -264,7 +280,7 @@ def main():
     layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
                         "bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
               "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"],
-              "roomStyles": {"wool": None},
+              "roomStyles": {"wool": WOOL_SHELL},
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
                   "shapes": shapes,
                   "groups": [{"id": GROUP, "name": "the drawn half", "mirrors": True,

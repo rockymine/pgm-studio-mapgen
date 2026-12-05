@@ -55,8 +55,8 @@
         <spawn team="blue-team" kit="spawn-kit" yaw="-14" region="blue-spawn-point"/>
     </spawns>
     <wools>
-        <wool team="blue-team" color="orange" location="-23,10,90" monument="orange-blue-monument"/>
-        <wool team="red-team" color="light_blue" location="22,10,-91" monument="light_blue-red-monument"/>
+        <wool team="blue-team" color="orange" location="-23,10,89" monument="orange-blue-monument"/>
+        <wool team="red-team" color="light_blue" location="22,10,-90" monument="light_blue-red-monument"/>
     </wools>
     <modes>
         <mode id="mode-gold-block" after="15m" material="gold block"/>
@@ -121,15 +121,15 @@
     <regions>
         <point id="blue-spawn-point">-23,25,-90</point>
         <point id="red-spawn-point">22,25,89</point>
-        <point id="orange-wool-spawn">-22.5,10,90.5</point>
-        <point id="light_blue-wool-spawn">22.5,10,-90.5</point>
+        <point id="orange-wool-spawn">-22.5,10,89.5</point>
+        <point id="light_blue-wool-spawn">22.5,10,-89.5</point>
         <point id="observer-spawn">0,71,0</point>
         <block id="light_blue-red-monument">20,26,87</block>
         <block id="orange-blue-monument">-22,26,-89</block>
         <rectangle id="blue-spawn" min="-27,-94" max="-19,-86"/>
         <rectangle id="red-spawn" min="18,85" max="26,93"/>
-        <rectangle id="light_blue-wool" min="18,-93" max="27,-84"/>
-        <rectangle id="orange-wool" min="-27,84" max="-18,93"/>
+        <rectangle id="light_blue-wool" min="18,-93" max="27,-81"/>
+        <rectangle id="orange-wool" min="-27,81" max="-18,93"/>
         <cuboid id="monument-region" min="22,24,48" max="23,27,49"/>
         <cuboid id="monument-2-region" min="-23,24,-49" max="-22,27,-48"/>
         <union id="woolrooms">
