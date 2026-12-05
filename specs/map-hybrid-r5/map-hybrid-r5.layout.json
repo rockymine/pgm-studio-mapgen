@@ -1525,6 +1525,33 @@
       }
      },
      {
+      "id": "crest-2",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        -37,
+        82.83
+       ],
+       [
+        -36.5,
+        82.5
+       ],
+       [
+        -36.08,
+        82.22
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       40,
+       39,
+       39
+      ]
+     },
+     {
       "id": "crest-3",
       "operation": "add",
       "type": "polyline",
@@ -1993,6 +2020,7 @@
        "forecourt",
        "defenders-place",
        "main-road",
+       "crest-2",
        "crest-3",
        "crest-4",
        "crest-5",

@@ -284,6 +284,29 @@
    ]
   },
   {
+   "id": "crest-2",
+   "name": "The west mountain's back, beside the room",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -37.0,
+     82.83,
+     39
+    ],
+    [
+     -36.5,
+     82.5,
+     38
+    ],
+    [
+     -36.08,
+     82.22,
+     38
+    ]
+   ]
+  },
+  {
    "id": "crest-3",
    "name": "The hill over the section",
    "shape": "line",

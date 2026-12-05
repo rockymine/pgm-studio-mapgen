@@ -156,15 +156,36 @@ def outline_points():
     return points
 
 
-def crest_parts(points):
-    """The stretch of a crest that lies on the land, and its samples every 3 blocks off it."""
+# A ridge from off the board that reaches the land at one sample only is a crest where named here: the west
+# mountain's back holds the hill over the room's corner. The two east ridges end at the edge as a lone column and
+# are not carried over.
+PEAKS = {"the west mountain's back, beside the room"}
+
+
+def crest_parts(points, peak=False):
+    """The stretch of a crest that lies on the land, and its samples every 3 blocks off it. With `peak`, a crest that
+    reaches the land at one sample only runs in from where it crosses the outline to half a block past that sample,
+    so the sample's own column lies inside the line."""
     samples = []
     for (x0, z0, y0), (x1, z1, y1) in zip(points, points[1:]):
         count = max(1, int(math.hypot(x1 - x0, z1 - z0) / 3))
         samples += [(x0 + (x1 - x0) * k / count, z0 + (z1 - z0) * k / count, y0 + (y1 - y0) * k / count) for k in range(count)]
     samples.append(tuple(points[-1]))
-    return ([s for s in samples if inside(s[0] + 0.5, s[1] + 0.5)],
-            [s for s in samples if not inside(s[0] + 0.5, s[1] + 0.5)])
+    on = [s for s in samples if inside(s[0] + 0.5, s[1] + 0.5)]
+    if peak and len(on) == 1:
+        at_peak = samples.index(on[0])
+        for beside in (at_peak - 1, at_peak + 1):
+            if 0 <= beside < len(samples):
+                outer, inner = samples[beside], on[0]
+                for _ in range(24):
+                    middle = tuple((a + b) / 2 for a, b in zip(outer, inner))
+                    outer, inner = (outer, middle) if inside(middle[0] + 0.5, middle[1] + 0.5) else (middle, inner)
+                (px, pz, py), (cx, cz, _cy) = on[0], inner
+                reach = math.hypot(px - cx, pz - cz) or 1.0
+                past = (px + (px - cx) / reach * 0.5, pz + (pz - cz) / reach * 0.5, py)
+                on = [inner, on[0], past] if beside < at_peak else [past, on[0], inner]
+                break
+    return on, [s for s in samples if not inside(s[0] + 0.5, s[1] + 0.5)]
 
 
 def basin_points():
@@ -249,7 +270,7 @@ def places():
         listed.append({"id": FLAT_IDS[flat["name"]], "name": flat["name"].capitalize(), "shape": "ring", "kind": "flat",
                        "floor": flat["base"], "points": points})
     for number, (notes, crest) in enumerate(CRESTS):
-        on_land = crest_parts(crest)[0]
+        on_land = crest_parts(crest, notes in PEAKS)[0]
         if len(on_land) >= 2:
             listed.append({"id": f"crest-{number}", "name": notes.capitalize(), "shape": "line", "kind": "crest",
                            "points": [at(x, z) + [round(y)] for x, z, y in on_land]})
