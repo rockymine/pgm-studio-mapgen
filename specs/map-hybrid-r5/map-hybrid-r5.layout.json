@@ -162,6 +162,9 @@
   }
  },
  "mapTheme": "land",
+ "roomStyles": {
+  "wool": null
+ },
  "layers": [
   {
    "id": "ground",
@@ -1141,7 +1144,8 @@
         -27,
         93
        ]
-      ]
+      ],
+      "clearance": 6
      },
      {
       "id": "spawn-flat",

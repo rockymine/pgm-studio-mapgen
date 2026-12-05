@@ -13,7 +13,9 @@ The board's outline and flat outlines are already lines between blocks and are t
 The section is stated as the floor pgmvox's `PLAN` draws, five polygons that enclose, with the void the board
 adds and holds back, the two west openings and the pillar's core; the build derives the void, the surround, the
 roof, the lips, the two flights with their flat places and their cheek walls. The wool room is the lane's end:
-a sixth polygon at the lane's height under the one roof, the end wall held back round it.
+a sixth polygon at the lane's height under a lower roof of its own, 6 over its floor as pgmvox's room, the end
+wall held back round it. The enclosure is the room, so the wool stands on a pad with no building stamped over it
+(`roomStyles.wool` null), its doorway open as pgmvox's is.
 
 The script drives the studio: it stores the land, the ramp and the section, writes the places, has the studio
 take the flats, the crests and the road over as shapes, states the road's sides, and writes the layout the
@@ -180,7 +182,7 @@ def section():
             change,
             floor("lane-high", -27, -19, 56, 80, 11),
             floor("crossing", -18, -13, 62, 70, 11, entries=[{"edge": 1, "width": 9, "rise": 7}]),
-            floor("wool-room", -27, -19, 81, 92, 11)]
+            floor("wool-room", -27, -19, 81, 92, 11, clearance=6)]
 
 
 # ---- the places -----------------------------------------------------------------------------------------------
@@ -262,6 +264,7 @@ def main():
     layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
                         "bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
               "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"],
+              "roomStyles": {"wool": None},
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
                   "shapes": shapes,
                   "groups": [{"id": GROUP, "name": "the drawn half", "mirrors": True,
