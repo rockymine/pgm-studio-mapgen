@@ -18,13 +18,13 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -202,13 +202,13 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -442,7 +442,7 @@
    "type": "rectangle",
    "operation": "add",
    "floor": 0,
-   "base_height": 10,
+   "height": 10,
    "relief_scope": "exclude",
    "min_x": -45,
    "min_z": -40,

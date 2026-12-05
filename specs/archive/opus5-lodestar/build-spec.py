@@ -97,7 +97,7 @@ def wall_frame(edge, fill, angle=40, thickness=1):
 
 
 def layered(stack, axis="depth", beyond=None):
-    material = {"kind": "layered", "stack": stack, "axis": axis}
+    material = {"kind": "banded", "stack": stack, "axis": axis}
     if beyond is not None:
         material["beyond"] = beyond
     return material
@@ -241,7 +241,7 @@ PLAN = {
 # A station has no soil, so nothing here is a ground that grew. The five grounds are five ways of
 # stating a made surface, and the shares are what say which is the deck and which are markings on it.
 #
-# One `layered` stack is the `wall` bucket of every one of them, as `opus5-quiverstone`'s strata were
+# One `banded` stack is the `wall` bucket of every one of them, as `opus5-quiverstone`'s strata were
 # of its: a cut through a deck shows plate, then insulation, then frame, then the dark of the hull,
 # at the same courses wherever the cut is. It is in `fill` too, so a cut face is banded all the way
 # down rather than banded in its top four courses.
@@ -414,12 +414,12 @@ def plate(shape_id, min_x, min_z, max_x, max_z, absolute_top, theme):
     """A slab of deck standing at a stated absolute top, sheer on every side.
 
     `override` writes over whatever the relief solved, `height_mode: level` stands it at its own
-    `base_height` rather than reading the ground, and `relief_scope: exclude` takes its footprint out
+    `height` rather than reading the ground, and `relief_scope: exclude` takes its footprint out
     of the group's solve so the surrounding deck is not dragged up to meet it.
     """
     return {"id": shape_id, "type": "rectangle", "operation": "add", "override": True,
             "min_x": min_x, "min_z": min_z, "max_x": max_x, "max_z": max_z,
-            "floor": 0, "base_height": absolute_top, "height_mode": "level", "skirt": 0,
+            "floor": 0, "height": absolute_top, "height_mode": "level", "skirt": 0,
             "relief_scope": "exclude", "theme": theme}
 
 
@@ -438,7 +438,7 @@ def mast(name, cx, cz, height, seed):
          "kind": "made", "part_of": name, "seat": "ground",
          "shapes": [{"id": f"{name}-s0", "type": "rectangle", "operation": "add",
                      "min_x": cx - 2, "min_z": cz - 2, "max_x": cx + 2, "max_z": cz + 2,
-                     "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+                     "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
                      "theme": "strut"}],
          "groups": [{"id": f"{name}-s0-g", "name": name, "mirrors": True,
                      "shapeIds": [f"{name}-s0"]}]},
@@ -447,7 +447,7 @@ def mast(name, cx, cz, height, seed):
          "shapes": [{"id": f"{name}-h0", "type": "rectangle", "operation": "add",
                      "min_x": cx - 4 + rng.randint(0, 0), "min_z": cz - 4,
                      "max_x": cx + 4, "max_z": cz + 4,
-                     "floor": 0, "base_height": 2, "height_mode": "level", "skirt": 0,
+                     "floor": 0, "height": 2, "height_mode": "level", "skirt": 0,
                      "theme": "strut"}],
          "groups": [{"id": f"{name}-h0-g", "name": name, "mirrors": True,
                      "shapeIds": [f"{name}-h0"]}]},
@@ -468,12 +468,12 @@ def wing(name, cx, cz, base_y, span, seed):
         panels.append({"id": f"{name}-{index}", "type": "rectangle", "operation": "add",
                        "min_x": cx - span // 2, "min_z": cz + offset - 4,
                        "max_x": cx + span // 2, "max_z": cz + offset + 4,
-                       "floor": 0, "base_height": 2, "height_mode": "level", "skirt": 0,
+                       "floor": 0, "height": 2, "height_mode": "level", "skirt": 0,
                        "theme": "seam" if index == 1 else "plate"})
     spar = {"id": f"{name}-spar", "type": "rectangle", "operation": "add",
             "min_x": cx - 1, "min_z": cz - (span + 8), "max_x": cx + 1,
             "max_z": cz + (span + 8),
-            "floor": 0, "base_height": 2, "height_mode": "level", "skirt": 0,
+            "floor": 0, "height": 2, "height_mode": "level", "skirt": 0,
             "theme": "strut"}
     shapes = panels + [spar]
     return [{"id": name, "name": name, "base_y": base_y + rng.randint(0, 0),
@@ -794,7 +794,7 @@ for index, (name, style, x, z) in enumerate(SPINE_DRESS):
 def patch(shape_id, ring, theme):
     """A splotch: an ordinary one-course add, so a taller add keeps the height and the smallest
     shape keeps the colour."""
-    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "height": 1,
             "vertices": ring, "theme": theme}
 
 

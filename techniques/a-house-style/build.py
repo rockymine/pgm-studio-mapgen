@@ -75,10 +75,10 @@ for index, name in enumerate(ORDER):
     x0, z0 = COL_X[index % 4], ROW_Z[index // 4]
     cx, cz = centre(name)
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "moor",
+                   "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     shapes.append({"id": f"yard-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "yard",
+                   "height": GROUND_TOP, "theme": "yard",
                    "min_x": cx - 12, "min_z": cz - 10, "max_x": cx + 12, "max_z": cz + 12})
     groups.append({"id": name, "name": name, "mirrors": False,
                    "shapeIds": [f"island-{name}", f"yard-{name}"]})

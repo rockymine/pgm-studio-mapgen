@@ -129,7 +129,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": band_stack}
+    out = {"kind": "banded", "axis": axis, "stack": band_stack}
     if beyond is not None:
         out["beyond"] = beyond
     return out
@@ -231,7 +231,7 @@ THEME_BY_HEIGHT = {"9": "green", "10": "heath", "11": "yard",
 # ── the pond's own slab ───────────────────────────────────────────────────────────────────────
 pool = [{"id": "pool1", "type": "rectangle", "operation": "add",
          "min_x": GARTH[0], "min_z": GARTH[1], "max_x": GARTH[2], "max_z": GARTH[3],
-         "floor": 0, "base_height": POOL_TOP + 1, "theme": "pool"}]
+         "floor": 0, "height": POOL_TOP + 1, "theme": "pool"}]
 
 
 # ── what stands on it ─────────────────────────────────────────────────────────────────────────

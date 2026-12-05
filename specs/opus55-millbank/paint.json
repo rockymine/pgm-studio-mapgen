@@ -19,7 +19,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -27,7 +27,7 @@
        {
         "thickness": 40,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -55,7 +55,7 @@
        {
         "thickness": 6,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -98,7 +98,7 @@
        {
         "thickness": 90,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -239,7 +239,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "height",
      "from": 0,
      "stack": {
@@ -248,7 +248,7 @@
        {
         "thickness": 8,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -296,7 +296,7 @@
       ]
      },
      "beyond": {
-      "kind": "layered",
+      "kind": "banded",
       "axis": "slope",
       "stack": {
        "ending": "repeat",
@@ -304,7 +304,7 @@
         {
          "thickness": 40,
          "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
            "ending": "repeat",
@@ -332,7 +332,7 @@
         {
          "thickness": 6,
          "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
            "ending": "repeat",
@@ -375,7 +375,7 @@
         {
          "thickness": 90,
          "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
            "ending": "repeat",
@@ -517,7 +517,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "repeat",

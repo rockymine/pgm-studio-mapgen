@@ -51,7 +51,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -193,7 +193,7 @@ PIT_EDGE = [[52.5, -0.5], [52.0, 5.4], [50.7, 11.1], [48.5, 16.7], [45.4, 22.0],
 outer = [[-64, -72], [64, -72], [64, 72], [-64, 72]]
 shapes = [{**kit.SketchShape(id="rim-turf", type="polygon", operation="add",
                              vertices=outer + [outer[0]] + list(reversed(PIT_EDGE)) + [PIT_EDGE[-1]],
-                             base_height=RIM, theme="turf"),
+                             height=RIM, theme="turf"),
            **kit.ShapeJoin(group="team")}]
 
 # --- dressing --------------------------------------------------------------------------------------------

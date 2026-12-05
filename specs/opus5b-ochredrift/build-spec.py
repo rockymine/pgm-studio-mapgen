@@ -188,7 +188,7 @@ def band(thickness, material):
 
 def stack(axis, bands):
     """`bands` read along `axis`, the last one carried on past the end."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
 
 
 def soil(top, under, depth=2):
@@ -264,7 +264,7 @@ FRONT_BASE, BENCH_BASE, TERRACE_BASE = 9, 15, 21
 
 add_shapes = [
     # the wash floor: x -44..44 by z 16..34, walked as a wandering ring
-    kit.SketchShape(id="wash-floor", type="polygon", operation="add", floor=0, base_height=FRONT_BASE,
+    kit.SketchShape(id="wash-floor", type="polygon", operation="add", floor=0, height=FRONT_BASE,
                     theme="wash", vertices=[
                         [-43.33, 18.4], [-24.02, 18.56], [-2.46, 15.26], [21.26, 18.51],
                         [41.69, 15.64], [44.43, 22.07], [41.57, 23.62], [43.42, 30.89],

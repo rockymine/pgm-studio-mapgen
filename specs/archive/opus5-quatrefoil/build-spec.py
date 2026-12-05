@@ -112,7 +112,7 @@ def cell_pattern(seed, size, palette, rise=None, jitter=60, warp=2):
 
 
 def layered(bands, beyond):
-    return {"kind": "layered", "axis": "depth", "beyond": beyond,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond,
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -183,20 +183,20 @@ def ramp(shape_id, ring, anchors, theme_name):
     grain cannot wobble it. Every rise here runs at least twice its own height, which is what makes the
     risers one block rather than two."""
     return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0,
-            "base_height": min(anchors), "height_mode": "level", "skirt": 0,
+            "height": min(anchors), "height_mode": "level", "skirt": 0,
             "relief_scope": "exclude", "theme": theme_name,
             "vertices": ring, "anchor_heights": anchors}
 
 
 def slab(shape_id, x0, z0, x1, z1, height, theme_name):
     return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0,
-            "base_height": height, "skirt": 0, "relief_scope": "exclude", "theme": theme_name,
+            "height": height, "skirt": 0, "relief_scope": "exclude", "theme": theme_name,
             "vertices": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]}
 
 
 def brush(shape_id, ring, theme_name):
     """A paint patch on solved ground: an ordinary one-course add, never an override."""
-    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "height": 1,
             "vertices": ring, "controls": catmull(ring), "theme": theme_name}
 
 

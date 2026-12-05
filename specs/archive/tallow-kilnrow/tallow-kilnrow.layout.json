@@ -50,7 +50,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "relief_scope": "exclude",
       "theme": "kiln-yard"
      },
@@ -131,7 +131,7 @@
        }
       },
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "relief_scope": "exclude",
       "theme": "kiln-works"
      },
@@ -172,7 +172,7 @@
        }
       },
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "theme": "kiln-floor"
      },
      {
@@ -296,7 +296,7 @@
        }
       },
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "theme": "kiln-floor"
      },
      {
@@ -322,7 +322,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": [
        15,
        15,
@@ -356,7 +356,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": [
        15,
        15,
@@ -432,7 +432,7 @@
        }
       },
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "height_mode": "sink",
       "skirt": 3,
       "theme": "kiln-pit"
@@ -486,7 +486,7 @@
        }
       },
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": [
        11,
        12,
@@ -522,7 +522,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "sink",
       "skirt": 2,
       "theme": "kiln-pit"
@@ -550,7 +550,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "height_mode": "raise",
       "skirt": 2,
       "theme": "kiln-stack"
@@ -578,7 +578,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "height_mode": "raise",
       "skirt": 2,
       "theme": "kiln-stack"
@@ -696,7 +696,7 @@
        }
       },
       "floor": 0,
-      "base_height": 100
+      "height": 100
      }
     ],
     "groups": [
@@ -798,8 +798,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "checker",
@@ -825,7 +825,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -839,7 +839,7 @@
        "id": 179,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -847,7 +847,7 @@
        "id": 24,
        "data": 2
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -855,7 +855,7 @@
        "id": 155,
        "data": 2
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -863,7 +863,7 @@
        "id": 159,
        "data": 1
       },
-      "width": 3
+      "length": 3
      }
     ]
    },
@@ -929,8 +929,8 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -987,7 +987,7 @@
       },
       "thickness": 6
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -1057,8 +1057,8 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -1091,7 +1091,7 @@
       },
       "thickness": 4
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -1165,7 +1165,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1173,7 +1173,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -1181,7 +1181,7 @@
        "id": 155,
        "data": 2
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1189,7 +1189,7 @@
        "id": 159,
        "data": 8
       },
-      "width": 1
+      "length": 1
      }
     ]
    },

@@ -79,7 +79,7 @@ STRATA = {"bands": [{"material": STONE,    "thickness": 3},
           "ending": "repeat"}
 
 def rock(bucket_seed):
-    return {"kind": "layered", "stack": STRATA, "axis": "depth", "beyond": STONE}
+    return {"kind": "banded", "stack": STRATA, "axis": "depth", "beyond": STONE}
 
 def theme(surface_material, depth=3):
     return {"bedrock": {"relative": False, "value": 1},
@@ -93,7 +93,7 @@ def theme(surface_material, depth=3):
 
 # Turf is one course thick and what is under it is soil (PT1), so the moor's skin is a layered
 # stack whose top band is the brush: grass where the turf holds, bare coarse dirt where it does not.
-TURF = {"kind": "layered", "axis": "depth", "beyond": DIRT,
+TURF = {"kind": "banded", "axis": "depth", "beyond": DIRT,
         "stack": {"bands": [{"material": cell(3101, 17, [GRASS, GRASS, GRASS, COARSE]), "thickness": 1},
                             {"material": DIRT, "thickness": 2}],
                   "ending": "handOver"}}
@@ -247,7 +247,7 @@ neutral_relief = {
 def patch(pid, verts, tid):
     """A theme scoped to a patch of ground: an ordinary one-course add, never an override."""
     return {"id": pid, "type": "polygon", "operation": "add",
-            "vertices": [list(v) for v in verts], "floor": 0, "base_height": 1, "theme": tid}
+            "vertices": [list(v) for v in verts], "floor": 0, "height": 1, "theme": tid}
 
 def box_verts(box, inset=0):
     x0, z0, x1, z1 = box
@@ -267,7 +267,7 @@ add_shapes = [
     # to state a level floor inside a relief. The same rectangle at `exclude` built no plate at all.
     {"id": "quay", "type": "rectangle", "operation": "add",
      "min_x": 0, "min_z": -41, "max_x": 16, "max_z": -29,
-     "floor": 0, "base_height": 18, "relief_scope": "hold", "theme": "workings"},
+     "floor": 0, "height": 18, "relief_scope": "hold", "theme": "workings"},
 ]
 
 # ── dressing ──────────────────────────────────────────────────────────────────

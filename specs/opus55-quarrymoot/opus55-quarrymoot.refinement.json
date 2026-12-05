@@ -14,7 +14,7 @@
      "max_x": -7,
      "max_z": -7,
      "floor": 13,
-     "base_height": 7,
+     "height": 7,
      "theme": "brick",
      "id": "crusher-piers-0",
      "operation": "add",
@@ -27,7 +27,7 @@
      "max_x": 11,
      "max_z": -7,
      "floor": 13,
-     "base_height": 7,
+     "height": 7,
      "theme": "brick",
      "id": "crusher-piers-1",
      "operation": "add",
@@ -40,7 +40,7 @@
      "max_x": -7,
      "max_z": 11,
      "floor": 13,
-     "base_height": 7,
+     "height": 7,
      "theme": "brick",
      "id": "crusher-piers-2",
      "operation": "add",
@@ -53,7 +53,7 @@
      "max_x": 11,
      "max_z": 11,
      "floor": 13,
-     "base_height": 7,
+     "height": 7,
      "theme": "brick",
      "id": "crusher-piers-3",
      "operation": "add",
@@ -88,7 +88,7 @@
      "max_x": 12,
      "max_z": 12,
      "floor": 20,
-     "base_height": 1,
+     "height": 1,
      "theme": "brick",
      "id": "crusher-roof-0",
      "operation": "add",
@@ -120,7 +120,7 @@
      "max_x": 56,
      "max_z": 3,
      "floor": 22,
-     "base_height": 1,
+     "height": 1,
      "theme": "timber",
      "keepClear": false,
      "id": "gantry-deck-0",
@@ -152,7 +152,7 @@
      "max_x": -53,
      "max_z": -2,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-0",
      "operation": "add",
@@ -165,7 +165,7 @@
      "max_x": -53,
      "max_z": 3,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-1",
      "operation": "add",
@@ -178,7 +178,7 @@
      "max_x": -31,
      "max_z": -2,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-2",
      "operation": "add",
@@ -191,7 +191,7 @@
      "max_x": -31,
      "max_z": 3,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-3",
      "operation": "add",
@@ -204,7 +204,7 @@
      "max_x": -20,
      "max_z": -2,
      "floor": 13,
-     "base_height": 9,
+     "height": 9,
      "theme": "post",
      "id": "gantry-trestles-4",
      "operation": "add",
@@ -217,7 +217,7 @@
      "max_x": -20,
      "max_z": 3,
      "floor": 13,
-     "base_height": 9,
+     "height": 9,
      "theme": "post",
      "id": "gantry-trestles-5",
      "operation": "add",
@@ -230,7 +230,7 @@
      "max_x": 21,
      "max_z": -2,
      "floor": 13,
-     "base_height": 9,
+     "height": 9,
      "theme": "post",
      "id": "gantry-trestles-6",
      "operation": "add",
@@ -243,7 +243,7 @@
      "max_x": 21,
      "max_z": 3,
      "floor": 13,
-     "base_height": 9,
+     "height": 9,
      "theme": "post",
      "id": "gantry-trestles-7",
      "operation": "add",
@@ -256,7 +256,7 @@
      "max_x": 32,
      "max_z": -2,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-8",
      "operation": "add",
@@ -269,7 +269,7 @@
      "max_x": 32,
      "max_z": 3,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-9",
      "operation": "add",
@@ -282,7 +282,7 @@
      "max_x": 54,
      "max_z": -2,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-10",
      "operation": "add",
@@ -295,7 +295,7 @@
      "max_x": 54,
      "max_z": 3,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "theme": "post",
      "id": "gantry-trestles-11",
      "operation": "add",
@@ -338,7 +338,7 @@
      "max_x": -19,
      "max_z": 8,
      "floor": 13,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-0",
      "operation": "add",
@@ -351,7 +351,7 @@
      "max_x": -14,
      "max_z": 19,
      "floor": 13,
-     "base_height": 4,
+     "height": 4,
      "theme": "blocks",
      "id": "cover-blocks-1",
      "operation": "add",
@@ -364,7 +364,7 @@
      "max_x": 18,
      "max_z": 12,
      "floor": 13,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-2",
      "operation": "add",
@@ -377,7 +377,7 @@
      "max_x": 8,
      "max_z": 23,
      "floor": 13,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-3",
      "operation": "add",
@@ -390,7 +390,7 @@
      "max_x": -26,
      "max_z": 7,
      "floor": 13,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-4",
      "operation": "add",
@@ -403,7 +403,7 @@
      "max_x": 14,
      "max_z": 18,
      "floor": 13,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-5",
      "operation": "add",
@@ -416,7 +416,7 @@
      "max_x": -33,
      "max_z": 16,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-6",
      "operation": "add",
@@ -429,7 +429,7 @@
      "max_x": 37,
      "max_z": 15,
      "floor": 17,
-     "base_height": 4,
+     "height": 4,
      "theme": "blocks",
      "id": "cover-blocks-7",
      "operation": "add",
@@ -442,7 +442,7 @@
      "max_x": -45,
      "max_z": 26,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "theme": "blocks",
      "id": "cover-blocks-8",
      "operation": "add",
@@ -455,7 +455,7 @@
      "max_x": -40,
      "max_z": 15,
      "floor": 17,
-     "base_height": 6,
+     "height": 6,
      "theme": "blocks",
      "id": "cover-blocks-9",
      "operation": "add",
@@ -706,7 +706,7 @@
      -6.4
     ]
    ],
-   "base_height": 22,
+   "height": 22,
    "theme": "turf",
    "group": "team"
   }
@@ -987,12 +987,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1109,7 +1109,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1148,7 +1148,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1610,7 +1610,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -2063,7 +2063,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -2533,12 +2533,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -2599,7 +2599,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -3061,7 +3061,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -3514,7 +3514,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {

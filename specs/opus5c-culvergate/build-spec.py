@@ -164,7 +164,7 @@ GANTRY = cells(5704, 4, 2, [DARKOAK, BRICK])
 def slab(sid, x0, z0, x1, z1, material, height, floor=0):
     return kit.SketchShape(id=sid, type="rectangle", operation="add",
                            floor=floor, min_x=x0, min_z=z0, max_x=x1, max_z=z1,
-                           base_height=height, material=material,
+                           height=height, material=material,
                            keepClear=True)
 
 
@@ -285,7 +285,7 @@ def voronoi(seed, size, bands):
 def soil(top, under):
     """One course of a surfacing block over two of soil, which is what a depth
     stack owes a surface that has to stay one course thick."""
-    return kit.LayeredMaterial(axis="depth", stack=kit.BandStack(
+    return kit.BandedMaterial(axis="depth", stack=kit.BandStack(
         ending="repeat", bands=[kit.Band(material=top, thickness=1),
                                 kit.Band(material=under, thickness=2)]))
 
@@ -338,14 +338,14 @@ add_shapes = [
     # are rather than as more of the works' floor
     kit.SketchShape(id="bed-west", type="rectangle", operation="add", floor=0,
                     min_x=-50, min_z=-10, max_x=-36, max_z=10,
-                    base_height=GROUND, theme="settling"),
+                    height=GROUND, theme="settling"),
     kit.SketchShape(id="bed-east", type="rectangle", operation="add", floor=0,
                     min_x=36, min_z=-10, max_x=50, max_z=10,
-                    base_height=GROUND, theme="settling"),
+                    height=GROUND, theme="settling"),
     # the north garth: x -10..10, z 46..66 walked as a wandering ring, a side
     # a line
     kit.SketchShape(id="garth-north", type="polygon", operation="add", floor=0,
-                    base_height=GROUND, theme="garth", vertices=[
+                    height=GROUND, theme="garth", vertices=[
                         [-10.92, 45.34], [-4.07, 45.63], [-0.25, 46.85], [6.16, 45.17],
                         [11.47, 45.77], [8.59, 51.96], [10.61, 55.18], [8.94, 61.28],
                         [8.76, 66.47], [5.73, 64.91], [-0.1, 67.18], [-5.96, 66.33],
@@ -353,7 +353,7 @@ add_shapes = [
     # the south garth: x -10..10, z -66..-46 walked as a wandering ring, a side
     # a line
     kit.SketchShape(id="garth-south", type="polygon", operation="add", floor=0,
-                    base_height=GROUND, theme="garth", vertices=[
+                    height=GROUND, theme="garth", vertices=[
                         [-10.36, -65.13], [-5.12, -67.23], [0.58, -65.82], [5.59, -64.77],
                         [9.19, -65.04], [11.08, -59.78], [10.99, -55.89], [10.99, -51.77],
                         [10.18, -47.19], [4.16, -46.06], [1.41, -44.86], [-4.97, -47.11],
@@ -365,12 +365,12 @@ add_shapes = [
     # It runs 16 blocks for a rise of 7, which is over twice the run the rise
     # wants, and its head stands one course over the roof's own edge.
     kit.SketchShape(id="stair-nw", type="polygon", operation="add", floor=0,
-                    base_height=GROUND, height_mode="level", skirt=0,
+                    height=GROUND, height_mode="level", skirt=0,
                     keepClear=True, anchor_heights=[9, 9, 16, 16],
                     material=cells(5723, 4, 2, [STONE_BRICK, STONE, ANDESITE]),
                     vertices=[[-28, 26], [-20, 26], [-20, 10], [-28, 10]]),
     kit.SketchShape(id="stair-se", type="polygon", operation="add", floor=0,
-                    base_height=GROUND, height_mode="level", skirt=0,
+                    height=GROUND, height_mode="level", skirt=0,
                     keepClear=True, anchor_heights=[9, 9, 16, 16],
                     material=cells(5723, 4, 2, [STONE_BRICK, STONE, ANDESITE]),
                     vertices=[[28, -26], [20, -26], [20, -10], [28, -10]]),

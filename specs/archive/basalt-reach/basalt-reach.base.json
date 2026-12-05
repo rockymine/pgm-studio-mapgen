@@ -12,19 +12,19 @@
       "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 13, "data": 0 }, "depth": 1, "enabled": false },
       "surface": {
-        "material": { "kind": "layered", "layers": [
+        "material": { "kind": "banded", "stack": {"bands":[
           { "material": { "kind": "cell", "seed": 31, "cellSize": 8, "jitter": 75, "warp": 3, "rise": 0,
             "palette": [ {"kind":"solid","id":1,"data":5}, {"kind":"solid","id":1,"data":6}, {"kind":"solid","id":13,"data":0}, {"kind":"solid","id":4,"data":0} ] }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 1, "data": 0 }, "thickness": 2 }
-        ] },
+        ],"ending":"hold"} },
         "depth": 3, "enabled": true
       },
-      "wall": { "kind": "layered", "layers": [
+      "wall": { "kind": "banded", "stack": {"bands":[
         { "material": { "kind": "solid", "id": 13, "data": 0 }, "thickness": 1 },
         { "material": { "kind": "solid", "id": 4,  "data": 0 }, "thickness": 2 },
         { "material": { "kind": "solid", "id": 1,  "data": 5 }, "thickness": 3 },
         { "material": { "kind": "solid", "id": 1,  "data": 0 }, "thickness": 4 }
-      ] },
+      ],"ending":"hold"} },
       "wallEnabled": true,
       "fill": { "kind": "solid", "id": 1, "data": 0 }
     },
@@ -34,21 +34,21 @@
       "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 1, "data": 6 }, "depth": 1, "enabled": false },
       "surface": {
-        "material": { "kind": "layered", "layers": [
+        "material": { "kind": "banded", "stack": {"bands":[
           { "material": { "kind": "cell", "seed": 32, "cellSize": 4, "jitter": 90, "warp": 2, "rise": 0,
             "palette": [ {"kind":"solid","id":1,"data":5}, {"kind":"solid","id":159,"data":1}, {"kind":"solid","id":1,"data":6}, {"kind":"solid","id":13,"data":0} ] }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 1, "data": 5 }, "thickness": 2 }
-        ] },
+        ],"ending":"hold"} },
         "depth": 3, "enabled": true
       },
-      "wall": { "kind": "layered", "layers": [
+      "wall": { "kind": "banded", "stack": {"bands":[
         { "material": { "kind": "solid", "id": 1,   "data": 5 }, "thickness": 2 },
         { "material": { "kind": "solid", "id": 159, "data": 1 }, "thickness": 1 },
         { "material": { "kind": "solid", "id": 1,   "data": 6 }, "thickness": 2 },
         { "material": { "kind": "solid", "id": 4,   "data": 0 }, "thickness": 1 },
         { "material": { "kind": "solid", "id": 1,   "data": 5 }, "thickness": 4 },
         { "material": { "kind": "solid", "id": 13,  "data": 0 }, "thickness": 1 }
-      ] },
+      ],"ending":"hold"} },
       "wallEnabled": true,
       "fill": { "kind": "solid", "id": 1, "data": 5 }
     },
@@ -58,19 +58,19 @@
       "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 98, "data": 3 }, "depth": 1, "enabled": true },
       "surface": {
-        "material": { "kind": "layered", "layers": [
+        "material": { "kind": "banded", "stack": {"bands":[
           { "material": { "kind": "cell", "seed": 33, "cellSize": 5, "jitter": 60, "warp": 2, "rise": 0,
             "palette": [ {"kind":"solid","id":98,"data":0}, {"kind":"solid","id":98,"data":1}, {"kind":"solid","id":98,"data":2}, {"kind":"solid","id":4,"data":0} ] }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 1, "data": 0 }, "thickness": 2 }
-        ] },
+        ],"ending":"hold"} },
         "depth": 3, "enabled": true
       },
       "wall": { "kind": "wallRun", "runs": [
-        { "material": { "kind": "solid", "id": 98, "data": 0 }, "width": 3 },
-        { "material": { "kind": "solid", "id": 98, "data": 1 }, "width": 1 },
-        { "material": { "kind": "solid", "id": 98, "data": 2 }, "width": 2 },
-        { "material": { "kind": "solid", "id": 98, "data": 3 }, "width": 1 },
-        { "material": { "kind": "solid", "id": 98, "data": 0 }, "width": 2 }
+        { "material": { "kind": "solid", "id": 98, "data": 0 }, "length": 3 },
+        { "material": { "kind": "solid", "id": 98, "data": 1 }, "length": 1 },
+        { "material": { "kind": "solid", "id": 98, "data": 2 }, "length": 2 },
+        { "material": { "kind": "solid", "id": 98, "data": 3 }, "length": 1 },
+        { "material": { "kind": "solid", "id": 98, "data": 0 }, "length": 2 }
       ] },
       "wallEnabled": true,
       "fill": { "kind": "solid", "id": 1, "data": 0 }
@@ -81,17 +81,17 @@
       "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 159, "data": 1 }, "depth": 1, "enabled": true },
       "surface": {
-        "material": { "kind": "layered", "layers": [
+        "material": { "kind": "banded", "stack": {"bands":[
           { "material": { "kind": "cell", "seed": 34, "cellSize": 3, "jitter": 95, "warp": 1, "rise": 0,
             "palette": [ {"kind":"solid","id":1,"data":6}, {"kind":"solid","id":98,"data":1}, {"kind":"solid","id":13,"data":0}, {"kind":"solid","id":159,"data":15} ] }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 1, "data": 0 }, "thickness": 1 }
-        ] },
+        ],"ending":"hold"} },
         "depth": 2, "enabled": true
       },
       "wall": { "kind": "wallDiagonal", "slope": 1, "runs": [
-        { "material": { "kind": "solid", "id": 98,  "data": 0 }, "width": 2 },
-        { "material": { "kind": "solid", "id": 1,   "data": 6 }, "width": 2 },
-        { "material": { "kind": "solid", "id": 159, "data": 15 }, "width": 1 }
+        { "material": { "kind": "solid", "id": 98,  "data": 0 }, "length": 2 },
+        { "material": { "kind": "solid", "id": 1,   "data": 6 }, "length": 2 },
+        { "material": { "kind": "solid", "id": 159, "data": 15 }, "length": 1 }
       ] },
       "wallEnabled": true,
       "fill": { "kind": "solid", "id": 1, "data": 0 }
@@ -102,17 +102,17 @@
       "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 1, "data": 6 }, "depth": 1, "enabled": true },
       "surface": {
-        "material": { "kind": "layered", "layers": [
+        "material": { "kind": "banded", "stack": {"bands":[
           { "material": { "kind": "cell", "seed": 35, "cellSize": 6, "jitter": 55, "warp": 2, "rise": 0,
             "palette": [ {"kind":"solid","id":1,"data":6}, {"kind":"solid","id":1,"data":5}, {"kind":"solid","id":98,"data":0}, {"kind":"solid","id":159,"data":1} ] }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 1, "data": 0 }, "thickness": 2 }
-        ] },
+        ],"ending":"hold"} },
         "depth": 3, "enabled": true
       },
       "wall": { "kind": "wallDiagonal", "slope": 2, "runs": [
-        { "material": { "kind": "solid", "id": 1,  "data": 6 }, "width": 2 },
-        { "material": { "kind": "solid", "id": 1,  "data": 5 }, "width": 3 },
-        { "material": { "kind": "solid", "id": 98, "data": 0 }, "width": 1 }
+        { "material": { "kind": "solid", "id": 1,  "data": 6 }, "length": 2 },
+        { "material": { "kind": "solid", "id": 1,  "data": 5 }, "length": 3 },
+        { "material": { "kind": "solid", "id": 98, "data": 0 }, "length": 1 }
       ] },
       "wallEnabled": true,
       "fill": { "kind": "solid", "id": 1, "data": 0 }

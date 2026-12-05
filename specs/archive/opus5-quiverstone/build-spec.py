@@ -59,7 +59,7 @@ def cell_patches(seed, size, jitter, warp, palette, rise=0):
 
 
 def layered(stack, axis="depth", beyond=None):
-    material = {"kind": "layered", "stack": stack, "axis": axis}
+    material = {"kind": "banded", "stack": stack, "axis": axis}
     if beyond is not None:
         material["beyond"] = beyond
     return material
@@ -373,7 +373,7 @@ patch_rng = random.Random(6262)
 def patch(shape_id, ring, theme):
     """A splotch: an ordinary one-course add, so the taller add keeps the height and the smallest
     shape keeps the colour."""
-    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "height": 1,
             "vertices": ring, "theme": theme}
 
 
@@ -385,7 +385,7 @@ def butte(shape_id, cx, cz, rx, rz, lift, rng):
     the surface bucket is only the top courses and the face is the whole point.
     """
     return {"id": shape_id, "type": "polygon", "operation": "add", "override": True,
-            "floor": 0, "base_height": lift, "height_mode": "raise", "skirt": 0,
+            "floor": 0, "height": lift, "height_mode": "raise", "skirt": 0,
             "relief_scope": "exclude", "theme": "butte",
             "vertices": lobed_ring(cx, cz, rx, rz, 11, 0.12, rng)}
 
@@ -430,7 +430,7 @@ def hoodoo(name, cx, cz, seed):
         shapes = [{
             "id": f"{name}-{tier}-{index}", "type": "circle", "operation": "add",
             "center_x": cx + dx + rng.randint(-1, 1), "center_z": cz + dz + rng.randint(-1, 1),
-            "radius": radius, "floor": 0, "base_height": thickness,
+            "radius": radius, "floor": 0, "height": thickness,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "butte",
         } for index, (dx, dz, radius) in enumerate(lobes)]
         layers.append({

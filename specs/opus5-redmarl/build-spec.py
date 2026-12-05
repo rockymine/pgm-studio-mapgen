@@ -117,14 +117,14 @@ def cell(seed, size, *palette):
             "palette": list(palette), "rise": 0}
 
 def depth_stack(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 def by_slope(*bands):
     """One stack finishing the flat, the shoulder and the cut face of the same marl. A thickness
     on the slope axis is a span of degrees, which is the only axis that tells a bank from a pan."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -176,10 +176,10 @@ def marl_theme():
             (depth_stack((RED_STONE, 2), (RED_SMOOTH, 1), (RED_STONE, 1)), 62))},
         # the cut banks: bedding planes, which is the whole reason this board has a gully in it
         "wall": {"kind": "wallRun", "runs": [
-            {"material": RED_STONE, "width": 3},
-            {"material": RED_SMOOTH, "width": 1},
-            {"material": RED_STONE, "width": 2},
-            {"material": RED_CHIS, "width": 1}]},
+            {"material": RED_STONE, "length": 3},
+            {"material": RED_SMOOTH, "length": 1},
+            {"material": RED_STONE, "length": 2},
+            {"material": RED_CHIS, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 17, "cellSize": 15, "rise": 7, "bands": [
             {"material": RED_SMOOTH, "depth": 2}, {"material": RED_STONE, "depth": 1}]},
@@ -197,7 +197,7 @@ def wash_theme():
         "surface": {"depth": 3, "enabled": True, "material": depth_stack(
             (cell(29, 8, SAND, GRAVEL, RED_SAND, COARSE), 1), (SAND, 1), (SANDSTONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SANDSTONE, "width": 2}, {"material": RED_STONE, "width": 1}]},
+            {"material": SANDSTONE, "length": 2}, {"material": RED_STONE, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 19, "cellSize": 13, "rise": 6, "bands": [
             {"material": RED_STONE, "depth": 2}, {"material": SANDSTONE, "depth": 1}]},
@@ -216,9 +216,9 @@ def works_theme():
         "surface": {"depth": 2, "enabled": True, "material": depth_stack(
             (cell(31, 6, SANDSTONE, BRICK_STONE, SMOOTH, HARDCLAY), 1), (HARDCLAY, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SANDSTONE, "width": 2},
-            {"material": CHIS, "width": 1},
-            {"material": SMOOTH, "width": 2}]},
+            {"material": SANDSTONE, "length": 2},
+            {"material": CHIS, "length": 1},
+            {"material": SMOOTH, "length": 2}]},
         "wallEnabled": True,
         "fill": solid(24, 2),
     }
@@ -237,7 +237,7 @@ def sward_theme():
         "surface": {"depth": 3, "enabled": True, "material": depth_stack(
             (cell(61, 6, GRASS, RED_SAND, COARSE, GRASS), 1), (DIRT, 2), (RED_STONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": DIRT, "width": 2}, {"material": COARSE, "width": 1}]},
+            {"material": DIRT, "length": 2}, {"material": COARSE, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 23, "cellSize": 11, "rise": 5, "bands": [
             {"material": RED_STONE, "depth": 2}, {"material": RED_SMOOTH, "depth": 1}]},
@@ -254,7 +254,7 @@ def patch(name, cx, cz, radius, seed):
         ring.append([round(cx + wobble * math.cos(angle)),
                      round(cz + wobble * math.sin(angle))])
     return {"id": name, "type": "polygon", "operation": "add", "height_mode": "raise",
-            "base_height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
+            "height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
 
 
 # ── the ground, as four things that meet ─────────────────────────────────────────────────────
@@ -344,7 +344,7 @@ def shapes():
                     # of the ramp's own rise, and `WL11` wants an attacker arriving in one-block
                     # steps. The spawn's yard keeps its riser, which nobody has to climb under
                     # fire.
-                    "base_height": (YARD if name == "yard-spawn" else PLINTH),
+                    "height": (YARD if name == "yard-spawn" else PLINTH),
                     "relief_scope": "exclude", "keepClear": True,
                     "theme": "works", "vertices": ring})
 
@@ -369,7 +369,7 @@ def shapes():
                          ("bar-e-a", [[-5, -100], [0, -100], [4, -100]]),
                          ("bar-e-b", [[10, -100], [14, -100], [17, -100]])):
         out.append({"id": name, "type": "polyline", "operation": "add",
-                    "radius": 1.5, "stroke_edge": "solid", "base_height": BANK + 4,
+                    "radius": 1.5, "stroke_edge": "solid", "height": BANK + 4,
                     "relief_scope": "exclude", "keepClear": True,
                     "vertices": points, "material": solid(7)})
 
@@ -388,10 +388,10 @@ def shapes():
     # at while the ground falls away under them: a course proud at the head, four at the foot.
     for side, xs in (("w", -8), ("e", 3)):
         out.append({"id": f"revet-{side}", "type": "polyline", "operation": "add",
-                    "radius": 1, "stroke_edge": "solid", "base_height": BRINK + 1,
+                    "radius": 1, "stroke_edge": "solid", "height": BRINK + 1,
                     "relief_scope": "exclude", "keepClear": True,
                     "vertices": [[xs, -37], [xs, -31], [xs, -25], [xs, -19]],
-                    "material": {"kind": "layered", "axis": "depth", "stack": {
+                    "material": {"kind": "banded", "axis": "depth", "stack": {
                         "ending": "repeat", "bands": [
                             {"material": CHIS, "thickness": 1},
                             {"material": SANDSTONE, "thickness": 4}]}}})
@@ -414,7 +414,7 @@ def shapes():
                        ("pad-e", [[-20, -59], [-12, -61], [-5, -56],
                                   [-7, -47], [-16, -46], [-21, -52]])):
         out.append({"id": name, "type": "polygon", "operation": "add",
-                    "base_height": APRON, "relief_scope": "exclude", "keepClear": True,
+                    "height": APRON, "relief_scope": "exclude", "keepClear": True,
                     "theme": "works", "vertices": ring})
 
     # Where the channel widens, the ground the water left. A brush states a height_mode or it is
@@ -426,7 +426,7 @@ def shapes():
                        ("wash-mid", [[-11, -11], [-1, -7], [4, 0],
                                      [-5, 4], [-13, -3]])):
         out.append({"id": name, "type": "polygon", "operation": "add",
-                    "height_mode": "raise", "base_height": 0, "skirt": 0,
+                    "height_mode": "raise", "height": 0, "skirt": 0,
                     "vertices": ring, "theme": "wash"})
 
     # The sward: a seat of soil under every tree that would otherwise stand on hardened clay or
@@ -463,7 +463,7 @@ def vats():
         # the liquor itself: one course inside the ring, an override add so it beats the wall
         layer["shapes"].append({"id": f"{vat_id}-liquor", "type": "circle", "operation": "add",
                                 "center_x": cx, "center_z": cz, "radius": 3.5,
-                                "floor": APRON, "base_height": 1, "keepClear": True,
+                                "floor": APRON, "height": 1, "keepClear": True,
                                 "override": True, "material": liquor})
         layer["groups"][0]["shapeIds"].append(f"{vat_id}-liquor")
         made.append(layer)

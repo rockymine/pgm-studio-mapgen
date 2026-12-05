@@ -115,7 +115,7 @@ at the bottom of the road, and it is the one thing on this board that was not me
 
 **An `inward` stack does not land, and it fails the same way.** `by-inward` states a cobble rim over a
 coarse-dirt middle and names spruce planks as `beyond`, and every cell of the stroke comes out spruce
-planks: `LayeredMaterial.Resolve` returns `Beyond` when the step is negative, and a stroke's `Inset` is −1
+planks: `BandedMaterial.Resolve` returns `Beyond` when the step is negative, and a stroke's `Inset` is −1
 because a stroke is not inside a landmass footprint. There is no finding.
 
 **So a path cannot be banded across its own width by its material, and the way to band one is two strokes.**

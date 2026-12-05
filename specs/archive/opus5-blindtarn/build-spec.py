@@ -52,12 +52,12 @@ SPRUCE_PLANK = solid(5, 1)
 SPRUCE_LOG   = solid(17, 1)
 
 def depth_stack(*pairs, beyond=STONE):
-    return {"kind": "layered", "axis": "depth", "beyond": beyond,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond,
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
 def slope_stack(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -152,7 +152,7 @@ relief_team = {
 # stands six over whatever the corrie settles at, which is above the water.
 moraine = {
     "id": "moraine", "type": "polygon", "operation": "add",
-    "height_mode": "raise", "base_height": 6, "skirt": 5, "floor": 0,
+    "height_mode": "raise", "height": 6, "skirt": 5, "floor": 0,
     "vertices": [[-20, 4], [-8, -3], [8, -4], [20, 2], [19, 10],
                  [6, 12], [-8, 10], [-19, 11]],
     "theme": "tarn",
@@ -162,7 +162,7 @@ moraine = {
 # erected shape a landform a player strolls up rather than a standing stone.
 neck_w = {
     "id": "neck-w", "type": "polygon", "operation": "add",
-    "height_mode": "raise", "base_height": 5, "skirt": 7, "floor": 0,
+    "height_mode": "raise", "height": 5, "skirt": 7, "floor": 0,
     "vertices": [[-33, 3], [-19, 3], [-18, 12], [-32, 14]],
     "theme": "tarn",
 }
@@ -184,7 +184,7 @@ tarn_pan = {
     # narrow skirt cuts sheer faces, and at the bottom of a bowl that is a
     # thirteen-block pit you drop into and cannot climb out of. A flush raise
     # with a wide skirt is the same flat floor with an edge that eases.
-    "height_mode": "raise", "base_height": 0, "skirt": 12, "floor": 0,
+    "height_mode": "raise", "height": 0, "skirt": 12, "floor": 0,
     "vertices": ring(0, 0, 24, 12, 0.10, 6),
     "theme": "ice",
 }
@@ -208,9 +208,9 @@ fell_theme = {
         (depth_stack((STONE, 2), (ANDESITE, 2), beyond=STONE), 48),
     )},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": STONE, "width": 4},
-        {"material": ANDESITE, "width": 1},
-        {"material": DIORITE, "width": 2},
+        {"material": STONE, "length": 4},
+        {"material": ANDESITE, "length": 1},
+        {"material": DIORITE, "length": 2},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 29, "cellSize": 14, "rise": 6,
@@ -228,9 +228,9 @@ tarn_theme = {
     "surface": {"enabled": True, "depth": 3, "material": depth_stack(
         (GRAVEL, 1), (COBBLE, 1), (STONE, 1), beyond=STONE)},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": COBBLE, "width": 2},
-        {"material": GRAVEL, "width": 1},
-        {"material": STONE, "width": 3},
+        {"material": COBBLE, "length": 2},
+        {"material": GRAVEL, "length": 1},
+        {"material": STONE, "length": 3},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 31, "cellSize": 12, "rise": 6,
@@ -248,13 +248,13 @@ crag_theme = {
     # A cliff is what the wall bucket paints, so the strata live here — and in
     # the fill, or the face bands at the top and is plain the whole way down.
     "wall": {"kind": "wallRun", "runs": [
-        {"material": STONE, "width": 3},
-        {"material": DIORITE, "width": 1},
-        {"material": ANDESITE, "width": 2},
-        {"material": GRANITE, "width": 1},
+        {"material": STONE, "length": 3},
+        {"material": DIORITE, "length": 1},
+        {"material": ANDESITE, "length": 2},
+        {"material": GRANITE, "length": 1},
     ]},
     "wallEnabled": True,
-    "fill": {"kind": "layered", "axis": "depth", "beyond": STONE,
+    "fill": {"kind": "banded", "axis": "depth", "beyond": STONE,
              "stack": {"ending": "repeat", "bands": [
                  {"material": STONE, "thickness": 3},
                  {"material": DIORITE, "thickness": 1},
@@ -274,8 +274,8 @@ ice_theme = {
     "surface": {"enabled": True, "depth": 3, "material": depth_stack(
         (ICE, 1), (PACKED_ICE, 2), beyond=STONE)},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": PACKED_ICE, "width": 3},
-        {"material": STONE, "width": 2},
+        {"material": PACKED_ICE, "length": 3},
+        {"material": STONE, "length": 2},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 37, "cellSize": 12, "rise": 6,
@@ -289,7 +289,7 @@ def patch(pid, pts, theme):
     and a shape that states a height_mode is `standing` and always a
     candidate. `raise` of zero sits flush at the median ground under it."""
     return {"id": pid, "type": "polygon", "operation": "add",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "vertices": pts, "theme": theme}
 
 patches = [

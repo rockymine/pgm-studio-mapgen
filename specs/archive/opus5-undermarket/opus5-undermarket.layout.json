@@ -22,7 +22,7 @@
       "max_x": 30,
       "max_z": 30,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "flagstone"
      }
     ],
@@ -53,7 +53,7 @@
       "max_x": 30,
       "max_z": 12,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "meadow"
      }
     ],
@@ -84,7 +84,7 @@
       "max_x": -31,
       "max_z": 4,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "plank"
      },
      {
@@ -96,7 +96,7 @@
       "max_x": 44,
       "max_z": 4,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "plank"
      }
     ],

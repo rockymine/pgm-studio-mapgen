@@ -49,16 +49,16 @@ its rectangles is legal, and none of them lines up with another.
 ## A façade is paint, not shapes
 
 **One rectangle and one interior override are a whole façade, on one layer.** The `facade` theme's wall
-bucket is a `wallRun` of a quartz pier one wide and a bay three wide. The bay is a `layered` material on
+bucket is a `wallRun` of a quartz pier one wide and a bay three wide. The bay is a `banded` material on
 the `height` axis, from y8: slab, sill, glass, glass, head, repeated per storey.
 
 ```json
 {"kind": "wallRun", "runs": [
-  {"material": {"kind": "solid", "id": 155}, "width": 1},
-  {"material": {"kind": "layered", "axis": "height", "from": 8, "stack": {"ending": "repeat", "bands": [
+  {"material": {"kind": "solid", "id": 155}, "length": 1},
+  {"material": {"kind": "banded", "axis": "height", "from": 8, "stack": {"ending": "repeat", "bands": [
      {"material": {"kind": "solid", "id": 159, "data": 9}, "thickness": 2},
      {"material": {"kind": "solid", "id": 95, "data": 3}, "thickness": 2},
-     {"material": {"kind": "solid", "id": 159, "data": 9}, "thickness": 1}]}}, "width": 3}]}
+     {"material": {"kind": "solid", "id": 159, "data": 9}, "thickness": 1}]}}, "length": 3}]}
 ```
 
 **Drawn as shapes, the same wall costs six layers.** A bay's column reads cyan y8–9, glass y10–11, cyan

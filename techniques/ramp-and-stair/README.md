@@ -14,7 +14,7 @@ platforms.
 | ramp | `ramp`, `ramp-top` | 7, each 1 deep and 1 high | one polygon, `anchor_heights` `[1, 1, 7, 7]` over 7 blocks |
 | stair | `stair`, `stair-top` | 7, each 2 deep and 1 high | one polygon, `anchor_heights` `[0.5, 0.5, 7.5, 7.5]` over 14 blocks |
 | turned | `turn-lower`, `turn-landing`, `turn-upper`, `turn-top` | 4 up, a landing 4 deep, 2 back the other way | two polygons with half-block anchors, a rectangle between them |
-| steps | `steps-1` … `steps-7`, `steps-top` | 7, each 2 deep and 1 high | one rectangle per tread, `base_height` 1 … 7 |
+| steps | `steps-1` … `steps-7`, `steps-top` | 7, each 2 deep and 1 high | one rectangle per tread, `height` 1 … 7 |
 | floating | `float-1` … `float-7`, `float-top` | 7, each 2 deep and 1 high | one two-course slab per tread, raised with `floor` 0 … 5 |
 
 ## The one mistake

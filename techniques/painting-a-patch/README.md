@@ -23,31 +23,31 @@ panel. Row 3's four patches are each on a layer of their own instead.
 | panel | what the patch says | what it built |
 |---|---|---|
 | `says-nothing` | `add`, no height at all | one course at bedrock — **no paint** |
-| `one-short` | `add`, `base_height: 11` | one course under the island — **no paint** |
-| `level-with-it` | `add`, `base_height: 12` | gravel at y7, level with the plain beside it |
-| `override-thin` | `override: true`, `base_height: 1` | the column overwritten, the relief wrote it back — **no paint** |
-| `raise-flush` | `height_mode: "raise"`, `base_height: 0`, `skirt: 0` | gravel at y8: painted, one course proud |
+| `one-short` | `add`, `height: 11` | one course under the island — **no paint** |
+| `level-with-it` | `add`, `height: 12` | gravel at y7, level with the plain beside it |
+| `override-thin` | `override: true`, `height: 1` | the column overwritten, the relief wrote it back — **no paint** |
+| `raise-flush` | `height_mode: "raise"`, `height: 0`, `skirt: 0` | gravel at y8: painted, one course proud |
 | `across-a-slope` | the same brush, drawn over a flank | a plate at y14 where the ground ran y7 to y25 |
 | `over-excluded` | `override: true` over a `relief_scope: "exclude"` shelf | a hole: one bedrock block at y0, 11 under the shelf |
-| `over-the-void` | `add`, `base_height: 12`, drawn past the coast | new ground at y7, seven rows out into the void |
+| `over-the-void` | `add`, `height: 12`, drawn past the coast | new ground at y7, seven rows out into the void |
 | `on-a-layer` | the same shape on a layer at `base_y: 0` | a twelve-course slab, four of them above the plain |
 | `layer-on-a-hill` | the same slab, drawn over the flank | buried: **81 of 260 cells** left showing |
-| `layer-on-top` | a layer at `base_y: 8`, `base_height: 1` | gravel at y8 on the plain's own grass — flush, all 260 |
+| `layer-on-top` | a layer at `base_y: 8`, `height: 1` | gravel at y8 on the plain's own grass — flush, all 260 |
 | `layer-solved` | the same slab, its group carrying the ground's relief | **36 of 260**: two fields, two answers |
 
 ```json
 {"id": "patch-level-with-it", "type": "polygon", "operation": "add",
- "floor": 0, "base_height": 12, "theme": "scree-level-with-it",
+ "floor": 0, "height": 12, "theme": "scree-level-with-it",
  "vertices": [[34.8, -74.0], [34.47, -72.62], [33.56, -71.44], "…"]}
 ```
 
 ## What the shape has to clear
 
 **A shape stating no height at all is one course at bedrock, not "no opinion".** `RasterShape` takes its
-floor from `Floor ?? 0` and its thickness from `HeightFn`, whose last line is `double bh = s.BaseHeight ?? 1`.
+floor from `Floor ?? 0` and its thickness from `HeightFn`, whose last line is `double bh = s.Height ?? 1`.
 The `says-nothing` panel is that shape, and its column reads grass at y7 like the plain beside it.
 
-**One course decides it.** `one-short` states `base_height: 11` against the island's 12 and owns nothing;
+**One course decides it.** `one-short` states `height: 11` against the island's 12 and owns nothing;
 `level-with-it` states 12 and owns 260 cells. The two panels are the same drawing and the same theme, and
 the census lists one of them.
 
@@ -70,7 +70,7 @@ relief says."* The two panels that quietly own nothing draw no finding at all.
 
 **A shape that says how its top is decided is a candidate whatever its height.** `IsErected` is the three
 words `level`, `raise` and `sink`, and a standing shape skips the height test entirely — `standing ||
-top == held.Ground`. So `raise-flush` paints its 260 cells with `base_height: 0`, which is a shape one course
+top == held.Ground`. So `raise-flush` paints its 260 cells with `height: 0`, which is a shape one course
 thick.
 
 **A standing brush is never flush.** `Erect` settles a cell at `datum + rise * Math.Max(1, floor(surface))`,
@@ -95,7 +95,7 @@ raw column too: **one block of bedrock at y0**, seventeen cells across the trans
 the shelf beside it. `section-hole.png` is that trench.
 
 **The shelf also shows what `exclude` really keeps, which is the merge and not the shape.** It states
-`base_height: 1` and comes out at y11, because the island under it states 12 and `MergeCell` keeps the
+`height: 1` and comes out at y11, because the island under it states 12 and `MergeCell` keeps the
 taller of the two. An excluded shape is the one place a drawn height is built as drawn, so it is the one
 place a wrong one is visible.
 
@@ -122,7 +122,7 @@ y11, and the census counts **81 of its 260 cells**. Nothing is clipped and nothi
 built, and buried. `section-layer.png` is it going into the hill and out the other side.
 
 **The only second-layer patch that behaves like paint is one course resting on the ground's own top.**
-`layer-on-top` states `base_y: 8` and `base_height: 1`, and its column reads gravel at y8 over the plain's
+`layer-on-top` states `base_y: 8` and `height: 1`, and its column reads gravel at y8 over the plain's
 grass at y7: all 260 cells, flush with the plain, and no `SK10`. Its picture is indistinguishable from
 `level-with-it`'s.
 
@@ -155,12 +155,12 @@ a riser stands near vertical.
 
 ## The recipe
 
-**Draw the patch on the ground layer, at the same `floor` and `base_height` as the ground it sits on, and
+**Draw the patch on the ground layer, at the same `floor` and `height` as the ground it sits on, and
 let the relief settle the height.**
 
 ```json
 {"id": "talus", "type": "polygon", "operation": "add",
- "floor": 0, "base_height": "<the landmass shape's own base_height>",
+ "floor": 0, "height": "<the landmass shape's own height>",
  "vertices": ["…"], "theme": "scree"}
 ```
 

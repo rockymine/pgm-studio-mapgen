@@ -91,7 +91,7 @@ A shore board, worked all the way through, as the pattern to copy:
 | beach → dune | the stack's order and each mask's `soft` rim | a modifier works on what the ones before it left, and `soft` fades its change in over a share of the mask measured from its rim |
 | dune → yard | an authored flight: `height_mode: "level"`, `anchor_heights`, `skirt: 0`, `keepClear: true`, a **`material`** rather than a theme, run **at least twice the rise** | a modifier eased across the seam deletes the boundary; a flight states it |
 | yard → quay | a ramp of the same kind, or a **polyline** where the join is a wall | |
-| the sand ON the beach, the gravel ON the tide line | an add shape carrying a **`theme`**, `base_height` **equal to the ground it lies on**, and **no `relief_scope`** | a shape owns the paint only on a cell it *forms the surface of*: one stated lower runs under the ground, paints nothing, and says so on a 200. A shape saying nothing follows the modifiers and is reshaped with the ground around it, so the paint stays on the surface |
+| the sand ON the beach, the gravel ON the tide line | an add shape carrying a **`theme`**, `height` **equal to the ground it lies on**, and **no `relief_scope`** | a shape owns the paint only on a cell it *forms the surface of*: one stated lower runs under the ground, paints nothing, and says so on a 200. A shape saying nothing follows the modifiers and is reshaped with the ground around it, so the paint stays on the surface |
 
 **One map needn't be one ground.** Plains everywhere is not simplicity, it is one instrument.
 

@@ -66,9 +66,9 @@ THEME_SETTLEMENT = {
         "kind": "wallDiagonal",
         "slope": 1,
         "runs": [
-            {"material": {"kind": "layered",
+            {"material": {"kind": "banded",
                           "stack": band_stack([(COBBLESTONE, 3), (ANDESITE, 1), (STONE_BRICK, 2)])},
-             "width": 6},
+             "length": 6},
         ],
     },
     "fill": {"kind": "solid", "id": 1, "data": 0},
@@ -182,7 +182,7 @@ def make_plan():
 
 def ramp(shape_id, x0, x1, z0, z1, h_low, h_high, theme):
     return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0,
-            "base_height": h_high, "height_mode": "level", "skirt": 0,
+            "height": h_high, "height_mode": "level", "skirt": 0,
             "relief_scope": "exclude", "theme": theme,
             "vertices": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]],
             "anchor_heights": [h_low, h_low, h_high, h_high]}
@@ -192,7 +192,7 @@ def flat(shape_id, x0, x1, z0, z1, height, theme=None, material=None, keep_clear
     # `theme` and `material` answer the same question and may not both be stated (SK24): a
     # theme is read bucket by bucket, a material paints the shape's whole span outright.
     shape = {"id": shape_id, "type": "polygon", "operation": "add", "floor": floor,
-             "base_height": height, "height_mode": "level", "skirt": 0,
+             "height": height, "height_mode": "level", "skirt": 0,
              "relief_scope": "exclude",
              "vertices": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]}
     if material is not None:

@@ -72,7 +72,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
@@ -260,7 +260,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "inward",
      "stack": {
       "ending": "handOver",
@@ -979,7 +979,7 @@
    "type": "circle",
    "operation": "subtract",
    "floor": 0,
-   "base_height": 60,
+   "height": 60,
    "center_x": -30,
    "center_z": 44,
    "radius": 4
@@ -990,7 +990,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 12,
+   "height": 12,
    "radius": 2.5,
    "stroke_edge": "tapered",
    "stroke_seed": 4,

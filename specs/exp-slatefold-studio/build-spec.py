@@ -107,12 +107,12 @@ def noise(seed, scale, stops, octaves=2, rise=0):
 
 
 def depth_stack(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
 def slope_stack(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
@@ -120,7 +120,7 @@ def strata():
     """Slate beds that follow the land: dark andesite and stone beds, a thin cobble bed."""
     beds = [(ANDESITE, 3), (STONE, 2), (POLISHED, 1), (ANDESITE, 2), (STONE, 3), (POLISHED, 2), (ANDESITE, 1),
             (STONE, 1), (COBBLE, 1), (ANDESITE, 3), (STONE, 2), (POLISHED, 1)]
-    return {"kind": "layered", "axis": "height", "from": -10, "follow": 100, "reach": 16, "beyond": STONE,
+    return {"kind": "banded", "axis": "height", "from": -10, "follow": 100, "reach": 16, "beyond": STONE,
             "stack": {"ending": "handOver", "bands": [{"material": m, "thickness": t} for m, t in beds]}}
 
 
@@ -211,23 +211,23 @@ def rectpoly(x0, z0, x1, z1):
 
 
 shapes = [
-    poly("quarry-floor", blob(-3, -31, 22, 12, 14), base_height=1, theme="quarry"),
-    poly("tip-1", blob(-26, -22, 6, 5, 9, 0.3), base_height=5, height_mode="raise", skirt=4, theme="spoil"),
-    poly("tip-2", blob(20, -42, 7, 5, 9, 0.9), base_height=6, height_mode="raise", skirt=4, theme="spoil"),
-    poly("tip-3", blob(38, -44, 5, 4, 8, 0.1), base_height=4, height_mode="raise", skirt=3, theme="spoil"),
+    poly("quarry-floor", blob(-3, -31, 22, 12, 14), height=1, theme="quarry"),
+    poly("tip-1", blob(-26, -22, 6, 5, 9, 0.3), height=5, height_mode="raise", skirt=4, theme="spoil"),
+    poly("tip-2", blob(20, -42, 7, 5, 9, 0.9), height=6, height_mode="raise", skirt=4, theme="spoil"),
+    poly("tip-3", blob(38, -44, 5, 4, 8, 0.1), height=4, height_mode="raise", skirt=3, theme="spoil"),
     # the landing stage: ground out over the void where the bridge starts, at the middle of the zone
-    poly("pier", rectpoly(-4, -17, 4, -11), base_height=YARD, theme="quarry"),
+    poly("pier", rectpoly(-4, -17, 4, -11), height=YARD, theme="quarry"),
     # moss on the benches
-    poly("moss-upper", blob(-46, -88, 3, 3, 9, 0.2), base_height=1, height_mode="sink", theme="moss"),
-    poly("moss-bench", blob(22, -95, 6, 5, 9, 0.5), base_height=1, height_mode="sink", theme="moss"),
-    poly("moss-mid", blob(-22, -66, 8, 4, 10, 0.4), base_height=1, height_mode="sink", theme="moss"),
+    poly("moss-upper", blob(-46, -88, 3, 3, 9, 0.2), height=1, height_mode="sink", theme="moss"),
+    poly("moss-bench", blob(22, -95, 6, 5, 9, 0.5), height=1, height_mode="sink", theme="moss"),
+    poly("moss-mid", blob(-22, -66, 8, 4, 10, 0.4), height=1, height_mode="sink", theme="moss"),
 ]
 
 
 # ── made things: the headframe over the winding house, the kiln stack, the posts that mark the build zone ──
 def box(sid, x0, z0, x1, z1, floor, height, material):
     return {"id": sid, "type": "rectangle", "operation": "add", "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-            "floor": floor, "base_height": height, "material": material}
+            "floor": floor, "height": height, "material": material}
 
 
 LOG = S(162, 1)
@@ -262,7 +262,7 @@ layers = [
 ]
 def disc(sid, cx, cz, r, floor, height, material):
     return {"id": sid, "type": "circle", "operation": "add", "center_x": cx, "center_z": cz, "radius": r,
-            "floor": floor, "base_height": height, "material": material}
+            "floor": floor, "height": height, "material": material}
 
 
 for k, (cx, cz) in enumerate([(-24, -69), (-9, -68)]):

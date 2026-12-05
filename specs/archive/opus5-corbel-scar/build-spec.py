@@ -90,21 +90,21 @@ finish = {
 def solid(i, d=0): return {"kind": "solid", "id": i, "data": d}
 def cell(a, b, size): return {"kind": "cell", "cellSize": size, "palette": [solid(*a), solid(*b)]}
 
-BEDS = {"kind": "layered", "layers": [
+BEDS = {"kind": "banded", "stack": {"bands": [
     {"material": solid(1), "thickness": 3}, {"material": solid(1, 5), "thickness": 1},
     {"material": solid(1), "thickness": 4}, {"material": solid(13), "thickness": 1},
-    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}]}
+    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}], "ending": "hold"}}
 
 def theme(surface, depth=3):
     return {"bedrock": {"relative": False, "value": 1}, "rimEdges": "drop",
             "wallOnTerrainFaces": True, "rim": {"material": solid(1, 5), "depth": 1, "enabled": False},
             "surface": {"material": surface, "depth": depth, "enabled": True},
-            "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "width": 6}]},
+            "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "length": 6}]},
             "wallEnabled": True, "fill": solid(1, 5)}
 
 finish["themes"] = {
-    "scar-moor": theme({"kind": "layered", "layers": [
-        {"material": cell((2,), (2,), 15), "thickness": 1}, {"material": solid(3), "thickness": 2}]}),
+    "scar-moor": theme({"kind": "banded", "stack": {"bands": [
+        {"material": cell((2,), (2,), 15), "thickness": 1}, {"material": solid(3), "thickness": 2}], "ending": "hold"}}),
     "scar-cut":  theme(cell((1,), (4,), 11), depth=2),
 }
 finish["themeByHeight"] = {}

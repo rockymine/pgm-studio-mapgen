@@ -17,9 +17,9 @@ SBRICK, PLANK_S, LOG_S, PLANK_D = solid(98), solid(5, 1), solid(17, 1), solid(5,
 def cell(pal, size, seed, rise=0, jitter=40):
     return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": 2, "palette": pal, "rise": rise}
 def depth(*bands):
-    return {"kind": "layered", "axis": "depth", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
+    return {"kind": "banded", "axis": "depth", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 def slope(*bands):
-    return {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
+    return {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 ROCK = cell([STONE, ANDESITE], 9, 31, rise=3)
 CLIFF = depth((DIRT, 1), (ROCK, 40))          # a cut through the moor: one course of soil, then the rock
 def theme(surface, surface_depth, wall, fill):
@@ -71,8 +71,8 @@ def post(route, body):
     return json.load(urllib.request.urlopen(req))
 compiled = post("/plan/compile", plan)["layout"]
 shapes = {s["id"]: s for lay in compiled["layers"] for s in lay["layout"]["shapes"] if s.get("vertices")}
-by_height = {s["base_height"]: sid for sid, s in shapes.items() if s.get("operation") == "add" and s.get("base_height") in (YARD, BENCH, TERRACE)}
-print("compiled:", {sid: (s["base_height"], s["vertices"]) for sid, s in shapes.items()})
+by_height = {s["height"]: sid for sid, s in shapes.items() if s.get("operation") == "add" and s.get("height") in (YARD, BENCH, TERRACE)}
+print("compiled:", {sid: (s["height"], s["vertices"]) for sid, s in shapes.items()})
 
 def edits(shape_id, wanted):
     """(A, B, P) puts P on the edge A->B; ("remove", V) takes vertex V out. Indices are read off the ring
@@ -93,7 +93,7 @@ def edits(shape_id, wanted):
 # ── the adits: rock under the bench, corridors cut through it, flights up out of it ────────────────
 def rect(sid, x0, z0, x1, z1, floor, h, th, **more):
     return {"id": sid, "type": "rectangle", "operation": "add", "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-            "floor": floor, "base_height": h, "theme": th, **more}
+            "floor": floor, "height": h, "theme": th, **more}
 ROCK_TOP, ADIT_FLOOR = 16, 12
 UNDER = [
   rect("rock-w",  -50, -80, -25, -60, 0, ROCK_TOP, "rock"),
@@ -108,7 +108,7 @@ UNDER = [
 ]
 def flight(sid, x0, z0, x1, z1, anchors):
     return {"id": sid, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "floor": ADIT_FLOOR, "base_height": BENCH - ADIT_FLOOR, "theme": "stair",
+            "floor": ADIT_FLOOR, "height": BENCH - ADIT_FLOOR, "theme": "stair",
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "vertices": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], "anchor_heights": anchors}
 FLIGHTS = [
@@ -117,17 +117,17 @@ FLIGHTS = [
 ]
 # the flight from the bench to the terrace: a made thing, stone the whole way, on its own
 TERRACE_FLIGHT = {"id": "terrace-flight", "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-                  "floor": ROCK_TOP, "base_height": TERRACE - ROCK_TOP, "theme": "stair", "height_mode": "level", "skirt": 0,
+                  "floor": ROCK_TOP, "height": TERRACE - ROCK_TOP, "theme": "stair", "height_mode": "level", "skirt": 0,
                   "relief_scope": "exclude",
                   "vertices": [[-3, -77], [3, -77], [3, -90], [-3, -90]], "anchor_heights": [BENCH - ROCK_TOP, BENCH - ROCK_TOP, TERRACE - ROCK_TOP, TERRACE - ROCK_TOP]}
 # a crag over the west bench, eased into the moor over eight blocks, with the office at its foot
 CRAG = {"id": "crag", "type": "polygon", "operation": "add", "theme": "crag",
-        "floor": 0, "base_height": BENCH + 14, "height_mode": "level", "skirt": 8,
+        "floor": 0, "height": BENCH + 14, "height_mode": "level", "skirt": 8,
         "vertices": [[-50, -80], [-40, -80], [-38, -74], [-40, -68], [-46, -66], [-50, -68]]}
 # two low walls, cover built out of the quarry's own stone
 def wall(sid, x0, z0, x1, z1):
     return {"id": sid, "type": "rectangle", "operation": "add", "override": True, "keepClear": True,
-            "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1, "floor": 0, "base_height": 2,
+            "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1, "floor": 0, "height": 2,
             "height_mode": "raise", "skirt": 0, "theme": "stair"}
 WALLS = [wall("wall-bench", 1, -52, 11, -51), wall("wall-yard", -22, -30, -8, -29)]
 
@@ -208,7 +208,7 @@ finish = {
   "authors": ["Fable 5.1"], "created": "2026-09-12",
   "themes": THEMES, "mapTheme": "moor",
   "themeById": {yard_id: "yard"},
-  "shapePropsById": {bench_id: {"floor": ROCK_TOP, "base_height": BENCH - ROCK_TOP}},
+  "shapePropsById": {bench_id: {"floor": ROCK_TOP, "height": BENCH - ROCK_TOP}},
   "roomStyles": {"spawn": HALL},
   "addLayers": [{"id": "under", "name": "Under the bench", "base_y": 0, "below": True, "shapes": UNDER,
                  "groups": [{"id": "under", "name": "under", "mirrors": True, "shapeIds": [s["id"] for s in UNDER]}]}],

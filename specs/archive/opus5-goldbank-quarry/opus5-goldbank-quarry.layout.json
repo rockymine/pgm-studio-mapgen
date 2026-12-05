@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 32,
+      "height": 32,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -90,7 +90,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 32,
+      "height": 32,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -123,7 +123,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -154,7 +154,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -185,7 +185,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -201,7 +201,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "height_mode": "sink",
       "skirt": 1,
       "vertices": [
@@ -275,7 +275,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "sink",
       "skirt": 1,
       "vertices": [
@@ -331,7 +331,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "sink",
       "skirt": 1,
       "vertices": [
@@ -387,7 +387,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "sink",
       "skirt": 1,
       "vertices": [
@@ -443,7 +443,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "sink",
       "skirt": 1,
       "vertices": [
@@ -491,7 +491,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "sink",
       "skirt": 1,
       "vertices": [
@@ -575,14 +575,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -615,7 +615,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -656,7 +656,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -697,7 +697,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -796,14 +796,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -844,7 +844,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -877,7 +877,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -927,7 +927,7 @@
        "id": 24,
        "data": 2
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -935,7 +935,7 @@
        "id": 24,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -943,13 +943,13 @@
        "id": 24,
        "data": 1
       },
-      "width": 1
+      "length": 1
      }
     ]
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -1023,14 +1023,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1071,7 +1071,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1104,7 +1104,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1145,7 +1145,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -1200,7 +1200,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",

@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -107,7 +107,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 19,
+      "height": 19,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -138,7 +138,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 19,
+      "height": 19,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -172,7 +172,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -203,7 +203,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -234,7 +234,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -250,7 +250,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "theme": "combe",
       "vertices": [
        [
@@ -312,7 +312,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 19,
+      "height": 19,
       "theme": "yard",
       "vertices": [
        [
@@ -410,7 +410,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 19,
-      "base_height": 2,
+      "height": 2,
       "radius": 1.0,
       "stroke_edge": "solid",
       "keepClear": true,
@@ -458,7 +458,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 19,
-      "base_height": 2,
+      "height": 2,
       "radius": 1.0,
       "stroke_edge": "solid",
       "keepClear": true,
@@ -563,7 +563,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -571,7 +571,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -599,7 +599,7 @@
        {
         "thickness": 18,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -627,7 +627,7 @@
        {
         "thickness": 52,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -710,7 +710,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "repeat",
@@ -797,7 +797,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "repeat",

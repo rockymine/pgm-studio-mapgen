@@ -83,7 +83,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -271,7 +271,7 @@ def patch(pid, theme_id, vertices=None):
     """A patch of different ground: a polygon at the height of the ground it lies on, in the team's group, with
     its own theme and no relief_scope, so it paints the cells it forms the surface of and nothing else. Its
     outline is `vertices`, or the outline stated under its id."""
-    return {**kit.SketchShape(id=pid, type="polygon", operation="add", base_height=SURFACE, theme=theme_id,
+    return {**kit.SketchShape(id=pid, type="polygon", operation="add", height=SURFACE, theme=theme_id,
                               **({"vertices": vertices} if vertices else {})),
             **kit.ShapeJoin(group="team")}
 

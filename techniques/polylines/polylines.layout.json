@@ -32,7 +32,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -89,7 +89,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         0,
@@ -117,7 +117,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         50,
@@ -145,7 +145,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         100,
@@ -173,7 +173,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "min_x": 0,
       "min_z": 34,
       "max_x": 20,
@@ -184,7 +184,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         18,
@@ -212,7 +212,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "min_x": 60,
       "min_z": 34,
       "max_x": 80,
@@ -223,7 +223,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "min_x": 0,
       "min_z": 74,
       "max_x": 20,
@@ -234,7 +234,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "vertices": [
        [
         18,
@@ -268,7 +268,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "min_x": 60,
       "min_z": 74,
       "max_x": 80,
@@ -279,7 +279,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "min_x": 0,
       "min_z": 110,
       "max_x": 40,
@@ -290,7 +290,7 @@
       "type": "polyline",
       "operation": "add",
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "vertices": [
        [
         4,

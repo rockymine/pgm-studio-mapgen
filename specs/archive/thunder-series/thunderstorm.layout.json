@@ -145,7 +145,7 @@
         33.0
        ]
       ],
-      "base_height": 10,
+      "height": 10,
       "relief_scope": "hold",
       "theme": "dune",
       "controls": {
@@ -441,7 +441,7 @@
         3.0
        ]
       ],
-      "base_height": 10,
+      "height": 10,
       "relief_scope": "hold",
       "theme": "scour",
       "controls": {
@@ -537,7 +537,7 @@
         -6.0
        ]
       ],
-      "base_height": 10,
+      "height": 10,
       "relief_scope": "hold",
       "theme": "scour",
       "controls": {
@@ -594,7 +594,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -622,7 +622,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -650,7 +650,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -678,7 +678,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -706,7 +706,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -734,7 +734,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -762,7 +762,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -790,7 +790,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -841,8 +841,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "voronoi",
@@ -877,14 +877,14 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -909,7 +909,7 @@
       },
       "thickness": 3
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -971,8 +971,8 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -989,7 +989,7 @@
       },
       "thickness": 4
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -1017,8 +1017,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "voronoi",
@@ -1061,14 +1061,14 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 4,
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -1093,7 +1093,7 @@
       },
       "thickness": 4
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {

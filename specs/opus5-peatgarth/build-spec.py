@@ -23,7 +23,7 @@ GRAVEL, STONE, ANDESITE, POLISHED = s(13), s(1, 0), s(1, 5), s(1, 6)
 COBBLE, BRICK, CHISELED, CLAY = s(4), s(98, 0), s(98, 3), s(82)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -31,13 +31,13 @@ def depth(bands, beyond):
 def slope(bands, beyond):
     """A thickness on the slope axis is a span of degrees, so one stack finishes
     the flat, the shoulder and the face of the same hill."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -107,8 +107,8 @@ THEME_WORKS = {
                 "material": depth([(cell(43, 9, [POLISHED, ANDESITE]), 1), (STONE, 2)], COBBLE)},
     "wallEnabled": True,
     "wall": {"kind": "wallRun", "runs": [
-        {"material": BRICK, "width": 2}, {"material": ANDESITE, "width": 3},
-        {"material": COBBLE, "width": 2}, {"material": GRAVEL, "width": 3}]},
+        {"material": BRICK, "length": 2}, {"material": ANDESITE, "length": 3},
+        {"material": COBBLE, "length": 2}, {"material": GRAVEL, "length": 3}]},
     "fill": cell(7, 11, [STONE, COBBLE], jitter=35, warp=5, rise=5),
 }
 
@@ -177,20 +177,20 @@ ADD_SHAPES = [
     # because the whole point of a cut peat bench is that it has a face: exclude
     # takes the footprint out of the solve and the two tiers meet at one.
     {"id": "bench", "type": "polygon", "operation": "add", "floor": 0,
-     "base_height": 19, "relief_scope": "exclude", "skirt": 0, "group": "team",
+     "height": 19, "relief_scope": "exclude", "skirt": 0, "group": "team",
      "theme": "works", "keepClear": True,
      "vertices": [[-26, 46], [-16, 43], [-4, 45], [0, 53], [-2, 64],
                   [-12, 68], [-22, 66], [-27, 57]]},
     # the tramway ramp up the bench's south face: a flight, stated rather than
     # graded, a material rather than a theme, run at nearly three times its rise
     {"id": "bench-ramp", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 14, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": 14, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "material": ANDESITE,
      "vertices": [[-24, 31], [-15, 31], [-15, 45], [-24, 45]],
      "anchor_heights": [14, 14, 19, 19], "group": "team"},
     # bare peat scalded off the bench where it is walked
     {"id": "bench-scald", "type": "polygon", "operation": "add",
-     "floor": 0, "base_height": 19, "theme": "cutting", "group": "team",
+     "floor": 0, "height": 19, "theme": "cutting", "group": "team",
      "vertices": [[-22, 50], [-10, 48], [-6, 57], [-15, 63], [-23, 59]]},
 ]
 

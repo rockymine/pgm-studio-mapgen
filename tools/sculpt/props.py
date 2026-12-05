@@ -57,15 +57,15 @@ class LayerBuilder:
 
     def disc(self, cx, cz, r, floor, height, theme, **rest):
         return self.add({"type": "circle", "center_x": cx, "center_z": cz, "radius": r,
-                         "floor": floor, "base_height": height, "theme": theme, **rest})
+                         "floor": floor, "height": height, "theme": theme, **rest})
 
     def rect(self, x0, z0, x1, z1, floor, height, theme, **rest):
         return self.add({"type": "rectangle", "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-                         "floor": floor, "base_height": height, "theme": theme, **rest})
+                         "floor": floor, "height": height, "theme": theme, **rest})
 
     def poly(self, points, floor, height, theme, **rest):
         return self.add({"type": "polygon", "vertices": [[p[0], p[1]] for p in points],
-                         "floor": floor, "base_height": height, "theme": theme, **rest})
+                         "floor": floor, "height": height, "theme": theme, **rest})
 
     def done(self):
         return {"id": self.id, "name": self.name, "base_y": self.base_y,

@@ -210,7 +210,7 @@ that should be flat and stated to be flat, and a Level holds a height out to `in
 ground by `outer`.
 
 **Finish the ground by its angle, not by its height.** A theme hung on plan pieces or on height bands paints
-a board flat from above however much slope is under it. Give the ground theme's surface a `layered` material
+a board flat from above however much slope is under it. Give the ground theme's surface a `banded` material
 on the **`slope`** axis — a thickness on that axis is a span of degrees, so one stack finishes the flat, the
 shoulder and the face of the same hill. Read `GET …/incline?format=text` before choosing where the bands
 cut: it answers how much ground stands in each ten degrees, which is the only thing that says whether a cut

@@ -57,7 +57,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": band_stack}
+    out = {"kind": "banded", "axis": axis, "stack": band_stack}
     if beyond is not None:
         out["beyond"] = beyond
     return out
@@ -257,7 +257,7 @@ def sid(prefix):
 def box(prefix, x0, z0, x1, z1, floor, height, theme_key=None, op="add"):
     shape = {"id": sid(prefix), "type": "rectangle", "operation": op,
              "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-             "floor": floor, "base_height": height}
+             "floor": floor, "height": height}
     if theme_key:
         shape["theme"] = theme_key
     return shape
@@ -275,7 +275,7 @@ def ramp(prefix, x0, z0, x1, z1, floor, high, low, along="z", theme_key=None):
         heights = [high, low, low, high]
     shape = {"id": sid(prefix), "type": "polygon", "operation": "add",
              "vertices": verts, "anchor_heights": heights,
-             "floor": floor, "base_height": max(high, low)}
+             "floor": floor, "height": max(high, low)}
     if theme_key:
         shape["theme"] = theme_key
     return shape
@@ -612,7 +612,7 @@ finish = {
     "authors": ["Opus 5"],
     # the compiled outline is one shape at the plan's own surface: lift it off the ground so the
     # whole board becomes a slab with a basement under it
-    "shapePropsByHeight": {str(CONC_TOP): {"floor": CONC_FLOOR, "base_height": CONC_H}},
+    "shapePropsByHeight": {str(CONC_TOP): {"floor": CONC_FLOOR, "height": CONC_H}},
     "themeByHeight": {str(CONC_TOP): "plaza"},
     "addShapes": ground,
     "addLayers": [

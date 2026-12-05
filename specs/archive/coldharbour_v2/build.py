@@ -124,7 +124,7 @@ def main():
     for shape in layout['layout']['shapes']:
         if shape.get('role'):
             continue
-        sid, height = shape['id'], shape.get('base_height')
+        sid, height = shape['id'], shape.get('height')
         if height in THEME_BY_HEIGHT:
             shape['theme'] = THEME_BY_HEIGHT[height]
         if shape.get('operation') != 'subtract' and height not in FREE_HEIGHTS:

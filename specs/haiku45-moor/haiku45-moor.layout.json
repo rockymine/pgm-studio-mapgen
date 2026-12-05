@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -107,7 +107,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 26,
+      "height": 26,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -155,7 +155,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -186,7 +186,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -220,7 +220,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -251,7 +251,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -282,7 +282,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -340,7 +340,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -348,7 +348,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -376,7 +376,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",

@@ -75,18 +75,18 @@ def noise(seed, scale, stops, octaves=2, rise=0):
 
 
 def depth_stack(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
 def slope_stack(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
 def strata():
     beds = [(ANDESITE, 2), (STONE, 3), (POLISHED, 1), (STONE, 2), (ANDESITE, 3), (COBBLE, 1), (STONE, 2)]
-    return {"kind": "layered", "axis": "height", "from": -10, "follow": 100, "reach": 16, "beyond": STONE,
+    return {"kind": "banded", "axis": "height", "from": -10, "follow": 100, "reach": 16, "beyond": STONE,
             "stack": {"ending": "handOver", "bands": [{"material": m, "thickness": t} for m, t in beds]}}
 
 
@@ -215,11 +215,11 @@ def poly(sid, pts, **fields):
 
 
 def cut(sid, pts, floor, height):
-    return poly(sid, pts, operation="subtract", floor=floor, base_height=height)
+    return poly(sid, pts, operation="subtract", floor=floor, height=height)
 
 
 def lid(sid, pts, floor, top):
-    return poly(sid, pts, override=True, floor=floor, base_height=top - floor, keepClear=False)
+    return poly(sid, pts, override=True, floor=floor, height=top - floor, keepClear=False)
 
 
 HALL = (-40, -88, -12, -72)
@@ -251,27 +251,27 @@ shapes = [
 BOG_EDGE = [[-56, -26], [-44, -29], [-30, -25], [-16, -30], [-2, -26], [14, -30], [30, -25], [44, -29], [56, -27],
             [56, 0], [-56, 0]]
 shapes += [
-    poly("bog-paint", BOG_EDGE, base_height=1, theme="bog"),
+    poly("bog-paint", BOG_EDGE, height=1, theme="bog"),
     # peat hags: darker, lower patches in the bog's margin
-    poly("hag-1", blob(-44, -18, 7, 4, 10, 0.2), base_height=1, height_mode="sink", theme="peat"),
-    poly("hag-2", blob(-4, -8, 6, 4, 10, 0.7), base_height=1, height_mode="sink", theme="peat"),
-    poly("hag-3", blob(44, -9, 7, 5, 10, 0.4), base_height=1, height_mode="sink", theme="peat"),
-    poly("hag-4", blob(14, -21, 5, 3, 9, 0.1), base_height=1, height_mode="sink", theme="peat"),
+    poly("hag-1", blob(-44, -18, 7, 4, 10, 0.2), height=1, height_mode="sink", theme="peat"),
+    poly("hag-2", blob(-4, -8, 6, 4, 10, 0.7), height=1, height_mode="sink", theme="peat"),
+    poly("hag-3", blob(44, -9, 7, 5, 10, 0.4), height=1, height_mode="sink", theme="peat"),
+    poly("hag-4", blob(14, -21, 5, 3, 9, 0.1), height=1, height_mode="sink", theme="peat"),
     # heath: patches of podzol and grass on the moor
-    poly("heath-1", blob(-46, -108, 8, 6, 11, 0.3), base_height=1, height_mode="sink", theme="heath"),
-    poly("heath-2", blob(36, -36, 9, 5, 11, 0.8), base_height=1, height_mode="sink", theme="heath"),
-    poly("heath-3", blob(-26, -48, 8, 5, 10, 0.5), base_height=1, height_mode="sink", theme="heath"),
-    poly("heath-4", blob(20, -104, 9, 5, 11, 0.1), base_height=1, height_mode="sink", theme="heath"),
+    poly("heath-1", blob(-46, -108, 8, 6, 11, 0.3), height=1, height_mode="sink", theme="heath"),
+    poly("heath-2", blob(36, -36, 9, 5, 11, 0.8), height=1, height_mode="sink", theme="heath"),
+    poly("heath-3", blob(-26, -48, 8, 5, 10, 0.5), height=1, height_mode="sink", theme="heath"),
+    poly("heath-4", blob(20, -104, 9, 5, 11, 0.1), height=1, height_mode="sink", theme="heath"),
     # two plots of tilled ground beside the grange barn
-    poly("plot-1", rectpoly(-55, -112, -48, -104), base_height=1, theme="plot"),
-    poly("plot-2", rectpoly(-55, -102, -48, -94), base_height=1, theme="plot"),
-    poly("worn-square", blob(36, -66, 8, 5, 11, 0.3), base_height=1, height_mode="sink", theme="moor"),
+    poly("plot-1", rectpoly(-55, -112, -48, -104), height=1, theme="plot"),
+    poly("plot-2", rectpoly(-55, -102, -48, -94), height=1, theme="plot"),
+    poly("worn-square", blob(36, -66, 8, 5, 11, 0.3), height=1, height_mode="sink", theme="moor"),
 ]
 
 # ── made things ──────────────────────────────────────────────────────────────────────
 def box(sid, x0, z0, x1, z1, floor, height, material):
     return {"id": sid, "type": "rectangle", "operation": "add", "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-            "floor": floor, "base_height": height, "material": material}
+            "floor": floor, "height": height, "material": material}
 
 
 def made_layer(layer_id, part, base_y, shapes_, seat=None, mirrors=True):

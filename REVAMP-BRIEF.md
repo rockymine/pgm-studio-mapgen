@@ -84,7 +84,7 @@ correspondences found so far, so they are not derived twice:
 | WorldEdit / Arceon | the studio's word |
 |---|---|
 | `#vor[n][…]` of `#turb[m][…]` through wool placeholders | one `cell` material whose palette is `turbulence` materials, each with a `rise` — the placeholders were how WorldEdit nests, and the studio's materials nest natively |
-| `//replace #below[2,3][3] #frac[4][…]` | a `layered` surface, the top mix one course over the earth mix three |
+| `//replace #below[2,3][3] #frac[4][…]` | a `banded` surface, the top mix one course over the earth mix three |
 | `//gmask 2&#below[air][1]` · `#frac[4][…]` | a theme's top band as a `noise` at scale 4 |
 | `#cell[4][…]` on a wall | a theme scoped to the wall's shapes, and nothing else |
 | `//brush boulder` | a boulder recipe whose `rock` is a `noise` of the materials |

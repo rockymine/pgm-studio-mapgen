@@ -1,7 +1,7 @@
 # Curved outlines
 
 Outlines that are not made of straight edges. Each is one island of ground on the `ground` layer, one shape in a
-group of its own with `mirrors: false` on a board whose `mirror_mode` is `none`, `base_height: 9`, painted with the same `meadow` theme as `flat-ground`.
+group of its own with `mirrors: false` on a board whose `mirror_mode` is `none`, `height: 9`, painted with the same `meadow` theme as `flat-ground`.
 Open it in the studio as `technique-curved-outlines`, or read `curved-outlines.layout.json`.
 
 | Island | Where | Stated as | Cells |

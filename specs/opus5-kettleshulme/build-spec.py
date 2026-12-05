@@ -115,7 +115,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 # the body of the edge, and the face it presents. Cells wider than they are tall, so a cut reads as
@@ -157,9 +157,9 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": SETTS},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": BRICK, "width": 3},
-            {"material": COBBLE, "width": 2},
-            {"material": ANDESITE, "width": 3},
+            {"material": BRICK, "length": 3},
+            {"material": COBBLE, "length": 2},
+            {"material": ANDESITE, "length": 3},
         ]},
         "fill": GRIT_BODY,
     },
@@ -185,7 +185,7 @@ MOOR_TOP, YARD, DECK_Y = 12, 16, 16
 
 def pad(id_, ring, height, theme=None, scope="exclude"):
     shape = {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-             "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+             "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
              "relief_scope": scope,
              "vertices": [[x, z] for x, z in ring],
              "anchor_heights": [height] * len(ring)}
@@ -198,7 +198,7 @@ def flight(id_, ring, anchors, top, group="team", layer=None):
     """A flight: one polygon, a height per vertex, at least twice the run as rise, excluded from the
     relief because a relief graded across the seam would delete the boundary the flight states."""
     shape = {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-             "group": group, "floor": 0, "base_height": top, "material": STEP,
+             "group": group, "floor": 0, "height": top, "material": STEP,
              "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
              "vertices": [[x, z] for x, z in ring], "anchor_heights": list(anchors)}
     if layer:
@@ -208,7 +208,7 @@ def flight(id_, ring, anchors, top, group="team", layer=None):
 
 def wall_line(id_, points, top, radius=1, group="team"):
     return {"id": id_, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": top, "material": WALLING,
+            "group": group, "floor": 0, "height": top, "material": WALLING,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "radius": radius, "stroke_edge": "solid",
             "vertices": [[x, z] for x, z in points]}
@@ -246,11 +246,11 @@ launder_layer = {
         # all edge, so the rim and the wall are the only buckets that ever paint it and the theme's
         # own surface lands nowhere on the board (SK23)
         {"id": "launder-deck", "type": "rectangle", "operation": "add", "theme": "launder",
-         "min_x": 4, "min_z": 45, "max_x": 14, "max_z": 58, "floor": 0, "base_height": 1},
+         "min_x": 4, "min_z": 45, "max_x": 14, "max_z": 58, "floor": 0, "height": 1},
         {"id": "launder-kerb-w", "type": "rectangle", "operation": "add", "theme": "launder",
-         "min_x": 4, "min_z": 45, "max_x": 7, "max_z": 58, "floor": 0, "base_height": 2},
+         "min_x": 4, "min_z": 45, "max_x": 7, "max_z": 58, "floor": 0, "height": 2},
         {"id": "launder-kerb-e", "type": "rectangle", "operation": "add", "theme": "launder",
-         "min_x": 11, "min_z": 45, "max_x": 14, "max_z": 58, "floor": 0, "base_height": 2},
+         "min_x": 11, "min_z": 45, "max_x": 14, "max_z": 58, "floor": 0, "height": 2},
     ],
 }
 

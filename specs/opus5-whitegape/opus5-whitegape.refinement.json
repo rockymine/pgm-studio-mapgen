@@ -24,14 +24,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -72,7 +72,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -120,7 +120,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -176,7 +176,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -279,7 +279,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "handOver",
@@ -345,7 +345,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -448,7 +448,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "handOver",
@@ -507,7 +507,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 5
+      "length": 5
      },
      {
       "material": {
@@ -515,7 +515,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -523,7 +523,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -569,7 +569,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "handOver",
@@ -628,7 +628,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 5
+      "length": 5
      },
      {
       "material": {
@@ -636,7 +636,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -644,7 +644,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -1164,7 +1164,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      -22,
@@ -1269,7 +1269,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 19,
+   "height": 19,
    "vertices": [
     [
      -14,
@@ -1297,7 +1297,7 @@
    "height_mode": "sink",
    "skirt": 1,
    "floor": 0,
-   "base_height": 10,
+   "height": 10,
    "anchor_heights": [
     10,
     10,
@@ -1352,7 +1352,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      -20,
@@ -1388,7 +1388,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      8,
@@ -1424,7 +1424,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      -20,
@@ -1460,7 +1460,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      6,
@@ -1496,7 +1496,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      14,
@@ -1556,7 +1556,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 19,
+   "height": 19,
    "vertices": [
     [
      -13,
@@ -1616,7 +1616,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 27,
+   "height": 27,
    "vertices": [
     [
      -3,
@@ -1703,7 +1703,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 27,
+   "height": 27,
    "vertices": [
     [
      -23,
@@ -1755,7 +1755,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 27,
+   "height": 27,
    "vertices": [
     [
      -13,
@@ -1807,7 +1807,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 27,
+   "height": 27,
    "vertices": [
     [
      15,
@@ -1839,7 +1839,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 21,
+   "height": 21,
    "vertices": [
     [
      -13,
@@ -1871,7 +1871,7 @@
    "skirt": 0,
    "relief_scope": "exclude",
    "floor": 0,
-   "base_height": 21,
+   "height": 21,
    "vertices": [
     [
      6,
@@ -1903,7 +1903,7 @@
      "max_x": -2,
      "max_z": -17,
      "floor": 0,
-     "base_height": 5,
+     "height": 5,
      "theme": "kiln",
      "id": "kiln-base-0",
      "operation": "add",
@@ -1916,7 +1916,7 @@
      "max_x": 5,
      "max_z": -17,
      "floor": 0,
-     "base_height": 5,
+     "height": 5,
      "theme": "kiln",
      "id": "kiln-base-1",
      "operation": "add",
@@ -1929,7 +1929,7 @@
      "max_x": 2,
      "max_z": -21,
      "floor": 0,
-     "base_height": 5,
+     "height": 5,
      "theme": "kiln",
      "id": "kiln-base-2",
      "operation": "add",
@@ -1942,7 +1942,7 @@
      "max_x": 2,
      "max_z": -17,
      "floor": 3,
-     "base_height": 2,
+     "height": 2,
      "theme": "kiln",
      "id": "kiln-base-3",
      "operation": "add",
@@ -1977,7 +1977,7 @@
      "max_x": 4,
      "max_z": -22,
      "floor": 0,
-     "base_height": 3,
+     "height": 3,
      "theme": "kiln",
      "id": "kiln-stack-0",
      "operation": "add",
@@ -1990,7 +1990,7 @@
      "max_x": 4,
      "max_z": -18,
      "floor": 0,
-     "base_height": 3,
+     "height": 3,
      "theme": "kiln",
      "id": "kiln-stack-1",
      "operation": "add",
@@ -2003,7 +2003,7 @@
      "max_x": -3,
      "max_z": -19,
      "floor": 0,
-     "base_height": 3,
+     "height": 3,
      "theme": "kiln",
      "id": "kiln-stack-2",
      "operation": "add",
@@ -2016,7 +2016,7 @@
      "max_x": 4,
      "max_z": -19,
      "floor": 0,
-     "base_height": 3,
+     "height": 3,
      "theme": "kiln",
      "id": "kiln-stack-3",
      "operation": "add",

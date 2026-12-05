@@ -78,7 +78,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 PAVING = cell_(51, 6, [QUARTZ, WHITE_CLAY, PALE_CLAY, QUARTZ])    # alabaster, laid in courses
@@ -168,11 +168,11 @@ def rect(id_, x0, z0, x1, z1, *, floor=None, span=None, theme=None, material=Non
     shape = {"id": id_, "type": "rectangle", "operation": "add",
              "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1}
     if floor is not None:  shape["floor"] = floor
-    if span is not None:   shape["base_height"] = span
+    if span is not None:   shape["height"] = span
     if theme:              shape["theme"] = theme
     if material:           shape["material"] = material
     if mode:               shape["height_mode"] = mode
-    if height is not None: shape["base_height"] = height
+    if height is not None: shape["height"] = height
     if layer:              shape["layer"] = layer
     if group:              shape["group"] = group
     if extra:              shape.update(extra)
@@ -182,7 +182,7 @@ def rect(id_, x0, z0, x1, z1, *, floor=None, span=None, theme=None, material=Non
 def sink(id_, x0, z0, x1, z1, depth, theme):
     """A dish in the deck: the top comes down and the courses under it stay ground."""
     return {"id": id_, "type": "rectangle", "operation": "add", "group": "team",
-            "height_mode": "sink", "base_height": depth, "skirt": 0, "theme": theme,
+            "height_mode": "sink", "height": depth, "skirt": 0, "theme": theme,
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1}
 
 
@@ -192,7 +192,7 @@ def unlaid(id_, x0, z0, x1, z1):
     pit is a `subtract` over exactly the deck's four courses. What is left in the column is the
     tramway's own void, already open from y16, and the floor a player lands on is eight down."""
     return {"id": id_, "type": "rectangle", "operation": "subtract", "group": "team",
-            "floor": DECK_FLOOR, "base_height": YARD - DECK_FLOOR,
+            "floor": DECK_FLOOR, "height": YARD - DECK_FLOOR,
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1}
 
 
@@ -201,7 +201,7 @@ def ramp(id_, x0, x1, z_high, z_low, material):
     as the board's negative space and refuses any add that fills it, so a stair inside the pit is not
     available at any floor below the deck. Seventeen blocks of run for eight of fall."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": YARD, "material": material,
+            "group": "team", "floor": 0, "height": YARD, "material": material,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x0, z_high], [x1, z_high], [x1, z_low], [x0, z_low]],
             "anchor_heights": [DECK_TOP, DECK_TOP, ADIT, ADIT]}
@@ -277,7 +277,7 @@ def bar(id_, x0, z0, x1, z1, floor, height, material):
     """One block of a built thing: a span of `height` courses whose base sits `floor` courses over
     the layer's own `base_y`."""
     return {"id": id_, "type": "rectangle", "operation": "add", "floor": floor,
-            "base_height": height, "material": material,
+            "height": height, "material": material,
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1}
 
 
@@ -432,9 +432,9 @@ finish = {
     "relief": relief,
     # the deck is four courses standing on the rock at y20, which is what leaves the storey under it
     # somewhere to be. Lift the surface without thinning the slab and the undercroft has no room.
-    "shapePropsByHeight": {str(YARD): {"floor": DECK_FLOOR, "base_height": YARD - DECK_FLOOR},
+    "shapePropsByHeight": {str(YARD): {"floor": DECK_FLOOR, "height": YARD - DECK_FLOOR},
                            str(YARD + 1): {"floor": DECK_FLOOR,
-                                           "base_height": YARD + 1 - DECK_FLOOR}},
+                                           "height": YARD + 1 - DECK_FLOOR}},
     "themeByHeight": {str(YARD): "yard", str(YARD + 1): "yard"},
     "addShapes": add_shapes,
     "addLayers": [under, shed_wall, roof, frames, stacks],

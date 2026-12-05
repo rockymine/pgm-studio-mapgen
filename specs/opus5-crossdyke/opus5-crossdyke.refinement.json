@@ -20,14 +20,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -82,7 +82,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -115,7 +115,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -157,7 +157,7 @@
    },
    "wallEnabled": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -251,14 +251,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -318,7 +318,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -351,7 +351,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -393,7 +393,7 @@
    },
    "wallEnabled": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -479,7 +479,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "handOver",
@@ -533,7 +533,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -541,7 +541,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -549,7 +549,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -557,7 +557,7 @@
        "id": 13,
        "data": 0
       },
-      "width": 3
+      "length": 3
      }
     ]
    },
@@ -599,7 +599,7 @@
    "override": true,
    "keepClear": true,
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -646,7 +646,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
@@ -688,7 +688,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
@@ -729,7 +729,7 @@
    "type": "polygon",
    "operation": "add",
    "height_mode": "raise",
-   "base_height": 0,
+   "height": 0,
    "skirt": 0,
    "theme": "reef",
    "group": "team",
@@ -766,7 +766,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 9,
+   "height": 9,
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
@@ -809,7 +809,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 9,
+   "height": 9,
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
@@ -865,7 +865,7 @@
      "min_z": -10,
      "max_z": -8,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -902,7 +902,7 @@
      "min_z": -4,
      "max_z": -2,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -939,7 +939,7 @@
      "min_z": 2,
      "max_z": 4,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -976,7 +976,7 @@
      "min_z": 8,
      "max_z": 10,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -1013,7 +1013,7 @@
      "min_z": -10,
      "max_z": -8,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -1050,7 +1050,7 @@
      "min_z": -4,
      "max_z": -2,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -1087,7 +1087,7 @@
      "min_z": 2,
      "max_z": 4,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -1124,7 +1124,7 @@
      "min_z": 8,
      "max_z": 10,
      "floor": 0,
-     "base_height": 6,
+     "height": 6,
      "material": {
       "kind": "cell",
       "seed": 57,
@@ -1187,7 +1187,7 @@
      "min_z": -10,
      "max_z": 10,
      "floor": 0,
-     "base_height": 1,
+     "height": 1,
      "material": {
       "kind": "cell",
       "seed": 53,
@@ -1243,7 +1243,7 @@
      "min_z": -5,
      "max_z": 10,
      "floor": 0,
-     "base_height": 1,
+     "height": 1,
      "material": {
       "kind": "solid",
       "id": 98,
@@ -1260,7 +1260,7 @@
      "min_z": -10,
      "max_z": 5,
      "floor": 0,
-     "base_height": 1,
+     "height": 1,
      "material": {
       "kind": "solid",
       "id": 98,

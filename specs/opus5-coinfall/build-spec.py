@@ -52,14 +52,14 @@ def cells(size, *palette, rise=0):
 
 def depth(*bands):
     """A vertical stack: the top course first, each band a material and how many courses of it."""
-    return {"kind": "layered", "stack": {"ending": "repeat",
+    return {"kind": "banded", "stack": {"ending": "repeat",
                                          "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
 def by_slope(*bands):
     """A stack on the slope axis: a thickness here is a span of DEGREES, so one stack finishes the flat, the
     shoulder and the face of the same hill. `GET …/incline?format=text` is what says where the cuts land."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -73,14 +73,14 @@ def diagonal(*runs, slope=1):
     """Stripes that travel round the whole void-facing perimeter and shear one cell along per course up, so a
     slope of one reads 45° on a square-blocked face (TP17). Each run is a material and how many cells wide."""
     return {"kind": "wallDiagonal", "slope": slope,
-            "runs": [{"material": m, "width": w} for m, w in runs]}
+            "runs": [{"material": m, "length": w} for m, w in runs]}
 
 
 def wall_run(*runs):
     """The same stripe cycle read without the shear, so the runs stand vertical and wrap the perimeter as
     pilasters. A diagonal is this pattern sheared; the two belong in one face because the eye reads the shear
     only against something straight."""
-    return {"kind": "wallRun", "runs": [{"material": m, "width": w} for m, w in runs]}
+    return {"kind": "wallRun", "runs": [{"material": m, "length": w} for m, w in runs]}
 
 
 def face(shear, cornice, string, run, shear_courses=7):
@@ -190,7 +190,7 @@ def track(shape_id, points, radius=2.0, seed=5):
     return {
         "id": shape_id, "type": "polyline", "operation": "add", "override": False, "keepClear": True,
         "stroke_edge": "rough", "stroke_seed": seed, "radius": radius, "theme": "track",
-        "floor": 0, "base_height": RUN_Y,
+        "floor": 0, "height": RUN_Y,
         "vertices": points,
     }
 
@@ -433,7 +433,7 @@ def pillar(prop_id, x, z, side, height):
     level, sheer-sided and left out of the relief solve."""
     return {
         "id": prop_id, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-        "floor": HOLM_Y, "base_height": height, "height_mode": "level", "skirt": 0,
+        "floor": HOLM_Y, "height": height, "height_mode": "level", "skirt": 0,
         "relief_scope": "exclude",
         "material": cells(3, MOSSY, BRICK, CRACKED, rise=2),
         "vertices": [[x, z], [x + side, z], [x + side, z + side], [x, z + side]],

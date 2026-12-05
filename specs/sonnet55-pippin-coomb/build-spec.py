@@ -49,7 +49,7 @@ GRASS, DIRT, COARSE = S(id=2), S(id=3), S(id=3, data=1)
 
 def depth_stack(*bands):
     """One course of the first material over the rest."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=m, thickness=t) for m, t in bands]))
 
 
@@ -90,10 +90,10 @@ STRATA_BEDS = [
     (mix(DIRTMIX, GRANITE, 6, seed=67), 2),                    # 75 / 25
     (cell(DIRTMIX, size=3, seed=68, rise=2), 1),               # the dirt mix, carried up to the surface bucket
 ]
-STRATA = kit.LayeredMaterial(axis="height", from_=-60, follow=100, reach=16, stack=kit.BandStack(
+STRATA = kit.BandedMaterial(axis="height", from_=-60, follow=100, reach=16, stack=kit.BandStack(
     ending="repeat", bands=[kit.Band(material=m, thickness=n) for m, n in STRATA_BEDS]))
 
-DOWN_SURFACE = kit.LayeredMaterial(axis="slope", stack=kit.BandStack(ending="repeat", bands=[
+DOWN_SURFACE = kit.BandedMaterial(axis="slope", stack=kit.BandStack(ending="repeat", bands=[
     kit.Band(material=depth_stack((GRASS, 1), (DIRT, 2)), thickness=36),
     kit.Band(material=depth_stack((cell([(3, 0), (3, 1)], size=3, seed=5), 1), (DIRT, 2)), thickness=9),
     kit.Band(material=depth_stack((cell(DIRTMIX, size=3, seed=5, rise=2), 1), (mix(DIRTMIX, GRANITE, 4, seed=66), 1), (mix(DIRTMIX, GRANITE, 2, seed=65), 1)), thickness=45),
@@ -130,13 +130,13 @@ themes = {
 def rect(shape_id, x0, z0, x1, z1, floor=0, height=1, **rest):
     rest.setdefault("keepClear", True)
     return kit.SketchShape(id=shape_id, type="rectangle", operation="add",
-                           min_x=x0, min_z=z0, max_x=x1, max_z=z1, floor=floor, base_height=height, **rest)
+                           min_x=x0, min_z=z0, max_x=x1, max_z=z1, floor=floor, height=height, **rest)
 
 
 def disc(shape_id, cx, cz, radius, floor=0, height=1, **rest):
     rest.setdefault("keepClear", True)
     return kit.SketchShape(id=shape_id, type="circle", operation="add",
-                           center_x=cx, center_z=cz, radius=radius, floor=floor, base_height=height, **rest)
+                           center_x=cx, center_z=cz, radius=radius, floor=floor, height=height, **rest)
 
 
 def made_layer(layer_id, base_y, shapes, part_of, mirrors=True, **rest):
@@ -194,7 +194,7 @@ WELLSTONE = cell([(98, 0), (4, 0), (1, 5)], size=2, seed=31, rise=2)
 OAKLOG = S(id=162, data=1)
 WELL = (-6.5, -73.0)
 layers.append(made_layer("well", 0, [
-    kit.SketchShape(id="well-ring", type="polygon", operation="add", keepClear=True, floor=0, base_height=3,
+    kit.SketchShape(id="well-ring", type="polygon", operation="add", keepClear=True, floor=0, height=3,
                     vertices=annulus(WELL[0], WELL[1], 2.8, 1.7), material=WELLSTONE),
     column("well-post-w", -9, -74, 0, 6, OAKLOG),
     column("well-post-e", -5, -74, 0, 6, OAKLOG),
@@ -261,7 +261,7 @@ def box(d, grow=0):
 
 def courses(bands):
     """A depth stack from the top of the shape down; the last band carries on."""
-    return kit.LayeredMaterial(axis="depth", stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(axis="depth", stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=m, thickness=n) for m, n in bands]))
 
 
@@ -338,12 +338,12 @@ FIELDS = {   # id: (outline, crops, ripeness, plot scale)
 field_walls, field_flora = [], []
 for field_id, (outline, crops, ripeness, scale) in FIELDS.items():
     patches.append(kit.SketchShape(id=f"{field_id}-soil", type="polygon", operation="add", keepClear=False, floor=0,
-                                   base_height=60, theme="field", vertices=[list(point) for point in outline]))
+                                   height=60, theme="field", vertices=[list(point) for point in outline]))
     cx = sum(x for x, _ in outline) / len(outline)
     cz = sum(z for _, z in outline) / len(outline)
     around = [[round(cx + (x - cx) * 1.07, 1), round(cz + (z - cz) * 1.07, 1)] for x, z in outline]
     field_walls.append(kit.SketchShape(id=f"{field_id}-wall", type="polyline", operation="add", keepClear=True, floor=0,
-                                       base_height=1, height_mode="drape", skirt=0, radius=0.6, stroke_edge="rough",
+                                       height=1, height_mode="drape", skirt=0, radius=0.6, stroke_edge="rough",
                                        stroke_seed=len(field_walls) + 3, vertices=around, material=FIELDSTONE))
     field_flora.append(kit.FloraProp(id=field_id, seed=80 + len(field_flora), points=[list(point) for point in outline],
                                      spec=kit.FloraSpec(cropShare=0.95, crops=crops, ripeness=ripeness, scale=scale)))
@@ -401,7 +401,7 @@ def flatbed(x, z):
 layers += [tractor(-26, -96), flatbed(13, -97)]
 
 # ── scarecrows: a post that ends in a hay-bale head under a plank hat, and a crossbar, one to a field ───────
-SCARECROW = kit.LayeredMaterial(axis="depth", stack=kit.BandStack(ending="repeat", bands=[
+SCARECROW = kit.BandedMaterial(axis="depth", stack=kit.BandStack(ending="repeat", bands=[
     kit.Band(material=S(id=5, data=5), thickness=1), kit.Band(material=HAYBALE, thickness=1),
     kit.Band(material=S(id=17), thickness=3)]))
 for k, (sx, sz) in enumerate(((-35, -99), (36, -103), (-9, -35), (14, -38))):
@@ -418,7 +418,7 @@ HORSE_X, HORSE_Z = 19.0, -27.0
 
 def horse_part(part_id, outline):
     """An outline in (u east, v north) turned onto the ground, where north is -z."""
-    return kit.SketchShape(id=part_id, type="polygon", operation="add", keepClear=True, floor=0, base_height=60,
+    return kit.SketchShape(id=part_id, type="polygon", operation="add", keepClear=True, floor=0, height=60,
                            theme="chalk", vertices=[[HORSE_X + u, HORSE_Z - v] for u, v in outline])
 
 

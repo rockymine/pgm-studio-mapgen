@@ -1,7 +1,7 @@
 # Polylines
 
 A polyline is a line with a width: its points are a centreline, and the band `radius` blocks to each side of it
-is ground. Every shape here is on the `ground` layer, `base_height: 9`, painted with the same `meadow` theme as
+is ground. Every shape here is on the `ground` layer, `height: 9`, painted with the same `meadow` theme as
 `flat-ground`, and each row is a group of its own with `mirrors: false`, on a board whose `mirror_mode` is `none`. Open it in the studio as
 `technique-polylines`, or read `polylines.layout.json`.
 

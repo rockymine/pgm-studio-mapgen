@@ -43,7 +43,7 @@ CURTAIN = pinned(*[(m, c) for _ in range(4) for m, c in ((FRAME, 1), (GLASS, 4))
 LOUVRE = pinned(*[(m, 1) for _ in range(20) for m in (ANDESITE, BARS)])
 MARKING = pinned(*[(m, 4) for _ in range(12) for m in (ACCENT, FRAME)])
 # Corrugation is a stripe round the perimeter, one block of clay to one of andesite.
-CORRUGATED = {"kind": "wallRun", "runs": [{"material": SOLID(1), "width": 1}, {"material": ANDESITE, "width": 1}]}
+CORRUGATED = {"kind": "wallRun", "runs": [{"material": SOLID(1), "length": 1}, {"material": ANDESITE, "length": 1}]}
 
 THEMES = {
     "moor": moor(),
@@ -51,12 +51,12 @@ THEMES = {
                   SOLID(1)),
     "plaza": theme(STONEBRICK, STONEBRICK, {"kind": "checker", "size": 3, "even": STONEBRICK,
                                             "odd": SOLID(98, 3)}, SOLID(1)),
-    "facade": theme({"kind": "wallRun", "runs": [{"material": FRAME, "width": 1},
-                                                 {"material": STOREYS, "width": BAY - 1}]}, FRAME, ROOF, FRAME),
-    "curtain": theme({"kind": "wallRun", "runs": [{"material": FRAME, "width": 1},
-                                                  {"material": CURTAIN, "width": BAY - 1}]}, FRAME, ROOF, FRAME),
-    "louvre": theme({"kind": "wallRun", "runs": [{"material": FRAME, "width": 1},
-                                                 {"material": LOUVRE, "width": BAY - 1}]}, FRAME, ROOF, FRAME),
+    "facade": theme({"kind": "wallRun", "runs": [{"material": FRAME, "length": 1},
+                                                 {"material": STOREYS, "length": BAY - 1}]}, FRAME, ROOF, FRAME),
+    "curtain": theme({"kind": "wallRun", "runs": [{"material": FRAME, "length": 1},
+                                                  {"material": CURTAIN, "length": BAY - 1}]}, FRAME, ROOF, FRAME),
+    "louvre": theme({"kind": "wallRun", "runs": [{"material": FRAME, "length": 1},
+                                                 {"material": LOUVRE, "length": BAY - 1}]}, FRAME, ROOF, FRAME),
     "lintel": theme(STOREYS, FRAME, ROOF, FRAME),
     "slab": theme(FRAME, FRAME, ROOF, FRAME),
     "frame": one(FRAME),

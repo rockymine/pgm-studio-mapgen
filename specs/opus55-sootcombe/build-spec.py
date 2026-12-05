@@ -116,7 +116,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -156,11 +156,11 @@ MIXED_BED = kit.CellMaterial(cellSize=2, seed=73, palette=[solid(1, 1), GREY, so
                              rise=2)
 LINE = solid(172)
 STRATA = kit.WallDiagonalMaterial(slope=2, runs=[
-    kit.WallStripe(material=GRANITE_BED, width=8), kit.WallStripe(material=LINE, width=2),
-    kit.WallStripe(material=MIXED_BED, width=6), kit.WallStripe(material=LINE, width=2),
-    kit.WallStripe(material=CLAY_BED, width=8),
-    kit.WallStripe(material=GRANITE_BED, width=6), kit.WallStripe(material=LINE, width=2),
-    kit.WallStripe(material=MIXED_BED, width=8), kit.WallStripe(material=LINE, width=2)])
+    kit.WallStripe(material=GRANITE_BED, length=8), kit.WallStripe(material=LINE, length=2),
+    kit.WallStripe(material=MIXED_BED, length=6), kit.WallStripe(material=LINE, length=2),
+    kit.WallStripe(material=CLAY_BED, length=8),
+    kit.WallStripe(material=GRANITE_BED, length=6), kit.WallStripe(material=LINE, length=2),
+    kit.WallStripe(material=MIXED_BED, length=8), kit.WallStripe(material=LINE, length=2)])
 ash = finish(stack((stack((ASH, 1), (GREY, 2)), 30), (stack((SHOULDER, 1), (solid(1, 1), 2)), 15), (GRANITE, 45),
                    axis="slope"),
              wall=STRATA, fill=STRATA)
@@ -301,7 +301,7 @@ def patch(pid, vertices=None):
     """A patch of regrowth: a polygon at the height of the ground it lies on, in the team's group, painting the
     cells it forms the surface of and nothing else. Its outline is `vertices`, or the outline stated under its
     id."""
-    return {**kit.SketchShape(id=pid, type="polygon", operation="add", base_height=9, theme="regrowth",
+    return {**kit.SketchShape(id=pid, type="polygon", operation="add", height=9, theme="regrowth",
                               **({"vertices": vertices} if vertices else {})),
             **kit.ShapeJoin(group="team")}
 

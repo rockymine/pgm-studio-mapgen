@@ -71,7 +71,7 @@ def rect(shape_id, box, floor, height, theme, group=None, layer=None):
     x0, z0, x1, z1 = box
     out = {"id": shape_id, "type": "rectangle", "operation": "add",
            "min_x": x0, "min_z": z0, "max_x": x1 + 1, "max_z": z1 + 1,
-           "floor": floor, "base_height": height, "theme": theme}
+           "floor": floor, "height": height, "theme": theme}
     if group: out["group"] = group
     if layer: out["layer"] = layer
     return out
@@ -284,12 +284,12 @@ def cell(seed, size, *palette):
 
 
 def depth_stack(*bands):
-    return {"kind": "layered", "stack": {"ending": "repeat",
+    return {"kind": "banded", "stack": {"ending": "repeat",
                                          "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
 def by_slope(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -320,13 +320,13 @@ RUBBLE = cell(11, 5, solid(4), solid(98, 2), solid(98), solid(4))
 # it, so a board whose ground is one continuous works hands every tinted terrain cell to one team. Measured
 # here before it came out: 678 red blocks on blue's half against 74 blue. The works belong to nobody, which
 # is the point of a capture board, so they are painted as nobody's (`WE120`).
-WALL_RUN = {"kind": "wallRun", "runs": [{"width": 4, "material": {"kind": "layered", "layers": [
+WALL_RUN = {"kind": "wallRun", "runs": [{"length": 4, "material": {"kind": "banded", "stack": {"bands": [
     {"material": solid(98), "thickness": 3},
     {"material": solid(98, 3), "thickness": 1},
     {"material": solid(4), "thickness": 2},
     {"material": solid(98), "thickness": 4},
     {"material": solid(98, 2), "thickness": 1},
-]}}]}
+], "ending": "hold"}}}]}
 
 
 def gate_theme(damage):
@@ -341,13 +341,13 @@ def gate_theme(damage):
         "rim": {"material": clay, "depth": 1, "enabled": True},
         "surface": {"material": depth_stack((cell(7, 5, solid(98), solid(98, 3), solid(98)), 1),
                                             (solid(1), 2)), "depth": 3, "enabled": True},
-        "wall": {"kind": "wallRun", "runs": [{"width": 4, "material": {"kind": "layered", "layers": [
+        "wall": {"kind": "wallRun", "runs": [{"length": 4, "material": {"kind": "banded", "stack": {"bands": [
             {"material": solid(98), "thickness": 2},
             {"material": clay, "thickness": 1},
             {"material": solid(98), "thickness": 2},
             {"material": clay, "thickness": 1},
             {"material": solid(98), "thickness": 2},
-        ]}}]},
+        ], "ending": "hold"}}}]},
         "wallEnabled": True,
         "fill": solid(4),
     }
@@ -401,10 +401,10 @@ def lid_theme():
         "rim": {"material": solid(98, 3), "depth": 1, "enabled": True},
         "surface": {"material": depth_stack((cell(17, 6, solid(98), solid(4), solid(98)), 1)),
                     "depth": 1, "enabled": True},
-        "wall": {"kind": "layered", "layers": [
+        "wall": {"kind": "banded", "stack": {"bands": [
             {"material": solid(98), "thickness": 2},
             {"material": team_clay(solid(98, 3)), "thickness": 1},
-        ]},
+        ], "ending": "hold"}},
         "wallEnabled": True,
         "fill": solid(98),
     }

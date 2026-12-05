@@ -11,7 +11,7 @@ different ways in (`approaches.md`): a birch hag to walk through on the west, a 
 the east, a dry gill to come up out of on the south-west, and open pavement to cross on the south.
 
 The plan is two pieces and a build zone. Everything that is a shape of ground is in the relief, and
-what the ground is finished with is decided by its ANGLE — one `layered` stack on the slope axis —
+what the ground is finished with is decided by its ANGLE — one `banded` stack on the slope axis —
 rather than by which piece it is on.
 """
 import json, os, sys
@@ -76,7 +76,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 # The pavement, at three angles. A limestone pavement is bare where it is flat — the soil washed into
@@ -184,7 +184,7 @@ def flight(id_, ring, low, high):
     kept clear. It is made, so it takes a material rather than a theme, and it is the same stone the
     whole way up whatever it joins."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": STEP_MATERIAL,
+            "group": "team", "floor": 0, "height": high, "material": STEP_MATERIAL,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -195,7 +195,7 @@ def pad(id_, ring, height, theme):
     the solve, so a building stands on ONE level and the hill meets its yard at a face instead of
     running through the walls."""
     return {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-            "height_mode": "level", "base_height": height, "skirt": 0,
+            "height_mode": "level", "height": height, "skirt": 0,
             "relief_scope": "exclude", "theme": theme,
             "vertices": [[x, z] for x, z in ring]}
 
@@ -204,7 +204,7 @@ def patch(id_, ring, theme):
     """A paint patch on solved ground. It has to declare a height_mode or ShapeScopeOwners never makes
     it a candidate and it paints nothing in silence; a raise of 0 sits flush at the median ground."""
     return {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "vertices": [[x, z] for x, z in ring], "theme": theme}
 
 

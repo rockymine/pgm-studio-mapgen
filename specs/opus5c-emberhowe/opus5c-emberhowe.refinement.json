@@ -28,7 +28,7 @@
       ]
      ],
      "stroke_edge": "solid",
-     "base_height": 2,
+     "height": 2,
      "floor": 23,
      "material": {
       "kind": "cell",
@@ -72,7 +72,7 @@
       ]
      ],
      "stroke_edge": "solid",
-     "base_height": 2,
+     "height": 2,
      "floor": 23,
      "material": {
       "kind": "cell",
@@ -168,7 +168,7 @@
      81.89
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "drift"
   },
@@ -222,7 +222,7 @@
      55.48
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "drift"
   },
@@ -276,7 +276,7 @@
      59.99
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "drift"
   },
@@ -350,7 +350,7 @@
      85.53
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "yard"
   },
@@ -424,7 +424,7 @@
      47.79
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "yard"
   },
@@ -498,7 +498,7 @@
      46.62
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "yard"
   },
@@ -552,7 +552,7 @@
      43.44
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "grove"
   },
@@ -606,7 +606,7 @@
      43.84
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "grove"
   },
@@ -660,7 +660,7 @@
      89.39
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "grove"
   }
@@ -1332,12 +1332,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1385,7 +1385,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1428,7 +1428,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1543,7 +1543,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
@@ -1664,7 +1664,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
@@ -1775,7 +1775,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {

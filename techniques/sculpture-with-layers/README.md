@@ -48,9 +48,9 @@ what that costs and the panel that answers it.
 | `seated` | 2 · 116 | the same wheel, `seat: "ground"`, settling onto a grade |
 
 ```json
-{"id": "outer", "type": "rectangle", "operation": "add", "floor": 0, "base_height": 6,
+{"id": "outer", "type": "rectangle", "operation": "add", "floor": 0, "height": 6,
  "min_x": -129, "min_z": -45, "max_x": -105, "max_z": -25, "theme": "masonry"}
-{"id": "inner", "type": "rectangle", "operation": "add", "floor": 0, "base_height": 1,
+{"id": "inner", "type": "rectangle", "operation": "add", "floor": 0, "height": 1,
  "min_x": -127, "min_z": -43, "max_x": -107, "max_z": -27, "override": true, "theme": "masonry"}
 ```
 

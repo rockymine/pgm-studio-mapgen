@@ -343,7 +343,7 @@ reads only as the top course, and even there it is not a pairing to reach for.
 **Red stained clay is for abstract maps.** Nothing in nature is that red, so as ground or as a boulder it
 reads as a stylised board and fails on any other.
 
-**Strata follow the ground.** A `layered` stack on the `height` axis lays its beds at fixed world heights, so
+**Strata follow the ground.** A `banded` stack on the `height` axis lays its beds at fixed world heights, so
 on land that tilts they run across the slope and a hill's upper beds never reach the low ground. `follow: 100`
 measures `from` below the ground averaged `reach` cells either side instead (16 unstated, 1–64), so each bed
 rises and falls with the land. A reach of about sixteen keeps the land's broad tilt and lets a crag cut through

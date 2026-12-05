@@ -7,7 +7,7 @@ mine adit under the west flank still connects the two sides for whoever is bold 
 
 Board shape: one team landmass (spawn fused to its excavation) per side, `rot_180` about the origin,
 joined only by a void gap spanned by a build zone (approaches.md: void between the teams, never across
-an approach). The ground is finished by ANGLE, not by height — one `layered` stack on the `slope` axis
+an approach). The ground is finished by ANGLE, not by height — one `banded` stack on the `slope` axis
 carries the flat reclaimed floor, the worked stone shoulder and the bare cut face in one material.
 
 The tunnel is written bottom-up as its own layers under the void: the compiled ground layer carries an
@@ -84,7 +84,7 @@ marks = [
 
 tunnel_cavity = {
     "id": "adit-cavity", "type": "polygon", "operation": "add", "override": True,
-    "floor": 0, "base_height": TUN_FLOOR, "height_mode": "level", "skirt": 0,
+    "floor": 0, "height": TUN_FLOOR, "height_mode": "level", "skirt": 0,
     "relief_scope": "exclude",
     "vertices": rect_along(RED_PORTAL, BLUE_PORTAL, 4),
     "theme": "quarry-under",
@@ -104,24 +104,24 @@ tunnel_layers = [
     {"id": "tunnel-walls", "name": "Tunnel Walls", "base_y": TUN_FLOOR,
      "shapes": [
          {"id": "adit-wall-lo", "type": "polygon", "operation": "add",
-          "floor": 0, "base_height": TUN_WALL_TOP - TUN_FLOOR, "height_mode": "level", "skirt": 0,
+          "floor": 0, "height": TUN_WALL_TOP - TUN_FLOOR, "height_mode": "level", "skirt": 0,
           "vertices": wall_lo, "theme": "quarry-under"},
          {"id": "adit-wall-hi", "type": "polygon", "operation": "add",
-          "floor": 0, "base_height": TUN_WALL_TOP - TUN_FLOOR, "height_mode": "level", "skirt": 0,
+          "floor": 0, "height": TUN_WALL_TOP - TUN_FLOOR, "height_mode": "level", "skirt": 0,
           "vertices": wall_hi, "theme": "quarry-under"},
      ],
      "groups": tunnel_group("adit-walls", ["adit-wall-lo", "adit-wall-hi"])},
     {"id": "tunnel-cover", "name": "Tunnel Cover", "base_y": TUN_WALL_TOP,
      "shapes": [
          {"id": "adit-cover", "type": "polygon", "operation": "add",
-          "floor": 0, "base_height": TUN_COVER_TOP - TUN_WALL_TOP, "height_mode": "level",
+          "floor": 0, "height": TUN_COVER_TOP - TUN_WALL_TOP, "height_mode": "level",
           "skirt": 0, "vertices": tunnel_full, "theme": "quarry-under"},
      ],
      "groups": tunnel_group("adit-cover", ["adit-cover"])},
     {"id": "tunnel-resume", "name": "Tunnel Resume", "base_y": TUN_COVER_TOP,
      "shapes": [
          {"id": "adit-resume", "type": "polygon", "operation": "add",
-          "floor": 0, "base_height": TUN_RESUME_TOP - TUN_COVER_TOP, "height_mode": "level",
+          "floor": 0, "height": TUN_RESUME_TOP - TUN_COVER_TOP, "height_mode": "level",
           "skirt": 2, "vertices": tunnel_full, "theme": "quarry-cut"},
      ],
      "groups": tunnel_group("adit-resume", ["adit-resume"])},
@@ -130,7 +130,7 @@ tunnel_layers = [
 # the stair back to the surface at the red end; the fan builds blue's for free
 stair_red = {
     "id": "adit-stair-red", "type": "polygon", "operation": "add", "override": True,
-    "floor": 0, "base_height": 1, "height_mode": "level", "skirt": 0,
+    "floor": 0, "height": 1, "height_mode": "level", "skirt": 0,
     "relief_scope": "exclude",
     # strip()'s vertex order is [near-lo, far-lo, far-hi, near-hi] -- the two RED_PORTAL corners
     # are index 0 and 3, the two surface-end corners are 1 and 2.
@@ -152,35 +152,35 @@ def cell(size, *mats, rise=0):
 
 
 def layered_depth(top, soil, depth=2):
-    return {"kind": "layered", "stack": {"ending": "repeat", "bands": [
+    return {"kind": "banded", "stack": {"ending": "repeat", "bands": [
         {"material": top, "thickness": 1}, {"material": soil, "thickness": depth}]}}
 
 
 # grass reclaiming a played-out floor, a worked-stone shoulder, bare rock on the cut face —
 # finished by the angle of the ground, not by its height (`incline?format=text` decided the cuts)
-SLOPE_MASK = {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+SLOPE_MASK = {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
     {"material": layered_depth(solid(2), cell(3, (3, 0), (3, 1)), 2), "thickness": 28},
     {"material": layered_depth(cell(4, (3, 1), (4, 0)), solid(3, 1)), "thickness": 16},
     {"material": cell(4, (1, 0), (4, 0), (1, 5)), "thickness": 46},
 ]}}
 
-STRATA = {"kind": "layered", "layers": [
+STRATA = {"kind": "banded", "stack": {"bands": [
     {"material": solid(1), "thickness": 3}, {"material": solid(4), "thickness": 1},
     {"material": solid(1, 5), "thickness": 3}, {"material": solid(1), "thickness": 2},
-    {"material": solid(4), "thickness": 2}]}
+    {"material": solid(4), "thickness": 2}], "ending": "hold"}}
 
 THEME_CUT = {
     "bedrock": {"relative": False, "value": 1}, "rimEdges": "drop",
     "wallOnTerrainFaces": True, "rim": {"material": solid(1, 5), "depth": 1, "enabled": False},
     "surface": {"material": SLOPE_MASK, "depth": 2, "enabled": True},
-    "wall": {"kind": "wallRun", "runs": [{"material": STRATA, "width": 6}]},
+    "wall": {"kind": "wallRun", "runs": [{"material": STRATA, "length": 6}]},
     "wallEnabled": True, "fill": cell(7, (1, 0), (1, 5), (4, 0), rise=8),
 }
 THEME_UNDER = {
     "bedrock": {"relative": False, "value": 1}, "rimEdges": "drop",
     "wallOnTerrainFaces": True, "rim": {"material": solid(4), "depth": 1, "enabled": False},
     "surface": {"material": cell(3, (1, 0), (1, 5), (4, 0)), "depth": 2, "enabled": True},
-    "wall": {"kind": "wallRun", "runs": [{"material": STRATA, "width": 6}]},
+    "wall": {"kind": "wallRun", "runs": [{"material": STRATA, "length": 6}]},
     "wallEnabled": True, "fill": solid(1),
 }
 

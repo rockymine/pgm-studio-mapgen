@@ -94,7 +94,7 @@ def solid(block, data=0):
 
 def depth_stack(top, under, under_courses=2):
     """A surfacing course over soil: one course of `top` over `under_courses` of `under`."""
-    return {"kind": "layered", "axis": "depth", "stack": {"ending": "repeat", "bands": [
+    return {"kind": "banded", "axis": "depth", "stack": {"ending": "repeat", "bands": [
         {"thickness": 1, "material": top},
         {"thickness": under_courses, "material": under}]}}
 
@@ -120,7 +120,7 @@ THEMES = {
         "wallEnabled": True, "wallOnTerrainFaces": True,
         "wall": cell(34, 3, [STONE, ANDESITE, STONE], rise=2),
         "surface": {"enabled": True, "depth": 3, "material": {
-            "kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+            "kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
                 {"thickness": 32, "material": depth_stack(GRASS, DIRT)},
                 {"thickness": 12, "material": depth_stack(EARTH, DIRT)},
                 {"thickness": 46, "material": depth_stack(ROCK, STONE)}]}}},
@@ -144,7 +144,7 @@ THEMES = {
         "wallEnabled": True, "wallOnTerrainFaces": True,
         "wall": cell(36, 3, [STONE, ANDESITE, STONE], rise=2),
         "surface": {"enabled": True, "depth": 2, "material": {
-            "kind": "layered", "axis": "depth", "stack": {"ending": "repeat", "bands": [
+            "kind": "banded", "axis": "depth", "stack": {"ending": "repeat", "bands": [
                 {"thickness": 1, "material": {"kind": "noise", "seed": 37, "scale": 2, "octaves": 2,
                                                "stops": [GRAVEL, cell(38, 2, [STONE, ANDESITE, STONE]),
                                                          cell(39, 2, [ANDESITE, STONE, ANDESITE]), COBBLE],
@@ -219,7 +219,7 @@ HOLM_RELIEF = {
 def flight(fid, verts, anchors, material):
     """A stair: a tilted plane at absolute heights, set into the higher tier and kept clear of props."""
     return {"id": fid, "type": "polygon", "operation": "add", "override": True, "floor": 0,
-            "base_height": max(anchors), "height_mode": "level", "skirt": 0,
+            "height": max(anchors), "height_mode": "level", "skirt": 0,
             "vertices": verts, "anchor_heights": anchors, "keepClear": True, "material": material,
             "group": "team"}
 
@@ -267,20 +267,20 @@ ADD_SHAPES = [
     flight("quarry-stair", [[40, 98], [46, 98], [46, 114], [40, 114]], [24, 24, 16, 16], TRACK),
     # the worked ground: the quarry floor and the mine yard behind the wall, each stated at the height
     # the relief pins it to, so the shape forms the surface there and paints it
-    {"id": "quarry-floor", "type": "polygon", "operation": "add", "floor": 0, "base_height": 16,
+    {"id": "quarry-floor", "type": "polygon", "operation": "add", "floor": 0, "height": 16,
      "vertices": [[47, 102], [72, 102], [72, 124], [47, 124]], "theme": "mine", "group": "team"},
-    {"id": "mine-yard", "type": "polygon", "operation": "add", "floor": 0, "base_height": 24,
+    {"id": "mine-yard", "type": "polygon", "operation": "add", "floor": 0, "height": 24,
      "vertices": [[-60, 117], [-44, 117], [-44, 140], [-60, 140]], "theme": "mine", "group": "team"},
     # the drift's floor: the fell cut down to the quarry floor along a band 2.5 either side of the line
     {"id": "drift-floor", "type": "polygon", "operation": "add", "override": True, "floor": 0,
-     "base_height": 16, "height_mode": "level", "skirt": 0,
+     "height": 16, "height_mode": "level", "skirt": 0,
      "vertices": band(DRIFT, DRIFT_HALF), "keepClear": True, "theme": "mine", "group": "team"},
 ]
 
 ADD_LAYERS = [
     # the drift's roof: four courses over its floor, flush with the crest the relief pins either side
     {"id": "drift-roof", "name": "drift roof", "base_y": 20,
-     "shapes": [{"id": "drift-roof", "type": "polygon", "operation": "add", "floor": 0, "base_height": 8,
+     "shapes": [{"id": "drift-roof", "type": "polygon", "operation": "add", "floor": 0, "height": 8,
                  "vertices": band(DRIFT_ROOF, DRIFT_HALF), "theme": "dale"}],
      "groups": [{"id": "drift-roof", "name": "drift roof", "mirrors": True, "shapeIds": ["drift-roof"]}]},
 ]
@@ -482,7 +482,7 @@ DRESSING = {
 # The engine house on the holm: a roofless shell twelve by eight with a chimney at each end, laid out
 # about the turn's own centre so it is its own image and is built once.
 def rect_shape(sid, x0, z0, x1, z1, height, material, floor=0):
-    return {"id": sid, "type": "rectangle", "operation": "add", "floor": floor, "base_height": height,
+    return {"id": sid, "type": "rectangle", "operation": "add", "floor": floor, "height": height,
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1, "material": material}
 
 
@@ -557,7 +557,7 @@ for n, (x0, x1, z) in enumerate(PORTALS, 1):
 # the lintel's two end columns are the posts', so the posts carry on through it
 for shape in PORTAL_FRAME:
     if "-post-" in shape["id"]:
-        shape["base_height"] = 5
+        shape["height"] = 5
 
 # The village well on the green: a stone-brick kerb round one block of water, two posts and a windlass bar.
 WELL_KERB = [rect_shape("well-n", -12, 64, -9, 65, 1, solid(98)), rect_shape("well-s", -12, 66, -9, 67, 1, solid(98)),

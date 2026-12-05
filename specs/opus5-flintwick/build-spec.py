@@ -103,7 +103,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 DOWN   = cell_(21, 11, [CHALK, QUARTZ, CHALK, GRASS, RUBBLE])  # chalk top, turf showing through
@@ -227,7 +227,7 @@ def flight(id_, ring, low, high):
     """One polygon, a height per vertex: sheer-sided, kept clear, and a material rather than a theme
     because a made thing is not a place. Run at least twice the rise, or it is a wall with treads."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": STAIR_STONE,
+            "group": "team", "floor": 0, "height": high, "material": STAIR_STONE,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -237,7 +237,7 @@ def pad(id_, ring, height, theme):
     """Ground the relief is not allowed to touch. `relief_scope: "exclude"` takes the footprint out
     of the solve, so the down meets the cut at a face instead of being graded into it."""
     return {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-            "height_mode": "level", "base_height": height, "skirt": 0,
+            "height_mode": "level", "height": height, "skirt": 0,
             "relief_scope": "exclude", "theme": theme,
             "vertices": [[x, z] for x, z in ring]}
 
@@ -246,7 +246,7 @@ def wall(id_, points, seed):
     """A knapped field wall: a `polyline`, whose band is `radius` and whose centreline is `vertices`,
     splined before the band is offset so four clicked points draw as a curve."""
     return {"id": id_, "type": "polyline", "operation": "add", "group": "team",
-            "height_mode": "raise", "base_height": 2, "radius": 1.5, "stroke_edge": "rough",
+            "height_mode": "raise", "height": 2, "radius": 1.5, "stroke_edge": "rough",
             "stroke_seed": seed, "skirt": 0,
             "material": cell_(36, 5, [FLINT, COBBLE, ANDESITE, CHALK], rise=2),
             "vertices": [[x, z] for x, z in points]}
@@ -256,7 +256,7 @@ def paint(id_, ring, theme):
     """A paint patch on solved ground: it declares a height_mode or it is never a candidate for the
     cell and paints nothing, in silence. A raise of 0 sits flush at the median ground."""
     return {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "vertices": [[x, z] for x, z in ring], "theme": theme}
 
 

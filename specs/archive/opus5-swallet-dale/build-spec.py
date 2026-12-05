@@ -50,12 +50,12 @@ DARK_OAK_LOG = solid(17, 5)
 COAL_ORE     = solid(16, 0)
 
 def depth_stack(*pairs, beyond=STONE):
-    return {"kind": "layered", "axis": "depth", "beyond": beyond,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond,
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
 def slope_stack(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -103,7 +103,7 @@ def complement(outer, holes):
 def rect(rid, r, floor, height, theme=None, layer_material=None):
     s = {"id": rid, "type": "rectangle", "operation": "add",
          "min_x": r[0], "min_z": r[1], "max_x": r[2], "max_z": r[3],
-         "floor": floor, "base_height": height}
+         "floor": floor, "height": height}
     if theme:
         s["theme"] = theme
     if layer_material:
@@ -215,7 +215,7 @@ roof_ramp = {
 # puts stone and coal in a mine floor instead of the dale's own rock.
 def floor_patch(pid, r):
     return {"id": pid, "type": "rectangle", "operation": "add",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "min_x": r[0], "min_z": r[1], "max_x": r[2], "max_z": r[3],
             "theme": "gallery"}
 
@@ -235,9 +235,9 @@ dale_theme = {
         (depth_stack((STONE, 2), (ANDESITE, 2), beyond=STONE), 50),
     )},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": STONE, "width": 4},
-        {"material": ANDESITE, "width": 1},
-        {"material": GRANITE, "width": 2},
+        {"material": STONE, "length": 4},
+        {"material": ANDESITE, "length": 1},
+        {"material": GRANITE, "length": 2},
     ]},
     "wallEnabled": True,
     # A voronoi belongs in the fill and is made of stone: it is the body of
@@ -259,13 +259,13 @@ crag_theme = {
     "surface": {"enabled": True, "depth": 3, "material": depth_stack(
         (STONE, 1), (ANDESITE, 2), beyond=STONE)},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": STONE, "width": 3},
-        {"material": ANDESITE, "width": 1},
-        {"material": GRANITE, "width": 2},
-        {"material": DIORITE, "width": 1},
+        {"material": STONE, "length": 3},
+        {"material": ANDESITE, "length": 1},
+        {"material": GRANITE, "length": 2},
+        {"material": DIORITE, "length": 1},
     ]},
     "wallEnabled": True,
-    "fill": {"kind": "layered", "axis": "depth", "beyond": STONE,
+    "fill": {"kind": "banded", "axis": "depth", "beyond": STONE,
              "stack": {"ending": "repeat", "bands": [
                  {"material": STONE, "thickness": 3},
                  {"material": GRANITE, "thickness": 1},
@@ -283,9 +283,9 @@ gallery_theme = {
     "surface": {"enabled": True, "depth": 3, "material": depth_stack(
         (GRAVEL, 1), (COBBLE, 1), (STONE, 1), beyond=STONE)},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": COBBLE, "width": 2},
-        {"material": MOSSY_COBBLE, "width": 1},
-        {"material": STONE, "width": 3},
+        {"material": COBBLE, "length": 2},
+        {"material": MOSSY_COBBLE, "length": 1},
+        {"material": STONE, "length": 3},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 7, "cellSize": 11, "rise": 5,

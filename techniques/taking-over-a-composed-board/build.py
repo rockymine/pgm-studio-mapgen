@@ -166,7 +166,7 @@ SOLID = lambda block, data=0: {"kind": "solid", "id": block, "data": data}
 
 
 def depth(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"thickness": t, "material": m} for m, t in bands]}}
 
@@ -194,7 +194,7 @@ def ground(surface, wall, rim):
 # stand in for the cover, with the legs at the corners so neither is a box.
 #
 # It is drawn as four MADE layers, because a sketch layer is one span per column — `[floor, floor +
-# base_height)` — and a leg passing a deck would be two. So the legs are cut at each deck instead: y8-10
+# height)` — and a leg passing a deck would be two. So the legs are cut at each deck instead: y8-10
 # under the lower floor, y12-15 between the two. Nothing overlaps, and `kind: "made"` is what says the
 # layers are a built thing rather than terrain driven into itself.
 #
@@ -223,7 +223,7 @@ def deck_layers():
             ("legs-upper", legs, 12, 4, LEG_STONE),
             ("floor-upper", floors, 16, 1, DECK_STONE)):
         shapes = [{"id": f"deck-{name}-{index}", "type": "rectangle", "operation": "add",
-                   "floor": floor, "base_height": thickness, "material": paint,
+                   "floor": floor, "height": thickness, "material": paint,
                    "min_x": a, "max_x": b, "min_z": c, "max_z": d}
                   for index, (a, b, c, d) in enumerate(rects)]
         # The `addLayers` shape `tools/drive.py` takes: `shapes` and `groups` at the top level, which the

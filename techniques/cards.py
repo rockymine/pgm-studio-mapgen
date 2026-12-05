@@ -49,7 +49,7 @@ SOLID = lambda block, data=0: {"kind": "solid", "id": block, "data": data}
 
 def depth_stack(*bands):
     """A depth stack: one course of the first material over the rest."""
-    return {"kind": "layered", "stack": {"ending": "repeat", "bands": [
+    return {"kind": "banded", "stack": {"ending": "repeat", "bands": [
         {"material": m, "thickness": t} for m, t in bands]}}
 
 
@@ -71,7 +71,7 @@ def moor(grass_to=15, dirt_to=40):
         "wall": SOLID(1),
         "fill": SOLID(1),
         "surface": {"enabled": True, "depth": 3, "material": {
-            "kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+            "kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
                 {"thickness": grass_to, "material": depth_stack((SOLID(2), 1), (SOLID(3), 2))},
                 {"thickness": dirt_to - grass_to, "material": depth_stack((SOLID(3, 1), 1), (SOLID(3), 2))},
                 {"thickness": 90 - dirt_to, "material": depth_stack(

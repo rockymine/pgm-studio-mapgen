@@ -32,7 +32,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -89,7 +89,7 @@
       "type": "circle",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "center_x": 10,
       "center_z": 10,
       "radius": 10
@@ -99,7 +99,7 @@
       "type": "lasso",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         56,
@@ -172,7 +172,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         68,
@@ -211,7 +211,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "vertices": [
        [
         102,

@@ -48,7 +48,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -138,7 +138,7 @@ bridge.rect(-50, -2, -32, 3, 13, 1, "timber", keepClear=False)
 layers += made(bridge.done(), "footbridge")
 
 # --- patches ---------------------------------------------------------------------------------------------
-shapes = [{**kit.SketchShape(id="keep-yard", type="polygon", operation="add", base_height=SURFACE, theme="yard"),
+shapes = [{**kit.SketchShape(id="keep-yard", type="polygon", operation="add", height=SURFACE, theme="yard"),
            **kit.ShapeJoin(group="team")}]
 
 # --- dressing ------------------------------------------------------------------------------------------

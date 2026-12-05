@@ -163,7 +163,7 @@ def band(thickness, material):
 
 def stack(axis, bands):
     """`bands` read along `axis`, the last one carried on past the end."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
 
 
 def soil(top, under, depth=2):
@@ -237,20 +237,20 @@ STRAND_BASE, BENCH_BASE, BROW_BASE, LODGE_BASE = 9, 17, 25, 29
 
 add_shapes = [
     # the tarn's shore: a lobed ring of radius 11 round (-12, 20)
-    kit.SketchShape(id="tarn-shore", type="polygon", operation="add", floor=0, base_height=STRAND_BASE,
+    kit.SketchShape(id="tarn-shore", type="polygon", operation="add", floor=0, height=STRAND_BASE,
                     theme="tarn", vertices=[
                         [0.94, 20.0], [-3.19, 24.62], [-6.24, 28.35], [-10.55, 31.96],
                         [-16.21, 31.09], [-21.23, 28.18], [-20.66, 22.13], [-22.92, 17.31],
                         [-21.05, 11.98], [-15.33, 11.23], [-10.78, 9.92], [-6.62, 12.21],
                         [-0.22, 13.82]]),
     # the fold's ground: a lobed ring of radius 10 round the core at GOAL_AT, (-14, 48)
-    kit.SketchShape(id="fold-ground", type="polygon", operation="add", floor=0, base_height=BENCH_BASE,
+    kit.SketchShape(id="fold-ground", type="polygon", operation="add", floor=0, height=BENCH_BASE,
                     theme="works", vertices=[
                         [-5.24, 48.0], [-4.85, 53.88], [-9.25, 58.39], [-15.39, 57.69],
                         [-21.44, 56.59], [-23.75, 50.86], [-24.68, 44.86], [-20.04, 41.04],
                         [-15.62, 36.73], [-9.77, 38.74], [-6.45, 43.15]]),
     # the lodge's yard: x -22..22 by z 86..102, walked as a wandering ring
-    kit.SketchShape(id="lodge-yard", type="polygon", operation="add", floor=0, base_height=LODGE_BASE,
+    kit.SketchShape(id="lodge-yard", type="polygon", operation="add", floor=0, height=LODGE_BASE,
                     theme="works", vertices=[
                         [-22.68, 85.4], [-10.62, 84.93], [-0.81, 85.49], [11.56, 87.28],
                         [21.1, 87.37], [23.47, 89.57], [21.19, 93.3], [22.98, 96.74],
@@ -268,11 +268,11 @@ fold_wall = kit.AddedLayer(
     groups=[kit.SketchGroup(id="core-fold", name="the fold", mirrors=True,
                             shapeIds=["fold-arc-west", "fold-arc-east"])],
     shapes=[
-        kit.SketchShape(id="fold-arc-west", type="polyline", operation="add", floor=17, base_height=3,
+        kit.SketchShape(id="fold-arc-west", type="polyline", operation="add", floor=17, height=3,
                         radius=1.0, stroke_edge="solid", keepClear=True,
                         material=cells(5151, 4, 2, [COBBLE, ANDESITE]),
                         vertices=[[-17, 55], [-22, 50], [-22, 44], [-18, 41]]),
-        kit.SketchShape(id="fold-arc-east", type="polyline", operation="add", floor=17, base_height=3,
+        kit.SketchShape(id="fold-arc-east", type="polyline", operation="add", floor=17, height=3,
                         radius=1.0, stroke_edge="solid", keepClear=True,
                         material=cells(5151, 4, 2, [COBBLE, ANDESITE]),
                         vertices=[[-10, 41], [-6, 45], [-6, 51], [-10, 55]]),

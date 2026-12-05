@@ -57,14 +57,14 @@ half.append(flight("gs-r-ramp-1to2", -96, -92, -72, -84, "x", FIELD + 1, SHELF,
 # One concave polygon; the notch is a re-entrant rather than a subtract, so SK13 has nothing to
 # refuse and the plateau keeps its own ground.
 half.append(dict(id="gs-r-plateau-w", type="polygon", operation="add", floor=0,
-                 base_height=PLATEAU + 1, theme="gs-plateau",
+                 height=PLATEAU + 1, theme="gs-plateau",
                  vertices=[[-40, -80], [10, -80], [10, -36], [-2, -36],
                            [-2, -57], [-14, -57], [-14, -36], [-40, -36]]))
 # The east half carries a lobe out to x 50 at its southern end. That lobe is the flank ramp's
 # landing: a flight that tops out level with the ground beside it for one cell has not arrived
 # anywhere, because the cell in front of it is still the drop it climbed.
 half.append(dict(id="gs-r-plateau-e", type="polygon", operation="add", floor=0,
-                 base_height=PLATEAU + 1, theme="gs-plateau",
+                 height=PLATEAU + 1, theme="gs-plateau",
                  vertices=[[22, -80], [50, -80], [50, -68], [40, -68],
                            [40, -36], [22, -36]]))
 
@@ -122,7 +122,7 @@ vault = [rect("gs-r-vault", 10, -80, 22, -36, 0, 18, theme="gs-plateau")]
 podium = []
 for n, (r, h) in enumerate(((9, 1), (6, 2), (3, 3))):
     podium.append(dict(id=f"gs-r-podium-{n}", type="circle", operation="add",
-                       center_x=0, center_z=-69, radius=r, floor=0, base_height=h,
+                       center_x=0, center_z=-69, radius=r, floor=0, height=h,
                        keepClear=True, theme="gs-podium"))
 
 # ── a hollow drum redoubt in the mid-field: ONE polygon per arc, wound even-odd — the outer
@@ -139,7 +139,7 @@ half.append(flight("gs-r-drum-stair", 24, -29, 28, -20, "z", 15, FIELD + 1,
 for n in range(9):
     half.append(dict(id=f"gs-r-mound-{n}", type="circle", operation="add",
                      center_x=-78, center_z=-26, radius=18 - 2 * n,
-                     floor=0, base_height=9 + n, theme="gs-mound"))
+                     floor=0, height=9 + n, theme="gs-mound"))
 
 # ── the spiral ramp: one polyline whose radius shrinks as it winds, so the turns lie beside
 #    one another. A constant radius would be a helix, and a layer holds one span per column. ──
@@ -149,7 +149,7 @@ half += spiral_arcs("gs-r-spiral", 74, -38, 20, 8, turns=2.5,
 # The eye. A coil that shrinks to nothing leaves a shaft down the middle at field level, and the
 # last thing the ramp does is walk into it. The cap stands at the height the last turn arrives at.
 half.append(dict(id="gs-r-spiral-cap", type="circle", operation="add",
-                 center_x=74, center_z=-38, radius=10, floor=0, base_height=FIELD + 20,
+                 center_x=74, center_z=-38, radius=10, floor=0, height=FIELD + 20,
                  keepClear=True, theme="gs-spiral"))
 
 # ── the bridge: a graded bank on each shore and a deck hung over the void between them ────────
@@ -175,12 +175,12 @@ def theme(surface, wall, rim, depth=3, soil=None):
         # A surfacing block — grass, podzol, mycelium — is exactly one course and what is under it
         # is soil, so it goes at the top of a layered stack rather than filling the whole depth
         # (PT1). Everything else here is a rock and fills its bucket.
-        "surface": {"material": ({"kind": "layered", "layers": [
+        "surface": {"material": ({"kind": "banded", "stack": {"bands": [
                         {"material": solid(*surface), "thickness": 1},
-                        {"material": solid(*soil), "thickness": depth - 1}]}
+                        {"material": solid(*soil), "thickness": depth - 1}], "ending": "hold"}}
                     if soil else solid(*surface)),
                     "depth": depth, "enabled": True},
-        "wall": {"kind": "wallRun", "runs": [{"material": solid(*wall), "width": 4}]},
+        "wall": {"kind": "wallRun", "runs": [{"material": solid(*wall), "length": 4}]},
         "wallEnabled": True,
         # never (1, 0): the stone-only invariant is what stops an upper layer's fill band painting
         # through the ground beneath it, and it compares against stone exactly.

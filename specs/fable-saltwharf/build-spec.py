@@ -15,14 +15,14 @@ CLAY_GREY = solid(159, 8)
 def cell(pal, size, seed, rise=0, jitter=40):
     return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": 2, "palette": pal, "rise": rise}
 def depth(*bands, ending="repeat", beyond=None):
-    m = {"kind": "layered", "axis": "depth", "stack": {"ending": ending, "bands": [{"material": a, "thickness": t} for a, t in bands]}}
+    m = {"kind": "banded", "axis": "depth", "stack": {"ending": ending, "bands": [{"material": a, "thickness": t} for a, t in bands]}}
     if beyond: m["beyond"] = beyond
     return m
 def inward(*bands, beyond):
-    return {"kind": "layered", "axis": "inward", "beyond": beyond,
+    return {"kind": "banded", "axis": "inward", "beyond": beyond,
             "stack": {"ending": "handOver", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
 def slope(*bands):
-    return {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
+    return {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
 TEAM_CLAY = {"kind": "teamTint", "blockId": 159, "neutral": CLAY_GREY}
 ROCK = cell([STONE, ANDESITE], 9, 31, rise=3)
 CLIFF = depth((COARSE, 1), (DIRT, 1), (ROCK, 40))
@@ -33,7 +33,7 @@ def theme(surface, surface_depth, wall, fill, rim=None):
          "wall": wall, "wallEnabled": True, "wallOnTerrainFaces": True, "fill": fill}
     return t
 QUAY_FLOOR = inward((SBRICK, 1), (TEAM_CLAY, 1), beyond={"kind": "checker", "size": 3, "even": SBRICK, "odd": SBRICK_CH})
-QUAY_WALL = {"kind": "wallRun", "runs": [{"material": SBRICK, "width": 7}, {"material": TEAM_CLAY, "width": 2}]}
+QUAY_WALL = {"kind": "wallRun", "runs": [{"material": SBRICK, "length": 7}, {"material": TEAM_CLAY, "length": 2}]}
 THEMES = {
   "headland": theme(slope((depth((GRASS, 1), (DIRT, 2)), 32), (depth((COARSE, 1), (DIRT, 2)), 13), (ROCK, 45)), 3, CLIFF, ROCK),
   # the strand: sand on the flat, sand and gravel where it climbs
@@ -68,7 +68,7 @@ plan = {
 def flight(sid, x0, x1):
     # twenty cells of run for ten courses: foot on the quay at z -40, head on the headland at z -60
     return {"id": sid, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "floor": 0, "base_height": 22, "theme": "stair", "height_mode": "level", "skirt": 0,
+            "floor": 0, "height": 22, "theme": "stair", "height_mode": "level", "skirt": 0,
             "relief_scope": "exclude",
             "vertices": [[x0, -45], [x1, -45], [x1, -65], [x0, -65]], "anchor_heights": [12, 12, 22, 22]}
 FLIGHTS = [flight("flight-w", -34, -30), flight("flight-e", 14, 18)]
@@ -76,11 +76,11 @@ FLIGHTS = [flight("flight-w", -34, -30), flight("flight-e", 14, 18)]
 def plate(sid, half, top):
     return {"id": sid, "type": "rectangle", "operation": "add", "override": True, "keepClear": True,
             "min_x": -22 - half, "min_z": -27 - half, "max_x": -22 + half + 1, "max_z": -27 + half + 1,
-            "floor": 0, "base_height": top, "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "stair"}
+            "floor": 0, "height": top, "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "stair"}
 PLINTH = [plate("plinth-1", 4, 13), plate("plinth-2", 2, 15), plate("plinth-3", 1, 17)]
 # a pier out into the sound, so the sea wall is not one line
 PIER = {"id": "pier", "type": "rectangle", "operation": "add", "override": True, "keepClear": False,
-        "min_x": -42, "min_z": -20, "max_x": -35, "max_z": -13, "floor": 0, "base_height": 12,
+        "min_x": -42, "min_z": -20, "max_x": -35, "max_z": -13, "floor": 0, "height": 12,
         "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "quay"}
 
 RELIEF = {"team": {

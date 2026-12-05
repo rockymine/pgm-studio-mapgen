@@ -14,7 +14,7 @@
      "max_x": -38,
      "max_z": 4,
      "floor": 13,
-     "base_height": 1,
+     "height": 1,
      "theme": "planks",
      "keepClear": false,
      "id": "boardwalks-0",
@@ -27,7 +27,7 @@
      "max_x": -34,
      "max_z": 41,
      "floor": 13,
-     "base_height": 1,
+     "height": 1,
      "theme": "planks",
      "keepClear": false,
      "id": "boardwalks-1",
@@ -60,7 +60,7 @@
      "max_x": -33,
      "max_z": 13,
      "floor": 11,
-     "base_height": 7,
+     "height": 7,
      "theme": "post",
      "id": "watch-legs-0",
      "operation": "add",
@@ -73,7 +73,7 @@
      "max_x": -33,
      "max_z": 18,
      "floor": 11,
-     "base_height": 7,
+     "height": 7,
      "theme": "post",
      "id": "watch-legs-1",
      "operation": "add",
@@ -86,7 +86,7 @@
      "max_x": -28,
      "max_z": 13,
      "floor": 11,
-     "base_height": 7,
+     "height": 7,
      "theme": "post",
      "id": "watch-legs-2",
      "operation": "add",
@@ -99,7 +99,7 @@
      "max_x": -28,
      "max_z": 18,
      "floor": 11,
-     "base_height": 7,
+     "height": 7,
      "theme": "post",
      "id": "watch-legs-3",
      "operation": "add",
@@ -134,7 +134,7 @@
      "max_x": -27,
      "max_z": 19,
      "floor": 18,
-     "base_height": 1,
+     "height": 1,
      "theme": "planks",
      "id": "watch-deck-0",
      "operation": "add",
@@ -158,7 +158,7 @@
    "id": "hummock-s-top",
    "type": "polygon",
    "operation": "add",
-   "base_height": 12,
+   "height": 12,
    "theme": "hummock",
    "group": "team"
   },
@@ -166,7 +166,7 @@
    "id": "hummock-n-top",
    "type": "polygon",
    "operation": "add",
-   "base_height": 12,
+   "height": 12,
    "theme": "hummock",
    "group": "team"
   }
@@ -771,12 +771,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -842,7 +842,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -881,7 +881,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1002,7 +1002,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -1114,7 +1114,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -1243,12 +1243,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1297,7 +1297,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1418,7 +1418,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -1530,7 +1530,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {

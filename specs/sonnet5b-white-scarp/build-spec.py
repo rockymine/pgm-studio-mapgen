@@ -93,7 +93,7 @@ SPRUCE_PLANKS = {"kind": "solid", "id": 5, "data": 1}
 
 def depth_stack(top, under, thickness=3):
     return {
-        "kind": "layered", "axis": "depth",
+        "kind": "banded", "axis": "depth",
         "stack": {"ending": "repeat", "bands": [
             {"thickness": 1, "material": top},
             {"thickness": thickness - 1, "material": under},
@@ -107,7 +107,7 @@ chalk_down_theme = {
     "wallEnabled": True, "wallOnTerrainFaces": True,
     "wall": SANDSTONE,
     "surface": {"enabled": True, "depth": 3, "material": {
-        "kind": "layered", "axis": "slope",
+        "kind": "banded", "axis": "slope",
         "stack": {"ending": "repeat", "bands": [
             {"thickness": 20, "material": depth_stack(GRASS, DIRT)},
             {"thickness": 20, "material": depth_stack(COARSE_DIRT, DIRT)},

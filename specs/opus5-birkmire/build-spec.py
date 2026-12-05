@@ -70,7 +70,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 MOSS = cell_(31, 9, [SNOW, GRASS])          # lying snow with the mire's turf showing through
@@ -186,7 +186,7 @@ def flight(id_, ring, low, high):
     """One polygon, a height per vertex, run at least twice the rise, sheer-sided and kept clear —
     and a material rather than a theme, because a made thing is not a place."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": SHINGLE,
+            "group": "team", "floor": 0, "height": high, "material": SHINGLE,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -196,7 +196,7 @@ def patch(id_, ring, theme):
     """A paint patch on solved ground. It declares a height_mode or `ShapeScopeOwners` never makes it
     a candidate and it paints nothing, in silence; a raise of 0 sits flush at the median ground."""
     return {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "vertices": [[x, z] for x, z in ring], "theme": theme}
 
 
@@ -214,7 +214,7 @@ add_shapes = [
     # track — meets the pad at a face instead of being graded into it. The back of the garth is that
     # face; the track comes in over the low east side, where the two are within a block.
     {"id": "garth-pad", "type": "polygon", "operation": "add", "group": "team",
-     "height_mode": "level", "base_height": 26, "skirt": 0, "relief_scope": "exclude",
+     "height_mode": "level", "height": 26, "skirt": 0, "relief_scope": "exclude",
      "theme": "garth",
      "vertices": [[-37, 73], [-25, 73], [-25, 83], [-37, 83]]},
 ]

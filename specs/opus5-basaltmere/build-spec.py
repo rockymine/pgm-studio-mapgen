@@ -31,7 +31,7 @@ DARK_PRISMARINE = s(168, 2)
 DIRT, COARSE, PODZOL, GRASS = s(3, 0), s(3, 1), s(3, 2), s(2)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -39,13 +39,13 @@ def depth(bands, beyond):
 def slope(bands, beyond):
     """A thickness on the slope axis is a span of degrees, so one stack finishes the pan,
     the shoulder and the face of the same bowl."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -91,8 +91,8 @@ THEME_BASALT = {
     "wallEnabled": True,
     # the columnar banding a basalt riser shows when it is cut: black over black over grey
     "wall": {"kind": "wallRun", "runs": [
-        {"material": BLACK_CLAY, "width": 2}, {"material": COAL_BLOCK, "width": 3},
-        {"material": ANDESITE, "width": 2}, {"material": COBBLE, "width": 3}]},
+        {"material": BLACK_CLAY, "length": 2}, {"material": COAL_BLOCK, "length": 3},
+        {"material": ANDESITE, "length": 2}, {"material": COBBLE, "length": 3}]},
     "fill": cell(3, 11, [STONE, ANDESITE], jitter=35, warp=5, rise=5),
 }
 
@@ -145,8 +145,8 @@ THEME_STACK = {
                             (ANDESITE, 2)], STONE), 68)], STONE)},
     "wallEnabled": True,
     "wall": {"kind": "wallRun", "runs": [
-        {"material": COAL_BLOCK, "width": 4}, {"material": BLACK_CLAY, "width": 2},
-        {"material": ANDESITE, "width": 2}]},
+        {"material": COAL_BLOCK, "length": 4}, {"material": BLACK_CLAY, "length": 2},
+        {"material": ANDESITE, "length": 2}]},
     "fill": cell(3, 9, [ANDESITE, STONE], jitter=35, warp=5, rise=5),
 }
 
@@ -233,7 +233,7 @@ ADD_SHAPES = [
     # `exclude` takes the footprint out of the solve, so the mere floor and the stack
     # top meet at one instead of the relief ramping the water up to it.
     {"id": "stack", "type": "polygon", "operation": "add", "floor": 0,
-     "base_height": STACK_TOP, "relief_scope": "exclude", "skirt": 0,
+     "height": STACK_TOP, "relief_scope": "exclude", "skirt": 0,
      # the mere is drawn over the stack and a pool cuts every column inside its outline
      # down to the water line: `keepClear` is what says these columns are drawn to be
      # something, and it is the difference between an island and a carved-out hole
@@ -244,7 +244,7 @@ ADD_SHAPES = [
     # flight is stated rather than graded -- level, anchored, its own material, skirt 0 --
     # and it runs 35 blocks for a rise of 2.
     {"id": "causeway", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": BRINK, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": BRINK, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(41, 6, [STONE, COBBLE, ANDESITE], rise=4),
      "vertices": [[-36, 34], [-28, 34], [-5, 8], [-12, 3]],
@@ -253,7 +253,7 @@ ADD_SHAPES = [
     # the wet way on: a shingle spit that breaks the surface, so a swimmer walks out of
     # the water rather than climbing a face.  6 of rise over 20 of run.
     {"id": "spit", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": STRAND, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": STRAND, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(43, 5, [GRAVEL, COBBLE, ANDESITE], rise=4),
      # it starts on the east flank's dry strand rather than in open water, which is what
@@ -264,7 +264,7 @@ ADD_SHAPES = [
     # two beaches down off each bench: without them the bowl's inner face is a four-block
     # scarp the whole way round and the water is a trap rather than a route
     {"id": "beach-w", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": BRINK, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": BRINK, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(47, 5, [GRAVEL, COBBLE], rise=4),
      "vertices": [[-24, 42], [-14, 42], [-14, 26], [-24, 26]],
@@ -273,15 +273,15 @@ ADD_SHAPES = [
     # of the solve so they are flat to their own edge, and they carry no keepClear because
     # the whole point of them is that something grows there
     {"id": "greave-e", "type": "polygon", "operation": "add", "floor": 0,
-     "base_height": 14, "relief_scope": "exclude", "skirt": 0, "theme": "peat",
+     "height": 14, "relief_scope": "exclude", "skirt": 0, "theme": "peat",
      "group": "team",
      "vertices": [[28, 38], [36, 36], [42, 41], [41, 50], [33, 52], [28, 47]]},
     {"id": "greave-n", "type": "polygon", "operation": "add", "floor": 0,
-     "base_height": 17, "relief_scope": "exclude", "skirt": 0, "theme": "peat",
+     "height": 17, "relief_scope": "exclude", "skirt": 0, "theme": "peat",
      "group": "team",
      "vertices": [[22, 60], [31, 58], [38, 63], [37, 74], [28, 77], [22, 70]]},
     {"id": "beach-e", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": BRINK, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": BRINK, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(53, 5, [GRAVEL, COBBLE], rise=4),
      "vertices": [[22, 40], [32, 40], [32, 26], [22, 26]],
@@ -304,7 +304,7 @@ def annulus(cx, cz, outer, thickness, points=48):
 
 CROWN_BLACK = cell(59, 6, [COAL_BLOCK, BLACK_CLAY, ANDESITE], rise=5)
 crown_shapes = [{"id": "crown-wall", "type": "polygon", "operation": "add",
-                 "floor": STACK_TOP, "base_height": 4, "keepClear": True,
+                 "floor": STACK_TOP, "height": 4, "keepClear": True,
                  "material": CROWN_BLACK,
                  "vertices": annulus(-0.5, -0.5, 10.5, 2)}]
 # one gate per quadrant, on the bearing its approach arrives from
@@ -318,7 +318,7 @@ for i, (bearing, width) in enumerate([(90, 7), (135, 7), (270, 7), (315, 7)]):
     reach = 4
     crown_shapes.append({
         "id": f"crown-gate-{i}", "type": "polygon", "operation": "add", "override": True,
-        "floor": STACK_TOP, "base_height": 1, "keepClear": True, "material": CROWN_BLACK,
+        "floor": STACK_TOP, "height": 1, "keepClear": True, "material": CROWN_BLACK,
         "vertices": [[round(px + nx * width / 2 - dx * reach, 2), round(pz + nz * width / 2 - dz * reach, 2)],
                      [round(px - nx * width / 2 - dx * reach, 2), round(pz - nz * width / 2 - dz * reach, 2)],
                      [round(px - nx * width / 2 + dx * reach, 2), round(pz - nz * width / 2 + dz * reach, 2)],

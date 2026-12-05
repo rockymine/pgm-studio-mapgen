@@ -441,7 +441,7 @@ A flight states the height it starts from as a number, and the modifier stack le
 or buried in it. `…/walk` is the read that says so. `techniques/ramp-and-stair` is the worked card — a tilted
 polygon against a stack of plates, and which one walks.
 
-### `base_height: N` puts the top block at `y = N−1`
+### `height: N` puts the top block at `y = N−1`
 
 Confirmed at every tier on every board that has traced a real map. Any plan matching absolute heights is one
 low until this is applied.
@@ -464,10 +464,10 @@ blocks the whole way; a plugged one reads a solid run where the air should be, a
 either way.
 
 
-### A subtract's `floor` and `base_height` are not read: the whole column goes
+### A subtract's `floor` and `height` are not read: the whole column goes
 
 `RasterGroup` resolves the subtract side of a group as a **set of columns to delete**, so the shape's own
-height never enters the calculation — `base_height: 1` and `base_height: 40` on one footprint carve the same
+height never enters the calculation — `height: 1` and `height: 40` on one footprint carve the same
 channel. Only the shape's own bounds are checked, and `SK5` complains about a height past the world roof
 while carving exactly as before.
 
@@ -536,10 +536,10 @@ shoulders, let the rock show through instead of the grass stopping dead at the s
 `height_mode: raise` with `skirt: 0` and `floor: 0` is one abstract monolith: the top stands a stated amount
 over whatever ground the footprint covers, the face is sheer on every side, and `anchor_heights` slants that
 top per vertex. Leave `controls` off entirely and the corners stay sharp, which is what makes a stone read as
-broken rock. This is a **different device** from a stack of plates at successive `base_height`: plates are a
+broken rock. This is a **different device** from a stack of plates at successive `height`: plates are a
 staircase, a raise is a thing standing in the terrain.
 
-**Put the pillar theme's `layered` stack in `fill` as well as `surface`.** The surface bucket is the top few
+**Put the pillar theme's `banded` stack in `fill` as well as `surface`.** The surface bucket is the top few
 courses, so a stack stated only there bands the head of a 30-block monolith and leaves the whole face plain —
 and the face is the entire point.
 
@@ -593,7 +593,7 @@ leaves **2**.
 
 ```json
 { "id": "ramp-d", "type": "polygon", "operation": "add", "floor": 0,
-  "base_height": 22, "height_mode": "level", "skirt": 0,
+  "height": 22, "height_mode": "level", "skirt": 0,
   "vertices": [[-46,68],[-34,68],[-34,82],[-46,82]], "anchor_heights": [22,22,26,26] }
 ```
 
@@ -777,7 +777,7 @@ though nothing is lost. A sculpture drawn out of layers has no stacking order to
 
 ### Two layers may share one course and no more
 
-A layer's segment top is `base_y + base_height` while its built top block is one lower, so two layers whose
+A layer's segment top is `base_y + height` while its built top block is one lower, so two layers whose
 spans meet exactly share one course and build correctly. **One lower than that is `SK10`**, and the slab is
 absorbed exactly where the layer below reaches it. `techniques/stacking-layers` is the worked card — two solid
 spans in one column, and the three ways the air between them is lost.
@@ -932,7 +932,7 @@ patch that is shorter than what it lies on paints nothing. **A shape stating no 
 bedrock, not "no opinion"**, and **`override: true` does not rescue a brush that is too short** — override
 decides a set, not a height.
 
-**So the form a patch takes is the ground's own `floor` and `base_height`, and the modifier stack settles the height.**
+**So the form a patch takes is the ground's own `floor` and `height`, and the modifier stack settles the height.**
 A shape declaring a `height_mode` is a candidate whatever its height and is never flush, which is why a patch
 meant to lie in the ground must not declare one. `techniques/painting-a-patch` is the worked card.
 
@@ -961,7 +961,7 @@ round each patch. A voronoi is a diagram, not a mixture.
 ### A theme has no bucket keyed on elevation, so rock above a treeline is a second shape
 
 A modifier moves the surface inside its mask and a theme is scoped to a shape, so nothing paints by altitude:
-`layered`'s axis is `depth` or `inward`, and a pattern's `rise` makes its field three-dimensional rather than
+`banded`'s axis is `depth` or `inward`, and a pattern's `rise` makes its field three-dimensional rather than
 selecting by height. Ground that changes material where it gets high is a second shape standing where the
 high ground is, with `relief_scope: "hold"` and its own theme.
 
@@ -1009,12 +1009,12 @@ a flat swatch at 200.
 
 **`GET /api/terrain/patterns` is the field list** — fourteen kinds with their exact field names. The ones that
 have been guessed wrong: `noise` takes `stops`, not `palette`; `voronoi` takes `bands` of `{material, depth}`,
-not `palette`; `checker` takes `even`/`odd`, not `a`/`b`; `layered`'s axis is `axis`/`beyond` over a `stack`,
+not `palette`; `checker` takes `even`/`odd`, not `a`/`b`; `banded`'s axis is `axis`/`beyond` over a `stack`,
 and there is no `inset`; `teamTint` takes `blockId` and `neutral`. Read the endpoint rather than the type name,
 and preview what you wrote: `POST /api/terrain/material-preview?format=png` answers the pattern as an image.
 
 **A theme's `fill` is what fills a tall shape; the surface is only its top courses.** A 44-block hoodoo banded
-through `surface` alone comes out banded in its top four courses and plain below. Put the `layered` stack in
+through `surface` alone comes out banded in its top four courses and plain below. Put the `banded` stack in
 `fill` as well and the strata run the whole column.
 
 **A style fork that repaints `wall` and not `storeys[*].wall` is half a fork.** The storey stack carries its

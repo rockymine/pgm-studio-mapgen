@@ -155,7 +155,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", beyond=None, ending="handOver"):
-    out = {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    out = {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
     if beyond: out["beyond"] = beyond
     return out
 
@@ -267,9 +267,9 @@ rock_bands = {
     "rk-w": band(COAST, z0=sz0, z1=sz1, x1=sx0),        # west of it
     "rk-e": band(COAST, z0=sz0, z1=sz1, x0=sx1),        # east of it
 }
-under_shapes = [poly(k, r, floor=0, base_height=ROCK_TOP, theme="grit")
+under_shapes = [poly(k, r, floor=0, height=ROCK_TOP, theme="grit")
                 for k, r in rock_bands.items() if r]
-under_shapes.append(rect("sough", sx0, sz0, sx1, sz1, floor=0, base_height=SOUGH_TOP, theme="sole"))
+under_shapes.append(rect("sough", sx0, sz0, sx1, sz1, floor=0, height=SOUGH_TOP, theme="sole"))
 
 # ── the two flights ──────────────────────────────────────────────────────────────────────────────
 # One polygon each, cut into the moor as an override add: the anchors fall a course a block and the
@@ -279,7 +279,7 @@ def flight(id_, x0, x1, z_foot, z_head, top):
     """The foot sits on the corridor floor; the head arrives flush with the surface it climbs to."""
     rise = top - SOUGH_TOP + 1
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "floor": SOUGH_TOP, "base_height": rise, "material": STEP_MATERIAL,
+            "floor": SOUGH_TOP, "height": rise, "material": STEP_MATERIAL,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x0, z_foot], [x1, z_foot], [x1, z_head], [x0, z_head]],
             "anchor_heights": [1, 1, rise, rise]}

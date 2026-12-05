@@ -92,28 +92,28 @@ finish = {
 def solid(i, d=0): return {"kind": "solid", "id": i, "data": d}
 def cell(a, b, size): return {"kind": "cell", "cellSize": size, "palette": [solid(*a), solid(*b)]}
 def over(top, soil=solid(3), depth=2):
-    return {"kind": "layered", "stack": {"ending": "repeat", "bands": [
+    return {"kind": "banded", "stack": {"ending": "repeat", "bands": [
         {"material": top, "thickness": 1}, {"material": soil, "thickness": depth}]}}
 
 
 # The angle mask. Cuts to be re-read off `GET …/incline` once it is built — this board has a scarp
 # in it, so its distribution is not the one the last two settled on.
-MASK = {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+MASK = {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
     {"material": over(cell((2,), (2,), 15)), "thickness": 30},       # moor and field, 0-29
     {"material": over(solid(3, 1)), "thickness": 15},                # the worn shoulder, 30-44
     {"material": cell((1,), (4,), 9), "thickness": 45}]}}            # the scarp and the banks, 45+
 
-BEDS = {"kind": "layered", "layers": [
+BEDS = {"kind": "banded", "stack": {"bands": [
     {"material": solid(1), "thickness": 3}, {"material": solid(1, 5), "thickness": 1},
     {"material": solid(1), "thickness": 4}, {"material": solid(13), "thickness": 1},
-    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}]}
+    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}], "ending": "hold"}}
 
 finish["themes"] = {
     "harrow": {"bedrock": {"relative": False, "value": 1}, "rimEdges": "drop",
                "wallOnTerrainFaces": True,
                "rim": {"material": solid(1, 5), "depth": 1, "enabled": False},
                "surface": {"material": MASK, "depth": 3, "enabled": True},
-               "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "width": 6}]},
+               "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "length": 6}]},
                "wallEnabled": True, "fill": solid(1, 5)},
 }
 finish["themeByHeight"] = {}

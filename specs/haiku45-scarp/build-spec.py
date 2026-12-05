@@ -15,7 +15,7 @@ def stack(bands, ending="repeat"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="repeat"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 # Materials
 GRASS = solid(2, 0)
@@ -123,7 +123,7 @@ themes = {
 # Stone patch on hill
 addShapes = [
     {"id": "stone-hill", "type": "polygon", "operation": "add",
-     "floor": 0, "base_height": HIGH, "theme": "stone",
+     "floor": 0, "height": HIGH, "theme": "stone",
      "vertices": [[-20, -10], [20, -10], [20, 10], [-20, 10]]}
 ]
 

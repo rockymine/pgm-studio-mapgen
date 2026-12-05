@@ -33,19 +33,19 @@ BRICK, MOSSY_BRICK, CHISELED = s(98, 0), s(98, 1), s(98, 3)
 MOSSY_COBBLE, PLANKS_SPRUCE, LOG_SPRUCE = s(48), s(5, 1), s(17, 1)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def slope(bands, beyond):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -201,19 +201,19 @@ RAMP_MAT = cell(61, 6, [COBBLE, ANDESITE, BRICK], jitter=30, warp=4, rise=3)
 
 ADD_SHAPES = [
     {"id": "ramp-w", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": HUB_Y, "height_mode": "level", "skirt": 0, "keepClear": True,
+     "floor": 0, "height": HUB_Y, "height_mode": "level", "skirt": 0, "keepClear": True,
      "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[-5, 40], [9, 40], [9, 48], [-5, 48]],
      "anchor_heights": [SHELF_Y, HUB_Y, HUB_Y, SHELF_Y]},
     {"id": "ramp-e", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": HUB_Y, "height_mode": "level", "skirt": 0, "keepClear": True,
+     "floor": 0, "height": HUB_Y, "height_mode": "level", "skirt": 0, "keepClear": True,
      "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[16, 40], [30, 40], [30, 48], [16, 48]],
      "anchor_heights": [HUB_Y, SHELF_Y, SHELF_Y, HUB_Y]},
     # a worn patch on the crest between the two ramp heads: a brush, so it states a
     # height_mode and is a scope candidate at all
     {"id": "scuff", "type": "polygon", "operation": "add", "height_mode": "raise",
-     "base_height": 0, "skirt": 0, "theme": "shelf", "group": "team",
+     "height": 0, "skirt": 0, "theme": "shelf", "group": "team",
      "vertices": [[9, 41], [16, 40], [19, 44], [16, 47], [10, 47], [7, 44]]},
 ]
 
@@ -225,7 +225,7 @@ ADD_SHAPES = [
 def rock(pid, x0, z0, x1, z1, top=ROCK_TOP):
     return {"id": pid, "type": "rectangle", "operation": "add", "theme": "rock",
             "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1,
-            "floor": 1, "base_height": top}
+            "floor": 1, "height": top}
 
 UNDER = [
     rock("rock-crest", 9, 40, 16, 48),      # between the two ramp strips

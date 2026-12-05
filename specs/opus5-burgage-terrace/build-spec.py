@@ -65,7 +65,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 ROCK_BODY = cell_(51, 9, [STONE, ANDESITE, STONE, COBBLE], rise=5)
 ROCK_FACE = cell_(52, 7, [STONE, ANDESITE, COBBLE], rise=3)
@@ -97,10 +97,10 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": SETTS},
         "wallEnabled": True,
         "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-            {"material": STONEBRICK, "width": 4},
-            {"material": {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 8)}, "width": 1},
-            {"material": COBBLE, "width": 3},
-            {"material": ANDESITE, "width": 2},
+            {"material": STONEBRICK, "length": 4},
+            {"material": {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 8)}, "length": 1},
+            {"material": COBBLE, "length": 3},
+            {"material": ANDESITE, "length": 2},
         ]},
         "fill": ROCK_BODY,
     },
@@ -126,7 +126,7 @@ def poly(id_, ring, **kw):
 
 def flight(id_, ring, low, high):
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": STEP_MATERIAL,
+            "group": "team", "floor": 0, "height": high, "material": STEP_MATERIAL,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -140,9 +140,9 @@ add_shapes = [
     flight("east-steps", [(20, 40), (28, 40), (28, 56), (20, 56)], HOLM, BURGAGE),
     # the silt: two splotches at the water's edge, where a river used to put it
     poly("silt-w", [(-38, 20), (-24, 18), (-16, 24), (-26, 30), (-36, 28)], theme="silt",
-         floor=0, base_height=HOLM),
+         floor=0, height=HOLM),
     poly("silt-e", [(6, 19), (22, 18), (32, 23), (24, 29), (10, 27)], theme="silt",
-         floor=0, base_height=HOLM),
+         floor=0, height=HOLM),
 ]
 
 # ── the relief ───────────────────────────────────────────────────────────────────────────────────

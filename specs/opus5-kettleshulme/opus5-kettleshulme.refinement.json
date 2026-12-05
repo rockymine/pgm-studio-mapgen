@@ -44,7 +44,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "handOver",
@@ -52,7 +52,7 @@
        {
         "thickness": 26,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -88,7 +88,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -154,7 +154,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "handOver",
@@ -289,7 +289,7 @@
        "id": 45,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -297,7 +297,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -305,7 +305,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      }
     ]
    },
@@ -643,7 +643,7 @@
    "operation": "add",
    "group": "team",
    "floor": 0,
-   "base_height": 16,
+   "height": 16,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -691,7 +691,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 16,
+   "height": 16,
    "material": {
     "kind": "cell",
     "seed": 38,
@@ -753,7 +753,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 16,
+   "height": 16,
    "material": {
     "kind": "cell",
     "seed": 38,
@@ -815,7 +815,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 18,
+   "height": 18,
    "material": {
     "kind": "cell",
     "seed": 39,
@@ -869,7 +869,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "material": {
     "kind": "cell",
     "seed": 39,
@@ -950,7 +950,7 @@
      "max_x": 14,
      "max_z": 58,
      "floor": 0,
-     "base_height": 1
+     "height": 1
     },
     {
      "id": "launder-kerb-w",
@@ -962,7 +962,7 @@
      "max_x": 7,
      "max_z": 58,
      "floor": 0,
-     "base_height": 2
+     "height": 2
     },
     {
      "id": "launder-kerb-e",
@@ -974,7 +974,7 @@
      "max_x": 14,
      "max_z": 58,
      "floor": 0,
-     "base_height": 2
+     "height": 2
     }
    ]
   }

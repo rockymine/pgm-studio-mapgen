@@ -133,7 +133,7 @@ def solid(pair):
 
 
 def layered(axis, bands, ending="repeat"):
-    return {"kind": "layered", "axis": axis,
+    return {"kind": "banded", "axis": axis,
             "stack": {"bands": [{"material": m, "thickness": t} for m, t in bands],
                       "ending": ending}}
 
@@ -318,7 +318,7 @@ add_shapes = [
     {
         "id": "garden-bridge", "type": "rectangle", "operation": "add",
         "min_x": 20, "min_z": -33, "max_x": 30, "max_z": -27,
-        "base_height": 9, "floor": 0, "relief_scope": "exclude",
+        "height": 9, "floor": 0, "relief_scope": "exclude",
         "keepClear": True, "material": solid(SPRUCE_PLANKS),
     },
     # The leaf-litter patch: its own small accent shape rather than a
@@ -326,7 +326,7 @@ add_shapes = [
     {
         "id": "leaf-litter", "type": "polygon", "operation": "add",
         "vertices": [[-30, -55], [-14, -58], [-6, -48], [-16, -38], [-30, -42]],
-        "base_height": 1, "floor": 0,
+        "height": 1, "floor": 0,
         "material": layered("depth", [
             (cellmat(7781, 6, [PODZOL, COARSE_DIRT], jitter=35, warp=4, rise=2), 1),
             (solid(DIRT), 2),
@@ -339,18 +339,18 @@ add_shapes = [
     {
         "id": "dooryard-w", "type": "rectangle", "operation": "add",
         "min_x": -32, "min_z": -93, "max_x": -10, "max_z": -63,
-        "base_height": 9, "floor": 0, "theme": "hearth-yard",
+        "height": 9, "floor": 0, "theme": "hearth-yard",
     },
     {
         "id": "dooryard-e", "type": "rectangle", "operation": "add",
         "min_x": 0, "min_z": -93, "max_x": 22, "max_z": -63,
-        "base_height": 9, "floor": 0, "theme": "hearth-yard",
+        "height": 9, "floor": 0, "theme": "hearth-yard",
     },
     # The shrine yard: the same technique, around the wool room's own pad.
     {
         "id": "shrine-yard", "type": "rectangle", "operation": "add",
         "min_x": -12, "min_z": -122, "max_x": 12, "max_z": -95,
-        "base_height": 9, "floor": 0, "theme": "shrine-stone",
+        "height": 9, "floor": 0, "theme": "shrine-stone",
     },
 ]
 

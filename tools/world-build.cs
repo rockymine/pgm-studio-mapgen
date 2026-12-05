@@ -48,7 +48,7 @@ var intent = compiled["intent"]!.DeepClone()!;
 // named by the height it stands at, which is how a theme reaches shapes whose ids the compiler minted.
 if (world?["themeByHeight"] is JsonObject byHeight)
     foreach (var shape in layout["layout"]!["shapes"]!.AsArray())
-        if (shape!["base_height"]?.GetValue<double>() is { } h &&
+        if (shape!["height"]?.GetValue<double>() is { } h &&
             byHeight[((int)h).ToString()] is { } themeName)
             shape["theme"] = themeName.DeepClone();
 
@@ -65,7 +65,7 @@ if (world?["reshapeByHeight"] is JsonObject reshape)
     var group = layout["layout"]!["groups"]!.AsArray().First()!;
     foreach (var shape in shapes.ToList())
     {
-        if (shape!["role"] is not null || shape["base_height"]?.GetValue<double>() is not { } h) continue;
+        if (shape!["role"] is not null || shape["height"]?.GetValue<double>() is not { } h) continue;
         if (reshape[((int)h).ToString()] is not { } vertices) continue;
 
         if (done.Add((int)h))
@@ -89,7 +89,7 @@ if (world?["reshapeByHeight"] is JsonObject reshape)
 // ground keeps its floor flat while the field rolls around it.
 if (world?["shapePropsByHeight"] is JsonObject props)
     foreach (var shape in layout["layout"]!["shapes"]!.AsArray())
-        if (shape!["role"] is null && shape["base_height"]?.GetValue<double>() is { } h &&
+        if (shape!["role"] is null && shape["height"]?.GetValue<double>() is { } h &&
             props[((int)h).ToString()] is JsonObject fields)
             foreach (var (key, value) in fields)
                 shape[key] = value!.DeepClone();

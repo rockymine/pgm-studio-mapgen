@@ -22,7 +22,7 @@
    "wallOnTerrainFaces": true,
    "rim": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
@@ -96,12 +96,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -1107,7 +1107,7 @@
       ],
       "height_mode": "level",
       "floor": 0,
-      "base_height": 29,
+      "height": 29,
       "anchor_heights": [
        29,
        29,
@@ -1159,7 +1159,7 @@
       ],
       "height_mode": "level",
       "floor": 0,
-      "base_height": 20
+      "height": 20
      },
      {
       "id": "hamlet-green",
@@ -1201,7 +1201,7 @@
       ],
       "height_mode": "level",
       "floor": 0,
-      "base_height": 14
+      "height": 14
      },
      {
       "id": "west-plateau",
@@ -1251,7 +1251,7 @@
       ],
       "height_mode": "level",
       "floor": 0,
-      "base_height": 26
+      "height": 26
      },
      {
       "id": "west-shelf",
@@ -1289,7 +1289,7 @@
       ],
       "height_mode": "level",
       "floor": 0,
-      "base_height": 32
+      "height": 32
      },
      {
       "id": "west-cliff",

@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from cards import SOLID, moor  # noqa: E402
 
 WEST, EAST, NORTH, SOUTH = -210, 210, -60, 60
-GROUND = 12                     # the island's base_height: the top block is y11
+GROUND = 12                     # the island's height: the top block is y11
 TOP = GROUND - 1
 FLOAT = 4                       # the vocabulary's own default, held the same at every station
 
@@ -33,7 +33,7 @@ PROTECT = 10
 MOOR = moor()
 # A flat island and nothing else: every station stands on the same ground, so the only difference between
 # two goals is the words that made them.
-shapes = [{"id": "island", "type": "rectangle", "operation": "add", "floor": 0, "base_height": GROUND,
+shapes = [{"id": "island", "type": "rectangle", "operation": "add", "floor": 0, "height": GROUND,
            "theme": "moor", "min_x": WEST, "max_x": EAST, "min_z": NORTH, "max_z": SOUTH}]
 
 layout = {

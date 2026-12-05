@@ -16,11 +16,11 @@
   "shapePropsById": { "s6": { "relief_scope": "exclude" } },
   "addShapes": [
     { "id": "tw-west-fringe", "type": "polygon", "operation": "add", "floor": 0,
-      "base_height": 11, "relief_scope": "exclude", "theme": "meadowgrass",
+      "height": 11, "relief_scope": "exclude", "theme": "meadowgrass",
       "vertices": [[-75, -20], [-81, -12], [-83, 0], [-80, 12], [-75, 20]],
       "controls": { "1": { "out": [-84, -6] }, "2": { "in": [-84, 6] } } },
     { "id": "tw-south-brake", "type": "polygon", "operation": "add", "floor": 0,
-      "base_height": 10, "theme": "woodfloor",
+      "height": 10, "theme": "woodfloor",
       "vertices": [[-44, -45], [-38, -50], [-30, -49], [-25, -44], [-25, -40]],
       "controls": { "1": { "out": [-35, -53] } } }
   ],
@@ -86,7 +86,7 @@
       "bedrock": { "relative": false, "value": 1 },
       "rimEdges": "drop", "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 48 }, "depth": 1, "enabled": true },
-      "surface": { "material": { "kind": "layered", "axis": "depth",
+      "surface": { "material": { "kind": "banded", "axis": "depth",
         "stack": { "ending": "handOver", "bands": [
           { "material": { "kind": "solid", "id": 2 }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 3 }, "thickness": 1 } ] } },
@@ -99,7 +99,7 @@
       "bedrock": { "relative": false, "value": 1 },
       "rimEdges": "drop", "wallOnTerrainFaces": true,
       "rim": { "material": { "kind": "solid", "id": 5, "data": 1 }, "depth": 1, "enabled": true },
-      "surface": { "material": { "kind": "layered", "axis": "depth",
+      "surface": { "material": { "kind": "banded", "axis": "depth",
         "stack": { "ending": "handOver", "bands": [
           { "material": { "kind": "solid", "id": 2 }, "thickness": 1 },
           { "material": { "kind": "solid", "id": 3 }, "thickness": 1 } ] } },

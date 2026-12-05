@@ -123,7 +123,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 16,
+      "height": 16,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -171,7 +171,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -202,7 +202,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -235,7 +235,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -266,7 +266,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -297,7 +297,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -442,7 +442,7 @@
         8.0
        ]
       ],
-      "base_height": 16,
+      "height": 16,
       "theme": "yard"
      }
     ],
@@ -994,7 +994,7 @@
        ]
       ],
       "floor": 24,
-      "base_height": 4,
+      "height": 4,
       "theme": "keep",
       "id": "keep-ring-0",
       "operation": "add",
@@ -1021,7 +1021,7 @@
        ]
       ],
       "floor": 24,
-      "base_height": 1,
+      "height": 1,
       "theme": "keep",
       "override": true,
       "id": "keep-ring-1",
@@ -1049,7 +1049,7 @@
        ]
       ],
       "floor": 24,
-      "base_height": 1,
+      "height": 1,
       "theme": "keep",
       "override": true,
       "id": "keep-ring-2",
@@ -1077,7 +1077,7 @@
        ]
       ],
       "floor": 24,
-      "base_height": 1,
+      "height": 1,
       "theme": "keep",
       "override": true,
       "id": "keep-ring-3",
@@ -1633,7 +1633,7 @@
        ]
       ],
       "floor": 19,
-      "base_height": 12,
+      "height": 12,
       "theme": "keep",
       "id": "keep-tower-0",
       "operation": "add",
@@ -1721,7 +1721,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-0",
       "operation": "add",
@@ -1788,7 +1788,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-1",
       "operation": "add",
@@ -1855,7 +1855,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-2",
       "operation": "add",
@@ -1922,7 +1922,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-3",
       "operation": "add",
@@ -1989,7 +1989,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-4",
       "operation": "add",
@@ -2056,7 +2056,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-5",
       "operation": "add",
@@ -2123,7 +2123,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-6",
       "operation": "add",
@@ -2190,7 +2190,7 @@
        ]
       ],
       "floor": 31,
-      "base_height": 2,
+      "height": 2,
       "theme": "keep",
       "id": "keep-tower-crown-7",
       "operation": "add",
@@ -2231,7 +2231,7 @@
       "max_x": -32,
       "max_z": 3,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "keepClear": false,
       "id": "footbridge-0",
@@ -2270,7 +2270,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -2357,7 +2357,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -2447,7 +2447,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -2455,7 +2455,7 @@
        {
         "thickness": 34,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -2516,7 +2516,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -2664,7 +2664,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [

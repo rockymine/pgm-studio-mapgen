@@ -38,21 +38,21 @@ def scree():
 # underneath. Row 3 asks the same two questions of a patch that is not on the ground layer at all.
 PANELS = [
     ("says-nothing",   "flat",  {"operation": "add"}, None),
-    ("one-short",      "flat",  {"operation": "add", "base_height": GROUND_TOP - 1}, None),
-    ("level-with-it",  "flat",  {"operation": "add", "base_height": GROUND_TOP}, None),
-    ("override-thin",  "flat",  {"operation": "add", "base_height": 1, "override": True}, None),
+    ("one-short",      "flat",  {"operation": "add", "height": GROUND_TOP - 1}, None),
+    ("level-with-it",  "flat",  {"operation": "add", "height": GROUND_TOP}, None),
+    ("override-thin",  "flat",  {"operation": "add", "height": 1, "override": True}, None),
     ("raise-flush",    "flat",  {"operation": "add", "height_mode": "raise",
-                                 "base_height": 0, "skirt": 0}, None),
+                                 "height": 0, "skirt": 0}, None),
     ("across-a-slope", "flank", {"operation": "add", "height_mode": "raise",
-                                 "base_height": 0, "skirt": 0}, None),
-    ("over-excluded",  "shelf", {"operation": "add", "base_height": 1, "override": True}, None),
-    ("over-the-void",  "coast", {"operation": "add", "base_height": GROUND_TOP}, None),
+                                 "height": 0, "skirt": 0}, None),
+    ("over-excluded",  "shelf", {"operation": "add", "height": 1, "override": True}, None),
+    ("over-the-void",  "coast", {"operation": "add", "height": GROUND_TOP}, None),
     # A second layer keeps its own span per column and its own owner per cell, so a patch on one is not a
     # patch: it is a slab standing at whatever height the layer and the shape between them state.
-    ("on-a-layer",     "flat",  {"operation": "add", "base_height": GROUND_TOP}, {"base_y": 0}),
-    ("layer-on-a-hill", "flank", {"operation": "add", "base_height": GROUND_TOP}, {"base_y": 0}),
-    ("layer-on-top",   "flat",  {"operation": "add", "base_height": 1}, {"base_y": PLAIN}),
-    ("layer-solved",   "flank", {"operation": "add", "base_height": GROUND_TOP},
+    ("on-a-layer",     "flat",  {"operation": "add", "height": GROUND_TOP}, {"base_y": 0}),
+    ("layer-on-a-hill", "flank", {"operation": "add", "height": GROUND_TOP}, {"base_y": 0}),
+    ("layer-on-top",   "flat",  {"operation": "add", "height": 1}, {"base_y": PLAIN}),
+    ("layer-solved",   "flank", {"operation": "add", "height": GROUND_TOP},
                                 {"base_y": 0, "relief": True}),
 ]
 
@@ -66,7 +66,7 @@ for index, (name, where, patch, layer) in enumerate(PANELS):
 
     island = f"island-{name}"
     shapes.append({"id": island, "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "moor",
+                   "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     members = [island]
 
@@ -76,7 +76,7 @@ for index, (name, where, patch, layer) in enumerate(PANELS):
     if where == "shelf":
         members.append(f"shelf-{name}")
         shapes.append({"id": f"shelf-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                       "base_height": 1, "relief_scope": "exclude", "theme": "moor",
+                       "height": 1, "relief_scope": "exclude", "theme": "moor",
                        "min_x": cx - 26, "min_z": cz - 19, "max_x": cx + 2, "max_z": cz + 19})
 
     ring = {"flat":  lobed_ring(cx - 15, cz, 9, lobes=4, depth=0.20),

@@ -66,7 +66,7 @@ GRASS, DIRT, COARSE, STONE, ANDESITE, POLISHED, COBBLE = solid(2), solid(3), sol
 GRAVEL, STONEBRICK = solid(13), solid(98)
 
 def layered(axis, *bands, ending="repeat", **words):
-    out = {"kind": "layered", "axis": axis,
+    out = {"kind": "banded", "axis": axis,
            "stack": {"ending": ending, "bands": [{"thickness": t, "material": m} for m, t in bands]}}
     out.update(words)
     return out
@@ -201,7 +201,7 @@ refinement = {
 }
 
 def made_layer(layer_id, floor, height, material, rects):
-    shapes = [{"id": f"{layer_id}-{n}", "type": "rectangle", "operation": "add", "floor": floor, "base_height": height,
+    shapes = [{"id": f"{layer_id}-{n}", "type": "rectangle", "operation": "add", "floor": floor, "height": height,
                "material": material, "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1}
               for n, (x0, z0, x1, z1) in enumerate(rects)]
     return {"id": layer_id, "name": layer_id, "base_y": 0, "kind": "made", "part_of": "crossing-piers", "shapes": shapes,

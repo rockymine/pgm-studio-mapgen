@@ -44,7 +44,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -52,7 +52,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -79,7 +79,7 @@
        {
         "thickness": 25,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -106,7 +106,7 @@
        {
         "thickness": 35,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -169,7 +169,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [
@@ -895,7 +895,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -213,
       "min_z": -128,
@@ -907,7 +907,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "strand",
       "min_x": -213,
       "min_z": -92.0,
@@ -919,7 +919,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -103,
       "min_z": -128,
@@ -931,7 +931,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "strand",
       "min_x": -103,
       "min_z": -92.0,
@@ -943,7 +943,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 7,
       "min_z": -128,
@@ -955,7 +955,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "strand",
       "min_x": 7,
       "min_z": -92.0,
@@ -967,7 +967,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 117,
       "min_z": -128,
@@ -979,7 +979,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "strand",
       "min_x": 117,
       "min_z": -92.0,
@@ -991,7 +991,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -213,
       "min_z": -38,
@@ -1003,7 +1003,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -103,
       "min_z": -38,
@@ -1015,7 +1015,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 7,
       "min_z": -38,
@@ -1027,7 +1027,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 117,
       "min_z": -38,
@@ -1039,7 +1039,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -213,
       "min_z": 52,
@@ -1051,7 +1051,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -103,
       "min_z": 52,
@@ -1063,7 +1063,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 7,
       "min_z": 52,
@@ -1076,7 +1076,7 @@
       "operation": "add",
       "floor": 13,
       "height_mode": "level",
-      "base_height": 1,
+      "height": 1,
       "skirt": 0,
       "theme": "deck",
       "min_x": 26.0,
@@ -1089,7 +1089,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 117,
       "min_z": 52,
@@ -1102,7 +1102,7 @@
       "operation": "add",
       "floor": 13,
       "height_mode": "level",
-      "base_height": 1,
+      "height": 1,
       "skirt": 0,
       "theme": "deck",
       "min_x": 136.0,
@@ -1229,7 +1229,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "deck",
       "min_x": 74.0,
       "min_z": 83.0,
@@ -1260,7 +1260,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "deck",
       "min_x": 184.0,
       "min_z": 83.0,
@@ -2183,7 +2183,7 @@
     "style": "solid",
     "claimsGround": false,
     "pave": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "height",
      "from": 6,
      "stack": {
@@ -2252,7 +2252,7 @@
     "style": "solid",
     "claimsGround": false,
     "pave": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "inward",
      "beyond": {
       "kind": "solid",

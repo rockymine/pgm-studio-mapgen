@@ -13,7 +13,7 @@
    "type": "polygon",
    "operation": "add",
    "floor": 0,
-   "base_height": 11,
+   "height": 11,
    "theme": "kerb-court",
    "vertices": [
     [
@@ -47,7 +47,7 @@
    "type": "polygon",
    "operation": "add",
    "floor": 0,
-   "base_height": 10,
+   "height": 10,
    "theme": "kerb-kerb",
    "vertices": [
     [

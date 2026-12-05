@@ -39,7 +39,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "relief_scope": "exclude",
       "theme": "tideflat",
       "vertices": [
@@ -84,7 +84,7 @@
       "type": "polygon",
       "operation": "subtract",
       "floor": 0,
-      "base_height": 100,
+      "height": 100,
       "vertices": [
         [
           -40,
@@ -356,7 +356,7 @@
       },
       "surface": {
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
             "ending": "handOver",
@@ -409,7 +409,7 @@
       },
       "surface": {
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
             "ending": "handOver",

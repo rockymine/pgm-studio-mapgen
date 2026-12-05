@@ -52,7 +52,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -213,7 +213,7 @@ if STAGE >= 3:
     finish["mapTheme"] = "jungle"
     # The cleft's floor: a patch of different ground at the height of the ground it lies on.
     finish["addShapes"] = [
-        {**kit.SketchShape(id="cleft-bed", type="polygon", operation="add", base_height=12, theme="bed",
+        {**kit.SketchShape(id="cleft-bed", type="polygon", operation="add", height=12, theme="bed",
                            vertices=[[-46, -36], [-36.5, -36], [-36.5, -27], [-46, -27]]), **kit.ShapeJoin(group="team")}]
 
     layers = []

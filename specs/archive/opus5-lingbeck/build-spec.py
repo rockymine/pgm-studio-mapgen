@@ -64,7 +64,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 ROCK_BODY = cell_(71, 9, [STONE, ANDESITE, STONE, COBBLE], rise=5)
 BANK_FACE = cell_(72, 6, [GRAVEL, COARSE, STONE, ANDESITE], rise=3)
@@ -123,7 +123,7 @@ def ramp(id_, x_top, x_foot, z0, z1):
     """One bank of the ford: a tilted quad falling a course a block from the moss into the bed.
     The vertices are ordered so the anchors run along X, which is the way the ground has to fall."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": MOSS, "material": BANK_FACE,
+            "group": "team", "floor": 0, "height": MOSS, "material": BANK_FACE,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x_top, z0], [x_top, z1], [x_foot, z1], [x_foot, z0]],
             "anchor_heights": [MOSS, MOSS, BED, BED]}
@@ -134,12 +134,12 @@ add_shapes = [
     # the column it lands on outright, which is the only thing that beats a taller ordinary add.
     {"id": "gill", "type": "rectangle", "operation": "add", "override": True, "group": "team",
      "min_x": -25, "min_z": 40, "max_x": -15, "max_z": 76,
-     "floor": 0, "base_height": BED, "theme": "heugh",
+     "floor": 0, "height": BED, "theme": "heugh",
      "height_mode": "level", "skirt": 0},
     # its south mouth, ramping out of the moss into the bed, so the gill is a route in as well as a
     # place to fall into
     {"id": "gill-mouth", "type": "polygon", "operation": "add", "override": True, "group": "team",
-     "keepClear": True, "floor": 0, "base_height": MOSS, "theme": "heugh",
+     "keepClear": True, "floor": 0, "height": MOSS, "theme": "heugh",
      "height_mode": "level", "skirt": 0,
      "vertices": [[-24, 34], [-16, 34], [-16, 46], [-24, 46]],
      "anchor_heights": [MOSS, MOSS, BED, BED]},
@@ -148,9 +148,9 @@ add_shapes = [
     ramp("ford-e", -10, -15, 46, 56),
     # two patches of peat, where a moss is wet
     poly("myre-s", [(-46, 26), (-30, 24), (-22, 30), (-32, 38), (-46, 34)], theme="myre",
-         floor=0, base_height=MOSS),
+         floor=0, height=MOSS),
     poly("myre-e", [(0, 46), (14, 44), (20, 52), (10, 58), (-2, 54)], theme="myre",
-         floor=0, base_height=MOSS),
+         floor=0, height=MOSS),
 ]
 
 # The brig is a SECOND LAYER, not an override add on the ground. A layer holds one span per column,
@@ -165,7 +165,7 @@ add_layers = [{
     "id": "brig", "name": "The Brig", "base_y": MOSS - 1,
     "shapes": [{"id": "brig-deck", "type": "rectangle", "operation": "add", "keepClear": True,
                 "min_x": -25, "min_z": 62, "max_x": -15, "max_z": 68,
-                "floor": 0, "base_height": 1, "material": STEP_MATERIAL}],
+                "floor": 0, "height": 1, "material": STEP_MATERIAL}],
     "groups": [{"id": "brig", "mirrors": True, "shapeIds": ["brig-deck"]}],
 }]
 

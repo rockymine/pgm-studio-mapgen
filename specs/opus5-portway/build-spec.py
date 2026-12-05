@@ -113,7 +113,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    out = {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
     if beyond is not None: out["beyond"] = beyond
     return out
 
@@ -154,8 +154,8 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": MASONRY},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SMOOTH_SS, "width": 3}, {"material": SANDSTONE, "width": 2},
-            {"material": CHIS_SS, "width": 1}, {"material": RED_SS, "width": 1}]},
+            {"material": SMOOTH_SS, "length": 3}, {"material": SANDSTONE, "length": 2},
+            {"material": CHIS_SS, "length": 1}, {"material": RED_SS, "length": 1}]},
         "fill": CLAY_BODY,
     },
     # the pier is nobody's, and it is the one grey thing on a red board
@@ -210,7 +210,7 @@ def simulate(ring, ops):
 # ── what the plan cannot state ───────────────────────────────────────────────────────────────────
 def flight(fid, ring, low, high, material=None):
     return {"id": fid, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": material or STEPS,
+            "group": "team", "floor": 0, "height": high, "material": material or STEPS,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [high, high, low, low]}
@@ -224,7 +224,7 @@ add_shapes = [
     {"id": "causey", "type": "polyline", "operation": "add", "override": True, "keepClear": True,
      "group": "team", "vertices": [[2, 46], [1, 38], [3, 31], [2, 26]],
      "radius": 2.0, "stroke_edge": "solid", "stroke_seed": 4,
-     "floor": 0, "base_height": 1, "skirt": 0, "height_mode": "raise", "material": CAUSEY},
+     "floor": 0, "height": 1, "skirt": 0, "height_mode": "raise", "material": CAUSEY},
     # one flight onto each bastion, ten blocks of run for four courses, cut into the apron behind
     # it rather than leaning on the bastion's face
     flight("stair-west", [(-18, 25), (-12, 25), (-12, 35), (-18, 35)], HEATH, DECK),

@@ -50,9 +50,9 @@ def outline(name):
     return [[x0, z0], [x1, z0], [x1, z1 - WIDE], [x1 + ARM, z1 - WIDE], [x1 + ARM, z1], [x0, z1]]
 
 
-def rect(shape_id, x0, x1, z0, z1, base_height, **words):
+def rect(shape_id, x0, x1, z0, z1, height, **words):
     out = {"id": shape_id, "type": "rectangle", "operation": "add", "floor": 0,
-           "base_height": base_height,
+           "height": height,
            "min_x": round(x0), "max_x": round(x1), "min_z": round(z0), "max_z": round(z1)}
     out.update(words)
     return out
@@ -62,7 +62,7 @@ def ground(name, **words):
     """The whole L at one height, as a polygon."""
     x0, x1, z0, z1 = limits(name)
     out = {"id": f"{name}-ground", "type": "polygon", "operation": "add", "floor": 0,
-           "base_height": FOOT, "vertices": outline(name)}
+           "height": FOOT, "vertices": outline(name)}
     out.update(words)
     return out
 
@@ -106,7 +106,7 @@ def lane(name):
         # One polygon and six anchors, one per vertex of the L. A tilt is a plane and a plane has one
         # gradient, so what the corner does with two directions of climb is the panel's question.
         corners = outline(name)
-        shapes = [{"id": name, "type": "polygon", "operation": "add", "floor": 0, "base_height": FOOT,
+        shapes = [{"id": name, "type": "polygon", "operation": "add", "floor": 0, "height": FOOT,
                    "vertices": corners,
                    "anchor_heights": [FOOT, FOOT, HEAD - 3, HEAD, HEAD, FOOT + 3]}]
 
@@ -120,11 +120,11 @@ def lane(name):
         # landing a turned flight is usually drawn with.
         stem_end = z1 if name == "two-ramps" else z1 - WIDE
         shapes = [{"id": f"{name}-stem", "type": "polygon", "operation": "add", "floor": 0,
-                   "base_height": FOOT,
+                   "height": FOOT,
                    "vertices": [[x0, z0], [x1, z0], [x1, round(stem_end)], [x0, round(stem_end)]],
                    "anchor_heights": [FOOT, FOOT, MIDDLE, MIDDLE]},
                   {"id": f"{name}-arm", "type": "polygon", "operation": "add", "floor": 0,
-                   "base_height": MIDDLE,
+                   "height": MIDDLE,
                    "vertices": [[x1, z1 - WIDE], [x1 + ARM, z1 - WIDE], [x1 + ARM, z1], [x1, z1]],
                    "anchor_heights": [MIDDLE, HEAD, HEAD, MIDDLE]}]
         if name == "ramps-and-landing":
@@ -194,7 +194,7 @@ for rect_and_floor in stair:
     tiers.append(([rect_and_floor[0]], rect_and_floor[1], rect_and_floor[2]))
 for tier, (rects, floor, thickness) in enumerate(tiers):
     drawn = [{"id": f"deck-tier{tier}-{index}", "type": "rectangle", "operation": "add",
-              "floor": round(floor), "base_height": round(thickness), "material": STONE,
+              "floor": round(floor), "height": round(thickness), "material": STONE,
               "min_x": round(a), "max_x": round(b), "min_z": round(c), "max_z": round(d)}
              for index, (a, b, c, d) in enumerate(rects)]
     deck_layers.append({"id": f"deck-tier{tier}", "name": f"deck tier {tier}", "base_y": 0, "kind": "made",

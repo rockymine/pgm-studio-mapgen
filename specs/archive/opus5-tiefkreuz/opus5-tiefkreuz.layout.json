@@ -91,7 +91,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -122,7 +122,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -156,7 +156,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -176,7 +176,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "theme": "bahn",
       "override": true,
       "height_mode": "level",
@@ -193,7 +193,7 @@
       "min_z": 16,
       "max_z": 76,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "schotter",
       "override": true,
       "height_mode": "level",
@@ -210,7 +210,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "theme": "bahn",
       "override": true,
       "height_mode": "level",
@@ -227,7 +227,7 @@
       "min_z": 16,
       "max_z": 76,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "schotter",
       "override": true,
       "height_mode": "level",
@@ -244,7 +244,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "theme": "bahn",
       "override": true,
       "height_mode": "level",
@@ -261,9 +261,9 @@
       "min_z": 16,
       "max_z": 76,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -308,9 +308,9 @@
       "min_z": 16,
       "max_z": 76,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -355,9 +355,9 @@
       "min_z": 16,
       "max_z": 76,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -402,9 +402,9 @@
       "min_z": 16,
       "max_z": 76,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -449,7 +449,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -470,7 +470,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -491,7 +491,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -512,7 +512,7 @@
       "min_z": 16,
       "max_z": 58,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -533,7 +533,7 @@
       "min_z": 16,
       "max_z": 24,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -554,7 +554,7 @@
       "min_z": 42,
       "max_z": 58,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -575,7 +575,7 @@
       "min_z": 24,
       "max_z": 42,
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -596,7 +596,7 @@
       "min_z": 16,
       "max_z": 24,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -617,7 +617,7 @@
       "min_z": 42,
       "max_z": 58,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -638,7 +638,7 @@
       "min_z": 24,
       "max_z": 42,
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -659,7 +659,7 @@
       "min_z": 20,
       "max_z": 21,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -680,7 +680,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -701,7 +701,7 @@
       "min_z": 32,
       "max_z": 33,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -722,7 +722,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -743,7 +743,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -764,7 +764,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -785,7 +785,7 @@
       "min_z": 56,
       "max_z": 57,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -806,7 +806,7 @@
       "min_z": 20,
       "max_z": 21,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -827,7 +827,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -848,7 +848,7 @@
       "min_z": 32,
       "max_z": 33,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -869,7 +869,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -890,7 +890,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -911,7 +911,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -932,7 +932,7 @@
       "min_z": 56,
       "max_z": 57,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -953,7 +953,7 @@
       "min_z": 20,
       "max_z": 21,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -974,7 +974,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -995,7 +995,7 @@
       "min_z": 32,
       "max_z": 33,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1016,7 +1016,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1037,7 +1037,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1058,7 +1058,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1079,7 +1079,7 @@
       "min_z": 56,
       "max_z": 57,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1100,7 +1100,7 @@
       "min_z": 60,
       "max_z": 61,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1121,7 +1121,7 @@
       "min_z": 65,
       "max_z": 66,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1142,7 +1142,7 @@
       "min_z": 70,
       "max_z": 71,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1163,7 +1163,7 @@
       "min_z": 75,
       "max_z": 76,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1184,7 +1184,7 @@
       "min_z": 60,
       "max_z": 61,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1205,7 +1205,7 @@
       "min_z": 65,
       "max_z": 66,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1226,7 +1226,7 @@
       "min_z": 70,
       "max_z": 71,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1247,7 +1247,7 @@
       "min_z": 75,
       "max_z": 76,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -1268,7 +1268,7 @@
       "min_z": 32,
       "max_z": 33,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1289,7 +1289,7 @@
       "min_z": 32,
       "max_z": 33,
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1310,7 +1310,7 @@
       "min_z": 32,
       "max_z": 33,
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1331,7 +1331,7 @@
       "min_z": 33,
       "max_z": 34,
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1352,7 +1352,7 @@
       "min_z": 33,
       "max_z": 34,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1373,7 +1373,7 @@
       "min_z": 33,
       "max_z": 34,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1394,7 +1394,7 @@
       "min_z": 34,
       "max_z": 35,
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1415,7 +1415,7 @@
       "min_z": 34,
       "max_z": 35,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1436,7 +1436,7 @@
       "min_z": 34,
       "max_z": 35,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1457,7 +1457,7 @@
       "min_z": 35,
       "max_z": 36,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1478,7 +1478,7 @@
       "min_z": 35,
       "max_z": 36,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1499,7 +1499,7 @@
       "min_z": 35,
       "max_z": 36,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1520,7 +1520,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1541,7 +1541,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1562,7 +1562,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1583,7 +1583,7 @@
       "min_z": 37,
       "max_z": 38,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1604,7 +1604,7 @@
       "min_z": 37,
       "max_z": 38,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1625,7 +1625,7 @@
       "min_z": 37,
       "max_z": 38,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1646,7 +1646,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1667,7 +1667,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1688,7 +1688,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1709,7 +1709,7 @@
       "min_z": 39,
       "max_z": 40,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1730,7 +1730,7 @@
       "min_z": 39,
       "max_z": 40,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1751,7 +1751,7 @@
       "min_z": 39,
       "max_z": 40,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1772,7 +1772,7 @@
       "min_z": 40,
       "max_z": 41,
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1793,7 +1793,7 @@
       "min_z": 40,
       "max_z": 41,
       "floor": 0,
-      "base_height": 19,
+      "height": 19,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1814,7 +1814,7 @@
       "min_z": 40,
       "max_z": 41,
       "floor": 0,
-      "base_height": 19,
+      "height": 19,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1835,7 +1835,7 @@
       "min_z": 41,
       "max_z": 42,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1856,7 +1856,7 @@
       "min_z": 41,
       "max_z": 42,
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1877,7 +1877,7 @@
       "min_z": 41,
       "max_z": 42,
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -1898,7 +1898,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 31,
+      "height": 31,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -1919,7 +1919,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 33,
+      "height": 33,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -1940,7 +1940,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 33,
+      "height": 33,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -1961,7 +1961,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -1982,7 +1982,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 34,
+      "height": 34,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2003,7 +2003,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 34,
+      "height": 34,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2024,7 +2024,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 33,
+      "height": 33,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2045,7 +2045,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 35,
+      "height": 35,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2066,7 +2066,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 35,
+      "height": 35,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2087,7 +2087,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 34,
+      "height": 34,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2108,7 +2108,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 36,
+      "height": 36,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2129,7 +2129,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 36,
+      "height": 36,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2150,7 +2150,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 35,
+      "height": 35,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2171,7 +2171,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2192,7 +2192,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2213,7 +2213,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 36,
+      "height": 36,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2234,7 +2234,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2255,7 +2255,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2276,7 +2276,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2297,7 +2297,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 39,
+      "height": 39,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2318,7 +2318,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 39,
+      "height": 39,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2339,7 +2339,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2360,7 +2360,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2381,7 +2381,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2402,7 +2402,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 39,
+      "height": 39,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2423,7 +2423,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 41,
+      "height": 41,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2444,7 +2444,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 41,
+      "height": 41,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2465,7 +2465,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2486,7 +2486,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 42,
+      "height": 42,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2507,7 +2507,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 42,
+      "height": 42,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2528,7 +2528,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 41,
+      "height": 41,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2549,7 +2549,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 43,
+      "height": 43,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2570,7 +2570,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 43,
+      "height": 43,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2591,7 +2591,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 0,
-      "base_height": 42,
+      "height": 42,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2612,7 +2612,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 0,
-      "base_height": 44,
+      "height": 44,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2633,7 +2633,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 0,
-      "base_height": 44,
+      "height": 44,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2654,7 +2654,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 43,
+      "height": 43,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2675,7 +2675,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 45,
+      "height": 45,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2696,7 +2696,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 45,
+      "height": 45,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2717,7 +2717,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 31,
+      "height": 31,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2738,7 +2738,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 33,
+      "height": 33,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2759,7 +2759,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 33,
+      "height": 33,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2780,7 +2780,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2801,7 +2801,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 34,
+      "height": 34,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2822,7 +2822,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 34,
+      "height": 34,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2843,7 +2843,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 33,
+      "height": 33,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2864,7 +2864,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 35,
+      "height": 35,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2885,7 +2885,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 35,
+      "height": 35,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2906,7 +2906,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 34,
+      "height": 34,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2927,7 +2927,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 36,
+      "height": 36,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2948,7 +2948,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 36,
+      "height": 36,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2969,7 +2969,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 35,
+      "height": 35,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -2990,7 +2990,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3011,7 +3011,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3032,7 +3032,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 36,
+      "height": 36,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3053,7 +3053,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3074,7 +3074,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3095,7 +3095,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3116,7 +3116,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 39,
+      "height": 39,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3137,7 +3137,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 39,
+      "height": 39,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3158,7 +3158,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3179,7 +3179,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3200,7 +3200,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3221,7 +3221,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 39,
+      "height": 39,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3242,7 +3242,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 41,
+      "height": 41,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3263,7 +3263,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 41,
+      "height": 41,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3284,7 +3284,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3305,7 +3305,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 42,
+      "height": 42,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3326,7 +3326,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 42,
+      "height": 42,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3347,7 +3347,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 41,
+      "height": 41,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3368,7 +3368,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 43,
+      "height": 43,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3389,7 +3389,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 43,
+      "height": 43,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3410,7 +3410,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 0,
-      "base_height": 42,
+      "height": 42,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3431,7 +3431,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 0,
-      "base_height": 44,
+      "height": 44,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3452,7 +3452,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 0,
-      "base_height": 44,
+      "height": 44,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3473,7 +3473,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 43,
+      "height": 43,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3494,7 +3494,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 45,
+      "height": 45,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3515,7 +3515,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 45,
+      "height": 45,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -3536,9 +3536,9 @@
       "min_z": 59,
       "max_z": 66,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -3591,9 +3591,9 @@
       "min_z": 59,
       "max_z": 66,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -3646,9 +3646,9 @@
       "min_z": 59,
       "max_z": 66,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -3701,9 +3701,9 @@
       "min_z": 59,
       "max_z": 66,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -3756,9 +3756,9 @@
       "min_z": 59,
       "max_z": 66,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -3811,9 +3811,9 @@
       "min_z": 59,
       "max_z": 66,
       "floor": 0,
-      "base_height": 37,
+      "height": 37,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 0,
        "stack": {
@@ -3866,7 +3866,7 @@
       "min_z": 60,
       "max_z": 100,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -3887,7 +3887,7 @@
       "min_z": 60,
       "max_z": 100,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -3908,7 +3908,7 @@
       "min_z": 60,
       "max_z": 100,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -3929,7 +3929,7 @@
       "min_z": 62,
       "max_z": 64,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -3950,7 +3950,7 @@
       "min_z": 68,
       "max_z": 70,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -3971,7 +3971,7 @@
       "min_z": 74,
       "max_z": 76,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -3992,7 +3992,7 @@
       "min_z": 80,
       "max_z": 82,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4013,7 +4013,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4034,7 +4034,7 @@
       "min_z": 92,
       "max_z": 94,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4055,7 +4055,7 @@
       "min_z": 84,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4076,7 +4076,7 @@
       "min_z": 82,
       "max_z": 84,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -4097,7 +4097,7 @@
       "min_z": 88,
       "max_z": 90,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -4118,7 +4118,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4139,7 +4139,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4160,7 +4160,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4181,7 +4181,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4202,7 +4202,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4223,7 +4223,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4244,7 +4244,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4265,7 +4265,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4286,7 +4286,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4307,7 +4307,7 @@
       "min_z": 86,
       "max_z": 88,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4328,7 +4328,7 @@
       "min_z": 60,
       "max_z": 82,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "theme": "gruen",
       "override": true,
       "height_mode": "level",
@@ -4344,7 +4344,7 @@
       "min_z": 90,
       "max_z": 100,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "theme": "gruen",
       "override": true,
       "height_mode": "level",
@@ -4360,7 +4360,7 @@
       "min_z": 60,
       "max_z": 82,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "theme": "gruen",
       "override": true,
       "height_mode": "level",
@@ -4376,7 +4376,7 @@
       "min_z": 90,
       "max_z": 100,
       "floor": 0,
-      "base_height": 30,
+      "height": 30,
       "theme": "gruen",
       "override": true,
       "height_mode": "level",
@@ -4601,7 +4601,7 @@
       "min_z": 29,
       "max_z": 31,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4617,7 +4617,7 @@
       "min_z": 36,
       "max_z": 38,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4633,7 +4633,7 @@
       "min_z": 28,
       "max_z": 29,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4649,7 +4649,7 @@
       "min_z": 31,
       "max_z": 36,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4665,7 +4665,7 @@
       "min_z": 38,
       "max_z": 39,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4681,7 +4681,7 @@
       "min_z": 42,
       "max_z": 44,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4697,7 +4697,7 @@
       "min_z": 49,
       "max_z": 51,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4713,7 +4713,7 @@
       "min_z": 41,
       "max_z": 42,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4729,7 +4729,7 @@
       "min_z": 44,
       "max_z": 49,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4745,7 +4745,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4791,7 +4791,7 @@
       "min_z": 31,
       "max_z": 33,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4807,7 +4807,7 @@
       "min_z": 34,
       "max_z": 36,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4823,7 +4823,7 @@
       "min_z": 28,
       "max_z": 29,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4839,7 +4839,7 @@
       "min_z": 29,
       "max_z": 31,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4855,7 +4855,7 @@
       "min_z": 33,
       "max_z": 34,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4871,7 +4871,7 @@
       "min_z": 36,
       "max_z": 39,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4887,7 +4887,7 @@
       "min_z": 44,
       "max_z": 46,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4903,7 +4903,7 @@
       "min_z": 47,
       "max_z": 49,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4919,7 +4919,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4935,7 +4935,7 @@
       "min_z": 41,
       "max_z": 44,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4951,7 +4951,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -4967,7 +4967,7 @@
       "min_z": 49,
       "max_z": 51,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5015,7 +5015,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5031,7 +5031,7 @@
       "min_z": 31,
       "max_z": 32,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5047,7 +5047,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5063,7 +5063,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5079,7 +5079,7 @@
       "min_z": 31,
       "max_z": 32,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5095,7 +5095,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5111,7 +5111,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5127,7 +5127,7 @@
       "min_z": 31,
       "max_z": 32,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5143,7 +5143,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5159,7 +5159,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5175,7 +5175,7 @@
       "min_z": 31,
       "max_z": 32,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5191,7 +5191,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5207,7 +5207,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5223,7 +5223,7 @@
       "min_z": 26,
       "max_z": 27,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -5273,7 +5273,7 @@
       "min_z": 31,
       "max_z": 33,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5289,7 +5289,7 @@
       "min_z": 34,
       "max_z": 36,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5305,7 +5305,7 @@
       "min_z": 28,
       "max_z": 29,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5321,7 +5321,7 @@
       "min_z": 30,
       "max_z": 31,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5337,7 +5337,7 @@
       "min_z": 36,
       "max_z": 37,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5353,7 +5353,7 @@
       "min_z": 29,
       "max_z": 30,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5369,7 +5369,7 @@
       "min_z": 33,
       "max_z": 34,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5385,7 +5385,7 @@
       "min_z": 37,
       "max_z": 39,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5401,7 +5401,7 @@
       "min_z": 44,
       "max_z": 46,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5417,7 +5417,7 @@
       "min_z": 47,
       "max_z": 49,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5433,7 +5433,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5449,7 +5449,7 @@
       "min_z": 43,
       "max_z": 44,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5465,7 +5465,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5481,7 +5481,7 @@
       "min_z": 41,
       "max_z": 43,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5497,7 +5497,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5513,7 +5513,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -5563,7 +5563,7 @@
       "min_z": 58,
       "max_z": 76,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "theme": "stadt",
       "keepClear": true
      },
@@ -5576,7 +5576,7 @@
       "min_z": 58,
       "max_z": 76,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "theme": "stadt",
       "keepClear": true
      }
@@ -5611,7 +5611,7 @@
       "min_z": 28,
       "max_z": 39,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5627,7 +5627,7 @@
       "min_z": 41,
       "max_z": 52,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -5665,7 +5665,7 @@
       "min_z": 24,
       "max_z": 42,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -5681,7 +5681,7 @@
       "min_z": 24,
       "max_z": 42,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -5697,7 +5697,7 @@
       "min_z": 24,
       "max_z": 31,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -5734,7 +5734,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5747,7 +5747,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5760,7 +5760,7 @@
       "min_z": 52,
       "max_z": 54,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5773,7 +5773,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5786,7 +5786,7 @@
       "min_z": 48,
       "max_z": 52,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5799,7 +5799,7 @@
       "min_z": 43,
       "max_z": 46,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5812,7 +5812,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5825,7 +5825,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5838,7 +5838,7 @@
       "min_z": 52,
       "max_z": 54,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5851,7 +5851,7 @@
       "min_z": 56,
       "max_z": 58,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5864,7 +5864,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5877,7 +5877,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5890,7 +5890,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5903,7 +5903,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5916,7 +5916,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "theme": "bahn",
       "keepClear": true
      },
@@ -5929,7 +5929,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -5946,7 +5946,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -5963,7 +5963,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -5980,7 +5980,7 @@
       "min_z": 46,
       "max_z": 48,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -5997,7 +5997,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -6014,7 +6014,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -6031,7 +6031,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -6048,7 +6048,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 89,
@@ -6065,7 +6065,7 @@
       "min_z": 42,
       "max_z": 43,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6082,7 +6082,7 @@
       "min_z": 42,
       "max_z": 43,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6099,7 +6099,7 @@
       "min_z": 42,
       "max_z": 43,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6116,7 +6116,7 @@
       "min_z": 52,
       "max_z": 58,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6133,7 +6133,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6150,7 +6150,7 @@
       "min_z": 52,
       "max_z": 58,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6167,7 +6167,7 @@
       "min_z": 46,
       "max_z": 52,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6184,7 +6184,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6201,7 +6201,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6218,7 +6218,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6235,7 +6235,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6252,7 +6252,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6269,7 +6269,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6286,7 +6286,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6303,7 +6303,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6320,7 +6320,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6337,7 +6337,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6354,7 +6354,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6371,7 +6371,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6388,7 +6388,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 7,
+      "height": 7,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6405,7 +6405,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6422,7 +6422,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6439,7 +6439,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6456,7 +6456,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6473,7 +6473,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6490,7 +6490,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 9,
+      "height": 9,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6507,7 +6507,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6524,7 +6524,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6541,7 +6541,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 10,
+      "height": 10,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6558,7 +6558,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6575,7 +6575,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6592,7 +6592,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6609,7 +6609,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6626,7 +6626,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6643,7 +6643,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6660,7 +6660,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6677,7 +6677,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6694,7 +6694,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6711,7 +6711,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6728,7 +6728,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6826,7 +6826,7 @@
       "min_z": 16,
       "max_z": 23,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6838,7 +6838,7 @@
       "min_z": 52,
       "max_z": 58,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6850,7 +6850,7 @@
       "min_z": 44,
       "max_z": 52,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6862,7 +6862,7 @@
       "min_z": 43,
       "max_z": 44,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6874,7 +6874,7 @@
       "min_z": 52,
       "max_z": 55,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6886,7 +6886,7 @@
       "min_z": 55,
       "max_z": 58,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6898,7 +6898,7 @@
       "min_z": 44,
       "max_z": 46,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6910,7 +6910,7 @@
       "min_z": 52,
       "max_z": 55,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "stadt"
      },
      {
@@ -6922,7 +6922,7 @@
       "min_z": 23,
       "max_z": 24,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6938,7 +6938,7 @@
       "min_z": 42,
       "max_z": 43,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6954,7 +6954,7 @@
       "min_z": 44,
       "max_z": 55,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6970,7 +6970,7 @@
       "min_z": 43,
       "max_z": 44,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -6986,7 +6986,7 @@
       "min_z": 44,
       "max_z": 55,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -7002,7 +7002,7 @@
       "min_z": 52,
       "max_z": 58,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -7018,7 +7018,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -7034,7 +7034,7 @@
       "min_z": 52,
       "max_z": 58,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -7050,7 +7050,7 @@
       "min_z": 46,
       "max_z": 52,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -7101,7 +7101,7 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7117,7 +7117,7 @@
       "min_z": 58,
       "max_z": 59,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7133,7 +7133,7 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7149,7 +7149,7 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7165,7 +7165,7 @@
       "min_z": 67,
       "max_z": 69,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7181,7 +7181,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7197,7 +7197,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7213,7 +7213,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7229,7 +7229,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7245,7 +7245,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7261,7 +7261,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 0,
-      "base_height": 2,
+      "height": 2,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7277,7 +7277,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7293,7 +7293,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7309,7 +7309,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7325,7 +7325,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7341,7 +7341,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7357,7 +7357,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7373,7 +7373,7 @@
       "min_z": 59,
       "max_z": 67,
       "floor": 1,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7425,9 +7425,9 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 39,
        "stack": {
@@ -7467,9 +7467,9 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 39,
        "stack": {
@@ -7509,9 +7509,9 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 39,
        "stack": {
@@ -7551,9 +7551,9 @@
       "min_z": 68,
       "max_z": 69,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 39,
        "stack": {
@@ -7593,7 +7593,7 @@
       "min_z": 58,
       "max_z": 61,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "bahn",
       "keepClear": true
      },
@@ -7606,7 +7606,7 @@
       "min_z": 61,
       "max_z": 62,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "schotter"
      },
      {
@@ -7618,7 +7618,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "schotter"
      },
      {
@@ -7630,7 +7630,7 @@
       "min_z": 66,
       "max_z": 68,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "schotter"
      },
      {
@@ -7642,9 +7642,9 @@
       "min_z": 62,
       "max_z": 63,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 39,
        "stack": {
@@ -7684,9 +7684,9 @@
       "min_z": 65,
       "max_z": 66,
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "height",
        "from": 39,
        "stack": {
@@ -7756,7 +7756,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7772,7 +7772,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7788,7 +7788,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7804,7 +7804,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7820,7 +7820,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7836,7 +7836,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7852,7 +7852,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7868,7 +7868,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7884,7 +7884,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 0,
-      "base_height": 5,
+      "height": 5,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -7929,7 +7929,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -7945,7 +7945,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -7961,7 +7961,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -7977,7 +7977,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -7993,7 +7993,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8009,7 +8009,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8025,7 +8025,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8041,7 +8041,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8057,7 +8057,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8073,7 +8073,7 @@
       "min_z": 63,
       "max_z": 65,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8119,7 +8119,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8135,7 +8135,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8151,7 +8151,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8167,7 +8167,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8183,7 +8183,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8199,7 +8199,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8215,7 +8215,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8231,7 +8231,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8247,7 +8247,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8263,7 +8263,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8279,7 +8279,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8295,7 +8295,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8343,7 +8343,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8359,7 +8359,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8375,7 +8375,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8391,7 +8391,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8407,7 +8407,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8423,7 +8423,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8439,7 +8439,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8455,7 +8455,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8471,7 +8471,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8487,7 +8487,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8503,7 +8503,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8519,7 +8519,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8535,7 +8535,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8551,7 +8551,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8567,7 +8567,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8583,7 +8583,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 95,
@@ -8635,7 +8635,7 @@
       "min_z": 58,
       "max_z": 61,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 43,
@@ -8672,7 +8672,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8688,7 +8688,7 @@
       "min_z": 62,
       "max_z": 66,
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "material": {
        "kind": "solid",
        "id": 159,
@@ -8842,7 +8842,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "from": 0,
      "stack": {

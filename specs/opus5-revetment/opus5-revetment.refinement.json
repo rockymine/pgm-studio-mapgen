@@ -25,7 +25,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -33,7 +33,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -69,7 +69,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -105,7 +105,7 @@
        {
         "thickness": 62,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -148,7 +148,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "handOver",
@@ -270,7 +270,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -282,7 +282,7 @@
         "data": 8
        }
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -290,7 +290,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -298,7 +298,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -385,7 +385,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -393,7 +393,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -401,7 +401,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 1
+      "length": 1
      }
     ]
    },
@@ -588,7 +588,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 17,
+   "height": 17,
    "material": {
     "kind": "cell",
     "seed": 44,
@@ -644,7 +644,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 17,
+   "height": 17,
    "material": {
     "kind": "cell",
     "seed": 44,
@@ -697,7 +697,7 @@
    "type": "polygon",
    "operation": "add",
    "group": "team",
-   "base_height": 17,
+   "height": 17,
    "theme": "garth",
    "vertices": [
     [
@@ -731,7 +731,7 @@
    "type": "polygon",
    "operation": "add",
    "group": "team",
-   "base_height": 17,
+   "height": 17,
    "theme": "garth",
    "vertices": [
     [
@@ -774,7 +774,7 @@
      "max_x": -27,
      "max_z": 37,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "id": "par-west-0",
      "operation": "add",
      "keepClear": true,
@@ -806,7 +806,7 @@
      "max_x": -32,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-west-1",
      "operation": "add",
      "keepClear": true,
@@ -838,7 +838,7 @@
      "max_x": -32,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-west-2",
      "operation": "add",
      "keepClear": true,
@@ -870,7 +870,7 @@
      "max_x": -27,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-west-3",
      "operation": "add",
      "keepClear": true,
@@ -902,7 +902,7 @@
      "max_x": -27,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-west-4",
      "operation": "add",
      "keepClear": true,
@@ -957,7 +957,7 @@
      "max_x": -18,
      "max_z": 37,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "id": "par-gate-0",
      "operation": "add",
      "keepClear": true,
@@ -989,7 +989,7 @@
      "max_x": -20,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-gate-1",
      "operation": "add",
      "keepClear": true,
@@ -1021,7 +1021,7 @@
      "max_x": -20,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-gate-2",
      "operation": "add",
      "keepClear": true,
@@ -1074,7 +1074,7 @@
      "max_x": 14,
      "max_z": 37,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "id": "par-mid-0",
      "operation": "add",
      "keepClear": true,
@@ -1106,7 +1106,7 @@
      "max_x": 9,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-mid-1",
      "operation": "add",
      "keepClear": true,
@@ -1138,7 +1138,7 @@
      "max_x": 9,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-mid-2",
      "operation": "add",
      "keepClear": true,
@@ -1170,7 +1170,7 @@
      "max_x": 14,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-mid-3",
      "operation": "add",
      "keepClear": true,
@@ -1202,7 +1202,7 @@
      "max_x": 14,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-mid-4",
      "operation": "add",
      "keepClear": true,
@@ -1257,7 +1257,7 @@
      "max_x": 35,
      "max_z": 37,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "id": "par-east-0",
      "operation": "add",
      "keepClear": true,
@@ -1289,7 +1289,7 @@
      "max_x": 30,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-east-1",
      "operation": "add",
      "keepClear": true,
@@ -1321,7 +1321,7 @@
      "max_x": 30,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-east-2",
      "operation": "add",
      "keepClear": true,
@@ -1353,7 +1353,7 @@
      "max_x": 35,
      "max_z": 36,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-east-3",
      "operation": "add",
      "keepClear": true,
@@ -1385,7 +1385,7 @@
      "max_x": 35,
      "max_z": 37,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-east-4",
      "operation": "add",
      "keepClear": true,
@@ -1440,7 +1440,7 @@
      "max_x": 3,
      "max_z": 32,
      "floor": 17,
-     "base_height": 3,
+     "height": 3,
      "id": "par-bastion-0",
      "operation": "add",
      "keepClear": true,
@@ -1472,7 +1472,7 @@
      "max_x": -1,
      "max_z": 31,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-bastion-1",
      "operation": "add",
      "keepClear": true,
@@ -1504,7 +1504,7 @@
      "max_x": -1,
      "max_z": 32,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-bastion-2",
      "operation": "add",
      "keepClear": true,
@@ -1536,7 +1536,7 @@
      "max_x": 3,
      "max_z": 31,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-bastion-3",
      "operation": "add",
      "keepClear": true,
@@ -1568,7 +1568,7 @@
      "max_x": 3,
      "max_z": 32,
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "par-bastion-4",
      "operation": "add",
      "keepClear": true,
@@ -2141,7 +2141,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 11,
+     "height": 11,
      "id": "tower-wl-0",
      "operation": "add",
      "keepClear": true,
@@ -2246,7 +2246,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-0",
      "operation": "add",
      "keepClear": true,
@@ -2332,7 +2332,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-1",
      "operation": "add",
      "keepClear": true,
@@ -2418,7 +2418,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-2",
      "operation": "add",
      "keepClear": true,
@@ -2504,7 +2504,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-3",
      "operation": "add",
      "keepClear": true,
@@ -2590,7 +2590,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-4",
      "operation": "add",
      "keepClear": true,
@@ -2676,7 +2676,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-5",
      "operation": "add",
      "keepClear": true,
@@ -2762,7 +2762,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wl-crown-6",
      "operation": "add",
      "keepClear": true,
@@ -3337,7 +3337,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 11,
+     "height": 11,
      "id": "tower-wr-0",
      "operation": "add",
      "keepClear": true,
@@ -3442,7 +3442,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-0",
      "operation": "add",
      "keepClear": true,
@@ -3528,7 +3528,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-1",
      "operation": "add",
      "keepClear": true,
@@ -3614,7 +3614,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-2",
      "operation": "add",
      "keepClear": true,
@@ -3700,7 +3700,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-3",
      "operation": "add",
      "keepClear": true,
@@ -3786,7 +3786,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-4",
      "operation": "add",
      "keepClear": true,
@@ -3872,7 +3872,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-5",
      "operation": "add",
      "keepClear": true,
@@ -3958,7 +3958,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-6",
      "operation": "add",
      "keepClear": true,
@@ -4044,7 +4044,7 @@
       ]
      ],
      "floor": 28,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-wr-crown-7",
      "operation": "add",
      "keepClear": true,
@@ -4620,7 +4620,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 5,
+     "height": 5,
      "id": "turret-east-0",
      "operation": "add",
      "keepClear": true,
@@ -5170,7 +5170,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 10,
+     "height": 10,
      "id": "turret-east-1",
      "operation": "add",
      "keepClear": true,
@@ -5720,7 +5720,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 15,
+     "height": 15,
      "id": "turret-east-2",
      "operation": "add",
      "keepClear": true,
@@ -6291,7 +6291,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 13,
+     "height": 13,
      "id": "tower-ward-w-0",
      "operation": "add",
      "keepClear": true,
@@ -6396,7 +6396,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-0",
      "operation": "add",
      "keepClear": true,
@@ -6482,7 +6482,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-1",
      "operation": "add",
      "keepClear": true,
@@ -6568,7 +6568,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-2",
      "operation": "add",
      "keepClear": true,
@@ -6654,7 +6654,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-3",
      "operation": "add",
      "keepClear": true,
@@ -6740,7 +6740,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-4",
      "operation": "add",
      "keepClear": true,
@@ -6826,7 +6826,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-5",
      "operation": "add",
      "keepClear": true,
@@ -6912,7 +6912,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-6",
      "operation": "add",
      "keepClear": true,
@@ -6998,7 +6998,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-7",
      "operation": "add",
      "keepClear": true,
@@ -7084,7 +7084,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-w-crown-8",
      "operation": "add",
      "keepClear": true,
@@ -7661,7 +7661,7 @@
       ]
      ],
      "floor": 17,
-     "base_height": 13,
+     "height": 13,
      "id": "tower-ward-e-0",
      "operation": "add",
      "keepClear": true,
@@ -7766,7 +7766,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-0",
      "operation": "add",
      "keepClear": true,
@@ -7852,7 +7852,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-1",
      "operation": "add",
      "keepClear": true,
@@ -7938,7 +7938,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-2",
      "operation": "add",
      "keepClear": true,
@@ -8024,7 +8024,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-3",
      "operation": "add",
      "keepClear": true,
@@ -8110,7 +8110,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-4",
      "operation": "add",
      "keepClear": true,
@@ -8196,7 +8196,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-5",
      "operation": "add",
      "keepClear": true,
@@ -8282,7 +8282,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-6",
      "operation": "add",
      "keepClear": true,
@@ -8368,7 +8368,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-7",
      "operation": "add",
      "keepClear": true,
@@ -8454,7 +8454,7 @@
       ]
      ],
      "floor": 30,
-     "base_height": 3,
+     "height": 3,
      "id": "tower-ward-e-crown-8",
      "operation": "add",
      "keepClear": true,
@@ -8513,7 +8513,7 @@
      "max_x": 1,
      "max_z": 45,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-0",
      "operation": "add",
      "keepClear": true,
@@ -8545,7 +8545,7 @@
      "max_x": 1,
      "max_z": 56,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-1",
      "operation": "add",
      "keepClear": true,
@@ -8577,7 +8577,7 @@
      "max_x": -15,
      "max_z": 55,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-2",
      "operation": "add",
      "keepClear": true,
@@ -8609,7 +8609,7 @@
      "max_x": 1,
      "max_z": 55,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-3",
      "operation": "add",
      "keepClear": true,
@@ -8641,7 +8641,7 @@
      "max_x": 21,
      "max_z": 45,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-4",
      "operation": "add",
      "keepClear": true,
@@ -8673,7 +8673,7 @@
      "max_x": 21,
      "max_z": 56,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-5",
      "operation": "add",
      "keepClear": true,
@@ -8705,7 +8705,7 @@
      "max_x": 10,
      "max_z": 55,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-6",
      "operation": "add",
      "keepClear": true,
@@ -8737,7 +8737,7 @@
      "max_x": 21,
      "max_z": 55,
      "floor": 17,
-     "base_height": 2,
+     "height": 2,
      "id": "rail-7",
      "operation": "add",
      "keepClear": true,

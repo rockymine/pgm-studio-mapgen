@@ -11,7 +11,7 @@ instrument drawn on it.
 | Panel | States | What the column reads | Why |
 |---|---|---|---|
 | `a-hole` | one `subtract` through the island | `0 solid block(s)` | a cut goes to the void, not to a depth |
-| `height-not-read` | the same footprint at `base_height` 1 and at 40 | both `0 solid block(s)` | a subtract has no height to state |
+| `height-not-read` | the same footprint at `height` 1 and at 40 | both `0 solid block(s)` | a subtract has no height to state |
 | `a-lid` | an override add whose `floor` is **above** the cut's | 3 blocks at y6–y8, **nothing under them** | a deck over a void |
 | `a-room` | a floor under a stated void, a ceiling over it | y0–y2, five courses of air, y8–y9 | a room, and it costs a second layer |
 | `override-wins` | an override add 4 courses tall on ground 9 tall | 4 blocks | the privileged set wins the column whatever its height |
@@ -20,7 +20,7 @@ instrument drawn on it.
 
 ## A cut has no depth, and that is the whole difference from relief
 
-**A subtract deletes every column its outline covers, and its own `floor` and `base_height` are not read.**
+**A subtract deletes every column its outline covers, and its own `floor` and `height` are not read.**
 `height-not-read` cuts the same footprint twice, once one course tall and once forty, and `holes.txt` reads
 both as void: 36 columns of it across the island, 18 to a cut. A one-block subtract carves exactly as deep
 as a two-hundred-block one.
@@ -88,7 +88,7 @@ one comes back in the layout as a polygon subtract called `void-N-cut`. `compile
 to `POST /api/plan/compile` and reads back six adds and two cuts.
 
 **A compiled cut states four of its twenty-nine fields.** `id`, `type`, `operation`, `vertices` — and no
-`floor` and no `base_height`, because there is nothing for them to say. The compiler writes the same fact
+`floor` and no `height`, because there is nothing for them to say. The compiler writes the same fact
 `height-not-read` measures out of the built world.
 
 **So the void of a composed board is an ordinary shape and is edited like one.**
@@ -98,7 +98,7 @@ to `POST /api/plan/compile` and reads back six adds and two cuts.
 
 - **use a subtract for a hole and relief for a dip.** They are not two strengths of one instrument: one
   removes the column and one moves its top.
-- **do not state a height on a cut.** Nothing reads it. A `base_height` on a subtract is a note to the
+- **do not state a height on a cut.** Nothing reads it. A `height` on a subtract is a note to the
   next reader that will be believed and is not true.
 - **look for a hole with `transect` or `column`, never with a surface number.** A void has no height, so
   anything that answers in heights has already lost it.

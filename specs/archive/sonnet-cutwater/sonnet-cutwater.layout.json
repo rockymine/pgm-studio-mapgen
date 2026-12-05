@@ -84,7 +84,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 25,
+      "height": 25,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -155,7 +155,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -222,7 +222,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -277,7 +277,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 25,
+      "height": 25,
       "anchor_heights": null,
       "floor": 0,
       "role": null,
@@ -307,7 +307,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -339,7 +339,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -385,7 +385,7 @@
       "stroke_edge": "solid",
       "stroke_seed": 51,
       "floor": 11,
-      "base_height": 22,
+      "height": 22,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -422,7 +422,7 @@
       "stroke_edge": "solid",
       "stroke_seed": 52,
       "floor": 11,
-      "base_height": 22,
+      "height": 22,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -469,7 +469,7 @@
       "min_z": 43,
       "max_z": 44,
       "floor": 33,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -485,7 +485,7 @@
       "min_z": 43,
       "max_z": 44,
       "floor": 34,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -501,7 +501,7 @@
       "min_z": 43,
       "max_z": 44,
       "floor": 34,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -517,7 +517,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 30,
-      "base_height": 5,
+      "height": 5,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -533,7 +533,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -549,7 +549,7 @@
       "min_z": 44,
       "max_z": 45,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -565,7 +565,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 27,
-      "base_height": 8,
+      "height": 8,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -581,7 +581,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -597,7 +597,7 @@
       "min_z": 45,
       "max_z": 46,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -613,7 +613,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 24,
-      "base_height": 12,
+      "height": 12,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -629,7 +629,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 36,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -645,7 +645,7 @@
       "min_z": 46,
       "max_z": 47,
       "floor": 36,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -661,7 +661,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 21,
-      "base_height": 16,
+      "height": 16,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -677,7 +677,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -693,7 +693,7 @@
       "min_z": 47,
       "max_z": 48,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -709,7 +709,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 19,
-      "base_height": 18,
+      "height": 18,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -725,7 +725,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -741,7 +741,7 @@
       "min_z": 48,
       "max_z": 49,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -757,7 +757,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 17,
-      "base_height": 21,
+      "height": 21,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -773,7 +773,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 38,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -789,7 +789,7 @@
       "min_z": 49,
       "max_z": 50,
       "floor": 38,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -805,7 +805,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 16,
-      "base_height": 23,
+      "height": 23,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -821,7 +821,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -837,7 +837,7 @@
       "min_z": 50,
       "max_z": 51,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -853,7 +853,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 16,
-      "base_height": 23,
+      "height": 23,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -869,7 +869,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -885,7 +885,7 @@
       "min_z": 51,
       "max_z": 52,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -901,7 +901,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 17,
-      "base_height": 23,
+      "height": 23,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -917,7 +917,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -933,7 +933,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -949,7 +949,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 19,
-      "base_height": 21,
+      "height": 21,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -965,7 +965,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -981,7 +981,7 @@
       "min_z": 53,
       "max_z": 54,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -997,7 +997,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 22,
-      "base_height": 18,
+      "height": 18,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1013,7 +1013,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1029,7 +1029,7 @@
       "min_z": 54,
       "max_z": 55,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1045,7 +1045,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1061,7 +1061,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1077,7 +1077,7 @@
       "min_z": 55,
       "max_z": 56,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1093,7 +1093,7 @@
       "min_z": 56,
       "max_z": 57,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1109,7 +1109,7 @@
       "min_z": 56,
       "max_z": 57,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1125,7 +1125,7 @@
       "min_z": 56,
       "max_z": 57,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1141,7 +1141,7 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1157,7 +1157,7 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1173,7 +1173,7 @@
       "min_z": 57,
       "max_z": 58,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1189,7 +1189,7 @@
       "min_z": 58,
       "max_z": 59,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1205,7 +1205,7 @@
       "min_z": 58,
       "max_z": 59,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1221,7 +1221,7 @@
       "min_z": 58,
       "max_z": 59,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1237,7 +1237,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1253,7 +1253,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1269,7 +1269,7 @@
       "min_z": 59,
       "max_z": 60,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1285,7 +1285,7 @@
       "min_z": 60,
       "max_z": 61,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1301,7 +1301,7 @@
       "min_z": 60,
       "max_z": 61,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1317,7 +1317,7 @@
       "min_z": 60,
       "max_z": 61,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1333,7 +1333,7 @@
       "min_z": 61,
       "max_z": 62,
       "floor": 14,
-      "base_height": 27,
+      "height": 27,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1349,7 +1349,7 @@
       "min_z": 61,
       "max_z": 62,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1365,7 +1365,7 @@
       "min_z": 61,
       "max_z": 62,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1381,7 +1381,7 @@
       "min_z": 62,
       "max_z": 63,
       "floor": 23,
-      "base_height": 18,
+      "height": 18,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1397,7 +1397,7 @@
       "min_z": 62,
       "max_z": 63,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1413,7 +1413,7 @@
       "min_z": 62,
       "max_z": 63,
       "floor": 41,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1429,7 +1429,7 @@
       "min_z": 63,
       "max_z": 64,
       "floor": 20,
-      "base_height": 20,
+      "height": 20,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1445,7 +1445,7 @@
       "min_z": 63,
       "max_z": 64,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1461,7 +1461,7 @@
       "min_z": 63,
       "max_z": 64,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1477,7 +1477,7 @@
       "min_z": 64,
       "max_z": 65,
       "floor": 18,
-      "base_height": 22,
+      "height": 22,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1493,7 +1493,7 @@
       "min_z": 64,
       "max_z": 65,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1509,7 +1509,7 @@
       "min_z": 64,
       "max_z": 65,
       "floor": 40,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1525,7 +1525,7 @@
       "min_z": 65,
       "max_z": 66,
       "floor": 16,
-      "base_height": 23,
+      "height": 23,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1541,7 +1541,7 @@
       "min_z": 65,
       "max_z": 66,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1557,7 +1557,7 @@
       "min_z": 65,
       "max_z": 66,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1573,7 +1573,7 @@
       "min_z": 66,
       "max_z": 67,
       "floor": 16,
-      "base_height": 23,
+      "height": 23,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1589,7 +1589,7 @@
       "min_z": 66,
       "max_z": 67,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1605,7 +1605,7 @@
       "min_z": 66,
       "max_z": 67,
       "floor": 39,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1621,7 +1621,7 @@
       "min_z": 67,
       "max_z": 68,
       "floor": 17,
-      "base_height": 21,
+      "height": 21,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1637,7 +1637,7 @@
       "min_z": 67,
       "max_z": 68,
       "floor": 38,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1653,7 +1653,7 @@
       "min_z": 67,
       "max_z": 68,
       "floor": 38,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1669,7 +1669,7 @@
       "min_z": 68,
       "max_z": 69,
       "floor": 18,
-      "base_height": 20,
+      "height": 20,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1685,7 +1685,7 @@
       "min_z": 68,
       "max_z": 69,
       "floor": 38,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1701,7 +1701,7 @@
       "min_z": 68,
       "max_z": 69,
       "floor": 38,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1717,7 +1717,7 @@
       "min_z": 69,
       "max_z": 70,
       "floor": 20,
-      "base_height": 17,
+      "height": 17,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1733,7 +1733,7 @@
       "min_z": 69,
       "max_z": 70,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1749,7 +1749,7 @@
       "min_z": 69,
       "max_z": 70,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1765,7 +1765,7 @@
       "min_z": 70,
       "max_z": 71,
       "floor": 22,
-      "base_height": 15,
+      "height": 15,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1781,7 +1781,7 @@
       "min_z": 70,
       "max_z": 71,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1797,7 +1797,7 @@
       "min_z": 70,
       "max_z": 71,
       "floor": 37,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1813,7 +1813,7 @@
       "min_z": 71,
       "max_z": 72,
       "floor": 25,
-      "base_height": 11,
+      "height": 11,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1829,7 +1829,7 @@
       "min_z": 71,
       "max_z": 72,
       "floor": 36,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1845,7 +1845,7 @@
       "min_z": 71,
       "max_z": 72,
       "floor": 36,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1861,7 +1861,7 @@
       "min_z": 72,
       "max_z": 73,
       "floor": 28,
-      "base_height": 7,
+      "height": 7,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1877,7 +1877,7 @@
       "min_z": 72,
       "max_z": 73,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1893,7 +1893,7 @@
       "min_z": 72,
       "max_z": 73,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1909,7 +1909,7 @@
       "min_z": 73,
       "max_z": 74,
       "floor": 31,
-      "base_height": 4,
+      "height": 4,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1925,7 +1925,7 @@
       "min_z": 73,
       "max_z": 74,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -1941,7 +1941,7 @@
       "min_z": 73,
       "max_z": 74,
       "floor": 35,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "quay"
@@ -2067,7 +2067,7 @@
       "center_z": 45,
       "radius": 7,
       "floor": 62,
-      "base_height": 5,
+      "height": 5,
       "keepClear": false,
       "theme": "canvas-red"
      }
@@ -2100,7 +2100,7 @@
       "center_z": 45,
       "radius": 9,
       "floor": 67,
-      "base_height": 6,
+      "height": 6,
       "keepClear": false,
       "theme": "canvas-white"
      }
@@ -2133,7 +2133,7 @@
       "center_z": 45,
       "radius": 6,
       "floor": 73,
-      "base_height": 5,
+      "height": 5,
       "keepClear": false,
       "theme": "canvas-red"
      }
@@ -2166,7 +2166,7 @@
       "center_z": 45,
       "radius": 2,
       "floor": 78,
-      "base_height": 2,
+      "height": 2,
       "keepClear": false,
       "theme": "canvas-white"
      }
@@ -2202,7 +2202,7 @@
       "min_z": 44,
       "max_z": 47,
       "floor": 58,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "timber-dark"
@@ -2236,7 +2236,7 @@
       "center_z": 130,
       "radius": 9,
       "floor": 74,
-      "base_height": 3,
+      "height": 3,
       "keepClear": false,
       "theme": "cloud-glass"
      },
@@ -2248,7 +2248,7 @@
       "center_z": 133,
       "radius": 6,
       "floor": 74,
-      "base_height": 3,
+      "height": 3,
       "keepClear": false,
       "theme": "cloud-glass"
      },
@@ -2260,7 +2260,7 @@
       "center_z": 127,
       "radius": 6,
       "floor": 74,
-      "base_height": 3,
+      "height": 3,
       "keepClear": false,
       "theme": "cloud-glass"
      }
@@ -2295,7 +2295,7 @@
       "center_z": 100,
       "radius": 9,
       "floor": 74,
-      "base_height": 3,
+      "height": 3,
       "keepClear": false,
       "theme": "cloud-glass"
      },
@@ -2307,7 +2307,7 @@
       "center_z": 103,
       "radius": 6,
       "floor": 74,
-      "base_height": 3,
+      "height": 3,
       "keepClear": false,
       "theme": "cloud-glass"
      },
@@ -2319,7 +2319,7 @@
       "center_z": 97,
       "radius": 6,
       "floor": 74,
-      "base_height": 3,
+      "height": 3,
       "keepClear": false,
       "theme": "cloud-glass"
      }
@@ -2357,7 +2357,7 @@
       "min_z": 50,
       "max_z": 54,
       "floor": 21,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "hull-log"
@@ -2394,7 +2394,7 @@
       "min_z": 49,
       "max_z": 55,
       "floor": 24,
-      "base_height": 2,
+      "height": 2,
       "height_mode": "level",
       "skirt": 0,
       "theme": "timber-dark"
@@ -2431,7 +2431,7 @@
       "min_z": 48,
       "max_z": 56,
       "floor": 26,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "level",
       "skirt": 0,
       "theme": "hull-plank"
@@ -2468,7 +2468,7 @@
       "min_z": 50,
       "max_z": 54,
       "floor": 27,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "timber-dark"
@@ -2505,7 +2505,7 @@
       "min_z": 52,
       "max_z": 53,
       "floor": 27,
-      "base_height": 8,
+      "height": 8,
       "height_mode": "level",
       "skirt": 0,
       "theme": "hull-log"
@@ -2542,7 +2542,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 58,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "metal-white"
@@ -2579,7 +2579,7 @@
       "min_z": 41,
       "max_z": 69,
       "floor": 59,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "level",
       "skirt": 0,
       "theme": "metal-white"
@@ -2616,7 +2616,7 @@
       "min_z": 54,
       "max_z": 56,
       "floor": 61,
-      "base_height": 4,
+      "height": 4,
       "height_mode": "level",
       "skirt": 0,
       "theme": "canvas-red"
@@ -2653,7 +2653,7 @@
       "min_z": 49,
       "max_z": 61,
       "floor": 61,
-      "base_height": 1,
+      "height": 1,
       "height_mode": "level",
       "skirt": 0,
       "theme": "metal-white"
@@ -2690,7 +2690,7 @@
       "min_z": 78,
       "max_z": 86,
       "floor": 30,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "statue-stone"
@@ -2728,7 +2728,7 @@
       "min_z": 80,
       "max_z": 84,
       "floor": 33,
-      "base_height": 10,
+      "height": 10,
       "height_mode": "level",
       "skirt": 0,
       "theme": "statue-stone"
@@ -2766,7 +2766,7 @@
       "min_z": 81,
       "max_z": 83,
       "floor": 39,
-      "base_height": 5,
+      "height": 5,
       "height_mode": "level",
       "skirt": 0,
       "theme": "statue-stone"
@@ -2782,7 +2782,7 @@
       "min_z": 81,
       "max_z": 83,
       "floor": 39,
-      "base_height": 5,
+      "height": 5,
       "height_mode": "level",
       "skirt": 0,
       "theme": "statue-stone"
@@ -2821,7 +2821,7 @@
       "min_z": 81,
       "max_z": 83,
       "floor": 43,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "level",
       "skirt": 0,
       "theme": "statue-stone"

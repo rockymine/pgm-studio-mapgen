@@ -177,7 +177,7 @@ def band(thickness, material):
 
 def stack(axis, bands):
     """A layered material: `bands` read along `axis`, the last carried on for good."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
 
 
 def soil(top, under, depth=2):
@@ -252,13 +252,13 @@ FLATS_BASE, HOLT_BASE, BACK_BASE = 9, 11, 15
 add_shapes = [
     # radius 12 round (-28, 58), every radius up to 20% off
     kit.SketchShape(id="reed-bed", type="polygon", operation="add",
-                    floor=0, base_height=HOLT_BASE, theme="reed", vertices=[
+                    floor=0, height=HOLT_BASE, theme="reed", vertices=[
         [-16.85, 58.0], [-17.31, 63.61], [-22.54, 65.91], [-26.76, 68.18], [-32.26, 69.22], [-38.7, 67.48],
         [-40.51, 61.08], [-38.65, 55.37], [-37.0, 50.03], [-32.62, 45.82], [-26.37, 44.57], [-21.62, 48.75],
         [-18.59, 53.06]]),
     # the rectangle x 6..34, z 76..110, every point moved up to 2 blocks along each axis
     kit.SketchShape(id="works-ground", type="polygon", operation="add",
-                    floor=0, base_height=BACK_BASE, theme="works", vertices=[
+                    floor=0, height=BACK_BASE, theme="works", vertices=[
         [6.04, 74.1], [13.62, 77.4], [21.11, 77.02], [26.97, 77.89], [34.97, 74.44], [34.61, 84.21],
         [33.36, 91.82], [32.13, 100.8], [33.2, 109.53], [25.54, 111.49], [21.86, 109.62], [13.45, 110.85],
         [7.65, 110.84], [4.58, 99.92], [7.4, 93.16], [6.2, 83.09]]),
@@ -275,7 +275,7 @@ quay_posts = kit.AddedLayer(
                             shapeIds=["quay-posts-run"])],
     shapes=[
         kit.SketchShape(id="quay-posts-run", type="polyline", operation="add",
-                        floor=8, base_height=3, radius=1.0,
+                        floor=8, height=3, radius=1.0,
                         stroke_edge="solid", keepClear=True,
                         material=solid(17, 1),
                         vertices=[[15, 48], [14, 54], [15, 60], [19, 63]]),
@@ -292,7 +292,7 @@ quay_deck = kit.AddedLayer(
                             shapeIds=["quay-deck-plate"])],
     shapes=[
         kit.SketchShape(id="quay-deck-plate", type="rectangle", operation="add",
-                        floor=11, base_height=1, keepClear=True,
+                        floor=11, height=1, keepClear=True,
                         material=cells(7151, 4, 1, [DARKOAK, solid(5, 1)]),
                         min_x=13, max_x=24, min_z=46, max_z=62),
     ],

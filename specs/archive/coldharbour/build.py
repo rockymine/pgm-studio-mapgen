@@ -72,7 +72,7 @@ def main():
     for shape in layout['layout']['shapes']:
         if shape.get('role'):
             continue                                    # structural annotation, not terrain
-        height = shape.get('base_height')
+        height = shape.get('height')
         if height in THEME_BY_HEIGHT:
             shape['theme'] = THEME_BY_HEIGHT[height]
         if height in HOLD_HEIGHTS:

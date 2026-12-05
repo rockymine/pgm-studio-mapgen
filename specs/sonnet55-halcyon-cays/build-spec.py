@@ -151,12 +151,12 @@ def cells(palette, size=3, seed=1, rise=0, warp=1, jitter=60):
 
 
 def depth_stack(*bands, ending="repeat"):
-    return kit.LayeredMaterial(axis="depth", stack=kit.BandStack(
+    return kit.BandedMaterial(axis="depth", stack=kit.BandStack(
         bands=[kit.Band(material=m, thickness=t) for m, t in bands], ending=ending))
 
 
 def slope_stack(*bands):
-    return kit.LayeredMaterial(axis="slope", stack=kit.BandStack(
+    return kit.BandedMaterial(axis="slope", stack=kit.BandStack(
         bands=[kit.Band(material=m, thickness=t) for m, t in bands], ending="repeat"))
 
 
@@ -210,7 +210,7 @@ def stack(name, cx, cz, tiers, seed):
     out = []
     for i, (rx, rz, top, skirt, dx, dz) in enumerate(tiers):
         out.append(polygon(f"{name}-{i + 1}", blob(cx + dx, cz + dz, rx, rz, seed=seed + i, wobble=0.2, n=18, turn=seed * 11),
-                           height_mode="level", skirt=skirt, base_height=top, theme="karst", keepClear=True))
+                           height_mode="level", skirt=skirt, height=top, theme="karst", keepClear=True))
     return out
 
 
@@ -225,7 +225,7 @@ STACKS = (
 
 
 def jungle_patch(shape_id, cx, cz, rx, rz, seed):
-    return polygon(shape_id, blob(cx, cz, rx, rz, seed=seed, wobble=0.14), base_height=9, theme="jungle")
+    return polygon(shape_id, blob(cx, cz, rx, rz, seed=seed, wobble=0.14), height=9, theme="jungle")
 
 
 PATCHES = (
@@ -242,14 +242,14 @@ POOL = [[-28, -63], [-19, -63], [-19, -55], [-28, -55]]
 
 def flight(shape_id, corners, low, high):
     """A flight of stairs as one polygon: two anchors at the foot and two at the head, a material, no skirt."""
-    return polygon(shape_id, corners, height_mode="level", skirt=0, base_height=high, anchor_heights=[low, low, high, high],
+    return polygon(shape_id, corners, height_mode="level", skirt=0, height=high, anchor_heights=[low, low, high, high],
                    material=PAVING, keepClear=True)
 
 
 def resort_shapes():
     return [
-        polygon("resort-terrace", TERRACE, relief_scope="exclude", base_height=14, material=PAVING),
-        polygon("pool", POOL, height_mode="sink", skirt=0, base_height=3, material=TILE, keepClear=True),
+        polygon("resort-terrace", TERRACE, relief_scope="exclude", height=14, material=PAVING),
+        polygon("pool", POOL, height_mode="sink", skirt=0, height=3, material=TILE, keepClear=True),
         flight("stair-beach", [[-26, -52.5], [-20, -52.5], [-20, -47], [-26, -47]], 12, 14),
     ]
 
@@ -280,16 +280,16 @@ class Made:
         """Cells x0..x1, z0..z1 inclusive."""
         self.put(layer, shape_id, kit.SketchShape(
             type="rectangle", operation="add", min_x=x0, min_z=z0, max_x=x1 + 1, max_z=z1 + 1, floor=floor,
-            base_height=height, material=material))
+            height=height, material=material))
 
     def disc(self, layer, shape_id, cx, cz, radius, floor, height, material):
         self.put(layer, shape_id, kit.SketchShape(
             type="circle", operation="add", center_x=cx, center_z=cz, radius=radius, floor=floor,
-            base_height=height, material=material))
+            height=height, material=material))
 
     def poly(self, layer, shape_id, vertices, floor, height, material):
         self.put(layer, shape_id, kit.SketchShape(
-            type="polygon", operation="add", vertices=vertices, floor=floor, base_height=height, material=material))
+            type="polygon", operation="add", vertices=vertices, floor=floor, height=height, material=material))
 
     def build(self, seat=None):
         out = []
@@ -398,12 +398,12 @@ def storey_bands(storeys):
 
 
 def height_stack(*bands, start=BASE):
-    return kit.LayeredMaterial(axis="height", from_=start, stack=kit.BandStack(
+    return kit.BandedMaterial(axis="height", from_=start, stack=kit.BandStack(
         bands=[kit.Band(material=m, thickness=t) for m, t in bands], ending="repeat"))
 
 
 BAY_STACK = height_stack(*storey_bands(3), (CORNICE, 2))
-FACADE = kit.WallRunMaterial(runs=[{"material": PIER, "width": 1}, {"material": BAY_STACK, "width": BAY - 1}])
+FACADE = kit.WallRunMaterial(runs=[{"material": PIER, "length": 1}, {"material": BAY_STACK, "length": BAY - 1}])
 LINTEL = BAY_STACK
 FLOOR_DECK = cells([solid(5, 3), solid(5, 3), solid(5, 4), solid(5, 3)], size=2, seed=91, rise=2)
 SLAB = cells([solid(155, 0), solid(155, 0), solid(155, 1), solid(155, 0)], size=2, seed=92, rise=2)
@@ -417,7 +417,7 @@ def hotel_mass(hotel, key, x0, z0, bays_x, bays_z, storeys, floor=0, parapet=2, 
     low = BASE - 1 if floor == 0 else BASE + floor
     hotel.put(key, f"{key}-floor", kit.SketchShape(
         type="rectangle", operation="add", override=True, min_x=x0 + 1, min_z=z0 + 1, max_x=x1, max_z=z1,
-        floor=low, base_height=1, material=FLOOR_DECK))
+        floor=low, height=1, material=FLOOR_DECK))
     for i in range(1, storeys + 1):
         if i == storeys and not roofed:
             continue
@@ -430,7 +430,7 @@ def hotel_door(hotel, layer, x0, z0, x1, z1, top, name):
     """A sill on the wall's own layer and a lintel on the layer every lintel shares, in a bay."""
     hotel.put(layer, f"{name}-sill", kit.SketchShape(
         type="rectangle", operation="add", override=True, min_x=x0, min_z=z0, max_x=x1 + 1, max_z=z1 + 1,
-        floor=BASE - 1, base_height=1, material=FLOOR_DECK))
+        floor=BASE - 1, height=1, material=FLOOR_DECK))
     hotel.rect("lintels", f"{name}-lintel", x0, z0, x1, z1, BASE + 4, top - 4, LINTEL)
 
 
@@ -633,7 +633,7 @@ def dressing():
 
 
 # the compiled spawn pad is held at the beach's own height instead of being seated on whatever the lagoon left
-SHAPE_PROPS = {"spawn-red": {"relief_scope": "hold", "base_height": BEACH, "height_authored": True}}
+SHAPE_PROPS = {"spawn-red": {"relief_scope": "hold", "height": BEACH, "height_authored": True}}
 
 
 def refinement():

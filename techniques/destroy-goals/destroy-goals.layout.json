@@ -44,7 +44,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -52,7 +52,7 @@
        {
         "thickness": 15,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -79,7 +79,7 @@
        {
         "thickness": 25,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -106,7 +106,7 @@
        {
         "thickness": 50,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -153,7 +153,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "moor",
       "min_x": -210,
       "max_x": 210,

@@ -70,7 +70,7 @@ def band(material, thickness):
 
 
 def layered(bands, beyond=None, axis="depth"):
-    return {"kind": "layered", "axis": axis, "beyond": beyond or STONE,
+    return {"kind": "banded", "axis": axis, "beyond": beyond or STONE,
             "stack": {"ending": "handOver", "bands": bands}}
 
 
@@ -343,7 +343,7 @@ def blob(pid, cx, cz, rx, rz, theme, lobes=7, twist=0.0):
     column's height is decided by `MergeCell`, where the taller add wins — so a one-course stroke
     can never lower the ground it is painted on, and it is safe over ground a `relief_scope:
     "exclude"` shape owns, which an override-add is not."""
-    return poly(pid, ring_of(cx, cz, rx, rz, lobes, twist), theme, override=False, base_height=1)
+    return poly(pid, ring_of(cx, cz, rx, rz, lobes, twist), theme, override=False, height=1)
 
 
 def swollen(x0, z0, x1, z1, amp=4.0, step=8, phase=0.0):
@@ -491,11 +491,11 @@ def brush():
     for pid, spine, half, seed in (("rg-crag-w", SPINE_W, 11, 3), ("rg-crag-e", SPINE_E, 11, 7)):
         ring, _src = ribbon(spine, half, phase=seed * 0.4)
         out.append(poly(pid, [list(clamp(x, z)) for x, z in ring], "crag",
-                        override=False, base_height=1))
+                        override=False, height=1))
     for pid, box, theme, phase in (("rg-reef", (10, 14, 40, 122), "reef", 0.7),
                                    ("rg-holt", (-33, 118, 33, 190), "holt", 2.1)):
         out.append(poly(pid, [list(clamp(x, z)) for x, z in swollen(*box, amp=6, phase=phase)],
-                        theme, override=False, base_height=1))
+                        theme, override=False, height=1))
 
     # the range: the scoured crest of each summit, bare rock along both spines between them, and
     # the shaded rock in each corrie
@@ -557,10 +557,10 @@ def under_layer():
     E = COR_X1 + 2                                  # E: the outer face of the east wall
 
     def slab(pid, x0, z0, x1, z1, h, th):
-        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, base_height=h))
+        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, height=h))
 
     def wall(pid, x0, z0, x1, z1, th="corridor-wall"):
-        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, base_height=U_WALL_H))
+        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, height=U_WALL_H))
 
     # the floor, drawn around the pool's sunk basin
     slab("u-cor-s", COR_X0, COR_Z0, COR_X1, POOL_Z0, U_H, "corridor")
@@ -614,11 +614,11 @@ def under_layer():
     # is what `SK10` reports as two layers driven into each other.
     S.append(poly("u-ramp-s", [[COR_X0 + 1, RAMP_S_Z0], [COR_X1 - 1, RAMP_S_Z0],
                                [COR_X1 - 1, COR_Z0], [COR_X0 + 1, COR_Z0]],
-                  "corridor", floor=U_FLOOR, base_height=Y_BASE,
+                  "corridor", floor=U_FLOOR, height=Y_BASE,
                   anchor_heights=[Y_BASE, Y_BASE, U_H, U_H]))
     S.append(poly("u-ramp-n", [[COR_X0 + 1, COR_Z1], [COR_X1 - 1, COR_Z1],
                                [COR_X1 - 1, RAMP_N_Z1], [COR_X0 + 1, RAMP_N_Z1]],
-                  "corridor", floor=U_FLOOR, base_height=Y_BASE,
+                  "corridor", floor=U_FLOOR, height=Y_BASE,
                   anchor_heights=[U_H, U_H, Y_BASE, Y_BASE]))
     return S
 
@@ -630,7 +630,7 @@ def lid_and_cuttings():
     # `relief_scope: exclude` takes the lid's cells out of the island's solve, so it stands at
     # exactly y22 and the relaxation bends round it as it bends round void.
     out.append(poly("lid", swollen(LID_X0, LID_Z0, LID_X1, LID_Z1, phase=1.3), "pan",
-                    floor=LID_FLOOR, base_height=LID_H, relief_scope="exclude"))
+                    floor=LID_FLOOR, height=LID_H, relief_scope="exclude"))
     # The two cuttings: the ground is taken out entirely, so the ramp under it IS the ground. Each
     # stops where the lid begins — a subtract that runs past its ramp's high end leaves a gap of
     # pure void between the surface and the top of the way down, which `SK11` reports as standable

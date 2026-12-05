@@ -59,7 +59,7 @@ def cell(palette, size, seed, jitter=25, warp=4, rise=0):
 
 
 def layered(bands, axis="depth", ending="handOver", beyond=None):
-    m = {"kind": "layered", "axis": axis,
+    m = {"kind": "banded", "axis": axis,
          "stack": {"ending": ending,
                    "bands": [{"material": mat, "thickness": t} for mat, t in bands]}}
     if beyond is not None:
@@ -117,9 +117,9 @@ WORKS = {
 # The yard and the dock: made ground, so the floor is laid and the face is coursed rather than
 # bedded. `wallRun` stripes along the perimeter, which is the one surface on a board that wants it.
 MADE_WALL = {"kind": "wallRun", "runs": [
-    {"material": STONEBRICK, "width": 5},
-    {"material": STONE, "width": 3},
-    {"material": COBBLE, "width": 2}]}
+    {"material": STONEBRICK, "length": 5},
+    {"material": STONE, "length": 3},
+    {"material": COBBLE, "length": 2}]}
 
 YARD_THEME = {
     "bedrock": {"relative": False, "value": 1},
@@ -292,7 +292,7 @@ def flight(fid, verts, tops, material=None, theme=None):
     which is what separates a stair from a wall."""
     s = {"id": fid, "type": "polygon", "operation": "add", "keepClear": True,
          "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
-         "floor": 0, "base_height": max(tops) + 1, "vertices": verts,
+         "floor": 0, "height": max(tops) + 1, "vertices": verts,
          "anchor_heights": [t + 1 for t in tops]}
     if theme:
         s["theme"] = theme
@@ -317,13 +317,13 @@ YARD_RING = [
 ]
 made({"id": "yard", "type": "polygon", "operation": "add", "theme": "yard",
       "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
-      "floor": 0, "base_height": YARD + 1, "vertices": YARD_RING})
+      "floor": 0, "height": YARD + 1, "vertices": YARD_RING})
 
 # THE DOCK. Cut five courses below the yard at the lip, so whatever lands on it is below the
 # defence and the yard looks down into it. Its front edge is straight, because it is a made edge.
 made({"id": "dock", "type": "polygon", "operation": "add", "theme": "dock",
       "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
-      "floor": 0, "base_height": DOCK + 1,
+      "floor": 0, "height": DOCK + 1,
       "vertices": [[-14, -25], [13, -25], [13, -13], [-14, -13]]})
 
 # THE PIT, sunk into the yard. A sink cuts sheer and leaves a flat floor; nested area marks would
@@ -331,7 +331,7 @@ made({"id": "dock", "type": "polygon", "operation": "add", "theme": "dock",
 PIT_RING = [[-19, -52], [-17, -59], [-6, -61], [2, -55],
             [2, -45], [-3, -39], [-14, -40], [-18, -46]]
 made({"id": "pit", "type": "polygon", "operation": "add", "theme": "works",
-      "height_mode": "sink", "skirt": 1, "floor": 0, "base_height": PIT_DEPTH,
+      "height_mode": "sink", "skirt": 1, "floor": 0, "height": PIT_DEPTH,
       "anchor_heights": [PIT_DEPTH] * len(PIT_RING), "vertices": PIT_RING})
 
 # Two flights off the fell up onto the yard — the retaining face is what the works are cut against,
@@ -374,7 +374,7 @@ for pid, pts in (("revet-w", [[-23, -42], [-21, -52], [-21, -60]]),
     made({"id": pid, "type": "polyline", "operation": "add", "keepClear": True,
           "stroke_edge": "solid", "radius": 1.5, "material": MASONRY,
           "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
-          "floor": 0, "base_height": YARD + 4, "vertices": pts})
+          "floor": 0, "height": YARD + 4, "vertices": pts})
 
 # The dock's parapet, three blocks in from the void so there is a loading walk outside it. Split, so
 # the middle is open to the chasm — which is where a bridge wants to leave from.
@@ -383,7 +383,7 @@ for pid, pts in (("kerb-w", [[-13, -16], [-10, -17], [-8, -16]]),
     made({"id": pid, "type": "polyline", "operation": "add", "keepClear": True,
           "stroke_edge": "solid", "radius": 1.2, "material": STONEBRICK,
           "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
-          "floor": 0, "base_height": DOCK + 3, "vertices": pts})
+          "floor": 0, "height": DOCK + 3, "vertices": pts})
 
 # ── the kiln ──────────────────────────────────────────────────────────────────────────────────────
 # THE LIME KILN, built rather than emitted. A bank kiln is a stone base with a draw arch at the low

@@ -22,7 +22,7 @@
             "max_x": 40,
             "max_z": 40,
             "floor": 0,
-            "base_height": 20,
+            "height": 20,
             "theme": "deepstone"
           },
           {
@@ -34,7 +34,7 @@
             "max_x": 40,
             "max_z": -6,
             "floor": 0,
-            "base_height": 20,
+            "height": 20,
             "theme": "deepstone"
           },
           {
@@ -46,7 +46,7 @@
             "max_x": -30,
             "max_z": 6,
             "floor": 0,
-            "base_height": 20,
+            "height": 20,
             "theme": "deepstone"
           },
           {
@@ -58,7 +58,7 @@
             "max_x": 40,
             "max_z": 6,
             "floor": 0,
-            "base_height": 20,
+            "height": 20,
             "theme": "deepstone"
           },
           {
@@ -70,7 +70,7 @@
             "max_x": 24,
             "max_z": 6,
             "floor": 0,
-            "base_height": 4,
+            "height": 4,
             "theme": "minefloor"
           },
           {
@@ -136,7 +136,7 @@
             "max_x": 40,
             "max_z": 40,
             "floor": 0,
-            "base_height": 6,
+            "height": 6,
             "theme": "meadow"
           },
           {

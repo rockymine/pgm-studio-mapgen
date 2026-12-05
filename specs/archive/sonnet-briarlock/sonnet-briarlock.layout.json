@@ -124,7 +124,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -169,7 +169,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -197,7 +197,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -225,7 +225,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -253,7 +253,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -281,7 +281,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -309,7 +309,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -337,7 +337,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -420,7 +420,7 @@
         "data": 8
        }
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -428,7 +428,7 @@
        "id": 48,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -457,8 +457,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "solid",
@@ -475,7 +475,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -490,7 +490,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -498,7 +498,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },

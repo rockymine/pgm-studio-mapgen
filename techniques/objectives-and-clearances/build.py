@@ -47,7 +47,7 @@ def box(cx, cz, half_x, half_z):
 
 def rect(shape_id, cx, cz, half_x, half_z, theme="moor", **words):
     out = {"id": shape_id, "type": "rectangle", "operation": "add", "floor": 0,
-           "base_height": GROUND_TOP, "theme": theme, **box(cx, cz, half_x, half_z)}
+           "height": GROUND_TOP, "theme": theme, **box(cx, cz, half_x, half_z)}
     out.update(words)
     return out
 
@@ -58,7 +58,7 @@ def area(mark_id, height, ring, bevel=0):
 
 shapes = [rect("island", 0, 0, (EAST - WEST) / 2, (SOUTH - NORTH) / 2)]
 # The keep-out `OB19` will enforce, painted on the ground under the monument so the box is a thing on the
-# board rather than a number in a document. It is a patch: same floor and base_height as the island.
+# board rather than a number in a document. It is a patch: same floor and height as the island.
 shapes.append(rect("keep-out", *MONUMENT, KEEP_OUT, KEEP_OUT, theme="flag"))
 # The wool room: four walls standing on the ground with a gap in the west one for the way in. Drawn as
 # thin raises rather than as one block, because a solid box is a plinth and a wool has to stand INSIDE
@@ -69,7 +69,7 @@ for wall_id, cx, cz, half_x, half_z in (
         ("wool-e", WX + 11, WZ, 1, 9),
         ("wool-w-n", WX - 11, WZ - 6, 1, 4), ("wool-w-s", WX - 11, WZ + 6, 1, 4)):
     shapes.append(rect(wall_id, cx, cz, half_x, half_z, theme="room",
-                       height_mode="raise", base_height=4, skirt=0, keepClear=True))
+                       height_mode="raise", height=4, skirt=0, keepClear=True))
 
 groups = [{"id": "land", "name": "land", "mirrors": False,
            "shapeIds": [shape["id"] for shape in shapes]}]

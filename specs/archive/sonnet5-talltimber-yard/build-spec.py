@@ -70,7 +70,7 @@ plan = {
 # The felled/open ground: a plain ordinary add over the forward third of the yard, painted its own theme.
 felled_patch = {
     "id": "felled-open-0", "type": "rectangle", "operation": "add",
-    "floor": 0, "base_height": 10, "relief_scope": "exclude",
+    "floor": 0, "height": 10, "relief_scope": "exclude",
     "min_x": -45, "min_z": -40, "max_x": 45, "max_z": -15,
     "theme": "felled-open",
 }
@@ -84,9 +84,9 @@ finish = {
             "rim": {"material": STONE, "depth": 1, "enabled": False},
             "surface": {
                 "material": mat(
-                    "layered", axis="slope",
+                    "banded", axis="slope",
                     stack={"bands": [
-                        {"material": mat("layered", stack={"bands": [
+                        {"material": mat("banded", stack={"bands": [
                             {"material": cellmat(11, 4, [DIRT, COARSE_DIRT, GRAVEL]), "thickness": 1},
                             {"material": solid(3, 1), "thickness": 2},
                         ], "ending": "repeat"}), "thickness": 25},
@@ -107,9 +107,9 @@ finish = {
             "rim": {"material": STONE, "depth": 1, "enabled": False},
             "surface": {
                 "material": mat(
-                    "layered", axis="slope",
+                    "banded", axis="slope",
                     stack={"bands": [
-                        {"material": mat("layered", stack={"bands": [
+                        {"material": mat("banded", stack={"bands": [
                             {"material": cellmat(21, 5, [GRASS, GRASS, COARSE_DIRT]), "thickness": 1},
                             {"material": solid(3, 0), "thickness": 2},
                         ], "ending": "repeat"}), "thickness": 25},

@@ -261,7 +261,7 @@ layers is one slice of, which is what seats them together and what a strip would
 
 And one more, which is the largest of the four and the cheapest:
 
-**A material that reads absolute Y. — shipped, as a `layered` material on the `height` axis.** A stack stating
+**A material that reads absolute Y. — shipped, as a `banded` material on the `height` axis.** A stack stating
 `"axis": "height"` and a `from` resolves each course by `Y − from`, so one span carries every band.
 `techniques/designing-a-structure` spends it on a façade and on a lattice's marking. The argument that asked
 for it follows.

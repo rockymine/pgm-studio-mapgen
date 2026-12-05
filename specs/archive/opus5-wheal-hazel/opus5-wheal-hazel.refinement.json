@@ -142,7 +142,7 @@
    "type": "circle",
    "operation": "subtract",
    "floor": 0,
-   "base_height": 60,
+   "height": 60,
    "center_x": -28,
    "center_z": 43,
    "radius": 6
@@ -153,7 +153,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 12,
+   "height": 12,
    "radius": 2.5,
    "stroke_edge": "tapered",
    "stroke_seed": 4,
@@ -188,7 +188,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 12,
+   "height": 12,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -223,7 +223,7 @@
    "type": "polygon",
    "operation": "add",
    "floor": 0,
-   "base_height": 3,
+   "height": 3,
    "height_mode": "raise",
    "skirt": 3,
    "theme": "hazel-floor",
@@ -255,7 +255,7 @@
    "type": "polygon",
    "operation": "add",
    "floor": 0,
-   "base_height": 2,
+   "height": 2,
    "height_mode": "raise",
    "skirt": 3,
    "theme": "hazel-floor",
@@ -288,7 +288,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 10,
+   "height": 10,
    "relief_scope": "exclude",
    "theme": "hazel-moor",
    "vertices": [
@@ -439,7 +439,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
@@ -627,7 +627,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "inward",
      "stack": {
       "ending": "handOver",

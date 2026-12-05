@@ -22,7 +22,7 @@
             "max_x": 20,
             "max_z": 6,
             "floor": 0,
-            "base_height": 4,
+            "height": 4,
             "theme": "minefloor"
           },
           {
@@ -34,7 +34,7 @@
             "max_x": 20,
             "max_z": 6,
             "floor": 16,
-            "base_height": 6,
+            "height": 6,
             "theme": "meadow"
           }
         ],

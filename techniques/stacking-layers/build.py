@@ -17,7 +17,7 @@ PANEL_W, PANEL_D = 64, 44
 HALF = PANEL_W / 2
 COL_X, ROW_Z = grid(3, 2, PANEL_W, PANEL_D)
 
-COURT_TOP = 14   # the court's base_height: its top block is y13, and a layer resting on it has base_y 14
+COURT_TOP = 14   # the court's height: its top block is y13, and a layer resting on it has base_y 14
 
 # Not the slope axis. A board finished by its angle is a landform; a gallery is finished by what it is made
 # of, so every stack here is a depth stack and the court's `fill` is a third block on purpose — it is what
@@ -71,21 +71,21 @@ def masonry(name, cx, cz, courses):
     against four courses of headroom: a 2:1 isometric sees about two cells in for every course of height,
     so a deeper gallery is a roof with a shadow under it and has to be x-rayed to be read at all."""
     return [rect(f"back-{name}", cx - HALF + 4, cz - 10, cx + HALF - 4, cz - 6,
-                 base_height=courses, theme="masonry"),
+                 height=courses, theme="masonry"),
             rect(f"west-{name}", cx - HALF + 4, cz - 10, cx - HALF + 8, cz,
-                 base_height=courses, theme="masonry")]
+                 height=courses, theme="masonry")]
 
 
 def roof(name, cx, cz):
     return [rect(f"roof-{name}", cx - HALF + 3, cz - 11, cx + HALF - 3, cz,
-                 base_height=1, theme="deck")]
+                 height=1, theme="deck")]
 
 
 def stair(name, cx, cz, z_near):
     """A flight on the COURT's own layer, climbing from the court to the roof's own course.
     `height_mode: "level"` with `anchor_heights` is a tilted plane, one world height per vertex."""
     return {"id": f"stair-{name}", "type": "polygon", "operation": "add", "floor": 0,
-            "base_height": 20, "height_mode": "level", "skirt": 0, "theme": "court",
+            "height": 20, "height_mode": "level", "skirt": 0, "theme": "court",
             "vertices": [[cx + 4, cz + 18], [cx + 20, cz + 18],
                          [cx + 20, cz + z_near], [cx + 4, cz + z_near]],
             "anchor_heights": [COURT_TOP, COURT_TOP, 20, 20]}
@@ -108,12 +108,12 @@ for name, col, row, storeys, stair_to in PANELS:
     cx, cz = x0 + PANEL_W / 2, z0 + PANEL_D / 2
     ids = [f"court-{name}", f"paving-{name}"]
     court_shapes.append(rect(f"court-{name}", x0, z0, x0 + PANEL_W, z0 + PANEL_D,
-                             base_height=COURT_TOP, theme="court"))
+                             height=COURT_TOP, theme="court"))
     # The gallery's floor, stated as a shape of the court's own courses carrying a different theme. A
     # stroke ignores `layer` and would come back on the roof; a shape's theme scope resolves per layer and
     # lands where it is drawn.
     court_shapes.append(rect(f"paving-{name}", cx - HALF + 8, cz - 6, cx + HALF - 4, cz,
-                             base_height=COURT_TOP, theme="paving"))
+                             height=COURT_TOP, theme="paving"))
     if stair_to is not None:
         court_shapes.append(stair(name, cx, cz, stair_to))
         ids.append(f"stair-{name}")

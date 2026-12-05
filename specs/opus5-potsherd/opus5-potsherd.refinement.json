@@ -30,14 +30,14 @@
         "depth": 4,
         "enabled": true,
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "slope",
           "stack": {
             "ending": "repeat",
             "bands": [
               {
                 "material": {
-                  "kind": "layered",
+                  "kind": "banded",
                   "axis": "depth",
                   "stack": {
                     "ending": "repeat",
@@ -98,7 +98,7 @@
               },
               {
                 "material": {
-                  "kind": "layered",
+                  "kind": "banded",
                   "axis": "depth",
                   "stack": {
                     "ending": "repeat",
@@ -159,7 +159,7 @@
               },
               {
                 "material": {
-                  "kind": "layered",
+                  "kind": "banded",
                   "axis": "depth",
                   "stack": {
                     "ending": "repeat",
@@ -206,7 +206,7 @@
               "id": 159,
               "data": 1
             },
-            "width": 2
+            "length": 2
           },
           {
             "material": {
@@ -214,7 +214,7 @@
               "id": 159,
               "data": 12
             },
-            "width": 3
+            "length": 3
           },
           {
             "material": {
@@ -222,7 +222,7 @@
               "id": 159,
               "data": 0
             },
-            "width": 1
+            "length": 1
           },
           {
             "material": {
@@ -230,7 +230,7 @@
               "id": 159,
               "data": 4
             },
-            "width": 2
+            "length": 2
           },
           {
             "material": {
@@ -238,7 +238,7 @@
               "id": 172,
               "data": 0
             },
-            "width": 3
+            "length": 3
           }
         ]
       },
@@ -288,7 +288,7 @@
         "depth": 3,
         "enabled": true,
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
             "ending": "repeat",
@@ -355,7 +355,7 @@
               "id": 159,
               "data": 12
             },
-            "width": 2
+            "length": 2
           },
           {
             "material": {
@@ -363,7 +363,7 @@
               "id": 159,
               "data": 4
             },
-            "width": 1
+            "length": 1
           }
         ]
       },
@@ -413,7 +413,7 @@
         "depth": 2,
         "enabled": true,
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
             "ending": "repeat",
@@ -472,7 +472,7 @@
               "id": 45,
               "data": 0
             },
-            "width": 3
+            "length": 3
           },
           {
             "material": {
@@ -480,7 +480,7 @@
               "id": 24,
               "data": 0
             },
-            "width": 1
+            "length": 1
           },
           {
             "material": {
@@ -488,7 +488,7 @@
               "id": 45,
               "data": 0
             },
-            "width": 2
+            "length": 2
           }
         ]
       },
@@ -519,7 +519,7 @@
         "depth": 3,
         "enabled": true,
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "depth",
           "stack": {
             "ending": "repeat",
@@ -586,7 +586,7 @@
               "id": 3,
               "data": 0
             },
-            "width": 2
+            "length": 2
           },
           {
             "material": {
@@ -594,7 +594,7 @@
               "id": 3,
               "data": 1
             },
-            "width": 1
+            "length": 1
           }
         ]
       },
@@ -1132,7 +1132,7 @@
       "id": "yard-kiln-w",
       "type": "polygon",
       "operation": "add",
-      "base_height": 25,
+      "height": 25,
       "relief_scope": "exclude",
       "keepClear": true,
       "theme": "works",
@@ -1171,7 +1171,7 @@
       "id": "yard-kiln-e",
       "type": "polygon",
       "operation": "add",
-      "base_height": 25,
+      "height": 25,
       "relief_scope": "exclude",
       "keepClear": true,
       "theme": "works",
@@ -1276,7 +1276,7 @@
       "operation": "add",
       "radius": 1,
       "stroke_edge": "solid",
-      "base_height": 25,
+      "height": 25,
       "relief_scope": "exclude",
       "keepClear": true,
       "vertices": [
@@ -1298,7 +1298,7 @@
         ]
       ],
       "material": {
-        "kind": "layered",
+        "kind": "banded",
         "axis": "depth",
         "stack": {
           "ending": "repeat",
@@ -1329,7 +1329,7 @@
       "operation": "add",
       "radius": 1,
       "stroke_edge": "solid",
-      "base_height": 25,
+      "height": 25,
       "relief_scope": "exclude",
       "keepClear": true,
       "vertices": [
@@ -1351,7 +1351,7 @@
         ]
       ],
       "material": {
-        "kind": "layered",
+        "kind": "banded",
         "axis": "depth",
         "stack": {
           "ending": "repeat",
@@ -1637,7 +1637,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "theme": "pit",
       "vertices": [
@@ -1696,7 +1696,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "vertices": [
         [
@@ -1735,7 +1735,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "vertices": [
         [
@@ -1774,7 +1774,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "vertices": [
         [
@@ -1813,7 +1813,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "vertices": [
         [
@@ -1852,7 +1852,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "vertices": [
         [
@@ -1891,7 +1891,7 @@
       "type": "polygon",
       "operation": "add",
       "height_mode": "raise",
-      "base_height": 0,
+      "height": 0,
       "skirt": 0,
       "vertices": [
         [
@@ -2457,7 +2457,7 @@
             ]
           ],
           "floor": 25,
-          "base_height": 5,
+          "height": 5,
           "id": "kiln-w-0",
           "operation": "add",
           "keepClear": true,
@@ -3017,7 +3017,7 @@
             ]
           ],
           "floor": 25,
-          "base_height": 10,
+          "height": 10,
           "id": "kiln-w-1",
           "operation": "add",
           "keepClear": true,
@@ -3577,7 +3577,7 @@
             ]
           ],
           "floor": 25,
-          "base_height": 15,
+          "height": 15,
           "id": "kiln-w-2",
           "operation": "add",
           "keepClear": true,
@@ -4158,7 +4158,7 @@
             ]
           ],
           "floor": 25,
-          "base_height": 5,
+          "height": 5,
           "id": "kiln-e-0",
           "operation": "add",
           "keepClear": true,
@@ -4718,7 +4718,7 @@
             ]
           ],
           "floor": 25,
-          "base_height": 10,
+          "height": 10,
           "id": "kiln-e-1",
           "operation": "add",
           "keepClear": true,
@@ -5278,7 +5278,7 @@
             ]
           ],
           "floor": 25,
-          "base_height": 15,
+          "height": 15,
           "id": "kiln-e-2",
           "operation": "add",
           "keepClear": true,

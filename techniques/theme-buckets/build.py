@@ -26,7 +26,7 @@ def stack(*bands, ending="repeat"):
 
 
 def layered(axis, *bands, ending="repeat", **words):
-    out = {"kind": "layered", "axis": axis, "stack": stack(*bands, ending=ending)}
+    out = {"kind": "banded", "axis": axis, "stack": stack(*bands, ending=ending)}
     out.update(words)
     return out
 
@@ -83,8 +83,8 @@ THEMES = {
                                                "palette": [STONE, ANDESITE, SANDSTONE]}),
     # A wall run varies along the perimeter arc and is constant up a column: a sawn cliff, not a bedded one.
     "wall-run":      theme(fill=STONE, surface=SOIL, wall={"kind": "wallRun", "runs": [
-        {"material": SANDSTONE, "width": 6}, {"material": COBBLE, "width": 3},
-        {"material": ANDESITE, "width": 4}]}),
+        {"material": SANDSTONE, "length": 6}, {"material": COBBLE, "length": 3},
+        {"material": ANDESITE, "length": 4}]}),
 }
 PANELS = [(name, i % 5, i // 5) for i, name in enumerate(THEMES)]
 
@@ -93,7 +93,7 @@ for name, col, row in PANELS:
     x0, z0 = COL_X[col], ROW_Z[row]
     cx, cz = x0 + PANEL_W / 2, z0 + PANEL_D / 2
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": name,
+                   "height": GROUND_TOP, "theme": name,
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     groups.append({"id": name, "name": name, "mirrors": False, "shapeIds": [f"island-{name}"]})
     relief[name] = {"base": PLAIN, "reach": 0, "step": 1, "marks": [], "pushes": [

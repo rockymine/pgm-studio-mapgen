@@ -14,7 +14,7 @@
      "center_z": -0.5,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-0",
      "operation": "add",
@@ -26,7 +26,7 @@
      "center_z": 4.449747468305832,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-1",
      "operation": "add",
@@ -38,7 +38,7 @@
      "center_z": 6.5,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-2",
      "operation": "add",
@@ -50,7 +50,7 @@
      "center_z": 4.449747468305833,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-3",
      "operation": "add",
@@ -62,7 +62,7 @@
      "center_z": -0.49999999999999917,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-4",
      "operation": "add",
@@ -74,7 +74,7 @@
      "center_z": -5.449747468305832,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-5",
      "operation": "add",
@@ -86,7 +86,7 @@
      "center_z": -7.5,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-6",
      "operation": "add",
@@ -98,7 +98,7 @@
      "center_z": -5.449747468305834,
      "radius": 1.3,
      "floor": 9,
-     "base_height": 4,
+     "height": 4,
      "theme": "stones",
      "id": "stones-7",
      "operation": "add",
@@ -137,7 +137,7 @@
      "max_x": -13,
      "max_z": 83,
      "floor": 13,
-     "base_height": 14,
+     "height": 14,
      "theme": "logpost",
      "id": "lookout-legs-0",
      "operation": "add",
@@ -150,7 +150,7 @@
      "max_x": -13,
      "max_z": 87,
      "floor": 13,
-     "base_height": 14,
+     "height": 14,
      "theme": "logpost",
      "id": "lookout-legs-1",
      "operation": "add",
@@ -163,7 +163,7 @@
      "max_x": -9,
      "max_z": 83,
      "floor": 13,
-     "base_height": 14,
+     "height": 14,
      "theme": "logpost",
      "id": "lookout-legs-2",
      "operation": "add",
@@ -176,7 +176,7 @@
      "max_x": -9,
      "max_z": 87,
      "floor": 13,
-     "base_height": 14,
+     "height": 14,
      "theme": "logpost",
      "id": "lookout-legs-3",
      "operation": "add",
@@ -211,7 +211,7 @@
      "max_x": -10,
      "max_z": 86,
      "floor": 21,
-     "base_height": 1,
+     "height": 1,
      "theme": "spruce",
      "id": "lookout-deck-0",
      "operation": "add",
@@ -243,7 +243,7 @@
      "max_x": -8,
      "max_z": 88,
      "floor": 27,
-     "base_height": 1,
+     "height": 1,
      "theme": "spruce",
      "id": "lookout-roof-0",
      "operation": "add",
@@ -276,7 +276,7 @@
      "max_x": -11,
      "max_z": 24,
      "floor": 9,
-     "base_height": 2,
+     "height": 2,
      "theme": "logpost",
      "id": "log-piles-0",
      "operation": "add",
@@ -289,7 +289,7 @@
      "max_x": 14,
      "max_z": 27,
      "floor": 9,
-     "base_height": 2,
+     "height": 2,
      "theme": "logpost",
      "id": "log-piles-1",
      "operation": "add",
@@ -302,7 +302,7 @@
      "max_x": -3,
      "max_z": 33,
      "floor": 9,
-     "base_height": 2,
+     "height": 2,
      "theme": "logpost",
      "id": "log-piles-2",
      "operation": "add",
@@ -315,7 +315,7 @@
      "max_x": 7,
      "max_z": 36,
      "floor": 9,
-     "base_height": 2,
+     "height": 2,
      "theme": "logpost",
      "id": "log-piles-3",
      "operation": "add",
@@ -342,7 +342,7 @@
    "id": "tarn",
    "type": "polygon",
    "operation": "add",
-   "base_height": 9,
+   "height": 9,
    "theme": "tarn",
    "group": "team"
   },
@@ -376,7 +376,7 @@
      66
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "theme": "needles",
    "group": "team"
   },
@@ -402,7 +402,7 @@
      54
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "theme": "needles",
    "group": "team"
   }
@@ -594,12 +594,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -648,7 +648,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -804,12 +804,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -965,7 +965,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {

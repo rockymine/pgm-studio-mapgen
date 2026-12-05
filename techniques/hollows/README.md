@@ -14,14 +14,14 @@ takes the whole island with it when it is stated alone.
 ## The document
 
 Three groups on the `ground` layer, each `mirrors: false`, on a board whose `setup.mirror_mode` is `none`.
-Each plot is a 56×56 rectangle at `base_height` 32; the centres are 64 blocks apart. The ground theme carries
-a `layered` surface on the **`slope`** axis — 0–30° grass over dirt, 30–45° gravel, 45–90° cobble over stone —
+Each plot is a 56×56 rectangle at `height` 32; the centres are 64 blocks apart. The ground theme carries
+a `banded` surface on the **`slope`** axis — 0–30° grass over dirt, 30–45° gravel, 45–90° cobble over stone —
 so the wall each instrument makes paints itself.
 
 | Plot | Group | What states the hollow | Built floor | Built wall |
 |---|---|---|---|---|
 | `push` x −60…−4 | `push` | a push, `amount` −12, `falloff` 6, `crown` 0, over a 36×36 ring | x −50…−15, 36 cells | x −55…−51, `31 29 26 23 21` |
-| `sink` x 4…60 | `sink` | a 36×36 rectangle, `height_mode: "sink"`, `base_height` 12, `skirt` 0 | x 14…49, 36 cells | none — `32` then `20` |
+| `sink` x 4…60 | `sink` | a 36×36 rectangle, `height_mode: "sink"`, `height` 12, `skirt` 0 | x 14…49, 36 cells | none — `32` then `20` |
 | `mark` x 68…124 | `mark` | a `land` area mark at `h` 32 and a `basin` area mark at `h` 20, `bevel` 4 | x 82…109, 28 cells | x 78…81, `30 28 24 22` |
 
 The `push` and `mark` plots each carry a `land` area mark holding their own ground at 32, and the `sink` plot
@@ -73,13 +73,13 @@ cell whatever it is set to. `crown 0` is the only setting the relief read passes
 
 ## A sink is a flat plate, not a landform
 
-**`base_height` on a `sink` shape is the depth in blocks, and the floor is the median ground under the
-footprint minus it.** A `base_height` of 0 still sinks one block. The word is read by the erect pass, which
+**`height` on a `sink` shape is the depth in blocks, and the floor is the median ground under the
+footprint minus it.** A `height` of 0 still sinks one block. The word is read by the erect pass, which
 runs after the relief is solved, so the surrounding ground is untouched and the mouth is exactly the outline
 drawn.
 
 **Unlike the push it is clamped, and the clamp is not the sink shape's own `floor`.** The erect pass writes
-`max(column floor + 1, top)` against the *column's* floor, so `base_height` 31, 32, 40 and 64 all bottom out
+`max(column floor + 1, top)` against the *column's* floor, so `height` 31, 32, 40 and 64 all bottom out
 at y1 on this board, and stating `floor` 10 or 20 on the sink changes nothing.
 
 **A `skirt` on a sink grades inward and is paid for out of the floor.** `skirt` 2 takes 36 cells of floor to
@@ -115,7 +115,7 @@ plot tilted from 40 in the west to 24 in the east and the same hollow asked for 
 | | the floor came out |
 |---|---|
 | `push` amount −12 | falls from 26 at the ring's uphill edge to 14 at its downhill edge — the tilt minus twelve |
-| `sink` base_height 12 | flat at 20 the whole way, the median minus twelve; uphill wall 18 deep, downhill wall 6 |
+| `sink` height 12 | flat at 20 the whole way, the median minus twelve; uphill wall 18 deep, downhill wall 6 |
 | `area` mark h 26 | flat at 26, with the whole tilt around it pulled into the grade that reaches it |
 
 **So a push is a quarry whose floor drains one way, a sink is a pad, and an area mark is a valley floor.**
@@ -161,7 +161,7 @@ area mark holding the land around it.** Twelve blocks down with a 36×36 floor, 
 - **the buildable floor is the ring less one cell each way**, because the outermost floor cells read as face.
 
 **Use a `sink` shape instead wherever the floor has to be one flat plate whatever the ground does** — an
-arena, a loading yard, a pad a building is seated on. `base_height` is the depth, `skirt` is paid for out of
+arena, a loading yard, a pad a building is seated on. `height` is the depth, `skirt` is paid for out of
 the floor, and the erect pass runs after the solve so nothing can feed back into it.
 
 **Do not reach for an `area` mark to make a pit.** It states a height for the ground to arrive at, which is a

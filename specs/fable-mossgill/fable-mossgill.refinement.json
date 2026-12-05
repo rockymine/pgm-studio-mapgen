@@ -133,7 +133,7 @@
     ]
    ],
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "theme": "bed"
   },
   {
@@ -208,7 +208,7 @@
    "stroke_edge": "solid",
    "stroke_seed": 11,
    "floor": 19,
-   "base_height": 3,
+   "height": 3,
    "skirt": 0,
    "relief_scope": "exclude",
    "theme": "quay",
@@ -286,7 +286,7 @@
    "stroke_edge": "solid",
    "stroke_seed": 12,
    "floor": 19,
-   "base_height": 3,
+   "height": 3,
    "skirt": 0,
    "relief_scope": "exclude",
    "theme": "quay",
@@ -324,7 +324,7 @@
    "stroke_edge": "solid",
    "stroke_seed": 13,
    "floor": 8,
-   "base_height": 7,
+   "height": 7,
    "skirt": 0,
    "relief_scope": "exclude",
    "theme": "quay",
@@ -348,7 +348,7 @@
      "min_z": -8,
      "max_z": 8,
      "floor": 15,
-     "base_height": 1,
+     "height": 1,
      "height_mode": "level",
      "skirt": 0,
      "relief_scope": "exclude",
@@ -365,7 +365,7 @@
      "min_z": -8,
      "max_z": 8,
      "floor": 15,
-     "base_height": 2,
+     "height": 2,
      "height_mode": "level",
      "skirt": 0,
      "relief_scope": "exclude",
@@ -382,7 +382,7 @@
      "min_z": -8,
      "max_z": 8,
      "floor": 15,
-     "base_height": 2,
+     "height": 2,
      "height_mode": "level",
      "skirt": 0,
      "relief_scope": "exclude",
@@ -771,7 +771,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1188,7 +1188,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1605,7 +1605,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2017,7 +2017,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2429,7 +2429,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [

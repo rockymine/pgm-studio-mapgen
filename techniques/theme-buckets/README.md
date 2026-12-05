@@ -37,7 +37,7 @@ switched off by `enabled: false` on its band, or by `wallEnabled: false`.
   "rimEdges": "void",
   "rim":     {"enabled": true, "depth": 1, "material": {"kind": "solid", "id": 4}},
   "surface": {"enabled": true, "depth": 3,
-              "material": {"kind": "layered", "axis": "depth", "stack": {"ending": "repeat", "bands": [
+              "material": {"kind": "banded", "axis": "depth", "stack": {"ending": "repeat", "bands": [
                  {"thickness": 1, "material": {"kind": "solid", "id": 2}},
                  {"thickness": 2, "material": {"kind": "solid", "id": 3}}]}}},
   "wallEnabled": true, "wallOnTerrainFaces": true,

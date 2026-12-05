@@ -106,7 +106,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "barrow-heath"
      },
      {
@@ -156,7 +156,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "relief_scope": "hold",
       "theme": "barrow-fold"
      },
@@ -191,7 +191,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "relief_scope": "hold",
       "theme": "barrow-hold"
      },
@@ -234,7 +234,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "height_mode": "raise",
       "skirt": 3,
       "anchor_heights": [
@@ -272,7 +272,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "height_mode": "level",
       "skirt": 0,
       "anchor_heights": [
@@ -330,7 +330,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 100
+      "height": 100
      }
     ],
     "groups": [
@@ -370,8 +370,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -413,14 +413,14 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -461,7 +461,7 @@
       },
       "thickness": 4
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -488,8 +488,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -531,7 +531,7 @@
        },
        "thickness": 1
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 2,
     "enabled": true
@@ -545,7 +545,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -553,7 +553,7 @@
        "id": 98,
        "data": 1
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -561,7 +561,7 @@
        "id": 98,
        "data": 2
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -569,7 +569,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -577,7 +577,7 @@
        "id": 98,
        "data": 3
       },
-      "width": 1
+      "length": 1
      }
     ]
    },
@@ -606,8 +606,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "solid",
@@ -624,7 +624,7 @@
        },
        "thickness": 1
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 2,
     "enabled": true
@@ -639,7 +639,7 @@
        "id": 1,
        "data": 6
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -647,7 +647,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -655,7 +655,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 1
+      "length": 1
      }
     ]
    },
@@ -684,8 +684,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -735,14 +735,14 @@
        },
        "thickness": 1
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -791,7 +791,7 @@
       },
       "thickness": 4
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {

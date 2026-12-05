@@ -44,7 +44,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "handOver",
@@ -52,7 +52,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -80,7 +80,7 @@
        {
         "thickness": 16,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -404,7 +404,7 @@
    "keepClear": true,
    "group": "team",
    "floor": 0,
-   "base_height": 20,
+   "height": 20,
    "material": {
     "kind": "cell",
     "seed": 26,
@@ -3355,7 +3355,7 @@
     "coverage": 1.0,
     "claimsGround": false,
     "pave": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "handOver",

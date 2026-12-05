@@ -73,7 +73,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": band_stack}
+    out = {"kind": "banded", "axis": axis, "stack": band_stack}
     if beyond is not None:
         out["beyond"] = beyond
     return out
@@ -97,7 +97,7 @@ def voronoi(seed, cell_size, bands):
 def wall_run(*pairs):
     """Stripes wrapping the outer perimeter, each so many arc cells wide and constant up a column —
     so on a face they stand vertical. What a saw leaves, rather than what weather does."""
-    return {"kind": "wallRun", "runs": [{"material": m, "width": w} for m, w in pairs]}
+    return {"kind": "wallRun", "runs": [{"material": m, "length": w} for m, w in pairs]}
 
 
 STONE = solid(1, 0)
@@ -170,7 +170,7 @@ def sid(prefix):
 def rect(prefix, x0, z0, x1, z1, theme_key, floor=0, height=LAND_H, scope=None):
     shape = {"id": sid(prefix), "type": "rectangle", "operation": "add",
              "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-             "floor": floor, "base_height": height, "theme": theme_key}
+             "floor": floor, "height": height, "theme": theme_key}
     if scope:
         shape["relief_scope"] = scope
     return shape
@@ -179,7 +179,7 @@ def rect(prefix, x0, z0, x1, z1, theme_key, floor=0, height=LAND_H, scope=None):
 def circle(prefix, cx, cz, radius, theme_key, floor=0, height=LAND_H, scope=None):
     shape = {"id": sid(prefix), "type": "circle", "operation": "add",
              "center_x": cx, "center_z": cz, "radius": radius,
-             "floor": floor, "base_height": height, "theme": theme_key}
+             "floor": floor, "height": height, "theme": theme_key}
     if scope:
         shape["relief_scope"] = scope
     return shape

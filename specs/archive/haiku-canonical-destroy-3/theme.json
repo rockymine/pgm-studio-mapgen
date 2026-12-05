@@ -13,11 +13,11 @@
     "enabled": true
   },
   "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
       { "material": { "kind": "solid", "id": 98, "data": 0 }, "thickness": 3 },
       { "material": { "kind": "solid", "id": 1, "data": 0 }, "thickness": 8 }
-    ]
+    ],"ending":"hold"}
   },
   "wallEnabled": true,
   "fill": { "kind": "solid", "id": 1, "data": 0 }

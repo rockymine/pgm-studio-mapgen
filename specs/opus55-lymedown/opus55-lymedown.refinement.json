@@ -402,7 +402,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": false,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": 1,
     "stack": {
@@ -555,7 +555,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -563,7 +563,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -605,7 +605,7 @@
        {
         "thickness": 8,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -735,7 +735,7 @@
        {
         "thickness": 60,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",

@@ -135,7 +135,7 @@ def mottle(seed, scale, *stops):
 
 def depth_stack(*bands):
     """A depth stack: what a column is made of downward from its own top."""
-    return {"kind": "layered",
+    return {"kind": "banded",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -148,7 +148,7 @@ def by_slope(*bands):
     The cuts are read off `GET .../incline?format=text`, which answers how much ground stands in each ten
     degrees: 49% under 10, 15% in the teens, 15% in the twenties, 7% in the thirties and 14% at 40 or
     steeper. So the moor takes everything under 14, the shoulder the run to 32, and the crag the rest."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -176,14 +176,14 @@ def theme():
                     "enabled": True},
         # The riser the edge exposes, as bedded gritstone: a board whose faces are one flat material
         # reads as a cut rather than as rock.
-        "wall": {"kind": "wallRun", "runs": [{"width": 5, "material": {"kind": "layered", "layers": [
+        "wall": {"kind": "wallRun", "runs": [{"length": 5, "material": {"kind": "banded", "stack": {"bands": [
             {"material": solid(1), "thickness": 3},
             {"material": solid(1, 5), "thickness": 1},
             {"material": solid(4), "thickness": 2},
             {"material": solid(1), "thickness": 4},
             {"material": solid(13), "thickness": 1},
             {"material": solid(1, 5), "thickness": 2},
-        ]}}]},
+        ], "ending": "hold"}}}]},
         "wallEnabled": True,
         # Not 1:0: a column read has to say which theme filled it, and every board painting plain stone
         # answers the same thing whatever laid it.

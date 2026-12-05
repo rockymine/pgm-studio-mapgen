@@ -13,7 +13,7 @@ five panels that carry it, so the read returns the same skirt, 0.55, and the sam
 ## The document
 
 Six groups on the `ground` layer, each `mirrors: false`, on a board whose `setup.mirror_mode` is `none`.
-Every panel is a 120×96 rectangle at `base_height` 60.
+Every panel is a 120×96 rectangle at `height` 60.
 
 | panel | states | what it built |
 |---|---|---|

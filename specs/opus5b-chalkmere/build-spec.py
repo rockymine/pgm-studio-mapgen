@@ -163,7 +163,7 @@ def band(thickness, material):
 
 def stack(axis, bands):
     """A layered material: `bands` read along `axis`, the last carried on for good."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=bands))
 
 
 def soil(top, under, depth=2):
@@ -228,13 +228,13 @@ yard_theme = kit.TerrainTheme(
 # ---------------------------------------------------------------- the shapes
 #
 # Two patches on the ground layer, each stating the compiled down's own
-# base_height so it forms the surface of the cells it covers, and one made
+# height so it forms the surface of the cells it covers, and one made
 # layer: the dry-stone wall that encloses the steading yard, drawn as a
 # polyline so it flows rather than turning square corners.
 
 # The compile emits one shape per surface: down-9 for the board and down-19 for
 # the back band. A patch owns the paint on a cell only where its own drawn top
-# equals the tallest drawn top there, so each of the two states the base_height
+# equals the tallest drawn top there, so each of the two states the height
 # of the ground it lies on. The first cut stated 10 for both and the yard
 # painted 100 cells of the 480 it covers.
 DOWN_LOW, DOWN_HIGH = 9, 19
@@ -242,13 +242,13 @@ DOWN_LOW, DOWN_HIGH = 9, 19
 add_shapes = [
     # radius 13 round (-16, 46), every radius up to 22% off
     kit.SketchShape(id="combe-floor", type="polygon", operation="add",
-                    floor=0, base_height=DOWN_LOW, theme="combe", vertices=[
+                    floor=0, height=DOWN_LOW, theme="combe", vertices=[
         [-4.78, 46.0], [-3.65, 52.48], [-8.67, 56.62], [-14.43, 58.94], [-20.14, 56.91], [-24.33, 53.38],
         [-30.08, 49.47], [-26.87, 43.32], [-25.02, 38.01], [-21.41, 31.75], [-14.72, 35.49], [-8.27, 34.8],
         [-2.69, 39.01]]),
     # the rectangle x -20..10, z 90..106, every point moved up to 2 blocks along each axis
     kit.SketchShape(id="steading-yard", type="polygon", operation="add",
-                    floor=0, base_height=DOWN_HIGH, theme="yard", vertices=[
+                    floor=0, height=DOWN_HIGH, theme="yard", vertices=[
         [-20.5, 88.69], [-13.96, 88.88], [-4.83, 91.8], [2.79, 91.49], [10.29, 89.15], [11.64, 94.77],
         [11.93, 97.33], [8.8, 101.95], [8.97, 105.87], [0.63, 104.67], [-4.47, 106.64], [-12.28, 106.66],
         [-18.73, 105.58], [-20.99, 100.66], [-21.59, 97.08], [-21.64, 95.03]]),
@@ -271,12 +271,12 @@ yard_wall = kit.AddedLayer(
         # thing and the stamped room hold the same courses: the rasterizer lays
         # one and the stamper writes the other, and neither reads the other.
         kit.SketchShape(id="yard-wall-west", type="polyline", operation="add",
-                        floor=19, base_height=2, radius=1.0,
+                        floor=19, height=2, radius=1.0,
                         stroke_edge="solid", keepClear=True,
                         material=cells(4151, 4, 2, [solid(4, 0), FLINT]),
                         vertices=[[-19, 91], [-20, 97], [-18, 103], [-13, 106]]),
         kit.SketchShape(id="yard-wall-east", type="polyline", operation="add",
-                        floor=19, base_height=2, radius=1.0,
+                        floor=19, height=2, radius=1.0,
                         stroke_edge="solid", keepClear=True,
                         material=cells(4151, 4, 2, [solid(4, 0), FLINT]),
                         vertices=[[3, 107], [8, 104], [11, 98], [10, 92]]),

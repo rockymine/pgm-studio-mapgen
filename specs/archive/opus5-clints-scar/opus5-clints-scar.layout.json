@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 22,
+      "height": 22,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -107,7 +107,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 46,
+      "height": 46,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -138,7 +138,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 46,
+      "height": 46,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -171,7 +171,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -216,14 +216,14 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -261,7 +261,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -335,8 +335,8 @@
     "runs": [
      {
       "material": {
-       "kind": "layered",
-       "layers": [
+       "kind": "banded",
+       "stack": {"bands":[
         {
          "material": {
           "kind": "solid",
@@ -385,9 +385,9 @@
          },
          "thickness": 2
         }
-       ]
+       ],"ending":"hold"}
       },
-      "width": 6
+      "length": 6
      }
     ]
    },

@@ -11,7 +11,7 @@ each shelf into the wadi, and the wadi floor is the only ground both teams share
 
 **The idea this board is for: a mesa's strata live in the `wall` bucket, because a mesa is a cliff.**
 There is no material that bands by world height, and there does not need to be one: the wall bucket's
-`layered` stack is read by depth **from the top of the face it is painting**, so on a board whose
+`banded` stack is read by depth **from the top of the face it is painting**, so on a board whose
 drops all start from one shelf, banding by depth *is* banding by altitude. One `STRATA` stack is the
 wall material of every theme here, so every cut face on the board — the bluff, the ramp's sides, the
 channel's bank — reads as the same rock in the same order, and nothing else on the board does.
@@ -59,7 +59,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": band_stack}
+    out = {"kind": "banded", "axis": axis, "stack": band_stack}
     if beyond is not None:
         out["beyond"] = beyond
     return out
@@ -158,7 +158,7 @@ def sid(prefix):
 def rect(prefix, x0, z0, x1, z1, theme_key, floor=0, height=LAND_H):
     return {"id": sid(prefix), "type": "rectangle", "operation": "add",
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-            "floor": floor, "base_height": height, "theme": theme_key}
+            "floor": floor, "height": height, "theme": theme_key}
 
 
 # Paint scopes only: the relief has already solved every height, so a shape added here changes which

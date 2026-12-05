@@ -38,7 +38,7 @@ def isle(name):
 def rect(shape_id, bounds, floor, height, operation="add", override=False, material=None):
     x0, x1, z0, z1 = bounds
     drawn = {"id": shape_id, "type": "rectangle", "operation": operation,
-             "floor": round(floor), "base_height": round(height),
+             "floor": round(floor), "height": round(height),
              "min_x": round(x0), "max_x": round(x1), "min_z": round(z0), "max_z": round(z1)}
     if override:
         drawn["override"] = True

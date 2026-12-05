@@ -11,7 +11,7 @@ nothing else, which is the point: the look is held fixed so the layout can be re
     python3 specs/band-suite/build-suite.py          # writes specs/opus5-<slug>/ for each board
     tools/drive.py specs/opus5-quernstone "Quernstone"
 
-The ground is finished by its **angle** rather than its height: one `layered` material on the
+The ground is finished by its **angle** rather than its height: one `banded` material on the
 `slope` axis, so the same stack finishes the flat, the shoulder and the face of a hill. Relief is
 deliberately light — a low grain plus a handful of point marks seated on the plan's own pieces and
 mirrored through the board's symmetry, so both halves read alike and no mark lands off its ground.
@@ -80,7 +80,7 @@ def solid(block, data=0):
 
 def depth_stack(*courses):
     """A depth stack: the top course, then what lies under it, handing over to stone below."""
-    return {"kind": "layered", "axis": "depth", "beyond": solid(1),
+    return {"kind": "banded", "axis": "depth", "beyond": solid(1),
             "stack": {"ending": "handOver",
                       "bands": [{"thickness": t, "material": m} for t, m in courses]}}
 
@@ -93,7 +93,7 @@ def moor_surface():
     The cuts are read off `GET …/incline`, which answers how much ground stands in each ten degrees.
     A composed board is flat ground with marks pushed into it, so most of it sits under ten and the
     bands are cut low: the turf ends where the mark shoulders begin."""
-    return {"kind": "layered", "axis": "slope", "beyond": solid(1),
+    return {"kind": "banded", "axis": "slope", "beyond": solid(1),
             "stack": {"ending": "repeat", "bands": [
                 # the flat and the gentle roll: turf over two of dirt
                 {"thickness": 12, "material": depth_stack((1, solid(2)), (2, solid(3)))},

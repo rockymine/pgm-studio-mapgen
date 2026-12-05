@@ -8,13 +8,13 @@ than a pair, and 1,332 shapes in this repository's `specs/` state both. Open the
 
 **Every panel carries the same hillside and the same piece in the same place, so the difference between two
 panels is the words on the piece.** The relief falls 26 at the north edge to 10 at the south over a 96×76
-island; the piece is a 34×26 rectangle in the middle stating `base_height` 24. Row 1 is the four scopes, row
+island; the piece is a 34×26 rectangle in the middle stating `height` 24. Row 1 is the four scopes, row
 2 the three skirts and the one panel that states both fields.
 
 ## The document
 
 Eight groups on the `ground` layer, each `mirrors: false`. Each group holds two shapes — the island at
-`base_height` 44 and the piece at 24 — and a relief of two `area` marks, `brae` at 26 along the north edge and
+`height` 44 and the piece at 24 — and a relief of two `area` marks, `brae` at 26 along the north edge and
 `strand` at 10 along the south, neither with a `bevel`.
 
 | panel | the words on the piece | what it built |
@@ -22,14 +22,14 @@ Eight groups on the `ground` layer, each `mirrors: false`. Each group holds two 
 | `inherit` | none | the hillside, untouched — the piece leaves no trace at all |
 | `hold` | `relief_scope: "hold"` | a shelf held at **24** across 30 cells, the land re-graded to arrive at it |
 | `follow` | `relief_scope: "follow"` | a pad at **18**, which is nothing the document states |
-| `exclude` | `relief_scope: "exclude"` | a plinth at **44**, which is the *island's* `base_height` |
+| `exclude` | `relief_scope: "exclude"` | a plinth at **44**, which is the *island's* `height` |
 | `sheer` | `height_mode: "level"`, `skirt: 0` | a plate at 24, 26 cells of it, with a ten-block drop off its south edge |
 | `skirt-6` | the same, `skirt: 6` | 15 cells of plate, eased into the hill either side |
 | `skirt-14` | the same, `skirt: 14` | **2 cells** of plate — the skirt ate it |
 | `both-words` | `height_mode` **and** `relief_scope: "hold"` | identical to `sheer`, in all 7,296 columns |
 
 ```json
-{"id": "piece", "type": "rectangle", "operation": "add", "floor": 0, "base_height": 24,
+{"id": "piece", "type": "rectangle", "operation": "add", "floor": 0, "height": 24,
  "theme": "moor", "min_x": -17, "min_z": -13, "max_x": 17, "max_z": 13,
  "relief_scope": "hold"}
 ```
@@ -37,7 +37,7 @@ Eight groups on the `ground` layer, each `mirrors: false`. Each group holds two 
 ## The four scopes, and what each of them actually pins
 
 **A shape with no word is a footprint and nothing else.** The `inherit` panel's profile is the bare
-hillside, 26 down to 10 without a step in it: the piece stated `base_height` 24 and the island stated 44, the
+hillside, 26 down to 10 without a step in it: the piece stated `height` 24 and the island stated 44, the
 taller add won every column, and the relief ran through the footprint as if it were not drawn.
 
 **`hold` pins the height the shape states and the surrounding field is solved knowing where it has to
@@ -51,7 +51,7 @@ footprint on every edge and takes the **median**, then pins that as a rigid mark
 around a `follow` shape is re-graded exactly as `hold`'s is, and the only difference is who chose the height.
 
 **`exclude` keeps the raw column, and the raw column is not the excluded shape's.** The piece states 24 and
-the plinth came out at **44** — the island's `base_height`, because the taller add still wins the column and
+the plinth came out at **44** — the island's `height`, because the taller add still wins the column and
 `exclude` only says the *relief* may not answer for it. Rebuilt with the island at 30, the plinth reads 30.
 A shape wanting a plinth at its own height has to be the tallest add over its cells, or say `height_mode`.
 
@@ -112,7 +112,7 @@ stand in the terrain, and take a `height_mode` with a `skirt`.
 ```json
 "a shelf the valley runs up to":   {"relief_scope": "hold"}
 "a floor that keeps level wherever the land puts it": {"relief_scope": "follow"}
-"a citadel on its own plinth":     {"relief_scope": "exclude", "base_height": <taller than the island>}
+"a citadel on its own plinth":     {"relief_scope": "exclude", "height": <taller than the island>}
 "a built plate":                   {"height_mode": "level", "skirt": 0}
 "an outcrop belonging to the terrain": {"height_mode": "level", "skirt": <at or over the lift>}
 ```

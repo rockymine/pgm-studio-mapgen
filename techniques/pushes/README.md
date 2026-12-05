@@ -13,7 +13,7 @@ own middle, and `amounts` one lift per position round the ring in place of the s
 ## The document
 
 Eight groups on the `ground` layer, each `mirrors: false`, on a board whose `setup.mirror_mode` is `none`.
-Each panel is a 96×76 rectangle at `base_height` 52, and every relief states `base: 8`, `reach: 0` and no
+Each panel is a 96×76 rectangle at `height` 52, and every relief states `base: 8`, `reach: 0` and no
 marks at all — so the ground each push rises out of is a plain at 8 and nothing but the push is speaking.
 
 | panel | what it states | what it built |
@@ -120,7 +120,7 @@ read here at all.
 ## What the slope axis makes of them
 
 **The ground is finished by its angle, so every push paints its own skirt without the theme knowing a push
-exists.** One `layered` surface on the `slope` axis — grass to 15°, coarse dirt to 40°, a cell of stone and
+exists.** One `banded` surface on the `slope` axis — grass to 15°, coarse dirt to 40°, a cell of stone and
 cobble beyond — puts turf on every flat top, scree on the `stack`'s terraced flanks, and rock on the
 `plateau`'s and `disagree`'s banks. `census.txt` reports all four blocks under one theme.
 

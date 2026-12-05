@@ -15,9 +15,9 @@ SBRICK, PLANK_S, LOG_S, PLANK_D = solid(98), solid(5, 1), solid(17, 1), solid(5,
 def cell(pal, size, seed, rise=0, jitter=40):
     return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": 2, "palette": pal, "rise": rise}
 def depth(*bands):
-    return {"kind": "layered", "axis": "depth", "stack": {"ending": "repeat", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
+    return {"kind": "banded", "axis": "depth", "stack": {"ending": "repeat", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
 def slope(*bands):
-    return {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
+    return {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": a, "thickness": t} for a, t in bands]}}
 ROCK = cell([STONE, ANDESITE], 9, 31, rise=3)
 CLIFF = depth((DIRT, 1), (ROCK, 40))
 def theme(surface, surface_depth, wall, fill):
@@ -80,13 +80,13 @@ RELIEF = {"team": {
 # the ice is paint on the pan the relief cut: a one-course add, so it can never lower what it lies on
 # the tarn is the sheet itself: a flat plate cut through the field at its own level, so the pan is its
 # footprint, its one-block face is the shore, and the ice is its own paint
-BROOK = {"id": "brook", "type": "polyline", "operation": "add", "floor": 0, "base_height": 11,
+BROOK = {"id": "brook", "type": "polyline", "operation": "add", "floor": 0, "height": 11,
          "height_mode": "level", "skirt": 0, "theme": "tarn", "radius": 1.5, "stroke_edge": "rough", "stroke_seed": 3,
          "vertices": [[-16, -25], [-25, -21], [-34, -17], [-42, -13], [-50, -11]]}
 CRAG = {"id": "crag", "type": "polygon", "operation": "add", "theme": "snow",
-        "floor": 0, "base_height": 20, "height_mode": "level", "skirt": 6,
+        "floor": 0, "height": 20, "height_mode": "level", "skirt": 6,
         "vertices": [[24, -12], [36, -11], [42, -17], [40, -25], [30, -27], [22, -21]]}
-ICE_SHEET = {"id": "ice-sheet", "type": "polygon", "operation": "add", "floor": 0, "base_height": 11,
+ICE_SHEET = {"id": "ice-sheet", "type": "polygon", "operation": "add", "floor": 0, "height": 11,
              "height_mode": "level", "skirt": 0, "theme": "tarn", "vertices": TARN}
 
 def storey(clear, wall_bands, post, windows):
@@ -155,7 +155,7 @@ def post(route, body):
     return json.load(urllib.request.urlopen(req))
 compiled = post("/plan/compile", plan)["layout"]
 shapes = {s["id"]: s for lay in compiled["layers"] for s in lay["layout"]["shapes"] if s.get("vertices")}
-head_id = next(sid for sid, s in shapes.items() if s.get("base_height") == 18)
+head_id = next(sid for sid, s in shapes.items() if s.get("height") == 18)
 def edits(shape_id, wanted):
     ring = [list(v) for v in shapes[shape_id]["vertices"]]
     ops = []

@@ -10,7 +10,7 @@ forecourt, houses on two raised garden terraces, and the S-Bahn running out of a
 under the whole quarter, up a ramp in an open cutting and away over the bridge.
 
 **Angular on purpose.** The board carries **no relief at all**. Every height on it is a stated one --
-the plan's per-piece `surface`, an authored shape's `base_height`, a ramp's `anchor_heights` -- so
+the plan's per-piece `surface`, an authored shape's `height`, a ramp's `anchor_heights` -- so
 every face is sheer and every floor is flat, which is what a city block looks like from above and what
 minuyo's boards look like from the ground. It also makes every surface height known at authoring time,
 which is what lets a 5x3 car state an absolute floor and land on the tarmac rather than in it.
@@ -96,7 +96,7 @@ def turf(top, *under):
     with grass under it. One course of it at the top of a layered stack is what turf is."""
     bands = [{"material": top, "thickness": 1}]
     bands += [{"material": solid(b), "thickness": t} for b, t in under]
-    return {"kind": "layered", "axis": "depth", "beyond": solid(under[-1][0]),
+    return {"kind": "banded", "axis": "depth", "beyond": solid(under[-1][0]),
             "stack": {"ending": "handOver", "bands": bands}}
 
 
@@ -104,7 +104,7 @@ def face(*bands, beyond):
     """A wall bucket banded by depth from the top of the face. `DepthFromTop` counts down the cut, so
     on a board whose drops all start at one shelf, banding by depth is banding by altitude: three
     courses of brick coping over two of stone brick over the rock, all the way down."""
-    return {"kind": "layered", "axis": "depth", "beyond": solid(beyond),
+    return {"kind": "banded", "axis": "depth", "beyond": solid(beyond),
             "stack": {"ending": "handOver",
                       "bands": [{"material": solid(b), "thickness": t}
                                 for b, t in zip(bands[::2], bands[1::2])]}}
@@ -236,7 +236,7 @@ def rect(sid, x0, x1, z0, z1, *, paint=None, floor=0, height=None, override=Fals
     the tarmac."""
     shape = {"id": sid, "type": "rectangle", "operation": "add",
              "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-             "floor": floor, "base_height": 1 if height is None else height}
+             "floor": floor, "height": 1 if height is None else height}
     if override:
         # SK14: an override add states how its top is decided, or a relief takes it away. This board
         # has no relief and states them anyway -- the shape means a sheer face at a stated level.
@@ -268,7 +268,7 @@ def lid(sid, x0, x1, z0, z1, paint, floor=0, height=None):
     A `floor` of LID_H puts a course on top of the deck rather than in it."""
     LID_SHAPES.append({"id": sid, "type": "rectangle", "operation": "add",
                        "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-                       "floor": floor, "base_height": (LID_H if height is None else height),
+                       "floor": floor, "height": (LID_H if height is None else height),
                        "theme": paint, "keepClear": height is not None})
 
 

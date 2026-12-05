@@ -13,7 +13,7 @@ def by_height(*bands, start=8):
     """A stack pinned to world Y from `start`, so every mass that states it lands its bands at the same
     heights. The last band claims everything past the stack, so a cycle is written out band by band."""
     stack = {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}
-    return {"kind": "layered", "axis": "height", "from": start, "stack": stack}
+    return {"kind": "banded", "axis": "height", "from": start, "stack": stack}
 
 
 def theme(wall, rim, surface, fill):
@@ -30,14 +30,14 @@ def one(material):
 
 def rect(shape_id, x0, z0, x1, z1, floor=0, height=1, theme="facade", **words):
     """A rectangle over the cells x0..x1, z0..z1 inclusive."""
-    out = {"id": shape_id, "type": "rectangle", "operation": "add", "floor": floor, "base_height": height,
+    out = {"id": shape_id, "type": "rectangle", "operation": "add", "floor": floor, "height": height,
            "min_x": x0, "min_z": z0, "max_x": x1 + 1, "max_z": z1 + 1, "theme": theme}
     out.update(words)
     return out
 
 
 def disc(shape_id, cx, cz, radius, floor=0, height=1, theme="tank", **words):
-    out = {"id": shape_id, "type": "circle", "operation": "add", "floor": floor, "base_height": height,
+    out = {"id": shape_id, "type": "circle", "operation": "add", "floor": floor, "height": height,
            "center_x": cx, "center_z": cz, "radius": radius, "theme": theme}
     out.update(words)
     return out
@@ -65,7 +65,7 @@ def ring(cx, cz, outer, inner, gap=None, points=64):
 
 
 def polygon(shape_id, vertices, floor=0, height=1, theme="dome"):
-    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": floor, "base_height": height,
+    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": floor, "height": height,
             "vertices": vertices, "theme": theme}
 
 

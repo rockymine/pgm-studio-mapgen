@@ -10,7 +10,7 @@ def solid(i, d=0):
 
 def layered(bands, axis="depth", ending="repeat"):
     stack = {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
-    return {"kind": "layered", "axis": axis, "stack": stack}
+    return {"kind": "banded", "axis": axis, "stack": stack}
 
 GRASS, DIRT, STONE, ANDESITE = solid(2, 0), solid(3, 0), solid(1, 0), solid(1, 5)
 COARSE = solid(3, 1)
@@ -110,7 +110,7 @@ themes = {
 
 addShapes = [
     {"id": "stone-tower", "type": "polygon", "operation": "add",
-     "floor": 0, "base_height": MON_Y, "theme": "stone",
+     "floor": 0, "height": MON_Y, "theme": "stone",
      "vertices": [[-20, -20], [20, -20], [20, 20], [-20, 20]]}
 ]
 

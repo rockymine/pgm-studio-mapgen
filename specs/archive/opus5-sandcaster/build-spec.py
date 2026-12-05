@@ -69,7 +69,7 @@ def band(material, thickness):
 
 
 def layered(bands, beyond=None, axis="depth"):
-    return {"kind": "layered", "axis": axis, "beyond": beyond or STONE,
+    return {"kind": "banded", "axis": axis, "beyond": beyond or STONE,
             "stack": {"ending": "handOver", "bands": bands}}
 
 
@@ -324,7 +324,7 @@ def blob(pid, cx, cz, rx, rz, theme, lobes=7, twist=0.0):
     can never lower the ground it is painted on.
 
     It is deliberately NOT an override-add. An override-add overwrites the column outright, and a
-    shape with no `base_height` rasterizes to a single course at floor 0 (`HeightFn`: `BaseHeight ??
+    shape with no `height` rasterizes to a single course at floor 0 (`HeightFn`: `Height ??
     1`); the relief normally repairs that by writing the solved surface back over the cell, but only
     where the cell is in a solved footprint. Over ground a `relief_scope: "exclude"` shape owns —
     the lid over the workings, here — there is no field to repair it with, and the stroke reads as a
@@ -335,7 +335,7 @@ def blob(pid, cx, cz, rx, rz, theme, lobes=7, twist=0.0):
         wobble = 0.78 + 0.22 * math.sin(a * 3 + twist * 2)
         verts.append([round(cx + rx * wobble * math.cos(a), 1),
                       round(cz + rz * wobble * math.sin(a), 1)])
-    return poly(pid, verts, theme, override=False, base_height=1)
+    return poly(pid, verts, theme, override=False, height=1)
 
 
 def erect(pid, cx, cz, rx, rz, tops, theme, skirt=3, lobes=6, twist=0.0):
@@ -349,7 +349,7 @@ def erect(pid, cx, cz, rx, rz, tops, theme, skirt=3, lobes=6, twist=0.0):
         verts.append([round(cx + rx * wobble * math.cos(a), 1),
                       round(cz + rz * wobble * math.sin(a), 1)])
     return poly(pid, verts, theme, height_mode="raise", skirt=skirt,
-                base_height=max(tops), anchor_heights=[tops[i % len(tops)] for i in range(lobes)])
+                height=max(tops), anchor_heights=[tops[i % len(tops)] for i in range(lobes)])
 
 
 # ── the relief ────────────────────────────────────────────────────────────────────────────────
@@ -510,7 +510,7 @@ WELLS = (86, 116)                   # two light wells: the only daylight down th
 def under_layer():
     S, W = [], -45                                  # W: the outer face of the west wall
     def slab(pid, x0, z0, x1, z1, h, th):
-        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, base_height=h))
+        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, height=h))
 
     # the floor, drawn around the pool and around the cistern's own sunk sill
     slab("u-cor-s", COR_X0, COR_Z0, COR_X1, POOL_Z0, U_H, "corridor")
@@ -536,7 +536,7 @@ def under_layer():
     # the walls. West is broken by the bays, east is unbroken, and both stop at y15 where the lid's
     # underside begins — eight courses of headroom over the floor.
     def wall(pid, x0, z0, x1, z1, th="corridor-wall"):
-        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, base_height=U_WALL_H))
+        S.append(rect(pid, x0, z0, x1, z1, th, floor=U_FLOOR, height=U_WALL_H))
     edges = [COR_Z0 - 2] + [v for z in BAYS for v in (z, z + 5)] + [COR_Z1 + 2]
     for i in range(0, len(edges) - 1, 2):
         wall(f"u-ww-{i}", W, edges[i], COR_X0, edges[i + 1])
@@ -561,11 +561,11 @@ def under_layer():
     # of one course a cell builds as treads of two, so the run is over twice the rise on both.
     S.append(poly("u-ramp-s", [[COR_X0 + 1, 36], [COR_X1 - 1, 36],
                                [COR_X1 - 1, COR_Z0], [COR_X0 + 1, COR_Z0]],
-                  "corridor", floor=U_FLOOR, base_height=Y_REEF,
+                  "corridor", floor=U_FLOOR, height=Y_REEF,
                   anchor_heights=[Y_REEF, Y_REEF, U_H, U_H]))
     S.append(poly("u-ramp-n", [[COR_X0 + 1, COR_Z1], [COR_X1 - 1, COR_Z1],
                                [COR_X1 - 1, 175], [COR_X0 + 1, 175]],
-                  "corridor", floor=U_FLOOR, base_height=Y_HOLT,
+                  "corridor", floor=U_FLOOR, height=Y_HOLT,
                   anchor_heights=[U_H, U_H, Y_HOLT, Y_HOLT]))
     # No cheek walls beside the ramps. The cutting is exactly the ramp's own width, so its sides are
     # the reef's own rock; a wall drawn there would stand *inside* solid ground, which is what
@@ -580,7 +580,7 @@ def lid_and_cuttings():
     # the lid, drawn as four rectangles round the north cutting's mouth so the ramp has somewhere
     # to arrive; `relief_scope: exclude` keeps it out of the island's solve at exactly y22.
     out.append(rect("lid", LID_X0, LID_Z0, LID_X1, LID_Z1, "reef",
-                    floor=LID_FLOOR, base_height=LID_H, relief_scope="exclude"))
+                    floor=LID_FLOOR, height=LID_H, relief_scope="exclude"))
     # The two cuttings: the ground is taken out entirely, so the ramp under it IS the ground. Each
     # stops one block short of its ramp's own high end — a subtract that runs past the ramp leaves a
     # gap of pure void between the surface and the top of the way down, and the way down then

@@ -7,7 +7,7 @@ green with a stone-built hamlet behind it and an old rock-cut cistern under the 
 from a sunken court at the strait and by a stepped cutting beside the green.
 
 Every coordinate below is team red's (x < 0); the plan is rot_180 and the studio fans the rest. Every height
-is a column height, as `base_height` states one: the top block is one lower.
+is a column height, as `height` states one: the top block is one lower.
 """
 import json
 import math
@@ -159,10 +159,10 @@ def outline_ops():
 
 
 # ── the cistern: floors on a storey under the ground, roofs in the ground's own group ───────────
-def rect_shape(sid, box, base_height, **extra):
+def rect_shape(sid, box, height, **extra):
     x0, z0, x1, z1 = box
     return {"id": sid, "type": "rectangle", "operation": "add", "min_x": x0, "min_z": z0, "max_x": x1,
-            "max_z": z1, "floor": 0, "base_height": base_height, **extra}
+            "max_z": z1, "floor": 0, "height": height, **extra}
 
 
 def cistern_layer():
@@ -172,7 +172,7 @@ def cistern_layer():
     pillar = {"material": STONE_BRICK}
     shapes = [
         rect_shape("court-floor", COURT, FLOOR_H),
-        {"id": "court-stair", "type": "polygon", "operation": "add", "floor": 0, "base_height": RIM_H,
+        {"id": "court-stair", "type": "polygon", "operation": "add", "floor": 0, "height": RIM_H,
          "vertices": [[cx0, cz0], [cx1, cz0], [cx1, cz1], [cx0, cz1]],
          "anchor_heights": [RIM_H, FLOOR_H, FLOOR_H, RIM_H]},
         rect_shape("culvert-floor", CULVERT, FLOOR_H),
@@ -181,7 +181,7 @@ def cistern_layer():
         rect_shape("pillar-ne", (hx1 - 4, hz0 + 1, hx1 - 2, hz0 + 3), ROOF_FLOOR, **pillar),
         rect_shape("pillar-sw", (hx0 + 2, hz1 - 3, hx0 + 4, hz1 - 1), ROOF_FLOOR, **pillar),
         rect_shape("pillar-se", (hx1 - 4, hz1 - 3, hx1 - 2, hz1 - 1), ROOF_FLOOR, **pillar),
-        {"id": "stair-cutting", "type": "polygon", "operation": "add", "floor": 0, "base_height": GREEN_H,
+        {"id": "stair-cutting", "type": "polygon", "operation": "add", "floor": 0, "height": GREEN_H,
          "vertices": [[ux0, uz0], [ux1, uz0], [ux1, uz1], [ux0, uz1]],
          "anchor_heights": [GREEN_H, GREEN_H, FLOOR_H, FLOOR_H]},
     ]
@@ -253,7 +253,7 @@ DIORITE, POL_DIORITE = solid(1, 3), solid(1, 4)                   # the erratics
 
 
 def depth(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat", "bands": [{"thickness": t, "material": m} for m, t in bands]}}
 
 
@@ -278,7 +278,7 @@ def strata():
     beds = [(HARD_CLAY, 3), (ORANGE_CLAY, 2), (HARD_CLAY, 2), (BROWN_CLAY, 1), (HARD_CLAY, 3),
             (YELLOW_CLAY, 1), (ORANGE_CLAY, 2), (HARD_CLAY, 2), (WHITE_CLAY, 1), (HARD_CLAY, 2)]
     bands = [{"thickness": t, "material": m} for _ in range(4) for m, t in beds]
-    return {"kind": "layered", "axis": "height", "from": -48, "follow": 100, "reach": 16, "beyond": HARD_CLAY,
+    return {"kind": "banded", "axis": "height", "from": -48, "follow": 100, "reach": 16, "beyond": HARD_CLAY,
             "stack": {"ending": "repeat", "bands": bands}}
 
 
@@ -288,7 +288,7 @@ def themes():
         "fill": strata(),
         "wall": strata(), "wallEnabled": True, "wallOnTerrainFaces": True,
         "surface": {"enabled": True, "depth": 3, "material": {
-            "kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+            "kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
                 {"thickness": 38, "material": TURF},
                 {"thickness": 14, "material": ROCKY_TURF},
                 {"thickness": 40, "material": strata()}]}}},
@@ -316,7 +316,7 @@ def themes():
 def patches():
     """Ground of a different kind, each a shape carrying its own theme in the ground's own group."""
     def patch(sid, points, theme):
-        return {"id": sid, "type": "polygon", "operation": "add", "floor": 0, "base_height": 20,
+        return {"id": sid, "type": "polygon", "operation": "add", "floor": 0, "height": 20,
                 "vertices": points, "theme": theme, "group": "team"}
     return [
         patch("farmyard", ring(-109, -38, 5.5, n=12, lobes=0.18, phase=0.4), "worn"),
@@ -429,7 +429,7 @@ def c_ring(cx, cz, outer, inner, gap_deg=40, facing_deg=35, n=28):
 
 def made_layers():
     mill = {"id": "mill", "name": "Mill stump", "base_y": 30, "kind": "made", "part_of": "mill", "seat": "ground",
-            "shapes": [{"id": "mill-wall", "type": "polygon", "operation": "add", "floor": 0, "base_height": 8,
+            "shapes": [{"id": "mill-wall", "type": "polygon", "operation": "add", "floor": 0, "height": 8,
                         "vertices": c_ring(-60, -53, 4.5, 3.4), "material": STONE_BRICK}],
             "groups": [{"id": "mill", "name": "mill", "mirrors": True, "shapeIds": ["mill-wall"]}]}
     return [mill]

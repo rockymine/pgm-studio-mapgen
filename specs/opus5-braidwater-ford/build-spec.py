@@ -47,7 +47,7 @@ BIRCHLOG   = {"kind": "solid", "id": 17,  "data": 2}
 STONEBRICK = {"kind": "solid", "id": 98,  "data": 0}
 
 def depth_stack(bands, beyond=None, ending="handOver"):
-    out = {"kind": "layered", "axis": "depth",
+    out = {"kind": "banded", "axis": "depth",
            "stack": {"ending": ending,
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -55,7 +55,7 @@ def depth_stack(bands, beyond=None, ending="handOver"):
     return out
 
 def slope_stack(bands, beyond=None):
-    out = {"kind": "layered", "axis": "slope",
+    out = {"kind": "banded", "axis": "slope",
            "stack": {"ending": "repeat",
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -255,13 +255,13 @@ FISHHUT = house_style(wall_mat=[(COBBLE, 3), (BIRCH, 2)], plate=MOSSCOB, roof_bo
 # because a raise reads the median ground under its own footprint and across a slope reads as a
 # plate. The carr is the wooded terrace behind the haugh.
 add_shapes = [
-    {"id": "carr-n", "type": "polygon", "operation": "add", "floor": 0, "base_height": 0,
+    {"id": "carr-n", "type": "polygon", "operation": "add", "floor": 0, "height": 0,
      "height_mode": "raise", "skirt": 0,
      "vertices": lobe(0, -74, 47, 14, 11, 0.13, 61), "theme": "carr"},
 ]
 for i, (bx, bz, rx, rz) in enumerate([(-22, -9, 11, 5), (18, -6, 12, 5), (-46, -8, 6, 4)]):
     add_shapes.append({"id": f"bar-{i}", "type": "polygon", "operation": "add", "floor": 0,
-                       "base_height": 1, "height_mode": "raise", "skirt": 1,
+                       "height": 1, "height_mode": "raise", "skirt": 1,
                        "vertices": lobe(bx, bz, rx, rz, 9, 0.22, 70 + i), "theme": "bar"})
 
 # ---------------------------------------------------------------- dressing

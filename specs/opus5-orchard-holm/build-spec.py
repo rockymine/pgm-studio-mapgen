@@ -65,7 +65,7 @@ def solid(block, data=0):
 
 
 def depth_stack(bands, beyond):
-    return {"kind": "layered", "axis": "depth", "beyond": beyond,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond,
             "stack": {"ending": "handOver", "bands": bands}}
 
 
@@ -92,7 +92,7 @@ def by_slope(flat, bank, face):
     is a span of DEGREES, and the cuts are where this board's ground actually stands: `incline` reads
     77% under 10 degrees, 22.6% in the teens and 0.5% above twenty, with nothing at all past forty. Bands
     cut at 30 and 45 would have left every cell in the first one and painted the board a flat sheet."""
-    return {"kind": "layered", "axis": "slope", "beyond": solid(STONE),
+    return {"kind": "banded", "axis": "slope", "beyond": solid(STONE),
             "stack": {"ending": "repeat", "bands": [
                 {"thickness": 10, "material": flat},
                 {"thickness": 10, "material": bank},

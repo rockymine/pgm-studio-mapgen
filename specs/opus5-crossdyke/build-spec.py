@@ -28,13 +28,13 @@ BRICK, MOSSY_BRICK, CRACKED, CHISELED = s(98, 0), s(98, 1), s(98, 2), s(98, 3)
 MOSSY_COBBLE, SAND = s(48), s(12)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -42,7 +42,7 @@ def runs(bands, beyond):
 def slope(bands, beyond):
     """A thickness on the slope axis is a span of degrees, so one stack finishes the
     flat, the shoulder and the face of the same ground."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -109,8 +109,8 @@ THEME_QUAY = {
                 "material": depth([(cell(43, 8, [BRICK, POLISHED_AND]), 1), (BRICK, 2)], COBBLE)},
     "wallEnabled": True,
     "wall": {"kind": "wallRun", "runs": [
-        {"material": BRICK, "width": 2}, {"material": ANDESITE, "width": 3},
-        {"material": COBBLE, "width": 2}, {"material": GRAVEL, "width": 3}]},
+        {"material": BRICK, "length": 2}, {"material": ANDESITE, "length": 3},
+        {"material": COBBLE, "length": 2}, {"material": GRAVEL, "length": 3}]},
     "fill": cell(11, 9, [BRICK, COBBLE], jitter=30, warp=4, rise=4),
 }
 
@@ -198,18 +198,18 @@ ADD_SHAPES = [
     # the quay: made ground along the moor's front edge, excluded from the solve so that it
     # meets the moor behind it at a face rather than being graded into it
     {"id": "quay", "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-     "floor": 0, "base_height": 14, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": 14, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "theme": "quay", "group": "team",
      "vertices": [[-26, 25], [16, 25], [16, 30], [6, 30], [4, 33], [-8, 33], [-10, 30],
                   [-26, 30]]},
     # the two flights set into the quay's own face, each cut into a re-entrant of it
     {"id": "quay-stair-w", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 14, "height_mode": "level", "skirt": 0, "keepClear": True,
+     "floor": 0, "height": 14, "height_mode": "level", "skirt": 0, "keepClear": True,
      "relief_scope": "exclude", "material": BRICK, "group": "team",
      "vertices": [[-10, 30], [-8, 30], [-8, 37], [-10, 37]],
      "anchor_heights": [14, 14, 17, 17]},
     {"id": "quay-stair-e", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 14, "height_mode": "level", "skirt": 0, "keepClear": True,
+     "floor": 0, "height": 14, "height_mode": "level", "skirt": 0, "keepClear": True,
      "relief_scope": "exclude", "material": BRICK, "group": "team",
      "vertices": [[4, 30], [6, 30], [6, 37], [4, 37]],
      "anchor_heights": [14, 14, 17, 17]},
@@ -217,17 +217,17 @@ ADD_SHAPES = [
     # a brush, so it declares a height_mode: a one-course add under solved ground is never
     # a scope candidate and paints nothing at all, in silence
     {"id": "scald", "type": "polygon", "operation": "add", "height_mode": "raise",
-     "base_height": 0, "skirt": 0, "theme": "reef", "group": "team",
+     "height": 0, "skirt": 0, "theme": "reef", "group": "team",
      "vertices": [[-12, 33], [-1, 32], [7, 35], [5, 40], [-6, 41], [-13, 38]]},
     # the two flights off the reef onto the causeway deck.  Each runs eighteen blocks for a
     # seven-block rise and comes up on the far half of the deck from the bank it faces.
     {"id": "reef-stair-e", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 9, "height_mode": "level", "skirt": 0, "keepClear": True,
+     "floor": 0, "height": 9, "height_mode": "level", "skirt": 0, "keepClear": True,
      "relief_scope": "exclude", "material": BRICK, "layer": "ground", "group": "neutral",
      "vertices": [[6, 10], [13, 10], [13, -8], [6, -8]],
      "anchor_heights": [9, 9, DECK_TOP, DECK_TOP]},
     {"id": "reef-stair-w", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 9, "height_mode": "level", "skirt": 0, "keepClear": True,
+     "floor": 0, "height": 9, "height_mode": "level", "skirt": 0, "keepClear": True,
      "relief_scope": "exclude", "material": BRICK, "layer": "ground", "group": "neutral",
      "vertices": [[-13, -10], [-6, -10], [-6, 8], [-13, 8]],
      "anchor_heights": [9, 9, DECK_TOP, DECK_TOP]},
@@ -243,7 +243,7 @@ PIER_MAT = cell(57, 5, [COBBLE, ANDESITE, MOSSY_COBBLE], jitter=30, warp=4, rise
 def pier(pid, x0, z0):
     return {"id": pid, "type": "rectangle", "operation": "add", "keepClear": True,
             "min_x": x0, "max_x": x0 + 2, "min_z": z0, "max_z": z0 + 2,
-            "floor": 0, "base_height": DECK_FLOOR, "material": PIER_MAT}
+            "floor": 0, "height": DECK_FLOOR, "material": PIER_MAT}
 
 # The offsets are symmetric about the centre line, so each trestle's rot_180 image is another
 # trestle: the deck and the kerb are their own images and the piers under them have to be too,
@@ -253,17 +253,17 @@ PIERS = [pier(f"pier-w{n}", -6, z) for n, z in enumerate((-10, -4, 2, 8))] \
 
 DECK = [{"id": "deck", "type": "rectangle", "operation": "add", "keepClear": True,
          "min_x": -6, "max_x": 6, "min_z": -10, "max_z": 10,
-         "floor": 0, "base_height": 1, "material": DECK_MAT}]
+         "floor": 0, "height": 1, "material": DECK_MAT}]
 
 # the kerb is broken where each flight comes up off the reef, so the low road has a way
 # on rather than a two-block climb at the parapet
 KERB = [
     {"id": "kerb-e", "type": "rectangle", "operation": "add", "keepClear": True,
      "min_x": 5, "max_x": 6, "min_z": -5, "max_z": 10,
-     "floor": 0, "base_height": 1, "material": CHISELED},
+     "floor": 0, "height": 1, "material": CHISELED},
     {"id": "kerb-w", "type": "rectangle", "operation": "add", "keepClear": True,
      "min_x": -6, "max_x": -5, "min_z": -10, "max_z": 5,
-     "floor": 0, "base_height": 1, "material": CHISELED},
+     "floor": 0, "height": 1, "material": CHISELED},
 ]
 
 def made(layer_id, name, base_y, shapes):

@@ -56,7 +56,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -104,7 +104,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -152,7 +152,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -200,7 +200,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 4,
+      "height": 4,
       "anchor_heights": null,
       "floor": 0,
       "role": null,
@@ -248,7 +248,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -296,7 +296,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 4,
+      "height": 4,
       "anchor_heights": null,
       "floor": 0,
       "role": null,
@@ -344,7 +344,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -392,7 +392,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": null,
       "floor": 0,
       "role": null,
@@ -440,7 +440,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -488,7 +488,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -536,7 +536,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 17,
+      "height": 17,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -584,7 +584,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -604,7 +604,7 @@
       "min_z": -60,
       "max_z": -55,
       "id": "s1788966877138_5",
-      "base_height": 9,
+      "height": 9,
       "floor": 0
      },
      {
@@ -616,7 +616,7 @@
       "min_z": -15,
       "max_z": -13,
       "id": "s1788970093849_27",
-      "base_height": 9,
+      "height": 9,
       "floor": 0
      },
      {
@@ -628,7 +628,7 @@
       "min_z": -15,
       "max_z": -13,
       "id": "s1788970097733_28",
-      "base_height": 9,
+      "height": 9,
       "floor": 0
      },
      {
@@ -651,7 +651,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -684,7 +684,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -715,7 +715,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -746,7 +746,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -777,7 +777,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 17,
+      "height": 17,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -810,7 +810,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -841,7 +841,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -874,7 +874,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -905,7 +905,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -936,7 +936,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -967,7 +967,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -998,7 +998,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -1040,7 +1040,7 @@
         -53
        ]
       ],
-      "base_height": 12,
+      "height": 12,
       "theme": "cinder"
      },
      {
@@ -1074,7 +1074,7 @@
         -35
        ]
       ],
-      "base_height": 10,
+      "height": 10,
       "theme": "cinder"
      }
     ],
@@ -1120,7 +1120,7 @@
       "min_z": -53,
       "max_z": -50,
       "id": "s1788967793611_36",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1133,7 +1133,7 @@
       "min_z": -65,
       "max_z": -50,
       "id": "s1788967801288_37",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1146,7 +1146,7 @@
       "min_z": -53,
       "max_z": -50,
       "id": "s1788968832257_1",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1159,7 +1159,7 @@
       "min_z": -65,
       "max_z": -56,
       "id": "s1788968887566_2",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1172,7 +1172,7 @@
       "min_z": -65,
       "max_z": -62,
       "id": "s1788968919279_3",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1185,7 +1185,7 @@
       "min_z": -59,
       "max_z": -53,
       "id": "s1788968938943_4",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1198,7 +1198,7 @@
       "min_z": -65,
       "max_z": -56,
       "id": "s1788968994584_5",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1211,7 +1211,7 @@
       "min_z": -65,
       "max_z": -62,
       "id": "s1788969475804_9",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1224,7 +1224,7 @@
       "min_z": -53,
       "max_z": -50,
       "id": "s1788969491199_10",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1237,7 +1237,7 @@
       "min_z": -65,
       "max_z": -56,
       "id": "s1788969627904_11",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      }
@@ -1292,7 +1292,7 @@
       "min_z": -65,
       "max_z": -50,
       "id": "s1788969268944_8",
-      "base_height": 3,
+      "height": 3,
       "floor": 0
      }
     ],
@@ -1323,7 +1323,7 @@
       "min_z": -65,
       "max_z": -50,
       "id": "s1788969688352_13",
-      "base_height": 3,
+      "height": 3,
       "floor": 0
      }
     ],
@@ -1354,7 +1354,7 @@
       "min_z": -18,
       "max_z": -16,
       "id": "s1788969857958_15",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1367,7 +1367,7 @@
       "min_z": -16,
       "max_z": -14,
       "id": "s1788969968053_21",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1380,7 +1380,7 @@
       "min_z": -16,
       "max_z": -14,
       "id": "s1788969981416_22",
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "theme": "works"
      },
@@ -1407,7 +1407,7 @@
         -16
        ]
       ],
-      "base_height": 3,
+      "height": 3,
       "floor": 0,
       "controls": {},
       "anchor_heights": [
@@ -1441,7 +1441,7 @@
         -16
        ]
       ],
-      "base_height": 3,
+      "height": 3,
       "floor": 0,
       "controls": {},
       "anchor_heights": [
@@ -1475,7 +1475,7 @@
         -71
        ]
       ],
-      "base_height": 3,
+      "height": 3,
       "floor": 4,
       "controls": {},
       "anchor_heights": [
@@ -1495,7 +1495,7 @@
       "min_z": -71,
       "max_z": -69,
       "id": "s1788970701518_37",
-      "base_height": 4,
+      "height": 4,
       "floor": 4,
       "theme": "works"
      },
@@ -1522,7 +1522,7 @@
         -71
        ]
       ],
-      "base_height": 3,
+      "height": 3,
       "floor": 4,
       "controls": {},
       "anchor_heights": [
@@ -1542,7 +1542,7 @@
       "min_z": -71,
       "max_z": -69,
       "id": "s1788970707232_39",
-      "base_height": 4,
+      "height": 4,
       "floor": 4,
       "theme": "works"
      }
@@ -1610,7 +1610,7 @@
       "min_z": -42,
       "max_z": -37,
       "id": "s1788967568169_27",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1623,7 +1623,7 @@
       "min_z": -42,
       "max_z": -37,
       "id": "s1788967606776_28",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1650,7 +1650,7 @@
         -33
        ]
       ],
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "anchor_heights": [
        4,
@@ -1683,7 +1683,7 @@
         -33
        ]
       ],
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "anchor_heights": [
        4,
@@ -1716,7 +1716,7 @@
         -42
        ]
       ],
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "anchor_heights": [
        1,
@@ -1750,7 +1750,7 @@
         -42
        ]
       ],
-      "base_height": 4,
+      "height": 4,
       "floor": 0,
       "anchor_heights": [
        1,
@@ -1815,7 +1815,7 @@
         -50
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "controls": {},
       "anchor_heights": [
@@ -1835,7 +1835,7 @@
       "min_z": -65,
       "max_z": -50,
       "id": "s1788966856701_3",
-      "base_height": 5,
+      "height": 5,
       "floor": 0,
       "theme": "works"
      },
@@ -1862,7 +1862,7 @@
         -60
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "controls": {},
       "anchor_heights": [
@@ -1903,7 +1903,7 @@
       "min_z": -56,
       "max_z": -51,
       "id": "s1788970785375_41",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1916,7 +1916,7 @@
       "min_z": -56,
       "max_z": -51,
       "id": "s1788970803903_42",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1929,7 +1929,7 @@
       "min_z": -56,
       "max_z": -55,
       "id": "s1788970812970_43",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1942,7 +1942,7 @@
       "min_z": -52,
       "max_z": -51,
       "id": "s1788970815685_44",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1955,7 +1955,7 @@
       "min_z": -55,
       "max_z": -52,
       "id": "s1788970872271_49",
-      "base_height": 2,
+      "height": 2,
       "floor": 0
      },
      {
@@ -1967,7 +1967,7 @@
       "min_z": -64,
       "max_z": -59,
       "id": "s1788971110907_51",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1980,7 +1980,7 @@
       "min_z": -64,
       "max_z": -59,
       "id": "s1788971120324_52",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -1993,7 +1993,7 @@
       "min_z": -64,
       "max_z": -63,
       "id": "s1788971143922_53",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2006,7 +2006,7 @@
       "min_z": -60,
       "max_z": -59,
       "id": "s1788971148801_54",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2019,7 +2019,7 @@
       "min_z": -63,
       "max_z": -60,
       "id": "s1788971162920_55",
-      "base_height": 2,
+      "height": 2,
       "floor": 0
      },
      {
@@ -2031,7 +2031,7 @@
       "min_z": -79,
       "max_z": -74,
       "id": "s1788971226519_56",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2044,7 +2044,7 @@
       "min_z": -79,
       "max_z": -78,
       "id": "s1788971258826_57",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2057,7 +2057,7 @@
       "min_z": -79,
       "max_z": -74,
       "id": "s1788971261015_58",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2070,7 +2070,7 @@
       "min_z": -75,
       "max_z": -74,
       "id": "s1788971263154_59",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2083,7 +2083,7 @@
       "min_z": -78,
       "max_z": -75,
       "id": "s1788971275387_60",
-      "base_height": 2,
+      "height": 2,
       "floor": 0
      }
     ],
@@ -2142,7 +2142,7 @@
       "min_z": -50,
       "max_z": -48,
       "id": "s1788966971503_7",
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "works"
      },
@@ -2155,7 +2155,7 @@
       "min_z": -50,
       "max_z": -48,
       "id": "s1788967038114_8",
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "works"
      },
@@ -2168,7 +2168,7 @@
       "min_z": -37,
       "max_z": -35,
       "id": "s1788967041583_9",
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "works"
      },
@@ -2181,7 +2181,7 @@
       "min_z": -37,
       "max_z": -35,
       "id": "s1788967044669_10",
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "works"
      }
@@ -2237,7 +2237,7 @@
       "min_z": -48,
       "max_z": -37,
       "id": "s1788967087389_12",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2250,7 +2250,7 @@
       "min_z": -49,
       "max_z": -48,
       "id": "s1788967089959_13",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2263,7 +2263,7 @@
       "min_z": -48,
       "max_z": -37,
       "id": "s1788967092800_14",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      },
@@ -2276,7 +2276,7 @@
       "min_z": -37,
       "max_z": -36,
       "id": "s1788967095247_15",
-      "base_height": 2,
+      "height": 2,
       "floor": 0,
       "theme": "works"
      }
@@ -2383,7 +2383,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -2703,7 +2703,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {

@@ -46,7 +46,7 @@ def solid(block, data=0):
 
 def _stack(axis, flat):
     pairs = list(zip(flat[0::2], flat[1::2]))
-    return {"kind": "layered", "axis": axis, "stack": {
+    return {"kind": "banded", "axis": axis, "stack": {
         "ending": "repeat",
         "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
@@ -203,7 +203,7 @@ FLIGHT = depth(solid(STONE_BRICK), 1, solid(MOSSY_BRICK), 1, solid(STONE), 3)
 
 add_shapes = [
     {"id": "chapel-steps", "type": "polygon", "operation": "add", "override": True,
-     "keepClear": True, "floor": 0, "base_height": YARD,
+     "keepClear": True, "floor": 0, "height": YARD,
      "height_mode": "level", "skirt": 0, "material": FLIGHT,
      "vertices": [[3, 96], [11, 96], [11, 86], [3, 86]],
      "anchor_heights": [YARD, YARD, GROUND, GROUND]},
@@ -212,20 +212,20 @@ add_shapes = [
     # offsetting the band, so five clicked points read as a wall that follows the terrace's
     # edge rather than as a chain of chords. It stands three courses on its own columns.
     {"id": "yard-wall", "type": "polyline", "operation": "add", "keepClear": True,
-     "floor": 0, "base_height": YARD + 3, "theme": "sill",
+     "floor": 0, "height": YARD + 3, "theme": "sill",
      "stroke_edge": "solid", "radius": 1,
      "vertices": [[1, 92], [1, 99], [3, 102]]},
 
     # the causeway's kerb, the same instrument at the other end of the approach
     {"id": "causeway-kerb", "type": "polyline", "operation": "add", "keepClear": True,
-     "floor": 0, "base_height": GROUND + 2, "theme": "sill",
+     "floor": 0, "height": GROUND + 2, "theme": "sill",
      "stroke_edge": "rough", "stroke_seed": 4, "radius": 1,
      "vertices": [[1, 78], [2, 82], [4, 86], [3, 90]]},
 
     # a patch of bare, trodden ground where the causeway meets the hub — the ground in
     # front of the defence wall, which is fought over and wants reading at a glance
     {"id": "gate-apron", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": GROUND, "theme": "sill",
+     "floor": 0, "height": GROUND, "theme": "sill",
      "vertices": [[0, 70], [12, 70], [12, 76], [0, 76]]},
 ]
 
@@ -244,10 +244,10 @@ add_layers = [
      "kind": "made", "part_of": "lychgate",
      "shapes": [
          {"id": "gate-post-w", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 5, "theme": "sill",
+          "height": 5, "theme": "sill",
           "min_x": 1, "min_z": 79, "max_x": 3, "max_z": 82},
          {"id": "gate-post-e", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 5, "theme": "sill",
+          "height": 5, "theme": "sill",
           "min_x": 9, "min_z": 79, "max_x": 11, "max_z": 82},
      ],
      "groups": [{"id": "lychgate-posts", "name": "lychgate posts", "mirrors": True,
@@ -260,13 +260,13 @@ add_layers = [
      "kind": "made", "part_of": "chapel",
      "shapes": [
          {"id": "chapel-w", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 5, "theme": "sill",
+          "height": 5, "theme": "sill",
           "min_x": 3, "min_z": 97, "max_x": 4, "max_z": 103},
          {"id": "chapel-e", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 5, "theme": "sill",
+          "height": 5, "theme": "sill",
           "min_x": 9, "min_z": 97, "max_x": 10, "max_z": 103},
          {"id": "chapel-n", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 5, "theme": "sill",
+          "height": 5, "theme": "sill",
           "min_x": 3, "min_z": 102, "max_x": 10, "max_z": 103},
      ],
      "groups": [{"id": "chapel-shell", "name": "chapel shell", "mirrors": True,
@@ -275,7 +275,7 @@ add_layers = [
      "kind": "made", "part_of": "chapel",
      "shapes": [
          {"id": "chapel-lid", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 2, "theme": "sill",
+          "height": 2, "theme": "sill",
           "min_x": 2, "min_z": 96, "max_x": 11, "max_z": 104},
      ],
      "groups": [{"id": "chapel-cap", "name": "chapel roof", "mirrors": True,
@@ -284,7 +284,7 @@ add_layers = [
      "kind": "made", "part_of": "lychgate",
      "shapes": [
          {"id": "gate-lid", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 2, "theme": "sill",
+          "height": 2, "theme": "sill",
           "min_x": 0, "min_z": 78, "max_x": 12, "max_z": 83},
      ],
      "groups": [{"id": "lychgate-roof", "name": "lychgate roof", "mirrors": True,

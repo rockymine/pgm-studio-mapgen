@@ -155,7 +155,7 @@ def lay_polygons(layout, unit, origin, ground, spec):
         nonlocal index
         verts = [moved(v, origin) for v in island['vertices']]
         shape = {'id': f't{index}', 'type': 'polygon', 'operation': 'add', 'vertices': verts,
-                 'base_height': ground, 'relief_scope': 'hold', 'theme': theme}
+                 'height': ground, 'relief_scope': 'hold', 'theme': theme}
         controls = soften(verts, **spec.get('soften', {}))
         if controls:
             shape['controls'] = controls

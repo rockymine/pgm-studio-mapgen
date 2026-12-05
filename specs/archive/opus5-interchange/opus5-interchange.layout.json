@@ -28,7 +28,7 @@
       "max_x": 36,
       "max_z": 16,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -40,7 +40,7 @@
       "max_x": 56,
       "max_z": 48,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -52,7 +52,7 @@
       "max_x": -48,
       "max_z": 92,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -64,7 +64,7 @@
       "max_x": 56,
       "max_z": 92,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -76,7 +76,7 @@
       "max_x": 56,
       "max_z": 100,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -88,7 +88,7 @@
       "max_x": 28,
       "max_z": 112,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -100,7 +100,7 @@
       "max_x": 8,
       "max_z": 124,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "skin"
      },
      {
@@ -112,7 +112,7 @@
       "max_x": 8,
       "max_z": 92,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "service"
      },
      {
@@ -124,7 +124,7 @@
       "max_x": -12,
       "max_z": 60,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "w-service"
      },
      {
@@ -136,7 +136,7 @@
       "max_x": -12,
       "max_z": 88,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "w-service"
      },
      {
@@ -148,7 +148,7 @@
       "max_x": 8,
       "max_z": 68,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "w-pool"
      },
      {
@@ -160,7 +160,7 @@
       "max_x": 8,
       "max_z": 92,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "w-pool"
      },
      {
@@ -172,7 +172,7 @@
       "max_x": 16,
       "max_z": 92,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "pool"
      },
      {
@@ -184,7 +184,7 @@
       "max_x": 48,
       "max_z": 92,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "pool"
      },
      {
@@ -196,7 +196,7 @@
       "max_x": 40,
       "max_z": 56,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "pool"
      },
      {
@@ -208,7 +208,7 @@
       "max_x": 40,
       "max_z": 92,
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "pool"
      },
      {
@@ -220,7 +220,7 @@
       "max_x": 40,
       "max_z": 84,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "basin"
      },
      {
@@ -232,7 +232,7 @@
       "max_x": 25,
       "max_z": 82,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "lane"
      },
      {
@@ -244,7 +244,7 @@
       "max_x": 34,
       "max_z": 82,
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "theme": "lane"
      },
      {
@@ -276,7 +276,7 @@
        3
       ],
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "theme": "basin"
      },
      {
@@ -308,7 +308,7 @@
        6
       ],
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "theme": "stair"
      }
     ],
@@ -434,7 +434,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 6,
+      "height": 6,
       "anchor_heights": null,
       "floor": 12,
       "role": null,
@@ -463,7 +463,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 18,
+      "height": 18,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -494,7 +494,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -513,7 +513,7 @@
       "max_x": -12,
       "max_z": 80,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "hall"
      },
      {
@@ -525,7 +525,7 @@
       "max_x": 52,
       "max_z": 80,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "doors"
      },
      {
@@ -537,7 +537,7 @@
       "max_x": 8,
       "max_z": 100,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "spine"
      },
      {
@@ -549,7 +549,7 @@
       "max_x": 52,
       "max_z": 96,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "garden"
      },
      {
@@ -561,7 +561,7 @@
       "max_x": 28,
       "max_z": 112,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "verge"
      },
      {
@@ -573,7 +573,7 @@
       "max_x": 8,
       "max_z": 124,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "verge"
      },
      {
@@ -585,7 +585,7 @@
       "max_x": 62,
       "max_z": 68,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "skin"
      },
      {
@@ -597,7 +597,7 @@
       "max_x": 38,
       "max_z": 66,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "glass-cyan"
      },
      {
@@ -609,7 +609,7 @@
       "max_x": -22,
       "max_z": 64,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "glass-gray"
      },
      {
@@ -621,7 +621,7 @@
       "max_x": -52,
       "max_z": 100,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -633,7 +633,7 @@
       "max_x": 56,
       "max_z": 59,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -645,7 +645,7 @@
       "max_x": 56,
       "max_z": 100,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -657,7 +657,7 @@
       "max_x": -8,
       "max_z": 100,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -669,7 +669,7 @@
       "max_x": 52,
       "max_z": 100,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -681,7 +681,7 @@
       "max_x": -44,
       "max_z": 44,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -693,7 +693,7 @@
       "max_x": -8,
       "max_z": 44,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -705,7 +705,7 @@
       "max_x": 52,
       "max_z": 44,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "skin"
      },
      {
@@ -717,7 +717,7 @@
       "max_x": 62,
       "max_z": 68,
       "floor": 12,
-      "base_height": 6,
+      "height": 6,
       "theme": "skin"
      },
      {
@@ -729,7 +729,7 @@
       "max_x": -8,
       "max_z": 56,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -741,7 +741,7 @@
       "max_x": -8,
       "max_z": 70,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -753,7 +753,7 @@
       "max_x": -8,
       "max_z": 78,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "glass-green"
      },
      {
@@ -765,7 +765,7 @@
       "max_x": -8,
       "max_z": 84,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -777,7 +777,7 @@
       "max_x": -8,
       "max_z": 96,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "glass-green"
      },
      {
@@ -789,7 +789,7 @@
       "max_x": -8,
       "max_z": 100,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -801,7 +801,7 @@
       "max_x": 12,
       "max_z": 48,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -813,7 +813,7 @@
       "max_x": 12,
       "max_z": 54,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "glass-yellow"
      },
      {
@@ -825,7 +825,7 @@
       "max_x": 12,
       "max_z": 66,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -837,7 +837,7 @@
       "max_x": 12,
       "max_z": 72,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "glass-yellow"
      },
      {
@@ -849,7 +849,7 @@
       "max_x": 12,
       "max_z": 84,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -861,7 +861,7 @@
       "max_x": 12,
       "max_z": 96,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "glass-green"
      },
      {
@@ -873,7 +873,7 @@
       "max_x": 12,
       "max_z": 100,
       "floor": 12,
-      "base_height": 18,
+      "height": 18,
       "theme": "w-spine"
      },
      {
@@ -885,7 +885,7 @@
       "max_x": 26,
       "max_z": 70,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -897,7 +897,7 @@
       "max_x": 42,
       "max_z": 70,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -909,7 +909,7 @@
       "max_x": 38,
       "max_z": 58,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -921,7 +921,7 @@
       "max_x": 30,
       "max_z": 70,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -933,7 +933,7 @@
       "max_x": 38,
       "max_z": 70,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -945,7 +945,7 @@
       "max_x": 22,
       "max_z": 50,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "glass-yellow"
      },
      {
@@ -957,7 +957,7 @@
       "max_x": 22,
       "max_z": 54,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -969,7 +969,7 @@
       "max_x": 22,
       "max_z": 58,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "glass-yellow"
      },
      {
@@ -981,7 +981,7 @@
       "max_x": 22,
       "max_z": 62,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -993,7 +993,7 @@
       "max_x": 22,
       "max_z": 66,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "glass-yellow"
      },
      {
@@ -1005,7 +1005,7 @@
       "max_x": 22,
       "max_z": 70,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -1017,7 +1017,7 @@
       "max_x": 22,
       "max_z": 74,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "glass-yellow"
      },
      {
@@ -1029,7 +1029,7 @@
       "max_x": 22,
       "max_z": 78,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-doors"
      },
      {
@@ -1041,7 +1041,7 @@
       "max_x": -40,
       "max_z": 84,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-garden"
      },
      {
@@ -1053,7 +1053,7 @@
       "max_x": -12,
       "max_z": 84,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-garden"
      },
      {
@@ -1065,7 +1065,7 @@
       "max_x": 28,
       "max_z": 84,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-garden"
      },
      {
@@ -1077,7 +1077,7 @@
       "max_x": 52,
       "max_z": 84,
       "floor": 12,
-      "base_height": 14,
+      "height": 14,
       "theme": "w-garden"
      },
      {
@@ -1089,7 +1089,7 @@
       "max_x": -32,
       "max_z": 76,
       "floor": 12,
-      "base_height": 40
+      "height": 40
      },
      {
       "id": "cut2",
@@ -1100,7 +1100,7 @@
       "max_x": -18,
       "max_z": 74,
       "floor": 12,
-      "base_height": 40
+      "height": 40
      },
      {
       "id": "cut3",
@@ -1111,7 +1111,7 @@
       "max_x": 48,
       "max_z": 68,
       "floor": 12,
-      "base_height": 40
+      "height": 40
      },
      {
       "id": "up1",
@@ -1142,7 +1142,7 @@
        6
       ],
       "floor": 12,
-      "base_height": 26,
+      "height": 26,
       "theme": "stair"
      }
     ],
@@ -1225,7 +1225,7 @@
       "max_x": -32,
       "max_z": 70,
       "floor": 24,
-      "base_height": 2,
+      "height": 2,
       "theme": "stair"
      }
     ],
@@ -1256,7 +1256,7 @@
       "max_x": 8,
       "max_z": 100,
       "floor": 26,
-      "base_height": 2,
+      "height": 2,
       "theme": "w-spine"
      },
      {
@@ -1268,7 +1268,7 @@
       "max_x": 8,
       "max_z": 66,
       "floor": 26,
-      "base_height": 2,
+      "height": 2,
       "theme": "glass-orange"
      }
     ],
@@ -1300,7 +1300,7 @@
       "max_x": -8,
       "max_z": 84,
       "floor": 34,
-      "base_height": 4,
+      "height": 4,
       "theme": "deck"
      },
      {
@@ -1312,7 +1312,7 @@
       "max_x": -22,
       "max_z": 64,
       "floor": 34,
-      "base_height": 4,
+      "height": 4,
       "theme": "glass-gray"
      }
     ],
@@ -1349,7 +1349,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "inward",
      "stack": {
       "bands": [
@@ -1381,7 +1381,7 @@
       "ending": "handOver"
      },
      "beyond": {
-      "kind": "layered",
+      "kind": "banded",
       "axis": "depth",
       "stack": {
        "bands": [
@@ -1410,7 +1410,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1467,7 +1467,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1504,7 +1504,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1561,7 +1561,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1618,7 +1618,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1655,7 +1655,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1712,7 +1712,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1769,7 +1769,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1805,7 +1805,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1862,7 +1862,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1899,7 +1899,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1956,7 +1956,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2013,7 +2013,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2068,7 +2068,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2125,7 +2125,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2189,7 +2189,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2254,7 +2254,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2311,7 +2311,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2356,7 +2356,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2413,7 +2413,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2450,7 +2450,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2499,7 +2499,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2545,7 +2545,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2610,7 +2610,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2667,7 +2667,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -2722,7 +2722,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2787,7 +2787,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -2852,7 +2852,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [

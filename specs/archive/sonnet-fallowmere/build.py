@@ -67,7 +67,7 @@ def basin_span(x):
 def built(sid, pts, radius, floor, height, th="wrought", seed=7):
     return {"id": sid, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
             "vertices": pts, "radius": radius, "stroke_edge": "solid", "stroke_seed": seed,
-            "floor": floor, "base_height": height, "skirt": 0, "relief_scope": "exclude",
+            "floor": floor, "height": height, "skirt": 0, "relief_scope": "exclude",
             "theme": th, "height_mode": "level"}
 
 ground = layout["layers"][0]["layout"]
@@ -90,7 +90,7 @@ TEAM, ISLE = ground["groups"][0]["id"], ground["groups"][1]["id"]
 # ── the bridge: one deck, one pier, on its own layer ──────────────────────────
 def rect(sid, x0, z0, x1, z1, floor, h, th, keep=True):
     return {"id": sid, "type": "rectangle", "operation": "add", "override": True, "keepClear": keep,
-            "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1, "floor": floor, "base_height": h,
+            "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1, "floor": floor, "height": h,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": th}
 
 def arch(sid, a0, a1, water_lo, water_hi, cross0, cross1, spring, crown_rise, piers, pier_foot,

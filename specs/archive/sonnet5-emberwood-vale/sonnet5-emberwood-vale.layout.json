@@ -91,7 +91,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -139,7 +139,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -187,7 +187,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -218,7 +218,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -252,7 +252,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -283,7 +283,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -314,7 +314,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -345,7 +345,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -378,7 +378,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -409,7 +409,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -440,7 +440,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -459,7 +459,7 @@
       "min_z": -33,
       "max_x": 30,
       "max_z": -27,
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "relief_scope": "exclude",
       "keepClear": true,
@@ -495,10 +495,10 @@
         -42
        ]
       ],
-      "base_height": 1,
+      "height": 1,
       "floor": 0,
       "material": {
-       "kind": "layered",
+       "kind": "banded",
        "axis": "depth",
        "stack": {
         "bands": [
@@ -546,7 +546,7 @@
       "min_z": -93,
       "max_x": -10,
       "max_z": -63,
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "hearth-yard"
      },
@@ -558,7 +558,7 @@
       "min_z": -93,
       "max_x": 22,
       "max_z": -63,
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "hearth-yard"
      },
@@ -570,7 +570,7 @@
       "min_z": -122,
       "max_x": 12,
       "max_z": -95,
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "shrine-stone"
      }
@@ -608,13 +608,13 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "bands": [
@@ -642,7 +642,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "bands": [
@@ -766,13 +766,13 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "bands": [
@@ -800,7 +800,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "bands": [

@@ -60,7 +60,7 @@ STAIR_W, STAIR_E = -76, -62          # the one flight down to the water, on the 
 def built(sid, pts, radius, floor, height, th="masonry", seed=7, level=True):
     s = {"id":sid,"type":"polyline","operation":"add","override":True,"keepClear":True,
          "vertices":pts,"radius":radius,"stroke_edge":"solid","stroke_seed":seed,
-         "floor":floor,"base_height":height,"skirt":0,"relief_scope":"exclude","theme":th}
+         "floor":floor,"height":height,"skirt":0,"relief_scope":"exclude","theme":th}
     if level: s["height_mode"] = "level"
     return s
 
@@ -76,7 +76,7 @@ edges = [
   {"id":"water-stair","type":"polygon","operation":"add","override":True,"keepClear":True,
    "vertices":[[STAIR_W,NB(STAIR_W)+4],[STAIR_E,NB(STAIR_E)+4],[STAIR_E,NB(STAIR_E)-22],[STAIR_W,NB(STAIR_W)-22]],
    "anchor_heights":[BANK-WALL_FLOOR, BANK-WALL_FLOOR, WATER-2-WALL_FLOOR, WATER-2-WALL_FLOOR],
-   "floor":WALL_FLOOR,"base_height":BANK-WALL_FLOOR,"skirt":0,"relief_scope":"exclude","theme":"masonry"},
+   "floor":WALL_FLOOR,"height":BANK-WALL_FLOOR,"skirt":0,"relief_scope":"exclude","theme":"masonry"},
 ]
 
 import math as _m
@@ -99,13 +99,13 @@ edges += [built(f"cairn-wall-{i}", arc(MX, MZ, 20, a0, a1), 1.0, 24, 11, seed=11
 SPX0, SPZ0, SPX1, SPZ1, TERRACE = -104-7, 94, -76+15, 120+5, 40
 edges.append({"id":"spawn-terrace","type":"rectangle","operation":"add","override":True,
   "keepClear":False,"min_x":SPX0,"max_x":SPX1,"min_z":SPZ0,"max_z":SPZ1,
-  "floor":0,"base_height":TERRACE,"height_mode":"level","skirt":0,
+  "floor":0,"height":TERRACE,"height_mode":"level","skirt":0,
   "relief_scope":"exclude","theme":"masonry"})
 # and a flight off its south face into the grass, the way the water stair goes down to the water
 edges.append({"id":"spawn-stair","type":"polygon","operation":"add","override":True,"keepClear":True,
   "vertices":[[-97,SPZ0+2],[-85,SPZ0+2],[-85,SPZ0-14],[-97,SPZ0-14]],
   "anchor_heights":[TERRACE-24, TERRACE-24, 8, 8],
-  "floor":24,"base_height":TERRACE-24,"skirt":0,"relief_scope":"exclude","theme":"masonry"})
+  "floor":24,"height":TERRACE-24,"skirt":0,"relief_scope":"exclude","theme":"masonry"})
 
 ground["shapes"].extend(edges)
 ground["groups"][0]["shapeIds"] = ["s0","s1","s2"] + [e["id"] for e in edges]
@@ -114,7 +114,7 @@ TEAM, ISLE = ground["groups"][0]["id"], ground["groups"][1]["id"]
 # ── the bridge: a deck, two parapets and four piers, on its own layer ────────
 def rect(sid, x0, z0, x1, z1, floor, h, th, keep=True):
     return {"id":sid,"type":"rectangle","operation":"add","override":True,"keepClear":keep,
-            "min_x":x0,"max_x":x1,"min_z":z0,"max_z":z1,"floor":floor,"base_height":h,
+            "min_x":x0,"max_x":x1,"min_z":z0,"max_z":z1,"floor":floor,"height":h,
             "height_mode":"level","skirt":0,"relief_scope":"exclude","theme":th}
 def basin_span(x):
     """The basin's z extent at this x, read off its own ring so the span follows the shape."""
@@ -235,7 +235,7 @@ def prop_layer(lid, prop, shapes, mirrors=True):
                       "shapeIds":[s["id"] for s in shapes]}]}}
 def disc(sid, cx, cz, r, floor, h, th):
     return {"id":sid,"type":"circle","operation":"add","center_x":cx,"center_z":cz,"radius":r,
-            "floor":floor,"base_height":h,"theme":th,"keepClear":False}
+            "floor":floor,"height":h,"theme":th,"keepClear":False}
 
 # A cloud is a flat base and a lumpy silhouette: lobes at ONE floor and one height, so they merge
 # into a single span instead of the tallest eating the rest.

@@ -28,7 +28,7 @@
       "max_x": -16,
       "max_z": 66,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "paving"
      },
      {
@@ -36,7 +36,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "vertices": [
        [
         -34,
@@ -72,7 +72,7 @@
       "max_x": -30,
       "max_z": 60,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "paving"
      },
      {
@@ -84,7 +84,7 @@
       "max_x": -60,
       "max_z": 64,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "paving"
      },
      {
@@ -96,7 +96,7 @@
       "max_x": -72,
       "max_z": 55,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -112,7 +112,7 @@
       "max_x": -62,
       "max_z": 55,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -128,7 +128,7 @@
       "max_x": -72,
       "max_z": 63,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -144,7 +144,7 @@
       "max_x": -62,
       "max_z": 63,
       "floor": 0,
-      "base_height": 16,
+      "height": 16,
       "material": {
        "kind": "solid",
        "id": 98,
@@ -156,7 +156,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -70,
@@ -454,7 +454,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -485,7 +485,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -519,7 +519,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -550,7 +550,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -581,7 +581,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -601,7 +601,7 @@
       "max_x": -30,
       "max_z": 60,
       "floor": 16,
-      "base_height": 20
+      "height": 20
      },
      {
       "id": "roof-hall",
@@ -612,14 +612,14 @@
       "max_x": -60,
       "max_z": 64,
       "floor": 16,
-      "base_height": 20
+      "height": 20
      },
      {
       "id": "farmyard",
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -102.6,
@@ -677,7 +677,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -92.8,
@@ -727,7 +727,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -36.1,
@@ -777,7 +777,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -52.7,
@@ -863,7 +863,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "vertices": [
        [
         -57.4,
@@ -1125,7 +1125,7 @@
     "value": 1
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -48,
     "follow": 100,
@@ -1462,7 +1462,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -48,
     "follow": 100,
@@ -1804,7 +1804,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -1812,7 +1812,7 @@
        {
         "thickness": 38,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -1855,7 +1855,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -1971,7 +1971,7 @@
        {
         "thickness": 40,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -48,
          "follow": 100,
@@ -2329,7 +2329,7 @@
     "value": 1
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -48,
     "follow": 100,
@@ -2666,7 +2666,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -48,
     "follow": 100,
@@ -3009,7 +3009,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "repeat",
@@ -3076,7 +3076,7 @@
     "value": 1
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -48,
     "follow": 100,
@@ -3413,7 +3413,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -48,
     "follow": 100,
@@ -3756,7 +3756,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "ending": "repeat",

@@ -71,7 +71,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": band_stack}
+    out = {"kind": "banded", "axis": axis, "stack": band_stack}
     if beyond is not None:
         out["beyond"] = beyond
     return out
@@ -188,7 +188,7 @@ def crag(prefix, box, top, theme_key, inset=3.0, seed=0):
                      round(cz + rz * swell * shape * sine, 1)))
     return {"id": sid(prefix), "type": "polygon", "operation": "add",
             "vertices": [[x, z] for x, z in ring],
-            "floor": top - THICK, "base_height": THICK + 4, "theme": theme_key}
+            "floor": top - THICK, "height": THICK + 4, "theme": theme_key}
 
 
 shapes = [

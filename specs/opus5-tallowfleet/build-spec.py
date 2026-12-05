@@ -44,7 +44,7 @@ def solid(block, data=0):
 
 def _stack(axis, flat):
     pairs = list(zip(flat[0::2], flat[1::2]))
-    return {"kind": "layered", "axis": axis, "stack": {
+    return {"kind": "banded", "axis": axis, "stack": {
         "ending": "repeat",
         "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
@@ -234,7 +234,7 @@ STEPS = depth(solid(STONE_BRICK), 1, solid(MOSSY_BRICK), 1, solid(STONE), 3)
 def flight(name, x0, x1):
     return {
         "id": name, "type": "polygon", "operation": "add", "override": True,
-        "keepClear": True, "floor": 0, "base_height": WORKS_SURFACE,
+        "keepClear": True, "floor": 0, "height": WORKS_SURFACE,
         "height_mode": "level", "skirt": 0, "material": STEPS,
         "vertices": [[x0, -83], [x1, -83], [x1, -67], [x0, -67]],
         "anchor_heights": [WORKS_SURFACE, WORKS_SURFACE, QUAY_SURFACE, QUAY_SURFACE],
@@ -246,15 +246,15 @@ add_shapes = [
     flight("steps-w", -28, -22),
     flight("steps-e", 20, 28),
     # the tide flats, a splotch of wet silt where the fleet runs out over the quay. It states
-    # the quay's own `base_height`: a patch drawn one course short of the ground under it
+    # the quay's own `height`: a patch drawn one course short of the ground under it
     # forms no surface and paints nothing at all.
     {"id": "flats-w", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": QUAY_SURFACE, "theme": "flats",
+     "floor": 0, "height": QUAY_SURFACE, "theme": "flats",
      "vertices": [[-9, -44], [4, -46], [9, -38], [6, -28], [-6, -26], [-9, -34]]},
     # The works' own sea wall, drawn as a polyline: the rasterizer splines its points before
     # offsetting the band, so five points read as a wall following the quay's edge.
     {"id": "sea-wall", "type": "polyline", "operation": "add", "keepClear": True,
-     "floor": 0, "base_height": QUAY_SURFACE + 3, "theme": "works",
+     "floor": 0, "height": QUAY_SURFACE + 3, "theme": "works",
      "stroke_edge": "solid", "radius": 1,
      "vertices": [[-34, -78], [-20, -80], [-4, -78], [10, -80], [22, -78]]},
 ]
@@ -500,13 +500,13 @@ add_layers = [
      "kind": "made", "part_of": "boil-house",
      "shapes": [
          {"id": "boil-w", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": BOIL_WALL_HEIGHT, "material": BOIL_MASONRY,
+          "height": BOIL_WALL_HEIGHT, "material": BOIL_MASONRY,
           "min_x": 29, "min_z": -93, "max_x": 30, "max_z": -84},
          {"id": "boil-e", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": BOIL_WALL_HEIGHT, "material": BOIL_MASONRY,
+          "height": BOIL_WALL_HEIGHT, "material": BOIL_MASONRY,
           "min_x": 38, "min_z": -93, "max_x": 39, "max_z": -84},
          {"id": "boil-n", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": BOIL_WALL_HEIGHT, "material": BOIL_MASONRY,
+          "height": BOIL_WALL_HEIGHT, "material": BOIL_MASONRY,
           "min_x": 29, "min_z": -93, "max_x": 39, "max_z": -92},
      ],
      "groups": [{"id": "boil-shell", "name": "boiling house shell", "mirrors": True,
@@ -517,7 +517,7 @@ add_layers = [
      "kind": "made", "part_of": "boil-house",
      "shapes": [
          {"id": "boil-lid", "type": "rectangle", "operation": "add", "floor": 0,
-          "base_height": 1, "material": depth(solid(SPRUCE_SLAB), 1, solid(SPRUCE_PLANKS), 2),
+          "height": 1, "material": depth(solid(SPRUCE_SLAB), 1, solid(SPRUCE_PLANKS), 2),
           "min_x": 28, "min_z": -94, "max_x": 40, "max_z": -83},
      ],
      "groups": [{"id": "boil-lid-group", "name": "boiling house roof", "mirrors": True,

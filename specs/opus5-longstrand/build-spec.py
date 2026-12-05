@@ -120,7 +120,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 DUNE_BODY = cell_(61, 9, [SANDSTONE, SAND, SANDSTONE, SMOOTH_SANDSTONE], rise=5)
@@ -157,8 +157,8 @@ themes = {
                     "material": cell_(65, 6, [PRISMARINE, DARK_PRISMARINE, COBBLE])},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": DARK_PRISMARINE, "width": 3},
-            {"material": STONE, "width": 2},
+            {"material": DARK_PRISMARINE, "length": 3},
+            {"material": STONE, "length": 2},
         ]},
         "fill": cell_(66, 7, [STONE, COBBLE], rise=4),
     },
@@ -170,8 +170,8 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": BOARDS},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": STONEBRICK, "width": 3},
-            {"material": DARKOAK_LOG, "width": 2},
+            {"material": STONEBRICK, "length": 3},
+            {"material": DARKOAK_LOG, "length": 2},
         ]},
         "fill": DUNE_BODY,
     },
@@ -185,7 +185,7 @@ STRAND_TOP, STAITHE = 10, 12
 
 def pad(id_, ring, height, theme=None, scope="exclude"):
     shape = {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-             "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+             "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
              "relief_scope": scope,
              "vertices": [[x, z] for x, z in ring],
              "anchor_heights": [height] * len(ring)}
@@ -196,7 +196,7 @@ def pad(id_, ring, height, theme=None, scope="exclude"):
 
 def flight(id_, ring, anchors, top, group="team"):
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": top, "material": STEP,
+            "group": group, "floor": 0, "height": top, "material": STEP,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "vertices": [[x, z] for x, z in ring], "anchor_heights": list(anchors)}
 
@@ -204,9 +204,9 @@ def flight(id_, ring, anchors, top, group="team"):
 def groyne(id_, points, top, radius=1, group="team"):
     """A timber groyne as a POLYLINE — the rasterizer splines its points before offsetting the band,
     so four clicked points draw as a curve. A polyline states its bounds rather than the points a
-    height is stated at, so it takes one base_height and no anchor_heights."""
+    height is stated at, so it takes one height and no anchor_heights."""
     return {"id": id_, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": top, "material": FENCE,
+            "group": group, "floor": 0, "height": top, "material": FENCE,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "radius": radius, "stroke_edge": "solid",
             "vertices": [[x, z] for x, z in points]}

@@ -17,7 +17,7 @@ def voronoi(seed, cell, palette):
 
 
 def layered(*pairs):
-    return {"kind": "layered", "layers": [{"material": m, "thickness": t} for m, t in pairs]}
+    return {"kind": "banded", "stack": {"bands": [{"material": m, "thickness": t} for m, t in pairs], "ending": "hold"}}
 
 
 def theme(rim, rim_depth, surface, surface_depth, wall, fill, rim_edges="drop"):
@@ -96,7 +96,7 @@ def assign(slug, shape):
     """Which theme a compiled shape takes. Grok named his themes on his own shape ids, which the compile
     does not produce, so the assignment is by the one property both documents share: the height the piece
     stands at. The bands are the ones his own names describe."""
-    top = (shape.get("floor") or 0) + (shape.get("base_height") or 0)
+    top = (shape.get("floor") or 0) + (shape.get("height") or 0)
     if slug == "grok-ridge":
         return "ridge-crest" if top >= 27 else "ridge-stone"
     if slug == "sandscar-complex":

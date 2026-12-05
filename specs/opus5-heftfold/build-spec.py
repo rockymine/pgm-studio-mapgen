@@ -82,7 +82,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 ROCK_BODY = cell_(11, 9, [STONE, ANDESITE, STONE, COBBLE], rise=5)
 ROCK_FACE = cell_(12, 7, [STONE, ANDESITE, COBBLE], rise=3)
@@ -117,10 +117,10 @@ themes = {
                     "material": layered([(1, GRASS), (2, DIRT), (1, COARSE)])},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": STONEBRICK, "width": 2},
-            {"material": COBBLE,     "width": 3},
-            {"material": ANDESITE,   "width": 2},
-            {"material": COBBLE,     "width": 4},
+            {"material": STONEBRICK, "length": 2},
+            {"material": COBBLE,     "length": 3},
+            {"material": ANDESITE,   "length": 2},
+            {"material": COBBLE,     "length": 4},
         ]},
         "fill": ROCK_BODY,
     },
@@ -134,9 +134,9 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": SETTS},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": STONEBRICK, "width": 2},
-            {"material": COBBLE,     "width": 3},
-            {"material": ANDESITE,   "width": 2},
+            {"material": STONEBRICK, "length": 2},
+            {"material": COBBLE,     "length": 3},
+            {"material": ANDESITE,   "length": 2},
         ]},
         "fill": ROCK_BODY,
     },
@@ -156,7 +156,7 @@ def flight(id_, ring, low, high):
     the head. The run is twice the rise or better, which is what separates a stair from a wall."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
             "group": "team",
-            "floor": 0, "base_height": high, "material": STEP_MATERIAL,
+            "floor": 0, "height": high, "material": STEP_MATERIAL,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -166,7 +166,7 @@ def wall(id_, x0, z0, x1, z1, top=SADDLE + 4):
     """A length of drystone: terrain, so it says so with keepClear or a road will repaint its top."""
     return {"id": id_, "type": "rectangle", "operation": "add", "override": True, "keepClear": True,
             "group": "team",
-            "floor": 0, "base_height": top, "material": WALL_MATERIAL,
+            "floor": 0, "height": top, "material": WALL_MATERIAL,
             "height_mode": "level", "skirt": 0,
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1}
 
@@ -188,9 +188,9 @@ add_shapes = [
     # the two patches of the intake that are paved: the ground the steading stands on, and the
     # working yard the three back buildings open onto
     poly("yard-house", [(-54, 40), (-34, 40), (-34, 62), (-40, 64), (-54, 60)], theme="yard",
-         floor=0, base_height=GARTH, relief_scope="exclude"),
+         floor=0, height=GARTH, relief_scope="exclude"),
     poly("yard-back", [(-54, 63), (-24, 63), (-6, 66), (14, 66), (14, 70), (-54, 70)],
-         theme="yard", floor=0, base_height=GARTH, relief_scope="exclude"),
+         theme="yard", floor=0, height=GARTH, relief_scope="exclude"),
 ]
 
 # ── the relief ───────────────────────────────────────────────────────────────────────────────────

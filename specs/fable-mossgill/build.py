@@ -50,7 +50,7 @@ def turb(stops, scale, seed, rise=0):
 def cell(palette, size, seed, jitter=2, warp=1, rise=0):
     return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": warp, "palette": palette, "rise": rise}
 def layered(bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"bands": [{"material": m, "thickness": t} for m, t in bands], "ending": "handOver"}}
 def voronoi(bands, size, seed):
     return {"kind": "voronoi", "seed": seed, "cellSize": size, "rise": 0,
@@ -105,7 +105,7 @@ def lip(offset, x0, x1, step=8):
 def path_shape(sid, pts, radius, floor, height, th, seed=7, level=True, keep=True):
     shape = {"id": sid, "type": "polyline", "operation": "add", "override": True, "keepClear": keep,
              "vertices": pts, "radius": radius, "stroke_edge": "solid", "stroke_seed": seed,
-             "floor": floor, "base_height": height, "skirt": 0, "relief_scope": "exclude", "theme": th}
+             "floor": floor, "height": height, "skirt": 0, "relief_scope": "exclude", "theme": th}
     if level: shape["height_mode"] = "level"
     return shape
 
@@ -119,7 +119,7 @@ BED_RING = [[x, round(beck_z(x) - 7, 1)] for x in range(-66, 67, 11)] + \
            [[x, round(beck_z(x) + 7, 1)] for x in range(66, -67, -11)]
 add_shapes = [
     {"id": "beck-bed", "type": "polygon", "operation": "add", "override": False, "keepClear": False,
-     "vertices": BED_RING, "floor": 0, "base_height": 14, "theme": "bed"},
+     "vertices": BED_RING, "floor": 0, "height": 14, "theme": "bed"},
     # The sheepfold: two arcs of quay wall round the monument, open east and west, two courses over the apron.
     path_shape("fold-n", arc(GOAL[0], GOAL[1], 6, 200, 340), 1.0, 19, 3, "quay", seed=11),
     path_shape("fold-s", arc(GOAL[0], GOAL[1], 6, 20, 160), 1.0, 19, 3, "quay", seed=12),
@@ -131,13 +131,13 @@ add_shapes = [
 bridge = {"id": "spans", "name": "spans", "base_y": 0,
     "shapes": [
         {"id": "deck", "type": "rectangle", "operation": "add", "override": True, "keepClear": True,
-         "min_x": -3, "max_x": 3, "min_z": -8, "max_z": 8, "floor": 15, "base_height": 1,
+         "min_x": -3, "max_x": 3, "min_z": -8, "max_z": 8, "floor": 15, "height": 1,
          "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "timber"},
         {"id": "rail-w", "type": "rectangle", "operation": "add", "override": True, "keepClear": True,
-         "min_x": -4, "max_x": -3, "min_z": -8, "max_z": 8, "floor": 15, "base_height": 2,
+         "min_x": -4, "max_x": -3, "min_z": -8, "max_z": 8, "floor": 15, "height": 2,
          "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "dark-timber"},
         {"id": "rail-e", "type": "rectangle", "operation": "add", "override": True, "keepClear": True,
-         "min_x": 3, "max_x": 4, "min_z": -8, "max_z": 8, "floor": 15, "base_height": 2,
+         "min_x": 3, "max_x": 4, "min_z": -8, "max_z": 8, "floor": 15, "height": 2,
          "height_mode": "level", "skirt": 0, "relief_scope": "exclude", "theme": "dark-timber"},
     ],
     "groups": [{"id": "spans-body", "name": "spans", "mirrors": False, "shapeIds": ["deck", "rail-w", "rail-e"]}]}

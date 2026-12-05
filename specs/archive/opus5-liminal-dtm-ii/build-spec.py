@@ -53,7 +53,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth"):
-    return {"kind": "layered", "axis": axis, "stack": band_stack}
+    return {"kind": "banded", "axis": axis, "stack": band_stack}
 
 
 def noise(seed, scale, octaves, stops):
@@ -136,7 +136,7 @@ def sid(prefix):
 def box(prefix, x0, z0, x1, z1, floor, height, theme_key=None, op="add", over=False, keep=False):
     shape = {"id": sid(prefix), "type": "rectangle", "operation": op,
              "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-             "floor": floor, "base_height": height}
+             "floor": floor, "height": height}
     if over:
         # An override add wins the column against the other shapes on its layer — and is still part of
         # the island's relief field, which then solves a surface straight through it. `height_mode`
@@ -195,7 +195,7 @@ def ramp(prefix, x0, z0, x1, z1, floor, low, high, theme_key, along, keep=False)
     shape = {"id": sid(prefix), "type": "polygon", "operation": "add", "override": True,
              "height_mode": "level", "skirt": 0,
              "vertices": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]],
-             "anchor_heights": corners, "floor": floor, "base_height": hi}
+             "anchor_heights": corners, "floor": floor, "height": hi}
     if keep:
         shape["keepClear"] = True
     if theme_key:
@@ -480,7 +480,7 @@ def wall_stair(x_face, into, z0):
         "id": sid("ws"), "type": "polygon", "operation": "add", "override": True,
         "keepClear": True, "height_mode": "level", "skirt": 0, "theme": "wall",
         "vertices": [[x0, z0], [x1, z0], [x1, z0 + 4], [x0, z0 + 4]],
-        "floor": GROUND_FLOOR, "base_height": WALL_TOP - GROUND_FLOOR + 1,
+        "floor": GROUND_FLOOR, "height": WALL_TOP - GROUND_FLOOR + 1,
         # a thickness a vertex, measured from the shape's own floor: the wall's top at its face and
         # the village's own surface at the far end, whichever way round the two ends fall in x
         "anchor_heights": ([WALL_TOP - GROUND_FLOOR + 1, SURFACE - GROUND_FLOOR,
@@ -836,9 +836,9 @@ finish = {
     "authors": ["Opus 5"],
     "created": "2026-08-26",
     "shapePropsByHeight": {
-        str(SURFACE): {"floor": GROUND_FLOOR, "base_height": GROUND_H},
-        str(RIVER):   {"floor": GROUND_FLOOR, "base_height": RIVER_H},
-        str(PYR_TOP): {"floor": GROUND_FLOOR, "base_height": PYR_TOP - GROUND_FLOOR},
+        str(SURFACE): {"floor": GROUND_FLOOR, "height": GROUND_H},
+        str(RIVER):   {"floor": GROUND_FLOOR, "height": RIVER_H},
+        str(PYR_TOP): {"floor": GROUND_FLOOR, "height": PYR_TOP - GROUND_FLOOR},
     },
     "themeByHeight": {str(SURFACE): "desert", str(RIVER): "riverbed", str(PYR_TOP): "pyramid"},
     # s2 is the Snowy Taiga: the compile emits one shape a piece group, and a height key cannot

@@ -197,7 +197,7 @@ def voronoi(seed, size, bands):
 
 def stack(axis, *bands):
     """(thickness, material) bands read along `axis`, the last carried on."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(
         ending="repeat", bands=[kit.Band(material=material, thickness=thickness)
                                 for thickness, material in bands]))
 
@@ -272,7 +272,7 @@ garth_theme = kit.TerrainTheme(
 # ---------------------------------------------------------------- the shapes
 #
 # The compile emits one shape per surface — fell at 9 and the garth row at 19 —
-# so each patch states the base_height of the ground it lies on. A patch owns
+# so each patch states the height of the ground it lies on. A patch owns
 # a cell's paint only where its own drawn top is the tallest there, and one
 # stated a course too low paints nothing and says so on a 200.
 
@@ -285,7 +285,7 @@ FELL, GARTH = 9, 19
 # it is the one walked way onto the crag, running 33 blocks for a rise of 15.
 add_shapes = [
     kit.SketchShape(id="tor-flight", type="polygon", operation="add", floor=0,
-                    base_height=FELL, height_mode="level", skirt=0,
+                    height=FELL, height_mode="level", skirt=0,
                     keepClear=True,
                     anchor_heights=[11, 11, 26, 26],
                     material=cells(5341, 4, 2, [COBBLE, STONE, GRAVEL]),
@@ -294,7 +294,7 @@ add_shapes = [
 
     # the clint by the pan: a wobbled ring of radius 11 round (4, 74)
     kit.SketchShape(id="clint-pan", type="polygon", operation="add", floor=0,
-                    base_height=FELL, theme="clint", vertices=[
+                    height=FELL, theme="clint", vertices=[
                         [14.6, 74.0], [13.81, 79.15], [9.09, 81.37],
                         [5.03, 82.49], [1.04, 81.81], [-2.4, 79.67],
                         [-6.9, 76.69], [-7.86, 71.08], [-4.84, 66.17],
@@ -302,21 +302,21 @@ add_shapes = [
                         [13.87, 68.82]]),
     # the west clint: a wobbled ring of radius 8 round (-19, 70)
     kit.SketchShape(id="clint-west", type="polygon", operation="add", floor=0,
-                    base_height=FELL, theme="clint", vertices=[
+                    height=FELL, theme="clint", vertices=[
                         [-10.55, 70.0], [-13.81, 73.33], [-15.21, 78.3],
                         [-20.29, 79.0], [-23.77, 75.5], [-27.97, 72.63],
                         [-26.12, 67.91], [-23.99, 64.25], [-20.35, 60.64],
                         [-16.46, 64.43], [-12.47, 65.8]]),
     # the east clint: a wobbled ring of radius 8 round (19, 34)
     kit.SketchShape(id="clint-east", type="polygon", operation="add", floor=0,
-                    base_height=FELL, theme="clint", vertices=[
+                    height=FELL, theme="clint", vertices=[
                         [28.16, 34.0], [25.83, 38.39], [22.23, 41.08],
                         [17.86, 41.91], [13.54, 40.3], [10.85, 36.39],
                         [12.59, 32.12], [14.8, 29.15], [18.07, 27.53],
                         [22.17, 27.05], [24.99, 30.15]]),
     # the front clint: a wobbled ring of radius 8 round (-14, 22)
     kit.SketchShape(id="clint-front", type="polygon", operation="add", floor=0,
-                    base_height=FELL, theme="clint", vertices=[
+                    height=FELL, theme="clint", vertices=[
                         [-4.12, 22.0], [-8.76, 25.37], [-11.32, 27.86],
                         [-14.98, 28.82], [-20.15, 29.1], [-21.33, 24.15],
                         [-23.39, 19.24], [-19.93, 15.16], [-15.06, 14.63],
@@ -324,7 +324,7 @@ add_shapes = [
     # the garth's yard: x -18..18, z 94..114 walked as a wandering ring, a
     # side a line
     kit.SketchShape(id="garth-yard", type="polygon", operation="add", floor=0,
-                    base_height=GARTH, theme="garth", vertices=[
+                    height=GARTH, theme="garth", vertices=[
                         [-19.29, 94.19], [-8.02, 95.7], [-1.45, 92.73], [10.09, 93.85],
                         [18.38, 92.79], [19.74, 99.91], [16.14, 102.48], [18.68, 109.46],
                         [19.82, 113.67], [10.92, 113.69], [-1.3, 113.2], [-9.8, 113.42],
@@ -344,7 +344,7 @@ field_wall = kit.AddedLayer(
                             mirrors=True, shapeIds=["field-wall-run"])],
     shapes=[
         kit.SketchShape(id="field-wall-run", type="polyline", operation="add",
-                        floor=12, base_height=2, radius=1.0,
+                        floor=12, height=2, radius=1.0,
                         stroke_edge="solid", keepClear=True,
                         material=cells(5351, 4, 2, [COBBLE, STONE]),
                         vertices=[[-23, 62], [-20, 70], [-18, 78], [-19, 86]]),

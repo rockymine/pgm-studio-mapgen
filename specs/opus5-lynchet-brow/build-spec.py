@@ -41,7 +41,7 @@ MOSSBRK = {"kind": "solid", "id": 98,  "data": 1}
 HAY     = {"kind": "solid", "id": 170, "data": 0}
 
 def depth_stack(bands, beyond=None, ending="handOver"):
-    out = {"kind": "layered", "axis": "depth",
+    out = {"kind": "banded", "axis": "depth",
            "stack": {"ending": ending,
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -51,7 +51,7 @@ def depth_stack(bands, beyond=None, ending="handOver"):
 def slope_stack(bands, beyond=None):
     """Thicknesses here are spans of DEGREES, so one stack finishes the pasture, the shoulder and
     the broken face of the same hill."""
-    out = {"kind": "layered", "axis": "slope",
+    out = {"kind": "banded", "axis": "slope",
            "stack": {"ending": "repeat",
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -112,14 +112,14 @@ for (tid, top, zmin, zmax, notches) in TERRACES:
         "id": tid, "type": "polygon", "operation": "add", "floor": 0,
         # exclude, never hold: the relief is left to make whatever hillside it would have made and
         # meets this shelf at a face. That face is the retaining wall the whole board is about.
-        "relief_scope": "exclude", "base_height": top + 1,
+        "relief_scope": "exclude", "height": top + 1,
         "vertices": terrace_ring(zmin, zmax, notches, 70 + top),
         "theme": "lynchet-tint" if tid == "lynch2" else "lynchet"})
     for j, cx in enumerate(notches):
         flights.append({
             "id": f"{tid}-stair-{j}", "type": "polygon", "operation": "add", "floor": 0,
             "height_mode": "level", "skirt": 0, "keepClear": True,
-            "base_height": below,
+            "height": below,
             "vertices": [[cx - NOTCH_HALF, zmax - NOTCH_RUN], [cx + NOTCH_HALF, zmax - NOTCH_RUN],
                          [cx + NOTCH_HALF, zmax + 1], [cx - NOTCH_HALF, zmax + 1]],
             "anchor_heights": [top, top, below, below],
@@ -161,10 +161,10 @@ plan = {
 }
 
 # ---------------------------------------------------------------- themes
-DRYSTONE_RUNS = [{"material": COBBLE, "width": 3},
-                 {"material": ANDESITE, "width": 2},
-                 {"material": MOSSCOB, "width": 1},
-                 {"material": STONE, "width": 2}]
+DRYSTONE_RUNS = [{"material": COBBLE, "length": 3},
+                 {"material": ANDESITE, "length": 2},
+                 {"material": MOSSCOB, "length": 1},
+                 {"material": STONE, "length": 2}]
 
 PASTURE = slope_stack([(depth_stack([(GRASS, 1), (DIRT, 3)], beyond=STONE), 24),
                        (depth_stack([(COARSE, 1), (DIRT, 2), (STONE, 1)], beyond=STONE), 16),
@@ -188,11 +188,11 @@ LYNCHET_TINT = theme(surface=PASTURE,
                      # One course of the team's own clay, so a player reads whose terrace they are
                      # looking at from the far side of the valley.
                      wall={"kind": "wallRun", "runs": [
-                         {"material": COBBLE, "width": 3},
+                         {"material": COBBLE, "length": 3},
                          {"material": {"kind": "teamTint", "blockId": 159, "neutral": ANDESITE},
-                          "width": 1},
-                         {"material": MOSSCOB, "width": 2},
-                         {"material": STONE, "width": 2}]},
+                          "length": 1},
+                         {"material": MOSSCOB, "length": 2},
+                         {"material": STONE, "length": 2}]},
                      fill=HILLFILL, rim=COBBLE)
 
 # ---------------------------------------------------------------- the shell

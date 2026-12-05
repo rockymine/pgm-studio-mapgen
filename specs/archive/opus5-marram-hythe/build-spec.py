@@ -17,7 +17,7 @@ makes them read as blown rather than stamped.
                      them, on a team relief with reach 0
   the bars     y10   a SECOND relief on the `neutral` group: its own base, its
                      own reach of 8, its own landform. Two grounds meeting
-  the quay     y20   `relief_scope: "exclude"` with a base_height and no
+  the quay     y20   `relief_scope: "exclude"` with a height and no
                      height_mode, so the solve bends round it and the two
                      tiers meet at a face
 
@@ -68,12 +68,12 @@ DARK_LOG    = solid(162, 1)   # log2:1 is dark oak; 17:5 is spruce on its side
 SPRUCE_LOG  = solid(17, 1)
 
 def depth_stack(*pairs, beyond=SANDSTONE):
-    return {"kind": "layered", "axis": "depth", "beyond": beyond,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond,
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
 def slope_stack(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -220,7 +220,7 @@ relief = {
 }
 
 # ------------------------------------------------------- the made ground
-# `relief_scope: "exclude"` with a base_height and NO height_mode. exclude
+# `relief_scope: "exclude"` with a height and NO height_mode. exclude
 # takes the footprint out of the solve, so the land is whatever that outline
 # would have produced and the quay keeps its own height: the two tiers meet at
 # a face. `hold` would let the relief bring the lower tier up to it, and then
@@ -232,7 +232,7 @@ relief = {
 # straight where it is a wall and interesting where it is a gate.
 quay = {
     "id": "quay", "type": "polygon", "operation": "add",
-    "relief_scope": "exclude", "base_height": 20, "floor": 0,
+    "relief_scope": "exclude", "height": 20, "floor": 0,
     "keepClear": True, "theme": "quay",
     # No notches. A flight set INTO a platform is a hole in the platform, and
     # the houses that went in the notches were standing in the stairwells.
@@ -271,7 +271,7 @@ flights = [
 # the second inside the first, so the ground reads out from the water in
 # bands: wet gravel at the edge, dry sand behind it, marram behind that.
 #
-# `base_height` matches the island's own, which is what makes the paint land.
+# `height` matches the island's own, which is what makes the paint land.
 # A shape only owns the theme on a cell it FORMS the surface of; one stated
 # lower than the ground it lies on runs under it, forms nothing, and paints
 # nothing at all. Flush with the island and smaller in area, it wins the cell.
@@ -290,7 +290,7 @@ COAST = [[-44, -24], [-30, -28], [-22, -34], [-10, -30], [0, -27],
 
 beach = {
     "id": "beach", "type": "polygon", "operation": "add",
-    "base_height": 16, "floor": 0,
+    "height": 16, "floor": 0,
     "theme": "strand",
     "vertices": COAST + [[44, -43], [32, -45], [22, -42], [10, -46],
                          [-2, -43], [-14, -48], [-28, -44], [-44, -47]],
@@ -298,7 +298,7 @@ beach = {
 
 foreshore = {
     "id": "foreshore", "type": "polygon", "operation": "add",
-    "base_height": 16, "floor": 0,
+    "height": 16, "floor": 0,
     "theme": "foreshore",
     "vertices": COAST + [[44, -28], [32, -32], [22, -37], [10, -35],
                          [0, -32], [-10, -35], [-22, -39], [-32, -33],
@@ -332,7 +332,7 @@ def made_layer(lid, shapes, material, part="lighthouse", mirrors=False):
 
 def disc(sid, cx, cz, r, floor, height):
     return {"id": sid, "type": "circle", "center_x": cx, "center_z": cz,
-            "radius": r, "floor": floor, "base_height": height,
+            "radius": r, "floor": floor, "height": height,
             "operation": "add", "keepClear": True}
 
 def ringwall(sid, cx, cz, r, thickness, floor, height, points=48):
@@ -341,7 +341,7 @@ def ringwall(sid, cx, cz, r, thickness, floor, height, points=48):
     outer circle minus an inner one is a `subtract`, and SK13 reads a subtract
     as the board's negative space and refuses any add that fills it."""
     return {"id": sid, "type": "polygon", "operation": "add",
-            "floor": floor, "base_height": height, "keepClear": True,
+            "floor": floor, "height": height, "keepClear": True,
             "vertices": props.annulus(cx, cz, r, r, thickness, points)}
 
 lighthouse = []
@@ -448,7 +448,7 @@ links_theme = {
     # A cut face of sand and sandstone top to bottom is a board made of sand;
     # the bottom nine courses are stone, then sandstone, then the sand that
     # actually belongs at the surface.
-    "wall": {"kind": "layered", "axis": "height", "beyond": STONE,
+    "wall": {"kind": "banded", "axis": "height", "beyond": STONE,
              "stack": {"ending": "handOver", "bands": [
                  {"material": {"kind": "noise", "seed": 61, "scale": 10,
                                "octaves": 2, "rise": 6,
@@ -477,7 +477,7 @@ strand_theme = {
     # else. Five courses of it, handing over to sandstone, over a stone fill.
     "surface": {"enabled": True, "depth": 5, "material": depth_stack(
         (GRAVEL, 1), (SAND, 4), beyond=SANDSTONE)},
-    "wall": {"kind": "layered", "axis": "height", "beyond": STONE,
+    "wall": {"kind": "banded", "axis": "height", "beyond": STONE,
              "stack": {"ending": "handOver", "bands": [
                  {"material": {"kind": "noise", "seed": 64, "scale": 10,
                                "octaves": 2, "rise": 6,
@@ -508,7 +508,7 @@ foreshore_theme = {
         ({"kind": "cell", "seed": 57, "cellSize": 5, "jitter": 2, "warp": 2,
           "rise": 2, "palette": [GRAVEL, SAND, CLAY, GRAVEL]}, 1),
         (SAND, 3), beyond=SANDSTONE)},
-    "wall": {"kind": "layered", "axis": "height", "beyond": STONE,
+    "wall": {"kind": "banded", "axis": "height", "beyond": STONE,
              "stack": {"ending": "handOver", "bands": [
                  {"material": {"kind": "noise", "seed": 67, "scale": 10,
                                "octaves": 2, "rise": 6,
@@ -540,11 +540,11 @@ quay_theme = {
     # from the plane can reach this surface at all. The teamTint run is what
     # lets a player read whose quay they are looking at from the far bank.
     "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-        {"material": COBBLE, "width": 3},
-        {"material": STONE_BRICK, "width": 1},
+        {"material": COBBLE, "length": 3},
+        {"material": STONE_BRICK, "length": 1},
         {"material": {"kind": "teamTint", "blockId": 159,
-                      "neutral": COBBLE}, "width": 1},
-        {"material": STONE, "width": 2},
+                      "neutral": COBBLE}, "length": 1},
+        {"material": STONE, "length": 2},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 47, "cellSize": 12, "rise": 7,

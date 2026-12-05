@@ -234,7 +234,7 @@
    "id": "hollow-paint",
    "type": "polygon",
    "operation": "add",
-   "base_height": 60,
+   "height": 60,
    "vertices": [
     [
      23.0,
@@ -299,7 +299,7 @@
    "id": "shore-band",
    "type": "rectangle",
    "operation": "add",
-   "base_height": 60,
+   "height": 60,
    "min_x": -50,
    "max_x": 50,
    "min_z": -20,
@@ -310,7 +310,7 @@
    "id": "old-firs-patch",
    "type": "polygon",
    "operation": "add",
-   "base_height": 60,
+   "height": 60,
    "vertices": [
     [
      -44,
@@ -351,14 +351,14 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -385,7 +385,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -470,7 +470,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -478,7 +478,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -486,7 +486,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -494,7 +494,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      }
     ]
    },
@@ -570,7 +570,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -578,7 +578,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -586,7 +586,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -594,7 +594,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      }
     ]
    },
@@ -623,7 +623,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [
@@ -666,7 +666,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -674,7 +674,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -682,7 +682,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -690,7 +690,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      }
     ]
    },

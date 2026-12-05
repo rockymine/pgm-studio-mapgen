@@ -14,7 +14,7 @@
      "max_x": -77,
      "max_z": 35,
      "floor": 18,
-     "base_height": 2,
+     "height": 2,
      "theme": "temple",
      "id": "temple-zigg-0",
      "operation": "add",
@@ -27,7 +27,7 @@
      "max_x": -79,
      "max_z": 33,
      "floor": 18,
-     "base_height": 4,
+     "height": 4,
      "theme": "temple",
      "id": "temple-zigg-1",
      "operation": "add",
@@ -40,7 +40,7 @@
      "max_x": -81,
      "max_z": 31,
      "floor": 18,
-     "base_height": 6,
+     "height": 6,
      "theme": "temple",
      "id": "temple-zigg-2",
      "operation": "add",
@@ -74,7 +74,7 @@
      "max_x": -75,
      "max_z": 28,
      "floor": 18,
-     "base_height": 1,
+     "height": 1,
      "theme": "temple",
      "id": "temple-stair-0",
      "operation": "add",
@@ -87,7 +87,7 @@
      "max_x": -77,
      "max_z": 28,
      "floor": 20,
-     "base_height": 1,
+     "height": 1,
      "theme": "temple",
      "id": "temple-stair-1",
      "operation": "add",
@@ -100,7 +100,7 @@
      "max_x": -79,
      "max_z": 28,
      "floor": 22,
-     "base_height": 1,
+     "height": 1,
      "theme": "temple",
      "id": "temple-stair-2",
      "operation": "add",
@@ -133,7 +133,7 @@
      "center_z": 17,
      "radius": 1.2,
      "floor": 18,
-     "base_height": 7,
+     "height": 7,
      "theme": "temple",
      "id": "temple-pillars-0",
      "operation": "add",
@@ -145,7 +145,7 @@
      "center_z": 22,
      "radius": 1.2,
      "floor": 18,
-     "base_height": 4,
+     "height": 4,
      "theme": "temple",
      "id": "temple-pillars-1",
      "operation": "add",
@@ -157,7 +157,7 @@
      "center_z": 30,
      "radius": 1.2,
      "floor": 18,
-     "base_height": 6,
+     "height": 6,
      "theme": "temple",
      "id": "temple-pillars-2",
      "operation": "add",
@@ -169,7 +169,7 @@
      "center_z": 35,
      "radius": 1.2,
      "floor": 18,
-     "base_height": 3,
+     "height": 3,
      "theme": "temple",
      "id": "temple-pillars-3",
      "operation": "add",
@@ -204,7 +204,7 @@
      "max_x": -84,
      "max_z": 16.5,
      "floor": 16,
-     "base_height": 7,
+     "height": 7,
      "theme": "temple",
      "id": "temple-lip-0",
      "operation": "add",
@@ -217,7 +217,7 @@
      "max_x": -72,
      "max_z": 16.5,
      "floor": 16,
-     "base_height": 5,
+     "height": 5,
      "theme": "temple",
      "id": "temple-lip-1",
      "operation": "add",
@@ -230,7 +230,7 @@
      "max_x": -61,
      "max_z": 16.5,
      "floor": 16,
-     "base_height": 5,
+     "height": 5,
      "theme": "temple",
      "id": "temple-lip-2",
      "operation": "add",
@@ -264,7 +264,7 @@
      "max_x": -53,
      "max_z": -35,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-0",
      "operation": "add",
@@ -277,7 +277,7 @@
      "max_x": -53,
      "max_z": -33,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-1",
      "operation": "add",
@@ -290,7 +290,7 @@
      "max_x": -47,
      "max_z": -35,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-2",
      "operation": "add",
@@ -303,7 +303,7 @@
      "max_x": -47,
      "max_z": -33,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-3",
      "operation": "add",
@@ -316,7 +316,7 @@
      "max_x": -41,
      "max_z": -35,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-4",
      "operation": "add",
@@ -329,7 +329,7 @@
      "max_x": -41,
      "max_z": -33,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-5",
      "operation": "add",
@@ -342,7 +342,7 @@
      "max_x": -35,
      "max_z": -35,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-6",
      "operation": "add",
@@ -355,7 +355,7 @@
      "max_x": -35,
      "max_z": -33,
      "floor": 11,
-     "base_height": 3,
+     "height": 3,
      "theme": "timber",
      "id": "cleft-rails-7",
      "operation": "add",
@@ -394,7 +394,7 @@
      "max_x": -32,
      "max_z": -33,
      "floor": 10,
-     "base_height": 1,
+     "height": 1,
      "theme": "timber",
      "id": "cleft-bridge-0",
      "operation": "add",
@@ -436,7 +436,7 @@
      -27
     ]
    ],
-   "base_height": 12,
+   "height": 12,
    "theme": "bed",
    "group": "team"
   }
@@ -745,12 +745,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -828,7 +828,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -927,7 +927,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -1904,7 +1904,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {

@@ -182,7 +182,7 @@ TEAM_CLAY    = {"kind": "teamTint", "blockId": 159, "neutral": HARD_CLAY}
 
 def depth_stack(*courses, beyond=None):
     """A depth stack: the top course, then what lies under it, handing over to the body."""
-    return {"kind": "layered", "axis": "depth", "beyond": beyond or STONE,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond or STONE,
             "stack": {"ending": "handOver",
                       "bands": [{"thickness": t, "material": m} for t, m in courses]}}
 
@@ -195,7 +195,7 @@ def strata(seed, weathered=False):
     as well as banded."""
     hard = [STONE, ANDESITE, MOSSY_COBBLE] if weathered else [STONE, ANDESITE]
     parting = [GRAVEL, COARSE_DIRT, COBBLE] if weathered else [COBBLE, GRAVEL]
-    return {"kind": "layered", "axis": "height", "from": 1, "beyond": STONE,
+    return {"kind": "banded", "axis": "height", "from": 1, "beyond": STONE,
             "stack": {"ending": "repeat", "bands": [
                 {"thickness": 4, "material": {"kind": "cell", "seed": seed, "cellSize": 7,
                                               "jitter": 45, "warp": 3, "rise": 4,
@@ -220,7 +220,7 @@ def moor_surface():
     """The fell read by its angle. A thickness on the slope axis is a span of degrees, so
     one stack finishes the turf, the broken shoulder and the crag of the same hillside; the
     cuts come off GET .../incline, which answers how much ground stands in each ten."""
-    return {"kind": "layered", "axis": "slope", "beyond": STONE,
+    return {"kind": "banded", "axis": "slope", "beyond": STONE,
             "stack": {"ending": "repeat", "bands": [
                 # the flat and the roll: turf over two of soil
                 {"thickness": 12, "material": depth_stack((1, GRASS), (2, DIRT))},
@@ -238,7 +238,7 @@ def hush_surface():
     """The scour. Washed gravel where the water ran and bare rock where it cut, on the same
     angle axis — so the shore at the bottom of the fall and the scar at the top are one
     ground and the eye joins them."""
-    return {"kind": "layered", "axis": "slope", "beyond": STONE,
+    return {"kind": "banded", "axis": "slope", "beyond": STONE,
             "stack": {"ending": "repeat", "bands": [
                 # a hush strips the turf to subsoil before it gets to rock, so the flat of
                 # it is brown-and-pale rather than grey
@@ -288,13 +288,13 @@ THEMES = {
         # One run is TEAM_CLAY, so the head wears the colour of the side that holds it and a
         # player on the far bank reads whose stonework they are looking at.
         "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-            {"material": STONE_BRICK, "width": 2},
-            {"material": COBBLE, "width": 3},
-            {"material": TEAM_CLAY, "width": 1},
-            {"material": CRACK_BRICK, "width": 2},
-            {"material": COBBLE, "width": 2},
-            {"material": TEAM_CLAY, "width": 1},
-            {"material": ANDESITE, "width": 2},
+            {"material": STONE_BRICK, "length": 2},
+            {"material": COBBLE, "length": 3},
+            {"material": TEAM_CLAY, "length": 1},
+            {"material": CRACK_BRICK, "length": 2},
+            {"material": COBBLE, "length": 2},
+            {"material": TEAM_CLAY, "length": 1},
+            {"material": ANDESITE, "length": 2},
         ]},
         "wallEnabled": True,
         "fill": body(),
@@ -396,7 +396,7 @@ def flight(shape_id, x0, x1, foot, head, z_foot, z_head):
     material rather than a theme and the same one the whole way up; level with anchors at
     the foot and the head is what states the face instead of grading it away."""
     return {"id": shape_id, "type": "polygon", "operation": "add", "override": True,
-            "keepClear": True, "floor": 0, "base_height": head, "material": STAIR,
+            "keepClear": True, "floor": 0, "height": head, "material": STAIR,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x0, z_foot], [x1, z_foot], [x1, z_head], [x0, z_head]],
             "anchor_heights": [foot, foot, head, head]}
@@ -408,7 +408,7 @@ def brush(shape_id, theme, vertices):
     with no height sits flush at the median under its own footprint, so it is drawn small
     and on ground that is close to level."""
     return {"id": shape_id, "type": "polygon", "operation": "add",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "theme": theme, "vertices": vertices}
 
 
@@ -423,12 +423,12 @@ ADD_SHAPES = [
     # the rasterizer splines before it offsets the band, so it draws as a curve. It shares
     # the head's own exclusion, or the relief solves a surface straight through it (SK14)
     {"id": "launder", "type": "polyline", "operation": "add", "override": True,
-     "base_height": 18, "floor": 0, "stroke_edge": "solid", "material": LAUNDER,
+     "height": 18, "floor": 0, "stroke_edge": "solid", "material": LAUNDER,
      "relief_scope": "exclude",
      "vertices": [[-6, 84], [2, 80], [11, 86], [22, 81]], "radius": 2},
     # the tramway from the gate to the assay house door, on the lane behind the wall
     {"id": "tramway", "type": "polyline", "operation": "add", "override": True,
-     "base_height": 18, "floor": 0, "stroke_edge": "solid", "material": LAUNDER,
+     "height": 18, "floor": 0, "stroke_edge": "solid", "material": LAUNDER,
      "relief_scope": "exclude",
      "vertices": [[38, 70], [44, 65], [50, 70]], "radius": 2},
     # what the water left when it was let go. These are drawn to CROSS the risers rather
@@ -445,7 +445,7 @@ ADD_SHAPES = [
     # flat height, because the relief would otherwise solve a surface straight through it, and
     # it is drawn to the head's west rows so the laid floor starts where the working does.
     {"id": "dam-bed", "type": "polygon", "operation": "add", "theme": "mire",
-     "height_mode": "level", "base_height": 18, "skirt": 0, "relief_scope": "exclude",
+     "height_mode": "level", "height": 18, "skirt": 0, "relief_scope": "exclude",
      "vertices": [[-16, 76], [-2, 76], [-2, 92], [-16, 92]]},
 ]
 
@@ -470,13 +470,13 @@ FLUE = {"kind": "cell", "seed": 57, "cellSize": 2, "jitter": 35, "warp": 1, "ris
 # name. The stripes wrap the arc and shear by height, so they climb a face diagonally; the
 # courses are read straight up the world, so they band it. TEAM_CLAY is the run in each.
 TEAM_STRIPE = {"kind": "wallDiagonal", "slope": 2, "runs": [
-    {"material": STONE_BRICK, "width": 3},
-    {"material": TEAM_CLAY, "width": 1},
-    {"material": COBBLE, "width": 3},
-    {"material": TEAM_CLAY, "width": 1},
-    {"material": CRACK_BRICK, "width": 2},
+    {"material": STONE_BRICK, "length": 3},
+    {"material": TEAM_CLAY, "length": 1},
+    {"material": COBBLE, "length": 3},
+    {"material": TEAM_CLAY, "length": 1},
+    {"material": CRACK_BRICK, "length": 2},
 ]}
-TEAM_COURSES = {"kind": "layered", "axis": "height", "from": 18, "beyond": STONE_BRICK,
+TEAM_COURSES = {"kind": "banded", "axis": "height", "from": 18, "beyond": STONE_BRICK,
                 "stack": {"ending": "repeat", "bands": [
                     {"thickness": 2, "material": COBBLE},
                     {"thickness": 1, "material": TEAM_CLAY},
@@ -489,7 +489,7 @@ def span(shape_id, x0, z0, x1, z1, floor, height, material, **rest):
     meant to take the whole column — a layer is one height field and the tallest add wins a
     column outright, floor included."""
     return {"id": shape_id, "type": "rectangle", "min_x": x0, "min_z": z0, "max_x": x1,
-            "max_z": z1, "floor": floor, "base_height": height, "material": material,
+            "max_z": z1, "floor": floor, "height": height, "material": material,
             "operation": "add", "keepClear": True, **rest}
 
 

@@ -29,19 +29,19 @@ GRANITE, CLAY, BRICK, CHISELED = s(1, 1), s(82), s(98, 0), s(98, 3)
 SPRUCE_PLANK, SPRUCE_LOG = s(5, 1), s(17, 1)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def slope(bands, beyond):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -94,8 +94,8 @@ THEME_GARTH = {
                 "material": depth([(cell(37, 11, [GRASS, COARSE]), 1), (DIRT, 2)], GRAVEL)},
     "wallEnabled": True,
     "wall": {"kind": "wallRun", "runs": [
-        {"material": COBBLE, "width": 2}, {"material": MOSSY_COBBLE, "width": 1},
-        {"material": ANDESITE, "width": 3}, {"material": GRAVEL, "width": 2}]},
+        {"material": COBBLE, "length": 2}, {"material": MOSSY_COBBLE, "length": 1},
+        {"material": ANDESITE, "length": 3}, {"material": GRAVEL, "length": 2}]},
     "fill": cell(9, 10, [ANDESITE, DIORITE], jitter=30, warp=4, rise=4),
 }
 
@@ -191,13 +191,13 @@ RAMP_MAT = cell(61, 6, [COBBLE, ANDESITE, MOSSY_COBBLE], jitter=30, warp=4, rise
 ADD_SHAPES = [
     # up onto the causeway, off the hub and across the stem: fourteen blocks for seven
     {"id": "ramp-up", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": DECK_Y + 1, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": DECK_Y + 1, "height_mode": "level", "skirt": 0,
      "keepClear": True, "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[-22, 16], [-8, 16], [-8, 22], [-22, 22]],
      "anchor_heights": [DECK_Y + 1, MOOR_Y, MOOR_Y, DECK_Y + 1]},
     # and down off its far end onto the west stub, ten blocks from the wool room's door
     {"id": "ramp-down", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": DECK_Y + 1, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": DECK_Y + 1, "height_mode": "level", "skirt": 0,
      "keepClear": True, "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[-68, 16], [-62, 16], [-62, 30], [-68, 30]],
      "anchor_heights": [DECK_Y + 1, DECK_Y + 1, MOOR_Y, MOOR_Y]},
@@ -206,16 +206,16 @@ ADD_SHAPES = [
     {"id": "drystone", "type": "polyline", "operation": "add", "override": True,
      "vertices": [[-56, 49], [-44, 48], [-32, 49], [-22, 47]],
      "radius": 1.0, "stroke_edge": "solid", "stroke_seed": 7,
-     "floor": 0, "base_height": 2, "skirt": 0, "height_mode": "raise",
+     "floor": 0, "height": 2, "skirt": 0, "height_mode": "raise",
      "keepClear": True, "material": cell(63, 4, [COBBLE, MOSSY_COBBLE, ANDESITE], rise=3),
      "group": "team"},
     # the lanes worn bare where the ring is walked: brushes, so each states a height_mode
     # and is a scope candidate at all
     {"id": "scald-bar", "type": "polygon", "operation": "add", "height_mode": "raise",
-     "base_height": 0, "skirt": 0, "theme": "scald", "group": "team",
+     "height": 0, "skirt": 0, "theme": "scald", "group": "team",
      "vertices": [[-44, 21], [-30, 20], [-22, 22], [-30, 25], [-42, 25]]},
     {"id": "scald-south", "type": "polygon", "operation": "add", "height_mode": "raise",
-     "base_height": 0, "skirt": 0, "theme": "scald", "group": "team",
+     "height": 0, "skirt": 0, "theme": "scald", "group": "team",
      "vertices": [[-56, 43], [-40, 42], [-26, 44], [-30, 47], [-48, 47]]},
 ]
 
@@ -229,7 +229,7 @@ POST_MAT = cell(57, 4, [SPRUCE_LOG, COBBLE], jitter=25, warp=3, rise=3)
 def post(pid, x0, z0):
     return {"id": pid, "type": "rectangle", "operation": "add", "keepClear": True,
             "min_x": x0, "max_x": x0 + 2, "min_z": z0, "max_z": z0 + 2,
-            "floor": 0, "base_height": DECK_Y - MOOR_Y + 1, "material": POST_MAT}
+            "floor": 0, "height": DECK_Y - MOOR_Y + 1, "material": POST_MAT}
 
 POSTS = [post(f"trestle-{i}-{j}", x, z)
          for i, x in enumerate((-58, -48, -38, -28))
@@ -237,11 +237,11 @@ POSTS = [post(f"trestle-{i}-{j}", x, z)
 
 DECK = [{"id": "causey", "type": "rectangle", "operation": "add", "keepClear": True,
          "min_x": -62, "max_x": -22, "min_z": 16, "max_z": 22,
-         "floor": 0, "base_height": 1, "material": DECK_MAT}]
+         "floor": 0, "height": 1, "material": DECK_MAT}]
 
 RAIL = [{"id": "causey-rail-n", "type": "rectangle", "operation": "add", "keepClear": True,
          "min_x": -62, "max_x": -22, "min_z": 16, "max_z": 17,
-         "floor": 0, "base_height": 1, "material": SPRUCE_LOG}]
+         "floor": 0, "height": 1, "material": SPRUCE_LOG}]
 
 ADD_LAYERS = [
     {"id": "trestles", "name": "Causeway trestles", "base_y": MOOR_Y - 1, "kind": "made",

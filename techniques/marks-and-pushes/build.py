@@ -119,7 +119,7 @@ for name, col, row, make, base, reach in PANELS:
     cx, cz = x0 + PANEL_W / 2, z0 + PANEL_D / 2
     marks, pushes = make(cx, cz)
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add",
-                   "floor": 0, "base_height": GROUND_TOP, "theme": "moor",
+                   "floor": 0, "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     groups.append({"id": name, "name": name, "mirrors": False, "shapeIds": [f"island-{name}"]})
     relief[name] = {"base": base, "reach": reach, "step": 1, "marks": marks, "pushes": pushes}

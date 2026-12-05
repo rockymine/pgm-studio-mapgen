@@ -51,7 +51,7 @@ def cell_patches(seed, size, jitter, warp, palette, rise=0):
 
 
 def layered(stack, axis="depth", beyond=None):
-    material = {"kind": "layered", "stack": stack, "axis": axis}
+    material = {"kind": "banded", "stack": stack, "axis": axis}
     if beyond is not None:
         material["beyond"] = beyond
     return material
@@ -349,7 +349,7 @@ def plate(shape_id, min_x, min_z, max_x, max_z, absolute_top, theme):
     """
     return {"id": shape_id, "type": "rectangle", "operation": "add", "override": True,
             "min_x": min_x, "min_z": min_z, "max_x": max_x, "max_z": max_z,
-            "floor": 0, "base_height": absolute_top, "height_mode": "level", "skirt": 0,
+            "floor": 0, "height": absolute_top, "height_mode": "level", "skirt": 0,
             "relief_scope": "exclude", "theme": theme}
 
 
@@ -370,7 +370,7 @@ patch_rng = random.Random(4141)
 def patch(shape_id, ring, theme):
     """A splotch: an ordinary one-course add, so the taller add keeps the height and the smallest
     shape keeps the colour."""
-    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "height": 1,
             "vertices": ring, "theme": theme}
 
 
@@ -400,7 +400,7 @@ def pipe(name, cx, cz, radius, height, seed):
          "kind": "made", "part_of": name, "seat": "ground",
          "shapes": [{"id": f"{name}-b0", "type": "circle", "operation": "add",
                      "center_x": cx, "center_z": cz, "radius": radius,
-                     "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+                     "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
                      "relief_scope": "exclude", "theme": "pipe"}],
          "groups": [{"id": f"{name}-b0-g", "name": name, "mirrors": True,
                      "shapeIds": [f"{name}-b0"]}]},
@@ -409,7 +409,7 @@ def pipe(name, cx, cz, radius, height, seed):
          "shapes": [{"id": f"{name}-l0", "type": "circle", "operation": "add",
                      "center_x": cx + rng.randint(0, 0), "center_z": cz,
                      "radius": radius + 1,
-                     "floor": 0, "base_height": 2, "height_mode": "level", "skirt": 0,
+                     "floor": 0, "height": 2, "height_mode": "level", "skirt": 0,
                      "relief_scope": "exclude", "theme": "pipe"}],
          "groups": [{"id": f"{name}-l0-g", "name": name, "mirrors": True,
                      "shapeIds": [f"{name}-l0"]}]},
@@ -440,7 +440,7 @@ def mound(name, cx, cz, seed, theme, seat, base_y=0, scale=1.0):
             "id": f"{name}-{tier}-{index}", "type": "circle", "operation": "add",
             "center_x": cx + round(dx * scale) + rng.randint(-1, 1),
             "center_z": cz + round(dz * scale) + rng.randint(-1, 1),
-            "radius": max(2, round(radius * scale)), "floor": 0, "base_height": thickness,
+            "radius": max(2, round(radius * scale)), "floor": 0, "height": thickness,
             "height_mode": "level", "skirt": 0, "theme": theme,
         } for index, (dx, dz, radius) in enumerate(lobes)]
         layer = {"id": f"{name}-{tier}", "name": f"{name} tier {tier}",
@@ -465,7 +465,7 @@ def block_row(name, from_x, cz, count, at_y, size=2, gap=2):
         min_x = from_x + index * (size + gap)
         shapes.append({"id": f"{name}-{index}", "type": "rectangle", "operation": "add",
                        "min_x": min_x, "min_z": cz, "max_x": min_x + size, "max_z": cz + size,
-                       "floor": 0, "base_height": size, "height_mode": "level", "skirt": 0,
+                       "floor": 0, "height": size, "height_mode": "level", "skirt": 0,
                        "relief_scope": "exclude",
                        "theme": "qblock" if index % 2 else "brickwork"})
     return [{"id": name, "name": name, "base_y": at_y, "kind": "made", "part_of": name,

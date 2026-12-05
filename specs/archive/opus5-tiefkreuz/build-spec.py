@@ -144,7 +144,7 @@ CAR_GLASS = solid(95, 3)
 def banded(frm, bands, beyond):
     """A band stack read up the world's own Y, which is how one shape says 'ballast, then a rail'
     or 'plinth, shaft, impost' without being three shapes contesting one column."""
-    return {"kind": "layered", "axis": "height", "from": frm,
+    return {"kind": "banded", "axis": "height", "from": frm,
             "stack": {"bands": [{"material": m, "thickness": t} for m, t in bands],
                       "ending": "repeat"},
             "beyond": beyond}
@@ -203,7 +203,7 @@ def rect(sid, box, floor, height, paint, override=True, keep=False):
     x0, x1, z0, z1 = box
     s = {"id": sid, "type": "rectangle", "operation": "add",
          "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1,
-         "floor": floor, "base_height": height}
+         "floor": floor, "height": height}
     s["material" if isinstance(paint, dict) else "theme"] = paint
     if override:
         s["override"] = True
@@ -587,7 +587,7 @@ THEMES = {
     # the ballast under the rails, on the deep tracks and on the deck
     "schotter": theme(solid(13, 0), solid(1, 5), solid(1, 5), depth=2),
     # the planting: turf over two courses of soil, so an avenue tree stands in ground
-    "gruen": theme({"kind": "layered", "axis": "depth", "from": 0,
+    "gruen": theme({"kind": "banded", "axis": "depth", "from": 0,
                     "stack": {"bands": [{"material": solid(2, 0), "thickness": 1},
                                         {"material": solid(3, 0), "thickness": 2}],
                               "ending": "repeat"},

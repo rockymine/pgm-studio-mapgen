@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 17,
+      "height": 17,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -123,7 +123,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -171,7 +171,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 17,
+      "height": 17,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -236,7 +236,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -244,7 +244,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -272,7 +272,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",

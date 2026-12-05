@@ -44,7 +44,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -52,7 +52,7 @@
        {
         "thickness": 35,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -79,7 +79,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -106,7 +106,7 @@
        {
         "thickness": 35,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -169,7 +169,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [
@@ -871,7 +871,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -268,
       "min_z": -83,
@@ -883,7 +883,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "strand",
       "min_x": -268.0,
       "min_z": -43.0,
@@ -895,7 +895,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -158,
       "min_z": -83,
@@ -907,7 +907,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -48,
       "min_z": -83,
@@ -919,7 +919,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 62,
       "min_z": -83,
@@ -931,7 +931,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 172,
       "min_z": -83,
@@ -943,7 +943,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "height_mode": "sink",
       "skirt": 0,
       "theme": "moor",
@@ -957,7 +957,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 282,
       "min_z": -83,
@@ -969,7 +969,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -268,
       "min_z": 7,
@@ -981,7 +981,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -158,
       "min_z": 7,
@@ -993,7 +993,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -48,
       "min_z": 7,
@@ -1005,7 +1005,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 62,
       "min_z": 7,
@@ -1017,7 +1017,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": 172,
       "min_z": 7,
@@ -1130,7 +1130,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "plank",
       "min_x": 86.0,
       "min_z": 39.0,
@@ -1142,7 +1142,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "plank",
       "min_x": 196.0,
       "min_z": 39.0,

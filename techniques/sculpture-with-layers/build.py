@@ -51,7 +51,7 @@ PAINTS = [SOLID(24), SOLID(98), SOLID(5, 1)]
 
 def rect(shape_id, cx, cz, half_x, half_z, floor=0, height=1, **words):
     out = {"id": shape_id, "type": "rectangle", "operation": "add", "floor": floor,
-           "base_height": height, "min_x": cx - half_x, "min_z": cz - half_z,
+           "height": height, "min_x": cx - half_x, "min_z": cz - half_z,
            "max_x": cx + half_x, "max_z": cz + half_z}
     out.update(words)
     return out
@@ -59,7 +59,7 @@ def rect(shape_id, cx, cz, half_x, half_z, floor=0, height=1, **words):
 
 def disc(shape_id, cx, cz, radius, floor=0, height=1, **words):
     out = {"id": shape_id, "type": "circle", "operation": "add", "floor": floor,
-           "base_height": height, "center_x": cx, "center_z": cz, "radius": radius}
+           "height": height, "center_x": cx, "center_z": cz, "radius": radius}
     out.update(words)
     return out
 
@@ -99,7 +99,7 @@ def shell_dome(prefix, cx, cz, radius, thickness, steps=11):
         if top - floor < 1:
             continue
         out.append({"id": f"{prefix}-{i}", "type": "polygon", "operation": "add", "floor": floor,
-                    "base_height": top - floor, "vertices": ring(cx, cz, r, radius / steps)})
+                    "height": top - floor, "vertices": ring(cx, cz, r, radius / steps)})
     return out
 
 
@@ -144,7 +144,7 @@ def sculpture(name, cx, cz):
         arc = [[round(cx + 16 * math.cos(a)), round(cz + 10 * math.sin(a) - 10)]
                for a in [math.pi * k / 8 for k in range(9)]]
         return [(PLAIN, [{"id": "wall", "type": "polyline", "operation": "add", "floor": 0,
-                          "base_height": 7, "radius": 1.5, "vertices": arc}])]
+                          "height": 7, "radius": 1.5, "vertices": arc}])]
     if name == "detailed":
         # Four layers, because four things happen at four heights and each wants its own footprint.
         merlons = [rect(f"merlon-{k}", cx - 15 + k * 4, cz, 1, 1, height=2)
@@ -196,7 +196,7 @@ def sculpture(name, cx, cz):
             r = 11 * (1 - i / 11)
             drop = 8 * (1 - (r / 11) ** 2)
             out.append({"id": f"tier-{i}", "type": "polygon", "operation": "add", "floor": 0,
-                        "base_height": max(1, 11 - round(drop)), "vertices": ring(cx, cz, r, 1)})
+                        "height": max(1, 11 - round(drop)), "vertices": ring(cx, cz, r, 1)})
         return [(PLAIN, out)]
     if name == "a-balloon":
         # A closed form of revolution: the envelope's floor AND top both curve, so it is rings again.
@@ -207,7 +207,7 @@ def sculpture(name, cx, cz):
             half = math.sqrt(max(0.0, 81 - r * r))
             floor, top = round(9 - half), round(9 + half)
             envelope.append({"id": f"skin-{i}", "type": "polygon", "operation": "add", "floor": floor,
-                             "base_height": max(1, top - floor), "vertices": ring(cx, cz, r, 1)})
+                             "height": max(1, top - floor), "vertices": ring(cx, cz, r, 1)})
         ropes = [rect(f"rope-{k}", cx + rx, cz + rz, 0.5, 0.5, height=5)
                  for k, (rx, rz) in enumerate([(-3, -3), (3, -3), (-3, 3), (3, 3)])]
         return [(PLAIN, [rect("basket", cx, cz, 4, 4, height=4),
@@ -260,7 +260,7 @@ for index, name in enumerate(PANELS):
     x0, z0 = COL_X[col], ROW_Z[row]
     cx, cz = x0 + PANEL_W // 2, z0 + PANEL_D // 2
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "moor",
+                   "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     groups.append({"id": name, "name": name, "mirrors": False, "shapeIds": [f"island-{name}"]})
     relief[name] = {"base": PLAIN, "reach": 0, "step": 1, "pushes": [],

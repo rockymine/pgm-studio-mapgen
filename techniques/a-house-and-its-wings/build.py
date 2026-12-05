@@ -90,11 +90,11 @@ for index, name in enumerate(PANELS):
     x0, z0 = COL_X[col], ROW_Z[row]
     cx, cz = x0 + PANEL_W // 2, z0 + PANEL_D // 2
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "moor",
+                   "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     # The yard: a paint patch at the island's own height, so a plan's footprint reads against the grass.
     shapes.append({"id": f"yard-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "yard",
+                   "height": GROUND_TOP, "theme": "yard",
                    "min_x": cx - 14, "min_z": cz - 12, "max_x": cx + 14, "max_z": cz + 14})
     groups.append({"id": name, "name": name, "mirrors": False,
                    "shapeIds": [f"island-{name}", f"yard-{name}"]})

@@ -7,10 +7,10 @@ a time, and the cut islands tilted. Each island is one shape on the `ground` lay
 
 ## The ground
 
-Every island is `base_height: 9` and paints with the map's default theme `meadow`: grass 1 and dirt 2 as a
-`layered` surface 3 deep, stone for the wall and the fill, one course of bedrock, no rim. The wall starts under
+Every island is `height: 9` and paints with the map's default theme `meadow`: grass 1 and dirt 2 as a
+`banded` surface 3 deep, stone for the wall and the fill, one course of bedrock, no rim. The wall starts under
 the surface band, so it is plain stone — given the surface's own stack it paints a second grass course partway
-down the face. **`base_height: 9` puts the top block at y8, not y9.**
+down the face. **`height: 9` puts the top block at y8, not y9.**
 
 ## The islands
 

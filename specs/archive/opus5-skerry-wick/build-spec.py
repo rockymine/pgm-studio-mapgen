@@ -44,12 +44,12 @@ DARK_LOG    = solid(17, 5)
 SPRUCE_LOG  = solid(17, 1)
 
 def depth_stack(*pairs, beyond=STONE):
-    return {"kind": "layered", "axis": "depth", "beyond": beyond,
+    return {"kind": "banded", "axis": "depth", "beyond": beyond,
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
 def slope_stack(*bands):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -161,9 +161,9 @@ skerry_theme = {
         (depth_stack((STONE, 2), (ANDESITE, 2), beyond=STONE), 48),
     )},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": STONE, "width": 4},
-        {"material": ANDESITE, "width": 1},
-        {"material": DIORITE, "width": 2},
+        {"material": STONE, "length": 4},
+        {"material": ANDESITE, "length": 1},
+        {"material": DIORITE, "length": 2},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 13, "cellSize": 13, "rise": 6,
@@ -179,9 +179,9 @@ strand_theme = {
     "surface": {"enabled": True, "depth": 3, "material": depth_stack(
         (GRAVEL, 1), (COBBLE, 1), (STONE, 1), beyond=STONE)},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": COBBLE, "width": 2},
-        {"material": MOSSY_COBBLE, "width": 1},
-        {"material": STONE, "width": 3},
+        {"material": COBBLE, "length": 2},
+        {"material": MOSSY_COBBLE, "length": 1},
+        {"material": STONE, "length": 3},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 23, "cellSize": 12, "rise": 6,
@@ -199,9 +199,9 @@ works_theme = {
     # A made face is striped along its perimeter and sheared by height, which
     # is the one surface on a board nothing sampled from the plane can reach.
     "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-        {"material": COBBLE, "width": 3},
-        {"material": STONE_BRICK, "width": 1},
-        {"material": MOSSY_COBBLE, "width": 1},
+        {"material": COBBLE, "length": 3},
+        {"material": STONE_BRICK, "length": 1},
+        {"material": MOSSY_COBBLE, "length": 1},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 29, "cellSize": 12, "rise": 7,
@@ -212,7 +212,7 @@ works_theme = {
 def patch(pid, pts, theme):
     """A paint patch states a height_mode or it never owns a cell."""
     return {"id": pid, "type": "polygon", "operation": "add",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "vertices": pts, "theme": theme}
 
 patches = [

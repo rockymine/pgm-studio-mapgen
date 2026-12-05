@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -106,7 +106,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -136,7 +136,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 30,
+      "height": 30,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -168,7 +168,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -198,7 +198,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -228,7 +228,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -261,7 +261,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "workings"
      },
      {
@@ -287,7 +287,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "workings"
      },
      {
@@ -313,7 +313,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "workings"
      },
      {
@@ -339,7 +339,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "spoil"
      },
      {
@@ -365,7 +365,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "spoil"
      },
      {
@@ -391,7 +391,7 @@
        ]
       ],
       "floor": 0,
-      "base_height": 1,
+      "height": 1,
       "theme": "workings"
      },
      {
@@ -403,7 +403,7 @@
       "max_x": 16,
       "max_z": -29,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "relief_scope": "hold",
       "theme": "workings"
      }
@@ -447,7 +447,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -503,7 +503,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -598,7 +598,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -733,7 +733,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -828,7 +828,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -963,7 +963,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {
@@ -1058,7 +1058,7 @@
    },
    "wallEnabled": true,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {

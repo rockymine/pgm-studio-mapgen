@@ -172,7 +172,7 @@ def steps():
     return {
         "id": "yard-steps", "type": "polygon", "operation": "add",
         "override": True, "keepClear": True, "floor": 0,
-        "base_height": Y_FOLD,
+        "height": Y_FOLD,
         "height_mode": "level", "skirt": 0,
         "relief_scope": "exclude",
         "theme": "yard",
@@ -206,14 +206,14 @@ def solid(block):
 
 def down(*courses):
     """A depth stack: (thickness, block) from the top course down."""
-    return {"kind": "layered", "axis": "depth", "beyond": solid(STONE),
+    return {"kind": "banded", "axis": "depth", "beyond": solid(STONE),
             "stack": {"ending": "handOver",
                       "bands": [{"thickness": t, "material": m} for t, m in courses]}}
 
 
 def themes():
     fell_surface = {
-        "kind": "layered", "axis": "slope", "beyond": solid(STONE),
+        "kind": "banded", "axis": "slope", "beyond": solid(STONE),
         "stack": {"ending": "handOver", "bands": [
             # the benches and the shoulder — turf
             {"thickness": SLOPE_TURF,
@@ -256,7 +256,7 @@ def themes():
                 (1, solid(STONE)))},
             # The retaining face is banded by world height, not by depth: a cobble footing
             # standing in the wet of the hollow, stone brick above it.
-            "wall": {"kind": "layered", "axis": "height", "from": Y_FLAT,
+            "wall": {"kind": "banded", "axis": "height", "from": Y_FLAT,
                      "beyond": solid(BRICK),
                      "stack": {"ending": "handOver", "bands": [
                          {"thickness": 3, "material": solid(COBBLE)},

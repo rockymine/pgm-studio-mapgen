@@ -72,7 +72,7 @@ CHISELED_STONE_BRICK = {"kind": "solid", "id": 98, "data": 3}
 
 def depth_stack(top, under, thickness=3):
     return {
-        "kind": "layered", "axis": "depth",
+        "kind": "banded", "axis": "depth",
         "stack": {"ending": "repeat", "bands": [
             {"thickness": 1, "material": top},
             {"thickness": thickness - 1, "material": under},
@@ -86,7 +86,7 @@ quay_theme = {
     "wallEnabled": True, "wallOnTerrainFaces": True,
     "wall": COBBLE,
     "surface": {"enabled": True, "depth": 3, "material": {
-        "kind": "layered", "axis": "slope",
+        "kind": "banded", "axis": "slope",
         "stack": {"ending": "repeat", "bands": [
             {"thickness": 20, "material": depth_stack(GRASS, DIRT)},
             {"thickness": 20, "material": depth_stack(GRAVEL, DIRT)},

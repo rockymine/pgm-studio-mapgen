@@ -25,7 +25,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "beyond": {
       "kind": "solid",
@@ -38,7 +38,7 @@
        {
         "thickness": 10,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -71,7 +71,7 @@
        {
         "thickness": 10,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -104,7 +104,7 @@
        {
         "thickness": 80,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -165,7 +165,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -229,7 +229,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "beyond": {
       "kind": "solid",
@@ -242,7 +242,7 @@
        {
         "thickness": 10,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -293,7 +293,7 @@
        {
         "thickness": 10,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -326,7 +326,7 @@
        {
         "thickness": 80,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -387,7 +387,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",

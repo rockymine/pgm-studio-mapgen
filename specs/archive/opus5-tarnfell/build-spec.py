@@ -46,7 +46,7 @@ def stack(*pairs, ending="repeat"):
 
 
 def layered(band_stack, axis="depth", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": band_stack}
+    out = {"kind": "banded", "axis": axis, "stack": band_stack}
     if beyond is not None:
         out["beyond"] = beyond
     return out
@@ -207,7 +207,7 @@ def sid(prefix):
 
 def polygon(prefix, points, floor=0, height=LAND_H, op="add", theme_key=None):
     shape = {"id": sid(prefix), "type": "polygon", "operation": op,
-             "vertices": [[x, z] for x, z in points], "floor": floor, "base_height": height}
+             "vertices": [[x, z] for x, z in points], "floor": floor, "height": height}
     if theme_key:
         shape["theme"] = theme_key
     return shape
@@ -216,7 +216,7 @@ def polygon(prefix, points, floor=0, height=LAND_H, op="add", theme_key=None):
 def rect(prefix, x0, z0, x1, z1, theme_key, floor=0, height=LAND_H):
     return {"id": sid(prefix), "type": "rectangle", "operation": "add",
             "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1,
-            "floor": floor, "base_height": height, "theme": theme_key}
+            "floor": floor, "height": height, "theme": theme_key}
 
 
 shapes = [polygon("land", COAST, theme_key="meadow")]

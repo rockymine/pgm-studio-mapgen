@@ -24,15 +24,15 @@ builds them in and `SK20` complains otherwise.
 | `stair-short` | as `open` | as `open` | the same stair a column short: one column of court between |
 | `two-storeys` | 14 and 20 | 19 and 25 | planks at y25, planks at y19, andesite at y13 |
 
-**A layer's segment top is `base_y + base_height` and its built top block is one lower, which is what decides
-where a seam falls.** The court states `base_height` 14 and its top block is y13, so the walls at `base_y` 14
+**A layer's segment top is `base_y + height` and its built top block is one lower, which is what decides
+where a seam falls.** The court states `height` 14 and its top block is y13, so the walls at `base_y` 14
 rest on it and share one course; the walls run five courses to a segment top of 19, so the roof at `base_y` 19
 rests on them. Both seams are ordinary and neither raises anything.
 
 ```json
 {"id": "walls-open", "name": "walls-open", "base_y": 14,
  "layout": {"shapes": [{"id": "back-open",  "type": "rectangle", "operation": "add", "floor": 0,
-                        "base_height": 5, "theme": "masonry", "min_x": -106, "min_z": -39,
+                        "height": 5, "theme": "masonry", "min_x": -106, "min_z": -39,
                         "max_x": -50, "max_z": -35},
                        {"id": "west-open", "…": "…"}],
             "groups": [{"id": "walls-open", "mirrors": false,

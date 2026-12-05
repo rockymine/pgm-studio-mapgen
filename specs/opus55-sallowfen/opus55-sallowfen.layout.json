@@ -131,7 +131,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -179,7 +179,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 16,
+      "height": 16,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -210,7 +210,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 16,
+      "height": 16,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -243,7 +243,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -274,7 +274,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -305,7 +305,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -418,7 +418,7 @@
         -33.3
        ]
       ],
-      "base_height": 12,
+      "height": 12,
       "theme": "hummock"
      },
      {
@@ -523,7 +523,7 @@
         26.5
        ]
       ],
-      "base_height": 12,
+      "height": 12,
       "theme": "hummock"
      }
     ],
@@ -557,7 +557,7 @@
       "max_x": -38,
       "max_z": 4,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "boardwalks-0",
@@ -570,7 +570,7 @@
       "max_x": -34,
       "max_z": 41,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "boardwalks-1",
@@ -605,7 +605,7 @@
       "max_x": -33,
       "max_z": 13,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "id": "watch-legs-0",
       "operation": "add",
@@ -618,7 +618,7 @@
       "max_x": -33,
       "max_z": 18,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "id": "watch-legs-1",
       "operation": "add",
@@ -631,7 +631,7 @@
       "max_x": -28,
       "max_z": 13,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "id": "watch-legs-2",
       "operation": "add",
@@ -644,7 +644,7 @@
       "max_x": -28,
       "max_z": 18,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "id": "watch-legs-3",
       "operation": "add",
@@ -681,7 +681,7 @@
       "max_x": -27,
       "max_z": 19,
       "floor": 18,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "id": "watch-deck-0",
       "operation": "add",
@@ -720,7 +720,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -831,7 +831,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -945,7 +945,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -953,7 +953,7 @@
        {
         "thickness": 26,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -1019,7 +1019,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -1058,7 +1058,7 @@
        {
         "thickness": 44,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,
@@ -1192,7 +1192,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -1303,7 +1303,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -1417,7 +1417,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -1425,7 +1425,7 @@
        {
         "thickness": 26,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -1474,7 +1474,7 @@
        {
         "thickness": 64,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,

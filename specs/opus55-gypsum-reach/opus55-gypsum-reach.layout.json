@@ -147,7 +147,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -195,7 +195,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 21,
+      "height": 21,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -299,7 +299,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 18,
+      "height": 18,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -383,7 +383,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 18,
+      "height": 18,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -414,7 +414,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 21,
+      "height": 21,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -448,7 +448,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -479,7 +479,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -510,7 +510,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -655,7 +655,7 @@
         27.7
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "oasis"
      },
      {
@@ -744,7 +744,7 @@
         -31.8
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "oasis"
      },
      {
@@ -849,7 +849,7 @@
         -42.1
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "oasis"
      },
      {
@@ -938,7 +938,7 @@
         16.0
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "worn"
      },
      {
@@ -1035,7 +1035,7 @@
         -4.0
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "plaza"
      },
      {
@@ -1116,7 +1116,7 @@
         -39.2
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "clay-patch"
      },
      {
@@ -1197,7 +1197,7 @@
         -21.8
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "clay-patch"
      },
      {
@@ -1278,7 +1278,7 @@
         -7.3
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "clay-patch"
      },
      {
@@ -1359,7 +1359,7 @@
         34.8
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "clay-patch"
      },
      {
@@ -1440,7 +1440,7 @@
         -21.0
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "clay-patch"
      },
      {
@@ -1521,7 +1521,7 @@
         -44.6
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "clay-patch"
      },
      {
@@ -1646,7 +1646,7 @@
         -2.0
        ]
       ],
-      "base_height": 20,
+      "height": 20,
       "theme": "wash-floor"
      }
     ],
@@ -1699,7 +1699,7 @@
       "max_x": -34,
       "max_z": 1,
       "floor": 18,
-      "base_height": 1,
+      "height": 1,
       "theme": "deck",
       "keepClear": false,
       "id": "bridge-deck-0",
@@ -1712,7 +1712,7 @@
       "max_x": -32,
       "max_z": 0,
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "theme": "deck",
       "keepClear": false,
       "id": "bridge-deck-1",
@@ -1747,7 +1747,7 @@
       "max_x": -49,
       "max_z": -3,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "keepClear": true,
       "id": "bridge-posts-0",
@@ -1760,7 +1760,7 @@
       "max_x": -49,
       "max_z": 1,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "keepClear": true,
       "id": "bridge-posts-1",
@@ -1773,7 +1773,7 @@
       "max_x": -43,
       "max_z": -3,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "keepClear": true,
       "id": "bridge-posts-2",
@@ -1786,7 +1786,7 @@
       "max_x": -43,
       "max_z": 1,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "keepClear": true,
       "id": "bridge-posts-3",
@@ -1799,7 +1799,7 @@
       "max_x": -37,
       "max_z": -3,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "keepClear": true,
       "id": "bridge-posts-4",
@@ -1812,7 +1812,7 @@
       "max_x": -37,
       "max_z": 1,
       "floor": 11,
-      "base_height": 7,
+      "height": 7,
       "theme": "post",
       "keepClear": true,
       "id": "bridge-posts-5",
@@ -1851,7 +1851,7 @@
       "max_x": -34,
       "max_z": -3,
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "theme": "fascia",
       "keepClear": false,
       "id": "bridge-fascia-0",
@@ -1864,7 +1864,7 @@
       "max_x": -34,
       "max_z": 1,
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "theme": "fascia",
       "keepClear": false,
       "id": "bridge-fascia-1",
@@ -1899,7 +1899,7 @@
       "max_x": -34,
       "max_z": -3,
       "floor": 19,
-      "base_height": 1,
+      "height": 1,
       "theme": "rail",
       "keepClear": false,
       "id": "bridge-rails-0",
@@ -1912,7 +1912,7 @@
       "max_x": -34,
       "max_z": 1,
       "floor": 19,
-      "base_height": 1,
+      "height": 1,
       "theme": "rail",
       "keepClear": false,
       "id": "bridge-rails-1",
@@ -1947,7 +1947,7 @@
       "max_x": -29,
       "max_z": 34,
       "floor": 14,
-      "base_height": 6,
+      "height": 6,
       "theme": "masonry",
       "id": "ruin-north-0",
       "operation": "add",
@@ -1960,7 +1960,7 @@
       "max_x": -31,
       "max_z": 20,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-1",
       "operation": "add",
@@ -1973,7 +1973,7 @@
       "max_x": -29,
       "max_z": 20,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-2",
       "operation": "add",
@@ -1986,7 +1986,7 @@
       "max_x": -31,
       "max_z": 25,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-3",
       "operation": "add",
@@ -1999,7 +1999,7 @@
       "max_x": -29,
       "max_z": 25,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-4",
       "operation": "add",
@@ -2012,7 +2012,7 @@
       "max_x": -31,
       "max_z": 30,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-5",
       "operation": "add",
@@ -2025,7 +2025,7 @@
       "max_x": -29,
       "max_z": 30,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-6",
       "operation": "add",
@@ -2038,7 +2038,7 @@
       "max_x": -31,
       "max_z": 34,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-7",
       "operation": "add",
@@ -2051,7 +2051,7 @@
       "max_x": -29,
       "max_z": 34,
       "floor": 14,
-      "base_height": 7,
+      "height": 7,
       "theme": "masonry",
       "id": "ruin-north-8",
       "operation": "add",
@@ -2093,7 +2093,7 @@
       "max_x": -26,
       "max_z": -30,
       "floor": 14,
-      "base_height": 6,
+      "height": 6,
       "theme": "masonry",
       "id": "ruin-south-0",
       "operation": "add",
@@ -2106,7 +2106,7 @@
       "max_x": -28,
       "max_z": -41,
       "floor": 14,
-      "base_height": 8,
+      "height": 8,
       "theme": "masonry",
       "id": "ruin-south-1",
       "operation": "add",
@@ -2119,7 +2119,7 @@
       "max_x": -26,
       "max_z": -41,
       "floor": 14,
-      "base_height": 8,
+      "height": 8,
       "theme": "masonry",
       "id": "ruin-south-2",
       "operation": "add",
@@ -2132,7 +2132,7 @@
       "max_x": -28,
       "max_z": -36,
       "floor": 14,
-      "base_height": 8,
+      "height": 8,
       "theme": "masonry",
       "id": "ruin-south-3",
       "operation": "add",
@@ -2145,7 +2145,7 @@
       "max_x": -26,
       "max_z": -36,
       "floor": 14,
-      "base_height": 8,
+      "height": 8,
       "theme": "masonry",
       "id": "ruin-south-4",
       "operation": "add",
@@ -2158,7 +2158,7 @@
       "max_x": -28,
       "max_z": -31,
       "floor": 14,
-      "base_height": 8,
+      "height": 8,
       "theme": "masonry",
       "id": "ruin-south-5",
       "operation": "add",
@@ -2171,7 +2171,7 @@
       "max_x": -26,
       "max_z": -31,
       "floor": 14,
-      "base_height": 8,
+      "height": 8,
       "theme": "masonry",
       "id": "ruin-south-6",
       "operation": "add",
@@ -2216,7 +2216,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -2767,7 +2767,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -3321,7 +3321,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -3329,7 +3329,7 @@
        {
         "thickness": 28,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -3378,7 +3378,7 @@
        {
         "thickness": 17,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -3422,7 +3422,7 @@
        {
         "thickness": 45,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,
@@ -3996,7 +3996,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -4547,7 +4547,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -5101,7 +5101,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -5109,7 +5109,7 @@
        {
         "thickness": 24,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -5136,7 +5136,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -5175,7 +5175,7 @@
        {
         "thickness": 46,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,
@@ -5749,7 +5749,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -6300,7 +6300,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -6854,7 +6854,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -6862,7 +6862,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -6901,7 +6901,7 @@
        {
         "thickness": 60,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,
@@ -7715,7 +7715,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -8266,7 +8266,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -8820,7 +8820,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -8828,7 +8828,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -8877,7 +8877,7 @@
        {
         "thickness": 60,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,
@@ -9451,7 +9451,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -10002,7 +10002,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -10556,7 +10556,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -10564,7 +10564,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -10618,7 +10618,7 @@
        {
         "thickness": 70,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,
@@ -11192,7 +11192,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -11743,7 +11743,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -12297,7 +12297,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -12305,7 +12305,7 @@
        {
         "thickness": 28,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -12359,7 +12359,7 @@
        {
         "thickness": 60,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "height",
          "from": -40,
          "follow": 100,

@@ -37,7 +37,7 @@ def cell(palette, size, seed, jitter=2, warp=1, rise=0):
     return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": warp, "palette": palette, "rise": rise}
 def layered(bands):
     """A depth stack: (material, thickness) from the top down; past the last band the fill takes over."""
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"bands": [{"material": m, "thickness": t} for m, t in bands], "ending": "handOver"}}
 
 STONE, ANDESITE, POLISHED, COBBLE, MOSSY = solid(1), solid(1, 5), solid(1, 6), solid(4), solid(48)

@@ -49,7 +49,7 @@ plan = {
 
 # ---------------------------------------------------------------- materials
 def S(block, data=0): return {"kind": "solid", "id": block, "data": data}
-def depth(*bands): return {"kind": "layered", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
+def depth(*bands): return {"kind": "banded", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 def cell(size, palette, seed=1, jitter=1, warp=1, rise=0): return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": warp, "palette": palette, "rise": rise}
 def noise(scale, stops, seed=1, octaves=2): return {"kind": "noise", "seed": seed, "scale": scale, "octaves": octaves, "stops": stops}
 
@@ -60,7 +60,7 @@ BRICK, MOSSBRICK, CRACKBRICK = S(98), S(98, 1), S(98, 2)
 GRAVEL, PLANKS_SPRUCE = S(13), S(5, 1)
 
 # strata follow the ground: stone with andesite bands and a thin cobble accent, laid so a cliff reads as beds
-STRATA = {"kind": "layered", "axis": "height", "from": 0, "follow": 100, "reach": 16, "stack": {"ending": "repeat", "bands": [
+STRATA = {"kind": "banded", "axis": "height", "from": 0, "follow": 100, "reach": 16, "stack": {"ending": "repeat", "bands": [
     {"material": cell(3, [STONE, STONE, ANDESITE], seed=61, rise=1), "thickness": 4},
     {"material": cell(3, [ANDESITE, POLISHED, ANDESITE, STONE], seed=62, rise=1), "thickness": 2},
     {"material": cell(3, [STONE, GRANITE, STONE, ANDESITE], seed=63, rise=1), "thickness": 3},
@@ -78,7 +78,7 @@ def moor_theme(grass_to=40, dirt_to=55, flat=None):
         "wallEnabled": True, "wallOnTerrainFaces": True,
         "wall": STRATA, "fill": STRATA,
         "surface": {"enabled": True, "depth": 3, "material": {
-            "kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+            "kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
                 {"thickness": grass_to, "material": depth((turf, 1), (COARSE, 1), (DIRT, 1))},
                 {"thickness": dirt_to - grass_to, "material": SOIL},
                 {"thickness": 90 - dirt_to, "material": depth((ROCK, 3))}]}}},
@@ -92,7 +92,7 @@ def bog_theme():
         "wallEnabled": True, "wallOnTerrainFaces": True,
         "wall": STRATA, "fill": STRATA,
         "surface": {"enabled": True, "depth": 3, "material": {
-            "kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+            "kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
                 {"thickness": 36, "material": depth((peat, 1), (COARSE, 2))},
                 {"thickness": 14, "material": SOIL},
                 {"thickness": 40, "material": depth((ROCK, 3))}]}}},
@@ -170,7 +170,7 @@ CREST = 35     # the abbey hill's plateau, read back from a transect
 
 def block(shape_id, x0, z0, x1, z1, top, theme="ruin", keep=True, floor=0):
     s = {"id": shape_id, "type": "rectangle", "operation": "add", "override": True, "floor": floor,
-         "base_height": top - floor, "height_mode": "level", "skirt": 0, "theme": theme,
+         "height": top - floor, "height_mode": "level", "skirt": 0, "theme": theme,
          "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1}
     if keep:
         s["keepClear"] = True
@@ -218,37 +218,37 @@ shapes += [block("well-rim", -63, 22, -59, 24, 22, keep=True)]
 
 # patches of rough heath: shapes carrying their own theme, drawn at the island's own raw height
 def patch(pid, cx, cz, rx, rz, theme="heath", lobes=4, phase=0.0):
-    return {"id": pid, "type": "polygon", "operation": "add", "floor": 0, "base_height": 22, "theme": theme,
+    return {"id": pid, "type": "polygon", "operation": "add", "floor": 0, "height": 22, "theme": theme,
             "vertices": lobed(cx, cz, rx, rz, lobes=lobes, depth=0.22, points=18, phase=phase)}
 patches = [patch("heath-north", -108, -26, 15, 10), patch("heath-ridge", -131, 18, 9, 11, phase=1),
            patch("heath-south", -102, 36, 13, 8, phase=2), patch("heath-tor", -64, -50, 8, 3, lobes=3)]
 
 # the crypt storey: floor slab, pillars, tombs, the lane floor and the nine steps up the stair well
 crypt = [
-    {"id": "crypt-floor", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP,
+    {"id": "crypt-floor", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP,
      "theme": "ruin", "min_x": -98, "min_z": -35, "max_x": -82, "max_z": -24},
-    {"id": "lane-floor", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP,
+    {"id": "lane-floor", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP,
      "theme": "ruin", "min_x": -82, "min_z": -30, "max_x": -54, "max_z": -27},
-    {"id": "lane-apron-1", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP - 1,
+    {"id": "lane-apron-1", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP - 1,
      "theme": "ruin", "min_x": -54, "min_z": -30, "max_x": -52, "max_z": -27},
-    {"id": "lane-apron-2", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP - 2,
+    {"id": "lane-apron-2", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP - 2,
      "theme": "ruin", "min_x": -52, "min_z": -30, "max_x": -50, "max_z": -27},
 ]
 for i, (px, pz) in enumerate([(-94, -32), (-94, -27), (-88, -32), (-88, -27)]):
     crypt.append({"id": f"crypt-pillar-{i}", "type": "rectangle", "operation": "add", "floor": 0,
-                  "base_height": SOFFIT, "theme": "ruin", "min_x": px, "min_z": pz, "max_x": px + 1, "max_z": pz + 1})
+                  "height": SOFFIT, "theme": "ruin", "min_x": px, "min_z": pz, "max_x": px + 1, "max_z": pz + 1})
 for i, (tx, tz) in enumerate([(-97, -34), (-97, -25)]):
-    crypt.append({"id": f"tomb-{i}", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP + 1,
+    crypt.append({"id": f"tomb-{i}", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP + 1,
                   "theme": "ruin", "min_x": tx, "min_z": tz, "max_x": tx + 4, "max_z": tz + 1})
 # lamps: a glowstone column at each end wall of the chamber, since a shape can carry one material and the light with it
 for i, (lx, lz) in enumerate([(-98, -35), (-98, -25), (-91, -35), (-91, -25)]):
-    crypt.append({"id": f"lamp-{i}", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP + 2,
+    crypt.append({"id": f"lamp-{i}", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP + 2,
                   "material": {"kind": "solid", "id": 89, "data": 0}, "min_x": lx, "min_z": lz, "max_x": lx + 1, "max_z": lz + 1})
 # eight rises in two flights of four with a landing between: a step is two blocks long, the landing is four
 cursor = -82
 for k in range(1, 9):
     run = 4 if k == 4 else 2
-    crypt.append({"id": f"step-{k}", "type": "rectangle", "operation": "add", "floor": 0, "base_height": FLOOR_TOP + k,
+    crypt.append({"id": f"step-{k}", "type": "rectangle", "operation": "add", "floor": 0, "height": FLOOR_TOP + k,
                   "theme": "ruin", "min_x": cursor, "min_z": -35, "max_x": cursor + run, "max_z": -32})
     cursor += run
 crypt_layer = {"id": "crypt", "name": "Crypt", "base_y": 0, "below": True, "shapes": crypt,

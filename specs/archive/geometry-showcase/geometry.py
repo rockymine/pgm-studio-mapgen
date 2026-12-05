@@ -36,7 +36,7 @@ def treads(t_start, t_end, cells):
 def rect(id, x0, z0, x1, z1, floor, height, **kw):
     return dict(id=id, type="rectangle", operation="add",
                 min_x=x0, min_z=z0, max_x=x1, max_z=z1,
-                floor=floor, base_height=height, **kw)
+                floor=floor, height=height, **kw)
 
 
 def flight(id, x0, z0, x1, z1, axis, t_start, t_end, **kw):
@@ -89,7 +89,7 @@ def ring(id, cx, cz, r_out, r_in, floor, height, gaps=(), points=72, **kw):
         verts = arc(a0, a1, r_out, n) + list(reversed(arc(a0, a1, r_in, n)))
         out.append(dict(id=f"{id}-{len(out)}", type="polygon", operation="add",
                         vertices=[[round(x, 3), round(z, 3)] for x, z in verts],
-                        floor=floor, base_height=height, **kw))
+                        floor=floor, height=height, **kw))
     return out
 
 

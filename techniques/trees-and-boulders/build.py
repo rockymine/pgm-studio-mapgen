@@ -101,7 +101,7 @@ def wall(shape_id, cx, cz, keep_clear):
     is ground like any other and a prop stands inside it, reported by nothing."""
     out = {"id": shape_id, "type": "rectangle", "operation": "add", "override": True,
            "height_mode": "level", "skirt": 0,
-           "floor": 0, "base_height": PLAIN + 6, "theme": "masonry",
+           "floor": 0, "height": PLAIN + 6, "theme": "masonry",
            # Eleven cells deep, so its head has flat ground on it: a five-cell wall is all edge, and
            # `DR-STEEP` declines a boulder standing on ground the theme paints as a face.
            "min_x": cx - 18, "min_z": cz - 5, "max_x": cx + 18, "max_z": cz + 5}
@@ -271,7 +271,7 @@ for index, name in enumerate(PANELS):
     x0, z0 = COL_X[index % 4], ROW_Z[index // 4]
     cx, cz = x0 + PANEL_W // 2, z0 + PANEL_D // 2
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "meadow",
+                   "height": GROUND_TOP, "theme": "meadow",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     # An authored shape joins its panel's group: a shape in no group is read for its keep-out and built
     # nowhere, which is a wall that declines what leans on it and cannot be seen.

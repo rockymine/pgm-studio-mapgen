@@ -32,8 +32,8 @@
                                                },
                                        "surface":  {
                                                        "material":  {
-                                                                        "kind":  "layered",
-                                                                        "layers":  [
+                                                                        "kind":  "banded",
+                                                                        "stack":  {"bands":[
                                                                                        {
                                                                                            "material":  {
                                                                                                             "kind":  "cell",
@@ -75,14 +75,14 @@
                                                                                                         },
                                                                                            "thickness":  2
                                                                                        }
-                                                                                   ]
+                                                                                   ],"ending":"hold"}
                                                                     },
                                                        "depth":  3,
                                                        "enabled":  true
                                                    },
                                        "wall":  {
-                                                    "kind":  "layered",
-                                                    "layers":  [
+                                                    "kind":  "banded",
+                                                    "stack":  {"bands":[
                                                                    {
                                                                        "material":  {
                                                                                         "kind":  "solid",
@@ -115,7 +115,7 @@
                                                                                     },
                                                                        "thickness":  4
                                                                    }
-                                                               ]
+                                                               ],"ending":"hold"}
                                                 },
                                        "wallEnabled":  true,
                                        "fill":  {
@@ -142,8 +142,8 @@
                                              },
                                      "surface":  {
                                                      "material":  {
-                                                                      "kind":  "layered",
-                                                                      "layers":  [
+                                                                      "kind":  "banded",
+                                                                      "stack":  {"bands":[
                                                                                      {
                                                                                          "material":  {
                                                                                                           "kind":  "cell",
@@ -185,14 +185,14 @@
                                                                                                       },
                                                                                          "thickness":  2
                                                                                      }
-                                                                                 ]
+                                                                                 ],"ending":"hold"}
                                                                   },
                                                      "depth":  3,
                                                      "enabled":  true
                                                  },
                                      "wall":  {
-                                                  "kind":  "layered",
-                                                  "layers":  [
+                                                  "kind":  "banded",
+                                                  "stack":  {"bands":[
                                                                  {
                                                                      "material":  {
                                                                                       "kind":  "solid",
@@ -225,7 +225,7 @@
                                                                                   },
                                                                      "thickness":  3
                                                                  }
-                                                             ]
+                                                             ],"ending":"hold"}
                                               },
                                      "wallEnabled":  true,
                                      "fill":  {
@@ -252,8 +252,8 @@
                                                 },
                                         "surface":  {
                                                         "material":  {
-                                                                         "kind":  "layered",
-                                                                         "layers":  [
+                                                                         "kind":  "banded",
+                                                                         "stack":  {"bands":[
                                                                                         {
                                                                                             "material":  {
                                                                                                              "kind":  "cell",
@@ -295,7 +295,7 @@
                                                                                                          },
                                                                                             "thickness":  2
                                                                                         }
-                                                                                    ]
+                                                                                    ],"ending":"hold"}
                                                                      },
                                                         "depth":  3,
                                                         "enabled":  true
@@ -309,7 +309,7 @@
                                                                                        "id":  155,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  3
+                                                                      "length":  3
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -317,7 +317,7 @@
                                                                                        "id":  155,
                                                                                        "data":  1
                                                                                    },
-                                                                      "width":  2
+                                                                      "length":  2
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -325,7 +325,7 @@
                                                                                        "id":  24,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  2
+                                                                      "length":  2
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -333,7 +333,7 @@
                                                                                        "id":  155,
                                                                                        "data":  2
                                                                                    },
-                                                                      "width":  1
+                                                                      "length":  1
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -341,7 +341,7 @@
                                                                                        "id":  155,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  2
+                                                                      "length":  2
                                                                   }
                                                               ]
                                                  },
@@ -370,8 +370,8 @@
                                                },
                                        "surface":  {
                                                        "material":  {
-                                                                        "kind":  "layered",
-                                                                        "layers":  [
+                                                                        "kind":  "banded",
+                                                                        "stack":  {"bands":[
                                                                                        {
                                                                                            "material":  {
                                                                                                             "kind":  "cell",
@@ -413,7 +413,7 @@
                                                                                                         },
                                                                                            "thickness":  1
                                                                                        }
-                                                                                   ]
+                                                                                   ],"ending":"hold"}
                                                                     },
                                                        "depth":  2,
                                                        "enabled":  true
@@ -427,7 +427,7 @@
                                                                                       "id":  98,
                                                                                       "data":  0
                                                                                   },
-                                                                     "width":  2
+                                                                     "length":  2
                                                                  },
                                                                  {
                                                                      "material":  {
@@ -435,7 +435,7 @@
                                                                                       "id":  98,
                                                                                       "data":  1
                                                                                   },
-                                                                     "width":  1
+                                                                     "length":  1
                                                                  },
                                                                  {
                                                                      "material":  {
@@ -443,7 +443,7 @@
                                                                                       "id":  98,
                                                                                       "data":  2
                                                                                   },
-                                                                     "width":  2
+                                                                     "length":  2
                                                                  },
                                                                  {
                                                                      "material":  {
@@ -451,7 +451,7 @@
                                                                                       "id":  98,
                                                                                       "data":  0
                                                                                   },
-                                                                     "width":  3
+                                                                     "length":  3
                                                                  }
                                                              ]
                                                 },
@@ -480,8 +480,8 @@
                                               },
                                       "surface":  {
                                                       "material":  {
-                                                                       "kind":  "layered",
-                                                                       "layers":  [
+                                                                       "kind":  "banded",
+                                                                       "stack":  {"bands":[
                                                                                       {
                                                                                           "material":  {
                                                                                                            "kind":  "cell",
@@ -523,14 +523,14 @@
                                                                                                        },
                                                                                           "thickness":  2
                                                                                       }
-                                                                                  ]
+                                                                                  ],"ending":"hold"}
                                                                    },
                                                       "depth":  3,
                                                       "enabled":  true
                                                   },
                                       "wall":  {
-                                                   "kind":  "layered",
-                                                   "layers":  [
+                                                   "kind":  "banded",
+                                                   "stack":  {"bands":[
                                                                   {
                                                                       "material":  {
                                                                                        "kind":  "solid",
@@ -571,7 +571,7 @@
                                                                                    },
                                                                       "thickness":  3
                                                                   }
-                                                              ]
+                                                              ],"ending":"hold"}
                                                },
                                       "wallEnabled":  true,
                                       "fill":  {
@@ -598,8 +598,8 @@
                                                 },
                                         "surface":  {
                                                         "material":  {
-                                                                         "kind":  "layered",
-                                                                         "layers":  [
+                                                                         "kind":  "banded",
+                                                                         "stack":  {"bands":[
                                                                                         {
                                                                                             "material":  {
                                                                                                              "kind":  "cell",
@@ -641,7 +641,7 @@
                                                                                                          },
                                                                                             "thickness":  2
                                                                                         }
-                                                                                    ]
+                                                                                    ],"ending":"hold"}
                                                                      },
                                                         "depth":  3,
                                                         "enabled":  true
@@ -655,7 +655,7 @@
                                                                                        "id":  24,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  3
+                                                                      "length":  3
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -663,7 +663,7 @@
                                                                                        "id":  24,
                                                                                        "data":  2
                                                                                    },
-                                                                      "width":  1
+                                                                      "length":  1
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -671,7 +671,7 @@
                                                                                        "id":  24,
                                                                                        "data":  1
                                                                                    },
-                                                                      "width":  1
+                                                                      "length":  1
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -679,7 +679,7 @@
                                                                                        "id":  24,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  2
+                                                                      "length":  2
                                                                   }
                                                               ]
                                                  },
@@ -708,8 +708,8 @@
                                               },
                                       "surface":  {
                                                       "material":  {
-                                                                       "kind":  "layered",
-                                                                       "layers":  [
+                                                                       "kind":  "banded",
+                                                                       "stack":  {"bands":[
                                                                                       {
                                                                                           "material":  {
                                                                                                            "kind":  "cell",
@@ -751,7 +751,7 @@
                                                                                                        },
                                                                                           "thickness":  2
                                                                                       }
-                                                                                  ]
+                                                                                  ],"ending":"hold"}
                                                                    },
                                                       "depth":  3,
                                                       "enabled":  true
@@ -766,7 +766,7 @@
                                                                                      "id":  155,
                                                                                      "data":  0
                                                                                  },
-                                                                    "width":  2
+                                                                    "length":  2
                                                                 },
                                                                 {
                                                                     "material":  {
@@ -774,7 +774,7 @@
                                                                                      "id":  155,
                                                                                      "data":  1
                                                                                  },
-                                                                    "width":  2
+                                                                    "length":  2
                                                                 },
                                                                 {
                                                                     "material":  {
@@ -782,7 +782,7 @@
                                                                                      "id":  24,
                                                                                      "data":  0
                                                                                  },
-                                                                    "width":  1
+                                                                    "length":  1
                                                                 }
                                                             ]
                                                },
@@ -811,8 +811,8 @@
                                                 },
                                         "surface":  {
                                                         "material":  {
-                                                                         "kind":  "layered",
-                                                                         "layers":  [
+                                                                         "kind":  "banded",
+                                                                         "stack":  {"bands":[
                                                                                         {
                                                                                             "material":  {
                                                                                                              "kind":  "cell",
@@ -854,7 +854,7 @@
                                                                                                          },
                                                                                             "thickness":  1
                                                                                         }
-                                                                                    ]
+                                                                                    ],"ending":"hold"}
                                                                      },
                                                         "depth":  2,
                                                         "enabled":  true
@@ -868,7 +868,7 @@
                                                                                        "id":  98,
                                                                                        "data":  1
                                                                                    },
-                                                                      "width":  1
+                                                                      "length":  1
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -876,7 +876,7 @@
                                                                                        "id":  98,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  3
+                                                                      "length":  3
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -884,7 +884,7 @@
                                                                                        "id":  98,
                                                                                        "data":  2
                                                                                    },
-                                                                      "width":  1
+                                                                      "length":  1
                                                                   },
                                                                   {
                                                                       "material":  {
@@ -892,7 +892,7 @@
                                                                                        "id":  48,
                                                                                        "data":  0
                                                                                    },
-                                                                      "width":  1
+                                                                      "length":  1
                                                                   }
                                                               ]
                                                  },
@@ -921,8 +921,8 @@
                                               },
                                       "surface":  {
                                                       "material":  {
-                                                                       "kind":  "layered",
-                                                                       "layers":  [
+                                                                       "kind":  "banded",
+                                                                       "stack":  {"bands":[
                                                                                       {
                                                                                           "material":  {
                                                                                                            "kind":  "cell",
@@ -964,7 +964,7 @@
                                                                                                        },
                                                                                           "thickness":  2
                                                                                       }
-                                                                                  ]
+                                                                                  ],"ending":"hold"}
                                                                    },
                                                       "depth":  3,
                                                       "enabled":  true
@@ -979,7 +979,7 @@
                                                                                      "id":  155,
                                                                                      "data":  1
                                                                                  },
-                                                                    "width":  2
+                                                                    "length":  2
                                                                 },
                                                                 {
                                                                     "material":  {
@@ -987,7 +987,7 @@
                                                                                      "id":  155,
                                                                                      "data":  0
                                                                                  },
-                                                                    "width":  3
+                                                                    "length":  3
                                                                 },
                                                                 {
                                                                     "material":  {
@@ -995,7 +995,7 @@
                                                                                      "id":  155,
                                                                                      "data":  2
                                                                                  },
-                                                                    "width":  1
+                                                                    "length":  1
                                                                 }
                                                             ]
                                                },

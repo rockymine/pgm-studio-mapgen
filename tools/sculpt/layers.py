@@ -1,6 +1,6 @@
 """A voxel model compiled into sketch layers.
 
-The sketch's layer is a **slab**: one span per column, `[floor, floor + base_height)`, shifted by the
+The sketch's layer is a **slab**: one span per column, `[floor, floor + height)`, shifted by the
 layer's `base_y`, and where two adds contest a cell the taller one replaces the shorter outright. That is the
 one constraint the whole compilation is written against, and it has an exact consequence — a column may hold
 as many spans as the document has layers, and no more.
@@ -117,7 +117,7 @@ def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_nam
                     "operation": "add",
                     "min_x": x0, "min_z": z0, "max_x": x1 + 1, "max_z": z1 + 1,
                     "floor": floor,
-                    "base_height": top - floor,
+                    "height": top - floor,
                     "theme": material,
                     "keepClear": stands,
                 })

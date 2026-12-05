@@ -107,7 +107,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    out = {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
     if beyond is not None: out["beyond"] = beyond
     return out
 
@@ -144,10 +144,10 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": SETTS},
         "wallEnabled": True,
         "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-            {"material": ANDESITE, "width": 4},
-            {"material": {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 8)}, "width": 1},
-            {"material": STONEBRICK, "width": 3},
-            {"material": COBBLE, "width": 2}]},
+            {"material": ANDESITE, "length": 4},
+            {"material": {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 8)}, "length": 1},
+            {"material": STONEBRICK, "length": 3},
+            {"material": COBBLE, "length": 2}]},
         "fill": ROCK_BODY,
     },
     # the cloister's floor, flagged rather than grown: the one splotch on the board, and it is
@@ -203,7 +203,7 @@ def simulate(ring, ops):
 # ── what the plan cannot state ───────────────────────────────────────────────────────────────────
 def flight(fid, ring, low, high, material=None):
     return {"id": fid, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": material or STEPS,
+            "group": "team", "floor": 0, "height": high, "material": material or STEPS,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -216,7 +216,7 @@ add_shapes = [
     # the cloister's floor: a RING, drawn as one even-odd annulus rather than a disc, because the
     # yard inside it is the compiled subtract and SK13 refuses any add that puts ground back there
     {"id": "cloister-floor", "type": "polygon", "operation": "add", "group": "team",
-     "base_height": COURT, "theme": "cloister",
+     "height": COURT, "theme": "cloister",
      "vertices": [[round(x, 1), round(z, 1)] for x, z in props.annulus(40, 40, 17, 17, 5)]},
 ]
 

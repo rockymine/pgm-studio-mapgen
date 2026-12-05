@@ -43,7 +43,7 @@ DARKOAKLOG = {"kind": "solid", "id": 162, "data": 1}
 STONEBRICK = {"kind": "solid", "id": 98,  "data": 0}
 
 def depth_stack(bands, beyond=None, ending="handOver"):
-    out = {"kind": "layered", "axis": "depth",
+    out = {"kind": "banded", "axis": "depth",
            "stack": {"ending": ending,
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -51,7 +51,7 @@ def depth_stack(bands, beyond=None, ending="handOver"):
     return out
 
 def slope_stack(bands, beyond=None):
-    out = {"kind": "layered", "axis": "slope",
+    out = {"kind": "banded", "axis": "slope",
            "stack": {"ending": "repeat",
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -252,10 +252,10 @@ WATCH = house_style(wall_mat=[(NETHERBRK, 3), (DARKOAK, 2)], plate=NETHERBRK, ro
 # nothing and nothing says so. Each sits on ground that is pinned flat, because a raise reads the
 # median under its own footprint and across a slope comes out a plate.
 add_shapes = [
-    {"id": "dale-n", "type": "polygon", "operation": "add", "floor": 0, "base_height": 0,
+    {"id": "dale-n", "type": "polygon", "operation": "add", "floor": 0, "height": 0,
      "height_mode": "raise", "skirt": 0,
      "vertices": lobe(0, -66, 45, 12, 11, 0.14, 51), "theme": "ashdale"},
-    {"id": "fumarole", "type": "polygon", "operation": "add", "floor": 0, "base_height": 0,
+    {"id": "fumarole", "type": "polygon", "operation": "add", "floor": 0, "height": 0,
      "height_mode": "raise", "skirt": 0,
      "vertices": lobe(-9, -9, 7, 6, 9, 0.2, 52), "theme": "fumarole"},
 ]

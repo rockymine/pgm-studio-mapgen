@@ -55,7 +55,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -101,7 +101,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 40,
+      "height": 40,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -130,7 +130,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 40,
+      "height": 40,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -161,7 +161,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -180,7 +180,7 @@
       "max_x": 36,
       "max_z": 64,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "theme": "downs"
      },
      {
@@ -192,7 +192,7 @@
       "max_x": 10,
       "max_z": 9,
       "floor": 0,
-      "base_height": 38,
+      "height": 38,
       "theme": "sump"
      },
      {
@@ -203,7 +203,7 @@
       "center_z": 32,
       "radius": 4,
       "floor": 0,
-      "base_height": 28,
+      "height": 28,
       "theme": "bench",
       "relief_scope": "exclude"
      }
@@ -244,7 +244,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -307,7 +307,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -315,7 +315,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 5
+      "length": 5
      },
      {
       "material": {
@@ -323,7 +323,7 @@
        "id": 159,
        "data": 8
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -331,7 +331,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -339,7 +339,7 @@
        "id": 1,
        "data": 3
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -347,7 +347,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 7
+      "length": 7
      },
      {
       "material": {
@@ -355,7 +355,7 @@
        "id": 1,
        "data": 4
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -384,7 +384,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -455,7 +455,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -463,7 +463,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 5
+      "length": 5
      },
      {
       "material": {
@@ -471,7 +471,7 @@
        "id": 159,
        "data": 8
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -479,7 +479,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -487,7 +487,7 @@
        "id": 1,
        "data": 3
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -495,7 +495,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 7
+      "length": 7
      },
      {
       "material": {
@@ -503,7 +503,7 @@
        "id": 1,
        "data": 4
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -532,7 +532,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -594,7 +594,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -602,7 +602,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 5
+      "length": 5
      },
      {
       "material": {
@@ -610,7 +610,7 @@
        "id": 159,
        "data": 8
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -618,7 +618,7 @@
        "id": 155,
        "data": 0
       },
-      "width": 4
+      "length": 4
      },
      {
       "material": {
@@ -626,7 +626,7 @@
        "id": 1,
        "data": 3
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -634,7 +634,7 @@
        "id": 159,
        "data": 0
       },
-      "width": 7
+      "length": 7
      },
      {
       "material": {
@@ -642,7 +642,7 @@
        "id": 1,
        "data": 4
       },
-      "width": 2
+      "length": 2
      }
     ]
    },

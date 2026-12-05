@@ -41,7 +41,7 @@ def cells(seed, size, rise, palette):
 
 def layered(axis, *bands):
     """(thickness, material) bands read along `axis`, the last carrying on."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for thickness, material in bands]))
 
 
@@ -194,7 +194,7 @@ DECK_MAT = cells(5522, 4, 2, [solid(98, 0), solid(1, 0)])
 def slab(sid, x0, z0, x1, z1, material, thickness):
     """A rectangle of `material`, `thickness` courses deep, that the dressing keeps clear of."""
     return kit.SketchShape(id=sid, type="rectangle", operation="add", floor=0, min_x=x0, min_z=z0, max_x=x1,
-                           max_z=z1, base_height=thickness, material=material, keepClear=True)
+                           max_z=z1, height=thickness, material=material, keepClear=True)
 
 
 wall_shapes = [
@@ -285,7 +285,7 @@ GROUND = 9
 
 def patch(sid, paint, vertices):
     """A polygon of ground GROUND blocks thick, painted with the theme `paint`."""
-    return kit.SketchShape(id=sid, type="polygon", operation="add", floor=0, base_height=GROUND, theme=paint,
+    return kit.SketchShape(id=sid, type="polygon", operation="add", floor=0, height=GROUND, theme=paint,
                            vertices=vertices)
 
 
@@ -295,8 +295,8 @@ add_shapes = [
     # appear in themes/census either, which counts the top surface per column
     # and every cell of it has a deck over it.
     kit.SketchShape(id="vault-floor", type="rectangle", operation="add", floor=0, min_x=-14, min_z=54, max_x=6,
-                    max_z=70, base_height=GROUND, theme="garth"),
-    kit.SketchShape(id="shoulder-flight", type="polygon", operation="add", floor=0, base_height=GROUND,
+                    max_z=70, height=GROUND, theme="garth"),
+    kit.SketchShape(id="shoulder-flight", type="polygon", operation="add", floor=0, height=GROUND,
                     height_mode="level", skirt=0, keepClear=True, anchor_heights=[21, 21, 12, 12],
                     material=cells(5545, 4, 2, [COBBLE, STONE, GRAVEL]),
                     vertices=[[-21.5, 38.3], [-26.5, 41.7], [-14.5, 59.7], [-9.5, 56.3]]),

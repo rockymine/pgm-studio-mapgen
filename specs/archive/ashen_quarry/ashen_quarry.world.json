@@ -42,7 +42,7 @@
 
   "addShapes": [
     { "id": "quarry-bowl", "type": "polygon", "operation": "add", "theme": "quarry",
-      "height_mode": "sink", "base_height": 5, "skirt": 3,
+      "height_mode": "sink", "height": 5, "skirt": 3,
       "anchor_heights": [5, 5, 3, 2, 3, 4],
       "vertices": [[-65,38],[-48,34],[-37,45],[-40,62],[-55,70],[-66,58]] }
   ],

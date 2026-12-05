@@ -28,7 +28,7 @@
       "max_x": 0,
       "max_z": 95,
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "theme": "pool"
      }
     ],
@@ -86,7 +86,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -148,7 +148,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -194,7 +194,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -240,7 +240,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -294,7 +294,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -340,7 +340,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -386,7 +386,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -448,7 +448,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 14,
+      "height": 14,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -494,7 +494,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -523,7 +523,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -554,7 +554,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -583,7 +583,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -615,7 +615,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -666,7 +666,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -720,7 +720,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -827,7 +827,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -890,7 +890,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -997,7 +997,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1060,7 +1060,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1171,7 +1171,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1225,7 +1225,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [
@@ -1332,7 +1332,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "stack": {
       "bands": [
@@ -1395,7 +1395,7 @@
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "bands": [

@@ -35,7 +35,7 @@ GREEN_CLAY, GRAY_CLAY, BLACK_CLAY, BROWN_CLAY = s(159, 13), s(159, 7), s(159, 15
 COAL_ORE, DARK_OAK_PLANK = s(16), s(5, 5)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -43,13 +43,13 @@ def depth(bands, beyond):
 def slope(bands, beyond):
     """A span of degrees per band, so one stack finishes the floor of the wood, the bank of
     the hollow way and the broken face of the brow without a piece cut for each."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -130,8 +130,8 @@ THEME_GLADE = {
                     GRAVEL)},
     "wallEnabled": True,
     "wall": {"kind": "wallRun", "runs": [
-        {"material": MOSSY_COBBLE, "width": 3}, {"material": COBBLE, "width": 2},
-        {"material": MOSSY_BRICK, "width": 3}, {"material": GRAVEL, "width": 2}]},
+        {"material": MOSSY_COBBLE, "length": 3}, {"material": COBBLE, "length": 2},
+        {"material": MOSSY_BRICK, "length": 3}, {"material": GRAVEL, "length": 2}]},
     "fill": cell(7, 11, [STONE, COBBLE], jitter=35, warp=5, rise=5),
 }
 
@@ -273,7 +273,7 @@ ADD_SHAPES = [
     # the threshold out of the garth and down into the wood: a made edge, which is what a
     # boundary between two grounds of different value needs to be
     {"id": "glade-gate", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 16, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": 16, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(43, 5, [COBBLE, MOSSY_COBBLE, GRAVEL], rise=4),
      "vertices": [[-18, 81], [-10, 81], [-10, 69], [-18, 69]],

@@ -34,7 +34,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -98,7 +98,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -231,7 +231,7 @@
    "type": "polygon",
    "operation": "add",
    "floor": 0,
-   "base_height": 27,
+   "height": 27,
    "theme": "water",
    "vertices": [
     [

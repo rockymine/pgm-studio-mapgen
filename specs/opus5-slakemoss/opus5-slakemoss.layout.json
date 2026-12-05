@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -107,7 +107,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 14,
+      "height": 14,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -155,7 +155,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -203,7 +203,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 16,
+      "height": 16,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -234,7 +234,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 16,
+      "height": 16,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -267,7 +267,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -298,7 +298,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -329,7 +329,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -345,7 +345,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "relief_scope": "exclude",
       "skirt": 0,
       "keepClear": true,
@@ -383,7 +383,7 @@
       "operation": "add",
       "override": true,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -444,7 +444,7 @@
       "operation": "add",
       "override": true,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -505,7 +505,7 @@
       "operation": "add",
       "override": true,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -566,7 +566,7 @@
       "operation": "add",
       "override": true,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -655,7 +655,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 17,
-      "base_height": 8,
+      "height": 8,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1088,7 +1088,7 @@
       "operation": "add",
       "override": true,
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1145,7 +1145,7 @@
       "operation": "add",
       "override": true,
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1202,7 +1202,7 @@
       "operation": "add",
       "override": true,
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1285,7 +1285,7 @@
       "center_z": 2,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1326,7 +1326,7 @@
       "center_z": 2,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1367,7 +1367,7 @@
       "center_z": 12,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1408,7 +1408,7 @@
       "center_z": 12,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1449,7 +1449,7 @@
       "center_z": 22,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1490,7 +1490,7 @@
       "center_z": 22,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1531,7 +1531,7 @@
       "center_z": 32,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1572,7 +1572,7 @@
       "center_z": 32,
       "radius": 1.5,
       "floor": 13,
-      "base_height": 9,
+      "height": 9,
       "keepClear": true,
       "material": {
        "kind": "cell",
@@ -1647,14 +1647,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1714,7 +1714,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1766,7 +1766,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1828,7 +1828,7 @@
    },
    "wallEnabled": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -1930,14 +1930,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1997,7 +1997,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -2058,7 +2058,7 @@
    },
    "wallEnabled": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -2152,14 +2152,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -2216,7 +2216,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -2285,7 +2285,7 @@
        "id": 98,
        "data": 1
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -2293,7 +2293,7 @@
        "id": 98,
        "data": 2
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2301,7 +2301,7 @@
        "id": 48,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -2309,7 +2309,7 @@
        "id": 13,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },

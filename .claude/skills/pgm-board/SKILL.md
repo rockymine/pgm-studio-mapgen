@@ -260,12 +260,12 @@ much slope is under it: the quarry, the graded terrace and the cut banks are all
 them is visible. Nothing in the geometry tells a 45° hillside from a meadow — such a surface has no exposed
 riser, so the `wall` bucket never sees it and every other band axis paints the two alike.
 
-**Give the ground theme's surface a `layered` material on the `slope` axis.** A thickness on that axis is a
+**Give the ground theme's surface a `banded` material on the `slope` axis.** A thickness on that axis is a
 span of **degrees**, so one stack finishes the flat, the shoulder and the face of the same hill, and each band
 takes a depth stack of its own so grass stays one course over its soil:
 
 ```json
-{"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+{"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
   {"material": <grass over two dirt>,       "thickness": 30},
   {"material": <dirt + coarse dirt, half and half, over two dirt>, "thickness": 15},
   {"material": <stone and andesite, cobblestone at most 30%>,      "thickness": 45}]}}

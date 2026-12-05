@@ -99,14 +99,14 @@ def cell(seed, size, *palette):
             "palette": list(palette), "rise": 0}
 
 def depth_stack(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 def by_slope(*bands):
     """One stack finishing the pan, the shoulder and the cut face of the same clay. A thickness on
     the slope axis is a span of degrees, which is the only axis that tells a pit wall from a pan."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -155,11 +155,11 @@ def clay_theme():
         # the beds, in courses: orange over brown over white over yellow. The white is the only
         # pale band on the board and it appears on a cut face and nowhere else.
         "wall": {"kind": "wallRun", "runs": [
-            {"material": CLAY_ORANGE, "width": 2},
-            {"material": CLAY_BROWN, "width": 3},
-            {"material": CLAY_WHITE, "width": 1},
-            {"material": CLAY_YELLOW, "width": 2},
-            {"material": HARDCLAY, "width": 3}]},
+            {"material": CLAY_ORANGE, "length": 2},
+            {"material": CLAY_BROWN, "length": 3},
+            {"material": CLAY_WHITE, "length": 1},
+            {"material": CLAY_YELLOW, "length": 2},
+            {"material": HARDCLAY, "length": 3}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 17, "cellSize": 15, "rise": 7, "bands": [
             {"material": HARDCLAY, "depth": 2}, {"material": CLAY_BROWN, "depth": 1}]},
@@ -178,7 +178,7 @@ def pit_theme():
             (cell(29, 8, RAW_CLAY, CLAY_BROWN, COARSE, GRAVEL), 1),
             (CLAY_BROWN, 1), (HARDCLAY, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": CLAY_BROWN, "width": 2}, {"material": CLAY_YELLOW, "width": 1}]},
+            {"material": CLAY_BROWN, "length": 2}, {"material": CLAY_YELLOW, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 19, "cellSize": 13, "rise": 6, "bands": [
             {"material": HARDCLAY, "depth": 2}, {"material": CLAY_BROWN, "depth": 1}]},
@@ -197,9 +197,9 @@ def works_theme():
         "surface": {"depth": 2, "enabled": True, "material": depth_stack(
             (cell(31, 6, BRICK, SANDSTONE, BRICK, BRICK_STONE), 1), (BRICK, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": BRICK, "width": 3},
-            {"material": SANDSTONE, "width": 1},
-            {"material": BRICK, "width": 2}]},
+            {"material": BRICK, "length": 3},
+            {"material": SANDSTONE, "length": 1},
+            {"material": BRICK, "length": 2}]},
         "wallEnabled": True,
         "fill": solid(45),
     }
@@ -218,7 +218,7 @@ def sward_theme():
         "surface": {"depth": 3, "enabled": True, "material": depth_stack(
             (cell(61, 6, GRASS, COARSE, COARSE, GRASS), 1), (DIRT, 2), (HARDCLAY, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": DIRT, "width": 2}, {"material": COARSE, "width": 1}]},
+            {"material": DIRT, "length": 2}, {"material": COARSE, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 23, "cellSize": 11, "rise": 5, "bands": [
             {"material": HARDCLAY, "depth": 2}, {"material": CLAY_BROWN, "depth": 1}]},
@@ -235,7 +235,7 @@ def patch(name, cx, cz, radius, seed):
         ring.append([round(cx + wobble * math.cos(angle)),
                      round(cz + wobble * math.sin(angle))])
     return {"id": name, "type": "polygon", "operation": "add", "height_mode": "raise",
-            "base_height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
+            "height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
 
 
 # ── the ground, as four things that meet ─────────────────────────────────────────────────────
@@ -306,7 +306,7 @@ def shapes():
                        ("yard-kiln-e", [[-23, -76], [-16, -76], [-9, -76],
                                         [-8, -71], [-10, -66], [-17, -65], [-23, -69]])):
         out.append({"id": name, "type": "polygon", "operation": "add",
-                    "base_height": TERRACE + 1, "relief_scope": "exclude", "keepClear": True,
+                    "height": TERRACE + 1, "relief_scope": "exclude", "keepClear": True,
                     "theme": "works", "vertices": ring})
 
     # The haul road: level, sheer-sided, out of the relief's solve so it arrives where it was
@@ -324,10 +324,10 @@ def shapes():
     # solve, so they keep the height they were drawn at while the ground falls away under them.
     for side, xs in (("w", 4), ("e", 22)):
         out.append({"id": f"revet-{side}", "type": "polyline", "operation": "add",
-                    "radius": 1, "stroke_edge": "solid", "base_height": TERRACE + 1,
+                    "radius": 1, "stroke_edge": "solid", "height": TERRACE + 1,
                     "relief_scope": "exclude", "keepClear": True,
                     "vertices": [[xs, -57], [xs, -50], [xs, -43], [xs, -36]],
-                    "material": {"kind": "layered", "axis": "depth", "stack": {
+                    "material": {"kind": "banded", "axis": "depth", "stack": {
                         "ending": "repeat", "bands": [
                             {"material": CHIS, "thickness": 1},
                             {"material": BRICK, "thickness": 4}]}}})
@@ -361,7 +361,7 @@ def shapes():
     # flush on ground a mark already pinned and changes no height. Each of these lies inside the
     # pit, so its edge is the pit's own wall and not a line drawn across flat clay.
     out.append({"id": "pit-floor", "type": "polygon", "operation": "add",
-                "height_mode": "raise", "base_height": 0, "skirt": 0, "theme": "pit",
+                "height_mode": "raise", "height": 0, "skirt": 0, "theme": "pit",
                 "vertices": [[-33, -49], [-20, -45], [-4, -50], [12, -44], [27, -49], [33, -44],
                              [32, -36], [16, -32], [0, -37], [-16, -33], [-29, -37], [-34, -42]]})
 

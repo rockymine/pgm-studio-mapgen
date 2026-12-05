@@ -34,7 +34,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -98,7 +98,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -255,7 +255,7 @@
    "type": "polygon",
    "operation": "add",
    "floor": 0,
-   "base_height": 30,
+   "height": 30,
    "theme": "stone",
    "vertices": [
     [

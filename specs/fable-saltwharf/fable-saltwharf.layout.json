@@ -59,7 +59,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -107,7 +107,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "exclude",
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -155,7 +155,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 22,
+      "height": 22,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -186,7 +186,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 22,
+      "height": 22,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -220,7 +220,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -251,7 +251,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -282,7 +282,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "building",
@@ -300,7 +300,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 22,
+      "height": 22,
       "theme": "stair",
       "height_mode": "level",
       "skirt": 0,
@@ -337,7 +337,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 22,
+      "height": 22,
       "theme": "stair",
       "height_mode": "level",
       "skirt": 0,
@@ -378,7 +378,7 @@
       "max_x": -17,
       "max_z": -22,
       "floor": 0,
-      "base_height": 13,
+      "height": 13,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -395,7 +395,7 @@
       "max_x": -19,
       "max_z": -24,
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -412,7 +412,7 @@
       "max_x": -20,
       "max_z": -25,
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -429,7 +429,7 @@
       "max_x": -35,
       "max_z": -13,
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -477,14 +477,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -512,7 +512,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -566,7 +566,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -655,14 +655,14 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -690,7 +690,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "repeat",
@@ -736,7 +736,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "repeat",
@@ -825,7 +825,7 @@
     "enabled": true,
     "depth": 1,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "inward",
      "beyond": {
       "kind": "checker",
@@ -877,7 +877,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 7
+      "length": 7
      },
      {
       "material": {
@@ -889,7 +889,7 @@
         "data": 8
        }
       },
-      "width": 2
+      "length": 2
      }
     ]
    },

@@ -48,7 +48,7 @@ def laid_log(block, data=0):
 
 
 def layered(bands, axis="depth"):
-    return {"kind": "layered", "axis": axis,
+    return {"kind": "banded", "axis": axis,
             "stack": {"bands": [{"material": material, "thickness": thickness}
                                 for material, thickness in bands],
                       "ending": "repeat"}}
@@ -336,7 +336,7 @@ PLAN = {
 # main gate and two posterns cut through its front face.  Every made thing here is terrain: an
 # override add that owns its column, stands out of the relief and is ground the dressing pass
 # must leave alone.
-WALL_TOP = 23          # base_height, so the wall walk's top block is y22 over ground at y14
+WALL_TOP = 23          # height, so the wall walk's top block is y22 over ground at y14
 TOWER_TOP = 27
 GROUND_TOP = 16        # the foot of a flight, one step up off the town's own surface
 
@@ -344,7 +344,7 @@ GROUND_TOP = 16        # the foot of a flight, one step up off the town's own su
 def made(shape_id, min_x, min_z, max_x, max_z, height, theme_id="rampart"):
     return {"id": shape_id, "type": "rectangle", "operation": "add", "override": True,
             "keepClear": True, "min_x": min_x, "min_z": min_z, "max_x": max_x, "max_z": max_z,
-            "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+            "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
             "relief_scope": "exclude", "theme": theme_id}
 
 
@@ -363,7 +363,7 @@ def patch(shape_id, min_x, min_z, max_x, max_z, theme_id):
     themed shape covering a cell keeps the colour."""
     return {"id": shape_id, "type": "rectangle", "operation": "add",
             "min_x": min_x, "min_z": min_z, "max_x": max_x, "max_z": max_z,
-            "floor": 0, "base_height": 1, "theme": theme_id}
+            "floor": 0, "height": 1, "theme": theme_id}
 
 
 ADD_SHAPES = []

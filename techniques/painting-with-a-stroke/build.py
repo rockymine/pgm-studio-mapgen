@@ -97,7 +97,7 @@ for index, name in enumerate(PANELS):
     cx, cz = x0 + PANEL_W / 2, z0 + PANEL_D / 2
     members = [f"island-{name}"]
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "moor",
+                   "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
 
     if row == 0:
@@ -106,7 +106,7 @@ for index, name in enumerate(PANELS):
         seam = cz - 2
         members.append(f"strand-{name}")
         shapes.append({"id": f"strand-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                       "base_height": GROUND_TOP, "theme": "strand",
+                       "height": GROUND_TOP, "theme": "strand",
                        "min_x": x0, "min_z": seam, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
         # The ground shelves from a low fell to a strand that is already level and already under the water
         # line, so the sea fills what is dug for it: a pool drawn across a slope digs a pit (`DR-BANK`) and
@@ -148,7 +148,7 @@ for index, name in enumerate(PANELS):
         # side. It is terrain by construction, so the brush cannot tell it from the bank it joins.
         members.append(f"causeway-{name}")
         causeway = {"id": f"causeway-{name}", "type": "rectangle", "operation": "add", "floor": 13,
-                    "height_mode": "level", "base_height": 1, "skirt": 0, "theme": "deck",
+                    "height_mode": "level", "height": 1, "skirt": 0, "theme": "deck",
                     "min_x": cx - 29, "min_z": cz - 8, "max_x": cx - 19, "max_z": cz + 9}
         if name == "keep-clear":
             causeway["keepClear"] = True
@@ -159,7 +159,7 @@ for index, name in enumerate(PANELS):
         # never sees it — what it sees there is the gorge floor, eleven blocks down.
         over_layers.append({"id": f"span-{name}", "name": f"Span {name}", "base_y": 13,
                             "layout": {"shapes": [{"id": f"span-{name}", "type": "rectangle",
-                                                   "operation": "add", "floor": 0, "base_height": 1,
+                                                   "operation": "add", "floor": 0, "height": 1,
                                                    "theme": "deck", "min_x": cx + 19, "min_z": cz - 7,
                                                    "max_x": cx + 29, "max_z": cz + 8}],
                                        "groups": [{"id": f"span-{name}", "name": f"span-{name}",
@@ -200,13 +200,13 @@ for index, name in enumerate(PANELS):
                                 claims=(name == "claimed")))
             props.append(flora(f"cover-{name}", box(cx, cz, PANEL_W - 8, PANEL_D - 8)))
         if name == "by-height":
-            props.append(stroke(f"way-{name}", route, {"kind": "layered", "axis": "height", "from": 6,
+            props.append(stroke(f"way-{name}", route, {"kind": "banded", "axis": "height", "from": 6,
                 "stack": {"ending": "repeat", "bands": [
                     {"thickness": 9, "material": COARSE},
                     {"thickness": 9, "material": COBBLE},
                     {"thickness": 40, "material": ANDESITE}]}}))
         if name == "by-inward":
-            props.append(stroke(f"way-{name}", route, {"kind": "layered", "axis": "inward",
+            props.append(stroke(f"way-{name}", route, {"kind": "banded", "axis": "inward",
                 "beyond": PLANKS, "stack": {"ending": "repeat", "bands": [
                     {"thickness": 1, "material": COBBLE},
                     {"thickness": 2, "material": COARSE}]}}))

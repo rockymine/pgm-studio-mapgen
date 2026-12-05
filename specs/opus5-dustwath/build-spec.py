@@ -89,14 +89,14 @@ def cell(seed, size, *palette):
             "palette": list(palette), "rise": 0}
 
 def depth_stack(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 def by_slope(*bands):
     """One stack finishing the flat, the shoulder and the cut face of the same ground. A thickness
     on the slope axis is a span of degrees, so this is the one thing that tells a bank from a pan."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -133,10 +133,10 @@ def dust_theme():
             (depth_stack((SANDSTONE, 2), (SMOOTH, 1), (SANDSTONE, 1)), 58))},
         # the cut banks: bedding planes, which is the whole reason this board has a bed in it
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SANDSTONE, "width": 3},
-            {"material": SMOOTH, "width": 1},
-            {"material": SANDSTONE, "width": 2},
-            {"material": CHISELLED, "width": 1}]},
+            {"material": SANDSTONE, "length": 3},
+            {"material": SMOOTH, "length": 1},
+            {"material": SANDSTONE, "length": 2},
+            {"material": CHISELLED, "length": 1}]},
         "wallEnabled": True,
         # the body of the rock, seen only where the bed cuts it: two sandstones, cells wider than tall
         "fill": {"kind": "voronoi", "seed": 17, "cellSize": 15, "rise": 7, "bands": [
@@ -155,7 +155,7 @@ def scour_theme():
         "surface": {"depth": 3, "enabled": True, "material": depth_stack(
             (cell(29, 7, SAND, solid(13), SAND, COARSE), 1), (SAND, 1), (SANDSTONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SANDSTONE, "width": 2}, {"material": SMOOTH, "width": 1}]},
+            {"material": SANDSTONE, "length": 2}, {"material": SMOOTH, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 19, "cellSize": 13, "rise": 6, "bands": [
             {"material": SANDSTONE, "depth": 2}, {"material": SMOOTH, "depth": 1}]},
@@ -174,9 +174,9 @@ def works_theme():
             (cell(31, 6, BRICK, SPRUCE, BRICK, BRICK), 1), (BRICK, 1))},
         # the revetment face, in courses, because a wall of one material reads as a cut
         "wall": {"kind": "wallRun", "runs": [
-            {"material": BRICK, "width": 3},
-            {"material": SMOOTH, "width": 1},
-            {"material": BRICK, "width": 2}]},
+            {"material": BRICK, "length": 3},
+            {"material": SMOOTH, "length": 1},
+            {"material": BRICK, "length": 2}]},
         "wallEnabled": True,
         "fill": solid(24, 2),
     }
@@ -195,7 +195,7 @@ def sward_theme():
         "surface": {"depth": 3, "enabled": True, "material": depth_stack(
             (cell(61, 6, GRASS, SAND, COARSE, GRASS), 1), (DIRT, 2), (SANDSTONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": DIRT, "width": 2}, {"material": COARSE, "width": 1}]},
+            {"material": DIRT, "length": 2}, {"material": COARSE, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 23, "cellSize": 11, "rise": 5, "bands": [
             {"material": SANDSTONE, "depth": 2}, {"material": SMOOTH, "depth": 1}]},
@@ -212,7 +212,7 @@ def patch(name, cx, cz, radius, seed):
         ring.append([round(cx + wobble * math.cos(angle)),
                      round(cz + wobble * math.sin(angle))])
     return {"id": name, "type": "polygon", "operation": "add", "height_mode": "raise",
-            "base_height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
+            "height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
 
 
 # ── the ground, as four things that meet ─────────────────────────────────────────────────────
@@ -287,7 +287,7 @@ def shapes():
     # is a landform somebody made, not a room that has to be exactly somewhere -- and a piece
     # there presents its own two sides to the zone as an eight-block front (FR9).
     out.append({"id": "ford-head", "type": "polygon", "operation": "add",
-                "base_height": FORD, "relief_scope": "exclude", "keepClear": True,
+                "height": FORD, "relief_scope": "exclude", "keepClear": True,
                 "theme": "works",
                 "vertices": [[-12, -25], [-4, -26], [5, -25], [12, -24],
                              [11, -13], [-2, -12], [-11, -13]]})
@@ -308,10 +308,10 @@ def shapes():
     # which is what a revetment does. Brick, because the built family is not the sand's.
     for side, xs in (("w", -9), ("e", 8)):
         out.append({"id": f"revet-{side}", "type": "polyline", "operation": "add",
-                    "radius": 1, "stroke_edge": "solid", "base_height": 20,
+                    "radius": 1, "stroke_edge": "solid", "height": 20,
                     "relief_scope": "exclude", "keepClear": True,
                     "vertices": [[xs, -31], [xs, -26], [xs, -21], [xs, -17]],
-                    "material": {"kind": "layered", "axis": "depth", "stack": {
+                    "material": {"kind": "banded", "axis": "depth", "stack": {
                         "ending": "repeat", "bands": [
                             {"material": CHISELLED, "thickness": 1},
                             {"material": BRICK, "thickness": 4}]}}})
@@ -326,7 +326,7 @@ def shapes():
                        ("pan-mid", [[-11, -40], [-2, -41], [5, -39],
                                     [5, -34], [-3, -33], [-11, -36]])):
         out.append({"id": name, "type": "polygon", "operation": "add",
-                    "height_mode": "raise", "base_height": 0, "skirt": 0,
+                    "height_mode": "raise", "height": 0, "skirt": 0,
                     "vertices": ring, "theme": "scour"})
 
     # The sward: six seats under the trees that stand on open flat, and three patches where the

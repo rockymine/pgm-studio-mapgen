@@ -227,7 +227,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -275,7 +275,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -323,7 +323,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -354,7 +354,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -387,7 +387,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -418,7 +418,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -451,7 +451,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -484,7 +484,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -515,7 +515,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -548,7 +548,7 @@
         44
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "mud"
      },
      {
@@ -613,7 +613,7 @@
         55.6
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "peat"
      },
      {
@@ -678,7 +678,7 @@
         86.6
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "peat"
      },
      {
@@ -743,7 +743,7 @@
         70.2
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "peat"
      }
     ],
@@ -780,7 +780,7 @@
       "max_x": 5,
       "max_z": 4,
       "floor": 12,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "hut-deck-0",
       "operation": "add",
@@ -814,7 +814,7 @@
       "max_x": -6,
       "max_z": -3,
       "floor": 9,
-      "base_height": 3,
+      "height": 3,
       "theme": "timber",
       "id": "hut-legs-0",
       "operation": "add",
@@ -827,7 +827,7 @@
       "max_x": 5,
       "max_z": -3,
       "floor": 9,
-      "base_height": 3,
+      "height": 3,
       "theme": "timber",
       "id": "hut-legs-1",
       "operation": "add",
@@ -840,7 +840,7 @@
       "max_x": -6,
       "max_z": 4,
       "floor": 9,
-      "base_height": 3,
+      "height": 3,
       "theme": "timber",
       "id": "hut-legs-2",
       "operation": "add",
@@ -853,7 +853,7 @@
       "max_x": 5,
       "max_z": 4,
       "floor": 9,
-      "base_height": 3,
+      "height": 3,
       "theme": "timber",
       "id": "hut-legs-3",
       "operation": "add",
@@ -866,7 +866,7 @@
       "max_x": 6,
       "max_z": 1,
       "floor": 9,
-      "base_height": 3,
+      "height": 3,
       "theme": "timber",
       "id": "hut-legs-4",
       "operation": "add",
@@ -879,7 +879,7 @@
       "max_x": 7,
       "max_z": 1,
       "floor": 9,
-      "base_height": 2,
+      "height": 2,
       "theme": "timber",
       "id": "hut-legs-5",
       "operation": "add",
@@ -892,7 +892,7 @@
       "max_x": 8,
       "max_z": 1,
       "floor": 9,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "hut-legs-6",
       "operation": "add",
@@ -932,7 +932,7 @@
       "max_x": -6,
       "max_z": -3,
       "floor": 13,
-      "base_height": 4,
+      "height": 4,
       "theme": "timber",
       "id": "hut-posts-0",
       "operation": "add",
@@ -945,7 +945,7 @@
       "max_x": 5,
       "max_z": -3,
       "floor": 13,
-      "base_height": 4,
+      "height": 4,
       "theme": "timber",
       "id": "hut-posts-1",
       "operation": "add",
@@ -958,7 +958,7 @@
       "max_x": -6,
       "max_z": 4,
       "floor": 13,
-      "base_height": 4,
+      "height": 4,
       "theme": "timber",
       "id": "hut-posts-2",
       "operation": "add",
@@ -971,7 +971,7 @@
       "max_x": 5,
       "max_z": 4,
       "floor": 13,
-      "base_height": 4,
+      "height": 4,
       "theme": "timber",
       "id": "hut-posts-3",
       "operation": "add",
@@ -1022,7 +1022,7 @@
        ]
       ],
       "floor": 17,
-      "base_height": 1,
+      "height": 1,
       "theme": "thatch",
       "id": "hut-roof-0",
       "operation": "add",
@@ -1049,7 +1049,7 @@
        ]
       ],
       "floor": 17,
-      "base_height": 2,
+      "height": 2,
       "theme": "thatch",
       "id": "hut-roof-1",
       "operation": "add",
@@ -1076,7 +1076,7 @@
        ]
       ],
       "floor": 17,
-      "base_height": 3,
+      "height": 3,
       "theme": "thatch",
       "id": "hut-roof-2",
       "operation": "add",
@@ -1103,7 +1103,7 @@
        ]
       ],
       "floor": 17,
-      "base_height": 4,
+      "height": 4,
       "theme": "thatch",
       "id": "hut-roof-3",
       "operation": "add",
@@ -1140,7 +1140,7 @@
       "max_x": -3,
       "max_z": 62,
       "floor": 12,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "keepClear": false,
       "id": "pond-walk-0",
@@ -1153,7 +1153,7 @@
       "max_x": -3,
       "max_z": 89,
       "floor": 12,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "keepClear": false,
       "id": "pond-walk-1",
@@ -1189,7 +1189,7 @@
       "max_x": -12,
       "max_z": 29,
       "floor": 9,
-      "base_height": 2,
+      "height": 2,
       "theme": "thatch",
       "id": "hay-stacks-0",
       "operation": "add",
@@ -1202,7 +1202,7 @@
       "max_x": -6,
       "max_z": 36,
       "floor": 9,
-      "base_height": 2,
+      "height": 2,
       "theme": "thatch",
       "id": "hay-stacks-1",
       "operation": "add",
@@ -1215,7 +1215,7 @@
       "max_x": 13,
       "max_z": 29,
       "floor": 9,
-      "base_height": 3,
+      "height": 3,
       "theme": "thatch",
       "id": "hay-stacks-2",
       "operation": "add",
@@ -1228,7 +1228,7 @@
       "max_x": 18,
       "max_z": 37,
       "floor": 9,
-      "base_height": 2,
+      "height": 2,
       "theme": "thatch",
       "id": "hay-stacks-3",
       "operation": "add",
@@ -1241,7 +1241,7 @@
       "max_x": -17,
       "max_z": 45,
       "floor": 9,
-      "base_height": 2,
+      "height": 2,
       "theme": "thatch",
       "id": "hay-stacks-4",
       "operation": "add",
@@ -1284,7 +1284,7 @@
    "wallEnabled": true,
    "wallOnTerrainFaces": true,
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -2260,7 +2260,7 @@
     }
    },
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "from": -40,
     "follow": 100,
@@ -3239,7 +3239,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -3247,7 +3247,7 @@
        {
         "thickness": 40,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -3342,7 +3342,7 @@
        {
         "thickness": 14,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -3508,7 +3508,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [
@@ -3632,7 +3632,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [

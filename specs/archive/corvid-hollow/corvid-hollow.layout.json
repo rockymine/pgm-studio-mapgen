@@ -42,7 +42,7 @@
         -20
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "hollow-turf",
       "relief_scope": "hold"
@@ -84,7 +84,7 @@
         ]
        }
       },
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "rookwood"
      },
@@ -125,7 +125,7 @@
         ]
        }
       },
-      "base_height": 9,
+      "height": 9,
       "floor": 0,
       "theme": "briar-crest",
       "height_mode": "raise",
@@ -173,7 +173,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "exclude",
-      "base_height": 10,
+      "height": 10,
       "anchor_heights": null,
       "floor": 0,
       "role": null,
@@ -218,7 +218,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "exclude",
-      "base_height": 12,
+      "height": 12,
       "anchor_heights": null,
       "floor": 0,
       "role": null,
@@ -264,7 +264,7 @@
         ]
        }
       },
-      "base_height": 100,
+      "height": 100,
       "floor": 0
      }
     ],
@@ -305,8 +305,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "solid",
@@ -323,7 +323,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -424,8 +424,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "solid",
@@ -450,7 +450,7 @@
        },
        "thickness": 1
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -465,7 +465,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -473,7 +473,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -502,8 +502,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -540,7 +540,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -554,7 +554,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -562,7 +562,7 @@
        "id": 48,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -591,8 +591,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "solid",
@@ -609,7 +609,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -624,7 +624,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -632,7 +632,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -796,8 +796,8 @@
     "style": "worn",
     "coverage": 0.7,
     "pave": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "solid",
@@ -814,7 +814,7 @@
        },
        "thickness": 1
       }
-     ]
+     ],"ending":"hold"}
     }
    },
    {

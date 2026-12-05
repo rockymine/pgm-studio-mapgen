@@ -21,7 +21,7 @@ Any other mode folds the relief across the centre, a group's `mirrors: false` do
 stating no `mirror_mode` takes `rot_180`. `level` is `stepped` moved 64 blocks east and `held` is `stepped` moved
 128; their shapes carry a `-level` and a `-held` suffix.
 
-| Shape | Where, in `stepped` | `base_height` | Paint | Relief |
+| Shape | Where, in `stepped` | `height` | Paint | Relief |
 |---|---|---|---|---|
 | `works` | x −48–−32, z −32–0 | 18 in all three | `theme: "works"` | `relief_scope: "exclude"` in all three |
 | `upland` | x −32–0, z −32–0 | 13, and 9 in `level` | the map default, `meadow` | solved, and `relief_scope: "hold"` in `held` |
@@ -67,7 +67,7 @@ both meadows, because both are solved.
 As drawn, `level`'s two meadows are one flat field at y8. With the relief, its line along x 48 reads exactly what
 `stepped`'s reads along x −16, and every one of `stepped`'s 2,304 columns has the same top as the column 64
 blocks east of it: none differ. A relief replaces the top of every column it solves, and the heights it solves
-come from its marks and pushes, so a solved shape's own `base_height` decides nothing about where the ground
+come from its marks and pushes, so a solved shape's own `height` decides nothing about where the ground
 ends up. Drawing the meadows at one height is enough; the excluded yard is the one shape whose height is its
 own.
 

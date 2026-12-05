@@ -101,16 +101,16 @@ finish = {
 def solid(i, d=0): return {"kind": "solid", "id": i, "data": d}
 def cell(a, b, size): return {"kind": "cell", "cellSize": size, "palette": [solid(*a), solid(*b)]}
 
-BEDS = {"kind": "layered", "layers": [
+BEDS = {"kind": "banded", "stack": {"bands": [
     {"material": solid(1), "thickness": 3}, {"material": solid(1, 5), "thickness": 1},
     {"material": solid(1), "thickness": 4}, {"material": solid(13), "thickness": 1},
-    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}]}
+    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}], "ending": "hold"}}
 
 def theme(surface, depth=3):
     return {"bedrock": {"relative": False, "value": 1}, "rimEdges": "drop",
             "wallOnTerrainFaces": True, "rim": {"material": solid(1, 5), "depth": 1, "enabled": False},
             "surface": {"material": surface, "depth": depth, "enabled": True},
-            "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "width": 6}]},
+            "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "length": 6}]},
             "wallEnabled": True, "fill": solid(1, 5)}
 
 # ── the angle mask ────────────────────────────────────────────────────────────────────────────
@@ -118,7 +118,7 @@ def theme(surface, depth=3):
 #    finishes the meadow, the shoulder and the face of the same hill. Each band is itself a depth
 #    stack, which is what keeps grass one course thick over its soil (PT1).
 def over(top, soil=solid(3), depth=2):
-    return {"kind": "layered", "stack": {"ending": "repeat", "bands": [
+    return {"kind": "banded", "stack": {"ending": "repeat", "bands": [
         {"material": top, "thickness": 1}, {"material": soil, "thickness": depth}]}}
 
 
@@ -131,7 +131,7 @@ def over(top, soil=solid(3), depth=2):
 #    8% at 30-39, then 12.5% at 40 and over: a smooth fall with one shoulder. Cutting at 30 keeps
 #    grass on everything a player would call a grassy bank and spends the shoulder on the 8% that is
 #    genuinely worn.
-MASK = {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+MASK = {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
     # the moor, 0 to 29 — grass over soil. Ground you cross without noticing you climbed.
     {"material": over(cell((2,), (2,), 15)), "thickness": 30},
     # the shoulder, 30 to 44 — coarse dirt over soil, the ground worn where it starts to fall

@@ -1426,7 +1426,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -1455,7 +1455,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -1486,7 +1486,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -1515,7 +1515,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -1549,7 +1549,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 24,
+      "height": 24,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -1583,7 +1583,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -1612,7 +1612,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -1690,7 +1690,7 @@
        ]
       ],
       "theme": "moor",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-heath",
@@ -1760,7 +1760,7 @@
        ]
       ],
       "theme": "heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-strand",
@@ -1822,7 +1822,7 @@
        ]
       ],
       "theme": "strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-spur-0",
@@ -1876,7 +1876,7 @@
        ]
       ],
       "theme": "spur",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-spur-1",
@@ -1930,7 +1930,7 @@
        ]
       ],
       "theme": "spur",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-crag-range-s",
@@ -1972,7 +1972,7 @@
        ]
       ],
       "theme": "crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-crag-range-w",
@@ -2006,7 +2006,7 @@
        ]
       ],
       "theme": "crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-crag-range-e",
@@ -2040,7 +2040,7 @@
        ]
       ],
       "theme": "crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-holt-0",
@@ -2086,7 +2086,7 @@
        ]
       ],
       "theme": "holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-holt-1",
@@ -2132,7 +2132,7 @@
        ]
       ],
       "theme": "holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-holt-2",
@@ -2178,7 +2178,7 @@
        ]
       ],
       "theme": "holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-holt-3",
@@ -2224,7 +2224,7 @@
        ]
       ],
       "theme": "holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-holt-4",
@@ -2270,7 +2270,7 @@
        ]
       ],
       "theme": "holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "rg-holt-5",
@@ -2316,7 +2316,7 @@
        ]
       ],
       "theme": "holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-under-0",
@@ -2354,7 +2354,7 @@
        ]
       ],
       "theme": "understorey",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-under-1",
@@ -2392,7 +2392,7 @@
        ]
       ],
       "theme": "understorey",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-under-2",
@@ -2430,7 +2430,7 @@
        ]
       ],
       "theme": "understorey",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-under-3",
@@ -2468,7 +2468,7 @@
        ]
       ],
       "theme": "understorey",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-under-4",
@@ -2506,7 +2506,7 @@
        ]
       ],
       "theme": "understorey",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-under-5",
@@ -2544,7 +2544,7 @@
        ]
       ],
       "theme": "understorey",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-fell-0",
@@ -2582,7 +2582,7 @@
        ]
       ],
       "theme": "fell",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-fell-1",
@@ -2620,7 +2620,7 @@
        ]
       ],
       "theme": "fell",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-fell-2",
@@ -2658,7 +2658,7 @@
        ]
       ],
       "theme": "fell",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-fell-3",
@@ -2696,7 +2696,7 @@
        ]
       ],
       "theme": "fell",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-fell-4",
@@ -2734,7 +2734,7 @@
        ]
       ],
       "theme": "fell",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-scree-0",
@@ -2768,7 +2768,7 @@
        ]
       ],
       "theme": "scree",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-scree-1",
@@ -2802,7 +2802,7 @@
        ]
       ],
       "theme": "scree",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-scree-2",
@@ -2836,7 +2836,7 @@
        ]
       ],
       "theme": "scree",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-scree-3",
@@ -2870,7 +2870,7 @@
        ]
       ],
       "theme": "scree",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-scree-4",
@@ -2904,7 +2904,7 @@
        ]
       ],
       "theme": "scree",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-scree-5",
@@ -2938,7 +2938,7 @@
        ]
       ],
       "theme": "scree",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-summit-0",
@@ -2976,7 +2976,7 @@
        ]
       ],
       "theme": "summit",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-summit-1",
@@ -3014,7 +3014,7 @@
        ]
       ],
       "theme": "summit",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-summit-2",
@@ -3052,7 +3052,7 @@
        ]
       ],
       "theme": "summit",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-summit-3",
@@ -3090,7 +3090,7 @@
        ]
       ],
       "theme": "summit",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-bog-0",
@@ -3124,7 +3124,7 @@
        ]
       ],
       "theme": "bog",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-bog-1",
@@ -3158,7 +3158,7 @@
        ]
       ],
       "theme": "bog",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-bog-2",
@@ -3192,7 +3192,7 @@
        ]
       ],
       "theme": "bog",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-bog-3",
@@ -3226,7 +3226,7 @@
        ]
       ],
       "theme": "bog",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-bog-4",
@@ -3260,7 +3260,7 @@
        ]
       ],
       "theme": "bog",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "br-bog-5",
@@ -3294,7 +3294,7 @@
        ]
       ],
       "theme": "bog",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-0",
@@ -3328,7 +3328,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-1",
@@ -3362,7 +3362,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-2",
@@ -3396,7 +3396,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-3",
@@ -3430,7 +3430,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-4",
@@ -3464,7 +3464,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-5",
@@ -3498,7 +3498,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-6",
@@ -3532,7 +3532,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-heath-7",
@@ -3566,7 +3566,7 @@
        ]
       ],
       "theme": "seam-heath",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-0",
@@ -3600,7 +3600,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-1",
@@ -3634,7 +3634,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-2",
@@ -3668,7 +3668,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-3",
@@ -3702,7 +3702,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-4",
@@ -3736,7 +3736,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-5",
@@ -3770,7 +3770,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-6",
@@ -3804,7 +3804,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-strand-7",
@@ -3838,7 +3838,7 @@
        ]
       ],
       "theme": "seam-strand",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-s-0",
@@ -3872,7 +3872,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-s-1",
@@ -3906,7 +3906,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-s-2",
@@ -3940,7 +3940,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-s-3",
@@ -3974,7 +3974,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-w-0",
@@ -4008,7 +4008,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-w-1",
@@ -4042,7 +4042,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-w-2",
@@ -4076,7 +4076,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-e-0",
@@ -4110,7 +4110,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-e-1",
@@ -4144,7 +4144,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-crag-range-e-2",
@@ -4178,7 +4178,7 @@
        ]
       ],
       "theme": "seam-crag",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-spur-0",
@@ -4212,7 +4212,7 @@
        ]
       ],
       "theme": "seam-spur",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-spur-1",
@@ -4246,7 +4246,7 @@
        ]
       ],
       "theme": "seam-spur",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-spur-2",
@@ -4280,7 +4280,7 @@
        ]
       ],
       "theme": "seam-spur",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-spur-3",
@@ -4314,7 +4314,7 @@
        ]
       ],
       "theme": "seam-spur",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-holt-0",
@@ -4348,7 +4348,7 @@
        ]
       ],
       "theme": "seam-holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-holt-1",
@@ -4382,7 +4382,7 @@
        ]
       ],
       "theme": "seam-holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-holt-2",
@@ -4416,7 +4416,7 @@
        ]
       ],
       "theme": "seam-holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-holt-3",
@@ -4450,7 +4450,7 @@
        ]
       ],
       "theme": "seam-holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-holt-4",
@@ -4484,7 +4484,7 @@
        ]
       ],
       "theme": "seam-holt",
-      "base_height": 1
+      "height": 1
      },
      {
       "id": "sm-holt-5",
@@ -4518,7 +4518,7 @@
        ]
       ],
       "theme": "seam-holt",
-      "base_height": 1
+      "height": 1
      }
     ],
     "groups": [
@@ -4632,7 +4632,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -4700,7 +4700,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -4772,7 +4772,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -4832,7 +4832,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -4896,7 +4896,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -4964,7 +4964,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5036,7 +5036,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5088,7 +5088,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5152,7 +5152,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5220,7 +5220,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5292,7 +5292,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5344,7 +5344,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5408,7 +5408,7 @@
     "enabled": true,
     "depth": 2,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5463,7 +5463,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5527,7 +5527,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5595,7 +5595,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5667,7 +5667,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5719,7 +5719,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5783,7 +5783,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5851,7 +5851,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -5923,7 +5923,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -5978,7 +5978,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -6042,7 +6042,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -6102,7 +6102,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -6166,7 +6166,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -6234,7 +6234,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -6298,7 +6298,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -6358,7 +6358,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -6422,7 +6422,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -6490,7 +6490,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -6554,7 +6554,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -6614,7 +6614,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",

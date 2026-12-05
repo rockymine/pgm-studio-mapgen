@@ -44,7 +44,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -52,7 +52,7 @@
        {
         "thickness": 35,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -79,7 +79,7 @@
        {
         "thickness": 20,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -106,7 +106,7 @@
        {
         "thickness": 35,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -169,7 +169,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "ending": "repeat",
       "bands": [
@@ -303,7 +303,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "moor",
       "min_x": -210.0,
       "min_z": -50.0,
@@ -315,7 +315,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 40,
+      "height": 40,
       "theme": "flag",
       "min_x": -80,
       "min_z": -10,
@@ -327,7 +327,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "room",
       "min_x": 118,
       "min_z": -10,
@@ -342,7 +342,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "room",
       "min_x": 118,
       "min_z": 8,
@@ -357,7 +357,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "room",
       "min_x": 140,
       "min_z": -9,
@@ -372,7 +372,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "room",
       "min_x": 118,
       "min_z": -10,
@@ -387,7 +387,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "theme": "room",
       "min_x": 118,
       "min_z": 2,

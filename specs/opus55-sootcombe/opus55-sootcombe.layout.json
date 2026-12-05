@@ -179,7 +179,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -243,7 +243,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -274,7 +274,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -307,7 +307,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -338,7 +338,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -371,7 +371,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -404,7 +404,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -435,7 +435,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -476,7 +476,7 @@
         67
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      },
      {
@@ -501,7 +501,7 @@
         80
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      },
      {
@@ -574,7 +574,7 @@
         36.8
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      },
      {
@@ -647,7 +647,7 @@
         -6.3
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      },
      {
@@ -720,7 +720,7 @@
         71.9
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      },
      {
@@ -793,7 +793,7 @@
         60.3
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      },
      {
@@ -866,7 +866,7 @@
         22.2
        ]
       ],
-      "base_height": 9,
+      "height": 9,
       "theme": "regrowth"
      }
     ],
@@ -905,7 +905,7 @@
       "max_x": 10,
       "max_z": 34,
       "floor": 9,
-      "base_height": 9,
+      "height": 9,
       "theme": "post",
       "id": "archer-legs-0",
       "operation": "add",
@@ -918,7 +918,7 @@
       "max_x": 10,
       "max_z": 38,
       "floor": 9,
-      "base_height": 9,
+      "height": 9,
       "theme": "post",
       "id": "archer-legs-1",
       "operation": "add",
@@ -931,7 +931,7 @@
       "max_x": 14,
       "max_z": 34,
       "floor": 9,
-      "base_height": 9,
+      "height": 9,
       "theme": "post",
       "id": "archer-legs-2",
       "operation": "add",
@@ -944,7 +944,7 @@
       "max_x": 14,
       "max_z": 38,
       "floor": 9,
-      "base_height": 9,
+      "height": 9,
       "theme": "post",
       "id": "archer-legs-3",
       "operation": "add",
@@ -981,7 +981,7 @@
       "max_x": 13,
       "max_z": 34,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "archer-frame-0",
       "operation": "add",
@@ -994,7 +994,7 @@
       "max_x": 13,
       "max_z": 38,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "archer-frame-1",
       "operation": "add",
@@ -1007,7 +1007,7 @@
       "max_x": 10,
       "max_z": 37,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "archer-frame-2",
       "operation": "add",
@@ -1020,7 +1020,7 @@
       "max_x": 14,
       "max_z": 37,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "archer-frame-3",
       "operation": "add",
@@ -1057,7 +1057,7 @@
       "max_x": 11,
       "max_z": 35,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-0",
@@ -1070,7 +1070,7 @@
       "max_x": 11,
       "max_z": 36,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-1",
@@ -1083,7 +1083,7 @@
       "max_x": 11,
       "max_z": 37,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-2",
@@ -1096,7 +1096,7 @@
       "max_x": 12,
       "max_z": 35,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-3",
@@ -1109,7 +1109,7 @@
       "max_x": 12,
       "max_z": 36,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-4",
@@ -1122,7 +1122,7 @@
       "max_x": 13,
       "max_z": 35,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-5",
@@ -1135,7 +1135,7 @@
       "max_x": 13,
       "max_z": 36,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-6",
@@ -1148,7 +1148,7 @@
       "max_x": 13,
       "max_z": 37,
       "floor": 13,
-      "base_height": 1,
+      "height": 1,
       "theme": "planks",
       "keepClear": false,
       "id": "archer-floor-7",
@@ -1189,7 +1189,7 @@
       "max_x": 13,
       "max_z": 34,
       "floor": 14,
-      "base_height": 1,
+      "height": 1,
       "theme": "fence",
       "keepClear": false,
       "id": "archer-rail-0",
@@ -1202,7 +1202,7 @@
       "max_x": 13,
       "max_z": 38,
       "floor": 14,
-      "base_height": 1,
+      "height": 1,
       "theme": "fence",
       "keepClear": false,
       "id": "archer-rail-1",
@@ -1215,7 +1215,7 @@
       "max_x": 10,
       "max_z": 37,
       "floor": 14,
-      "base_height": 1,
+      "height": 1,
       "theme": "fence",
       "keepClear": false,
       "id": "archer-rail-2",
@@ -1228,7 +1228,7 @@
       "max_x": 14,
       "max_z": 37,
       "floor": 14,
-      "base_height": 1,
+      "height": 1,
       "theme": "fence",
       "keepClear": false,
       "id": "archer-rail-3",
@@ -1265,7 +1265,7 @@
       "max_x": 12,
       "max_z": 37,
       "floor": 9,
-      "base_height": 5,
+      "height": 5,
       "theme": "ladder",
       "keepClear": false,
       "id": "archer-ladder-0",
@@ -1299,7 +1299,7 @@
       "max_x": 15,
       "max_z": 39,
       "floor": 18,
-      "base_height": 1,
+      "height": 1,
       "theme": "timber",
       "id": "archer-deck-0",
       "operation": "add",
@@ -1333,7 +1333,7 @@
       "max_x": 17,
       "max_z": 71,
       "floor": 11,
-      "base_height": 1,
+      "height": 1,
       "theme": "lily",
       "keepClear": false,
       "id": "lily-pads-0",
@@ -1346,7 +1346,7 @@
       "max_x": 18,
       "max_z": 74,
       "floor": 11,
-      "base_height": 1,
+      "height": 1,
       "theme": "lily",
       "keepClear": false,
       "id": "lily-pads-1",
@@ -1359,7 +1359,7 @@
       "max_x": 18,
       "max_z": 77,
       "floor": 11,
-      "base_height": 1,
+      "height": 1,
       "theme": "lily",
       "keepClear": false,
       "id": "lily-pads-2",
@@ -1372,7 +1372,7 @@
       "max_x": 17,
       "max_z": 79,
       "floor": 11,
-      "base_height": 1,
+      "height": 1,
       "theme": "lily",
       "keepClear": false,
       "id": "lily-pads-3",
@@ -1446,7 +1446,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -1454,7 +1454,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1490,7 +1490,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -1498,7 +1498,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1529,7 +1529,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -1560,7 +1560,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -1568,7 +1568,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1604,7 +1604,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -1612,7 +1612,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -1649,7 +1649,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -1657,7 +1657,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1693,7 +1693,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -1701,7 +1701,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1732,7 +1732,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -1763,7 +1763,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -1771,7 +1771,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1807,7 +1807,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -1815,7 +1815,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -1823,7 +1823,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -1831,7 +1831,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -1918,7 +1918,7 @@
        {
         "thickness": 15,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -2045,7 +2045,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -2053,7 +2053,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2089,7 +2089,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -2097,7 +2097,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2128,7 +2128,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -2159,7 +2159,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -2167,7 +2167,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2203,7 +2203,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -2211,7 +2211,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -2248,7 +2248,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -2256,7 +2256,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2292,7 +2292,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -2300,7 +2300,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2331,7 +2331,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -2362,7 +2362,7 @@
        ],
        "rise": 2
       },
-      "width": 6
+      "length": 6
      },
      {
       "material": {
@@ -2370,7 +2370,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -2406,7 +2406,7 @@
        ],
        "rise": 2
       },
-      "width": 8
+      "length": 8
      },
      {
       "material": {
@@ -2414,7 +2414,7 @@
        "id": 172,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -2422,7 +2422,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
@@ -2430,7 +2430,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [

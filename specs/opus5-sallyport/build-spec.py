@@ -107,7 +107,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver", beyond=None):
-    out = {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    out = {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
     if beyond is not None: out["beyond"] = beyond
     return out
 
@@ -145,10 +145,10 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": SETTS},
         "wallEnabled": True,
         "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-            {"material": BRICK, "width": 3},
-            {"material": {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 7)}, "width": 1},
-            {"material": COBBLE, "width": 3},
-            {"material": ANDESITE, "width": 2}]},
+            {"material": BRICK, "length": 3},
+            {"material": {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 7)}, "length": 1},
+            {"material": COBBLE, "length": 3},
+            {"material": ANDESITE, "length": 2}]},
         "fill": ROCK_BODY,
     },
     # the outwork is bare rock: nobody made it and nobody lives on it
@@ -206,7 +206,7 @@ TERRACE_RING = [[-15, 35], [35, 35], [35, 45], [-15, 45]]
 # ── what the plan cannot state ───────────────────────────────────────────────────────────────────
 def flight(fid, ring, low, high, material=None):
     return {"id": fid, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": material or STEPS,
+            "group": "team", "floor": 0, "height": high, "material": material or STEPS,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -222,7 +222,7 @@ add_shapes = [
     {"id": "dyke", "type": "polyline", "operation": "add", "override": True, "keepClear": True,
      "group": "team", "vertices": [[6, 52], [16, 56], [26, 55], [34, 60]],
      "radius": 1.2, "stroke_edge": "rough", "stroke_seed": 7,
-     "floor": 0, "base_height": 2, "skirt": 0, "height_mode": "raise", "material": DYKE},
+     "floor": 0, "height": 2, "skirt": 0, "height_mode": "raise", "material": DYKE},
     # the sally port itself: eight blocks of run for three courses, set into the terrace's own
     # re-entrant so the stair is IN the rampart rather than leaning on it
     flight("sally-stair", [(-5, 31), (5, 31), (5, 39), (-5, 39)], MOOR, TERRACE),

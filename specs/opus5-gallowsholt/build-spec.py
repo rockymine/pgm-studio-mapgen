@@ -106,7 +106,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 # the body of the hill and the face it cuts: two blocks each, wider than they are tall, so a cut
@@ -151,10 +151,10 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": FLAGS},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": STONEBRICK, "width": 2},
-            {"material": COBBLE, "width": 3},
-            {"material": ANDESITE, "width": 2},
-            {"material": COBBLE, "width": 4},
+            {"material": STONEBRICK, "length": 2},
+            {"material": COBBLE, "length": 3},
+            {"material": ANDESITE, "length": 2},
+            {"material": COBBLE, "length": 4},
         ]},
         "fill": LIMESTONE_BODY,
     },
@@ -167,8 +167,8 @@ themes = {
                     "material": cell_(25, 6, [STONEBRICK, ANDESITE, COBBLE])},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": STONEBRICK, "width": 3},
-            {"material": ANDESITE, "width": 2},
+            {"material": STONEBRICK, "length": 3},
+            {"material": ANDESITE, "length": 2},
         ]},
         "fill": LIMESTONE_BODY,
     },
@@ -185,7 +185,7 @@ def pad(id_, ring, height, theme=None, scope="exclude"):
     """Made ground: flat to its own edge and OUT of the relief solve, so the moor bends round it and
     the two grounds meet at a face rather than being graded into each other."""
     shape = {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-             "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+             "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
              "relief_scope": scope,
              "vertices": [[x, z] for x, z in ring],
              "anchor_heights": [height] * len(ring)}
@@ -199,7 +199,7 @@ def flight(id_, ring, low, high, group="team"):
     rise. It is MADE, so it carries a material rather than a theme, and it is excluded — a relief
     graded across the seam would delete the boundary the flight exists to state."""
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": high, "material": STEP,
+            "group": group, "floor": 0, "height": high, "material": STEP,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}
@@ -208,10 +208,10 @@ def flight(id_, ring, low, high, group="team"):
 def dyke(id_, points, top, radius=1, group="team"):
     """A drystone wall as a POLYLINE: the rasterizer splines the points before offsetting the band,
     so four clicked points draw as a curve rather than a chain of chords. A polyline states its
-    bounds rather than the points a height is stated at, so it takes one base_height and no
+    bounds rather than the points a height is stated at, so it takes one height and no
     anchor_heights (SK22)."""
     return {"id": id_, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": top, "material": DYKE,
+            "group": group, "floor": 0, "height": top, "material": DYKE,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "radius": radius, "stroke_edge": "solid",
             "vertices": [[x, z] for x, z in points]}

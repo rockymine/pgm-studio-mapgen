@@ -44,7 +44,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "theme": "basalt-reach",
       "vertices": [
        [
@@ -268,7 +268,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 4,
+      "height": 4,
       "height_mode": "raise",
       "skirt": 1,
       "theme": "basalt-stack",
@@ -312,7 +312,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 6,
+      "height": 6,
       "height_mode": "raise",
       "skirt": 2,
       "theme": "basalt-stack",
@@ -361,7 +361,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 8,
+      "height": 8,
       "height_mode": "raise",
       "skirt": 2,
       "theme": "basalt-stack",
@@ -415,7 +415,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -450,7 +450,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -485,7 +485,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "relief_scope": "exclude",
       "theme": "basalt-works",
       "vertices": [
@@ -548,7 +548,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 3,
+      "height": 3,
       "height_mode": "sink",
       "skirt": 1,
       "relief_scope": "exclude",
@@ -593,7 +593,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 15,
+      "height": 15,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -628,7 +628,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "relief_scope": "exclude",
       "theme": "basalt-back",
       "vertices": [
@@ -728,8 +728,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -771,14 +771,14 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -811,7 +811,7 @@
       },
       "thickness": 4
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -838,8 +838,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -881,14 +881,14 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
    },
    "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
      {
       "material": {
        "kind": "solid",
@@ -937,7 +937,7 @@
       },
       "thickness": 1
      }
-    ]
+    ],"ending":"hold"}
    },
    "wallEnabled": true,
    "fill": {
@@ -964,8 +964,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -1007,7 +1007,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -1021,7 +1021,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -1029,7 +1029,7 @@
        "id": 98,
        "data": 1
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -1037,7 +1037,7 @@
        "id": 98,
        "data": 2
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1045,7 +1045,7 @@
        "id": 98,
        "data": 3
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -1053,7 +1053,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -1082,8 +1082,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -1125,7 +1125,7 @@
        },
        "thickness": 1
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 2,
     "enabled": true
@@ -1140,7 +1140,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1148,7 +1148,7 @@
        "id": 1,
        "data": 6
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1156,7 +1156,7 @@
        "id": 159,
        "data": 15
       },
-      "width": 1
+      "length": 1
      }
     ]
    },
@@ -1185,8 +1185,8 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
-     "layers": [
+     "kind": "banded",
+     "stack": {"bands":[
       {
        "material": {
         "kind": "cell",
@@ -1228,7 +1228,7 @@
        },
        "thickness": 2
       }
-     ]
+     ],"ending":"hold"}
     },
     "depth": 3,
     "enabled": true
@@ -1243,7 +1243,7 @@
        "id": 1,
        "data": 6
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1251,7 +1251,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -1259,7 +1259,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 1
+      "length": 1
      }
     ]
    },

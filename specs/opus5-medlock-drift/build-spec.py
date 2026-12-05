@@ -119,7 +119,7 @@ def stack(bands, ending="handOver"):
 
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 
 SHALE_BODY = cell_(81, 9, [RED_SANDSTONE, CLAY, COAL_ORE, RED_SANDSTONE], rise=5)
@@ -157,9 +157,9 @@ themes = {
         "surface": {"enabled": True, "depth": 2, "material": FLOOR},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": COBBLE, "width": 3},
-            {"material": ANDESITE, "width": 2},
-            {"material": CLAY, "width": 3},
+            {"material": COBBLE, "length": 3},
+            {"material": ANDESITE, "length": 2},
+            {"material": CLAY, "length": 3},
         ]},
         "fill": SHALE_BODY,
     },
@@ -172,8 +172,8 @@ themes = {
                     "material": cell_(85, 6, [ANDESITE, POLISHED_ANDESITE, COBBLE])},
         "wallEnabled": True,
         "wall": {"kind": "wallRun", "runs": [
-            {"material": POLISHED_ANDESITE, "width": 2},
-            {"material": ANDESITE, "width": 3},
+            {"material": POLISHED_ANDESITE, "length": 2},
+            {"material": ANDESITE, "length": 3},
         ]},
         "fill": cell_(86, 7, [STONE, ANDESITE], rise=4),
     },
@@ -187,7 +187,7 @@ PIT, YARD = 12, 12
 
 def pad(id_, ring, height, theme=None, scope="exclude"):
     shape = {"id": id_, "type": "polygon", "operation": "add", "group": "team",
-             "floor": 0, "base_height": height, "height_mode": "level", "skirt": 0,
+             "floor": 0, "height": height, "height_mode": "level", "skirt": 0,
              "relief_scope": scope,
              "vertices": [[x, z] for x, z in ring],
              "anchor_heights": [height] * len(ring)}
@@ -198,7 +198,7 @@ def pad(id_, ring, height, theme=None, scope="exclude"):
 
 def flight(id_, ring, anchors, top, group="team"):
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": top, "material": STEP,
+            "group": group, "floor": 0, "height": top, "material": STEP,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "vertices": [[x, z] for x, z in ring], "anchor_heights": list(anchors)}
 
@@ -206,9 +206,9 @@ def flight(id_, ring, anchors, top, group="team"):
 def revetment(id_, points, top, radius=1, group="team"):
     """A retaining wall as a POLYLINE — the rasterizer splines its points before offsetting the band,
     so four clicked points draw as a curve. A polyline states its bounds rather than the points a
-    height is stated at, so one base_height and no anchor_heights."""
+    height is stated at, so one height and no anchor_heights."""
     return {"id": id_, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
-            "group": group, "floor": 0, "base_height": top, "material": REVET,
+            "group": group, "floor": 0, "height": top, "material": REVET,
             "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
             "radius": radius, "stroke_edge": "solid",
             "vertices": [[x, z] for x, z in points]}

@@ -44,7 +44,7 @@ COBBLE      = {"kind": "solid", "id": 4,   "data": 0}
 # ---------------------------------------------------------------- material helpers
 def depth_stack(bands, beyond=None, ending="handOver"):
     """A band stack read down from the top of its bucket."""
-    out = {"kind": "layered", "axis": "depth",
+    out = {"kind": "banded", "axis": "depth",
            "stack": {"ending": ending,
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -54,7 +54,7 @@ def depth_stack(bands, beyond=None, ending="handOver"):
 def slope_stack(bands, beyond=None):
     """A band stack whose thicknesses are spans of DEGREES — the flat, the shoulder and the face
     of one hill finished by one material."""
-    out = {"kind": "layered", "axis": "slope",
+    out = {"kind": "banded", "axis": "slope",
            "stack": {"ending": "repeat",
                      "bands": [{"material": m, "thickness": t} for m, t in bands]}}
     if beyond:
@@ -156,9 +156,9 @@ QUARRYFACE = theme(
                         beyond=SANDSTONE),
     # wallRun stands vertical: a sawn face is scored, where a weathered one is bedded.
     wall={"kind": "wallDiagonal", "slope": 3,
-          "runs": [{"material": SMOOTH, "width": 4},
-                   {"material": SANDSTONE, "width": 2},
-                   {"material": CHISELLED, "width": 1}]},
+          "runs": [{"material": SMOOTH, "length": 4},
+                   {"material": SANDSTONE, "length": 2},
+                   {"material": CHISELLED, "length": 1}]},
     fill=STRATA, rim=SANDSTONE, depth=3, rim_edges="void", wall_on_faces=True)
 
 QUARRYPIT = theme(
@@ -283,7 +283,7 @@ relief = {
 # pit: an add with none is ordinary ground and the relief is its height, so these repaint the
 # bench band without moving a block of it.
 add_shapes = [
-    {"id": "pit", "type": "polygon", "operation": "add", "floor": 0, "base_height": 10,
+    {"id": "pit", "type": "polygon", "operation": "add", "floor": 0, "height": 10,
      "height_mode": "sink", "skirt": 1, "vertices": PIT_RING, "anchor_heights": PIT_DEPTH,
      "theme": "quarrypit"},
     # The worked ground the benches are cut in, and the stripped patch on the brow where the
@@ -291,19 +291,19 @@ add_shapes = [
     # one-block behaviour at y=0, which loses the column to the ground and so owns no theme
     # scope at all — the census reports a theme that painted nothing. A sink stands out of the
     # field, keeps its columns, and one block of cut is what stripped ground is.
-    {"id": "cut-rim", "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    {"id": "cut-rim", "type": "polygon", "operation": "add", "floor": 0, "height": 1,
      "height_mode": "sink", "skirt": 1,
      "vertices": lobe(0, -77, 50, 4, 11, 0.10, 32), "theme": "quarryface"},
-    {"id": "cut-bench", "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    {"id": "cut-bench", "type": "polygon", "operation": "add", "floor": 0, "height": 1,
      "height_mode": "sink", "skirt": 1,
      "vertices": lobe(0, -67, 50, 3, 11, 0.10, 33), "theme": "quarryface"},
-    {"id": "cut-toe", "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    {"id": "cut-toe", "type": "polygon", "operation": "add", "floor": 0, "height": 1,
      "height_mode": "sink", "skirt": 1,
      "vertices": lobe(0, -61, 50, 2, 11, 0.10, 34), "theme": "quarryface"},
-    {"id": "spoil-w", "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    {"id": "spoil-w", "type": "polygon", "operation": "add", "floor": 0, "height": 1,
      "height_mode": "sink", "skirt": 1,
      "vertices": lobe(-40, -76, 11, 4, 9, 0.22, 41), "theme": "quarrypit"},
-    {"id": "strip-e", "type": "polygon", "operation": "add", "floor": 0, "base_height": 1,
+    {"id": "strip-e", "type": "polygon", "operation": "add", "floor": 0, "height": 1,
      "height_mode": "sink", "skirt": 1,
      "vertices": lobe(34, -82, 15, 9, 9, 0.24, 42), "theme": "quarryface"},
 ]

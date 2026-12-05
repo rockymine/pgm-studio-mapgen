@@ -163,7 +163,7 @@ def layers(*courses):
     top first, the last one repeating to the bedrock however deep the ground is.
 
     **A landform has courses; it does not have a face.** With no rim, no surface bucket and no wall the
-    painter leaves one `Fill` band spanning the whole column over the bedrock, and a `layered` material on
+    painter leaves one `Fill` band spanning the whole column over the bedrock, and a `banded` material on
     the depth axis is then the courses themselves — depth 0 is the top block. A wall is the other model: it
     paints the exposed riser in one material, which draws every drop as a cut face and every plateau
     boundary as a line, and a hillside is neither. Stated this way the ground reads as what it is made of
@@ -177,7 +177,7 @@ def layers(*courses):
         "wall": stone,
         "wallEnabled": False,
         "wallOnTerrainFaces": False,
-        "fill": {"kind": "layered", "axis": "depth", "stack": {"bands": bands, "ending": "repeat"}},
+        "fill": {"kind": "banded", "axis": "depth", "stack": {"bands": bands, "ending": "repeat"}},
     }
 
 
@@ -481,7 +481,7 @@ def stairs():
                           [flight[-1] + 1, z + STAIR_DEEP], [flight[0], z + STAIR_DEEP]],
              "anchor_heights": [low, high, high, low]},
             {"id": f"{name}-landing", "type": "rectangle", "operation": "add", "keepClear": True,
-             "theme": landing, "floor": 0, "base_height": rise,
+             "theme": landing, "floor": 0, "height": rise,
              "min_x": head[0], "max_x": head[-1] + 1, "min_z": z, "max_z": z + STAIR_DEEP},
         ]
     return {"id": "port-stairs", "name": "Port stairs", "base_y": PORT, "shapes": shapes,
@@ -600,7 +600,7 @@ def compiled_rings():
     request = urllib.request.Request(f"{API}/plan/compile", body, headers)
     with urllib.request.urlopen(request) as answer:
         compiled = json.load(answer)
-    return [(shape["id"], shape.get("base_height"), [tuple(v) for v in (shape.get("vertices") or [])])
+    return [(shape["id"], shape.get("height"), [tuple(v) for v in (shape.get("vertices") or [])])
             for shape in compiled["layout"]["layers"][0]["layout"]["shapes"]]
 
 

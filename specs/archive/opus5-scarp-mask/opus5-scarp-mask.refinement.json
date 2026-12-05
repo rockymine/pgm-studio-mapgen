@@ -420,14 +420,14 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -465,7 +465,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "ending": "repeat",
           "bands": [
@@ -520,8 +520,8 @@
     "runs": [
      {
       "material": {
-       "kind": "layered",
-       "layers": [
+       "kind": "banded",
+       "stack": {"bands":[
         {
          "material": {
           "kind": "solid",
@@ -570,9 +570,9 @@
          },
          "thickness": 2
         }
-       ]
+       ],"ending":"hold"}
       },
-      "width": 6
+      "length": 6
      }
     ]
    },
@@ -624,8 +624,8 @@
     "runs": [
      {
       "material": {
-       "kind": "layered",
-       "layers": [
+       "kind": "banded",
+       "stack": {"bands":[
         {
          "material": {
           "kind": "solid",
@@ -674,9 +674,9 @@
          },
          "thickness": 2
         }
-       ]
+       ],"ending":"hold"}
       },
-      "width": 6
+      "length": 6
      }
     ]
    },

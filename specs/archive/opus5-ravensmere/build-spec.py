@@ -43,7 +43,7 @@ def band(material, thickness):
 
 
 def layered(bands, beyond=None, axis="depth"):
-    return {"kind": "layered", "axis": axis, "beyond": beyond or STONE,
+    return {"kind": "banded", "axis": axis, "beyond": beyond or STONE,
             "stack": {"ending": "handOver", "bands": bands}}
 
 
@@ -242,7 +242,7 @@ def blob(pid, cx, cz, rx, rz, theme, lobes=7, twist=0.0):
     thick. Paint scopes to the smallest shape covering a cell, so the stroke wins the colour; the
     column's height is decided by the taller add, so it can never lower what it is painted on."""
     cx, cz = fold(cx, cz)
-    return poly(pid, ring_of(cx, cz, rx, rz, lobes, twist), theme, override=False, base_height=1)
+    return poly(pid, ring_of(cx, cz, rx, rz, lobes, twist), theme, override=False, height=1)
 
 
 def ribbon(spine, half, wobble=0.22, phase=0.0):
@@ -429,7 +429,7 @@ def brush():
     for pid, spine, seed in (("rg-crag-w", SPINE_W, 3), ("rg-crag-e", SPINE_E, 7)):
         ring, _src = ribbon(spine, 13, phase=seed * 0.4)
         out.append(poly(pid, [list(clamp(x, z)) for x, z in ring], "crag",
-                        override=False, base_height=1))
+                        override=False, height=1))
     # the mere's own bed, and the isle standing in the middle of it — each smaller than the ground
     # it is drawn over, so each wins the cells it covers
     out.append(blob("rg-mere", 0, 0, MERE_RX + 1, MERE_RZ + 1, "mere", lobes=17, twist=0.4))
@@ -446,7 +446,7 @@ def brush():
     for pid, points in RAVINES:
         ring, _src = ribbon(points, 6, phase=0.9)
         out.append(poly(f"br-scar-{pid}", [list(clamp(x, z)) for x, z in ring], "scar",
-                        override=False, base_height=1))
+                        override=False, height=1))
         mid = points[len(points) // 2]
         out.append(blob(f"br-sump-{pid}", mid[0], mid[1], 7, 5, "sump", lobes=6, twist=1.2))
     # the wood: podzol under every copse
@@ -468,7 +468,7 @@ def brush():
     for pid, points in RAVINES:
         ring, _src = ribbon(points, 13, phase=1.7)
         out.append(poly(f"sm-scar-{pid}", [list(clamp(x, z)) for x, z in ring], "seam-scar",
-                        override=False, base_height=1))
+                        override=False, height=1))
     # sward to wood, along the downs' own northern edge
     for i, x in enumerate(range(-56, 57, 16)):
         out.append(blob(f"sm-holt-{i}", x, 80 + 3 * math.sin(x / 17.0), 12, 8, "seam-holt",

@@ -32,7 +32,7 @@ def cellmat(members, cellSize):
 
 
 def depthStack(bands, ending="repeat"):
-    return {"kind": "layered", "stack": {"ending": ending, "bands": bands}}
+    return {"kind": "banded", "stack": {"ending": ending, "bands": bands}}
 
 
 def ring(cx, cz, rx, rz, n=16, rot=0.0):
@@ -64,7 +64,7 @@ STEEP_BAND = cellmat([(1, 0), (4, 0), (1, 5), (1, 0)], 8)
 
 # read `incline?format=text` against these once the board is built; the cuts below are the author's
 # first guess at where a highland valley's flat/shoulder/face actually fall.
-FROST_SURFACE = {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+FROST_SURFACE = {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
     {"material": FLAT_BAND, "thickness": 22},
     {"material": SHOULDER_BAND, "thickness": 18},
     {"material": STEEP_BAND, "thickness": 50},
@@ -78,8 +78,8 @@ OLD_FIRS_SURFACE = depthStack([
 ])
 
 ROCK_WALL = {"kind": "wallRun", "runs": [
-    {"material": STONE, "width": 4}, {"material": ANDESITE, "width": 3},
-    {"material": COBBLE, "width": 3}, {"material": ANDESITE, "width": 3},
+    {"material": STONE, "length": 4}, {"material": ANDESITE, "length": 3},
+    {"material": COBBLE, "length": 3}, {"material": ANDESITE, "length": 3},
 ]}
 
 
@@ -132,20 +132,20 @@ pushes = [
 
 # ── the paint patches: the dig floor + the frozen shore, and one taiga stand, each its own shape
 #    rather than a field sampled over ground that has no reason to carry it.
-# A patch's own base_height has to be tall enough to plausibly "reach the visible top" in the
+# A patch's own height has to be tall enough to plausibly "reach the visible top" in the
 # pre-repair ranking `ShapeThemeOwners` reads (docs/world-export/terrain-painting.md §"a scope is a
-# layer and a cell") — a thin `base_height: 1` patch never wins the smallest-area contest against the
+# layer and a cell") — a thin `height: 1` patch never wins the smallest-area contest against the
 # much taller relief-governed ground it sits on, however small its footprint, and paints nothing.
 # RasterizeLayout still clamps the *built* height to the solved surface either way (Max(floor+1,
 # field)), so a tall-stated patch inside a solved group reads at the terrain's own height, not its own.
 PATCH_HEIGHT = 60
 
 addShapes = [
-    {"id": "hollow-paint", "type": "polygon", "operation": "add", "base_height": PATCH_HEIGHT,
+    {"id": "hollow-paint", "type": "polygon", "operation": "add", "height": PATCH_HEIGHT,
      "vertices": ring(HOLLOW_CX, HOLLOW_CZ, 23, 19, n=14), "theme": "worked-hollow"},
-    {"id": "shore-band", "type": "rectangle", "operation": "add", "base_height": PATCH_HEIGHT,
+    {"id": "shore-band", "type": "rectangle", "operation": "add", "height": PATCH_HEIGHT,
      "min_x": -50, "max_x": 50, "min_z": -20, "max_z": -14, "theme": "worked-hollow"},
-    {"id": "old-firs-patch", "type": "polygon", "operation": "add", "base_height": PATCH_HEIGHT,
+    {"id": "old-firs-patch", "type": "polygon", "operation": "add", "height": PATCH_HEIGHT,
      "vertices": [[-44, -100], [-26, -102], [-22, -86], [-40, -82]], "theme": "old-firs"},
 ]
 

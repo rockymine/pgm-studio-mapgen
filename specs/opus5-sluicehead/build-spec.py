@@ -42,7 +42,7 @@ def solid(block, data=0):
 
 def _stack(axis, flat):
     pairs = list(zip(flat[0::2], flat[1::2]))
-    return {"kind": "layered", "axis": axis, "stack": {
+    return {"kind": "banded", "axis": axis, "stack": {
         "ending": "repeat",
         "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
@@ -197,7 +197,7 @@ RAMP = depth(solid(COBBLE), 1, solid(STONE), 2, solid(ANDESITE), 3)
 def ramp(name, x0, x1):
     return {
         "id": name, "type": "polygon", "operation": "add", "override": True,
-        "keepClear": True, "floor": 0, "base_height": HEAD_SURFACE,
+        "keepClear": True, "floor": 0, "height": HEAD_SURFACE,
         "height_mode": "level", "skirt": 0, "material": RAMP,
         "vertices": [[x0, -93], [x1, -93], [x1, -81], [x0, -81]],
         "anchor_heights": [HEAD_SURFACE, HEAD_SURFACE, FLOOR_SURFACE, FLOOR_SURFACE],
@@ -205,26 +205,26 @@ def ramp(name, x0, x1):
 
 
 # A patch owns the paint on a cell only where its own drawn top is the tallest drawn top
-# there, so every one of these states the floor's own `base_height`.
+# there, so every one of these states the floor's own `height`.
 add_shapes = [
     ramp("ramp-w", -27, -17),
     ramp("ramp-e", 20, 30),
     # the two moraines' rubble, drawn over the ground the pushes raise
     {"id": "moraine-w-cap", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": FLOOR_SURFACE, "theme": "moraine",
+     "floor": 0, "height": FLOOR_SURFACE, "theme": "moraine",
      "vertices": [[-33, -65], [-24, -67], [-20, -56], [-22, -43], [-28, -38], [-33, -43]]},
     {"id": "moraine-e-cap", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": FLOOR_SURFACE, "theme": "moraine",
+     "floor": 0, "height": FLOOR_SURFACE, "theme": "moraine",
      "vertices": [[23, -45], [30, -48], [33, -39], [32, -28], [26, -26], [22, -33]]},
     # The leat's east revetment, drawn as a polyline so the wall follows the channel's own
     # curve: a cut leat is walled, and four clicked points spline into that curve.
     {"id": "leat-wall", "type": "polyline", "operation": "add", "keepClear": True,
-     "floor": 0, "base_height": FLOOR_SURFACE + 2, "theme": "works",
+     "floor": 0, "height": FLOOR_SURFACE + 2, "theme": "works",
      "stroke_edge": "solid", "radius": 1,
      "vertices": [[1, -77], [4, -69], [5, -60], [3, -51], [1, -46]]},
     # the cistern's own quay: the made stone apron the core's casing stands over
     {"id": "quay", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": FLOOR_SURFACE, "theme": "works",
+     "floor": 0, "height": FLOOR_SURFACE, "theme": "works",
      "vertices": [[11, -72], [31, -72], [32, -55], [23, -51], [12, -55]]},
 ]
 
@@ -463,7 +463,7 @@ finish = {
     # The head is made ground and comes out of the solve, so it keeps the height it was
     # drawn at and meets the floor at a face. Left in the solve it settled to the floor's
     # own level and the ramps stood three blocks proud of it — a solved shape's own
-    # `base_height` decides nothing about where its ground ends up.
+    # `height` decides nothing about where its ground ends up.
     "shapePropsById": {"floor-14": {"relief_scope": "exclude"}},
     "addShapes": add_shapes,
     "relief": relief,

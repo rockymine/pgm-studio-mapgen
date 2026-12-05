@@ -68,7 +68,7 @@ shapes, groups, relief = [], [], {}
 for name, col, row, local, knobs in PANELS:
     x0, z0 = COL_X[col], ROW_Z[row]
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add",
-                   "floor": 0, "base_height": GROUND_TOP, "theme": "moor",
+                   "floor": 0, "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     groups.append({"id": name, "name": name, "mirrors": False, "shapeIds": [f"island-{name}"]})
     mark = {"id": f"road-{name}", "kind": "line", "h": [HIGH, LOW], "r": knobs["r"],

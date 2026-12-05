@@ -36,7 +36,7 @@ def band(material, thickness):
 
 
 def layered(bands, beyond=None, axis="depth"):
-    return {"kind": "layered", "axis": axis, "beyond": beyond or STONE,
+    return {"kind": "banded", "axis": axis, "beyond": beyond or STONE,
             "stack": {"ending": "handOver", "bands": bands}}
 
 
@@ -203,7 +203,7 @@ def blob(pid, cx, cz, rx, rz, theme, lobes=7, twist=0.0):
     Paint scopes to the smallest shape covering a cell, so the stroke wins the colour; the column's
     height is decided by the taller add, so it can never lower what it is painted on."""
     cx, cz = fold(cx, cz)
-    return poly(pid, ring_of(cx, cz, rx, rz, lobes, twist), theme, override=False, base_height=1)
+    return poly(pid, ring_of(cx, cz, rx, rz, lobes, twist), theme, override=False, height=1)
 
 
 def ribbon(spine, half, wobble=0.22, phase=0.0):
@@ -337,7 +337,7 @@ def brush():
         ring, _src = ribbon(spine, half + 5, phase=seed * 0.4)
         heart = fold(spine[len(spine) // 2][0], spine[len(spine) // 2][1] - 10)
         out.append(poly(f"rg-crag-{pid}", [list(pull(*heart, x, z)) for x, z in ring],
-                        "crag", override=False, base_height=1))
+                        "crag", override=False, height=1))
     # the wood, sitting on the moor rather than replacing it
     for i, (x, z, rx, rz) in enumerate(COPSES):
         out.append(blob(f"rg-holt-{i}", x, z, rx + 4, rz + 3, "holt", lobes=9, twist=0.4 * i))

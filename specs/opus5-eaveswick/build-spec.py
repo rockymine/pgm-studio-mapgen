@@ -32,19 +32,19 @@ OAK_PLANK, DARK_PLANK, SPRUCE_PLANK = s(5, 0), s(5, 5), s(5, 1)
 DARK_LOG, OAK_LOG = s(162, 1), s(17, 0)
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 def slope(bands, beyond):
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -185,25 +185,25 @@ ADD_SHAPES = [
     # the two flank ramps: the only ways between the quay and the upland, and the deck
     # looks straight down both of them. Fourteen blocks of run for seven of rise.
     {"id": "ramp-w", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": UPLAND_Y, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": UPLAND_Y, "height_mode": "level", "skirt": 0,
      "keepClear": True, "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[-20, 26], [-14, 26], [-14, 41], [-20, 41]],
      "anchor_heights": [QUAY_Y, QUAY_Y, UPLAND_Y, UPLAND_Y]},
     {"id": "ramp-e", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": UPLAND_Y, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": UPLAND_Y, "height_mode": "level", "skirt": 0,
      "keepClear": True, "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[14, 26], [20, 26], [20, 41], [14, 41]],
      "anchor_heights": [QUAY_Y, QUAY_Y, UPLAND_Y, UPLAND_Y]},
     # the step off the hub onto the west shelf: three blocks over twelve
     {"id": "ramp-holm", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": UPLAND_Y, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": UPLAND_Y, "height_mode": "level", "skirt": 0,
      "keepClear": True, "relief_scope": "exclude", "material": RAMP_MAT, "group": "team",
      "vertices": [[-26, 42], [-14, 42], [-14, 48], [-26, 48]],
      "anchor_heights": [SHELF_Y, UPLAND_Y, UPLAND_Y, SHELF_Y]},
     # a drift of bare sand where the quay meets the water's edge: a brush, so it states a
     # height_mode and is a scope candidate at all
     {"id": "strand", "type": "polygon", "operation": "add", "height_mode": "raise",
-     "base_height": 0, "skirt": 0, "theme": "quay", "group": "team",
+     "height": 0, "skirt": 0, "theme": "quay", "group": "team",
      "vertices": [[-18, 10], [-4, 9], [10, 11], [18, 15], [6, 19], [-8, 18], [-17, 15]]},
 ]
 
@@ -216,7 +216,7 @@ POST_MAT = cell(57, 5, [DARK_LOG, OAK_LOG], jitter=25, warp=3, rise=3)
 def post(pid, x0, z0):
     return {"id": pid, "type": "rectangle", "operation": "add", "keepClear": True,
             "min_x": x0, "max_x": x0 + 2, "min_z": z0, "max_z": z0 + 2,
-            "floor": 0, "base_height": DECK_Y - QUAY_Y, "material": POST_MAT}
+            "floor": 0, "height": DECK_Y - QUAY_Y, "material": POST_MAT}
 
 POSTS = [post(f"post-{i}-{j}", x, z)
          for i, x in enumerate((-12, -5, 3, 10))
@@ -224,13 +224,13 @@ POSTS = [post(f"post-{i}-{j}", x, z)
 
 DECK = [{"id": "deck", "type": "rectangle", "operation": "add", "keepClear": True,
          "min_x": -14, "max_x": 15, "min_z": 26, "max_z": 41,
-         "floor": 0, "base_height": 1, "material": DECK_MAT}]
+         "floor": 0, "height": 1, "material": DECK_MAT}]
 
 # the rail along the deck's outer edge, on its own layer because a layer holds one span
 # per column and the rail stands on the deck it would otherwise contest
 RAIL = [{"id": "rail-s", "type": "rectangle", "operation": "add", "keepClear": True,
          "min_x": -14, "max_x": 15, "min_z": 26, "max_z": 27,
-         "floor": 0, "base_height": 1, "material": DARK_LOG}]
+         "floor": 0, "height": 1, "material": DARK_LOG}]
 
 ADD_LAYERS = [
     {"id": "posts", "name": "Gallery posts", "base_y": QUAY_Y, "kind": "made",

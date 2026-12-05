@@ -50,10 +50,10 @@ for name, col, row, words in PANELS:
     x0, z0 = COL_X[col], ROW_Z[row]
     cx, cz = x0 + PANEL_W / 2, z0 + PANEL_D / 2
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add",
-                   "floor": 0, "base_height": GROUND_TOP, "theme": "moor",
+                   "floor": 0, "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     piece = {"id": f"piece-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-             "base_height": TOP, "theme": "moor",
+             "height": TOP, "theme": "moor",
              "min_x": cx - PIECE_W / 2, "min_z": cz - PIECE_D / 2,
              "max_x": cx + PIECE_W / 2, "max_z": cz + PIECE_D / 2}
     piece.update(words)

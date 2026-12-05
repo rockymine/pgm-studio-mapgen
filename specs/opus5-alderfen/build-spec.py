@@ -217,7 +217,7 @@ def fen_theme(surface_material, rim=True, surface_depth=4):
     return {
         "bedrock": {"relative": False, "value": 1},
         "wallOnTerrainFaces": False,
-        "surface": top({"kind": "layered", "axis": "depth",
+        "surface": top({"kind": "banded", "axis": "depth",
                         "stack": bands((surface_material, 1), (BOG_EARTH, surface_depth - 1))},
                        surface_depth),
         "wall": FEN_WALL,
@@ -241,7 +241,7 @@ THEMES = {
     "marsh": {
         "bedrock": {"relative": False, "value": 1},
         "wallOnTerrainFaces": False,
-        "surface": top({"kind": "layered", "axis": "depth",
+        "surface": top({"kind": "banded", "axis": "depth",
                         "stack": bands((solid(WATER), 1),
                                        (noise(707, 6, [solid(DIRT, COARSE_DIRT), solid(SAND)], rise=8), 3))},
                        4),
@@ -356,12 +356,12 @@ RELIEF = {
 
 
 # ── the shapes the paint is stated on ───────────────────────────────────────────
-# A splotch beats a pattern, and a splotch is a shape: an ordinary one-course add, base_height 1, no
+# A splotch beats a pattern, and a splotch is a shape: an ordinary one-course add, height 1, no
 # override, so the taller add keeps the height and the smallest shape keeps the colour.
 def patch(shape_id, ring, theme):
     """A paint patch, drawn as tall as the ground it lies on: a shape paints a cell only where its drawn top
     is the tallest drawn top there, so a patch drawn thinner than the island paints nothing."""
-    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "base_height": SURFACE,
+    return {"id": shape_id, "type": "polygon", "operation": "add", "floor": 0, "height": SURFACE,
             "vertices": ring, "theme": theme}
 
 
@@ -411,7 +411,7 @@ def cumulus(name, cx, cz, base_y, seed):
                 "id": f"{name}-{tier}-{index}", "type": "circle", "operation": "add",
                 "center_x": cx + dx + cloud_rng.randint(-1, 1),
                 "center_z": cz + dz + cloud_rng.randint(-1, 1),
-                "radius": radius, "floor": 0, "base_height": thickness,
+                "radius": radius, "floor": 0, "height": thickness,
                 "height_mode": "level", "skirt": 0, "relief_scope": "exclude",
                 "theme": "cloud",
             })
@@ -430,9 +430,9 @@ def log_pile(name, x, z, length, top_from, top_to):
     """A made pile of logs two deep, `length` blocks along x from (x, z), and a second course over
     x + top_from .. x + top_to of its north row, seated on the ground under it."""
     shapes = [
-        {"id": f"{name}-0", "type": "rectangle", "operation": "add", "floor": 0, "base_height": 1,
+        {"id": f"{name}-0", "type": "rectangle", "operation": "add", "floor": 0, "height": 1,
          "min_x": x, "min_z": z, "max_x": x + length, "max_z": z + 2, "theme": "logpile"},
-        {"id": f"{name}-1", "type": "rectangle", "operation": "add", "floor": 0, "base_height": 2,
+        {"id": f"{name}-1", "type": "rectangle", "operation": "add", "floor": 0, "height": 2,
          "min_x": x + top_from, "min_z": z, "max_x": x + top_to + 1, "max_z": z + 1, "theme": "logpile"},
     ]
     return {"id": name, "name": name, "base_y": SURFACE, "kind": "made", "part_of": name, "seat": "ground",

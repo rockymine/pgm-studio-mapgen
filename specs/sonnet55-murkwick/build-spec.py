@@ -35,7 +35,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -194,13 +194,13 @@ if STAGE >= 3:
     finish["mapTheme"] = "bog"
     # Patches of different ground on the team's ground, each at the height of the ground it lies on.
     finish["addShapes"] = [
-        {**kit.SketchShape(id="mudflat", type="polygon", operation="add", base_height=9, theme="mud",
+        {**kit.SketchShape(id="mudflat", type="polygon", operation="add", height=9, theme="mud",
                            vertices=[[-14, 34], [10, 34], [12, 42], [-16, 44]]), **kit.ShapeJoin(group="team")},
-        {**kit.SketchShape(id="peat-1", type="polygon", operation="add", base_height=9, theme="peat"),
+        {**kit.SketchShape(id="peat-1", type="polygon", operation="add", height=9, theme="peat"),
          **kit.ShapeJoin(group="team")},
-        {**kit.SketchShape(id="peat-2", type="polygon", operation="add", base_height=9, theme="peat"),
+        {**kit.SketchShape(id="peat-2", type="polygon", operation="add", height=9, theme="peat"),
          **kit.ShapeJoin(group="team")},
-        {**kit.SketchShape(id="peat-3", type="polygon", operation="add", base_height=9, theme="peat"),
+        {**kit.SketchShape(id="peat-3", type="polygon", operation="add", height=9, theme="peat"),
          **kit.ShapeJoin(group="team")},
     ]
     outlines.update({

@@ -6,7 +6,7 @@ everything about the board is white and flat and readable except the one black g
 whole of an attack is the decision to start bridging where everybody can see you do it.
 
 The ground is stated as ONE shape and its shape is the relief's. What varies is the angle: snow lies
-on the flat and on the shoulder, and a crag face holds none — which is a `layered` stack on the slope
+on the flat and on the shoulder, and a crag face holds none — which is a `banded` stack on the slope
 axis and not a theme per piece.
 """
 import json, os, sys
@@ -62,7 +62,7 @@ def stack(bands, ending="handOver"):
     return {"ending": ending, "bands": [{"thickness": t, "material": m} for t, m in bands]}
 
 def layered(bands, axis="depth", ending="handOver"):
-    return {"kind": "layered", "axis": axis, "stack": stack(bands, ending)}
+    return {"kind": "banded", "axis": axis, "stack": stack(bands, ending)}
 
 FELL_BODY = cell_(21, 9, [STONE, ANDESITE, STONE, COBBLE], rise=5)
 CRAG_FACE = cell_(22, 7, [STONE, ANDESITE, COBBLE], rise=3)
@@ -96,7 +96,7 @@ STEP_MATERIAL = cell_(26, 4, [STONEBRICK, COBBLE, ANDESITE], rise=2)
 # So the ice is a solid band laid right at the water, and the transition is a second, wider stroke
 # over it at low coverage — a scatter of the two grounds into each other rather than a third ground
 # laid along the join. `worn` is the one style that spends its coverage; `rough` fills its band solid.
-ICE_BAND = {"kind": "layered", "axis": "depth",
+ICE_BAND = {"kind": "banded", "axis": "depth",
             "stack": stack([(1, cell_(27, 6, [ICE, PACKED, ICE])), (2, PACKED)])}
 FRECKLE = cell_(28, 5, [SNOW, ICE])
 
@@ -133,7 +133,7 @@ relief = {
 # ── what the plan cannot state ───────────────────────────────────────────────────────────────────
 def flight(id_, ring, low, high):
     return {"id": id_, "type": "polygon", "operation": "add", "override": True, "keepClear": True,
-            "group": "team", "floor": 0, "base_height": high, "material": STEP_MATERIAL,
+            "group": "team", "floor": 0, "height": high, "material": STEP_MATERIAL,
             "height_mode": "level", "skirt": 0,
             "vertices": [[x, z] for x, z in ring],
             "anchor_heights": [low, low, high, high]}

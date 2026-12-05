@@ -364,7 +364,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -428,7 +428,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 15,
+      "height": 15,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -492,7 +492,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -523,7 +523,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -556,7 +556,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -587,7 +587,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -620,7 +620,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "follow",
-      "base_height": 11,
+      "height": 11,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -653,7 +653,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -684,7 +684,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "woolRoom",
@@ -700,7 +700,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "exclude",
@@ -785,7 +785,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "hold",
@@ -830,7 +830,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "hold",
@@ -870,7 +870,7 @@
       "type": "polygon",
       "operation": "add",
       "floor": 0,
-      "base_height": 11,
+      "height": 11,
       "height_mode": "level",
       "skirt": 0,
       "relief_scope": "hold",
@@ -907,7 +907,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "material": {
        "kind": "cell",
        "seed": 26,
@@ -968,7 +968,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 17,
+      "height": 17,
       "material": {
        "kind": "cell",
        "seed": 26,
@@ -1029,7 +1029,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "cell",
        "seed": 27,
@@ -1086,7 +1086,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 14,
+      "height": 14,
       "material": {
        "kind": "cell",
        "seed": 27,
@@ -1143,7 +1143,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "material": {
        "kind": "cell",
        "seed": 27,
@@ -1200,7 +1200,7 @@
       "override": true,
       "keepClear": true,
       "floor": 0,
-      "base_height": 18,
+      "height": 18,
       "material": {
        "kind": "cell",
        "seed": 27,
@@ -1324,7 +1324,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "handOver",
@@ -1332,7 +1332,7 @@
        {
         "thickness": 32,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1368,7 +1368,7 @@
        {
         "thickness": 12,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -1434,7 +1434,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "stack": {
      "ending": "handOver",
@@ -1569,7 +1569,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1577,7 +1577,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -1585,7 +1585,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -1593,7 +1593,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 4
+      "length": 4
      }
     ]
    },
@@ -1683,7 +1683,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -1691,7 +1691,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 2
+      "length": 2
      }
     ]
    },

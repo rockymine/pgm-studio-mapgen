@@ -73,9 +73,9 @@ SBRICK, PLANK_S, LOG_S, PLANK_D = solid(98), solid(5, 1), solid(17, 1), solid(5,
 def cell(pal, size, seed, rise=0, jitter=40):
     return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": jitter, "warp": 2, "palette": pal, "rise": rise}
 def depth(*bands):
-    return {"kind": "layered", "axis": "depth", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
+    return {"kind": "banded", "axis": "depth", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 def slope(*bands):
-    return {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
+    return {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 ROCK = cell([STONE, ANDESITE], 9, 31, rise=3)
 CLIFF = depth((COARSE, 1), (DIRT, 1), (ROCK, 40))
 def theme(surface, surface_depth, wall, fill):

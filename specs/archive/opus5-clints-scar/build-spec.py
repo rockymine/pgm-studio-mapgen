@@ -181,29 +181,29 @@ finish = {
 def solid(i, d=0): return {"kind": "solid", "id": i, "data": d}
 def cell(a, b, size): return {"kind": "cell", "cellSize": size, "palette": [solid(*a), solid(*b)]}
 def over(top, soil=solid(3), depth=2):
-    return {"kind": "layered", "stack": {"ending": "repeat", "bands": [
+    return {"kind": "banded", "stack": {"ending": "repeat", "bands": [
         {"material": top, "thickness": 1}, {"material": soil, "thickness": depth}]}}
 
 
 # The angle mask. Cuts to be re-read off `GET …/incline` once it is built: a board budgeted against
 # the 10-30 degree band has a different distribution from one that grades everywhere.
-MASK = {"kind": "layered", "axis": "slope", "stack": {"ending": "repeat", "bands": [
+MASK = {"kind": "banded", "axis": "slope", "stack": {"ending": "repeat", "bands": [
     {"material": over(cell((2,), (2,), 15)), "thickness": 22},        # pavement, field, defile
     {"material": over(solid(3, 1)), "thickness": 12},                 # the worn shoulder, 22-33
     {"material": cell((1,), (13,), 7), "thickness": 12},              # talus at repose, 34-45
     {"material": cell((1,), (4,), 9), "thickness": 45}]}}             # the crag, 46+
 
-BEDS = {"kind": "layered", "layers": [
+BEDS = {"kind": "banded", "stack": {"bands": [
     {"material": solid(1), "thickness": 3}, {"material": solid(1, 5), "thickness": 1},
     {"material": solid(1), "thickness": 4}, {"material": solid(13), "thickness": 1},
-    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}]}
+    {"material": solid(1, 3), "thickness": 2}, {"material": solid(4), "thickness": 2}], "ending": "hold"}}
 
 finish["themes"] = {
     "clints": {"bedrock": {"relative": False, "value": 1}, "rimEdges": "drop",
                "wallOnTerrainFaces": True,
                "rim": {"material": solid(1, 5), "depth": 1, "enabled": False},
                "surface": {"material": MASK, "depth": 3, "enabled": True},
-               "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "width": 6}]},
+               "wall": {"kind": "wallRun", "runs": [{"material": BEDS, "length": 6}]},
                "wallEnabled": True, "fill": solid(1, 5)},
 }
 finish["themeByHeight"] = {}

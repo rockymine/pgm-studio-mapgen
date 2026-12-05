@@ -24,14 +24,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -64,7 +64,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -105,7 +105,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -215,14 +215,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -255,7 +255,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -296,7 +296,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -346,7 +346,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -354,7 +354,7 @@
        "id": 1,
        "data": 5
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -362,7 +362,7 @@
        "id": 48,
        "data": 0
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -370,7 +370,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -420,14 +420,14 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -460,7 +460,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -501,7 +501,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "stack": {
           "ending": "handOver",
@@ -550,7 +550,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -562,7 +562,7 @@
         "data": 5
        }
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -570,7 +570,7 @@
        "id": 48,
        "data": 0
       },
-      "width": 2
+      "length": 2
      },
      {
       "material": {
@@ -578,7 +578,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -621,7 +621,7 @@
    "operation": "add",
    "floor": 0,
    "relief_scope": "exclude",
-   "base_height": 25,
+   "height": 25,
    "vertices": [
     [
      -44,
@@ -704,7 +704,7 @@
    "operation": "add",
    "floor": 0,
    "relief_scope": "exclude",
-   "base_height": 29,
+   "height": 29,
    "vertices": [
     [
      -44,
@@ -787,7 +787,7 @@
    "operation": "add",
    "floor": 0,
    "relief_scope": "exclude",
-   "base_height": 33,
+   "height": 33,
    "vertices": [
     [
      -44,
@@ -870,7 +870,7 @@
    "operation": "add",
    "floor": 0,
    "relief_scope": "exclude",
-   "base_height": 37,
+   "height": 37,
    "vertices": [
     [
      -44,
@@ -955,7 +955,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 20,
+   "height": 20,
    "vertices": [
     [
      -32,
@@ -1009,7 +1009,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 20,
+   "height": 20,
    "vertices": [
     [
      16,
@@ -1063,7 +1063,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      24,
@@ -1117,7 +1117,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 24,
+   "height": 24,
    "vertices": [
     [
      -12,
@@ -1171,7 +1171,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 28,
+   "height": 28,
    "vertices": [
     [
      -38,
@@ -1225,7 +1225,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 28,
+   "height": 28,
    "vertices": [
     [
      32,
@@ -1279,7 +1279,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 32,
+   "height": 32,
    "vertices": [
     [
      4,
@@ -1333,7 +1333,7 @@
    "height_mode": "level",
    "skirt": 0,
    "keepClear": true,
-   "base_height": 32,
+   "height": 32,
    "vertices": [
     [
      -26,

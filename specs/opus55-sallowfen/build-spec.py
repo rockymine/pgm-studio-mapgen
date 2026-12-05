@@ -48,7 +48,7 @@ def solid(block, data=0):
 
 def stack(*bands, **reading):
     """A layered material: (material, thickness) bands repeating, read along `reading`."""
-    return kit.LayeredMaterial(stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for material, thickness in bands]), **reading)
 
 
@@ -165,7 +165,7 @@ deck.rect(WX - 1, WZ - 1, WX + 7, WZ + 7, 18, 1, "planks")
 layers += made([legs.done(), deck.done()], "watch-platform")
 
 # --- patches ------------------------------------------------------------------------------------------
-shapes = [{**kit.SketchShape(id=pid, type="polygon", operation="add", base_height=SURFACE, theme="hummock"),
+shapes = [{**kit.SketchShape(id=pid, type="polygon", operation="add", height=SURFACE, theme="hummock"),
            **kit.ShapeJoin(group="team")} for pid in ("hummock-s-top", "hummock-n-top")]
 
 # --- dressing -------------------------------------------------------------------------------------------

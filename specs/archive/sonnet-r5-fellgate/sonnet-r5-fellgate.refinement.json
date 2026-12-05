@@ -156,7 +156,7 @@
                       "id": 162,
                       "data": 0
                     },
-                    "width": 2
+                    "length": 2
                   },
                   {
                     "material": {
@@ -164,7 +164,7 @@
                       "id": 5,
                       "data": 1
                     },
-                    "width": 2
+                    "length": 2
                   }
                 ]
               },
@@ -225,7 +225,7 @@
       "max_x": 15,
       "max_z": -170,
       "floor": 0,
-      "base_height": 9
+      "height": 9
     }
   ],
   "dressing": {

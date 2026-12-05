@@ -24,14 +24,14 @@
     "enabled": true,
     "depth": 6,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "stack": {
       "ending": "repeat",
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -72,7 +72,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -113,7 +113,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -149,7 +149,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "beyond": {
      "kind": "solid",
@@ -274,7 +274,7 @@
     "enabled": true,
     "depth": 5,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -305,7 +305,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "beyond": {
      "kind": "solid",
@@ -430,7 +430,7 @@
     "enabled": true,
     "depth": 4,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -486,7 +486,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "height",
     "beyond": {
      "kind": "solid",
@@ -611,7 +611,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -676,7 +676,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -684,7 +684,7 @@
        "id": 98,
        "data": 0
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -696,7 +696,7 @@
         "data": 0
        }
       },
-      "width": 1
+      "length": 1
      },
      {
       "material": {
@@ -704,7 +704,7 @@
        "id": 1,
        "data": 0
       },
-      "width": 2
+      "length": 2
      }
     ]
    },
@@ -742,7 +742,7 @@
    "type": "polygon",
    "operation": "add",
    "relief_scope": "exclude",
-   "base_height": 20,
+   "height": 20,
    "floor": 0,
    "keepClear": true,
    "theme": "quay",
@@ -886,7 +886,7 @@
    "id": "beach",
    "type": "polygon",
    "operation": "add",
-   "base_height": 16,
+   "height": 16,
    "floor": 0,
    "theme": "strand",
    "vertices": [
@@ -964,7 +964,7 @@
    "id": "foreshore",
    "type": "polygon",
    "operation": "add",
-   "base_height": 16,
+   "height": 16,
    "floor": 0,
    "theme": "foreshore",
    "vertices": [
@@ -1058,7 +1058,7 @@
      "center_z": 0,
      "radius": 10,
      "floor": 12,
-     "base_height": 2,
+     "height": 2,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1074,7 +1074,7 @@
      "center_z": 0,
      "radius": 8,
      "floor": 12,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1110,7 +1110,7 @@
      "center_z": 0,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1126,7 +1126,7 @@
      "center_z": 5,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1142,7 +1142,7 @@
      "center_z": 7,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1158,7 +1158,7 @@
      "center_z": 5,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1174,7 +1174,7 @@
      "center_z": 0,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1190,7 +1190,7 @@
      "center_z": -5,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1206,7 +1206,7 @@
      "center_z": -7,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1222,7 +1222,7 @@
      "center_z": -5,
      "radius": 1,
      "floor": 16,
-     "base_height": 4,
+     "height": 4,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -1262,7 +1262,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 20,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -1688,7 +1688,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 24,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -2114,7 +2114,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 28,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -2540,7 +2540,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 32,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -2966,7 +2966,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 36,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -3392,7 +3392,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 40,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -3820,7 +3820,7 @@
      "center_z": 2,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3836,7 +3836,7 @@
      "center_z": 5,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3852,7 +3852,7 @@
      "center_z": 5,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3868,7 +3868,7 @@
      "center_z": 2,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3884,7 +3884,7 @@
      "center_z": -2,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3900,7 +3900,7 @@
      "center_z": -5,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3916,7 +3916,7 @@
      "center_z": -5,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3932,7 +3932,7 @@
      "center_z": -2,
      "radius": 1,
      "floor": 41,
-     "base_height": 3,
+     "height": 3,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -3974,7 +3974,7 @@
      "center_z": 0,
      "radius": 6,
      "floor": 44,
-     "base_height": 1,
+     "height": 1,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -4007,7 +4007,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 45,
-     "base_height": 1,
+     "height": 1,
      "keepClear": true,
      "vertices": [
       [
@@ -4433,7 +4433,7 @@
      "type": "polygon",
      "operation": "add",
      "floor": 46,
-     "base_height": 4,
+     "height": 4,
      "keepClear": true,
      "vertices": [
       [
@@ -4861,7 +4861,7 @@
      "center_z": 0,
      "radius": 1,
      "floor": 47,
-     "base_height": 2,
+     "height": 2,
      "operation": "add",
      "keepClear": true,
      "material": {
@@ -4893,7 +4893,7 @@
      "center_z": 0,
      "radius": 4.0,
      "floor": 50,
-     "base_height": 1,
+     "height": 1,
      "id": "lh-cap-0",
      "operation": "add",
      "keepClear": true,
@@ -4909,7 +4909,7 @@
      "center_z": 0,
      "radius": 3.0,
      "floor": 50,
-     "base_height": 3,
+     "height": 3,
      "id": "lh-cap-1",
      "operation": "add",
      "keepClear": true,
@@ -4925,7 +4925,7 @@
      "center_z": 0,
      "radius": 2.0,
      "floor": 50,
-     "base_height": 3,
+     "height": 3,
      "id": "lh-cap-2",
      "operation": "add",
      "keepClear": true,
@@ -4941,7 +4941,7 @@
      "center_z": 0,
      "radius": 1.0,
      "floor": 50,
-     "base_height": 4,
+     "height": 4,
      "id": "lh-cap-3",
      "operation": "add",
      "keepClear": true,

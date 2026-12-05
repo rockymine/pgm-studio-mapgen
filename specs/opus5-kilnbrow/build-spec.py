@@ -40,7 +40,7 @@ def solid(block, data=0):
 def _stack(axis, flat):
     """A band stack on one axis, written as alternating material, thickness."""
     pairs = list(zip(flat[0::2], flat[1::2]))
-    return {"kind": "layered", "axis": axis, "stack": {
+    return {"kind": "banded", "axis": axis, "stack": {
         "ending": "repeat",
         "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
@@ -220,7 +220,7 @@ STAIR = depth(solid(COBBLE), 1, solid(STONE), 2, solid(ANDESITE), 3)
 def flight(name, x0, x1):
     return {
         "id": name, "type": "polygon", "operation": "add", "override": True,
-        "keepClear": True, "floor": 0, "base_height": BENCH_SURFACE,
+        "keepClear": True, "floor": 0, "height": BENCH_SURFACE,
         "height_mode": "level", "skirt": 0, "material": STAIR,
         "vertices": [[x0, -88], [x1, -88], [x1, -72], [x0, -72]],
         "anchor_heights": [BENCH_SURFACE, BENCH_SURFACE, YARD_H, YARD_H],
@@ -229,24 +229,24 @@ def flight(name, x0, x1):
 
 # A patch owns the paint on a cell only where its own drawn top is the tallest drawn top
 # there, so a patch drawn one course short of the landmass under it paints nothing at all
-# and nothing reports it. Both of these state the pan's own `base_height`.
+# and nothing reports it. Both of these state the pan's own `height`.
 add_shapes = [
     flight("flight-w", -31, -23),
     flight("flight-e", 13, 21),
     # the worked floor of the clay pit, inside the ring the push digs
     {"id": "pit-floor", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": PAN_SURFACE, "theme": "pit",
+     "floor": 0, "height": PAN_SURFACE, "theme": "pit",
      "vertices": [[-30, -45], [-22, -47], [-16, -43], [-20, -39], [-29, -40]]},
     # The works' boundary wall along the back of the bench, drawn as a polyline: the
     # rasterizer splines its points before offsetting the band, so four points read as a
     # wall that follows the terrace rather than as a chain of chords.
     {"id": "works-wall", "type": "polyline", "operation": "add", "keepClear": True,
-     "floor": 0, "base_height": BENCH_SURFACE + 3, "theme": "works",
+     "floor": 0, "height": BENCH_SURFACE + 3, "theme": "works",
      "stroke_edge": "solid", "radius": 1,
      "vertices": [[2, -105], [14, -104], [26, -105], [34, -103]]},
     # the bare, worn clay where the west flight lands on the pan
     {"id": "apron-w", "type": "polygon", "operation": "add", "keepClear": False,
-     "floor": 0, "base_height": PAN_SURFACE, "theme": "pit",
+     "floor": 0, "height": PAN_SURFACE, "theme": "pit",
      "vertices": [[-33, -74], [-21, -75], [-19, -67], [-27, -64], [-34, -68]]},
 ]
 

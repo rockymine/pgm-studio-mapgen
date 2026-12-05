@@ -50,8 +50,8 @@ def theme(wall, rim=FRAME, surface=ROOF, fill=FRAME):
 THEMES = {
     "moor": moor(),
     # The façade is one material: a pier every BAY blocks round the perimeter, and the storey bands between.
-    "facade": theme({"kind": "wallRun", "runs": [{"material": FRAME, "width": 1},
-                                                 {"material": STOREYS, "width": BAY - 1}]}),
+    "facade": theme({"kind": "wallRun", "runs": [{"material": FRAME, "length": 1},
+                                                 {"material": STOREYS, "length": BAY - 1}]}),
     "slab": theme(FRAME),
     # A lintel is the storey bands with no pier: it stands in a bay, and its own perimeter is not the wall's.
     "lintel": theme(STOREYS),
@@ -248,7 +248,7 @@ for index, (name, emit) in enumerate(PANELS):
     x0, z0 = COL_X[index % 2], ROW_Z[index // 2]
     cx, cz = x0 + PANEL_W // 2, z0 + PANEL_D // 2
     shapes.append({"id": f"pad-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": PLAIN, "theme": "moor",
+                   "height": PLAIN, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     groups.append({"id": name, "name": name, "mirrors": False, "shapeIds": [f"pad-{name}"]})
     relief[name] = {"base": PLAIN, "reach": 0, "step": 1, "pushes": [],

@@ -789,14 +789,14 @@
       },
       "surface": {
         "material": {
-          "kind": "layered",
+          "kind": "banded",
           "axis": "slope",
           "stack": {
             "ending": "repeat",
             "bands": [
               {
                 "material": {
-                  "kind": "layered",
+                  "kind": "banded",
                   "stack": {
                     "ending": "repeat",
                     "bands": [
@@ -866,7 +866,7 @@
               },
               {
                 "material": {
-                  "kind": "layered",
+                  "kind": "banded",
                   "stack": {
                     "ending": "repeat",
                     "bands": [
@@ -952,10 +952,10 @@
         "kind": "wallRun",
         "runs": [
           {
-            "width": 5,
+            "length": 5,
             "material": {
-              "kind": "layered",
-              "layers": [
+              "kind": "banded",
+              "stack": {"bands":[
                 {
                   "material": {
                     "kind": "solid",
@@ -1004,7 +1004,7 @@
                   },
                   "thickness": 2
                 }
-              ]
+              ],"ending":"hold"}
             }
           }
         ]

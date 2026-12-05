@@ -320,7 +320,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -575,7 +575,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -621,7 +621,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "exclude",
-      "base_height": 22,
+      "height": 22,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -650,7 +650,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 20,
+      "height": 20,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -681,7 +681,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -695,7 +695,7 @@
       "id": "scar0",
       "type": "polygon",
       "operation": "add",
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -30,
@@ -724,7 +724,7 @@
       "id": "scar1",
       "type": "polygon",
       "operation": "add",
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         6,
@@ -753,7 +753,7 @@
       "id": "scar2",
       "type": "polygon",
       "operation": "add",
-      "base_height": 20,
+      "height": 20,
       "vertices": [
        [
         -14,
@@ -818,7 +818,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -913,7 +913,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -952,7 +952,7 @@
        "id": 4,
        "data": 0
       },
-      "width": 3
+      "length": 3
      },
      {
       "material": {
@@ -960,7 +960,7 @@
        "id": 48,
        "data": 0
       },
-      "width": 1
+      "length": 1
      }
     ]
    },
@@ -1010,7 +1010,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",

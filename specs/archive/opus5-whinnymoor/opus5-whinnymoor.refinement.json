@@ -27,7 +27,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "depth",
      "beyond": {
       "kind": "solid",
@@ -76,7 +76,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -175,7 +175,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -274,7 +274,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -368,7 +368,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -467,7 +467,7 @@
     }
    },
    "wall": {
-    "kind": "layered",
+    "kind": "banded",
     "axis": "depth",
     "beyond": {
      "kind": "solid",
@@ -522,7 +522,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -558,7 +558,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 14,
+   "height": 14,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -594,7 +594,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 18,
+   "height": 18,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -630,7 +630,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 18,
+   "height": 18,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -666,7 +666,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 22,
+   "height": 22,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",
@@ -702,7 +702,7 @@
    "operation": "add",
    "override": true,
    "floor": 0,
-   "base_height": 18,
+   "height": 18,
    "height_mode": "level",
    "skirt": 0,
    "relief_scope": "exclude",

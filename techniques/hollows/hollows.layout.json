@@ -33,7 +33,7 @@
     "enabled": true,
     "depth": 3,
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "axis": "slope",
      "beyond": {
       "kind": "solid",
@@ -46,7 +46,7 @@
        {
         "thickness": 30,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -79,7 +79,7 @@
        {
         "thickness": 15,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -112,7 +112,7 @@
        {
         "thickness": 45,
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "axis": "depth",
          "beyond": {
           "kind": "solid",
@@ -172,7 +172,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "min_x": -60,
       "min_z": -28,
       "max_x": -4,
@@ -183,7 +183,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "min_x": 4,
       "min_z": -28,
       "max_x": 60,
@@ -194,7 +194,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 12,
+      "height": 12,
       "min_x": 14,
       "min_z": -18,
       "max_x": 50,
@@ -207,7 +207,7 @@
       "type": "rectangle",
       "operation": "add",
       "floor": 0,
-      "base_height": 32,
+      "height": 32,
       "min_x": 68,
       "min_z": -28,
       "max_x": 124,

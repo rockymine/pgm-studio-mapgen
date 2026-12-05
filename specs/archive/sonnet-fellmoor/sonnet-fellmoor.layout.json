@@ -56,7 +56,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 9,
+      "height": 9,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -103,7 +103,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": null,
@@ -133,7 +133,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": "hold",
-      "base_height": 13,
+      "height": 13,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -165,7 +165,7 @@
       "height_mode": null,
       "skirt": null,
       "relief_scope": null,
-      "base_height": null,
+      "height": null,
       "anchor_heights": null,
       "floor": null,
       "role": "spawn",
@@ -183,7 +183,7 @@
       "center_z": 63,
       "radius": 9,
       "theme": "worn",
-      "base_height": 9
+      "height": 9
      },
      {
       "id": "spawn-ramp",
@@ -203,7 +203,7 @@
        13
       ],
       "theme": "worn",
-      "base_height": 9
+      "height": 9
      },
      {
       "id": "verge-l",
@@ -214,7 +214,7 @@
       "max_x": -11,
       "max_z": 100,
       "theme": "worn",
-      "base_height": 9
+      "height": 9
      },
      {
       "id": "verge-r",
@@ -225,7 +225,7 @@
       "max_x": 20,
       "max_z": 100,
       "theme": "worn",
-      "base_height": 9
+      "height": 9
      }
     ],
     "groups": [
@@ -279,7 +279,7 @@
    },
    "wallEnabled": false,
    "fill": {
-    "kind": "layered",
+    "kind": "banded",
     "stack": {
      "bands": [
       {

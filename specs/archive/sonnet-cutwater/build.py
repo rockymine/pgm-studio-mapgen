@@ -77,7 +77,7 @@ BRIDGE_X = -82                              # the canal's narrowest crossing, me
 def wall(sid, pts, seed):
     return {"id": sid, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
             "vertices": pts, "radius": 1.6, "stroke_edge": "solid", "stroke_seed": seed,
-            "floor": WALL_FLOOR, "base_height": WALL_TOP - WALL_FLOOR, "height_mode": "level",
+            "floor": WALL_FLOOR, "height": WALL_TOP - WALL_FLOOR, "height_mode": "level",
             "skirt": 0, "theme": "quay"}
 
 ground = layout["layers"][0]["layout"]
@@ -95,7 +95,7 @@ TEAM, ISLE = ground["groups"][0]["id"], ground["groups"][1]["id"]
 # ── the bridge: a deck, parapets and one mid-stream pier, on its own layer ──────────────────
 def rect(sid, x0, z0, x1, z1, floor, height, th, keep=True):
     return {"id": sid, "type": "rectangle", "operation": "add", "override": True, "keepClear": keep,
-            "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1, "floor": floor, "base_height": height,
+            "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1, "floor": floor, "height": height,
             "height_mode": "level", "skirt": 0, "theme": th}
 
 def basin_span(x):
@@ -211,7 +211,7 @@ def prop_layer(layer_id, prop, shapes, mirrors=True, seat=None):
 
 def disc(sid, cx, cz, radius, floor, height, th, keep=False):
     return {"id": sid, "type": "circle", "operation": "add", "center_x": cx, "center_z": cz,
-            "radius": radius, "floor": floor, "base_height": height, "keepClear": keep, "theme": th}
+            "radius": radius, "floor": floor, "height": height, "keepClear": keep, "theme": th}
 
 def house(pid, x0, z0, x1, z1, style, front):
     return {"id": pid, "kind": "house", "seed": abs(x0 * 7 + z0 * 13) % 9973, "layer": "ground",

@@ -30,7 +30,7 @@ DARK_PRISMARINE, COAL_ORE = s(168, 2), s(16)
 
 
 def depth(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -39,14 +39,14 @@ def depth(bands, beyond):
 def slope(bands, beyond):
     """A span of degrees per band, so one stack finishes the fen's flat, the bank it breaks
     at and the cut face under it without a plan piece for each."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
 
 
 def runs(bands, beyond):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]},
             "beyond": beyond}
@@ -129,8 +129,8 @@ THEME_GARTH = {
                             (COBBLE, 2)], STONE), 72)], STONE)},
     "wallEnabled": True,
     "wall": {"kind": "wallRun", "runs": [
-        {"material": MOSSY_BRICK, "width": 3}, {"material": CRACKED, "width": 2},
-        {"material": MOSSY_COBBLE, "width": 3}, {"material": GRAVEL, "width": 2}]},
+        {"material": MOSSY_BRICK, "length": 3}, {"material": CRACKED, "length": 2},
+        {"material": MOSSY_COBBLE, "length": 3}, {"material": GRAVEL, "length": 2}]},
     "fill": cell(7, 11, [STONE, COBBLE], jitter=35, warp=5, rise=5),
 }
 
@@ -211,7 +211,7 @@ ADD_SHAPES = [
     # than a mark because the whole point of it is that it has a face and the lava that
     # leaks off it runs down to the court rather than standing in the water
     {"id": "plinth", "type": "polygon", "operation": "add", "floor": 0,
-     "base_height": 17, "relief_scope": "exclude", "skirt": 0, "keepClear": True,
+     "height": 17, "relief_scope": "exclude", "skirt": 0, "keepClear": True,
      "theme": "garth", "group": "team",
      "vertices": [[-23, 49], [-12, 47], [-4, 53], [-5, 64], [-14, 68], [-24, 61]]},
     # the stair up onto it, stated rather than graded: level, anchored, its own material,
@@ -219,26 +219,26 @@ ADD_SHAPES = [
     # two ways up onto it, so the core is not behind one stair: the processional from the
     # court, and a broken ramp off the fen on the west
     {"id": "plinth-stair", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 15, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": 15, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(41, 6, [MOSSY_COBBLE, COBBLE, CRACKED], rise=4),
      "vertices": [[-20, 78], [-12, 78], [-10, 62], [-18, 62]],
      "anchor_heights": [15, 15, 17, 17]},
     {"id": "plinth-ramp", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": 15, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": 15, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(45, 6, [MOSSY_COBBLE, GRAVEL, COBBLE], rise=4),
      "vertices": [[-34, 46], [-34, 56], [-22, 55], [-22, 47]],
      "anchor_heights": [15, 15, 17, 17]},
     # the two slipways off the fen into the nave, so the water is a route and not a moat
     {"id": "slip-w", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": FEN, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": FEN, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(43, 5, [GRAVEL, COBBLE, MOSSY_COBBLE], rise=4),
      "vertices": [[-34, 42], [-26, 42], [-26, 26], [-34, 26]],
      "anchor_heights": [FEN + 1, FEN + 1, SLAKE, SLAKE]},
     {"id": "slip-e", "type": "polygon", "operation": "add", "override": True,
-     "floor": 0, "base_height": FEN, "height_mode": "level", "skirt": 0,
+     "floor": 0, "height": FEN, "height_mode": "level", "skirt": 0,
      "relief_scope": "exclude", "keepClear": True, "group": "team",
      "material": cell(47, 5, [GRAVEL, COBBLE, MOSSY_COBBLE], rise=4),
      "vertices": [[12, 40], [20, 40], [20, 24], [12, 24]],
@@ -263,7 +263,7 @@ def annulus(cx, cz, outer, thickness, points=48):
 
 CHAPTER = (-14, 56)
 chapter_shapes = [{"id": "chapter-wall", "type": "polygon", "operation": "add",
-                   "floor": 17, "base_height": 8, "keepClear": True,
+                   "floor": 17, "height": 8, "keepClear": True,
                    "material": RUIN_STONE,
                    "vertices": annulus(CHAPTER[0], CHAPTER[1], 8.5, 2)}]
 # three breaches in the wall, on the three sides an attacker can arrive from: the nave,
@@ -275,7 +275,7 @@ for i, (bearing, width) in enumerate([(180, 8), (270, 7), (30, 7)]):
     nx, nz = -dz, dx
     chapter_shapes.append({
         "id": f"chapter-breach-{i}", "type": "polygon", "operation": "add",
-        "override": True, "floor": 17, "base_height": 1, "keepClear": True,
+        "override": True, "floor": 17, "height": 1, "keepClear": True,
         "material": RUIN_STONE,
         "vertices": [[round(px + nx * width / 2 - dx * 4, 2), round(pz + nz * width / 2 - dz * 4, 2)],
                      [round(px - nx * width / 2 - dx * 4, 2), round(pz - nz * width / 2 - dz * 4, 2)],
@@ -291,7 +291,7 @@ for i, z in enumerate(range(2, 34, 10)):
         arcade_shapes.append({
             "id": f"pier-{i}-{side}", "type": "circle", "operation": "add",
             "center_x": x, "center_z": z, "radius": 1.5,
-            "floor": 13, "base_height": 9, "keepClear": True, "material": RUIN_STONE})
+            "floor": 13, "height": 9, "keepClear": True, "material": RUIN_STONE})
 
 ADD_LAYERS = [
     {"id": "chapter", "name": "chapter house", "base_y": 0, "kind": "made",

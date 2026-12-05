@@ -48,14 +48,14 @@ SPRUCE_LOG      = solid(17, 1)
 
 def depth_stack(*pairs, beyond=None):
     """A depth-axis stack: (material, courses) top-down, then `beyond` below."""
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "beyond": beyond or RED_SANDSTONE,
             "stack": {"ending": "handOver",
                       "bands": [{"material": m, "thickness": t} for m, t in pairs]}}
 
 def slope_stack(*bands):
     """A slope-axis stack: (material, degrees) from flat to sheer."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -190,7 +190,7 @@ def patch(pid, pts, theme):
     sits flush at the median ground under the patch, which is why each of
     these is drawn on flat ground: on a slope it would read as a plate."""
     return {"id": pid, "type": "polygon", "operation": "add",
-            "height_mode": "raise", "base_height": 0, "skirt": 0,
+            "height_mode": "raise", "height": 0, "skirt": 0,
             "vertices": pts, "theme": theme}
 
 def talus(idx, pts):
@@ -229,10 +229,10 @@ brink = {
     # A cliff is what the wall bucket paints, so the strata go here — and in
     # the fill, or the face is banded at the top and plain all the way down.
     "wall": {"kind": "wallRun", "runs": [
-        {"material": RED_SANDSTONE, "width": 4},
-        {"material": CLAY_RED, "width": 1},
-        {"material": RED_SS_SMOOTH, "width": 3},
-        {"material": CLAY_BROWN, "width": 1},
+        {"material": RED_SANDSTONE, "length": 4},
+        {"material": CLAY_RED, "length": 1},
+        {"material": RED_SS_SMOOTH, "length": 3},
+        {"material": CLAY_BROWN, "length": 1},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 23, "cellSize": 13, "rise": 7,
@@ -247,8 +247,8 @@ scree = {
     "surface": {"enabled": True, "depth": 3, "material": depth_stack(
         (GRAVEL, 1), (ANDESITE, 2), beyond=RED_SANDSTONE)},
     "wall": {"kind": "wallRun", "runs": [
-        {"material": ANDESITE, "width": 3},
-        {"material": GRAVEL, "width": 1},
+        {"material": ANDESITE, "length": 3},
+        {"material": GRAVEL, "length": 1},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 5, "cellSize": 11, "rise": 6,
@@ -264,9 +264,9 @@ works = {
         (SS_SMOOTH, 1), (SANDSTONE, 2), beyond=SANDSTONE)},
     # A made face is striped along its perimeter and sheared by height.
     "wall": {"kind": "wallDiagonal", "slope": 2, "runs": [
-        {"material": SANDSTONE, "width": 3},
-        {"material": SS_CHISEL, "width": 1},
-        {"material": SS_SMOOTH, "width": 2},
+        {"material": SANDSTONE, "length": 3},
+        {"material": SS_CHISEL, "length": 1},
+        {"material": SS_SMOOTH, "length": 2},
     ]},
     "wallEnabled": True,
     "fill": {"kind": "voronoi", "seed": 11, "cellSize": 12, "rise": 7,

@@ -133,7 +133,7 @@ TARN_CUT  = 6    # how far the tarn's basin is sunk below the moor it is cut int
 
 def rect(sid, x0, z0, x1, z1, floor, h, th, keep=True, level=True):
     s = {"id": sid, "type": "rectangle", "operation": "add", "override": True, "keepClear": keep,
-         "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1, "floor": floor, "base_height": h,
+         "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1, "floor": floor, "height": h,
          "skirt": 0, "relief_scope": "exclude", "theme": th}
     if level: s["height_mode"] = "level"
     return s
@@ -146,7 +146,7 @@ def built(sid, pts, radius, floor, height, th="masonry", seed=7, mode="raise"):
     footprint to know where to stand, so it must NOT also be excluded from the relief."""
     s = {"id": sid, "type": "polyline", "operation": "add", "override": True, "keepClear": True,
          "vertices": pts, "radius": radius, "stroke_edge": "solid", "stroke_seed": seed,
-         "floor": floor, "base_height": height, "skirt": 0, "height_mode": mode, "theme": th}
+         "floor": floor, "height": height, "skirt": 0, "height_mode": mode, "theme": th}
     if mode == "level": s["relief_scope"] = "exclude"
     return s
 
@@ -228,7 +228,7 @@ shapes.append(rect("spawn-terrace", -62, 47, -49, 60, 0, TERRACE, "masonry", kee
 shapes.append({"id": "croft-pad", "type": "polygon", "operation": "add", "override": False,
   "keepClear": False,
   "vertices": [[-49, -15], [-37, -15], [-37, -2], [-49, -2]],
-  "floor": 0, "base_height": 28, "height_mode": "level", "skirt": 0, "theme": "moor"})
+  "floor": 0, "height": 28, "height_mode": "level", "skirt": 0, "theme": "moor"})
 
 # ── the ground people have worn ──────────────────────────────────────────────────────────────────
 # ONE lane, drawn as a path rather than as three polygons. It leaves the spawn terrace, falls south

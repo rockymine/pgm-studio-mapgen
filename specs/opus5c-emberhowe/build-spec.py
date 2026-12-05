@@ -40,7 +40,7 @@ def cells(seed, size, rise, palette):
 
 def layered(axis, *bands):
     """(thickness, material) bands read along `axis`, the last carrying on."""
-    return kit.LayeredMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=[
+    return kit.BandedMaterial(axis=axis, stack=kit.BandStack(ending="repeat", bands=[
         kit.Band(material=material, thickness=thickness) for thickness, material in bands]))
 
 
@@ -377,7 +377,7 @@ grove_theme = theme(
 # ---------------------------------------------------------------- the shapes
 #
 # Every piece takes globals.surface, so the compile emits one ground shape at
-# base_height 9 and a patch owns a cell's paint only where its own drawn top
+# height 9 and a patch owns a cell's paint only where its own drawn top
 # equals the tallest there — which is why each states 9 rather than 10.
 
 GROUND = 9
@@ -385,7 +385,7 @@ GROUND = 9
 
 def patch(sid, paint, vertices):
     """A polygon of ground GROUND blocks thick, painted with the theme `paint`."""
-    return kit.SketchShape(id=sid, type="polygon", operation="add", floor=0, base_height=GROUND, theme=paint,
+    return kit.SketchShape(id=sid, type="polygon", operation="add", floor=0, height=GROUND, theme=paint,
                            vertices=vertices)
 
 
@@ -447,7 +447,7 @@ add_shapes = [
 
 
 def parapet(sid, vertices):
-    return kit.SketchShape(id=sid, type="polyline", operation="add", floor=23, base_height=2, radius=1.0,
+    return kit.SketchShape(id=sid, type="polyline", operation="add", floor=23, height=2, radius=1.0,
                            stroke_edge="solid", keepClear=True, material=cells(5151, 4, 2, [COBBLE, ANDESITE]),
                            vertices=vertices)
 

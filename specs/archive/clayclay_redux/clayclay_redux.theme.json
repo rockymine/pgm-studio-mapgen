@@ -22,15 +22,15 @@
   },
 
   "wall": {
-    "kind": "layered",
-    "layers": [
+    "kind": "banded",
+    "stack": {"bands":[
       { "material": { "kind": "solid", "id": 159, "data": 3  }, "thickness": 3 },
       { "material": { "kind": "solid", "id": 159, "data": 9  }, "thickness": 1 },
       { "material": { "kind": "solid", "id": 159, "data": 7  }, "thickness": 1 },
       { "material": { "kind": "solid", "id": 159, "data": 15 }, "thickness": 1 },
       { "material": { "kind": "solid", "id": 112, "data": 0  }, "thickness": 2 },
       { "material": { "kind": "solid", "id": 82,  "data": 0  }, "thickness": 8 }
-    ]
+    ],"ending":"hold"}
   },
   "wallEnabled": true,
 

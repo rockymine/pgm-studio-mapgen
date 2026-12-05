@@ -32,7 +32,7 @@
       ]
      ],
      "stroke_edge": "solid",
-     "base_height": 3,
+     "height": 3,
      "floor": 17,
      "material": {
       "kind": "cell",
@@ -80,7 +80,7 @@
       ]
      ],
      "stroke_edge": "solid",
-     "base_height": 3,
+     "height": 3,
      "floor": 17,
      "material": {
       "kind": "cell",
@@ -176,7 +176,7 @@
      13.82
     ]
    ],
-   "base_height": 9,
+   "height": 9,
    "floor": 0,
    "theme": "tarn"
   },
@@ -230,7 +230,7 @@
      43.15
     ]
    ],
-   "base_height": 17,
+   "height": 17,
    "floor": 0,
    "theme": "works"
   },
@@ -304,7 +304,7 @@
      90.9
     ]
    ],
-   "base_height": 29,
+   "height": 29,
    "floor": 0,
    "theme": "works"
   }
@@ -759,12 +759,12 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -807,7 +807,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -850,7 +850,7 @@
        },
        {
         "material": {
-         "kind": "layered",
+         "kind": "banded",
          "stack": {
           "bands": [
            {
@@ -936,7 +936,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {
@@ -1023,7 +1023,7 @@
    },
    "surface": {
     "material": {
-     "kind": "layered",
+     "kind": "banded",
      "stack": {
       "bands": [
        {

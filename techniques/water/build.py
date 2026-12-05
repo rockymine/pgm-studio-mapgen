@@ -75,7 +75,7 @@ def beach(cx, cz):
     of its own — a beach is a surface, and `shore` only lays the bank band where the water meets it."""
     return ([area("fell", 30, band(cx, cz, -35, -24)), area("shelf", 11, band(cx, cz, 16, 35))],
             [{"id": f"strand-{cx:.0f}", "type": "rectangle", "operation": "add", "floor": 0,
-              "base_height": GROUND_TOP, "theme": "strand",
+              "height": GROUND_TOP, "theme": "strand",
               "min_x": cx - 48, "min_z": cz + 2, "max_x": cx + 48, "max_z": cz + 38}],
             [water("sea", "pool", box(cx, cz + 26, 108, 44), level=16, radius=10, depth=6,
                    form="natural", shore=3, edge=2, layer="ground")])
@@ -111,7 +111,7 @@ def basin(cx, cz):
     Dug ground has no surface up at the line for a derived one to find, so a basin can only be filled by
     saying where the water stands."""
     return ([area("quay", 22, band(cx, cz, -35, 35))],
-            [{"id": "dock", "type": "rectangle", "operation": "add", "floor": 0, "base_height": 8,
+            [{"id": "dock", "type": "rectangle", "operation": "add", "floor": 0, "height": 8,
               "height_mode": "sink", "skirt": 0, "theme": "moor",
               "min_x": cx - 30, "min_z": cz - 16, "max_x": cx + 30, "max_z": cz + 16}],
             [water("dock-water", "pool", box(cx, cz, 60, 32), level=20, radius=4, depth=1, shore=0)])
@@ -179,7 +179,7 @@ for name, col, row, make in PANELS:
     marks, cut, water_props = make(cx, cz)
     ids = [f"island-{name}"]
     shapes.append({"id": f"island-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                   "base_height": GROUND_TOP, "theme": "moor",
+                   "height": GROUND_TOP, "theme": "moor",
                    "min_x": x0, "min_z": z0, "max_x": x0 + PANEL_W, "max_z": z0 + PANEL_D})
     for extra in cut:
         shapes.append(extra)
@@ -191,7 +191,7 @@ for name, col, row, make in PANELS:
     props += water_props
     if name in ("no-layer", "named-layer"):
         deck_layer.append({"id": f"deck-{name}", "type": "rectangle", "operation": "add", "floor": 0,
-                           "base_height": 1, "theme": "plank",
+                           "height": 1, "theme": "plank",
                            "min_x": cx - 24, "min_z": cz - 6, "max_x": cx + 24, "max_z": cz + 6})
 
 layers = [{"id": "ground", "name": "Ground", "base_y": 0,

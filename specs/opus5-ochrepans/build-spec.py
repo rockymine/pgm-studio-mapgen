@@ -84,7 +84,7 @@ def cell(seed, size, *palette):
             "palette": list(palette), "rise": 0}
 
 def depth_stack(*bands):
-    return {"kind": "layered", "axis": "depth",
+    return {"kind": "banded", "axis": "depth",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -92,7 +92,7 @@ def by_slope(*bands):
     """One stack finishing the flat, the bank's shoulder and the yard's cut face. A thickness on
     the slope axis is a span of degrees, and on a board this flat it is the only axis on which
     the little relief there is can be told from the rest."""
-    return {"kind": "layered", "axis": "slope",
+    return {"kind": "banded", "axis": "slope",
             "stack": {"ending": "repeat",
                       "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
@@ -134,10 +134,10 @@ def ochre_theme():
             (depth_stack((SHOULDER_TOP, 1), (SAND, 1), (SANDSTONE, 2)), 18),
             (depth_stack((SANDSTONE, 2), (CLAY_ORANGE, 1), (SANDSTONE, 1)), 62))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SANDSTONE, "width": 2},
-            {"material": CLAY_YELLOW, "width": 1},
-            {"material": SANDSTONE, "width": 2},
-            {"material": CHIS, "width": 1}]},
+            {"material": SANDSTONE, "length": 2},
+            {"material": CLAY_YELLOW, "length": 1},
+            {"material": SANDSTONE, "length": 2},
+            {"material": CHIS, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 17, "cellSize": 15, "rise": 7, "bands": [
             {"material": SANDSTONE, "depth": 2}, {"material": SMOOTH, "depth": 1}]},
@@ -157,7 +157,7 @@ def crust_theme():
             (cell(29, 6, CLAY_WHITE, CLAY_SILVER, SAND, CLAY_WHITE), 1),
             (SAND, 1), (SANDSTONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": CLAY_YELLOW, "width": 1}, {"material": SANDSTONE, "width": 2}]},
+            {"material": CLAY_YELLOW, "length": 1}, {"material": SANDSTONE, "length": 2}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 19, "cellSize": 12, "rise": 6, "bands": [
             {"material": SANDSTONE, "depth": 2}, {"material": SMOOTH, "depth": 1}]},
@@ -176,9 +176,9 @@ def works_theme():
         "surface": {"depth": 2, "enabled": True, "material": depth_stack(
             (cell(31, 5, SMOOTH, SANDSTONE, CHIS, SMOOTH), 1), (SANDSTONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": SMOOTH, "width": 3},
-            {"material": CHIS, "width": 1},
-            {"material": SANDSTONE, "width": 2}]},
+            {"material": SMOOTH, "length": 3},
+            {"material": CHIS, "length": 1},
+            {"material": SANDSTONE, "length": 2}]},
         "wallEnabled": True,
         "fill": solid(24, 2),
     }
@@ -197,7 +197,7 @@ def sward_theme():
         "surface": {"depth": 3, "enabled": True, "material": depth_stack(
             (cell(61, 6, GRASS, SAND, COARSE, GRASS), 1), (DIRT, 2), (SANDSTONE, 1))},
         "wall": {"kind": "wallRun", "runs": [
-            {"material": DIRT, "width": 2}, {"material": COARSE, "width": 1}]},
+            {"material": DIRT, "length": 2}, {"material": COARSE, "length": 1}]},
         "wallEnabled": True,
         "fill": {"kind": "voronoi", "seed": 23, "cellSize": 11, "rise": 5, "bands": [
             {"material": SANDSTONE, "depth": 2}, {"material": SMOOTH, "depth": 1}]},
@@ -214,7 +214,7 @@ def patch(name, cx, cz, radius, seed):
         ring.append([round(cx + wobble * math.cos(angle)),
                      round(cz + wobble * math.sin(angle))])
     return {"id": name, "type": "polygon", "operation": "add", "height_mode": "raise",
-            "base_height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
+            "height": 0, "skirt": 0, "vertices": ring, "theme": "sward"}
 
 
 # ── the works, as a grid ─────────────────────────────────────────────────────────────────────
@@ -267,7 +267,7 @@ def shapes():
     ground around it happened to reach."""
     out = []
 
-    ashlar = {"kind": "layered", "axis": "depth", "stack": {
+    ashlar = {"kind": "banded", "axis": "depth", "stack": {
         "ending": "repeat", "bands": [
             {"material": CHIS, "thickness": 1},
             {"material": SMOOTH, "thickness": 2},
@@ -285,7 +285,7 @@ def shapes():
     ]
     for name, points in wall_runs:
         out.append({"id": name, "type": "polyline", "operation": "add",
-                    "radius": 1.5, "stroke_edge": "solid", "base_height": WALL_TOP,
+                    "radius": 1.5, "stroke_edge": "solid", "height": WALL_TOP,
                     "relief_scope": "exclude", "keepClear": True,
                     "vertices": points, "material": ashlar})
 
@@ -333,7 +333,7 @@ def shapes():
     for name, points in (("brake-w", [[-34, -34], [-28, -32], [-22, -34]]),
                          ("brake-e", [[22, -34], [28, -32], [34, -34]])):
         out.append({"id": name, "type": "polyline", "operation": "add",
-                    "radius": 1.5, "stroke_edge": "solid", "base_height": WALL_TOP,
+                    "radius": 1.5, "stroke_edge": "solid", "height": WALL_TOP,
                     "relief_scope": "exclude", "keepClear": True,
                     "vertices": points, "material": ashlar})
 
@@ -344,7 +344,7 @@ def shapes():
     for at, (x0, x1) in enumerate(PAN_COLUMNS):
         for row, (z0, z1) in enumerate(PAN_ROWS):
             out.append({"id": f"crust-{at}-{row}", "type": "polygon", "operation": "add",
-                        "height_mode": "raise", "base_height": 0, "skirt": 0,
+                        "height_mode": "raise", "height": 0, "skirt": 0,
                         "theme": "crust",
                         "vertices": [[x0 + 1, z0 + 1], [x1 - 1, z0 + 1],
                                      [x1 - 1, z1 - 1], [x0 + 1, z1 - 1]]})
@@ -358,7 +358,7 @@ def shapes():
         out.append(patch(f"sward-{at}", px, pz, pr, 3 + at))
 
     out.append({"id": "yard-floor", "type": "polygon", "operation": "add",
-                "height_mode": "raise", "base_height": 0, "skirt": 0, "theme": "works",
+                "height_mode": "raise", "height": 0, "skirt": 0, "theme": "works",
                 "vertices": [[-20, -20], [0, -21], [20, -20], [21, 0],
                              [20, 20], [0, 21], [-20, 20], [-21, 0]]})
     return out
@@ -387,7 +387,7 @@ def cisterns():
             shape["material"] = lining
         layer["shapes"].append({"id": f"cistern-{at}-brine", "type": "circle",
                                 "operation": "add", "center_x": cx, "center_z": cz,
-                                "radius": 3.5, "floor": FLAT, "base_height": 1,
+                                "radius": 3.5, "floor": FLAT, "height": 1,
                                 "keepClear": True, "override": True, "material": brine})
         layer["groups"][0]["shapeIds"].append(f"cistern-{at}-brine")
         made.append(layer)
