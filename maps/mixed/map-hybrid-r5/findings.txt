@@ -13,5 +13,5 @@ The map document (GET preflight): 1
 
 What the build could not raise as authored (POST sketch/columns warnings): 3
   [Complaint] WX14 2 spawn rooms have no house of their own (roomStyles.spawn)
-  [Complaint] WX11 wool wool 0 stands 9 blocks above the ground beside it at (-18, 81), more than 1 block
-  [Complaint] WX11 wool wool 1 stands 9 blocks above the ground beside it at (17, -82), more than 1 block
+  [Complaint] WX11 wool wool 0 stands 7 blocks above the ground beside it at (-18, 81), more than 1 block
+  [Complaint] WX11 wool wool 1 stands 7 blocks above the ground beside it at (17, -82), more than 1 block

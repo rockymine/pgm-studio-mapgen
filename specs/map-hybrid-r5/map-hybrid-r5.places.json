@@ -234,6 +234,56 @@
    ]
   },
   {
+   "id": "forecourt",
+   "name": "Forecourt",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 14,
+   "points": [
+    [
+     -27,
+     9
+    ],
+    [
+     -13,
+     9
+    ],
+    [
+     -13,
+     20
+    ],
+    [
+     -27,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "defenders-place",
+   "name": "Defenders' flat place",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     2,
+     59
+    ],
+    [
+     12,
+     59
+    ],
+    [
+     12,
+     74
+    ],
+    [
+     2,
+     74
+    ]
+   ]
+  },
+  {
    "id": "crest-3",
    "name": "The hill over the section",
    "shape": "line",

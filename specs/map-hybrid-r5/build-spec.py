@@ -6,9 +6,14 @@ restated as a sketch map, its wool section an enclosure.
 
 The board is the one `freeform/lib/studies/dtm-plot/scripts/map_hybrid_r5.py` writes on branch
 `claude/hybrid-map`, stated here in its own numbers: the outline and its edge heights, the flats, the crests, the
-main road with its band, the painted paths and the pond. A click of the board is a block, so a point here is the
+main road with its band, the painted paths and the pond's bowl. A click of the board is a block, so a point here is the
 click plus a half; a height of the board is a top course, so a thickness over a floor at 0 is the height plus 1.
 The board's outline and flat outlines are already lines between blocks and are taken as they are.
+
+The ground is laid in pgmvox's order: the flats, then the road and its sides, then the crests, then the land's
+mesh over what they leave. The flats are the board's six, the forecourt and the defenders' flat place among
+them, so the road's sides meet them as pgmvox's first pass does. The mesh's edge is pgmvox's: points every 5
+blocks pushed 4 past the outline, and the pond's bowl stated as its points rather than dug out after.
 
 The section is stated as the floor pgmvox's `PLAN` draws, five polygons that enclose, with the void the board
 adds and holds back, the two west openings and the pillar's core; the build derives the void, the surround, the
@@ -18,8 +23,8 @@ wall held back round it. The wool room is stamped into that whole cavity: the sh
 wool band (`roomStyles.wool`), its walls six courses so its lid is the lower roof, its glass-pane door to the
 lane.
 
-The script drives the studio: it stores the land, the ramp and the section, writes the places, has the studio
-take the flats, the crests and the road over as shapes, states the road's sides, and writes the layout the
+The script drives the studio: it stores the land, the ramp with its east wall and the section, writes the places, has the studio
+take the flats, the road and the crests over as shapes in that order, states the road's sides, and writes the layout the
 studio then holds beside the intent. `tools/drive.py` stores both and exports the world.
 """
 import json
@@ -38,7 +43,7 @@ FINISH = json.load(open(os.path.join(HERE, "hybrid.theme.json")))
 LAYER, GROUP = "ground", "half"
 X0, X1, Z1 = -37, 36, 97                 # the board's box, x -37..36 and z 0..97 on the drawn half
 GAP = 9                                  # the land begins 9 blocks from the line between the teams
-EVERY = 3                                # blocks between an edge's stated points, each on the outline's own column
+ALONG, OUT = 5, 4                         # the edge's points: every 5 blocks round the outline, 4 blocks past it
 
 OUTLINE = [[-34, 0], [34, 0], [34, 18], [36, 40], [36, 74], [31, 97], [-37, 97], [-37, 30], [-34, 16]]
 EDGES = [[0, 12], [0.207, 12], [0.262, 14], [0.329, 18], [0.38, 26], [0.432, 30], [0.504, 32], [0.556, 28],
@@ -82,9 +87,11 @@ def disc(name, cx, cz, base, r, turn=0, rim=0):
 FLATS = [disc("spawn", SPAWN[0], SPAWN[1], SPAWN[2], 6, turn=10, rim=1),
          disc("monument", MONUMENT[0], MONUMENT[1], MONUMENT[2], 7, turn=-20),
          dict(name="spawn's level", outline=[[15, 57], [22, 57], [22, 89], [15, 89]], base=24),
-         dict(name="ramp head", outline=[[2, 88], [15, 88], [15, 91], [2, 91]], base=24)]
+         dict(name="ramp head", outline=[[2, 88], [15, 88], [15, 91], [2, 91]], base=24),
+         dict(name="forecourt", outline=[[-27, 9], [-13, 9], [-13, 20], [-27, 20]], base=14),
+         dict(name="defenders' flat place", outline=[[2, 59], [12, 59], [12, 74], [2, 74]], base=17)]
 FLAT_IDS = {"spawn": "spawn-flat", "monument": "monument-flat", "spawn's level": "spawns-level",
-            "ramp head": "ramp-head"}
+            "ramp head": "ramp-head", "forecourt": "forecourt", "defenders' flat place": "defenders-place"}
 CRESTS = [("the east ridge, south of the hall", [[46, 56, 30], [39, 58, 28], [34, 57, 26]]),
           ("the east ridge, north of the hall", [[46, 82, 38], [39, 80, 35], [34, 78, 31]]),
           ("the west mountain's back, beside the room", [[-46, 86, 46], [-40, 84, 42], [-37, 82, 38]]),
@@ -125,32 +132,27 @@ def inside(x, z, ring=None):
     return hit
 
 
-# ---- the land: the outline, its edge heights on the outline's own columns, and the crests off the land ---------
-def edge_points():
-    """Points every 3 blocks round the board's outline, half a block in from it so each lies on the outline's own
-    column, at the height its share of the outline's length gives. The front edge stands where the land begins,
-    on the row the gap leaves, at the height the board gives the front of its outline."""
+# ---- the land: the outline, its edge heights past it, the crests off the land and the pond's bowl -----------
+def outline_points():
+    """Points every ALONG blocks round the board's outline, pushed OUT blocks past it, at the height their share
+    of the outline's length gives; none within 4 blocks of the line between the teams."""
     ring = OUTLINE + OUTLINE[:1]
     lengths = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(ring, ring[1:])]
     total = sum(lengths)
+    sign = 1.0 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:])) > 0 else -1.0
+    starts = [sum(lengths[:index]) for index in range(len(lengths))]
     points, walked = [], 0.0
-    for (ax, az), (bx, bz), length in zip(ring, ring[1:], lengths):
-        inward = ((bz - az) / length, -(bx - ax) / length)
-        if not inside(ax + (bx - ax) / 2 + inward[0], az + (bz - az) / 2 + inward[1], OUTLINE):
-            inward = (-inward[0], -inward[1])
-        step = 0.0
-        while step < length:
-            share = (walked + step) / total
-            height = next(y0 + (y1 - y0) * (share - s0) / (s1 - s0)
-                          for (s0, y0), (s1, y1) in zip(EDGES, EDGES[1:]) if s0 <= share <= s1)
-            x = ax + (bx - ax) * step / length + inward[0] * 0.5
-            z = az + (bz - az) * step / length + inward[1] * 0.5
-            if z > GAP and inside(x, z):
-                points.append([round(x, 2), round(z, 2), round(height + 1, 2)])
-            step += EVERY
-        walked += length
-    front = EDGES[0][1] + 1
-    points += [[x + 0.5, GAP + 0.5, front] for x in range(-34, 34, EVERY)]
+    while walked < total:
+        index = max(i for i, start in enumerate(starts) if start <= walked)
+        (ax, az), (bx, bz), length = ring[index], ring[index + 1], lengths[index]
+        share, along = walked / total, (walked - starts[index]) / length
+        x, z = ax + (bx - ax) * along, az + (bz - az) * along
+        normal = ((bz - az) / length * sign, -(bx - ax) / length * sign)
+        height = next(y0 + (y1 - y0) * (share - s0) / (s1 - s0)
+                      for (s0, y0), (s1, y1) in zip(EDGES, EDGES[1:]) if s0 <= share <= s1)
+        if z >= 4:
+            points.append([round(x + normal[0] * OUT + 0.5, 2), round(z + normal[1] * OUT + 0.5, 2), round(height + 1, 2)])
+        walked += ALONG
     return points
 
 
@@ -165,17 +167,40 @@ def crest_parts(points):
             [s for s in samples if not inside(s[0] + 0.5, s[1] + 0.5)])
 
 
-def mesh_points():
-    points = edge_points()
-    for _notes, crest in CRESTS:
-        points += [at(x, z) + [round(y + 1, 2)] for x, z, y in crest_parts(crest)[1] if z >= GAP]
+def basin_points():
+    """The pond's bowl as points of the land: its bed, and four rings rising toward a wandering rim."""
+    (px, pz), bed, radius = POND["at"], POND["bed"], POND["radius"]
+    stretch, turn, phase = 1.35, math.radians(30), [1.3, 2.9, 0.7]
+    points = [[px + 0.5, pz + 0.5, bed + 1]]
+    for share, rise, count in ((0.25, 0.3, 7), (0.5, 1.0, 11), (0.75, 2.2, 14), (1.0, 4.0, 18)):
+        for step in range(count):
+            angle = 2 * math.pi * step / count + 0.4 * share
+            wobble = 1 + 0.18 * math.sin(2 * angle + phase[0]) + 0.12 * math.sin(3 * angle + phase[1]) + 0.07 * math.sin(5 * angle + phase[2])
+            u = share * radius * wobble * stretch * math.cos(angle)
+            v = share * radius * wobble * math.sin(angle) / stretch ** 0.5
+            points.append([round(px + 0.5 + u * math.cos(turn) - v * math.sin(turn), 2),
+                           round(pz + 0.5 + u * math.sin(turn) + v * math.cos(turn), 2), round(bed + rise + 1, 2)])
     return points
 
 
-# ---- the ramp: from the spawn's level down onto the defenders' flat place, a block every two rows -------------
+def mesh_points():
+    """The edge's points, the crests' stretches off the land, and the pond's bowl in place of any point within
+    0.8 of its radius."""
+    points = outline_points()
+    for _notes, crest in CRESTS:
+        points += [at(x, z) + [round(y + 1, 2)] for x, z, y in crest_parts(crest)[1] if z >= GAP]
+    (px, pz), radius = POND["at"], POND["radius"]
+    points = [point for point in points if math.hypot(point[0] - px - 0.5, point[1] - pz - 0.5) >= 0.8 * radius]
+    return points + basin_points()
+
+
+# ---- the ramp: from the spawn's level down onto the defenders' flat place, a block every two rows, its east
+# cheek a wall to the spawn's level's height ---------------------------------------------------------------------
 def ramp():
-    return {"id": "ramp", "type": "polygon", "operation": "add", "floor": 0, "vertices": box(2, 11, 74, 87),
-            "anchor_heights": [18.5, 18.5, 25.5, 25.5]}
+    return [{"id": "ramp", "type": "polygon", "operation": "add", "floor": 0, "vertices": box(2, 11, 74, 87),
+             "anchor_heights": [18.5, 18.5, 25.5, 25.5]},
+            {"id": "ramp-wall", "type": "polygon", "operation": "add", "floor": 0, "height": 26,
+             "vertices": box(12, 14, 59, 87)}]
 
 
 # ---- the section: the floor pgmvox's PLAN draws, and what the floor cannot say ---------------------------------
@@ -276,7 +301,7 @@ def intent():
 def main():
     land = {"id": "land", "type": "polygon", "operation": "add", "floor": 0, "height": 13, "vertices": land_outline(),
             "points": mesh_points()}
-    shapes = [land, ramp()] + section()
+    shapes = [land] + ramp() + section()
     layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
                         "bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
               "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"],
@@ -300,10 +325,10 @@ def main():
         drive.call("POST", f"/map/{SLUG}/places/{flat}/shape", {"floor": 0, "layer": LAYER, "group": GROUP})
     _points, tilted = ring(FLATS[0])
     drive.call("PATCH", f"/map/{SLUG}/sketch/shapes/spawn-flat", {"id": "spawn-flat", "anchor_heights": tilted})
-    for crest in (identity for identity, kind in kinds.items() if kind == "crest"):
-        drive.call("POST", f"/map/{SLUG}/places/{crest}/shape", {"floor": 0, "layer": LAYER, "group": GROUP, "radius": 1})
     drive.call("POST", f"/map/{SLUG}/places/main-road/shape",
                {"floor": 0, "layer": LAYER, "group": GROUP, "radius": ROAD_WIDTH / 2})
+    for crest in (identity for identity, kind in kinds.items() if kind == "crest"):
+        drive.call("POST", f"/map/{SLUG}/places/{crest}/shape", {"floor": 0, "layer": LAYER, "group": GROUP, "radius": 1})
     side = lambda stops: {"setback": [min(s[1] for s in stops), max(s[1] for s in stops)],
                           "rise": [min(s[2] for s in stops), max(s[2] for s in stops)]}
     drive.call("PATCH", f"/map/{SLUG}/sketch/shapes/main-road",

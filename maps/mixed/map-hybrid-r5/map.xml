@@ -218,5 +218,5 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>46</maxbuildheight>
+    <maxbuildheight>45</maxbuildheight>
 </map>
