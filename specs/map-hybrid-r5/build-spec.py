@@ -328,7 +328,7 @@ def main():
     drive.call("POST", f"/map/{SLUG}/places/main-road/shape",
                {"floor": 0, "layer": LAYER, "group": GROUP, "radius": ROAD_WIDTH / 2})
     for crest in (identity for identity, kind in kinds.items() if kind == "crest"):
-        drive.call("POST", f"/map/{SLUG}/places/{crest}/shape", {"floor": 0, "layer": LAYER, "group": GROUP, "radius": 1})
+        drive.call("POST", f"/map/{SLUG}/places/{crest}/shape", {"floor": 0, "layer": LAYER, "group": GROUP, "radius": 0.5})
     side = lambda stops: {"setback": [min(s[1] for s in stops), max(s[1] for s in stops)],
                           "rise": [min(s[2] for s in stops), max(s[2] for s in stops)]}
     drive.call("PATCH", f"/map/{SLUG}/sketch/shapes/main-road",
