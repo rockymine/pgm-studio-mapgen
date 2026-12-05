@@ -1,0 +1,22 @@
+map-hybrid-r5, built by the studio's export from the stored layout and intent
+
+What the export answered on Pgm-Warnings: 6 ED5 LN6 MD7 WX14 WX4
+
+The ground, stage by stage (GS1, GS2, GS3): 0
+
+The layout and the intent (GET findings): 3
+  [Complaint] LN6 pieces 'half' and 'half' have a hole 8 blocks across between them at cell (-13, 20), less than 12 blocks
+  [Complaint] WX4 the wool room of 'wool-red' has its pad moved inward to keep 1 block from its walls, as it is in every image of it ('wool-blue')
+  [Complaint] MD7 the mid build region is 30 blocks wide, less than 40 blocks
+
+The map document (GET preflight): 1
+  [Complaint] ED5 the include 'gapple-kill-reward' is referenced and its body is not in the studio
+
+What the build could not raise as authored (POST sketch/columns warnings): 4
+  [Complaint] WX14 2 wool rooms have no house of their own (roomStyles.wool)
+  [Complaint] WX14 2 spawn rooms have no house of their own (roomStyles.spawn)
+  [Complaint] WX11 wool wool 0 stands 6 blocks above the ground beside it at (-21, 84), more than 1 block
+  [Complaint] WX11 wool wool 1 stands 6 blocks above the ground beside it at (20, -85), more than 1 block
+
+WX11 measures the wool room, which stands on the section's floor at y 10 under the roof at y 24, against the
+terrain's surface over the roof, where the hill over it tops out at y 36 to 43: the room is on no plinth.

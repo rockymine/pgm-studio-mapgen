@@ -853,6 +853,35 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 |---|---|---|---|
 | `map-snow-r8` | dtm | the dtm-plot study, restated | **A 94 by 236 snowfield under a half turn, one obsidian monument a team: a road climbs from a causeway at y 12 between two lakes, past a hamlet green at y 13 and a pit, to the monument's flat at y 19 and on to the spawn's flat at y 28 under the back peaks.** The land is one mesh polygon of 137 stated points, 110 of them on the outline's own columns every 3 blocks; the road is a level polyline of 12 points with two lofted sides, the two cliffs are foot lines with one dramatic side each, five flats and three crests were taken over from places, and eleven modifiers lay six ridges, two hills, the noise, the pit as a crater and the lake. Against the pgmvox world's ground over 22,184 columns: 7,911 equal, 6,509 one course apart, 3,323 two apart, 4,441 further; the largest, 18 courses at (12, 117), is behind the spawn, where pgmvox lets a flat aim at the board's edge and the studio runs the mesh up to the edge's stated height. The export raised complaints only: `SP11` no build area, `LN5` 49.54 percent of the ground off every route, `ED5` an include the studio does not hold, `WX14` two spawn rooms with no house of their own; no ground-stage finding. Not carried from the board: the pit's ledges and walked-in side, the cliffs' equal risers, a ridge's rise falling along its line, the painted paths as paint, houses and trees. |
 
+### A hybrid board's underground section restated as an enclosure (2026-12-05)
+
+**One board, the dtm-plot study's first hybrid board, stated in the studio's own shapes and built by the studio's export.** `specs/map-hybrid-r5/build-spec.py` carries the board's numbers itself and drives the HTTP API of a local studio: it stores the land as one mesh polygon, the ramp and the section's six enclosing polygons, writes the places, has the studio take the flats, the crests and the road over as shapes, and states the road's sides.
+
+**The section is the floor pgmvox draws, and the build derives the rest.** The landing, the low lane, the lane's step, the high lane, the crossing and the wool room are six polygons stating `operation: enclose` under one roof at y 24, with the void the floor adds east of the forecourt, the void it holds back, the two west openings and the pillar's core between them. The flights, their flat places and their cheek walls are the build's.
+
+**The findings the build raised are beside the world, in `maps/mixed/map-hybrid-r5/findings.txt`.** The pictures are in `specs/map-hybrid-r5/renders/`, one view an image, each with its legend and a compass: inside the hall, the attackers' entry, the west openings and a height plan.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `map-hybrid-r5` | ctw, dtm | the dtm-plot study, restated | **A 74 by 196 board under a half turn, one obsidian monument and one wool a team: the monument floats over its flat at y 20 on the open surface, and the wool is in a room at the end of a lane under a hill, reached down a 14-wide flight from a forecourt at y 14 or down the defenders' flight from their flat place at y 17.** The land is one mesh polygon of stated points every 3 blocks on the outline's own columns and along the line where the land begins; the ramp is a polygon with a height at each corner; four flats, six crests and the road were taken over from places. The hall is lined in stone by the enclosing shapes' own theme, with one course of team clay at y 18, and its floors are polished andesite; the hill over it is the mesh's. Against the hand-over world's ground over 6,195 columns of the drawn half: 2,526 equal, 1,715 one course apart, 641 two apart, 1,313 further; the largest, 14 courses at (1, 81), is the stone mass with boulders that stands over the ramp in the hand-over. The export raised complaints only: `LN6` the gap the added void leaves beside the forecourt, `WX4` both wool pads moved in a block, `MD7` a mid build region 30 wide, `ED5` an include the studio does not hold, `WX14` no house over a spawn or a wool room, and `WX11` on both wool rooms, which measures each room against the hill over the roof. Not carried from the hand-over: the houses, trees and boulders, the stone-brick lining (stone here), the wall beside the ramp, the stone mass over the ramp, the room's own roof, the stepped ramp, and the hand-over's larger forecourt and defenders' flat place. |
+
+**Where the two worlds differ most.** Each row is one patch of columns 3 or more courses apart, the same sign throughout, read as the top course of the ground with trees, plants and water left out: the studio's through its section reads, the hand-over's through `tools/anvil.py`.
+
+| Columns | Box | Largest at | Studio | Hand-over | What stands there |
+|---|---|---|---|---|---|
+| 202 | x -12..4, z 75..92 | (1, 81) | 22 | 36 | the hand-over's stone mass with boulders over the ramp; the studio's hill falls evenly to the ramp |
+| 99 | x 18..27, z 85..94 | (18, 89) | 24 | 34 | the hand-over's spawn house |
+| 92 | x 19..35, z 28..41 | (25, 37) | 18 | 13 | the pond: the hand-over's bowl round water at y 12; the studio's lake holds water in one column under ground climbing to the east edge |
+| 82 | x -4..13, z 54..61 | (2, 58) | 27 | 17 | the hand-over's defenders' flat place, x 2..11 by z 59..73 at y 17, and its fall; the studio's is the flight's own, x 2..13 by z 62..70 |
+| 79 | x 22..31, z 19..29 | (24, 21) | 14 | 19 | boulders |
+| 76 | x -17..-8, z 47..56 | (-10, 52) | 32 | 38 | boulders on the hill over the section |
+| 72 | x 27..35, z 61..68 | (27, 64) | 25 | 36 | a house east of the main road |
+| 70 | x 13..33, z 82..96 | (24, 96) | 31 | 25 | the north edge: the studio's mesh stands at the edge's height on the outline's own columns, pgmvox's edge points stand 4 past it |
+| 68 | x -2..6, z 19..33 | (0, 26) | 23 | 13 | west of the main road: the hand-over's road band holds the ground at the road; the studio's crest of the shoulder's foot stands there, and a road's side does not move a crest |
+| 58 | x -37..-31, z 79..96 | (-37, 82) | 47 | 38 | the west edge by the room, as at the north edge |
+| 40 | x 12..13, z 62..82 | (12, 62) | 17 | 25 | the hand-over's stone-brick wall beside the ramp |
+| 40 | x 28..33, z 73..81 | (29, 73) | 27 | 37 | the second house east of the main road |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

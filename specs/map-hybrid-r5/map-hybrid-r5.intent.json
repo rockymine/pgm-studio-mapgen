@@ -1,0 +1,200 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 0
+   },
+   "team": "red",
+   "yaw": 166,
+   "iron": [],
+   "point": {
+    "x": 22,
+    "y": 25,
+    "z": 89
+   },
+   "protection": [
+    {
+     "minX": 18,
+     "minZ": 85,
+     "maxX": 26,
+     "maxZ": 93
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 1
+   },
+   "team": "blue",
+   "yaw": -14,
+   "iron": [],
+   "point": {
+    "x": -23,
+    "y": 25,
+    "z": -90
+   },
+   "protection": [
+    {
+     "minX": -27,
+     "minZ": -94,
+     "maxX": -19,
+     "maxZ": -86
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 70,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "destroyables": [
+  {
+   "id": "destroyable-red",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "monument",
+    "image": 0
+   },
+   "owner": "red",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": 22,
+    "y": 20,
+    "z": 48
+   }
+  },
+  {
+   "id": "destroyable-blue",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "monument",
+    "image": 1
+   },
+   "owner": "blue",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": -23,
+    "y": 20,
+    "z": -49
+   }
+  }
+ ],
+ "wools": [
+  {
+   "id": "wool-red",
+   "stamp": {
+    "kind": "wool",
+    "unit": "wool",
+    "image": 0
+   },
+   "owner": "red",
+   "color": "orange",
+   "layer": "enclosure landing",
+   "reflected": false,
+   "protection": [
+    {
+     "minX": -27,
+     "minZ": 84,
+     "maxX": -18,
+     "maxZ": 93
+    }
+   ],
+   "spawn": {
+    "x": -22.5,
+    "y": 11,
+    "z": 90.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "-z"
+    }
+   ]
+  },
+  {
+   "id": "wool-blue",
+   "stamp": {
+    "kind": "wool",
+    "unit": "wool",
+    "image": 1
+   },
+   "owner": "blue",
+   "color": "light_blue",
+   "layer": "enclosure landing",
+   "reflected": false,
+   "protection": [
+    {
+     "minX": 18,
+     "minZ": -93,
+     "maxX": 27,
+     "maxZ": -84
+    }
+   ],
+   "spawn": {
+    "x": 22.5,
+    "y": 11,
+    "z": -90.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "+z"
+    }
+   ]
+  }
+ ],
+ "build": {
+  "areas": [
+   {
+    "minX": -16,
+    "minZ": -9,
+    "maxX": 16,
+    "maxZ": 9
+   }
+  ],
+  "holes": []
+ },
+ "gamemodes": [
+  "dtm",
+  "ctw"
+ ],
+ "meta": {
+  "name": "Map Hybrid R5",
+  "created": "2026-12-05",
+  "authors": [
+   {
+    "name": "the dtm-plot study"
+   }
+  ],
+  "contributors": []
+ }
+}
