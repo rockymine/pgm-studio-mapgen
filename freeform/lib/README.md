@@ -395,7 +395,7 @@ has.
 | lookout | Map Bowl CTW | a masonry tower seven across (`forms.masonry_tower`) on a crag (`forms.tower`), the observer on its roof | on the crown's inner north side, raised a course |
 | name terrace | Riad, KOTF | a red sandstone terrace 35 by 19 with the map's name inlaid in blue and white clay at twice the facade font (`built.facade.LETTERS`), a banded clay root, olives in pots | on the parapet at the north end |
 | arch | Map Hybrid R5, CTW/DTM | a natural arch (`forms.arch`) between two buttresses, the observer at its crown | on a stone post at the crown's north edge |
-| thin island | Brittlebush III, CTW | an island of the board's grammar (`grammar.brittle`) no thicker than its five-course edge: a garden of two rows of cells with its birch, and a keep of one row floored in the observers' light blue clay | on a dark-oak post at the keep's north seam |
+| thin island | Brittlebush III, CTW | an island of the board's grammar (`grammar.brittle`) no thicker than its five-course edge, two cells by two round the middle, where an observer spawn stands on a four-team board and on a two-team board's mirror line: a keep floored in the observers' light blue clay, the observer at its middle | a pair on a dark-oak block at the middle of every side, at the floor plus one |
 | tree deck | Overgrowth, TDM | a jungle tree on a podzol island, a deck of jungle planks round its trunk under the crown | on the trunk's south face |
 
 **The renders in `renders/` show each specimen from the south-east, and each legend says what its signs read.**

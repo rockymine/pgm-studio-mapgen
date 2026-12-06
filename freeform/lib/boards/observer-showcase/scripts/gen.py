@@ -11,8 +11,8 @@ No objectives and no match: it is a swatch book.
     name terrace    Riad: a terrace of red sandstone whose floor spells the map's name in tile, read from where the
                     observer stands, over a root of banded clay
     arch            Map Hybrid R5: a natural arch between two rock buttresses, the observer at its crown
-    thin island     Brittlebush III: an island of the board's grammar as thin as its edge, a garden with its birch
-                    and a keep floored in the observers' colour
+    thin island     Brittlebush III: an island of the board's grammar as thin as its edge, ten by ten round a
+                    board's middle, a keep floored in the observers' colour, the signs on all four sides
     tree deck       Overgrowth: a deck of jungle planks round a jungle tree's bare trunk, under its crown, edged in the
                     board's mossy cobble, the signs on the trunk
 
@@ -198,30 +198,43 @@ def arch(cx, cz, w):
 
 # ---- thin island: Brittlebush III ---------------------------------------------------------------------------------
 OBSERVER_DYE = 3                                # the observers' aqua, in clay
+POSTS = {"s": ((-1, -4), (0, -4)), "n": ((-1, 3), (0, 3)), "e": ((-4, -1), (-4, 0)), "w": ((3, -1), (3, 0))}
+# a sign block's two columns from the middle, by the way its signs face: inward, one in from the rim
 
 
 def thin_island(cx, cz, w):
-    """An island of Brittlebush's grammar no thicker than its edge: three cells by three, a garden of two rows of
-    cells with its birch and a keep of one row floored for the observers, laid by `brittle.build` over a body of
-    three courses of stone on a dark-oak floor, so the five-course cap and its birch panels are the whole of its side.
-    The signs hang on a dark-oak post at the keep's north seam, facing the garden's way back to the observer."""
+    """An island of Brittlebush's grammar no thicker than its edge, two cells by two round the middle of a board as
+    an observer spawn stands on a mirror line or in a four-team board's middle: a keep floored in the observers'
+    clay, laid by `brittle.build` over a body of three courses of stone on a dark-oak floor, its edge the plain
+    five-course cap all round, since a side two cells long has no middle for a birch panel. A dark-oak block two wide
+    lies one in from the rim at the middle of each side with the two signs on its inner face at the floor's height
+    plus one, so the island looks the same from every side and the observer, standing on the middle, reads the signs
+    whichever way it faces."""
     floor = FLOOR - 1
-    gx, gz = cx // brittle.CELL - 1, cz // brittle.CELL - 2
-    cells = {(gx + i, gz + k): brittle.Cell("flat", floor, section="garden") for i in range(3) for k in range(2)}
-    cells.update({(gx + i, gz + 2): brittle.Cell("keep", floor, section="keep") for i in range(3)})
+    cells = {(i, k): brittle.Cell("keep", floor, section="keep") for i in (-1, 0) for k in (-1, 0)}
 
     def body(w, x, z, h):
         for y in range(h - 3, h):
             w.set(x, y, z, B.STONE, 0)
         w.set(x, h - 4, z, B.PLANKS, 5)
 
-    brittle.build(w, cells, rng=rng(BOARD, "brittle"), dye=OBSERVER_DYE, style=replace(brittle.STYLE, body=body))
-    x0, z_seam = gx * brittle.CELL + 6, (gz + 2) * brittle.CELL
-    for x in (x0, x0 + 1):
-        for y in (floor + 1, floor + 2):
-            w.set(x, y, z_seam, B.LOG2, 1)
-    yaw = signs(w, x0, floor + 2, z_seam + 1, "s", "Brittlebush III", "CTW", ["rockymine", "Claude (pgmvox)"])
-    STANDS["thin island"] = (x0 + 1.0, floor + 1, z_seam + 3.5, yaw)
+    edge = replace(brittle.EDGE, accent=None)
+    style = replace(brittle.STYLE, body=body, faces={**brittle.STYLE.faces, "edge": edge})
+    piece = World(-brittle.CELL, -brittle.CELL, 2 * brittle.CELL, 2 * brittle.CELL, sy=w.sy)
+    brittle.build(piece, cells, rng=rng(BOARD, "brittle"), dye=OBSERVER_DYE, style=style)
+    for x, y, z in zip(*np.nonzero(piece.ids)):
+        w.set(cx + int(x) + piece.x0, int(y), cz + int(z) + piece.z0, int(piece.ids[x, y, z]), int(piece.dat[x, y, z]))
+    yaw = 180
+    for facing, blocks in POSTS.items():
+        fx, fz = STEP_OF[facing]
+        right = (fz, -fx)
+        for x, z in blocks:
+            w.set(cx + x, floor + 1, cz + z, B.LOG2, 1)
+        x, z = min(blocks, key=lambda c: c[0] * right[0] + c[1] * right[1])
+        got = signs(w, cx + x + fx, floor + 1, cz + z + fz, facing, "Brittlebush III", "CTW",
+                    ["rockymine", "Claude (pgmvox)"])
+        yaw = got if facing == "s" else yaw
+    STANDS["thin island"] = (cx + 0.0, floor + 1, cz + 0.0, yaw)
 
 
 # ---- tree deck: Overgrowth ---------------------------------------------------------------------------------------

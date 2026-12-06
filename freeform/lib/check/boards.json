@@ -131,8 +131,8 @@
  },
  "boards/observer-showcase": {
   "level.json": "6327fec85bb5e22bb22e0477a28f80c5008a0e1776390ec5fe066f2d2c2ea93c",
-  "tiles.json": "e4590c253145455006541a2b44c0681f65aa981c3a0218dbc30c709a88058239",
-  "volume.bin": "2c67f3bb3a7678cd1deb1dee9168d55de25a842b3ea603f3bc4bb398bd81d383"
+  "tiles.json": "22d0114550da258a49fcd9ca158d72e6a75a716cfa66d939a3720a38540b7120",
+  "volume.bin": "558b611fdc15f6b2fb9b10dc253dc0886810cb1fa7e528f6726cff3fc7ec86bc"
  },
  "boards/overgrowth": {
   "level.json": "b4eb3100056e8045aa4d4b341eedf0b2efae8177bf156c522a82440fd9ad66ea",
