@@ -129,6 +129,11 @@
   "tiles.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "volume.bin": "f7fef0fe8377d2c604b4e4526059f69745c9ae80ecfd5fe909c92365cb585a31"
  },
+ "boards/observer-showcase": {
+  "level.json": "6327fec85bb5e22bb22e0477a28f80c5008a0e1776390ec5fe066f2d2c2ea93c",
+  "tiles.json": "6b3af0438bbcbcb1f314d2b0ae9f39e0b843b90bdf9aee73fd1e2c8a4cc04e66",
+  "volume.bin": "68512504669439eafc9e9b37f378121f165f6fc4312b941bfd4f512d1ea80262"
+ },
  "boards/overgrowth": {
   "level.json": "b4eb3100056e8045aa4d4b341eedf0b2efae8177bf156c522a82440fd9ad66ea",
   "tiles.json": "cfe44504f68f65e45fc7a3a4dc153762f62185fa854516f0a9bc5f75f5ecbec1",

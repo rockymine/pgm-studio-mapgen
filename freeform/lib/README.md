@@ -367,6 +367,41 @@ and marks, each framed, before a wall carrying the alphabet and every glyph.
 sections, decks, pillars and marks are the rules'; a style chooses a rim, a course, a frame, a fill. Brittlebush's
 boards lay their hollows by hand (`brittle._under`, `_pillars`), apart from the grammar's deck.
 
+## Observer spawns, six ways
+
+**`boards/observer-showcase/` builds six observer spawns, each for a board of this repository and in that board's
+materials.** The studio's export stands the observer on a bedrock floor six by six; these are what a spawn can be
+instead. Its world is `maps/other/observer_showcase`, the six 52 blocks apart along x, and the build folder's
+`stands.txt` says where each observer stands and which way it looks.
+
+**The signs are the one thing a spawn must carry: a name sign and an authors sign side by side, facing the
+observer.** The name sign reads `===`, the mode in brackets, the map's name and `===`; the authors sign reads
+`made by` and up to three names. `signs()` in `gen.py` sets the pair on whatever wall the specimen offers, the
+authors on the reader's right.
+
+**That pair is the convention of the author's own maps, and what carries it is free.** Of the 134 observer
+spawns on the author's maps in CommunityMaps and PublicMaps, 102 are a small island off the board, 6 to 16 blocks
+across and about 400 blocks at the median; 30 stand on the board or are part of it; two are bedrock. Almost every
+one has a name sign beside a builder sign.
+
+**The islands are of four kinds, and the six specimens copy none of them.** They are a piece cut out of the map, an
+island in the map's style with a landmark on it, an object built in the map's style, or a sculpture of the map's
+theme. Each specimen below takes one of those ideas somewhere the corpus has not, from pieces the library already
+has.
+
+| Specimen | For | What it is | Its signs |
+|---|---|---|---|
+| core sample | Map Snow R8, DTM | a cylinder eleven across and fifteen deep drilled out of a snowfield: snow over dirt over beds of stone, packed ice, gravel and clay dipping east, a spruce on top | on a spruce board at the north rim |
+| lookout | Map Bowl CTW | a masonry tower seven across (`forms.masonry_tower`) on a crag (`forms.tower`), the observer on its roof | on the crown's inner north side, raised a course |
+| name terrace | Riad, KOTF | a red sandstone terrace 35 by 19 with the map's name inlaid in blue and white clay at twice the facade font (`built.facade.LETTERS`), a banded clay root, olives in pots | on the parapet at the north end |
+| arch | Map Hybrid R5, CTW/DTM | a natural arch (`forms.arch`) between two buttresses, the observer at its crown | on a stone post at the crown's north edge |
+| model | Brittlebush III, CTW | the board read off its own world at a sixth of its size, each column the median height of its cell in the cell's commonest block, on a quartz table with a walk round it | on the table's south rim |
+| tree deck | Overgrowth, TDM | a jungle tree on a podzol island, a deck of jungle planks round its trunk under the crown | on the trunk's south face |
+
+**The renders in `renders/` show each specimen from the south-east, and each legend says what its signs read.**
+The renderer draws a sign's board and not its text. `scripts/renders.py <build-dir> <board-dir>` redraws them
+where `MINECRAFT_JAR` names the 1.8.9 client.
+
 ## Storeys and solids
 
 **A plan can have storeys.** `R.storey(1)` is a raster over the same ground, drawn with the same methods, with

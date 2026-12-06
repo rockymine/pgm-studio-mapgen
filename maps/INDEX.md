@@ -287,6 +287,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/drop` | `freeform/lib/examples/drop` | `freeform/lib/examples/drop` |
 | `other/form_gallery` | `form-gallery` | — |
 | `other/grammar_showcase` | `freeform/lib/boards/grammar-showcase` | `freeform/lib/boards/grammar-showcase` |
+| `other/observer_showcase` | `freeform/lib/boards/observer-showcase` | `freeform/lib/boards/observer-showcase` |
 | `other/parts` | `freeform/lib/examples/parts` | `freeform/lib/examples/parts` |
 | `other/sculpture_gallery` | `sculpture-gallery` | — |
 | `other/spikes` | `freeform/lib/examples/spikes` | `freeform/lib/examples/spikes` |
