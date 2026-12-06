@@ -4,7 +4,7 @@ The seven finished maps of branch `claude/dtm-reflection` were written as worlds
 on the build server in this order: design 16 finished, snow, dry, isles, hybrid, CTW, ridge. Nothing was played; the
 author flew, spoke, marked and dug.
 
-**The record.** Voice: `pgm-buildlog/voice/2026-12-03_154818/` (`transcript-full.jsonl`, 372 sentences, and
+**The record.** Voice: `BuildLog/sessions/2026-12-03_154742/` (`transcript-full.jsonl`, 372 sentences, and
 `voice-placed.txt`, each sentence with where the author stood and looked). BuildLog: `BuildServer-1.8/plugins/BuildLog/
 sessions/2026-12-03_154742.jsonl` (14,748 records: 1,365 blocks placed, 1,098 broken, 59 WorldEdit edits). The edited
 worlds stay as they are, as the record of what the author showed. The quotes below are the transcript's, with

@@ -52,7 +52,7 @@ study read 15% over a different mask.
 
 ## The author's walk of design 8 (2026-12-02, 19:08–19:39)
 
-On the finished board. Transcript: `pgm-buildlog/voice/2026-12-02_190829/voice-placed.txt`; edits in the build log
+On the finished board. Transcript: `BuildLog/sessions/2026-12-02_190732/voice-placed.txt`; edits in the build log
 `2026-12-02_190732` (about 790 blocks placed and 710 broken by hand, eight lofts, gold where something is wrong).
 Places are on the board, z 0 the middle, east +x.
 
@@ -120,7 +120,7 @@ difference rose to 2.04). The back-east raise and the undone fixes are not learn
 
 ## The author's walk of design 9, and the lofts the author laid to show how (2026-12-02, 19:57–20:09)
 
-Transcript: `pgm-buildlog/voice/2026-12-02_195733/voice-placed.txt`, 51 sentences; lofts read from the build log
+Transcript: `BuildLog/sessions/2026-12-02_195433/voice-placed.txt`, 51 sentences; lofts read from the build log
 `2026-12-02_195433`. **"Not yet acceptable."**
 
 - **Fixed:** the monument's area; the east side at z 62; the spawn's corner has improved.
@@ -180,7 +180,7 @@ since lofting it means deciding where the mountain ridge runs, and the generated
 
 ## The author's walk of design 10 (2026-12-02, 20:31–20:42)
 
-Transcript: `pgm-buildlog/voice/2026-12-02_203154/voice-placed.txt`, 25 sentences, walked step by step from step 3.
+Transcript: `BuildLog/sessions/2026-12-02_203108/voice-placed.txt`, 25 sentences, walked step by step from step 3.
 
 | step | where | the author |
 |---|---|---|

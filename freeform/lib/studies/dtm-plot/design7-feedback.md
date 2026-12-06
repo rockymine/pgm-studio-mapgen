@@ -56,7 +56,7 @@ server's last save missed most of them, so they were read back from the build lo
 ## The second walk: the reading's flags judged (2026-12-02, 17:57–18:08)
 
 Walked on the finished board with the comparison picture (`renders/design7-steps/seams-mismatch.png`) at hand.
-Transcript: `pgm-buildlog/voice/2026-12-02_175708/voice-placed.txt`, 56 sentences; places below are on the board,
+Transcript: `BuildLog/sessions/2026-12-02_175645/voice-placed.txt`, 56 sentences; places below are on the board,
 z 0 the middle, east +x.
 
 | where | flagged by | the author |

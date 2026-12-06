@@ -1,6 +1,6 @@
 # The author's walk, sorted: themes, what exists, and the order to tackle them
 
-Sources: the walk (`maps-feedback.md`, transcript `pgm-buildlog/voice/2026-12-03_154818/voice-placed.txt`), the
+Sources: the walk (`maps-feedback.md`, transcript `BuildLog/sessions/2026-12-03_154742/voice-placed.txt`), the
 author's summary afterwards, and an inventory of both repositories made for this plan (paths below; `studio/` is
 pgm-studio `origin/main`).
 
