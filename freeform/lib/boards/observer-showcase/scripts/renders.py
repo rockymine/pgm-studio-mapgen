@@ -25,8 +25,8 @@ SHOTS = {
                      "[KOTF] Riad · made by Claude (freeform generator) — on the parapet at the north end"),
     "arch": ("13-arch.png", 16, "Map Hybrid R5: a natural arch between two buttresses, the observer at its crown",
              "[CTW/DTM] Map Hybrid R5 · made by the dtm-plot study — on a stone post at the crown's north edge"),
-    "model": ("14-model.png", 20, "Brittlebush III: the board at a sixth of its size on a table, a walk round it",
-              "[CTW] Brittlebush III · made by rockymine, Claude (pgmvox) — on the table's south rim"),
+    "thin island": ("14-thin-island.png", 10, "Brittlebush III: the board's grammar as thin as its edge, a garden and a keep",
+                    "[CTW] Brittlebush III · made by rockymine, Claude (pgmvox) — on a dark-oak post at the keep's north seam"),
     "tree deck": ("15-tree-deck.png", 10, "Overgrowth: a deck of jungle planks round a jungle tree's trunk, under its crown",
                   "[TDM] Overgrowth · made by Claude (freeform generator, on pgmvox) — on the trunk, south face"),
 }

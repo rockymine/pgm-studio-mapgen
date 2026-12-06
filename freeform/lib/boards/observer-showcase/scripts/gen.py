@@ -11,8 +11,8 @@ No objectives and no match: it is a swatch book.
     name terrace    Riad: a terrace of red sandstone whose floor spells the map's name in tile, read from where the
                     observer stands, over a root of banded clay
     arch            Map Hybrid R5: a natural arch between two rock buttresses, the observer at its crown
-    model           Brittlebush III: the board itself at an eighth of its size on a table, the observer on the walk
-                    round it
+    thin island     Brittlebush III: an island of the board's grammar as thin as its edge, a garden with its birch
+                    and a keep floored in the observers' colour
     tree deck       Overgrowth: a deck of jungle planks round a jungle tree's bare trunk, under its crown, edged in the
                     board's mossy cobble, the signs on the trunk
 
@@ -21,17 +21,17 @@ Each observer stands where `STANDS` says, facing its signs; the world's spawn is
 import math
 import os
 import sys
+from dataclasses import replace
 
 import numpy as np
 
 from pgmvox import B, World, rng
 from pgmvox.built import facade
+from pgmvox.grammar import brittle
 from pgmvox.scenery import forms, trees
 from pgmvox.surface import terrain
 
 BOARD = "observer-showcase"
-HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
 STEP = 52                                       # the specimens stand STEP apart along x
 FLOOR = 40                                      # the height an observer stands about
 STANDS = {}                                     # specimen -> (x, y, z, yaw) where its observer stands
@@ -196,66 +196,32 @@ def arch(cx, cz, w):
     STANDS["arch"] = (cx + 0.5, crown + 1, cz + 1.5, yaw)
 
 
-# ---- model: Brittlebush III ----------------------------------------------------------------------------------------------
-def model(cx, cz, w):
-    """Brittlebush III at a sixth of its size on a table: each six-by-six of the board one column, as high as the
-    board's middle top there over its low ground, in a sixth of the height, topped with the commonest top block
-    in the six-by-six. Where the board is void the table shows through. A walk two wide runs round it, and the
-    signs stand on its south rim."""
-    sys.path.insert(0, os.path.join(REPO, "tools"))
-    import anvil
-    board = anvil.World(os.path.join(REPO, "maps", "ctw", "brittlebush_iii", "region"))
-    cols = board.columns()
-    bx0, _, bz0, bx1, _, bz1 = board.bounds()
-    cell, squash = 6, 6
-    tops = {}
-    for (x, z), runs in cols.items():
-        y, i, d = runs[-1]
-        if i in (B.LEAVES, B.LEAVES2, B.TALLGRASS, B.DOUBLE_PLANT, B.FLOWER, B.DANDELION, B.SNOW_LAYER):
-            solid = [r for r in runs if r[1] not in (B.LEAVES, B.LEAVES2, B.TALLGRASS, B.DOUBLE_PLANT, B.FLOWER,
-                                                      B.DANDELION, B.SNOW_LAYER)]
-            if not solid:
-                continue
-            leafy = i in (B.LEAVES, B.LEAVES2)
-            y, i, d = (y, B.LEAVES, 4) if leafy else solid[-1]
-        tops[(x, z)] = (y, i, d)
-    low = sorted(y for y, _, _ in tops.values())[len(tops) // 10]
-    mx0, mz0 = (bx0 // cell), (bz0 // cell)
-    sx, sz = bx1 // cell - mx0 + 1, bz1 // cell - mz0 + 1
-    table = FLOOR - 3
-    tx0, tz0 = cx - sx // 2, cz - sz // 2
-    walk = [(x, z) for x in range(tx0 - 3, tx0 + sx + 3) for z in range(tz0 - 3, tz0 + sz + 3)]
-    for x, z in walk:
-        inner = tx0 <= x < tx0 + sx and tz0 <= z < tz0 + sz
-        rim = not (tx0 - 2 <= x < tx0 + sx + 2 and tz0 - 2 <= z < tz0 + sz + 2)
-        w.set(x, table, z, *((B.QUARTZ, 0) if inner else (B.STONE, 0)))
-        if rim:
-            w.set(x, table + 1, z, B.DSLAB, 8)
-            w.set(x, table + 2, z, B.SLAB, 0)
-        elif not inner:
-            w.set(x, table + 1, z, B.QUARTZ, 1)
-    for mx in range(sx):
-        for mz in range(sz):
-            group = [tops[(x, z)] for x in range((mx0 + mx) * cell, (mx0 + mx + 1) * cell)
-                     for z in range((mz0 + mz) * cell, (mz0 + mz + 1) * cell) if (x, z) in tops]
-            if len(group) < cell * cell // 3:
-                continue
-            high = sorted(y for y, _, _ in group)[len(group) // 2]
-            block = max({(i, d) for _, i, d in group}, key=lambda k: sum(1 for _, i, d in group if (i, d) == k))
-            h = max(1, 1 + round((high - low) / squash))
-            x, z = tx0 + mx, tz0 + mz
-            for y in range(table + 1, table + h):
-                w.set(x, y, z, B.STONE, 0)
-            w.set(x, table + h, z, *block)
-    root(w, walk, table - 1, lambda k: (B.STONE, 0) if k % 4 else (B.STONE, 6), cone=0.9, seed=5)
-    for x, z in walk:
-        w.set(x, table - 1, z, B.STONE, 0)
-    rim_z = tz0 + sz + 2                        # the south rim: a board of two stone blocks, the signs on its face
-    for x in (cx, cx + 1):
-        w.set(x, table + 2, rim_z, B.STONE, 0)
-        w.set(x, table + 3, rim_z, B.STONE, 6)
-    yaw = signs(w, cx, table + 3, rim_z - 1, "n", "Brittlebush III", "CTW", ["rockymine", "Claude (pgmvox)"])
-    STANDS["model"] = (cx + 1.0, table + 2, rim_z - 2.5, yaw)
+# ---- thin island: Brittlebush III ---------------------------------------------------------------------------------
+OBSERVER_DYE = 3                                # the observers' aqua, in clay
+
+
+def thin_island(cx, cz, w):
+    """An island of Brittlebush's grammar no thicker than its edge: three cells by three, a garden of two rows of
+    cells with its birch and a keep of one row floored for the observers, laid by `brittle.build` over a body of
+    three courses of stone on a dark-oak floor, so the five-course cap and its birch panels are the whole of its side.
+    The signs hang on a dark-oak post at the keep's north seam, facing the garden's way back to the observer."""
+    floor = FLOOR - 1
+    gx, gz = cx // brittle.CELL - 1, cz // brittle.CELL - 2
+    cells = {(gx + i, gz + k): brittle.Cell("flat", floor, section="garden") for i in range(3) for k in range(2)}
+    cells.update({(gx + i, gz + 2): brittle.Cell("keep", floor, section="keep") for i in range(3)})
+
+    def body(w, x, z, h):
+        for y in range(h - 3, h):
+            w.set(x, y, z, B.STONE, 0)
+        w.set(x, h - 4, z, B.PLANKS, 5)
+
+    brittle.build(w, cells, rng=rng(BOARD, "brittle"), dye=OBSERVER_DYE, style=replace(brittle.STYLE, body=body))
+    x0, z_seam = gx * brittle.CELL + 6, (gz + 2) * brittle.CELL
+    for x in (x0, x0 + 1):
+        for y in (floor + 1, floor + 2):
+            w.set(x, y, z_seam, B.LOG2, 1)
+    yaw = signs(w, x0, floor + 2, z_seam + 1, "s", "Brittlebush III", "CTW", ["rockymine", "Claude (pgmvox)"])
+    STANDS["thin island"] = (x0 + 1.0, floor + 1, z_seam + 3.5, yaw)
 
 
 # ---- tree deck: Overgrowth ---------------------------------------------------------------------------------------
@@ -295,7 +261,7 @@ def tree_deck(cx, cz, w):
 
 
 SPECIMENS = [("core sample", core_sample), ("lookout", lookout), ("name terrace", name_terrace), ("arch", arch),
-             ("model", model), ("tree deck", tree_deck)]
+             ("thin island", thin_island), ("tree deck", tree_deck)]
 
 
 def main(build):
