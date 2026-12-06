@@ -26,7 +26,7 @@ SHOTS = {
     "arch": ("13-arch.png", 16, "Map Hybrid R5: a natural arch between two buttresses, the observer at its crown",
              "[CTW/DTM] Map Hybrid R5 · made by the dtm-plot study — on a stone post at the crown's north edge"),
     "thin island": ("14-thin-island.png", 8, "Brittlebush III: the board's grammar as thin as its edge, ten by ten round the middle",
-                    "[CTW] Brittlebush III · made by rockymine, Claude (pgmvox) — on a dark-oak block on each side"),
+                    "[CTW] Brittlebush III · made by rockymine, Claude (pgmvox) — on a dark-oak holder toward each of the four teams"),
     "tree deck": ("15-tree-deck.png", 10, "Overgrowth: a deck of jungle planks round a jungle tree's trunk, under its crown",
                   "[TDM] Overgrowth · made by Claude (freeform generator, on pgmvox) — on the trunk, south face"),
 }

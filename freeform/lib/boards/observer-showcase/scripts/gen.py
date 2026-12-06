@@ -198,18 +198,17 @@ def arch(cx, cz, w):
 
 # ---- thin island: Brittlebush III ---------------------------------------------------------------------------------
 OBSERVER_DYE = 3                                # the observers' aqua, in clay
-POSTS = {"s": ((-1, -4), (0, -4)), "n": ((-1, 3), (0, 3)), "e": ((-4, -1), (-4, 0)), "w": ((3, -1), (3, 0))}
-# a sign block's two columns from the middle, by the way its signs face: inward, one in from the rim
+POSTS = {"s": ((-1, -3), (0, -3)), "n": ((-1, 2), (0, 2)), "e": ((-3, -1), (-3, 0)), "w": ((2, -1), (2, 0))}
+# a holder's two columns from the middle, by the way its signs face: the pad, a row for the signs, the holder
 
 
 def thin_island(cx, cz, w):
-    """An island of Brittlebush's grammar no thicker than its edge, two cells by two round the middle of a board as
-    an observer spawn stands on a mirror line or in a four-team board's middle: a keep floored in the observers'
-    clay, laid by `brittle.build` over a body of three courses of stone on a dark-oak floor, its edge the plain
-    five-course cap all round, since a side two cells long has no middle for a birch panel. A dark-oak block two wide
-    lies one in from the rim at the middle of each side with the two signs on its inner face at the floor's height
-    plus one, so the island looks the same from every side and the observer, standing on the middle, reads the signs
-    whichever way it faces."""
+    """An island of Brittlebush's grammar no thicker than its edge, two cells by two round the middle of the board,
+    where a four-team board's observers spawn: a keep floored in the observers' clay, laid by `brittle.build` over a body of three courses of stone on a dark-oak floor, its edge the plain
+    five-course cap all round, since a side two cells long has no middle for a birch panel. The observer stands on the
+    middle of a two-by-two pad; beyond a row on each side, where the two signs hang at the floor plus one, stands a
+    dark-oak holder two wide. Brittlebush III has four teams, so it has a holder toward each and looks the same from
+    every side."""
     floor = FLOOR - 1
     cells = {(i, k): brittle.Cell("keep", floor, section="keep") for i in (-1, 0) for k in (-1, 0)}
 
