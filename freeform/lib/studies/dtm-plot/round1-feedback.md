@@ -1,7 +1,7 @@
 # DTM plot, round 1 — the author's walk-through (2026-12-01, 16:19–17:29)
 
 The author walked the four round-1 layouts (`renders/round1/`) on the build server, talking throughout and
-reshaping each plot by hand. The transcript is `pgm-buildlog/voice/2026-12-01_161820/transcript.jsonl`, and
+reshaping each plot by hand. The transcript is `BuildLog/sessions/2026-12-01_161749/transcript.jsonl`, and
 the edits are in BuildLog session `2026-12-01_161749`, plus the one after 16:37. WorldEdit edits between
 16:24 and 16:37 were not logged; the plugin had been swapped under the running server. FAWE's history still
 holds them. The edited plots are read back in `renders/round2/` by `scripts/readback.py`.

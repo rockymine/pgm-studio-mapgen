@@ -1,7 +1,7 @@
 # Landscape layout G — the author's rulings
 
 Walked on 2026-12-02, 01:55–02:10, in `dtm-plot-landscape`. Sources: the transcript
-`pgm-buildlog/voice/2026-12-02_015550/voice-placed.txt` (67 sentences, each with where the author stood), the
+`BuildLog/sessions/2026-12-02_015405/voice-placed.txt` (67 sentences, each with where the author stood), the
 session's build log, and the author's message after. The recording, the server and the proxy were stopped at 02:10
 by Claude Code for low memory, while the author was at the main road's wooden bridge; the author had made most
 points by then. In the world the author marked faults in wool (lime: path artefacts, light blue: rims, diamond: a
