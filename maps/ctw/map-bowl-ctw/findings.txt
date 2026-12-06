@@ -1,0 +1,17 @@
+map-bowl-ctw, built by the studio's export from the stored layout and intent
+
+What the export answered on Pgm-Warnings: 6 ED5 GS1 SK8 SP9 WL15 WX14
+
+The ground, stage by stage (GS1, GS2, GS3): 1
+  [Complaint] GS1 stage 'shape orange-road' cuts 22 columns of the ground stage 'shape spawn-road' laid, which it does not read, first at (-13, -87) over courses 15 to 15
+
+The layout and the intent (GET findings): 3
+  [Complaint] SP9 spawn 'spawn-red' has 8 blocks of ground ahead of its -z door, less than 15 blocks
+  [Complaint] WL15 wool 'wool-red-orange' has 1.25 times the walking distance from the spawn that wool 'wool-red-red' has, more than 1.22 times
+  [Complaint] SK8 the layout has no palettes, no terraform and no props
+
+The map document (GET preflight): 1
+  [Complaint] ED5 the include 'gapple-kill-reward' is referenced and its body is not in the studio
+
+What the build could not raise as authored (POST sketch/columns warnings): 1
+  [Complaint] WX14 2 spawn rooms have no house of their own (roomStyles.spawn)

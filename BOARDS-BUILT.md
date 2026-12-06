@@ -877,6 +877,18 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 | 55 | x 28..34, z 73..81 | (29, 73) | 23 | 37 | the second house east of the main road |
 | 41 | x 6..12, z 51..57 | (7, 56) | 20 | 25 | a stone and cobblestone boulder south of the defenders' flat place; the studio stands at pgmvox's bare ground under it |
 
+### A capture board laid the hybrid board's way, with no composed board under it (2026-12-06)
+
+**One board, composed by hand and laid the way the hybrid board r5 is laid: one land mesh on the outline, places for what must be level, crests and roads for the rest.** `specs/map-bowl-ctw/build-spec.py` drives the HTTP API of a local studio: it stores the land, the middle island and the covered lane's two enclosing polygons, writes the places, and has the studio take the flats, the two roads and the six crests over as shapes. No step lays a slab of a set thickness, so every column between the places is the mesh's.
+
+**It asks whether the method holds for a capture board, where the composer's boxes each set a flat surface of their own.** The spawn, the front strip and the open wool room are flat places; the approach wall has a crest at the lane's height in front of it and one behind it; the outline's points rise from the front toward the sides and the back, so the hub is lowest in its middle.
+
+**The findings the build raised are beside the world, in `maps/ctw/map-bowl-ctw/findings.txt`.** The pictures are in `specs/map-bowl-ctw/renders/`, one view an image, each with its legend and a compass: the red half from the south-west, the height plan, a section along the covered lane, its mouth and the open lane.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `map-bowl-ctw` | ctw | Opus 5.5 | **A 128 by 324 board under a half turn, two wools a team: a hub at y 14-15 that rises to y 17-24 at its sides, a front level at y 13 for bridging, the spawn on a flat at y 17 in an arm whose ground rises to y 21 behind it, an open lane west to the orange wool at y 14 with its wall across the whole lane, and a lane under a hill to the red wool.** The covered lane's floor is at y 9, its roof at y 22-24 and the land over it at y 25-31; it is entered down a trench and a 12-wide flight from the hub at y 13. Each spawn walks to its own two wools in 98-99 and 110-111 blocks, placing nothing on the covered lane and 2-3 blocks over the wall. The open lane is 1.25 times the covered one from the spawn, over the 1.22 `WL15` allows. The ground reads 97.5% walked; 150 steps are scrambled and 272 are barriers, most of them the trench's cheeks and the hill's face over the mouth. The surface between the places climbs in single-block terraces, and the island's outer faces are sheer walls up to 31 high where the bowl meets the void |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

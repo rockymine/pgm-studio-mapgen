@@ -55,6 +55,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/lodestar_yard` | `opus5-lodestar` | `specs/archive/opus5-lodestar` |
 | `ctw/longstrand` | `opus5-longstrand` | `specs/opus5-longstrand` |
 | `ctw/lymedown` | `opus55-lymedown` | `specs/opus55-lymedown` |
+| `ctw/map-bowl-ctw` | `map-bowl-ctw` | `specs/map-bowl-ctw` |
 | `ctw/marlstone_steps` | `marlstone-steps` | `specs/archive/marlstone-steps` |
 | `ctw/medlock_drift` | `opus5-medlock-drift` | `specs/opus5-medlock-drift` |
 | `ctw/millbank` | `opus55-millbank` | `specs/opus55-millbank` |

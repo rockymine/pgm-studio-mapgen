@@ -1,0 +1,1394 @@
+{
+ "setup": {
+  "mirror_mode": "rot_180",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  },
+  "bbox": {
+   "min_x": -80,
+   "max_x": 80,
+   "min_z": -180,
+   "max_z": 180
+  }
+ },
+ "roomStyles": {
+  "wool": {
+   "wall": {
+    "extent": 6,
+    "stack": {
+     "ending": "hold",
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 7,
+        "data": 0
+       },
+       "thickness": 3
+      },
+      {
+       "material": {
+        "kind": "teamTint",
+        "blockId": 35,
+        "neutral": {
+         "kind": "solid",
+         "id": 7,
+         "data": 0
+        }
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 7,
+        "data": 0
+       },
+       "thickness": 2
+      }
+     ]
+    }
+   },
+   "foundation": {
+    "plate": {
+     "extent": 1,
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 7,
+         "data": 0
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    },
+    "footing": null
+   },
+   "roof": {
+    "form": "flat",
+    "overhang": 0,
+    "hole": false,
+    "body": {
+     "kind": "solid",
+     "id": 7,
+     "data": 0
+    },
+    "verge": {
+     "kind": "solid",
+     "id": 7,
+     "data": 0
+    }
+   },
+   "post": null,
+   "head": null,
+   "windows": {
+    "form": "none"
+   },
+   "storeys": [],
+   "porch": null,
+   "front": null,
+   "beams": {
+    "block": -1,
+    "data": 0,
+    "reach": 1,
+    "any": false
+   },
+   "doorway": {
+    "door": "stainedGlassPane",
+    "height": 3
+   }
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "vertices": [
+       [
+        -28,
+        30
+       ],
+       [
+        28,
+        30
+       ],
+       [
+        28,
+        60
+       ],
+       [
+        32,
+        60
+       ],
+       [
+        32,
+        80
+       ],
+       [
+        62,
+        80
+       ],
+       [
+        62,
+        104
+       ],
+       [
+        32,
+        104
+       ],
+       [
+        32,
+        118
+       ],
+       [
+        16,
+        118
+       ],
+       [
+        16,
+        162
+       ],
+       [
+        -10,
+        162
+       ],
+       [
+        -10,
+        118
+       ],
+       [
+        -32,
+        118
+       ],
+       [
+        -32,
+        102
+       ],
+       [
+        -64,
+        102
+       ],
+       [
+        -64,
+        82
+       ],
+       [
+        -32,
+        82
+       ],
+       [
+        -32,
+        60
+       ],
+       [
+        -28,
+        60
+       ]
+      ],
+      "points": [
+       [
+        -28.0,
+        26.0,
+        13.0
+       ],
+       [
+        -22.91,
+        26.0,
+        13.0
+       ],
+       [
+        -17.82,
+        26.0,
+        13.0
+       ],
+       [
+        -12.73,
+        26.0,
+        13.0
+       ],
+       [
+        -7.64,
+        26.0,
+        13.0
+       ],
+       [
+        -2.55,
+        26.0,
+        13.0
+       ],
+       [
+        2.55,
+        26.0,
+        13.0
+       ],
+       [
+        7.64,
+        26.0,
+        13.0
+       ],
+       [
+        12.73,
+        26.0,
+        13.0
+       ],
+       [
+        17.82,
+        26.0,
+        13.0
+       ],
+       [
+        22.91,
+        26.0,
+        13.0
+       ],
+       [
+        32.0,
+        30.0,
+        13.0
+       ],
+       [
+        32.0,
+        35.0,
+        13.67
+       ],
+       [
+        32.0,
+        40.0,
+        14.33
+       ],
+       [
+        32.0,
+        45.0,
+        15.0
+       ],
+       [
+        32.0,
+        50.0,
+        15.67
+       ],
+       [
+        32.0,
+        55.0,
+        16.33
+       ],
+       [
+        28.0,
+        56.0,
+        17.0
+       ],
+       [
+        36.0,
+        60.0,
+        19.0
+       ],
+       [
+        36.0,
+        65.0,
+        19.5
+       ],
+       [
+        36.0,
+        70.0,
+        20.0
+       ],
+       [
+        36.0,
+        75.0,
+        20.5
+       ],
+       [
+        32.0,
+        76.0,
+        21.0
+       ],
+       [
+        37.0,
+        76.0,
+        21.33
+       ],
+       [
+        42.0,
+        76.0,
+        21.67
+       ],
+       [
+        47.0,
+        76.0,
+        22.0
+       ],
+       [
+        52.0,
+        76.0,
+        22.33
+       ],
+       [
+        57.0,
+        76.0,
+        22.67
+       ],
+       [
+        66.0,
+        80.0,
+        23.0
+       ],
+       [
+        66.0,
+        84.8,
+        23.0
+       ],
+       [
+        66.0,
+        89.6,
+        23.0
+       ],
+       [
+        66.0,
+        94.4,
+        23.0
+       ],
+       [
+        66.0,
+        99.2,
+        23.0
+       ],
+       [
+        62.0,
+        108.0,
+        23.0
+       ],
+       [
+        57.0,
+        108.0,
+        23.0
+       ],
+       [
+        52.0,
+        108.0,
+        23.0
+       ],
+       [
+        47.0,
+        108.0,
+        23.0
+       ],
+       [
+        42.0,
+        108.0,
+        23.0
+       ],
+       [
+        37.0,
+        108.0,
+        23.0
+       ],
+       [
+        36.0,
+        104.0,
+        23.0
+       ],
+       [
+        36.0,
+        108.67,
+        23.67
+       ],
+       [
+        36.0,
+        113.33,
+        24.33
+       ],
+       [
+        32.0,
+        122.0,
+        25.0
+       ],
+       [
+        26.67,
+        122.0,
+        25.67
+       ],
+       [
+        21.33,
+        122.0,
+        26.33
+       ],
+       [
+        20.0,
+        118.0,
+        27.0
+       ],
+       [
+        20.0,
+        122.89,
+        27.44
+       ],
+       [
+        20.0,
+        127.78,
+        27.89
+       ],
+       [
+        20.0,
+        132.67,
+        28.33
+       ],
+       [
+        20.0,
+        137.56,
+        28.78
+       ],
+       [
+        20.0,
+        142.44,
+        29.22
+       ],
+       [
+        20.0,
+        147.33,
+        29.67
+       ],
+       [
+        20.0,
+        152.22,
+        30.11
+       ],
+       [
+        20.0,
+        157.11,
+        30.56
+       ],
+       [
+        16.0,
+        166.0,
+        31.0
+       ],
+       [
+        10.8,
+        166.0,
+        31.0
+       ],
+       [
+        5.6,
+        166.0,
+        31.0
+       ],
+       [
+        0.4,
+        166.0,
+        31.0
+       ],
+       [
+        -4.8,
+        166.0,
+        31.0
+       ],
+       [
+        -14.0,
+        162.0,
+        31.0
+       ],
+       [
+        -14.0,
+        157.11,
+        30.56
+       ],
+       [
+        -14.0,
+        152.22,
+        30.11
+       ],
+       [
+        -14.0,
+        147.33,
+        29.67
+       ],
+       [
+        -14.0,
+        142.44,
+        29.22
+       ],
+       [
+        -14.0,
+        137.56,
+        28.78
+       ],
+       [
+        -14.0,
+        132.67,
+        28.33
+       ],
+       [
+        -14.0,
+        127.78,
+        27.89
+       ],
+       [
+        -14.0,
+        122.89,
+        27.44
+       ],
+       [
+        -10.0,
+        122.0,
+        27.0
+       ],
+       [
+        -15.5,
+        122.0,
+        26.5
+       ],
+       [
+        -21.0,
+        122.0,
+        26.0
+       ],
+       [
+        -26.5,
+        122.0,
+        25.5
+       ],
+       [
+        -36.0,
+        118.0,
+        25.0
+       ],
+       [
+        -36.0,
+        112.67,
+        24.33
+       ],
+       [
+        -36.0,
+        107.33,
+        23.67
+       ],
+       [
+        -32.0,
+        106.0,
+        23.0
+       ],
+       [
+        -37.33,
+        106.0,
+        22.83
+       ],
+       [
+        -42.67,
+        106.0,
+        22.67
+       ],
+       [
+        -48.0,
+        106.0,
+        22.5
+       ],
+       [
+        -53.33,
+        106.0,
+        22.33
+       ],
+       [
+        -58.67,
+        106.0,
+        22.17
+       ],
+       [
+        -68.0,
+        102.0,
+        22.0
+       ],
+       [
+        -68.0,
+        97.0,
+        21.75
+       ],
+       [
+        -68.0,
+        92.0,
+        21.5
+       ],
+       [
+        -68.0,
+        87.0,
+        21.25
+       ],
+       [
+        -64.0,
+        78.0,
+        21.0
+       ],
+       [
+        -58.67,
+        78.0,
+        21.0
+       ],
+       [
+        -53.33,
+        78.0,
+        21.0
+       ],
+       [
+        -48.0,
+        78.0,
+        21.0
+       ],
+       [
+        -42.67,
+        78.0,
+        21.0
+       ],
+       [
+        -37.33,
+        78.0,
+        21.0
+       ],
+       [
+        -36.0,
+        82.0,
+        21.0
+       ],
+       [
+        -36.0,
+        76.5,
+        20.5
+       ],
+       [
+        -36.0,
+        71.0,
+        20.0
+       ],
+       [
+        -36.0,
+        65.5,
+        19.5
+       ],
+       [
+        -32.0,
+        56.0,
+        19.0
+       ],
+       [
+        -32.0,
+        60.0,
+        17.0
+       ],
+       [
+        -32.0,
+        55.0,
+        16.33
+       ],
+       [
+        -32.0,
+        50.0,
+        15.67
+       ],
+       [
+        -32.0,
+        45.0,
+        15.0
+       ],
+       [
+        -32.0,
+        40.0,
+        14.33
+       ],
+       [
+        -32.0,
+        35.0,
+        13.67
+       ]
+      ]
+     },
+     {
+      "id": "mid",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "vertices": [
+       [
+        -14,
+        -14
+       ],
+       [
+        14,
+        -14
+       ],
+       [
+        14,
+        14
+       ],
+       [
+        -14,
+        14
+       ]
+      ]
+     },
+     {
+      "id": "lane",
+      "type": "polygon",
+      "operation": "enclose",
+      "floor": 0,
+      "height": 9,
+      "vertices": [
+       [
+        -3,
+        118
+       ],
+       [
+        9,
+        118
+       ],
+       [
+        9,
+        146
+       ],
+       [
+        -3,
+        146
+       ]
+      ],
+      "entries": [
+       {
+        "edge": 0,
+        "width": 12,
+        "rise": 4
+       }
+      ]
+     },
+     {
+      "id": "lane-room",
+      "type": "polygon",
+      "operation": "enclose",
+      "floor": 0,
+      "height": 9,
+      "vertices": [
+       [
+        -3,
+        146
+       ],
+       [
+        9,
+        146
+       ],
+       [
+        9,
+        158
+       ],
+       [
+        -3,
+        158
+       ]
+      ],
+      "clearance": 6,
+      "no_void": [
+       [
+        [
+         -12,
+         146
+        ],
+        [
+         18,
+         146
+        ],
+        [
+         18,
+         167
+        ],
+        [
+         -12,
+         167
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "spawn-flat",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        56,
+        92.5
+       ],
+       [
+        55,
+        96.25
+       ],
+       [
+        52.25,
+        99
+       ],
+       [
+        48.5,
+        100
+       ],
+       [
+        44.75,
+        99
+       ],
+       [
+        42,
+        96.25
+       ],
+       [
+        41,
+        92.5
+       ],
+       [
+        42,
+        88.75
+       ],
+       [
+        44.75,
+        86
+       ],
+       [
+        48.5,
+        85
+       ],
+       [
+        52.25,
+        86
+       ],
+       [
+        55,
+        88.75
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 17
+     },
+     {
+      "id": "front-flat",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        -24,
+        30
+       ],
+       [
+        24,
+        30
+       ],
+       [
+        24,
+        38
+       ],
+       [
+        -24,
+        38
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 13
+     },
+     {
+      "id": "orange-room-flat",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        -63,
+        84
+       ],
+       [
+        -48,
+        84
+       ],
+       [
+        -48,
+        100
+       ],
+       [
+        -63,
+        100
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 14
+     },
+     {
+      "id": "spawn-road",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        40.5,
+        92.5
+       ],
+       [
+        30.5,
+        90.5
+       ],
+       [
+        20.5,
+        86.5
+       ],
+       [
+        10.5,
+        76.5
+       ],
+       [
+        4.5,
+        62.5
+       ],
+       [
+        0.5,
+        46.5
+       ],
+       [
+        0.5,
+        36.5
+       ]
+      ],
+      "radius": 1.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       17,
+       16,
+       15,
+       14,
+       13,
+       13,
+       13
+      ],
+      "stroke_seed": 11,
+      "sides": {
+       "left": {
+        "setback": [
+         3,
+         5
+        ],
+        "rise": [
+         0,
+         2
+        ]
+       },
+       "right": {
+        "setback": [
+         3,
+         5
+        ],
+        "rise": [
+         0,
+         2
+        ]
+       }
+      }
+     },
+     {
+      "id": "orange-road",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        10.5,
+        80.5
+       ],
+       [
+        -6.5,
+        86.5
+       ],
+       [
+        -24.5,
+        91.5
+       ],
+       [
+        -48.5,
+        91.5
+       ]
+      ],
+      "radius": 2.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       14,
+       14,
+       14,
+       14
+      ],
+      "stroke_seed": 11,
+      "sides": {
+       "left": {
+        "setback": [
+         3,
+         5
+        ],
+        "rise": [
+         0,
+         2
+        ]
+       },
+       "right": {
+        "setback": [
+         3,
+         5
+        ],
+        "rise": [
+         0,
+         2
+        ]
+       }
+      }
+     },
+     {
+      "id": "wall-front",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        -37.5,
+        84.5
+       ],
+       [
+        -37.5,
+        91.5
+       ],
+       [
+        -37.5,
+        99.5
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       15,
+       14,
+       15
+      ]
+     },
+     {
+      "id": "wall-back",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        -44.5,
+        84.5
+       ],
+       [
+        -44.5,
+        91.5
+       ],
+       [
+        -44.5,
+        99.5
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       15,
+       14,
+       15
+      ]
+     },
+     {
+      "id": "hub-hill",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        -22.5,
+        62.5
+       ],
+       [
+        -17.5,
+        70.5
+       ],
+       [
+        -20.5,
+        78.5
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       17,
+       20,
+       18
+      ]
+     },
+     {
+      "id": "hall-face",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        -8.5,
+        120.5
+       ],
+       [
+        2.5,
+        121.5
+       ],
+       [
+        14.5,
+        120.5
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       26,
+       27,
+       26
+      ]
+     },
+     {
+      "id": "hall-ridge",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        2.5,
+        126.5
+       ],
+       [
+        2.5,
+        140.5
+       ],
+       [
+        2.5,
+        156.5
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       28,
+       30,
+       32
+      ]
+     },
+     {
+      "id": "spawn-shoulder",
+      "operation": "add",
+      "type": "polyline",
+      "vertices": [
+       [
+        28.5,
+        104.5
+       ],
+       [
+        22.5,
+        110.5
+       ]
+      ],
+      "radius": 0.5,
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       22,
+       21
+      ]
+     },
+     {
+      "id": "spawn-red",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 44,
+      "min_z": 88,
+      "max_x": 52,
+      "max_z": 96,
+      "role": "spawn",
+      "color": "red"
+     },
+     {
+      "id": "spawn-red-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 45,
+      "min_z": 89,
+      "max_x": 51,
+      "max_z": 95,
+      "role": "building",
+      "color": "red"
+     },
+     {
+      "id": "spawn-blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -53,
+      "min_z": -97,
+      "max_x": -45,
+      "max_z": -89,
+      "role": "spawn",
+      "color": "blue"
+     },
+     {
+      "id": "spawn-blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -52,
+      "min_z": -96,
+      "max_x": -46,
+      "max_z": -90,
+      "role": "building",
+      "color": "blue"
+     },
+     {
+      "id": "wool-red-red",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -3,
+      "min_z": 146,
+      "max_x": 9,
+      "max_z": 158,
+      "role": "woolRoom",
+      "color": "red"
+     },
+     {
+      "id": "wool-red-red-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -3,
+      "min_z": 146,
+      "max_x": 9,
+      "max_z": 158,
+      "role": "building",
+      "color": "red"
+     },
+     {
+      "id": "wool-red-orange",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -62,
+      "min_z": 86,
+      "max_x": -52,
+      "max_z": 98,
+      "role": "woolRoom",
+      "color": "orange"
+     },
+     {
+      "id": "wool-red-orange-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -62,
+      "min_z": 86,
+      "max_x": -52,
+      "max_z": 98,
+      "role": "building",
+      "color": "orange"
+     },
+     {
+      "id": "wool-blue-blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -9,
+      "min_z": -158,
+      "max_x": 3,
+      "max_z": -146,
+      "role": "woolRoom",
+      "color": "blue"
+     },
+     {
+      "id": "wool-blue-blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -9,
+      "min_z": -158,
+      "max_x": 3,
+      "max_z": -146,
+      "role": "building",
+      "color": "blue"
+     },
+     {
+      "id": "wool-blue-light_blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 52,
+      "min_z": -98,
+      "max_x": 62,
+      "max_z": -86,
+      "role": "woolRoom",
+      "color": "light_blue"
+     },
+     {
+      "id": "wool-blue-light_blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 52,
+      "min_z": -98,
+      "max_x": 62,
+      "max_z": -86,
+      "role": "building",
+      "color": "light_blue"
+     }
+    ],
+    "groups": [
+     {
+      "id": "half",
+      "name": "the drawn half",
+      "mirrors": true,
+      "shapeIds": [
+       "land",
+       "mid",
+       "lane",
+       "lane-room",
+       "spawn-flat",
+       "front-flat",
+       "orange-room-flat",
+       "spawn-road",
+       "orange-road",
+       "wall-front",
+       "wall-back",
+       "hub-hill",
+       "hall-face",
+       "hall-ridge",
+       "spawn-shoulder"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

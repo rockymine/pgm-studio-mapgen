@@ -1,0 +1,400 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 0
+   },
+   "team": "red",
+   "yaw": 152,
+   "iron": [],
+   "point": {
+    "x": 48,
+    "y": 17,
+    "z": 92
+   },
+   "protection": [
+    {
+     "minX": 44,
+     "minZ": 88,
+     "maxX": 52,
+     "maxZ": 96
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 1
+   },
+   "team": "blue",
+   "yaw": -28,
+   "iron": [],
+   "point": {
+    "x": -49,
+    "y": 17,
+    "z": -93
+   },
+   "protection": [
+    {
+     "minX": -53,
+     "minZ": -97,
+     "maxX": -45,
+     "maxZ": -89
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 60,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "wools": [
+  {
+   "id": "wool-red-red",
+   "stamp": {
+    "kind": "wool",
+    "unit": "red",
+    "image": 0
+   },
+   "owner": "red",
+   "color": "red",
+   "layer": "enclosure lane",
+   "reflected": false,
+   "protection": [
+    {
+     "minX": -3,
+     "minZ": 146,
+     "maxX": 9,
+     "maxZ": 158
+    }
+   ],
+   "spawn": {
+    "x": 2.5,
+    "y": 9,
+    "z": 154.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "-z"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -3,
+        146
+       ],
+       [
+        8,
+        157
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wool-red-orange",
+   "stamp": {
+    "kind": "wool",
+    "unit": "orange",
+    "image": 0
+   },
+   "owner": "red",
+   "color": "orange",
+   "layer": null,
+   "reflected": false,
+   "protection": [
+    {
+     "minX": -62,
+     "minZ": 86,
+     "maxX": -52,
+     "maxZ": 98
+    }
+   ],
+   "spawn": {
+    "x": -58.5,
+    "y": 14,
+    "z": 91.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "+x"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -62,
+        86
+       ],
+       [
+        -53,
+        97
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wool-blue-blue",
+   "stamp": {
+    "kind": "wool",
+    "unit": "blue",
+    "image": 1
+   },
+   "owner": "blue",
+   "color": "blue",
+   "layer": "enclosure lane",
+   "reflected": false,
+   "protection": [
+    {
+     "minX": -9,
+     "minZ": -158,
+     "maxX": 3,
+     "maxZ": -146
+    }
+   ],
+   "spawn": {
+    "x": -2.5,
+    "y": 9,
+    "z": -154.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "+z"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -9,
+        -158
+       ],
+       [
+        2,
+        -147
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "stamp": {
+    "kind": "wool",
+    "unit": "light_blue",
+    "image": 1
+   },
+   "owner": "blue",
+   "color": "light_blue",
+   "layer": null,
+   "reflected": false,
+   "protection": [
+    {
+     "minX": 52,
+     "minZ": -98,
+     "maxX": 62,
+     "maxZ": -86
+    }
+   ],
+   "spawn": {
+    "x": 58.5,
+    "y": 14,
+    "z": -91.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "-x"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        52,
+        -98
+       ],
+       [
+        61,
+        -87
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "build": {
+  "areas": [
+   {
+    "minX": -28,
+    "minZ": -30,
+    "maxX": 28,
+    "maxZ": 30
+   }
+  ],
+  "holes": []
+ },
+ "structures": {
+  "walls": [
+   {
+    "id": "wall-1",
+    "points": [
+     [
+      -41,
+      82
+     ],
+     [
+      -41,
+      102
+     ]
+    ],
+    "topY": 16,
+    "stamp": {
+     "kind": "wall",
+     "unit": "1",
+     "image": 0
+    }
+   },
+   {
+    "id": "wall-2",
+    "points": [
+     [
+      40,
+      -83
+     ],
+     [
+      40,
+      -103
+     ]
+    ],
+    "topY": 16,
+    "stamp": {
+     "kind": "wall",
+     "unit": "1",
+     "image": 1
+    }
+   }
+  ],
+  "chests": [
+   {
+    "id": "chest-0",
+    "x": -40,
+    "z": 89,
+    "facing": "+x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 0
+    }
+   },
+   {
+    "id": "chest-1",
+    "x": -40,
+    "z": 95,
+    "facing": "+x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-1",
+     "image": 0
+    }
+   },
+   {
+    "id": "chest-b0",
+    "x": 39,
+    "z": -90,
+    "facing": "-x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 1
+    }
+   },
+   {
+    "id": "chest-b1",
+    "x": 39,
+    "z": -96,
+    "facing": "-x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-1",
+     "image": 1
+    }
+   }
+  ],
+  "redstoneLines": [
+   {
+    "x1": -52,
+    "z1": 89,
+    "x2": -52,
+    "z2": 94,
+    "stamp": {
+     "kind": "redstoneline",
+     "unit": "1",
+     "image": 0
+    }
+   },
+   {
+    "x1": 51,
+    "z1": -90,
+    "x2": 51,
+    "z2": -95,
+    "stamp": {
+     "kind": "redstoneline",
+     "unit": "1",
+     "image": 1
+    }
+   }
+  ],
+  "ironCubes": []
+ },
+ "gamemodes": [
+  "ctw"
+ ],
+ "meta": {
+  "name": "Map Bowl CTW",
+  "created": "2026-12-06",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ }
+}

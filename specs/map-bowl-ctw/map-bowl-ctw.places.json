@@ -1,0 +1,334 @@
+{
+ "verdict": "approved",
+ "area": [
+  -70,
+  -167,
+  70,
+  167
+ ],
+ "places": [
+  {
+   "id": "spawn",
+   "name": "The spawn",
+   "shape": "point",
+   "points": [
+    [
+     48.5,
+     92.5,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "spawn-flat",
+   "name": "The spawn's level",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 16,
+   "points": [
+    [
+     56.0,
+     92.5
+    ],
+    [
+     55.0,
+     96.25
+    ],
+    [
+     52.25,
+     99.0
+    ],
+    [
+     48.5,
+     100.0
+    ],
+    [
+     44.75,
+     99.0
+    ],
+    [
+     42.0,
+     96.25
+    ],
+    [
+     41.0,
+     92.5
+    ],
+    [
+     42.0,
+     88.75
+    ],
+    [
+     44.75,
+     86.0
+    ],
+    [
+     48.5,
+     85.0
+    ],
+    [
+     52.25,
+     86.0
+    ],
+    [
+     55.0,
+     88.75
+    ]
+   ]
+  },
+  {
+   "id": "front-flat",
+   "name": "The front, level for bridging",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 12,
+   "points": [
+    [
+     -24,
+     30
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     38
+    ],
+    [
+     -24,
+     38
+    ]
+   ]
+  },
+  {
+   "id": "orange-room-flat",
+   "name": "The orange room's floor and apron",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 13,
+   "points": [
+    [
+     -63,
+     84
+    ],
+    [
+     -48,
+     84
+    ],
+    [
+     -48,
+     100
+    ],
+    [
+     -63,
+     100
+    ]
+   ]
+  },
+  {
+   "id": "spawn-road",
+   "name": "From the spawn to the front",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     40.5,
+     92.5,
+     16
+    ],
+    [
+     30.5,
+     90.5,
+     15
+    ],
+    [
+     20.5,
+     86.5,
+     14
+    ],
+    [
+     10.5,
+     76.5,
+     13
+    ],
+    [
+     4.5,
+     62.5,
+     12
+    ],
+    [
+     0.5,
+     46.5,
+     12
+    ],
+    [
+     0.5,
+     36.5,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "orange-road",
+   "name": "The open lane to the orange wool",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     10.5,
+     80.5,
+     13
+    ],
+    [
+     -6.5,
+     86.5,
+     13
+    ],
+    [
+     -24.5,
+     91.5,
+     13
+    ],
+    [
+     -48.5,
+     91.5,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "wall-front",
+   "name": "In front of the orange lane's wall",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -37.5,
+     84.5,
+     14
+    ],
+    [
+     -37.5,
+     91.5,
+     13
+    ],
+    [
+     -37.5,
+     99.5,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "wall-back",
+   "name": "Behind the orange lane's wall",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -44.5,
+     84.5,
+     14
+    ],
+    [
+     -44.5,
+     91.5,
+     13
+    ],
+    [
+     -44.5,
+     99.5,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "hub-hill",
+   "name": "The hill west of the road",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -22.5,
+     62.5,
+     16
+    ],
+    [
+     -17.5,
+     70.5,
+     19
+    ],
+    [
+     -20.5,
+     78.5,
+     17
+    ]
+   ]
+  },
+  {
+   "id": "hall-face",
+   "name": "The hill's face over the covered lane's mouth",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -8.5,
+     120.5,
+     25
+    ],
+    [
+     2.5,
+     121.5,
+     26
+    ],
+    [
+     14.5,
+     120.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "hall-ridge",
+   "name": "The ridge over the covered lane",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     2.5,
+     126.5,
+     27
+    ],
+    [
+     2.5,
+     140.5,
+     29
+    ],
+    [
+     2.5,
+     156.5,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "spawn-shoulder",
+   "name": "The shoulder between the spawn and the hub",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     28.5,
+     104.5,
+     21
+    ],
+    [
+     22.5,
+     110.5,
+     20
+    ]
+   ]
+  }
+ ]
+}
