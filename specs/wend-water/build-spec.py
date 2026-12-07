@@ -6,7 +6,8 @@ middle is a river valley, laid from roads, lofts, crests and one mesh, with the 
 
 The board is 120 by 224. A river meanders across its middle, cut 2 deep with banks over 5 blocks, and a bluff
 crest stands over its outer bend on each half. The valley's sides are open mesh through stated points, a chain of
-three lofted knolls, a ring at every course, joined by saddle crests on the west, and a field of three drumlins on the east. A road falls
+three lofted knolls, a ring at every course, joined by saddle crests on the west, and a field of three drumlins on the east; a collar of mesh points
+five blocks out from every foot holds the mesh to the valley side there. A road falls
 from each spawn's terrace at y20 through a cliff 4 high and down a soft valley of its own, its sides rising 2 to 3,
 to the river's bank; a lobed massif along the back edge rises behind the terrace to y30-34.
 
@@ -51,12 +52,24 @@ def land():
     proud = [[-50, 22, 10], [-30, 30, 11], [-6, 24, 10], [10, 30, 11], [30, 32, 12], [52, 24, 11],
              [-48, 64, 17], [-6, 44, 13], [12, 50, 14], [34, 62, 17], [52, 50, 15], [-26, 72, 18]]
     return {"id": "land", "type": "polygon", "operation": "add", "floor": 0,
-            "vertices": [[-X, 0], [X, 0], [X, Z], [-X, Z]], "points": pts + proud}
+            "vertices": [[-X, 0], [X, 0], [X, Z], [-X, Z]], "points": pts + proud + collar()}
+
+
+KNOLLS = [(-44, 40), (-30, 54), (-14, 64)]
+DRUMLINS = [(44, 38, 70), (36, 50, 60), (50, 60, 80)]
+
+
+def collar(reach=5):
+    """Mesh points `reach` blocks out from every knoll's and drumlin's foot, at the valley side's height, so the
+    mesh does not lean up to the loft and leave a pit at its foot."""
+    rings = [lab.ellipse(cx, cz, 11 + reach, 8 + reach, 30 + 15 * k, 14, 0) for k, (cx, cz) in enumerate(KNOLLS)]
+    rings += [lab.ellipse(cx, cz, 10 + reach, 4 + reach, angle, 12, 0) for cx, cz, angle in DRUMLINS]
+    return [[x, z, ground(x, z)] for ring in rings for x, z, _ in ring if -X + 1 < x < X - 1 and 1 < z < Z - 1]
 
 
 def knolls():
     out = []
-    centres = [(-44, 40), (-30, 54), (-14, 64)]
+    centres = KNOLLS
     for k, (cx, cz) in enumerate(centres):
         foot = [[x, z, ground(x, z)] for x, z, _ in lab.ellipse(cx, cz, 11, 8, 30 + 15 * k, 14, 0)]
         base = ground(cx, cz)
@@ -81,7 +94,7 @@ def shapes():
                     stroke_seed=6, sides={"right": {"setback": [3, 4], "rise": [4, 4], "dramatic": True}}))
     out.append(lab.crest("bluff", 0, [[12, 22, 14], [24, 26, 16], [38, 22, 14]], 1.5))
     out += knolls()
-    for k, (cx, cz, angle) in enumerate([(44, 38, 70), (36, 50, 60), (50, 60, 80)]):
+    for k, (cx, cz, angle) in enumerate(DRUMLINS):
         out.append(lab.drumlin(f"drumlin-{k}", 0, cx, cz, 20, 8, angle, ground, rise=4))
     back = lambda s, t: (s, Z - t)
     out.append(lab.edge_massif("back-massif", back, -60, 60, [(-34, 1.0), (2, 0.7), (36, 1.1)],
