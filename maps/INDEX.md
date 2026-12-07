@@ -314,3 +314,4 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `tdm/scarrow_butte` | `scarrow-butte` | `specs/scarrow-butte` |
 | `tdm/tarn_fell` | `tarn-fell` | `specs/tarn-fell` |
 | `tdm/vinewatch_ruins` | `freeform/lib/boards/vinewatch-ruins` | `freeform/lib/boards/vinewatch-ruins` |
+| `tdm/wend_water` | `wend-water` | `specs/wend-water` |

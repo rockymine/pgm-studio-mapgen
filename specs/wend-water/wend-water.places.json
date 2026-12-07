@@ -1,0 +1,59 @@
+{
+ "verdict": "approved",
+ "area": [
+  -64,
+  -116,
+  64,
+  116
+ ],
+ "places": [
+  {
+   "id": "main-road-path",
+   "name": "main-road",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     6,
+     82
+    ],
+    [
+     14,
+     72
+    ],
+    [
+     24,
+     60
+    ],
+    [
+     22,
+     46
+    ],
+    [
+     16,
+     34
+    ],
+    [
+     14,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "bank-path",
+   "name": "bank",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     14,
+     24
+    ],
+    [
+     12,
+     18
+    ]
+   ]
+  }
+ ]
+}
