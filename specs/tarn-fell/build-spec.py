@@ -10,7 +10,8 @@ Each team's spawn stands on a shelf at y16 at the back of its half, a cliff band
 gap the main road runs down through. The road falls through the valley to the tarn's shore. A lobed massif
 stands along the half's east edge, its ridge at y30-35 and three spurs pushing into the board, with gullies
 held down between them and a terrace road along its foot. A lower massif closes the half's west edge behind a
-hill country of rounded spurs, one of which ends on a lookout. The half turn puts every massif on both long
+hill country of rounded spurs, one of which ends on a lookout. Two drumlins lie in the open ground, their steep
+ends up the valley. The half turn puts every massif on both long
 edges of the board.
 
 Drawn half: z 0..104, red at +z. Heights are where a player stands.
@@ -80,6 +81,9 @@ def shapes():
                               [[-52, 34, 16], [-46, 22, 13], [-40, 10, 10]]]):
         out.append({"id": f"west-spur-{k}", "type": "polyline", "operation": "add", "height_mode": "level",
                     "radius": 1.5, "floor": 0, "vertices": [p[:2] for p in spur], "anchor_heights": [p[2] for p in spur]})
+    # two drumlins in the open ground, their steep ends up the valley
+    out.append(lab.drumlin("drumlin-east", 0, 8, 56, 22, 8, 75, lambda x, z: 10 + (z - 44) / 12))
+    out.append(lab.drumlin("drumlin-west", 0, -28, 46, 20, 7, 60, lambda x, z: 12))
     # the east massif, and the gullies between its spurs
     east = lambda s, t: (X - t, s)
     out.append(lab.edge_massif("east-massif", east, 4, 104, [(26, 1.0), (52, 1.3), (80, 0.9)],

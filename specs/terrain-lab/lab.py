@@ -160,3 +160,26 @@ def edge_massif(sid, to_world, s0, s1, lobes, foot, shoulder, ridge, back_h, ste
              "height": int(min(p[2] for p in outline)), "vertices": [[x, z] for x, z, _ in outline],
              "anchor_heights": [h for *_, h in outline], "frames": [middle, world(top)]}
     return shape
+
+
+def ellipse(cx, cz, rx, rz, angle, n, h):
+    """`n` points round an ellipse turned `angle` degrees; `h` is a height or a function of the point's index."""
+    a0 = math.radians(angle)
+    out = []
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        x, z = rx * math.cos(t), rz * math.sin(t)
+        out.append([round(cx + x * math.cos(a0) - z * math.sin(a0), 2), round(cz + x * math.sin(a0) + z * math.cos(a0), 2),
+                    h(k) if callable(h) else h])
+    return out
+
+
+def drumlin(sid, i, cx, cz, length, width, angle, ground, rise=4):
+    """A lofted hill `length` by `width` turned `angle` degrees, steep at its end along `angle` and tailing off
+    behind; `ground(x, z)` is the height of the ground round it, which its foot stands at point by point."""
+    sx, sz = math.cos(math.radians(angle)) * length / 6.5, math.sin(math.radians(angle)) * length / 6.5
+    foot = [[x, z, round(ground(x, z))] for x, z, _ in ellipse(cx, cz, length / 2, width / 2, angle, 12, 0)]
+    base = round(ground(cx, cz))
+    mid = ellipse(cx + sx, cz + sz, length * 0.31, width * 0.33, angle, 10, base + rise - 1)
+    top = ellipse(cx + 1.6 * sx, cz + 1.6 * sz, length * 0.13, width * 0.2, angle, 6, base + rise)
+    return loft(sid, i, [p[:2] for p in foot], [p[2] for p in foot], [mid, top])
