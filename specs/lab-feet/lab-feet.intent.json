@@ -1,0 +1,108 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 8,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "0",
+    "image": 0
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -5,
+    "y": 8,
+    "z": -4
+   },
+   "protection": [],
+   "yaw": 0,
+   "doors": [],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "0",
+    "image": 1
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 537,
+    "y": 8,
+    "z": -4
+   },
+   "protection": [],
+   "yaw": 0,
+   "doors": [],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": -5,
+   "y": 14,
+   "z": -4
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": null,
+  "areas": [],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": null,
+ "destroyables": null,
+ "cores": null,
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "tdm"
+ ],
+ "meta": {
+  "name": "Lab Feet",
+  "created": "2026-12-07",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

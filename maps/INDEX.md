@@ -293,6 +293,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/lab_combos` | `lab-combos` | `specs/lab-combos` |
 | `other/lab_crests` | `lab-crests` | `specs/lab-crests` |
 | `other/lab_edges` | `lab-edges` | `specs/lab-edges` |
+| `other/lab_feet` | `lab-feet` | `specs/lab-feet` |
 | `other/lab_forms` | `lab-forms` | `specs/lab-forms` |
 | `other/lab_hills` | `lab-hills` | `specs/lab-hills` |
 | `other/lab_massifs` | `lab-massifs` | `specs/lab-massifs` |
