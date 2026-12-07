@@ -68,6 +68,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/orchard_holm` | `opus5-orchard-holm` | `specs/opus5-orchard-holm` |
 | `ctw/oxenholme` | `opus5-oxenholme` | `specs/opus5-oxenholme` |
 | `ctw/pattern_test` | `pattern_test` | — |
+| `ctw/placed_moor` | `placed-moor` | `specs/placed-moor` |
 | `ctw/portway` | `opus5-portway` | `specs/opus5-portway` |
 | `ctw/quadrangle` | `opus5-quadrangle` | `specs/opus5-quadrangle` |
 | `ctw/quatrefoil` | `opus5-quatrefoil` | `specs/archive/opus5-quatrefoil` |

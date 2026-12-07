@@ -1,0 +1,384 @@
+{
+ "verdict": "approved",
+ "area": [
+  -44,
+  -124,
+  44,
+  124
+ ],
+ "places": [
+  {
+   "id": "overlook",
+   "name": "overlook",
+   "shape": "ring",
+   "kind": "flat",
+   "points": [
+    [
+     20,
+     96
+    ],
+    [
+     12,
+     96
+    ],
+    [
+     8,
+     91
+    ],
+    [
+     10,
+     86
+    ],
+    [
+     14,
+     82
+    ],
+    [
+     20,
+     83
+    ]
+   ],
+   "floor": 8
+  },
+  {
+   "id": "red-apron",
+   "name": "red-apron",
+   "shape": "ring",
+   "kind": "flat",
+   "points": [
+    [
+     -4,
+     112
+    ],
+    [
+     -4,
+     106
+    ],
+    [
+     -4,
+     102
+    ],
+    [
+     0,
+     99
+    ],
+    [
+     4,
+     99
+    ],
+    [
+     8,
+     102
+    ],
+    [
+     8,
+     106
+    ],
+    [
+     8,
+     112
+    ]
+   ],
+   "floor": 6
+  },
+  {
+   "id": "orange-apron",
+   "name": "orange-apron",
+   "shape": "ring",
+   "kind": "flat",
+   "points": [
+    [
+     -32,
+     68
+    ],
+    [
+     -27,
+     68
+    ],
+    [
+     -23,
+     68
+    ],
+    [
+     -20,
+     72
+    ],
+    [
+     -20,
+     76
+    ],
+    [
+     -23,
+     80
+    ],
+    [
+     -27,
+     80
+    ],
+    [
+     -32,
+     80
+    ]
+   ],
+   "floor": 8
+  },
+  {
+   "id": "nw-knoll",
+   "name": "nw-knoll",
+   "shape": "ring",
+   "kind": "flat",
+   "points": [
+    [
+     -16,
+     24
+    ],
+    [
+     -7,
+     24
+    ],
+    [
+     -5,
+     30
+    ],
+    [
+     -10,
+     35
+    ],
+    [
+     -16,
+     34
+    ]
+   ],
+   "floor": 6
+  },
+  {
+   "id": "ne-dip",
+   "name": "ne-dip",
+   "shape": "ring",
+   "kind": "flat",
+   "points": [
+    [
+     16,
+     24
+    ],
+    [
+     8,
+     24
+    ],
+    [
+     5,
+     29
+    ],
+    [
+     9,
+     35
+    ],
+    [
+     16,
+     35
+    ]
+   ],
+   "floor": 3
+  },
+  {
+   "id": "spawn-apron",
+   "name": "spawn-apron",
+   "shape": "ring",
+   "kind": "flat",
+   "points": [
+    [
+     24,
+     60
+    ],
+    [
+     24,
+     68
+    ],
+    [
+     36,
+     68
+    ],
+    [
+     36,
+     76
+    ],
+    [
+     24,
+     76
+    ],
+    [
+     17,
+     74
+    ],
+    [
+     14,
+     68
+    ],
+    [
+     17,
+     62
+    ]
+   ],
+   "floor": 6
+  },
+  {
+   "id": "ridge",
+   "name": "ridge",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -16,
+     40,
+     11
+    ],
+    [
+     -7,
+     44,
+     12
+    ],
+    [
+     -1,
+     43,
+     11
+    ]
+   ]
+  },
+  {
+   "id": "dip-orange",
+   "name": "dip-orange",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -13,
+     83,
+     4
+    ],
+    [
+     -9,
+     79,
+     5
+    ],
+    [
+     -5,
+     75,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "dip-red",
+   "name": "dip-red",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -5,
+     94,
+     4
+    ],
+    [
+     -1,
+     90,
+     5
+    ],
+    [
+     3,
+     86,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "main-road",
+   "name": "main-road",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     16,
+     68,
+     7
+    ],
+    [
+     14,
+     54,
+     7
+    ],
+    [
+     12,
+     40,
+     6
+    ],
+    [
+     -1,
+     26,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "west-path",
+   "name": "west-path",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     16,
+     70
+    ],
+    [
+     4,
+     72
+    ],
+    [
+     -10,
+     74
+    ],
+    [
+     -20,
+     74
+    ]
+   ]
+  },
+  {
+   "id": "south-path",
+   "name": "south-path",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     16,
+     74
+    ],
+    [
+     4,
+     88
+    ],
+    [
+     2,
+     99
+    ]
+   ]
+  },
+  {
+   "id": "dip-cut",
+   "name": "dip-cut",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -13.75,
+     83,
+     4
+    ],
+    [
+     -5.5,
+     94,
+     4
+    ]
+   ]
+  }
+ ]
+}

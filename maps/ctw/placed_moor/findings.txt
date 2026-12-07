@@ -1,0 +1,14 @@
+placed-moor, built by the studio's export from the stored layout and intent
+
+What the export answered on Pgm-Warnings: 5 ED5 MD7 SP9 WX14
+
+The layout and the intent (GET findings): 2
+  [Complaint] SP9 spawn 'spawn-red' has 8 blocks of ground ahead of its +z door, less than 15 blocks
+  [Complaint] MD7 the mid build region is 30 blocks wide, less than 32 blocks
+
+The map document (GET preflight): 1
+  [Complaint] ED5 the include 'gapple-kill-reward' is referenced and its body is not in the studio
+
+What the build could not raise as authored (POST sketch/columns warnings): 2
+  [Complaint] WX14 4 wool rooms have no house of their own (roomStyles.wool)
+  [Complaint] WX14 2 spawn rooms have no house of their own (roomStyles.spawn)

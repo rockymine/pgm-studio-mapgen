@@ -889,6 +889,18 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 |---|---|---|---|
 | `map-bowl-ctw` | ctw | Opus 5.5 | **A 128 by 324 board under a half turn, two wools a team: a hub at y 14-15 that rises to y 17-24 at its sides, a front level at y 13 for bridging, the spawn on a flat at y 17 in an arm whose ground rises to y 21 behind it, an open lane west to the orange wool at y 14 with its wall across the whole lane, and a lane under a hill to the red wool.** The covered lane's floor is at y 9, its roof at y 22-24 and the land over it at y 25-31; it is entered down a trench and a 12-wide flight from the hub at y 13. Each spawn walks to its own two wools in 98-99 and 110-111 blocks, placing nothing on the covered lane and 2-3 blocks over the wall. The open lane is 1.25 times the covered one from the spawn, over the 1.22 `WL15` allows. The ground reads 97.5% walked; 150 steps are scrambled and 272 are barriers, most of them the trench's cheeks and the hill's face over the mouth. The surface between the places climbs in single-block terraces, and the island's outer faces are sheer walls up to 31 high where the bowl meets the void |
 
+### A capture board stated only as places over a composed board's outline (2026-12-07)
+
+**One board, the twelfth of a series of attempts at a CTW board that reads well when its ground is stated as places.** `specs/placed-moor/build-spec.py` takes a composed board's floor plan, kept beside it as `composed.layout.json` and `composed.intent.json`, and fuses its five boxes into one land polygon. It cuts the corner between the two wool arms away diagonally, writes the places, and has the studio take each over as a shape.
+
+**It asks whether the step-based method makes a board that does not look flat, and it does once every height is stated by hand.** Six places are lofted from an outer ring with a height at each point to one inner ring. Four one-block crests make a hill on the front and a dip at y5 in the cut corner. One road runs from the spawn to the front, its sides only rising, and two painted paths lay no ground.
+
+**The composer's layout does not carry this by itself.** The boxes have to be fused into one outline, the corner cut, and the blue team's room boxes given their red counterparts' heights, or the mesh lays no ground under them. The findings are beside the world in `maps/ctw/placed_moor/findings.txt`, and the pictures in `specs/placed-moor/renders/`, one view an image with its legend and a compass.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `placed-moor` | ctw | Opus 5.5 | **An 80 by 240 board under a half turn, two wools a team: a hub at y8, an overlook rising to y13 in its south-east corner, a front with a hill to y12 and a hollow to y4, and a dip at y5 in the cut corner between the wool rooms.** The red wool room stands at y9 and the orange one two courses higher at y11, each above an apron that falls to the hub. The spawn faces south, 12 by 8, its door 8 blocks from the arm's south edge (`SP9`). The spawn walks to its wools in 63 and 69 blocks, placing 1 and 2. The ground reads 7,058 columns walked, 8 scrambled and none a barrier, and 48.9% of it is under 10°. Nothing is at 40° or steeper |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named
