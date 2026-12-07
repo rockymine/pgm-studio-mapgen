@@ -70,6 +70,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/pattern_test` | `pattern_test` | — |
 | `ctw/placed_moor` | `placed-moor` | `specs/placed-moor` |
 | `ctw/placed_moor_fells` | `placed-moor-fells` | `specs/placed-moor-fells` |
+| `ctw/placed_moor_fells_stages` | `placed-moor-fells-stages` | `specs/placed-moor-fells-stages` |
 | `ctw/portway` | `opus5-portway` | `specs/opus5-portway` |
 | `ctw/quadrangle` | `opus5-quadrangle` | `specs/opus5-quadrangle` |
 | `ctw/quatrefoil` | `opus5-quatrefoil` | `specs/archive/opus5-quatrefoil` |
@@ -304,6 +305,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/lab_roads` | `lab-roads` | `specs/lab-roads` |
 | `other/observer_showcase` | `freeform/lib/boards/observer-showcase` | `freeform/lib/boards/observer-showcase` |
 | `other/parts` | `freeform/lib/examples/parts` | `freeform/lib/examples/parts` |
+| `other/scarrow_butte_stages` | `scarrow-butte-stages` | `specs/scarrow-butte-stages` |
 | `other/sculpture_gallery` | `sculpture-gallery` | — |
 | `other/spikes` | `freeform/lib/examples/spikes` | `freeform/lib/examples/spikes` |
 | `other/studies_combinations` | `freeform/lib/studies/combinations` | `freeform/lib/studies/combinations` |
@@ -311,7 +313,9 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/studies_volcanoes` | `freeform/lib/studies/volcanoes` | `freeform/lib/studies/volcanoes` |
 | `other/studies_water` | `freeform/lib/studies/water` | `freeform/lib/studies/water` |
 | `other/studies_winter` | `freeform/lib/studies/winter` | `freeform/lib/studies/winter` |
+| `other/tarn_fell_stages` | `tarn-fell-stages` | `specs/tarn-fell-stages` |
 | `other/vale` | `freeform/lib/examples/vale` | `freeform/lib/examples/vale` |
+| `other/wend_water_stages` | `wend-water-stages` | `specs/wend-water-stages` |
 | `tdm/overgrowth` | `freeform/lib/boards/overgrowth` | `freeform/lib/boards/overgrowth` |
 | `tdm/penstock` | `freeform/lib/boards/penstock` | `freeform/lib/boards/penstock` |
 | `tdm/scarrow_butte` | `scarrow-butte` | `specs/scarrow-butte` |

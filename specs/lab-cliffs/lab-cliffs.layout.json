@@ -74,7 +74,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "k1-land",
@@ -322,6 +327,11 @@
         "dramatic": true,
         "shelf": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -544,7 +554,12 @@
         78,
         44
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "k2-high",
@@ -570,7 +585,12 @@
         84,
         72
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "k2-cliff-low",
@@ -616,6 +636,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -657,6 +682,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -722,7 +752,12 @@
         ]
        }
       },
-      "stroke_seed": 9
+      "stroke_seed": 9,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 8
+      }
      },
      {
       "id": "k3-land",
@@ -980,7 +1015,12 @@
         "dramatic": true
        }
       },
-      "stroke_seed": 5
+      "stroke_seed": 5,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
+      }
      },
      {
       "id": "k4-land",
@@ -1217,6 +1257,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -1258,6 +1303,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -1299,6 +1349,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -1521,7 +1576,12 @@
         272,
         38
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "k5-cliff",
@@ -1567,6 +1627,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -1835,7 +1900,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "k6-land",
@@ -2229,7 +2299,12 @@
          25
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      }
     ]
    }
@@ -2363,7 +2438,16 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [],
  "rooms": {}
 }

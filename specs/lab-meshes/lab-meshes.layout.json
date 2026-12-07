@@ -96,7 +96,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "n1-land",
@@ -560,7 +565,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "n1-spur-0",
@@ -587,7 +597,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n1-spur-1",
@@ -614,7 +629,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n1-spur-2",
@@ -641,7 +661,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n1-gully-0",
@@ -668,7 +693,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n1-gully-1",
@@ -695,7 +725,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n2-land",
@@ -1259,7 +1294,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "n2-spur-0",
@@ -1286,7 +1326,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n2-spur-1",
@@ -1313,7 +1358,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n2-spur-2",
@@ -1340,7 +1390,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n2-gully-0",
@@ -1367,7 +1422,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n2-gully-1",
@@ -1394,7 +1454,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n3-land",
@@ -1858,7 +1923,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "n3-spur-0",
@@ -1885,7 +1955,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n3-spur-1",
@@ -1912,7 +1987,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n3-spur-2",
@@ -1939,7 +2019,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n3-gully-0",
@@ -1966,7 +2051,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n3-gully-1",
@@ -1993,7 +2083,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n4-land",
@@ -2457,7 +2552,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "n4-spur-0",
@@ -2484,7 +2584,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n4-spur-1",
@@ -2511,7 +2616,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n4-spur-2",
@@ -2538,7 +2648,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n4-gully-0",
@@ -2565,7 +2680,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n4-gully-1",
@@ -2592,7 +2712,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n5-land",
@@ -3056,7 +3181,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "n5-spur-0",
@@ -3083,7 +3213,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n5-spur-1",
@@ -3110,7 +3245,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n5-spur-2",
@@ -3137,7 +3277,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n5-gully-0",
@@ -3164,7 +3309,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n5-gully-1",
@@ -3191,7 +3341,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n6-land",
@@ -3655,7 +3810,12 @@
          28.9
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "n6-spur-0",
@@ -3682,7 +3842,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n6-spur-1",
@@ -3709,7 +3874,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n6-spur-2",
@@ -3736,7 +3906,12 @@
        12,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n6-gully-0",
@@ -3763,7 +3938,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "n6-gully-1",
@@ -3790,7 +3970,12 @@
        12,
        9.5,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      }
     ]
    }
@@ -3924,7 +4109,64 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-n3-lumps",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "n3-lumps",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-n4-broad-noise",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "n4-broad-noise",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-n5-warp",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "n5-warp",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-n6-noise",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "n6-noise",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [
   {
    "id": "n3-lumps",

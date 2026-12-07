@@ -102,7 +102,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "e1-land",
@@ -516,7 +521,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e1-drumlin-1",
@@ -674,7 +684,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e1-drumlin-2",
@@ -832,7 +847,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e1-drumlin-3",
@@ -990,7 +1010,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e1-drumlin-4",
@@ -1148,7 +1173,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e2-land",
@@ -1852,7 +1882,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e2-drumlin-1",
@@ -2010,7 +2045,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e2-drumlin-2",
@@ -2168,7 +2208,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e2-drumlin-3",
@@ -2326,7 +2371,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e2-drumlin-4",
@@ -2484,7 +2534,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-land",
@@ -2838,7 +2893,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-drumlin-1",
@@ -2996,7 +3056,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-drumlin-2",
@@ -3154,7 +3219,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-drumlin-3",
@@ -3312,7 +3382,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-drumlin-4",
@@ -3470,7 +3545,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e4-land",
@@ -3884,7 +3964,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e4-drumlin-1",
@@ -4042,7 +4127,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e4-drumlin-2",
@@ -4200,7 +4290,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e4-drumlin-3",
@@ -4358,7 +4453,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e4-drumlin-4",
@@ -4516,7 +4616,12 @@
          19
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e5-land",
@@ -5065,7 +5170,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e5-drumlin-1",
@@ -5358,7 +5468,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e5-drumlin-2",
@@ -5651,7 +5766,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e5-drumlin-3",
@@ -5944,7 +6064,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e5-drumlin-4",
@@ -6237,7 +6362,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-land",
@@ -6601,7 +6731,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-drumlin-1",
@@ -6709,7 +6844,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-drumlin-2",
@@ -6817,7 +6957,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-drumlin-3",
@@ -6925,7 +7070,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-drumlin-4",
@@ -7033,7 +7183,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e7-land",
@@ -7447,7 +7602,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e7-drumlin-1",
@@ -7605,7 +7765,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e7-drumlin-2",
@@ -7763,7 +7928,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e7-drumlin-3",
@@ -7921,7 +8091,12 @@
          19
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e7-drumlin-4",
@@ -8079,7 +8254,12 @@
          20
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e8-land",
@@ -8773,7 +8953,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e8-drumlin-1",
@@ -8931,7 +9116,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e8-drumlin-2",
@@ -9089,7 +9279,12 @@
          16
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e8-drumlin-3",
@@ -9247,7 +9442,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e8-drumlin-4",
@@ -9405,7 +9605,12 @@
          18
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      }
     ]
    }
@@ -9539,7 +9744,16 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [],
  "rooms": {}
 }

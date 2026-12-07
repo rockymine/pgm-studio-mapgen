@@ -72,7 +72,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "e1-land",
@@ -305,7 +310,12 @@
        25,
        29,
        25
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "e2-land",
@@ -659,7 +669,12 @@
          30
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-land",
@@ -1013,7 +1028,12 @@
          30
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e3-spur-w",
@@ -1040,7 +1060,12 @@
        13,
        10.5,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "e3-spur-e",
@@ -1067,7 +1092,12 @@
        13,
        11,
        9.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "e4-land",
@@ -1320,6 +1350,11 @@
         "dramatic": true,
         "shelf": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -1674,7 +1709,12 @@
          30
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e5-foothill",
@@ -1812,7 +1852,12 @@
          19
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-land",
@@ -2133,7 +2178,12 @@
          39
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "e6-spur",
@@ -2160,7 +2210,12 @@
        19,
        14,
        10
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "e7-land",
@@ -2499,7 +2554,12 @@
          28
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      }
     ]
    }
@@ -2633,7 +2693,16 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [],
  "rooms": {}
 }

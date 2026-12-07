@@ -183,3 +183,40 @@ def drumlin(sid, i, cx, cz, length, width, angle, ground, rise=4):
     mid = ellipse(cx + sx, cz + sz, length * 0.31, width * 0.33, angle, 10, base + rise - 1)
     top = ellipse(cx + 1.6 * sx, cz + 1.6 * sz, length * 0.13, width * 0.2, angle, 6, base + rise)
     return loft(sid, i, [p[:2] for p in foot], [p[2] for p in foot], [mid, top])
+
+
+WOOL = {"walkway": 0, "mesh": 5, "loft": 1, "crest": 14, "road": 8, "cliff": 15, "flat": 4, "override": 2,
+        "roughened": 10, "water": 3}
+
+
+def stage(shape):
+    """Which stage of the ground a shape lays: the word its wool colour is chosen by, or None for a room."""
+    if shape.get("role") or shape["type"] == "rectangle": return None
+    if shape.get("operation") == "override": return "override"
+    if shape["id"] == "walkway": return "walkway"
+    if shape.get("frames"): return "loft"
+    if shape["type"] == "polyline":
+        sides = shape.get("sides") or {}
+        if any(side.get("dramatic") for side in sides.values()): return "cliff"
+        return "road" if sides else "crest"
+    if shape.get("height_mode") == "level": return "flat"
+    return "mesh"
+
+
+def wool(layout):
+    """Paints every stage of the ground in its own wool: each shape made of its stage's wool, the ground a
+    modifier works in and the banks of its water by a paint rule each, and the mesh by the last rule."""
+    for layer in layout["layers"]:
+        for shape in layer["layout"]["shapes"]:
+            kind = stage(shape)
+            if kind and kind != "mesh":
+                shape.pop("theme", None)
+                shape["material"] = {"kind": "solid", "id": 35, "data": WOOL[kind]}
+    held = []
+    for modifier in layout.get("modifiers", []):
+        kind = "water" if modifier["op"] in ("river", "lake") else "roughened"
+        held.append({"id": f"wool-{modifier['id']}", "material": {"kind": "solid", "id": 35, "data": WOOL[kind]},
+                     "near": {"modifier": modifier["id"], "width": 3 if kind == "water" else 0}})
+    mesh = {"id": "wool-mesh", "material": {"kind": "solid", "id": 35, "data": WOOL["mesh"]}}
+    layout["paint"] = held + [rule for rule in layout.get("paint", []) if not rule["id"].startswith("wool-")] + [mesh]
+    return layout

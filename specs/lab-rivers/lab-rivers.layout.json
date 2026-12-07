@@ -68,7 +68,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "r1-land",
@@ -1271,7 +1276,12 @@
        18,
        19,
        19
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "r2-bluff-1",
@@ -1298,7 +1308,12 @@
        16,
        17,
        17
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "r4-west",
@@ -1611,7 +1626,12 @@
          20.6
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "r4-east",
@@ -1924,7 +1944,12 @@
          20.6
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "r5-cliff",
@@ -1975,6 +2000,11 @@
         ],
         "dramatic": true
        }
+      },
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
       }
      },
      {
@@ -2133,7 +2163,12 @@
          19
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "r6-drumlin-1",
@@ -2291,7 +2326,12 @@
          17
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "r6-drumlin-2",
@@ -2449,7 +2489,12 @@
          15
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      }
     ]
    }
@@ -2583,7 +2628,100 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-r1-river",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r1-river",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-r2-river",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r2-river",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-r4-river",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r4-river",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-r6-river",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r6-river",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-r3-lake",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r3-lake",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-r3-river",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r3-river",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-r5-river",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 3
+   },
+   "near": {
+    "modifier": "r5-river",
+    "width": 3
+   }
+  },
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [
   {
    "id": "r1-river",

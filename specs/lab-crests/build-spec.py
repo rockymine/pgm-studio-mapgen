@@ -61,4 +61,5 @@ def modifiers():
 
 if __name__ == "__main__":
     layout, intent = lab.board(NAME, 6, shapes(), modifiers())
+    lab.wool(layout)
     lab.write(HERE, SLUG, layout, intent)

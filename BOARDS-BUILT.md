@@ -905,6 +905,8 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 
 **Thirteen lab boards and four finished boards, all laid only from places, roads, lofts and crests with one mesh between them.** Each lab board is a row of 56 by 72 plots along one walkway at y8, 12 blocks of void between plots, so the attempts can be walked one after another. Every plot is its own mesh with points stated past its three open edges. `specs/terrain-lab/lab.py` is the helper they share.
 
+**Every lab world is painted in wool by stage, so walking one tells which shape laid the ground underfoot.** `lab.wool` makes each shape of its stage's wool and paints the mesh and the ground a modifier works by rule: the mesh lime, lofts orange, crests red, a road's band light grey, a cliff's line black, level places yellow, overrides magenta, roughened ground purple, a river's or lake's banks light blue, the walkway white. The banks a road's or a cliff's sides loft take no wool of their own and read lime. The finished boards keep their paint, and a copy of each in wool stands beside it.
+
 **It asks which combinations make ground that is interesting to look at and still smooth to walk on.** A plot is judged by the studio's `slopes` read, the steps of two courses or more, and by the cells standing above or below all four neighbours, read off `render/heightmap?format=text&every=1`.
 
 **A lofted massif makes a map's edge where one crest makes a ramp to a wall.** A massif whose rings carry lobes grows its own spurs and gullies, and crests continuing the lobes into the mesh carry them down to the walkway. A road's side that both rises and falls leaves triangular facets, and a contour crest standing over a road's sides sinks the road into a trench.
@@ -950,6 +952,10 @@ here so `tools/boards-check.py` can tell them from a board nobody wrote up.
 | `probe-snowfield-1` | a biome probe world: snowfield, tint read back off the chunk's biome byte |
 | `probe-snowfield-2` | a biome probe world: snowfield, tint read back off the chunk's biome byte |
 | `rockymine-probe` | the author's own probe spec |
+| `placed-moor-fells-stages` | Placed Moor Fells painted in wool by stage, to walk beside the board; its ground is `specs/placed-moor-fells`'s as stored there |
+| `scarrow-butte-stages` | Scarrow Butte painted in wool by stage, to walk beside the board; its ground is `specs/scarrow-butte`'s as stored there |
+| `tarn-fell-stages` | Tarn Fell painted in wool by stage, to walk beside the board; its ground is `specs/tarn-fell`'s as stored there |
+| `wend-water-stages` | Wend Water painted in wool by stage, to walk beside the board; its ground is `specs/wend-water`'s as stored there |
 | `terrain-lab` | the helper the terrain study's lab boards share: plots along a walkway, edge points, lofts, crests and lobed massifs |
 | `paint-ashfield` | the author's probe board (`specs/archive/rockymine-probe`) painted as an ash field by one painter in the texturing probe, its monuments centred across their cages |
 | `paint-badlands` | the author's probe board (`specs/archive/rockymine-probe`) painted as badlands by one painter in the texturing probe, its monuments centred across their cages |

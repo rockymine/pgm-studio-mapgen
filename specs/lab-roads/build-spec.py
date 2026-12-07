@@ -81,4 +81,5 @@ def shapes():
 
 if __name__ == "__main__":
     layout, intent = lab.board(NAME, 6, shapes())
+    lab.wool(layout)
     lab.write(HERE, SLUG, layout, intent)

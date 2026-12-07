@@ -80,7 +80,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "p1-land",
@@ -499,7 +504,12 @@
       "anchor_heights": [
        12,
        18
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p3-land",
@@ -732,7 +742,12 @@
        22,
        20,
        16
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p3-spur-w",
@@ -759,7 +774,12 @@
        18,
        14,
        10
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p3-spur-m",
@@ -791,7 +811,12 @@
        16,
        12,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p3-spur-e",
@@ -813,7 +838,12 @@
       "anchor_heights": [
        18,
        13
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p3-valley",
@@ -840,7 +870,12 @@
        13,
        10,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p4-land",
@@ -1073,7 +1108,12 @@
        22,
        20,
        16
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p4-spur-w",
@@ -1100,7 +1140,12 @@
        18,
        14,
        10
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p4-spur-m",
@@ -1132,7 +1177,12 @@
        16,
        12,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p4-spur-e",
@@ -1154,7 +1204,12 @@
       "anchor_heights": [
        18,
        13
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p4-valley",
@@ -1181,7 +1236,12 @@
        13,
        10,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p5-land",
@@ -1414,7 +1474,12 @@
        10,
        10,
        10
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p5-contour-1",
@@ -1451,7 +1516,12 @@
        13,
        13,
        13
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p5-contour-2",
@@ -1488,7 +1558,12 @@
        16,
        16,
        16
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p5-contour-3",
@@ -1525,7 +1600,12 @@
        19,
        19,
        19
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p6-land",
@@ -1758,7 +1838,12 @@
        22,
        20,
        16
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p6-spur-w",
@@ -1785,7 +1870,12 @@
        18,
        14,
        10
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p6-spur-m",
@@ -1817,7 +1907,12 @@
        16,
        12,
        9
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p6-spur-e",
@@ -1839,7 +1934,12 @@
       "anchor_heights": [
        18,
        13
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "p6-valley",
@@ -1866,7 +1966,12 @@
        13,
        10,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      }
     ]
    }
@@ -2000,7 +2105,28 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-p6-warp",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "p6-warp",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [
   {
    "id": "p6-warp",

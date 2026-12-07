@@ -79,7 +79,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "r1-land",
@@ -305,7 +310,12 @@
         22,
         64
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "r1-road",
@@ -365,7 +375,12 @@
         ]
        }
       },
-      "stroke_seed": 13
+      "stroke_seed": 13,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 8
+      }
      },
      {
       "id": "r2-land",
@@ -587,7 +602,12 @@
         108,
         68
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "r2-road",
@@ -647,7 +667,12 @@
         ]
        }
       },
-      "stroke_seed": 21
+      "stroke_seed": 21,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 8
+      }
      },
      {
       "id": "r3-land",
@@ -873,7 +898,12 @@
         158,
         64
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "r3-hill",
@@ -1031,7 +1061,12 @@
          21
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "r3-road",
@@ -1093,7 +1128,12 @@
         "dramatic": true
        }
       },
-      "stroke_seed": 3
+      "stroke_seed": 3,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 15
+      }
      },
      {
       "id": "r4-land",
@@ -1329,7 +1369,12 @@
         226,
         64
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "r4-road",
@@ -1389,7 +1434,12 @@
         ]
        }
       },
-      "stroke_seed": 17
+      "stroke_seed": 17,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 8
+      }
      },
      {
       "id": "r5-land",
@@ -1615,7 +1665,12 @@
         301,
         30
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "r5-lookout",
@@ -1645,7 +1700,12 @@
         278,
         66
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
      },
      {
       "id": "r5-road",
@@ -1710,7 +1770,12 @@
         ]
        }
       },
-      "stroke_seed": 11
+      "stroke_seed": 11,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 8
+      }
      },
      {
       "id": "r5-crest-e",
@@ -1742,7 +1807,12 @@
        17,
        21,
        23
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "r5-crest-w",
@@ -1769,7 +1839,12 @@
        11,
        15,
        16
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "r5-gully",
@@ -1801,7 +1876,12 @@
        12,
        10,
        8.5
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "r6-land",
@@ -2068,7 +2148,12 @@
          26
         ]
        ]
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 1
+      }
      },
      {
       "id": "r6-road",
@@ -2143,7 +2228,12 @@
         ]
        }
       },
-      "stroke_seed": 7
+      "stroke_seed": 7,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 8
+      }
      },
      {
       "id": "r6-bend-e",
@@ -2165,7 +2255,12 @@
       "anchor_heights": [
        15,
        16
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      },
      {
       "id": "r6-bend-w",
@@ -2187,7 +2282,12 @@
       "anchor_heights": [
        19.5,
        20
-      ]
+      ],
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
      }
     ]
    }
@@ -2321,7 +2421,16 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [],
  "rooms": {}
 }

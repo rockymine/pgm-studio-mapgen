@@ -60,7 +60,12 @@
         0
        ]
       ],
-      "relief_scope": "hold"
+      "relief_scope": "hold",
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 0
+      }
      },
      {
       "id": "o1-land",
@@ -1520,7 +1525,64 @@
   }
  },
  "mapTheme": "moor",
- "paint": [],
+ "paint": [
+  {
+   "id": "wool-o3-lumps",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "o3-lumps",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-o4-broad",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "o4-broad",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-o5-middling",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "o5-middling",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-o6-noise",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 10
+   },
+   "near": {
+    "modifier": "o6-noise",
+    "width": 0
+   }
+  },
+  {
+   "id": "wool-mesh",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 5
+   }
+  }
+ ],
  "modifiers": [
   {
    "id": "o3-lumps",
