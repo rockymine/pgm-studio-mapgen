@@ -1,0 +1,103 @@
+{
+ "verdict": "approved",
+ "area": [
+  -64,
+  -116,
+  64,
+  116
+ ],
+ "places": [
+  {
+   "id": "main-road-path",
+   "name": "main-road",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     -8,
+     82
+    ],
+    [
+     -18,
+     76
+    ],
+    [
+     -26,
+     66
+    ],
+    [
+     -31,
+     56
+    ],
+    [
+     -32,
+     47
+    ],
+    [
+     -28,
+     36
+    ],
+    [
+     -24,
+     24
+    ],
+    [
+     -27,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "east-road-path",
+   "name": "east-road",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     10,
+     82
+    ],
+    [
+     20,
+     74
+    ],
+    [
+     27,
+     62
+    ],
+    [
+     26,
+     48
+    ],
+    [
+     20,
+     34
+    ],
+    [
+     14,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "butte-ramp-path",
+   "name": "butte-ramp",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     -33,
+     10
+    ],
+    [
+     -24,
+     8
+    ],
+    [
+     -14,
+     5
+    ]
+   ]
+  }
+ ]
+}
