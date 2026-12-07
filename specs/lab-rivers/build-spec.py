@@ -7,8 +7,8 @@ to the walkway, each set among other ground another way, to walk one after anoth
 Every plot is a mesh rising from y9 at the walkway to y17 at its back, and every river is a `river` modifier
 cut 2 deep with banks over 4 blocks along a meandering line, stepping down in falls where the slope makes it.
 Plot 1 is the river alone. Plot 2 adds a bluff crest over each outer bend. Plot 3 lets it leave a lake at the
-plot's back. Plot 4 runs it down a valley between two lobed massifs. Plot 5 runs it along the foot of a side
-slope, the mesh's east edge stated 6 higher than its west. Plot 6 sets three drumlins beside it, their tails downstream.
+plot's back. Plot 4 runs it down a valley between two lobed massifs. Plot 5 runs it along the foot of a cliff 6
+high, the mesh behind the cliff stated at its top. Plot 6 sets three drumlins beside it, their tails downstream.
 """
 import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,7 +45,10 @@ def shapes():
                                  (12, 6, lambda s: 11 + s / 9), (7, 3, lambda s: 16 + s / 10),
                                  (2.5, 1, lambda s: 21 + s / 12), 21)
         out.append(massif)
-    # 5: the river under a side slope rising 6 higher than the plot's other edge
+    # 5: a cliff 6 high beside the river, the mesh behind it stated at its top
+    cliff = lab.crest("r5-cliff", 4, [[44, 2, 9], [42, 18, 11], [44, 36, 13], [42, 56, 15], [44, 70, 17]], 1.5)
+    cliff.update({"stroke_seed": 51, "sides": {"left": {"setback": [3, 4], "rise": [6, 6], "dramatic": True}}})
+    out.append(cliff)
     # 6: drumlins beside the river, tails downstream
     for k, (cx, cz) in enumerate([(12, 52), (44, 32), (12, 18)]):
         out.append(lab.drumlin(f"r6-drumlin-{k}", 5, cx, cz, 18, 8, 90, ground, rise=4))

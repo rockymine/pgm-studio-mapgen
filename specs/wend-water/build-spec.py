@@ -78,7 +78,7 @@ def shapes():
                     stroke_seed=33,
                     sides={"left": {"setback": [5, 7], "rise": [2, 3]}, "right": {"setback": [5, 7], "rise": [2, 3]}}))
     out.append(line("terrace-cliff", [[-40, 76, 16], [-20, 75, 16], [0, 74, 16], [20, 75, 16], [40, 77, 16]], 1.5,
-                    stroke_seed=6, sides={"right": {"setback": [2, 3], "rise": [4, 4], "dramatic": True}}))
+                    stroke_seed=6, sides={"right": {"setback": [3, 4], "rise": [4, 4], "dramatic": True}}))
     out.append(lab.crest("bluff", 0, [[12, 22, 14], [24, 26, 16], [38, 22, 14]], 1.5))
     out += knolls()
     for k, (cx, cz, angle) in enumerate([(44, 38, 70), (36, 50, 60), (50, 60, 80)]):

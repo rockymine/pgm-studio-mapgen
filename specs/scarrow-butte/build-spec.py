@@ -10,7 +10,7 @@ rising 12 over 20 blocks to the top from each half. Round it lies open
 ground the mesh lays through stated points a course or two proud, with three drumlins. Across the west of each half
 runs a cuesta, a cliff 5 to 6 high facing the middle with its top falling gently back; the main road climbs through
 a gap in it, laid before the cliff so the face ends at the road's rim. Each spawn stands on a terrace at y22 behind
-a cliff 4 high, which both roads come down through, and a lobed massif rises behind it along the board's back
+a cliff 2 high, which both roads come down through, and a lobed massif rises behind it along the board's back
 edge to y31-35.
 
 Drawn half: z 0..112, red at +z. Heights are where a player stands.
@@ -79,8 +79,8 @@ def shapes():
     # the cuesta across the west of the half, and the cliff under the terrace
     out.append(line("cuesta", [[-60, 52, 12], [-46, 50, 12], [-30, 50, 12], [-14, 47, 12], [2, 45, 12], [8, 44, 12]], 1.5,
                     stroke_seed=7, sides={"right": {"setback": [3, 5], "rise": [5, 6], "dramatic": True}}))
-    out.append(line("terrace-cliff", [[-42, 76, 18], [-20, 75, 18], [0, 74, 18], [20, 75, 18], [42, 77, 18]], 1,
-                    stroke_seed=5, sides={"right": {"setback": [2, 3], "rise": [4, 4], "dramatic": True}}))
+    out.append(line("terrace-cliff", [[-42, 76, 20], [-20, 75, 20], [0, 74, 20], [20, 75, 20], [42, 77, 20]], 1,
+                    stroke_seed=5, sides={"right": {"setback": [3, 4], "rise": [2, 2], "dramatic": True}}))
     # drumlins in the open ground
     for k, (cx, cz, angle, ground) in enumerate([(34, 22, 100, 13), (-44, 28, 70, 14), (44, 40, 120, 15)]):
         out.append(lab.drumlin(f"drumlin-{k}", 0, cx, cz, 20, 7, angle,

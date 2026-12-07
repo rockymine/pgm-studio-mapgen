@@ -918,22 +918,22 @@
        ]
       ],
       "anchor_heights": [
-       18,
-       18,
-       18,
-       18,
-       18
+       20,
+       20,
+       20,
+       20,
+       20
       ],
       "stroke_seed": 5,
       "sides": {
        "right": {
         "setback": [
-         2,
-         3
+         3,
+         4
         ],
         "rise": [
-         4,
-         4
+         2,
+         2
         ],
         "dramatic": true
        }

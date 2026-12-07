@@ -35,6 +35,7 @@
        "r2-bluff-1",
        "r4-west",
        "r4-east",
+       "r5-cliff",
        "r6-drumlin-0",
        "r6-drumlin-1",
        "r6-drumlin-2"
@@ -1924,6 +1925,57 @@
         ]
        ]
       ]
+     },
+     {
+      "id": "r5-cliff",
+      "type": "polyline",
+      "operation": "add",
+      "height_mode": "level",
+      "radius": 1.5,
+      "floor": 0,
+      "vertices": [
+       [
+        316,
+        2
+       ],
+       [
+        314,
+        18
+       ],
+       [
+        316,
+        36
+       ],
+       [
+        314,
+        56
+       ],
+       [
+        316,
+        70
+       ]
+      ],
+      "anchor_heights": [
+       9,
+       11,
+       13,
+       15,
+       17
+      ],
+      "stroke_seed": 51,
+      "sides": {
+       "left": {
+        "setback": [
+         3,
+         4
+        ],
+        "rise": [
+         6,
+         6
+        ],
+        "dramatic": true
+       }
+      }
      },
      {
       "id": "r6-drumlin-0",
