@@ -69,6 +69,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/oxenholme` | `opus5-oxenholme` | `specs/opus5-oxenholme` |
 | `ctw/pattern_test` | `pattern_test` | — |
 | `ctw/placed_moor` | `placed-moor` | `specs/placed-moor` |
+| `ctw/placed_moor_fells` | `placed-moor-fells` | `specs/placed-moor-fells` |
 | `ctw/portway` | `opus5-portway` | `specs/opus5-portway` |
 | `ctw/quadrangle` | `opus5-quadrangle` | `specs/opus5-quadrangle` |
 | `ctw/quatrefoil` | `opus5-quatrefoil` | `specs/archive/opus5-quatrefoil` |
@@ -288,6 +289,11 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/drop` | `freeform/lib/examples/drop` | `freeform/lib/examples/drop` |
 | `other/form_gallery` | `form-gallery` | — |
 | `other/grammar_showcase` | `freeform/lib/boards/grammar-showcase` | `freeform/lib/boards/grammar-showcase` |
+| `other/lab_combos` | `lab-combos` | `specs/lab-combos` |
+| `other/lab_crests` | `lab-crests` | `specs/lab-crests` |
+| `other/lab_edges` | `lab-edges` | `specs/lab-edges` |
+| `other/lab_massifs` | `lab-massifs` | `specs/lab-massifs` |
+| `other/lab_roads` | `lab-roads` | `specs/lab-roads` |
 | `other/observer_showcase` | `freeform/lib/boards/observer-showcase` | `freeform/lib/boards/observer-showcase` |
 | `other/parts` | `freeform/lib/examples/parts` | `freeform/lib/examples/parts` |
 | `other/sculpture_gallery` | `sculpture-gallery` | — |
@@ -297,6 +303,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/studies_volcanoes` | `freeform/lib/studies/volcanoes` | `freeform/lib/studies/volcanoes` |
 | `other/studies_water` | `freeform/lib/studies/water` | `freeform/lib/studies/water` |
 | `other/studies_winter` | `freeform/lib/studies/winter` | `freeform/lib/studies/winter` |
+| `tdm/tarn_fell` | `tarn-fell` | `specs/tarn-fell` |
 | `other/vale` | `freeform/lib/examples/vale` | `freeform/lib/examples/vale` |
 | `tdm/overgrowth` | `freeform/lib/boards/overgrowth` | `freeform/lib/boards/overgrowth` |
 | `tdm/penstock` | `freeform/lib/boards/penstock` | `freeform/lib/boards/penstock` |

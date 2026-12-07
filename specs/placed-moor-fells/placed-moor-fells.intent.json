@@ -1,0 +1,525 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 20,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "0",
+    "image": 0
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 30,
+    "y": 9,
+    "z": 64
+   },
+   "protection": [
+    {
+     "minX": 24,
+     "minZ": 60,
+     "maxX": 36,
+     "maxZ": 68
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "+z"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "0",
+    "image": 1
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": -30,
+    "y": 9,
+    "z": -64
+   },
+   "protection": [
+    {
+     "minX": -36,
+     "minZ": -68,
+     "maxX": -24,
+     "maxZ": -60
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "-z"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 24,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": null,
+  "areas": [
+   {
+    "minX": -16,
+    "minZ": -24,
+    "maxX": 16,
+    "maxZ": 24,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [
+  {
+   "id": "wool-red-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "kind": "wool",
+    "unit": "0",
+    "image": 0
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "red",
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": 112,
+     "maxX": 8,
+     "maxZ": 120
+    }
+   ],
+   "spawn": {
+    "x": 2,
+    "y": 9,
+    "z": 116
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "-z",
+     "x": 2,
+     "z": 112
+    }
+   ]
+  },
+  {
+   "id": "wool-red-orange",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "kind": "wool",
+    "unit": "1",
+    "image": 0
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "minX": -40,
+     "minZ": 68,
+     "maxX": -32,
+     "maxZ": 80
+    }
+   ],
+   "spawn": {
+    "x": -36,
+    "y": 11,
+    "z": 74
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "+x",
+     "x": -32,
+     "z": 74
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "kind": "wool",
+    "unit": "0",
+    "image": 1
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "blue",
+   "protection": [
+    {
+     "minX": -8,
+     "minZ": -120,
+     "maxX": 4,
+     "maxZ": -112
+    }
+   ],
+   "spawn": {
+    "x": -2,
+    "y": 9,
+    "z": -116
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "+z",
+     "x": -2,
+     "z": -112
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "kind": "wool",
+    "unit": "1",
+    "image": 1
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "minX": 32,
+     "minZ": -80,
+     "maxX": 40,
+     "maxZ": -68
+    }
+   ],
+   "spawn": {
+    "x": 36,
+    "y": 11,
+    "z": -74
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "-x",
+     "x": 32,
+     "z": -74
+    }
+   ]
+  }
+ ],
+ "destroyables": null,
+ "cores": null,
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw"
+ ],
+ "meta": {
+  "name": "Placed Moor Fells",
+  "created": "2026-12-07",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {
+  "1": "red",
+  "2": "blue",
+  "3": "neutral"
+ },
+ "structures": {
+  "redstoneLines": [
+   {
+    "x1": -4,
+    "z1": 112,
+    "x2": 7,
+    "z2": 112,
+    "stamp": {
+     "kind": "redstoneline",
+     "unit": "0",
+     "image": 0
+    },
+    "layer": null
+   },
+   {
+    "x1": -8,
+    "z1": -113,
+    "x2": 3,
+    "z2": -113,
+    "stamp": {
+     "kind": "redstoneline",
+     "unit": "0",
+     "image": 1
+    },
+    "layer": null
+   },
+   {
+    "x1": -33,
+    "z1": 68,
+    "x2": -33,
+    "z2": 79,
+    "stamp": {
+     "kind": "redstoneline",
+     "unit": "1",
+     "image": 0
+    },
+    "layer": null
+   },
+   {
+    "x1": 32,
+    "z1": -80,
+    "x2": 32,
+    "z2": -69,
+    "stamp": {
+     "kind": "redstoneline",
+     "unit": "1",
+     "image": 1
+    },
+    "layer": null
+   }
+  ],
+  "ironCubes": [],
+  "walls": [
+   {
+    "points": [
+     [
+      -4,
+      100
+     ],
+     [
+      8,
+      100
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "kind": "wall",
+     "unit": "0",
+     "image": 0
+    },
+    "id": "wall-1",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      -8,
+      -100
+     ],
+     [
+      4,
+      -100
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "kind": "wall",
+     "unit": "0",
+     "image": 1
+    },
+    "id": "wall-2",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      -20,
+      68
+     ],
+     [
+      -20,
+      80
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "kind": "wall",
+     "unit": "1",
+     "image": 0
+    },
+    "id": "wall-3",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      20,
+      -80
+     ],
+     [
+      20,
+      -68
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "kind": "wall",
+     "unit": "1",
+     "image": 1
+    },
+    "id": "wall-4",
+    "stampsOff": null,
+    "layer": null
+   }
+  ],
+  "chests": [
+   {
+    "x": 0,
+    "z": 98,
+    "facing": "-z",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-0",
+     "image": 0
+    },
+    "id": "chest-1",
+    "layer": null
+   },
+   {
+    "x": 4,
+    "z": 98,
+    "facing": "-z",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-1",
+     "image": 0
+    },
+    "id": "chest-2",
+    "layer": null
+   },
+   {
+    "x": -4,
+    "z": -99,
+    "facing": "+z",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-0",
+     "image": 1
+    },
+    "id": "chest-3",
+    "layer": null
+   },
+   {
+    "x": 0,
+    "z": -99,
+    "facing": "+z",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-1",
+     "image": 1
+    },
+    "id": "chest-4",
+    "layer": null
+   },
+   {
+    "x": -19,
+    "z": 72,
+    "facing": "+x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 0
+    },
+    "id": "chest-5",
+    "layer": null
+   },
+   {
+    "x": -19,
+    "z": 76,
+    "facing": "+x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-1",
+     "image": 0
+    },
+    "id": "chest-6",
+    "layer": null
+   },
+   {
+    "x": 18,
+    "z": -76,
+    "facing": "-x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 1
+    },
+    "id": "chest-7",
+    "layer": null
+   },
+   {
+    "x": 18,
+    "z": -72,
+    "facing": "-x",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-1",
+     "image": 1
+    },
+    "id": "chest-8",
+    "layer": null
+   }
+  ],
+  "isEmpty": false
+ }
+}
