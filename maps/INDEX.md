@@ -296,6 +296,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/lab_forms` | `lab-forms` | `specs/lab-forms` |
 | `other/lab_massifs` | `lab-massifs` | `specs/lab-massifs` |
 | `other/lab_meshes` | `lab-meshes` | `specs/lab-meshes` |
+| `other/lab_open_ground` | `lab-open-ground` | `specs/lab-open-ground` |
 | `other/lab_open_meshes` | `lab-open-meshes` | `specs/lab-open-meshes` |
 | `other/lab_roads` | `lab-roads` | `specs/lab-roads` |
 | `other/observer_showcase` | `freeform/lib/boards/observer-showcase` | `freeform/lib/boards/observer-showcase` |
