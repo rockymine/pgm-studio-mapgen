@@ -6,7 +6,7 @@ middle is a river valley, laid from roads, lofts, crests and one mesh, with the 
 
 The board is 120 by 224. A river meanders across its middle, cut 2 deep with banks over 5 blocks, and a bluff
 crest stands over its outer bend on each half. The valley's sides are open mesh through stated points, a chain of
-three lofted knolls joined by saddle crests on the west, and a field of three drumlins on the east. A road falls
+three lofted knolls, a ring at every course, joined by saddle crests on the west, and a field of three drumlins on the east. A road falls
 from each spawn's terrace at y20 through a cliff 4 high and down a soft valley of its own, its sides rising 2 to 3,
 to the river's bank; a lobed massif along the back edge rises behind the terrace to y30-34.
 
@@ -60,9 +60,9 @@ def knolls():
     for k, (cx, cz) in enumerate(centres):
         foot = [[x, z, ground(x, z)] for x, z, _ in lab.ellipse(cx, cz, 11, 8, 30 + 15 * k, 14, 0)]
         base = ground(cx, cz)
-        mid = lab.ellipse(cx, cz, 7, 5.5, 30 + 15 * k, 12, base + 3)
-        top = lab.ellipse(cx, cz, 3.5, 2.5, 30 + 15 * k, 8, base + 5)
-        out.append(lab.loft(f"knoll-{k}", 0, [p[:2] for p in foot], [p[2] for p in foot], [mid, top]))
+        frames = [lab.ellipse(cx, cz, 11 * share, 8 * share, 30 + 15 * k, max(6, round(14 * share)), base + up)
+                  for share, up in ((0.88, 1), (0.74, 2), (0.6, 3), (0.45, 4), (0.28, 5))]
+        out.append(lab.loft(f"knoll-{k}", 0, [p[:2] for p in foot], [p[2] for p in foot], frames))
     for k in range(2):
         (ax, az), (bx, bz) = centres[k], centres[k + 1]
         saddle = ground((ax + bx) / 2, (az + bz) / 2) + 3
@@ -79,7 +79,7 @@ def shapes():
                     sides={"left": {"setback": [5, 7], "rise": [2, 3]}, "right": {"setback": [5, 7], "rise": [2, 3]}}))
     out.append(line("terrace-cliff", [[-40, 76, 16], [-20, 75, 16], [0, 74, 16], [20, 75, 16], [40, 77, 16]], 1.5,
                     stroke_seed=6, sides={"right": {"setback": [2, 3], "rise": [4, 4], "dramatic": True}}))
-    out.append(lab.crest("bluff", 0, [[14, 22, 13], [24, 25, 14], [36, 22, 13]], 1.5))
+    out.append(lab.crest("bluff", 0, [[12, 22, 14], [24, 26, 16], [38, 22, 14]], 1.5))
     out += knolls()
     for k, (cx, cz, angle) in enumerate([(44, 38, 70), (36, 50, 60), (50, 60, 80)]):
         out.append(lab.drumlin(f"drumlin-{k}", 0, cx, cz, 20, 8, angle, ground, rise=4))
