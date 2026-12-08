@@ -3,7 +3,7 @@
 A cold, windswept highland of grey stone. The made ground is an old, austere hill fort of dark dressed stone sitting on
 its rock, and the grown ground is bare stone with thin turf in the lee of the fort's walls.
 
-- World: `C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\dtm-paint-highland` (plots A B C D at x 0, 80, 160, 240,
+- World: `dtm-paint-highland/` in the build server folder (plots A B C D at x 0, 80, 160, 240,
   with the round-1 bedrock walkway along their south side).
 - Generator: `scripts/paint.py` (reads `../plans/*.json`, writes the world and keeps the build in `build/`).
 - Renders: `scripts/texrender.py` draws `renders/` from `build/` with the 1.8.9 client's own textures. For each plot it

@@ -356,7 +356,7 @@ def build():
 
 
 def main():
-    world_dir = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\dtm-paint-highland"
+    world_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("BUILD_SERVER") or sys.exit("set BUILD_SERVER to the build server folder"), "dtm-paint-highland")
     w, out = build()
     build_dir = os.path.join(HERE, "..", "build")
     sx, sz = json.load(open(os.path.join(STUDY, "plans", "A.json")))["spawn"]

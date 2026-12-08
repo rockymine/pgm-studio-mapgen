@@ -1,6 +1,6 @@
 # The four DTM plots, painted: a temperate river valley in late summer
 
-World: `C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\dtm-paint-temperate\` (A B C D, 80 apart along x, as
+World: `dtm-paint-temperate/` in the build server folder (A B C D, 80 apart along x, as
 `scripts/world.py` lays them, with its bedrock walkway south of the plots and a sign at each).
 Generator: `scripts/gen.py` (`python gen.py --render`), pictures: `scripts/render.py` into `renders/`.
 `renders/build-report.txt` lists every plot's tops by count, the flights added and every rise of more than a block

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from collections import Counter, defaultdict
 
 import numpy as np
@@ -28,7 +29,7 @@ from scipy import ndimage as ndi
 
 import design7_steps as T
 
-LOG = r"C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\plugins\BuildLog\sessions\2026-12-02_171029.jsonl"
+LOG = os.path.join(os.environ.get("BUILD_SERVER") or sys.exit("set BUILD_SERVER to the build server folder"), "plugins", "BuildLog", "sessions", "2026-12-02_171029.jsonl")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "renders", "design7-steps")
 
 

@@ -8,6 +8,7 @@ author's lofted surface and design 9's and design 10's finished ground, over the
 """
 import json
 import os
+import sys
 from datetime import datetime
 
 import numpy as np
@@ -17,7 +18,7 @@ import design10 as D10
 import design9 as D9
 import edits8 as E
 
-LOG = r"C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\plugins\BuildLog\sessions\2026-12-02_195433.jsonl"
+LOG = os.path.join(os.environ.get("BUILD_SERVER") or sys.exit("set BUILD_SERVER to the build server folder"), "plugins", "BuildLog", "sessions", "2026-12-02_195433.jsonl")
 rows = [json.loads(l) for l in open(LOG, encoding="utf8")]
 undo_from = undo_to = None
 for r in rows:

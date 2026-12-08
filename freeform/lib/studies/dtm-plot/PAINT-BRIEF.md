@@ -67,7 +67,7 @@ and make each plot's own idea legible:
 Put everything under `freeform/lib/studies/dtm-plot/paint-<your-name>/`:
 - `scripts/`: your generator. Read the plans JSON, build with pgmvox, and write one world holding all four
   plots 80 blocks apart along x, in order A B C D, the same layout as `scripts/world.py`.
-- The world, written to `C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\dtm-paint-<your-name>\` (a
+- The world, written to `dtm-paint-<your-name>/` in the build server folder (a
   `level.dat` and `region/`). **Do not start any server**, and touch nothing else in that folder.
 - `renders/`: a top-down and at least one low oblique or section per plot. Look at your renders and fix what
   looks wrong before you finish.
@@ -78,7 +78,7 @@ Put everything under `freeform/lib/studies/dtm-plot/paint-<your-name>/`:
 
 - **pgmvox's world writer** (`pgmvox.core.world.write`) runs `pgmvox/data/write_world.cs`. That script names
   the cloud checkout `/home/user/pgm-studio`. `studies/dtm-plot/scripts/world.py` has a `write()` that copies
-  the script with the local path (`C:/Users/Michael/source/repos/pgm-studio`) and runs it. Use that. Do the
+  the script with the path of the local pgm-studio checkout and runs it. Use that. Do the
   same for `render_world.cs` if you render through pgmvox.
 - The machine is short of memory. Run one heavy job at a time, and do not leave background processes behind.
 - Do not edit the plans, the round-1 or round-2 scripts, or anything outside your `paint-<your-name>/` folder

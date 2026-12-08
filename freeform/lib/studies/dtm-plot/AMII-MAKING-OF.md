@@ -1,7 +1,7 @@
 # Alpine Mining II — the making-of, read off the author's screenshots
 
 The imgur album "Alpine Mining II . Making of." (uploaded 2021-04-26, 52 screenshots), downloaded by the author to
-`C:\Users\Michael\Downloads\amii-making-of\` (files `<n> - <id>.png`, 1920×1080), and one more shot the author
+`amii-making-of/`, kept outside the repository (files `<n> - <id>.png`, 1920×1080), and one more shot the author
 found in Discord, `Downloads\2021-04-07_00.10.34.png`. The images stay there, not in this repository.
 
 **What is mine and what is the author's.** The coordinates, the facing, the hotbar and the commands in chat are read

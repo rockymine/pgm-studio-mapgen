@@ -21,7 +21,7 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, r"C:\Users\Michael\source\repos\pgm-studio-mapgen\tools")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "tools"))
 from anvil import World as Anvil  # noqa: E402
 
 from pgmvox.plan.raster import Raster

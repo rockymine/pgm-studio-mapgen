@@ -44,12 +44,13 @@ from anvil import World as Anvil  # noqa: E402
 
 # the author's world: the plans store only each column's top, so a passage under a top (C's corner walkway under
 # the staircase wall) is read from here
-AUTHOR_WORLD = os.path.join(os.path.expanduser("~"), "Desktop", "Spiele", "BuildServer-1.8", "dtm-plot-r1")
+BUILD_SERVER = os.environ.get("BUILD_SERVER") or sys.exit("set BUILD_SERVER to the build server folder")
+AUTHOR_WORLD = os.path.join(BUILD_SERVER, "dtm-plot-r1")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))           # paint-temperate/
 PLANS = os.path.join(ROOT, "..", "plans")
 RENDERS = os.path.join(ROOT, "renders")
-WORLD = r"C:\Users\Michael\Desktop\Spiele\BuildServer-1.8\dtm-paint-temperate"
+WORLD = os.path.join(BUILD_SERVER, "dtm-paint-temperate")
 PITCH = 80
 GROUND = 20
 WALK_Z = 66
