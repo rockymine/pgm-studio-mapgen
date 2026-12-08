@@ -20,7 +20,7 @@ from pgmvox.core.world import World
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.normpath(os.path.join(HERE, "..", "build"))
 OUT = os.path.normpath(os.path.join(HERE, "..", "renders"))
-JAR = os.environ.get("MINECRAFT_JAR", r"C:\Users\Michael\AppData\Roaming\.minecraft\versions\1.8.9\1.8.9.jar")
+JAR = os.environ.get("MINECRAFT_JAR", os.path.join(os.environ.get("APPDATA", ""), ".minecraft", "versions", "1.8.9", "1.8.9.jar"))
 PITCH = 80
 GRASS_TINT = (0x8A, 0xB6, 0x89)        # Extreme Hills
 

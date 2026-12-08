@@ -49,7 +49,7 @@ parse_nbt = _anvil.parse_nbt                 # the repository's reader, not the 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "renders", "round3")
-SHOWCASE = r"C:\Users\Michael\source\repos\pgm-buildlog\assets\tree-showcase"
+SHOWCASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 6, "pgm-buildlog", "assets", "tree-showcase")  # beside this repository
 
 X0, Z0, NX, NZ = -32, -70, 64, 140
 SYM = Symmetry("half")

@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 from world2 import build, PITCH  # noqa: E402
 from layouts2 import LAYOUTS2  # noqa: E402
 
-sys.path.append(r"C:\Users\Michael\source\repos\pgm-studio-mapgen\tools")
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 5, "tools"))
 from anvil import World as Anvil  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "renders", "round3")
