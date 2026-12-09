@@ -1440,6 +1440,63 @@
       "height": 18
      },
      {
+      "id": "attack-landing",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        2,
+        48
+       ],
+       [
+        12,
+        48
+       ],
+       [
+        12,
+        55
+       ],
+       [
+        2,
+        55
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 21
+     },
+     {
+      "id": "attack-steps",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        2,
+        55
+       ],
+       [
+        12,
+        55
+       ],
+       [
+        12,
+        59
+       ],
+       [
+        2,
+        59
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "anchor_heights": [
+       21,
+       21,
+       19,
+       19
+      ]
+     },
+     {
       "id": "main-road",
       "operation": "add",
       "type": "polyline",
@@ -2019,6 +2076,8 @@
        "ramp-head",
        "forecourt",
        "defenders-place",
+       "attack-landing",
+       "attack-steps",
        "main-road",
        "crest-2",
        "crest-3",
