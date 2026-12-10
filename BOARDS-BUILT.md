@@ -937,6 +937,14 @@ board's `GET /map/{slug}/stages?stages=observer&wool=true`, built on a session's
 its spec folder. Every column of the laid ground is one wool for the kind of stage that laid it, and the route's
 query word in the schema names the colours. Each world's `map.xml` is the board's own under the name it had.
 
+### Opus 5.5 — an arcade race in lanes (2026-12-10)
+
+**One arcade board built in Python against pgmvox, its courses assembled by map.xml at match time from segments the board's generator holds to the 1.8 jump model.** The author asked for Pillars' structure for every player carried over to an obstacle course for every player: parkour with blocks over solid elements, rounds that harden, the slowest cut each round. The generator and its segment report are in `freeform/lib/boards/pillardash/`; the playtest and the bot runs that measured it are in this conversation's account of the board.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `freeform/lib/boards/pillardash` | arcade | Opus 5.5 | **Up to 40 runners in lanes 16 apart, each racing the same course of solid elements (2x2 and 1x1 pillars, 3x3 and 4x4 blocks, 2-wide walls on alternating sides) over the void; five rounds of five to nine segments, tier 1 to 5, the first 75% through each round and the first to the emerald winning the last.** A course is drawn at match time from 40 jump-checked templates (eight a tier) and pasted one lane every two ticks into an area out of sight of the last, sixteen areas in all. A fall sends a runner back to the round's start; each round hands out three stacks of wool, placing only inside the runner's own lane and nothing ever broken. Round preparation with 40 players cost about 70 to 80 ms a tick for six seconds. In the author's playtest rounds took 16 to 29 s at tier 1 and 64 s at tier 4, the final round costing five falls. **Open:** element tops are always reachable, so no wall run is ever required. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

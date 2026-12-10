@@ -1,0 +1,130 @@
+Pillar Dash segment templates: every move measured against the 1.8 sprint-jump model.
+jump:slack is a jump and what it has to spare; bridge/climb:N costs N placed blocks.
+
+seg-00  tier 1  length 18  dy +1  blocks 142  asks 0 placed
+    pillar2 cube3 wall exit
+    jump:4.05  jump:3.05  jump:2.82  jump:2.99
+seg-01  tier 1  length 16  dy +1  blocks 127  asks 2 placed
+    pillar2 pillar2 pillar2 exit
+    jump:3.67  bridge:1  bridge:1  jump:2.99
+seg-02  tier 1  length 19  dy +1  blocks 155  asks 0 placed
+    cube4 pillar2 pillar2 exit
+    jump:1.98  jump:1.98  jump:2.47  jump:3.67
+seg-03  tier 1  length 19  dy +1  blocks 177  asks 2 placed
+    wall wall pillar2 exit
+    jump:3.88  bridge:2  jump:1.93  jump:1.98
+seg-04  tier 1  length 19  dy +1  blocks 179  asks 1 placed
+    cube4 cube4 pillar2 exit
+    jump:4.05  jump:2.98  jump:4.72  bridge+climb:1
+seg-05  tier 1  length 17  dy +0  blocks 110  asks 2 placed
+    pillar2 cube3 pillar2 exit
+    jump:3.67  jump:3.67  jump:4.05  bridge+climb:2
+seg-06  tier 1  length 17  dy +1  blocks 163  asks 0 placed
+    cube4 pillar2 pillar2 exit
+    jump:2.98  jump:3.05  jump:2.98  jump:3.72
+seg-07  tier 1  length 17  dy +1  blocks 110  asks 2 placed
+    cube3 pillar2 pillar2 exit
+    jump:3.05  jump:1.67  bridge:2  jump:2.99
+seg-08  tier 2  length 18  dy +1  blocks 159  asks 1 placed
+    cube4 pillar2 pillar2 exit
+    jump:2.98  bridge+climb:1  jump:3.88  jump:3.72
+seg-09  tier 2  length 20  dy -1  blocks 150  asks 1 placed
+    cube3 cube4 pillar2 exit
+    jump:4.72  jump:4.72  jump:3.05  bridge:1
+seg-10  tier 2  length 16  dy +1  blocks 111  asks 3 placed
+    pillar2 pillar2 pillar2 exit
+    jump:2.72  jump:2.02  jump:1.70  bridge+climb:3
+seg-11  tier 2  length 16  dy +1  blocks 114  asks 1 placed
+    pillar2 pillar2 cube3 exit
+    jump:1.98  bridge:1  jump:2.82  jump:4.05
+seg-12  tier 2  length 17  dy +1  blocks 114  asks 2 placed
+    cube3 pillar2 pillar2 exit
+    bridge+climb:2  jump:3.72  jump:2.82  jump:3.72
+seg-13  tier 2  length 20  dy +0  blocks 138  asks 2 placed
+    wall pillar2 cube3 exit
+    jump:4.56  bridge:1  jump:4.72  bridge+climb:1
+seg-14  tier 2  length 17  dy +1  blocks 114  asks 3 placed
+    cube3 pillar2 pillar2 exit
+    jump:4.05  jump:2.69  jump:4.72  bridge+climb:3
+seg-15  tier 2  length 19  dy +1  blocks 122  asks 2 placed
+    pillar2 cube3 pillar2 exit
+    jump:2.02  bridge:1  climb:1  jump:4.05
+seg-16  tier 3  length 19  dy +1  blocks  92  asks 3 placed
+    cube3 pillar2 pillar1 exit
+    jump:2.72  jump:3.05  bridge+climb:3  jump:2.99
+seg-17  tier 3  length 20  dy +1  blocks 105  asks 3 placed
+    pillar1 pillar2 wall exit
+    bridge+climb:3  jump:1.67  jump:1.40  jump:3.99
+seg-18  tier 3  length 18  dy +1  blocks 111  asks 2 placed
+    pillar2 pillar2 pillar2 exit
+    jump:2.05  jump:1.45  bridge+climb:2  jump:3.05
+seg-19  tier 3  length 21  dy +1  blocks 118  asks 4 placed
+    wall pillar2 pillar1 exit
+    jump:3.02  bridge:1  bridge+climb:3  jump:0.98
+seg-20  tier 3  length 20  dy +1  blocks 112  asks 3 placed
+    wall pillar2 pillar1 exit
+    jump:2.02  bridge:1  jump:1.45  bridge+climb:2
+seg-21  tier 3  length 17  dy +1  blocks  68  asks 3 placed
+    pillar2 pillar1 pillar1 exit
+    jump:3.02  jump:2.47  bridge+climb:1  bridge+climb:2
+seg-22  tier 3  length 21  dy +0  blocks 128  asks 4 placed
+    wall pillar2 pillar1 exit
+    bridge+climb:2  jump:1.29  bridge:2  jump:1.40
+seg-23  tier 3  length 18  dy -1  blocks  81  asks 3 placed
+    pillar2 pillar2 pillar1 exit
+    bridge+climb:3  jump:2.67  jump:3.47  jump:1.93
+seg-24  tier 4  length 18  dy +1  blocks  93  asks 5 placed
+    pillar2 pillar2 pillar1 exit
+    jump:2.69  jump:3.67  jump:3.02  bridge+climb:5
+seg-25  tier 4  length 22  dy +1  blocks  87  asks 4 placed
+    pillar1 cube3 pillar2 exit
+    bridge+climb:4  jump:1.77  jump:1.98  jump:2.05
+seg-26  tier 4  length 19  dy +1  blocks  89  asks 6 placed
+    pillar2 pillar2 pillar1 pillar1 exit
+    jump:2.99  bridge+climb:3  jump:2.47  bridge:3  jump:3.67
+seg-27  tier 4  length 19  dy +1  blocks  84  asks 3 placed
+    pillar2 pillar1 cube3 exit
+    bridge+climb:3  jump:3.67  jump:0.95  jump:3.72
+seg-28  tier 4  length 21  dy +1  blocks 147  asks 4 placed
+    wall pillar2 pillar2 exit
+    jump:2.99  bridge:1  jump:3.99  bridge+climb:3
+seg-29  tier 4  length 19  dy +0  blocks  72  asks 6 placed
+    pillar2 pillar1 pillar1 exit
+    jump:1.70  bridge:2  bridge:2  bridge+climb:2
+seg-30  tier 4  length 18  dy +1  blocks 101  asks 2 placed
+    pillar2 pillar2 pillar1 exit
+    jump:2.02  jump:1.67  jump:3.14  bridge+climb:2
+seg-31  tier 4  length 22  dy +1  blocks  96  asks 5 placed
+    pillar2 pillar2 pillar1 pillar1 exit
+    jump:3.05  bridge:1  bridge+climb:4  jump:3.47  jump:1.93
+seg-32  tier 5  length 21  dy +1  blocks 103  asks 7 placed
+    pillar1 wall pillar1 exit
+    jump:2.69  bridge+climb:6  bridge:1  jump:4.05
+seg-33  tier 5  length 22  dy -1  blocks  75  asks 8 placed
+    pillar2 pillar1 pillar1 exit
+    bridge+climb:5  bridge:3  jump:1.29  jump:0.98
+seg-34  tier 5  length 22  dy +1  blocks  68  asks 6 placed
+    pillar1 pillar1 pillar2 exit
+    bridge:2  jump:2.67  bridge+climb:4  jump:0.98
+seg-35  tier 5  length 22  dy -1  blocks  44  asks 8 placed
+    pillar1 pillar1 pillar1 exit
+    jump:2.03  bridge:2  bridge+climb:6  jump:1.03
+seg-36  tier 5  length 20  dy +1  blocks  62  asks 6 placed
+    pillar1 pillar2 pillar1 exit
+    jump:2.02  bridge+climb:6  jump:2.67  jump:2.99
+seg-37  tier 5  length 20  dy +1  blocks  42  asks 4 placed
+    pillar1 pillar1 pillar1 exit
+    jump:1.03  jump:1.45  jump:1.29  bridge+climb:4
+seg-38  tier 5  length 22  dy +1  blocks 102  asks 8 placed
+    wall pillar1 pillar1 exit
+    bridge:2  bridge:2  bridge+climb:4  jump:3.72
+seg-39  tier 5  length 21  dy +1  blocks  73  asks 8 placed
+    pillar1 pillar1 pillar2 exit
+    bridge+climb:5  jump:1.77  bridge+climb:3  jump:3.67
+
+blocks per segment: min 42, mean 108.5, max 179
+  tier 1: mean 145 blocks
+  tier 2: mean 128 blocks
+  tier 3: mean 102 blocks
+  tier 4: mean 96 blocks
+  tier 5: mean 71 blocks

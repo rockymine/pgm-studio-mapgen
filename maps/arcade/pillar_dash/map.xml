@@ -1,0 +1,619 @@
+<map proto="1.5.1">
+<name>Pillar Dash</name>
+<version>1.0.0</version>
+<objective>Race your own course. The slowest are knocked out every round; the first to finish the last round wins.</objective>
+<gamemode>arcade</gamemode>
+<created>2026-12-10</created>
+<phase>development</phase>
+<authors>
+    <author uuid="fe3608b7-d105-4029-8800-34b3147065b6"/> <!-- rockymine -->
+</authors>
+<constants>
+    <constant id="PREFIX">`b`l[Pillar Dash]`r</constant>
+</constants>
+<players max="40" show-name-tags="true"/>
+<blitz>
+    <lives>1</lives>
+    <broadcastLives>false</broadcastLives>
+</blitz>
+<time>30m</time>
+<hunger depletion="false"/>
+<disabledamage>
+    <damage>FALL</damage>
+    <damage>ENTITY_ATTACK</damage>
+    <damage>PROJECTILE</damage>
+    <damage>SUFFOCATION</damage>
+</disabledamage>
+<kits>
+    <kit id="runner">
+        <clear/>
+        <game-mode>survival</game-mode>
+        <effect duration="oo" amplifier="0">night vision</effect>
+        
+    </kit>
+    <!-- a round's blocks, in one kit so the clear and the stacks land together -->
+    <kit id="round-blocks">
+        <clear/>
+        <item material="wool" amount="64"/>
+        <item material="wool" amount="64"/>
+        <item material="wool" amount="64"/>
+    </kit>
+</kits>
+<spawns>
+    <spawn kit="runner" yaw="0" region="lobby"/>
+    <default yaw="0" region="lobby"/>
+</spawns>
+<regions>
+    <cylinder id="lobby" base="0.5,49,-39.5" radius="3" height="1"/>
+    <below id="fallen" y="22"/>
+        <cuboid id="gate-0" min="-321,41,404" max="320,44,405"/>
+        <cuboid id="gate-1" min="-321,41,804" max="320,44,805"/>
+        <cuboid id="gate-2" min="-321,41,1204" max="320,44,1205"/>
+        <cuboid id="gate-3" min="-321,41,1604" max="320,44,1605"/>
+        <cuboid id="gate-4" min="-321,41,2004" max="320,44,2005"/>
+        <cuboid id="gate-5" min="-321,41,2404" max="320,44,2405"/>
+        <cuboid id="gate-6" min="-321,41,2804" max="320,44,2805"/>
+        <cuboid id="gate-7" min="-321,41,3204" max="320,44,3205"/>
+        <cuboid id="gate-8" min="-321,41,3604" max="320,44,3605"/>
+        <cuboid id="gate-9" min="-321,41,4004" max="320,44,4005"/>
+        <cuboid id="gate-10" min="-321,41,4404" max="320,44,4405"/>
+        <cuboid id="gate-11" min="-321,41,4804" max="320,44,4805"/>
+        <cuboid id="gate-12" min="-321,41,5204" max="320,44,5205"/>
+        <cuboid id="gate-13" min="-321,41,5604" max="320,44,5605"/>
+        <cuboid id="gate-14" min="-321,41,6004" max="320,44,6005"/>
+        <cuboid id="gate-15" min="-321,41,6404" max="320,44,6405"/>
+    <cuboid id="lane-0" min="-320,0,-60" max="-311,256,6860"/>
+    <cuboid id="lane-1" min="-304,0,-60" max="-295,256,6860"/>
+    <cuboid id="lane-2" min="-288,0,-60" max="-279,256,6860"/>
+    <cuboid id="lane-3" min="-272,0,-60" max="-263,256,6860"/>
+    <cuboid id="lane-4" min="-256,0,-60" max="-247,256,6860"/>
+    <cuboid id="lane-5" min="-240,0,-60" max="-231,256,6860"/>
+    <cuboid id="lane-6" min="-224,0,-60" max="-215,256,6860"/>
+    <cuboid id="lane-7" min="-208,0,-60" max="-199,256,6860"/>
+    <cuboid id="lane-8" min="-192,0,-60" max="-183,256,6860"/>
+    <cuboid id="lane-9" min="-176,0,-60" max="-167,256,6860"/>
+    <cuboid id="lane-10" min="-160,0,-60" max="-151,256,6860"/>
+    <cuboid id="lane-11" min="-144,0,-60" max="-135,256,6860"/>
+    <cuboid id="lane-12" min="-128,0,-60" max="-119,256,6860"/>
+    <cuboid id="lane-13" min="-112,0,-60" max="-103,256,6860"/>
+    <cuboid id="lane-14" min="-96,0,-60" max="-87,256,6860"/>
+    <cuboid id="lane-15" min="-80,0,-60" max="-71,256,6860"/>
+    <cuboid id="lane-16" min="-64,0,-60" max="-55,256,6860"/>
+    <cuboid id="lane-17" min="-48,0,-60" max="-39,256,6860"/>
+    <cuboid id="lane-18" min="-32,0,-60" max="-23,256,6860"/>
+    <cuboid id="lane-19" min="-16,0,-60" max="-7,256,6860"/>
+    <cuboid id="lane-20" min="0,0,-60" max="9,256,6860"/>
+    <cuboid id="lane-21" min="16,0,-60" max="25,256,6860"/>
+    <cuboid id="lane-22" min="32,0,-60" max="41,256,6860"/>
+    <cuboid id="lane-23" min="48,0,-60" max="57,256,6860"/>
+    <cuboid id="lane-24" min="64,0,-60" max="73,256,6860"/>
+    <cuboid id="lane-25" min="80,0,-60" max="89,256,6860"/>
+    <cuboid id="lane-26" min="96,0,-60" max="105,256,6860"/>
+    <cuboid id="lane-27" min="112,0,-60" max="121,256,6860"/>
+    <cuboid id="lane-28" min="128,0,-60" max="137,256,6860"/>
+    <cuboid id="lane-29" min="144,0,-60" max="153,256,6860"/>
+    <cuboid id="lane-30" min="160,0,-60" max="169,256,6860"/>
+    <cuboid id="lane-31" min="176,0,-60" max="185,256,6860"/>
+    <cuboid id="lane-32" min="192,0,-60" max="201,256,6860"/>
+    <cuboid id="lane-33" min="208,0,-60" max="217,256,6860"/>
+    <cuboid id="lane-34" min="224,0,-60" max="233,256,6860"/>
+    <cuboid id="lane-35" min="240,0,-60" max="249,256,6860"/>
+    <cuboid id="lane-36" min="256,0,-60" max="265,256,6860"/>
+    <cuboid id="lane-37" min="272,0,-60" max="281,256,6860"/>
+    <cuboid id="lane-38" min="288,0,-60" max="297,256,6860"/>
+    <cuboid id="lane-39" min="304,0,-60" max="313,256,6860"/>
+    <!-- a runner places blocks in their own lane only, while the round runs; nothing is ever broken -->
+    <apply region="lane-0" block-place="own-0"/>
+    <apply region="lane-1" block-place="own-1"/>
+    <apply region="lane-2" block-place="own-2"/>
+    <apply region="lane-3" block-place="own-3"/>
+    <apply region="lane-4" block-place="own-4"/>
+    <apply region="lane-5" block-place="own-5"/>
+    <apply region="lane-6" block-place="own-6"/>
+    <apply region="lane-7" block-place="own-7"/>
+    <apply region="lane-8" block-place="own-8"/>
+    <apply region="lane-9" block-place="own-9"/>
+    <apply region="lane-10" block-place="own-10"/>
+    <apply region="lane-11" block-place="own-11"/>
+    <apply region="lane-12" block-place="own-12"/>
+    <apply region="lane-13" block-place="own-13"/>
+    <apply region="lane-14" block-place="own-14"/>
+    <apply region="lane-15" block-place="own-15"/>
+    <apply region="lane-16" block-place="own-16"/>
+    <apply region="lane-17" block-place="own-17"/>
+    <apply region="lane-18" block-place="own-18"/>
+    <apply region="lane-19" block-place="own-19"/>
+    <apply region="lane-20" block-place="own-20"/>
+    <apply region="lane-21" block-place="own-21"/>
+    <apply region="lane-22" block-place="own-22"/>
+    <apply region="lane-23" block-place="own-23"/>
+    <apply region="lane-24" block-place="own-24"/>
+    <apply region="lane-25" block-place="own-25"/>
+    <apply region="lane-26" block-place="own-26"/>
+    <apply region="lane-27" block-place="own-27"/>
+    <apply region="lane-28" block-place="own-28"/>
+    <apply region="lane-29" block-place="own-29"/>
+    <apply region="lane-30" block-place="own-30"/>
+    <apply region="lane-31" block-place="own-31"/>
+    <apply region="lane-32" block-place="own-32"/>
+    <apply region="lane-33" block-place="own-33"/>
+    <apply region="lane-34" block-place="own-34"/>
+    <apply region="lane-35" block-place="own-35"/>
+    <apply region="lane-36" block-place="own-36"/>
+    <apply region="lane-37" block-place="own-37"/>
+    <apply region="lane-38" block-place="own-38"/>
+    <apply region="lane-39" block-place="own-39"/>
+    <apply block-place="never" block-break="never"/>
+</regions>
+<filters>
+    <all id="ap"><participating/><alive/></all>
+    <all id="own-0"><variable var="lane">0</variable><filter id="ph-run"/></all>
+    <all id="own-1"><variable var="lane">1</variable><filter id="ph-run"/></all>
+    <all id="own-2"><variable var="lane">2</variable><filter id="ph-run"/></all>
+    <all id="own-3"><variable var="lane">3</variable><filter id="ph-run"/></all>
+    <all id="own-4"><variable var="lane">4</variable><filter id="ph-run"/></all>
+    <all id="own-5"><variable var="lane">5</variable><filter id="ph-run"/></all>
+    <all id="own-6"><variable var="lane">6</variable><filter id="ph-run"/></all>
+    <all id="own-7"><variable var="lane">7</variable><filter id="ph-run"/></all>
+    <all id="own-8"><variable var="lane">8</variable><filter id="ph-run"/></all>
+    <all id="own-9"><variable var="lane">9</variable><filter id="ph-run"/></all>
+    <all id="own-10"><variable var="lane">10</variable><filter id="ph-run"/></all>
+    <all id="own-11"><variable var="lane">11</variable><filter id="ph-run"/></all>
+    <all id="own-12"><variable var="lane">12</variable><filter id="ph-run"/></all>
+    <all id="own-13"><variable var="lane">13</variable><filter id="ph-run"/></all>
+    <all id="own-14"><variable var="lane">14</variable><filter id="ph-run"/></all>
+    <all id="own-15"><variable var="lane">15</variable><filter id="ph-run"/></all>
+    <all id="own-16"><variable var="lane">16</variable><filter id="ph-run"/></all>
+    <all id="own-17"><variable var="lane">17</variable><filter id="ph-run"/></all>
+    <all id="own-18"><variable var="lane">18</variable><filter id="ph-run"/></all>
+    <all id="own-19"><variable var="lane">19</variable><filter id="ph-run"/></all>
+    <all id="own-20"><variable var="lane">20</variable><filter id="ph-run"/></all>
+    <all id="own-21"><variable var="lane">21</variable><filter id="ph-run"/></all>
+    <all id="own-22"><variable var="lane">22</variable><filter id="ph-run"/></all>
+    <all id="own-23"><variable var="lane">23</variable><filter id="ph-run"/></all>
+    <all id="own-24"><variable var="lane">24</variable><filter id="ph-run"/></all>
+    <all id="own-25"><variable var="lane">25</variable><filter id="ph-run"/></all>
+    <all id="own-26"><variable var="lane">26</variable><filter id="ph-run"/></all>
+    <all id="own-27"><variable var="lane">27</variable><filter id="ph-run"/></all>
+    <all id="own-28"><variable var="lane">28</variable><filter id="ph-run"/></all>
+    <all id="own-29"><variable var="lane">29</variable><filter id="ph-run"/></all>
+    <all id="own-30"><variable var="lane">30</variable><filter id="ph-run"/></all>
+    <all id="own-31"><variable var="lane">31</variable><filter id="ph-run"/></all>
+    <all id="own-32"><variable var="lane">32</variable><filter id="ph-run"/></all>
+    <all id="own-33"><variable var="lane">33</variable><filter id="ph-run"/></all>
+    <all id="own-34"><variable var="lane">34</variable><filter id="ph-run"/></all>
+    <all id="own-35"><variable var="lane">35</variable><filter id="ph-run"/></all>
+    <all id="own-36"><variable var="lane">36</variable><filter id="ph-run"/></all>
+    <all id="own-37"><variable var="lane">37</variable><filter id="ph-run"/></all>
+    <all id="own-38"><variable var="lane">38</variable><filter id="ph-run"/></all>
+    <all id="own-39"><variable var="lane">39</variable><filter id="ph-run"/></all>
+    <variable id="ph-prep" var="phase">1</variable>
+    <variable id="ph-run" var="phase">2</variable>
+    <variable id="ph-cut" var="phase">3</variable>
+    <offset id="on-finish" vector="~0,~-1,~0"><material>emerald block</material></offset>
+</filters>
+<structures>
+        <structure id="seg-0" air="false"><region><cuboid min="-320,72,-139" max="-312,81,-122"/></region></structure>
+        <structure id="seg-1" air="false"><region><cuboid min="-308,70,-138" max="-300,81,-124"/></region></structure>
+        <structure id="seg-2" air="false"><region><cuboid min="-296,73,-138" max="-287,82,-121"/></region></structure>
+        <structure id="seg-3" air="false"><region><cuboid min="-284,72,-139" max="-275,81,-121"/></region></structure>
+        <structure id="seg-4" air="false"><region><cuboid min="-272,74,-139" max="-263,81,-121"/></region></structure>
+        <structure id="seg-5" air="false"><region><cuboid min="-260,71,-138" max="-252,80,-123"/></region></structure>
+        <structure id="seg-6" air="false"><region><cuboid min="-247,72,-139" max="-239,82,-123"/></region></structure>
+        <structure id="seg-7" air="false"><region><cuboid min="-236,72,-138" max="-227,81,-123"/></region></structure>
+        <structure id="seg-8" air="false"><region><cuboid min="-221,73,-139" max="-215,82,-122"/></region></structure>
+        <structure id="seg-9" air="false"><region><cuboid min="-211,70,-139" max="-204,79,-120"/></region></structure>
+        <structure id="seg-10" air="false"><region><cuboid min="-200,71,-137" max="-192,81,-124"/></region></structure>
+        <structure id="seg-11" air="false"><region><cuboid min="-188,72,-138" max="-180,83,-124"/></region></structure>
+        <structure id="seg-12" air="false"><region><cuboid min="-173,73,-138" max="-168,82,-123"/></region></structure>
+        <structure id="seg-13" air="false"><region><cuboid min="-164,73,-139" max="-156,80,-120"/></region></structure>
+        <structure id="seg-14" air="false"><region><cuboid min="-151,70,-139" max="-143,81,-123"/></region></structure>
+        <structure id="seg-15" air="false"><region><cuboid min="-140,71,-137" max="-131,83,-121"/></region></structure>
+        <structure id="seg-16" air="false"><region><cuboid min="-128,71,-137" max="-122,81,-121"/></region></structure>
+        <structure id="seg-17" air="false"><region><cuboid min="-113,76,-137" max="-107,83,-120"/></region></structure>
+        <structure id="seg-18" air="false"><region><cuboid min="-103,71,-137" max="-95,81,-122"/></region></structure>
+        <structure id="seg-19" air="false"><region><cuboid min="-91,71,-137" max="-83,81,-119"/></region></structure>
+        <structure id="seg-20" air="false"><region><cuboid min="-80,73,-137" max="-72,81,-120"/></region></structure>
+        <structure id="seg-21" air="false"><region><cuboid min="-67,71,-137" max="-59,81,-123"/></region></structure>
+        <structure id="seg-22" air="false"><region><cuboid min="-55,74,-138" max="-47,82,-119"/></region></structure>
+        <structure id="seg-23" air="false"><region><cuboid min="-41,72,-137" max="-35,82,-122"/></region></structure>
+        <structure id="seg-24" air="false"><region><cuboid min="-32,70,-137" max="-26,81,-122"/></region></structure>
+        <structure id="seg-25" air="false"><region><cuboid min="-19,74,-136" max="-11,82,-118"/></region></structure>
+        <structure id="seg-26" air="false"><region><cuboid min="-8,74,-138" max="1,83,-121"/></region></structure>
+        <structure id="seg-27" air="false"><region><cuboid min="4,75,-137" max="10,82,-121"/></region></structure>
+        <structure id="seg-28" air="false"><region><cuboid min="16,70,-138" max="24,81,-119"/></region></structure>
+        <structure id="seg-29" air="false"><region><cuboid min="29,71,-136" max="37,80,-121"/></region></structure>
+        <structure id="seg-30" air="false"><region><cuboid min="43,71,-137" max="49,81,-122"/></region></structure>
+        <structure id="seg-31" air="false"><region><cuboid min="52,72,-138" max="60,82,-118"/></region></structure>
+        <structure id="seg-32" air="false"><region><cuboid min="65,72,-137" max="73,83,-119"/></region></structure>
+        <structure id="seg-33" air="false"><region><cuboid min="76,73,-135" max="85,82,-118"/></region></structure>
+        <structure id="seg-34" air="false"><region><cuboid min="89,71,-135" max="96,81,-118"/></region></structure>
+        <structure id="seg-35" air="false"><region><cuboid min="101,70,-136" max="108,79,-118"/></region></structure>
+        <structure id="seg-36" air="false"><region><cuboid min="113,75,-137" max="120,83,-120"/></region></structure>
+        <structure id="seg-37" air="false"><region><cuboid min="125,72,-136" max="133,81,-120"/></region></structure>
+        <structure id="seg-38" air="false"><region><cuboid min="136,72,-135" max="144,82,-118"/></region></structure>
+        <structure id="seg-39" air="false"><region><cuboid min="151,73,-135" max="157,82,-119"/></region></structure>
+        <structure id="finish" air="false"><region><cuboid min="161,78,-138" max="168,85,-132"/></region></structure>
+</structures>
+<variables>
+    <!-- the match: which round, which area its courses are pasted into, and the phase it is in -->
+    <variable id="phase" scope="match"/>
+    <variable id="rnd" scope="match" default="1"/>
+    <variable id="att" scope="match"/>
+    <variable id="n_alive" scope="match"/>
+    <variable id="n_lanes" scope="match"/>
+    <variable id="lane_off" scope="match"/>
+    <variable id="qualify" scope="match"/>
+    <variable id="fin_count" scope="match"/>
+    <variable id="rem" scope="match"/>
+    <variable id="clock" scope="match"/>
+    <variable id="cut_t" scope="match"/>
+    <variable id="time_left" scope="match"/>
+    <variable id="k_segs" scope="match"/>
+    <variable id="z0" scope="match"/>
+    <variable id="cy" scope="match"/>
+    <variable id="cz" scope="match"/>
+    <variable id="fin_y" scope="match"/>
+    <variable id="fin_z" scope="match"/>
+    <variable id="tier" scope="match"/>
+    <variable id="tpl" scope="match"/>
+    <variable id="prev" scope="match" default="-1"/>
+    <variable id="dprev" scope="match"/>
+    <variable id="tmp" scope="match"/>
+    <variable id="lx" scope="match"/>
+    <variable id="paste_ix" scope="match" default="40"/>
+    <variable id="pasted" scope="match"/>
+    <variable id="counter" scope="match"/>
+    <variable id="cur_lane" scope="match"/>
+    <array id="seg_dy" size="40" scope="match"/>
+    <array id="seg_len" size="40" scope="match"/>
+    <array id="seg_blk" size="40" scope="match"/>
+
+    <array id="seq_t" size="12" scope="match"/>
+    <array id="seq_y" size="12" scope="match"/>
+    <array id="seq_z" size="12" scope="match"/>
+    <array id="lane_alive" size="40" scope="match"/>
+    <!-- a runner: their lane, their place in it, and how their round went -->
+    <variable id="lane" scope="player" default="-1"/>
+    <variable id="slot" scope="player"/>
+    <variable id="finished" scope="player"/>
+    <variable id="position" scope="player"/>
+    <variable id="fin_time" scope="player"/>
+    <variable id="lost" scope="player"/>
+    <variable id="dxl" scope="player"/>
+    <variable id="dl" scope="player"/>
+</variables>
+<actions>
+    <!-- the templates' rise and length, read when a course is assembled -->
+    <trigger scope="match" filter="always">
+        <action>
+                <set var="seg_dy" index="0" value="1"/><set var="seg_len" index="0" value="18"/><set var="seg_blk" index="0" value="0"/>
+                <set var="seg_dy" index="1" value="1"/><set var="seg_len" index="1" value="16"/><set var="seg_blk" index="1" value="2"/>
+                <set var="seg_dy" index="2" value="1"/><set var="seg_len" index="2" value="19"/><set var="seg_blk" index="2" value="0"/>
+                <set var="seg_dy" index="3" value="1"/><set var="seg_len" index="3" value="19"/><set var="seg_blk" index="3" value="2"/>
+                <set var="seg_dy" index="4" value="1"/><set var="seg_len" index="4" value="19"/><set var="seg_blk" index="4" value="1"/>
+                <set var="seg_dy" index="5" value="0"/><set var="seg_len" index="5" value="17"/><set var="seg_blk" index="5" value="2"/>
+                <set var="seg_dy" index="6" value="1"/><set var="seg_len" index="6" value="17"/><set var="seg_blk" index="6" value="0"/>
+                <set var="seg_dy" index="7" value="1"/><set var="seg_len" index="7" value="17"/><set var="seg_blk" index="7" value="2"/>
+                <set var="seg_dy" index="8" value="1"/><set var="seg_len" index="8" value="18"/><set var="seg_blk" index="8" value="1"/>
+                <set var="seg_dy" index="9" value="-1"/><set var="seg_len" index="9" value="20"/><set var="seg_blk" index="9" value="1"/>
+                <set var="seg_dy" index="10" value="1"/><set var="seg_len" index="10" value="16"/><set var="seg_blk" index="10" value="3"/>
+                <set var="seg_dy" index="11" value="1"/><set var="seg_len" index="11" value="16"/><set var="seg_blk" index="11" value="1"/>
+                <set var="seg_dy" index="12" value="1"/><set var="seg_len" index="12" value="17"/><set var="seg_blk" index="12" value="2"/>
+                <set var="seg_dy" index="13" value="0"/><set var="seg_len" index="13" value="20"/><set var="seg_blk" index="13" value="2"/>
+                <set var="seg_dy" index="14" value="1"/><set var="seg_len" index="14" value="17"/><set var="seg_blk" index="14" value="3"/>
+                <set var="seg_dy" index="15" value="1"/><set var="seg_len" index="15" value="19"/><set var="seg_blk" index="15" value="2"/>
+                <set var="seg_dy" index="16" value="1"/><set var="seg_len" index="16" value="19"/><set var="seg_blk" index="16" value="3"/>
+                <set var="seg_dy" index="17" value="1"/><set var="seg_len" index="17" value="20"/><set var="seg_blk" index="17" value="3"/>
+                <set var="seg_dy" index="18" value="1"/><set var="seg_len" index="18" value="18"/><set var="seg_blk" index="18" value="2"/>
+                <set var="seg_dy" index="19" value="1"/><set var="seg_len" index="19" value="21"/><set var="seg_blk" index="19" value="4"/>
+                <set var="seg_dy" index="20" value="1"/><set var="seg_len" index="20" value="20"/><set var="seg_blk" index="20" value="3"/>
+                <set var="seg_dy" index="21" value="1"/><set var="seg_len" index="21" value="17"/><set var="seg_blk" index="21" value="3"/>
+                <set var="seg_dy" index="22" value="0"/><set var="seg_len" index="22" value="21"/><set var="seg_blk" index="22" value="4"/>
+                <set var="seg_dy" index="23" value="-1"/><set var="seg_len" index="23" value="18"/><set var="seg_blk" index="23" value="3"/>
+                <set var="seg_dy" index="24" value="1"/><set var="seg_len" index="24" value="18"/><set var="seg_blk" index="24" value="5"/>
+                <set var="seg_dy" index="25" value="1"/><set var="seg_len" index="25" value="22"/><set var="seg_blk" index="25" value="4"/>
+                <set var="seg_dy" index="26" value="1"/><set var="seg_len" index="26" value="19"/><set var="seg_blk" index="26" value="6"/>
+                <set var="seg_dy" index="27" value="1"/><set var="seg_len" index="27" value="19"/><set var="seg_blk" index="27" value="3"/>
+                <set var="seg_dy" index="28" value="1"/><set var="seg_len" index="28" value="21"/><set var="seg_blk" index="28" value="4"/>
+                <set var="seg_dy" index="29" value="0"/><set var="seg_len" index="29" value="19"/><set var="seg_blk" index="29" value="6"/>
+                <set var="seg_dy" index="30" value="1"/><set var="seg_len" index="30" value="18"/><set var="seg_blk" index="30" value="2"/>
+                <set var="seg_dy" index="31" value="1"/><set var="seg_len" index="31" value="22"/><set var="seg_blk" index="31" value="5"/>
+                <set var="seg_dy" index="32" value="1"/><set var="seg_len" index="32" value="21"/><set var="seg_blk" index="32" value="7"/>
+                <set var="seg_dy" index="33" value="-1"/><set var="seg_len" index="33" value="22"/><set var="seg_blk" index="33" value="8"/>
+                <set var="seg_dy" index="34" value="1"/><set var="seg_len" index="34" value="22"/><set var="seg_blk" index="34" value="6"/>
+                <set var="seg_dy" index="35" value="-1"/><set var="seg_len" index="35" value="22"/><set var="seg_blk" index="35" value="8"/>
+                <set var="seg_dy" index="36" value="1"/><set var="seg_len" index="36" value="20"/><set var="seg_blk" index="36" value="6"/>
+                <set var="seg_dy" index="37" value="1"/><set var="seg_len" index="37" value="20"/><set var="seg_blk" index="37" value="4"/>
+                <set var="seg_dy" index="38" value="1"/><set var="seg_len" index="38" value="22"/><set var="seg_blk" index="38" value="8"/>
+                <set var="seg_dy" index="39" value="1"/><set var="seg_len" index="39" value="21"/><set var="seg_blk" index="39" value="8"/>
+        </action>
+    </trigger>
+
+    <function id="paste-seg" scope="match" params="px,py,pz,tp">
+        <action filter="tp=0"><paste-structure structure="seg-0" x="px + 1" y="py - 9 + 3" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=1"><paste-structure structure="seg-1" x="px + 1" y="py - 9 + 1" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=2"><paste-structure structure="seg-2" x="px + 1" y="py - 9 + 4" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=3"><paste-structure structure="seg-3" x="px + 1" y="py - 9 + 3" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=4"><paste-structure structure="seg-4" x="px + 1" y="py - 9 + 5" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=5"><paste-structure structure="seg-5" x="px + 1" y="py - 9 + 2" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=6"><paste-structure structure="seg-6" x="px + 2" y="py - 9 + 3" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=7"><paste-structure structure="seg-7" x="px + 1" y="py - 9 + 3" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=8"><paste-structure structure="seg-8" x="px + 4" y="py - 9 + 4" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=9"><paste-structure structure="seg-9" x="px + 2" y="py - 9 + 1" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=10"><paste-structure structure="seg-10" x="px + 1" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=11"><paste-structure structure="seg-11" x="px + 1" y="py - 9 + 3" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=12"><paste-structure structure="seg-12" x="px + 4" y="py - 9 + 4" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=13"><paste-structure structure="seg-13" x="px + 1" y="py - 9 + 4" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=14"><paste-structure structure="seg-14" x="px + 2" y="py - 9 + 1" z="pz + 1 + 2" update="false"/></action>
+        <action filter="tp=15"><paste-structure structure="seg-15" x="px + 1" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=16"><paste-structure structure="seg-16" x="px + 1" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=17"><paste-structure structure="seg-17" x="px + 4" y="py - 9 + 7" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=18"><paste-structure structure="seg-18" x="px + 2" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=19"><paste-structure structure="seg-19" x="px + 2" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=20"><paste-structure structure="seg-20" x="px + 1" y="py - 9 + 4" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=21"><paste-structure structure="seg-21" x="px + 2" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=22"><paste-structure structure="seg-22" x="px + 2" y="py - 9 + 5" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=23"><paste-structure structure="seg-23" x="px + 4" y="py - 9 + 3" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=24"><paste-structure structure="seg-24" x="px + 1" y="py - 9 + 1" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=25"><paste-structure structure="seg-25" x="px + 2" y="py - 9 + 5" z="pz + 1 + 5" update="false"/></action>
+        <action filter="tp=26"><paste-structure structure="seg-26" x="px + 1" y="py - 9 + 5" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=27"><paste-structure structure="seg-27" x="px + 1" y="py - 9 + 6" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=28"><paste-structure structure="seg-28" x="px + 1" y="py - 9 + 1" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=29"><paste-structure structure="seg-29" x="px + 2" y="py - 9 + 2" z="pz + 1 + 5" update="false"/></action>
+        <action filter="tp=30"><paste-structure structure="seg-30" x="px + 4" y="py - 9 + 2" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=31"><paste-structure structure="seg-31" x="px + 1" y="py - 9 + 3" z="pz + 1 + 3" update="false"/></action>
+        <action filter="tp=32"><paste-structure structure="seg-32" x="px + 2" y="py - 9 + 3" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=33"><paste-structure structure="seg-33" x="px + 1" y="py - 9 + 4" z="pz + 1 + 6" update="false"/></action>
+        <action filter="tp=34"><paste-structure structure="seg-34" x="px + 2" y="py - 9 + 2" z="pz + 1 + 6" update="false"/></action>
+        <action filter="tp=35"><paste-structure structure="seg-35" x="px + 2" y="py - 9 + 1" z="pz + 1 + 5" update="false"/></action>
+        <action filter="tp=36"><paste-structure structure="seg-36" x="px + 2" y="py - 9 + 6" z="pz + 1 + 4" update="false"/></action>
+        <action filter="tp=37"><paste-structure structure="seg-37" x="px + 2" y="py - 9 + 3" z="pz + 1 + 5" update="false"/></action>
+        <action filter="tp=38"><paste-structure structure="seg-38" x="px + 1" y="py - 9 + 3" z="pz + 1 + 6" update="false"/></action>
+        <action filter="tp=39"><paste-structure structure="seg-39" x="px + 4" y="py - 9 + 4" z="pz + 1 + 6" update="false"/></action>
+    </function>
+
+    <!-- the match starts: number the runners into lanes, centred on the grid, and start round one -->
+    <trigger scope="match" filter="match-started">
+        <action>
+            <set var="counter" value="0"/>
+            <switch-scope inner="player" filter="participating">
+                <set var="counter" value="counter + 1"/>
+            </switch-scope>
+            <set var="n_lanes" value="ceil(counter / 1)"/>
+            <set var="lane_off" value="floor((40 - n_lanes) / 2)"/>
+            <set var="counter" value="0"/>
+            <switch-scope inner="player" filter="participating">
+                <set var="lane" value="floor(counter / 1) + lane_off"/>
+                <set var="slot" value="counter - floor(counter / 1) * 1"/>
+                <set var="counter" value="counter + 1"/>
+            </switch-scope>
+            <set var="phase" value="1"/>
+        </action>
+    </trigger>
+
+    <!-- a round is prepared: count who is left, draw the course, and queue its lanes for pasting -->
+    <trigger scope="match" filter="ph-prep">
+        <action>
+            <set var="n_alive" value="0"/>
+            <repeat times="40" index="i"><set var="lane_alive" index="i" value="0"/></repeat>
+            <switch-scope inner="player" filter="participating">
+                <set var="n_alive" value="n_alive + 1"/>
+                <set var="lane_alive" index="lane" value="1"/>
+                <set var="finished" value="0"/>
+                <set var="position" value="0"/>
+            </switch-scope>
+            <set var="qualify" value="max(1, min(n_alive - 1, ceil(n_alive * 0.75)))"/>
+            <action filter="rnd=5.."><set var="qualify" value="1"/></action>
+            <set var="fin_count" value="0"/>
+            <set var="rem" value="qualify"/>
+            <set var="clock" value="0"/>
+                <action filter="rnd=1"><set var="k_segs" value="5"/><set var="cut_t" value="750"/></action>
+                <action filter="rnd=2"><set var="k_segs" value="6"/><set var="cut_t" value="900"/></action>
+                <action filter="rnd=3"><set var="k_segs" value="7"/><set var="cut_t" value="1050"/></action>
+                <action filter="rnd=4"><set var="k_segs" value="8"/><set var="cut_t" value="1200"/></action>
+                <action filter="rnd=5"><set var="k_segs" value="9"/><set var="cut_t" value="1400"/></action>
+            <set var="time_left" value="cut_t"/>
+            <set var="z0" value="400 + att * 400"/>
+            <set var="cy" value="40"/>
+            <set var="cz" value="z0 + 4"/>
+            <set var="prev" value="-1"/>
+            <repeat times="k_segs" index="j">
+                <repeat times="12">
+                    <set var="tier" value="max(1, rnd - floor(random() + 0.4))"/>
+                    <set var="tpl" value="(tier - 1) * 8 + floor(random() * 8)"/>
+                    <set var="tmp" value="cy + seg_dy[tpl] - 40"/>
+                    <set var="dprev" value="tpl - prev"/>
+                    <break filter="all(tmp=0..18,not(dprev=0))"/>
+                </repeat>
+                <set var="seq_t" index="j" value="tpl"/>
+                <set var="seq_y" index="j" value="cy"/>
+                <set var="seq_z" index="j" value="cz"/>
+                <set var="cy" value="cy + seg_dy[tpl]"/>
+                <set var="cz" value="cz + seg_len[tpl]"/>
+                <set var="prev" value="tpl"/>
+            </repeat>
+            <set var="fin_y" value="cy"/>
+            <set var="fin_z" value="cz"/>
+            <set var="pasted" value="0"/>
+            <set var="paste_ix" value="0"/>
+            <action filter="qualify=2..">
+                <message title="`b`lRound {r}" subtitle="`7The first `f{q} `7of `f{n} `7go through">
+                    <replacements>
+                        <decimal id="r" value="rnd"/>
+                        <decimal id="q" value="qualify"/>
+                        <decimal id="n" value="n_alive"/>
+                    </replacements>
+                </message>
+            </action>
+            <action filter="qualify=..1">
+                <message title="`b`lFinal round" subtitle="`eFirst to the emerald wins!"/>
+            </action>
+        </action>
+    </trigger>
+
+    <!-- one lane is pasted every two ticks, so no single tick places a whole round -->
+    <trigger scope="match">
+        <filter><pulse period="0.1s" duration="0.05s" filter="all(ph-prep,paste_ix=..39)"/></filter>
+        <action>
+            <repeat times="40">
+                <break filter="paste_ix=40.."/>
+                <set var="tmp" value="lane_alive[paste_ix]"/>
+                <set var="lx" value="paste_ix * 16 + -320"/>
+                <set var="paste_ix" value="paste_ix + 1"/>
+                <action filter="tmp=1..">
+                    <repeat times="k_segs" index="j">
+                        <call function="paste-seg" px="lx" py="seq_y[j]" pz="seq_z[j]" tp="seq_t[j]"/>
+                    </repeat>
+                    <paste-structure structure="finish" x="lx + 2" y="fin_y - 9 + 9" z="fin_z + 1 + 3" update="false"/>
+                    <!-- its runners go in as soon as their lane is down, so arrivals spread over the paste -->
+                    <set var="cur_lane" value="paste_ix - 1"/>
+                    <switch-scope inner="player" filter="participating">
+                        <set var="dl" value="lane - cur_lane"/>
+                        <action filter="dl=0">
+                            <action id="to-start"/>
+                            <kit id="round-blocks"/>
+                        </action>
+                    </switch-scope>
+                </action>
+                <break filter="tmp=1.."/>
+            </repeat>
+            <action filter="paste_ix=40..">
+                <set var="pasted" value="1"/>
+            </action>
+        </action>
+    </trigger>
+
+    <action id="to-start" scope="player">
+        <teleport x="lane * 16 + -316 + 0.5 + ((slot + 1) % 3) - 1"
+                  y="41" z="z0 + 2.5 - floor(slot / 3)" yaw="0" pitch="0"/>
+        <velocity x="0" y="0" z="0"/>
+    </action>
+
+    <action id="to-finish" scope="player">
+        <teleport x="lane * 16 + -316 + 0.5" y="fin_y + 1" z="fin_z + 5.5" yaw="0" pitch="0"/>
+        <velocity x="0" y="0" z="0"/>
+    </action>
+
+    <!-- every course is down and every runner in their box: count down, then open the gates -->
+    <trigger scope="match">
+        <filter><after duration="4s" filter="all(ph-prep,pasted=1)" message="`aGo in {0}"/></filter>
+        <action>
+                <action filter="att=0"><fill region="gate-0" material="air" update="false"/></action>
+                <action filter="att=1"><fill region="gate-1" material="air" update="false"/></action>
+                <action filter="att=2"><fill region="gate-2" material="air" update="false"/></action>
+                <action filter="att=3"><fill region="gate-3" material="air" update="false"/></action>
+                <action filter="att=4"><fill region="gate-4" material="air" update="false"/></action>
+                <action filter="att=5"><fill region="gate-5" material="air" update="false"/></action>
+                <action filter="att=6"><fill region="gate-6" material="air" update="false"/></action>
+                <action filter="att=7"><fill region="gate-7" material="air" update="false"/></action>
+                <action filter="att=8"><fill region="gate-8" material="air" update="false"/></action>
+                <action filter="att=9"><fill region="gate-9" material="air" update="false"/></action>
+                <action filter="att=10"><fill region="gate-10" material="air" update="false"/></action>
+                <action filter="att=11"><fill region="gate-11" material="air" update="false"/></action>
+                <action filter="att=12"><fill region="gate-12" material="air" update="false"/></action>
+                <action filter="att=13"><fill region="gate-13" material="air" update="false"/></action>
+                <action filter="att=14"><fill region="gate-14" material="air" update="false"/></action>
+                <action filter="att=15"><fill region="gate-15" material="air" update="false"/></action>
+            <sound key="note.pling" pitch="2"/>
+            <message title="`a`lGO!"/>
+            <set var="phase" value="2"/>
+        </action>
+    </trigger>
+
+    <!-- the round clock, in tenths of a second, and the cut-off -->
+    <trigger scope="match">
+        <filter><pulse period="0.1s" duration="0.05s" filter="ph-run"/></filter>
+        <action>
+            <set var="clock" value="clock + 1"/>
+            <set var="time_left" value="cut_t - clock"/>
+        </action>
+    </trigger>
+    <trigger scope="match">
+        <filter><pulse period="0.5s" duration="0.05s" filter="ph-run"/></filter>
+        <action>
+            <message actionbar="`a{f}`7/`a{q} `7through  `8|  `e{s}s `7left">
+                <replacements>
+                    <decimal id="f" value="fin_count"/>
+                    <decimal id="q" value="qualify"/>
+                    <decimal id="s" value="ceil(time_left / 10)"/>
+                </replacements>
+            </message>
+        </action>
+    </trigger>
+
+    <!-- a runner reaches the emerald: their place and time, as The Funky Queen records a race -->
+    <trigger scope="player">
+        <filter><pulse period="0.2s" duration="0.1s" filter="all(ph-run,finished=0,ap)"/></filter>
+        <action filter="on-finish">
+            <set var="finished" value="1"/>
+            <set var="fin_count" value="fin_count + 1"/>
+            <set var="position" value="fin_count"/>
+            <set var="fin_time" value="clock"/>
+            <set var="rem" value="qualify - fin_count"/>
+            <sound key="random.levelup"/>
+            <message title="`a`l#{p}" subtitle="`7through in `f{t}s">
+                <replacements>
+                    <decimal id="p" value="position"/>
+                    <decimal id="t" value="fin_time / 10" format="0.0"/>
+                </replacements>
+            </message>
+        </action>
+    </trigger>
+
+    <!-- a fall: back to the start of the round, or onto the pad for a runner already through -->
+    <trigger scope="player" filter="all(ap,fallen)">
+        <action>
+            <action filter="finished=1"><action id="to-finish"/></action>
+            <action filter="finished=0"><action id="to-start"/></action>
+        </action>
+    </trigger>
+
+    <!-- out of the lane: back to the start, as a fall is -->
+    <trigger scope="player">
+        <filter><pulse period="0.25s" duration="0.05s" filter="all(ph-run,ap)"/></filter>
+        <action>
+            <set var="dxl" value="player.x - (lane * 16 + -320 + 4.5)"/>
+            <action filter="any(dxl=..-7,dxl=7..)">
+                <action filter="finished=1"><action id="to-finish"/></action>
+                <action filter="finished=0"><action id="to-start"/></action>
+            </action>
+        </action>
+    </trigger>
+
+    <!-- the round ends when the spots are filled or the time is up -->
+    <trigger scope="match" filter="all(ph-run,rem=..0)" action="phase := 3"/>
+    <trigger scope="match" filter="all(ph-run,time_left=..0)" action="phase := 3"/>
+
+    <!-- the cut, as TNT Tag ends a round: every runner not through is out -->
+    <trigger scope="match" filter="ph-cut">
+        <action>
+            <action filter="fin_count=1..">
+                <switch-scope inner="player" filter="all(ap,finished=0)">
+                    <set var="lost" value="1"/>
+                    <message title="`c`lToo slow!" subtitle="`7Knocked out in round {r}">
+                        <replacements><decimal id="r" value="rnd"/></replacements>
+                    </message>
+                    <kit><effect duration="3" amplifier="10">instant damage</effect></kit>
+                </switch-scope>
+                <set var="rnd" value="min(5, rnd + 1)"/>
+            </action>
+            <action filter="fin_count=0">
+                <message text="${PREFIX} `7Nobody reached the emerald. The round is run again."/>
+            </action>
+            <set var="att" value="att + 1"/>
+            <!-- every area used: the match ends rather than paste a round over an old one -->
+            <action filter="att=16..">
+                <message text="${PREFIX} `7Every course area has been raced. The match ends here."/>
+                <set var="timelimit" value="0"/>
+            </action>
+        </action>
+    </trigger>
+    <trigger scope="match">
+        <filter><after duration="4s" filter="ph-cut" message="`7Next round in {0}"/></filter>
+        <action>
+            <set var="phase" value="1"/>
+        </action>
+    </trigger>
+</actions>
+</map>

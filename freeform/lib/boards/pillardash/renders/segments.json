@@ -1,0 +1,2393 @@
+{
+ "lane_w": 16,
+ "lane_x0": -320,
+ "base": 40,
+ "area_z0": 400,
+ "area_dz": 400,
+ "templates": [
+  {
+   "id": 0,
+   "tier": 1,
+   "length": 18,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 1,
+     "z1": 2,
+     "ty": 9
+    },
+    {
+     "kind": "cube3",
+     "x0": 3,
+     "x1": 5,
+     "z0": 5,
+     "z1": 7,
+     "ty": 9
+    },
+    {
+     "kind": "wall",
+     "x0": 0,
+     "x1": 1,
+     "z0": 9,
+     "z1": 12,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 15,
+     "z1": 17,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "tier": 1,
+   "length": 16,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 2,
+     "z1": 3,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 6,
+     "z1": 7,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 9,
+     "z1": 10,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 13,
+     "z1": 15,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "tier": 1,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube4",
+     "x0": 0,
+     "x1": 3,
+     "z0": 2,
+     "z1": 5,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 8,
+     "z1": 9,
+     "ty": 11
+    },
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 12,
+     "z1": 13,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "tier": 1,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 0,
+     "x1": 1,
+     "z0": 1,
+     "z1": 5,
+     "ty": 9
+    },
+    {
+     "kind": "wall",
+     "x0": 7,
+     "x1": 8,
+     "z0": 7,
+     "z1": 10,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 12,
+     "z1": 13,
+     "ty": 9
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "tier": 1,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube4",
+     "x0": 5,
+     "x1": 8,
+     "z0": 1,
+     "z1": 4,
+     "ty": 9
+    },
+    {
+     "kind": "cube4",
+     "x0": 2,
+     "x1": 5,
+     "z0": 6,
+     "z1": 9,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 11,
+     "z1": 12,
+     "ty": 9
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 1
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "tier": 1,
+   "length": 17,
+   "dy": 0,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 2,
+     "z1": 3,
+     "ty": 8
+    },
+    {
+     "kind": "cube3",
+     "x0": 3,
+     "x1": 5,
+     "z0": 6,
+     "z1": 8,
+     "ty": 7
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 10,
+     "z1": 11,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 14,
+     "z1": 16,
+     "ty": 9
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "tier": 1,
+   "length": 17,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube4",
+     "x0": 5,
+     "x1": 8,
+     "z0": 1,
+     "z1": 4,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 7,
+     "z1": 8,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 10,
+     "z1": 11,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 14,
+     "z1": 16,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "tier": 1,
+   "length": 17,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube3",
+     "x0": 1,
+     "x1": 3,
+     "z0": 2,
+     "z1": 4,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 7,
+     "z1": 8,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 10,
+     "z1": 11,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 14,
+     "z1": 16,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "tier": 2,
+   "length": 18,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube4",
+     "x0": 5,
+     "x1": 8,
+     "z0": 1,
+     "z1": 4,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 8,
+     "z1": 9,
+     "ty": 11
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 11,
+     "z1": 12,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 15,
+     "z1": 17,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "tier": 2,
+   "length": 20,
+   "dy": -1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube3",
+     "x0": 1,
+     "x1": 3,
+     "z0": 1,
+     "z1": 3,
+     "ty": 8
+    },
+    {
+     "kind": "cube4",
+     "x0": 2,
+     "x1": 5,
+     "z0": 5,
+     "z1": 8,
+     "ty": 7
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 11,
+     "z1": 12,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 17,
+     "z1": 19,
+     "ty": 8
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "tier": 2,
+   "length": 16,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 3,
+     "z1": 4,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 6,
+     "z1": 7,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 9,
+     "z1": 10,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 13,
+     "z1": 15,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "tier": 2,
+   "length": 16,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 2,
+     "z1": 3,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 5,
+     "z1": 6,
+     "ty": 11
+    },
+    {
+     "kind": "cube3",
+     "x0": 3,
+     "x1": 5,
+     "z0": 8,
+     "z1": 10,
+     "ty": 12
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 13,
+     "z1": 15,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "tier": 2,
+   "length": 17,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube3",
+     "x0": 5,
+     "x1": 7,
+     "z0": 2,
+     "z1": 4,
+     "ty": 11
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 7,
+     "z1": 8,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 10,
+     "z1": 11,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 14,
+     "z1": 16,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "tier": 2,
+   "length": 20,
+   "dy": 0,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 0,
+     "x1": 1,
+     "z0": 1,
+     "z1": 5,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 8,
+     "z1": 9,
+     "ty": 9
+    },
+    {
+     "kind": "cube3",
+     "x0": 3,
+     "x1": 5,
+     "z0": 11,
+     "z1": 13,
+     "ty": 8
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 17,
+     "z1": 19,
+     "ty": 9
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 1
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "tier": 2,
+   "length": 17,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube3",
+     "x0": 6,
+     "x1": 8,
+     "z0": 1,
+     "z1": 3,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 7,
+     "z1": 8,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 10,
+     "z1": 11,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 14,
+     "z1": 16,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "tier": 2,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 3,
+     "z1": 4,
+     "ty": 9
+    },
+    {
+     "kind": "cube3",
+     "x0": 6,
+     "x1": 8,
+     "z0": 8,
+     "z1": 10,
+     "ty": 10
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 12,
+     "z1": 13,
+     "ty": 12
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "climb",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "tier": 3,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "cube3",
+     "x0": 0,
+     "x1": 2,
+     "z0": 3,
+     "z1": 5,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 8,
+     "z1": 9,
+     "ty": 8
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 13,
+     "z1": 13,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "tier": 3,
+   "length": 20,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 3,
+     "z1": 3,
+     "ty": 11
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 7,
+     "z1": 8,
+     "ty": 11
+    },
+    {
+     "kind": "wall",
+     "x0": 7,
+     "x1": 8,
+     "z0": 11,
+     "z1": 14,
+     "ty": 12
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 17,
+     "z1": 19,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "tier": 3,
+   "length": 18,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 3,
+     "z1": 4,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 7,
+     "z1": 8,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 11,
+     "z1": 12,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 15,
+     "z1": 17,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "tier": 3,
+   "length": 21,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 7,
+     "x1": 8,
+     "z0": 3,
+     "z1": 6,
+     "ty": 7
+    },
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 9,
+     "z1": 10,
+     "ty": 7
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 14,
+     "z1": 14,
+     "ty": 9
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 18,
+     "z1": 20,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "tier": 3,
+   "length": 20,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 0,
+     "x1": 1,
+     "z0": 3,
+     "z1": 6,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 10,
+     "z1": 11,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 14,
+     "z1": 14,
+     "ty": 8
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 17,
+     "z1": 19,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "tier": 3,
+   "length": 17,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 3,
+     "z1": 4,
+     "ty": 7
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 7,
+     "z1": 7,
+     "ty": 7
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 11,
+     "z1": 11,
+     "ty": 8
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 14,
+     "z1": 16,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 1
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "tier": 3,
+   "length": 21,
+   "dy": 0,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 7,
+     "x1": 8,
+     "z0": 2,
+     "z1": 7,
+     "ty": 11
+    },
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 11,
+     "z1": 12,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 8,
+     "x1": 8,
+     "z0": 15,
+     "z1": 15,
+     "ty": 8
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 18,
+     "z1": 20,
+     "ty": 9
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "tier": 3,
+   "length": 18,
+   "dy": -1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 3,
+     "z1": 4,
+     "ty": 11
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 8,
+     "z1": 9,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 12,
+     "z1": 12,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 15,
+     "z1": 17,
+     "ty": 8
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "tier": 4,
+   "length": 18,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 3,
+     "z1": 4,
+     "ty": 8
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 7,
+     "z1": 8,
+     "ty": 7
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 12,
+     "z1": 12,
+     "ty": 5
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 15,
+     "z1": 17,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 5
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "tier": 4,
+   "length": 22,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 8,
+     "x1": 8,
+     "z0": 4,
+     "z1": 4,
+     "ty": 11
+    },
+    {
+     "kind": "cube3",
+     "x0": 3,
+     "x1": 5,
+     "z0": 9,
+     "z1": 11,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 14,
+     "z1": 15,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 19,
+     "z1": 21,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 4
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "tier": 4,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 2,
+     "z1": 3,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 6,
+     "z1": 7,
+     "ty": 12
+    },
+    {
+     "kind": "pillar1",
+     "x0": 0,
+     "x1": 0,
+     "z0": 10,
+     "z1": 10,
+     "ty": 12
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 13,
+     "z1": 13,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "tier": 4,
+   "length": 19,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 3,
+     "z1": 4,
+     "ty": 11
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 7,
+     "z1": 7,
+     "ty": 10
+    },
+    {
+     "kind": "cube3",
+     "x0": 0,
+     "x1": 2,
+     "z0": 11,
+     "z1": 13,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "tier": 4,
+   "length": 21,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 0,
+     "x1": 1,
+     "z0": 2,
+     "z1": 5,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 10,
+     "z1": 11,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 14,
+     "z1": 15,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 18,
+     "z1": 20,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "tier": 4,
+   "length": 19,
+   "dy": 0,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 4,
+     "z1": 5,
+     "ty": 8
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 10,
+     "z1": 10,
+     "ty": 8
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 13,
+     "z1": 13,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 16,
+     "z1": 18,
+     "ty": 9
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "tier": 4,
+   "length": 18,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 3,
+     "z1": 4,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 8,
+     "z1": 9,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 12,
+     "z1": 12,
+     "ty": 8
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 15,
+     "z1": 17,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 2
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "tier": 4,
+   "length": 22,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 6,
+     "x1": 7,
+     "z0": 2,
+     "z1": 3,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 0,
+     "x1": 1,
+     "z0": 7,
+     "z1": 8,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 13,
+     "z1": 13,
+     "ty": 11
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 16,
+     "z1": 16,
+     "ty": 9
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 19,
+     "z1": 21,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 4
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "tier": 5,
+   "length": 21,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 3,
+     "z1": 3,
+     "ty": 8
+    },
+    {
+     "kind": "wall",
+     "x0": 7,
+     "x1": 8,
+     "z0": 7,
+     "z1": 10,
+     "ty": 11
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 15,
+     "z1": 15,
+     "ty": 12
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 18,
+     "z1": 20,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 6
+    },
+    {
+     "kind": "bridge",
+     "blocks": 1
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "tier": 5,
+   "length": 22,
+   "dy": -1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 5,
+     "z1": 6,
+     "ty": 11
+    },
+    {
+     "kind": "pillar1",
+     "x0": 0,
+     "x1": 0,
+     "z0": 10,
+     "z1": 10,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 15,
+     "z1": 15,
+     "ty": 7
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 19,
+     "z1": 21,
+     "ty": 8
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 5
+    },
+    {
+     "kind": "bridge",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "tier": 5,
+   "length": 22,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 5,
+     "z1": 5,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 9,
+     "z1": 9,
+     "ty": 7
+    },
+    {
+     "kind": "pillar2",
+     "x0": 1,
+     "x1": 2,
+     "z0": 14,
+     "z1": 15,
+     "ty": 9
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 19,
+     "z1": 21,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 4
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "tier": 5,
+   "length": 22,
+   "dy": -1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 4,
+     "z1": 4,
+     "ty": 7
+    },
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 9,
+     "z1": 9,
+     "ty": 5
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 14,
+     "z1": 14,
+     "ty": 8
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 19,
+     "z1": 21,
+     "ty": 8
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 6
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "tier": 5,
+   "length": 20,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 3,
+     "z1": 3,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 3,
+     "x1": 4,
+     "z0": 9,
+     "z1": 10,
+     "ty": 12
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 14,
+     "z1": 14,
+     "ty": 10
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 17,
+     "z1": 19,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 6
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "tier": 5,
+   "length": 20,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 1,
+     "x1": 1,
+     "z0": 4,
+     "z1": 4,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 9,
+     "z1": 9,
+     "ty": 8
+    },
+    {
+     "kind": "pillar1",
+     "x0": 8,
+     "x1": 8,
+     "z0": 14,
+     "z1": 14,
+     "ty": 6
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 17,
+     "z1": 19,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 4
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "tier": 5,
+   "length": 22,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "wall",
+     "x0": 0,
+     "x1": 1,
+     "z0": 5,
+     "z1": 8,
+     "ty": 9
+    },
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 12,
+     "z1": 12,
+     "ty": 8
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 16,
+     "z1": 16,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 19,
+     "z1": 21,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "bridge",
+     "blocks": 2
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 4
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "tier": 5,
+   "length": 21,
+   "dy": 1,
+   "entry_ty": 9,
+   "elements": [
+    {
+     "kind": "pillar1",
+     "x0": 7,
+     "x1": 7,
+     "z0": 5,
+     "z1": 5,
+     "ty": 11
+    },
+    {
+     "kind": "pillar1",
+     "x0": 4,
+     "x1": 4,
+     "z0": 10,
+     "z1": 10,
+     "ty": 9
+    },
+    {
+     "kind": "pillar2",
+     "x0": 7,
+     "x1": 8,
+     "z0": 14,
+     "z1": 15,
+     "ty": 11
+    },
+    {
+     "kind": "exit",
+     "x0": 3,
+     "x1": 5,
+     "z0": 18,
+     "z1": 20,
+     "ty": 10
+    }
+   ],
+   "moves": [
+    {
+     "kind": "bridge+climb",
+     "blocks": 5
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    },
+    {
+     "kind": "bridge+climb",
+     "blocks": 3
+    },
+    {
+     "kind": "jump",
+     "blocks": 0
+    }
+   ]
+  }
+ ]
+}
