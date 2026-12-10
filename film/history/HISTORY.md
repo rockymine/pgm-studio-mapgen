@@ -7,7 +7,7 @@ who were handed the maps received them. It is written for a reader who was not t
 **Every claim cites the file it rests on.** `(research/NN)` is a file under `research/`; `(sessions/NN)` a session
 write-up under `research/sessions/`; `(account §N)` the N-th instalment of the author's account of 27 and 28 November
 2026 (`author-account-2026-11-27.md`), where §1 is the opening summary, §2 the additions later the same day, §3 to §38
-the numbered instalments (§37 and §38 of 28 and 29 November), and "squared-paper section" the section of that name; later instalments and the corrections
+the numbered instalments (§37 and §38 of 28 and 29 November, §41 of 10 December), and "squared-paper section" the section of that name; later instalments and the corrections
 in the file supersede earlier ones. `(sessions list)` is the author's own description of each session in
 `sources/sessions-named-by-the-author.md`; `(sources/early-experiments/)` the pictures he sent with §18 and §20, his
 message of 11 February 2025, the v0 chat read from his link, the long message of his earliest chats sent with §26
@@ -1472,7 +1472,75 @@ the height levels are hard to realise, and his original is unfinished, the mount
 underground still missing. "Weil die Lessons daraus haben wir schon." He asked for the results to be written up instead
 (account §36; research/21). What a rebuild would have to hold equal, if one is ever run, is in research/21 §7.
 
-## 18. What remains open
+## 18. December 2026: the bunker becomes a shape, and the ground is laid in his order
+
+**The hand-built map handed the studio two ideas, and in December both became part of it.** **Account:** the map is
+where the idea of the enclosure came from; now that the enclosure is a feature of the studio and takes different
+forms of shapes, it deserves its own section, and so do the advances in the step-based terrain, which aims to mimic
+how he designs terrain and adds another layer of intention on top of the design; the most critical issues in the
+terrain are fixed (account §41).
+
+**The underground was measured off his map before anything was built.** **Record:** on 3 December the notes for
+pgmvox took Fire and Ice's underground section as the reference: a wool lane about 34 by 48, its floor at y 4 to 8
+and its ceiling about 15 over the walk, an L-shaped great hall about 30 by 30, and a stair tower two wide from y 10 to
+50 (mapgen `freeform/lib/studies/dtm-plot/NEXT-FEATURES.md`). The same morning pgmvox gained large underground
+spaces, halls, lanes, void sides, holes and stair shafts held through the terrain with their closure read back, and
+two boards were built on them: an ordinary CTW board with its wool lane underground at the map's scale, and a DTM and
+CTW hybrid half with its wool room as a box in a mountain (mapgen `7c714d22`, `21c6ceda`, `bcdfe063`). The notes
+judged that "the DTM and CTW hybrid did not work" as a layout (`NEXT-FEATURES.md`).
+
+**That afternoon's walk settled that there would be one system.** **Record:** he walked seven pgmvox maps on the build
+server for 69 minutes, 372 sentences, placing 1,365 blocks and breaking 1,098: stairs rotated wrong on roof ridges
+("These rotated stairs are not a feature, they are a bug."), houses eaten into by whatever was laid after them,
+boulders that filled only the air around them, and the ruling "Do not duplicate tools: the studio is one ecosystem."
+The roof, he said, "was fixed once already" (`maps-feedback.md`). The same day he settled the architecture: every
+rule, game piece and ground step a map depends on becomes C# in the studio, with the build split at the ground so the
+ground can come from more than one source (pgm-studio `docs/pgmvox-port.md`, `4db362d`).
+
+**In the studio the bunker became a shape an author draws.** **Record:** on 5 December at 01:14 a polygon stating
+`operation: enclose` laid an underground section (pgm-studio `320de8d`). The author draws the floor, and the build lays
+the rest outward from it: the hall's air up to a flat roof 13 over the floor, a void 3 wide, fill 2 wide, a bedrock
+ring 1 wide, and over the roof a cover of ground 2 deep, or the hill that already stood there (`docs/tools/sketch.md`,
+*An underground section*). Within two days it took the forms his map has. Polygons whose floors touch are one section,
+so a lane that changes height, a landing and a crossing are each a shape at its own height; a section states void it
+adds or holds back, openings to the outside and the pillars between them (`0e314d3`); an entry rises in a flight to
+a flat place between cheek walls (`8bd1e4c`); a wool room stands under a lower roof of its own (`498fc47`); a hole cut
+into the floor keeps the surround round it (`192d319`). Its lining is its own theme's wall, with one team band
+(`24b429f`), and map-hybrid-r5 was restated as a stored sketch map and built by the studio's own export (mapgen
+`d2f69da2`). **Inference:** what he built round his bunker by hand is now a polygon and a few numbers; the routes
+through it are still the author's to draw.
+
+**The stepwise ground is his own way of lofting, written down as steps.** **Record:** between 1 and 3 December three
+ways of making ground were rejected on the ground: plans of areas, a whole landscape from noise forms ("almost as if
+you didn't listen"), and a night study that read Alpine Mining II back from his screenshots (`REFLECTION.md` §2). What
+survived is the order he lofted Alpine Mining II in by hand: the path first, the places on it, then the land outward
+from them, in small two-click lofts from the road's edge, mountains as crest lines, a mesh over what remains, and
+caves, rocks and water last (`REFLECTION.md` §1). His walk of design 9 gave the first step, six lofts laid in lapis:
+"The bigger a loft, the more mistakes it brings down the line; small ones keep control" (`design8-notes.md`). Each
+step reads what the steps before it laid, because his verdict on design 10 was that "each step ignores what the steps
+before it made", and each keeps its own colour of wool, so a fault on the finished board names the step that made it
+(`REFLECTION.md` §1). On 4 December the frame ran in the studio's C#, the road its first step and its flats and mesh
+lofted, triangulated and blurred, and every build kept a record of which stage wrote which courses (pgm-studio
+`fafaa30`, `8ae802d`, `f133ed4`). **Inference:** that record is the layer of intention he names: a column of ground
+answers not only how high it stands but which decision put it there.
+
+**His walk of eight studio-built worlds became code within a day.** **Record:** on the night of 8 to 9 December he flew
+eight worlds for 80 minutes, 403 sentences, placing 1,289 blocks and breaking 1,035 (`walk-2026-12-08-feedback.md`).
+The base shapes were good; what broke them was small-scale artefacts, single blocks, one-block holes a running player
+sticks in, spurs, straight lines that read as made and staircases of equal steps, and the goal was a Goldilocks zone
+between unwalkable noise and ground "too geometric or too regular" (ibid.). On 9 December a read named every such
+artefact on a built board by the step that laid it, and a chain of fixes began to run after the ground's stages, each
+one of his hand edits written as a rule: single blocks evened, height lines cleared of arms too narrow to stand on,
+walls of six or more smeared into steps of one and two, square corners cut, creases jogged, staircases slid out of
+line, long step edges broken and the board's two-wide edge stairs set back (pgm-studio `20216e0` to `a6ba3b7`;
+`docs/tools/sketch.md`, *The ground's fixes*). On the walked snow half the knobs along the outline fell from 49 to
+none, and the edge fix lowered 199 columns, 44 of the 60 he had cut by hand (`96191c6`, `a6ba3b7`). On 10 December the
+ground over a bunker's roof kept its own paint and took its snow, and a boulder bedded over a shallow roof stopped
+breaking its bedrock (`ba191ff`, `12529b0`). **Account:**
+the most critical issues in the terrain are fixed (account §41). Whether still water freezes and grass spreads on the
+1.8 server waits on a test in the game (pgm-studio `BACKLOG.md`, `WE238`).
+
+## 19. What remains open
 
 **Where record and recollection disagree.**
 

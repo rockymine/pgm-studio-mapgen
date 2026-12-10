@@ -1,6 +1,6 @@
 # How the story is written
 
-`story/` holds the history as a text to be read: one file a chapter, `ch-01.md` to `ch-18.md`, joined into
+`story/` holds the history as a text to be read: one file a chapter, `ch-01.md` to `ch-19.md`, joined into
 `../STORY.md`. `../HISTORY.md` stays beside it as the evidence record, where every claim names its source and record,
 account and inference are kept apart; the story is written from it and may say nothing it does not carry.
 

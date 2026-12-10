@@ -291,6 +291,17 @@ people carry role labels instead of names, by the author's decision of 28 Novemb
 | 2026-11-28 (planned) | Real gameplay to be recorded on a few maps | account §14 | account (plan) |
 | 2026-11-28 | He names a comparison he would value: his map, a pgmvox rebuild with new functions, one with the current state | account §35 | account |
 | 2026-11-28 (night) | He declines the rebuild and asks for the results to be written up | account §36; r/21 | account |
+| 2026-12-03 | Fire and Ice's underground measured as the reference; pgmvox gains large underground spaces; a CTW board with an underground wool lane and a DTM and CTW hybrid half | mapgen `NEXT-FEATURES.md`, `7c714d22`, `bcdfe063` | record |
+| 2026-12-03 | The stepwise ground written up: the path first, the places on it, the land lofted outward, each step in its own colour | mapgen `REFLECTION.md` | record |
+| 2026-12-03 (15:48-16:57) | He walks seven pgmvox maps: roofs, houses eaten into, boulders; "the studio is one ecosystem" | mapgen `maps-feedback.md` | record |
+| 2026-12-03 | He settles the architecture: every rule, game piece and ground step becomes C# in the studio | pgm-studio `docs/pgmvox-port.md`, `4db362d` | record |
+| 2026-12-04 | The stepwise ground's frame runs in the studio, the road its first step; every build records which stage wrote which courses | pgm-studio `fafaa30`, `f133ed4` | record |
+| 2026-12-05 (01:14) | A polygon stating `enclose` lays an underground section in the studio | pgm-studio `320de8d` | record |
+| 2026-12-05 to 06 | The enclosure's forms: flights and cheek walls, void added and held back, openings and pillars, a wool room under a lower roof, a hole in the floor | pgm-studio `8bd1e4c`, `0e314d3`, `498fc47`, `192d319` | record |
+| 2026-12-08 (23:26) to 09 (00:46) | He walks eight studio-built worlds: good base shapes, broken by small-scale artefacts | mapgen `walk-2026-12-08-feedback.md` | record |
+| 2026-12-09 | The artefacts read, and the ground's fixes written from his hand edits | pgm-studio `20216e0` to `a6ba3b7` | record |
+| 2026-12-10 | The ground over a bunker keeps its own paint and its snow; a boulder over it no longer breaks its bedrock | pgm-studio `ba191ff`, `12529b0` | record |
+| 2026-12-10 | He says the most critical issues in the terrain are fixed, and asks for the enclosure and the stepwise ground to have their own section | account §41 | account |
 
 ## Counts behind the table
 
