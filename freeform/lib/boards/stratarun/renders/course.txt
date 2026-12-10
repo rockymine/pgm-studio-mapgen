@@ -1,0 +1,56 @@
+Strata Run: the course as laid, section by section.
+
+start          z   -9..  -1  y 40
+checkpoint 1   z  163.. 167  y 47
+checkpoint 2   z  334.. 338  y 56
+checkpoint 3   z  515.. 519  y 58
+checkpoint 4   z  701.. 705  y 63
+finish         z  887.. 893  y 72
+
+segment  0 section 1 z    0..  18 y  40+1  cube3 cube4 pillar2 exit  moves jump jump jump jump  asks 0
+segment  1 section 1 z   19..  35 y  41+1  cube4 pillar2 pillar2 exit  moves jump jump jump jump  asks 0
+segment  2 section 1 z   36..  54 y  42+1  cube3 cube3 pillar2 exit  moves jump bridge+climb jump jump  asks 1
+segment  3 section 1 z   55..  72 y  43+1  pillar2 cube3 cube3 exit  moves jump bridge+climb jump jump  asks 1
+segment  4 section 1 z   73..  90 y  44+1  pillar2 pillar2 cube4 exit  moves jump jump jump jump  asks 0
+segment  5 section 1 z   91.. 109 y  45+0  pillar2 pillar2 wall exit  moves jump jump jump bridge+climb  asks 2
+segment  6 section 1 z  110.. 127 y  45+1  pillar2 pillar2 cube4 exit  moves jump jump jump bridge+climb  asks 1
+segment  7 section 1 z  128.. 145 y  46+1  cube3 cube3 cube3 exit  moves jump jump jump bridge+climb  asks 2
+segment  8 section 1 z  146.. 161 y  47+0  pillar2 pillar2 cube3 exit  moves jump jump jump bridge+climb  asks 2
+segment  9 section 2 z  168.. 186 y  47+1  pillar2 cube3 wall exit  moves climb jump climb jump  asks 2
+segment 10 section 2 z  187.. 204 y  48+1  pillar2 cube3 pillar2 exit  moves bridge+climb jump bridge+climb jump  asks 3
+segment 11 section 2 z  205.. 224 y  49+1  wall cube3 pillar2 exit  moves bridge+climb jump jump jump  asks 3
+segment 12 section 2 z  225.. 244 y  50+1  cube4 wall pillar2 exit  moves jump bridge+climb jump jump  asks 1
+segment 13 section 2 z  245.. 260 y  51+1  cube3 pillar2 pillar2 exit  moves jump bridge+climb bridge jump  asks 2
+segment 14 section 2 z  261.. 278 y  52+1  pillar2 cube3 pillar2 exit  moves jump jump bridge+climb jump  asks 2
+segment 15 section 2 z  279.. 295 y  53+1  pillar2 pillar2 pillar2 exit  moves jump jump bridge+climb jump  asks 1
+segment 16 section 2 z  296.. 314 y  54+1  cube3 pillar2 pillar2 exit  moves jump jump bridge+climb jump  asks 3
+segment 17 section 2 z  315.. 332 y  55+1  cube3 pillar2 pillar2 exit  moves jump bridge bridge jump  asks 3
+segment 18 section 3 z  339.. 355 y  56+1  pillar2 pillar2 pillar1 exit  moves jump jump bridge bridge+climb  asks 3
+segment 19 section 3 z  356.. 376 y  57+1  pillar2 pillar1 pillar1 pillar2 exit  moves jump jump bridge+climb jump jump  asks 1
+segment 20 section 3 z  377.. 397 y  58+1  wall pillar1 pillar1 exit  moves bridge+climb bridge+climb jump jump  asks 3
+segment 21 section 3 z  398.. 418 y  59+0  pillar2 wall pillar1 exit  moves jump bridge bridge+climb jump  asks 3
+segment 22 section 3 z  419.. 439 y  59-2  pillar1 pillar2 pillar2 pillar1 exit  moves jump bridge jump jump jump  asks 3
+segment 23 section 3 z  440.. 457 y  57+1  pillar2 pillar1 pillar1 exit  moves bridge+climb jump jump jump  asks 3
+segment 24 section 3 z  458.. 478 y  58-1  pillar2 pillar2 pillar1 exit  moves bridge+climb bridge jump bridge  asks 4
+segment 25 section 3 z  479.. 496 y  57+1  cube3 pillar2 pillar1 exit  moves jump jump bridge+climb jump  asks 3
+segment 26 section 3 z  497.. 513 y  58+0  pillar2 pillar1 pillar1 exit  moves jump jump bridge+climb bridge+climb  asks 4
+segment 27 section 4 z  520.. 540 y  58+1  pillar2 pillar2 pillar1 pillar1 exit  moves bridge+climb bridge bridge jump jump  asks 6
+segment 28 section 4 z  541.. 560 y  59+1  pillar1 cube3 cube3 exit  moves jump jump jump bridge+climb  asks 5
+segment 29 section 4 z  561.. 578 y  60+1  pillar1 wall pillar1 exit  moves bridge+climb bridge jump jump  asks 6
+segment 30 section 4 z  579.. 600 y  61+1  wall pillar1 pillar2 exit  moves jump bridge bridge jump  asks 4
+segment 31 section 4 z  601.. 619 y  62+1  pillar2 pillar2 pillar2 exit  moves jump bridge+climb bridge jump  asks 6
+segment 32 section 4 z  620.. 637 y  63-1  pillar1 pillar2 pillar2 exit  moves jump bridge bridge+climb jump  asks 6
+segment 33 section 4 z  638.. 659 y  62+1  pillar1 cube3 cube3 exit  moves bridge+climb bridge bridge+climb jump  asks 5
+segment 34 section 4 z  660.. 681 y  63-1  pillar1 pillar1 pillar2 pillar1 exit  moves jump jump jump bridge bridge+climb  asks 6
+segment 35 section 4 z  682.. 699 y  62+1  pillar1 pillar1 pillar1 exit  moves bridge bridge jump bridge+climb  asks 6
+segment 36 section 5 z  706.. 726 y  63+1  pillar1 pillar1 pillar1 exit  moves jump bridge jump bridge  asks 4
+segment 37 section 5 z  727.. 744 y  64+1  pillar1 pillar1 pillar1 exit  moves jump bridge+climb bridge+climb jump  asks 7
+segment 38 section 5 z  745.. 765 y  65+1  pillar1 pillar2 pillar2 exit  moves bridge+climb bridge jump jump  asks 8
+segment 39 section 5 z  766.. 783 y  66+1  pillar1 pillar1 pillar1 exit  moves jump jump bridge+climb bridge+climb  asks 6
+segment 40 section 5 z  784.. 802 y  67+1  pillar1 pillar1 pillar1 exit  moves jump bridge+climb jump jump  asks 6
+segment 41 section 5 z  803.. 823 y  68+1  pillar2 pillar2 pillar1 exit  moves jump jump bridge+climb jump  asks 3
+segment 42 section 5 z  824.. 844 y  69+1  wall pillar1 pillar2 exit  moves jump jump bridge+climb jump  asks 4
+segment 43 section 5 z  845.. 865 y  70+1  pillar1 pillar1 pillar1 exit  moves jump bridge jump bridge+climb  asks 6
+segment 44 section 5 z  866.. 885 y  71+1  pillar2 pillar1 pillar1 exit  moves jump bridge+climb bridge jump  asks 7
+
+course length 902 blocks, 45 segments, asks 157 placed blocks

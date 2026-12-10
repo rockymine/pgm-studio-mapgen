@@ -945,6 +945,14 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 |---|---|---|---|
 | `freeform/lib/boards/pillardash` | arcade | Opus 5.5 | **Up to 40 runners in lanes 16 apart, each racing the same course of solid elements (2x2 and 1x1 pillars, 3x3 and 4x4 blocks, 2-wide walls on alternating sides) over the void; five rounds of five to nine segments, tier 1 to 5, the first 75% through each round and the first to the emerald winning the last.** A course is drawn at match time from 40 jump-checked templates (eight a tier) and pasted one lane every two ticks into an area out of sight of the last, sixteen areas in all. A fall sends a runner back to the round's start; each round hands out three stacks of wool, placing only inside the runner's own lane and nothing ever broken. Round preparation with 40 players cost about 70 to 80 ms a tick for six seconds. In the author's playtest rounds took 16 to 29 s at tier 1 and 64 s at tier 4, the final round costing five falls. **Open:** element tops are always reachable, so no wall run is ever required. |
 
+### Opus 5.5 — a runner of five strata (2026-12-11)
+
+**One arcade runner built in Python against pgmvox, laid once into the world from Pillar Dash's jump-checked segments.** The author asked for a runner map as long as the community's, Lantern Pass being half that. The generator and the course as laid are in `freeform/lib/boards/stratarun/`.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `freeform/lib/boards/stratarun` | arcade | Opus 5.5 | **One shared course 902 blocks long over the void, rising from y 40 to y 72: five sections of nine segments of solid elements, each section a tier harder and each its own stone (sandstone, red sandstone, stone brick, prismarine, nether brick with quartz caps), joined by glowstone checkpoint pads and ending on an emerald pad.** A fall sends a runner back to the last pad reached; checkpoints count only in order, each worth 5, and the emerald, with all four behind it, wins. Every runner carries four stacks of wool, placed anywhere, and only wool is broken; the course asks for 157 placed blocks. A 12-minute limit decides on score. Tested with the bot: spawn and kit, a checkpoint, a fall back to it, and the win only after all four. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

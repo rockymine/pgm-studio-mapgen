@@ -1,0 +1,105 @@
+<map proto="1.5.1">
+<name>Strata Run</name>
+<version>1.0.0</version>
+<objective>Race the course through five strata of stone. Falls send you back to your last checkpoint; the first onto the emerald wins.</objective>
+<gamemode>arcade</gamemode>
+<created>2026-12-11</created>
+<phase>development</phase>
+<authors>
+    <author uuid="fe3608b7-d105-4029-8800-34b3147065b6"/> <!-- rockymine -->
+</authors>
+<players max="40"/>
+<time result="score">12m</time>
+<score>
+    <limit>100</limit>
+</score>
+<hunger depletion="false"/>
+<disabledamage>
+    <damage>FALL</damage>
+    <damage>ENTITY_ATTACK</damage>
+    <damage>PROJECTILE</damage>
+</disabledamage>
+<kits>
+    <kit id="runner">
+        <clear/>
+        <game-mode>survival</game-mode>
+        <item material="wool" amount="64"/>
+        <item material="wool" amount="64"/>
+        <item material="wool" amount="64"/>
+        <item material="wool" amount="64"/>
+    </kit>
+</kits>
+<spawns>
+    <spawn kit="runner" yaw="0" region="start"/>
+    <default yaw="0" region="above-start"/>
+</spawns>
+<regions>
+    <cuboid id="start" min="-2,41,-7" max="3,42,-2"/>
+    <cuboid id="above-start" min="-1,46,-6" max="2,47,-4"/>
+    <below id="fallen" y="12"/>
+    <cuboid id="cp-1" min="-4,48,163" max="5,51,168"/>
+    <cuboid id="cp-2" min="-4,57,334" max="5,60,339"/>
+    <cuboid id="cp-3" min="-4,59,515" max="5,62,520"/>
+    <cuboid id="cp-4" min="-4,64,701" max="5,67,706"/>
+    <cuboid id="finish" min="-4,73,887" max="5,76,894"/>
+    <!-- wool may be placed anywhere along the course; only wool is ever broken -->
+    <apply block-break="only-wool"/>
+</regions>
+<filters>
+    <all id="ap"><participating/><alive/></all>
+    <material id="only-wool">wool</material>
+</filters>
+<variables>
+    <variable id="cp" scope="player"/>
+</variables>
+<actions>
+    <trigger scope="player" filter="all(ap,cp-1,cp=0)">
+        <action>
+            <set var="cp" value="1"/>
+            <set var="score" value="score + 5"/>
+            <sound key="random.orb"/>
+            <message title="`6Checkpoint 1" subtitle="`7Section 2: red sandstone"/>
+        </action>
+    </trigger>
+    <trigger scope="player" filter="all(ap,cp-2,cp=1)">
+        <action>
+            <set var="cp" value="2"/>
+            <set var="score" value="score + 5"/>
+            <sound key="random.orb"/>
+            <message title="`6Checkpoint 2" subtitle="`7Section 3: stone brick"/>
+        </action>
+    </trigger>
+    <trigger scope="player" filter="all(ap,cp-3,cp=2)">
+        <action>
+            <set var="cp" value="3"/>
+            <set var="score" value="score + 5"/>
+            <sound key="random.orb"/>
+            <message title="`6Checkpoint 3" subtitle="`7Section 4: prismarine"/>
+        </action>
+    </trigger>
+    <trigger scope="player" filter="all(ap,cp-4,cp=3)">
+        <action>
+            <set var="cp" value="4"/>
+            <set var="score" value="score + 5"/>
+            <sound key="random.orb"/>
+            <message title="`6Checkpoint 4" subtitle="`7Section 5: nether brick"/>
+        </action>
+    </trigger>
+    <trigger scope="player" filter="all(ap,finish,cp=4)">
+        <action>
+            <set var="score" value="100"/>
+        </action>
+    </trigger>
+    <!-- a fall: back onto the last pad reached -->
+    <trigger scope="player" filter="all(ap,fallen)">
+        <action>
+            <action filter="cp=0"><teleport x="0.5" y="41" z="-4.5" yaw="0" pitch="0"/></action>
+            <action filter="cp=1"><teleport x="0.5" y="48" z="165.5" yaw="0" pitch="0"/></action>
+            <action filter="cp=2"><teleport x="0.5" y="57" z="336.5" yaw="0" pitch="0"/></action>
+            <action filter="cp=3"><teleport x="0.5" y="59" z="517.5" yaw="0" pitch="0"/></action>
+            <action filter="cp=4"><teleport x="0.5" y="64" z="703.5" yaw="0" pitch="0"/></action>
+            <velocity x="0" y="0" z="0"/>
+        </action>
+    </trigger>
+</actions>
+</map>
