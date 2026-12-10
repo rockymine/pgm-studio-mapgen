@@ -1,1 +1,0 @@
-{"dropped":[{"rule":"GS1","message":"stage \u0027shape terrace-cliff\u0027 cuts 44 columns of the ground stage \u0027shape main-road\u0027 laid, which it does not read, first at (-25, -79) over courses 19 to 19","field":"shapes","subjects":["terrace-cliff","main-road"],"measured":{"value":44,"high":0},"severity":"complaint"}]}
