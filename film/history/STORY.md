@@ -624,7 +624,56 @@ with the people was not who placed the blocks but deciding what a place is for.
 
 *Sources: research/04, 05, 12, 21 (§1, 3, 4, 6); account §1, 3, 35, 36.*
 
-## 18. What is still open
+## 18. The bunker as a shape
+
+In December the two ideas of the hand-built map went into the studio: its bunker became a shape anyone can draw,
+and rockymine's way of lofting ground by hand became the order in which the studio lays it. By 10 December, in
+rockymine's judgement, the most critical faults in the ground were fixed.
+
+The underground was measured off the hand-built map before anything was built. On 3 December the notes for pgmvox
+took the map's underground as their reference: a wool lane about 34 blocks by 48 under a ceiling some 15 blocks
+high, an L-shaped hall about 30 across, and a stair tower two blocks wide and forty tall. That morning pgmvox learned
+to hold halls, lanes, holes and stair shafts through the terrain, and two boards were built on them. One was a hybrid
+with its wool room set as a box into a mountain, and it did not work as a layout.
+
+The same afternoon rockymine walked seven pgmvox maps on the build server and found faults the studio had already
+put right: stairs turned the wrong way on roof ridges, houses eaten into by whatever was laid after them, boulders
+that filled only the air around them. The ruling was that the studio is one ecosystem and its tools are not copied,
+and the architecture was settled that day: every rule, game piece and ground step a map depends on would become C#
+in the studio.
+
+In the studio the bunker became a shape a person draws. From 5 December a polygon marked to enclose is the floor of
+an underground section, and the build lays the rest outward from it: the hall's air up to a flat roof, a ring of
+void, fill and bedrock round it, and over the roof two blocks of ground, or the hill that already stood there.
+Within two days it took the forms the hand-built map has. Floors that touch make one section, so a lane can change
+height and meet a landing, and a section can open to the outside between pillars, put its wool room under a lower
+roof, keep its walls round a hole in its floor and rise to the surface in flights between cheek walls. What had been
+built round the bunker by hand is now a polygon and a few numbers; the routes through it are still drawn by a person.
+
+The stepwise ground is rockymine's own way of lofting, written down as steps. Between 1 and 3 December three ways of
+making ground failed when rockymine looked at them: plans of areas, a landscape made from noise, and a night spent
+reading Alpine Mining II back from screenshots. What survived is the order in which that map had been lofted by
+hand: the path first, the places on it, then the land outward from them in small lofts from the road's edge,
+mountains as crest lines, a mesh over the rest, and caves, rocks and water last. Every step reads what the steps
+before it laid and keeps a colour of its own, so a fault on a finished board names the step that made it. On 4
+December the method ran in the studio, and every build began to record which stage wrote which blocks. That record is
+the layer of intention rockymine meant: a column of ground now says not only how high it stands but which decision
+put it there.
+
+The walk of eight studio-built worlds on the night of 8 December became code the next day. The base shapes were good,
+and what broke them was small: single blocks, one-block holes a running player gets stuck in, spurs, straight lines
+that read as made, staircases too even to be natural. The aim was ground between unwalkable noise and the too
+regular. On 9 December the studio learned to name each such artefact on a built board by the step that laid it, and
+a chain of fixes, each one of rockymine's hand edits written as a rule, now evens single blocks, clears arms too
+narrow to stand on, smears walls into steps, cuts square corners and breaks long edges. On the snow board walked that
+night, the knobs along its outline fell from 49 to none. The next day the ground over a bunker kept its own paint and
+its snow, and boulders stopped breaking the bunker's walls. Whether still water freezes on the server is left to a
+test in the game.
+
+*Sources: mapgen `NEXT-FEATURES.md`, `REFLECTION.md` (§1, 2), `maps-feedback.md`, `walk-2026-12-08-feedback.md`;
+pgm-studio `docs/pgmvox-port.md`, `docs/tools/sketch.md` and its commits of 4 to 10 December; account §41.*
+
+## 19. What is still open
 
 A few questions the record cannot answer still matter to the story, and the largest is the one rockymine named first:
 maps that look and feel empty are still made. The rules can say that ground lies off every route, but, as the sorting

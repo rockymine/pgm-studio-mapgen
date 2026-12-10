@@ -187,12 +187,16 @@ def hold_boards(tmp, update, only):
 
 
 def prose():
-    gate = os.path.join(REPO, "tools", "prose-check.py")
+    gate = os.path.join(REPO, "..", "pgm-studio", "tools", "text-check.cs")
+    if not shutil.which("dotnet") or not os.path.exists(gate):
+        say(False, "prose gate: needs dotnet and a pgm-studio clone beside this repository")
+        return
     for d in DOCS:
         p = os.path.join(HERE, d)
         if not os.path.exists(p):
             continue
-        r = subprocess.run([sys.executable, gate, p], capture_output=True, text=True)
+        r = subprocess.run(["dotnet", "run", gate, "--", "--gate", "--only", "length,sentences", p],
+                           capture_output=True, text=True)
         say(r.returncode == 0, f"prose gate: {d}", r.stdout[-1500:])
 
 
