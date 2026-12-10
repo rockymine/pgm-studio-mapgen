@@ -398,3 +398,9 @@ Given in German in the chat, after reading the chart of chapter 7.
 - His view of it: the data already exists, so nothing greatly new would be written to the database. Pablo has already analysed the votes, but can do so because he has direct access to the server's database; others cannot. With these few more pieces of information stored, more could be learned, and they could run their own analysis. It is not needed to build a map; it would serve to judge quality, or to keep up the quality of the server in general, and he thinks it a fairly good contribution. It does not reach into private data, unlike the logger, which was waved through all the same.
 - The PGM logger is a repository of his own, and it does not yet appear by name in the text.
 - Chapter 14 should get a figure or infographic too: the different kinds of map, what is AI, what is an algorithm, what is simply deterministic. He does not think it is one-dimensional; it has to be shown in several dimensions, a matrix or whatever suits. The literature on a person creating alone and on human-AI collaboration also runs in dimensions. The aspects could be separated, the XML against building the blocks, and the idea of the map itself, which has many facets; all of it placed and shown well.
+
+## Forty-first instalment, 10 December: the enclosure and the stepwise ground
+
+- The history's last chapter looks at the map he has begun to make by hand, and that map brought the whole idea of the enclosure. Now that the enclosure is a feature inside the studio and can take different forms of shapes, it deserves its own section.
+- The section should take in the recent advances in the step-based terrain, which aims to mimic how he designs terrain; it adds another layer of intention on top of the design.
+- The most critical issues inside the terrain are fixed.
