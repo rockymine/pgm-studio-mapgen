@@ -11,4 +11,4 @@ Body: describe the change itself, not where the work came from — not who asked
 
 ## Verification
 
-<!-- tools/prose-check.py and tools/boards-check.py where a brief, a skill or a board changed; any board rebuilt. -->
+<!-- ../pgm-studio/tools/text-check.cs and tools/boards-check.py where a brief, a skill or a board changed; any board rebuilt. -->
