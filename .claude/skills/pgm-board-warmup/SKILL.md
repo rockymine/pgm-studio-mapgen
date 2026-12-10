@@ -115,8 +115,8 @@ because there is an answer to *why here*:
   `ring_wall`, `ellipse_wall`, `tapered_tower`, `arch`, `colonnade`, `ziggurat`, `bowl`,
   `crenellated_wall`, `drum_tower` and a composite `gatehouse` as ordinary sketch shapes —
   circles and polygons with a floor and a height, not stamped block soup. A lighthouse is a
-  `tapered_tower` under a `dome`; eight of the nine single forms cost one layer. Give the layer **`kind: "made"`** and
-  `part_of`, which keeps `SK10`'s pair walk and `SK11`'s reachability walk off it — a solid
+  `tapered_tower` under a `dome`; eight of the nine single forms cost one layer. Give the layer **`thing`**, naming a
+  thing stated in `things`, which keeps `SK10`'s pair walk and `SK11`'s reachability walk off it — a solid
   standing in a hill has no gap to lose, and its roof is not a stair somebody forgot.
 - **tunnels, walls and undercrofts out of the same layers**, drawn as the complement of the
   space rather than cut with a `subtract`: `SK13` reads a subtract as the board's negative
@@ -184,7 +184,7 @@ print("modifiers", len(mods), sorted({m["op"] for m in mods}), "— a Level and 
 print("level", hm.count("level"), "raise", hm.count("raise"), "sink", hm.count("sink"))
 print("made ground", sum(1 for s in shapes if s.get("relief_scope")))
 print("polyline", sum(1 for s in shapes if s.get("type") == "polyline"))
-print("made layers", sum(1 for L in layers if L.get("kind") == "made"))
+print("thing layers", sum(1 for L in layers if L.get("thing")))
 print("copied trees", sum(1 for v in styles.values()
                           if isinstance(v, dict) and v.get("form") == "copied"))
 ```

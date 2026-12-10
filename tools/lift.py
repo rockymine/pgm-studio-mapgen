@@ -109,9 +109,9 @@ def main():
         sys.path.insert(0, os.path.join(HERE, "sculpt"))
         from layers import compile_layers, stats  # noqa: E402
         voxels = {p: f"m-{i}-{d}" for p, (i, d) in body.items()}
-        layers = compile_layers(voxels, prefix=model_name + "-", layer_prefix=model_name + "-L", part_of=model_name)
+        layers = compile_layers(voxels, prefix=model_name + "-", layer_prefix=model_name + "-L", thing=model_name)
         cost = stats(voxels, layers)
-        print(f"  as a made thing: {cost['blocks']} blocks, {cost['layers']} layers, {cost['shapes']} shapes,"
+        print(f"  as a thing: {cost['blocks']} blocks, {cost['layers']} layers, {cost['shapes']} shapes,"
               f" {cost['materials']} materials")
 
 

@@ -80,11 +80,11 @@ What each key states:
   addShapes       [SketchShape + layer? + group?, ...]  authored shapes, each onto the layer and group it
                   names -- the studio's POST /map/{slug}/sketch/layers/{layerId}/shapes?group={id}. A shape
                   naming neither takes the compiled ground's first group
-  addLayers       [{id, name, base_y, shapes, groups, below?, kind?, part_of?, seat?}]  stacked slabs;
+  addLayers       [{id, name, base_y, shapes, groups, below?, thing?, seat?}]  stacked slabs;
                   `below` puts one under the compiled ground, which is also the layer a shape
-                  naming none joins. `kind: "made"` marks a made thing — out of the stacking rules, painted
-                  over its own span; `part_of` names the thing a run of layers is sliced from and `seat:
-                  "ground"` settles them onto the terrain together
+                  naming none joins. `thing` names the thing a layer is a slice of, which takes it out of the
+                  stacking rules; `seat: "ground"` settles a thing's layers onto the terrain together
+  things          [{id, kind: structure|prop|schematic, name?}]  the things the layers name, stated once
   modifiers       [{id, op: mound|crater|level|noise, mask, ...}, ...]  the terraform stack, run in list order over
                   the built ground; stated as `docs/tools/sketch.md` § The modifier stack states it
   themes          the theme registry;  mapTheme  the map default (first key unless stated)

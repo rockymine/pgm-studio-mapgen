@@ -42,7 +42,7 @@ sys.path.insert(0, HERE)
 
 import board
 import models
-from layers import compile_layers, stats
+from layers import compile_layers, stats, things_of
 
 API = os.environ.get("PGM_STUDIO_API", "http://localhost:7894/api")
 
@@ -196,13 +196,14 @@ def place(model, at, quarter=0):
 
 
 def made(name, voxels, seat=None):
-    """A model compiled to layers, in the shape `addLayers` takes. `kind`, `part_of` and `seat` ride with it."""
+    """A model compiled to layers, in the shape `addLayers` takes. `thing` and `seat` ride with it, and the
+    thing itself goes in the refinement's `things` (`things_of`)."""
     # The ship is one landmark on the symmetry centre, so it states its own images rather than taking
     # the fan's: mirrors=False for every layer of it.
     layers = compile_layers(voxels, prefix=f"{name}-", layer_prefix=f"{name}-L", group_name=name,
-                            part_of=name, seat=seat, mirrors=False)
-    return [{"id": layer["id"], "name": layer["name"], "base_y": 0, "kind": layer["kind"],
-             "part_of": layer["part_of"], **({"seat": layer["seat"]} if "seat" in layer else {}),
+                            thing=name, seat=seat, mirrors=False)
+    return [{"id": layer["id"], "name": layer["name"], "base_y": 0, "thing": layer["thing"],
+             **({"seat": layer["seat"]} if "seat" in layer else {}),
              "shapes": layer["layout"]["shapes"], "groups": layer["layout"]["groups"]}
             for layer in layers], stats(voxels, layers)
 
@@ -807,8 +808,9 @@ def refinement(add_layers):
         "mapTheme": "quay",
         "themes": THEMES,
         "shapePropsById": shaped,
-        # The stairs first: they are ground laid on the compiled ground, and the made things stand on both.
+        # The stairs first: they are ground laid on the compiled ground, and the things stand on both.
         "addLayers": [stairs()] + add_layers,
+        "things": things_of(add_layers),
         # The spawn is a building rather than a bedrock box: a stamped two-storey hall with its own doorway.
         "roomStyles": {"spawn": {"library": "andesite-gabled-house"}},
         # The ground the plan states is a set of plateaus; the relief is what makes it terrain. `reach` 26

@@ -69,8 +69,19 @@ def rectangles(cells):
     return out
 
 
+def things_of(layers, kind="schematic"):
+    """The `things` entries the layers name, each once, in the order first named: what a layout or a refinement
+    states beside the layers. A kind is `structure`, `prop` or `schematic`; a model cut from a world is a
+    schematic, a fixed body placed by id."""
+    seen = []
+    for layer in layers:
+        if layer.get("thing") and layer["thing"] not in seen:
+            seen.append(layer["thing"])
+    return [{"id": thing, "kind": kind} for thing in seen]
+
+
 def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_name=None,
-                   part_of=None, seat=None):
+                   thing=None, seat=None):
     """A `{(x, y, z): material}` model as the `layers` array of a sketch layout.
 
     Every layer sits at `base_y` 0 and every shape states its own `floor`, which is what lets one layer hold
@@ -79,11 +90,10 @@ def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_nam
     once — a group's `mirrors` flag is the only thing that decides whether the fan copies it, and it is true
     unless stated, so a sculpture one team owns is built for every team.
 
-    Every layer states `kind: "made"`, which is what keeps the stacking rules off a made thing: `SK10` reads
-    two layers whose spans meet as a lost gap and `SK11` reads an overhang as standable ground nothing
-    reaches, and neither is true of a sculpture. `part_of` names the made thing every one of its layers is a
-    slice of, so
-    the studio draws one row for it and seats it as a unit; `seat="ground"` takes its floors from the lowest
+    Every layer names the thing it is a slice of with `thing`, which is what keeps the stacking rules off it:
+    `SK10` reads two layers whose spans meet as a lost gap and `SK11` reads an overhang as standable ground
+    nothing reaches, and neither is true of a sculpture. Every layer names `thing`, or its own id where none is
+    given, so the studio seats the thing as a unit; the layout states the thing itself in `things` (`things_of`); `seat="ground"` takes its floors from the lowest
     solid column under its own footprint, which is what a thing standing on terrain wants and a thing flying
     over it does not.
 
@@ -128,8 +138,7 @@ def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_nam
             "id": layer_id,
             "name": f"{group_name or layer_prefix} run {index}",
             "base_y": 0,
-            "kind": "made",
-            **({"part_of": part_of} if part_of else {}),
+            "thing": thing or layer_id,
             **({"seat": seat} if seat else {}),
             "layout": {
                 "shapes": shapes,
