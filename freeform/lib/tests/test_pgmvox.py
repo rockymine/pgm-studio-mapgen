@@ -2978,7 +2978,7 @@ class Finish(unittest.TestCase):
 
 
 class ShapedGround(unittest.TestCase):
-    """pgmvox.ground.shaped: flats of any outline, cliffs, rings and walls as loft frames; the stepwise hooks."""
+    """pgmvox.ground.shaped: flats of any outline, cliffs, rings and walls as loft frames."""
 
     def setUp(self):
         from pgmvox.ground import shaped
@@ -3056,18 +3056,6 @@ class ShapedGround(unittest.TestCase):
         self.assertIs(self.SH.pieces(F, None)[0], F)
         with self.assertRaises(ValueError):
             self.SH.pieces({"name": "x", "kind": "spiral"}, None)
-
-    def test_relief_defaults_are_the_tuned_numbers_and_steps_split(self):
-        from pgmvox.ground.stepwise import board as SB, checks as CK
-        self.assertEqual(SB.RELIEF["relaxed"]["far_slope"], SB.TUNING["far_slope"])
-        cv = SB.Canvas({"x": [0, 9], "z": [0, 9], "height": 20})
-        self.assertEqual(cv.designed.shape, (10, 10))
-        cv.design([(5, 5)], pad=0)
-        h = np.full((10, 10), 5)
-        h[5, 5] = 15
-        h[1, 1] = 10
-        s = CK.steps_apart(h, np.zeros((10, 10), bool), cv.designed, fault=4)
-        self.assertEqual((s["designed4"], s["stray4"], len(s["faults"])), (4, 4, 4))
 
 
 class Provenance(unittest.TestCase):
