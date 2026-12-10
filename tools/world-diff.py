@@ -27,7 +27,7 @@ from collections import Counter, defaultdict, deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from anvil import World, TREE, WATER, PLANT, name, census  # noqa: E402
 
-PASS = {None: "ground", 0: "ground", 1: "structure", 2: "made", 3: "prop"}
+PASS = {None: "ground", 0: "ground", 1: "structure", 2: "schematic", 3: "prop"}
 ZONES = ["top", "d1", "d2", "d3", "d4-6", "d7+"]
 N26 = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dy, dz) != (0, 0, 0)]
 FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1))
@@ -157,7 +157,7 @@ def main():
             substitution[(which, zone(top - y))][(blocks_a.get(y, (0, 0)), blocks_b.get(y, (0, 0)))] += 1
     print("\n== what each block became on the unmoved columns, by pass and depth under the surface")
     table = {}
-    for which in ["ground", "prop", "structure", "made", "unclaimed", "all"]:
+    for which in ["ground", "prop", "structure", "schematic", "unclaimed", "all"]:
         for depth in ZONES:
             counter = substitution.get((which, depth))
             if not counter:

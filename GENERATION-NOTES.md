@@ -348,7 +348,7 @@ hub — on the seam between two approach pieces, or on the outer one where the a
 is an ordinary layout edit, but a diagonal on an edge somebody bridges from leaves them a triangle of ground
 nobody can build on. Take the corner off the outer coast, where a coast is only a coast.
 
-### A contested middle wants a structure, and a structure is one made layer per span
+### A contested middle wants a structure, and a structure is one thing's layer per span
 
 The neutral holm both teams bridge to is the piece most worth building on, and a flat island is nothing to
 arrive at. What it wants is a **double deck** — four legs at the corners, a floor with three blocks clear
@@ -356,7 +356,7 @@ under it and a roof with four clear between — so the same piece is a height to
 (the author's ruling).
 
 **A leg passing a floor is two spans in one column, which one layer cannot hold.** Cut the legs at each floor
-instead and give every span its own layer marked `kind: "made"`. Make the footprint **odd in both axes about
+instead and give every span its own layer naming one `structure` thing. Make the footprint **odd in both axes about
 the centre** and it is its own `rot_180` image; an even span is one block off-centre, which on a rotational
 board is one team's middle.
 
@@ -497,7 +497,7 @@ Override decides who wins the column among the shapes on a layer and says nothin
 Hill's or a Level's surface replaces the top of a wall, a flight, a hill or a rim inside its mask as readily as
 it does bare ground.
 
-A made thing keeps its stated top with `"height_mode": "level"` and `"skirt": 0` — level for an absolute
+A thing keeps its stated top with `"height_mode": "level"` and `"skirt": 0` — level for an absolute
 top, skirt zero for a sheer face — because an erected shape is applied over ground the modifiers have already
 made. `relief_scope: "hold"` keeps the shape's own column out of the stack. One or the other, never both.
 
@@ -625,7 +625,7 @@ the profile's entries or the outline comes out faceted, and give the helper a `s
 ring can depart from a circle less than the waterline while staying the same shape — that is what
 keeps a beach an even band round a shore that is nowhere an arc.
 
-### A made layer is built once unless its group says it mirrors
+### A thing's layer is built once unless its group says it mirrors
 
 A layer's shapes are fanned onto the symmetry's orbit axes only where the group carrying them has
 `mirrors: true`. A group is the unit, not the layer and not the shape, and both `SketchGroup.Mirrors` on the
@@ -754,7 +754,7 @@ behind doubles every group id.
 **`floor` is the underside**, measured inside the layer: `base_y 20` + `floor 4` is a soffit at y24, and the
 slab's thickness is its solved surface minus that.
 
-**The modifiers run over every layer that is not a made thing, as a world y**, so a Level's `top` and a
+**The modifiers run over every layer that draws no thing, as a world y**, so a Level's `top` and a
 Hollow's `floor` are heights read off `column` on an upper storey as on the ground.
 
 **The gap survives because `TerrainPainter.Paint` writes only over stone.** Its band stack runs
@@ -772,8 +772,8 @@ wherever `addLayers` with `"below": true` has put that in the stack.
 
 **`SK20` complains where the list is not in the order the world builds.** The list is what a reader and the
 storey strip walk and `base_y` is what the world is built from, so the two disagreeing is worth saying even
-though nothing is lost. A sculpture drawn out of layers has no stacking order to be in, which is what
-`kind: "made"` says.
+though nothing is lost. A sculpture drawn out of layers has no stacking order to be in, which is what a
+layer's `thing` says.
 
 ### Two layers may share one course and no more
 
@@ -783,12 +783,17 @@ absorbed exactly where the layer below reaches it. `techniques/stacking-layers` 
 spans in one column, and the three ways the air between them is lost.
 
 
-### `kind: "made"` and `seat: "ground"` are what a layer says when it is a thing rather than terrain
+### `thing` and `seat: "ground"` are what a layer says when it is a thing rather than terrain
 
-A layer with no `kind` is ground, and every stacking rule is written for ground: `SK10` reads two layers
+**A sketch states its things once, in `things`, each an `id` and a `kind`.** The kind is `structure` (a game
+piece stamped or derived), `prop` (a decorative piece with variables that brings its own paint) or
+`schematic` (a fixed body placed by id and only turned). A layer names the thing it is a slice of with
+`thing`; a thing `things` does not state is `SK35` and is read as a schematic.
+
+A layer naming no thing is ground, and every stacking rule is written for ground: `SK10` reads two layers
 whose spans meet as a lost gap and `SK11` reads an overhang as standable ground nothing reaches. Neither is
-true of a sculpture, and `kind: "made"` is what takes the layer out of both walks. Measured on one board of
-twenty made things, all fourteen `SK11` findings were ground layers — a torus on edge, a hollow sphere and a
+true of a sculpture, and a layer's `thing` is what takes it out of both walks. Measured on one board of
+twenty things, all fourteen `SK11` findings were ground layers — a torus on edge, a hollow sphere and a
 wheel raised none between them.
 
 **`seat: "ground"` is what puts one on the ground, and it reads the ground itself.** A shape on an ordinary
@@ -801,8 +806,8 @@ Measured on one grade: a crate stated at `base_y` 15 — read off `POST …/sket
 under it — came out brick y15–19 over a gap at y14 and grass at y13. The same crate ten blocks away stating
 no height at all came out brick y12–16 on grass at y11, where the grade beside it tops at y13.
 
-**`part_of` is what keeps a thing in one piece.** A sculpture is one thing to an author and many layers to
-the rasterizer, and layers naming the same `part_of` are seated together over the union of what they cover —
+**One `thing` is what keeps a thing in one piece.** A sculpture is one thing to an author and many layers to
+the rasterizer, and layers naming the same `thing` are seated together over the union of what they cover —
 without it a two-layer wheel would be seated twice, by different amounts, and come apart at its run boundary.
 
 ### A thing that cannot be drawn is written as a solid and compiled, and the layer count is then measured
@@ -824,7 +829,7 @@ thin strip, so 217 of one board's 240 `SK23` shapes were the compiled four of tw
 thing wants a solid theme or a material, never five buckets. `techniques/sculpture-with-layers` is the
 worked ladder, one shape to a compiled solid.
 
-### What a made thing costs in layers is its columns, not its palette
+### What a thing costs in layers is its columns, not its palette
 
 A layer holds one span per column and a run of one block is what a span is, so the question a layer count
 answers is how many separately-painted runs the busiest column of a thing passes through.

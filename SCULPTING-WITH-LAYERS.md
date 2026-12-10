@@ -11,7 +11,7 @@ looks.** A layer is not a flat slab. It is one arbitrary *height field* — a `(
 and a stack of layers is a set of those fields with air between them. Any solid whatever can be written in
 that form.
 
-**`techniques/sculpture-with-layers` is the worked card beside this.** Sixteen made things on one board with
+**`techniques/sculpture-with-layers` is the worked card beside this.** Sixteen things on one board with
 the column reads that prove each claim, where this file is the account of how far the system goes and what
 it costs. A rule measured there is measured; a rule here is argued.
 
@@ -158,7 +158,7 @@ The ground keeps its shading.
 nonsense for a sculpture flying at y24, whose fill band then claims the whole column beneath it. Only the
 stone-only invariant stops the damage, and that makes two things load-bearing that do not look it.
 
-**Every layer is painted over its own span**, so a made thing standing on a plinth takes its own courses and
+**Every layer is painted over its own span**, so a thing standing on a plinth takes its own courses and
 leaves the plinth's to the plinth. The painter orders the stack by the lowest surface each layer carries and
 the document's order is only a tiebreak between layers at one height, so a sculpture's layers may be listed
 in whatever order the model builds them in.
@@ -176,21 +176,21 @@ standing above the terrain, and a prop that starts at y=0 will have a bedrock so
 ## 5. Where it stops
 
 **Three of the four limits this section recorded are answered, and the two words that answer them are on the
-layer.** `kind: "made"` says a layer is a thing standing on the ground rather than being it, and `seat:
+layer.** `thing` says a layer is a slice of a thing standing on the ground rather than being it, and `seat:
 "ground"` says where it stands. The measurements below are `techniques/sculpture-with-layers`, which carries
 them as panels.
 
-**A made thing seated on a grade is `seat: "ground"`, and the studio does the reading.** The whole thing is
+**A thing seated on a grade is `seat: "ground"`, and the studio does the reading.** The whole thing is
 dropped until its lowest floor is one above the lowest ground under its footprint, and the terrain under it
 is cut to that course, so it beds into a grade instead of perching on the uphill end. Layers naming one
-`part_of` are seated together, which is what keeps a model whose runs are split across layers in one piece.
+`thing` are seated together, which is what keeps a model whose runs are split across layers in one piece.
 
 **Measured on one grade:** a crate stated at `base_y` 15, from a `sketch/columns` read of the highest ground
 under it, comes out brick y15–19 over a gap at y14 and grass at y13 — hovering. The same crate ten blocks
 away with no height stated at all comes out brick y12–16 on grass at y11, where the grade beside it tops at
 y13.
 
-**`SK10` and `SK11` come off a made layer, and that is measured too.** A board of twenty sculptures raises
+**`SK10` and `SK11` come off a thing's layer, and that is measured too.** A board of twenty sculptures raises
 fourteen `SK11` findings and every one of them is a ground layer: a torus on edge, a hollow sphere and a
 compiled wheel raise none between them, though all three are pure overhang.
 
@@ -200,12 +200,12 @@ count a big model needs — the limit below is the one still standing.
 
 **A board's layer list stops being readable.** `opus5-automaton` carries thirty-one layers, twenty-four of
 which are `colossus-L0 … sentinel-L7`. `GET …/render/topdown?layer=` takes a sketch layer id, and the refusal
-message for a bad one now prints all thirty-one. `part_of` is what a strip would group them by; the strip
+message for a bad one now prints all thirty-one. `thing` is what a strip would group them by; the strip
 itself is still one row a layer.
 
 ## 6. What could become a tool
 
-**Three of the four below have shipped: `kind: "made"` and `seat: "ground"`, which are §5's subject, and a
+**Three of the four below have shipped: a layer's `thing` and `seat: "ground"`, which are §5's subject, and a
 material that reads absolute Y.** They are
 left here with what they were asked for, because the argument for them is the measurement that produced
 them, and the entries are marked where the studio now answers.
@@ -255,8 +255,8 @@ possible also bites.
 taking each shape's floor from the ground under it; what landed drops the thing as a unit to the lowest
 ground under its footprint and cuts the terrain to receive it, which removes the whole `SK10` class.
 
-**Say that a layer is a made thing. — shipped, as `kind: "made"`, with `part_of` beside it.** It takes the
-layer out of `SK10`'s pair walk and `SK11`'s reachability walk, and `part_of` names the thing a stack of
+**Say that a layer is a thing. — shipped, as the layer's `thing`, naming an entry of `things`.** It takes the
+layer out of `SK10`'s pair walk and `SK11`'s reachability walk, and names the thing a stack of
 layers is one slice of, which is what seats them together and what a strip would group by.
 
 And one more, which is the largest of the four and the cheapest:

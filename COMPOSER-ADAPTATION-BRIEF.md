@@ -130,9 +130,9 @@ that stands over it finds no stone left to paint. An undercroft goes *before* th
 **A placement names its storey with `layer`.** Naming none takes the top surface, which on a roofed goal is
 the roof.
 
-**And on a stacked board, a plain layer's bands run from the bedrock course whatever its `base_y`.** Only
-`kind: "made"` is painted over its own span, so give every ground theme a `fill` that is not `1:0`, and
-`column` a cell where two plain layers overlap before believing any render.
+**And on a stacked board, every layer's bands run over its own span.** Each layer, a thing's included, is
+painted from its own floor to its own top, so `column` a cell where two plain layers overlap before believing
+any render.
 
 Draw a tunnel, a wall or an undercroft as the **complement of the space** — the solid around the hole —
 rather than cutting it with a `subtract`: `SK13` reads a subtract as the board's negative space and refuses
@@ -141,7 +141,7 @@ any add that fills it, on any layer.
 **Sculpt, where a landmark is wanted.** `tools/sculpt/props.py` emits `dome`, `spire`, `ring_wall`,
 `ellipse_wall`, `tapered_tower`, `arch`, `colonnade`, `ziggurat`, `bowl`, `crenellated_wall`, `drum_tower`
 and a composite `gatehouse` as ordinary sketch shapes — circles and polygons with a floor and a height, not
-stamped block soup. Give the layer `kind: "made"` and a `part_of`, which keeps `SK10`'s pair walk and
+stamped block soup. Give the layer a `thing`, stated in `things`, which keeps `SK10`'s pair walk and
 `SK11`'s reachability walk off it.
 
 **Flow with a polyline.** The rasterizer splines a polyline's points before offsetting the band, so four

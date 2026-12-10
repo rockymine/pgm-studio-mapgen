@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, f"{ROOT}/tools/sculpt")
-from layers import compile_layers, stats
+from layers import compile_layers, stats, things_of
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import drive
 from studio_kit import kit
@@ -97,7 +97,7 @@ for shape in ground_layer["layout"]["shapes"]:
     elif shape.get("theme") in ("stone-pale", "worn"): shape["theme"] = "masonry"
 # The clouds and the bridges stay; the diorite statue and the lighter go — the author replaced both.
 layout["layers"] = [layer for layer in layout["layers"]
-                    if not (layer.get("part_of") in ("statue", "lighter"))]
+                    if not (layer.get("thing") in ("statue", "lighter"))]
 layout["themes"], layout["mapTheme"] = THEMES, "moor"
 # The biome: forest, jungle, beach and birch forest in cells, which is what tints the leaves four ways.
 layout["biome"] = {"kind": "cell", "seed": 8, "cellSize": 12, "jitter": 3, "palette": [4, 21, 16, 4, 27, 4, 21, 27]}
@@ -115,7 +115,7 @@ def model(name, drop=lambda x, y, z, i, d: False, recolour=None, turn=None):
 
 def made(name, voxels, mirrors, seat=None):
     layers = compile_layers(voxels, prefix=name + "-", layer_prefix=f"{name}-L", mirrors=mirrors,
-                            group_name=name, part_of=name, seat=seat)
+                            group_name=name, thing=name, seat=seat)
     for key in {m for m in voxels.values()}:
         _, i, d = key.split("-"); THEMES[key] = flat(solid(int(i), int(d)))
     st = stats(voxels, layers)
@@ -136,6 +136,7 @@ extra += made("tug", model("boat"), mirrors=True)
 extra += made("beacon-front", model("beacon"), mirrors=True)
 extra += made("beacon-back", model("beacon", turn=lambda x, z: (x + 75, z + 80)), mirrors=True)
 layout["layers"] += extra
+layout["things"] = things_of(layout["layers"])
 
 # ── dressing ─────────────────────────────────────────────────────────────────────────────────────────
 S0 = [[-132, 49], [-125, 35], [-82, 43], [-46, 30], [-15, 35], [-7, 54], [-15, 70], [-40, 62], [-90, 76], [-108, 73], [-125, 70]]
