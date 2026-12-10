@@ -931,6 +931,12 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 | `wend-water` | tdm | Opus 5.5 | **A 120 by 224 board under a half turn whose middle is a river: a `river` modifier cut 2 deep along a meander through the centre, held level by the half turn, with a bluff crest over its outer bend on each half.** The valley sides are open mesh through twelve stated points, a chain of three lofted knolls with a ring at every course, joined by saddle crests, on the west and three drumlins on the east. Each spawn stands on a terrace at y20 behind a cliff 4 high, a road falls from it down a soft valley of its own to the bank, and a lobed massif rises behind it to y30-34. A collar of mesh points 5 blocks out from every foot holds the valley side to its own height there. The spawn walks to the river in 102 blocks placing nothing and to the enemy spawn in 185, placing two. Six lone cells are left, at the knolls' and drumlins' feet |
 | `placed-moor-fells` | ctw | Opus 5.5 | **Placed Moor with two lofted fells in the void corners: one behind the spawn arm and east of the red wool arm, its ridge at y25-31, and one west of the front and south of the orange arm, its ridge at y22-27.** Each fell's foot is the land's outline at y8-11, so the moor runs onto it without a step. No lone cell; the fells' faces are 30-45° coarse dirt, 686 cells scrambled. The playable ground is Placed Moor's unchanged |
 
+**Four of these boards have a world beside them painted by stage.** `maps/ctw/placed_moor_fells_stages`,
+`maps/other/scarrow_butte_stages`, `maps/other/tarn_fell_stages` and `maps/other/wend_water_stages` are each
+board's `GET /map/{slug}/stages?stages=observer&wool=true`, built on a session's own studio from the documents in
+its spec folder. Every column of the laid ground is one wool for the kind of stage that laid it, and the route's
+query word in the schema names the colours. Each world's `map.xml` is the board's own under the name it had.
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named
@@ -952,10 +958,6 @@ here so `tools/boards-check.py` can tell them from a board nobody wrote up.
 | `probe-snowfield-1` | a biome probe world: snowfield, tint read back off the chunk's biome byte |
 | `probe-snowfield-2` | a biome probe world: snowfield, tint read back off the chunk's biome byte |
 | `rockymine-probe` | the author's own probe spec |
-| `placed-moor-fells-stages` | Placed Moor Fells painted in wool by stage, to walk beside the board; its ground is `specs/placed-moor-fells`'s as stored there |
-| `scarrow-butte-stages` | Scarrow Butte painted in wool by stage, to walk beside the board; its ground is `specs/scarrow-butte`'s as stored there |
-| `tarn-fell-stages` | Tarn Fell painted in wool by stage, to walk beside the board; its ground is `specs/tarn-fell`'s as stored there |
-| `wend-water-stages` | Wend Water painted in wool by stage, to walk beside the board; its ground is `specs/wend-water`'s as stored there |
 | `terrain-lab` | the helper the terrain study's lab boards share: plots along a walkway, edge points, lofts, crests and lobed massifs |
 | `paint-ashfield` | the author's probe board (`specs/archive/rockymine-probe`) painted as an ash field by one painter in the texturing probe, its monuments centred across their cages |
 | `paint-badlands` | the author's probe board (`specs/archive/rockymine-probe`) painted as badlands by one painter in the texturing probe, its monuments centred across their cages |
