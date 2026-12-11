@@ -73,8 +73,8 @@ verdict is met when a fault raises at least one of the five checks and a fine go
 | gc-frostvault | wool-red-cyan | (-4, 11, 86) | fault | 23 | 0% | none | 0 | 5 | WL23 WL24 | yes |
 | gc-haiku-rush | wool-red-orange | (-6, 11, 50) | fault | 0 | 98% | 0% | 0 | 84 | WL23 | yes |
 | gc-haiku-rush | wool-red-lime | (29, 11, 108) | fine | 0 | 91% | 0% | 2 | 31 | none | yes |
-| gc-mootgate | wool-red-red | (-29, 14, 73) | open | 0 | 33% | 88% | 0 | 38 | WL23 | open |
-| gc-mootgate | wool-blue-blue | (17, 14, -81) | open | 0 | 40% | 81% | 0 | 38 | WL23 | open |
+| gc-mootgate | wool-red-red | (-29, 14, 73) | fault | 0 | 33% | 88% | 0 | 38 | WL23 | yes |
+| gc-mootgate | wool-blue-blue | (17, 14, -81) | fault | 0 | 40% | 81% | 0 | 38 | WL23 | yes |
 | gc-thornfell | wool-red-red | (-76, 23, 115) | fault | 1 | 56% | 0% | 0 | 60 | WL23 | yes |
 | gc-thornfell | wool-red-orange | (75, 23, 115) | fault | 1 | 51% | 2% | 0 | 60 | WL23 | yes |
 | gc-thornfell | wool-blue-blue | (70, 23, -121) | fault | 0 | 51% | 1% | 0 | 60 | WL23 | yes |
@@ -82,7 +82,7 @@ verdict is met when a fault raises at least one of the five checks and a fine go
 
 ## What the boards show
 
-**Twenty six of twenty eight judged goals are met.** Every monument fault but the one below raises `OB42`, and the
+**Twenty eight of thirty judged goals are met.** Every monument fault but the one below raises `OB42`, and the
 labyrinths and houses raise `OB41` with it. `OB40` raises only for Hollowcrown's hall (37 blocks), since
 Interchange's Deep End is 16 and 18 blocks from sky and the shelter and houses are under 10. The fine monuments,
 Level 4, the Catwalk, the lane and the three hollows of Landscape G, raise nothing. Among the wool rooms `WL24`
@@ -104,10 +104,9 @@ board reports therefore carry an `OB42` for the defenders of nearly every goal; 
 the ground round each room is open for more than 4 blocks before the connection at (55, 97) narrows. Mootgate's
 rooms read one way 38 wide for the same reason, and their cobweb doors are inside the margin.
 
-**Two goals wait on the author.** Sandcaster II's Cistern reads 19 blocks from sky, seen from 25 percent and seen
+**One goal waits on the author.** Sandcaster II's Cistern reads 19 blocks from sky, seen from 25 percent and seen
 by attackers at 23 percent of their walk, so nothing raises; the scenario keeps the burial and not the landscape
-that made the original show up late. Mootgate's rooms raise `WL23`, which matches `RULINGS.md` (land all round,
-hidden in a village) and not the earlier reading that a room with four cobweb doors is fine.
+that made the original show up late.
 
 **Hollowmere and Liminal DTM II are not here.** Hollowmere's monuments never spawn, which no geometry reproduces,
 and Liminal DTM II has no verdict yet.

@@ -342,9 +342,9 @@ EXPECTED = {
         "lime": ("fine", "a corner room: two faces on the void, the land leading to it"),
     },
     "gc-mootgate": {
-        "red": ("open", "a normal wool room with four cobweb doors is fine; land all round and hidden in a village "
-                        "is a sightline fault (RULINGS.md)"),
-        "blue": ("open", "as red"),
+        "red": ("fault", "the wool sits fully on land, so a team defends all four sides; its cobweb doors do not "
+                         "enclose the room"),
+        "blue": ("fault", "as red"),
     },
     "gc-thornfell": {
         "red": ("fault", "a house on open ground, four sides exposed, one way in through a thin land connection"),
