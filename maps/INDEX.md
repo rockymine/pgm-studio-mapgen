@@ -40,6 +40,12 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
 | `ctw/gallowsholt` | `opus5-gallowsholt` | `specs/opus5-gallowsholt` |
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
+| `ctw/gc_frostvault` | `gc-frostvault` | `specs/gc-frostvault` |
+| `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
+| `ctw/gc_map_hybrid_r5_wool_room` | `gc-r5-woolroom` | `specs/gc-r5-woolroom` |
+| `ctw/gc_map_hybrid_wool_room` | `gc-hybrid-woolroom` | `specs/gc-hybrid-woolroom` |
+| `ctw/gc_mootgate` | `gc-mootgate` | `specs/gc-mootgate` |
+| `ctw/gc_thornfell` | `gc-thornfell` | `specs/gc-thornfell` |
 | `ctw/grok_ridge` | `grok-ridge` | `specs/archive/grok-ridge` |
 | `ctw/haiku_ctw_rush` | `haiku-ctw-rush-2` | `specs/archive/haiku-ctw-rush-2` |
 | `ctw/haiku_r2_canonical` | `haiku-r2-canonical-8` | `specs/archive/haiku-r2-canonical-8` |
@@ -160,6 +166,13 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/firnline` | `firnline` | `specs/archive/firnline` |
 | `dtcm/frostholm` | `freeform/lib/boards/frostholm` | `freeform/lib/boards/frostholm` |
 | `dtcm/gantry_quarter_works` | `sonnet-gantry` | `specs/archive/sonnet-gantry` |
+| `dtcm/gc_hollowcrown` | `gc-hollowcrown` | `specs/gc-hollowcrown` |
+| `dtcm/gc_interchange` | `gc-interchange` | `specs/gc-interchange` |
+| `dtcm/gc_ironhold` | `gc-ironhold` | `specs/gc-ironhold` |
+| `dtcm/gc_landscape_g` | `gc-landscape-g` | `specs/gc-landscape-g` |
+| `dtcm/gc_map_hybrid_r5_section` | `gc-r5-enclosure` | `specs/gc-r5-enclosure` |
+| `dtcm/gc_map_hybrid_shelter` | `gc-hybrid-shelter` | `specs/gc-hybrid-shelter` |
+| `dtcm/gc_sandcaster_ii` | `gc-sandcaster` | `specs/gc-sandcaster` |
 | `dtcm/geometry_showcase` | `geometry-showcase` | `specs/archive/geometry-showcase` |
 | `dtcm/glacial` | `hk1_glacial` | — |
 | `dtcm/glassmere` | `opus5-glassmere` | `specs/opus5-glassmere` |

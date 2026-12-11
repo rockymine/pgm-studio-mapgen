@@ -1,0 +1,119 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -120,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "ridge",
+   "name": "Ridge",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "ridge-south",
+      "type": "box",
+      "operation": "add",
+      "min_x": 12,
+      "min_z": 48,
+      "max_x": 40,
+      "max_z": 55,
+      "floor": 12,
+      "height": 14
+     },
+     {
+      "id": "ridge-north",
+      "type": "box",
+      "operation": "add",
+      "min_x": 12,
+      "min_z": 67,
+      "max_x": 40,
+      "max_z": 74,
+      "floor": 12,
+      "height": 14
+     },
+     {
+      "id": "ridge-back",
+      "type": "box",
+      "operation": "add",
+      "min_x": 23,
+      "min_z": 55,
+      "max_x": 40,
+      "max_z": 67,
+      "floor": 12,
+      "height": 14
+     },
+     {
+      "id": "hall-roof",
+      "type": "box",
+      "operation": "add",
+      "min_x": 13,
+      "min_z": 55,
+      "max_x": 23,
+      "max_z": 67,
+      "floor": 19,
+      "height": 7
+     },
+     {
+      "id": "front-south",
+      "type": "box",
+      "operation": "add",
+      "min_x": 12,
+      "min_z": 55,
+      "max_x": 13,
+      "max_z": 60,
+      "floor": 12,
+      "height": 14
+     },
+     {
+      "id": "front-north",
+      "type": "box",
+      "operation": "add",
+      "min_x": 12,
+      "min_z": 63,
+      "max_x": 13,
+      "max_z": 67,
+      "floor": 12,
+      "height": 14
+     },
+     {
+      "id": "front-lintel",
+      "type": "box",
+      "operation": "add",
+      "min_x": 12,
+      "min_z": 60,
+      "max_x": 13,
+      "max_z": 63,
+      "floor": 15,
+      "height": 11
+     }
+    ],
+    "groups": []
+   }
+  }
+ ]
+}

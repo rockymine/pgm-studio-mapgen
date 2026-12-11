@@ -1,0 +1,82 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": 105
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": 101,
+     "maxX": 4,
+     "maxZ": 109
+    }
+   ]
+  },
+  {
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": -105
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": -109,
+     "maxX": 4,
+     "maxZ": -101
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "name": "GC map-hybrid-r5 section",
+  "created": "2026-12-11",
+  "authors": [
+   {
+    "name": "rockymine"
+   }
+  ]
+ },
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "On the lane",
+   "layer": "enclosure lane",
+   "anchor": {
+    "x": 0,
+    "y": 8,
+    "z": 45
+   }
+  },
+  {
+   "owner": "red",
+   "name": "In the room's place",
+   "layer": "enclosure lane",
+   "anchor": {
+    "x": -4,
+    "y": 8,
+    "z": 77
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -120,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "hill",
+   "name": "Hill",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "vault hill",
+      "type": "box",
+      "operation": "add",
+      "min_x": -20,
+      "min_z": 60,
+      "max_x": 20,
+      "max_z": 100,
+      "floor": 12,
+      "height": 8
+     },
+     {
+      "id": "vault roof",
+      "type": "box",
+      "operation": "add",
+      "min_x": -20,
+      "min_z": 60,
+      "max_x": 20,
+      "max_z": 100,
+      "floor": 20,
+      "height": 4
+     }
+    ],
+    "groups": []
+   }
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "passage",
+   "op": "tunnel",
+   "weave": 0,
+   "mouth": 0,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        0,
+        52,
+        12
+       ],
+       [
+        0,
+        84,
+        12
+       ]
+      ],
+      "width": 3
+     }
+    ]
+   }
+  }
+ ]
+}

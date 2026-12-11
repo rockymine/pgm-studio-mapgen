@@ -1,0 +1,133 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -120,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "hill",
+   "name": "Hill",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "hill-west",
+      "type": "box",
+      "operation": "add",
+      "min_x": -20,
+      "min_z": 74,
+      "max_x": 29,
+      "max_z": 120,
+      "floor": 12,
+      "height": 8
+     },
+     {
+      "id": "hill-south",
+      "type": "box",
+      "operation": "add",
+      "min_x": 29,
+      "min_z": 74,
+      "max_x": 40,
+      "max_z": 105,
+      "floor": 12,
+      "height": 8
+     },
+     {
+      "id": "hill-roof",
+      "type": "box",
+      "operation": "add",
+      "min_x": -20,
+      "min_z": 74,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 20,
+      "height": 4
+     }
+    ],
+    "groups": []
+   }
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "cave",
+   "op": "tunnel",
+   "weave": 4,
+   "mouth": 0,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -26,
+        66,
+        12
+       ],
+       [
+        -14,
+        80,
+        12
+       ],
+       [
+        -6,
+        90,
+        12
+       ],
+       [
+        4,
+        96,
+        12
+       ],
+       [
+        12,
+        104,
+        12
+       ],
+       [
+        20,
+        108,
+        12
+       ],
+       [
+        24,
+        113,
+        12
+       ],
+       [
+        29,
+        112,
+        12
+       ]
+      ],
+      "width": 3
+     }
+    ]
+   }
+  }
+ ]
+}

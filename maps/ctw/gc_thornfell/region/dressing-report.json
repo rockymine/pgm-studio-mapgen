@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"WX14","message":"4 wool rooms have no house of their own","field":"roomStyles.wool","subjects":["wool-1","wool-2"],"severity":"complaint"},{"rule":"EX6","message":"the map has no author in \u0060meta.authors\u0060","field":"meta.authors","subjects":["observer"],"severity":"complaint"}]}

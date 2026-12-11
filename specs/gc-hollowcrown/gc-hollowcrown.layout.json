@@ -1,0 +1,140 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -120,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "hill",
+   "name": "Hill",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "hill-south",
+      "type": "box",
+      "operation": "add",
+      "min_x": -30,
+      "min_z": 30,
+      "max_x": 30,
+      "max_z": 51,
+      "floor": 12,
+      "height": 22
+     },
+     {
+      "id": "hill-north",
+      "type": "box",
+      "operation": "add",
+      "min_x": -30,
+      "min_z": 69,
+      "max_x": 30,
+      "max_z": 86,
+      "floor": 12,
+      "height": 22
+     },
+     {
+      "id": "hill-west",
+      "type": "box",
+      "operation": "add",
+      "min_x": -30,
+      "min_z": 51,
+      "max_x": -9,
+      "max_z": 69,
+      "floor": 12,
+      "height": 22
+     },
+     {
+      "id": "hill-east",
+      "type": "box",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": 51,
+      "max_x": 30,
+      "max_z": 69,
+      "floor": 12,
+      "height": 22
+     },
+     {
+      "id": "hall roof",
+      "type": "box",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": 51,
+      "max_x": 9,
+      "max_z": 69,
+      "floor": 21,
+      "height": 13
+     }
+    ],
+    "groups": []
+   }
+  }
+ ],
+ "modifiers": [
+  {
+   "id": "the delving",
+   "op": "tunnel",
+   "weave": 3,
+   "mouth": 0,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -38,
+        36,
+        12
+       ],
+       [
+        -26,
+        40,
+        12
+       ],
+       [
+        -20,
+        50,
+        12
+       ],
+       [
+        -14,
+        56,
+        12
+       ],
+       [
+        -8,
+        60,
+        12
+       ]
+      ],
+      "width": 3
+     }
+    ]
+   }
+  }
+ ]
+}

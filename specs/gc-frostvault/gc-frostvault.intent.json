@@ -1,0 +1,101 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": -28,
+    "y": 13,
+    "z": 108
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -32,
+     "minZ": 104,
+     "maxX": -24,
+     "maxZ": 112
+    }
+   ]
+  },
+  {
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": -105
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": -109,
+     "maxX": 4,
+     "maxZ": -101
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "name": "GC Frostvault",
+  "created": "2026-12-11",
+  "authors": [
+   {
+    "name": "rockymine"
+   }
+  ]
+ },
+ "wools": [
+  {
+   "owner": "red",
+   "color": "cyan",
+   "layer": "ground",
+   "spawn": {
+    "x": 0,
+    "y": 12,
+    "z": 90
+   },
+   "protection": [
+    {
+     "minX": -5,
+     "minZ": 85,
+     "maxX": 5,
+     "maxZ": 95
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -4,
+        86
+       ],
+       [
+        4,
+        94
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "-z"
+    }
+   ]
+  }
+ ]
+}

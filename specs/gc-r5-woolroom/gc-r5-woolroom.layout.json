@@ -1,0 +1,69 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -120,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "lane",
+      "type": "polygon",
+      "operation": "enclose",
+      "vertices": [
+       [
+        -10,
+        40
+       ],
+       [
+        10,
+        40
+       ],
+       [
+        10,
+        100
+       ],
+       [
+        -10,
+        100
+       ]
+      ],
+      "floor": 0,
+      "height": 8,
+      "entries": [
+       {
+        "edge": 0,
+        "width": 14,
+        "rise": 4
+       },
+       {
+        "edge": 1,
+        "width": 9,
+        "rise": 4
+       }
+      ]
+     }
+    ],
+    "groups": []
+   }
+  }
+ ]
+}

@@ -953,6 +953,26 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 |---|---|---|---|
 | `freeform/lib/boards/stratarun` | arcade | Opus 5.5 | **One shared course 902 blocks long over the void, rising from y 40 to y 72: five sections of nine segments of solid elements, each section a tier harder and each its own stone (sandstone, red sandstone, stone brick, prismarine, nether brick with quartz caps), joined by glowstone checkpoint pads and ending on an emerald pad.** A fall sends a runner back to the last pad reached; checkpoints count only in order, each worth 5, and the emerald, with all four behind it, wins. Every runner carries four stacks of wool, placed anywhere, and only wool is broken; the course asks for 157 placed blocks. A 12-minute limit decides on score. Tested with the bot: spawn and kit, a checkpoint, a fall back to it, and the win only after all four. |
 
+### Opus 5.5 — the goal-check boards (2026-12-11)
+
+**Thirteen boards the studio builds, each the scenario of one of the author's example maps, for holding the goal checks against the author's verdicts.** Three are ported whole from their archived specs and ten keep only what roofs a goal, how a player walks in and what stands round it. `specs/goal-boards.py` states them and their expected verdicts, and `notes/goal-check-boards.md` holds expected against measured.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `gc-interchange` | dtcm | Opus 5.5 | Interchange ported whole; its five monuments a side meet the author's verdicts through `OB41` and `OB42`. |
+| `gc-mootgate` | ctw | Opus 5.5 | Mootgate ported whole; its rooms on land raise `WL23`. |
+| `gc-thornfell` | ctw | Opus 5.5 | Thornfell ported whole; its four rooms on open ground raise `WL23`. |
+| `gc-ironhold` | dtcm | Opus 5.5 | A monument in a house of solids in the field and one at the end of a lane; both raise `OB42`. |
+| `gc-hybrid-shelter` | dtcm | Opus 5.5 | map-hybrid's shelter, a room half inside a ridge; raises `OB41` and `OB42`. |
+| `gc-hollowcrown` | dtcm | Opus 5.5 | A hall under a hill reached by a winding cave; raises `OB40` and `OB42`. |
+| `gc-r5-enclosure` | dtcm | Opus 5.5 | An enclosure lane with entries 14 and 9 wide; the lane monument is fine, the one in the room's place raises nothing though ruled a fault. |
+| `gc-landscape-g` | dtcm | Opus 5.5 | Three part-roofed hollows in a mountain face; all fine. |
+| `gc-sandcaster` | dtcm | Opus 5.5 | A hall sunk 6 blocks with two ramps; 19 blocks from sky, unruled. |
+| `gc-hybrid-woolroom` | ctw | Opus 5.5 | A corner room buried under a mountain, reached by a cave; raises `WL24`. |
+| `gc-r5-woolroom` | ctw | Opus 5.5 | A room at the end of an enclosure lane; raises `WL23` though ruled fine. |
+| `gc-frostvault` | ctw | Opus 5.5 | A room fully buried; raises `WL23` and `WL24`. |
+| `gc-haiku-rush` | ctw | Opus 5.5 | A room on open land raising `WL23`, and a corner room raising nothing. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

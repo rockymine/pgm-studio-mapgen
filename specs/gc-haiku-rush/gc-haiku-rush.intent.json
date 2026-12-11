@@ -1,0 +1,140 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": 105
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": 101,
+     "maxX": 4,
+     "maxZ": 109
+    }
+   ]
+  },
+  {
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": -105
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": -109,
+     "maxX": 4,
+     "maxZ": -101
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "name": "GC Haiku CTW Rush",
+  "created": "2026-12-11",
+  "authors": [
+   {
+    "name": "rockymine"
+   }
+  ]
+ },
+ "wools": [
+  {
+   "owner": "red",
+   "color": "orange",
+   "layer": "ground",
+   "spawn": {
+    "x": 0,
+    "y": 12,
+    "z": 55
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": 49,
+     "maxX": 7,
+     "maxZ": 61
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        50
+       ],
+       [
+        6,
+        60
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "-z"
+    }
+   ]
+  },
+  {
+   "owner": "red",
+   "color": "lime",
+   "layer": "ground",
+   "spawn": {
+    "x": 33,
+    "y": 12,
+    "z": 113
+   },
+   "protection": [
+    {
+     "minX": 28,
+     "minZ": 107,
+     "maxX": 39,
+     "maxZ": 119
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        29,
+        108
+       ],
+       [
+        38,
+        118
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "-x"
+    }
+   ]
+  }
+ ]
+}

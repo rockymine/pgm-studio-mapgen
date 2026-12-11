@@ -1,0 +1,218 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -120,
+      "max_x": 40,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "lane",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 40,
+      "min_z": 30,
+      "max_x": 66,
+      "max_z": 37,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "lane end",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 66,
+      "min_z": 25,
+      "max_x": 82,
+      "max_z": 42,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "houses",
+   "name": "Houses",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "field-house-za",
+      "type": "box",
+      "operation": "add",
+      "min_x": -27,
+      "min_z": 30,
+      "max_x": -21,
+      "max_z": 31,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "field-house-zb",
+      "type": "box",
+      "operation": "add",
+      "min_x": -18,
+      "min_z": 30,
+      "max_x": -13,
+      "max_z": 31,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "field-house-z-lintel",
+      "type": "box",
+      "operation": "add",
+      "min_x": -21,
+      "min_z": 30,
+      "max_x": -18,
+      "max_z": 31,
+      "floor": 16,
+      "height": 3
+     },
+     {
+      "id": "field-house+z",
+      "type": "box",
+      "operation": "add",
+      "min_x": -27,
+      "min_z": 43,
+      "max_x": -13,
+      "max_z": 44,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "field-house-x",
+      "type": "box",
+      "operation": "add",
+      "min_x": -27,
+      "min_z": 30,
+      "max_x": -26,
+      "max_z": 44,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "field-house+x",
+      "type": "box",
+      "operation": "add",
+      "min_x": -14,
+      "min_z": 30,
+      "max_x": -13,
+      "max_z": 44,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "field-house-roof",
+      "type": "box",
+      "operation": "add",
+      "min_x": -27,
+      "min_z": 30,
+      "max_x": -13,
+      "max_z": 44,
+      "floor": 19,
+      "height": 1
+     },
+     {
+      "id": "lane-house-z",
+      "type": "box",
+      "operation": "add",
+      "min_x": 67,
+      "min_z": 26,
+      "max_x": 81,
+      "max_z": 27,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "lane-house+z",
+      "type": "box",
+      "operation": "add",
+      "min_x": 67,
+      "min_z": 40,
+      "max_x": 81,
+      "max_z": 41,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "lane-house-xa",
+      "type": "box",
+      "operation": "add",
+      "min_x": 67,
+      "min_z": 26,
+      "max_x": 68,
+      "max_z": 32,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "lane-house-xb",
+      "type": "box",
+      "operation": "add",
+      "min_x": 67,
+      "min_z": 35,
+      "max_x": 68,
+      "max_z": 41,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "lane-house-x-lintel",
+      "type": "box",
+      "operation": "add",
+      "min_x": 67,
+      "min_z": 32,
+      "max_x": 68,
+      "max_z": 35,
+      "floor": 16,
+      "height": 3
+     },
+     {
+      "id": "lane-house+x",
+      "type": "box",
+      "operation": "add",
+      "min_x": 80,
+      "min_z": 26,
+      "max_x": 81,
+      "max_z": 41,
+      "floor": 12,
+      "height": 7
+     },
+     {
+      "id": "lane-house-roof",
+      "type": "box",
+      "operation": "add",
+      "min_x": 67,
+      "min_z": 26,
+      "max_x": 81,
+      "max_z": 41,
+      "floor": 19,
+      "height": 1
+     }
+    ],
+    "groups": []
+   }
+  }
+ ]
+}

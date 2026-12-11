@@ -1,0 +1,72 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": 105
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": 101,
+     "maxX": 4,
+     "maxZ": 109
+    }
+   ]
+  },
+  {
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": -105
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": -109,
+     "maxX": 4,
+     "maxZ": -101
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "name": "GC Sandcaster II",
+  "created": "2026-12-11",
+  "authors": [
+   {
+    "name": "rockymine"
+   }
+  ]
+ },
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "The Cistern",
+   "layer": "enclosure cistern",
+   "anchor": {
+    "x": 0,
+    "y": 6,
+    "z": 46
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"WX14","message":"1 wool room has no house of its own","field":"roomStyles.wool","subjects":["0"],"severity":"complaint"},{"rule":"WX14","message":"2 spawn rooms have no house of their own","field":"roomStyles.spawn","subjects":["0","1"],"severity":"complaint"}]}
