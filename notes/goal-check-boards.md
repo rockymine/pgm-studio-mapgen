@@ -47,10 +47,11 @@ rectangles in five materials: rock, the deck, the glass case, the screen and the
 blocks become 1,072 rectangles on five layers, the wool room decks on a layer of their own so each room is seated
 on its floor.
 
-**Frostvault does not export, and that is the board.** Its islands stand in the void and every wool room is
-sealed behind end stone, so `EX1` refuses: 4 objectives cannot be walked to. The checks still read the built
-world, so its rooms are measured; no world is committed for it. Each capsule is a seal the attackers break to reach the wool, so the board is right and the walk
-is the gap: the capsule stays solid blocks until the studio lets a destroyable be marked as a way in.
+**Each capsule is its wool room's seal.** The spec states every capsule as a laid destroyable of end stone,
+owned by the room's team and marked `seal`, so the board is mixed ctw and dtm and the built walk passes the capsule
+to the wool. Measured before the seals were stated, every wool room was sealed behind solid end stone and `EX1`
+refused, 4 objectives that cannot be walked to; no world is committed until the board is rebuilt on a studio that
+reads `laid` and `seal`. Coldstore opens its room at 90% with TNT alone, which the intent cannot state yet.
 
 **Haiku CTW Rush is restated from its archived plan.** Its seven pieces are cells of 5 under a half turn, each a
 rectangle standing to its surface, with the wool and the spawn where the plan placed them.

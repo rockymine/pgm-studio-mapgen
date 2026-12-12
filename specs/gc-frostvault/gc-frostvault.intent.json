@@ -132,8 +132,75 @@
    "monuments": []
   }
  ],
+ "destroyables": [
+  {
+   "id": "blue-lime-seal",
+   "owner": "blue",
+   "name": "Lime Seal",
+   "style": "laid",
+   "materials": "end stone",
+   "seal": true,
+   "box": {
+    "minX": 76,
+    "minY": 25,
+    "minZ": 94,
+    "maxX": 85,
+    "maxY": 35,
+    "maxZ": 99
+   }
+  },
+  {
+   "id": "blue-orange-seal",
+   "owner": "blue",
+   "name": "Orange Seal",
+   "style": "laid",
+   "materials": "end stone",
+   "seal": true,
+   "box": {
+    "minX": -101,
+    "minY": 25,
+    "minZ": 49,
+    "maxX": -92,
+    "maxY": 35,
+    "maxZ": 54
+   }
+  },
+  {
+   "id": "red-yellow-seal",
+   "owner": "red",
+   "name": "Yellow Seal",
+   "style": "laid",
+   "materials": "end stone",
+   "seal": true,
+   "box": {
+    "minX": 76,
+    "minY": 25,
+    "minZ": -101,
+    "maxX": 85,
+    "maxY": 35,
+    "maxZ": -96
+   }
+  },
+  {
+   "id": "red-purple-seal",
+   "owner": "red",
+   "name": "Purple Seal",
+   "style": "laid",
+   "materials": "end stone",
+   "seal": true,
+   "box": {
+    "minX": -101,
+    "minY": 25,
+    "minZ": -56,
+    "maxX": -92,
+    "maxY": 35,
+    "maxZ": -51
+   }
+  }
+ ],
  "gamemodes": [
-  "ctw"
+  "ctw",
+  "dtm"
  ],
  "meta": {
   "name": "GC Frostvault",
