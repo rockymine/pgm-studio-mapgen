@@ -8,6 +8,7 @@
     "The boards keep the scenario only: plain stone, spawns at both ends."
   ],
   "speed": 10,
+  "compare": "reach",
   "segments": [
     {
       "board": "gc-hybrid-woolroom, map-hybrid's wool room",
@@ -21,12 +22,30 @@
         "and be reachable from open sky. This one is buried under a mountain."
       ],
       "notes": [
-        {"from": 0.70, "to": 0.80, "text": ["Into the cave: from here the walk is under ground until the room.",
-                                             "WL24 counts the walk from the room back out to open sky."]},
-        {"from": 0.80, "to": 0.97, "text": ["One winding way in, about 60 blocks long.",
-                                             "Nothing of the room can be seen until its door."]},
-        {"from": 0.97, "to": 1.01, "text": ["In sight only at 98 % of the walk, inside the cave.",
-                                             "62 blocks of walk back to open sky: WL24 raises."]}
+        {
+          "from": 0.7,
+          "to": 0.8,
+          "text": [
+            "Into the cave: from here the walk is under ground until the room.",
+            "WL24 counts the walk from the room back out to open sky."
+          ]
+        },
+        {
+          "from": 0.8,
+          "to": 0.97,
+          "text": [
+            "One winding way in, about 60 blocks long.",
+            "Nothing of the room can be seen until its door."
+          ]
+        },
+        {
+          "from": 0.97,
+          "to": 1.01,
+          "text": [
+            "In sight only at 98 % of the walk, inside the cave.",
+            "62 blocks of walk back to open sky: WL24 raises."
+          ]
+        }
       ]
     },
     {
@@ -41,12 +60,30 @@
         "A monument inside it would be a fault, even with the door."
       ],
       "notes": [
-        {"from": 0.0, "to": 0.2, "text": ["Blue starts at its spawn and walks the shortest way to the monument.",
-                                           "OB42: an attacker should see it ahead within 60 % of the walk."]},
-        {"from": 0.55, "to": 0.75, "text": ["Past 60 % and still nothing: the ridge and the shelter's walls hide it.",
-                                             "OB42 raises."]},
-        {"from": 0.93, "to": 1.01, "text": ["First seen at 97 %, through the doorway.",
-                                             "Seen from 3 % of the ground around it (OB41), roofed with one way in (OB43)."]}
+        {
+          "from": 0.0,
+          "to": 0.2,
+          "text": [
+            "Blue starts at its spawn and walks the shortest way to the monument.",
+            "OB42: an attacker should see it ahead within 60 % of the walk."
+          ]
+        },
+        {
+          "from": 0.55,
+          "to": 0.75,
+          "text": [
+            "Past 60 % and still nothing: the ridge and the shelter's walls hide it.",
+            "OB42 raises."
+          ]
+        },
+        {
+          "from": 0.93,
+          "to": 1.01,
+          "text": [
+            "First seen at 97 %, through the doorway.",
+            "Seen from 3 % of the ground around it (OB41), roofed with one way in (OB43)."
+          ]
+        }
       ]
     }
   ]

@@ -51,29 +51,42 @@ def get(path, raw=False):
     return body if raw else json.loads(body)
 
 
-def eye_picture(slug, camera):
+def eye_picture(slug, camera, width=W, height=H):
     x, y, z, yaw, pitch, fov = camera
     query = urllib.parse.urlencode({"eye": f"{x:.3f},{y:.3f},{z:.3f}", "yaw": f"{yaw:.2f}",
-                                    "pitch": f"{pitch:.2f}", "fov": f"{fov:.1f}", "width": W, "height": H})
+                                    "pitch": f"{pitch:.2f}", "fov": f"{fov:.1f}", "width": width, "height": height})
     return Image.open(BytesIO(get(f"/map/{slug}/render/eye?{query}", raw=True))).convert("RGB")
 
 
-def read_segment(segment):
-    slug = segment["slug"]
-    goals = get(f"/map/{slug}/goals?steps=1")
+def read_goal(segment, aim):
+    """The goal and the walk a segment films: `walk` is `attack` (the default), `defend`, or `sky`, the walk
+    from the goal out to the nearest open sky."""
+    goals = get(f"/map/{segment['slug']}/goals?steps=1&aim={aim}")
     goal = next((g for g in goals if g["name"] == segment["goal"]), None)
     if goal is None:
-        raise SystemExit(f"{slug} has no goal named {segment['goal']!r}: {[g['name'] for g in goals]}")
+        raise SystemExit(f"{segment['slug']} has no goal named {segment['goal']!r}: {[g['name'] for g in goals]}")
+    kind = segment.get("walk", "attack")
+    if kind == "sky":
+        steps = goal.get("skyWay") or []
+        if not steps:
+            raise SystemExit(f"{segment['goal']} has no walk to open sky")
+        return goal, {"team": goal["owner"], "attacks": False, "length": goal["skyWalk"], "steps": steps,
+                      "seenAhead": None, "seenTurningRound": None}
     journeys = goal["journeys"]
     journey = next((j for j in journeys if j["team"] == segment.get("team")), None) \
-        or next(j for j in journeys if j["attacks"])
+        or next(j for j in journeys if j["attacks"] == (kind == "attack"))
+    return goal, journey
+
+
+def read_findings(segment, goal):
+    slug = segment["slug"]
     box = goal["box"]
     named = f"({box[0]}, {box[1]}, {box[2]})"
     rules = GOAL_RULES.get(goal["kind"], [])
     raised = [f for f in get(f"/map/{slug}/preflight")["findings"]
-              if f["rule"] in rules and (goal["name"] in (f.get("subjects") or []) or named in f["message"])]
+              if f["rule"] in rules and named in f["message"]]
     means = {r: get(f"/rules?rule={r}")[0]["means"] for r in rules}
-    return goal, journey, raised, means
+    return raised, means
 
 
 # ---------------------------------------------------------------- the camera
@@ -91,7 +104,7 @@ def lens(camera):
     return forward, right, up, math.tan(math.radians(fov) / 2)
 
 
-def project(camera, point):
+def project(camera, point, width=W, height=H):
     """The pixel `point` lands on in the eye's picture, as the studio's renderer draws it; None behind the eye."""
     forward, right, up, half = lens(camera)
     d = (point[0] - camera[0], point[1] - camera[1], point[2] - camera[2])
@@ -100,7 +113,7 @@ def project(camera, point):
         return None
     sideways = sum(d[i] * right[i] for i in range(3)) / depth
     lift = sum(d[i] * up[i] for i in range(3)) / depth
-    return ((sideways / half + 1) / 2 * W, (1 - lift / (half * H / W)) / 2 * H, depth)
+    return ((sideways / half + 1) / 2 * width, (1 - lift / (half * height / width)) / 2 * height, depth)
 
 
 def yaw_to(dx, dz):
@@ -132,8 +145,12 @@ class Walk:
             self.dist.append(self.dist[-1] + math.hypot(b[0] - a[0], b[2] - a[2]))
         self.length = self.dist[-1]
         n = len(steps)
-        self.feet = [sum(self.points[j][1] for j in range(max(0, i - 3), min(n, i + 4)))
-                     / (min(n, i + 4) - max(0, i - 3)) for i in range(n)]
+        # stairs are smoothed; a pillar or a drop is not, so the eye never passes through what it climbs past
+        self.feet = []
+        for i in range(n):
+            near = [self.points[j][1] for j in range(max(0, i - 3), min(n, i + 4))
+                    if abs(self.points[j][1] - self.points[i][1]) <= 2]
+            self.feet.append(sum(near) / len(near))
         self.heading = []
         for i in range(n):
             vx = vz = 0.0
@@ -215,8 +232,13 @@ def dashed(draw, a, b, fill, width, dash=9):
         k += dash * 2
 
 
-def trail(draw, walk, upto, to_pixel, width=5):
-    for i in range(1, min(upto + 1, len(walk.points))):
+def trail(draw, walk, upto, to_pixel, width=5, edge=None):
+    upto = min(upto + 1, len(walk.points))
+    if edge is not None:
+        for i in range(1, upto):
+            a, b = to_pixel(walk.points[i - 1]), to_pixel(walk.points[i])
+            draw.line((a[0], a[1], b[0], b[1]), fill=edge + (255,), width=width + 6)
+    for i in range(1, upto):
         a, b = to_pixel(walk.points[i - 1]), to_pixel(walk.points[i])
         colour = state_colour(walk.steps[i]) + (255,)
         if walk.steps[i]["roofed"]:
@@ -244,7 +266,7 @@ def mark_goal_overhead(draw, goal, to_pixel, label):
     text_box(draw, (cx, cy - r - 12), label, size=20, anchor="md")
 
 
-def player_dot(draw, at, yaw, to_pixel, camera_yaw, radius=9, cone=46):
+def player_dot(draw, at, yaw, to_pixel, camera_yaw, radius=9, cone=46, fill=(255, 255, 255)):
     px = to_pixel((at[0], at[1], at[2]))
     # the view cone, drawn in the overhead picture's own turn
     a = math.radians(yaw)
@@ -254,11 +276,11 @@ def player_dot(draw, at, yaw, to_pixel, camera_yaw, radius=9, cone=46):
         dx, dy = tip[0] - px[0], tip[1] - px[1]
         n = math.hypot(dx, dy) or 1
         draw.line((px[0], px[1], px[0] + dx / n * cone, px[1] + dy / n * cone), fill=(255, 255, 255, 200), width=2)
-    draw.ellipse((px[0] - radius, px[1] - radius, px[0] + radius, px[1] + radius), fill=(255, 255, 255, 255),
+    draw.ellipse((px[0] - radius, px[1] - radius, px[0] + radius, px[1] + radius), fill=fill + (255,),
                  outline=(0, 0, 0, 255), width=2)
 
 
-def legend(draw, y):
+def legend(draw, y, ways=()):
     x = 24
     for colour, words in ((SEEN, "seen ahead"), (AROUND, "seen turning round"), (HIDDEN, "hidden")):
         draw.line((x, y, x + 34, y), fill=colour + (255,), width=6)
@@ -266,26 +288,64 @@ def legend(draw, y):
         x += 60 + font(18, "Medium").getlength(words)
     dashed(draw, (x, y), (x + 34, y), INK + (255,), 5, dash=4)
     text_box(draw, (x + 44, y), "under a roof", size=18, weight="Medium", anchor="lm", pad=5, alpha=150)
+    for k, way in enumerate(ways):
+        row = y + 38 * (k + 1)
+        draw.line((24, row, 58, row), fill=way.edge + (255,), width=11)
+        draw.line((24, row, 58, row), fill=(150, 150, 150, 255), width=5)
+        text_box(draw, (68, row), way.title, size=18, weight="Medium", anchor="lm", pad=5, alpha=170)
 
 
 # ---------------------------------------------------------------- the parts
+
+AIMS = {
+    "travel": ("the shortest way, building up where shorter", (255, 255, 255)),
+    "reach": ("the way placing the fewest blocks", (0, 190, 255)),
+    "comfort": ("the way keeping off the edges", (255, 120, 220)),
+}
+HALF_W, HALF_H = 640, 360       # one walk's picture when two are shown side by side
+HALF_Y = 150
+
+
+class Way:
+    """One walk to the goal: the journey the goals read answers for one aim."""
+
+    def __init__(self, segment, aim):
+        self.aim = aim
+        self.goal, self.journey = read_goal(segment, aim)
+        self.walk = Walk(self.journey["steps"])
+        self.title, self.edge = AIMS[aim]
+
 
 class Segment:
     def __init__(self, video, spec, work):
         self.spec = spec
         self.slug = spec["slug"]
         self.work = work
-        self.goal, self.journey, self.raised, self.means = read_segment(spec)
-        self.walk = Walk(self.journey["steps"])
+        self.ways = [Way(spec, "travel")]
+        compare = spec.get("compare", video.get("compare"))
+        if compare:
+            self.ways.append(Way(spec, compare))
+        main = self.ways[0]
+        self.goal, self.journey, self.walk = main.goal, main.journey, main.walk
+        self.raised, self.means = read_findings(spec, self.goal)
         self.team = spec.get("teamLabel", self.journey["team"].replace("-team", "").capitalize())
         self.label = spec.get("label", self.goal["name"])
-        ground = sorted(p[1] for p in self.walk.points)[len(self.walk.points) // 2]
+        self.kind = spec.get("walk", "attack")
+        self.doing = (f"walking out of {self.label} to the nearest open sky" if self.kind == "sky"
+                      else f"walking to {self.label}")
+        points = [p for way in self.ways for p in way.walk.points]
+        ground = sorted(p[1] for p in points)[len(points) // 2]
         corners = [(c[0], c[2]) for c in box_corners(self.goal)]
-        self.top = overhead([(p[0], p[2]) for p in self.walk.points] + corners, ground)
+        self.top = overhead([(p[0], p[2]) for p in points] + corners, ground)
         self.top_image = eye_picture(self.slug, self.top)
         self.speed = spec.get("speed", video.get("speed", 8.0))
-        self.first_ahead = self.walk.first("seenAhead")
-        self.first_around = self.walk.first("seenTurningRound")
+        # where the walks part: the first location they do not share
+        self.split = None
+        if len(self.ways) > 1:
+            a, b = self.ways[0].walk.steps, self.ways[1].walk.steps
+            same = next((i for i in range(min(len(a), len(b))) if a[i]["at"] != b[i]["at"]), min(len(a), len(b)))
+            if same < max(len(a), len(b)):
+                self.split = self.walk.dist[max(same - 1, 0)]
 
     def to_top(self, point):
         p = project(self.top, point)
@@ -299,6 +359,9 @@ class Segment:
                 lines = note["text"]
         return lines
 
+    def edges(self):
+        return [way.edge if len(self.ways) > 1 else None for way in self.ways]
+
     # -- title card
     def title_frames(self, emit, seconds=4.0):
         image = Image.new("RGB", (W, H), PANEL)
@@ -306,8 +369,10 @@ class Segment:
         draw.text((80, 150), self.spec.get("board", self.slug), font=font(30, "Medium"), fill=(170, 175, 190))
         draw.text((80, 200), self.label, font=font(64, "Bold"), fill=INK)
         kind = self.goal["kind"]
-        draw.text((80, 290), f"a {kind} of team {self.goal['owner'].replace('-team', '')}, "
-                             f"walked to by team {self.journey['team'].replace('-team', '')}",
+        walked = ("walked out of to the nearest open sky" if self.kind == "sky" else
+                  f"walked to by team {self.journey['team'].replace('-team', '')}"
+                  + (" defending it" if self.kind == "defend" else ""))
+        draw.text((80, 290), f"a {kind} of team {self.goal['owner'].replace('-team', '')}, {walked}",
                   font=font(30, "Regular"), fill=(200, 204, 214))
         verdict = self.spec.get("verdict")
         if verdict:
@@ -322,38 +387,55 @@ class Segment:
 
     # -- from above
     def overhead_frames(self, emit):
-        walk = self.walk
-        seconds = min(12.0, max(6.0, walk.length / 22))
+        longest = max(way.walk.length for way in self.ways)
+        seconds = min(12.0, max(6.0, longest / 22))
         count = int(seconds * FPS)
         hold = int(2.0 * FPS)
+        target = goal_middle(self.goal)
         for k in range(count + hold):
-            s = walk.length * min(1.0, k / count)
-            at, i = walk.at(s)
-            share = s / max(walk.length, 1)
+            s = longest * min(1.0, k / count)
             image = self.top_image.copy()
             draw = ImageDraw.Draw(image, "RGBA")
-            trail(draw, walk, i, self.to_top)
+            placed = []
+            for way, edge in zip(self.ways, self.edges()):
+                at, i = way.walk.at(s)
+                trail(draw, way.walk, i, self.to_top, edge=edge)
+                placed.append((way, at, i))
             mark_goal_overhead(draw, self.goal, self.to_top, self.label)
-            start = self.to_top(walk.points[0])
-            text_box(draw, (start[0], start[1] + 22), f"{self.team} spawn", size=20, anchor="ma")
-            step = walk.steps[i]
-            target = goal_middle(self.goal)
-            if step["seenTurningRound"]:
-                p = self.to_top((at[0], at[1] + 1.62, at[2]))
-                g = self.to_top(target)
-                draw.line((p[0], p[1], g[0], g[1]), fill=state_colour(step) + (230,), width=3)
-            player_dot(draw, at, at[3], self.to_top, self.top[3])
-            text_box(draw, (24, 24), f"From above  ·  {self.team} walks to {self.label}", size=26)
-            text_box(draw, (24, 76), f"{s:.0f} of {walk.length:.0f} blocks", size=22, weight="Medium")
-            legend(draw, 132)
-            caption(draw, self.notes_at(share) or [
-                "The walk the goal checks take: the shortest way from the spawn to the goal.",
-                "Coloured by what a player standing there can see of the goal."])
+            start = self.to_top(self.walk.points[0])
+            if self.kind != "sky":
+                text_box(draw, (start[0], start[1] + 22), f"{self.team} spawn", size=20, anchor="ma")
+            else:
+                end = self.to_top(self.walk.points[-1])
+                text_box(draw, (end[0], end[1] + 22), "open sky", size=20, anchor="ma")
+            for way, at, i in placed:
+                step = way.walk.steps[i]
+                if step["seenTurningRound"]:
+                    p, g = self.to_top((at[0], at[1] + 1.62, at[2])), self.to_top(target)
+                    draw.line((p[0], p[1], g[0], g[1]), fill=state_colour(step) + (230,), width=3)
+            for way, at, i in reversed(placed):
+                player_dot(draw, at, at[3], self.to_top, self.top[3], fill=way.edge)
+            text_box(draw, (24, 24), f"From above  ·  {self.team} {self.doing.replace('walking', 'walks', 1)}", size=26)
+            text_box(draw, (24, 76), f"{min(s, self.walk.length):.0f} of {self.walk.length:.0f} blocks", size=22,
+                     weight="Medium")
+            legend(draw, 132, self.ways if len(self.ways) > 1 else ())
+            default = (["The two walks part where the white and the blue edge split.",
+                        "Each is coloured by what a player standing on it can see of the goal."]
+                       if self.split is not None else
+                       ["Both kinds of walk take the same way here.",
+                        "Coloured by what a player standing there can see of the goal."]
+                       if len(self.ways) > 1 else
+                       ["The walk the goal checks take: the shortest way from the spawn to the goal.",
+                        "Coloured by what a player standing there can see of the goal."])
+            if self.kind == "sky" and self.split is None:
+                default = ["The walk OB40 measures: from the goal to the nearest ground under open sky.",
+                           "Open sky is the first location with nothing over it, however deep it lies."]
+            caption(draw, self.notes_at(s / max(self.walk.length, 1)) or default)
             emit(image)
 
     # -- the player's eye
-    def eye_camera(self, s, end_turn=0.0):
-        at, i = self.walk.at(s)
+    def eye_camera(self, way, s, end_turn=0.0):
+        at, i = way.walk.at(s)
         yaw, pitch = at[3], 4.0
         if end_turn > 0:
             target = goal_middle(self.goal)
@@ -365,76 +447,126 @@ class Segment:
             pitch += (max(-40, min(40, want_pitch)) - pitch) * end_turn
         return (at[0], at[1] + 1.62, at[2], yaw, pitch, FOV), i
 
+    def picture(self, way, k, camera, width, height):
+        folder = os.path.join(self.work, "eye" if width == W else f"eye-{way.aim}")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, f"{k:05d}.png")
+        if os.path.exists(path):
+            return Image.open(path).convert("RGB")
+        picture = eye_picture(self.slug, camera, width, height)
+        picture.save(path)
+        return picture
+
     def eye_frames(self, emit, minimap):
-        walk = self.walk
-        count = int(walk.length / self.speed * EYE_FPS)
         turn = int(1.5 * EYE_FPS)
         hold = int(1.5 * EYE_FPS)
-        cache = os.path.join(self.work, "eye")
-        os.makedirs(cache, exist_ok=True)
-        for k in range(count + turn + hold):
-            s = walk.length * min(1.0, k / max(count, 1))
-            # a monument is turned to at the end; a wool room is already ahead, through its door
-            end_turn = 0.0 if k <= count or self.goal["kind"] == "wool room" else min(1.0, (k - count) / turn)
-            camera, i = self.eye_camera(s, end_turn)
-            path = os.path.join(cache, f"{k:05d}.png")
-            if os.path.exists(path):
-                picture = Image.open(path).convert("RGB")
+        counts = [int(way.walk.length / self.speed * EYE_FPS) for way in self.ways]
+        total = max(counts) + turn + hold
+        parted_at = None
+        for k in range(total):
+            states = []
+            for way, count in zip(self.ways, counts):
+                s = way.walk.length * min(1.0, k / max(count, 1))
+                # a monument is turned to at the end; a wool room is already ahead, through its door
+                end_turn = 0.0 if k <= count or self.goal["kind"] == "wool room" or self.kind == "sky" \
+                    else min(1.0, (k - count) / turn)
+                camera, i = self.eye_camera(way, s, end_turn)
+                states.append((way, s, camera, i))
+            s_main = states[0][1]
+            if self.split is None or s_main < self.split:
+                way, s, camera, i = states[0]
+                image = self.picture(way, k, camera, W, H).copy()
+                draw = ImageDraw.Draw(image, "RGBA")
+                step = way.walk.steps[i]
+                self.mark_goal_in_eye(draw, camera, step, (0, 0, W, H))
+                self.hud(draw, image, step, s, i, minimap, camera)
             else:
-                picture = eye_picture(self.slug, camera)
-                picture.save(path)
-            image = picture.copy()
-            draw = ImageDraw.Draw(image, "RGBA")
-            step = walk.steps[i]
-            self.mark_goal_in_eye(draw, camera, step)
-            self.hud(draw, image, step, s, i, minimap, camera)
+                parted_at = k if parted_at is None else parted_at
+                image = Image.new("RGB", (W, H), PANEL)
+                draw = ImageDraw.Draw(image, "RGBA")
+                for n, (way, s, camera, i) in enumerate(states):
+                    self.half(image, draw, n, way, s, camera, i, k)
+                lines = ["The walks part here."] if k - parted_at < 2 * EYE_FPS else \
+                    self.notes_at(s_main / max(self.walk.length, 1))
+                caption(draw, lines)
             for _ in range(FPS // EYE_FPS):
                 emit(image)
             if k % 60 == 0:
-                print(f"    eye {k}/{count + turn + hold}", flush=True)
+                print(f"    eye {k}/{total}", flush=True)
 
-    def mark_goal_in_eye(self, draw, camera, step):
+    def half(self, image, draw, n, way, s, camera, i, k):
+        x0 = n * HALF_W
+        image.paste(self.picture(way, k, camera, HALF_W, HALF_H), (x0, HALF_Y))
+        step = way.walk.steps[i]
+        self.mark_goal_in_eye(draw, camera, step, (x0, HALF_Y, HALF_W, HALF_H), small=True)
+        draw.rectangle((x0 + 2, HALF_Y, x0 + HALF_W - 2, HALF_Y + HALF_H), outline=way.edge + (255,), width=4)
+        text_box(draw, (x0 + 20, 22), way.title, size=20, back=(40, 44, 56), pad=7)
+        status, colour = status_of(step)
+        text_box(draw, (x0 + 20, 70), status, size=22, weight="Bold", back=colour, alpha=235, pad=7)
+        sky = "under a roof" if step["roofed"] else "open sky"
+        text_box(draw, (x0 + 20, 112), sky, size=18, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190), pad=6)
+        if move := move_of(way.walk, i):
+            text_box(draw, (x0 + 160, 112), move, size=18, weight="Bold", back=(150, 90, 20), pad=6)
+        self.bar(draw, way.walk, s, x0 + 30, x0 + HALF_W - 30, HALF_Y + HALF_H + 50)
+
+    def mark_goal_in_eye(self, draw, camera, step, view, small=False):
+        x0, y0, width, height = view
         colour = state_colour(step) if step["seenTurningRound"] else (220, 220, 220)
-        middle = project(camera, goal_middle(self.goal))
-        pixels = [p for p in (project(camera, c) for c in box_corners(self.goal)) if p is not None]
+        middle = project(camera, goal_middle(self.goal), width, height)
+        pixels = [p for p in (project(camera, c, width, height) for c in box_corners(self.goal)) if p is not None]
         if middle is not None and pixels:
             xs, ys = [p[0] for p in pixels], [p[1] for p in pixels]
-            left, right = max(min(xs) - 6, 4), min(max(xs) + 6, W - 4)
-            top, bottom = max(min(ys) - 6, 4), min(max(ys) + 6, H - 4)
-            if right > left and bottom > top and right > 0 and left < W and bottom > 0 and top < H:
+            left, right = max(min(xs) - 6, 4), min(max(xs) + 6, width - 4)
+            top, bottom = max(min(ys) - 6, 4), min(max(ys) + 6, height - 4)
+            if right > left and bottom > top and right > 0 and left < width and bottom > 0 and top < height:
+                box = (x0 + left, y0 + top, x0 + right, y0 + bottom)
                 if step["seenTurningRound"]:
-                    draw.rectangle((left, top, right, bottom), outline=colour + (255,), width=4)
+                    draw.rectangle(box, outline=colour + (255,), width=3 if small else 4)
                 else:
-                    for a, b in (((left, top), (right, top)), ((right, top), (right, bottom)),
-                                 ((right, bottom), (left, bottom)), ((left, bottom), (left, top))):
+                    for a, b in (((box[0], box[1]), (box[2], box[1])), ((box[2], box[1]), (box[2], box[3])),
+                                 ((box[2], box[3]), (box[0], box[3])), ((box[0], box[3]), (box[0], box[1]))):
                         dashed(draw, a, b, colour + (230,), 3, dash=8)
                 distance = math.dist(goal_middle(self.goal), camera[:3])
                 words = f"{self.label}  {distance:.0f} blocks" + ("" if step["seenTurningRound"] else "  (behind blocks)")
-                text_box(draw, ((left + right) / 2, max(top - 10, 190)), words, size=18, anchor="md", pad=5)
+                floor = y0 + (24 if small else 190)
+                text_box(draw, ((box[0] + box[2]) / 2, max(box[1] - 10, floor)), words, size=16 if small else 18,
+                         anchor="md", pad=5)
                 return
         # off the picture: an arrow at the edge, pointing the way the goal lies
         target = goal_middle(self.goal)
         _, right, _, _ = lens(camera)
         side = 1 if (target[0] - camera[0]) * right[0] + (target[2] - camera[2]) * right[2] >= 0 else -1
-        x = W - 70 if side > 0 else 70
-        y = H / 2
-        tip = x + 30 * side
-        draw.polygon([(tip, y), (x - 10 * side, y - 26), (x - 10 * side, y + 26)], fill=colour + (230,))
-        text_box(draw, (x - 20 * side, y + 44), f"{self.label}", size=18, anchor="ra" if side > 0 else "la", pad=5)
+        x = x0 + (width - 50 if side > 0 else 50)
+        y = y0 + height / 2
+        tip = x + 24 * side
+        draw.polygon([(tip, y), (x - 8 * side, y - 20), (x - 8 * side, y + 20)], fill=colour + (230,))
+        text_box(draw, (x - 16 * side, y + 36), self.label, size=16, anchor="ra" if side > 0 else "la", pad=5)
+
+    def bar(self, draw, walk, s, left, right, bar_y):
+        share = s / max(walk.length, 1)
+        draw.rounded_rectangle((left - 12, bar_y - 30, right + 12, bar_y + 26), radius=8, fill=PANEL + (190,))
+        for j in range(1, len(walk.steps)):
+            a = left + (right - left) * walk.dist[j - 1] / max(walk.length, 1)
+            b = left + (right - left) * walk.dist[j] / max(walk.length, 1)
+            draw.rectangle((a, bar_y - 6, b + 1, bar_y + 6), fill=state_colour(walk.steps[j]) + (255,))
+        if self.goal["kind"] != "wool room" and self.kind == "attack":
+            limit = left + (right - left) * 0.6
+            draw.line((limit, bar_y - 16, limit, bar_y + 16), fill=(255, 255, 255, 255), width=3)
+            draw.text((limit, bar_y - 18), "60 %: OB42's limit", font=font(15, "Medium"), fill=INK, anchor="md")
+        cursor = left + (right - left) * share
+        draw.polygon([(cursor, bar_y + 8), (cursor - 8, bar_y + 22), (cursor + 8, bar_y + 22)], fill=(255, 255, 255, 255))
+        draw.text((left, bar_y - 18), f"{s:.0f} / {walk.length:.0f} blocks", font=font(15, "Medium"), fill=INK, anchor="ld")
 
     def hud(self, draw, image, step, s, i, minimap, camera):
         walk = self.walk
         share = s / max(walk.length, 1)
-        text_box(draw, (24, 24), f"{self.team}'s eye  ·  walking to {self.label}", size=24)
-        if step["seenAhead"]:
-            status, colour = "IN SIGHT AHEAD", SEEN
-        elif step["seenTurningRound"]:
-            status, colour = "IN SIGHT ONLY TURNING ROUND", AROUND
-        else:
-            status, colour = "NOT IN SIGHT", HIDDEN
+        text_box(draw, (24, 24), f"{self.team}'s eye  ·  {self.doing}", size=24)
+        status, colour = status_of(step)
         text_box(draw, (24, 78), status, size=30, weight="Bold", back=colour, alpha=235)
         sky = "under a roof" if step["roofed"] else "open sky"
         text_box(draw, (24, 136), sky, size=22, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190))
+        if move := move_of(walk, i):
+            text_box(draw, (200, 136), move, size=22, weight="Bold", back=(150, 90, 20))
 
         # the minimap, top right
         mw, mh = minimap.size
@@ -445,30 +577,19 @@ class Segment:
         def to_mini(point):
             p = self.to_top(point)
             return (mx + p[0] * scale, my + p[1] * scale)
-        trail(draw, walk, i, to_mini, width=3)
+        for way, edge in zip(self.ways, self.edges()):
+            if way is not self.ways[0]:
+                trail(draw, way.walk, len(way.walk.steps), to_mini, width=2, edge=edge)
+        trail(draw, walk, i, to_mini, width=3, edge=self.edges()[0])
         at, _ = walk.at(s)
         g = to_mini(goal_middle(self.goal))
         draw.ellipse((g[0] - 7, g[1] - 7, g[0] + 7, g[1] + 7), outline=(255, 255, 255, 255), width=3)
         player_dot(draw, (at[0], at[1], at[2]), camera[3], to_mini, self.top[3], radius=5, cone=20)
         draw.rectangle((mx, my, mx + mw, my + mh), outline=(255, 255, 255, 200), width=2)
 
-        # the walk as a bar along the bottom
         lines = self.notes_at(share)
         bar_y = H - (26 + 40 * len(lines)) - 46 if lines else H - 46
-        left, right = 40, W - 40
-        draw.rounded_rectangle((left - 12, bar_y - 30, right + 12, bar_y + 26), radius=8, fill=PANEL + (190,))
-        n = len(walk.steps)
-        for j in range(1, n):
-            a = left + (right - left) * walk.dist[j - 1] / max(walk.length, 1)
-            b = left + (right - left) * walk.dist[j] / max(walk.length, 1)
-            draw.rectangle((a, bar_y - 6, b + 1, bar_y + 6), fill=state_colour(walk.steps[j]) + (255,))
-        if self.goal["kind"] != "wool room":
-            limit = left + (right - left) * 0.6
-            draw.line((limit, bar_y - 16, limit, bar_y + 16), fill=(255, 255, 255, 255), width=3)
-            draw.text((limit, bar_y - 18), "60 %: OB42's limit", font=font(15, "Medium"), fill=INK, anchor="md")
-        cursor = left + (right - left) * share
-        draw.polygon([(cursor, bar_y + 8), (cursor - 8, bar_y + 22), (cursor + 8, bar_y + 22)], fill=(255, 255, 255, 255))
-        draw.text((left, bar_y - 18), f"{s:.0f} / {walk.length:.0f} blocks", font=font(15, "Medium"), fill=INK, anchor="ld")
+        self.bar(draw, walk, s, 40, W - 40, bar_y)
         caption(draw, lines)
 
     # -- what the checks say
@@ -490,7 +611,8 @@ class Segment:
             rows.append(("OB40", "walk to open sky", "none" if goal["skyWalk"] is None else f"{goal['skyWalk']} blocks",
                          "at most 20"))
             rows.append(("OB41", "seen from the ground around", pct(goal["seenFrom"]), "at least 15 %"))
-            rows.append(("OB42", f"{self.journey['team'].replace('-team', '')} first sees it ahead", pct(journey["seenAhead"]),
+            attacker = next((j for j in goal["journeys"] if j["attacks"]), journey)
+            rows.append(("OB42", f"{attacker['team'].replace('-team', '')} first sees it ahead", pct(attacker["seenAhead"]),
                          "by 60 % of the walk"))
             rows.append(("OB43", "roof and ways in", f"{'roofed' if roofed else 'open'}, {len(goal['ways'])} in",
                          "open sky, or two ways in"))
@@ -509,25 +631,50 @@ class Segment:
             draw.text((560, y), value, font=font(24, "Bold"), fill=colour)
             draw.text((800, y), limit, font=font(20, "Regular"), fill=(200, 204, 214))
             y += 56
-        y += 20
+        for way in self.ways[1:]:
+            j = way.journey
+            words = (f"Out to open sky by {way.title}: {j['length']} blocks." if self.kind == "sky" else
+                     f"Along {way.title}: {j['length']} blocks, first seen ahead at {pct(j['seenAhead'])}.")
+            draw.text((80, y), words + " The checks judge the shortest way.", font=font(21, "Regular"), fill=way.edge)
+            y += 36
+        y += 12
         if raised:
             draw.text((80, y), "Raised: " + ", ".join(sorted(raised)), font=font(28, "Bold"), fill=HIDDEN)
             y += 46
             for rule in sorted(raised):
-                for line in wrap(f"{rule}: {self.means[rule]}", font(21, "Regular"), W - 160):
-                    draw.text((80, y), line, font=font(21, "Regular"), fill=INK)
-                    y += 30
-                y += 6
+                for line in wrap(f"{rule}: {self.means[rule]}", font(19, "Regular"), W - 160):
+                    draw.text((80, y), line, font=font(19, "Regular"), fill=INK)
+                    y += 26
+                y += 4
         else:
             draw.text((80, y), "Nothing raised.", font=font(28, "Bold"), fill=SEEN)
             y += 46
         verdict = self.spec.get("verdict")
         if verdict:
             met = (verdict == "fine") == (not raised)
-            draw.text((80, H - 80), f"Author's verdict: {verdict}.  The checks {'agree' if met else 'disagree'}.",
+            draw.text((80, H - 56), f"Author's verdict: {verdict}.  The checks {'agree' if met else 'disagree'}.",
                       font=font(28, "SemiBold"), fill=SEEN if met else HIDDEN)
         for _ in range(int(seconds * FPS)):
             emit(image)
+
+
+def move_of(walk, i, reach=3):
+    """The pillar or drop the walk makes within `reach` locations of `i`, as words, or None."""
+    for j in range(max(1, i - reach), min(len(walk.points), i + reach + 1)):
+        rise = walk.steps[j]["at"][1] - walk.steps[j - 1]["at"][1]
+        if rise > 2:
+            return f"builds up {rise - 1} blocks to climb {rise}"
+        if rise < -3:
+            return f"drops {-rise} blocks"
+    return None
+
+
+def status_of(step):
+    if step["seenAhead"]:
+        return "IN SIGHT AHEAD", SEEN
+    if step["seenTurningRound"]:
+        return "IN SIGHT ONLY TURNING ROUND", AROUND
+    return "NOT IN SIGHT", HIDDEN
 
 
 class Reel:

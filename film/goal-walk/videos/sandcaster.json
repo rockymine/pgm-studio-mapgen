@@ -1,0 +1,68 @@
+{
+  "title": "Sandcaster II: the Cistern",
+  "intro": [
+    "The Cistern, a monument in a hall sunk 6 blocks, rebuilt as a studio board",
+    "with a ramp in and a ramp out. OB40 reads it 19 blocks from open sky,",
+    "under its limit of 20; OB43 raises, roofed with one way in.",
+    "This film shows every walk the checks take: out to open sky, then each team's",
+    "way in, the shortest (white) beside the one placing the fewest blocks (blue)."
+  ],
+  "speed": 6,
+  "compare": "reach",
+  "segments": [
+    {
+      "board": "gc-sandcaster, Sandcaster II's Cistern",
+      "slug": "gc-sandcaster",
+      "goal": "The Cistern",
+      "walk": "sky",
+      "label": "the Cistern",
+      "verdict": "fault",
+      "intro": [
+        "OB40 measures the walk from the monument to the nearest ground",
+        "under open sky, and raises past 20 blocks."
+      ],
+      "notes": [
+        {
+          "from": 0.0,
+          "to": 0.6,
+          "text": [
+            "Out of the hall and up the ramp: no hole, no climbing.",
+            "Both kinds of walk take the same way."
+          ]
+        },
+        {
+          "from": 0.6,
+          "to": 1.01,
+          "text": [
+            "Open sky starts where the hall's roof ends, at 19 blocks,",
+            "still down in the ramp's cutting. So OB40 stays under its 20."
+          ]
+        }
+      ]
+    },
+    {
+      "board": "gc-sandcaster, Sandcaster II's Cistern",
+      "slug": "gc-sandcaster",
+      "goal": "The Cistern",
+      "walk": "attack",
+      "label": "the Cistern",
+      "verdict": "fault",
+      "intro": [
+        "Blue's way in from its spawn. OB42 wants the attackers",
+        "to see the monument ahead within 60 % of the walk."
+      ]
+    },
+    {
+      "board": "gc-sandcaster, Sandcaster II's Cistern",
+      "slug": "gc-sandcaster",
+      "goal": "The Cistern",
+      "walk": "defend",
+      "label": "the Cistern",
+      "verdict": "fault",
+      "intro": [
+        "Red's way from its spawn to the monument it defends.",
+        "No check judges this walk; it is shown for comparison."
+      ]
+    }
+  ]
+}

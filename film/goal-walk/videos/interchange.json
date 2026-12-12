@@ -7,6 +7,7 @@
     "open over the monument and still found only at the very end."
   ],
   "speed": 8,
+  "compare": "reach",
   "segments": [
     {
       "board": "gc-interchange",
@@ -20,12 +21,30 @@
         "6 blocks of walk from open sky, four ways in."
       ],
       "notes": [
-        {"from": 0.25, "to": 0.45, "text": ["In sight ahead at 32 % of the walk, well before OB42's 60 %.",
-                                             "The player knows where to go from here on."]},
-        {"from": 0.45, "to": 0.62, "text": ["Lost again behind the buildings for a while:",
-                                             "the checks judge the first sight, not every step."]},
-        {"from": 0.94, "to": 1.01, "text": ["Seen from 37 % of the ground within 48 blocks.",
-                                             "Nothing raises: the checks agree with the author."]}
+        {
+          "from": 0.25,
+          "to": 0.45,
+          "text": [
+            "In sight ahead at 32 % of the walk, well before OB42's 60 %.",
+            "The player knows where to go from here on."
+          ]
+        },
+        {
+          "from": 0.45,
+          "to": 0.62,
+          "text": [
+            "Lost again behind the buildings for a while:",
+            "the checks judge the first sight, not every step."
+          ]
+        },
+        {
+          "from": 0.94,
+          "to": 1.01,
+          "text": [
+            "Seen from 37 % of the ground within 48 blocks.",
+            "Nothing raises: the checks agree with the author."
+          ]
+        }
       ]
     },
     {
@@ -40,11 +59,29 @@
         "but reached through a labyrinth with two narrow ways in."
       ],
       "notes": [
-        {"from": 0.40, "to": 0.62, "text": ["The same street as the Catwalk's walk, but here nothing shows:",
-                                             "the Back Office stays hidden behind its walls."]},
-        {"from": 0.62, "to": 0.9, "text": ["Past 60 % and still not in sight: OB42 raises."]},
-        {"from": 0.95, "to": 1.01, "text": ["First seen at 98 %, from the doorway of its court.",
-                                             "Seen from only 8 % of the ground around it: OB41 raises too."]}
+        {
+          "from": 0.4,
+          "to": 0.62,
+          "text": [
+            "The same street as the Catwalk's walk, but here nothing shows:",
+            "the Back Office stays hidden behind its walls."
+          ]
+        },
+        {
+          "from": 0.62,
+          "to": 0.9,
+          "text": [
+            "Past 60 % and still not in sight: OB42 raises."
+          ]
+        },
+        {
+          "from": 0.95,
+          "to": 1.01,
+          "text": [
+            "First seen at 98 %, from the doorway of its court.",
+            "Seen from only 8 % of the ground around it: OB41 raises too."
+          ]
+        }
       ]
     }
   ]

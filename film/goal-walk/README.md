@@ -6,8 +6,13 @@ A goal walk is a short film of the way a team walks to a goal, cut so the goal c
 ## What a film shows
 
 **Each goal is a title card, a walk from above, the same walk by eye, and a card of what the checks measured.** The
-walk is the one the goal checks take: the attacking team's shortest way from its spawn to the location beside the
-goal, as `GET /map/{slug}/goals?steps=1` lists it.
+walk is one the goal checks take, as `GET /map/{slug}/goals?steps=1` lists it: a team's way from its spawn to the
+location beside the goal, or the way from that location out to the nearest open sky, which OB40 measures.
+
+**Two kinds of walk can be filmed side by side.** The goal checks judge the shortest way, which builds up a pillar
+or drops off a wall wherever that is shorter; `aim=reach` asks the same read for the way placing the fewest blocks.
+From above both trails are drawn, edged white and blue, and by eye the picture splits in two where the walks part.
+A pillar or a drop is named on the picture as it happens.
 
 **The walk is coloured by what a player standing on it sees of the goal.** Green is seen ahead, an eye facing the way
 it walks sees the goal. Amber is seen turning round, only an eye looking in any direction does. Red is hidden, and a
@@ -50,7 +55,9 @@ a 250 block walk at 8 blocks a second is about 470 pictures. `--keep` keeps the 
 | `title`, `intro` | the opening card: a title and its lines |
 | `speed` | blocks of walk a second of film; 5.6 is a sprinting player |
 | `segments[].slug`, `goal` | the board and the goal's name as the goals read names it |
-| `segments[].team` | the team whose walk is filmed; absent takes the first attacking team |
+| `segments[].walk` | `attack` (the default), `defend`, or `sky`, the walk out to open sky |
+| `segments[].team` | the team whose walk is filmed; absent takes the first team of the kind `walk` names |
+| `compare`, `segments[].compare` | a second aim to film beside the shortest way, `reach` or `comfort` |
 | `segments[].label`, `board`, `intro` | how the goal and its board are named on screen, and the title card's lines |
 | `segments[].verdict` | the author's ruling, `fine` or `fault`; the last card says whether the checks agree |
 | `segments[].notes` | captions, each shown from `from` to `to`, as shares of the walk |
