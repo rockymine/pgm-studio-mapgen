@@ -142,9 +142,9 @@
    "seal": true,
    "grounded": true,
    "size": {
-    "x": 10,
-    "y": 11,
-    "z": 6
+    "width": 10,
+    "height": 11,
+    "depth": 6
    },
    "anchor": {
     "x": 80,
@@ -161,9 +161,9 @@
    "seal": true,
    "grounded": true,
    "size": {
-    "x": 10,
-    "y": 11,
-    "z": 6
+    "width": 10,
+    "height": 11,
+    "depth": 6
    },
    "anchor": {
     "x": -97,
@@ -180,9 +180,9 @@
    "seal": true,
    "grounded": true,
    "size": {
-    "x": 10,
-    "y": 11,
-    "z": 6
+    "width": 10,
+    "height": 11,
+    "depth": 6
    },
    "anchor": {
     "x": 80,
@@ -199,9 +199,9 @@
    "seal": true,
    "grounded": true,
    "size": {
-    "x": 10,
-    "y": 11,
-    "z": 6
+    "width": 10,
+    "height": 11,
+    "depth": 6
    },
    "anchor": {
     "x": -97,
