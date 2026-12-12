@@ -2,16 +2,12 @@
     <name>GC Sandcaster II</name>
     <version>1.0</version>
     <gamemode>dtm</gamemode>
-    <objective>Destroy the enemy's monument!</objective>
-    <created>2026-12-11</created>
+    <objective>Destroy the enemy's monuments!</objective>
     <phase>development</phase>
     <include id="gapple-kill-reward"/>
-    <authors>
-        <author>rockymine</author>
-    </authors>
     <teams>
-        <team id="red-team" color="red" max="16">Red</team>
-        <team id="blue-team" color="blue" max="16">Blue</team>
+        <team id="red-team" color="red" max="24">Red</team>
+        <team id="blue-team" color="blue" max="24">Blue</team>
     </teams>
     <kits>
         <kit id="spawn-kit">
@@ -58,22 +54,55 @@
         <mode id="mode-glass" after="20m" material="glass"/>
     </modes>
     <destroyables>
-        <destroyable id="the-cistern" name="The Cistern" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="the-cistern-region"/>
+        <destroyable id="the-beacon" name="The Beacon" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="the-beacon-region"/>
+        <destroyable id="the-cistern" name="The Cistern" owner="red-team" materials="ender stone" repairable="false" mode-changes="true" region="the-cistern-region"/>
+        <destroyable id="the-beacon-2" name="The Beacon" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="the-beacon-2-region"/>
+        <destroyable id="the-cistern-2" name="The Cistern" owner="blue-team" materials="ender stone" repairable="false" mode-changes="true" region="the-cistern-2-region"/>
     </destroyables>
+    <filters>
+        <any id="block-break-void-filter">
+            <all>
+                <any>
+                    <material>log</material>
+                    <material>log 2</material>
+                    <material>leaves</material>
+                    <material>leaves 2</material>
+                    <material>long grass</material>
+                    <material>yellow flower</material>
+                    <material>red rose</material>
+                    <material>double plant</material>
+                    <material>water lily</material>
+                    <material>vine</material>
+                </any>
+                <void/>
+            </all>
+            <filter id="block-place-void-filter"/>
+        </any>
+        <not id="block-place-void-filter">
+            <void/>
+        </not>
+    </filters>
     <regions>
-        <point id="blue-spawn-point">0,12,-105</point>
-        <point id="red-spawn-point">0,12,105</point>
-        <point id="observer-spawn">0,12,0</point>
-        <rectangle id="blue-spawn" min="-4,-109" max="4,-101"/>
-        <rectangle id="red-spawn" min="-4,101" max="4,109"/>
-        <cuboid id="the-cistern-region" min="0,10,46" max="1,13,47"/>
+        <point id="blue-spawn-point">0,22,-195</point>
+        <point id="red-spawn-point">0,22,195</point>
+        <point id="observer-spawn">0,91,0</point>
+        <rectangle id="blue-spawn" min="-10,-200" max="10,-190"/>
+        <rectangle id="red-spawn" min="-10,190" max="10,200"/>
+        <cuboid id="the-beacon-region" min="25,26,112" max="26,29,113"/>
+        <cuboid id="the-cistern-region" min="-9,11,111" max="-6,14,114"/>
+        <cuboid id="the-beacon-2-region" min="-26,26,-113" max="-25,29,-112"/>
+        <cuboid id="the-cistern-2-region" min="6,11,-114" max="9,14,-111"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
         </union>
+        <negative id="not-build-area">
+            <rectangle id="build-area-1" min="-40,-10" max="40,10"/>
+        </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
         <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
     </regions>
     <block-drops>
         <rule>
@@ -107,6 +136,7 @@
         <item>chainmail leggings</item>
         <item>leather boots</item>
         <item>obsidian</item>
+        <item>ender stone</item>
         <item>gold block</item>
         <item>glass</item>
     </itemremove>
@@ -127,5 +157,5 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>33</maxbuildheight>
+    <maxbuildheight>42</maxbuildheight>
 </map>

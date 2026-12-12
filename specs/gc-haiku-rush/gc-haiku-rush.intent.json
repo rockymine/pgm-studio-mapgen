@@ -11,39 +11,41 @@
    "color": "blue"
   }
  ],
- "maxPlayers": 16,
+ "maxPlayers": 12,
  "spawns": [
   {
+   "id": "red-spawn",
    "team": "red",
    "point": {
-    "x": 0,
-    "y": 13,
-    "z": 105
-   },
-   "yaw": 180,
-   "protection": [
-    {
-     "minX": -4,
-     "minZ": 101,
-     "maxX": 4,
-     "maxZ": 109
-    }
-   ]
-  },
-  {
-   "team": "blue",
-   "point": {
-    "x": 0,
-    "y": 13,
-    "z": -105
+    "x": -8,
+    "y": 9,
+    "z": -58
    },
    "yaw": 0,
    "protection": [
     {
-     "minX": -4,
-     "minZ": -109,
-     "maxX": 4,
-     "maxZ": -101
+     "minX": -20,
+     "minZ": -70,
+     "maxX": 20,
+     "maxZ": -40
+    }
+   ]
+  },
+  {
+   "id": "blue-spawn",
+   "team": "blue",
+   "point": {
+    "x": 8,
+    "y": 9,
+    "z": 58
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -20,
+     "minZ": 40,
+     "maxX": 20,
+     "maxZ": 70
     }
    ]
   }
@@ -59,20 +61,21 @@
  },
  "wools": [
   {
+   "id": "red-wool",
    "owner": "red",
-   "color": "orange",
+   "color": "red",
    "layer": "ground",
    "spawn": {
-    "x": 0,
-    "y": 12,
-    "z": 55
+    "x": -3,
+    "y": 9,
+    "z": 27
    },
    "protection": [
     {
-     "minX": -7,
-     "minZ": 49,
-     "maxX": 7,
-     "maxZ": 61
+     "minX": -10,
+     "minZ": 20,
+     "maxX": 10,
+     "maxZ": 30
     }
    ],
    "house": {
@@ -80,12 +83,12 @@
      {
       "corners": [
        [
-        -6,
-        50
+        -9,
+        21
        ],
        [
-        6,
-        60
+        8,
+        28
        ]
       ]
      }
@@ -98,20 +101,21 @@
    ]
   },
   {
-   "owner": "red",
-   "color": "lime",
+   "id": "blue-wool",
+   "owner": "blue",
+   "color": "blue",
    "layer": "ground",
    "spawn": {
-    "x": 33,
-    "y": 12,
-    "z": 113
+    "x": 3,
+    "y": 9,
+    "z": -27
    },
    "protection": [
     {
-     "minX": 28,
-     "minZ": 107,
-     "maxX": 39,
-     "maxZ": 119
+     "minX": -10,
+     "minZ": -30,
+     "maxX": 10,
+     "maxZ": -20
     }
    ],
    "house": {
@@ -119,12 +123,12 @@
      {
       "corners": [
        [
-        29,
-        108
+        -9,
+        -29
        ],
        [
-        38,
-        118
+        8,
+        -22
        ]
       ]
      }
@@ -132,9 +136,20 @@
    },
    "doors": [
     {
-     "edge": "-x"
+     "edge": "+z"
     }
    ]
   }
- ]
+ ],
+ "build": {
+  "areas": [
+   {
+    "minX": -25,
+    "minZ": -20,
+    "maxX": 25,
+    "maxZ": 20
+   }
+  ],
+  "holes": []
+ }
 }

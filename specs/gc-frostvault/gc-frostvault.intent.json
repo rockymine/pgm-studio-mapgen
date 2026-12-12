@@ -11,91 +11,137 @@
    "color": "blue"
   }
  ],
- "maxPlayers": 16,
+ "maxPlayers": 24,
  "spawns": [
   {
-   "team": "red",
-   "point": {
-    "x": -28,
-    "y": 13,
-    "z": 108
-   },
+   "id": "blue-hall",
+   "team": "blue",
    "yaw": 180,
+   "point": {
+    "x": -38,
+    "y": 18,
+    "z": 125
+   },
    "protection": [
     {
-     "minX": -32,
-     "minZ": 104,
-     "maxX": -24,
-     "maxZ": 112
+     "minX": -44,
+     "minZ": 121,
+     "maxX": -31,
+     "maxZ": 129
     }
    ]
   },
   {
-   "team": "blue",
-   "point": {
-    "x": 0,
-    "y": 13,
-    "z": -105
-   },
+   "id": "red-hall",
+   "team": "red",
    "yaw": 0,
+   "point": {
+    "x": -38,
+    "y": 18,
+    "z": -126
+   },
    "protection": [
     {
-     "minX": -4,
-     "minZ": -109,
-     "maxX": 4,
-     "maxZ": -101
+     "minX": -44,
+     "minZ": -129,
+     "maxX": -31,
+     "maxZ": -121
     }
    ]
   }
  ],
+ "wools": [
+  {
+   "id": "blue-lime",
+   "owner": "blue",
+   "layer": "wool-room-floors",
+   "color": "lime",
+   "spawn": {
+    "x": 89.5,
+    "y": 28,
+    "z": 97.5
+   },
+   "room": [
+    {
+     "minX": 88,
+     "minZ": 94,
+     "maxX": 91,
+     "maxZ": 100
+    }
+   ],
+   "monuments": []
+  },
+  {
+   "id": "blue-orange",
+   "owner": "blue",
+   "layer": "wool-room-floors",
+   "color": "orange",
+   "spawn": {
+    "x": -104.5,
+    "y": 28,
+    "z": 52.5
+   },
+   "room": [
+    {
+     "minX": -106,
+     "minZ": 49,
+     "maxX": -103,
+     "maxZ": 55
+    }
+   ],
+   "monuments": []
+  },
+  {
+   "id": "red-yellow",
+   "owner": "red",
+   "layer": "wool-room-floors",
+   "color": "yellow",
+   "spawn": {
+    "x": 89.5,
+    "y": 28,
+    "z": -97.5
+   },
+   "room": [
+    {
+     "minX": 88,
+     "minZ": -101,
+     "maxX": 91,
+     "maxZ": -95
+    }
+   ],
+   "monuments": []
+  },
+  {
+   "id": "red-purple",
+   "owner": "red",
+   "layer": "wool-room-floors",
+   "color": "purple",
+   "spawn": {
+    "x": -104.5,
+    "y": 28,
+    "z": -52.5
+   },
+   "room": [
+    {
+     "minX": -106,
+     "minZ": -56,
+     "maxX": -103,
+     "maxZ": -50
+    }
+   ],
+   "monuments": []
+  }
+ ],
+ "gamemodes": [
+  "ctw"
+ ],
  "meta": {
   "name": "GC Frostvault",
-  "created": "2026-12-11",
+  "created": "2026-12-12",
   "authors": [
    {
     "name": "rockymine"
    }
   ]
- },
- "wools": [
-  {
-   "owner": "red",
-   "color": "cyan",
-   "layer": "ground",
-   "spawn": {
-    "x": 0,
-    "y": 12,
-    "z": 90
-   },
-   "protection": [
-    {
-     "minX": -5,
-     "minZ": 85,
-     "maxX": 5,
-     "maxZ": 95
-    }
-   ],
-   "house": {
-    "wings": [
-     {
-      "corners": [
-       [
-        -4,
-        86
-       ],
-       [
-        4,
-        94
-       ]
-      ]
-     }
-    ]
-   },
-   "doors": [
-    {
-     "edge": "-z"
-    }
-   ]
-  }
- ]
+ }
 }

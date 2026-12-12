@@ -2,16 +2,16 @@
     <name>GC Hollowcrown</name>
     <version>1.0</version>
     <gamemode>dtm</gamemode>
-    <objective>Destroy the enemy's monument!</objective>
-    <created>2026-12-11</created>
+    <objective>Destroy the enemy's monuments!</objective>
+    <created>2026-12-12</created>
     <phase>development</phase>
     <include id="gapple-kill-reward"/>
     <authors>
         <author>rockymine</author>
     </authors>
     <teams>
-        <team id="red-team" color="red" max="16">Red</team>
-        <team id="blue-team" color="blue" max="16">Blue</team>
+        <team id="red-team" color="red" max="24">Red</team>
+        <team id="blue-team" color="blue" max="24">Blue</team>
     </teams>
     <kits>
         <kit id="spawn-kit">
@@ -50,23 +50,29 @@
     </kits>
     <spawns>
         <default region="observer-spawn"/>
-        <spawn team="red-team" kit="spawn-kit" yaw="180" region="red-spawn-point"/>
-        <spawn team="blue-team" kit="spawn-kit" region="blue-spawn-point"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="-90" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="90" region="blue-spawn-point"/>
     </spawns>
     <modes>
         <mode id="mode-gold-block" after="15m" material="gold block"/>
         <mode id="mode-glass" after="20m" material="glass"/>
     </modes>
     <destroyables>
+        <destroyable id="the-eyrie" name="The Eyrie" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="the-eyrie-region"/>
         <destroyable id="the-hall-of-echoes" name="The Hall of Echoes" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="the-hall-of-echoes-region"/>
+        <destroyable id="the-eyrie-2" name="The Eyrie" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="the-eyrie-2-region"/>
+        <destroyable id="the-hall-of-echoes-2" name="The Hall of Echoes" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="the-hall-of-echoes-2-region"/>
     </destroyables>
     <regions>
-        <point id="blue-spawn-point">0,12,-105</point>
-        <point id="red-spawn-point">0,12,105</point>
-        <point id="observer-spawn">0,12,0</point>
-        <rectangle id="blue-spawn" min="-4,-109" max="4,-101"/>
-        <rectangle id="red-spawn" min="-4,101" max="4,109"/>
-        <cuboid id="the-hall-of-echoes-region" min="0,16,60" max="1,19,61"/>
+        <point id="blue-spawn-point">83,99,17</point>
+        <point id="red-spawn-point">-84,99,-18</point>
+        <point id="observer-spawn">-0.5,99,-0.5</point>
+        <rectangle id="blue-spawn" min="79,13" max="87,21"/>
+        <rectangle id="red-spawn" min="-88,-22" max="-80,-14"/>
+        <cuboid id="the-eyrie-region" min="-54,109,-70" max="-53,112,-69"/>
+        <cuboid id="the-hall-of-echoes-region" min="-66,24,16" max="-65,27,17"/>
+        <cuboid id="the-eyrie-2-region" min="53,109,69" max="54,112,70"/>
+        <cuboid id="the-hall-of-echoes-2-region" min="65,24,-17" max="66,27,-16"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
@@ -127,5 +133,5 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>36</maxbuildheight>
+    <maxbuildheight>82</maxbuildheight>
 </map>
