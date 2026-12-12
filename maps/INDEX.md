@@ -40,7 +40,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
 | `ctw/gallowsholt` | `opus5-gallowsholt` | `specs/opus5-gallowsholt` |
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
-| `ctw/gc_frostvault` | `gc-frostvault` | `specs/gc-frostvault` |
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
 | `ctw/gc_mootgate` | `gc-mootgate` | `specs/gc-mootgate` |
 | `ctw/gc_thornfell` | `gc-thornfell` | `specs/gc-thornfell` |
