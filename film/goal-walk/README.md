@@ -12,12 +12,17 @@ location beside the goal, or the way from that location out to the nearest open 
 **Two kinds of walk can be filmed side by side.** The goal checks judge the way placing the fewest blocks, which the
 read answers for `aim=reach` and a film follows by default; `aim=travel` is the shortest way, building up a pillar or
 dropping off a wall wherever that is shorter. From above both trails are drawn, edged blue and white, and by eye the
-picture splits in two where the walks part. A pillar or a drop is named on the picture as it happens.
+picture splits in two where the walks part. A pillar or a drop is named on the picture as it happens, in the word
+and rise `GET /map/{slug}/walk` gives that step.
 
 **The grade of the way runs under the timeline.** Each location's `grade` is the studio's, the degrees from level of
-the 8 blocks of way ahead. The strip under the sight bar is grey where the way is level, yellow to red up to 45
+the way ahead over the stretch the studio grades by. The strip under the sight bar is grey where the way is level, yellow to red up to 45
 degrees and blue where it falls, and the picture names the grade where the player stands. From above the way's
 steepest climb is ringed with its degrees once the player reaches it, and the last card names where it lies.
+
+**A climb of 30 degrees or more is also shown from the side.** The stretch is the one the goals read names as the
+way's steepest climb, `climbFrom` to `climbTo`, seen once from each side with the player climbing it and its grade
+beside it, because a stair cut into the far face is hidden from the near one.
 
 **The walk is coloured by what a player standing on it sees of the goal.** Green is seen ahead, an eye facing the way
 it walks sees the goal. Amber is seen turning round, only an eye looking in any direction does. Red is hidden, and a
@@ -30,18 +35,27 @@ joins player and goal wherever nothing stands between them, and the goal is ring
 
 **By eye, the pictures are `render/eye` at the player's eye along the walk.** The goal's box is framed in the picture,
 solid where it is in sight and dashed where blocks stand in front of it, with an arrow at the edge when it is out of
-the picture. The status, open sky or roof, a minimap and a bar of the whole walk with OB42's 60 percent mark sit
-over it. At the end the eye turns to face the goal.
+the picture. The status, open sky or roof, a minimap and a bar of the whole walk sit over it. At the end the eye
+turns to face the goal.
 
-**The last card lists each check for the goal's kind with its number, its limit and whether it raised.** A monument
-or core is judged by OB40 to OB42, and by OB43 where the studio still serves it, a wool room by WL23 and WL24. What raised is read from
-`GET /map/{slug}/preflight`, and what each rule means from `GET /rules`.
+**The bar is laid out by each location's `along`, the share of the way the goals read states.** OB42's mark on it is
+the range an OB42 finding on the board is held to, so it stands where the check reads. A board raising no OB42 shows
+no mark, since the studio states a rule's range on its findings alone.
+
+**The last card lists each check for the goal's kind with its number, what raises it and whether it raised.** A
+monument or core is judged by OB40 to OB42, and by OB43 where the studio still serves it, a wool room by WL23 and
+WL24. What raised is read from `GET /map/{slug}/preflight`, a finding being the goal's where its `subjects` name the
+goal and its `measured` value is the goal's own. What raises each rule is its sentence from `GET /rules`.
 
 ## Making one
 
 ```
-PGM_STUDIO_API=http://localhost:<port>/api film/goal-walk/goalwalk.py film/goal-walk/videos/<name>.json --out <dir>
+film/goal-walk/goalwalk.py film/goal-walk/videos/<name>.json --out <dir>
 ```
+
+**The studio is the one `tools/drive.py` drives.** `PGM_STUDIO_API` names it, or the candidates are asked
+`GET /api/health` in turn; `PGM_STUDIO_TOKEN` signs it in as `tools/studio_token.py` allows, and a 429 is asked
+again after its `Retry-After`.
 
 **The boards have to be built on the studio first.** `tools/drive.py specs/<slug> "<Name>"` stores and exports them
 (`notes/goal-check-boards.md`, *Rebuilding them*). The studio needs block textures for `render/eye`, so it runs with
