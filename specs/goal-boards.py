@@ -9,7 +9,7 @@ Hollowcrown and Frostvault have specs of their own beside this file. The rest ar
 each keeps the one scenario its verdict is about (`BOARDS`).
 
 `EXPECTED` holds the verdict for every goal, keyed by board and goal name: `fine`, `fault`, or `open` where the
-author has not ruled, with the reason in the author's words. `GOAL-CHECK-BOARDS.md` holds the table of
+author has not ruled, with the reason in the author's words. `notes/goal-check-boards.md` holds the table of
 expected against measured.
 
     python3 specs/gc-<board>/build-spec.py           # writes that board's layout and intent
@@ -36,10 +36,6 @@ def box(id, x0, z0, x1, z1, floor, height):
     """A box solid over the block edges x0..x1, z0..z1, from `floor` up `height` blocks."""
     return dict(id=id, type="box", operation="add", min_x=x0, min_z=z0, max_x=x1, max_z=z1, floor=floor,
                 height=height)
-
-
-def poly(id, points, floor, height, **more):
-    return dict(id=id, type="polygon", operation="add", vertices=points, floor=floor, height=height, **more)
 
 
 def enclose(id, points, floor, height, **more):
@@ -74,13 +70,6 @@ def solid_house(id, x0, z0, x1, z1, base=GROUND_Y, high=7, door_side="-z", door=
     return shapes
 
 
-def tunnel(id, points, width=3, weave=0, **more):
-    """A carved passage along `points` ([x, z, floor] each); its mouths are open only where the ground over
-    them is thinner than its cover."""
-    return dict(id=id, op="tunnel", weave=weave, mouth=0, mask={"areas": [{"kind": "line", "points": points,
-                                                                          "width": width}]}, **more)
-
-
 def layout(ground, layers=(), modifiers=()):
     board = {"setup": {"mirror_mode": "none", "center": {"cx": 0, "cz": 0}},
              "layers": [layer("ground", ground)] + list(layers)}
@@ -97,15 +86,6 @@ def spawn(team, x, z, yaw, y=GROUND_Y):
 
 def monument(name, x, z, layer="ground", y=GROUND_Y, owner="red"):
     return {"owner": owner, "name": name, "layer": layer, "anchor": {"x": x, "y": y, "z": z}}
-
-
-def wool_room(color, x0, z0, x1, z1, door, layer="ground", y=GROUND_Y, owner="red"):
-    """A wool room whose house stands on the blocks x0..x1, z0..z1 (inclusive), its region a block wider all
-    round, the wool in its middle, one door on the `door` side."""
-    return {"owner": owner, "color": color, "layer": layer,
-            "spawn": {"x": (x0 + x1) // 2, "y": y, "z": (z0 + z1) // 2},
-            "protection": [{"minX": x0 - 1, "minZ": z0 - 1, "maxX": x1 + 1, "maxZ": z1 + 1}],
-            "house": {"wings": [{"corners": [[x0, z0], [x1, z1]]}]}, "doors": [{"edge": door}]}
 
 
 def intent(name, spawns, destroyables=(), wools=()):
