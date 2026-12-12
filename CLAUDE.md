@@ -25,7 +25,7 @@ decided on look alone.
 question to the read that already answers it, and the three moments to stop at. It is distilled from 27 run
 reports and every rule in it cost at least one build, and it is worth having for an authoring run too.
 
-Four things that are true before the skill loads:
+Six things that are true before the skill loads:
 
 - **Which studio a chat drives is the author's decision, stated in the chat.** There are two: the deployed
   studio at pgmstudio.de, and one the session sets up for itself. Both are wanted, because comparing them —
@@ -76,9 +76,10 @@ Four things that are true before the skill loads:
   all with `?format=text`. The one exception is a world that is not a stored map (a community map, a
   hand-finished world) — then `tools/anvil.py` and its four siblings.
 - **A region's blocks come from the studio, never from the map.xml text.** PGM counts a block by its centre,
-  so a `max` is one past the last block: `max="15,10"` ends at x 14, z 9. The studio's `RegionBoxes` and
-  `GET …/editability` already apply that, and a script, page or picture that reads `min`/`max` itself drew
-  every build zone of a ranking page one block too wide while all its numbers looked right.
+  so a `max` is one past its last block: `max="15,10"` ends at x 14, z 9. The studio's `RegionBoxes` and
+  `GET …/editability` apply that. A script that reads `min`/`max` itself draws a region one block too wide on each
+  `max` side while every number it prints looks right. Where a read serves blocks and no edge, one function turns a
+  block into space and cites this rule.
 - **Finish the ground by its angle, not by its height.** A theme hung on plan pieces or on height bands
   paints a board flat from above however much slope is under it. The `slope` band axis is what tells a
   45° hillside from a meadow, `GET …/incline?format=text` is what says where the bands should cut, and the
