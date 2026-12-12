@@ -49,7 +49,8 @@ on its floor.
 
 **Frostvault does not export, and that is the board.** Its islands stand in the void and every wool room is
 sealed behind end stone, so `EX1` refuses: 4 objectives cannot be walked to. The checks still read the built
-world, so its rooms are measured; no world is committed for it.
+world, so its rooms are measured; no world is committed for it. Each capsule is a seal the attackers break to reach the wool, so the board is right and the walk
+is the gap: the capsule stays solid blocks until the studio lets a destroyable be marked as a way in.
 
 **Haiku CTW Rush is restated from its archived plan.** Its seven pieces are cells of 5 under a half turn, each a
 rectangle standing to its surface, with the wool and the spawn where the plan placed them.
