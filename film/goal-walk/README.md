@@ -6,7 +6,7 @@ A goal walk is a short film of the way a team walks to a goal, cut so the goal c
 ## What a film shows
 
 **Each goal is a title card, a walk from above, the same walk by eye, and a card of what the checks measured.** The
-walk is one the goal checks take, as `GET /map/{slug}/goals?steps=1` lists it: a team's way from its spawn to the
+walk is one the goal checks take, as `GET /map/{slug}/goals?stations=1` lists it: a team's way from its spawn to the
 location beside the goal, or the way from that location out to the nearest open sky, which OB40 measures.
 
 **Two kinds of walk can be filmed side by side.** The goal checks judge the way placing the fewest blocks, which the
@@ -21,7 +21,7 @@ degrees and blue where it falls, and the picture names the grade where the playe
 steepest climb is ringed with its degrees once the player reaches it, and the last card names where it lies.
 
 **A climb of 30 degrees or more is also shown from the side.** The stretch is the one the goals read names as the
-way's steepest climb, `climbFrom` to `climbTo`, seen once from each side with the player climbing it and its grade
+way's steepest climb, its `climb` from `from` to `to`, seen once from each side with the player climbing it and its grade
 beside it, because a stair cut into the far face is hidden from the near one.
 
 **The walk is coloured by what a player standing on it sees of the goal.** Green is seen ahead, an eye facing the way

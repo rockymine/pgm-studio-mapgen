@@ -5,7 +5,7 @@ along the same walk, with the moment the goal comes into sight marked and the go
     PGM_STUDIO_API=http://localhost:<port>/api film/goal-walk/goalwalk.py film/goal-walk/videos/<name>.json [--out DIR]
 
 Every number comes from the studio: the walk, how far along it each location is and what each sees from
-`GET /map/{slug}/goals?steps=1`, its pillars and drops from `GET /map/{slug}/walk`, the checks a goal raised and the
+`GET /map/{slug}/goals?stations=1`, its pillars and drops from `GET /map/{slug}/walk`, the checks a goal raised and the
 range each is held to from `GET /map/{slug}/preflight`, what each check means from `GET /rules`, and every picture
 from `GET /map/{slug}/render/eye`. This script only frames, draws the overlays and joins the pictures with ffmpeg.
 The studio is the one `tools/drive.py` resolves and signs in to. The video file states which boards to film;
@@ -86,7 +86,7 @@ def eye_picture(slug, camera, width=W, height=H):
 def read_goal(segment, aim):
     """The goal and the walk a segment films: `walk` is `attack` (the default), `defend`, or `sky`, the walk
     from the goal out to the nearest open sky."""
-    goals = get(f"/map/{segment['slug']}/goals?steps=1&aim={aim}")
+    goals = get(f"/map/{segment['slug']}/goals?stations=1&aim={aim}")
     goal = next((g for g in goals if g["name"] == segment["goal"]), None)
     if goal is None:
         raise SystemExit(f"{segment['slug']} has no goal named {segment['goal']!r}: {[g['name'] for g in goals]}")
@@ -95,7 +95,7 @@ def read_goal(segment, aim):
         steps = goal.get("skyWay") or []
         if not steps:
             raise SystemExit(f"{segment['goal']} has no walk to open sky")
-        return goal, {"team": goal["owner"], "attacks": False, "length": goal["skyWalk"], "steps": steps,
+        return goal, {"team": goal["owner"], "attacks": False, "length": goal["skyWalk"], "stations": steps,
                       "seenAhead": None, "seenTurningRound": None, "sky": True}
     journeys = goal["journeys"]
     journey = next((j for j in journeys if j["team"] == segment.get("team")), None) \
@@ -404,7 +404,8 @@ class Way:
     def __init__(self, segment, aim):
         self.aim = aim
         self.goal, self.journey = read_goal(segment, aim)
-        self.walk = Walk(self.journey["steps"], self.journey["length"], self.journey.get("climb"))
+        climb = self.journey.get("climb")
+        self.walk = Walk(self.journey["stations"], self.journey["length"], climb and climb["degrees"])
         self.title, self.edge = AIMS[aim]
         (fx, fy, fz), (tx, ty, tz) = self.walk.places[0], self.walk.places[-1]
         moves = get(f"/map/{segment['slug']}/walk?from={fx},{fz},{fy}&to={tx},{tz},{ty}&aim={aim}")
@@ -533,11 +534,11 @@ class Segment:
 
     def climb_span(self):
         """The first and last location of the way's steepest climb, as the goals read names it, or None."""
-        j = self.journey
-        if not j.get("climb") or not j.get("climbFrom"):
+        climb = self.journey.get("climb")
+        if not climb:
             return None
         places = self.walk.places
-        start, end = tuple(j["climbFrom"]), tuple(j["climbTo"])
+        start, end = tuple(climb["from"]), tuple(climb["to"])
         if start not in places or end not in places:
             return None
         return places.index(start), places.index(end)
@@ -552,7 +553,7 @@ class Segment:
             p, q = self.to_top(self.walk.points[i - 1]), self.to_top(self.walk.points[i])
             draw.line((p[0], p[1], q[0], q[1]), fill=(255, 255, 255, 140), width=16)
         top = self.to_top(self.walk.points[b])
-        degrees = self.journey["climb"]
+        degrees = self.journey["climb"]["degrees"]
         text_box(draw, (top[0] + 16, top[1]), f"steepest climb {degrees}\u00b0, up {self.walk.places[b][1] - self.walk.places[a][1]}",
                  size=18, weight="Bold", back=grade_colour(degrees), fill=PANEL, anchor="lm", pad=6)
 
@@ -560,7 +561,7 @@ class Segment:
     def steep_stretch(self, steepest=30):
         """The way's steepest climb as the goals read names it, as first and last location, where it is
         `steepest` degrees or more; a gentler climb is not worth a view from the side."""
-        if self.journey.get("climb", 0) < steepest:
+        if (self.journey.get("climb") or {"degrees": 0})["degrees"] < steepest:
             return None
         return self.climb_span()
 
@@ -606,7 +607,7 @@ class Segment:
         walk = self.walk
         rise = walk.places[b][1] - walk.places[a][1]
         run = walk.dist[b] - walk.dist[a]
-        degrees = self.journey["climb"]
+        degrees = self.journey["climb"]["degrees"]
         on = lambda point: project(camera, (point[0], point[1] + 0.1, point[2]))
         count = int(seconds * FPS)
         for k in range(count + FPS):
@@ -856,9 +857,9 @@ class Segment:
             y += 36
         if self.kind != "sky" and (span := self.climb_span()):
             a, b = (self.walk.places[k] for k in span)
-            draw.text((80, y), f"Steepest climb {self.journey['climb']}\u00b0, from {a[0]} {a[1]} {a[2]}"
+            draw.text((80, y), f"Steepest climb {self.journey['climb']['degrees']}\u00b0, from {a[0]} {a[1]} {a[2]}"
                       f" to {b[0]} {b[1]} {b[2]}; no check judges it.", font=font(21, "Regular"),
-                      fill=grade_colour(self.journey["climb"]))
+                      fill=grade_colour(self.journey["climb"]["degrees"]))
             y += 36
         y += 12
         if raised:
