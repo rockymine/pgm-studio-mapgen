@@ -1,0 +1,111 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "red-court",
+   "team": "red",
+   "point": {
+    "x": -84,
+    "y": 98,
+    "z": -18
+   },
+   "yaw": -90,
+   "protection": [
+    {
+     "minX": -88,
+     "minZ": -22,
+     "maxX": -80,
+     "maxZ": -14
+    }
+   ]
+  },
+  {
+   "id": "blue-court",
+   "team": "blue",
+   "point": {
+    "x": 83,
+    "y": 98,
+    "z": 17
+   },
+   "yaw": 90,
+   "protection": [
+    {
+     "minX": 79,
+     "minZ": 13,
+     "maxX": 87,
+     "maxZ": 21
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "id": "red-the-eyrie",
+   "owner": "red",
+   "name": "The Eyrie",
+   "layer": "works",
+   "anchor": {
+    "x": -54,
+    "y": 105,
+    "z": -70
+   }
+  },
+  {
+   "id": "red-the-hall-of-echoes",
+   "owner": "red",
+   "name": "The Hall of Echoes",
+   "layer": "deep",
+   "anchor": {
+    "x": -66,
+    "y": 20,
+    "z": 16
+   }
+  },
+  {
+   "id": "blue-the-eyrie",
+   "owner": "blue",
+   "name": "The Eyrie",
+   "layer": "works",
+   "anchor": {
+    "x": 53,
+    "y": 105,
+    "z": 69
+   }
+  },
+  {
+   "id": "blue-the-hall-of-echoes",
+   "owner": "blue",
+   "name": "The Hall of Echoes",
+   "layer": "deep",
+   "anchor": {
+    "x": 65,
+    "y": 20,
+    "z": -17
+   }
+  }
+ ],
+ "gamemodes": [
+  "dtm"
+ ],
+ "meta": {
+  "name": "GC Hollowcrown",
+  "created": "2026-12-12",
+  "authors": [
+   {
+    "name": "rockymine"
+   }
+  ]
+ }
+}

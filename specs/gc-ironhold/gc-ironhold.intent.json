@@ -1,0 +1,82 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": 105
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": 101,
+     "maxX": 4,
+     "maxZ": 109
+    }
+   ]
+  },
+  {
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": -105
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -4,
+     "minZ": -109,
+     "maxX": 4,
+     "maxZ": -101
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "name": "GC Ironhold",
+  "created": "2026-12-11",
+  "authors": [
+   {
+    "name": "rockymine"
+   }
+  ]
+ },
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "House in the field",
+   "layer": "ground",
+   "anchor": {
+    "x": -20,
+    "y": 12,
+    "z": 37
+   }
+  },
+  {
+   "owner": "red",
+   "name": "House at the lane end",
+   "layer": "ground",
+   "anchor": {
+    "x": 74,
+    "y": 12,
+    "z": 33
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -110,
+      "min_z": -120,
+      "max_x": 110,
+      "max_z": 120,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "mountain",
+   "name": "Mountain",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "mountain to small hideout",
+      "type": "box",
+      "operation": "add",
+      "min_x": -110,
+      "min_z": 50,
+      "max_x": -74,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "behind small hideout",
+      "type": "box",
+      "operation": "add",
+      "min_x": -74,
+      "min_z": 58,
+      "max_x": -65,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "mountain to large hideout",
+      "type": "box",
+      "operation": "add",
+      "min_x": -65,
+      "min_z": 50,
+      "max_x": -8,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "behind large hideout",
+      "type": "box",
+      "operation": "add",
+      "min_x": -8,
+      "min_z": 64,
+      "max_x": 9,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "mountain to opening",
+      "type": "box",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": 50,
+      "max_x": 63,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "behind opening",
+      "type": "box",
+      "operation": "add",
+      "min_x": 63,
+      "min_z": 60,
+      "max_x": 78,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "mountain east",
+      "type": "box",
+      "operation": "add",
+      "min_x": 78,
+      "min_z": 50,
+      "max_x": 110,
+      "max_z": 80,
+      "floor": 12,
+      "height": 18
+     },
+     {
+      "id": "over small hideout",
+      "type": "box",
+      "operation": "add",
+      "min_x": -74,
+      "min_z": 55,
+      "max_x": -65,
+      "max_z": 58,
+      "floor": 23,
+      "height": 7
+     },
+     {
+      "id": "over large hideout",
+      "type": "box",
+      "operation": "add",
+      "min_x": -8,
+      "min_z": 58,
+      "max_x": 9,
+      "max_z": 64,
+      "floor": 23,
+      "height": 7
+     },
+     {
+      "id": "over opening",
+      "type": "box",
+      "operation": "add",
+      "min_x": 63,
+      "min_z": 50,
+      "max_x": 78,
+      "max_z": 60,
+      "floor": 23,
+      "height": 7
+     }
+    ],
+    "groups": []
+   }
+  }
+ ]
+}
