@@ -193,16 +193,6 @@ def sandcaster():
             intent("GC Sandcaster II", SPAWNS, [monument("The Cistern", 0, 46, "enclosure cistern", floor_y)]))
 
 
-def r5_woolroom():
-    """map-hybrid-r5's wool room: at the end of an enclosure lane whose two entries are 14 and 9 wide."""
-    floor_y = GROUND_Y - 4
-    hall = enclose("lane", [[-10, 40], [10, 40], [10, 100], [-10, 100]], 0, floor_y,
-                   entries=[{"edge": 0, "width": 14, "rise": 4}, {"edge": 1, "width": 9, "rise": 4}])
-    return (layout([LAND, hall]),
-            intent("GC map-hybrid-r5 wool room", [spawn("red", -25, 105, 180), spawn("blue", 0, -105, 0)],
-                   wools=[wool_room("lime", -5, 90, 5, 98, "-z", "enclosure lane", floor_y)]))
-
-
 def frostvault():
     """Frostvault and Coldstore: a wool room fully buried under land, reached by one straight passage."""
     hill = [box("vault hill", -20, 60, 20, 100, GROUND_Y, 8), box("vault roof", -20, 60, 20, 100, GROUND_Y + 8, 4)]
@@ -222,12 +212,13 @@ def haiku_rush():
 
 BOARDS = {"gc-ironhold": ironhold, "gc-hollowcrown": hollowcrown,
           "gc-r5-enclosure": r5_enclosure, "gc-landscape-g": landscape_g, "gc-sandcaster": sandcaster,
-          "gc-r5-woolroom": r5_woolroom, "gc-frostvault": frostvault,
+          "gc-frostvault": frostvault,
           "gc-haiku-rush": haiku_rush}
 
 
 # ── the ported boards ──────────────────────────────────────────────────────────────────────────────────────
-PORTED = {"gc-interchange": "opus5-interchange", "gc-mootgate": "opus5-mootgate", "gc-thornfell": "opus5-thornfell"}
+PORTED = {"gc-interchange": "opus5-interchange", "gc-mootgate": "opus5-mootgate", "gc-thornfell": "opus5-thornfell",
+          "gc-sandcaster": "opus5-sandcaster-ii"}
 
 SLAB = {155: 7, 1: 0, 24: 1, 4: 3, 45: 4, 98: 5, 112: 6}
 PODZOL, COARSE_DIRT = {"kind": "solid", "id": 3, "data": 2}, {"kind": "solid", "id": 3, "data": 1}
@@ -273,7 +264,31 @@ def ported(slug):
     read = lambda kind: current(json.load(open(os.path.join(ARCHIVE, source, f"{source}.{kind}.json"))))
     board, doc = read("layout"), read("intent")
     doc["meta"]["name"] = "GC " + doc["meta"]["name"]
+    if slug in LIDDED:
+        for layer in board["layers"]:
+            lidded(layer["layout"])
     return board, doc
+
+
+LIDDED = {"gc-sandcaster"}
+
+
+def lidded(layout):
+    """A lid stated as `relief_scope: exclude` once took its columns out of the land under it. A layer keeps one
+    span per column now, so the land under a lid is a subtract with the lid's own outline, the lid an override
+    add above that subtract's floor, and `exclude` is `hold`. The subtract joins every group the lid is in, so
+    its images are cut too."""
+    shapes = layout["shapes"]
+    for shape in list(shapes):
+        if shape.get("relief_scope") != "exclude":
+            continue
+        shape["relief_scope"] = "hold"
+        hole = dict(shape, id=shape["id"] + "-under", operation="subtract", override=False, relief_scope=None,
+                    theme=None, floor=None, height=None)
+        shapes.insert(shapes.index(shape), hole)
+        for group in layout.get("groups") or []:
+            if shape["id"] in group["shapeIds"]:
+                group["shapeIds"].insert(group["shapeIds"].index(shape["id"]), hole["id"])
 
 
 def write(slug, specdir):
@@ -302,8 +317,8 @@ EXPECTED = {
     "gc-map-hybrid": {
         "Monument": ("open", "the lane monument in the lowland, not judged"),
         "In the hall": ("fault", "a monument in map-hybrid's shelter structure"),
-        "lime": ("fault", "fully underground, reached only by a noodly cave"),
-        "magenta": ("fault", "as lime"),
+        "wool-red": ("fault", "fully underground, reached only by a noodly cave"),
+        "wool-blue": ("fault", "as red"),
     },
     "gc-hollowcrown": {"The Hall of Echoes": ("fault", "an underground cavern inside a building, reached by a noodly cave")},
     "gc-r5-enclosure": {
@@ -315,8 +330,15 @@ EXPECTED = {
         "Large hideout": ("fine", "a larger version of the hideout"),
         "Opening": ("fine", "a large opening in a mountain side"),
     },
-    "gc-sandcaster": {"The Cistern": ("fault", "really buried, though a ramp leads in and one out")},
-    "gc-r5-woolroom": {"lime": ("fine", "underground in an enclosure with two large entries, 14 and 9 wide")},
+    "gc-sandcaster": {
+        "The Cistern": ("fault", "really buried, though a ramp leads in and one out"),
+        "The Beacon": ("open", "on open ground, not judged"),
+    },
+    "map-hybrid-r5": {
+        "Monument": ("open", "the lane monument in the lowland, not judged"),
+        "wool-red": ("fine", "underground in an enclosure with two large entries, 14 and 9 wide"),
+        "wool-blue": ("fine", "as red"),
+    },
     "gc-frostvault": {"cyan": ("fault", "fully buried")},
     "gc-haiku-rush": {
         "orange": ("fault", "open land, reachable from several sides; impossible to defend"),

@@ -42,7 +42,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
 | `ctw/gc_frostvault` | `gc-frostvault` | `specs/gc-frostvault` |
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
-| `ctw/gc_map_hybrid_r5_wool_room` | `gc-r5-woolroom` | `specs/gc-r5-woolroom` |
 | `ctw/gc_mootgate` | `gc-mootgate` | `specs/gc-mootgate` |
 | `ctw/gc_thornfell` | `gc-thornfell` | `specs/gc-thornfell` |
 | `ctw/grok_ridge` | `grok-ridge` | `specs/archive/grok-ridge` |
