@@ -7,8 +7,13 @@ sends are the ones the script writes now.
 
 ```bash
 python3 tools/drive.py specs/<slug> "<Map Name>" [--slug <slug>] [--note "<what this pass is>"]
-                       [--after <change>] [--discard <change>,...] [--dry]
+                       [--after <change>] [--discard <change>,...] [--dry] [--override] [--out <worlddir>]
 ```
+
+**`--override` exports a board its rules refuse, and the world lands in `out/override/<slug>/`.** The studio
+answers every refusal as one `EX10` complaint and writes the world anyway, so a faulty board can be measured in
+it. `--out` names another folder; the world never goes to `maps/` or into `maps/INDEX.md`, since `maps/` is what a
+server is handed, and its provenance sidecar stays beside it rather than beside the spec.
 
 `PGM_STUDIO_TOKEN`, where it is set, is sent as `Authorization: Bearer` on every request, and only over https
 or to this machine (`studio_token.py`). In a cloud session it is not set: the environment's API credential for

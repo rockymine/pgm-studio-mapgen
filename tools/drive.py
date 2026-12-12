@@ -2,7 +2,7 @@
 """Drive a board's spec through the pgm-studio API to an exported world, and say what the pipeline said on
 the way.
 
-    tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world]
+    tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--override]
                    [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
 
 **A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
@@ -154,6 +154,13 @@ each one by its route — so a board's old `renders/` folder is cleared when it 
 under its map's name and game mode (`tools/worlds.py`); `--world <name>` names the folder where that name is
 another board's. `--out` writes somewhere else instead, and `--no-world` writes no world. The provenance sidecar
 lands beside the documents.
+
+**`--override` exports a board its rules refuse.** The studio writes the world and its `map.xml` regardless, and
+answers every refusal as a complaint behind one `EX10`, so a faulty board can still be measured in its world.
+
+**An overridden world never lands in `maps/`.** It goes to `out/override/<slug>/` unless `--out` names a folder, is
+not added to `maps/INDEX.md`, and keeps its provenance sidecar beside it, because `maps/` is what a server is
+handed and the spec's documents describe the board a clean export writes.
 """
 import json, re, sys, io, time, zipfile, urllib.request, urllib.error, urllib.parse, os, shutil, subprocess
 import studio_token
@@ -340,6 +347,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Where the report a run reads back is written: under `out/`, which is not committed, because the report is the
 # studio's to draw again from any change and a copy here would be a second, stale one.
 REPORTS = os.path.join(ROOT, "out", "reports")
+# Where an `--override` export lands when `--out` names nowhere: a world its rules refuse is not one a server is
+# handed, so it stays out of `maps/` and out of the index.
+OVERRIDDEN = os.path.join(ROOT, "out", "override")
 # The readings short enough to print whole after a store; the rest are in the report file.
 PRINTED = ("findings", "declines", "preflight", "coverage")
 # The picture a board keeps, in pixels: wide enough to read a board's length at a glance.
@@ -509,9 +519,10 @@ def main():
 
     if "--no-world" not in sys.argv:
         print("== the world")
-        _, zip_bytes = call("GET", f"/map/{slug}/export", raw=True)
+        overriding = "--override" in sys.argv
+        _, zip_bytes = call("GET", f"/map/{slug}/export{'?override=true' if overriding else ''}", raw=True)
         if not out:
-            out = home(slug, zip_bytes, option("--world"))
+            out = os.path.join(OVERRIDDEN, slug) if overriding else home(slug, zip_bytes, option("--world"))
         if os.path.isdir(out):
             shutil.rmtree(out)          # never export over a region dir that was not cleared
         os.makedirs(out)
@@ -529,7 +540,10 @@ def main():
         # The provenance sidecar is a read-back aid — which pass claimed which column — so it travels with
         # the documents rather than with the world a server is handed.
         recorded = os.path.join(out, "region", "provenance.json")
-        if os.path.exists(recorded):
+        if os.path.exists(recorded) and overriding:
+            shutil.move(recorded, os.path.join(out, "provenance.json"))
+            print(f"    provenance -> {out}/provenance.json")
+        elif os.path.exists(recorded):
             shutil.move(recorded, os.path.join(specdir, "provenance.json"))
             print(f"    provenance -> {specdir}/provenance.json")
         picture(slug, specdir, base)
