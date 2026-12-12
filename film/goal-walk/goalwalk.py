@@ -4,11 +4,12 @@ along the same walk, with the moment the goal comes into sight marked and the go
 
     PGM_STUDIO_API=http://localhost:<port>/api film/goal-walk/goalwalk.py film/goal-walk/videos/<name>.json [--out DIR]
 
-Every number comes from the studio: the walk and what each of its locations sees from
-`GET /map/{slug}/goals?steps=1`, the checks a goal raised from `GET /map/{slug}/preflight`, what each check means
-from `GET /rules`, and every picture from `GET /map/{slug}/render/eye`. This script only frames, draws the
-overlays and joins the pictures with ffmpeg. The video file states which boards to film; README.md beside it says
-how one is written.
+Every number comes from the studio: the walk, how far along it each location is and what each sees from
+`GET /map/{slug}/goals?steps=1`, its pillars and drops from `GET /map/{slug}/walk`, the checks a goal raised and the
+range each is held to from `GET /map/{slug}/preflight`, what each check means from `GET /rules`, and every picture
+from `GET /map/{slug}/render/eye`. This script only frames, draws the overlays and joins the pictures with ffmpeg.
+The studio is the one `tools/drive.py` resolves and signs in to. The video file states which boards to film;
+README.md beside it says how one is written.
 """
 import json
 import math
@@ -17,12 +18,13 @@ import shutil
 import subprocess
 import sys
 import urllib.parse
-import urllib.request
 from io import BytesIO
 
 from PIL import Image, ImageDraw, ImageFont
 
-API = os.environ.get("PGM_STUDIO_API", "http://localhost:7894/api").rstrip("/")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+import drive  # noqa: E402
+
 W, H = 1280, 720
 FPS = 30                # the film's frame rate
 EYE_FPS = 15            # pictures of the eye per second of film; each is shown twice
@@ -46,9 +48,32 @@ def font(size, weight="Regular"):
 # ---------------------------------------------------------------- the studio
 
 def get(path, raw=False):
-    with urllib.request.urlopen(API + path, timeout=300) as response:
-        body = response.read()
-    return body if raw else json.loads(body)
+    """One read of the studio, through `drive`'s request layer: found by `GET /api/health`, signed by
+    `studio_token`, and asked again after a 429's `Retry-After`."""
+    status, payload, _ = drive._exchange("GET", path, None)
+    if status >= 300:
+        raise SystemExit(f"GET {path}: {status} {payload[:600]}")
+    return payload if raw else json.loads(payload)
+
+
+_rules = None
+_preflights = {}
+
+
+def rule(rule_id):
+    """The rule as `GET /rules` answers it, or None where the studio has no such rule; the catalogue is
+    read once a run."""
+    global _rules
+    if _rules is None:
+        _rules = {entry["rule"]: entry for entry in get("/rules")}
+    return _rules.get(rule_id)
+
+
+def preflight(slug):
+    """The board's preflight findings, read once a board."""
+    if slug not in _preflights:
+        _preflights[slug] = get(f"/map/{slug}/preflight")["findings"]
+    return _preflights[slug]
 
 
 def eye_picture(slug, camera, width=W, height=H):
@@ -71,22 +96,45 @@ def read_goal(segment, aim):
         if not steps:
             raise SystemExit(f"{segment['goal']} has no walk to open sky")
         return goal, {"team": goal["owner"], "attacks": False, "length": goal["skyWalk"], "steps": steps,
-                      "seenAhead": None, "seenTurningRound": None}
+                      "seenAhead": None, "seenTurningRound": None, "sky": True}
     journeys = goal["journeys"]
     journey = next((j for j in journeys if j["team"] == segment.get("team")), None) \
         or next(j for j in journeys if j["attacks"] == (kind == "attack"))
     return goal, journey
 
 
+def measured_here(goal, rule_id):
+    """The number the goals read states for `goal` under `rule_id`, the one a finding of that rule measures."""
+    attacker = next((j for j in goal["journeys"] if j["attacks"]), None)
+    return {"OB40": goal["skyWalk"], "WL24": goal["skyWalk"], "OB41": goal["seenFrom"],
+            "OB42": None if attacker is None else (attacker["seenAhead"] if attacker["seenAhead"] is not None else 1),
+            "WL23": sum(1 for face in goal.get("faces") or [] if face["onVoid"])}.get(rule_id)
+
+
 def read_findings(segment, goal):
-    slug = segment["slug"]
-    box = goal["box"]
-    named = f"({box[0]}, {box[1]}, {box[2]})"
-    rules = GOAL_RULES.get(goal["kind"], [])
-    raised = [f for f in get(f"/map/{slug}/preflight")["findings"]
-              if f["rule"] in rules and named in f["message"]]
-    means = {r: get(f"/rules?rule={r}")[0]["means"] for r in rules}
-    return raised, means
+    """The findings raised on `goal`, and what each of its kind's rules means. A finding is the goal's when its
+    `subjects` name the goal and its `measured` value is the one the goals read states for it, which tells two
+    mirrored goals of one name apart wherever their numbers differ."""
+    rules = [r for r in GOAL_RULES.get(goal["kind"], []) if rule(r)]
+
+    def ours(finding):
+        if goal["name"] not in (finding.get("subjects") or []):
+            return False
+        value = (finding.get("measured") or {}).get("value")
+        here = measured_here(goal, finding["rule"])
+        return value is None or here is None or abs(value - here) < 1e-3
+
+    raised = [f for f in preflight(segment["slug"]) if f["rule"] in rules and ours(f)]
+    return raised, {r: rule(r)["means"] for r in rules}
+
+
+def held_to(slug, rule_id):
+    """The range a rule holds its number to, `(low, high)`, from any finding of it on the board; the studio
+    states a rule's range on the findings it raises and nowhere else, so a board raising none has no range."""
+    for finding in preflight(slug):
+        if finding["rule"] == rule_id and finding.get("measured"):
+            return finding["measured"].get("low"), finding["measured"].get("high")
+    return None
 
 
 # ---------------------------------------------------------------- the camera
@@ -136,14 +184,32 @@ def overhead(points, ground):
 
 # ---------------------------------------------------------------- the walk
 
+def block_span(first, last):
+    """Where the blocks `first..last` stand in space: from `first` to one past `last`. PGM counts a block by its
+    centre, so block n fills n to n + 1 and is tested at n + 0.5; a region's `max` is one past its last block.
+    The goals read states its boxes and locations as blocks and serves no edge or centre, so this is the one
+    place a block becomes a coordinate."""
+    return first, last + 1
+
+
+def centre(block):
+    low, high = block_span(block, block)
+    return (low + high) / 2
+
+
+def place_of(step):
+    """Where the player stands at a location of a walk, as block `(x, y, z)`, the feet in block y."""
+    x, y, z = step["at"]
+    return x, y, z
+
+
 class Walk:
-    def __init__(self, steps):
+    def __init__(self, steps, length):
         self.steps = steps
-        self.points = [(s["at"][0] + 0.5, s["at"][1], s["at"][2] + 0.5) for s in steps]
-        self.dist = [0.0]
-        for a, b in zip(self.points, self.points[1:]):
-            self.dist.append(self.dist[-1] + math.hypot(b[0] - a[0], b[2] - a[2]))
-        self.length = self.dist[-1]
+        self.places = [place_of(s) for s in steps]
+        self.points = [(centre(x), y, centre(z)) for x, y, z in self.places]
+        self.length = float(length)
+        self.dist = [s["along"] * self.length for s in steps]
         n = len(steps)
         # stairs are smoothed; a pillar or a drop is not, so the eye never passes through what it climbs past
         self.feet = []
@@ -247,14 +313,19 @@ def trail(draw, walk, upto, to_pixel, width=5, edge=None):
             draw.line((a[0], a[1], b[0], b[1]), fill=colour, width=width)
 
 
-def goal_middle(goal):
+def goal_spans(goal):
+    """The goal's box in space, one `(low, high)` per axis."""
     b = goal["box"]
-    return ((b[0] + b[3] + 1) / 2, (b[1] + b[4] + 1) / 2, (b[2] + b[5] + 1) / 2)
+    return [block_span(b[axis], b[axis + 3]) for axis in range(3)]
+
+
+def goal_middle(goal):
+    return tuple((low + high) / 2 for low, high in goal_spans(goal))
 
 
 def box_corners(goal):
-    b = goal["box"]
-    return [(x, y, z) for x in (b[0], b[3] + 1) for y in (b[1], b[4] + 1) for z in (b[2], b[5] + 1)]
+    xs, ys, zs = goal_spans(goal)
+    return [(x, y, z) for x in xs for y in ys for z in zs]
 
 
 def mark_goal_overhead(draw, goal, to_pixel, label):
@@ -307,13 +378,17 @@ HALF_Y = 150
 
 
 class Way:
-    """One walk to the goal: the journey the goals read answers for one aim."""
+    """One walk to the goal: the journey the goals read answers for one aim, and the steps along it that the
+    walk read names as more than a plain walk, keyed by the cell they land on."""
 
     def __init__(self, segment, aim):
         self.aim = aim
         self.goal, self.journey = read_goal(segment, aim)
-        self.walk = Walk(self.journey["steps"])
+        self.walk = Walk(self.journey["steps"], self.journey["length"])
         self.title, self.edge = AIMS[aim]
+        (fx, fy, fz), (tx, ty, tz) = self.walk.places[0], self.walk.places[-1]
+        moves = get(f"/map/{segment['slug']}/walk?from={fx},{fz},{fy}&to={tx},{tz},{ty}&aim={aim}")
+        self.moves = {(step["x"], step["z"]): step for step in moves.get("steps", [])}
 
 
 class Segment:
@@ -343,7 +418,8 @@ class Segment:
         self.split = None
         if len(self.ways) > 1:
             a, b = self.ways[0].walk.steps, self.ways[1].walk.steps
-            same = next((i for i in range(min(len(a), len(b))) if a[i]["at"] != b[i]["at"]), min(len(a), len(b)))
+            same = next((i for i in range(min(len(a), len(b))) if place_of(a[i]) != place_of(b[i])),
+                        min(len(a), len(b)))
             if same < max(len(a), len(b)):
                 self.split = self.walk.dist[max(same - 1, 0)]
 
@@ -505,7 +581,7 @@ class Segment:
         text_box(draw, (x0 + 20, 70), status, size=22, weight="Bold", back=colour, alpha=235, pad=7)
         sky = "under a roof" if step["roofed"] else "open sky"
         text_box(draw, (x0 + 20, 112), sky, size=18, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190), pad=6)
-        if move := move_of(way.walk, i):
+        if move := move_of(way, i):
             text_box(draw, (x0 + 160, 112), move, size=18, weight="Bold", back=(150, 90, 20), pad=6)
         self.bar(draw, way.walk, s, x0 + 30, x0 + HALF_W - 30, HALF_Y + HALF_H + 50)
 
@@ -526,8 +602,8 @@ class Segment:
                     for a, b in (((box[0], box[1]), (box[2], box[1])), ((box[2], box[1]), (box[2], box[3])),
                                  ((box[2], box[3]), (box[0], box[3])), ((box[0], box[3]), (box[0], box[1]))):
                         dashed(draw, a, b, colour + (230,), 3, dash=8)
-                distance = math.dist(goal_middle(self.goal), camera[:3])
-                words = f"{self.label}  {distance:.0f} blocks" + ("" if step["seenTurningRound"] else "  (behind blocks)")
+                to_go = (1 - step["along"]) * self.journey["length"]
+                words = f"{self.label}  {to_go:.0f} blocks of way" + ("" if step["seenTurningRound"] else "  (behind blocks)")
                 floor = y0 + (24 if small else 190)
                 text_box(draw, ((box[0] + box[2]) / 2, max(box[1] - 10, floor)), words, size=16 if small else 18,
                          anchor="md", pad=5)
@@ -549,10 +625,12 @@ class Segment:
             a = left + (right - left) * walk.dist[j - 1] / max(walk.length, 1)
             b = left + (right - left) * walk.dist[j] / max(walk.length, 1)
             draw.rectangle((a, bar_y - 6, b + 1, bar_y + 6), fill=state_colour(walk.steps[j]) + (255,))
-        if self.goal["kind"] != "wool room" and self.kind == "attack":
-            limit = left + (right - left) * 0.6
+        late = held_to(self.slug, "OB42") if self.goal["kind"] != "wool room" and self.kind == "attack" else None
+        if late and late[1] is not None:
+            limit = left + (right - left) * late[1]
             draw.line((limit, bar_y - 16, limit, bar_y + 16), fill=(255, 255, 255, 255), width=3)
-            draw.text((limit, bar_y - 18), "60 %: OB42's limit", font=font(15, "Medium"), fill=INK, anchor="md")
+            draw.text((limit, bar_y - 18), f"{round(late[1] * 100)} %: OB42's limit", font=font(15, "Medium"),
+                      fill=INK, anchor="md")
         cursor = left + (right - left) * share
         draw.polygon([(cursor, bar_y + 8), (cursor - 8, bar_y + 22), (cursor + 8, bar_y + 22)], fill=(255, 255, 255, 255))
         draw.text((left, bar_y - 18), f"{s:.0f} / {walk.length:.0f} blocks", font=font(15, "Medium"), fill=INK, anchor="ld")
@@ -565,7 +643,7 @@ class Segment:
         text_box(draw, (24, 78), status, size=30, weight="Bold", back=colour, alpha=235)
         sky = "under a roof" if step["roofed"] else "open sky"
         text_box(draw, (24, 136), sky, size=22, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190))
-        if move := move_of(walk, i):
+        if move := move_of(self.ways[0], i):
             text_box(draw, (200, 136), move, size=22, weight="Bold", back=(150, 90, 20))
 
         # the minimap, top right
@@ -603,34 +681,35 @@ class Segment:
         pct = lambda v: "never" if v is None else f"{round(v * 100)} %"
         if goal["kind"] == "wool room":
             faces = sum(1 for f in goal.get("faces") or [] if f["onVoid"])
-            rows.append(("WL24", "walk to open sky", "none" if goal["skyWalk"] is None else f"{goal['skyWalk']} blocks",
-                         "at most 20, or roofed by an enclosure"))
-            rows.append(("WL23", "faces on the void", f"{faces} of 4", "at least 2"))
+            rows.append(("WL24", "walk to open sky", "none" if goal["skyWalk"] is None else f"{goal['skyWalk']} blocks"))
+            rows.append(("WL23", "faces on the void", f"{faces} of 4"))
         else:
             roofed = goal["roof"] is not None
-            rows.append(("OB40", "walk to open sky", "none" if goal["skyWalk"] is None else f"{goal['skyWalk']} blocks",
-                         "at most 20"))
-            rows.append(("OB41", "seen from the ground around", pct(goal["seenFrom"]), "at least 15 %"))
+            rows.append(("OB40", "walk to open sky", "none" if goal["skyWalk"] is None else f"{goal['skyWalk']} blocks"))
+            rows.append(("OB41", "seen from the ground around", pct(goal["seenFrom"])))
             attacker = next((j for j in goal["journeys"] if j["attacks"]), journey)
-            rows.append(("OB42", f"{attacker['team'].replace('-team', '')} first sees it ahead", pct(attacker["seenAhead"]),
-                         "by 60 % of the walk"))
-            rows.append(("OB43", "roof and ways in", f"{'roofed' if roofed else 'open'}, {len(goal['ways'])} in",
-                         "open sky, or two ways in"))
+            rows.append(("OB42", f"{attacker['team'].replace('-team', '')} first sees it ahead", pct(attacker["seenAhead"])))
+            rows.append(("OB43", "roof and ways in", f"{'roofed' if roofed else 'open'}, {len(goal['ways'])} in"))
         y = 150
         draw.text((80, y), "check", font=font(22, "SemiBold"), fill=(150, 155, 170))
         draw.text((200, y), "what is measured", font=font(22, "SemiBold"), fill=(150, 155, 170))
-        draw.text((560, y), "here", font=font(22, "SemiBold"), fill=(150, 155, 170))
-        draw.text((800, y), "fine when", font=font(22, "SemiBold"), fill=(150, 155, 170))
+        draw.text((520, y), "here", font=font(22, "SemiBold"), fill=(150, 155, 170))
+        draw.text((700, y), "raised when", font=font(22, "SemiBold"), fill=(150, 155, 170))
         y += 44
-        for rule, what, value, limit in rows:
+        means = font(17, "Regular")
+        for rule, what, value in rows:
+            if rule not in self.means:
+                continue
             hit = rule in raised
             colour = HIDDEN if hit else SEEN
             draw.rounded_rectangle((70, y - 6, 180, y + 34), radius=6, fill=colour + (255,))
             draw.text((125, y + 14), rule, font=font(22, "Bold"), fill=(255, 255, 255), anchor="mm")
             draw.text((200, y), what, font=font(24, "Regular"), fill=INK)
-            draw.text((560, y), value, font=font(24, "Bold"), fill=colour)
-            draw.text((800, y), limit, font=font(20, "Regular"), fill=(200, 204, 214))
-            y += 56
+            draw.text((520, y), value, font=font(24, "Bold"), fill=colour)
+            lines = wrap(self.means[rule], means, W - 760)
+            for n, line in enumerate(lines):
+                draw.text((700, y + 22 * n), line, font=means, fill=(200, 204, 214))
+            y += max(56, 22 * len(lines) + 14)
         for way in self.ways[1:]:
             j = way.journey
             words = (f"Out to open sky by {way.title}: {j['length']} blocks." if self.kind == "sky" else
@@ -641,11 +720,6 @@ class Segment:
         if raised:
             draw.text((80, y), "Raised: " + ", ".join(sorted(raised)), font=font(28, "Bold"), fill=HIDDEN)
             y += 46
-            for rule in sorted(raised):
-                for line in wrap(f"{rule}: {self.means[rule]}", font(19, "Regular"), W - 160):
-                    draw.text((80, y), line, font=font(19, "Regular"), fill=INK)
-                    y += 26
-                y += 4
         else:
             draw.text((80, y), "Nothing raised.", font=font(28, "Bold"), fill=SEEN)
             y += 46
@@ -658,14 +732,13 @@ class Segment:
             emit(image)
 
 
-def move_of(walk, i, reach=3):
-    """The pillar or drop the walk makes within `reach` locations of `i`, as words, or None."""
-    for j in range(max(1, i - reach), min(len(walk.points), i + reach + 1)):
-        rise = walk.steps[j]["at"][1] - walk.steps[j - 1]["at"][1]
-        if rise > 2:
-            return f"builds up {rise - 1} blocks to climb {rise}"
-        if rise < -3:
-            return f"drops {-rise} blocks"
+def move_of(way, i, reach=3):
+    """The step within `reach` locations of `i` that the walk read names as more than a plain walk, in its
+    own word and rise, or None."""
+    places = way.walk.places
+    for j in range(max(1, i - reach), min(len(places), i + reach + 1)):
+        if (step := way.moves.get((places[j][0], places[j][2]))) is not None:
+            return f"{step['word']}, {abs(step['rise'])} {'up' if step['rise'] > 0 else 'down'}"
     return None
 
 
