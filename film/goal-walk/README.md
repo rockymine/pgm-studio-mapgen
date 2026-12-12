@@ -6,14 +6,23 @@ A goal walk is a short film of the way a team walks to a goal, cut so the goal c
 ## What a film shows
 
 **Each goal is a title card, a walk from above, the same walk by eye, and a card of what the checks measured.** The
-walk is one the goal checks take, as `GET /map/{slug}/goals?steps=1` lists it: a team's way from its spawn to the
+walk is one the goal checks take, as `GET /map/{slug}/goals?stations=1` lists it: a team's way from its spawn to the
 location beside the goal, or the way from that location out to the nearest open sky, which OB40 measures.
 
-**Two kinds of walk can be filmed side by side.** The goal checks judge the shortest way, which builds up a pillar
-or drops off a wall wherever that is shorter; `aim=reach` asks the same read for the way placing the fewest blocks.
-From above both trails are drawn, edged white and blue, and by eye the picture splits in two where the walks part.
-A pillar or a drop is named on the picture as it happens, in the word and rise `GET /map/{slug}/walk` gives that
-step.
+**Two kinds of walk can be filmed side by side.** The goal checks judge the way placing the fewest blocks, which the
+read answers for `aim=reach` and a film follows by default; `aim=travel` is the shortest way, building up a pillar or
+dropping off a wall wherever that is shorter. From above both trails are drawn, edged blue and white, and by eye the
+picture splits in two where the walks part. A pillar or a drop is named on the picture as it happens, in the word
+and rise `GET /map/{slug}/walk` gives that step.
+
+**The grade of the way runs under the timeline.** Each location's `grade` is the studio's, the degrees from level of
+the way ahead over the stretch the studio grades by. The strip under the sight bar is grey where the way is level, yellow to red up to 45
+degrees and blue where it falls, and the picture names the grade where the player stands. From above the way's
+steepest climb is ringed with its degrees once the player reaches it, and the last card names where it lies.
+
+**A climb of 30 degrees or more is also shown from the side.** The stretch is the one the goals read names as the
+way's steepest climb, its `climb` from `from` to `to`, seen once from each side with the player climbing it and its grade
+beside it, because a stair cut into the far face is hidden from the near one.
 
 **The walk is coloured by what a player standing on it sees of the goal.** Green is seen ahead, an eye facing the way
 it walks sees the goal. Amber is seen turning round, only an eye looking in any direction does. Red is hidden, and a
@@ -34,9 +43,9 @@ the range an OB42 finding on the board is held to, so it stands where the check 
 no mark, since the studio states a rule's range on its findings alone.
 
 **The last card lists each check for the goal's kind with its number, what raises it and whether it raised.** A
-monument or core is judged by OB40 to OB43, a wool room by WL23 and WL24, and a rule the studio does not list is
-left out. What raised is read from `GET /map/{slug}/preflight`, a finding being the goal's where its `subjects` name
-the goal and its `measured` value is the goal's own. What raises each rule is its sentence from `GET /rules`.
+monument or core is judged by OB40 to OB42, and by OB43 where the studio still serves it, a wool room by WL23 and
+WL24. What raised is read from `GET /map/{slug}/preflight`, a finding being the goal's where its `subjects` name the
+goal and its `measured` value is the goal's own. What raises each rule is its sentence from `GET /rules`.
 
 ## Making one
 
@@ -64,10 +73,11 @@ a 250 block walk at 8 blocks a second is about 470 pictures. `--keep` keeps the 
 |---|---|
 | `title`, `intro` | the opening card: a title and its lines |
 | `speed` | blocks of walk a second of film; 5.6 is a sprinting player |
+| `aim`, `segments[].aim` | the walk filmed, `reach` (the default) or `travel` or `comfort` |
 | `segments[].slug`, `goal` | the board and the goal's name as the goals read names it |
 | `segments[].walk` | `attack` (the default), `defend`, or `sky`, the walk out to open sky |
 | `segments[].team` | the team whose walk is filmed; absent takes the first team of the kind `walk` names |
-| `compare`, `segments[].compare` | a second aim to film beside the shortest way, `reach` or `comfort` |
+| `compare`, `segments[].compare` | a second aim to film beside the first |
 | `segments[].label`, `board`, `intro` | how the goal and its board are named on screen, and the title card's lines |
 | `segments[].verdict` | the author's ruling, `fine` or `fault`; the last card says whether the checks agree |
 | `segments[].notes` | captions, each shown from `from` to `to`, as shares of the walk |

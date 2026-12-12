@@ -1,0 +1,37 @@
+{
+  "title": "map-hybrid-r5 on its own spec",
+  "intro": [
+    "map-hybrid-r5 built on the studio as it stands. Blue walks to red's",
+    "monument and to red's wool room; both are fine by the author's verdict.",
+    "The way placing the fewest blocks, with the shortest way beside it; the grade runs under the timeline."
+  ],
+  "speed": 8,
+  "aim": "reach",
+  "compare": "travel",
+  "segments": [
+    {
+      "board": "map-hybrid-r5, red's monument",
+      "slug": "map-hybrid-r5",
+      "goal": "Monument",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the monument",
+      "verdict": "fine",
+      "intro": [
+        "Blue's way to red's monument."
+      ]
+    },
+    {
+      "board": "map-hybrid-r5, red's wool room",
+      "slug": "map-hybrid-r5",
+      "goal": "wool-red",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the wool room",
+      "verdict": "fine",
+      "intro": [
+        "Blue's way to red's wool room."
+      ]
+    }
+  ]
+}

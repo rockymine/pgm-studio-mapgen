@@ -1,0 +1,57 @@
+{
+  "title": "Hollowcrown: the way up to the Eyrie",
+  "intro": [
+    "The Eyrie stands on a cliff top, and from the spawn the wall below it",
+    "looks steeper than 45 degrees. This film follows the way placing",
+    "the fewest blocks, which the goal checks judge, and shows its grade",
+    "under the timeline: grey level, yellow to red up to 45 degrees, blue down.",
+    "The shortest way, building up where that is shorter, is drawn beside it."
+  ],
+  "speed": 7,
+  "aim": "reach",
+  "compare": "travel",
+  "segments": [
+    {
+      "board": "gc-hollowcrown, Hollowcrown's red Eyrie",
+      "slug": "gc-hollowcrown",
+      "goal": "The Eyrie",
+      "team": "red-team",
+      "walk": "defend",
+      "label": "the Eyrie",
+      "verdict": "fault",
+      "intro": [
+        "Red's own way from its spawn up to the Eyrie it defends.",
+        "82 blocks; the last stretch climbs 45 degrees over 8 blocks."
+      ],
+      "notes": [
+        {"from": 0.75, "to": 0.95, "text": [
+          "The climb: one block up a step, round the cliff's edge,",
+          "8 blocks up over 8 blocks of way. No pillar, no ladder."]}
+      ]
+    },
+    {
+      "board": "gc-hollowcrown, Hollowcrown's red Eyrie",
+      "slug": "gc-hollowcrown",
+      "goal": "The Eyrie",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the Eyrie",
+      "verdict": "fault",
+      "intro": [
+        "Blue's way in from its spawn, 221 blocks: down into the hollow,",
+        "then up the cliff to the Eyrie. OB42 wants it seen ahead by 60 %."
+      ],
+      "notes": [
+        {"from": 0.04, "to": 0.3, "text": [
+          "Down from the spawn into the hollow: the blue on the strip",
+          "is the way falling, up to 60 degrees over 8 blocks."]},
+        {"from": 0.72, "to": 0.9, "text": [
+          "Up the wall: 29 blocks up from (-40, 59, -36) to (-49, 88, -62),",
+          "a step up for every block of way, 40 to 45 degrees all along."]},
+        {"from": 0.9, "to": 1.01, "text": [
+          "The last switchback up the Eyrie's tower, 45 degrees again,",
+          "to the ledge beside the monument."]}
+      ]
+    }
+  ]
+}

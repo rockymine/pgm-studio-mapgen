@@ -1,0 +1,38 @@
+{
+  "title": "map-hybrid, rebuilt whole",
+  "intro": [
+    "map-hybrid restated whole from its round-4 board: the noodly cave,",
+    "the buried wool room and the hall. Blue walks to red's hall monument",
+    "and to red's wool room.",
+    "The way placing the fewest blocks, with the shortest way beside it; the grade runs under the timeline."
+  ],
+  "speed": 8,
+  "aim": "reach",
+  "compare": "travel",
+  "segments": [
+    {
+      "board": "gc-map-hybrid, the hall",
+      "slug": "gc-map-hybrid",
+      "goal": "In the hall",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the hall monument",
+      "verdict": "fault",
+      "intro": [
+        "Blue's way to the monument in the hall. OB41 and OB42 raise."
+      ]
+    },
+    {
+      "board": "gc-map-hybrid, the wool room",
+      "slug": "gc-map-hybrid",
+      "goal": "wool-red",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the wool room",
+      "verdict": "fault",
+      "intro": [
+        "Blue's way to red's wool room. WL24 raises: 38 blocks to open sky."
+      ]
+    }
+  ]
+}

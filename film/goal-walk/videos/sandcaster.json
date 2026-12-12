@@ -8,7 +8,7 @@
     "way in, the shortest (white) beside the one placing the fewest blocks (blue)."
   ],
   "speed": 6,
-  "compare": "reach",
+  "compare": "travel",
   "segments": [
     {
       "board": "gc-sandcaster, Sandcaster II's Cistern",
@@ -64,5 +64,6 @@
         "No check judges this walk; it is shown for comparison."
       ]
     }
-  ]
+  ],
+  "aim": "reach"
 }
