@@ -44,14 +44,16 @@ and the studio writes one spawn point a team (`red-spawn-point`), so a second is
 **Frostvault is pgmvox's bunker block for block.** `specs/gc-frostvault` runs pgmvox's `plan.bunker.draw` and
 `built.bunker.lay` into a world that records each block, then states every column's solid runs as layers of
 rectangles in five materials: rock, the deck, the glass case, the screen and the end stone capsule. 1,449,118
-blocks become 1,072 rectangles on five layers, the wool room decks on a layer of their own so each room is seated
+blocks become 1,060 rectangles on five layers, the wool room decks on a layer of their own so each room is seated
 on its floor.
 
-**Each capsule is its wool room's seal.** The spec states every capsule as a laid destroyable of end stone,
-owned by the room's team and marked `seal`, so the board is mixed ctw and dtm and the built walk passes the capsule
+**Each capsule is its wool room's seal.** The spec leaves the capsules out of its layers and states each as a
+grounded `block` destroyable of end stone the stamper places, owned by the room's team and marked `seal`, so the board is mixed ctw and dtm and the built walk passes the capsule
 to the wool. Measured before the seals were stated, every wool room was sealed behind solid end stone and `EX1`
 refused, 4 objectives that cannot be walked to; no world is committed until the board is rebuilt on a studio that
-reads `laid` and `seal`. Coldstore opens its room at 90% with TNT alone, which the intent cannot state yet.
+reads `block`, `grounded` and `seal`.
+
+**The seals' completion is written into map.xml by hand.** Coldstore opens a room at 90%, which the intent does not state.
 
 **Haiku CTW Rush is restated from its archived plan.** Its seven pieces are cells of 5 under a half turn, each a
 rectangle standing to its surface, with the wool and the spawn where the plan placed them.
