@@ -1,0 +1,37 @@
+{
+ "mapTheme": "land",
+ "themes": {
+  "land": {
+   "rimEdges": "drop",
+   "wallOnTerrainFaces": true,
+   "surface": {
+    "material": {"kind": "banded", "axis": "slope", "stack": {"ending": "hold", "bands": [
+     {"material": {"kind": "solid", "id": 2, "data": 0}, "thickness": 35},
+     {"material": {"kind": "solid", "id": 3, "data": 1}, "thickness": 15},
+     {"material": {"kind": "solid", "id": 1, "data": 0}, "thickness": 45}]}},
+    "depth": 1, "enabled": true},
+   "rim": {
+    "material": {"kind": "banded", "axis": "slope", "stack": {"ending": "hold", "bands": [
+     {"material": {"kind": "solid", "id": 2, "data": 0}, "thickness": 35},
+     {"material": {"kind": "solid", "id": 3, "data": 1}, "thickness": 15},
+     {"material": {"kind": "solid", "id": 1, "data": 0}, "thickness": 45}]}},
+    "depth": 1, "enabled": true},
+   "wallEnabled": true,
+   "wall": {"kind": "solid", "id": 1, "data": 0},
+   "fill": {"kind": "solid", "id": 1, "data": 0},
+   "snow": {"above": 35}
+  },
+  "lining": {
+   "rimEdges": "void",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "surface": {"material": {"kind": "solid", "id": 1, "data": 6}, "depth": 1, "enabled": true},
+   "rim": {"material": {"kind": "solid", "id": 1, "data": 6}, "depth": 1, "enabled": true},
+   "fill": {"kind": "solid", "id": 1, "data": 0},
+   "wall": {"kind": "banded", "axis": "height", "from": 18, "beyond": {"kind": "solid", "id": 1, "data": 0},
+            "stack": {"ending": "handOver", "bands": [
+             {"material": {"kind": "teamTint", "blockId": 159, "neutral": {"kind": "solid", "id": 159, "data": 8}},
+              "thickness": 1}]}}
+  }
+ }
+}

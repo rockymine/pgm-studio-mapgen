@@ -136,17 +136,6 @@ def ironhold():
                                            monument("House at the lane end", 74, 33)]))
 
 
-def hybrid_shelter():
-    """map-hybrid's hall at (27, 68), whose image is the shelter at (-27, -67): a room 12 long, 9 deep and 7 high
-    half inside the east ridge, its roof under 3 of cover, one doorway 3 wide in its open front."""
-    ridge = [box("ridge-south", 12, 48, 40, 55, GROUND_Y, 14), box("ridge-north", 12, 67, 40, 74, GROUND_Y, 14),
-             box("ridge-back", 23, 55, 40, 67, GROUND_Y, 14), box("hall-roof", 13, 55, 23, 67, GROUND_Y + 7, 7),
-             box("front-south", 12, 55, 13, 60, GROUND_Y, 14), box("front-north", 12, 63, 13, 67, GROUND_Y, 14),
-             box("front-lintel", 12, 60, 13, 63, GROUND_Y + 3, 11)]
-    return (layout([LAND], [layer("ridge", ridge)]),
-            intent("GC map-hybrid shelter", SPAWNS, [monument("The shelter", 18, 61)]))
-
-
 def hollowcrown():
     """Hollowcrown's Hall of Echoes: a monument in a hall 18 across and 9 high under a hill, reached by a winding
     cave. A carved chamber keeps the hill's blocks under a monument, which the stamp holds, so the hall is stated as
@@ -204,18 +193,6 @@ def sandcaster():
             intent("GC Sandcaster II", SPAWNS, [monument("The Cistern", 0, 46, "enclosure cistern", floor_y)]))
 
 
-def hybrid_woolroom():
-    """map-hybrid's wool room: in the board's corner with its back and side on the void, buried under the west
-    mountain, reached only by a winding cave of about 60 blocks."""
-    hill = [box("hill-west", -20, 74, 29, 120, GROUND_Y, 8), box("hill-south", 29, 74, 40, 105, GROUND_Y, 8),
-            box("hill-roof", -20, 74, 40, 120, GROUND_Y + 8, 4)]
-    cave = tunnel("cave", [[-26, 66, GROUND_Y], [-14, 80, GROUND_Y], [-6, 90, GROUND_Y], [4, 96, GROUND_Y],
-                           [12, 104, GROUND_Y], [20, 108, GROUND_Y], [24, 113, GROUND_Y], [29, 112, GROUND_Y]], weave=4)
-    return (layout([LAND], [layer("hill", hill)], [cave]),
-            intent("GC map-hybrid wool room", [spawn("red", 0, 50, 180), spawn("blue", 0, -105, 0)],
-                   wools=[wool_room("lime", 30, 106, 38, 118, "-x")]))
-
-
 def r5_woolroom():
     """map-hybrid-r5's wool room: at the end of an enclosure lane whose two entries are 14 and 9 wide."""
     floor_y = GROUND_Y - 4
@@ -243,9 +220,9 @@ def haiku_rush():
                    wools=[wool_room("orange", -6, 50, 6, 60, "-z"), wool_room("lime", 29, 108, 38, 118, "-x")]))
 
 
-BOARDS = {"gc-ironhold": ironhold, "gc-hybrid-shelter": hybrid_shelter, "gc-hollowcrown": hollowcrown,
+BOARDS = {"gc-ironhold": ironhold, "gc-hollowcrown": hollowcrown,
           "gc-r5-enclosure": r5_enclosure, "gc-landscape-g": landscape_g, "gc-sandcaster": sandcaster,
-          "gc-hybrid-woolroom": hybrid_woolroom, "gc-r5-woolroom": r5_woolroom, "gc-frostvault": frostvault,
+          "gc-r5-woolroom": r5_woolroom, "gc-frostvault": frostvault,
           "gc-haiku-rush": haiku_rush}
 
 
@@ -322,7 +299,12 @@ EXPECTED = {
         "House in the field": ("fault", "a monument inside a house is a fault, even with an entrance"),
         "House at the lane end": ("fault", "a house over a monument; a lane end is fine for a wool room, not a monument"),
     },
-    "gc-hybrid-shelter": {"The shelter": ("fault", "a monument in map-hybrid's shelter structure")},
+    "gc-map-hybrid": {
+        "Monument": ("open", "the lane monument in the lowland, not judged"),
+        "In the hall": ("fault", "a monument in map-hybrid's shelter structure"),
+        "lime": ("fault", "fully underground, reached only by a noodly cave"),
+        "magenta": ("fault", "as lime"),
+    },
     "gc-hollowcrown": {"The Hall of Echoes": ("fault", "an underground cavern inside a building, reached by a noodly cave")},
     "gc-r5-enclosure": {
         "On the lane": ("fine", "a monument in an enclosure with large entries is fine on its lanes"),
@@ -333,8 +315,7 @@ EXPECTED = {
         "Large hideout": ("fine", "a larger version of the hideout"),
         "Opening": ("fine", "a large opening in a mountain side"),
     },
-    "gc-sandcaster": {"The Cistern": ("open", "really buried, with a ramp in and a ramp out; shows up late")},
-    "gc-hybrid-woolroom": {"lime": ("fault", "fully underground, reached only by a noodly cave")},
+    "gc-sandcaster": {"The Cistern": ("fault", "really buried, though a ramp leads in and one out")},
     "gc-r5-woolroom": {"lime": ("fine", "underground in an enclosure with two large entries, 14 and 9 wide")},
     "gc-frostvault": {"cyan": ("fault", "fully buried")},
     "gc-haiku-rush": {

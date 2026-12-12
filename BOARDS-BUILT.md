@@ -955,7 +955,7 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 
 ### Opus 5.5 — the goal-check boards (2026-12-11)
 
-**Thirteen boards the studio builds, each the scenario of one of the author's example maps, for holding the goal checks against the author's verdicts.** Three are ported whole from their archived specs and ten keep only what roofs a goal, how a player walks in and what stands round it. `specs/goal-boards.py` states them and their expected verdicts, and `notes/goal-check-boards.md` holds expected against measured.
+**Twelve boards the studio builds, each the scenario of one of the author's example maps, for holding the goal checks against the author's verdicts.** Four are restated whole from their old specs and eight keep only what roofs a goal, how a player walks in and what stands round it. `specs/goal-boards.py` states them and their expected verdicts, and `notes/goal-check-boards.md` holds expected against measured.
 
 | Board | Mode | Author | What it turned out to be |
 |---|---|---|---|
@@ -963,12 +963,11 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `gc-mootgate` | ctw | Opus 5.5 | Mootgate ported whole; its rooms on land raise `WL23`. |
 | `gc-thornfell` | ctw | Opus 5.5 | Thornfell ported whole; its four rooms on open ground raise `WL23`. |
 | `gc-ironhold` | dtcm | Opus 5.5 | A monument in a house of solids in the field and one at the end of a lane; both raise `OB42`. |
-| `gc-hybrid-shelter` | dtcm | Opus 5.5 | map-hybrid's shelter, a room half inside a ridge; raises `OB41` and `OB42`. |
+| `gc-map-hybrid` | mixed | Opus 5.5 | map-hybrid restated whole from its round-4 board over map-hybrid-r5's spec: a cave of 49 blocks to a buried wool room raising `WL24`, and the hall raising `OB41` and `OB42`. |
 | `gc-hollowcrown` | dtcm | Opus 5.5 | A hall under a hill reached by a winding cave; raises `OB40` and `OB42`. |
 | `gc-r5-enclosure` | dtcm | Opus 5.5 | An enclosure lane with entries 14 and 9 wide; the lane monument is fine, the one in the room's place raises nothing though ruled a fault. |
 | `gc-landscape-g` | dtcm | Opus 5.5 | Three part-roofed hollows in a mountain face; all fine. |
-| `gc-sandcaster` | dtcm | Opus 5.5 | A hall sunk 6 blocks with two ramps; 19 blocks from sky, unruled. |
-| `gc-hybrid-woolroom` | ctw | Opus 5.5 | A corner room buried under a mountain, reached by a cave; raises `WL24`. |
+| `gc-sandcaster` | dtcm | Opus 5.5 | A hall sunk 6 blocks with two ramps; ruled a fault, raises nothing (19 blocks from sky). |
 | `gc-r5-woolroom` | ctw | Opus 5.5 | A room at the end of an enclosure lane; raises `WL23` though ruled fine. |
 | `gc-frostvault` | ctw | Opus 5.5 | A room fully buried; raises `WL23` and `WL24`. |
 | `gc-haiku-rush` | ctw | Opus 5.5 | A room on open land raising `WL23`, and a corner room raising nothing. |

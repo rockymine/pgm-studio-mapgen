@@ -1,0 +1,516 @@
+{
+ "verdict": "approved",
+ "area": [
+  -37,
+  -98,
+  37,
+  98
+ ],
+ "places": [
+  {
+   "id": "spawn",
+   "name": "The spawn",
+   "shape": "point",
+   "points": [
+    [
+     14.5,
+     88.5,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "monument",
+   "name": "The monument",
+   "shape": "point",
+   "points": [
+    [
+     20.5,
+     48.5,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "main-road",
+   "name": "The main path, from the land's edge at the gap to the spawn",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     0.0,
+     9.5,
+     12
+    ],
+    [
+     4.5,
+     16.5,
+     12
+    ],
+    [
+     2.5,
+     24.5,
+     13
+    ],
+    [
+     -3.5,
+     32.5,
+     14
+    ],
+    [
+     -1.5,
+     40.5,
+     15
+    ],
+    [
+     4.5,
+     48.5,
+     16
+    ],
+    [
+     8.5,
+     56.5,
+     17
+    ],
+    [
+     7.5,
+     64.5,
+     19
+    ],
+    [
+     4.5,
+     72.5,
+     20
+    ],
+    [
+     8.5,
+     80.5,
+     22
+    ],
+    [
+     12.5,
+     86.5,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "road-1",
+   "name": "East, to the monument's flat",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -1.5,
+     40.5,
+     15
+    ],
+    [
+     6.5,
+     44.5,
+     16
+    ],
+    [
+     12.5,
+     47.5,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "road-2",
+   "name": "West, the lane's surface part, to the cave mouth at the mountain's foot",
+   "shape": "line",
+   "kind": "road",
+   "points": [
+    [
+     -3.5,
+     32.5,
+     14
+    ],
+    [
+     -7.5,
+     37.5,
+     14
+    ],
+    [
+     -10.5,
+     43.5,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "flat-spawn",
+   "name": "Spawn",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 24,
+   "points": [
+    [
+     12.0,
+     81.97
+    ],
+    [
+     19.09,
+     83.22
+    ],
+    [
+     20.83,
+     87.18
+    ],
+    [
+     19.99,
+     91.91
+    ],
+    [
+     17.0,
+     95.03
+    ],
+    [
+     9.91,
+     93.78
+    ],
+    [
+     8.17,
+     89.82
+    ],
+    [
+     9.01,
+     85.09
+    ]
+   ]
+  },
+  {
+   "id": "flat-monument",
+   "name": "Monument",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 16,
+   "points": [
+    [
+     14.16,
+     43.36
+    ],
+    [
+     22.05,
+     40.49
+    ],
+    [
+     26.12,
+     43.47
+    ],
+    [
+     28.04,
+     48.74
+    ],
+    [
+     26.84,
+     53.64
+    ],
+    [
+     18.95,
+     56.51
+    ],
+    [
+     14.88,
+     53.53
+    ],
+    [
+     12.96,
+     48.26
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-cliff-foot",
+   "name": "West cliff foot",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -15.5,
+     53.5
+    ],
+    [
+     -15.5,
+     64.5
+    ],
+    [
+     -15.5,
+     75.5
+    ],
+    [
+     -17.1,
+     76.3
+    ],
+    [
+     -17.1,
+     64.5
+    ],
+    [
+     -17.1,
+     52.7
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-cliff-riser-1",
+   "name": "West cliff riser 1",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -17.1,
+     52.7
+    ],
+    [
+     -17.1,
+     64.5
+    ],
+    [
+     -17.1,
+     76.3
+    ],
+    [
+     -17.45,
+     77.1
+    ],
+    [
+     -17.45,
+     64.5
+    ],
+    [
+     -17.45,
+     51.9
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-cliff-ledge-1",
+   "name": "West cliff ledge 1",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -17.45,
+     51.9
+    ],
+    [
+     -17.45,
+     64.5
+    ],
+    [
+     -17.45,
+     77.1
+    ],
+    [
+     -19.05,
+     77.9
+    ],
+    [
+     -19.05,
+     64.5
+    ],
+    [
+     -19.05,
+     51.1
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-cliff-riser-2",
+   "name": "West cliff riser 2",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -19.05,
+     51.1
+    ],
+    [
+     -19.05,
+     64.5
+    ],
+    [
+     -19.05,
+     77.9
+    ],
+    [
+     -19.4,
+     78.7
+    ],
+    [
+     -19.4,
+     64.5
+    ],
+    [
+     -19.4,
+     50.3
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-cliff-ledge-2",
+   "name": "West cliff ledge 2",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -19.4,
+     50.3
+    ],
+    [
+     -19.4,
+     64.5
+    ],
+    [
+     -19.4,
+     78.7
+    ],
+    [
+     -21.0,
+     79.5
+    ],
+    [
+     -21.0,
+     64.5
+    ],
+    [
+     -21.0,
+     49.5
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-cliff-riser-3",
+   "name": "West cliff riser 3",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 17,
+   "points": [
+    [
+     -21.0,
+     49.5
+    ],
+    [
+     -21.0,
+     64.5
+    ],
+    [
+     -21.0,
+     79.5
+    ],
+    [
+     -21.35,
+     80.3
+    ],
+    [
+     -21.35,
+     64.5
+    ],
+    [
+     -21.35,
+     48.7
+    ]
+   ]
+  },
+  {
+   "id": "flat-west-shelf",
+   "name": "West shelf",
+   "shape": "ring",
+   "kind": "flat",
+   "floor": 26,
+   "points": [
+    [
+     -21.85,
+     51.5
+    ],
+    [
+     -28.85,
+     51.5
+    ],
+    [
+     -29.35,
+     64.5
+    ],
+    [
+     -28.85,
+     77.5
+    ],
+    [
+     -21.85,
+     77.5
+    ],
+    [
+     -21.35,
+     64.5
+    ]
+   ]
+  },
+  {
+   "id": "crest-2",
+   "name": "The west mountain's front shoulder, over the lane",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -33.5,
+     49.83,
+     29
+    ],
+    [
+     -30.5,
+     50.5,
+     27
+    ]
+   ]
+  },
+  {
+   "id": "crest-4",
+   "name": "The back spine over the room's approach",
+   "shape": "line",
+   "kind": "crest",
+   "points": [
+    [
+     -33.5,
+     83.17,
+     38
+    ],
+    [
+     -30.5,
+     82.5,
+     36
+    ]
+   ]
+  },
+  {
+   "id": "path-0",
+   "name": "From the main path to the hall's door",
+   "shape": "line",
+   "kind": "path",
+   "points": [
+    [
+     7.5,
+     66.5,
+     19
+    ],
+    [
+     13.5,
+     68.5,
+     20
+    ],
+    [
+     19.5,
+     68.5,
+     20
+    ]
+   ]
+  }
+ ]
+}
