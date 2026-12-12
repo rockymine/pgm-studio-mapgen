@@ -1,0 +1,253 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 0
+   },
+   "team": "red",
+   "yaw": 171,
+   "iron": [],
+   "point": {
+    "x": 14,
+    "y": 25,
+    "z": 88
+   },
+   "protection": [
+    {
+     "minX": 10,
+     "minZ": 84,
+     "maxX": 18,
+     "maxZ": 92
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn",
+    "image": 1
+   },
+   "team": "blue",
+   "yaw": -10,
+   "iron": [],
+   "point": {
+    "x": -15,
+    "y": 25,
+    "z": -89
+   },
+   "protection": [
+    {
+     "minX": -19,
+     "minZ": -93,
+     "maxX": -11,
+     "maxZ": -85
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 70,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "destroyables": [
+  {
+   "id": "monument-red",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "monument",
+    "image": 0
+   },
+   "owner": "red",
+   "layer": "ground",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": 20,
+    "y": 16,
+    "z": 48
+   }
+  },
+  {
+   "id": "monument-blue",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "monument",
+    "image": 1
+   },
+   "owner": "blue",
+   "layer": "ground",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": -21,
+    "y": 16,
+    "z": -49
+   }
+  },
+  {
+   "id": "hall-red",
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "hall",
+    "image": 0
+   },
+   "owner": "red",
+   "layer": "ground",
+   "name": "In the hall",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 3,
+   "anchor": {
+    "x": 27,
+    "y": 21,
+    "z": 67
+   }
+  }
+ ],
+ "wools": [
+  {
+   "id": "wool-red",
+   "stamp": {
+    "kind": "wool",
+    "unit": "wool",
+    "image": 0
+   },
+   "owner": "red",
+   "color": "lime",
+   "layer": "ground",
+   "reflected": false,
+   "protection": [
+    {
+     "minX": -35,
+     "minZ": 88,
+     "maxX": -26,
+     "maxZ": 97
+    }
+   ],
+   "spawn": {
+    "x": -30.5,
+    "y": 25,
+    "z": 94.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "-z"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -35,
+        88
+       ],
+       [
+        -27,
+        96
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wool-blue",
+   "stamp": {
+    "kind": "wool",
+    "unit": "wool",
+    "image": 1
+   },
+   "owner": "blue",
+   "color": "magenta",
+   "layer": "ground",
+   "reflected": false,
+   "protection": [
+    {
+     "minX": 26,
+     "minZ": -97,
+     "maxX": 35,
+     "maxZ": -88
+    }
+   ],
+   "spawn": {
+    "x": 30.5,
+    "y": 25,
+    "z": -94.5
+   },
+   "monuments": [],
+   "doors": [
+    {
+     "edge": "+z"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        26,
+        -97
+       ],
+       [
+        34,
+        -89
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "build": {
+  "areas": [
+   {
+    "minX": -34,
+    "minZ": -9,
+    "maxX": 34,
+    "maxZ": 9
+   }
+  ],
+  "holes": []
+ },
+ "gamemodes": [
+  "dtm",
+  "ctw"
+ ],
+ "meta": {
+  "name": "GC map-hybrid",
+  "created": "2026-12-12",
+  "authors": [
+   {
+    "name": "the dtm-plot study"
+   }
+  ],
+  "contributors": []
+ }
+}

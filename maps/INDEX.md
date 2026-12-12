@@ -40,10 +40,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
 | `ctw/gallowsholt` | `opus5-gallowsholt` | `specs/opus5-gallowsholt` |
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
-| `ctw/gc_frostvault` | `gc-frostvault` | `specs/gc-frostvault` |
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
-| `ctw/gc_map_hybrid_r5_wool_room` | `gc-r5-woolroom` | `specs/gc-r5-woolroom` |
-| `ctw/gc_map_hybrid_wool_room` | `gc-hybrid-woolroom` | `specs/gc-hybrid-woolroom` |
 | `ctw/gc_mootgate` | `gc-mootgate` | `specs/gc-mootgate` |
 | `ctw/gc_thornfell` | `gc-thornfell` | `specs/gc-thornfell` |
 | `ctw/grok_ridge` | `grok-ridge` | `specs/archive/grok-ridge` |
@@ -171,7 +168,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/gc_ironhold` | `gc-ironhold` | `specs/gc-ironhold` |
 | `dtcm/gc_landscape_g` | `gc-landscape-g` | `specs/gc-landscape-g` |
 | `dtcm/gc_map_hybrid_r5_section` | `gc-r5-enclosure` | `specs/gc-r5-enclosure` |
-| `dtcm/gc_map_hybrid_shelter` | `gc-hybrid-shelter` | `specs/gc-hybrid-shelter` |
 | `dtcm/gc_sandcaster_ii` | `gc-sandcaster` | `specs/gc-sandcaster` |
 | `dtcm/geometry_showcase` | `geometry-showcase` | `specs/archive/geometry-showcase` |
 | `dtcm/glacial` | `hk1_glacial` | — |
@@ -277,6 +273,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/whitecliff_cistern` | `freeform/lib/boards/whitecliff-cistern` | `freeform/lib/boards/whitecliff-cistern` |
 | `mixed/aerie` | `opus5-aerie` | `specs/archive/opus5-aerie` |
 | `mixed/alderquay` | `opus5b-alderquay` | `specs/opus5b-alderquay` |
+| `mixed/gc_map_hybrid` | `gc-map-hybrid` | `specs/gc-map-hybrid` |
 | `mixed/highgarth_fell` | `sonnet5b-highgarth-fell` | `specs/sonnet5b-highgarth-fell` |
 | `mixed/hollowbank` | `opus5-hollowbank` | `specs/archive/opus5-hollowbank` |
 | `mixed/map-hybrid-r5` | `map-hybrid-r5` | `specs/map-hybrid-r5` |

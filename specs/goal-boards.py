@@ -3,10 +3,10 @@
 checks (`OB40` buried, `OB41` hidden, `OB42` found late, `WL23` faces on the void, `WL24` buried wool room) and
 the read behind them (`GET /map/{slug}/goals`) can be held against the author's verdicts.
 
-Each board keeps the one scenario of its example that the verdict is about: what roofs the goal, how a player
-walks in, what stands round it. Three examples were made in the studio and are ported whole from their
-archived spec (`ported`), their documents brought up to the studio's current words; the rest were made by
-pgmvox, are deleted or have no spec, and are rebuilt here as scenarios (`BOARDS`).
+Four examples were made in the studio and are ported whole from their archived spec (`ported`), their
+documents brought up to the studio's current words; Haiku CTW Rush is restated from its archived plan. map-hybrid,
+Hollowcrown and Frostvault have specs of their own beside this file. The rest are deleted or have no spec, and
+each keeps the one scenario its verdict is about (`BOARDS`).
 
 `EXPECTED` holds the verdict for every goal, keyed by board and goal name: `fine`, `fault`, or `open` where the
 author has not ruled, with the reason in the author's words. `GOAL-CHECK-BOARDS.md` holds the table of
@@ -136,31 +136,6 @@ def ironhold():
                                            monument("House at the lane end", 74, 33)]))
 
 
-def hybrid_shelter():
-    """map-hybrid's hall at (27, 68), whose image is the shelter at (-27, -67): a room 12 long, 9 deep and 7 high
-    half inside the east ridge, its roof under 3 of cover, one doorway 3 wide in its open front."""
-    ridge = [box("ridge-south", 12, 48, 40, 55, GROUND_Y, 14), box("ridge-north", 12, 67, 40, 74, GROUND_Y, 14),
-             box("ridge-back", 23, 55, 40, 67, GROUND_Y, 14), box("hall-roof", 13, 55, 23, 67, GROUND_Y + 7, 7),
-             box("front-south", 12, 55, 13, 60, GROUND_Y, 14), box("front-north", 12, 63, 13, 67, GROUND_Y, 14),
-             box("front-lintel", 12, 60, 13, 63, GROUND_Y + 3, 11)]
-    return (layout([LAND], [layer("ridge", ridge)]),
-            intent("GC map-hybrid shelter", SPAWNS, [monument("The shelter", 18, 61)]))
-
-
-def hollowcrown():
-    """Hollowcrown's Hall of Echoes: a monument in a hall 18 across and 9 high under a hill, reached by a winding
-    cave. A carved chamber keeps the hill's blocks under a monument, which the stamp holds, so the hall is stated as
-    the hill's inside."""
-    high = 22
-    hill = [box("hill-south", -30, 30, 30, 51, GROUND_Y, high), box("hill-north", -30, 69, 30, 86, GROUND_Y, high),
-            box("hill-west", -30, 51, -9, 69, GROUND_Y, high), box("hill-east", 9, 51, 30, 69, GROUND_Y, high),
-            box("hall roof", -9, 51, 9, 69, GROUND_Y + 9, high - 9)]
-    carves = [tunnel("the delving", [[-38, 36, GROUND_Y], [-26, 40, GROUND_Y], [-20, 50, GROUND_Y],
-                                     [-14, 56, GROUND_Y], [-8, 60, GROUND_Y]], width=3, weave=3)]
-    return (layout([LAND], [layer("hill", hill)], carves),
-            intent("GC Hollowcrown", SPAWNS, [monument("The Hall of Echoes", 0, 60)]))
-
-
 def r5_enclosure():
     """map-hybrid-r5's section: an enclosure lane with two entries, 14 and 9 wide, and a wool room's place at the
     lane's end under a lower roof. One monument stands on the lane, one where the wool room stands."""
@@ -194,63 +169,61 @@ def landscape_g():
     return (layout(ground, [layer("mountain", mountain + overhangs)]), intent("GC Landscape G", SPAWNS, goals))
 
 
-def sandcaster():
-    """Sandcaster II's Cistern: a hall sunk six blocks into the land, really buried, with a ramp in at one end
-    and a ramp out at the other."""
-    floor_y = GROUND_Y - 6
-    hall = enclose("cistern", [[-12, 30], [12, 30], [12, 62], [-12, 62]], 0, floor_y,
-                   entries=[{"edge": 0, "width": 5, "rise": 6}, {"edge": 2, "width": 5, "rise": 6}])
-    return (layout([LAND, hall]),
-            intent("GC Sandcaster II", SPAWNS, [monument("The Cistern", 0, 46, "enclosure cistern", floor_y)]))
-
-
-def hybrid_woolroom():
-    """map-hybrid's wool room: in the board's corner with its back and side on the void, buried under the west
-    mountain, reached only by a winding cave of about 60 blocks."""
-    hill = [box("hill-west", -20, 74, 29, 120, GROUND_Y, 8), box("hill-south", 29, 74, 40, 105, GROUND_Y, 8),
-            box("hill-roof", -20, 74, 40, 120, GROUND_Y + 8, 4)]
-    cave = tunnel("cave", [[-26, 66, GROUND_Y], [-14, 80, GROUND_Y], [-6, 90, GROUND_Y], [4, 96, GROUND_Y],
-                           [12, 104, GROUND_Y], [20, 108, GROUND_Y], [24, 113, GROUND_Y], [29, 112, GROUND_Y]], weave=4)
-    return (layout([LAND], [layer("hill", hill)], [cave]),
-            intent("GC map-hybrid wool room", [spawn("red", 0, 50, 180), spawn("blue", 0, -105, 0)],
-                   wools=[wool_room("lime", 30, 106, 38, 118, "-x")]))
-
-
-def r5_woolroom():
-    """map-hybrid-r5's wool room: at the end of an enclosure lane whose two entries are 14 and 9 wide."""
-    floor_y = GROUND_Y - 4
-    hall = enclose("lane", [[-10, 40], [10, 40], [10, 100], [-10, 100]], 0, floor_y,
-                   entries=[{"edge": 0, "width": 14, "rise": 4}, {"edge": 1, "width": 9, "rise": 4}])
-    return (layout([LAND, hall]),
-            intent("GC map-hybrid-r5 wool room", [spawn("red", -25, 105, 180), spawn("blue", 0, -105, 0)],
-                   wools=[wool_room("lime", -5, 90, 5, 98, "-z", "enclosure lane", floor_y)]))
-
-
-def frostvault():
-    """Frostvault and Coldstore: a wool room fully buried under land, reached by one straight passage."""
-    hill = [box("vault hill", -20, 60, 20, 100, GROUND_Y, 8), box("vault roof", -20, 60, 20, 100, GROUND_Y + 8, 4)]
-    passage = tunnel("passage", [[0, 52, GROUND_Y], [0, 84, GROUND_Y]], width=3)
-    return (layout([LAND], [layer("hill", hill)], [passage]),
-            intent("GC Frostvault", [spawn("red", -28, 108, 180), spawn("blue", 0, -105, 0)],
-                   wools=[wool_room("cyan", -4, 86, 4, 94, "-z")]))
-
-
 def haiku_rush():
-    """Haiku CTW Rush against a corner room: one wool room on open land reached from every side, one in the
-    board's corner with two faces on the void and the land leading to it."""
-    return (layout([LAND]),
-            intent("GC Haiku CTW Rush", [spawn("red", 0, 105, 180), spawn("blue", 0, -105, 0)],
-                   wools=[wool_room("orange", -6, 50, 6, 60, "-z"), wool_room("lime", 29, 108, 38, 118, "-x")]))
+    """Haiku CTW Rush restated whole from its archived plan (`specs/archive/haiku-ctw-rush-2/plan.json`): seven
+    pieces in cells of 5 under a half turn, each a rectangle standing to its surface, and the wool and spawn where
+    the plan placed them. The plan names its rectangles as [x, z, width, depth] in cells."""
+    plan = json.load(open(os.path.join(ARCHIVE, "haiku-ctw-rush-2", "plan.json")))
+    cell = plan["globals"]["cell"]
+    pieces = {piece["id"]: piece for piece in plan["pieces"]}
+
+    def edges(piece):
+        x, z, width, depth = piece["rect"]
+        return x * cell, z * cell, (x + width) * cell, (z + depth) * cell
+
+    def at(placement):
+        x0, z0, _x1, _z1 = edges(pieces[placement["piece"]])
+        return x0 + placement["at"][0] * cell + cell // 2, z0 + placement["at"][1] * cell + cell // 2
+
+    shapes = [rect(piece["id"], *edges(piece), height=piece["surface"]) for piece in plan["pieces"]]
+    board = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0}},
+             "layers": [{"id": "ground", "name": "Ground", "base_y": 0,
+                         "layout": {"shapes": shapes, "groups": [{"id": "team", "name": "Team half", "mirrors": True,
+                                                                  "shapeIds": [shape["id"] for shape in shapes]}]}}]}
+    surface = plan["globals"]["surface"]
+    spawns, wools = [], []
+    for team, turn in (("red", lambda x, z: (x, z)), ("blue", lambda x, z: (-x, -z))):
+        sx, sz = turn(*at(plan["placements"]["spawns"][0]))
+        x0, z0, x1, z1 = edges(pieces["spawn"])
+        (ax, az), (bx, bz) = turn(x0, z0), turn(x1, z1)
+        spawns.append({"id": f"{team}-spawn", "team": team, "point": {"x": sx, "y": surface, "z": sz},
+                       "yaw": 0 if team == "red" else 180,
+                       "protection": [{"minX": min(ax, bx), "minZ": min(az, bz), "maxX": max(ax, bx), "maxZ": max(az, bz)}]})
+        wx, wz = turn(*at(plan["placements"]["wools"][0]))
+        x0, z0, x1, z1 = edges(pieces["wool-room"])
+        (ax, az), (bx, bz) = turn(x0, z0), turn(x1, z1)
+        lo_x, lo_z, hi_x, hi_z = min(ax, bx), min(az, bz), max(ax, bx), max(az, bz)
+        wools.append({"id": f"{team}-wool", "owner": team, "color": team, "layer": "ground",
+                      "spawn": {"x": wx, "y": surface, "z": wz},
+                      "protection": [{"minX": lo_x, "minZ": lo_z, "maxX": hi_x, "maxZ": hi_z}],
+                      "house": {"wings": [{"corners": [[lo_x + 1, lo_z + 1], [hi_x - 2, hi_z - 2]]}]},
+                      "doors": [{"edge": "-z" if team == "red" else "+z"}]})
+    doc = intent("GC Haiku CTW Rush", spawns, wools=wools)
+    doc["maxPlayers"] = plan["globals"]["maxPlayers"]
+    zone = plan["zones"][0]["rect"]
+    doc["build"] = {"areas": [{"minX": zone[0] * cell, "minZ": zone[1] * cell, "maxX": (zone[0] + zone[2]) * cell,
+                               "maxZ": (zone[1] + zone[3]) * cell}], "holes": []}
+    return board, doc
 
 
-BOARDS = {"gc-ironhold": ironhold, "gc-hybrid-shelter": hybrid_shelter, "gc-hollowcrown": hollowcrown,
-          "gc-r5-enclosure": r5_enclosure, "gc-landscape-g": landscape_g, "gc-sandcaster": sandcaster,
-          "gc-hybrid-woolroom": hybrid_woolroom, "gc-r5-woolroom": r5_woolroom, "gc-frostvault": frostvault,
+BOARDS = {"gc-ironhold": ironhold,
+          "gc-r5-enclosure": r5_enclosure, "gc-landscape-g": landscape_g,
           "gc-haiku-rush": haiku_rush}
 
 
 # ── the ported boards ──────────────────────────────────────────────────────────────────────────────────────
-PORTED = {"gc-interchange": "opus5-interchange", "gc-mootgate": "opus5-mootgate", "gc-thornfell": "opus5-thornfell"}
+PORTED = {"gc-interchange": "opus5-interchange", "gc-mootgate": "opus5-mootgate", "gc-thornfell": "opus5-thornfell",
+          "gc-sandcaster": "opus5-sandcaster-ii"}
 
 SLAB = {155: 7, 1: 0, 24: 1, 4: 3, 45: 4, 98: 5, 112: 6}
 PODZOL, COARSE_DIRT = {"kind": "solid", "id": 3, "data": 2}, {"kind": "solid", "id": 3, "data": 1}
@@ -296,7 +269,31 @@ def ported(slug):
     read = lambda kind: current(json.load(open(os.path.join(ARCHIVE, source, f"{source}.{kind}.json"))))
     board, doc = read("layout"), read("intent")
     doc["meta"]["name"] = "GC " + doc["meta"]["name"]
+    if slug in LIDDED:
+        for layer in board["layers"]:
+            lidded(layer["layout"])
     return board, doc
+
+
+LIDDED = {"gc-sandcaster"}
+
+
+def lidded(layout):
+    """A lid stated as `relief_scope: exclude` once took its columns out of the land under it. A layer keeps one
+    span per column now, so the land under a lid is a subtract with the lid's own outline, the lid an override
+    add above that subtract's floor, and `exclude` is `hold`. The subtract joins every group the lid is in, so
+    its images are cut too."""
+    shapes = layout["shapes"]
+    for shape in list(shapes):
+        if shape.get("relief_scope") != "exclude":
+            continue
+        shape["relief_scope"] = "hold"
+        hole = dict(shape, id=shape["id"] + "-under", operation="subtract", override=False, relief_scope=None,
+                    theme=None, floor=None, height=None)
+        shapes.insert(shapes.index(shape), hole)
+        for group in layout.get("groups") or []:
+            if shape["id"] in group["shapeIds"]:
+                group["shapeIds"].insert(group["shapeIds"].index(shape["id"]), hole["id"])
 
 
 def write(slug, specdir):
@@ -322,8 +319,16 @@ EXPECTED = {
         "House in the field": ("fault", "a monument inside a house is a fault, even with an entrance"),
         "House at the lane end": ("fault", "a house over a monument; a lane end is fine for a wool room, not a monument"),
     },
-    "gc-hybrid-shelter": {"The shelter": ("fault", "a monument in map-hybrid's shelter structure")},
-    "gc-hollowcrown": {"The Hall of Echoes": ("fault", "an underground cavern inside a building, reached by a noodly cave")},
+    "gc-map-hybrid": {
+        "Monument": ("fine", "the lane monument in the lowland, open on the lane side"),
+        "In the hall": ("fault", "a monument in map-hybrid's shelter structure"),
+        "wool-red": ("fault", "fully underground, reached only by a noodly cave"),
+        "wool-blue": ("fault", "as red"),
+    },
+    "gc-hollowcrown": {
+        "The Hall of Echoes": ("fault", "an underground cavern inside a building, reached by a noodly cave"),
+        "The Eyrie": ("fault", "on a cliff: the way up is a scramble of one-block jumps"),
+    },
     "gc-r5-enclosure": {
         "On the lane": ("fine", "a monument in an enclosure with large entries is fine on its lanes"),
         "In the room's place": ("fault", "not where the wool room stands"),
@@ -333,18 +338,29 @@ EXPECTED = {
         "Large hideout": ("fine", "a larger version of the hideout"),
         "Opening": ("fine", "a large opening in a mountain side"),
     },
-    "gc-sandcaster": {"The Cistern": ("open", "really buried, with a ramp in and a ramp out; shows up late")},
-    "gc-hybrid-woolroom": {"lime": ("fault", "fully underground, reached only by a noodly cave")},
-    "gc-r5-woolroom": {"lime": ("fine", "underground in an enclosure with two large entries, 14 and 9 wide")},
-    "gc-frostvault": {"cyan": ("fault", "fully buried")},
+    "gc-sandcaster": {
+        "The Cistern": ("fault", "really buried, though a ramp leads in and one out"),
+        "The Beacon": ("fine", "on open ground"),
+    },
+    "map-hybrid-r5": {
+        "Monument": ("fine", "the lane monument in the lowland, open on the lane side"),
+        "wool-red": ("fine", "underground in an enclosure with two large entries, 14 and 9 wide"),
+        "wool-blue": ("fine", "as red"),
+    },
+    "gc-frostvault": {
+        "blue-orange": ("fault", "fully buried"),
+        "blue-lime": ("fault", "fully buried"),
+        "red-purple": ("fault", "fully buried"),
+        "red-yellow": ("fault", "fully buried"),
+    },
     "gc-haiku-rush": {
-        "orange": ("fault", "open land, reachable from several sides; impossible to defend"),
-        "lime": ("fine", "a corner room: two faces on the void, the land leading to it"),
+        "red-wool": ("fault", "open land, reachable from several sides; impossible to defend"),
+        "blue-wool": ("fault", "as red"),
     },
     "gc-mootgate": {
-        "red": ("open", "a normal wool room with four cobweb doors is fine; land all round and hidden in a village "
-                        "is a sightline fault (RULINGS.md)"),
-        "blue": ("open", "as red"),
+        "red": ("fault", "the wool sits fully on land, so a team defends all four sides; its cobweb doors do not "
+                         "enclose the room"),
+        "blue": ("fault", "as red"),
     },
     "gc-thornfell": {
         "red": ("fault", "a house on open ground, four sides exposed, one way in through a thin land connection"),
