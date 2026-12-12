@@ -2,7 +2,7 @@
 """Drive a board's spec through the pgm-studio API to an exported world, and say what the pipeline said on
 the way.
 
-    tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world]
+    tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--anyway]
                    [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
 
 **A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
@@ -154,6 +154,9 @@ each one by its route — so a board's old `renders/` folder is cleared when it 
 under its map's name and game mode (`tools/worlds.py`); `--world <name>` names the folder where that name is
 another board's. `--out` writes somewhere else instead, and `--no-world` writes no world. The provenance sidecar
 lands beside the documents.
+
+**`--anyway` exports a board its rules refuse.** The studio writes the world and its `map.xml` regardless, and
+answers every refusal as a complaint behind one `EX10`, so a faulty board can still be measured in its world.
 """
 import json, re, sys, io, time, zipfile, urllib.request, urllib.error, urllib.parse, os, shutil, subprocess
 import studio_token
@@ -509,7 +512,8 @@ def main():
 
     if "--no-world" not in sys.argv:
         print("== the world")
-        _, zip_bytes = call("GET", f"/map/{slug}/export", raw=True)
+        anyway = "?anyway=true" if "--anyway" in sys.argv else ""
+        _, zip_bytes = call("GET", f"/map/{slug}/export{anyway}", raw=True)
         if not out:
             out = home(slug, zip_bytes, option("--world"))
         if os.path.isdir(out):
