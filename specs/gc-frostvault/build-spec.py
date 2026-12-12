@@ -5,7 +5,8 @@ The bunker is laid by pgmvox's own `plan.bunker.draw` and `built.bunker.lay` int
 and that record is restated as layers: a column's lowest solid run is on the first layer, its next run on the
 second, and so on, each run a rectangle over the columns that share it. So the islands, the rock, the pillars, the
 roof, the spawn halls, the defence walls, and each wool room behind its end stone capsule, glass case and screen
-stand where pgmvox laid them, in five materials: rock, the deck, the case, the screen and the capsule.
+stand where pgmvox laid them, in five materials: rock, the deck, the case, the screen and the capsule. Each capsule
+is its room's seal: a laid destroyable the defenders own, which the walk passes and the attackers break into.
 
     python3 specs/gc-frostvault/build-spec.py      # needs numpy; reads freeform/lib
 """
@@ -133,6 +134,11 @@ def box(area):
     return {"minX": area.x0, "minZ": area.z0, "maxX": area.x1 + 1, "maxZ": area.z1 + 1}
 
 
+def block_box(area):
+    """A box of blocks, both ends inclusive, as a laid destroyable states it."""
+    return {"minX": area.x0, "minY": area.y0, "minZ": area.z0, "maxX": area.x1, "maxY": area.y1, "maxZ": area.z1}
+
+
 def intent(got):
     teams = {k: NUMBERS.TEAMS[k][2] for k in (0, 1)}
     spawns = [{"id": f"{teams[s['k']]}-hall", "team": teams[s["k"]], "yaw": s["yaw"],
@@ -145,8 +151,12 @@ def intent(got):
                       "layer": ROOM_FLOOR,
                       "color": GOALS.colour(got, room), "spawn": {"x": x + 0.5, "y": y, "z": z + 0.5},
                       "room": [box(room["room"])], "monuments": []})
+    seals = [{"id": f"{wool['id']}-seal", "owner": wool["owner"], "name": f"{wool['color'].title()} Seal",
+              "style": "laid", "materials": "end stone", "seal": True, "box": block_box(room["seal_box"])}
+             for wool, room in zip(wools, got.rooms)]
     return {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
-            "maxPlayers": NUMBERS.PLAYERS, "spawns": spawns, "wools": wools, "gamemodes": ["ctw"],
+            "maxPlayers": NUMBERS.PLAYERS, "spawns": spawns, "wools": wools, "destroyables": seals,
+            "gamemodes": ["ctw", "dtm"],
             "meta": {"name": "GC Frostvault", "created": "2026-12-12", "authors": [{"name": "rockymine"}]}}
 
 

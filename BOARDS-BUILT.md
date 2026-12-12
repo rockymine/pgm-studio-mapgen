@@ -968,7 +968,7 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `gc-r5-enclosure` | dtcm | Opus 5.5 | An enclosure lane with entries 14 and 9 wide; the one in the room's place raises `OB40`, the lane monument nothing. |
 | `gc-landscape-g` | dtcm | Opus 5.5 | Three part-roofed hollows in a mountain face, ruled fine; none raises a check. |
 | `gc-sandcaster` | dtcm | Opus 5.5 | Sandcaster II ported whole, its lid over the workings restated as a subtract and an override add; the Cistern raises `OB40` and `OB42`. |
-| `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,072 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refuses `EX1`, so no world is kept. |
+| `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,072 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refused `EX1` until each end stone capsule was stated as a laid `seal` destroyable of its room's team, so no world is kept yet. |
 | `gc-haiku-rush` | ctw | Opus 5.5 | Haiku CTW Rush restated from its archived plan; both rooms on open land raise `WL23`. |
 
 ## Not boards
