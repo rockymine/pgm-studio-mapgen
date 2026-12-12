@@ -953,6 +953,24 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 |---|---|---|---|
 | `freeform/lib/boards/stratarun` | arcade | Opus 5.5 | **One shared course 902 blocks long over the void, rising from y 40 to y 72: five sections of nine segments of solid elements, each section a tier harder and each its own stone (sandstone, red sandstone, stone brick, prismarine, nether brick with quartz caps), joined by glowstone checkpoint pads and ending on an emerald pad.** A fall sends a runner back to the last pad reached; checkpoints count only in order, each worth 5, and the emerald, with all four behind it, wins. Every runner carries four stacks of wool, placed anywhere, and only wool is broken; the course asks for 157 placed blocks. A 12-minute limit decides on score. Tested with the bot: spawn and kit, a checkpoint, a fall back to it, and the win only after all four. |
 
+### Opus 5.5 — the goal-check boards (2026-12-11)
+
+**Eleven boards the studio builds, each one of the author's example maps, for holding the goal checks against the author's verdicts.** Eight are restated whole from their old specs or pgmvox scripts, and three keep only what roofs a goal, how a player walks in and what stands round it. `specs/goal-boards.py` states them and their expected verdicts, and `notes/goal-check-boards.md` holds expected against measured.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `gc-interchange` | dtcm | Opus 5.5 | Interchange ported whole; its five monuments a side meet the author's verdicts through `OB41` and `OB42`. |
+| `gc-mootgate` | ctw | Opus 5.5 | Mootgate ported whole; its rooms on land raise `WL23`. |
+| `gc-thornfell` | ctw | Opus 5.5 | Thornfell ported whole; its four rooms on open ground raise `WL23`. |
+| `gc-ironhold` | dtcm | Opus 5.5 | A monument in a house of solids in the field and one at the end of a lane; both raise `OB42`. |
+| `gc-map-hybrid` | mixed | Opus 5.5 | map-hybrid restated whole from its round-4 board over map-hybrid-r5's spec: a cave of 49 blocks to a buried wool room raising `WL24`, and the hall raising `OB41` and `OB42`. |
+| `gc-hollowcrown` | dtcm | Opus 5.5 | Hollowcrown restated from pgmvox's height field, Underhall on two layers under a chamber, its three tunnels; the Hall of Echoes raises `OB40` and `OB42`, one spawn a team. |
+| `gc-r5-enclosure` | dtcm | Opus 5.5 | An enclosure lane with entries 14 and 9 wide; the one in the room's place raises `OB40`, the lane monument nothing. |
+| `gc-landscape-g` | dtcm | Opus 5.5 | Three part-roofed hollows in a mountain face, ruled fine; none raises a check. |
+| `gc-sandcaster` | dtcm | Opus 5.5 | Sandcaster II ported whole, its lid over the workings restated as a subtract and an override add; the Cistern raises `OB40` and `OB42`. |
+| `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,072 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refuses `EX1`, so no world is kept. |
+| `gc-haiku-rush` | ctw | Opus 5.5 | Haiku CTW Rush restated from its archived plan; both rooms on open land raise `WL23`. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named
