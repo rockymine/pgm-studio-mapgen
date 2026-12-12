@@ -82,7 +82,7 @@ def read_findings(segment, goal):
     slug = segment["slug"]
     box = goal["box"]
     named = f"({box[0]}, {box[1]}, {box[2]})"
-    rules = GOAL_RULES.get(goal["kind"], [])
+    rules = [r for r in GOAL_RULES.get(goal["kind"], []) if get(f"/rules?rule={r}")]
     raised = [f for f in get(f"/map/{slug}/preflight")["findings"]
               if f["rule"] in rules and named in f["message"]]
     means = {r: get(f"/rules?rule={r}")[0]["means"] for r in rules}
@@ -144,6 +144,7 @@ class Walk:
         for a, b in zip(self.points, self.points[1:]):
             self.dist.append(self.dist[-1] + math.hypot(b[0] - a[0], b[2] - a[2]))
         self.length = self.dist[-1]
+        self.grade = [s.get("grade", 0) for s in steps]
         n = len(steps)
         # stairs are smoothed; a pillar or a drop is not, so the eye never passes through what it climbs past
         self.feet = []
@@ -182,6 +183,24 @@ class Walk:
 
     def first(self, key):
         return next((i for i, s in enumerate(self.steps) if s[key]), None)
+
+
+def grade_colour(degrees):
+    """Level ground grey, a climb yellow to red by 45 degrees, a descent blue."""
+    if degrees <= -8:
+        return (70, 140, 230)
+    if degrees < 8:
+        return (120, 124, 136)
+    t = min(1.0, (degrees - 8) / 37)
+    return (250, int(220 - 160 * t), int(70 - 30 * t))
+
+
+def grade_words(degrees):
+    if degrees >= 1:
+        return f"grade {degrees}\u00b0 up"
+    if degrees <= -1:
+        return f"grade {-degrees}\u00b0 down"
+    return "level"
 
 
 def state_colour(step):
@@ -321,9 +340,10 @@ class Segment:
         self.spec = spec
         self.slug = spec["slug"]
         self.work = work
-        self.ways = [Way(spec, "travel")]
+        aim = spec.get("aim", video.get("aim", "reach"))
+        self.ways = [Way(spec, aim)]
         compare = spec.get("compare", video.get("compare"))
-        if compare:
+        if compare and compare != aim:
             self.ways.append(Way(spec, compare))
         main = self.ways[0]
         self.goal, self.journey, self.walk = main.goal, main.journey, main.walk
@@ -402,6 +422,7 @@ class Segment:
                 trail(draw, way.walk, i, self.to_top, edge=edge)
                 placed.append((way, at, i))
             mark_goal_overhead(draw, self.goal, self.to_top, self.label)
+            self.mark_climb(draw, s)
             start = self.to_top(self.walk.points[0])
             if self.kind != "sky":
                 text_box(draw, (start[0], start[1] + 22), f"{self.team} spawn", size=20, anchor="ma")
@@ -425,12 +446,124 @@ class Segment:
                        ["Both kinds of walk take the same way here.",
                         "Coloured by what a player standing there can see of the goal."]
                        if len(self.ways) > 1 else
-                       ["The walk the goal checks take: the shortest way from the spawn to the goal.",
+                       ["The walk the goal checks take: the way from the spawn placing the fewest blocks.",
                         "Coloured by what a player standing there can see of the goal."])
             if self.kind == "sky" and self.split is None:
                 default = ["The walk OB40 measures: from the goal to the nearest ground under open sky.",
                            "Open sky is the first location with nothing over it, however deep it lies."]
             caption(draw, self.notes_at(s / max(self.walk.length, 1)) or default)
+            emit(image)
+
+    def climb_span(self):
+        """The first and last location of the way's steepest climb, as the goals read names it, or None."""
+        j = self.journey
+        if not j.get("climb") or not j.get("climbFrom"):
+            return None
+        ats = [step["at"] for step in self.walk.steps]
+        if j["climbFrom"] not in ats or j["climbTo"] not in ats:
+            return None
+        return ats.index(j["climbFrom"]), ats.index(j["climbTo"])
+
+    def mark_climb(self, draw, s):
+        """Rings the steepest climb from above once the player has reached it."""
+        span = self.climb_span()
+        if span is None or self.walk.dist[span[0]] > s:
+            return
+        a, b = span
+        for i in range(a + 1, b + 1):
+            p, q = self.to_top(self.walk.points[i - 1]), self.to_top(self.walk.points[i])
+            draw.line((p[0], p[1], q[0], q[1]), fill=(255, 255, 255, 140), width=16)
+        top = self.to_top(self.walk.points[b])
+        degrees = self.journey["climb"]
+        text_box(draw, (top[0] + 16, top[1]), f"steepest climb {degrees}\u00b0, up {self.walk.steps[b]['at'][1] - self.walk.steps[a]['at'][1]}",
+                 size=18, weight="Bold", back=grade_colour(degrees), fill=PANEL, anchor="lm", pad=6)
+
+    # -- the steep stretch, from the side
+    def steep_stretch(self, steepest=30, least=10):
+        """The longest run of the filmed way whose grade is `steepest` degrees or more, as first and last
+        location, or None where no such run is `least` locations long."""
+        best, start = None, None
+        grades = self.walk.grade + [0]
+        for k, grade in enumerate(grades):
+            if grade >= steepest and start is None:
+                start = k
+            elif grade < steepest and start is not None:
+                end = min(k + 7, len(self.walk.steps) - 1)   # the 8 blocks ahead of the last steep location
+                if end - start + 1 >= least and (best is None or end - start > best[1] - best[0]):
+                    best = (start, end)
+                start = None
+        return best
+
+    def side_camera(self, a, b, flip=False):
+        """A camera off to the side of the stretch, on the side the way came up from (the other with `flip`),
+        looking at its middle, and the compass side it stands on."""
+        points = self.walk.points[a:b + 1]
+        mid = tuple(sum(p[c] for p in points) / len(points) for c in range(3))
+        dx, dz = points[-1][0] - points[0][0], points[-1][2] - points[0][2]
+        n = math.hypot(dx, dz) or 1.0
+        perp = (-dz / n, dx / n)
+        below = [p for p in self.walk.points[:a] if p[1] < points[0][1] + 2] or self.walk.points[:1]
+        bx = sum(p[0] for p in below) / len(below) - mid[0]
+        bz = sum(p[2] for p in below) / len(below) - mid[2]
+        if (perp[0] * bx + perp[1] * bz < 0) != flip:
+            perp = (-perp[0], -perp[1])
+        span = max(math.dist(points[0], points[-1]), 12)
+        out = span * 1.3 + 10
+        eye = (mid[0] + perp[0] * out - dx / n * 4, mid[1] + span * 0.35 + 6, mid[2] + perp[1] * out - dz / n * 4)
+        yaw = yaw_to(mid[0] - eye[0], mid[2] - eye[2])
+        pitch = math.degrees(math.atan2(eye[1] - mid[1], math.hypot(mid[0] - eye[0], mid[2] - eye[2])))
+        side = (("east" if perp[0] > 0 else "west") if abs(perp[0]) >= abs(perp[1])
+                else ("south" if perp[1] > 0 else "north"))
+        return (eye[0], eye[1], eye[2], yaw, pitch, 60.0), side
+
+    def side_frames(self, emit, seconds=6.0):
+        """The way's steepest long stretch seen from either side, the player climbing it, its grade beside it.
+        Both sides are shown because a stair cut into the far face is hidden from the near one."""
+        if self.kind == "sky" or (stretch := self.steep_stretch()) is None:
+            return
+        for flip in (False, True):
+            self.side_view(emit, *stretch, flip, seconds)
+
+    def side_view(self, emit, a, b, flip, seconds):
+        camera, side = self.side_camera(a, b, flip)
+        path = os.path.join(self.work, f"side-{side}.png")
+        if os.path.exists(path):
+            picture = Image.open(path).convert("RGB")
+        else:
+            os.makedirs(self.work, exist_ok=True)
+            picture = eye_picture(self.slug, camera)
+            picture.save(path)
+        walk = self.walk
+        rise = walk.steps[b]["at"][1] - walk.steps[a]["at"][1]
+        run = walk.dist[b] - walk.dist[a]
+        on = lambda point: project(camera, (point[0], point[1] + 0.1, point[2]))
+        count = int(seconds * FPS)
+        for k in range(count + FPS):
+            image = picture.copy()
+            draw = ImageDraw.Draw(image, "RGBA")
+            for i in range(max(1, a - 20), min(len(walk.points), b + 21)):
+                p, q = on(walk.points[i - 1]), on(walk.points[i])
+                if p is None or q is None:
+                    continue
+                inside = a < i <= b
+                draw.line((p[0], p[1], q[0], q[1]), fill=(0, 0, 0, 200), width=9 if inside else 5)
+                draw.line((p[0], p[1], q[0], q[1]), fill=grade_colour(walk.grade[i - 1]) + (255,), width=5 if inside else 3)
+            s = walk.dist[a] + (walk.dist[b] - walk.dist[a]) * min(1.0, k / count)
+            at, i = walk.at(s)
+            if (dot := on((at[0], at[1], at[2]))) is not None:
+                head = on((at[0], at[1] + 1.8, at[2]))
+                draw.line((dot[0], dot[1], head[0], head[1]), fill=(255, 255, 255, 255), width=5)
+                draw.ellipse((head[0] - 6, head[1] - 6, head[0] + 6, head[1] + 6), fill=(255, 255, 255, 255))
+            text_box(draw, (24, 24), f"From the {side}  ·  the steepest long stretch of {self.team}'s way", size=26)
+            text_box(draw, (24, 78), f"{rise} blocks up over {run:.0f} blocks of way, {math.degrees(math.atan2(rise, max(run, 1))):.0f}\u00b0 on average",
+                     size=22, weight="Medium")
+            grade = walk.grade[i]
+            text_box(draw, (24, 128), grade_words(grade), size=22, weight="Bold", back=grade_colour(grade),
+                     fill=PANEL if grade >= 8 else INK)
+            a_at, b_at = walk.steps[a]["at"], walk.steps[b]["at"]
+            caption(draw, [
+                f"From ({a_at[0]}, {a_at[1]}, {a_at[2]}) to ({b_at[0]}, {b_at[1]}, {b_at[2]}):",
+                "the way drawn by its grade over the blocks, whether they hide it or not."])
             emit(image)
 
     # -- the player's eye
@@ -504,10 +637,13 @@ class Segment:
         status, colour = status_of(step)
         text_box(draw, (x0 + 20, 70), status, size=22, weight="Bold", back=colour, alpha=235, pad=7)
         sky = "under a roof" if step["roofed"] else "open sky"
-        text_box(draw, (x0 + 20, 112), sky, size=18, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190), pad=6)
+        box = text_box(draw, (x0 + 20, 112), sky, size=18, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190), pad=6)
+        grade = way.walk.grade[i]
+        box = text_box(draw, (box[2] + 22, 112), grade_words(grade), size=18, weight="Bold",
+                       back=grade_colour(grade), fill=PANEL if grade >= 8 else INK, pad=6)
         if move := move_of(way.walk, i):
-            text_box(draw, (x0 + 160, 112), move, size=18, weight="Bold", back=(150, 90, 20), pad=6)
-        self.bar(draw, way.walk, s, x0 + 30, x0 + HALF_W - 30, HALF_Y + HALF_H + 50)
+            text_box(draw, (box[2] + 22, 112), move, size=18, weight="Bold", back=(150, 90, 20), pad=6)
+        self.bar(draw, way.walk, s, x0 + 30, x0 + HALF_W - 30, HALF_Y + HALF_H + 40)
 
     def mark_goal_in_eye(self, draw, camera, step, view, small=False):
         x0, y0, width, height = view
@@ -544,18 +680,21 @@ class Segment:
 
     def bar(self, draw, walk, s, left, right, bar_y):
         share = s / max(walk.length, 1)
-        draw.rounded_rectangle((left - 12, bar_y - 30, right + 12, bar_y + 26), radius=8, fill=PANEL + (190,))
+        draw.rounded_rectangle((left - 12, bar_y - 30, right + 12, bar_y + 58), radius=8, fill=PANEL + (190,))
         for j in range(1, len(walk.steps)):
             a = left + (right - left) * walk.dist[j - 1] / max(walk.length, 1)
             b = left + (right - left) * walk.dist[j] / max(walk.length, 1)
             draw.rectangle((a, bar_y - 6, b + 1, bar_y + 6), fill=state_colour(walk.steps[j]) + (255,))
+            draw.rectangle((a, bar_y + 9, b + 1, bar_y + 17), fill=grade_colour(walk.grade[j - 1]) + (255,))
         if self.goal["kind"] != "wool room" and self.kind == "attack":
             limit = left + (right - left) * 0.6
             draw.line((limit, bar_y - 16, limit, bar_y + 16), fill=(255, 255, 255, 255), width=3)
             draw.text((limit, bar_y - 18), "60 %: OB42's limit", font=font(15, "Medium"), fill=INK, anchor="md")
         cursor = left + (right - left) * share
-        draw.polygon([(cursor, bar_y + 8), (cursor - 8, bar_y + 22), (cursor + 8, bar_y + 22)], fill=(255, 255, 255, 255))
+        draw.polygon([(cursor, bar_y + 20), (cursor - 8, bar_y + 34), (cursor + 8, bar_y + 34)], fill=(255, 255, 255, 255))
         draw.text((left, bar_y - 18), f"{s:.0f} / {walk.length:.0f} blocks", font=font(15, "Medium"), fill=INK, anchor="ld")
+        draw.text((left, bar_y + 54), f"lower strip: grade of the way ahead, steepest {max(walk.grade, default=0)}\u00b0 up",
+                  font=font(14, "Medium"), fill=(200, 204, 214), anchor="ld")
 
     def hud(self, draw, image, step, s, i, minimap, camera):
         walk = self.walk
@@ -564,9 +703,12 @@ class Segment:
         status, colour = status_of(step)
         text_box(draw, (24, 78), status, size=30, weight="Bold", back=colour, alpha=235)
         sky = "under a roof" if step["roofed"] else "open sky"
-        text_box(draw, (24, 136), sky, size=22, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190))
+        box = text_box(draw, (24, 136), sky, size=22, weight="Medium", back=(70, 70, 80) if step["roofed"] else (40, 110, 190))
+        grade = walk.grade[i]
+        box = text_box(draw, (box[2] + 30, 136), grade_words(grade), size=22, weight="Bold",
+                       back=grade_colour(grade), fill=PANEL if grade >= 8 else INK)
         if move := move_of(walk, i):
-            text_box(draw, (200, 136), move, size=22, weight="Bold", back=(150, 90, 20))
+            text_box(draw, (box[2] + 30, 136), move, size=22, weight="Bold", back=(150, 90, 20))
 
         # the minimap, top right
         mw, mh = minimap.size
@@ -588,7 +730,7 @@ class Segment:
         draw.rectangle((mx, my, mx + mw, my + mh), outline=(255, 255, 255, 200), width=2)
 
         lines = self.notes_at(share)
-        bar_y = H - (26 + 40 * len(lines)) - 46 if lines else H - 46
+        bar_y = H - (26 + 40 * len(lines)) - 78 if lines else H - 78
         self.bar(draw, walk, s, 40, W - 40, bar_y)
         caption(draw, lines)
 
@@ -614,8 +756,9 @@ class Segment:
             attacker = next((j for j in goal["journeys"] if j["attacks"]), journey)
             rows.append(("OB42", f"{attacker['team'].replace('-team', '')} first sees it ahead", pct(attacker["seenAhead"]),
                          "by 60 % of the walk"))
-            rows.append(("OB43", "roof and ways in", f"{'roofed' if roofed else 'open'}, {len(goal['ways'])} in",
-                         "open sky, or two ways in"))
+            if "OB43" in self.means:
+                rows.append(("OB43", "roof and ways in", f"{'roofed' if roofed else 'open'}, {len(goal['ways'])} in",
+                             "open sky, or two ways in"))
         y = 150
         draw.text((80, y), "check", font=font(22, "SemiBold"), fill=(150, 155, 170))
         draw.text((200, y), "what is measured", font=font(22, "SemiBold"), fill=(150, 155, 170))
@@ -635,7 +778,13 @@ class Segment:
             j = way.journey
             words = (f"Out to open sky by {way.title}: {j['length']} blocks." if self.kind == "sky" else
                      f"Along {way.title}: {j['length']} blocks, first seen ahead at {pct(j['seenAhead'])}.")
-            draw.text((80, y), words + " The checks judge the shortest way.", font=font(21, "Regular"), fill=way.edge)
+            draw.text((80, y), words, font=font(21, "Regular"), fill=way.edge)
+            y += 36
+        if self.kind != "sky" and (span := self.climb_span()):
+            a, b = (self.walk.steps[k]["at"] for k in span)
+            draw.text((80, y), f"Steepest climb {self.journey['climb']}\u00b0 over 8 blocks of way, from {a[0]} {a[1]} {a[2]}"
+                      f" to {b[0]} {b[1]} {b[2]}; no check judges it.", font=font(21, "Regular"),
+                      fill=grade_colour(self.journey["climb"]))
             y += 36
         y += 12
         if raised:
@@ -730,6 +879,7 @@ def main():
         minimap = segment.top_image.resize((W // 4, H // 4), Image.LANCZOS)
         segment.title_frames(reel)
         segment.overhead_frames(reel)
+        segment.side_frames(reel)
         segment.eye_frames(reel, minimap)
         segment.verdict_frames(reel)
     reel.close()

@@ -1,0 +1,37 @@
+{
+  "title": "Haiku CTW Rush, restated",
+  "intro": [
+    "Haiku CTW Rush restated from its archived plan: seven pieces under a half turn.",
+    "Each team walks to the other's wool room.",
+    "The way placing the fewest blocks, with the shortest way beside it; the grade runs under the timeline."
+  ],
+  "speed": 6,
+  "aim": "reach",
+  "compare": "travel",
+  "segments": [
+    {
+      "board": "gc-haiku-rush, red's wool",
+      "slug": "gc-haiku-rush",
+      "goal": "red-wool",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "red's wool room",
+      "verdict": "fault",
+      "intro": [
+        "Blue's way to red's wool room. WL23 raises: too few faces on the void."
+      ]
+    },
+    {
+      "board": "gc-haiku-rush, blue's wool",
+      "slug": "gc-haiku-rush",
+      "goal": "blue-wool",
+      "team": "red-team",
+      "walk": "attack",
+      "label": "blue's wool room",
+      "verdict": "fault",
+      "intro": [
+        "Red's way to blue's wool room. WL23 raises."
+      ]
+    }
+  ]
+}
