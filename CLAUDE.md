@@ -75,6 +75,10 @@ Four things that are true before the skill loads:
   a scratch directory. Those reads exist: `column`, `transect`, `slopes`, `walk`, `sketch/dressing`,
   all with `?format=text`. The one exception is a world that is not a stored map (a community map, a
   hand-finished world) — then `tools/anvil.py` and its four siblings.
+- **A region's blocks come from the studio, never from the map.xml text.** PGM counts a block by its centre,
+  so a `max` is one past the last block: `max="15,10"` ends at x 14, z 9. The studio's `RegionBoxes` and
+  `GET …/editability` already apply that, and a script, page or picture that reads `min`/`max` itself drew
+  every build zone of a ranking page one block too wide while all its numbers looked right.
 - **Finish the ground by its angle, not by its height.** A theme hung on plan pieces or on height bands
   paints a board flat from above however much slope is under it. The `slope` band axis is what tells a
   45° hillside from a meadow, `GET …/incline?format=text` is what says where the bands should cut, and the
