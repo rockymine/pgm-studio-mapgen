@@ -140,7 +140,7 @@ def box(area):
 def stamped(area):
     """The size and anchor that stamp a `block` monument over exactly the blocks of `area`: the stamper centres a
     side on the anchor and leans an even side one block towards +x and +z, and the base is the anchor's y."""
-    return {"size": {"x": area.x1 - area.x0 + 1, "y": area.y1 - area.y0 + 1, "z": area.z1 - area.z0 + 1},
+    return {"size": {"width": area.x1 - area.x0 + 1, "height": area.y1 - area.y0 + 1, "depth": area.z1 - area.z0 + 1},
             "anchor": {"x": area.x0 + (area.x1 - area.x0) // 2, "y": area.y0, "z": area.z0 + (area.z1 - area.z0) // 2}}
 
 
