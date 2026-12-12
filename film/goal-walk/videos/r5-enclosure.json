@@ -1,0 +1,37 @@
+{
+  "title": "map-hybrid-r5's enclosure lane",
+  "intro": [
+    "An enclosure lane with entries 14 and 9 wide, a monument on the lane",
+    "and one in the wool room's place. Blue walks to each.",
+    "The way placing the fewest blocks, with the shortest way beside it; the grade runs under the timeline."
+  ],
+  "speed": 8,
+  "aim": "reach",
+  "compare": "travel",
+  "segments": [
+    {
+      "board": "gc-r5-enclosure, on the lane",
+      "slug": "gc-r5-enclosure",
+      "goal": "On the lane",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the lane monument",
+      "verdict": "fine",
+      "intro": [
+        "Blue's way to the monument on the lane."
+      ]
+    },
+    {
+      "board": "gc-r5-enclosure, in the room's place",
+      "slug": "gc-r5-enclosure",
+      "goal": "In the room's place",
+      "team": "blue-team",
+      "walk": "attack",
+      "label": "the room monument",
+      "verdict": "fault",
+      "intro": [
+        "Blue's way to the monument in the wool room's place. OB40 raises."
+      ]
+    }
+  ]
+}
