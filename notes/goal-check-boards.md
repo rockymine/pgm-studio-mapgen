@@ -99,26 +99,26 @@ verdict is met when a fault raises at least one of the five checks and a fine go
 | gc-interchange | The Court | (-25, 22, -91) | fault | 0 | 33% | 96% |  | 36 | OB42 | yes |
 | gc-ironhold | House in the field | (-20, 16, 37) | fault | 8 | 5% | 95% |  | 36 | OB41 OB42 | yes |
 | gc-ironhold | House at the lane end | (74, 16, 33) | fault | 7 | 20% | 91% |  | 36 | OB42 | yes |
-| gc-map-hybrid | Monument | (20, 20, 48) | open | 0 | 78% | 1% |  | 36 | none | open |
-| gc-map-hybrid | Monument | (-21, 20, -49) | open | 0 | 78% | 0% |  | 36 | none | open |
+| gc-map-hybrid | Monument | (20, 20, 48) | fine | 0 | 78% | 1% |  | 36 | none | yes |
+| gc-map-hybrid | Monument | (-21, 20, -49) | fine | 0 | 78% | 0% |  | 36 | none | yes |
 | gc-map-hybrid | In the hall | (27, 24, 67) | fault | 4 | 2% | 98% |  | 7, 3 | OB41 OB42 | yes |
 | gc-map-hybrid | wool-red | (-35, 24, 88) | fault | 38 | 30% | 95% | 2 | 7 | WL24 | yes |
 | gc-map-hybrid | wool-blue | (26, 24, -97) | fault | 37 | 38% | 91% | 2 | 8 | WL24 | yes |
-| gc-hollowcrown | The Eyrie | (-54, 109, -70) | open | 0 | 53% | 1% |  | 36 | none | open |
+| gc-hollowcrown | The Eyrie | (-54, 109, -70) | fault | 0 | 53% | 1% |  | 36 | none | no |
 | gc-hollowcrown | The Hall of Echoes | (-66, 24, 16) | fault | 28 | 97% | 82% |  | 36 | OB40 OB42 | yes |
-| gc-hollowcrown | The Eyrie | (53, 109, 69) | open | 0 | 54% | 1% |  | 36 | none | open |
+| gc-hollowcrown | The Eyrie | (53, 109, 69) | fault | 0 | 54% | 1% |  | 36 | none | no |
 | gc-hollowcrown | The Hall of Echoes | (65, 24, -17) | fault | 27 | 96% | 82% |  | 36 | OB40 OB42 | yes |
 | gc-r5-enclosure | On the lane | (0, 12, 45) | fine | 14 | 57% | 0% |  | 36 | none | yes |
 | gc-r5-enclosure | In the room's place | (-4, 12, 77) | fault | 38 | 91% | 0% |  | 27 | OB40 | yes |
 | gc-landscape-g | Small hideout | (-70, 16, 56) | fine | 2 | 22% | 0% |  | 9 | none | yes |
 | gc-landscape-g | Large hideout | (0, 16, 61) | fine | 4 | 25% | 0% |  | 23 | none | yes |
 | gc-landscape-g | Opening | (70, 16, 55) | fine | 6 | 38% | 1% |  | 27 | none | yes |
-| gc-sandcaster | The Beacon | (25, 26, 112) | open | 0 | 92% | 8% |  | 36 | none | open |
+| gc-sandcaster | The Beacon | (25, 26, 112) | fine | 0 | 92% | 8% |  | 36 | none | yes |
 | gc-sandcaster | The Cistern | (-9, 11, 111) | fault | 26 | 71% | 79% |  | 33 | OB40 OB42 | yes |
-| gc-sandcaster | The Beacon | (-26, 26, -113) | open | 0 | 93% | 4% |  | 36 | none | open |
+| gc-sandcaster | The Beacon | (-26, 26, -113) | fine | 0 | 93% | 4% |  | 36 | none | yes |
 | gc-sandcaster | The Cistern | (6, 11, -114) | fault | 27 | 71% | 79% |  | 33 | OB40 OB42 | yes |
-| map-hybrid-r5 | Monument | (22, 24, 48) | open | 0 | 77% | 1% |  | 36 | none | open |
-| map-hybrid-r5 | Monument | (-23, 24, -49) | open | 0 | 78% | 0% |  | 36 | none | open |
+| map-hybrid-r5 | Monument | (22, 24, 48) | fine | 0 | 77% | 1% |  | 36 | none | yes |
+| map-hybrid-r5 | Monument | (-23, 24, -49) | fine | 0 | 78% | 0% |  | 36 | none | yes |
 | map-hybrid-r5 | wool-red | (-27, 10, 81) | fine | 21 | 26% | 19% | 0 | 9 | none | yes |
 | map-hybrid-r5 | wool-blue | (18, 10, -93) | fine | 20 | 25% | 19% | 0 | 9 | none | yes |
 | gc-frostvault | blue-lime | (87, 27, 95) | fault | none | 100% | none | 0 |  | WL23 WL24 | yes |
@@ -136,7 +136,7 @@ verdict is met when a fault raises at least one of the five checks and a fine go
 
 ## What the boards show
 
-**All thirty eight judged goals are met.** Every monument fault raises at least one check: `OB42` on all but the
+**Forty four of forty six judged goals are met.** Every monument fault but the Eyrie raises at least one check: `OB42` on all but the
 r5 section's room place, `OB40` on the buried halls (Deep End 37, the Hall of Echoes 27 and 28, the r5 room place
 38, the Cistern 26 and 27), `OB41` on the labyrinth and the houses. The fewest-blocks walk is what lifts the Deep
 End and the r5 room place over 20 blocks from sky. Among the wool rooms `WL24` finds the buried ones and `WL23` the
@@ -146,8 +146,11 @@ rooms on open land, and map-hybrid-r5's rooms at the end of its enclosure lane r
 the ground round each room is open for more than 4 blocks before the connection at (55, 97) narrows. Mootgate's
 rooms read one way 38 wide for the same reason, and their cobweb doors are inside the margin.
 
-**Four monuments on open ground are not judged.** map-hybrid's and map-hybrid-r5's lane monuments, Sandcaster II's
-Beacon and Hollowcrown's Eyrie stand 0 blocks from sky, seen from 53 to 93 percent, and raise nothing.
+**No check sees a monument on a cliff.** Hollowcrown's Eyrie is a fault because the way up is a scramble, and it
+stands 0 blocks from sky, seen from 53 percent, and raises nothing. The walk takes a one-block jump at every step,
+so a cliff of one-block steps reads as walkable. The attackers' last 40 blocks to the Eyrie hold 32 jumps, 14 of
+them in a row; the lane monuments of map-hybrid and map-hybrid-r5 hold 3 and 8, and Sandcaster's Beacon none.
+Twelve of the Eyrie's are the steps round its tower, which stand in for pgmvox's way up.
 
 **Hollowmere and Liminal DTM II are not here.** Hollowmere's monuments never spawn, which no geometry reproduces,
 and Liminal DTM II has no verdict yet.

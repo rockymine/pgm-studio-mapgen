@@ -320,14 +320,14 @@ EXPECTED = {
         "House at the lane end": ("fault", "a house over a monument; a lane end is fine for a wool room, not a monument"),
     },
     "gc-map-hybrid": {
-        "Monument": ("open", "the lane monument in the lowland, not judged"),
+        "Monument": ("fine", "the lane monument in the lowland, open on the lane side"),
         "In the hall": ("fault", "a monument in map-hybrid's shelter structure"),
         "wool-red": ("fault", "fully underground, reached only by a noodly cave"),
         "wool-blue": ("fault", "as red"),
     },
     "gc-hollowcrown": {
         "The Hall of Echoes": ("fault", "an underground cavern inside a building, reached by a noodly cave"),
-        "The Eyrie": ("open", "on a tower's open crown, not judged"),
+        "The Eyrie": ("fault", "on a cliff: the way up is a scramble of one-block jumps"),
     },
     "gc-r5-enclosure": {
         "On the lane": ("fine", "a monument in an enclosure with large entries is fine on its lanes"),
@@ -340,10 +340,10 @@ EXPECTED = {
     },
     "gc-sandcaster": {
         "The Cistern": ("fault", "really buried, though a ramp leads in and one out"),
-        "The Beacon": ("open", "on open ground, not judged"),
+        "The Beacon": ("fine", "on open ground"),
     },
     "map-hybrid-r5": {
-        "Monument": ("open", "the lane monument in the lowland, not judged"),
+        "Monument": ("fine", "the lane monument in the lowland, open on the lane side"),
         "wool-red": ("fine", "underground in an enclosure with two large entries, 14 and 9 wide"),
         "wool-blue": ("fine", "as red"),
     },
