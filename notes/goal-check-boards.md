@@ -92,12 +92,12 @@ verdict is met when a fault raises at least one of the five checks and a fine go
 | Board | Goal | Box at | Verdict | Walk to sky | Seen | Attackers first see | Void faces | Ways in | Raised | Met |
 |---|---|---|---|---|---|---|---|---|---|---|
 | gc-interchange | The Deep End | (30, 6, 78) | fault | 37 | 97% | 78% |  | 36 | OB40 OB42 | yes |
-| gc-interchange | The Catwalk | (-38, 28, 68) | fine | 6 | 39% | 28% |  | 36, 13, 4, 4 | none | yes |
+| gc-interchange | The Catwalk | (-38, 28, 68) | fault | 6 | 39% | 28% |  | 36, 13, 4, 4 | none | no |
 | gc-interchange | The Back Office | (34, 22, 62) | fault | 0 | 12% | 96% |  | 8, 4 | OB41 OB42 | yes |
 | gc-interchange | Level 4 | (-26, 42, 50) | fine | 0 | 24% | 25% |  | 36 | none | yes |
 | gc-interchange | The Court | (24, 22, 90) | fault | 0 | 34% | 96% |  | 36 | OB42 | yes |
 | gc-interchange | The Deep End | (-31, 6, -79) | fault | 37 | 97% | 91% |  | 36 | OB40 OB42 | yes |
-| gc-interchange | The Catwalk | (37, 28, -69) | fine | 8 | 40% | 30% |  | 36, 13, 4, 4 | none | yes |
+| gc-interchange | The Catwalk | (37, 28, -69) | fault | 8 | 40% | 30% |  | 36, 13, 4, 4 | none | no |
 | gc-interchange | The Back Office | (-35, 22, -63) | fault | 0 | 12% | 96% |  | 8, 4 | OB41 OB42 | yes |
 | gc-interchange | Level 4 | (25, 42, -51) | fine | 0 | 25% | 28% |  | 36 | none | yes |
 | gc-interchange | The Court | (-25, 22, -91) | fault | 0 | 33% | 96% |  | 36 | OB42 | yes |
@@ -140,11 +140,17 @@ verdict is met when a fault raises at least one of the five checks and a fine go
 
 ## What the boards show
 
-**Forty four of forty six judged goals are met.** Every monument fault but the Eyrie raises at least one check: `OB42` on all but the
+**Forty two of forty six judged goals are met.** Every monument fault but the two platforms raises at least one check: `OB42` on all but the
 r5 section's room place, `OB40` on the buried halls (Deep End 37, the Hall of Echoes 27 and 28, the r5 room place
 38, the Cistern 26 and 27), `OB41` on the labyrinth and the houses. The fewest-blocks walk is what lifts the Deep
 End and the r5 room place over 20 blocks from sky. Among the wool rooms `WL24` finds the buried ones and `WL23` the
 rooms on open land, and map-hybrid-r5's rooms at the end of its enclosure lane raise neither.
+
+**The Eyrie and the Catwalk stand on narrow platforms high over the ground, and no check raises them.** The goals
+read measures them without a limit: the Catwalk's ground within 4 blocks of the box lies 8 under its seat (the
+median) with 36 columns level with it, the Eyrie's 12 with 26, where every fine monument reads 0 and at least 66.
+The Catwalk is reached from the car-deck ramp along its west end (x -45, z 66 and 67), and in front of the ramp
+there is a strip one block wide with no landing.
 
 **Ways in at 4 blocks do not see a narrow land connection.** Thornfell's rooms read one way in 60 wide, because
 the ground round each room is open for more than 4 blocks before the connection at (55, 97) narrows. Mootgate's

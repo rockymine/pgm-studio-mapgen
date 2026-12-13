@@ -290,7 +290,7 @@ def write(slug, specdir):
 EXPECTED = {
     "gc-interchange": {
         "Level 4": ("fine", "fully open"),
-        "The Catwalk": ("fine", "no sky over it, and enough open area round it"),
+        "The Catwalk": ("fault", "a narrow platform high over the hall with air under it; the ramp beside it leaves a strip one block wide in front of it, no landing"),
         "The Court": ("fault", "open sky, but in a labyrinth"),
         "The Back Office": ("fault", "open sky, but in a labyrinth"),
         "The Deep End": ("fault", "fully encased"),
