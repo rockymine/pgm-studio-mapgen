@@ -12945,7 +12945,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "stonehouse"
    },
    {
@@ -12966,7 +12966,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "stonehouse"
    },
    {
@@ -12990,7 +12990,7 @@
       }
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "stonehouse"
    },
    {
@@ -13011,7 +13011,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "stonehouse"
    },
    {
@@ -13032,7 +13032,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "stonehouse"
    },
    {

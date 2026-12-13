@@ -1429,7 +1429,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "cabin"
    },
    {
@@ -1450,7 +1450,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "cabin"
    },
    {

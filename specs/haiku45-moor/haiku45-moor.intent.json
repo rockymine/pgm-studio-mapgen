@@ -36,8 +36,8 @@
    ],
    "yaw": 180,
    "doors": [
-    "-z",
-    "+z"
+    "north",
+    "south"
    ],
    "footprint": {
     "minX": -32,
@@ -81,8 +81,8 @@
    ],
    "yaw": 0,
    "doors": [
-    "+z",
-    "-z"
+    "south",
+    "north"
    ],
    "footprint": {
     "minX": 16,

@@ -228,7 +228,7 @@ DRESSING = {
         # the peat store on the stone stage: one building, standing where the
         # tramway ends, and not in the family the ground under it is painted in
         {"id": "store", "kind": "house", "seed": 485, "layer": "ground",
-         "style": "peat-store", "front": "posZ",
+         "style": "peat-store", "front": "south",
          "wings": [{"corners": [[-30, 70], [-20, 82]]}]},
         # the holt on the east front: cover to within a few blocks of the moor
         tree("holt-1", "spruce-tall", 12, 20), tree("holt-2", "spruce-short", 19, 16),

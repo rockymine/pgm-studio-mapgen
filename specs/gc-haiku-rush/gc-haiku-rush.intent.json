@@ -96,7 +96,7 @@
    },
    "doors": [
     {
-     "edge": "-z"
+     "edge": "north"
     }
    ]
   },
@@ -136,7 +136,7 @@
    },
    "doors": [
     {
-     "edge": "+z"
+     "edge": "south"
     }
    ]
   }

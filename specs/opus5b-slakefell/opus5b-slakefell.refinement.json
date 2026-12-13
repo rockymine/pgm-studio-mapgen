@@ -1691,7 +1691,7 @@
       }
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "fell-house"
    },
    {
@@ -1715,7 +1715,7 @@
       }
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "fell-house"
    },
    {

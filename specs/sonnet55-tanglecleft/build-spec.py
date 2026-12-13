@@ -303,7 +303,7 @@ if STAGE >= 4:
         kit.BoulderProp(id="b-3", x=-70, z=-12, style="rock", seed=3),
         kit.BoulderProp(id="b-4", x=-91, z=-23, style="rock", seed=4),
         kit.BoulderProp(id="b-5", x=-72, z=-2, style="rock", seed=5),
-        kit.HouseProp(id="cabin", style="cabin", seed=21, front="negZ",
+        kit.HouseProp(id="cabin", style="cabin", seed=21, front="north",
                       wings=[kit.AuthoredWing(corners=[[-64, -20], [-55, -13]])]),
     ]
 

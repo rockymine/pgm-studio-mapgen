@@ -498,7 +498,7 @@ props = [
     # blocks across its own footprint, which DR-SLOPE declines; and the spurs
     # are the wool rooms' door approaches. Bare ground chosen beats dressing
     # that was not, and the limbs are what this board is fought over.
-    kit.HouseProp(id="shed-crest", seed=5177, style="works", front="negZ",
+    kit.HouseProp(id="shed-crest", seed=5177, style="works", front="north",
                   wings=[kit.AuthoredWing(corners=[[29, 64], [37, 70]], spec=kit.WingSpec(storeysHigh=2))]),
 ]
 

@@ -574,7 +574,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -638,7 +638,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null
@@ -671,7 +671,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": null,
       "material": null
@@ -24455,7 +24455,7 @@
     "kind": "house",
     "seed": 101,
     "style": "cottage",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -24480,7 +24480,7 @@
     "kind": "house",
     "seed": 102,
     "style": "cottage",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -24505,7 +24505,7 @@
     "kind": "house",
     "seed": 103,
     "style": "cottage",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -24530,7 +24530,7 @@
     "kind": "house",
     "seed": 104,
     "style": "cottage",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -24555,7 +24555,7 @@
     "kind": "house",
     "seed": 105,
     "style": "cottage",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -24580,7 +24580,7 @@
     "kind": "house",
     "seed": 106,
     "style": "cottage",
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [

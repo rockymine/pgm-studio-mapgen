@@ -336,7 +336,7 @@ props = [
 # footprint rather than at a position that looked right: the weigh cabin at the head of the west
 # incline, where the tramway comes off the pit floor onto the bank.
 props += [
-    {"id": "cabin-1", "kind": "house", "seed": 691, "front": "negZ", "style": "shed",
+    {"id": "cabin-1", "kind": "house", "seed": 691, "front": "north", "style": "shed",
      "wings": [{"corners": [[-20, 42], [-14, 46]], "spec": {"ridge": "alongX", "storeysHigh": 1}}]},
 ]
 # birches on the tip that has taken, and grey erratics on the flat — a rock cut from the ground's own

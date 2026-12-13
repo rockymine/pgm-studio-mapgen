@@ -1458,7 +1458,7 @@
       "role": "spawn",
       "color": "red",
       "doors": [
-       "+z"
+       "south"
       ]
      },
      {
@@ -1488,7 +1488,7 @@
       "role": "spawn",
       "color": "blue",
       "doors": [
-       "-z"
+       "north"
       ]
      },
      {
@@ -1518,7 +1518,7 @@
       "role": "woolRoom",
       "color": "red",
       "doors": [
-       "-z"
+       "north"
       ]
      },
      {
@@ -1548,7 +1548,7 @@
       "role": "woolRoom",
       "color": "orange",
       "doors": [
-       "+x"
+       "east"
       ]
      },
      {
@@ -1924,25 +1924,25 @@
   "spawn-red": {
    "height": 9,
    "doors": [
-    "+z"
+    "south"
    ]
   },
   "wool-red-red": {
    "height": 9,
    "doors": [
-    "-z"
+    "north"
    ]
   },
   "wool-red-orange": {
    "height": 11,
    "doors": [
-    "+x"
+    "east"
    ]
   },
   "spawn-blue": {
    "height": 9,
    "doors": [
-    "-z"
+    "north"
    ]
   },
   "wool-blue-blue": {

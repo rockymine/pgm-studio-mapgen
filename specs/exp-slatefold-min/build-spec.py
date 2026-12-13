@@ -162,11 +162,11 @@ DRESSING = {
         road("cart-yard", 9007, [[12, 62], [20, 62]], radius=4, wander=0, pave=YARD_SET, style="worn"),
         road("lane-yard", 9008, [[30, 56], [38, 56]], radius=3, wander=0, pave=YARD_SET, style="worn"),
         # the hamlet: one style, five plots
-        house("cottage-west", 9101, -28, 56, -18, 64, "posZ"),
-        house("cottage-store", 9102, -10, 44, 2, 52, "posX"),
-        house("cottage-east", 9103, 22, 66, 32, 74, "negZ"),
-        house("cottage-yard", 9104, 27, 40, 37, 48, "posZ"),
-        house("cottage-warden", 9105, -44, 98, -34, 108, "posX"),
+        house("cottage-west", 9101, -28, 56, -18, 64, "south"),
+        house("cottage-store", 9102, -10, 44, 2, 52, "east"),
+        house("cottage-east", 9103, 22, 66, 32, 74, "north"),
+        house("cottage-yard", 9104, 27, 40, 37, 48, "south"),
+        house("cottage-warden", 9105, -44, 98, -34, 108, "east"),
         # cover: slate heaps' neighbours and a few rocks where a hill meets a wall
         rock("rock-shelf", 9201, -28, 34, "slate-3"), rock("rock-gully", 9202, -22, 88, "slate-2"),
         rock("rock-brink", 9203, 26, 33, "slate-2"), rock("rock-bench", 9204, -46, 86, "slate-3"),

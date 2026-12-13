@@ -301,8 +301,8 @@ ROCKS = [(-46, 26), (22, 22), (36, 40)]
 # 216 cells on the whole board and none of them there. So the stamp mill stands
 # on the wash edge where a stamp mill belongs — one side against the coast,
 # which DR-PASS allows — and the winding house on the east arm of the hub.
-HOUSES = [("crusher", [[-24, 17], [-16, 22]], 2, "posZ"),
-          ("winding-house", [[38, 52], [46, 57]], 1, "negX")]
+HOUSES = [("crusher", [[-24, 17], [-16, 22]], 2, "south"),
+          ("winding-house", [[38, 52], [46, 57]], 1, "west")]
 
 # The copied trees, each the showcase tree it names, as the studio's tree library carries it.
 from showcase import trees as studio_trees

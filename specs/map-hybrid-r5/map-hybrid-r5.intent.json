@@ -136,7 +136,7 @@
    "monuments": [],
    "doors": [
     {
-     "edge": "-z"
+     "edge": "north"
     }
    ],
    "house": {
@@ -183,7 +183,7 @@
    "monuments": [],
    "doors": [
     {
-     "edge": "+z"
+     "edge": "south"
     }
    ],
    "house": {

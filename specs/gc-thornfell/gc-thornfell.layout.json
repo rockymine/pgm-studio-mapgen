@@ -1463,7 +1463,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null
      },
@@ -1523,10 +1523,10 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x",
-       "+x",
-       "+z"
+       "north",
+       "west",
+       "east",
+       "south"
       ],
       "theme": null
      },
@@ -1557,10 +1557,10 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x",
-       "+x",
-       "+z"
+       "north",
+       "west",
+       "east",
+       "south"
       ],
       "theme": null
      },
@@ -7315,7 +7315,7 @@
       93
      ]
     ],
-    "front": "negZ",
+    "front": "north",
     "style": {
      "foundation": {
       "plate": {
@@ -7421,7 +7421,7 @@
      },
      "storeys": [],
      "porch": null,
-     "front": "negX",
+     "front": "west",
      "beams": {
       "block": -1,
       "data": 0,
@@ -7456,7 +7456,7 @@
       67
      ]
     ],
-    "front": "negX",
+    "front": "west",
     "style": {
      "foundation": {
       "plate": {
@@ -7574,7 +7574,7 @@
      },
      "storeys": [],
      "porch": null,
-     "front": "negZ",
+     "front": "north",
      "beams": {
       "block": -1,
       "data": 0,

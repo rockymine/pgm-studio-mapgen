@@ -482,7 +482,7 @@ def dressing():
     for at, (x0, z0, tall) in enumerate([(-50, -76, 0), (-32, -76, 1),
                                          (18, -76, 0), (36, -76, 1)]):
         props_out.append({"id": f"shed-{at}", "kind": "house", "seed": 501 + at,
-                          "front": "posZ", "style": "shed",
+                          "front": "south", "style": "shed",
                           "wings": [{"corners": [[x0, z0], [x0 + 11, z0 + 8]],
                                      "spec": {"storeysHigh": tall, "ridge": "alongX"}}]})
 

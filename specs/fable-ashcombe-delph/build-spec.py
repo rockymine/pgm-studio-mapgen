@@ -194,8 +194,8 @@ DRESSING = {"props": [
    "points": [[0, -95], [0, -91]]},
   {"id": "road-bench", "kind": "stroke", "seed": 6, "style": "solid", "claimsGround": True, "radius": 2, "pave": ROAD,
    "points": [[0, -77], [-12, -71], [-26, -66], [-38, -62], [-40, -56], [-40, -34], [-32, -26]]},
-  house("office", -36, -80, -28, -73, OFFICE, "posX", 11),
-  house("store", 26, -104, 33, -98, STORE, "negX", 12),
+  house("office", -36, -80, -28, -73, OFFICE, "east", 11),
+  house("store", 26, -104, 33, -98, STORE, "west", 12),
 ] + [spruce(f"fir-{n}", x, z, h, n + 1) for n, (x, z, h) in enumerate(FIRS)] + [
   boulder("stone-1", -20, -46, "round", 3, 21), boulder("stone-2", 40, -62, "angular", 4, 22),
   boulder("stone-3", 14, -72, "round", 3, 23),

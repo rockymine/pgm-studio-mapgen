@@ -6628,7 +6628,7 @@
     "id": "laithe-a",
     "kind": "house",
     "seed": 511,
-    "front": "negZ",
+    "front": "north",
     "style": "laithe",
     "wings": [
      {

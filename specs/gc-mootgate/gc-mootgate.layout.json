@@ -144,7 +144,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": null
      },
@@ -266,10 +266,10 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x",
-       "+x",
-       "+z"
+       "north",
+       "west",
+       "east",
+       "south"
       ],
       "theme": null
      },
@@ -1725,7 +1725,7 @@
     "id": "h-south-a",
     "kind": "house",
     "seed": 11,
-    "front": "posZ",
+    "front": "south",
     "style": "croft",
     "wings": [
      {
@@ -1746,7 +1746,7 @@
     "id": "h-south-b",
     "kind": "house",
     "seed": 12,
-    "front": "posZ",
+    "front": "south",
     "style": "townhouse",
     "wings": [
      {
@@ -1767,7 +1767,7 @@
     "id": "h-south-d",
     "kind": "house",
     "seed": 14,
-    "front": "posZ",
+    "front": "south",
     "style": "croft",
     "wings": [
      {
@@ -1788,7 +1788,7 @@
     "id": "h-south-f",
     "kind": "house",
     "seed": 16,
-    "front": "posZ",
+    "front": "south",
     "style": "forge",
     "wings": [
      {
@@ -1809,7 +1809,7 @@
     "id": "h-west-g",
     "kind": "house",
     "seed": 21,
-    "front": "posX",
+    "front": "east",
     "style": "croft",
     "wings": [
      {
@@ -1830,7 +1830,7 @@
     "id": "h-granary",
     "kind": "house",
     "seed": 22,
-    "front": "negX",
+    "front": "west",
     "style": "store",
     "wings": [
      {
@@ -1869,7 +1869,7 @@
     "id": "h-inn",
     "kind": "house",
     "seed": 23,
-    "front": "negX",
+    "front": "west",
     "style": "townhouse",
     "wings": [
      {
@@ -1908,7 +1908,7 @@
     "id": "h-east-k",
     "kind": "house",
     "seed": 24,
-    "front": "negX",
+    "front": "west",
     "style": "croft",
     "wings": [
      {
@@ -1929,7 +1929,7 @@
     "id": "h-stall-a",
     "kind": "house",
     "seed": 31,
-    "front": "posX",
+    "front": "east",
     "style": "stall",
     "wings": [
      {
@@ -1950,7 +1950,7 @@
     "id": "h-stall-b",
     "kind": "house",
     "seed": 32,
-    "front": "posX",
+    "front": "east",
     "style": "stall",
     "wings": [
      {
@@ -1971,7 +1971,7 @@
     "id": "h-stall-c",
     "kind": "house",
     "seed": 33,
-    "front": "negX",
+    "front": "west",
     "style": "stall",
     "wings": [
      {
@@ -1992,7 +1992,7 @@
     "id": "h-reeve",
     "kind": "house",
     "seed": 41,
-    "front": "negZ",
+    "front": "north",
     "style": "townhouse",
     "wings": [
      {
@@ -2013,7 +2013,7 @@
     "id": "h-back-e",
     "kind": "house",
     "seed": 42,
-    "front": "negZ",
+    "front": "north",
     "style": "croft",
     "wings": [
      {
@@ -2034,7 +2034,7 @@
     "id": "h-guild",
     "kind": "house",
     "seed": 43,
-    "front": "negZ",
+    "front": "north",
     "style": "townhouse",
     "wings": [
      {
@@ -2055,7 +2055,7 @@
     "id": "h-steading",
     "kind": "house",
     "seed": 51,
-    "front": "posX",
+    "front": "east",
     "style": "store",
     "wings": [
      {
@@ -2076,7 +2076,7 @@
     "id": "h-barn",
     "kind": "house",
     "seed": 52,
-    "front": "negX",
+    "front": "west",
     "style": "store",
     "wings": [
      {
@@ -2097,7 +2097,7 @@
     "id": "h-chapel",
     "kind": "house",
     "seed": 53,
-    "front": "negX",
+    "front": "west",
     "style": "croft",
     "wings": [
      {
@@ -2118,7 +2118,7 @@
     "id": "h-cot",
     "kind": "house",
     "seed": 54,
-    "front": "negX",
+    "front": "west",
     "style": "croft",
     "wings": [
      {

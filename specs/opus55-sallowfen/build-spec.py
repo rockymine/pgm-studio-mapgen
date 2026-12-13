@@ -216,11 +216,11 @@ props_ = [
     path("path-south", 42, [[-90, 1], [-86, -12], [-82, -20]]),
     path("path-north", 43, [[-88, 3], [-84, 14], [-80, 20]]),
     # the stilt hamlet along the causeway
-    house("house-a", [[-114, 8], [-106, 15]], "negZ", 31),
-    house("house-b", [[-100, 9], [-92, 16]], "negZ", 32, storeys=3),
-    house("house-c", [[-114, -16], [-106, -9]], "posZ", 33, storeys=3),
-    house("house-d", [[-100, -17], [-92, -10]], "posZ", 34),
-    house("house-e", [[-116, 26], [-108, 33]], "posX", 35),
+    house("house-a", [[-114, 8], [-106, 15]], "north", 31),
+    house("house-b", [[-100, 9], [-92, 16]], "north", 32, storeys=3),
+    house("house-c", [[-114, -16], [-106, -9]], "south", 33, storeys=3),
+    house("house-d", [[-100, -17], [-92, -10]], "south", 34),
+    house("house-e", [[-116, 26], [-108, 33]], "east", 35),
     # willows at the water and the hummocks' outer sides, dark oaks at the back coasts
     kit.TreeProp(id="w1", x=-110, z=-34, style="tree-showcase-r17-1", seed=1),
     kit.TreeProp(id="w2", x=-92, z=-52, style="tree-showcase-r17-3", seed=2),

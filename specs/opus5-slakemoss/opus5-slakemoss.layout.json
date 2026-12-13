@@ -242,7 +242,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -11678,7 +11678,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "cot",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

@@ -350,9 +350,9 @@ props = [
     way("spawn-way", 5571, [[10, 96], [14, 88], [18, 76], [20, 64], [20, 50]]),
     way("shoulder-way", 5572, [[-20, 88], [-22, 76], [-22, 64], [-21, 56]]),
 
-    kit.HouseProp(id="bank-house", seed=5574, style="mill", front="posX",
+    kit.HouseProp(id="bank-house", seed=5574, style="mill", front="east",
                   wings=[kit.AuthoredWing(corners=[[-13, 30], [-4, 36]], spec=kit.WingSpec(storeysHigh=2))]),
-    kit.HouseProp(id="gill-house", seed=5575, style="mill", front="posX",
+    kit.HouseProp(id="gill-house", seed=5575, style="mill", front="east",
                   wings=[kit.AuthoredWing(corners=[[-15, 76], [-7, 81]], spec=kit.WingSpec(storeysHigh=1))]),
 ]
 

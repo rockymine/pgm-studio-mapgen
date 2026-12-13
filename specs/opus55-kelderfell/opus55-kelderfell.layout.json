@@ -565,7 +565,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null
@@ -6733,7 +6733,7 @@
     "kind": "house",
     "seed": 21,
     "style": "steading",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

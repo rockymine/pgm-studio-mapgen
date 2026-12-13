@@ -389,7 +389,7 @@ for i, (tx, tz, sp, h) in enumerate([(-22, 32, "oak", 8), (12, 30, "birch", 9), 
 # out on the meadow, halfway across the ground an assault has to cross, where `sketch/seats` says a
 # 7x5 footprint may stand. It is cover in the open, which is the only reason to put a building
 # there -- the fort's own front range is full of the fort's own structures and has no room for one.
-props_list.append({"id": "byre", "kind": "house", "seed": 51, "front": "negZ",
+props_list.append({"id": "byre", "kind": "house", "seed": 51, "front": "north",
                    "style": {"library": "talltimber-store"}, "wings": [{"corners": [[3, 24], [9, 28]]}]})
 
 finish = {

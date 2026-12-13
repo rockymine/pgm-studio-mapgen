@@ -398,7 +398,7 @@ props = [
     path("way-yard-e", [[26, 66], [30, 76], [30, 90]], 2, WAY, seed=45),
     # the watch: one small building on the nab east of the coombe, looking over the sound. It is on
     # the down rather than in a yard, so it stands where the two ways meet and nowhere near a door.
-    {"id": "watch", "kind": "house", "seed": 601, "front": "negX", "style": "watch",
+    {"id": "watch", "kind": "house", "seed": 601, "front": "west", "style": "watch",
      "wings": [{"corners": [[30, 52], [37, 60]], "spec": {"ridge": "alongZ"}},
                {"corners": [[25, 54], [29, 59]], "spec": {"storeysHigh": 1, "ridge": "alongX"}}]},
     {"id": "sward", "kind": "flora", "seed": 901,

@@ -10550,7 +10550,7 @@
     "id": "watch",
     "kind": "house",
     "seed": 601,
-    "front": "negX",
+    "front": "west",
     "style": "watch",
     "wings": [
      {

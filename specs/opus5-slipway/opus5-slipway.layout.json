@@ -538,7 +538,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null
      },
@@ -64280,7 +64280,7 @@
     "id": "sailmaker",
     "kind": "house",
     "seed": 40,
-    "front": "posZ",
+    "front": "south",
     "points": [
      [
       -69,
@@ -64522,7 +64522,7 @@
     "id": "cooperage",
     "kind": "house",
     "seed": 41,
-    "front": "negX",
+    "front": "west",
     "points": [
      [
       -53,
@@ -64762,7 +64762,7 @@
     "id": "harbour-office",
     "kind": "house",
     "seed": 42,
-    "front": "negZ",
+    "front": "north",
     "points": [
      [
       5,
@@ -64978,7 +64978,7 @@
     "id": "quay-store",
     "kind": "house",
     "seed": 43,
-    "front": "posX",
+    "front": "east",
     "points": [
      [
       35,
@@ -65218,7 +65218,7 @@
     "id": "arcade-w",
     "kind": "house",
     "seed": 44,
-    "front": "negZ",
+    "front": "north",
     "points": [
      [
       -12,
@@ -65460,7 +65460,7 @@
     "id": "arcade-e",
     "kind": "house",
     "seed": 45,
-    "front": "posZ",
+    "front": "south",
     "points": [
      [
       16,
@@ -65700,7 +65700,7 @@
     "id": "granary",
     "kind": "house",
     "seed": 46,
-    "front": "negX",
+    "front": "west",
     "points": [
      [
       -40,
@@ -65940,7 +65940,7 @@
     "id": "counting",
     "kind": "house",
     "seed": 47,
-    "front": "posZ",
+    "front": "south",
     "points": [
      [
       28,
@@ -66182,7 +66182,7 @@
     "id": "upland-hall",
     "kind": "house",
     "seed": 48,
-    "front": "posX",
+    "front": "east",
     "points": [
      [
       55,
@@ -66422,7 +66422,7 @@
     "id": "balloon-shed",
     "kind": "house",
     "seed": 49,
-    "front": "posZ",
+    "front": "south",
     "points": [
      [
       -81,
@@ -66586,7 +66586,7 @@
     "id": "balloon-store",
     "kind": "house",
     "seed": 50,
-    "front": "negZ",
+    "front": "north",
     "points": [
      [
       -64,
@@ -66828,7 +66828,7 @@
     "id": "field-cottage",
     "kind": "house",
     "seed": 51,
-    "front": "posX",
+    "front": "east",
     "points": [
      [
       -94,
@@ -66992,7 +66992,7 @@
     "id": "field-barn",
     "kind": "house",
     "seed": 52,
-    "front": "posZ",
+    "front": "south",
     "points": [
      [
       -103,
@@ -67234,7 +67234,7 @@
     "id": "field-byre",
     "kind": "house",
     "seed": 53,
-    "front": "negX",
+    "front": "west",
     "points": [
      [
       -79,
@@ -67398,7 +67398,7 @@
     "id": "warehouse",
     "kind": "house",
     "seed": 54,
-    "front": "posZ",
+    "front": "south",
     "points": [
      [
       99,
@@ -67614,7 +67614,7 @@
     "id": "port-office",
     "kind": "house",
     "seed": 55,
-    "front": "posX",
+    "front": "east",
     "points": [
      [
       90,

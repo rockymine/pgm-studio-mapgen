@@ -21079,7 +21079,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "hut",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

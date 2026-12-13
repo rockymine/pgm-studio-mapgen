@@ -336,7 +336,7 @@ for i, (tx, tz, sp, h) in enumerate([(-11, 60, "oak", 7), (-14, 58, "oak", 6), (
 # the one building on the board, in the lee of the gatehouse where `sketch/seats` answered for a
 # 9x6 footprint. Timber over a red heath under pale sandstone: three families, and the building is
 # made of none of the ground's.
-props_list.append({"id": "bastle", "kind": "house", "seed": 51, "front": "negZ",
+props_list.append({"id": "bastle", "kind": "house", "seed": 51, "front": "north",
                    "style": {"library": "talltimber-cottage"}, "wings": [{"corners": [[-13, 48], [-5, 53]]}]})
 
 finish = {

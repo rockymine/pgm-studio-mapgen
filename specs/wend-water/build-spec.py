@@ -106,11 +106,11 @@ def shapes():
 def spawn_shapes():
     return [
         {"id": "spawn-red", "type": "rectangle", "operation": "add", "min_x": -6, "min_z": 86, "max_x": 6, "max_z": 94,
-         "height": TERRACE, "role": "spawn", "color": "red", "doors": ["-z"]},
+         "height": TERRACE, "role": "spawn", "color": "red", "doors": ["north"]},
         {"id": "spawn-red-building", "type": "rectangle", "operation": "add", "min_x": -5, "min_z": 87, "max_x": 5,
          "max_z": 93, "role": "building", "color": "red"},
         {"id": "spawn-blue", "type": "rectangle", "operation": "add", "min_x": -6, "min_z": -94, "max_x": 6, "max_z": -86,
-         "height": TERRACE, "role": "spawn", "color": "blue", "doors": ["+z"]},
+         "height": TERRACE, "role": "spawn", "color": "blue", "doors": ["south"]},
         {"id": "spawn-blue-building", "type": "rectangle", "operation": "add", "min_x": -5, "min_z": -93, "max_x": 5,
          "max_z": -87, "role": "building", "color": "blue"},
     ]
@@ -128,13 +128,13 @@ def documents():
     layer["groups"] = [{"id": "half", "name": "Half", "mirrors": True, "shapeIds": [s["id"] for s in ground]}]
     layout["setup"] = {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
                        "bbox": {"min_x": -X - 4, "max_x": X + 4, "min_z": -Z - 4, "max_z": Z + 4}}
-    layout["rooms"] = {"spawn-red": {"height": TERRACE, "doors": ["-z"]}, "spawn-blue": {"height": TERRACE, "doors": ["+z"]}}
+    layout["rooms"] = {"spawn-red": {"height": TERRACE, "doors": ["north"]}, "spawn-blue": {"height": TERRACE, "doors": ["south"]}}
     layout["roomStyles"] = {"spawn": {"library": "spruce-mountain-chalet"}}
     def spawn(sid, team, z, yaw, door, image):
         return {"id": sid, "layer": None, "stamp": {"kind": "spawn", "unit": "0", "image": image}, "reflected": False,
                 "team": team, "point": {"x": 0, "y": TERRACE, "z": z}, "yaw": yaw, "doors": [{"edge": door}],
                 "protection": [{"minX": -6, "minZ": z - 4, "maxX": 6, "maxZ": z + 4}], "house": None, "iron": []}
-    intent["spawns"] = [spawn("spawn-red", "red", 90, 180, "-z", 0), spawn("spawn-blue", "blue", -90, 0, "+z", 1)]
+    intent["spawns"] = [spawn("spawn-red", "red", 90, 180, "north", 0), spawn("spawn-blue", "blue", -90, 0, "south", 1)]
     intent["observer"] = {"point": {"x": 0, "y": 40, "z": 0}, "yaw": 0}
     intent["maxPlayers"] = 24
     intent["build"]["areas"] = [{"minX": -X, "minZ": -Z, "maxX": X, "maxZ": Z, "id": "build-1", "stampsOff": None}]

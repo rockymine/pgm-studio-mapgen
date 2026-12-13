@@ -326,7 +326,7 @@ HALL_STYLE = {
         storey(4, TIMBER_WALL, window("pane", 102, 1, 2, 2, 4), deck=solid(PLANKS, 1)),
     ],
     "porch": None,
-    "front": "negZ",
+    "front": "north",
     "beams": {"block": LOG, "data": 1, "reach": 1, "any": True},
     # An arch turns its two corners on a stair and fills the line between them with that stair's own slab,
     # which is one material at three cuts (HS1, HS4); five of height leaves the doorway its clearance once
@@ -347,7 +347,7 @@ VAULT_STYLE["storeys"] = [
            window("pane", 102, 1, 2, 2, 3), deck=solid(PLANKS, 1)),
 ]
 VAULT_STYLE["roof"] = dict(SPRUCE_ROOF, form="hip", pitch=2, ridgeCap=True)
-VAULT_STYLE["front"] = "negX"
+VAULT_STYLE["front"] = "west"
 
 
 # ── the dressing ────────────────────────────────────────────────────────────────────

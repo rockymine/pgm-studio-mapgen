@@ -989,7 +989,7 @@
     "seed": 485,
     "layer": "ground",
     "style": "peat-store",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

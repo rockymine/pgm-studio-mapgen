@@ -211,7 +211,7 @@ props = [
     # the bothy: a two-storey hall with a low cross wing, set back on the shelf's west end well clear
     # of the Beacon's own ground (OB19 keeps a prop ten blocks off a goal's marker and four off its
     # structure, and it is raised at the export with nothing earlier predicting it)
-    {"id": "bothy", "kind": "house", "seed": 601, "front": "posX", "style": "bothy",
+    {"id": "bothy", "kind": "house", "seed": 601, "front": "east", "style": "bothy",
      "wings": [{"corners": [[-26, 50], [-14, 60]], "spec": {"ridge": "alongZ"}},
                {"corners": [[-13, 53], [-7, 59]], "spec": {"storeysHigh": 1, "ridge": "alongX"}}]},
 ]

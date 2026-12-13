@@ -119,7 +119,7 @@ def intent():
         (x0, x1, z0, z1), (wx, wy, wz) = room, at
         if image:
             (x0, x1), (z0, z1), (wx, wz) = sorted(turned(x1, x0)), sorted(turned(z1, z0)), turned(wx, wz)
-            door = {"-z": "+z", "+z": "-z", "-x": "+x", "+x": "-x"}[door]
+            door = {"north": "south", "south": "north", "west": "east", "east": "west"}[door]
         return {"id": f"wool-{team}-{colour}", "stamp": {"kind": "wool", "unit": colour, "image": image}, "owner": team,
                 "color": colour, "layer": layer, "reflected": False,
                 "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],
@@ -127,8 +127,8 @@ def intent():
                 "house": {"wings": [{"corners": [[x0, z0], [x1, z1]]}]}}
 
     orange_room = (-62, -53, 86, 97)
-    covered = dict(room=ROOM, at=(2, HALL_FLOOR, 154), door="-z", layer="enclosure lane")
-    open_ = dict(room=orange_room, at=(-59, LANE_TC + 1, 91), door="+x", layer=None)
+    covered = dict(room=ROOM, at=(2, HALL_FLOOR, 154), door="north", layer="enclosure lane")
+    open_ = dict(room=orange_room, at=(-59, LANE_TC + 1, 91), door="east", layer=None)
     wall = [[-41, 82], [-41, 102]]
     chests = [(-40, 89), (-40, 95)]
     red = [(-52, 89), (-52, 94)]
@@ -138,9 +138,9 @@ def intent():
     structures = {
         "walls": [{"id": "wall-1", "points": wall, "topY": LANE_TC + 3, "stamp": {"kind": "wall", "unit": "1", "image": 0}},
                   {"id": "wall-2", "points": [t(p) for p in wall], "topY": LANE_TC + 3, "stamp": {"kind": "wall", "unit": "1", "image": 1}}],
-        "chests": [{"id": f"chest-{k}", "x": x, "z": z, "facing": "+x", "stamp": {"kind": "chest", "unit": f"1-{k}", "image": 0}}
+        "chests": [{"id": f"chest-{k}", "x": x, "z": z, "facing": "east", "stamp": {"kind": "chest", "unit": f"1-{k}", "image": 0}}
                    for k, (x, z) in enumerate(chests)] +
-                  [{"id": f"chest-b{k}", "x": t((x, z))[0], "z": t((x, z))[1], "facing": "-x",
+                  [{"id": f"chest-b{k}", "x": t((x, z))[0], "z": t((x, z))[1], "facing": "west",
                     "stamp": {"kind": "chest", "unit": f"1-{k}", "image": 1}} for k, (x, z) in enumerate(chests)],
         "redstoneLines": [{"x1": red[0][0], "z1": red[0][1], "x2": red[1][0], "z2": red[1][1],
                            "stamp": {"kind": "redstoneline", "unit": "1", "image": 0}},

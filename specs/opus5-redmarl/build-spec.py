@@ -597,10 +597,10 @@ def dressing():
 
     # Two drying sheds on the bank. They are here because the bank needs a reason to be crossed
     # anywhere but along the track, and a sightline down it needs breaking.
-    props_out.append({"id": "shed-w", "kind": "house", "seed": 501, "front": "posZ",
+    props_out.append({"id": "shed-w", "kind": "house", "seed": 501, "front": "south",
                       "style": "shed",
                       "wings": [{"corners": [[-48, -74], [-38, -66]], "spec": {"ridge": "alongX"}}]})
-    props_out.append({"id": "shed-e", "kind": "house", "seed": 502, "front": "negZ",
+    props_out.append({"id": "shed-e", "kind": "house", "seed": 502, "front": "north",
                       "style": "shed",
                       "wings": [{"corners": [[0, -76], [10, -68]],
                                  "spec": {"storeysHigh": 1, "ridge": "alongX"}}]})

@@ -400,8 +400,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z",
-       "-x"
+       "south",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -1608,7 +1608,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": {
      "foundation": {
       "plate": {
@@ -1879,7 +1879,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": {
      "foundation": {
       "plate": {

@@ -24597,7 +24597,7 @@
     "kind": "house",
     "seed": 101,
     "style": "cottage",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -24622,7 +24622,7 @@
     "kind": "house",
     "seed": 102,
     "style": "cottage",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -24647,7 +24647,7 @@
     "kind": "house",
     "seed": 103,
     "style": "cottage",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -24672,7 +24672,7 @@
     "kind": "house",
     "seed": 104,
     "style": "cottage",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -24697,7 +24697,7 @@
     "kind": "house",
     "seed": 105,
     "style": "cottage",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -24722,7 +24722,7 @@
     "kind": "house",
     "seed": 106,
     "style": "cottage",
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [

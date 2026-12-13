@@ -7050,7 +7050,7 @@
     "kind": "house",
     "seed": 21,
     "style": "steading",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

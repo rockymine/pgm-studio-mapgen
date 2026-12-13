@@ -250,8 +250,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -377,8 +377,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "+x"
+       "north",
+       "east"
       ],
       "theme": null,
       "material": null
@@ -442,8 +442,8 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -5992,7 +5992,7 @@
     "id": "steading",
     "kind": "house",
     "seed": 501,
-    "front": "posZ",
+    "front": "south",
     "style": "steading",
     "wings": [
      {

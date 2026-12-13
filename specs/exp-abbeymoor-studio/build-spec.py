@@ -377,7 +377,7 @@ styles = {
 }
 
 
-def house(pid, style, x0, z0, x1, z1, front="posZ", ridge=None):
+def house(pid, style, x0, z0, x1, z1, front="south", ridge=None):
     spec = {"ridge": ridge} if ridge else {}
     return {"id": pid, "kind": "house", "layer": "ground", "seed": 5, "front": front, "style": style,
             "wings": [{"corners": [[x0, z0], [x1, z1]], "spec": spec}]}
@@ -408,12 +408,12 @@ props = [
     stroke("way-bog", [[0, -26], [2, -20], [6, -14], [4, -8], [0, 0]], 2, 1.0, S(1, 6)),
     stroke("abbey-floor", [[-38, -80], [-14, -80]], 7, 0.0, FLAG, False),
     # the village on its terrace
-    house("farm-1", "longhouse", 12, -79, 24, -72, "posZ"),
-    house("cot-1", "cot-a", 29, -79, 35, -73, "negZ"),
-    house("cot-2", "cot-b", 40, -79, 46, -73, "negZ"),
+    house("farm-1", "longhouse", 12, -79, 24, -72, "south"),
+    house("cot-1", "cot-a", 29, -79, 35, -73, "north"),
+    house("cot-2", "cot-b", 40, -79, 46, -73, "north"),
     # the abbey's grange round the spawn longhouse: a barn, a cottage, a walled yard, a forecourt, a pond
-    house("grange-barn", "cot-b", -45, -113, -38, -106, "posZ"),
-    house("grange-cot", "cot-a", 23, -113, 29, -107, "posZ"),
+    house("grange-barn", "cot-b", -45, -113, -38, -106, "south"),
+    house("grange-cot", "cot-a", 23, -113, 29, -107, "south"),
     stroke("forecourt", [[-4, -99], [4, -99]], 5, 0.3, HARD_PATH),
     # the orchard: rows on the two terraces and on the village's south edge
     tree("o1", "oak", 2, -41), tree("o2", "oak-b", 14, -45), tree("o3", "oak", 24, -45), tree("o5", "oak", 44, -45), tree("o6", "oak-b", 53, -45),

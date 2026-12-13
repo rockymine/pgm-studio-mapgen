@@ -417,14 +417,14 @@ def boulder(bid, x, z, style, seed):
 
 HOUSES = [
     # the village on the green: two rows facing each other across the street, one tall and one low each
-    house("green-sw", -24, 55, -16, 61, "posX", 2, "alongX", 101),
-    house("green-nw", -24, 72, -16, 78, "posX", 1, "alongX", 102),
-    house("green-se", 15, 55, 23, 61, "negX", 1, "alongX", 103),
-    house("green-ne", 15, 72, 23, 78, "negX", 2, "alongX", 104),
+    house("green-sw", -24, 55, -16, 61, "east", 2, "alongX", 101),
+    house("green-nw", -24, 72, -16, 78, "east", 1, "alongX", 102),
+    house("green-se", 15, 55, 23, 61, "west", 1, "alongX", 103),
+    house("green-ne", 15, 72, 23, 78, "west", 2, "alongX", 104),
     # the farmhouse on the west fell, on the hole's rim, clear of the knoll
-    house("farm", -49, 62, -41, 68, "negX", 1, "alongZ", 105),
+    house("farm", -49, 62, -41, 68, "west", 1, "alongZ", 105),
     # the miner's cottage on the fell top, beside the drift's roof
-    house("fell-cottage", 55, 66, 63, 72, "negZ", 1, "alongX", 106),
+    house("fell-cottage", 55, 66, 63, 72, "north", 1, "alongX", 106),
 ]
 
 PATHS = [

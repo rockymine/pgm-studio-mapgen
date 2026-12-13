@@ -155,10 +155,10 @@ DRESSING = {
     # the strand's edge against the grass, chopped up so the sand does not stop on a line
     {"id": "tide-line", "kind": "stroke", "seed": 6, "style": "worn", "coverage": 0.55, "claimsGround": False, "radius": 3,
      "points": [[21, -33], [30, -35], [40, -36], [50, -34]], "pave": SHORE_MIX},
-    {"id": "warehouse-w", "kind": "house", "seed": 11, "layer": "ground", "front": "posX", "style": WAREHOUSE,
+    {"id": "warehouse-w", "kind": "house", "seed": 11, "layer": "ground", "front": "east", "style": WAREHOUSE,
      "wings": [{"corners": [[-48, -43], [-41, -35]], "spec": {"ridge": "AlongZ"}},
                {"corners": [[-40, -41], [-35, -37]], "spec": {"storeysHigh": 1}}]},
-    {"id": "store-e", "kind": "house", "seed": 12, "layer": "ground", "front": "negX", "style": WAREHOUSE,
+    {"id": "store-e", "kind": "house", "seed": 12, "layer": "ground", "front": "west", "style": WAREHOUSE,
      "wings": [{"corners": [[6, -43], [13, -35]], "spec": {"ridge": "AlongZ"}},
                {"corners": [[14, -41], [18, -37]], "spec": {"storeysHigh": 1}}]},
     tree("oak-1", -42, -56, "oak-a", 1), tree("oak-2", 20, -76, "oak-b", 2), tree("oak-3", -4, -72, "oak-b", 3),

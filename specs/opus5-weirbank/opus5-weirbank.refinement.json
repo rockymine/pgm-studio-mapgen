@@ -1275,7 +1275,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": {
      "library": "brick-roofed-stone-cottage",
      "foundation": {

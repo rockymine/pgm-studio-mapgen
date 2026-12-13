@@ -184,10 +184,10 @@ props_ = [
     path("path-wood", 46, [[-100, 10], [-90, 22], [-76, 36], [-60, 34], [-50, 28]]),
     path("path-wood-east", 47, [[-34, 30], [-26, 28], [-20, 26]], wander=1),
     # the mill hamlet round the pond
-    house("mill", [[-78, -44], [-68, -36]], "negX", 31, storeys=2),
-    house("house-a", [[-104, -40], [-96, -33]], "posX", 32),
-    house("house-b", [[-102, -26], [-95, -19]], "posX", 33, storeys=2),
-    house("house-c", [[-84, 12], [-77, 19]], "negZ", 34),
+    house("mill", [[-78, -44], [-68, -36]], "west", 31, storeys=2),
+    house("house-a", [[-104, -40], [-96, -33]], "east", 32),
+    house("house-b", [[-102, -26], [-95, -19]], "east", 33, storeys=2),
+    house("house-c", [[-84, 12], [-77, 19]], "north", 34),
     # oakwood on the valley sides; birch where the wood thins toward the beck
     kit.TreeProp(id="oak-1", x=-96, z=40, style="tree-showcase-r12-1", seed=1),
     kit.TreeProp(id="oak-2", x=-82, z=46, style="tree-showcase-r12-2", seed=2),

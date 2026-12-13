@@ -278,7 +278,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -8048,7 +8048,7 @@
     "id": "plot-a",
     "kind": "house",
     "seed": 701,
-    "front": "negZ",
+    "front": "north",
     "style": "plot_tall",
     "wings": [
      {
@@ -8072,7 +8072,7 @@
     "id": "plot-b",
     "kind": "house",
     "seed": 702,
-    "front": "negZ",
+    "front": "north",
     "style": "plot_low",
     "wings": [
      {
@@ -8096,7 +8096,7 @@
     "id": "plot-c",
     "kind": "house",
     "seed": 703,
-    "front": "negZ",
+    "front": "north",
     "style": "plot_low",
     "wings": [
      {

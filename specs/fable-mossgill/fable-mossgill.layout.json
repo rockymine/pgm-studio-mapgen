@@ -744,7 +744,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null
      },
@@ -3820,7 +3820,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "croft"
    },
    {
@@ -3841,7 +3841,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "croft-grey"
    },
    {

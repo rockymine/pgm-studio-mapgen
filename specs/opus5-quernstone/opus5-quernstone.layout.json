@@ -234,7 +234,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -298,8 +298,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z",
-       "+x"
+       "south",
+       "east"
       ],
       "theme": null,
       "material": null

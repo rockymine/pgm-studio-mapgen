@@ -10411,7 +10411,7 @@
     "id": "barn",
     "kind": "house",
     "seed": 601,
-    "front": "negX",
+    "front": "west",
     "style": "barn",
     "wings": [
      {

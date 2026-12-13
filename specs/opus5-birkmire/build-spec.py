@@ -292,7 +292,7 @@ props = [
     # the bothy: a two-storey house with a low cross wing, out on the north-west shoulder where the
     # west road runs — clear of the spawn door's own approach (`DR-KEEP`), and nowhere near the
     # Thaw's ten-block keep-out (`OB19`)
-    {"id": "bothy", "kind": "house", "seed": 611, "front": "posX", "style": "bothy",
+    {"id": "bothy", "kind": "house", "seed": 611, "front": "east", "style": "bothy",
      "wings": [{"corners": [[-36, 74], [-30, 82]], "spec": {"ridge": "alongZ"}},
                {"corners": [[-29, 77], [-26, 81]], "spec": {"storeysHigh": 1, "ridge": "alongX"}}]},
     {"id": "sward", "kind": "flora", "seed": 910,

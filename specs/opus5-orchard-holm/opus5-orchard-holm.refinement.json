@@ -539,7 +539,7 @@
     "kind": "house",
     "id": "longhouse",
     "seed": 41,
-    "front": "posX",
+    "front": "east",
     "style": {
      "library": "brick-roofed-stone-and-spruce-house"
     },
@@ -562,7 +562,7 @@
     "kind": "house",
     "id": "byre",
     "seed": 42,
-    "front": "posX",
+    "front": "east",
     "style": {
      "library": "brick-roofed-stone-cottage"
     },
@@ -585,7 +585,7 @@
     "kind": "house",
     "id": "wool-store",
     "seed": 43,
-    "front": "negX",
+    "front": "west",
     "style": {
      "library": "hoar-store"
     },

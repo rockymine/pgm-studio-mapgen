@@ -5611,7 +5611,7 @@
     "id": "steading",
     "kind": "house",
     "seed": 501,
-    "front": "posZ",
+    "front": "south",
     "style": "steading",
     "wings": [
      {

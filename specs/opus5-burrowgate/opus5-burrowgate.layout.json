@@ -522,8 +522,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -649,7 +649,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null
@@ -682,9 +682,9 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-x",
-       "+x",
-       "+z"
+       "west",
+       "east",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -2274,7 +2274,7 @@
     "seed": 417,
     "layer": "ground",
     "style": "steading",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -2296,7 +2296,7 @@
     "seed": 418,
     "layer": "ground",
     "style": "blockhouse",
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [

@@ -330,13 +330,13 @@ layout["dressing"] = {"props": [
   "bank":{"kind":"solid","id":13,"data":0}},
  # Two crofts on the spawn plaza, clear of the band round the spawn room so nothing stands in
  # front of its door whichever wall it is cut through.
- house("croft-quay",   -77,  96, -67, 106, STYLE,   "posX"),
- house("croft-yard",   -78, 112, -68, 121, VARIANT, "negZ"),
+ house("croft-quay",   -77,  96, -67, 106, STYLE,   "east"),
+ house("croft-yard",   -78, 112, -68, 121, VARIANT, "north"),
  # One on the earth bank the monument stands on, one on the moor above the water,
- house("croft-fell",   -93, -13, -86,  -7, STYLE,   "posZ"),
- house("croft-bank",   -37,  69, -27,  78, VARIANT, "posZ"),
+ house("croft-fell",   -93, -13, -86,  -7, STYLE,   "south"),
+ house("croft-bank",   -37,  69, -27,  78, VARIANT, "south"),
  # and one on the holm the second crossing lands on.
- house("croft-holm",   -53, -54, -45, -47, VARIANT, "posZ"),
+ house("croft-holm",   -53, -54, -45, -47, VARIANT, "south"),
 ] + [oak(f"oak-{n}", x, z, h) for n, (x, z, h) in enumerate(OAKS)]
   + [fir(f"fir-{n}", x, z, h) for n, (x, z, h) in enumerate(FIRW + FIRI)]
   + [{"id":pid,"kind":"boulder","seed":abs(x*11+z*5)%9973,"layer":"ground",

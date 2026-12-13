@@ -1597,7 +1597,7 @@
       }
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "camp-house"
    },
    {
@@ -1621,7 +1621,7 @@
       }
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "camp-house"
    },
    {

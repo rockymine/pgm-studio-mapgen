@@ -316,9 +316,9 @@ props = [
     # crag's skirt the east, and a byre tried there was declined DR-SLOPE for
     # ten blocks of rise across its own plan. The seats raster for a 9 x 6
     # house is what these two positions come off.
-    kit.HouseProp(id="lodge-byre", seed=5176, style="fell-house", front="negX",
+    kit.HouseProp(id="lodge-byre", seed=5176, style="fell-house", front="west",
                   wings=[kit.AuthoredWing(corners=[[14, 88], [22, 93]], spec=kit.WingSpec(storeysHigh=2))]),
-    kit.HouseProp(id="tarn-store", seed=5177, style="fell-house", front="negZ",
+    kit.HouseProp(id="tarn-store", seed=5177, style="fell-house", front="north",
                   wings=[kit.AuthoredWing(corners=[[-2, 18], [6, 23]], spec=kit.WingSpec(storeysHigh=1))]),
 ]
 

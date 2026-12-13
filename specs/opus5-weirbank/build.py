@@ -353,7 +353,7 @@ DRESSING = {"props": [
    "bank": noise(GRAVEL, COARSE, 4, 53)},
   # Two crofts. One on the neck by the throat, where the two routes meet; one on the moor above the
   # tarn. Neither is walled in the ground's own tone family: the style is timber and pale stone.
-  house("croft-fold", -47, -12, -39,  -4, STYLE,   "posZ"),
+  house("croft-fold", -47, -12, -39,  -4, STYLE,   "south"),
  ]
  + [template_tree(f"west-{n}",  x, z, sp, h) for n, (x, z, sp, h) in enumerate(COPSE_WEST)]
  + [template_tree(f"spawn-{n}", x, z, sp, h) for n, (x, z, sp, h) in enumerate(COPSE_SPAWN)]

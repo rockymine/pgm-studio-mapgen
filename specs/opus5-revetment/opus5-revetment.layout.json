@@ -374,7 +374,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -438,10 +438,10 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x",
-       "-z",
-       "-x",
-       "+z"
+       "east",
+       "north",
+       "west",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -474,10 +474,10 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-x",
-       "-z",
-       "+x",
-       "+z"
+       "west",
+       "north",
+       "east",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -9849,7 +9849,7 @@
     "id": "byre",
     "kind": "house",
     "seed": 51,
-    "front": "negZ",
+    "front": "north",
     "style": {
      "foundation": {
       "plate": {

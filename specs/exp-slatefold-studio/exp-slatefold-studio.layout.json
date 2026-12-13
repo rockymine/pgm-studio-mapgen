@@ -194,8 +194,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z",
-       "-x"
+       "south",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -321,9 +321,9 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "+x",
-       "+z"
+       "north",
+       "east",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -387,9 +387,9 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x",
-       "+z"
+       "north",
+       "west",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -3570,7 +3570,7 @@
    },
    "storeys": [],
    "porch": null,
-   "front": "negX",
+   "front": "west",
    "beams": {
     "block": 17,
     "data": 1,
@@ -7353,7 +7353,7 @@
      },
      "storeys": [],
      "porch": null,
-     "front": "negX",
+     "front": "west",
      "beams": {
       "block": 17,
       "data": 1,
@@ -7771,7 +7771,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "minehead",
     "wings": [
      {
@@ -7794,7 +7794,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "cottage",
     "wings": [
      {
@@ -7817,7 +7817,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "cottage-b",
     "wings": [
      {
@@ -7840,7 +7840,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "barn",
     "wings": [
      {
@@ -7863,7 +7863,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "barn",
     "wings": [
      {

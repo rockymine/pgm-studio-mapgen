@@ -301,7 +301,7 @@ props = [
      "claimsGround": True, "pave": TRACK,
      "points": [[-2, 48], [4, 56], [6, 66], [6, 76]]},
     # the steading: a two-storey hall with a single-storey cross wing, standing in the yard
-    {"id": "steading", "kind": "house", "seed": 501, "front": "posZ", "style": "steading",
+    {"id": "steading", "kind": "house", "seed": 501, "front": "south", "style": "steading",
      # HP3 caps a placed building at 192 blocks of wing, so a 14x10 hall takes a 7x7 cross wing and
      # no more. The hall's ridge runs ALONG the shared edge and the wing's INTO it, which is what
      # keeps HJ4 off a hall that is nearly square.

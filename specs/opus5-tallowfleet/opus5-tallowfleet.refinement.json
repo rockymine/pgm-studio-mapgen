@@ -7258,7 +7258,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "tryworks",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -7284,7 +7284,7 @@
     "seed": 312,
     "layer": "ground",
     "style": "tryworks",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

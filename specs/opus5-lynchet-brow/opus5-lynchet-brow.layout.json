@@ -98,7 +98,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -1970,7 +1970,7 @@
     "id": "steading",
     "kind": "house",
     "seed": 401,
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -2238,7 +2238,7 @@
     "id": "byre",
     "kind": "house",
     "seed": 402,
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

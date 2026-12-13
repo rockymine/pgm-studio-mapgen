@@ -9336,7 +9336,7 @@
     "kind": "house",
     "seed": 11,
     "layer": "ground",
-    "front": "posX",
+    "front": "east",
     "style": {
      "foundation": {
       "plate": {
@@ -9623,7 +9623,7 @@
     "kind": "house",
     "seed": 12,
     "layer": "ground",
-    "front": "negX",
+    "front": "west",
     "style": {
      "foundation": {
       "plate": {

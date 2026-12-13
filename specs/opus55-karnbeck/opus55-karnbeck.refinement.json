@@ -3153,7 +3153,7 @@
       }
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "timbered"
    },
    {
@@ -3174,7 +3174,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "timbered"
    },
    {
@@ -3198,7 +3198,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "timbered"
    },
    {
@@ -3219,7 +3219,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "timbered"
    },
    {

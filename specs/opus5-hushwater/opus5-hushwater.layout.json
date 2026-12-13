@@ -578,7 +578,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -642,8 +642,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x",
-       "+z"
+       "east",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -676,9 +676,9 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-x",
-       "-z",
-       "+z"
+       "west",
+       "north",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -5054,7 +5054,7 @@
       "height": 3
      }
     },
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -5306,7 +5306,7 @@
       "height": 3
      }
     },
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

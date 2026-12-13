@@ -114,7 +114,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -10496,7 +10496,7 @@
     "kind": "house",
     "seed": 5574,
     "style": "mill",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -10520,7 +10520,7 @@
     "kind": "house",
     "seed": 5575,
     "style": "mill",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [

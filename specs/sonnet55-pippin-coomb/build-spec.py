@@ -471,11 +471,11 @@ props += [
 
 # houses: one style in two plots, a storey apart, and a barn over the cellar
 props += [
-    kit.HouseProp(id="farmhouse", style="cottage", front="posX", seed=3,
+    kit.HouseProp(id="farmhouse", style="cottage", front="east", seed=3,
                   wings=[kit.AuthoredWing(corners=[[-25, -80], [-12, -71]], spec=kit.WingSpec(storeysHigh=2))]),
-    kit.HouseProp(id="cottage", style="cottage", front="posX", seed=4,
+    kit.HouseProp(id="cottage", style="cottage", front="east", seed=4,
                   wings=[kit.AuthoredWing(corners=[[-35, -77], [-29, -70]], spec=kit.WingSpec(storeysHigh=1))]),
-    kit.HouseProp(id="cider-barn", style="barn", front="posZ", seed=5,
+    kit.HouseProp(id="cider-barn", style="barn", front="south", seed=5,
                   wings=[kit.AuthoredWing(corners=[[12, -91], [24, -83]], spec=kit.WingSpec(storeysHigh=1))]),
 ]
 
@@ -522,7 +522,7 @@ props += [
 ]
 
 # the hidden room's chest
-props.append(kit.ChestProp(id="barrow-chest", x=36, z=-74, y=30, facing="posZ", seed=50, items=[
+props.append(kit.ChestProp(id="barrow-chest", x=36, z=-74, y=30, facing="south", seed=50, items=[
     kit.ChestItem(item="apple", count=6), kit.ChestItem(item="bread", count=4)]))
 
 # ground cover: one outline for the whole ground, and two small ones where the water and the podzol are

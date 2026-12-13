@@ -318,7 +318,7 @@ ROCKS = [(16, 44), (-12, 60), (33, 70)]
 # pair of them with no eight blocks of passable ground down one side (DR-PASS,
 # which is asked of a group of buildings rather than of each one). The quay
 # beside it is the board's other built thing.
-HOUSES = [("sawmill", [[12, 64], [20, 69]], 2, "posZ")]
+HOUSES = [("sawmill", [[12, 64], [20, 69]], 2, "south")]
 
 styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in {
     "willow": "willow-2", "birch": "birch-4"}.items()}

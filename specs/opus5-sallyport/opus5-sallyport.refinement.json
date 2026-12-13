@@ -4616,7 +4616,7 @@
     "id": "watch-house",
     "kind": "house",
     "seed": 41,
-    "front": "negZ",
+    "front": "north",
     "style": {
      "library": "talltimber-store"
     },
@@ -4639,7 +4639,7 @@
     "id": "steading",
     "kind": "house",
     "seed": 42,
-    "front": "posZ",
+    "front": "south",
     "style": {
      "library": "talltimber-cottage"
     },

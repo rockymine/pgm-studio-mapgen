@@ -1084,7 +1084,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1109,7 +1109,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1149,7 +1149,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1190,7 +1190,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1231,7 +1231,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1286,7 +1286,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1326,7 +1326,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1366,7 +1366,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1406,7 +1406,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1446,7 +1446,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1486,7 +1486,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1526,7 +1526,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1581,7 +1581,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1624,7 +1624,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1666,7 +1666,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {
@@ -1708,7 +1708,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "bothy",
     "wings": [
      {

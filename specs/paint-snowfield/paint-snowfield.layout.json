@@ -659,7 +659,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -785,7 +785,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": null,
       "material": null
@@ -849,7 +849,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -3210,7 +3210,7 @@
     "id": "lodge-1",
     "seed": 41,
     "style": "paint-snowfield-lodge",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [

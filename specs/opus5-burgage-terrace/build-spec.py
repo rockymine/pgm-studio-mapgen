@@ -243,11 +243,11 @@ props = [
      "points": [[-16, 34], [-12, 28], [-4, 23], [4, 19]]},
     # the burgage row: three plots along the terrace's back, all one style, differing in height and
     # footprint. A row of buildings IS the boundary here — it is what a terrace is for.
-    {"id": "plot-a", "kind": "house", "seed": 701, "front": "negZ", "style": "plot_tall",
+    {"id": "plot-a", "kind": "house", "seed": 701, "front": "north", "style": "plot_tall",
      "wings": [{"corners": [[10, 58], [21, 68]], "spec": {"ridge": "alongZ"}}]},
-    {"id": "plot-b", "kind": "house", "seed": 702, "front": "negZ", "style": "plot_low",
+    {"id": "plot-b", "kind": "house", "seed": 702, "front": "north", "style": "plot_low",
      "wings": [{"corners": [[26, 58], [37, 67]], "spec": {"ridge": "alongZ"}}]},
-    {"id": "plot-c", "kind": "house", "seed": 703, "front": "negZ", "style": "plot_low",
+    {"id": "plot-c", "kind": "house", "seed": 703, "front": "north", "style": "plot_low",
      "wings": [{"corners": [[-32, 58], [-20, 67]], "spec": {"ridge": "alongX"}},
                {"corners": [[-29, 68], [-23, 74]], "spec": {"storeysHigh": 1, "ridge": "alongZ"}}]},
 ]

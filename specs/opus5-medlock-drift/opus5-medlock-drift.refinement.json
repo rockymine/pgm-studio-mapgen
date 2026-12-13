@@ -7158,7 +7158,7 @@
     "id": "cabin-1",
     "kind": "house",
     "seed": 691,
-    "front": "negZ",
+    "front": "north",
     "style": "shed",
     "wings": [
      {

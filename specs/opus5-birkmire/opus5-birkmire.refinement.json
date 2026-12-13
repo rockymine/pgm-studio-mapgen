@@ -11236,7 +11236,7 @@
     "id": "bothy",
     "kind": "house",
     "seed": 611,
-    "front": "posX",
+    "front": "east",
     "style": "bothy",
     "wings": [
      {

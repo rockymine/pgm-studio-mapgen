@@ -434,7 +434,7 @@ def rock(pid, x, z, size, seed, form="angular"):
 
 def kiln(pid, x0, z0, x1, z1, seed, storeys_high=0):
     return {"id": pid, "kind": "house", "seed": seed, "layer": "ground",
-            "style": "kiln", "front": "posZ",
+            "style": "kiln", "front": "south",
             "wings": [{"corners": [[x0, z0], [x1, z1]],
                        "spec": {"ridge": "alongX", "storeysHigh": storeys_high}}]}
 

@@ -332,9 +332,9 @@ for i, (tx, tz, sp, h) in enumerate([(-3, 58, "spruce", 8), (32, 60, "spruce", 1
 # what makes two buildings a row rather than a swatch. Both stand where `sketch/seats` answered
 # forwards for a 9x6 footprint: the watch house on the terrace behind the rampart's east run, and
 # a steading out in the approach, which is the only cover on the ground the assault crosses.
-props_list.append({"id": "watch-house", "kind": "house", "seed": 41, "front": "negZ",
+props_list.append({"id": "watch-house", "kind": "house", "seed": 41, "front": "north",
                    "style": {"library": "talltimber-store"}, "wings": [{"corners": [[-15, 47], [-6, 52]]}]})
-props_list.append({"id": "steading", "kind": "house", "seed": 42, "front": "posZ",
+props_list.append({"id": "steading", "kind": "house", "seed": 42, "front": "south",
                    "style": {"library": "talltimber-cottage"}, "wings": [{"corners": [[-14, 23], [-6, 28]]}]})
 
 finish = {

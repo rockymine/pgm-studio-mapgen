@@ -394,7 +394,7 @@ props = [
     # that was not.
     # the field barn out on the pavement: a building alone on open ground, and
     # the second placement idea on the board
-    kit.HouseProp(id="field-barn", seed=5376, style="barn", front="posX",
+    kit.HouseProp(id="field-barn", seed=5376, style="barn", front="east",
                   wings=[kit.AuthoredWing(corners=[[-8, 68], [1, 74]],
                                           spec=kit.WingSpec(storeysHigh=1))]),
 ]

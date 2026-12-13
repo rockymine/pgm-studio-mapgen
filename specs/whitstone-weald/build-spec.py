@@ -401,16 +401,16 @@ def house(hid, style, corners, front, seed, **spec):
 
 
 def buildings():
-    farmhouse = {"id": "farmhouse", "kind": "house", "seed": 41, "front": "posX", "style": "heath",
+    farmhouse = {"id": "farmhouse", "kind": "house", "seed": 41, "front": "east", "style": "heath",
                  "wings": [{"corners": [[-127, -46], [-118, -38]]},
                            {"corners": [[-127, -37], [-122, -32]], "spec": {"storeysHigh": 1, "ridge": "alongZ"}}]}
     return [
         farmhouse,
-        house("barn", "barn", [[-114, -53], [-103, -47]], "posZ", 42),
-        house("cottage-west", "heath", [[-120, 52], [-112, 60]], "posZ", 43, storeysHigh=1),
-        house("cottage-hall", "heath", [[-104, 50], [-94, 60]], "posZ", 44),
-        house("cottage-east", "heath", [[-89, 54], [-82, 61]], "posZ", 45, storeysHigh=1),
-        house("well-house", "barn", [[-51, 55], [-45, 61]], "negZ", 46),
+        house("barn", "barn", [[-114, -53], [-103, -47]], "south", 42),
+        house("cottage-west", "heath", [[-120, 52], [-112, 60]], "south", 43, storeysHigh=1),
+        house("cottage-hall", "heath", [[-104, 50], [-94, 60]], "south", 44),
+        house("cottage-east", "heath", [[-89, 54], [-82, 61]], "south", 45, storeysHigh=1),
+        house("well-house", "barn", [[-51, 55], [-45, 61]], "north", 46),
     ]
 
 

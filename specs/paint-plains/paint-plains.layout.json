@@ -1236,7 +1236,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "paint-plains-timber",
     "id": "house-lane-low",
     "layer": null,
@@ -1268,7 +1268,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "paint-plains-timber",
     "id": "house-lane-tall",
     "layer": null,
@@ -2299,7 +2299,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -2425,7 +2425,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": null,
       "material": null
@@ -2489,7 +2489,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null

@@ -329,28 +329,28 @@ ROADS = [
 # stands outside the +-10-block square a destroy goal keeps clear (`DressingScope.GoalStandoff`, `OB19`).
 HOUSES = [
     # The dock town, on the meadow: the sailmaker and the cooperage in the yard behind the crane.
-    ("sailmaker",      {"library": "andesite-gabled-house"},        ( -69,  45), ( -60,  57), "posZ"),
-    ("cooperage",      {"library": "brick-roofed-stone-and-spruce-house"},        ( -53,  46), ( -42,  55), "negX"),
+    ("sailmaker",      {"library": "andesite-gabled-house"},        ( -69,  45), ( -60,  57), "south"),
+    ("cooperage",      {"library": "brick-roofed-stone-and-spruce-house"},        ( -53,  46), ( -42,  55), "west"),
     # The quay east of the goal dock: a harbour office at the water, and a store along from it.
-    ("harbour-office", {"library": "diorite-blue-clay-pyramid-house"}, (   5,  19), (  16,  32), "negZ"),
-    ("quay-store",     {"library": "brick-roofed-stone-and-spruce-house"},        (  35,  21), (  44,  29), "posX"),
+    ("harbour-office", {"library": "diorite-blue-clay-pyramid-house"}, (   5,  19), (  16,  32), "north"),
+    ("quay-store",     {"library": "brick-roofed-stone-and-spruce-house"},        (  35,  21), (  44,  29), "east"),
     # The row across the middle, which is the one thing joining the two towns.
-    ("arcade-w",       {"library": "andesite-gabled-house"},        ( -12,  46), (   2,  53), "negZ"),
-    ("arcade-e",       {"library": "brick-roofed-stone-and-spruce-house"},        (  16,  46), (  30,  53), "posZ"),
+    ("arcade-w",       {"library": "andesite-gabled-house"},        ( -12,  46), (   2,  53), "north"),
+    ("arcade-e",       {"library": "brick-roofed-stone-and-spruce-house"},        (  16,  46), (  30,  53), "south"),
     # The upland: a barn on the hill's own shoulder, and the back settlement flattened into it.
-    ("granary",        {"library": "brick-roofed-stone-and-spruce-house"},        ( -40,  75), ( -29,  86), "negX"),
-    ("counting",       {"library": "andesite-gabled-house"},        (  28,  82), (  37,  91), "posZ"),
-    ("upland-hall",    {"library": "brick-roofed-stone-and-spruce-house"},        (  55,  66), (  66,  80), "posX"),
+    ("granary",        {"library": "brick-roofed-stone-and-spruce-house"},        ( -40,  75), ( -29,  86), "west"),
+    ("counting",       {"library": "andesite-gabled-house"},        (  28,  82), (  37,  91), "south"),
+    ("upland-hall",    {"library": "brick-roofed-stone-and-spruce-house"},        (  55,  66), (  66,  80), "east"),
     # The field the balloon flies off, which the drawn coast made room on: five, so it reads as somewhere
     # rather than as the ground beside somewhere.
-    ("balloon-shed",   {"library": "hoar-longhall"},   ( -81,  18), ( -69,  27), "posZ"),
-    ("balloon-store",  {"library": "andesite-gabled-house"},        ( -64,  20), ( -55,  28), "negZ"),
-    ("field-cottage",  {"library": "hoar-longhall"},   ( -94,  13), ( -86,  24), "posX"),
-    ("field-barn",     {"library": "andesite-gabled-house"},        (-103, -13), ( -92,  -1), "posZ"),
-    ("field-byre",     {"library": "hoar-longhall"},   ( -79,  -8), ( -69,   1), "negX"),
+    ("balloon-shed",   {"library": "hoar-longhall"},   ( -81,  18), ( -69,  27), "south"),
+    ("balloon-store",  {"library": "andesite-gabled-house"},        ( -64,  20), ( -55,  28), "north"),
+    ("field-cottage",  {"library": "hoar-longhall"},   ( -94,  13), ( -86,  24), "east"),
+    ("field-barn",     {"library": "andesite-gabled-house"},        (-103, -13), ( -92,  -1), "south"),
+    ("field-byre",     {"library": "hoar-longhall"},   ( -79,  -8), ( -69,   1), "west"),
     # The port, beside the car park.
-    ("warehouse",      {"library": "diorite-blue-clay-pyramid-house"}, (  99,  18), ( 110,  32), "posZ"),
-    ("port-office",    {"library": "brick-roofed-stone-and-spruce-house"},        (  90,  39), (  99,  50), "posX"),
+    ("warehouse",      {"library": "diorite-blue-clay-pyramid-house"}, (  99,  18), ( 110,  32), "south"),
+    ("port-office",    {"library": "brick-roofed-stone-and-spruce-house"},        (  90,  39), (  99,  50), "east"),
 ]
 
 

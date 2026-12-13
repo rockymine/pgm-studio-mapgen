@@ -1967,7 +1967,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "mill"
    },
    {
@@ -1991,7 +1991,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "mill"
    },
    {

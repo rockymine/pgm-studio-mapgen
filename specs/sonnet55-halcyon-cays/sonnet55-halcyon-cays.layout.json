@@ -114,7 +114,7 @@
       "color": "red",
       "height_authored": true,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -7988,7 +7988,7 @@
       "spec": {}
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "thatched-jungle-plank-stilt-bungalow"
    },
    {
@@ -8011,7 +8011,7 @@
       "spec": {}
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "thatched-jungle-plank-stilt-bungalow"
    },
    {

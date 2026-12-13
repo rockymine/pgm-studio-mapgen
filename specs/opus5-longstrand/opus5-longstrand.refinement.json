@@ -5044,7 +5044,7 @@
     "id": "nethouse-1",
     "kind": "house",
     "seed": 611,
-    "front": "negZ",
+    "front": "north",
     "style": "nethouse",
     "wings": [
      {

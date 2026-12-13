@@ -523,12 +523,12 @@ if not SEAT_PASS:
     house("works-shed",
           [{"corners": [[3, -56], [10, -43]], "spec": {"storeysHigh": 2, "ridge": "alongZ"}},
            {"corners": [[11, -56], [17, -49]], "spec": {"storeysHigh": 1, "ridge": "alongX"}}],
-          601, "negX")
+          601, "west")
 
 # The powder house: a magazine stands apart from the works by rule, which is why it is out on the
 # grown half on its own with nothing near it.
     house("powder-house", [{"corners": [[-4, -80], [3, -73]], "spec": {"storeysHigh": 1}}],
-          607, "posZ")
+          607, "south")
 
 # Erratics on the open fell. Each one is checked with a `column` read for what it stands ON: a stone
 # boulder on stone reads as nothing, and no rule in the studio says so.

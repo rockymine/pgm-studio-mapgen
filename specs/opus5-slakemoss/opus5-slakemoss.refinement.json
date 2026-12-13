@@ -11248,7 +11248,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "cot",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

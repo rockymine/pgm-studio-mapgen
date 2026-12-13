@@ -288,12 +288,12 @@ props = [
     road("causeway-abbey", CAUSEWAY_ABBEY, CAUSEWAY, radius=2, wander=1),
 ]
 props += [
-    house("cott-1", -80, 22, -72, 28, "posX", "alongZ"),
-    house("cott-2", -74, 8, -66, 13, "posZ", "alongX"),
-    house("cott-3", -50, 10, -42, 15, "posZ", "alongX"),
-    house("cott-4", -74, 38, -66, 43, "negZ", "alongX"),
-    house("cott-5", -54, 32, -49, 36, "negX", "alongZ"),
-    house("cott-6", -46, -36, -38, -31, "posX", "alongZ"),
+    house("cott-1", -80, 22, -72, 28, "east", "alongZ"),
+    house("cott-2", -74, 8, -66, 13, "south", "alongX"),
+    house("cott-3", -50, 10, -42, 15, "south", "alongX"),
+    house("cott-4", -74, 38, -66, 43, "north", "alongX"),
+    house("cott-5", -54, 32, -49, 36, "west", "alongZ"),
+    house("cott-6", -46, -36, -38, -31, "east", "alongZ"),
 ]
 # the orchard: a lattice of small oaks west and south of the cottages
 for r, z in enumerate([32, 40, 47]):

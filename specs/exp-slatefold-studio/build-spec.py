@@ -293,7 +293,7 @@ styles = {
 }
 
 
-def house(pid, style, x0, z0, x1, z1, front="posZ", ridge=None):
+def house(pid, style, x0, z0, x1, z1, front="south", ridge=None):
     spec = {"ridge": ridge} if ridge else {}
     return {"id": pid, "kind": "house", "layer": "ground", "seed": 5, "front": front, "style": style,
             "wings": [{"corners": [[x0, z0], [x1, z1]], "spec": spec}]}

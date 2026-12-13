@@ -7109,7 +7109,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "sluice",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -7135,7 +7135,7 @@
     "seed": 312,
     "layer": "ground",
     "style": "sluice",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
