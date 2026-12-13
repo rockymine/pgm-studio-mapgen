@@ -970,6 +970,7 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `gc-sandcaster` | dtcm | Opus 5.5 | Sandcaster II ported whole, its lid over the workings restated as a subtract and an override add; the Cistern raises `OB40` and `OB42`. |
 | `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,060 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refused `EX1` until each end stone capsule was stated as a grounded `block` seal of its room's team that the stamper places, so no world is kept yet. |
 | `gc-haiku-rush` | ctw | Opus 5.5 | Haiku CTW Rush restated from its archived plan; both rooms on open land raise `WL23`. |
+| `gc-overwall` | mixed | Opus 5.5 | Overwall's labyrinth ported whole, its four stilt houses left out; the monuments raise `OB42` (seen at 90 percent), the wool rooms `WL23` only, though each is seen from 5 percent of the ground round it and by attackers at 99 percent. Export refuses `OB37` (2 blocks under each monument, float 3), so its world is an override. |
 
 ## Not boards
 

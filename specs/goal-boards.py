@@ -203,7 +203,7 @@ BOARDS = {"gc-ironhold": ironhold,
 
 # ── the ported boards ──────────────────────────────────────────────────────────────────────────────────────
 PORTED = {"gc-interchange": "opus5-interchange", "gc-mootgate": "opus5-mootgate", "gc-thornfell": "opus5-thornfell",
-          "gc-sandcaster": "opus5-sandcaster-ii"}
+          "gc-sandcaster": "opus5-sandcaster-ii", "gc-overwall": "opus5-overwall"}
 
 SLAB = {155: 7, 1: 0, 24: 1, 4: 3, 45: 4, 98: 5, 112: 6}
 PODZOL, COARSE_DIRT = {"kind": "solid", "id": 3, "data": 2}, {"kind": "solid", "id": 3, "data": 1}
@@ -216,8 +216,10 @@ def current(node):
     if isinstance(node, dict):
         if node.get("ending") == "repeat":
             node["ending"] = "cycle"
-        if node.get("rise") == 0 and "scale" in node:
+        if not node.get("rise") and "scale" in node and node.get("kind") == "noise":
             node["rise"] = node["scale"]
+        elif node.get("rise") == 0 and node.get("kind") == "voronoi":
+            node["rise"] = 1
         body = node.get("body")
         if "slab" in node and isinstance(body, dict) and body.get("kind") == "solid":
             if body["id"] in SLAB:
@@ -252,7 +254,14 @@ def ported(slug):
     if slug in LIDDED:
         for layer in board["layers"]:
             lidded(layer["layout"])
+    if slug in STILTS:
+        board["dressing"]["props"] = [prop for prop in board["dressing"]["props"] if not prop["id"].startswith("stilt-")]
     return board, doc
+
+
+STILTS = {"gc-overwall"}
+"""Overwall's four houses on stilts stand on the wall tops out of everyone's reach, and their doorway heads have no
+wall under them, which the studio refuses (`HS6`). They roof no goal and no walk, so the port leaves them out."""
 
 
 LIDDED = {"gc-sandcaster"}
@@ -347,5 +356,10 @@ EXPECTED = {
         "orange": ("fault", "as red"),
         "blue": ("fault", "as red"),
         "light_blue": ("fault", "as red"),
+    },
+    "gc-overwall": {
+        "The Keystone": ("open", "a monument in a court of the labyrinth"),
+        "red": ("open", "a wool room in a court of the labyrinth, twelve-wide passages; one way in is fine"),
+        "blue": ("open", "as red"),
     },
 }

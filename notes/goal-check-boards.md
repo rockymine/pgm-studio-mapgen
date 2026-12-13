@@ -81,6 +81,7 @@ hall are walls and a roof of solids on a layer of their own, a doorway left in o
 | `map-hybrid-r5` | map-hybrid-r5 | its own spec |
 | `gc-frostvault` | Frostvault | the whole board, restated |
 | `gc-haiku-rush` | Haiku CTW Rush | the whole board, restated |
+| `gc-overwall` | Overwall | the whole labyrinth, ported; the four houses on stilts on the wall tops left out |
 
 ## Expected against measured
 
@@ -165,3 +166,17 @@ and Liminal DTM II has no verdict yet.
 PGM_STUDIO_API=http://localhost:<port>/api tools/drive.py specs/gc-<board> "GC <Board>" --out maps/<mode>/gc_<board>
 curl "$PGM_STUDIO_API/map/gc-<board>/goals?format=text"
 ```
+
+## Overwall
+
+**Overwall's wool rooms read as hidden, and no check says so.** Measured on pgm-studio `main` at ee48e4d6. A wool
+room is held to `WL23` and `WL24` only, so the labyrinth reaches the monuments through `OB42` and the wool rooms
+through `WL23`, which is about void faces rather than sight.
+
+| Goal | Box at | Verdict | Walk to sky | Seen | Attackers first see | Void faces | Ways in | Raised |
+|---|---|---|---|---|---|---|---|---|
+| The Keystone (red) | (43, 15, 76) | open | 0 | 43% | 90% |  | 44 | OB42 |
+| The Keystone (blue) | (-46, 15, -79) | open | 0 | 44% | 90% |  | 44 | OB42 |
+| wool-red | (-47, 11, 29) | open | 1 | 5% | 99% | 0 | 56 | WL23 |
+| wool-blue | (41, 11, -35) | open | 1 | 5% | 99% | 0 | 56 | WL23 |
+
