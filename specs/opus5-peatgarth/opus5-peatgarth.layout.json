@@ -541,8 +541,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -1847,7 +1847,7 @@
     "seed": 485,
     "layer": "ground",
     "style": "peat-store",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

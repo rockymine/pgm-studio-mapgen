@@ -431,7 +431,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -495,10 +495,10 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x",
-       "+z",
-       "-z",
-       "-x"
+       "east",
+       "south",
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -531,10 +531,10 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-x",
-       "+z",
-       "+x",
-       "-z"
+       "west",
+       "south",
+       "east",
+       "north"
       ],
       "theme": null,
       "material": null
@@ -10318,7 +10318,7 @@
     "id": "bastle",
     "kind": "house",
     "seed": 51,
-    "front": "negZ",
+    "front": "north",
     "style": {
      "foundation": {
       "plate": {

@@ -416,10 +416,10 @@ dressing = {
         # The sluice house, standing over the leat on the open floor — the approach a player
         # fights through. Its nearest cell is twelve blocks from the core's marker, clear of
         # OB19's 21×21 clearance.
-        house("sluice-house", 4, -82, 18, -75, 311, front="posZ", storeys_high=0),
+        house("sluice-house", 4, -82, 18, -75, 311, front="south", storeys_high=0),
         # and the winding house by the leat's tail, a storey lower: a row is two buildings
         # that differ in height and footprint and in nothing else
-        house("winding-house", 5, -44, 15, -37, 312, front="posZ", storeys_high=1),
+        house("winding-house", 5, -44, 15, -37, 312, front="south", storeys_high=1),
 
         # Trees to the outside of the floor, never on the approach in front of the cistern
         # and never on the brink an attacker arrives at. All are eleven or more blocks from

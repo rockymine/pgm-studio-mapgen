@@ -298,8 +298,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "+x"
+       "north",
+       "east"
       ],
       "theme": null,
       "material": null
@@ -425,7 +425,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -458,7 +458,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -3917,7 +3917,7 @@
     "kind": "house",
     "seed": 6260,
     "style": "camp-house",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -3941,7 +3941,7 @@
     "kind": "house",
     "seed": 6261,
     "style": "camp-house",
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [

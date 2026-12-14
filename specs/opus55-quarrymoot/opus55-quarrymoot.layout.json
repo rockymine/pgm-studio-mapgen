@@ -146,7 +146,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -7793,7 +7793,7 @@
       }
      }
     ],
-    "front": "posX"
+    "front": "east"
    },
    {
     "kind": "house",
@@ -7814,7 +7814,7 @@
       ]
      }
     ],
-    "front": "negX"
+    "front": "west"
    },
    {
     "kind": "tree",

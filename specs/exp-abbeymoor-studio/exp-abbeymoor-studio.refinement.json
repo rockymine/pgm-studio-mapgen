@@ -9944,7 +9944,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "longhouse",
     "wings": [
      {
@@ -9967,7 +9967,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "cot-a",
     "wings": [
      {
@@ -9990,7 +9990,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "cot-b",
     "wings": [
      {
@@ -10013,7 +10013,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "cot-b",
     "wings": [
      {
@@ -10036,7 +10036,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "cot-a",
     "wings": [
      {

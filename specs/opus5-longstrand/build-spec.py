@@ -345,7 +345,7 @@ props = [
 # DR-SLOPE — those three read the built world — and the first seat this house took, on the front
 # bar, sent the lateral way 23 blocks further round and was declined for it.
 props += [
-    {"id": "nethouse-1", "kind": "house", "seed": 611, "front": "negZ", "style": "nethouse",
+    {"id": "nethouse-1", "kind": "house", "seed": 611, "front": "north", "style": "nethouse",
      "wings": [{"corners": [[41, 55], [49, 61]], "spec": {"ridge": "alongX", "storeysHigh": 1}}]},
 ]
 # pines and scrub in the lee of the dune and along the strand, every position read off the same

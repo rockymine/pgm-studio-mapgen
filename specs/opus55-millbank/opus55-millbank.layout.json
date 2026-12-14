@@ -310,7 +310,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": "yard",
       "material": null
@@ -436,7 +436,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": "yard",
       "material": null
@@ -500,7 +500,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": "yard",
       "material": null
@@ -2087,7 +2087,7 @@
      }
     ],
     "style": "mb-house",
-    "front": "negX"
+    "front": "west"
    },
    {
     "kind": "tree",

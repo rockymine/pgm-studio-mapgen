@@ -4480,7 +4480,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "works"
    },
    {
@@ -4501,7 +4501,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "works"
    },
    {

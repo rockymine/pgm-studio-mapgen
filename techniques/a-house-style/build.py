@@ -85,7 +85,7 @@ for index, name in enumerate(ORDER):
     relief[name] = {"base": PLAIN, "reach": 0, "step": 1, "marks": [], "pushes": []}
     styles[name] = styled(**PANELS[name])
     hx, hz = cx - HALL_W // 2, cz - HALL_D // 2
-    props.append({"id": name, "kind": "house", "layer": "ground", "seed": 5, "front": "negZ",
+    props.append({"id": name, "kind": "house", "layer": "ground", "seed": 5, "front": "north",
                   "style": name,
                   "wings": [{"corners": [[hx, hz], [hx + HALL_W - 1, hz + HALL_D - 1]],
                              "spec": {"ridge": "alongX"}}]})

@@ -433,10 +433,10 @@ def dressing():
     # Two shelters on the apron, one plot taller than the other. They are here because the flanks
     # need a reason to be walked and a sightline across the apron needs breaking, and the track
     # runs to the west one's door.
-    props.append({"id": "shelter-w", "kind": "house", "seed": 501, "front": "posZ",
+    props.append({"id": "shelter-w", "kind": "house", "seed": 501, "front": "south",
                   "style": "shelter",
                   "wings": [{"corners": [[-36, -75], [-26, -67]], "spec": {"ridge": "alongX"}}]})
-    props.append({"id": "shelter-e", "kind": "house", "seed": 502, "front": "negZ",
+    props.append({"id": "shelter-e", "kind": "house", "seed": 502, "front": "north",
                   "style": "shelter",
                   "wings": [{"corners": [[22, -74], [32, -65]],
                              "spec": {"storeysHigh": 1, "ridge": "alongX"}}]})

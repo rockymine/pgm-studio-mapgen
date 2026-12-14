@@ -346,7 +346,7 @@ PROPS = [
      "material": cell(67, 5, [GRAVEL, MOSSY_COBBLE, COBBLE], rise=3)},
     # one building a side: the store that outlasted the hall, on the court's east
     {"id": "cot", "kind": "house", "seed": 311, "layer": "ground",
-     "style": "cot", "front": "posZ",
+     "style": "cot", "front": "south",
      "wings": [{"corners": [[14, 70], [22, 78]]}]},
 ]
 

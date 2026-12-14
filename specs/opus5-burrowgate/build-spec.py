@@ -267,11 +267,11 @@ DRESSING = {
         # the steading at the west shelf's gallery mouth: the store the tunnel serves, on
         # one of the 116 seats `POST …/sketch/seats` answers for an 11x9 footprint
         {"id": "steading", "kind": "house", "seed": 417, "layer": "ground",
-         "style": "steading", "front": "posX",
+         "style": "steading", "front": "east",
          "wings": [{"corners": [[-18, 50], [-7, 59]]}]},
         # a blockhouse on the landing apron: the only cover where the crossing arrives
         {"id": "blockhouse", "kind": "house", "seed": 418, "layer": "ground",
-         "style": "blockhouse", "front": "negZ",
+         "style": "blockhouse", "front": "north",
          "wings": [{"corners": [[8, 10], [19, 19]]}]},
         tree("holt-1", "pine-tall", -25, 44), tree("holt-2", "pine-low", -18, 47),
         tree("holt-3", "pine-tall", -25, 55), tree("holt-4", "pine-low", -27, 58),

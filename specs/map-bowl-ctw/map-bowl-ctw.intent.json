@@ -98,7 +98,7 @@
    "monuments": [],
    "doors": [
     {
-     "edge": "-z"
+     "edge": "north"
     }
    ],
    "house": {
@@ -145,7 +145,7 @@
    "monuments": [],
    "doors": [
     {
-     "edge": "+x"
+     "edge": "east"
     }
    ],
    "house": {
@@ -192,7 +192,7 @@
    "monuments": [],
    "doors": [
     {
-     "edge": "+z"
+     "edge": "south"
     }
    ],
    "house": {
@@ -239,7 +239,7 @@
    "monuments": [],
    "doors": [
     {
-     "edge": "-x"
+     "edge": "west"
     }
    ],
    "house": {
@@ -317,7 +317,7 @@
     "id": "chest-0",
     "x": -40,
     "z": 89,
-    "facing": "+x",
+    "facing": "east",
     "stamp": {
      "kind": "chest",
      "unit": "1-0",
@@ -328,7 +328,7 @@
     "id": "chest-1",
     "x": -40,
     "z": 95,
-    "facing": "+x",
+    "facing": "east",
     "stamp": {
      "kind": "chest",
      "unit": "1-1",
@@ -339,7 +339,7 @@
     "id": "chest-b0",
     "x": 39,
     "z": -90,
-    "facing": "-x",
+    "facing": "west",
     "stamp": {
      "kind": "chest",
      "unit": "1-0",
@@ -350,7 +350,7 @@
     "id": "chest-b1",
     "x": 39,
     "z": -96,
-    "facing": "-x",
+    "facing": "west",
     "stamp": {
      "kind": "chest",
      "unit": "1-1",

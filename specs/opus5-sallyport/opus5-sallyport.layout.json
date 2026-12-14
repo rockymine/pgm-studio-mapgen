@@ -443,7 +443,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": null,
       "material": null
@@ -507,10 +507,10 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x",
-       "-x",
-       "+z",
-       "-z"
+       "east",
+       "west",
+       "south",
+       "north"
       ],
       "theme": null,
       "material": null
@@ -543,10 +543,10 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "+x",
-       "+z",
-       "-z",
-       "-x"
+       "east",
+       "south",
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -5347,7 +5347,7 @@
     "id": "watch-house",
     "kind": "house",
     "seed": 41,
-    "front": "negZ",
+    "front": "north",
     "style": {
      "foundation": {
       "plate": {
@@ -5497,7 +5497,7 @@
     "id": "steading",
     "kind": "house",
     "seed": 42,
-    "front": "posZ",
+    "front": "south",
     "style": {
      "foundation": {
       "plate": {

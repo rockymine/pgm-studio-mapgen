@@ -3344,7 +3344,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "gable",
     "wings": [
      {
@@ -3369,7 +3369,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "flat",
     "wings": [
      {
@@ -3394,7 +3394,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "hip",
     "wings": [
      {
@@ -3419,7 +3419,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "gambrel",
     "wings": [
      {
@@ -3444,7 +3444,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "shed",
     "wings": [
      {
@@ -3469,7 +3469,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "saltbox",
     "wings": [
      {
@@ -3494,7 +3494,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "pitch-1",
     "wings": [
      {
@@ -3519,7 +3519,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "overhang-3",
     "wings": [
      {
@@ -3544,7 +3544,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "windows-none",
     "wings": [
      {
@@ -3569,7 +3569,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "windows-arched",
     "wings": [
      {
@@ -3594,7 +3594,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "no-beams",
     "wings": [
      {
@@ -3619,7 +3619,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "negZ",
+    "front": "north",
     "style": "one-storey",
     "wings": [
      {

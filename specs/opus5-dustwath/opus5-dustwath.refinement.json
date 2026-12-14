@@ -5929,7 +5929,7 @@
         "id": "shelter-w",
         "kind": "house",
         "seed": 501,
-        "front": "posZ",
+        "front": "south",
         "style": "shelter",
         "wings": [
           {
@@ -5953,7 +5953,7 @@
         "id": "shelter-e",
         "kind": "house",
         "seed": 502,
-        "front": "negZ",
+        "front": "north",
         "style": "shelter",
         "wings": [
           {

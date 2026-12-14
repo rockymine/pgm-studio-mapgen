@@ -1785,7 +1785,7 @@
       }
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "delta-house"
    },
    {

@@ -99,7 +99,7 @@ for index, name in enumerate(PANELS):
     groups.append({"id": name, "name": name, "mirrors": False,
                    "shapeIds": [f"island-{name}", f"yard-{name}"]})
     relief[name] = {"base": PLAIN, "reach": 0, "step": 1, "marks": [], "pushes": []}
-    props.append({"id": name, "kind": "house", "layer": "ground", "seed": 5, "front": "negZ",
+    props.append({"id": name, "kind": "house", "layer": "ground", "seed": 5, "front": "north",
                   "style": "bothy", "wings": plan(name, cx, cz)})
 
 layout = {

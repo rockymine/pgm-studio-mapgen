@@ -31,7 +31,7 @@
    "yaw": 180,
    "doors": [
     {
-     "edge": "-z"
+     "edge": "north"
     }
    ],
    "protection": [
@@ -63,7 +63,7 @@
    "yaw": 0,
    "doors": [
     {
-     "edge": "+z"
+     "edge": "south"
     }
    ],
    "protection": [

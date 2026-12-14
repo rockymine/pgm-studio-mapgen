@@ -146,7 +146,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -11176,7 +11176,7 @@
     "id": "bothy",
     "kind": "house",
     "seed": 611,
-    "front": "posX",
+    "front": "east",
     "style": "bothy",
     "wings": [
      {

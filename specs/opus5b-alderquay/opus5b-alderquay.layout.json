@@ -306,8 +306,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -433,7 +433,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -5624,7 +5624,7 @@
     "kind": "house",
     "seed": 7260,
     "style": "delta-house",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

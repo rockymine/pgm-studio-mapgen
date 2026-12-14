@@ -1604,7 +1604,7 @@
     "seed": 521,
     "layer": "ground",
     "style": "warehouse",
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [

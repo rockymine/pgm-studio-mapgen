@@ -367,7 +367,7 @@ PROPS = [
      "material": cell(67, 5, [GRAVEL, ANDESITE, COBBLE], rise=4)},
     # one building a side: a watch hut on the crag's shoulder, where a lookout belongs
     {"id": "watch", "kind": "house", "seed": 311, "layer": "ground",
-     "style": "watch", "front": "posZ",
+     "style": "watch", "front": "south",
      "wings": [{"corners": [[18, 40], [26, 48]]}]},
 ]
 

@@ -2094,7 +2094,7 @@
       "role": "spawn",
       "color": "red",
       "doors": [
-       "-z"
+       "north"
       ]
      },
      {
@@ -2120,7 +2120,7 @@
       "role": "spawn",
       "color": "blue",
       "doors": [
-       "+z"
+       "south"
       ]
      },
      {
@@ -2399,13 +2399,13 @@
   "spawn-red": {
    "height": 16,
    "doors": [
-    "-z"
+    "north"
    ]
   },
   "spawn-blue": {
    "height": 16,
    "doors": [
-    "+z"
+    "south"
    ]
   }
  },

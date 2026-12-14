@@ -333,7 +333,7 @@ def brick_style():
 
 def houses():
     def house(house_id, wings):
-        return {"id": house_id, "kind": "house", "layer": "ground", "seed": 5, "front": "posZ", "style": "brick",
+        return {"id": house_id, "kind": "house", "layer": "ground", "seed": 5, "front": "south", "style": "brick",
                 "wings": wings}
     return [house("admin", [{"corners": [[-96, -42], [-84, -35]], "spec": {"ridge": "alongX"}},
                             {"corners": [[-92, -34], [-87, -28]], "spec": {"ridge": "alongZ", "storeysHigh": 1}}]),

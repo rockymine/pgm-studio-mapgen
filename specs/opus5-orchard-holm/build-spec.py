@@ -136,14 +136,14 @@ houses = [
     # The house the widening bought. The lane out of spawn is 20 blocks across; this stamps 12 of them
     # against its west wall and leaves 8, which is the passage exactly. On the 15-block lane the author
     # drew, nothing this size could stand anywhere in it.
-    {"kind": "house", "id": "longhouse", "seed": 41, "front": "posX", "style": {"library": "brick-roofed-stone-and-spruce-house"},
+    {"kind": "house", "id": "longhouse", "seed": 41, "front": "east", "style": {"library": "brick-roofed-stone-and-spruce-house"},
      "wings": [{"corners": [[-25, -53], [-16, -44]]}]},
     # Four blocks off the longhouse's gable: one block of buildings, and the passage goes round the pair.
     # Judged on its own, with the longhouse standing, its north side is a wall and it would be crowded.
-    {"kind": "house", "id": "byre", "seed": 42, "front": "posX", "style": {"library": "brick-roofed-stone-cottage"},
+    {"kind": "house", "id": "byre", "seed": 42, "front": "east", "style": {"library": "brick-roofed-stone-cottage"},
      "wings": [{"corners": [[-25, -39], [-21, -35]]}]},
     # And one on the far flank, standing alone, to say what a lone building still costs.
-    {"kind": "house", "id": "wool-store", "seed": 43, "front": "negX", "style": {"library": "hoar-store"},
+    {"kind": "house", "id": "wool-store", "seed": 43, "front": "west", "style": {"library": "hoar-store"},
      "wings": [{"corners": [[14, -44], [18, -40]]}]},
 ]
 

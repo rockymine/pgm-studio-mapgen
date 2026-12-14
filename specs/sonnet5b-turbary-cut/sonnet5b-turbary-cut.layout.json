@@ -114,7 +114,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null

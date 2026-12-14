@@ -312,7 +312,7 @@ props = [
     # one ground level — the old site put its cross wing across a five-course rise and the hill came
     # through the wall. It is off the spawn door's own approach (DR-KEEP), out of the Cairn's
     # ten-block keep-out (OB19), and out of the wood.
-    {"id": "barn", "kind": "house", "seed": 601, "front": "negX", "style": "barn",
+    {"id": "barn", "kind": "house", "seed": 601, "front": "west", "style": "barn",
      "wings": [{"corners": [[23, 72], [34, 82]], "spec": {"ridge": "alongZ"}},
                {"corners": [[19, 74], [22, 79]], "spec": {"storeysHigh": 1, "ridge": "alongX"}}]},
     # ground cover: ONE shape, the whole board, and two numbers kept low. The patchiness is the

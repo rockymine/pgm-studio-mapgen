@@ -368,11 +368,11 @@ props_ = [
     path("path-oasis", 47, [[-45, 17], [-45, 27], [-41, 36]], wander=1),
     # the houses, moved out of the spawn's way (note 37): two behind the monument, one by the spring, and two
     # on the oasis's rim
-    house("house-a", [[-92, -14], [-84, -7]], "posX", 31),
-    house("house-b", [[-92, -32], [-84, -25]], "posX", 32),
-    house("house-c", [[-72, 16], [-65, 22]], "negZ", 33, storeys=2),
-    house("house-d", [[-64, -26], [-57, -20]], "posX", 34),
-    house("house-e", [[-44, 38], [-37, 44]], "negZ", 35),
+    house("house-a", [[-92, -14], [-84, -7]], "east", 31),
+    house("house-b", [[-92, -32], [-84, -25]], "east", 32),
+    house("house-c", [[-72, 16], [-65, 22]], "north", 33, storeys=2),
+    house("house-d", [[-64, -26], [-57, -20]], "east", 34),
+    house("house-e", [[-44, 38], [-37, 44]], "north", 35),
     # the pool the oasis is for
     kit.FluidProp(id="oasis-pool", shape="pool", form="natural", layer="ground", radius=3, depth=3, shore=2,
                   shoreWander=True, edge=1.5, fluid="water",

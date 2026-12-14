@@ -332,7 +332,7 @@ PROPS = [
     # one building on this side: a charcoal burner's hut on the garth, which is why there
     # is a clearing in the trees at all
     {"id": "hut", "kind": "house", "seed": 311, "layer": "ground",
-     "style": "hut", "front": "posZ",
+     "style": "hut", "front": "south",
      "wings": [{"corners": [[14, 76], [22, 84]]}]},
 ]
 

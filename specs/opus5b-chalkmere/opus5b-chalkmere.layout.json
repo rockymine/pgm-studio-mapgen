@@ -146,8 +146,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -7041,7 +7041,7 @@
     "kind": "house",
     "seed": 4176,
     "style": "fold-house",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -7065,7 +7065,7 @@
     "kind": "house",
     "seed": 4177,
     "style": "fold-house",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [

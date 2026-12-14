@@ -140,7 +140,7 @@ DRESSING = {
      "points": [[0, -78], [-4, -69], [-14, -56], [-24, -46], [-27, -34], [-23, -24], [-19, -16], [-17, -11]], "pave": TRACK},
     {"id": "track-hut", "kind": "stroke", "seed": 6, "style": "solid", "claimsGround": True, "radius": 1.5,
      "points": [[-18, -15], [-15, -15], [-13, -15]], "pave": TRACK},
-    house("hut", -12, -17, -6, -12, HUT, "negX", 11),
+    house("hut", -12, -17, -6, -12, HUT, "west", 11),
   ] + [tree(pid, x, z, st, n + 1) for n, (pid, x, z, st) in enumerate(FIRS)] + [
     boulder("stone-1", -26, -34, "round", 3, 21), boulder("stone-2", 22, -65, "angular", 4, 22),
     boulder("stone-3", 12, -20, "round", 3, 23),

@@ -6641,7 +6641,7 @@
         "id": "shed-0",
         "kind": "house",
         "seed": 501,
-        "front": "posZ",
+        "front": "south",
         "style": "shed",
         "wings": [
           {
@@ -6666,7 +6666,7 @@
         "id": "shed-1",
         "kind": "house",
         "seed": 502,
-        "front": "posZ",
+        "front": "south",
         "style": "shed",
         "wings": [
           {
@@ -6691,7 +6691,7 @@
         "id": "shed-2",
         "kind": "house",
         "seed": 503,
-        "front": "posZ",
+        "front": "south",
         "style": "shed",
         "wings": [
           {
@@ -6716,7 +6716,7 @@
         "id": "shed-3",
         "kind": "house",
         "seed": 504,
-        "front": "posZ",
+        "front": "south",
         "style": "shed",
         "wings": [
           {

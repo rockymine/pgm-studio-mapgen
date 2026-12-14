@@ -471,7 +471,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null
      },
@@ -3327,7 +3327,7 @@
     "id": "kiosk-plaza",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -3514,7 +3514,7 @@
     "id": "kiosk-apron",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -3701,7 +3701,7 @@
     "id": "kiosk-approach",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -3888,7 +3888,7 @@
     "id": "kiosk-doors",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -4075,7 +4075,7 @@
     "id": "kiosk-pool",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -4264,7 +4264,7 @@
     "id": "kiosk-court-w",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -4451,7 +4451,7 @@
     "id": "kiosk-court-e",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -4638,7 +4638,7 @@
     "id": "kiosk-hall",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -4825,7 +4825,7 @@
     "id": "kiosk-deck",
     "kind": "house",
     "seed": 7,
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [

@@ -48,7 +48,7 @@ MOVE = {
        "max_z": 67
       },
       "doors": [
-       "+z"
+       "south"
       ],
       "point": {
        "x": 30,
@@ -70,7 +70,7 @@ MOVE = {
        "max_z": -61
       },
       "doors": [
-       "-z"
+       "north"
       ],
       "point": {
        "x": -30,

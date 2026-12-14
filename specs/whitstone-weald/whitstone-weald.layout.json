@@ -493,8 +493,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x",
-       "-z"
+       "east",
+       "north"
       ],
       "theme": null,
       "material": null
@@ -21841,7 +21841,7 @@
     "id": "farmhouse",
     "kind": "house",
     "seed": 41,
-    "front": "posX",
+    "front": "east",
     "style": "heath",
     "wings": [
      {
@@ -21892,7 +21892,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "barn"
    },
    {
@@ -21916,7 +21916,7 @@
       }
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "heath"
    },
    {
@@ -21937,7 +21937,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "heath"
    },
    {
@@ -21961,7 +21961,7 @@
       }
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "heath"
    },
    {
@@ -21982,7 +21982,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "barn"
    },
    {

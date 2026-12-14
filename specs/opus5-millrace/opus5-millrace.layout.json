@@ -315,7 +315,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null
      },
@@ -7717,7 +7717,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": {
      "foundation": {
       "plate": {
@@ -7867,7 +7867,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": {
      "foundation": {
       "plate": {
@@ -8017,7 +8017,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": {
      "foundation": {
       "plate": {
@@ -8167,7 +8167,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": {
      "foundation": {
       "plate": {
@@ -8317,7 +8317,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": {
      "foundation": {
       "plate": {

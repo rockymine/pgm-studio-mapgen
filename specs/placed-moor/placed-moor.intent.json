@@ -39,7 +39,7 @@
    "yaw": 0,
    "doors": [
     {
-     "edge": "+z"
+     "edge": "south"
     }
    ],
    "house": null,
@@ -71,7 +71,7 @@
    "yaw": 180,
    "doors": [
     {
-     "edge": "-z"
+     "edge": "north"
     }
    ],
    "house": null,
@@ -134,7 +134,7 @@
    "house": null,
    "doors": [
     {
-     "edge": "-z",
+     "edge": "north",
      "x": 2,
      "z": 112
     }
@@ -170,7 +170,7 @@
    "house": null,
    "doors": [
     {
-     "edge": "+x",
+     "edge": "east",
      "x": -32,
      "z": 74
     }
@@ -206,7 +206,7 @@
    "house": null,
    "doors": [
     {
-     "edge": "+z",
+     "edge": "south",
      "x": -2,
      "z": -112
     }
@@ -242,7 +242,7 @@
    "house": null,
    "doors": [
     {
-     "edge": "-x",
+     "edge": "west",
      "x": 32,
      "z": -74
     }
@@ -426,7 +426,7 @@
    {
     "x": 0,
     "z": 98,
-    "facing": "-z",
+    "facing": "north",
     "stamp": {
      "kind": "chest",
      "unit": "0-0",
@@ -438,7 +438,7 @@
    {
     "x": 4,
     "z": 98,
-    "facing": "-z",
+    "facing": "north",
     "stamp": {
      "kind": "chest",
      "unit": "0-1",
@@ -450,7 +450,7 @@
    {
     "x": -4,
     "z": -99,
-    "facing": "+z",
+    "facing": "south",
     "stamp": {
      "kind": "chest",
      "unit": "0-0",
@@ -462,7 +462,7 @@
    {
     "x": 0,
     "z": -99,
-    "facing": "+z",
+    "facing": "south",
     "stamp": {
      "kind": "chest",
      "unit": "0-1",
@@ -474,7 +474,7 @@
    {
     "x": -19,
     "z": 72,
-    "facing": "+x",
+    "facing": "east",
     "stamp": {
      "kind": "chest",
      "unit": "1-0",
@@ -486,7 +486,7 @@
    {
     "x": -19,
     "z": 76,
-    "facing": "+x",
+    "facing": "east",
     "stamp": {
      "kind": "chest",
      "unit": "1-1",
@@ -498,7 +498,7 @@
    {
     "x": 18,
     "z": -76,
-    "facing": "-x",
+    "facing": "west",
     "stamp": {
      "kind": "chest",
      "unit": "1-0",
@@ -510,7 +510,7 @@
    {
     "x": 18,
     "z": -72,
-    "facing": "-x",
+    "facing": "west",
     "stamp": {
      "kind": "chest",
      "unit": "1-1",

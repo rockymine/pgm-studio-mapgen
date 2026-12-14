@@ -214,9 +214,9 @@ def intent():
     def wool(team, colour, image):
         x0, x1, z0, z1 = ROOM
         wx, wz = (x0 + x1) // 2, z0 + 6
-        door = "-z"
+        door = "north"
         if image:
-            (x0, x1), (z0, z1), (wx, wz), door = sorted(turned(x1, x0)), sorted(turned(z1, z0)), turned(wx, wz), "+z"
+            (x0, x1), (z0, z1), (wx, wz), door = sorted(turned(x1, x0)), sorted(turned(z1, z0)), turned(wx, wz), "south"
         return {"id": f"wool-{team}", "stamp": {"kind": "wool", "unit": "wool", "image": image}, "owner": team,
                 "color": colour, "layer": LAYER, "reflected": False,
                 "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],

@@ -334,9 +334,9 @@ props = [
         [-18.92, 40.93], [-14.81, 39.22], [-11.95, 42.6]]),
 
     # the fold: one style, two plots, one of them a storey taller and wider
-    kit.HouseProp(id="fold-house", seed=4176, style="fold-house", front="posX",
+    kit.HouseProp(id="fold-house", seed=4176, style="fold-house", front="east",
                   wings=[kit.AuthoredWing(corners=[[-24, 62], [-14, 69]], spec=kit.WingSpec(storeysHigh=2))]),
-    kit.HouseProp(id="fold-byre", seed=4177, style="fold-house", front="posX",
+    kit.HouseProp(id="fold-byre", seed=4177, style="fold-house", front="east",
                   wings=[kit.AuthoredWing(corners=[[-24, 76], [-16, 82]], spec=kit.WingSpec(storeysHigh=1))]),
 ]
 

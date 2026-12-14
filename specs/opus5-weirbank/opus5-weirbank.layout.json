@@ -113,7 +113,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null
      },
@@ -1673,7 +1673,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": {
      "foundation": {
       "plate": {

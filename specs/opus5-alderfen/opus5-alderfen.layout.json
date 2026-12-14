@@ -960,7 +960,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -3971,7 +3971,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "croft"
    },
    {
@@ -3992,7 +3992,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "croft"
    },
    {
@@ -4013,7 +4013,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "stilthouse"
    },
    {
@@ -4034,7 +4034,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "stilthouse"
    },
    {
@@ -4055,7 +4055,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "mirehut"
    },
    {
@@ -4076,7 +4076,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": "mirehut"
    },
    {
@@ -4097,7 +4097,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "mirehut"
    },
    {

@@ -2107,7 +2107,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "stilt"
    },
    {
@@ -2131,7 +2131,7 @@
       }
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "stilt"
    },
    {
@@ -2155,7 +2155,7 @@
       }
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "stilt"
    },
    {
@@ -2176,7 +2176,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "stilt"
    },
    {
@@ -2197,7 +2197,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "stilt"
    },
    {

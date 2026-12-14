@@ -3194,7 +3194,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "croft"
    },
    {
@@ -3215,7 +3215,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "croft-grey"
    },
    {

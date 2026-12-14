@@ -658,7 +658,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null
      },
@@ -1367,7 +1367,7 @@
     "id": "hut",
     "kind": "house",
     "seed": 11,
-    "front": "posX",
+    "front": "east",
     "points": [
      [
       -28,

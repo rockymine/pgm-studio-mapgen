@@ -4362,7 +4362,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "watch",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

@@ -258,7 +258,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x"
+       "west"
       ],
       "theme": null,
       "material": null
@@ -322,8 +322,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x",
-       "-z"
+       "east",
+       "north"
       ],
       "theme": null,
       "material": null
@@ -356,7 +356,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null

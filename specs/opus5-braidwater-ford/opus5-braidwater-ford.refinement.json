@@ -1981,7 +1981,7 @@
     "id": "steading",
     "kind": "house",
     "seed": 601,
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -2249,7 +2249,7 @@
     "id": "fish-hut",
     "kind": "house",
     "seed": 602,
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

@@ -3298,7 +3298,7 @@
     "x": 10,
     "z": 34,
     "y": 14,
-    "facing": "posZ",
+    "facing": "south",
     "items": [
      {
       "slot": 13,

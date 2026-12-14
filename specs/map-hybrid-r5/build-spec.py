@@ -305,7 +305,7 @@ def intent():
                 "color": colour, "layer": "enclosure landing", "reflected": False,
                 "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],
                 "spawn": {"x": wx + 0.5, "y": wy, "z": wz + 0.5}, "monuments": [],
-                "doors": [{"edge": "+z" if image else "-z"}],
+                "doors": [{"edge": "south" if image else "north"}],
                 "house": {"wings": [{"corners": [[x0, z0], [x1, z1]]}]}}
 
     return {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],

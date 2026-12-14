@@ -46,19 +46,19 @@ def layer(id, shapes, name=None):
     return {"id": id, "name": name or id.capitalize(), "base_y": 0, "layout": {"shapes": shapes, "groups": []}}
 
 
-def solid_house(id, x0, z0, x1, z1, base=GROUND_Y, high=7, door_side="-z", door=3, door_high=4, roof=1):
+def solid_house(id, x0, z0, x1, z1, base=GROUND_Y, high=7, door_side="north", door=3, door_high=4, roof=1):
     """A house as box solids over the block edges x0..x1, z0..z1: four walls a block thick standing on `base`,
     a doorway `door` wide and `door_high` tall in the middle of one side, a flat roof on the walls. The studio
     declines a building prop over a goal (`OB19`), so a house round a monument is stated as solids."""
     shapes = []
     lo = int((x0 + x1) / 2 - door / 2)
     zlo = int((z0 + z1) / 2 - door / 2)
-    sides = {"-z": (x0, z0, x1, z0 + 1), "+z": (x0, z1 - 1, x1, z1), "-x": (x0, z0, x0 + 1, z1),
-             "+x": (x1 - 1, z0, x1, z1)}
+    sides = {"north": (x0, z0, x1, z0 + 1), "south": (x0, z1 - 1, x1, z1), "west": (x0, z0, x0 + 1, z1),
+             "east": (x1 - 1, z0, x1, z1)}
     for name, (a0, b0, a1, b1) in sides.items():
         if name != door_side:
             shapes.append(box(f"{id}{name}", a0, b0, a1, b1, base, high))
-        elif name in ("-z", "+z"):
+        elif name in ("north", "south"):
             shapes += [box(f"{id}{name}a", a0, b0, lo, b1, base, high),
                        box(f"{id}{name}b", lo + door, b0, a1, b1, base, high),
                        box(f"{id}{name}-lintel", lo, b0, lo + door, b1, base + door_high, high - door_high)]
@@ -109,8 +109,8 @@ def ironhold():
     """Ironhold and the August composer boards: a monument in a house. One house stands in the field, one at the
     end of a lane that runs out east over the void, as Ironhold's does."""
     ground = [LAND, rect("lane", 40, 30, 66, 37), rect("lane end", 66, 25, 82, 42)]
-    houses = solid_house("field-house", -27, 30, -13, 44, door_side="-z") \
-        + solid_house("lane-house", 67, 26, 81, 41, door_side="-x")
+    houses = solid_house("field-house", -27, 30, -13, 44, door_side="north") \
+        + solid_house("lane-house", 67, 26, 81, 41, door_side="west")
     return (layout(ground, [layer("houses", houses)]),
             intent("GC Ironhold", SPAWNS, [monument("House in the field", -20, 37),
                                            monument("House at the lane end", 74, 33)]))
@@ -187,7 +187,7 @@ def haiku_rush():
                       "spawn": {"x": wx, "y": surface, "z": wz},
                       "protection": [{"minX": lo_x, "minZ": lo_z, "maxX": hi_x, "maxZ": hi_z}],
                       "house": {"wings": [{"corners": [[lo_x + 1, lo_z + 1], [hi_x - 2, hi_z - 2]]}]},
-                      "doors": [{"edge": "-z" if team == "red" else "+z"}]})
+                      "doors": [{"edge": "north" if team == "red" else "south"}]})
     doc = intent("GC Haiku CTW Rush", spawns, wools=wools)
     doc["maxPlayers"] = plan["globals"]["maxPlayers"]
     zone = plan["zones"][0]["rect"]

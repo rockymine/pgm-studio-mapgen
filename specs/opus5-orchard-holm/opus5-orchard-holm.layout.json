@@ -242,7 +242,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z"
+       "south"
       ],
       "theme": null,
       "material": null
@@ -306,8 +306,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x",
-       "+z"
+       "west",
+       "south"
       ],
       "theme": null,
       "material": null
@@ -1174,7 +1174,7 @@
     "kind": "house",
     "id": "longhouse",
     "seed": 41,
-    "front": "posX",
+    "front": "east",
     "style": {
      "foundation": {
       "plate": {
@@ -1418,7 +1418,7 @@
     "kind": "house",
     "id": "byre",
     "seed": 42,
-    "front": "posX",
+    "front": "east",
     "style": {
      "foundation": {
       "plate": {
@@ -1567,7 +1567,7 @@
     "kind": "house",
     "id": "wool-store",
     "seed": 43,
-    "front": "negX",
+    "front": "west",
     "style": {
      "foundation": {
       "plate": {

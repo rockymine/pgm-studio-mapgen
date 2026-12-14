@@ -584,7 +584,7 @@ def tree_style(name):
     return studio_trees()[name]["style"]
 
 
-def house(prop_id, style, wings, front="posZ", seed=1):
+def house(prop_id, style, wings, front="south", seed=1):
     return kit.HouseProp(id=prop_id, layer="ground", seed=seed, front=front, style=style,
                          wings=[kit.AuthoredWing(corners=corners, spec=kit.WingSpec(**spec)) for corners, spec in wings])
 

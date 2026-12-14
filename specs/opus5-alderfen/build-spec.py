@@ -645,29 +645,29 @@ PROPS.append({"id": "road-e", "kind": "stroke", "seed": 72, "radius": 2.5, "styl
 # (DR-SLOPE) — the hills here are rough ground rather than built-on ground.
 #   the steading behind the spawn, on the garth pad
 PROPS.append({"id": "steading-w", "kind": "house", "seed": 811,
-              "wings": [{"corners": [[-27, -103], [-19, -96]]}], "front": "posX",
+              "wings": [{"corners": [[-27, -103], [-19, -96]]}], "front": "east",
               "style": "croft"})
 PROPS.append({"id": "steading-e", "kind": "house", "seed": 812,
-              "wings": [{"corners": [[19, -103], [27, -96]]}], "front": "negX",
+              "wings": [{"corners": [[19, -103], [27, -96]]}], "front": "west",
               "style": "croft"})
 #   the two fen houses on posts, on the pad's wings either side of the spawn hut
 PROPS.append({"id": "fenhouse-w", "kind": "house", "seed": 813,
-              "wings": [{"corners": [[-28, -92], [-17, -83]]}], "front": "posZ",
+              "wings": [{"corners": [[-28, -92], [-17, -83]]}], "front": "south",
               "style": "stilthouse"})
 PROPS.append({"id": "fenhouse-e", "kind": "house", "seed": 814,
-              "wings": [{"corners": [[17, -92], [28, -83]]}], "front": "posZ",
+              "wings": [{"corners": [[17, -92], [28, -83]]}], "front": "south",
               "style": "stilthouse"})
 #   two tiny huts on the bog behind the cores, where a defender falls back to
 PROPS.append({"id": "hut-w", "kind": "house", "seed": 815,
-              "wings": [{"corners": [[-46, -4], [-40, 1]]}], "front": "posX",
+              "wings": [{"corners": [[-46, -4], [-40, 1]]}], "front": "east",
               "style": "mirehut"})
 PROPS.append({"id": "hut-e", "kind": "house", "seed": 816,
-              "wings": [{"corners": [[40, -14], [46, -9]]}], "front": "negX",
+              "wings": [{"corners": [[40, -14], [46, -9]]}], "front": "west",
               "style": "mirehut"})
 #   and a third on its east shoulder — three tiny huts and their three images is a hamlet on the
 #   contested holm, spread so no pair and no image of a pair share ground
 PROPS.append({"id": "hut-holm", "kind": "house", "seed": 817,
-              "wings": [{"corners": [[26, 8], [32, 13]]}], "front": "negZ",
+              "wings": [{"corners": [[26, 8], [32, 13]]}], "front": "north",
               "style": "mirehut"})
 
 # the boulders: cover a defender uses on each core's outer flank, rock showing through the rough

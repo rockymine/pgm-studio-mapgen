@@ -366,7 +366,7 @@ props = [
 # footprint may stand rather than where it looked right: a field barn on the fell's own lip, above
 # the east rake, which is the one built thing on the high ground both teams cross.
 props += [
-    {"id": "laithe-a", "kind": "house", "seed": 511, "front": "negZ", "style": "laithe",
+    {"id": "laithe-a", "kind": "house", "seed": 511, "front": "north", "style": "laithe",
      "wings": [{"corners": [[16, 48], [22, 52]], "spec": {"ridge": "alongX", "storeysHigh": 1}}]},
 ]
 # thorns in the lee of the two garth walls and along the wool-b lane, every position read off the

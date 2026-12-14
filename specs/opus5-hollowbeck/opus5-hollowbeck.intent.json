@@ -36,7 +36,7 @@
    ],
    "yaw": 90,
    "doors": [
-    "-x"
+    "west"
    ],
    "footprint": null,
    "iron": []
@@ -64,7 +64,7 @@
    ],
    "yaw": 90,
    "doors": [
-    "-x"
+    "west"
    ],
    "footprint": null,
    "iron": []

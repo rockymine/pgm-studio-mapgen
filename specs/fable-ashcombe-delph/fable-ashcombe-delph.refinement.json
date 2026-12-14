@@ -1508,7 +1508,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": {
      "foundation": {
       "plate": {
@@ -1779,7 +1779,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": {
      "foundation": {
       "plate": {

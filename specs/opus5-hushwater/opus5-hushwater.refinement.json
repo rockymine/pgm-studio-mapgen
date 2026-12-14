@@ -3771,7 +3771,7 @@
     "kind": "house",
     "seed": 101,
     "style": {"library": "banded-stone-house"},
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [
@@ -3792,7 +3792,7 @@
     "kind": "house",
     "seed": 102,
     "style": {"library": "hw-minehouse"},
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

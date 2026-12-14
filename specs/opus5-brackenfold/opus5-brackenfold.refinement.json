@@ -722,7 +722,7 @@
     "id": "hut",
     "kind": "house",
     "seed": 11,
-    "front": "posX",
+    "front": "east",
     "points": [
      [
       -28,

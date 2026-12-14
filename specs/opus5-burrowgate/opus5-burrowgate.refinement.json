@@ -1042,7 +1042,7 @@
     "seed": 417,
     "layer": "ground",
     "style": "steading",
-    "front": "posX",
+    "front": "east",
     "wings": [
      {
       "corners": [
@@ -1064,7 +1064,7 @@
     "seed": 418,
     "layer": "ground",
     "style": "blockhouse",
-    "front": "negZ",
+    "front": "north",
     "wings": [
      {
       "corners": [

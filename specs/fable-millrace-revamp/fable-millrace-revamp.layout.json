@@ -315,7 +315,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null
      },
@@ -47614,7 +47614,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "croft"
    },
    {
@@ -47636,7 +47636,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "croft-grey"
    },
    {
@@ -47658,7 +47658,7 @@
       ]
      }
     ],
-    "front": "negZ",
+    "front": "north",
     "style": "croft"
    },
    {
@@ -47680,7 +47680,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "croft"
    },
    {
@@ -47702,7 +47702,7 @@
       ]
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "croft-grey"
    },
    {

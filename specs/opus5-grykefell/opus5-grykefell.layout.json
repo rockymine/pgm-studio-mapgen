@@ -210,7 +210,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z"
+       "north"
       ],
       "theme": null,
       "material": null
@@ -10359,7 +10359,7 @@
     "id": "barn",
     "kind": "house",
     "seed": 601,
-    "front": "negX",
+    "front": "west",
     "style": "barn",
     "wings": [
      {

@@ -33115,7 +33115,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "brick",
     "wings": [
      {
@@ -33156,7 +33156,7 @@
     "kind": "house",
     "layer": "ground",
     "seed": 5,
-    "front": "posZ",
+    "front": "south",
     "style": "brick",
     "wings": [
      {

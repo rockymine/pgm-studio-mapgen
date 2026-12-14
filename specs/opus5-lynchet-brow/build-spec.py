@@ -292,9 +292,9 @@ for i, (pts, seed) in enumerate([
     props.append({"id": f"headland-{i}", "kind": "stroke", "claimsGround": True, "radius": 2,
                   "seed": seed, "style": "worn", "coverage": 0.7, "points": pts, "pave": COARSE})
 
-props.append({"id": "steading", "kind": "house", "seed": 401, "front": "posZ",
+props.append({"id": "steading", "kind": "house", "seed": 401, "front": "south",
               "wings": [{"corners": [[18, -98], [30, -88]]}], "style": STEADING})
-props.append({"id": "byre", "kind": "house", "seed": 402, "front": "posZ",
+props.append({"id": "byre", "kind": "house", "seed": 402, "front": "south",
               "wings": [{"corners": [[-46, -80], [-37, -73]]}], "style": BYRE})
 
 # Field clearance: the stone taken off the lynchets, heaped at the ends of them.

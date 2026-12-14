@@ -212,11 +212,11 @@ props = [
      "radius": 26, "depth": 10, "shore": 1, "shoreWander": False, "edge": 0.6, "level": 25, "bank": GRAVEL},
     # The spawn quarter: the crofts moved back and west, the way the author moved them, held to the studio's
     # footprint cap where the author's halls exceed it.
-    house("croft-west", -108, 101, -97, 113, "croft", "posX"),
-    house("croft-east", -81, 99, -70, 110, "croft-grey", "negZ"),
-    house("hall-back", -90, 114, -75, 122, "croft", "negZ"),
-    house("croft-fell", -93, -13, -86, -7, "croft", "posZ"),
-    house("croft-bank", -37, 69, -27, 78, "croft-grey", "posZ"),
+    house("croft-west", -108, 101, -97, 113, "croft", "east"),
+    house("croft-east", -81, 99, -70, 110, "croft-grey", "north"),
+    house("hall-back", -90, 114, -75, 122, "croft", "north"),
+    house("croft-fell", -93, -13, -86, -7, "croft", "south"),
+    house("croft-bank", -37, 69, -27, 78, "croft-grey", "south"),
     # The roads, laid in the author's granite and jungle plank
     road("road-stair", [[-88, 82], [-75, 78], [-60, 70], [-50, 66]], 1),
     road("road-south", [[-50, 27], [-62, 21], [-74, 18]], 2),

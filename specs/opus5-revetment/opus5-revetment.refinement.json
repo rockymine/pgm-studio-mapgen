@@ -9205,7 +9205,7 @@
     "id": "byre",
     "kind": "house",
     "seed": 51,
-    "front": "negZ",
+    "front": "north",
     "style": {
      "library": "talltimber-store"
     },

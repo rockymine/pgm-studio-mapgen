@@ -20,7 +20,7 @@ Sixteen groups, one gravel yard per panel so a footprint reads against the grass
 under one style. A wing is two opposite corners and a `spec`.
 
 ```json
-{"id": "projecting", "kind": "house", "layer": "ground", "seed": 5, "front": "negZ", "style": "bothy",
+{"id": "projecting", "kind": "house", "layer": "ground", "seed": 5, "front": "north", "style": "bothy",
  "wings": [{"corners": [[32, -76], [43, -69]], "spec": {"ridge": "alongX"}},
            {"corners": [[36, -68], [41, -61]], "spec": {"ridge": "alongZ", "projects": true}}]}
 ```
@@ -130,7 +130,7 @@ this board is drawn inside the cap — a 12 × 8 hall of 96 leaves room for one 
 ## The recipe
 
 ```json
-{"kind": "house", "style": "<one style for the whole building>", "front": "negZ",
+{"kind": "house", "style": "<one style for the whole building>", "front": "north",
  "wings": [{"corners": [["…the hall…"]], "spec": {"ridge": "alongX"}},
            {"corners": [["…the cross wing…"]], "spec": {"ridge": "alongZ", "projects": false}}]}
 ```

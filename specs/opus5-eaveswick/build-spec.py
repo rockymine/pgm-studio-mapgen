@@ -268,7 +268,7 @@ DRESSING = {
         # the wharf shed, on the one stretch of quay the seats read leaves free — it is
         # the cover the crossing lands beside, and it is timber on a sand terrace
         {"id": "wharf-shed", "kind": "house", "seed": 521, "layer": "ground",
-         "style": "warehouse", "front": "negZ",
+         "style": "warehouse", "front": "north",
          "wings": [{"corners": [[-11, 10], [0, 19]]}]},
         tree("holm-1", "oak-broad", -28, 42), tree("holm-2", "birch-thin", -12, 45),
         tree("holm-3", "oak-broad", -16, 48),

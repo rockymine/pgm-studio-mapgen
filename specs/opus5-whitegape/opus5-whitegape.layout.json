@@ -327,8 +327,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z",
-       "-x"
+       "south",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -11474,7 +11474,7 @@
     "id": "works-shed",
     "kind": "house",
     "seed": 601,
-    "front": "negX",
+    "front": "west",
     "wings": [
      {
       "corners": [
@@ -11515,7 +11515,7 @@
     "id": "powder-house",
     "kind": "house",
     "seed": 607,
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

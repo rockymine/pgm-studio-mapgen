@@ -285,9 +285,9 @@ for i, x in enumerate(FORDS):
                   "seed": 80 + i, "style": "worn", "coverage": 0.8,
                   "points": [[x - 4, -56], [x, -40], [x + 2, -28]], "pave": GRAVEL})
 
-props.append({"id": "steading", "kind": "house", "seed": 601, "front": "posZ",
+props.append({"id": "steading", "kind": "house", "seed": 601, "front": "south",
               "wings": [{"corners": [[20, -104], [32, -94]]}], "style": STEADING})
-props.append({"id": "fish-hut", "kind": "house", "seed": 602, "front": "posZ",
+props.append({"id": "fish-hut", "kind": "house", "seed": 602, "front": "south",
               "wings": [{"corners": [[16, -70], [24, -63]]}], "style": FISHHUT})
 
 for i, (x, z, size) in enumerate([(-44, -48, 5), (12, -46, 4), (44, -40, 5), (-10, -60, 4),

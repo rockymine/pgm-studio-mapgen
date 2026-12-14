@@ -154,8 +154,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+z",
-       "-x"
+       "south",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -7917,7 +7917,7 @@
       ]
      }
     ],
-    "front": "negX",
+    "front": "west",
     "style": {
      "foundation": {
       "plate": {

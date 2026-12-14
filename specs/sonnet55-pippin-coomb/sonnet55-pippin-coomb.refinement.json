@@ -9094,7 +9094,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "cottage"
    },
    {
@@ -9118,7 +9118,7 @@
       }
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "cottage"
    },
    {
@@ -9142,7 +9142,7 @@
       }
      }
     ],
-    "front": "posZ",
+    "front": "south",
     "style": "barn"
    },
    {
@@ -9478,7 +9478,7 @@
     "x": 36,
     "z": -74,
     "y": 30,
-    "facing": "posZ",
+    "facing": "south",
     "items": [
      {
       "item": "apple",

@@ -5446,7 +5446,7 @@
     "seed": 311,
     "layer": "ground",
     "style": "kiln",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -5472,7 +5472,7 @@
     "seed": 312,
     "layer": "ground",
     "style": "kiln",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [
@@ -5498,7 +5498,7 @@
     "seed": 313,
     "layer": "ground",
     "style": "kiln",
-    "front": "posZ",
+    "front": "south",
     "wings": [
      {
       "corners": [

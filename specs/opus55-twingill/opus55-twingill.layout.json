@@ -543,7 +543,7 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null
@@ -2008,7 +2008,7 @@
       ]
      }
     ],
-    "front": "posX",
+    "front": "east",
     "style": "barn",
     "seed": 3
    },

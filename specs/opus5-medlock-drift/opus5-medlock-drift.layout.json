@@ -653,8 +653,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-z",
-       "-x"
+       "north",
+       "west"
       ],
       "theme": null,
       "material": null
@@ -718,8 +718,8 @@
       "color": "red",
       "height_authored": null,
       "doors": [
-       "-x",
-       "+x"
+       "west",
+       "east"
       ],
       "theme": null,
       "material": null
@@ -752,7 +752,7 @@
       "color": "orange",
       "height_authored": null,
       "doors": [
-       "+x"
+       "east"
       ],
       "theme": null,
       "material": null
@@ -7691,7 +7691,7 @@
     "id": "cabin-1",
     "kind": "house",
     "seed": 691,
-    "front": "negZ",
+    "front": "north",
     "style": "shed",
     "wings": [
      {
