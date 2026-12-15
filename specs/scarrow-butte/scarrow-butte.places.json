@@ -10,7 +10,7 @@
   {
    "id": "main-road-path",
    "name": "main-road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -50,7 +50,7 @@
   {
    "id": "east-road-path",
    "name": "east-road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -82,7 +82,7 @@
   {
    "id": "butte-ramp-path",
    "name": "butte-ramp",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [

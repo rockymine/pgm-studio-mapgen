@@ -83,19 +83,19 @@ MOVE = {
 # Every place: a ring's `feet` is where its top is stood on, a line's third coordinate likewise; `patch` is what the
 # taken-over shape is changed by, and `radius` a line's half-width.
 PLACES = [
-    {"id": "overlook", "shape": "ring", "kind": "flat", "feet": 9, "points": [[20, 96], [12, 96], [8, 91], [10, 86], [14, 82], [20, 83]], "patch": {"anchor_heights": [13, 11, 9, 9, 9, 10], "frames": [[[18.5, 94.5, 13], [15.5, 94.5, 12], [16, 90, 11.5], [18.5, 89, 12]]]}},
-    {"id": "red-apron", "shape": "ring", "kind": "flat", "feet": 7, "points": [[-4, 112], [-4, 106], [-4, 102], [0, 99], [4, 99], [8, 102], [8, 106], [8, 112]], "patch": {"anchor_heights": [9, 8, 7, 7, 7, 7, 8, 9], "frames": [[[-1, 110, 9], [-1, 104, 8], [2, 102, 7.5], [5, 104, 8], [5, 110, 9]]]}},
-    {"id": "orange-apron", "shape": "ring", "kind": "flat", "feet": 9, "points": [[-32, 68], [-27, 68], [-23, 68], [-20, 72], [-20, 76], [-23, 80], [-27, 80], [-32, 80]], "patch": {"anchor_heights": [11, 10, 9, 9, 9, 9, 10, 11], "frames": [[[-30, 71, 11], [-26, 71, 10], [-23, 74, 9.5], [-26, 77, 10], [-30, 77, 11]]]}},
-    {"id": "nw-knoll", "shape": "ring", "kind": "flat", "feet": 7, "points": [[-16, 24], [-7, 24], [-5, 30], [-10, 35], [-16, 34]], "patch": {"anchor_heights": [8, 7, 7, 8, 8], "frames": [[[-14, 27, 10], [-10, 27, 10], [-10, 31, 10], [-14, 31, 10]]]}},
-    {"id": "ne-dip", "shape": "ring", "kind": "flat", "feet": 4, "points": [[16, 24], [8, 24], [5, 29], [9, 35], [16, 35]], "patch": {"anchor_heights": [4, 6, 7, 7, 6], "frames": [[[15, 25, 4], [12.5, 25.5, 4.5], [14.5, 28, 4.5]]]}},
-    {"id": "spawn-apron", "shape": "ring", "kind": "flat", "feet": 7, "points": [[24, 60], [24, 68], [36, 68], [36, 76], [24, 76], [17, 74], [14, 68], [17, 62]], "patch": {"anchor_heights": [9, 9, 9, 8.5, 8, 7.5, 7, 7.5], "frames": [[[22, 63, 8.5], [23, 70, 8.8], [32, 71, 9], [24, 73, 8.5], [18, 69, 7.5]]]}},
-    {"id": "ridge", "shape": "line", "kind": "crest", "radius": 0.5, "points": [[-16, 40, 12], [-7, 44, 13], [-1, 43, 12]]},
-    {"id": "dip-orange", "shape": "line", "kind": "crest", "radius": 0.5, "points": [[-13, 83, 5], [-9, 79, 6], [-5, 75, 9]]},
-    {"id": "dip-red", "shape": "line", "kind": "crest", "radius": 0.5, "points": [[-5, 94, 5], [-1, 90, 6], [3, 86, 9]]},
-    {"id": "main-road", "shape": "line", "kind": "road", "radius": 2, "points": [[16, 68, 8], [14, 54, 8], [12, 40, 7], [-1, 26, 7]], "patch": {"sides": {"left": {"setback": [4, 5], "rise": [0, 2]}, "right": {"setback": [4, 5], "rise": [0, 2]}}, "stroke_seed": 13}},
-    {"id": "west-path", "shape": "line", "kind": "path", "points": [[16, 70], [4, 72], [-10, 74], [-20, 74]]},
-    {"id": "south-path", "shape": "line", "kind": "path", "points": [[16, 74], [4, 88], [2, 99]]},
-    {"id": "dip-cut", "shape": "line", "kind": "crest", "radius": 1, "points": [[-13.75, 83, 5], [-5.5, 94, 5]]},
+    {"id": "overlook", "shape": "polygon", "kind": "flat", "feet": 9, "points": [[20, 96], [12, 96], [8, 91], [10, 86], [14, 82], [20, 83]], "patch": {"anchor_heights": [13, 11, 9, 9, 9, 10], "frames": [[[18.5, 94.5, 13], [15.5, 94.5, 12], [16, 90, 11.5], [18.5, 89, 12]]]}},
+    {"id": "red-apron", "shape": "polygon", "kind": "flat", "feet": 7, "points": [[-4, 112], [-4, 106], [-4, 102], [0, 99], [4, 99], [8, 102], [8, 106], [8, 112]], "patch": {"anchor_heights": [9, 8, 7, 7, 7, 7, 8, 9], "frames": [[[-1, 110, 9], [-1, 104, 8], [2, 102, 7.5], [5, 104, 8], [5, 110, 9]]]}},
+    {"id": "orange-apron", "shape": "polygon", "kind": "flat", "feet": 9, "points": [[-32, 68], [-27, 68], [-23, 68], [-20, 72], [-20, 76], [-23, 80], [-27, 80], [-32, 80]], "patch": {"anchor_heights": [11, 10, 9, 9, 9, 9, 10, 11], "frames": [[[-30, 71, 11], [-26, 71, 10], [-23, 74, 9.5], [-26, 77, 10], [-30, 77, 11]]]}},
+    {"id": "nw-knoll", "shape": "polygon", "kind": "flat", "feet": 7, "points": [[-16, 24], [-7, 24], [-5, 30], [-10, 35], [-16, 34]], "patch": {"anchor_heights": [8, 7, 7, 8, 8], "frames": [[[-14, 27, 10], [-10, 27, 10], [-10, 31, 10], [-14, 31, 10]]]}},
+    {"id": "ne-dip", "shape": "polygon", "kind": "flat", "feet": 4, "points": [[16, 24], [8, 24], [5, 29], [9, 35], [16, 35]], "patch": {"anchor_heights": [4, 6, 7, 7, 6], "frames": [[[15, 25, 4], [12.5, 25.5, 4.5], [14.5, 28, 4.5]]]}},
+    {"id": "spawn-apron", "shape": "polygon", "kind": "flat", "feet": 7, "points": [[24, 60], [24, 68], [36, 68], [36, 76], [24, 76], [17, 74], [14, 68], [17, 62]], "patch": {"anchor_heights": [9, 9, 9, 8.5, 8, 7.5, 7, 7.5], "frames": [[[22, 63, 8.5], [23, 70, 8.8], [32, 71, 9], [24, 73, 8.5], [18, 69, 7.5]]]}},
+    {"id": "ridge", "shape": "polyline", "kind": "crest", "radius": 0.5, "points": [[-16, 40, 12], [-7, 44, 13], [-1, 43, 12]]},
+    {"id": "dip-orange", "shape": "polyline", "kind": "crest", "radius": 0.5, "points": [[-13, 83, 5], [-9, 79, 6], [-5, 75, 9]]},
+    {"id": "dip-red", "shape": "polyline", "kind": "crest", "radius": 0.5, "points": [[-5, 94, 5], [-1, 90, 6], [3, 86, 9]]},
+    {"id": "main-road", "shape": "polyline", "kind": "road", "radius": 2, "points": [[16, 68, 8], [14, 54, 8], [12, 40, 7], [-1, 26, 7]], "patch": {"sides": {"left": {"setback": [4, 5], "rise": [0, 2]}, "right": {"setback": [4, 5], "rise": [0, 2]}}, "stroke_seed": 13}},
+    {"id": "west-path", "shape": "polyline", "kind": "path", "points": [[16, 70], [4, 72], [-10, 74], [-20, 74]]},
+    {"id": "south-path", "shape": "polyline", "kind": "path", "points": [[16, 74], [4, 88], [2, 99]]},
+    {"id": "dip-cut", "shape": "polyline", "kind": "crest", "radius": 1, "points": [[-13.75, 83, 5], [-5.5, 94, 5]]},
 ]
 PAINT = [
     {"id": "main-road-cobble", "material": {"kind": "solid", "id": 4, "data": 0}, "near": {"place": "main-road", "width": 0}, "noise": {"cell": 3, "above": 0.55, "seed": 4}},
@@ -187,7 +187,7 @@ def stated():
     places = []
     for place in PLACES:
         entry = {"id": place["id"], "name": place["id"], "shape": place["shape"], "kind": place["kind"], "points": place["points"]}
-        if place["shape"] == "ring": entry["floor"] = place["feet"] - 1
+        if place["shape"] == "polygon": entry["floor"] = place["feet"] - 1
         elif place["kind"] != "path": entry["points"] = [[x, z, feet - 1] for x, z, feet in place["points"]]
         places.append(entry)
     return {"verdict": "approved", "area": [-44, -124, 44, 124], "places": places}
@@ -201,7 +201,7 @@ def main():
     for place in PLACES:
         if place["kind"] == "path": continue
         body = {"floor": 0, "layer": LAYER, "group": GROUP}
-        if place["shape"] == "line": body["radius"] = place.get("radius", 2)
+        if place["shape"] == "polyline": body["radius"] = place.get("radius", 2)
         drive.call("POST", f"/map/{SLUG}/places/{place['id']}/shape", body)
         if "patch" in place: drive.call("PATCH", f"/map/{SLUG}/sketch/shapes/{place['id']}", place["patch"])
     _, held = drive.call("GET", f"/map/{SLUG}/sketch")

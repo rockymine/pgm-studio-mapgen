@@ -140,7 +140,7 @@ def documents():
 def paths(ground):
     """The two roads as path places, and the paint held to them and to the tarn."""
     roads = [g for g in ground if g["id"] in ("main-road", "foot-road")]
-    places = [{"id": f"{r['id']}-path", "name": r["id"], "shape": "line", "kind": "path", "points": r["vertices"]}
+    places = [{"id": f"{r['id']}-path", "name": r["id"], "shape": "polyline", "kind": "path", "points": r["vertices"]}
               for r in roads]
     paint = [{"id": "tarn-shore", "material": {"kind": "solid", "id": 12, "data": 0}, "near": {"modifier": "tarn", "width": 1}}]
     for k, place in enumerate(places):

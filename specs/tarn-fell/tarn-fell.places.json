@@ -10,7 +10,7 @@
   {
    "id": "main-road-path",
    "name": "main-road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -50,7 +50,7 @@
   {
    "id": "foot-road-path",
    "name": "foot-road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [

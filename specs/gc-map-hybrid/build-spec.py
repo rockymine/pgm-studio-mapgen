@@ -177,18 +177,18 @@ def places():
                "points": [at(MONUMENT[0], MONUMENT[1]) + [MONUMENT[2]]]}]
     for number, road in enumerate(BOARD["roads"]):
         listed.append({"id": "main-road" if number == 0 else f"road-{number}", "name": road["notes"].capitalize(),
-                       "shape": "line", "kind": "road", "points": [at(x, z) + [y] for x, y, z in road["knots"]]})
+                       "shape": "polyline", "kind": "road", "points": [at(x, z) + [y] for x, y, z in road["knots"]]})
     for flat in LAND.FLATS:
         points, _heights = LAND.ring(flat)
-        listed.append({"id": LAND.FLAT_IDS[flat["name"]], "name": flat["name"].capitalize(), "shape": "ring",
+        listed.append({"id": LAND.FLAT_IDS[flat["name"]], "name": flat["name"].capitalize(), "shape": "polygon",
                        "kind": "flat", "floor": flat["base"], "points": points})
     for number, (notes, crest) in enumerate(LAND.CRESTS):
         on_land = LAND.crest_parts(crest, notes in LAND.PEAKS)[0]
         if len(on_land) >= 2:
-            listed.append({"id": f"crest-{number}", "name": notes.capitalize(), "shape": "line", "kind": "crest",
+            listed.append({"id": f"crest-{number}", "name": notes.capitalize(), "shape": "polyline", "kind": "crest",
                            "points": [at(x, z) + [round(y)] for x, z, y in on_land]})
     for number, path in enumerate(BOARD["painted"]):
-        listed.append({"id": f"path-{number}", "name": path["notes"].capitalize(), "shape": "line", "kind": "path",
+        listed.append({"id": f"path-{number}", "name": path["notes"].capitalize(), "shape": "polyline", "kind": "path",
                        "points": [at(x, z) + [y] for x, y, z in path["knots"]]})
     return {"verdict": "approved", "area": [LAND.X0, -LAND.Z1 - 1, LAND.X1 + 1, LAND.Z1 + 1], "places": listed}
 

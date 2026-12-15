@@ -263,19 +263,19 @@ def places():
     listed = [{"id": "spawn", "name": "The spawn", "shape": "point", "points": [at(SPAWN[0], SPAWN[1]) + [SPAWN[2]]]},
               {"id": "monument", "name": "The monument", "shape": "point", "points": [at(MONUMENT[0], MONUMENT[1]) + [MONUMENT[2]]]},
               {"id": "wool", "name": "The wool", "shape": "point", "points": [at(WOOL[0], WOOL[2]) + [WOOL[1]]]},
-              {"id": "main-road", "name": "The main road", "shape": "line", "kind": "road",
+              {"id": "main-road", "name": "The main road", "shape": "polyline", "kind": "road",
                "points": [at(x, z) + [y] for x, y, z in ROAD]}]
     for flat in FLATS:
         points, _heights = ring(flat)
-        listed.append({"id": FLAT_IDS[flat["name"]], "name": flat["name"].capitalize(), "shape": "ring", "kind": "flat",
+        listed.append({"id": FLAT_IDS[flat["name"]], "name": flat["name"].capitalize(), "shape": "polygon", "kind": "flat",
                        "floor": flat["base"], "points": points})
     for number, (notes, crest) in enumerate(CRESTS):
         on_land = crest_parts(crest, notes in PEAKS)[0]
         if len(on_land) >= 2:
-            listed.append({"id": f"crest-{number}", "name": notes.capitalize(), "shape": "line", "kind": "crest",
+            listed.append({"id": f"crest-{number}", "name": notes.capitalize(), "shape": "polyline", "kind": "crest",
                            "points": [at(x, z) + [round(y)] for x, z, y in on_land]})
     for number, (notes, knots) in enumerate(PAINTED):
-        listed.append({"id": f"path-{number}", "name": notes.capitalize(), "shape": "line", "kind": "path",
+        listed.append({"id": f"path-{number}", "name": notes.capitalize(), "shape": "polyline", "kind": "path",
                        "points": [at(x, z) + [y] for x, y, z in knots]})
     return {"verdict": "approved", "area": [X0, -Z1 - 1, X1 + 1, Z1 + 1], "places": listed}
 
