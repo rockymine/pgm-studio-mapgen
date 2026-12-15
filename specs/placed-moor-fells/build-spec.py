@@ -60,7 +60,7 @@ def main():
     for place in base.PLACES:
         if place["kind"] == "path": continue
         body = {"floor": 0, "layer": base.LAYER, "group": base.GROUP}
-        if place["shape"] == "line": body["radius"] = place.get("radius", 2)
+        if place["shape"] == "polyline": body["radius"] = place.get("radius", 2)
         drive.call("POST", f"/map/{SLUG}/places/{place['id']}/shape", body)
         if "patch" in place: drive.call("PATCH", f"/map/{SLUG}/sketch/shapes/{place['id']}", place["patch"])
     for fell in (east_fell(), west_fell()):

@@ -144,9 +144,9 @@ def documents():
 
 def paths(ground):
     """The roads and the ramp as path places, and the paint held to them."""
-    places = [{"id": f"{g['id']}-path", "name": g["id"], "shape": "line", "kind": "path", "points": g["vertices"]}
+    places = [{"id": f"{g['id']}-path", "name": g["id"], "shape": "polyline", "kind": "path", "points": g["vertices"]}
               for g in ground if g["id"] == "main-road"]
-    places.append({"id": "bank-path", "name": "bank", "shape": "line", "kind": "path",
+    places.append({"id": "bank-path", "name": "bank", "shape": "polyline", "kind": "path",
                    "points": [[14, 24], [12, 18]]})
     paint = []
     for k, place in enumerate(places):

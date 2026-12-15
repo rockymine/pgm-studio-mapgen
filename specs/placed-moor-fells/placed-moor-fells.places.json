@@ -10,7 +10,7 @@
   {
    "id": "overlook",
    "name": "overlook",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "points": [
     [
@@ -43,7 +43,7 @@
   {
    "id": "red-apron",
    "name": "red-apron",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "points": [
     [
@@ -84,7 +84,7 @@
   {
    "id": "orange-apron",
    "name": "orange-apron",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "points": [
     [
@@ -125,7 +125,7 @@
   {
    "id": "nw-knoll",
    "name": "nw-knoll",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "points": [
     [
@@ -154,7 +154,7 @@
   {
    "id": "ne-dip",
    "name": "ne-dip",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "points": [
     [
@@ -183,7 +183,7 @@
   {
    "id": "spawn-apron",
    "name": "spawn-apron",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "points": [
     [
@@ -224,7 +224,7 @@
   {
    "id": "ridge",
    "name": "ridge",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -247,7 +247,7 @@
   {
    "id": "dip-orange",
    "name": "dip-orange",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -270,7 +270,7 @@
   {
    "id": "dip-red",
    "name": "dip-red",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -293,7 +293,7 @@
   {
    "id": "main-road",
    "name": "main-road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -321,7 +321,7 @@
   {
    "id": "west-path",
    "name": "west-path",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -345,7 +345,7 @@
   {
    "id": "south-path",
    "name": "south-path",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -365,7 +365,7 @@
   {
    "id": "dip-cut",
    "name": "dip-cut",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [

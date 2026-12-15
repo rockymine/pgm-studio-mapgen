@@ -46,7 +46,7 @@
   {
    "id": "main-road",
    "name": "Main road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -114,7 +114,7 @@
   {
    "id": "spawn-flat",
    "name": "Spawn",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 28,
    "points": [
@@ -155,7 +155,7 @@
   {
    "id": "monument-flat",
    "name": "Monument",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 19,
    "points": [
@@ -196,7 +196,7 @@
   {
    "id": "hamlet-green",
    "name": "Hamlet",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 13,
    "points": [
@@ -237,7 +237,7 @@
   {
    "id": "west-plateau",
    "name": "West plateau",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 25,
    "points": [
@@ -286,7 +286,7 @@
   {
    "id": "west-shelf",
    "name": "West shelf",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 31,
    "points": [
@@ -323,7 +323,7 @@
   {
    "id": "crest-2",
    "name": "The west range behind the plateau",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -341,7 +341,7 @@
   {
    "id": "crest-3",
    "name": "The back west peak",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -374,7 +374,7 @@
   {
    "id": "crest-5",
    "name": "The back east peak",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -402,7 +402,7 @@
   {
    "id": "path-0",
    "name": "To the hamlet",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -430,7 +430,7 @@
   {
    "id": "path-1",
    "name": "To the monument, from the road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -453,7 +453,7 @@
   {
    "id": "path-2",
    "name": "Down into the pit, by its walked side",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [

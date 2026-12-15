@@ -22,7 +22,7 @@
   {
    "id": "spawn-flat",
    "name": "The spawn's level",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 16,
    "points": [
@@ -79,7 +79,7 @@
   {
    "id": "front-flat",
    "name": "The front, level for bridging",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 12,
    "points": [
@@ -104,7 +104,7 @@
   {
    "id": "orange-room-flat",
    "name": "The orange room's floor and apron",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 13,
    "points": [
@@ -129,7 +129,7 @@
   {
    "id": "spawn-road",
    "name": "From the spawn to the front",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -172,7 +172,7 @@
   {
    "id": "orange-road",
    "name": "The open lane to the orange wool",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -200,7 +200,7 @@
   {
    "id": "wall-front",
    "name": "In front of the orange lane's wall",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -223,7 +223,7 @@
   {
    "id": "wall-back",
    "name": "Behind the orange lane's wall",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -246,7 +246,7 @@
   {
    "id": "hub-hill",
    "name": "The hill west of the road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -269,7 +269,7 @@
   {
    "id": "hall-face",
    "name": "The hill's face over the covered lane's mouth",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -292,7 +292,7 @@
   {
    "id": "hall-ridge",
    "name": "The ridge over the covered lane",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -315,7 +315,7 @@
   {
    "id": "spawn-shoulder",
    "name": "The shoulder between the spawn and the hub",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [

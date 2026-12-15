@@ -34,7 +34,7 @@
   {
    "id": "main-road",
    "name": "The main path, from the land's edge at the gap to the spawn",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -97,7 +97,7 @@
   {
    "id": "road-1",
    "name": "East, to the monument's flat",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -120,7 +120,7 @@
   {
    "id": "road-2",
    "name": "West, the lane's surface part, to the cave mouth at the mountain's foot",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -143,7 +143,7 @@
   {
    "id": "flat-spawn",
    "name": "Spawn",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 24,
    "points": [
@@ -184,7 +184,7 @@
   {
    "id": "flat-monument",
    "name": "Monument",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 16,
    "points": [
@@ -225,7 +225,7 @@
   {
    "id": "flat-west-cliff-foot",
    "name": "West cliff foot",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -258,7 +258,7 @@
   {
    "id": "flat-west-cliff-riser-1",
    "name": "West cliff riser 1",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -291,7 +291,7 @@
   {
    "id": "flat-west-cliff-ledge-1",
    "name": "West cliff ledge 1",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -324,7 +324,7 @@
   {
    "id": "flat-west-cliff-riser-2",
    "name": "West cliff riser 2",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -357,7 +357,7 @@
   {
    "id": "flat-west-cliff-ledge-2",
    "name": "West cliff ledge 2",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -390,7 +390,7 @@
   {
    "id": "flat-west-cliff-riser-3",
    "name": "West cliff riser 3",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -423,7 +423,7 @@
   {
    "id": "flat-west-shelf",
    "name": "West shelf",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 26,
    "points": [
@@ -456,7 +456,7 @@
   {
    "id": "crest-2",
    "name": "The west mountain's front shoulder, over the lane",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -474,7 +474,7 @@
   {
    "id": "crest-4",
    "name": "The back spine over the room's approach",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -492,7 +492,7 @@
   {
    "id": "path-0",
    "name": "From the main path to the hall's door",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [

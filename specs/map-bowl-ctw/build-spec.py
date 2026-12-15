@@ -79,9 +79,9 @@ CRESTS = [("wall-front", "In front of the orange lane's wall", [(-37.5, 84.5, 14
 
 def places():
     out = [{"id": "spawn", "name": "The spawn", "shape": "point", "points": [[SPAWN[0] + 0.5, SPAWN[1] + 0.5, SPAWN_TC]]}]
-    out += [{"id": i, "name": n, "shape": "ring", "kind": "flat", "floor": f, "points": p} for i, n, p, f in FLATS]
-    out += [{"id": i, "name": n, "shape": "line", "kind": "road", "points": [[x, z, y] for x, z, y in p]} for i, n, p, _r in ROADS]
-    out += [{"id": i, "name": n, "shape": "line", "kind": "crest", "points": [[x, z, y] for x, z, y in p]} for i, n, p in CRESTS]
+    out += [{"id": i, "name": n, "shape": "polygon", "kind": "flat", "floor": f, "points": p} for i, n, p, f in FLATS]
+    out += [{"id": i, "name": n, "shape": "polyline", "kind": "road", "points": [[x, z, y] for x, z, y in p]} for i, n, p, _r in ROADS]
+    out += [{"id": i, "name": n, "shape": "polyline", "kind": "crest", "points": [[x, z, y] for x, z, y in p]} for i, n, p in CRESTS]
     return {"verdict": "approved", "area": [-70, -167, 70, 167], "places": out}
 
 

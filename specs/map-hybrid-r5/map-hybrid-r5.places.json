@@ -46,7 +46,7 @@
   {
    "id": "main-road",
    "name": "The main road",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "road",
    "points": [
     [
@@ -104,7 +104,7 @@
   {
    "id": "spawn-flat",
    "name": "Spawn",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 24,
    "points": [
@@ -145,7 +145,7 @@
   {
    "id": "monument-flat",
    "name": "Monument",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 20,
    "points": [
@@ -186,7 +186,7 @@
   {
    "id": "spawns-level",
    "name": "Spawn's level",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 24,
    "points": [
@@ -211,7 +211,7 @@
   {
    "id": "ramp-head",
    "name": "Ramp head",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 24,
    "points": [
@@ -236,7 +236,7 @@
   {
    "id": "forecourt",
    "name": "Forecourt",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 14,
    "points": [
@@ -261,7 +261,7 @@
   {
    "id": "defenders-place",
    "name": "Defenders' flat place",
-   "shape": "ring",
+   "shape": "polygon",
    "kind": "flat",
    "floor": 17,
    "points": [
@@ -286,7 +286,7 @@
   {
    "id": "crest-2",
    "name": "The west mountain's back, beside the room",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -309,7 +309,7 @@
   {
    "id": "crest-3",
    "name": "The hill over the section",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -397,7 +397,7 @@
   {
    "id": "crest-4",
    "name": "The shoulder east of the wide gap",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -455,7 +455,7 @@
   {
    "id": "crest-5",
    "name": "The shoulder's foot",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -508,7 +508,7 @@
   {
    "id": "crest-6",
    "name": "The land against the east face",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -541,7 +541,7 @@
   {
    "id": "crest-7",
    "name": "The hill's front edge, over the attackers' entry",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -604,7 +604,7 @@
   {
    "id": "crest-8",
    "name": "The ground west of the attackers' flight",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "crest",
    "points": [
     [
@@ -627,7 +627,7 @@
   {
    "id": "path-0",
    "name": "From the main road onto the forecourt",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -655,7 +655,7 @@
   {
    "id": "path-1",
    "name": "From the main road onto the monument's plate",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
@@ -678,7 +678,7 @@
   {
    "id": "path-2",
    "name": "From the spawn to the head of the ramp",
-   "shape": "line",
+   "shape": "polyline",
    "kind": "path",
    "points": [
     [
