@@ -537,7 +537,7 @@ def main():
                 shutil.move(os.path.join(wrapper, entry), os.path.join(out, entry))
             os.rmdir(wrapper)
         print(f"    world -> {out}")
-        # The provenance sidecar is a read-back aid — which pass claimed which column — so it travels with
+        # The provenance sidecar is a read-back aid — which thing claimed which column — so it travels with
         # the documents rather than with the world a server is handed.
         recorded = os.path.join(out, "region", "provenance.json")
         if os.path.exists(recorded) and overriding:
