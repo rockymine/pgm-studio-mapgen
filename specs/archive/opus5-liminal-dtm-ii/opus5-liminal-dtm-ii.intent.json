@@ -226,7 +226,7 @@
     "z": 40,
     "renew": false,
     "stamp": {
-     "kind": "ironcube",
+     "kind": "ironCube",
      "unit": "iron-1",
      "image": 0
     }
@@ -236,7 +236,7 @@
     "z": -40,
     "renew": false,
     "stamp": {
-     "kind": "ironcube",
+     "kind": "ironCube",
      "unit": "iron-1",
      "image": 1
     }

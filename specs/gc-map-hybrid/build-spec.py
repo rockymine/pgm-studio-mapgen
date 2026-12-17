@@ -217,7 +217,7 @@ def intent():
         door = "north"
         if image:
             (x0, x1), (z0, z1), (wx, wz), door = sorted(turned(x1, x0)), sorted(turned(z1, z0)), turned(wx, wz), "south"
-        return {"id": f"wool-{team}", "stamp": {"kind": "wool", "unit": "wool", "image": image}, "owner": team,
+        return {"id": f"wool-{team}", "stamp": {"kind": "woolRoom", "unit": "wool", "image": image}, "owner": team,
                 "color": colour, "layer": LAYER, "reflected": False,
                 "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],
                 "spawn": {"x": wx + 0.5, "y": ROOM_FLOOR + 1, "z": wz + 0.5}, "monuments": [],

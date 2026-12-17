@@ -181,7 +181,7 @@
     "minZ": 76,
     "renew": false,
     "stamp": {
-     "kind": "ironcube",
+     "kind": "ironCube",
      "unit": "iron-1",
      "image": 0
     }
@@ -191,7 +191,7 @@
     "minZ": -79,
     "renew": false,
     "stamp": {
-     "kind": "ironcube",
+     "kind": "ironCube",
      "unit": "iron-1",
      "image": 1
     }
@@ -201,7 +201,7 @@
     "minZ": 76,
     "renew": false,
     "stamp": {
-     "kind": "ironcube",
+     "kind": "ironCube",
      "unit": "iron-2",
      "image": 0
     }
@@ -211,7 +211,7 @@
     "minZ": -79,
     "renew": false,
     "stamp": {
-     "kind": "ironcube",
+     "kind": "ironCube",
      "unit": "iron-2",
      "image": 1
     }

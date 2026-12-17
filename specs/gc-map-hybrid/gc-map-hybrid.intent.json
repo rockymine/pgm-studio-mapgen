@@ -133,7 +133,7 @@
   {
    "id": "wool-red",
    "stamp": {
-    "kind": "wool",
+    "kind": "woolRoom",
     "unit": "wool",
     "image": 0
    },
@@ -180,7 +180,7 @@
   {
    "id": "wool-blue",
    "stamp": {
-    "kind": "wool",
+    "kind": "woolRoom",
     "unit": "wool",
     "image": 1
    },
