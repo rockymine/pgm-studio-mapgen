@@ -131,7 +131,7 @@
  "wools": [
   {
    "stamp": {
-    "kind": "wool",
+    "kind": "woolRoom",
     "unit": "wool-1",
     "image": 0,
     "identity": {}
@@ -169,7 +169,7 @@
   },
   {
    "stamp": {
-    "kind": "wool",
+    "kind": "woolRoom",
     "unit": "wool-1",
     "image": 1,
     "identity": {}
@@ -257,7 +257,7 @@
     "x2": 34,
     "z2": 60,
     "stamp": {
-     "kind": "redstoneline",
+     "kind": "redstoneLine",
      "unit": "0",
      "image": 0,
      "identity": {}
@@ -269,7 +269,7 @@
     "x2": -21,
     "z2": -61,
     "stamp": {
-     "kind": "redstoneline",
+     "kind": "redstoneLine",
      "unit": "0",
      "image": 1,
      "identity": {}

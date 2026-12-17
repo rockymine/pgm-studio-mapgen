@@ -120,7 +120,7 @@ def intent():
         if image:
             (x0, x1), (z0, z1), (wx, wz) = sorted(turned(x1, x0)), sorted(turned(z1, z0)), turned(wx, wz)
             door = {"north": "south", "south": "north", "west": "east", "east": "west"}[door]
-        return {"id": f"wool-{team}-{colour}", "stamp": {"kind": "wool", "unit": colour, "image": image}, "owner": team,
+        return {"id": f"wool-{team}-{colour}", "stamp": {"kind": "woolRoom", "unit": colour, "image": image}, "owner": team,
                 "color": colour, "layer": layer, "reflected": False,
                 "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],
                 "spawn": {"x": wx + 0.5, "y": wy, "z": wz + 0.5}, "monuments": [], "doors": [{"edge": door}],
@@ -143,9 +143,9 @@ def intent():
                   [{"id": f"chest-b{k}", "x": t((x, z))[0], "z": t((x, z))[1], "facing": "west",
                     "stamp": {"kind": "chest", "unit": f"1-{k}", "image": 1}} for k, (x, z) in enumerate(chests)],
         "redstoneLines": [{"x1": red[0][0], "z1": red[0][1], "x2": red[1][0], "z2": red[1][1],
-                           "stamp": {"kind": "redstoneline", "unit": "1", "image": 0}},
+                           "stamp": {"kind": "redstoneLine", "unit": "1", "image": 0}},
                           {"x1": t(red[0])[0], "z1": t(red[0])[1], "x2": t(red[1])[0], "z2": t(red[1])[1],
-                           "stamp": {"kind": "redstoneline", "unit": "1", "image": 1}}],
+                           "stamp": {"kind": "redstoneLine", "unit": "1", "image": 1}}],
         "ironCubes": []}
     sx, sz = SPAWN
     return {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],

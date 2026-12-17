@@ -136,7 +136,7 @@
   {
    "layer": null,
    "stamp": {
-    "kind": "wool",
+    "kind": "woolRoom",
     "unit": "wool-team-a",
     "image": 0
    },
@@ -162,7 +162,7 @@
   {
    "layer": null,
    "stamp": {
-    "kind": "wool",
+    "kind": "woolRoom",
     "unit": "wool-team-a",
     "image": 1
    },
