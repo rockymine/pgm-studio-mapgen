@@ -187,6 +187,22 @@ stores nothing. `--no-world` stores the board and reads it back without exportin
 iterate the arrangement on: its findings are asked of the stored ground. `--slug` overrides the slug
 the spec directory's name would give, for a board stored under a name of its own.
 
+## `feature-draw.py` — what each map of a wave is made of
+
+**A wave of agents starts from one draw, so every builder and criterion is touched before any repeats.**
+`python3 tools/feature-draw.py --count N [--seed S]` prints one brief per map. Each brief names, for every stage
+of the build record in build order, what that map uses: mode, teams and symmetry, size, ground shapes,
+standing shapes, modifiers, rooms, enclosure, layers, structures, goal placement, paint, carve, props and snow.
+Every option of a stage is dealt once across the wave before any is dealt twice.
+
+**An agent bends a brief where two choices cannot go together, and says which one it bent.** The draw does
+not know which features exclude each other; the studio's refusals do.
+
+**`--break` prints the deliberate faults for the agent that breaks maps on purpose.** It builds one clean base
+map, then puts several faults into one copy, states the expected complaints first and lists what fired.
+`--check` asks the studio's schema whether the stroke, fluid, tree, boulder, cloud and band words are still
+its words.
+
 ## `loop.py` — the spec through the previews, in seconds
 
 ```bash
