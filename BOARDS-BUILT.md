@@ -1021,6 +1021,17 @@ Two boards from `tools/feature-draw.py` seed 1218 (briefs 3 and 4), built on a s
 | `sonnet55-redfane-cut` | dtc | Sonnet 5.5 | two masses of heath and scree facing across a cut on the diagonal mirror, a timber bridge over the gap, a lofted knoll, an underground hall, a four-house village, cairns, a beck and clouds. Complaints left: GO3 64 and GO4 24 (core too near the spawn), EL1 steps, OB50 core 9 over ground, 9 props declined |
 | `sonnet55-hollin-spar` | ctw + dtm | Sonnet 5.5 | four islands, two a team, joined only through a narrow build zone; a second deck layer over an undercroft, a cave system, an own-made tree, spires, ruins, an arch, snow on one garth. Complaints left: GO1 2.93, MD7 and MD8 mid zone narrow, PL17 wall round its end, 286 blocks of unpainted ground |
 
+### Sonnet 5.5 — the breaking boards (2026-12-18)
+
+**One clean base and three copies that carry deliberate faults, so the studio's checks meet faults they were never shown.** specs/break-boards.py states every fault once; notes/break-faults.md has the complaints expected before each build and what fired. Each is driven with --override on a studio of its own and none is stored on the deployed one.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `break-base` | ctw + dtc | Sonnet 5.5 | A 52 by 124 slab, two spawns, two wool rooms in built houses and two cores, painted; it raises G8, LN1, GO2 and observerDecorated only. |
+| `break-play` | ctw + dtc | Sonnet 5.5 | Buried red spawn, a cliff before the blue door, a wool room whose door opens on void, a walled core, a moated core and no paint; the moat alone makes the export refuse EX1. |
+| `break-zones` | ctw + dtc | Sonnet 5.5 | Six build zone faults: a walled pit, a zone on an islet, over a void pit, over a core, into a spawn and one block wide; only BZ5, G2 and a reach patch notice. |
+| `break-looks` | ctw + dtc | Sonnet 5.5 | An observer on a hill, bedrock houses, clashing themes, sixteen identical oaks and a trench that favours red; the first two are judged, the last three are not. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

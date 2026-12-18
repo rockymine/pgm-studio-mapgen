@@ -1,0 +1,76 @@
+{
+ "setup": {
+  "mirror_mode": "none",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "body",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -26,
+      "min_z": -62,
+      "max_x": 26,
+      "max_z": 62,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "red-spawn",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -82,
+      "max_x": 10,
+      "max_z": -62,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "blue-spawn",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": 62,
+      "max_x": 10,
+      "max_z": 82,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "red-wool",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": -52,
+      "max_x": -24,
+      "max_z": -28,
+      "floor": 0,
+      "height": 12
+     },
+     {
+      "id": "blue-wool",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 24,
+      "min_z": 28,
+      "max_x": 44,
+      "max_z": 52,
+      "floor": 0,
+      "height": 12
+     }
+    ],
+    "groups": []
+   }
+  }
+ ]
+}
