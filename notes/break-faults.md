@@ -73,3 +73,9 @@ need a document statement the studio does not have. The tries were made on an ea
 3. Nothing reads what a spawn sees in front of its door.
 4. The same tree and turn repeated, and teams made unequal by a detour, have no check.
 5. Every baseline board fails `observerDecorated`, and the three wool rooms and spawn rooms of any board read as `reach` patches (no-build-zone).
+
+## The worlds
+
+Each board's world is under `maps/mixed/break_<name>/`. They were exported with `--override`, which answers every
+refusal as `EX10` and writes the world anyway, and they carry their faults on purpose, so none is a map to play for
+its own sake.
