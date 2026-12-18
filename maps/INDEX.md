@@ -78,6 +78,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/placed_moor_fells_stages` | `placed-moor-fells` | `specs/placed-moor-fells` |
 | `ctw/portway` | `opus5-portway` | `specs/opus5-portway` |
 | `ctw/quadrangle` | `opus5-quadrangle` | `specs/opus5-quadrangle` |
+| `ctw/quarterhold` | `sonnet55c-quarterhold` | `specs/sonnet55c-quarterhold` |
 | `ctw/quatrefoil` | `opus5-quatrefoil` | `specs/archive/opus5-quatrefoil` |
 | `ctw/quernstone` | `quernstone` | `specs/archive/quernstone` |
 | `ctw/quernstone_authored` | `opus5-quernstone` | `specs/opus5-quernstone` |
@@ -274,6 +275,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/whitecliff_cistern` | `freeform/lib/boards/whitecliff-cistern` | `freeform/lib/boards/whitecliff-cistern` |
 | `mixed/aerie` | `opus5-aerie` | `specs/archive/opus5-aerie` |
 | `mixed/alderquay` | `opus5b-alderquay` | `specs/opus5b-alderquay` |
+| `mixed/frostholm` | `sonnet55c-frostholm` | `specs/sonnet55c-frostholm` |
 | `mixed/gc_map_hybrid` | `gc-map-hybrid` | `specs/gc-map-hybrid` |
 | `mixed/highgarth_fell` | `sonnet5b-highgarth-fell` | `specs/sonnet5b-highgarth-fell` |
 | `mixed/hollin_spar` | `sonnet55-hollin-spar` | `specs/sonnet55-hollin-spar` (exported with override) |
