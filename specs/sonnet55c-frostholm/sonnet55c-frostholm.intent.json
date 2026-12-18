@@ -1,0 +1,212 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 28,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -59,
+    "y": 0,
+    "z": 45
+   },
+   "protection": [
+    {
+     "minX": -66,
+     "minZ": 38,
+     "maxX": -52,
+     "maxZ": 52
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 59,
+    "y": 0,
+    "z": 45
+   },
+   "protection": [
+    {
+     "minX": 52,
+     "minZ": 38,
+     "maxX": 66,
+     "maxZ": 52
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": null,
+ "build": {
+  "maxHeight": null,
+  "areas": [
+   {
+    "minX": -18,
+    "minZ": -44,
+    "maxX": 18,
+    "maxZ": 44,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": "void",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": null,
+ "destroyables": null,
+ "cores": null,
+ "controlPoints": [
+  {
+   "id": "point-1",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "controlPoint"
+   },
+   "name": "",
+   "anchor": {
+    "x": -28,
+    "y": 0,
+    "z": 0
+   },
+   "size": 7,
+   "shape": "square",
+   "points": 1,
+   "captureTime": "5s",
+   "captureMode": "hold",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  },
+  {
+   "id": "point-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "controlPoint"
+   },
+   "name": "",
+   "anchor": {
+    "x": 27,
+    "y": 0,
+    "z": 0
+   },
+   "size": 7,
+   "shape": "square",
+   "points": 1,
+   "captureTime": "5s",
+   "captureMode": "hold",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  }
+ ],
+ "flags": [
+  {
+   "name": "Red Flag",
+   "team": "red",
+   "color": null,
+   "posts": [
+    {
+     "layer": null,
+     "stamp": {
+      "unit": null,
+      "image": 0,
+      "kind": null
+     },
+     "name": "",
+     "at": {
+      "x": -86,
+      "y": 46,
+      "z": 0
+     },
+     "yaw": 90,
+     "bannerBox": null
+    }
+   ],
+   "pointsRate": null,
+   "carrier": null,
+   "carrierHearts": 6,
+   "recoverTime": null,
+   "net": null,
+   "capture": null
+  }
+ ],
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "koth",
+  "ctf"
+ ],
+ "meta": {
+  "name": "Frostholm",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Sonnet 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

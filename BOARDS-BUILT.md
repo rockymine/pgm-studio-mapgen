@@ -980,6 +980,19 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `sonnet55-tarrow-cleft` | ctf | Sonnet 5.5 | A 64 by 128 crag at height 14 with a 36-high plateau and a dramatic cliff a team, a winding ramp, a bridge over a central chasm and a sunken hall as the underground room; the approach wall had to move off the only ramp, so it bars nothing. |
 | `sonnet55-ashwick-sound` | dtm | Sonnet 5.5 | Two ash islands and a central isle on a diagonal, a river sound between, eight spruce, four houses, lava and clouds; the export is refused `EX1` because the islands are joined only by build area, so the world is written with the override and sits outside `maps/`. |
 
+### Sonnet 5.5 — wave pilot, thread C: two boards to a randomized feature list (2026-12-18)
+
+Two boards made to a deal of builder options (`tools/feature-draw.py`, seed 1218), built on a studio of the run's own
+and driven with `tools/drive.py`. Each states its layout and refinement in `build-spec.py`; the play pieces are placed
+through `POST intent/pieces` on a scratch map so the studio draws every symmetric image, and the intent it holds
+is what the spec keeps. `specs/pilotc_common.py` holds the words both scripts share. Pictures with the game's own
+block textures are in the project's `map-wave/<slug>/` folder.
+
+| Folder | Mode | Author | What it is |
+|---|---|---|---|
+| `sonnet55c-quarterhold` | ctw | Sonnet 5.5 | **Four teams on `rot_90`, a home island each with a lane to a hollowed middle, the build zones bridging the gaps, and the wool hall off each lane's side under a bedrock-surrounded roof.** One slope-banded theme, a tunnel network under every home island (three tunnels at one junction), gullies, a graded road, a crater in the middle, a hand-set spawn house, an approach wall, copied birch and oak, round boulders, a natural brook, a hand-built waystone, two chests, spire and ruin solids. **22068 walked · 60 scrambled · 572 barrier**, 36 props placed and 1 declined, 28.8% dead, export gate OPEN. `criteria`: 0 of 90 thing judgements fail, `groundPainted` 1264 blocks at fault. The five land masses are the four islands and the middle, which the build zones join. |
+| `sonnet55c-frostholm` | cp + ctf | Sonnet 5.5 | **Two teams on `mirror_x`, a keep 46 blocks up at each island's far end reached by a 22-block ramp, a snowbound height with a village, a pond and four sunk yards.** Two themes by depth (lowland grass, highland rock), lumps, a lake, a warp, a chamber under the keep with two tunnels leading in, template spruce, a solid keep road, a water basin, a raised spawn in a library house style. Two control points at the gap and a flag a team. **16030 walked · 854 scrambled · 2156 barrier**, 17 props placed and 6 declined (two of the four huts), export gate OPEN. `criteria`: 2 of 28 thing judgements fail (`flagPost` touches ground beside a block), `groundPainted` 385 blocks at fault. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

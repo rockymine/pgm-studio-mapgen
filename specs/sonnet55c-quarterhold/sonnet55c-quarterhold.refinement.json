@@ -1,0 +1,857 @@
+{
+ "created": "2026-12-18",
+ "authors": [
+  "Sonnet 5.5"
+ ],
+ "themes": {
+  "moor": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "cell",
+    "seed": 9,
+    "cellSize": 3,
+    "jitter": 60,
+    "warp": 2,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 1
+     }
+    ],
+    "rise": 1
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "slope",
+     "stack": {
+      "ending": "cycle",
+      "bands": [
+       {
+        "thickness": 26,
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "thickness": 1,
+            "material": {
+             "kind": "noise",
+             "seed": 3,
+             "scale": 9,
+             "octaves": 3,
+             "stops": [
+              {
+               "kind": "solid",
+               "id": 3,
+               "data": 1
+              },
+              {
+               "kind": "solid",
+               "id": 2,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 2,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 2,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 3,
+               "data": 2
+              }
+             ],
+             "rise": 0
+            }
+           },
+           {
+            "thickness": 2,
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 0
+            }
+           }
+          ]
+         }
+        }
+       },
+       {
+        "thickness": 14,
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "thickness": 1,
+            "material": {
+             "kind": "cell",
+             "seed": 5,
+             "cellSize": 3,
+             "jitter": 60,
+             "warp": 2,
+             "palette": [
+              {
+               "kind": "solid",
+               "id": 3,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 3,
+               "data": 1
+              },
+              {
+               "kind": "solid",
+               "id": 5,
+               "data": 1
+              }
+             ],
+             "rise": 0
+            }
+           },
+           {
+            "thickness": 2,
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 0
+            }
+           }
+          ]
+         }
+        }
+       },
+       {
+        "thickness": 50,
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "thickness": 1,
+            "material": {
+             "kind": "cell",
+             "seed": 7,
+             "cellSize": 3,
+             "jitter": 60,
+             "warp": 2,
+             "palette": [
+              {
+               "kind": "solid",
+               "id": 1,
+               "data": 0
+              },
+              {
+               "kind": "solid",
+               "id": 1,
+               "data": 5
+              },
+              {
+               "kind": "solid",
+               "id": 4,
+               "data": 0
+              }
+             ],
+             "rise": 0
+            }
+           },
+           {
+            "thickness": 2,
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 0
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "rim": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 5
+    }
+   },
+   "rimEdges": "void"
+  }
+ },
+ "mapTheme": "moor",
+ "roomStyles": {
+  "spawn": {
+   "foundation": {
+    "plate": {
+     "extent": 1,
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 4,
+         "data": 0
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    },
+    "footing": null
+   },
+   "roof": {
+    "form": "gable",
+    "pitch": 1,
+    "overhang": 1,
+    "ridgeCap": false,
+    "hole": false,
+    "body": {
+     "kind": "solid",
+     "id": 5,
+     "data": 5
+    },
+    "verge": {
+     "kind": "solid",
+     "id": 5,
+     "data": 5
+    },
+    "gable": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "wall": {
+    "extent": 7,
+    "stack": {
+     "ending": "cycle",
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 13,
+        "cellSize": 3,
+        "jitter": 60,
+        "warp": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 98,
+          "data": 1
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         }
+        ],
+        "rise": 0
+       },
+       "thickness": 3
+      }
+     ]
+    }
+   },
+   "post": null,
+   "head": null,
+   "windows": {
+    "form": "none"
+   },
+   "storeys": [],
+   "porch": null,
+   "front": null,
+   "beams": {
+    "block": -1,
+    "data": 0,
+    "reach": 1,
+    "any": false
+   },
+   "doorway": {
+    "door": "air",
+    "height": 3
+   }
+  },
+  "wool": {
+   "wall": {
+    "extent": 6,
+    "stack": {
+     "ending": "hold",
+     "bands": [
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 15,
+        "cellSize": 3,
+        "jitter": 60,
+        "warp": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         }
+        ],
+        "rise": 1
+       },
+       "thickness": 3
+      },
+      {
+       "material": {
+        "kind": "teamTint",
+        "blockId": 35,
+        "neutral": {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        }
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 15,
+        "cellSize": 3,
+        "jitter": 60,
+        "warp": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         }
+        ],
+        "rise": 1
+       },
+       "thickness": 2
+      }
+     ]
+    }
+   },
+   "foundation": {
+    "plate": {
+     "extent": 1,
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 0
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    },
+    "footing": null
+   },
+   "roof": {
+    "form": "flat",
+    "overhang": 0,
+    "hole": false,
+    "body": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    },
+    "verge": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "post": null,
+   "head": null,
+   "windows": {
+    "form": "none"
+   },
+   "storeys": [],
+   "porch": null,
+   "front": null,
+   "beams": {
+    "block": -1,
+    "data": 0,
+    "reach": 1,
+    "any": false
+   },
+   "doorway": {
+    "door": "stainedGlassPane",
+    "height": 3
+   }
+  }
+ },
+ "modifiers": [
+  {
+   "id": "gullies",
+   "op": "gullies",
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       -24,
+       96
+      ],
+      "rx": 13,
+      "rz": 13
+     }
+    ],
+    "mirror": true
+   },
+   "count": 5,
+   "depth": 3,
+   "wander": 0.7,
+   "sharpness": 3
+  },
+  {
+   "id": "spine",
+   "op": "road",
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        0,
+        88
+       ],
+       [
+        0,
+        70
+       ],
+       [
+        0,
+        44
+       ],
+       [
+        0,
+        30
+       ]
+      ],
+      "width": 6
+     }
+    ],
+    "mirror": true
+   },
+   "grade": 0.25,
+   "shoulder": 4
+  },
+  {
+   "id": "dish",
+   "op": "crater",
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       0,
+       0
+      ],
+      "rx": 8,
+      "rz": 8
+     }
+    ],
+    "mirror": true
+   },
+   "floor": 10,
+   "flat": 2,
+   "slope": 1,
+   "melt": 2
+  },
+  {
+   "id": "under-a",
+   "op": "tunnel",
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -36,
+        100,
+        12
+       ],
+       [
+        -22,
+        84,
+        7
+       ]
+      ],
+      "width": 4
+     }
+    ],
+    "mirror": true
+   },
+   "sag": 1,
+   "max_climb": 0.5,
+   "cover": 3,
+   "mouth": 3
+  },
+  {
+   "id": "under-b",
+   "op": "tunnel",
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -22,
+        84,
+        7
+       ],
+       [
+        -9,
+        71,
+        12
+       ]
+      ],
+      "width": 4
+     }
+    ],
+    "mirror": true
+   },
+   "sag": 1,
+   "max_climb": 0.5,
+   "cover": 3,
+   "mouth": 3
+  },
+  {
+   "id": "under-c",
+   "op": "tunnel",
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -22,
+        84,
+        7
+       ],
+       [
+        -32,
+        72,
+        12
+       ]
+      ],
+      "width": 4
+     }
+    ],
+    "mirror": true
+   },
+   "sag": 1,
+   "max_climb": 0.5,
+   "cover": 3,
+   "mouth": 3
+  }
+ ],
+ "dressing": {
+  "styles": {
+   "birch": {
+    "library": "birch-3"
+   },
+   "oak": {
+    "library": "oak-3"
+   },
+   "round-rock": {
+    "kind": "boulder",
+    "form": "round",
+    "size": 2.6,
+    "rock": {
+     "kind": "cell",
+     "seed": 11,
+     "cellSize": 3,
+     "jitter": 60,
+     "warp": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      },
+      {
+       "kind": "solid",
+       "id": 4,
+       "data": 0
+      }
+     ],
+     "rise": 0
+    },
+    "mossy": true
+   },
+   "waystone": {
+    "kind": "schematic",
+    "builder": "Sonnet 5.5",
+    "body": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      98,
+      1
+     ],
+     [
+      1,
+      1,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      98,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      98,
+      1
+     ],
+     [
+      0,
+      2,
+      0,
+      98,
+      0
+     ],
+     [
+      1,
+      2,
+      1,
+      98,
+      0
+     ],
+     [
+      0,
+      3,
+      0,
+      44,
+      5
+     ],
+     [
+      1,
+      3,
+      1,
+      44,
+      5
+     ],
+     [
+      0,
+      3,
+      1,
+      98,
+      3
+     ]
+    ]
+   }
+  },
+  "props": [
+   {
+    "kind": "fluid",
+    "id": "brook",
+    "shape": "channel",
+    "form": "natural",
+    "fluid": "water",
+    "points": [
+     [
+      -33,
+      70
+     ],
+     [
+      -29,
+      78
+     ],
+     [
+      -31,
+      88
+     ],
+     [
+      -33,
+      100
+     ]
+    ],
+    "radius": 2,
+    "depth": 2,
+    "seed": 4
+   },
+   {
+    "kind": "tree",
+    "id": "tree-1",
+    "x": 30,
+    "z": 86,
+    "style": "birch",
+    "seed": 1
+   },
+   {
+    "kind": "tree",
+    "id": "tree-2",
+    "x": -17,
+    "z": 92,
+    "style": "oak",
+    "seed": 2
+   },
+   {
+    "kind": "tree",
+    "id": "tree-3",
+    "x": -24,
+    "z": 98,
+    "style": "birch",
+    "seed": 3
+   },
+   {
+    "kind": "boulder",
+    "id": "rock-1",
+    "x": 28,
+    "z": 92,
+    "style": "round-rock",
+    "seed": 1
+   },
+   {
+    "kind": "boulder",
+    "id": "rock-2",
+    "x": -14,
+    "z": 86,
+    "style": "round-rock",
+    "seed": 2
+   },
+   {
+    "kind": "schematic",
+    "id": "waystone-1",
+    "x": 14,
+    "z": 92,
+    "style": "waystone"
+   },
+   {
+    "kind": "chest",
+    "id": "chest-1",
+    "x": 10,
+    "z": 96,
+    "turn": 0,
+    "items": []
+   },
+   {
+    "kind": "chest",
+    "id": "chest-2",
+    "x": -10,
+    "z": 96,
+    "turn": 0,
+    "items": []
+   }
+  ]
+ }
+}
