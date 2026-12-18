@@ -977,7 +977,7 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 
 | Board | Mode | Author | What it turned out to be |
 |---|---|---|---|
-| `ctf/tarrow_cleft` | ctf | Sonnet 5.5 | A 64 by 128 crag at height 14 with a 36-high plateau and a dramatic cliff a team, a winding ramp, a bridge over a central chasm and a sunken hall as the underground room; the approach wall had to move off the only ramp, so it bars nothing. |
+| `sonnet55-tarrow-cleft` | ctf | Sonnet 5.5 | A 64 by 128 crag at height 14 with a 36-high plateau and a dramatic cliff a team, a winding ramp, a bridge over a central chasm and a sunken hall as the underground room; the approach wall had to move off the only ramp, so it bars nothing. |
 | `sonnet55-ashwick-sound` | dtm | Sonnet 5.5 | Two ash islands and a central isle on a diagonal, a river sound between, eight spruce, four houses, lava and clouds; the export is refused `EX1` because the islands are joined only by build area, so the world is written with the override and sits outside `maps/`. |
 
 ## Not boards
