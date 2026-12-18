@@ -191,12 +191,16 @@ the spec directory's name would give, for a board stored under a name of its own
 
 **A wave of agents starts from one draw, so every builder and criterion is touched before any repeats.**
 `python3 tools/feature-draw.py --count N [--seed S]` prints one brief per map. Each brief names, for every stage
-of the build record in build order, what that map uses: mode, teams and symmetry, size, ground shapes,
-standing shapes, modifiers, rooms, enclosure, layers, structures, goal placement, paint, carve, props and snow.
-Every option of a stage is dealt once across the wave before any is dealt twice.
+of the build record in build order, what that map uses: mode, teams and symmetry, size,
+land masses, shape style, height spread, standing shapes, places and their heights, one to four modifiers,
+rooms, enclosure, layers, structures, goal placement, paint, carve, props, one to three extras and snow. Every
+option of a stage is dealt once across the wave before any is dealt twice.
 
-**An agent bends a brief where two choices cannot go together, and says which one it bent.** The draw does
-not know which features exclude each other; the studio's refusals do.
+**Modes are drawn only in combinations that play.** Capture the wool, destroy the core and destroy the monument
+go together in any mix, control point goes with capture the flag, and four teams never take a destroy mode.
+
+**A map from a brief stays playable, and the agent bends a pick that would break it, saying which.** Spawns
+open, every goal reachable on foot and the teams fair; the breaking agent alone builds faults in.
 
 **`--break` prints the deliberate faults for the agent that breaks maps on purpose.** It builds one clean base
 map, then puts several faults into one copy, states the expected complaints first and lists what fired.
