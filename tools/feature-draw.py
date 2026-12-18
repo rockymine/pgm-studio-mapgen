@@ -25,7 +25,9 @@ MODES = ["ctw", "dtc", "dtm", "ctw + dtc", "ctw + dtm", "dtc + dtm", "ctw + dtc 
 TWO_TEAM_ONLY = ("dtc", "dtm")
 SYMMETRIES = ["mirror_x", "mirror_z", "rot_180", "mirror_d1", "mirror_d2"]
 
-# (stage, what it decides, how many to pick, options). A pick of (low, high) deals that many distinct
+# (stage, what it decides, how many to pick, options). No option names where on the map it goes:
+# that is the agent's to work out.
+# A pick of (low, high) deals that many distinct
 # options; "none" is an option like any other where a stage may be left out.
 STAGES = [
     ("setup", "size band", (1, 1), ["micro", "milli", "centi"]),
@@ -43,18 +45,15 @@ STAGES = [
         "mound", "crater", "level", "noise", "ridge", "butte", "spire", "scarp", "canyon",
         "river", "lake", "road", "gullies", "warp", "profile", "coast", "lumps", "shatter"]),
     ("room", "play room stating a height", (1, 1), ["none", "none", "an underground room", "a raised room"]),
-    ("enclosure", "enclosure", (1, 1), ["none", "none", "none", "one enclosure under the mid"]),
+    ("enclosure", "enclosure", (1, 1), ["none", "none", "none", "an enclosure"]),
     ("layers", "stacked layers", (1, 1), ["none", "none", "a second layer over part of the ground"]),
     ("structures", "spawn house", (1, 1), ["house with a library style", "house with a hand-set style", "no house"]),
     ("structures", "walls and iron", (1, 1), ["none", "an approach wall", "an iron cube", "both"]),
-    ("gameplay", "goal placement", (1, 1), [
-        "goals near the spawn", "goals far from the spawn", "goals on high ground",
-        "goals in low ground", "goals behind a narrow neck"]),
     ("paint", "themes", (1, 1), ["1 theme", "2 themes", "3 themes", "4 themes"]),
     ("paint", "band axis", (1, 1), ["slope", "height", "depth", "inward"]),
     ("carve", "carve", (1, 1), ["none", "none", "a tunnel network (2 to 4 tunnels that join)",
                                 "a chamber with tunnels leading in", "a shaft dropping into a chamber",
-                                "a cave system under the mid"]),
+                                "a cave system"]),
     ("props", "trees", (1, 1), ["none", "template trees", "copied trees", "a forest of one kind",
                                 "two kinds mixed", "a tree of your own made from sketch shapes"]),
     ("props", "boulders", (1, 1), ["none", "round", "angular", "outcrop", "cairn"]),
@@ -64,7 +63,7 @@ STAGES = [
     ("props", "extras, made to fit this map", (1, 3), [
         "shapes stuck into the terrain (spires, ruins, arches)", "a village of several houses",
         "a schematic built for this map", "clouds", "chests", "a bridge over a gap or river"]),
-    ("snow", "snow", (1, 1), ["none", "none", "none", "snow on the high ground"]),
+    ("snow", "snow", (1, 1), ["none", "none", "none", "snow"]),
 ]
 
 # Words the schema states as enums, checked by --check: (schema name, words used above).
