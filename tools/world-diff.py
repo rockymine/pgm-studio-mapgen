@@ -7,14 +7,14 @@
 The first world is the studio's build of the board and the second is the same board after a person edited
 it in game. The read answers, in order: how many columns kept their surface height, which is the number
 that decides whether everything else can be read as substitution rather than drift; what each block became
-on the unmoved columns, by the provenance pass that laid it and by its depth under the surface; every
+on the unmoved columns, by the kind of thing that laid it and by its depth under the surface; every
 thing one world has and the other does not, clustered into 26-connected bodies of `--min-thing` blocks or
 more and listed with a bounding box; and four targeted reads that turn out to be asked of every revamp —
 the bed under the water, the plants and what they stand on, the biomes, and how much of each material
 shows on a face to air.
 
 `--provenance` is the sidecar the driver writes beside a spec; without it every column is one class and the
-substitution table loses its pass axis. With `--json` the things and the tables are written out for a
+substitution table loses its kind axis. With `--json` the things and the tables are written out for a
 lift or a review to read. The same read with the edited world replaced by a fresh rebuild of the original
 is the determinism control: the drift it reports is what a rebuild moves, and the diff against the hand
 work is only trustworthy where that drift is not.
@@ -27,7 +27,8 @@ from collections import Counter, defaultdict, deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from anvil import World, TREE, WATER, PLANT, name, census  # noqa: E402
 
-PASS = {None: "ground", 0: "ground", 1: "structure", 2: "schematic", 3: "prop"}
+GROUND = {"shape", "modifier", "fix", "carve", "room", "ground"}
+GROWN = {"fluid", "stroke", "flora", "tree", "boulder", "cloud"}
 ZONES = ["top", "d1", "d2", "d3", "d4-6", "d7+"]
 N26 = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dy, dz) != (0, 0, 0)]
 FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1))
@@ -45,6 +46,16 @@ def surface(column):
     return None
 
 
+def kind_class(owner):
+    """What a claim is, by its owner's kind as the studio's ThingKinds names it."""
+    kind = owner.get("kind", owner.get("Kind")) if isinstance(owner, dict) else owner.split(":")[0] if owner else None
+    if kind is None or kind in GROUND:
+        return "ground"
+    if kind in GROWN:
+        return "prop"
+    return "schematic" if kind == "schematic" else "structure"
+
+
 def claims(provenance_path):
     """`{(x, z): (pass, owner)}` from the driver's sidecar."""
     with open(provenance_path) as handle:
@@ -52,8 +63,8 @@ def claims(provenance_path):
     owners = provenance["owners"]
     claimed = {}
     for run in provenance["runs"]:
-        which = PASS[run.get("pass")]
         owner = owners[run["owner"] - 1] if "owner" in run else None
+        which = kind_class(owner)
         for x in range(run["MinX"], run["MaxX"] + 1):
             claimed[(x, run["Z"])] = (which, owner)
     return claimed
@@ -143,7 +154,7 @@ def main():
     result["surface"] = {"kept": len(kept), "columns": total_both,
                          "histogram": {str(k): v for k, v in height_delta.items()}}
 
-    # ── 3. substitution on the unmoved columns, by pass and depth ──────────────────────────────────────
+    # ── 3. substitution on the unmoved columns, by kind and depth ──────────────────────────────────────
     claimed = claims(provenance) if provenance else {}
     if provenance:
         print(f"\n== provenance: {len(claimed)} claimed columns, {Counter(v[0] for v in claimed.values())}")
@@ -155,7 +166,7 @@ def main():
         blocks_b = {y: (i, d) for y, i, d in columns_b[xz]}
         for y in range(top, -1, -1):
             substitution[(which, zone(top - y))][(blocks_a.get(y, (0, 0)), blocks_b.get(y, (0, 0)))] += 1
-    print("\n== what each block became on the unmoved columns, by pass and depth under the surface")
+    print("\n== what each block became on the unmoved columns, by kind and depth under the surface")
     table = {}
     for which in ["ground", "prop", "structure", "schematic", "unclaimed", "all"]:
         for depth in ZONES:
