@@ -193,8 +193,9 @@ the spec directory's name would give, for a board stored under a name of its own
 `python3 tools/feature-draw.py --count N [--seed S]` prints one brief per map. Each brief names, for every stage
 of the build record in build order, what that map uses: mode, teams and symmetry, size,
 land masses, shape style, height spread, standing shapes, places and their heights, one to four modifiers,
-rooms, enclosure, layers, structures, goal placement, paint, carve, props, one to three extras and snow. Every
-option of a stage is dealt once across the wave before any is dealt twice.
+rooms, enclosure, layers, structures, paint, carve, props, one to three extras and snow. Every
+option of a stage is dealt once across the wave before any is dealt twice. No option says where on the map it
+goes; the agent works that out.
 
 **Modes are drawn only in combinations that play.** Capture the wool, destroy the core and destroy the monument
 go together in any mix, control point goes with capture the flag, and four teams never take a destroy mode.
