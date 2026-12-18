@@ -11,8 +11,9 @@ behind. It is run against the studio being driven, through `PGM_STUDIO_API`.
 
 **A spec is a sketch source: a drawing, what it is played for, and what is stated on top of it.**
 <specdir> holds <base>.layout.json and <base>.intent.json -- the two documents the Sketch tool and Configure
-write -- and, where anything is stated on top of them, <base>.refinement.json. All three are the spec's
-input and are never written over. A spec with no refinement states in its intent's own meta what a
+write -- and, where anything is stated on top of them, <base>.refinement.json. <base>.places.json, where
+there is one, is the map's places document (what each named place is for), sent as the source's `places`.
+All of them are the spec's input and are never written over. A spec with no refinement states in its intent's own meta what a
 refinement would otherwise say about it -- `authors` and `created`. <base> is the directory's own name and,
 unless --slug says otherwise, the slug the map is stored under.
 
@@ -357,9 +358,10 @@ PICTURE = (1280, 720)
 
 
 def stated(specdir):
-    """What a spec states: `(plan, layout, intent, refinement)`. A sketch spec's layout and intent are its own
+    """What a spec states: `(plan, layout, intent, refinement, places)`. A sketch spec's layout and intent are its own
     files and its plan is None; a frozen plan spec is built from the layout and intent its last import wrote
-    beside the plan, which the studio no longer compiles. The refinement is None where none is stated."""
+    beside the plan, which the studio no longer compiles. The refinement and the places are None where none is
+    stated."""
     base = os.path.basename(specdir.rstrip("/"))
 
     def document(suffix):
@@ -379,7 +381,7 @@ def stated(specdir):
         raise SystemExit(f"{specdir}: needs {base}.layout.json and {base}.intent.json")
     if plan is not None:
         print("== a plan spec, built from the layout and intent its import made")
-    return plan, layout, intent, refinement
+    return plan, layout, intent, refinement, document("places")
 
 
 def build_spec(specdir):
@@ -487,7 +489,7 @@ def main():
     slug = option("--slug") or base
 
     build_spec(specdir)
-    plan, layout_in, intent_in, refinement = stated(specdir)
+    plan, layout_in, intent_in, refinement, places = stated(specdir)
 
     # ── the map, from its source ─────────────────────────────────────────────────────────────
     # One call applies the refinement, stores the documents as one change, rasterizes the drawing, projects
@@ -497,6 +499,8 @@ def main():
               "after": after}
     if refinement is not None:
         source["refinement"] = refinement
+    if places is not None:
+        source["places"] = places
     # A change the spec has not seen — a hand edit in the Sketch tool, another writer's source — refuses the
     # run 409, printed with the edit each SR1 hands over; `--after` takes it in, `--discard` drops it.
     dropping = f"discard={urllib.parse.quote(discard)}" if discard else ""
