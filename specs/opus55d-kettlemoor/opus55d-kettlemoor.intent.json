@@ -1,0 +1,244 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": -84
+   },
+   "protection": [
+    {
+     "minX": -6,
+     "minZ": -89,
+     "maxX": 6,
+     "maxZ": -79
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": 84
+   },
+   "protection": [
+    {
+     "minX": -6,
+     "minZ": 79,
+     "maxX": 6,
+     "maxZ": 89
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 50,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 52,
+  "areas": [
+   {
+    "minX": -52,
+    "minZ": -15,
+    "maxX": 52,
+    "maxZ": 15,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [
+  {
+   "id": "destroyable-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "destroyable"
+   },
+   "owner": "red",
+   "name": "Pond Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": -26.5,
+    "y": 0,
+    "z": -54.5
+   },
+   "float": 4,
+   "box": null
+  },
+  {
+   "id": "destroyable-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "destroyable"
+   },
+   "owner": "blue",
+   "name": "Pond Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": 26,
+    "y": 0,
+    "z": 54
+   },
+   "float": 4,
+   "box": null
+  },
+  {
+   "id": "destroyable-red-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 0,
+    "kind": "destroyable"
+   },
+   "owner": "red",
+   "name": "Knoll Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": 27.5,
+    "y": 0,
+    "z": -54.5
+   },
+   "float": 4,
+   "box": null
+  },
+  {
+   "id": "destroyable-blue-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 1,
+    "kind": "destroyable"
+   },
+   "owner": "blue",
+   "name": "Knoll Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": -29,
+    "y": 0,
+    "z": 54
+   },
+   "float": 4,
+   "box": null
+  }
+ ],
+ "cores": [],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "dtm"
+ ],
+ "meta": {
+  "name": "Kettlemoor",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

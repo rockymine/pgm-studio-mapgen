@@ -88,6 +88,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/reedcut_levels` | `sonnet-reedcut` | `specs/archive/sonnet-reedcut` |
 | `ctw/revetment` | `opus5-revetment` | `specs/opus5-revetment` |
 | `ctw/ridgeway` | `ridgeway` | — |
+| `ctw/rimefold` | `opus55d-rimefold` | `specs/opus55d-rimefold` |
 | `ctw/rimegarth` | `opus5-rimegarth` | `specs/archive/opus5-rimegarth` |
 | `ctw/rimeholt` | `opus55-rimeholt` | `specs/opus55-rimeholt` |
 | `ctw/ropeworks_quay` | `sonnet5b-ropeworks-quay` | `specs/sonnet5b-ropeworks-quay` |
@@ -193,6 +194,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/kelderfell` | `opus55-kelderfell` | `specs/opus55-kelderfell` |
 | `dtcm/kelp_wharf` | `haiku-wharf` | `specs/archive/haiku-wharf` |
 | `dtcm/kerbstone` | `kerbstone` | `specs/archive/kerbstone` |
+| `dtcm/kettlemoor` | `opus55d-kettlemoor` | `specs/opus55d-kettlemoor` |
 | `dtcm/kilnbrow` | `opus5-kilnbrow` | `specs/opus5-kilnbrow` |
 | `dtcm/kilnholt_cut` | `sonnet5-kilnholt-cut` | `specs/archive/sonnet5-kilnholt-cut` |
 | `dtcm/liminal_dtm_ii` | `opus5-liminal-dtm-ii` | `specs/archive/opus5-liminal-dtm-ii` |
@@ -249,6 +251,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/twingill` | `opus55-twingill` | `specs/opus55-twingill` |
 | `dtcm/undercroft` | `opus5-undercroft` | `specs/archive/opus5-undercroft` |
 | `dtcm/verdigris` | `verdigris` | — |
+| `dtcm/wainscar` | `opus55d-wainscar` | `specs/opus55d-wainscar` |
 | `dtcm/weirbank` | `opus5-weirbank` | `specs/opus5-weirbank` |
 | `dtcm/wetherslack` | `opus5c-wetherslack` | `specs/opus5c-wetherslack` |
 | `dtcm/white_scarp` | `sonnet5b-white-scarp` | `specs/sonnet5b-white-scarp` |

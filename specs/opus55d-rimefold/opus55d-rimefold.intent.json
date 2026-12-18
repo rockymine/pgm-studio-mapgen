@@ -1,0 +1,260 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": -90
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": -97,
+     "maxX": 7,
+     "maxZ": -83
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": 90
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": 83,
+     "maxX": 7,
+     "maxZ": 97
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 60,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 60,
+  "areas": [
+   {
+    "minX": -34,
+    "minZ": -10,
+    "maxX": 34,
+    "maxZ": 10,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [
+  {
+   "id": "wool-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "yellow",
+   "protection": [
+    {
+     "minX": -64,
+     "minZ": -78,
+     "maxX": -50,
+     "maxZ": -64
+    }
+   ],
+   "spawn": {
+    "x": -57,
+    "y": 0,
+    "z": -71
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "cyan",
+   "protection": [
+    {
+     "minX": 50,
+     "minZ": 64,
+     "maxX": 64,
+     "maxZ": 78
+    }
+   ],
+   "spawn": {
+    "x": 56,
+    "y": 0,
+    "z": 70
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-red-orange",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "minX": 50,
+     "minZ": -78,
+     "maxX": 64,
+     "maxZ": -64
+    }
+   ],
+   "spawn": {
+    "x": 57,
+    "y": 0,
+    "z": -71
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "minX": -64,
+     "minZ": 64,
+     "maxX": -50,
+     "maxZ": 78
+    }
+   ],
+   "spawn": {
+    "x": -58,
+    "y": 0,
+    "z": 70
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  }
+ ],
+ "destroyables": [],
+ "cores": [],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw"
+ ],
+ "meta": {
+  "name": "Rimefold",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

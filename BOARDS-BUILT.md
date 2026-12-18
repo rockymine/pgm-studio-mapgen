@@ -971,6 +971,16 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,060 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refused `EX1` until each end stone capsule was stated as a grounded `block` seal of its room's team that the stamper places, so no world is kept yet. |
 | `gc-haiku-rush` | ctw | Opus 5.5 | Haiku CTW Rush restated from its archived plan; both rooms on open land raise `WL23`. |
 
+### Opus 5.5 — three boards designed by hand, no feature draw (2026-12-18)
+
+**Three boards, each a design chosen whole rather than dealt by `tools/feature-draw.py`, built on a local studio and never written to the deployed one.** Each spec states one land polygon a half, a modifier stack, a slope-banded theme and its dressing, and each was driven until no prop was declined. Textured eye views are under `/mnt/project-files/map-wave/<slug>/`.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `opus55d-kettlemoor` | dtm | Opus 5.5 | **An upland moor under a half turn: two obsidian monuments a team, one on a shelf beside a mill pond whose beck falls into the void and one under a broad knoll, a hamlet of a cottage, a timbered house and a barn on a green between them, and a pine-and-birch ridge with a saddle behind a chalet spawn.** Grass to 40 degrees, soil to 48, rock beyond. Extreme hills biome. About 104 × 200. **15 762 walked · 1 550 scrambled · 220 barrier**, 30.0% dead, 41 props placed and none declined, export 200. `OB42` on the knoll monument (first seen after 87% of the walk, behind the cottage). |
+| `opus55d-wainscar` | dtc | Opus 5.5 | **A mesa badland under a mirror: two cores a team, one sunk in a pan a canyon cuts down into from the ravine's brink and one on a terrace shelf, a north butte and a south butte flanking the spawn, a sandstone hamlet round a plaza, and a high way along the pan's rim to drop onto the core from above.** Red sand, red sandstone and orange clay on the flats, stained clay strata that follow the ground on every face. Mesa biome. About 196 × 100. **13 418 walked · 1 545 scrambled · 789 barrier**, 35.2% dead, 42 props placed and none declined, export 200. |
+| `opus55d-rimefold` | ctw | Opus 5.5 | **A snowfield under a half turn: two wools a team in stone-brick bastions on the back corners, each with two faces on the void, the spawn on a shelf 13 blocks over the field under a pine ridge, a granite-capped tor and a gravel esker splitting the field into three ways, and a frozen tarn under the shelf.** Snow with polished diorite and wind-scoured stone on the flats, packed ice in hollows, stone on the faces. Cold taiga biome. About 128 × 208. **15 750 walked · 1 340 scrambled · 362 barrier**, 2.6% dead, 47 props placed and none declined, export 200. `G8` (ground fills 65% of its rectangle). |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named
