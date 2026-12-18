@@ -233,7 +233,7 @@ def intent():
                              monument("blue", "Monument", *turned(mx, mz), my, 1, "monument"),
                              monument("red", "In the hall", hx, hz, HALL_FLOOR + 1, 0, "hall")],
             "wools": [wool("red", wools["color"], 0), wool("blue", wools["image"], 1)],
-            "build": {"areas": [{"minX": -34, "minZ": -gap, "maxX": 34, "maxZ": gap}], "holes": []},
+            "build": {"areas": [{"points": [[-34, -gap], [34, -gap], [34, gap], [-34, gap]]}], "holes": []},
             "gamemodes": ["dtm", "ctw"],
             "meta": {"name": NAME, "created": "2026-12-12", "authors": [{"name": "the dtm-plot study"}],
                      "contributors": []}}

@@ -84,10 +84,7 @@
   "maxHeight": null,
   "areas": [
    {
-    "minX": -16,
-    "minZ": -60,
-    "maxX": 16,
-    "maxZ": 60
+    "points": [[-16, -60], [16, -60], [16, 60], [-16, 60]]
    }
   ],
   "holes": []
