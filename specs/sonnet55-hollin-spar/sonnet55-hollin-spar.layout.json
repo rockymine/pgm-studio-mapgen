@@ -1,0 +1,1316 @@
+{
+ "setup": {
+  "mirror_mode": "rot_180",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  },
+  "bbox": {
+   "min_x": -52,
+   "max_x": 52,
+   "min_z": -72,
+   "max_z": 72
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "home",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 10,
+      "theme": "moss",
+      "vertices": [
+       [
+        -42,
+        38
+       ],
+       [
+        6,
+        38
+       ],
+       [
+        6,
+        66
+       ],
+       [
+        -42,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "forward",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 7,
+      "theme": "ember",
+      "vertices": [
+       [
+        -6,
+        6
+       ],
+       [
+        40,
+        6
+       ],
+       [
+        40,
+        32
+       ],
+       [
+        -6,
+        32
+       ]
+      ]
+     },
+     {
+      "id": "ramp",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 10,
+      "theme": "slate",
+      "vertices": [
+       [
+        -10,
+        48
+       ],
+       [
+        -2,
+        48
+       ],
+       [
+        -2,
+        58
+       ],
+       [
+        -10,
+        58
+       ]
+      ],
+      "anchor_heights": [
+       10,
+       13,
+       13,
+       10
+      ],
+      "relief_scope": "hold"
+     },
+     {
+      "id": "spire",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": -4,
+      "center_z": 41,
+      "radius": 1.6,
+      "floor": 10,
+      "height": 9,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 98,
+       "data": 1
+      }
+     },
+     {
+      "id": "ruin-west",
+      "type": "box",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": 12,
+      "max_x": 3,
+      "max_z": 18,
+      "floor": 7,
+      "height": 3,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 48,
+       "data": 0
+      }
+     },
+     {
+      "id": "ruin-north",
+      "type": "box",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 17,
+      "max_x": 9,
+      "max_z": 18,
+      "floor": 7,
+      "height": 2,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 48,
+       "data": 0
+      }
+     },
+     {
+      "id": "ruin-stub",
+      "type": "box",
+      "operation": "add",
+      "min_x": 7,
+      "min_z": 14,
+      "max_x": 8,
+      "max_z": 17,
+      "floor": 7,
+      "height": 4,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 48,
+       "data": 0
+      }
+     },
+     {
+      "id": "arch-left",
+      "type": "box",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 22,
+      "max_x": 10,
+      "max_z": 24,
+      "floor": 7,
+      "height": 5,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 98,
+       "data": 1
+      }
+     },
+     {
+      "id": "arch-right",
+      "type": "box",
+      "operation": "add",
+      "min_x": 14,
+      "min_z": 22,
+      "max_x": 16,
+      "max_z": 24,
+      "floor": 7,
+      "height": 5,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 98,
+       "data": 1
+      }
+     },
+     {
+      "id": "arch-lintel",
+      "type": "box",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 22,
+      "max_x": 16,
+      "max_z": 24,
+      "floor": 12,
+      "height": 2,
+      "sunk": 0,
+      "material": {
+       "kind": "solid",
+       "id": 98,
+       "data": 1
+      }
+     },
+     {
+      "id": "spine",
+      "type": "polyline",
+      "operation": "add",
+      "height_mode": "level",
+      "radius": 1.5,
+      "floor": 0,
+      "vertices": [
+       [
+        -34,
+        46
+       ],
+       [
+        -24,
+        44
+       ],
+       [
+        -14,
+        47
+       ]
+      ],
+      "anchor_heights": [
+       11,
+       11,
+       11
+      ],
+      "theme": "slate"
+     },
+     {
+      "id": "yard",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        30,
+        8
+       ],
+       [
+        38,
+        8
+       ],
+       [
+        38,
+        16
+       ],
+       [
+        30,
+        16
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 7
+     },
+     {
+      "id": "garth",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        -14,
+        60
+       ],
+       [
+        -6,
+        60
+       ],
+       [
+        -6,
+        66
+       ],
+       [
+        -14,
+        66
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 10
+     },
+     {
+      "id": "spawn-red",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -38,
+      "min_z": 54,
+      "max_x": -26,
+      "max_z": 64,
+      "role": "spawn",
+      "color": "red"
+     },
+     {
+      "id": "spawn-red-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -37,
+      "min_z": 56,
+      "max_x": -27,
+      "max_z": 63,
+      "role": "building",
+      "color": "red"
+     },
+     {
+      "id": "spawn-blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 26,
+      "min_z": -64,
+      "max_x": 38,
+      "max_z": -54,
+      "role": "spawn",
+      "color": "blue"
+     },
+     {
+      "id": "spawn-blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 27,
+      "min_z": -63,
+      "max_x": 37,
+      "max_z": -56,
+      "role": "building",
+      "color": "blue"
+     },
+     {
+      "id": "wool-red",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 31,
+      "min_z": 22,
+      "max_x": 39,
+      "max_z": 30,
+      "role": "woolRoom",
+      "color": "red"
+     },
+     {
+      "id": "wool-red-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 32,
+      "min_z": 23,
+      "max_x": 38,
+      "max_z": 29,
+      "role": "building",
+      "color": "red"
+     },
+     {
+      "id": "wool-blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -39,
+      "min_z": -30,
+      "max_x": -31,
+      "max_z": -22,
+      "role": "woolRoom",
+      "color": "blue"
+     },
+     {
+      "id": "wool-blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -38,
+      "min_z": -29,
+      "max_x": -32,
+      "max_z": -23,
+      "role": "building",
+      "color": "blue"
+     }
+    ],
+    "groups": [
+     {
+      "id": "half",
+      "name": "Half",
+      "mirrors": true,
+      "shapeIds": [
+       "home",
+       "forward",
+       "ramp",
+       "spire",
+       "ruin-west",
+       "ruin-north",
+       "ruin-stub",
+       "arch-left",
+       "arch-right",
+       "arch-lintel",
+       "spine",
+       "yard",
+       "garth"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deck",
+   "name": "Deck",
+   "base_y": 12,
+   "layout": {
+    "shapes": [
+     {
+      "id": "deck-slab",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 1,
+      "theme": "ember",
+      "vertices": [
+       [
+        -2,
+        48
+       ],
+       [
+        6,
+        48
+       ],
+       [
+        6,
+        58
+       ],
+       [
+        -2,
+        58
+       ]
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "id": "deck-half",
+      "name": "Deck",
+      "mirrors": true,
+      "shapeIds": [
+       "deck-slab"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "trunk",
+   "name": "Trunk",
+   "base_y": 10,
+   "thing": "own-tree",
+   "layout": {
+    "shapes": [
+     {
+      "id": "trunk",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": -20,
+      "center_z": 56,
+      "radius": 1.2,
+      "floor": 0,
+      "height": 7,
+      "material": {
+       "kind": "solid",
+       "id": 17,
+       "data": 1
+      }
+     }
+    ],
+    "groups": []
+   }
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "base_y": 10,
+   "thing": "own-tree",
+   "layout": {
+    "shapes": [
+     {
+      "id": "crown",
+      "type": "sphere",
+      "operation": "add",
+      "center_x": -20,
+      "center_z": 56,
+      "radius": 3.4,
+      "floor": 5,
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 1
+      }
+     }
+    ],
+    "groups": []
+   }
+  }
+ ],
+ "things": [
+  {
+   "id": "own-tree",
+   "kind": "tree",
+   "name": "Own tree"
+  }
+ ],
+ "themes": {
+  "moss": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 4,
+         "data": 0
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 13,
+         "data": 0
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 2,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 0
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  "slate": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 5
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 4,
+         "data": 0
+        },
+        "thickness": 3
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 5
+            },
+            "thickness": 1
+           }
+          ]
+         }
+        },
+        "thickness": 4
+       }
+      ]
+     }
+    }
+   }
+  },
+  "rime": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 0
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 174,
+         "data": 0
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 80,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 0
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 4
+       }
+      ]
+     }
+    }
+   },
+   "snow": {
+    "above": 6,
+    "depth": 1,
+    "reach": 40
+   }
+  },
+  "ember": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 172,
+         "data": 0
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 159,
+         "data": 1
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 172,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 12
+            },
+            "thickness": 1
+           }
+          ]
+         }
+        },
+        "thickness": 4
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "mapTheme": "moss",
+ "paint": [],
+ "modifiers": [
+  {
+   "id": "knoll",
+   "op": "mound",
+   "rise": 3,
+   "power": 1.4,
+   "soft": 0.4,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       -14,
+       41
+      ],
+      "rx": 6,
+      "rz": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "shards",
+   "op": "shatter",
+   "tilt": 0.25,
+   "gap": 0,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        10,
+        10
+       ],
+       [
+        26,
+        10
+       ],
+       [
+        26,
+        20
+       ],
+       [
+        10,
+        20
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stack-butte",
+   "op": "butte",
+   "top": 17,
+   "cliff": 3,
+   "talus": 3,
+   "jag": 0.2,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       0,
+       63
+      ],
+      "rx": 4,
+      "rz": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "cellar",
+   "op": "chamber",
+   "height": 5,
+   "cover": 3,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       -26,
+       46
+      ],
+      "rx": 5,
+      "rz": 3.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "adit-a",
+   "op": "tunnel",
+   "cover": 3,
+   "mouth": 3,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -36,
+        41
+       ],
+       [
+        -30,
+        44
+       ],
+       [
+        -26,
+        46
+       ]
+      ],
+      "width": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "adit-b",
+   "op": "tunnel",
+   "cover": 3,
+   "mouth": 3,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -26,
+        46
+       ],
+       [
+        -22,
+        50
+       ],
+       [
+        -20,
+        53
+       ]
+      ],
+      "width": 3
+     }
+    ]
+   }
+  }
+ ],
+ "rooms": {},
+ "roomStyles": {
+  "spawn": null,
+  "wool": {
+   "library": "spruce-mountain-chalet"
+  }
+ },
+ "dressing": {
+  "styles": {
+   "obelisk": {
+    "kind": "schematic",
+    "body": [
+     [
+      -1,
+      0,
+      -1,
+      98,
+      1
+     ],
+     [
+      -1,
+      0,
+      0,
+      98,
+      1
+     ],
+     [
+      -1,
+      0,
+      1,
+      98,
+      1
+     ],
+     [
+      0,
+      0,
+      -1,
+      98,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      98,
+      1
+     ],
+     [
+      0,
+      0,
+      1,
+      98,
+      1
+     ],
+     [
+      1,
+      0,
+      -1,
+      98,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      98,
+      1
+     ],
+     [
+      1,
+      0,
+      1,
+      98,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      3,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      4,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      5,
+      0,
+      98,
+      0
+     ],
+     [
+      0,
+      6,
+      0,
+      169,
+      0
+     ],
+     [
+      2,
+      1,
+      0,
+      109,
+      1
+     ],
+     [
+      -2,
+      1,
+      0,
+      109,
+      0
+     ],
+     [
+      0,
+      1,
+      2,
+      109,
+      3
+     ],
+     [
+      0,
+      1,
+      -2,
+      109,
+      2
+     ]
+    ],
+    "builder": "Sonnet 5.5"
+   }
+  },
+  "props": [
+   {
+    "id": "stones",
+    "kind": "stroke",
+    "seed": 3,
+    "points": [
+     [
+      -3,
+      36
+     ],
+     [
+      -1,
+      34
+     ],
+     [
+      -3,
+      32
+     ],
+     [
+      -1,
+      30
+     ]
+    ],
+    "radius": 1.2,
+    "style": "stones",
+    "ends": "round",
+    "claimsGround": true,
+    "coverage": 0.9,
+    "pave": {
+     "kind": "solid",
+     "id": 98,
+     "data": 1
+    }
+   },
+   {
+    "id": "pool",
+    "kind": "fluid",
+    "seed": 5,
+    "shape": "pool",
+    "fluid": "water",
+    "depth": 2,
+    "radius": 2,
+    "points": [
+     [
+      22,
+      26
+     ],
+     [
+      30,
+      26
+     ],
+     [
+      30,
+      29
+     ],
+     [
+      22,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "obelisk-1",
+    "kind": "schematic",
+    "seed": 2,
+    "x": -18,
+    "z": 62,
+    "turn": 0,
+    "style": "obelisk",
+    "height": {
+     "over": 0
+    }
+   },
+   {
+    "id": "chest-1",
+    "kind": "chest",
+    "seed": 1,
+    "x": 17,
+    "z": 23,
+    "turn": 0,
+    "items": [
+     {
+      "slot": 0,
+      "item": "minecraft:bow",
+      "count": 1,
+      "damage": 0,
+      "enchantments": [
+       {
+        "name": "power",
+        "level": 1
+       }
+      ]
+     },
+     {
+      "slot": 1,
+      "item": "minecraft:arrow",
+      "count": 32,
+      "damage": 0,
+      "enchantments": []
+     }
+    ]
+   },
+   {
+    "id": "chest-2",
+    "kind": "chest",
+    "seed": 2,
+    "x": -14,
+    "z": 55,
+    "turn": 0,
+    "items": [
+     {
+      "slot": 0,
+      "item": "minecraft:stone",
+      "count": 48,
+      "damage": 0,
+      "enchantments": []
+     }
+    ]
+   }
+  ]
+ },
+ "biome": {
+  "kind": "solid",
+  "id": 30
+ }
+}

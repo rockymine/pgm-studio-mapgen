@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"DR-HELD","message":"fluid \u0027pool\u0027 is dry across 42 columns of its bed, first at (23, 26), a cell kept clear in front of a door","subjects":["pool"],"severity":"complaint"},{"rule":"DR-KEEP","message":"chest \u0027chest-1\u0027 rests on (17, 23), a cell within the spacing of built ground","subjects":["chest-1"],"severity":"decline"}]}
