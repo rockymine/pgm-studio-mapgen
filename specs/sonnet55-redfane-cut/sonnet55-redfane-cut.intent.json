@@ -1,0 +1,188 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 56,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 28,
+    "y": 0,
+    "z": 39
+   },
+   "protection": [
+    {
+     "minX": 22,
+     "minZ": 34,
+     "maxX": 34,
+     "maxZ": 44
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": -39,
+    "y": 0,
+    "z": -28
+   },
+   "protection": [
+    {
+     "minX": -44,
+     "minZ": -34,
+     "maxX": -34,
+     "maxZ": -22
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 48,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 70,
+  "areas": [
+   {
+    "minX": -24,
+    "minZ": -24,
+    "maxX": 24,
+    "maxZ": 24,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [
+  {
+   "id": "core-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "",
+   "anchor": {
+    "x": 4.5,
+    "y": 0,
+    "z": 38.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "",
+   "anchor": {
+    "x": -40,
+    "y": 0,
+    "z": -6
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  }
+ ],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "dtc"
+ ],
+ "meta": {
+  "name": "Redfane Cut",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Sonnet 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

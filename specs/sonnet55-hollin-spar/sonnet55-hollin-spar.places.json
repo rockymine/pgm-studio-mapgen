@@ -1,0 +1,61 @@
+{
+ "verdict": "approved",
+ "area": [
+  -52,
+  -72,
+  52,
+  72
+ ],
+ "places": [
+  {
+   "id": "yard",
+   "name": "Yard",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 6,
+   "points": [
+    [
+     30,
+     8
+    ],
+    [
+     38,
+     8
+    ],
+    [
+     38,
+     16
+    ],
+    [
+     30,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "garth",
+   "name": "Garth",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 9,
+   "points": [
+    [
+     -14,
+     60
+    ],
+    [
+     -6,
+     60
+    ],
+    [
+     -6,
+     66
+    ],
+    [
+     -14,
+     66
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2237 @@
+{
+ "setup": {
+  "mirror_mode": "mirror_d2",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  },
+  "bbox": {
+   "min_x": -90,
+   "max_x": 90,
+   "min_z": -90,
+   "max_z": 90
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "mass",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "vertices": [
+       [
+        -18.4,
+        35.4
+       ],
+       [
+        35.4,
+        -18.4
+       ],
+       [
+        66.5,
+        12.7
+       ],
+       [
+        12.7,
+        66.5
+       ]
+      ],
+      "points": [
+       [
+        -26.9,
+        35.4,
+        17.0
+       ],
+       [
+        -21.2,
+        41.0,
+        17.1
+       ],
+       [
+        -15.6,
+        46.7,
+        17.5
+       ],
+       [
+        -9.9,
+        52.3,
+        18.9
+       ],
+       [
+        -4.2,
+        58.0,
+        20.7
+       ],
+       [
+        1.4,
+        63.6,
+        21.8
+       ],
+       [
+        7.1,
+        69.3,
+        22.1
+       ],
+       [
+        12.7,
+        75.0,
+        22.2
+       ],
+       [
+        -21.2,
+        29.7,
+        16.8
+       ],
+       [
+        -15.6,
+        35.4,
+        16.8
+       ],
+       [
+        -9.9,
+        41.0,
+        17.2
+       ],
+       [
+        -4.2,
+        46.7,
+        18.6
+       ],
+       [
+        1.4,
+        52.3,
+        20.4
+       ],
+       [
+        7.1,
+        58.0,
+        21.5
+       ],
+       [
+        12.7,
+        63.6,
+        21.8
+       ],
+       [
+        18.4,
+        69.3,
+        21.9
+       ],
+       [
+        -15.6,
+        24.0,
+        15.8
+       ],
+       [
+        -9.9,
+        29.7,
+        15.9
+       ],
+       [
+        -4.2,
+        35.4,
+        16.3
+       ],
+       [
+        1.4,
+        41.0,
+        17.7
+       ],
+       [
+        7.1,
+        46.7,
+        19.4
+       ],
+       [
+        12.7,
+        52.3,
+        20.6
+       ],
+       [
+        18.4,
+        58.0,
+        20.8
+       ],
+       [
+        24.0,
+        63.6,
+        21.0
+       ],
+       [
+        -9.9,
+        18.4,
+        14.9
+       ],
+       [
+        -4.2,
+        24.0,
+        14.9
+       ],
+       [
+        1.4,
+        29.7,
+        15.4
+       ],
+       [
+        7.1,
+        35.4,
+        16.8
+       ],
+       [
+        12.7,
+        41.0,
+        18.5
+       ],
+       [
+        18.4,
+        46.7,
+        19.7
+       ],
+       [
+        24.0,
+        52.3,
+        19.9
+       ],
+       [
+        29.7,
+        58.0,
+        20.1
+       ],
+       [
+        -4.2,
+        12.7,
+        14.7
+       ],
+       [
+        1.4,
+        18.4,
+        14.7
+       ],
+       [
+        7.1,
+        24.0,
+        15.2
+       ],
+       [
+        12.7,
+        29.7,
+        16.5
+       ],
+       [
+        18.4,
+        35.4,
+        18.3
+       ],
+       [
+        24.0,
+        41.0,
+        19.5
+       ],
+       [
+        29.7,
+        46.7,
+        19.7
+       ],
+       [
+        35.4,
+        52.3,
+        19.8
+       ],
+       [
+        1.4,
+        7.1,
+        15.3
+       ],
+       [
+        7.1,
+        12.7,
+        15.4
+       ],
+       [
+        12.7,
+        18.4,
+        15.8
+       ],
+       [
+        18.4,
+        24.0,
+        17.2
+       ],
+       [
+        24.0,
+        29.7,
+        19.0
+       ],
+       [
+        29.7,
+        35.4,
+        20.1
+       ],
+       [
+        35.4,
+        41.0,
+        20.4
+       ],
+       [
+        41.0,
+        46.7,
+        20.5
+       ],
+       [
+        7.1,
+        1.4,
+        16.4
+       ],
+       [
+        12.7,
+        7.1,
+        16.4
+       ],
+       [
+        18.4,
+        12.7,
+        16.9
+       ],
+       [
+        24.0,
+        18.4,
+        18.2
+       ],
+       [
+        29.7,
+        24.0,
+        20.0
+       ],
+       [
+        35.4,
+        29.7,
+        21.1
+       ],
+       [
+        41.0,
+        35.4,
+        21.4
+       ],
+       [
+        46.7,
+        41.0,
+        21.5
+       ],
+       [
+        12.7,
+        -4.2,
+        17.0
+       ],
+       [
+        18.4,
+        1.4,
+        17.1
+       ],
+       [
+        24.0,
+        7.1,
+        17.5
+       ],
+       [
+        29.7,
+        12.7,
+        18.9
+       ],
+       [
+        35.4,
+        18.4,
+        20.6
+       ],
+       [
+        41.0,
+        24.0,
+        21.8
+       ],
+       [
+        46.7,
+        29.7,
+        22.1
+       ],
+       [
+        52.3,
+        35.4,
+        22.2
+       ],
+       [
+        18.4,
+        -9.9,
+        16.8
+       ],
+       [
+        24.0,
+        -4.2,
+        16.8
+       ],
+       [
+        29.7,
+        1.4,
+        17.3
+       ],
+       [
+        35.4,
+        7.1,
+        18.7
+       ],
+       [
+        41.0,
+        12.7,
+        20.4
+       ],
+       [
+        46.7,
+        18.4,
+        21.6
+       ],
+       [
+        52.3,
+        24.0,
+        21.8
+       ],
+       [
+        58.0,
+        29.7,
+        22.0
+       ],
+       [
+        24.0,
+        -15.6,
+        15.9
+       ],
+       [
+        29.7,
+        -9.9,
+        15.9
+       ],
+       [
+        35.4,
+        -4.2,
+        16.4
+       ],
+       [
+        41.0,
+        1.4,
+        17.8
+       ],
+       [
+        46.7,
+        7.1,
+        19.5
+       ],
+       [
+        52.3,
+        12.7,
+        20.7
+       ],
+       [
+        58.0,
+        18.4,
+        20.9
+       ],
+       [
+        63.6,
+        24.0,
+        21.0
+       ],
+       [
+        29.7,
+        -21.2,
+        14.9
+       ],
+       [
+        35.4,
+        -15.6,
+        15.0
+       ],
+       [
+        41.0,
+        -9.9,
+        15.4
+       ],
+       [
+        46.7,
+        -4.2,
+        16.8
+       ],
+       [
+        52.3,
+        1.4,
+        18.6
+       ],
+       [
+        58.0,
+        7.1,
+        19.7
+       ],
+       [
+        63.6,
+        12.7,
+        20.0
+       ],
+       [
+        69.3,
+        18.4,
+        20.1
+       ],
+       [
+        35.4,
+        -26.9,
+        14.7
+       ],
+       [
+        41.0,
+        -21.2,
+        14.7
+       ],
+       [
+        46.7,
+        -15.6,
+        15.2
+       ],
+       [
+        52.3,
+        -9.9,
+        16.5
+       ],
+       [
+        58.0,
+        -4.2,
+        18.3
+       ],
+       [
+        63.6,
+        1.4,
+        19.4
+       ],
+       [
+        69.3,
+        7.1,
+        19.7
+       ],
+       [
+        75.0,
+        12.7,
+        19.8
+       ]
+      ],
+      "theme": "heath"
+     },
+     {
+      "id": "lobe",
+      "type": "lasso",
+      "operation": "add",
+      "floor": 0,
+      "height": 17,
+      "vertices": [
+       [
+        61.0,
+        -12.9
+       ],
+       [
+        63.7,
+        -7.6
+       ],
+       [
+        67.4,
+        -1.8
+       ],
+       [
+        63.4,
+        2.2
+       ],
+       [
+        61.6,
+        7.4
+       ],
+       [
+        55.9,
+        8.0
+       ],
+       [
+        50.5,
+        5.3
+       ],
+       [
+        44.5,
+        3.6
+       ],
+       [
+        42.8,
+        -2.4
+       ],
+       [
+        39.8,
+        -7.9
+       ],
+       [
+        42.7,
+        -12.1
+       ],
+       [
+        45.8,
+        -15.4
+       ],
+       [
+        50.1,
+        -18.2
+       ],
+       [
+        56.4,
+        -18.6
+       ]
+      ],
+      "theme": "scree"
+     },
+     {
+      "id": "knoll",
+      "type": "polygon",
+      "operation": "add",
+      "height_mode": "level",
+      "floor": 0,
+      "height": 20,
+      "vertices": [
+       [
+        21.9,
+        43.1
+       ],
+       [
+        23.9,
+        46.7
+       ],
+       [
+        24.0,
+        51.0
+       ],
+       [
+        22.1,
+        55.4
+       ],
+       [
+        18.6,
+        58.8
+       ],
+       [
+        14.3,
+        60.7
+       ],
+       [
+        9.9,
+        60.7
+       ],
+       [
+        6.4,
+        58.7
+       ],
+       [
+        4.4,
+        55.2
+       ],
+       [
+        4.3,
+        50.8
+       ],
+       [
+        6.2,
+        46.4
+       ],
+       [
+        9.7,
+        43.0
+       ],
+       [
+        14.0,
+        41.1
+       ],
+       [
+        18.4,
+        41.1
+       ]
+      ],
+      "anchor_heights": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "frames": [
+       [
+        [
+         20.8,
+         44.3,
+         24
+        ],
+        [
+         22.4,
+         47.3,
+         24
+        ],
+        [
+         22.5,
+         51.0,
+         24
+        ],
+        [
+         20.9,
+         54.7,
+         24
+        ],
+        [
+         17.9,
+         57.7,
+         24
+        ],
+        [
+         14.3,
+         59.3,
+         24
+        ],
+        [
+         10.5,
+         59.2,
+         24
+        ],
+        [
+         7.5,
+         57.5,
+         24
+        ],
+        [
+         5.8,
+         54.5,
+         24
+        ],
+        [
+         5.8,
+         50.8,
+         24
+        ],
+        [
+         7.4,
+         47.1,
+         24
+        ],
+        [
+         10.3,
+         44.2,
+         24
+        ],
+        [
+         14.0,
+         42.6,
+         24
+        ],
+        [
+         17.8,
+         42.6,
+         24
+        ]
+       ],
+       [
+        [
+         19.2,
+         45.9,
+         28
+        ],
+        [
+         20.5,
+         48.1,
+         28
+        ],
+        [
+         20.5,
+         51.0,
+         28
+        ],
+        [
+         19.3,
+         53.8,
+         28
+        ],
+        [
+         17.0,
+         56.1,
+         28
+        ],
+        [
+         14.2,
+         57.3,
+         28
+        ],
+        [
+         11.4,
+         57.3,
+         28
+        ],
+        [
+         9.1,
+         56.0,
+         28
+        ],
+        [
+         7.8,
+         53.7,
+         28
+        ],
+        [
+         7.8,
+         50.8,
+         28
+        ],
+        [
+         9.0,
+         48.0,
+         28
+        ],
+        [
+         11.2,
+         45.8,
+         28
+        ],
+        [
+         14.1,
+         44.5,
+         28
+        ],
+        [
+         16.9,
+         44.6,
+         28
+        ]
+       ],
+       [
+        [
+         17.7,
+         47.3,
+         32
+        ],
+        [
+         18.6,
+         49.0,
+         32
+        ],
+        [
+         18.7,
+         51.0,
+         32
+        ],
+        [
+         17.8,
+         53.0,
+         32
+        ],
+        [
+         16.2,
+         54.6,
+         32
+        ],
+        [
+         14.2,
+         55.4,
+         32
+        ],
+        [
+         12.2,
+         55.4,
+         32
+        ],
+        [
+         10.6,
+         54.5,
+         32
+        ],
+        [
+         9.7,
+         52.9,
+         32
+        ],
+        [
+         9.6,
+         50.9,
+         32
+        ],
+        [
+         10.5,
+         48.9,
+         32
+        ],
+        [
+         12.1,
+         47.3,
+         32
+        ],
+        [
+         14.1,
+         46.4,
+         32
+        ],
+        [
+         16.1,
+         46.4,
+         32
+        ]
+       ],
+       [
+        [
+         16.3,
+         48.7,
+         35
+        ],
+        [
+         16.9,
+         49.7,
+         35
+        ],
+        [
+         16.9,
+         50.9,
+         35
+        ],
+        [
+         16.4,
+         52.2,
+         35
+        ],
+        [
+         15.4,
+         53.1,
+         35
+        ],
+        [
+         14.2,
+         53.7,
+         35
+        ],
+        [
+         13.0,
+         53.6,
+         35
+        ],
+        [
+         12.0,
+         53.1,
+         35
+        ],
+        [
+         11.4,
+         52.1,
+         35
+        ],
+        [
+         11.4,
+         50.9,
+         35
+        ],
+        [
+         11.9,
+         49.7,
+         35
+        ],
+        [
+         12.9,
+         48.7,
+         35
+        ],
+        [
+         14.1,
+         48.2,
+         35
+        ],
+        [
+         15.3,
+         48.2,
+         35
+        ]
+       ],
+       [
+        [
+         15.2,
+         49.8,
+         37
+        ],
+        [
+         15.5,
+         50.3,
+         37
+        ],
+        [
+         15.5,
+         50.9,
+         37
+        ],
+        [
+         15.3,
+         51.5,
+         37
+        ],
+        [
+         14.8,
+         52.0,
+         37
+        ],
+        [
+         14.2,
+         52.3,
+         37
+        ],
+        [
+         13.5,
+         52.3,
+         37
+        ],
+        [
+         13.1,
+         52.0,
+         37
+        ],
+        [
+         12.8,
+         51.5,
+         37
+        ],
+        [
+         12.8,
+         50.9,
+         37
+        ],
+        [
+         13.0,
+         50.3,
+         37
+        ],
+        [
+         13.5,
+         49.8,
+         37
+        ],
+        [
+         14.1,
+         49.5,
+         37
+        ],
+        [
+         14.7,
+         49.5,
+         37
+        ]
+       ]
+      ],
+      "theme": "ochre"
+     },
+     {
+      "id": "track",
+      "type": "polyline",
+      "operation": "add",
+      "height_mode": "level",
+      "radius": 1.5,
+      "floor": 0,
+      "vertices": [
+       [
+        38.2,
+        38.2
+       ],
+       [
+        32.5,
+        29.7
+       ],
+       [
+        22.6,
+        25.5
+       ],
+       [
+        17.0,
+        17.0
+       ],
+       [
+        9.9,
+        9.9
+       ]
+      ],
+      "anchor_heights": [
+       20.5,
+       19.5,
+       18,
+       17,
+       16
+      ],
+      "sides": {
+       "left": {
+        "setback": [
+         3,
+         5
+        ],
+        "rise": [
+         1,
+         2
+        ]
+       },
+       "right": {
+        "setback": [
+         3,
+         5
+        ],
+        "rise": [
+         1,
+         2
+        ]
+       }
+      },
+      "stroke_seed": 9,
+      "theme": "scree"
+     },
+     {
+      "id": "hall",
+      "type": "polygon",
+      "operation": "enclose",
+      "floor": 0,
+      "height": 9,
+      "vertices": [
+       [
+        30,
+        4
+       ],
+       [
+        42,
+        4
+       ],
+       [
+        42,
+        16
+       ],
+       [
+        30,
+        16
+       ]
+      ],
+      "clearance": 13,
+      "cover": 2,
+      "entries": [
+       {
+        "edge": 0,
+        "width": 5,
+        "rise": 6
+       }
+      ],
+      "theme": "scree"
+     },
+     {
+      "id": "bridge-deck",
+      "type": "box",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": -16,
+      "max_x": 2,
+      "max_z": 16,
+      "floor": 13,
+      "height": 3,
+      "turn": -45,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      }
+     },
+     {
+      "id": "bridge-rail-a",
+      "type": "box",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": -16,
+      "max_x": -1,
+      "max_z": 16,
+      "floor": 16,
+      "height": 1,
+      "turn": -45,
+      "material": {
+       "kind": "solid",
+       "id": 17,
+       "data": 1
+      }
+     },
+     {
+      "id": "bridge-rail-b",
+      "type": "box",
+      "operation": "add",
+      "min_x": 1,
+      "min_z": -16,
+      "max_x": 2,
+      "max_z": 16,
+      "floor": 16,
+      "height": 1,
+      "turn": -45,
+      "material": {
+       "kind": "solid",
+       "id": 17,
+       "data": 1
+      }
+     },
+     {
+      "id": "belvedere",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        16.6,
+        48.4
+       ],
+       [
+        17.5,
+        51.8
+       ],
+       [
+        15,
+        54.3
+       ],
+       [
+        11.7,
+        53.4
+       ],
+       [
+        10.8,
+        50
+       ],
+       [
+        13.2,
+        47.5
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 34
+     },
+     {
+      "id": "sump",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        54.8,
+        15.9
+       ],
+       [
+        55.4,
+        18.3
+       ],
+       [
+        53.7,
+        20.1
+       ],
+       [
+        51.3,
+        19.4
+       ],
+       [
+        50.6,
+        17
+       ],
+       [
+        52.4,
+        15.3
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 13
+     },
+     {
+      "id": "bench",
+      "operation": "add",
+      "type": "polygon",
+      "vertices": [
+       [
+        19.1,
+        29
+       ],
+       [
+        19.9,
+        31.9
+       ],
+       [
+        17.7,
+        34
+       ],
+       [
+        14.8,
+        33.2
+       ],
+       [
+        14.1,
+        30.3
+       ],
+       [
+        16.2,
+        28.2
+       ]
+      ],
+      "height_mode": "level",
+      "floor": 0,
+      "height": 19
+     },
+     {
+      "id": "spawn-red",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 22,
+      "min_z": 34,
+      "max_x": 34,
+      "max_z": 44,
+      "role": "spawn",
+      "color": "red"
+     },
+     {
+      "id": "spawn-red-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 23,
+      "min_z": 36,
+      "max_x": 33,
+      "max_z": 43,
+      "role": "building",
+      "color": "red"
+     },
+     {
+      "id": "spawn-blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -44,
+      "min_z": -34,
+      "max_x": -34,
+      "max_z": -22,
+      "role": "spawn",
+      "color": "blue"
+     },
+     {
+      "id": "spawn-blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -43,
+      "min_z": -33,
+      "max_x": -36,
+      "max_z": -23,
+      "role": "building",
+      "color": "blue"
+     }
+    ],
+    "groups": [
+     {
+      "id": "red-side",
+      "name": "Red side",
+      "mirrors": true,
+      "shapeIds": [
+       "mass",
+       "lobe",
+       "knoll",
+       "track",
+       "hall",
+       "belvedere",
+       "sump",
+       "bench"
+      ]
+     },
+     {
+      "id": "bridge",
+      "name": "Bridge",
+      "mirrors": false,
+      "shapeIds": [
+       "bridge-deck",
+       "bridge-rail-a",
+       "bridge-rail-b"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "themes": {
+  "heath": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 5
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "slope",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 2,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 0
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 20
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 1
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 0
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 20
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 5
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 0
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 50
+       }
+      ]
+     }
+    }
+   }
+  },
+  "scree": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 3
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "slope",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 13,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 3,
+             "data": 1
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 20
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 5
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 4,
+             "data": 0
+            },
+            "thickness": 1
+           }
+          ]
+         }
+        },
+        "thickness": 20
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 3
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 1,
+             "data": 0
+            },
+            "thickness": 1
+           }
+          ]
+         }
+        },
+        "thickness": 50
+       }
+      ]
+     }
+    }
+   }
+  },
+  "ochre": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 24,
+    "data": 2
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "slope",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 12,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 24,
+             "data": 0
+            },
+            "thickness": 2
+           }
+          ]
+         }
+        },
+        "thickness": 20
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 24,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 179,
+             "data": 0
+            },
+            "thickness": 1
+           }
+          ]
+         }
+        },
+        "thickness": 20
+       },
+       {
+        "material": {
+         "kind": "banded",
+         "axis": "depth",
+         "stack": {
+          "ending": "cycle",
+          "bands": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 179,
+             "data": 0
+            },
+            "thickness": 1
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 24,
+             "data": 2
+            },
+            "thickness": 1
+           }
+          ]
+         }
+        },
+        "thickness": 50
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "mapTheme": "heath",
+ "paint": [],
+ "modifiers": [
+  {
+   "id": "gorge",
+   "op": "canyon",
+   "depth": 6,
+   "bed": 0.4,
+   "wall": 2,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        45.3,
+        25.5
+       ],
+       [
+        60.8,
+        9.9
+       ]
+      ],
+      "width": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "spawn-pad",
+   "op": "level",
+   "top": 21,
+   "inner": 0.7,
+   "outer": 1.0,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       25.5,
+       39.6
+      ],
+      "rx": 10,
+      "rz": 8,
+      "angle": -45
+     }
+    ]
+   }
+  },
+  {
+   "id": "village-pad",
+   "op": "level",
+   "top": 17,
+   "inner": 0.8,
+   "outer": 1.0,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       7.1,
+       22.6
+      ],
+      "rx": 10,
+      "rz": 9,
+      "angle": -45
+     }
+    ]
+   }
+  },
+  {
+   "id": "bridgeheads",
+   "op": "level",
+   "top": 16,
+   "inner": 0.8,
+   "outer": 1.0,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       9.9,
+       9.9
+      ],
+      "rx": 5,
+      "rz": 5,
+      "angle": -45
+     }
+    ]
+   }
+  },
+  {
+   "id": "grain",
+   "op": "noise",
+   "seed": 4,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "kind": "board"
+     }
+    ]
+   },
+   "sizes": [
+    {
+     "cell": 12,
+     "octaves": 2,
+     "rise": 1.2
+    }
+   ]
+  }
+ ],
+ "rooms": {},
+ "roomStyles": {
+  "spawn": {
+   "foundation": {
+    "plate": {
+     "stack": {
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 24,
+         "data": 2
+        },
+        "thickness": 1
+       }
+      ],
+      "ending": "hold"
+     },
+     "extent": 2
+    },
+    "surface": {
+     "field": null,
+     "border": null,
+     "borderWidth": 1,
+     "inlay": null,
+     "inlayInset": 2,
+     "isPlain": true
+    },
+    "footing": null
+   },
+   "roof": {
+    "form": "hip",
+    "pitch": 2,
+    "slab": -1,
+    "slabData": 0,
+    "stair": 128,
+    "wear": 0,
+    "overhang": 1,
+    "ridgeCap": true,
+    "hole": false,
+    "body": {
+     "kind": "solid",
+     "id": 24,
+     "data": 0
+    },
+    "verge": {
+     "kind": "solid",
+     "id": 24,
+     "data": 0
+    },
+    "gable": {
+     "kind": "solid",
+     "id": 24,
+     "data": 2
+    },
+    "gableWindows": {
+     "form": "open",
+     "block": 102,
+     "hostBlock": -1,
+     "hostData": 0,
+     "data": 0,
+     "sill": 2,
+     "width": 1,
+     "height": 1,
+     "spacing": 3
+    }
+   },
+   "wall": {
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 24,
+        "data": 2
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 24,
+        "data": 0
+       },
+       "thickness": 3
+      }
+     ],
+     "ending": "hold"
+    },
+    "extent": 5
+   },
+   "post": {
+    "kind": "solid",
+    "id": 17,
+    "data": 0
+   },
+   "head": null,
+   "windows": {
+    "form": "arched",
+    "block": 128,
+    "hostBlock": -1,
+    "hostData": 0,
+    "data": 0,
+    "sill": 3,
+    "width": 2,
+    "height": 2,
+    "spacing": 3
+   },
+   "storeys": [],
+   "porch": null,
+   "front": null,
+   "beams": {
+    "block": -1,
+    "data": 0,
+    "reach": 1,
+    "any": false
+   },
+   "doorway": {
+    "door": "air",
+    "head": {
+     "form": "arched",
+     "block": 128,
+     "fill": "upperSlab",
+     "fillBlock": 44,
+     "fillData": 1
+    },
+    "width": null,
+    "height": 3
+   }
+  },
+  "wool": null
+ },
+ "dressing": {
+  "styles": {
+   "cairn": {
+    "kind": "boulder",
+    "form": "cairn",
+    "size": 4,
+    "width": 1,
+    "height": 1,
+    "mossy": true,
+    "rock": {
+     "kind": "solid",
+     "id": 1,
+     "data": 5
+    }
+   },
+   "cottage": {
+    "kind": "house",
+    "shell": {
+     "library": "stone-brick-roofed-yellow-clay-cottage"
+    }
+   },
+   "longhouse": {
+    "kind": "house",
+    "shell": {
+     "library": "spruce-roofed-stone-longhouse"
+    }
+   },
+   "barn": {
+    "kind": "house",
+    "shell": {
+     "library": "stone-and-spruce-barn"
+    }
+   }
+  },
+  "props": [
+   {
+    "id": "house-1",
+    "kind": "house",
+    "seed": 642,
+    "wings": [
+     {
+      "corners": [
+       [
+        3,
+        17
+       ],
+       [
+        9,
+        22
+       ]
+      ]
+     }
+    ],
+    "front": "south",
+    "style": "cottage"
+   },
+   {
+    "id": "house-2",
+    "kind": "house",
+    "seed": 643,
+    "wings": [
+     {
+      "corners": [
+       [
+        11,
+        14
+       ],
+       [
+        17,
+        19
+       ]
+      ]
+     }
+    ],
+    "front": "south",
+    "style": "longhouse"
+   },
+   {
+    "id": "house-3",
+    "kind": "house",
+    "seed": 644,
+    "wings": [
+     {
+      "corners": [
+       [
+        2,
+        25
+       ],
+       [
+        8,
+        30
+       ]
+      ]
+     }
+    ],
+    "front": "south",
+    "style": "cottage"
+   },
+   {
+    "id": "house-4",
+    "kind": "house",
+    "seed": 645,
+    "wings": [
+     {
+      "corners": [
+       [
+        12,
+        23
+       ],
+       [
+        18,
+        28
+       ]
+      ]
+     }
+    ],
+    "front": "south",
+    "style": "barn"
+   },
+   {
+    "id": "cairn-1",
+    "kind": "boulder",
+    "seed": 4,
+    "x": 26,
+    "z": 44,
+    "turn": 0,
+    "style": "cairn"
+   },
+   {
+    "id": "cairn-2",
+    "kind": "boulder",
+    "seed": 5,
+    "x": 34,
+    "z": 22,
+    "turn": 0,
+    "style": "cairn"
+   },
+   {
+    "id": "cairn-3",
+    "kind": "boulder",
+    "seed": 6,
+    "x": 22,
+    "z": 8,
+    "turn": 0,
+    "style": "cairn"
+   },
+   {
+    "id": "footpath",
+    "kind": "stroke",
+    "seed": 2,
+    "points": [
+     [
+      38.2,
+      38.2
+     ],
+     [
+      33.2,
+      29.0
+     ],
+     [
+      23.3,
+      24.7
+     ],
+     [
+      17.7,
+      16.3
+     ],
+     [
+      11.3,
+      9.9
+     ]
+    ],
+    "radius": 1.6,
+    "style": "worn",
+    "claimsGround": false,
+    "coverage": 0.65,
+    "pave": {
+     "kind": "solid",
+     "id": 4,
+     "data": 0
+    }
+   },
+   {
+    "id": "beck",
+    "kind": "fluid",
+    "seed": 3,
+    "shape": "channel",
+    "form": "stream",
+    "fluid": "water",
+    "radius": 2,
+    "depth": 2,
+    "points": [
+     [
+      15.6,
+      58.0
+     ],
+     [
+      7.1,
+      49.5
+     ],
+     [
+      -2.8,
+      45.3
+     ],
+     [
+      -8.5,
+      33.9
+     ]
+    ]
+   },
+   {
+    "id": "cloud-1",
+    "kind": "cloud",
+    "seed": 1,
+    "x": 0,
+    "z": 40,
+    "height": {
+     "at": 62
+    },
+    "form": "bank",
+    "size": 9
+   },
+   {
+    "id": "cloud-2",
+    "kind": "cloud",
+    "seed": 2,
+    "x": 36,
+    "z": 30,
+    "height": {
+     "at": 70
+    },
+    "form": "cluster",
+    "size": 7
+   }
+  ]
+ },
+ "biome": {
+  "kind": "solid",
+  "id": 1
+ }
+}
