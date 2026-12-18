@@ -1,0 +1,236 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -82,
+    "y": 0,
+    "z": 4
+   },
+   "protection": [
+    {
+     "minX": -87,
+     "minZ": -2,
+     "maxX": -77,
+     "maxZ": 10
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 82,
+    "y": 0,
+    "z": 4
+   },
+   "protection": [
+    {
+     "minX": 77,
+     "minZ": -2,
+     "maxX": 87,
+     "maxZ": 10
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 56,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 56,
+  "areas": [
+   {
+    "minX": -16,
+    "minZ": -42,
+    "maxX": 16,
+    "maxZ": 46,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [
+  {
+   "id": "core-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Pan Core",
+   "anchor": {
+    "x": -45.5,
+    "y": 0,
+    "z": -17.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Pan Core",
+   "anchor": {
+    "x": 45,
+    "y": 0,
+    "z": -18
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-red-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Terrace Core",
+   "anchor": {
+    "x": -48.5,
+    "y": 0,
+    "z": 30.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-blue-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Terrace Core",
+   "anchor": {
+    "x": 48,
+    "y": 0,
+    "z": 31
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  }
+ ],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "dtc"
+ ],
+ "meta": {
+  "name": "Wainscar",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}
