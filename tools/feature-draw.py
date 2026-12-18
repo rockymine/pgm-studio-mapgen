@@ -95,6 +95,13 @@ BREAKS = [
     ("unpainted ground", "a shape with no theme", "ground not painted"),
     ("theme clash", "two shapes with clashing themes side by side", "a theme border (no measure yet)"),
     ("tree spam", "one tree style at one turn placed many times", "the same tree and turn repeated"),
+    ("build zone out of reach", "a build zone on ground no player can walk to",
+     "build zone unreachable"),
+    ("build zone gap", "a build zone over a gap players fall into", "a fall into the void inside the build zone"),
+    ("build zone over a goal", "a build zone covering a monument, core or wool room", "goal inside the build zone"),
+    ("build zone over spawn", "a build zone reaching into a spawn", "spawn inside the build zone"),
+    ("build zone too thin", "a build zone one or two blocks wide", "build zone too narrow to play"),
+    ("lopsided teams", "one team's half given a shorter way to the enemy goals", "teams not fair by the symmetry"),
 ]
 
 PLAYABLE = ("The map must stay playable: spawns open, every goal reachable on foot, teams fair by the "
@@ -165,7 +172,8 @@ def main():
     if args.check:
         sys.exit(check())
     if args.breaks:
-        print("Deliberate faults. Build one clean base map first, then put several faults into one copy;")
+        print("Deliberate faults. Build one clean base map first, then put as many faults as fit into copies of it;")
+        print("the map may be odd and too large, since finding the faults is all it is for;")
         print("state the expected complaints before the build and list what fired and what did not.\n")
         for name, change, expected in BREAKS:
             print(f"- {name}: {change}. Expected: {expected}.")
