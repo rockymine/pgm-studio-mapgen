@@ -3948,7 +3948,7 @@
     "id": "archer-chest",
     "x": 10,
     "z": 34,
-    "facing": "south",
+    "turn": 180,
     "items": [
      {
       "item": "bow",
@@ -3982,7 +3982,9 @@
       "slot": 22
      }
     ],
-    "y": 14
+    "height": {
+     "at": 14
+    }
    },
    {
     "kind": "flora",

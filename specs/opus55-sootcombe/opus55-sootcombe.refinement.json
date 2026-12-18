@@ -3297,8 +3297,10 @@
     "id": "archer-chest",
     "x": 10,
     "z": 34,
-    "y": 14,
-    "facing": "south",
+    "height": {
+     "at": 14
+    },
+    "turn": 180,
     "items": [
      {
       "slot": 13,
