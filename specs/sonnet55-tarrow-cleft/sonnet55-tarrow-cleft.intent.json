@@ -1,0 +1,175 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 36,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn-1",
+    "image": 0
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0.5,
+    "y": 31,
+    "z": -55.5
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -10,
+     "minZ": -63,
+     "maxX": 10,
+     "maxZ": -47
+    }
+   ],
+   "doors": [],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn-1",
+    "image": 1
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 0.5,
+    "y": 31,
+    "z": 55.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -10,
+     "minZ": 47,
+     "maxX": 10,
+     "maxZ": 63
+    }
+   ],
+   "doors": [],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 70,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": null,
+  "areas": [
+   {
+    "minX": -32,
+    "minZ": -6,
+    "maxX": 12,
+    "maxZ": 6
+   }
+  ],
+  "holes": []
+ },
+ "flags": [
+  {
+   "name": "Red flag",
+   "team": "red",
+   "posts": [
+    {
+     "at": {
+      "x": -12.5,
+      "y": 14,
+      "z": -24.5
+     }
+    }
+   ]
+  },
+  {
+   "name": "Blue flag",
+   "team": "blue",
+   "posts": [
+    {
+     "at": {
+      "x": -12.5,
+      "y": 14,
+      "z": 24.5
+     }
+    }
+   ]
+  }
+ ],
+ "structures": {
+  "walls": [
+   {
+    "points": [
+     [
+      14,
+      -27
+     ],
+     [
+      22,
+      -27
+     ]
+    ],
+    "topY": 17,
+    "stamp": {
+     "kind": "wall",
+     "unit": "wall-1",
+     "image": 0
+    }
+   },
+   {
+    "points": [
+     [
+      14,
+      27
+     ],
+     [
+      22,
+      27
+     ]
+    ],
+    "topY": 17,
+    "stamp": {
+     "kind": "wall",
+     "unit": "wall-1",
+     "image": 1
+    }
+   }
+  ]
+ },
+ "gamemodes": [
+  "ctf"
+ ],
+ "meta": {
+  "name": "Tarrow Cleft",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Sonnet 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "islandTeams": {}
+}

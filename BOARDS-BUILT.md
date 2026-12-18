@@ -971,6 +971,15 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,060 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refused `EX1` until each end stone capsule was stated as a grounded `block` seal of its room's team that the stamper places, so no world is kept yet. |
 | `gc-haiku-rush` | ctw | Opus 5.5 | Haiku CTW Rush restated from its archived plan; both rooms on open land raise `WL23`. |
 
+### Sonnet 5.5 — pilot maps A, built to break the studio (2026-12-18)
+
+**Two boards from a drawn brief, each built to give the new measures and criteria ground to be judged on.** Map 1 is a micro CTF cliff board, map 2 a centi DTM island board; neither is placed in the deployed studio.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `ctf/tarrow_cleft` | ctf | Sonnet 5.5 | A 64 by 128 crag at height 14 with a 36-high plateau and a dramatic cliff a team, a winding ramp, a bridge over a central chasm and a sunken hall as the underground room; the approach wall had to move off the only ramp, so it bars nothing. |
+| `sonnet55-ashwick-sound` | dtm | Sonnet 5.5 | Two ash islands and a central isle on a diagonal, a river sound between, eight spruce, four houses, lava and clouds; the export is refused `EX1` because the islands are joined only by build area, so the world is written with the override and sits outside `maps/`. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

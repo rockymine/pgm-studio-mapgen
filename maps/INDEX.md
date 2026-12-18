@@ -15,6 +15,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `arcade/pillar_dash` | `freeform/lib/boards/pillardash` | `freeform/lib/boards/pillardash` |
 | `arcade/strata_run` | `freeform/lib/boards/stratarun` | `freeform/lib/boards/stratarun` |
 | `blitz/spark` | `freeform/lib/boards/spark` | `freeform/lib/boards/spark` |
+| `ctf/tarrow_cleft` | `sonnet55-tarrow-cleft` | `specs/sonnet55-tarrow-cleft` |
 | `ctw/blastworks` | `freeform/lib/boards/blastworks` | `freeform/lib/boards/blastworks` |
 | `ctw/brassmoor_works` | `freeform/lib/boards/brassmoor-works` | `freeform/lib/boards/brassmoor-works` |
 | `ctw/brittlebush_iii` | `freeform/lib/boards/brittlebush-iii` | `freeform/lib/boards/brittlebush-iii` |

@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"DR-STEEP","message":"boulder \u0027rock-1\u0027 stands at (8, -18) on ground inclined 68 degrees, more than the 45 degrees a boulder lies on","subjects":["rock-1"],"severity":"decline"},{"rule":"DR-SITE","message":"boulder \u0027rock-2\u0027 has no ground at (11, -6)","subjects":["rock-2"],"severity":"decline"}]}
