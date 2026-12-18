@@ -1,0 +1,375 @@
+{
+ "dressing": {
+  "styles": {
+   "spruce-14": {
+    "kind": "tree",
+    "form": "template",
+    "species": "spruce",
+    "height": 14
+   },
+   "rubble-and-spruce-house": {
+    "kind": "house",
+    "library": "rubble-and-spruce-house"
+   },
+   "stone-and-spruce-barn": {
+    "kind": "house",
+    "library": "stone-and-spruce-barn"
+   },
+   "spruce-roofed-stone-cottage": {
+    "kind": "house",
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "granite-hipped-house": {
+    "kind": "house",
+    "library": "granite-hipped-house"
+   },
+   "outcrop-6": {
+    "kind": "boulder",
+    "form": "outcrop",
+    "size": 6,
+    "rock": {
+     "kind": "cell",
+     "seed": 12,
+     "cellSize": 3,
+     "jitter": 1,
+     "warp": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      },
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 4,
+       "data": 0
+      }
+     ],
+     "rise": 0
+    }
+   }
+  },
+  "props": [
+   {
+    "id": "pine-1",
+    "kind": "tree",
+    "seed": 100,
+    "x": 38,
+    "z": -95,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-2",
+    "kind": "tree",
+    "seed": 101,
+    "x": 43,
+    "z": -90,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-3",
+    "kind": "tree",
+    "seed": 102,
+    "x": 30,
+    "z": -80,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-4",
+    "kind": "tree",
+    "seed": 103,
+    "x": 32,
+    "z": -91,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-5",
+    "kind": "tree",
+    "seed": 104,
+    "x": 42,
+    "z": -80,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-6",
+    "kind": "tree",
+    "seed": 105,
+    "x": 26,
+    "z": -87,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-7",
+    "kind": "tree",
+    "seed": 106,
+    "x": 24,
+    "z": -80,
+    "style": "spruce-14"
+   },
+   {
+    "id": "pine-8",
+    "kind": "tree",
+    "seed": 107,
+    "x": 36,
+    "z": -84,
+    "style": "spruce-14"
+   },
+   {
+    "id": "outcrop-1",
+    "kind": "boulder",
+    "seed": 41,
+    "x": 66,
+    "z": -68,
+    "style": "outcrop-6"
+   },
+   {
+    "id": "outcrop-2",
+    "kind": "boulder",
+    "seed": 42,
+    "x": 99,
+    "z": -74,
+    "style": "outcrop-6"
+   },
+   {
+    "id": "outcrop-3",
+    "kind": "boulder",
+    "seed": 43,
+    "x": 90,
+    "z": -40,
+    "style": "outcrop-6"
+   },
+   {
+    "id": "ashpath",
+    "kind": "stroke",
+    "seed": 21,
+    "radius": 3,
+    "style": "tapered",
+    "coverage": 1.0,
+    "claimsGround": true,
+    "pave": {
+     "kind": "cell",
+     "seed": 21,
+     "cellSize": 3,
+     "jitter": 1,
+     "warp": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 13,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 1
+      },
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     ],
+     "rise": 0
+    },
+    "points": [
+     [
+      78,
+      -78
+     ],
+     [
+      70,
+      -72
+     ],
+     [
+      60,
+      -66
+     ],
+     [
+      52,
+      -62
+     ]
+    ]
+   },
+   {
+    "id": "lava-pool",
+    "kind": "fluid",
+    "shape": "pool",
+    "fluid": "lava",
+    "form": "natural",
+    "seed": 90,
+    "radius": 3,
+    "depth": 3,
+    "shore": 2,
+    "edge": 1.2,
+    "level": 19,
+    "points": [
+     [
+      84,
+      -58
+     ],
+     [
+      89,
+      -56
+     ],
+     [
+      91,
+      -51
+     ],
+     [
+      87,
+      -48
+     ],
+     [
+      82,
+      -50
+     ],
+     [
+      80,
+      -54
+     ]
+    ]
+   },
+   {
+    "id": "house-1",
+    "kind": "house",
+    "seed": 700,
+    "front": "north",
+    "style": "rubble-and-spruce-house",
+    "wings": [
+     {
+      "corners": [
+       [
+        52,
+        -49
+       ],
+       [
+        58,
+        -43
+       ]
+      ],
+      "spec": {
+       "ridge": "alongX",
+       "storeysHigh": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "house-2",
+    "kind": "house",
+    "seed": 701,
+    "front": "north",
+    "style": "stone-and-spruce-barn",
+    "wings": [
+     {
+      "corners": [
+       [
+        68,
+        -50
+       ],
+       [
+        76,
+        -44
+       ]
+      ],
+      "spec": {
+       "ridge": "alongX",
+       "storeysHigh": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "house-3",
+    "kind": "house",
+    "seed": 702,
+    "front": "south",
+    "style": "spruce-roofed-stone-cottage",
+    "wings": [
+     {
+      "corners": [
+       [
+        52,
+        -36
+       ],
+       [
+        58,
+        -31
+       ]
+      ],
+      "spec": {
+       "ridge": "alongX",
+       "storeysHigh": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "house-4",
+    "kind": "house",
+    "seed": 703,
+    "front": "south",
+    "style": "granite-hipped-house",
+    "wings": [
+     {
+      "corners": [
+       [
+        68,
+        -36
+       ],
+       [
+        75,
+        -30
+       ]
+      ],
+      "spec": {
+       "ridge": "alongX",
+       "storeysHigh": 1
+      }
+     }
+    ]
+   },
+   {
+    "id": "cloud-1",
+    "kind": "cloud",
+    "seed": 801,
+    "x": 60,
+    "z": -60,
+    "form": "heap",
+    "size": 12,
+    "height": {
+     "at": 88
+    }
+   },
+   {
+    "id": "cloud-2",
+    "kind": "cloud",
+    "seed": 802,
+    "x": 30,
+    "z": -20,
+    "form": "bank",
+    "size": 10,
+    "height": {
+     "at": 96
+    }
+   },
+   {
+    "id": "cloud-3",
+    "kind": "cloud",
+    "seed": 803,
+    "x": 100,
+    "z": -100,
+    "form": "twin",
+    "size": 9,
+    "height": {
+     "at": 92
+    }
+   }
+  ]
+ }
+}
