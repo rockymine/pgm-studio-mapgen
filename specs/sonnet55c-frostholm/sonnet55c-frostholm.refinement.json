@@ -1,0 +1,646 @@
+{
+ "created": "2026-12-18",
+ "authors": [
+  "Sonnet 5.5"
+ ],
+ "themes": {
+  "lowland": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "cell",
+    "seed": 25,
+    "cellSize": 3,
+    "jitter": 60,
+    "warp": 2,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 1
+     }
+    ],
+    "rise": 1
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "depth",
+     "stack": {
+      "ending": "cycle",
+      "bands": [
+       {
+        "thickness": 1,
+        "material": {
+         "kind": "noise",
+         "seed": 21,
+         "scale": 9,
+         "octaves": 3,
+         "stops": [
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 1
+          },
+          {
+           "kind": "solid",
+           "id": 2,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 2,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 2,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 2
+          }
+         ],
+         "rise": 0
+        }
+       },
+       {
+        "thickness": 2,
+        "material": {
+         "kind": "solid",
+         "id": 3,
+         "data": 0
+        }
+       }
+      ]
+     }
+    }
+   },
+   "rim": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 5
+    }
+   },
+   "rimEdges": "void",
+   "snow": {
+    "above": 30,
+    "depth": 4,
+    "reach": 1
+   }
+  },
+  "highland": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "cell",
+    "seed": 27,
+    "cellSize": 3,
+    "jitter": 60,
+    "warp": 2,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 1
+     }
+    ],
+    "rise": 1
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "material": {
+     "kind": "banded",
+     "axis": "depth",
+     "stack": {
+      "ending": "cycle",
+      "bands": [
+       {
+        "thickness": 1,
+        "material": {
+         "kind": "cell",
+         "seed": 23,
+         "cellSize": 3,
+         "jitter": 60,
+         "warp": 2,
+         "palette": [
+          {
+           "kind": "solid",
+           "id": 1,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 1,
+           "data": 5
+          },
+          {
+           "kind": "solid",
+           "id": 4,
+           "data": 0
+          }
+         ],
+         "rise": 0
+        }
+       },
+       {
+        "thickness": 2,
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 0
+        }
+       }
+      ]
+     }
+    }
+   },
+   "rim": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 4,
+     "data": 0
+    }
+   },
+   "rimEdges": "void",
+   "snow": {
+    "above": 30,
+    "depth": 4,
+    "reach": 1
+   }
+  }
+ },
+ "mapTheme": "lowland",
+ "themeById": {
+  "keep": "highland",
+  "climb": "highland"
+ },
+ "roomStyles": {
+  "spawn": {
+   "library": "stone-brick-roofed-sandstone-house"
+  }
+ },
+ "biome": {
+  "kind": "solid",
+  "id": 30
+ },
+ "modifiers": [
+  {
+   "id": "lumps",
+   "op": "lumps",
+   "mask": {
+    "areas": [
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        -90,
+        -30
+       ],
+       [
+        -50,
+        -60
+       ],
+       [
+        -20,
+        -30
+       ],
+       [
+        -20,
+        30
+       ],
+       [
+        -50,
+        60
+       ],
+       [
+        -90,
+        30
+       ]
+      ]
+     }
+    ],
+    "mirror": true
+   },
+   "count": 16,
+   "across": [
+    8,
+    20
+   ],
+   "heights": [
+    3,
+    9
+   ]
+  },
+  {
+   "id": "tarn",
+   "op": "lake",
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       -46,
+       -4
+      ],
+      "rx": 7,
+      "rz": 7
+     }
+    ],
+    "mirror": true
+   },
+   "depth": 3,
+   "shore": 4
+  },
+  {
+   "id": "swirl",
+   "op": "warp",
+   "mask": {
+    "areas": [
+     {
+      "kind": "polygon",
+      "points": [
+       [
+        -92,
+        -40
+       ],
+       [
+        -30,
+        -60
+       ],
+       [
+        -14,
+        0
+       ],
+       [
+        -30,
+        60
+       ],
+       [
+        -92,
+        40
+       ]
+      ]
+     }
+    ],
+    "mirror": true
+   },
+   "amount": 4,
+   "cell": 18
+  },
+  {
+   "id": "vault",
+   "op": "chamber",
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       -84,
+       0
+      ],
+      "rx": 8,
+      "rz": 8
+     }
+    ],
+    "mirror": true
+   },
+   "height": 6,
+   "cover": 4,
+   "floor": 36
+  },
+  {
+   "id": "way-a",
+   "op": "tunnel",
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -60,
+        -30,
+        24
+       ],
+       [
+        -72,
+        -14,
+        34
+       ],
+       [
+        -84,
+        0,
+        36
+       ]
+      ],
+      "width": 4
+     }
+    ],
+    "mirror": true
+   },
+   "sag": 1,
+   "max_climb": 0.8,
+   "cover": 3,
+   "mouth": 3
+  },
+  {
+   "id": "way-b",
+   "op": "tunnel",
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -60,
+        30,
+        24
+       ],
+       [
+        -72,
+        14,
+        34
+       ],
+       [
+        -84,
+        0,
+        36
+       ]
+      ],
+      "width": 4
+     }
+    ],
+    "mirror": true
+   },
+   "sag": 1,
+   "max_climb": 0.8,
+   "cover": 3,
+   "mouth": 3
+  }
+ ],
+ "dressing": {
+  "styles": {
+   "spruce": {
+    "kind": "tree",
+    "form": "template",
+    "species": "spruce",
+    "height": 11
+   },
+   "barn": {
+    "kind": "house",
+    "library": "stone-and-spruce-barn"
+   },
+   "cottage": {
+    "kind": "house",
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "chalet": {
+    "kind": "house",
+    "library": "spruce-mountain-chalet"
+   }
+  },
+  "props": [
+   {
+    "kind": "fluid",
+    "id": "pond-water",
+    "shape": "basin",
+    "fluid": "water",
+    "level": 23,
+    "seed": 2,
+    "points": [
+     [
+      -52,
+      22
+     ],
+     [
+      -36,
+      22
+     ],
+     [
+      -36,
+      36
+     ],
+     [
+      -52,
+      36
+     ]
+    ]
+   },
+   {
+    "kind": "stroke",
+    "id": "keep-road",
+    "style": "solid",
+    "radius": 2,
+    "seed": 3,
+    "claimsGround": true,
+    "points": [
+     [
+      -58,
+      44
+     ],
+     [
+      -58,
+      26
+     ],
+     [
+      -60,
+      10
+     ],
+     [
+      -70,
+      0
+     ]
+    ],
+    "pave": {
+     "kind": "cell",
+     "seed": 31,
+     "cellSize": 3,
+     "jitter": 60,
+     "warp": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 13,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 4,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     ],
+     "rise": 0
+    }
+   },
+   {
+    "kind": "house",
+    "id": "hut-a",
+    "seed": 1,
+    "wings": [
+     {
+      "corners": [
+       [
+        -46,
+        40
+       ],
+       [
+        -39,
+        45
+       ]
+      ]
+     }
+    ],
+    "front": "east",
+    "style": "cottage"
+   },
+   {
+    "kind": "house",
+    "id": "hut-b",
+    "seed": 1,
+    "wings": [
+     {
+      "corners": [
+       [
+        -30,
+        40
+       ],
+       [
+        -23,
+        45
+       ]
+      ]
+     }
+    ],
+    "front": "south",
+    "style": "chalet"
+   },
+   {
+    "kind": "house",
+    "id": "hut-c",
+    "seed": 1,
+    "wings": [
+     {
+      "corners": [
+       [
+        -46,
+        54
+       ],
+       [
+        -39,
+        59
+       ]
+      ]
+     }
+    ],
+    "front": "east",
+    "style": "cottage"
+   },
+   {
+    "kind": "house",
+    "id": "hut-d",
+    "seed": 1,
+    "wings": [
+     {
+      "corners": [
+       [
+        -34,
+        52
+       ],
+       [
+        -26,
+        57
+       ]
+      ]
+     }
+    ],
+    "front": "north",
+    "style": "barn"
+   },
+   {
+    "kind": "tree",
+    "id": "spruce-1",
+    "x": -70,
+    "z": -44,
+    "style": "spruce",
+    "seed": 1
+   },
+   {
+    "kind": "tree",
+    "id": "spruce-2",
+    "x": -80,
+    "z": 40,
+    "style": "spruce",
+    "seed": 2
+   },
+   {
+    "kind": "tree",
+    "id": "spruce-3",
+    "x": -50,
+    "z": -40,
+    "style": "spruce",
+    "seed": 3
+   },
+   {
+    "kind": "tree",
+    "id": "spruce-4",
+    "x": -30,
+    "z": 52,
+    "style": "spruce",
+    "seed": 4
+   }
+  ]
+ }
+}

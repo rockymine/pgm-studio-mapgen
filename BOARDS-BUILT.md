@@ -971,6 +971,28 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 | `gc-frostvault` | ctw | Opus 5.5 | Frostvault's bunker as pgmvox lays it, 1,060 rectangles on five layers; every room raises `WL23` and `WL24`, and the export refused `EX1` until each end stone capsule was stated as a grounded `block` seal of its room's team that the stamper places, so no world is kept yet. |
 | `gc-haiku-rush` | ctw | Opus 5.5 | Haiku CTW Rush restated from its archived plan; both rooms on open land raise `WL23`. |
 
+### Sonnet 5.5 — pilot maps A, built to break the studio (2026-12-18)
+
+**Two boards from a drawn brief, each built to give the new measures and criteria ground to be judged on.** Map 1 is a micro CTF cliff board, map 2 a centi DTM island board; neither is placed in the deployed studio.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `sonnet55-tarrow-cleft` | ctf | Sonnet 5.5 | A 64 by 128 crag at height 14 with a 36-high plateau and a dramatic cliff a team, a winding ramp, a bridge over a central chasm and a sunken hall as the underground room; the approach wall had to move off the only ramp, so it bars nothing. |
+| `sonnet55-ashwick-sound` | dtm | Sonnet 5.5 | Two ash islands and a central isle on a diagonal, a river sound between, eight spruce, four houses, lava and clouds; the export is refused `EX1` because the islands are joined only by build area, so the world is written with the override and sits outside `maps/`. |
+
+### Sonnet 5.5 — wave pilot, thread C: two boards to a randomized feature list (2026-12-18)
+
+Two boards made to a deal of builder options (`tools/feature-draw.py`, seed 1218), built on a studio of the run's own
+and driven with `tools/drive.py`. Each states its layout and refinement in `build-spec.py`; the play pieces are placed
+through `POST intent/pieces` on a scratch map so the studio draws every symmetric image, and the intent it holds
+is what the spec keeps. `specs/pilotc_common.py` holds the words both scripts share. Pictures with the game's own
+block textures are in the project's `map-wave/<slug>/` folder.
+
+| Folder | Mode | Author | What it is |
+|---|---|---|---|
+| `sonnet55c-quarterhold` | ctw | Sonnet 5.5 | **Four teams on `rot_90`, a home island each with a lane to a hollowed middle, the build zones bridging the gaps, and the wool hall off each lane's side under a bedrock-surrounded roof.** One slope-banded theme, a tunnel network under every home island (three tunnels at one junction), gullies, a graded road, a crater in the middle, a hand-set spawn house, an approach wall, copied birch and oak, round boulders, a natural brook, a hand-built waystone, two chests, spire and ruin solids. **22068 walked · 60 scrambled · 572 barrier**, 36 props placed and 1 declined, 28.8% dead, export gate OPEN. `criteria`: 0 of 90 thing judgements fail, `groundPainted` 1264 blocks at fault. The five land masses are the four islands and the middle, which the build zones join. |
+| `sonnet55c-frostholm` | cp + ctf | Sonnet 5.5 | **Two teams on `mirror_x`, a keep 46 blocks up at each island's far end reached by a 22-block ramp, a snowbound height with a village, a pond and four sunk yards.** Two themes by depth (lowland grass, highland rock), lumps, a lake, a warp, a chamber under the keep with two tunnels leading in, template spruce, a solid keep road, a water basin, a raised spawn in a library house style. Two control points at the gap and a flag a team. **16030 walked · 854 scrambled · 2156 barrier**, 17 props placed and 6 declined (two of the four huts), export gate OPEN. `criteria`: 2 of 28 thing judgements fail (`flagPost` touches ground beside a block), `groundPainted` 385 blocks at fault. |
+
 ### Opus 5.5 — three boards designed by hand, no feature draw (2026-12-18)
 
 **Three boards, each a design chosen whole rather than dealt by `tools/feature-draw.py`, built on a local studio and never written to the deployed one.** Each spec states one land polygon a half, a modifier stack, a slope-banded theme and its dressing, and each was driven until no prop was declined. Textured eye views are under `/mnt/project-files/map-wave/<slug>/`.
@@ -1008,6 +1030,26 @@ here so `tools/boards-check.py` can tell them from a board nobody wrote up.
 | `paint-desert` | the author's probe board (`specs/archive/rockymine-probe`) painted as a desert by one painter in the texturing probe, its monuments centred across their cages |
 | `paint-plains` | the author's probe board (`specs/archive/rockymine-probe`) painted as plains by one painter in the texturing probe, its monuments centred across their cages |
 | `paint-snowfield` | the author's probe board (`specs/archive/rockymine-probe`) painted as a snowfield by one painter in the texturing probe, its monuments centred across their cages |
+
+## Map wave pilot (18 Dec), Sonnet 5.5, built to a drawn brief
+
+Two boards from `tools/feature-draw.py` seed 1218 (briefs 3 and 4), built on a session's own studio and judged by `GET /map/{slug}/criteria` beside the findings. Both export with `--override`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `sonnet55-redfane-cut` | dtc | Sonnet 5.5 | two masses of heath and scree facing across a cut on the diagonal mirror, a timber bridge over the gap, a lofted knoll, an underground hall, a four-house village, cairns, a beck and clouds. Complaints left: GO3 64 and GO4 24 (core too near the spawn), EL1 steps, OB50 core 9 over ground, 9 props declined |
+| `sonnet55-hollin-spar` | ctw + dtm | Sonnet 5.5 | four islands, two a team, joined only through a narrow build zone; a second deck layer over an undercroft, a cave system, an own-made tree, spires, ruins, an arch, snow on one garth. Complaints left: GO1 2.93, MD7 and MD8 mid zone narrow, PL17 wall round its end, 286 blocks of unpainted ground |
+
+### Sonnet 5.5 — the breaking boards (2026-12-18)
+
+**One clean base and three copies that carry deliberate faults, so the studio's checks meet faults they were never shown.** specs/break-boards.py states every fault once; notes/break-faults.md has the complaints expected before each build and what fired. Each is driven with --override on a studio of its own and none is stored on the deployed one.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `break-base` | ctw + dtc | Sonnet 5.5 | A 52 by 124 slab, two spawns, two wool rooms in built houses and two cores, painted; it raises G8, LN1, GO2 and observerDecorated only. |
+| `break-play` | ctw + dtc | Sonnet 5.5 | Buried red spawn, a cliff before the blue door, a wool room whose door opens on void, a walled core, a moated core and no paint; the moat alone makes the export refuse EX1. |
+| `break-zones` | ctw + dtc | Sonnet 5.5 | Six build zone faults: a walled pit, a zone on an islet, over a void pit, over a core, into a spawn and one block wide; only BZ5, G2 and a reach patch notice. |
+| `break-looks` | ctw + dtc | Sonnet 5.5 | An observer on a hill, bedrock houses, clashing themes, sixteen identical oaks and a trench that favours red; the first two are judged, the last three are not. |
 
 ## Not yet written up
 

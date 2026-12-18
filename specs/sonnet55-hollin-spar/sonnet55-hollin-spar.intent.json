@@ -1,0 +1,353 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 36,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -32,
+    "y": 0,
+    "z": 59
+   },
+   "protection": [
+    {
+     "minX": -38,
+     "minZ": 54,
+     "maxX": -26,
+     "maxZ": 64
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 32,
+    "y": 0,
+    "z": -59
+   },
+   "protection": [
+    {
+     "minX": 26,
+     "minZ": -64,
+     "maxX": 38,
+     "maxZ": -54
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 40,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 40,
+  "areas": [
+   {
+    "minX": -8,
+    "minZ": -38,
+    "maxX": 8,
+    "maxZ": 38,
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [
+  {
+   "id": "wool-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "",
+   "protection": [
+    {
+     "minX": 31,
+     "minZ": 22,
+     "maxX": 39,
+     "maxZ": 30
+    }
+   ],
+   "spawn": {
+    "x": 35,
+    "y": 0,
+    "z": 26
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "",
+   "protection": [
+    {
+     "minX": -39,
+     "minZ": -30,
+     "maxX": -31,
+     "maxZ": -22
+    }
+   ],
+   "spawn": {
+    "x": -36,
+    "y": 0,
+    "z": -27
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  }
+ ],
+ "destroyables": [
+  {
+   "id": "destroyable-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "destroyable"
+   },
+   "owner": "red",
+   "name": "Red Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": 4.5,
+    "y": 0,
+    "z": 47.5
+   },
+   "float": 4,
+   "box": null
+  },
+  {
+   "id": "destroyable-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "destroyable"
+   },
+   "owner": "blue",
+   "name": "Blue Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": -6,
+    "y": 0,
+    "z": -49
+   },
+   "float": 4,
+   "box": null
+  }
+ ],
+ "cores": null,
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw",
+  "dtm"
+ ],
+ "meta": {
+  "name": "Hollin Spar",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Sonnet 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": {
+  "redstoneLines": [],
+  "ironCubes": [
+   {
+    "minX": -32,
+    "minZ": 58,
+    "renew": true,
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "ironCube"
+    },
+    "id": "iron-1",
+    "layer": null
+   },
+   {
+    "minX": 29,
+    "minZ": -61,
+    "renew": true,
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "ironCube"
+    },
+    "id": "iron-2",
+    "layer": null
+   }
+  ],
+  "walls": [
+   {
+    "points": [
+     [
+      20,
+      20
+     ],
+     [
+      20,
+      32
+     ]
+    ],
+    "topY": 2,
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "wall"
+    },
+    "id": "wall-1",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      -20,
+      -20
+     ],
+     [
+      -20,
+      -32
+     ]
+    ],
+    "topY": 2,
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "wall"
+    },
+    "id": "wall-2",
+    "stampsOff": null,
+    "layer": null
+   }
+  ],
+  "chests": [
+   {
+    "x": 18,
+    "z": 19,
+    "facing": "south",
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "chest"
+    },
+    "id": "chest-1",
+    "layer": null
+   },
+   {
+    "x": -19,
+    "z": -20,
+    "facing": "north",
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "chest"
+    },
+    "id": "chest-2",
+    "layer": null
+   }
+  ],
+  "isEmpty": false
+ }
+}

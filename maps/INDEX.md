@@ -15,6 +15,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `arcade/pillar_dash` | `freeform/lib/boards/pillardash` | `freeform/lib/boards/pillardash` |
 | `arcade/strata_run` | `freeform/lib/boards/stratarun` | `freeform/lib/boards/stratarun` |
 | `blitz/spark` | `freeform/lib/boards/spark` | `freeform/lib/boards/spark` |
+| `ctf/tarrow_cleft` | `sonnet55-tarrow-cleft` | `specs/sonnet55-tarrow-cleft` |
 | `ctw/blastworks` | `freeform/lib/boards/blastworks` | `freeform/lib/boards/blastworks` |
 | `ctw/brassmoor_works` | `freeform/lib/boards/brassmoor-works` | `freeform/lib/boards/brassmoor-works` |
 | `ctw/brittlebush_iii` | `freeform/lib/boards/brittlebush-iii` | `freeform/lib/boards/brittlebush-iii` |
@@ -78,6 +79,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/placed_moor_fells_stages` | `placed-moor-fells` | `specs/placed-moor-fells` |
 | `ctw/portway` | `opus5-portway` | `specs/opus5-portway` |
 | `ctw/quadrangle` | `opus5-quadrangle` | `specs/opus5-quadrangle` |
+| `ctw/quarterhold` | `sonnet55c-quarterhold` | `specs/sonnet55c-quarterhold` |
 | `ctw/quatrefoil` | `opus5-quatrefoil` | `specs/archive/opus5-quatrefoil` |
 | `ctw/quernstone` | `quernstone` | `specs/archive/quernstone` |
 | `ctw/quernstone_authored` | `opus5-quernstone` | `specs/opus5-quernstone` |
@@ -216,6 +218,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
 | `dtcm/quiverstone_mesa` | `opus5-quiverstone` | `specs/archive/opus5-quiverstone` |
 | `dtcm/ravensmere` | `opus5-ravensmere` | `specs/archive/opus5-ravensmere` |
+| `dtcm/redfane_cut` | `sonnet55-redfane-cut` | `specs/sonnet55-redfane-cut` (exported with override) |
 | `dtcm/redsand_caravanserai` | `sonnet-caravanserai` | `specs/archive/sonnet-caravanserai` |
 | `dtcm/redwash_mesa` | `freeform/lib/boards/redwash-mesa` | `freeform/lib/boards/redwash-mesa` |
 | `dtcm/riftwater` | `freeform/lib/boards/riftwater` | `freeform/lib/boards/riftwater` |
@@ -276,8 +279,14 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/whitecliff_cistern` | `freeform/lib/boards/whitecliff-cistern` | `freeform/lib/boards/whitecliff-cistern` |
 | `mixed/aerie` | `opus5-aerie` | `specs/archive/opus5-aerie` |
 | `mixed/alderquay` | `opus5b-alderquay` | `specs/opus5b-alderquay` |
+| `mixed/break_base` | `break-base` | `specs/break-base` |
+| `mixed/break_looks` | `break-looks` | `specs/break-looks` |
+| `mixed/break_play` | `break-play` | `specs/break-play` |
+| `mixed/break_zones` | `break-zones` | `specs/break-zones` |
+| `mixed/frostholm` | `sonnet55c-frostholm` | `specs/sonnet55c-frostholm` |
 | `mixed/gc_map_hybrid` | `gc-map-hybrid` | `specs/gc-map-hybrid` |
 | `mixed/highgarth_fell` | `sonnet5b-highgarth-fell` | `specs/sonnet5b-highgarth-fell` |
+| `mixed/hollin_spar` | `sonnet55-hollin-spar` | `specs/sonnet55-hollin-spar` (exported with override) |
 | `mixed/hollowbank` | `opus5-hollowbank` | `specs/archive/opus5-hollowbank` |
 | `mixed/map-hybrid-r5` | `map-hybrid-r5` | `specs/map-hybrid-r5` |
 | `mixed/overwall` | `opus5-overwall` | `specs/archive/opus5-overwall` |
@@ -337,3 +346,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `tdm/tarn_fell` | `tarn-fell` | `specs/tarn-fell` |
 | `tdm/vinewatch_ruins` | `freeform/lib/boards/vinewatch-ruins` | `freeform/lib/boards/vinewatch-ruins` |
 | `tdm/wend_water` | `wend-water` | `specs/wend-water` |
+| `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound`
+
+`dtm/ashwick_sound` exported only with `--override`: the studio refuses it with EX1 (the islands are joined by build area only).

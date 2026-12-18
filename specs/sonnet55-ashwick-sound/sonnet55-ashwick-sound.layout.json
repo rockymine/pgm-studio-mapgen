@@ -1,0 +1,807 @@
+{
+ "setup": {
+  "mirror_mode": "mirror_d1",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  },
+  "bbox": {
+   "min_x": -112,
+   "max_x": 112,
+   "min_z": -112,
+   "max_z": 112
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "central-isle",
+      "type": "lasso",
+      "operation": "add",
+      "floor": 0,
+      "height": 20,
+      "vertices": [
+       [
+        16,
+        0
+       ],
+       [
+        18,
+        5
+       ],
+       [
+        20,
+        12
+       ],
+       [
+        18,
+        18
+       ],
+       [
+        12,
+        20
+       ],
+       [
+        5,
+        18
+       ],
+       [
+        0,
+        16
+       ],
+       [
+        -5,
+        17
+       ],
+       [
+        -10,
+        18
+       ],
+       [
+        -16,
+        16
+       ],
+       [
+        -18,
+        10
+       ],
+       [
+        -17,
+        5
+       ],
+       [
+        -16,
+        0
+       ],
+       [
+        -18,
+        -5
+       ],
+       [
+        -20,
+        -12
+       ],
+       [
+        -18,
+        -18
+       ],
+       [
+        -12,
+        -20
+       ],
+       [
+        -5,
+        -18
+       ],
+       [
+        0,
+        -16
+       ],
+       [
+        5,
+        -17
+       ],
+       [
+        10,
+        -18
+       ],
+       [
+        16,
+        -16
+       ],
+       [
+        18,
+        -10
+       ],
+       [
+        17,
+        -5
+       ]
+      ]
+     },
+     {
+      "id": "team-island",
+      "type": "lasso",
+      "operation": "add",
+      "floor": 0,
+      "height": 20,
+      "vertices": [
+       [
+        99,
+        -64
+       ],
+       [
+        95,
+        -51
+       ],
+       [
+        94,
+        -34
+       ],
+       [
+        82,
+        -21
+       ],
+       [
+        64,
+        -20
+       ],
+       [
+        49,
+        -29
+       ],
+       [
+        37,
+        -37
+       ],
+       [
+        26,
+        -48
+       ],
+       [
+        15,
+        -64
+       ],
+       [
+        21,
+        -82
+       ],
+       [
+        34,
+        -94
+       ],
+       [
+        51,
+        -96
+       ],
+       [
+        64,
+        -100
+       ],
+       [
+        80,
+        -103
+       ],
+       [
+        97,
+        -97
+       ],
+       [
+        107,
+        -82
+       ]
+      ]
+     },
+     {
+      "id": "knoll",
+      "type": "polygon",
+      "operation": "add",
+      "height_mode": "level",
+      "floor": 0,
+      "height": 20,
+      "vertices": [
+       [
+        48.2,
+        -78.0
+       ],
+       [
+        44.0,
+        -72.2
+       ],
+       [
+        39.7,
+        -66.9
+       ],
+       [
+        32.5,
+        -68.0
+       ],
+       [
+        26.9,
+        -71.4
+       ],
+       [
+        24.8,
+        -78.0
+       ],
+       [
+        27.2,
+        -84.3
+       ],
+       [
+        32.4,
+        -89.7
+       ],
+       [
+        39.8,
+        -88.6
+       ],
+       [
+        44.8,
+        -84.1
+       ]
+      ],
+      "anchor_heights": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "frames": [
+       [
+        [
+         43.1,
+         -78.0,
+         28
+        ],
+        [
+         41.2,
+         -72.6,
+         28
+        ],
+        [
+         36.0,
+         -71.2,
+         28
+        ],
+        [
+         31.2,
+         -72.3,
+         28
+        ],
+        [
+         28.9,
+         -78.0,
+         28
+        ],
+        [
+         30.2,
+         -83.3,
+         28
+        ],
+        [
+         36.0,
+         -85.5,
+         28
+        ],
+        [
+         41.5,
+         -82.9,
+         28
+        ]
+       ],
+       [
+        [
+         39.3,
+         -78.0,
+         32
+        ],
+        [
+         37.7,
+         -75.2,
+         32
+        ],
+        [
+         34.4,
+         -75.0,
+         32
+        ],
+        [
+         32.2,
+         -78.0,
+         32
+        ],
+        [
+         34.2,
+         -80.9,
+         32
+        ],
+        [
+         37.8,
+         -80.9,
+         32
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "quarry",
+      "type": "polygon",
+      "operation": "add",
+      "override": true,
+      "height_mode": "sink",
+      "floor": 0,
+      "height": 4,
+      "skirt": 2,
+      "relief_scope": "hold",
+      "vertices": [
+       [
+        90.7,
+        -44.0
+       ],
+       [
+        89.4,
+        -39.3
+       ],
+       [
+        85.2,
+        -36.8
+       ],
+       [
+        81.2,
+        -38.4
+       ],
+       [
+        77.1,
+        -41.7
+       ],
+       [
+        77.2,
+        -46.0
+       ],
+       [
+        80.8,
+        -49.2
+       ],
+       [
+        85.1,
+        -50.5
+       ],
+       [
+        88.3,
+        -47.8
+       ]
+      ]
+     },
+     {
+      "id": "crest",
+      "type": "polyline",
+      "operation": "add",
+      "height_mode": "sink",
+      "radius": 2.5,
+      "floor": 0,
+      "height": 3,
+      "vertices": [
+       [
+        60,
+        -92
+       ],
+       [
+        62,
+        -82
+       ],
+       [
+        70,
+        -74
+       ],
+       [
+        80,
+        -70
+       ]
+      ],
+      "stroke_seed": 6,
+      "stroke_edge": "tapered"
+     },
+     {
+      "id": "spawn-stair",
+      "type": "polyline",
+      "operation": "add",
+      "height_mode": "level",
+      "radius": 3,
+      "floor": 0,
+      "vertices": [
+       [
+        82.5,
+        -73
+       ],
+       [
+        82.5,
+        -65
+       ]
+      ],
+      "anchor_heights": [
+       25,
+       20
+      ],
+      "stroke_seed": 2
+     },
+     {
+      "id": "spire-a",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": 28,
+      "center_z": -64,
+      "radius": 2.5,
+      "floor": 20,
+      "height": 16,
+      "sunk": 3,
+      "relief_scope": "hold"
+     },
+     {
+      "id": "spire-b",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": 98,
+      "center_z": -52,
+      "radius": 2,
+      "floor": 20,
+      "height": 12,
+      "sunk": 3,
+      "relief_scope": "hold"
+     },
+     {
+      "id": "ruin-wall-a",
+      "type": "box",
+      "operation": "add",
+      "min_x": 66,
+      "min_z": -102,
+      "max_x": 78,
+      "max_z": -101,
+      "floor": 20,
+      "height": 5,
+      "sunk": 1,
+      "relief_scope": "hold"
+     },
+     {
+      "id": "ruin-wall-b",
+      "type": "box",
+      "operation": "add",
+      "min_x": 66,
+      "min_z": -102,
+      "max_x": 67,
+      "max_z": -96,
+      "floor": 20,
+      "height": 4,
+      "sunk": 1,
+      "relief_scope": "hold"
+     },
+     {
+      "id": "arch-left",
+      "type": "box",
+      "operation": "add",
+      "min_x": 44,
+      "min_z": -94,
+      "max_x": 46,
+      "max_z": -92,
+      "floor": 20,
+      "height": 7,
+      "sunk": 2,
+      "relief_scope": "hold"
+     },
+     {
+      "id": "arch-right",
+      "type": "box",
+      "operation": "add",
+      "min_x": 50,
+      "min_z": -94,
+      "max_x": 52,
+      "max_z": -92,
+      "floor": 20,
+      "height": 7,
+      "sunk": 2,
+      "relief_scope": "hold"
+     },
+     {
+      "id": "arch-lintel",
+      "type": "box",
+      "operation": "add",
+      "min_x": 44,
+      "min_z": -94,
+      "max_x": 52,
+      "max_z": -92,
+      "floor": 27,
+      "height": 2,
+      "sunk": 0,
+      "relief_scope": "hold"
+     }
+    ],
+    "groups": [
+     {
+      "id": "centre",
+      "name": "Central isle",
+      "mirrors": false,
+      "shapeIds": [
+       "central-isle"
+      ]
+     },
+     {
+      "id": "team",
+      "name": "Team island",
+      "mirrors": true,
+      "shapeIds": [
+       "team-island",
+       "knoll",
+       "quarry",
+       "crest",
+       "spawn-stair",
+       "spire-a",
+       "spire-b",
+       "ruin-wall-a",
+       "ruin-wall-b",
+       "arch-left",
+       "arch-right",
+       "arch-lintel"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "themes": {
+  "ashfall": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "void",
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "cell",
+    "seed": 5,
+    "cellSize": 6,
+    "jitter": 1,
+    "warp": 2,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 173,
+      "data": 0
+     }
+    ],
+    "rise": 3
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 3,
+    "soil": null,
+    "material": {
+     "kind": "banded",
+     "axis": "depth",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "cell",
+         "seed": 7,
+         "cellSize": 5,
+         "jitter": 1,
+         "warp": 2,
+         "palette": [
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 2
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 2
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 1
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 1
+          },
+          {
+           "kind": "solid",
+           "id": 13,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 1,
+           "data": 5
+          }
+         ],
+         "rise": 0
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "cell",
+         "seed": 8,
+         "cellSize": 4,
+         "jitter": 1,
+         "warp": 2,
+         "palette": [
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 1
+          },
+          {
+           "kind": "solid",
+           "id": 1,
+           "data": 5
+          }
+         ],
+         "rise": 0
+        },
+        "thickness": 2
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "mapTheme": "ashfall",
+ "paint": [],
+ "modifiers": [
+  {
+   "id": "foothills",
+   "op": "scarp",
+   "height": 7,
+   "side": 1,
+   "cliff": 3,
+   "talus": 6,
+   "apron": 0.3,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        26,
+        -52
+       ],
+       [
+        30,
+        -40
+       ],
+       [
+        36,
+        -30
+       ]
+      ],
+      "width": 12
+     }
+    ],
+    "mirror": true
+   }
+  },
+  {
+   "id": "sound",
+   "op": "river",
+   "depth": 3,
+   "water": 1,
+   "bank": 4,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        96,
+        -78
+       ],
+       [
+        78,
+        -64
+       ],
+       [
+        64,
+        -56
+       ],
+       [
+        50,
+        -52
+       ],
+       [
+        40,
+        -40
+       ]
+      ],
+      "width": 7
+     }
+    ],
+    "mirror": true
+   }
+  },
+  {
+   "id": "bay",
+   "op": "coast",
+   "level": 17,
+   "shelf": 6,
+   "depth": 4,
+   "slope": 0.4,
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       90,
+       -30
+      ],
+      "rx": 10,
+      "rz": 8,
+      "angle": 20
+     }
+    ],
+    "mirror": true
+   }
+  }
+ ],
+ "rooms": {
+  "spawn-red": {
+   "floor": 0,
+   "height": 25,
+   "height_authored": true,
+   "relief_scope": "hold"
+  },
+  "spawn-blue": {
+   "floor": 0,
+   "height": 25,
+   "height_authored": true,
+   "relief_scope": "hold"
+  }
+ }
+}

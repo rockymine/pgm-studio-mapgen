@@ -1,0 +1,181 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 64,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn-1",
+    "image": 0
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 82.5,
+    "y": 25,
+    "z": -82.5
+   },
+   "yaw": 225,
+   "protection": [
+    {
+     "minX": 72,
+     "minZ": -92,
+     "maxX": 92,
+     "maxZ": -72
+    }
+   ],
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": [
+    {
+     "x": 75.5,
+     "y": 25,
+     "z": -88.5
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn-1",
+    "image": 1
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": -82.5,
+    "y": 25,
+    "z": 82.5
+   },
+   "yaw": 45,
+   "protection": [
+    {
+     "minX": -92,
+     "minZ": 72,
+     "maxX": -72,
+     "maxZ": 92
+    }
+   ],
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": [
+    {
+     "x": -88.5,
+     "y": 25,
+     "z": 75.5
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 70,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [
+   {
+    "minX": 16,
+    "minZ": -44,
+    "maxX": 44,
+    "maxZ": -16
+   },
+   {
+    "minX": -16,
+    "minZ": -16,
+    "maxX": 16,
+    "maxZ": 16
+   },
+   {
+    "minX": -44,
+    "minZ": 16,
+    "maxX": -16,
+    "maxZ": 44
+   }
+  ],
+  "holes": []
+ },
+ "destroyables": [
+  {
+   "id": "monument-red",
+   "layer": null,
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "destroyable-1",
+    "image": 0
+   },
+   "owner": "red",
+   "name": "The Ash Beacon",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "repairable": false,
+   "anchor": {
+    "x": 48.5,
+    "y": 20,
+    "z": -60.5
+   },
+   "float": 4
+  },
+  {
+   "id": "monument-blue",
+   "layer": null,
+   "stamp": {
+    "kind": "destroyable",
+    "unit": "destroyable-1",
+    "image": 1
+   },
+   "owner": "blue",
+   "name": "The Ash Beacon",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "repairable": false,
+   "anchor": {
+    "x": -60.5,
+    "y": 20,
+    "z": 48.5
+   },
+   "float": 4
+  }
+ ],
+ "gamemodes": [
+  "dtm"
+ ],
+ "meta": {
+  "name": "Ashwick Sound",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Sonnet 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "islandTeams": {}
+}

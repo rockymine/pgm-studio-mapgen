@@ -1,0 +1,103 @@
+<map proto="1.5.1">
+    <name>Tarrow Cleft</name>
+    <version>1.0</version>
+    <gamemode>ctf</gamemode>
+    <objective>Capture the enemy's flag!</objective>
+    <created>2026-12-18</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>Sonnet 5.5</author>
+    </authors>
+    <teams>
+        <team id="red-team" color="red" max="36">Red</team>
+        <team id="blue-team" color="blue" max="36">Blue</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="180" region="blue-spawn-point"/>
+    </spawns>
+    <flags>
+        <flag id="red-flag" name="Red flag" color="red" owner="red-team" pickup-filter="red-flag-takers">
+            <post recover-time="15s">-12.5,14,-24.5</post>
+        </flag>
+        <flag id="blue-flag" name="Blue flag" color="blue" owner="blue-team" pickup-filter="blue-flag-takers">
+            <post recover-time="15s">-12.5,14,24.5</post>
+        </flag>
+        <net points="1" flags="blue-flag" region="red-flag-net"/>
+        <net points="1" flags="red-flag" region="blue-flag-net"/>
+    </flags>
+    <score>
+        <limit>3</limit>
+    </score>
+    <filters>
+        <not id="blue-flag-takers">
+            <filter id="blue-team"/>
+        </not>
+        <not id="red-flag-takers">
+            <filter id="red-team"/>
+        </not>
+    </filters>
+    <regions>
+        <point id="blue-spawn-point">0.5,31,55.5</point>
+        <point id="red-spawn-point">0.5,31,-55.5</point>
+        <point id="observer-spawn">0,71,0</point>
+        <rectangle id="blue-spawn" min="-10,47" max="10,63"/>
+        <rectangle id="red-spawn" min="-10,-63" max="10,-47"/>
+        <cuboid id="blue-flag-net" min="-15,14,22" max="-10,17,27"/>
+        <cuboid id="red-flag-net" min="-15,14,-27" max="-10,17,-22"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+        </union>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>45</maxbuildheight>
+</map>
