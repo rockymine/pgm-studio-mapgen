@@ -314,7 +314,7 @@ def intent():
             "observer": {"point": {"x": 0, "y": 70, "z": 0}, "yaw": 0},
             "destroyables": [monument("red", mx, mz, 0), monument("blue", *turned(mx, mz), 1)],
             "wools": [wool("red", "orange", 0), wool("blue", "light_blue", 1)],
-            "build": {"areas": [{"minX": -16, "minZ": -GAP, "maxX": 16, "maxZ": GAP}], "holes": []},
+            "build": {"areas": [{"points": [[-16, -GAP], [16, -GAP], [16, GAP], [-16, GAP]]}], "holes": []},
             "gamemodes": ["dtm", "ctw"],
             "meta": {"name": NAME, "created": "2026-12-05", "authors": [{"name": "the dtm-plot study"}], "contributors": []}}
 

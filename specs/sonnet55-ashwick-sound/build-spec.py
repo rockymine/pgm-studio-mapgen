@@ -196,9 +196,9 @@ def monument(team, at, image_no):
 
 SPAWN_RED, SPAWN_BLUE = (82.5, -82.5), (-82.5, 82.5)
 MONUMENT_RED = (48.5, -60.5)
-GAP_RED = {"minX": 16, "minZ": -44, "maxX": 44, "maxZ": -16}
-GAP_BLUE = {"minX": -44, "minZ": 16, "maxX": -16, "maxZ": 44}
-GAP_MID = {"minX": -16, "minZ": -16, "maxX": 16, "maxZ": 16}
+GAP_RED = {"points": [[16, -44], [44, -44], [44, -16], [16, -16]]}
+GAP_BLUE = {"points": [[-44, 16], [-16, 16], [-16, 44], [-44, 44]]}
+GAP_MID = {"points": [[-16, -16], [16, -16], [16, 16], [-16, 16]]}
 
 intent = {
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],

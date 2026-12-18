@@ -83,10 +83,7 @@
   "maxHeight": null,
   "areas": [
    {
-    "minX": -18,
-    "minZ": -44,
-    "maxX": 18,
-    "maxZ": 44,
+    "points": [[-18, -44], [18, -44], [18, 44], [-18, 44]],
     "id": "build-1",
     "stampsOff": null
    }

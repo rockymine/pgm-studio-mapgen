@@ -154,7 +154,7 @@ def intent():
             "observer": {"point": {"x": 0, "y": 60, "z": 0}, "yaw": 0},
             "wools": [wool("red", "red", 0, **covered), wool("red", "orange", 0, **open_),
                       wool("blue", "blue", 1, **covered), wool("blue", "light_blue", 1, **open_)],
-            "build": {"areas": [{"minX": -28, "minZ": -30, "maxX": 28, "maxZ": 30}], "holes": []},
+            "build": {"areas": [{"points": [[-28, -30], [28, -30], [28, 30], [-28, 30]]}], "holes": []},
             "structures": structures,
             "gamemodes": ["ctw"],
             "meta": {"name": NAME, "created": "2026-12-06", "authors": [{"name": "Opus 5.5"}], "contributors": []}}

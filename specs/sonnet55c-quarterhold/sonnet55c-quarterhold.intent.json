@@ -157,34 +157,22 @@
   "maxHeight": null,
   "areas": [
    {
-    "minX": -9,
-    "minZ": 17,
-    "maxX": 9,
-    "maxZ": 30,
+    "points": [[-9, 17], [9, 17], [9, 30], [-9, 30]],
     "id": "build-1",
     "stampsOff": null
    },
    {
-    "minX": -30,
-    "minZ": -9,
-    "maxX": -17,
-    "maxZ": 9,
+    "points": [[-30, -9], [-17, -9], [-17, 9], [-30, 9]],
     "id": "build-2",
     "stampsOff": null
    },
    {
-    "minX": -9,
-    "minZ": -30,
-    "maxX": 9,
-    "maxZ": -17,
+    "points": [[-9, -30], [9, -30], [9, -17], [-9, -17]],
     "id": "build-3",
     "stampsOff": null
    },
    {
-    "minX": 17,
-    "minZ": -9,
-    "maxX": 30,
-    "maxZ": 9,
+    "points": [[17, -9], [30, -9], [30, 9], [17, 9]],
     "id": "build-4",
     "stampsOff": null
    }

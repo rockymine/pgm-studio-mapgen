@@ -172,7 +172,7 @@ intent = {
     "maxPlayers": 36,
     "spawns": [spawn("red", -55.5, 0, 0), spawn("blue", 55.5, 180, 1)],
     "observer": {"point": {"x": 0, "y": 70, "z": 0}, "yaw": 0},
-    "build": {"maxHeight": None, "areas": [{"minX": -32, "minZ": -6, "maxX": 12, "maxZ": 6}], "holes": []},
+    "build": {"maxHeight": None, "areas": [{"points": [[-32, -6], [12, -6], [12, 6], [-32, 6]]}], "holes": []},
     "flags": [
         {"name": "Red flag", "team": "red", "posts": [{"at": {"x": -12.5, "y": FIELD, "z": -24.5}}]},
         {"name": "Blue flag", "team": "blue", "posts": [{"at": {"x": -12.5, "y": FIELD, "z": 24.5}}]},
