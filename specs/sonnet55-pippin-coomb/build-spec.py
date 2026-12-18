@@ -522,7 +522,7 @@ props += [
 ]
 
 # the hidden room's chest
-props.append(kit.ChestProp(id="barrow-chest", x=36, z=-74, y=30, facing="south", seed=50, items=[
+props.append(kit.ChestProp(id="barrow-chest", x=36, z=-74, height={"at": 30}, turn=180, seed=50, items=[
     kit.ChestItem(item="apple", count=6), kit.ChestItem(item="bread", count=4)]))
 
 # ground cover: one outline for the whole ground, and two small ones where the water and the podzol are

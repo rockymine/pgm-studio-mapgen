@@ -366,7 +366,7 @@ props_ = [
     kit.TreeProp(id="willow-terrace", x=2, z=79, style="willow-small", seed=5),
     # the archer's chest on the tower's platform (note 45): a Power I bow in the middle slot and four stacks of
     # eight arrows round it, in the corner away from the ladder's hole, opening onto the platform
-    kit.ChestProp(id="archer-chest", x=AX + 1, z=AZ + 1, facing="south", y=FLOOR + 5, items=[
+    kit.ChestProp(id="archer-chest", x=AX + 1, z=AZ + 1, turn=180, height={"at": FLOOR + 5}, items=[
         kit.ChestItem(item="bow", count=1, enchantments=[kit.ChestEnchantment(name="power", level=1)], slot=13),
         kit.ChestItem(item="arrow", count=8, slot=4), kit.ChestItem(item="arrow", count=8, slot=12),
         kit.ChestItem(item="arrow", count=8, slot=14), kit.ChestItem(item="arrow", count=8, slot=22)]),

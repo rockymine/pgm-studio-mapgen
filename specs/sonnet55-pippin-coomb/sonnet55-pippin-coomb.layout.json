@@ -9514,8 +9514,10 @@
     "seed": 50,
     "x": 36,
     "z": -74,
-    "y": 30,
-    "facing": "south",
+    "height": {
+     "at": 30
+    },
+    "turn": 180,
     "items": [
      {
       "item": "apple",
