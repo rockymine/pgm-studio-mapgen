@@ -1,0 +1,183 @@
+{
+ "setup": {
+  "mirror_mode": "mirror_x",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "island",
+      "type": "lasso",
+      "operation": "add",
+      "vertices": [
+       [
+        -96,
+        -36
+       ],
+       [
+        -82,
+        -58
+       ],
+       [
+        -54,
+        -66
+       ],
+       [
+        -28,
+        -60
+       ],
+       [
+        -14,
+        -44
+       ],
+       [
+        -14,
+        44
+       ],
+       [
+        -28,
+        60
+       ],
+       [
+        -54,
+        66
+       ],
+       [
+        -82,
+        58
+       ],
+       [
+        -96,
+        36
+       ]
+      ],
+      "floor": 0,
+      "height": 24
+     },
+     {
+      "id": "climb",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -44,
+        -14
+       ],
+       [
+        -44,
+        14
+       ],
+       [
+        -76,
+        14
+       ],
+       [
+        -76,
+        -14
+       ]
+      ],
+      "floor": 0,
+      "height": 46,
+      "anchor_heights": [
+       24,
+       24,
+       46,
+       46
+      ]
+     },
+     {
+      "id": "keep",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -94,
+      "min_z": -22,
+      "max_x": -76,
+      "max_z": 22,
+      "floor": 0,
+      "height": 46
+     },
+     {
+      "id": "yard-a",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -52,
+      "max_x": -28,
+      "max_z": -42,
+      "floor": 0,
+      "height": 3,
+      "override": true,
+      "height_mode": "sink",
+      "skirt": 2
+     },
+     {
+      "id": "yard-b",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -66,
+      "min_z": -56,
+      "max_x": -54,
+      "max_z": -46,
+      "floor": 0,
+      "height": 3,
+      "override": true,
+      "height_mode": "sink",
+      "skirt": 2
+     },
+     {
+      "id": "yard-c",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -34,
+      "min_z": 28,
+      "max_x": -22,
+      "max_z": 38,
+      "floor": 0,
+      "height": 3,
+      "override": true,
+      "height_mode": "sink",
+      "skirt": 2
+     },
+     {
+      "id": "pond",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -50,
+      "min_z": 24,
+      "max_x": -38,
+      "max_z": 34,
+      "floor": 0,
+      "height": 3,
+      "override": true,
+      "height_mode": "sink",
+      "skirt": 2
+     }
+    ],
+    "groups": [
+     {
+      "id": "west",
+      "name": "Team island",
+      "mirrors": true,
+      "shapeIds": [
+       "island",
+       "climb",
+       "keep",
+       "yard-a",
+       "yard-b",
+       "yard-c",
+       "pond"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
