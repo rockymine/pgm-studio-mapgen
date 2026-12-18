@@ -335,3 +335,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `tdm/tarn_fell` | `tarn-fell` | `specs/tarn-fell` |
 | `tdm/vinewatch_ruins` | `freeform/lib/boards/vinewatch-ruins` | `freeform/lib/boards/vinewatch-ruins` |
 | `tdm/wend_water` | `wend-water` | `specs/wend-water` |
+| `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound`
+
+`dtm/ashwick_sound` exported only with `--override`: the studio refuses it with EX1 (the islands are joined by build area only).
