@@ -1012,6 +1012,17 @@ here so `tools/boards-check.py` can tell them from a board nobody wrote up.
 | `paint-plains` | the author's probe board (`specs/archive/rockymine-probe`) painted as plains by one painter in the texturing probe, its monuments centred across their cages |
 | `paint-snowfield` | the author's probe board (`specs/archive/rockymine-probe`) painted as a snowfield by one painter in the texturing probe, its monuments centred across their cages |
 
+### Sonnet 5.5 — the breaking boards (2026-12-18)
+
+**One clean base and three copies that carry deliberate faults, so the studio's checks meet faults they were never shown.** specs/break-boards.py states every fault once; notes/break-faults.md has the complaints expected before each build and what fired. Each is driven with --override on a studio of its own and none is stored on the deployed one.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `break-base` | ctw + dtc | Sonnet 5.5 | A 52 by 124 slab, two spawns, two wool rooms in built houses and two cores, painted; it raises G8, LN1, GO2 and observerDecorated only. |
+| `break-play` | ctw + dtc | Sonnet 5.5 | Buried red spawn, a cliff before the blue door, a wool room whose door opens on void, a walled core, a moated core and no paint; the moat alone makes the export refuse EX1. |
+| `break-zones` | ctw + dtc | Sonnet 5.5 | Six build zone faults: a walled pit, a zone on an islet, over a void pit, over a core, into a spawn and one block wide; only BZ5, G2 and a reach patch notice. |
+| `break-looks` | ctw + dtc | Sonnet 5.5 | An observer on a hill, bedrock houses, clashing themes, sixteen identical oaks and a trench that favours red; the first two are judged, the last three are not. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

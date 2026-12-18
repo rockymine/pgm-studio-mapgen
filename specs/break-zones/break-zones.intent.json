@@ -1,0 +1,254 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "id": "red-spawn",
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 12,
+    "z": -72
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "minX": -10,
+     "minZ": -82,
+     "maxX": 10,
+     "maxZ": -62
+    }
+   ],
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ]
+  },
+  {
+   "id": "blue-spawn",
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 12,
+    "z": 72
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "minX": -10,
+     "minZ": 62,
+     "maxX": 10,
+     "maxZ": 82
+    }
+   ],
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ]
+  }
+ ],
+ "wools": [
+  {
+   "id": "red-wool",
+   "owner": "red",
+   "color": "red",
+   "layer": "ground",
+   "protection": [
+    {
+     "minX": -44,
+     "minZ": -52,
+     "maxX": -24,
+     "maxZ": -28
+    }
+   ],
+   "spawn": {
+    "x": -34,
+    "y": 12,
+    "z": -40
+   },
+   "monuments": [
+    {
+     "team": "blue",
+     "location": {
+      "x": -8,
+      "y": 13,
+      "z": 68
+     }
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -42,
+        -49
+       ],
+       [
+        -26,
+        -31
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ]
+  },
+  {
+   "id": "blue-wool",
+   "owner": "blue",
+   "color": "blue",
+   "layer": "ground",
+   "protection": [
+    {
+     "minX": 24,
+     "minZ": 28,
+     "maxX": 44,
+     "maxZ": 52
+    }
+   ],
+   "spawn": {
+    "x": 34,
+    "y": 12,
+    "z": 40
+   },
+   "monuments": [
+    {
+     "team": "red",
+     "location": {
+      "x": 7,
+      "y": 13,
+      "z": -69
+     }
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        26,
+        31
+       ],
+       [
+        42,
+        49
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ]
+  }
+ ],
+ "cores": [
+  {
+   "id": "red-core",
+   "owner": "red",
+   "name": "Red Core",
+   "layer": "ground",
+   "anchor": {
+    "x": 12,
+    "y": 12,
+    "z": -28
+   }
+  },
+  {
+   "id": "blue-core",
+   "owner": "blue",
+   "name": "Blue Core",
+   "layer": "ground",
+   "anchor": {
+    "x": -12,
+    "y": 12,
+    "z": 28
+   }
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 36,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "areas": [
+   {
+    "minX": -26,
+    "minZ": -12,
+    "maxX": 26,
+    "maxZ": 12
+   },
+   {
+    "minX": 60,
+    "minZ": -10,
+    "maxX": 76,
+    "maxZ": 10
+   },
+   {
+    "minX": 6,
+    "minZ": 14,
+    "maxX": 26,
+    "maxZ": 34
+   },
+   {
+    "minX": 6,
+    "minZ": -34,
+    "maxX": 24,
+    "maxZ": -22
+   },
+   {
+    "minX": -12,
+    "minZ": 54,
+    "maxX": 12,
+    "maxZ": 72
+   },
+   {
+    "minX": -4,
+    "minZ": -50,
+    "maxX": -3,
+    "maxZ": -20
+   }
+  ],
+  "holes": [
+   {
+    "minX": 11,
+    "minZ": -53,
+    "maxX": 25,
+    "maxZ": -39
+   }
+  ]
+ },
+ "meta": {
+  "name": "Break Zones",
+  "created": "2026-12-18",
+  "authors": [
+   {
+    "name": "Sonnet 5.5"
+   }
+  ]
+ }
+}

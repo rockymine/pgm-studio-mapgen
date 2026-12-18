@@ -274,6 +274,10 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/whitecliff_cistern` | `freeform/lib/boards/whitecliff-cistern` | `freeform/lib/boards/whitecliff-cistern` |
 | `mixed/aerie` | `opus5-aerie` | `specs/archive/opus5-aerie` |
 | `mixed/alderquay` | `opus5b-alderquay` | `specs/opus5b-alderquay` |
+| `mixed/break_base` | `break-base` | `specs/break-base` |
+| `mixed/break_looks` | `break-looks` | `specs/break-looks` |
+| `mixed/break_play` | `break-play` | `specs/break-play` |
+| `mixed/break_zones` | `break-zones` | `specs/break-zones` |
 | `mixed/frostholm` | `sonnet55c-frostholm` | `specs/sonnet55c-frostholm` |
 | `mixed/gc_map_hybrid` | `gc-map-hybrid` | `specs/gc-map-hybrid` |
 | `mixed/highgarth_fell` | `sonnet5b-highgarth-fell` | `specs/sonnet5b-highgarth-fell` |
