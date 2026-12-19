@@ -244,6 +244,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/sonnet_holdfast` | `sonnet-holdfast` | `specs/archive/sonnet-holdfast` |
 | `dtcm/spinebreak` | `spinebreak` | — |
 | `dtcm/stratum` | `freeform/lib/boards/stratum` | `freeform/lib/boards/stratum` |
+| `dtcm/sundergill` | `opus55j-sundergill` | `specs/opus55j-sundergill` |
 | `dtcm/sunk_chancel` | `haiku-chancel` | `specs/archive/haiku-chancel` |
 | `dtcm/swallet_dale` | `opus5-swallet-dale` | `specs/archive/opus5-swallet-dale` |
 | `dtcm/tallow_kilnrow` | `tallow-kilnrow` | `specs/archive/tallow-kilnrow` |
@@ -252,6 +253,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/tamarisk_wash` | `freeform/lib/boards/tamarisk-wash` | `freeform/lib/boards/tamarisk-wash` |
 | `dtcm/tanglecleft` | `sonnet55-tanglecleft` | `specs/sonnet55-tanglecleft` |
 | `dtcm/tarnfell` | `opus5-tarnfell` | `specs/archive/opus5-tarnfell` |
+| `dtcm/tessera` | `opus55j-tessera` | `specs/opus55j-tessera` |
 | `dtcm/tiefkreuz` | `opus5-tiefkreuz` | `specs/archive/opus5-tiefkreuz` |
 | `dtcm/turbary_cut` | `sonnet5b-turbary-cut` | `specs/sonnet5b-turbary-cut` |
 | `dtcm/twingill` | `opus55-twingill` | `specs/opus55-twingill` |
