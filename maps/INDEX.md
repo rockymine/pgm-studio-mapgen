@@ -167,6 +167,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/firnline` | `firnline` | `specs/archive/firnline` |
 | `dtcm/frostholm` | `freeform/lib/boards/frostholm` | `freeform/lib/boards/frostholm` |
 | `dtcm/gantry_quarter_works` | `sonnet-gantry` | `specs/archive/sonnet-gantry` |
+| `dtcm/gauntfell` | `opus55j-gauntfell` | `specs/opus55j-gauntfell` |
 | `dtcm/gc_hollowcrown` | `gc-hollowcrown` | `specs/gc-hollowcrown` |
 | `dtcm/gc_interchange` | `gc-interchange` | `specs/gc-interchange` |
 | `dtcm/gc_ironhold` | `gc-ironhold` | `specs/gc-ironhold` |
