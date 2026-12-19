@@ -1,0 +1,293 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 72,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 64,
+    "y": 0,
+    "z": -64
+   },
+   "protection": [
+    {
+     "minX": 55,
+     "minZ": -73,
+     "maxX": 73,
+     "maxZ": -55
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "north"
+    },
+    {
+     "edge": "west"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        60,
+        -68
+       ],
+       [
+        68,
+        -60
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     }
+    ]
+   },
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": -64,
+    "y": 0,
+    "z": 64
+   },
+   "protection": [
+    {
+     "minX": -73,
+     "minZ": 55,
+     "maxX": -55,
+     "maxZ": 73
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "west"
+    },
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -68,
+        60
+       ],
+       [
+        -60,
+        68
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     }
+    ]
+   },
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 64,
+   "z": 0
+  },
+  "yaw": 45
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [
+  {
+   "id": "wool-red",
+   "stampsOff": null,
+   "layer": "enclosure wool-hall",
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "minX": 26,
+     "minZ": -72,
+     "maxX": 34,
+     "maxZ": -64
+    }
+   ],
+   "spawn": {
+    "x": 30,
+    "y": 0,
+    "z": -68
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue",
+   "stampsOff": null,
+   "layer": "enclosure wool-hall",
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": true,
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "minX": -72,
+     "minZ": 26,
+     "maxX": -64,
+     "maxZ": 34
+    }
+   ],
+   "spawn": {
+    "x": -68,
+    "y": 0,
+    "z": 30
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  }
+ ],
+ "destroyables": [],
+ "cores": [
+  {
+   "id": "core-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Terrace Core",
+   "anchor": {
+    "x": 70.5,
+    "y": 0,
+    "z": -19.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 3,
+   "leak": 5,
+   "box": null,
+   "digDepth": 3
+  },
+  {
+   "id": "core-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Terrace Core",
+   "anchor": {
+    "x": -20,
+    "y": 0,
+    "z": 71
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 3,
+   "leak": 5,
+   "box": null,
+   "digDepth": 3
+  }
+ ],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw",
+  "dtc"
+ ],
+ "meta": {
+  "name": "Brandholt",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}
