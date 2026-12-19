@@ -1,0 +1,115 @@
+{
+ "verdict": "approved",
+ "area": [
+  -80,
+  -80,
+  80,
+  80
+ ],
+ "places": [
+  {
+   "id": "spawn",
+   "name": "The spawn",
+   "shape": "point",
+   "points": [
+    [
+     60.5,
+     -63.5,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "flag-hall",
+   "name": "The terrace the flag stands on",
+   "shape": "polygon",
+   "kind": "hall",
+   "floor": 15,
+   "points": [
+    [
+     34,
+     -68
+    ],
+    [
+     48,
+     -68
+    ],
+    [
+     48,
+     -56
+    ],
+    [
+     34,
+     -56
+    ]
+   ]
+  },
+  {
+   "id": "watch-room",
+   "name": "A lookout room over the bay",
+   "shape": "rectangle",
+   "kind": "room",
+   "floor": 12,
+   "points": [
+    [
+     56,
+     -30
+    ],
+    [
+     62,
+     -24
+    ]
+   ]
+  },
+  {
+   "id": "front-lane",
+   "name": "The lane from the quarry to the middle",
+   "shape": "polygon",
+   "kind": "lane",
+   "floor": 12,
+   "points": [
+    [
+     22,
+     -16
+    ],
+    [
+     24,
+     -13
+    ],
+    [
+     10,
+     -2
+    ],
+    [
+     7,
+     -5
+    ]
+   ]
+  },
+  {
+   "id": "terrace-stair",
+   "name": "The stair up the coast terrace",
+   "shape": "polygon",
+   "kind": "stair",
+   "floor": 12,
+   "points": [
+    [
+     58,
+     28
+    ],
+    [
+     71,
+     28
+    ],
+    [
+     71,
+     32
+    ],
+    [
+     58,
+     32
+    ]
+   ]
+  }
+ ]
+}

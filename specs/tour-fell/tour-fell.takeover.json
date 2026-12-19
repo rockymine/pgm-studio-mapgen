@@ -1,0 +1,196 @@
+{
+ "takeOver": [
+  {
+   "place": "spawn-flat",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "north-shelf",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "south-dell",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "forecourt",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "hamlet",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "dell-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "front-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "shelf-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "back-crest",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 0.5
+  }
+ ],
+ "edits": [
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/dell-road",
+   "body": {
+    "id": "dell-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ],
+      "shelf": true
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/front-road",
+   "body": {
+    "id": "front-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ],
+      "shelf": true
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/shelf-road",
+   "body": {
+    "id": "shelf-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ],
+      "shelf": true
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/hamlet",
+   "body": {
+    "id": "hamlet",
+    "relief_scope": "hold"
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/land/vertices/6",
+   "body": {
+    "x": -106,
+    "z": 0
+   }
+  },
+  {
+   "method": "POST",
+   "route": "sketch/shapes/land/vertices",
+   "body": {
+    "after": 8
+   }
+  },
+  {
+   "method": "POST",
+   "route": "sketch/shapes/land/bend",
+   "body": {
+    "edges": [
+     10
+    ],
+    "side": "out",
+    "wander": 2.5,
+    "step": 6,
+    "seed": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -41,
+    "y": 0,
+    "z": 0
+   },
+   "protection": [
+    {
+     "minX": -46,
+     "minZ": -5,
+     "maxX": -36,
+     "maxZ": 5
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 39,
+    "y": 0,
+    "z": 0
+   },
+   "protection": [
+    {
+     "minX": 34,
+     "minZ": -5,
+     "maxX": 44,
+     "maxZ": 5
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 36,
+   "z": -46
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [
+   {
+    "points": [
+     [
+      -12,
+      -12
+     ],
+     [
+      12,
+      -12
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      -12,
+      12
+     ]
+    ],
+    "id": "ring-build",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": "only",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": 40,
+ "killPoints": 1,
+ "timeLimit": {
+  "duration": "10m",
+  "result": "score"
+ },
+ "respawn": {
+  "delay": "5s",
+  "auto": false,
+  "spectate": true
+ },
+ "lives": null,
+ "rage": null,
+ "killHeight": 2,
+ "modes": null,
+ "gamemodes": [],
+ "meta": {
+  "name": "Tour Arena",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

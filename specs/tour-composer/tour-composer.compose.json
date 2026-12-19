@@ -1,0 +1,9 @@
+{
+ "players": 12,
+ "teams": 2,
+ "symmetry": "rot_180",
+ "cell": 4,
+ "seed": 24,
+ "composerVersion": "sketch-gated-1",
+ "schema": 1
+}
