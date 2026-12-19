@@ -1030,6 +1030,20 @@ block textures are in the project's `map-wave/<slug>/` folder.
 |---|---|---|---|
 | `opus55j-gauntfell` | dtm | Opus 5.5 | **A fell side a half under a mirror: a high crest along the north edge, the North Monument on a shelf under it reached by two banked roads, one from the spawn and one from the forecourt, the South Monument in a dell low on the south side under a tilted terrace and a lofted knoll, the spawn on a flat between them, and a cavern under the north shoulder joined by tunnels to the front road and to the forecourt.** The land is one polygon whose fifteen knots state its heights; six flats, four roads and two crests come from the places; five modifiers add only the roll, a pond, the cavern and its tunnels. About 216 × 112. **18 250 walked · 476 scrambled · 84 barrier**, 34.7% dead, 20 props placed and 1 declined, export 200. |
 
+### Opus 5.5 — seven tour boards that together state every studio feature (2026-12-19)
+
+**Seven boards built on a local studio so that a coverage run walks every part of the studio once, never written to the deployed one.** `specs/tour-suite/features.py` lists 214 features read off the studio's own word sets and schema (every symmetry mode, game mode, shape kind, solid, modifier, place kind, house, enclosure, prop, fluid, paint pattern) and finds each in a board's documents: 214 of 214 are stated. `specs/tour-suite/drive-all.py` drives the seven in order with `--override`, keeps going past a failure, and took 48 s for all seven. They are built for coverage, so their play is not tuned.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `tour-composer` | ctw | Opus 5.5 | **A composed board (seed 24, rot_180, 12 players) taken over and restated: one wool room turned into an enclosure hall, extra shapes of every sketch kind, eleven paint patterns, houses, strokes, clouds, a chest, an iron cube, a wall and a water lane.** 87 features, 35 only here. **5 956 walked · 180 scrambled · 82 barrier**, 10.2% dead, 28 props placed and 4 declined, export 200 with override. |
+| `tour-crossing` | cp | Opus 5.5 | **Four teams under rot_90 round a held centre circle, a floating lasso corner on a sky layer and an obelisk thing over two layers; a king point and four corner points.** 59 features. **8 899 walked · 373 scrambled · 0 barrier**, 30.5% dead, 20 props placed, export 200 with override. |
+| `tour-fell` | dtm | Opus 5.5 | **A jungle fell under mirror_x laid from approved places, with every terrain modifier from noise to chamber, tube and boulder tunnels and a shaft, the jungle tree set, a two-wing house, a stream, a pool and a lava basin, four monuments.** 60 features, 33 only here. **17 962 walked · 530 scrambled · 316 barrier**, 32.7% dead, 33 props placed and 4 declined, export 200 with override. |
+| `tour-scarp` | dtc | Opus 5.5 | **A mirror_z plateau with a mesa, a framed knoll, a core shelf and an enclosed gallery with entries and openings, under ridge, spire, scarp, canyon, river, road, butte and crater modifiers.** 61 features. **20 087 walked · 2 411 scrambled · 2 396 barrier**, 50.5% dead, 15 props placed and 5 declined, export 200 with override. |
+| `tour-diagonal` | ctf | Opus 5.5 | **A mirror_d1 board with three diagonal isles, coast, gully, lump, shatter, profile and warp modifiers, four boulder forms, team flags and a neutral flag.** 50 features. **20 656 walked · 604 scrambled · 694 barrier**, 19.6% dead, 17 props placed, export 200 with override. |
+| `tour-solids` | scorebox + blitz + rage | Opus 5.5 | **A mirror_d2 board made only of solids (boxes, cylinders, a tilted ramp, a sunk glass sphere, a turned monolith) with score boxes, lives, shops and keepers, and team zones.** 46 features. **5 198 walked · 56 scrambled · 564 barrier**, 32.8% dead, export 200 with override. |
+| `tour-arena` | tdm | Opus 5.5 | **An island with no symmetry, a sunk ring, a causeway with sides, an east rise and a schematic well, for the kill score and the build area rules.** 37 features. **6 324 walked · 36 scrambled · 150 barrier**, 52.8% dead, 8 props placed, export 200 with override. |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named
@@ -1051,6 +1065,7 @@ here so `tools/boards-check.py` can tell them from a board nobody wrote up.
 | `probe-snowfield-1` | a biome probe world: snowfield, tint read back off the chunk's biome byte |
 | `probe-snowfield-2` | a biome probe world: snowfield, tint read back off the chunk's biome byte |
 | `rockymine-probe` | the author's own probe spec |
+| `tour-suite` | the shared helpers, feature list and drive-all script of the seven tour boards |
 | `terrain-lab` | the helper the terrain study's lab boards share: plots along a walkway, edge points, lofts, crests and lobed massifs |
 | `paint-ashfield` | the author's probe board (`specs/archive/rockymine-probe`) painted as an ash field by one painter in the texturing probe, its monuments centred across their cages |
 | `paint-badlands` | the author's probe board (`specs/archive/rockymine-probe`) painted as badlands by one painter in the texturing probe, its monuments centred across their cages |

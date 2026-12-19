@@ -1,0 +1,277 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 60,
+    "y": 0,
+    "z": -64
+   },
+   "protection": [
+    {
+     "minX": 55,
+     "minZ": -69,
+     "maxX": 65,
+     "maxZ": -59
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": -64,
+    "y": 0,
+    "z": 60
+   },
+   "protection": [
+    {
+     "minX": -69,
+     "minZ": 55,
+     "maxX": -59,
+     "maxZ": 65
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 44,
+   "z": 0
+  },
+  "yaw": 45
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [
+   {
+    "points": [
+     [
+      -66,
+      -62
+     ],
+     [
+      -62,
+      -66
+     ],
+     [
+      66,
+      62
+     ],
+     [
+      62,
+      66
+     ]
+    ],
+    "id": "diagonal-band",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": "void",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [],
+ "controlPoints": null,
+ "flags": [
+  {
+   "name": "Red Flag",
+   "team": "red",
+   "posts": [
+    {
+     "layer": null,
+     "name": "Terrace",
+     "at": {
+      "x": 41.5,
+      "y": 16,
+      "z": -61.5
+     },
+     "yaw": null,
+     "bannerBox": null
+    },
+    {
+     "layer": null,
+     "name": "Corner",
+     "at": {
+      "x": 66.5,
+      "y": 13,
+      "z": -71.5
+     },
+     "yaw": null,
+     "bannerBox": null
+    }
+   ],
+   "carrier": "absorption",
+   "recoverTime": "30s",
+   "net": {
+    "minX": 39,
+    "minY": 16,
+    "minZ": -64,
+    "maxX": 44,
+    "maxY": 19,
+    "maxZ": -59
+   },
+   "capture": "home"
+  },
+  {
+   "name": "Blue Flag",
+   "team": "blue",
+   "posts": [
+    {
+     "layer": null,
+     "name": "Terrace",
+     "at": {
+      "x": -61.5,
+      "y": 16,
+      "z": 41.5
+     },
+     "yaw": null,
+     "bannerBox": null
+    },
+    {
+     "layer": null,
+     "name": "Corner",
+     "at": {
+      "x": -71.5,
+      "y": 13,
+      "z": 66.5
+     },
+     "yaw": null,
+     "bannerBox": null
+    }
+   ],
+   "carrier": "absorption",
+   "recoverTime": "30s",
+   "net": {
+    "minX": -64,
+    "minY": 16,
+    "minZ": 39,
+    "maxX": -59,
+    "maxY": 19,
+    "maxZ": 44
+   },
+   "capture": "home"
+  },
+  {
+   "name": "North-West Flag",
+   "team": "",
+   "color": "white",
+   "posts": [
+    {
+     "layer": null,
+     "name": "North-West Isle",
+     "at": {
+      "x": -33.5,
+      "y": 13,
+      "z": -33.5
+     },
+     "yaw": null,
+     "bannerBox": null
+    }
+   ],
+   "pointsRate": 1,
+   "carrier": "boost",
+   "carrierHearts": 6,
+   "capture": "anytime"
+  },
+  {
+   "name": "South-East Flag",
+   "team": "",
+   "color": "yellow",
+   "posts": [
+    {
+     "layer": null,
+     "name": "South-East Isle",
+     "at": {
+      "x": 34.5,
+      "y": 13,
+      "z": 34.5
+     },
+     "yaw": null,
+     "bannerBox": null
+    }
+   ],
+   "pointsRate": 1,
+   "carrier": "lowered",
+   "carrierHearts": 4,
+   "capture": "anytime"
+  }
+ ],
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": 5,
+ "killPoints": null,
+ "timeLimit": {
+  "duration": "20m",
+  "result": "objectives"
+ },
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [],
+ "meta": {
+  "name": "Tour Diagonal",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

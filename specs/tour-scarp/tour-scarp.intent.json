@@ -1,0 +1,208 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": -89
+   },
+   "protection": [
+    {
+     "minX": -5,
+     "minZ": -94,
+     "maxX": 5,
+     "maxZ": -84
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": 89
+   },
+   "protection": [
+    {
+     "minX": -5,
+     "minZ": 84,
+     "maxX": 5,
+     "maxZ": 94
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 52,
+   "z": 0
+  },
+  "yaw": 90
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [
+   {
+    "points": [
+     [
+      -60,
+      -12
+     ],
+     [
+      60,
+      -12
+     ],
+     [
+      60,
+      12
+     ],
+     [
+      -60,
+      12
+     ]
+    ],
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": "void",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [
+  {
+   "id": "core-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Red Core",
+   "anchor": {
+    "x": -39.5,
+    "y": 0,
+    "z": -65.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": true,
+   "float": 6,
+   "leak": 6,
+   "box": null,
+   "digDepth": 1
+  },
+  {
+   "id": "core-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Blue Core",
+   "anchor": {
+    "x": -40,
+    "y": 0,
+    "z": 65
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": true,
+   "float": 6,
+   "leak": 6,
+   "box": null,
+   "digDepth": 1
+  }
+ ],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": [
+  {
+   "after": "10m",
+   "material": "gold_block",
+   "name": "Gold Core"
+  }
+ ],
+ "gamemodes": [
+  "dtc"
+ ],
+ "meta": {
+  "name": "Tour Scarp",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

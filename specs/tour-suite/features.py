@@ -221,7 +221,7 @@ FEATURES = [
     ("layer", "underside (floating landmass)", layer_field("underside")),
     ("layer", "seat ground", layer_field("seat", "ground")),
     ("layer", "thing layer", layer_field("thing")),
-    *[("thing kind", k, thing_kind(k)) for k in ("schematic", "structure", "prop")],
+    *[("thing kind", k, thing_kind(k)) for k in ("schematic", "shape")],
     ("group", "group that does not mirror", lambda d: any(g.get("mirrors") is False
                                                           for layer in d.get("layout", {}).get("layers", [])
                                                           for g in (layer.get("layout") or {}).get("groups", []))),

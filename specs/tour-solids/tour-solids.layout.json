@@ -1,0 +1,777 @@
+{
+ "setup": {
+  "mirror_mode": "mirror_d2",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  },
+  "bbox": {
+   "min_x": -72,
+   "max_x": 72,
+   "min_z": -72,
+   "max_z": 72
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "spawn-court",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -64,
+      "min_z": -64,
+      "max_x": -24,
+      "max_z": -24,
+      "floor": 0,
+      "height": 10,
+      "theme": "deck",
+      "relief_scope": "hold"
+     },
+     {
+      "id": "side-court",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -24,
+      "min_z": -60,
+      "max_x": 16,
+      "max_z": -36,
+      "floor": 0,
+      "height": 10,
+      "theme": "deck",
+      "relief_scope": "hold"
+     },
+     {
+      "id": "side-lane",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -4,
+        -36
+       ],
+       [
+        -4,
+        -14
+       ]
+      ],
+      "radius": 2,
+      "floor": 0,
+      "height": 10,
+      "relief_scope": "hold",
+      "theme": "mid",
+      "stroke_ends": "round"
+     },
+     {
+      "id": "drum-0",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": -60,
+      "center_z": -60,
+      "radius": 3,
+      "floor": 10,
+      "height": 8,
+      "material": {
+       "kind": "solid",
+       "id": 155,
+       "data": 2
+      }
+     },
+     {
+      "id": "drum-1",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": -28,
+      "center_z": -60,
+      "radius": 3,
+      "floor": 10,
+      "height": 8,
+      "material": {
+       "kind": "solid",
+       "id": 155,
+       "data": 2
+      }
+     },
+     {
+      "id": "drum-2",
+      "type": "cylinder",
+      "operation": "add",
+      "center_x": -60,
+      "center_z": -28,
+      "radius": 3,
+      "floor": 10,
+      "height": 8,
+      "material": {
+       "kind": "solid",
+       "id": 155,
+       "data": 2
+      }
+     },
+     {
+      "id": "balcony",
+      "type": "box",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -40,
+      "max_x": -30,
+      "max_z": -30,
+      "floor": 10,
+      "height": 4,
+      "material": {
+       "kind": "solid",
+       "id": 43,
+       "data": 8
+      }
+     },
+     {
+      "id": "balcony-ramp",
+      "type": "box",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -52,
+      "max_x": -36,
+      "max_z": -40,
+      "floor": 10,
+      "height": 1,
+      "tilt": 18,
+      "material": {
+       "kind": "solid",
+       "id": 155,
+       "data": 1
+      }
+     },
+     {
+      "id": "glass-dome",
+      "type": "sphere",
+      "operation": "add",
+      "center_x": 4,
+      "center_z": -48,
+      "radius": 6,
+      "floor": 10,
+      "sunk": 3,
+      "material": {
+       "kind": "solid",
+       "id": 95,
+       "data": 0
+      }
+     },
+     {
+      "id": "mid-diamond",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 10,
+      "vertices": [
+       [
+        0,
+        -16
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        0,
+        16
+       ],
+       [
+        -16,
+        0
+       ]
+      ],
+      "theme": "mid",
+      "relief_scope": "hold"
+     },
+     {
+      "id": "monolith",
+      "type": "box",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": -2,
+      "max_x": 2,
+      "max_z": 2,
+      "floor": 10,
+      "height": 10,
+      "turn": 45,
+      "sunk": 1,
+      "material": {
+       "kind": "solid",
+       "id": 155,
+       "data": 0
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "red",
+      "name": "Red half",
+      "mirrors": true,
+      "shapeIds": [
+       "spawn-court",
+       "side-court",
+       "side-lane",
+       "drum-0",
+       "drum-1",
+       "drum-2",
+       "balcony",
+       "balcony-ramp",
+       "glass-dome"
+      ]
+     },
+     {
+      "id": "middle",
+      "name": "Middle",
+      "mirrors": false,
+      "shapeIds": [
+       "mid-diamond",
+       "monolith"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "themes": {
+  "deck": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "void",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 155,
+     "data": 2
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 155,
+     "data": 0
+    },
+    "angle": 45,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "banded",
+    "axis": "depth",
+    "stack": {
+     "ending": "hold",
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 43,
+        "data": 8
+       },
+       "thickness": 40
+      }
+     ]
+    }
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 155,
+         "data": 1
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 43,
+         "data": 8
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "teamTint",
+         "blockId": 159,
+         "neutral": {
+          "kind": "solid",
+          "id": 155,
+          "data": 0
+         }
+        },
+        "thickness": 40
+       }
+      ]
+     }
+    }
+   }
+  },
+  "mid": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "void",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 155,
+     "data": 2
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 155,
+     "data": 0
+    },
+    "angle": 45,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "banded",
+    "axis": "depth",
+    "stack": {
+     "ending": "hold",
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 43,
+        "data": 8
+       },
+       "thickness": 40
+      }
+     ]
+    }
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "checker",
+     "size": 2,
+     "even": {
+      "kind": "solid",
+      "id": 155,
+      "data": 0
+     },
+     "odd": {
+      "kind": "solid",
+      "id": 43,
+      "data": 8
+     }
+    }
+   }
+  }
+ },
+ "mapTheme": "deck",
+ "paint": [],
+ "rooms": {},
+ "modifiers": [],
+ "roomStyles": {
+  "spawn": {
+   "foundation": {
+    "plate": {
+     "stack": {
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        },
+        "thickness": 1
+       }
+      ],
+      "ending": "hold"
+     },
+     "extent": 1
+    },
+    "surface": {
+     "field": {
+      "kind": "cell",
+      "seed": 337,
+      "cellSize": 3,
+      "jitter": 1,
+      "warp": 1,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 6
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       }
+      ],
+      "rise": 0
+     },
+     "border": null,
+     "borderWidth": 1,
+     "inlay": null,
+     "inlayInset": 2,
+     "isPlain": false
+    },
+    "footing": null
+   },
+   "roof": {
+    "form": "gable",
+    "pitch": 3,
+    "slab": 126,
+    "slabData": 1,
+    "stair": -1,
+    "wear": 0,
+    "overhang": 1,
+    "ridgeCap": true,
+    "hole": false,
+    "body": {
+     "kind": "solid",
+     "id": 5,
+     "data": 1
+    },
+    "verge": {
+     "kind": "solid",
+     "id": 5,
+     "data": 5
+    },
+    "gable": {
+     "kind": "solid",
+     "id": 155,
+     "data": 0
+    },
+    "gableWindows": {
+     "form": "pane",
+     "block": 102,
+     "hostBlock": -1,
+     "hostData": 0,
+     "data": 0,
+     "sill": 1,
+     "width": 1,
+     "height": 2,
+     "spacing": 3
+    }
+   },
+   "wall": {
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "noise",
+        "seed": 12,
+        "scale": 2,
+        "octaves": 1,
+        "stops": [
+         {
+          "kind": "solid",
+          "id": 4,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         }
+        ],
+        "rise": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 3
+      },
+      {
+       "material": {
+        "kind": "laidLog",
+        "id": 17,
+        "data": 1
+       },
+       "thickness": 1
+      }
+     ],
+     "ending": "hold"
+    },
+    "extent": 5
+   },
+   "post": {
+    "kind": "solid",
+    "id": 17,
+    "data": 1
+   },
+   "head": null,
+   "windows": {
+    "form": "pane",
+    "block": 102,
+    "hostBlock": -1,
+    "hostData": 0,
+    "data": 0,
+    "sill": 2,
+    "width": 1,
+    "height": 2,
+    "spacing": 2
+   },
+   "storeys": [
+    {
+     "clear": 4,
+     "wall": {
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "noise",
+          "seed": 12,
+          "scale": 2,
+          "octaves": 1,
+          "stops": [
+           {
+            "kind": "solid",
+            "id": 4,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 0
+           }
+          ],
+          "rise": 0
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 155,
+          "data": 0
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "laidLog",
+          "id": 17,
+          "data": 1
+         },
+         "thickness": 1
+        }
+       ],
+       "ending": "hold"
+      },
+      "extent": 4
+     },
+     "post": {
+      "kind": "solid",
+      "id": 17,
+      "data": 1
+     },
+     "head": null,
+     "windows": {
+      "form": "pane",
+      "block": 102,
+      "hostBlock": -1,
+      "hostData": 0,
+      "data": 0,
+      "sill": 2,
+      "width": 1,
+      "height": 2,
+      "spacing": 2
+     },
+     "surface": {
+      "field": {
+       "kind": "cell",
+       "seed": 337,
+       "cellSize": 3,
+       "jitter": 1,
+       "warp": 1,
+       "palette": [
+        {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        },
+        {
+         "kind": "solid",
+         "id": 1,
+         "data": 6
+        },
+        {
+         "kind": "solid",
+         "id": 1,
+         "data": 5
+        },
+        {
+         "kind": "solid",
+         "id": 1,
+         "data": 0
+        }
+       ],
+       "rise": 0
+      },
+      "border": null,
+      "borderWidth": 1,
+      "inlay": null,
+      "inlayInset": 2,
+      "isPlain": false
+     },
+     "deck": null,
+     "headroom": 4
+    },
+    {
+     "clear": 4,
+     "wall": {
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 155,
+          "data": 0
+         },
+         "thickness": 4
+        }
+       ],
+       "ending": "hold"
+      },
+      "extent": 4
+     },
+     "post": {
+      "kind": "solid",
+      "id": 17,
+      "data": 1
+     },
+     "head": null,
+     "windows": {
+      "form": "pane",
+      "block": 102,
+      "hostBlock": -1,
+      "hostData": 0,
+      "data": 0,
+      "sill": 1,
+      "width": 1,
+      "height": 2,
+      "spacing": 2
+     },
+     "surface": {
+      "field": null,
+      "border": null,
+      "borderWidth": 1,
+      "inlay": null,
+      "inlayInset": 2,
+      "isPlain": true
+     },
+     "deck": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     },
+     "headroom": 4
+    }
+   ],
+   "porch": null,
+   "front": null,
+   "beams": {
+    "block": 17,
+    "data": 1,
+    "reach": 1,
+    "any": true
+   },
+   "doorway": {
+    "door": "air",
+    "head": {
+     "form": "arched",
+     "block": 134,
+     "fill": "upperSlab",
+     "fillBlock": 126,
+     "fillData": 1
+    },
+    "width": null,
+    "height": 3
+   }
+  },
+  "wool": null
+ },
+ "dressing": {
+  "styles": {},
+  "props": []
+ },
+ "biome": {
+  "kind": "solid",
+  "id": 1
+ }
+}

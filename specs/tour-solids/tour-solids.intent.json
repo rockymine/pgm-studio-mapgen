@@ -1,0 +1,347 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 20,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -49,
+    "y": 0,
+    "z": -49
+   },
+   "protection": [
+    {
+     "minX": -54,
+     "minZ": -54,
+     "maxX": -44,
+     "maxZ": -44
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": [
+    {
+     "x": -46,
+     "z": -46
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 49,
+    "y": 0,
+    "z": 49
+   },
+   "protection": [
+    {
+     "minX": 44,
+     "minZ": 44,
+     "maxX": 54,
+     "maxZ": 54
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 40,
+   "z": 0
+  },
+  "yaw": 135
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [],
+  "holes": [],
+  "mode": "never",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": [
+  {
+   "team": "red",
+   "box": {
+    "minX": 42,
+    "minY": 11,
+    "minZ": 2,
+    "maxX": 46,
+    "maxY": 14,
+    "maxZ": 6
+   },
+   "points": 1,
+   "home": true
+  },
+  {
+   "team": "blue",
+   "box": {
+    "minX": -6,
+    "minY": 11,
+    "minZ": -46,
+    "maxX": -2,
+    "maxY": 14,
+    "maxZ": -42
+   },
+   "points": 1,
+   "home": true
+  }
+ ],
+ "zones": [
+  {
+   "id": "red-court",
+   "area": [
+    {
+     "minX": -64,
+     "minZ": -64,
+     "maxX": -52,
+     "maxZ": -52
+    }
+   ],
+   "team": "red",
+   "enter": "team",
+   "enterMessage": "Only red may enter its court",
+   "place": false,
+   "break": false
+  },
+  {
+   "id": "blue-court",
+   "area": [
+    {
+     "minX": 52,
+     "minZ": 52,
+     "maxX": 64,
+     "maxZ": 64
+    }
+   ],
+   "team": "blue",
+   "enter": "team",
+   "enterMessage": "Only blue may enter its court",
+   "place": false,
+   "break": false
+  },
+  {
+   "id": "tower-tops",
+   "area": [
+    {
+     "minX": -63,
+     "minZ": -63,
+     "maxX": -57,
+     "maxZ": -57
+    },
+    {
+     "minX": 57,
+     "minZ": 57,
+     "maxX": 63,
+     "maxZ": 63
+    }
+   ],
+   "team": "",
+   "enter": "nobody",
+   "enterMessage": "The tower tops are closed"
+  },
+  {
+   "id": "mid-calm",
+   "area": [
+    {
+     "minX": -3,
+     "minZ": -3,
+     "maxX": 3,
+     "maxZ": 3
+    }
+   ],
+   "team": "",
+   "enter": "anyone",
+   "harm": false
+  }
+ ],
+ "shops": [
+  {
+   "id": "red-armoury",
+   "name": "Armoury",
+   "categories": [
+    {
+     "id": "arms",
+     "material": "iron_sword",
+     "name": "Arms",
+     "items": [
+      {
+       "material": "iron_sword",
+       "amount": 1,
+       "name": "Sword",
+       "payments": [
+        {
+         "price": 4,
+         "currency": "gold_ingot"
+        }
+       ]
+      },
+      {
+       "material": "wool",
+       "amount": 16,
+       "name": "Wool",
+       "teamColor": true,
+       "payments": [
+        {
+         "price": 1,
+         "currency": "gold_ingot"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "keeper": {
+    "name": "Red Quartermaster",
+    "mob": "villager",
+    "at": {
+     "x": -44.5,
+     "y": 11,
+     "z": -56.5
+    },
+    "yaw": 0
+   }
+  },
+  {
+   "id": "blue-armoury",
+   "name": "Armoury",
+   "categories": [
+    {
+     "id": "arms",
+     "material": "iron_sword",
+     "name": "Arms",
+     "items": [
+      {
+       "material": "iron_sword",
+       "amount": 1,
+       "name": "Sword",
+       "payments": [
+        {
+         "price": 4,
+         "currency": "gold_ingot"
+        }
+       ]
+      },
+      {
+       "material": "wool",
+       "amount": 16,
+       "name": "Wool",
+       "teamColor": true,
+       "payments": [
+        {
+         "price": 1,
+         "currency": "gold_ingot"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "keeper": {
+    "name": "Blue Quartermaster",
+    "mob": "villager",
+    "at": {
+     "x": 56.5,
+     "y": 11,
+     "z": 44.5
+    },
+    "yaw": 90
+   }
+  }
+ ],
+ "spawners": [
+  {
+   "id": "mid-gold",
+   "at": {
+    "x": 0,
+    "y": 20,
+    "z": 6
+   },
+   "reach": 6,
+   "protect": 3,
+   "delay": "20s",
+   "maxEntities": 4,
+   "drops": [
+    {
+     "material": "gold_ingot",
+     "amount": 2
+    }
+   ],
+   "pad": "gold_block"
+  }
+ ],
+ "scoreLimit": 10,
+ "killPoints": null,
+ "timeLimit": {
+  "duration": "12m",
+  "result": "tie"
+ },
+ "respawn": {
+  "delay": "3s",
+  "auto": true,
+  "spectate": false
+ },
+ "lives": 3,
+ "rage": true,
+ "killHeight": 0,
+ "modes": null,
+ "gamemodes": [],
+ "meta": {
+  "name": "Tour Solids",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

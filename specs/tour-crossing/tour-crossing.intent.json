@@ -1,0 +1,505 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  },
+  {
+   "id": "green",
+   "name": "Green",
+   "color": "green"
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow",
+   "color": "yellow"
+  }
+ ],
+ "maxPlayers": 40,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": -75
+   },
+   "protection": [
+    {
+     "minX": -5,
+     "minZ": -79,
+     "maxX": 5,
+     "maxZ": -70
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 75,
+    "y": 0,
+    "z": 0
+   },
+   "protection": [
+    {
+     "minX": 70,
+     "minZ": -5,
+     "maxX": 79,
+     "maxZ": 5
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-green",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 2,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "green",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": 75
+   },
+   "protection": [
+    {
+     "minX": -5,
+     "minZ": 70,
+     "maxX": 5,
+     "maxZ": 79
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-yellow",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 3,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "yellow",
+   "point": {
+    "x": -75,
+    "y": 0,
+    "z": 0
+   },
+   "protection": [
+    {
+     "minX": -79,
+     "minZ": -5,
+     "maxX": -70,
+     "maxZ": 5
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 50,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 64,
+  "areas": [
+   {
+    "points": [
+     [
+      -8,
+      -44
+     ],
+     [
+      8,
+      -44
+     ],
+     [
+      8,
+      -13
+     ],
+     [
+      -8,
+      -13
+     ]
+    ],
+    "id": "build-1",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      13,
+      -8
+     ],
+     [
+      44,
+      -8
+     ],
+     [
+      44,
+      8
+     ],
+     [
+      13,
+      8
+     ]
+    ],
+    "id": "build-2",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      -8,
+      13
+     ],
+     [
+      8,
+      13
+     ],
+     [
+      8,
+      44
+     ],
+     [
+      -8,
+      44
+     ]
+    ],
+    "id": "build-3",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      -44,
+      -8
+     ],
+     [
+      -13,
+      -8
+     ],
+     [
+      -13,
+      8
+     ],
+     [
+      -44,
+      8
+     ]
+    ],
+    "id": "build-4",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      12,
+      -48
+     ],
+     [
+      32,
+      -48
+     ],
+     [
+      32,
+      -30
+     ],
+     [
+      12,
+      -30
+     ]
+    ],
+    "id": "build-5",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      30,
+      12
+     ],
+     [
+      48,
+      12
+     ],
+     [
+      48,
+      32
+     ],
+     [
+      30,
+      32
+     ]
+    ],
+    "id": "build-6",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      -32,
+      30
+     ],
+     [
+      -12,
+      30
+     ],
+     [
+      -12,
+      48
+     ],
+     [
+      -32,
+      48
+     ]
+    ],
+    "id": "build-7",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      -48,
+      -32
+     ],
+     [
+      -30,
+      -32
+     ],
+     [
+      -30,
+      -12
+     ],
+     [
+      -48,
+      -12
+     ]
+    ],
+    "id": "build-8",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": "void",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [],
+ "controlPoints": [
+  {
+   "id": "point-1",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "controlPoint"
+   },
+   "name": "King",
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "size": 7,
+   "shape": "square",
+   "points": 1,
+   "captureTime": "20s",
+   "captureMode": "hold",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  },
+  {
+   "id": "point-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 0,
+    "kind": "controlPoint"
+   },
+   "name": "North Corner",
+   "anchor": {
+    "x": 40,
+    "y": 0,
+    "z": -40
+   },
+   "size": 7,
+   "shape": "disc",
+   "points": 1,
+   "captureTime": "5s",
+   "captureMode": "touch",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  },
+  {
+   "id": "point-3",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 1,
+    "kind": "controlPoint"
+   },
+   "name": "East Corner",
+   "anchor": {
+    "x": 39,
+    "y": 0,
+    "z": 40
+   },
+   "size": 7,
+   "shape": "disc",
+   "points": 1,
+   "captureTime": "5s",
+   "captureMode": "touch",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  },
+  {
+   "id": "point-4",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 2,
+    "kind": "controlPoint"
+   },
+   "name": "South Corner",
+   "anchor": {
+    "x": -41,
+    "y": 0,
+    "z": 39
+   },
+   "size": 7,
+   "shape": "disc",
+   "points": 1,
+   "captureTime": "5s",
+   "captureMode": "touch",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  },
+  {
+   "id": "point-5",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 3,
+    "kind": "controlPoint"
+   },
+   "name": "West Corner",
+   "anchor": {
+    "x": -40,
+    "y": 0,
+    "z": -41
+   },
+   "size": 7,
+   "shape": "disc",
+   "points": 1,
+   "captureTime": "5s",
+   "captureMode": "touch",
+   "padBox": null,
+   "captureBox": null,
+   "markerBox": null
+  }
+ ],
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": 300,
+ "killPoints": null,
+ "timeLimit": {
+  "duration": "15m",
+  "result": "score"
+ },
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "koth"
+ ],
+ "meta": {
+  "name": "Tour Crossing",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

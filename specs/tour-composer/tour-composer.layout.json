@@ -15557,8 +15557,8 @@
     "id": "hub-boulder",
     "kind": "boulder",
     "seed": 505,
-    "x": -13,
-    "z": 52,
+    "x": -14,
+    "z": 44,
     "style": "block",
     "restsItsEdgeOnRoutes": true
    },
