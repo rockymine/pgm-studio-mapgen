@@ -1,0 +1,190 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 56,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn-1",
+    "image": 0
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -83.5,
+    "y": 39,
+    "z": 0.5
+   },
+   "yaw": -90,
+   "protection": [
+    {
+     "minX": -92,
+     "minZ": -10,
+     "maxX": -76,
+     "maxZ": 10
+    }
+   ],
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -89,
+        -5
+       ],
+       [
+        -80,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": -87,
+     "y": 39,
+     "z": -8
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "kind": "spawn",
+    "unit": "spawn-1",
+    "image": 1
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 83.5,
+    "y": 39,
+    "z": 0.5
+   },
+   "yaw": 90,
+   "protection": [
+    {
+     "minX": 75,
+     "minZ": -10,
+     "maxX": 91,
+     "maxZ": 10
+    }
+   ],
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        79,
+        -5
+       ],
+       [
+        88,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": 86,
+     "y": 39,
+     "z": -8
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 64,
+   "z": 0
+  },
+  "yaw": 90
+ },
+ "build": {
+  "maxHeight": 64,
+  "mode": "void",
+  "materials": [],
+  "holes": [],
+  "areas": [
+   {
+    "id": "build-1",
+    "points": [
+     [
+      -32,
+      -40
+     ],
+     [
+      32,
+      -40
+     ],
+     [
+      32,
+      40
+     ],
+     [
+      -32,
+      40
+     ]
+    ]
+   }
+  ]
+ },
+ "flags": [
+  {
+   "name": "Red Flag",
+   "team": "red",
+   "posts": [
+    {
+     "at": {
+      "x": -54.5,
+      "y": 24,
+      "z": -21.5
+     },
+     "yaw": 90
+    }
+   ]
+  }
+ ],
+ "gamemodes": [
+  "ctf"
+ ],
+ "meta": {
+  "name": "Hoarcairn",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "islandTeams": {}
+}
