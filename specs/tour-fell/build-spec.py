@@ -49,6 +49,7 @@ ROADS = {
     "shelf-road": ("Spawn up to the North shelf", [(-78, -10, 22), (-71, -18, 25), (-63, -25, 28), (-57, -29, 30)]),
 }
 
+DELL_PATH = [(-88, 22, 20), (-76, 30, 16), (-62, 38, 14)]
 CRESTS = {
     "back-crest": ("The north crest from the board's back corner", [(-98, -50, 36), (-80, -48, 37), (-62, -46, 35),
                                                                    (-44, -44, 34), (-28, -46, 28)]),
@@ -72,7 +73,7 @@ def places():
         listed.append({"id": pid, "name": name, "shape": "polyline", "kind": "crest",
                        "points": [at(x, z) + [y] for x, z, y in knots]})
     listed.append({"id": "dell-path", "name": "Footpath from the hamlet into the jungle", "shape": "polyline",
-                   "kind": "path", "points": [at(-88, 22) + [20], at(-76, 30) + [16], at(-62, 38) + [14]]})
+                   "kind": "path", "points": [at(x, z) + [y] for x, z, y in DELL_PATH]})
     return {"verdict": "approved", "area": [-110, -60, 110, 60], "places": listed}
 
 
@@ -146,6 +147,8 @@ def dressing():
         {"id": "lava-basin", "kind": "fluid", "seed": 83, "shape": "basin", "fluid": "lava", "form": "canal",
          "points": [[-91, -41], [-85, -41], [-85, -35], [-91, -35]], "depth": 2, "level": 25, "bank": cell(44, 2, NETHERRACK,
                                                                                                 COBBLE)},
+        {"id": "dell-path", "kind": "stroke", "seed": 66, "style": "worn", "coverage": 0.7, "radius": 1,
+         "points": [[x, z] for x, z, _ in DELL_PATH], "pave": TRACK},
         {"id": "ground-cover", "kind": "flora", "seed": 65,
          "points": [[-14, 20], [-14, 56], [-90, 56], [-90, 20]],
          "spec": {"coverage": 0.2, "scale": 9, "octaves": 2, "fernShare": 0.5, "flowerShare": 0.05,

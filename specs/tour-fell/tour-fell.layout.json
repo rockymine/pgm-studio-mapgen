@@ -18979,6 +18979,53 @@
     }
    },
    {
+    "id": "dell-path",
+    "kind": "stroke",
+    "seed": 66,
+    "style": "worn",
+    "coverage": 0.7,
+    "radius": 1,
+    "points": [
+     [
+      -88,
+      22
+     ],
+     [
+      -76,
+      30
+     ],
+     [
+      -62,
+      38
+     ]
+    ],
+    "pave": {
+     "kind": "cell",
+     "seed": 41,
+     "cellSize": 3,
+     "jitter": 1,
+     "warp": 1,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 13,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 1
+      },
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     ],
+     "rise": 1
+    }
+   },
+   {
     "id": "ground-cover",
     "kind": "flora",
     "seed": 65,
