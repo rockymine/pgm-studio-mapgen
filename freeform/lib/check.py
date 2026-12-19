@@ -187,7 +187,7 @@ def hold_boards(tmp, update, only):
 
 
 def prose():
-    gate = os.path.join(REPO, "..", "pgm-studio", "tools", "text-check.cs")
+    gate = os.path.join(REPO, "..", "pgm-studio", "tools", "code-check.cs")
     if not shutil.which("dotnet") or not os.path.exists(gate):
         say(False, "prose gate: needs dotnet and a pgm-studio clone beside this repository")
         return
