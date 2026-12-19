@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"DR-SITE","message":"boulder \u0027rock-2\u0027 has no ground at (-83, 10)","subjects":["rock-2"],"severity":"decline"},{"rule":"DR-TOUCH","message":"tree \u0027tree-1\u0027 would stand a block on or beside (-73, 30, -53), a block of tree \u0027tree-0\u0027","subjects":["tree-1"],"severity":"decline"}]}

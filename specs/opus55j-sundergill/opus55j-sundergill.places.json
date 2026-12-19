@@ -1,0 +1,442 @@
+{
+ "verdict": "approved",
+ "area": [
+  -120,
+  -62,
+  120,
+  62
+ ],
+ "places": [
+  {
+   "id": "spawn-isle",
+   "name": "Spawn island",
+   "shape": "polygon",
+   "points": [
+    [
+     -86,
+     -14
+    ],
+    [
+     -84,
+     0
+    ],
+    [
+     -87,
+     14
+    ],
+    [
+     -96,
+     22
+    ],
+    [
+     -108,
+     20
+    ],
+    [
+     -116,
+     8
+    ],
+    [
+     -117,
+     -6
+    ],
+    [
+     -110,
+     -18
+    ],
+    [
+     -100,
+     -24
+    ],
+    [
+     -97,
+     -38
+    ],
+    [
+     -88,
+     -39
+    ],
+    [
+     -88,
+     -28
+    ]
+   ]
+  },
+  {
+   "id": "north-isle",
+   "name": "North island, its hill holding the North Monument",
+   "shape": "polygon",
+   "points": [
+    [
+     -82,
+     -31
+    ],
+    [
+     -80,
+     -50
+    ],
+    [
+     -70,
+     -58
+    ],
+    [
+     -52,
+     -58
+    ],
+    [
+     -40,
+     -52
+    ],
+    [
+     -35,
+     -40
+    ],
+    [
+     -38,
+     -26
+    ],
+    [
+     -36,
+     -16
+    ],
+    [
+     -40,
+     -10
+    ],
+    [
+     -48,
+     -9
+    ],
+    [
+     -53,
+     -16
+    ],
+    [
+     -54,
+     -26
+    ],
+    [
+     -64,
+     -29
+    ],
+    [
+     -74,
+     -27
+    ]
+   ]
+  },
+  {
+   "id": "south-isle",
+   "name": "South island, its sunk meadow holding the South Monument",
+   "shape": "polygon",
+   "points": [
+    [
+     -80,
+     -2
+    ],
+    [
+     -70,
+     -6
+    ],
+    [
+     -60,
+     -4
+    ],
+    [
+     -50,
+     -3
+    ],
+    [
+     -49,
+     6
+    ],
+    [
+     -62,
+     10
+    ],
+    [
+     -62,
+     22
+    ],
+    [
+     -50,
+     25
+    ],
+    [
+     -38,
+     28
+    ],
+    [
+     -34,
+     40
+    ],
+    [
+     -40,
+     54
+    ],
+    [
+     -56,
+     58
+    ],
+    [
+     -72,
+     56
+    ],
+    [
+     -82,
+     46
+    ],
+    [
+     -84,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "mid-isle",
+   "name": "Mid island round the shared pit",
+   "shape": "polygon",
+   "points": [
+    [
+     0,
+     -26
+    ],
+    [
+     -14,
+     -28
+    ],
+    [
+     -26,
+     -20
+    ],
+    [
+     -31,
+     -8
+    ],
+    [
+     -30,
+     6
+    ],
+    [
+     -26,
+     20
+    ],
+    [
+     -24,
+     35
+    ],
+    [
+     -12,
+     37
+    ],
+    [
+     0,
+     33
+    ]
+   ]
+  },
+  {
+   "id": "north-monument",
+   "name": "North Monument on the hill",
+   "shape": "point",
+   "points": [
+    [
+     -62,
+     -46
+    ]
+   ]
+  },
+  {
+   "id": "south-monument",
+   "name": "South Monument in the meadow",
+   "shape": "point",
+   "points": [
+    [
+     -55,
+     43
+    ]
+   ]
+  },
+  {
+   "id": "pit-monument",
+   "name": "Pit Monument on the pit floor",
+   "shape": "point",
+   "points": [
+    [
+     -9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "spawn-spur-head",
+   "name": "Bridge head spawn-spur-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -96,
+     -37
+    ],
+    [
+     -90,
+     -31
+    ]
+   ]
+  },
+  {
+   "id": "north-west-head",
+   "name": "Bridge head north-west-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -80,
+     -37
+    ],
+    [
+     -74,
+     -31
+    ]
+   ]
+  },
+  {
+   "id": "spawn-east-head",
+   "name": "Bridge head spawn-east-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -93,
+     0
+    ],
+    [
+     -87,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "south-leg-head",
+   "name": "Bridge head south-leg-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -79,
+     0
+    ],
+    [
+     -73,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "north-leg-head",
+   "name": "Bridge head north-leg-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -44,
+     -18
+    ],
+    [
+     -38,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "mid-west-head",
+   "name": "Bridge head mid-west-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -27,
+     -18
+    ],
+    [
+     -21,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "south-east-head",
+   "name": "Bridge head south-east-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -43,
+     29
+    ],
+    [
+     -37,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "mid-south-head",
+   "name": "Bridge head mid-south-head",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -22,
+     29
+    ],
+    [
+     -16,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "north-leg-foot",
+   "name": "Bridge head north-leg-foot",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -55,
+     -18
+    ],
+    [
+     -49,
+     -12
+    ]
+   ]
+  },
+  {
+   "id": "south-leg-tip",
+   "name": "Bridge head south-leg-tip",
+   "shape": "rectangle",
+   "kind": "flat",
+   "floor": 15,
+   "points": [
+    [
+     -55,
+     -1
+    ],
+    [
+     -49,
+     5
+    ]
+   ]
+  }
+ ]
+}

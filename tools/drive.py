@@ -13,6 +13,8 @@ behind. It is run against the studio being driven, through `PGM_STUDIO_API`.
 <specdir> holds <base>.layout.json and <base>.intent.json -- the two documents the Sketch tool and Configure
 write -- and, where anything is stated on top of them, <base>.refinement.json. <base>.places.json, where
 there is one, is the map's places document (what each named place is for), sent as the source's `places`.
+<base>.takeover.json, where there is one, lays ground from those places: each place it names is taken over as a
+shape of the layout, in its order, and its edits are then made on the shapes the places became (`take_over`).
 All of them are the spec's input and are never written over. A spec with no refinement states in its intent's own meta what a
 refinement would otherwise say about it -- `authors` and `created`. <base> is the directory's own name and,
 unless --slug says otherwise, the slug the map is stored under.
@@ -358,10 +360,10 @@ PICTURE = (1280, 720)
 
 
 def stated(specdir):
-    """What a spec states: `(plan, layout, intent, refinement, places)`. A sketch spec's layout and intent are its own
+    """What a spec states: `(plan, layout, intent, refinement, places, takeover)`. A sketch spec's layout and intent are its own
     files and its plan is None; a frozen plan spec is built from the layout and intent its last import wrote
-    beside the plan, which the studio no longer compiles. The refinement and the places are None where none is
-    stated."""
+    beside the plan, which the studio no longer compiles. The refinement, the places and the take-over are None
+    where none is stated."""
     base = os.path.basename(specdir.rstrip("/"))
 
     def document(suffix):
@@ -381,7 +383,7 @@ def stated(specdir):
         raise SystemExit(f"{specdir}: needs {base}.layout.json and {base}.intent.json")
     if plan is not None:
         print("== a plan spec, built from the layout and intent its import made")
-    return plan, layout, intent, refinement, document("places")
+    return plan, layout, intent, refinement, document("places"), document("takeover")
 
 
 def build_spec(specdir):
@@ -394,6 +396,39 @@ def build_spec(specdir):
     done = subprocess.run([sys.executable, os.path.abspath(script)], cwd=specdir, env={**os.environ, "PGM_STUDIO_API": endpoint()})
     if done.returncode != 0:
         raise SystemExit(f"    {script} exited {done.returncode}: the spec was not written, so nothing is sent")
+
+
+def take_over(slug, source, takeover, dropping):
+    """The layout with the places of `takeover` laid as its ground, as the studio lays them, and the edits made
+    on top. The takeover document is `{"takeOver": [{"place", "layer"?, "group"?, "radius"?, "floor"?}],
+    "edits": [{"method", "route", "body"}]}`. Each take-over is `POST /map/{slug}/places/{place}/shape` with
+    the rest of its entry as the body, which the studio refuses unless the places are `approved`; each edit is
+    one call on a route under `/map/{slug}/`: a shape's `sides`, `anchor_heights` or `frames` by
+    `PATCH sketch/shapes/{id}`, a vertex by `PATCH sketch/shapes/{id}/vertices/{index}`, a coast by
+    `POST sketch/shapes/{id}/bend`. The source is stored first without any shape the take-over lays, so a
+    re-run lays every place again instead of being refused for a shape already drawn under its id."""
+    if (source.get("places") or {}).get("verdict") != "approved":
+        raise SystemExit("    a take-over needs the places document's verdict to be `approved`")
+    taken = {entry["place"] for entry in takeover.get("takeOver", [])}
+    ground = json.loads(json.dumps(source["layout"]))
+    for layer in ground.get("layers", []):
+        held = layer.get("layout") or {}
+        held["shapes"] = [shape for shape in held.get("shapes", []) if shape.get("id") not in taken]
+        for group in held.get("groups", []):
+            group["shapeIds"] = [sid for sid in group.get("shapeIds", []) if sid not in taken]
+    print("== the ground before its places")
+    call("PUT", f"/map/{slug}/source{'?' + dropping if dropping else ''}",
+         {**source, "layout": ground, "note": "the ground before its places"})
+    print("== the places, taken over as shapes")
+    for entry in takeover.get("takeOver", []):
+        body = {key: value for key, value in entry.items() if key != "place"}
+        call("POST", f"/map/{slug}/places/{entry['place']}/shape", body)
+    if takeover.get("edits"):
+        print("== the edits on the ground the places laid")
+    for edit in takeover.get("edits", []):
+        call(edit["method"], f"/map/{slug}/{edit['route']}", edit.get("body"))
+    _, laid = call("GET", f"/map/{slug}/sketch")
+    return laid
 
 
 def read_back(slug):
@@ -489,7 +524,7 @@ def main():
     slug = option("--slug") or base
 
     build_spec(specdir)
-    plan, layout_in, intent_in, refinement, places = stated(specdir)
+    plan, layout_in, intent_in, refinement, places, takeover = stated(specdir)
 
     # ── the map, from its source ─────────────────────────────────────────────────────────────
     # One call applies the refinement, stores the documents as one change, rasterizes the drawing, projects
@@ -504,6 +539,13 @@ def main():
     # A change the spec has not seen — a hand edit in the Sketch tool, another writer's source — refuses the
     # run 409, printed with the edit each SR1 hands over; `--after` takes it in, `--discard` drops it.
     dropping = f"discard={urllib.parse.quote(discard)}" if discard else ""
+    if takeover is not None:
+        if dry:
+            print(f"== a take-over of {len(takeover.get('takeOver', []))} place(s) and "
+                  f"{len(takeover.get('edits', []))} edit(s) is not dry-run: it stores the ground first")
+            raise SystemExit(0)
+        source["layout"] = take_over(slug, source, takeover, dropping)
+        source["after"], dropping = None, ""
     print("== what the run would change")
     _, would = call("PUT", f"/map/{slug}/source?dry=true{'&' + dropping if dropping else ''}", source)
     changed(would)

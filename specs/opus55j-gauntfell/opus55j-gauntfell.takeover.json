@@ -1,0 +1,301 @@
+{
+ "takeOver": [
+  {
+   "place": "spawn-flat",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "north-shelf",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "south-dell",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "forecourt",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "terrace",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "knoll",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side"
+  },
+  {
+   "place": "dell-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "front-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "fell-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "shelf-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 2
+  },
+  {
+   "place": "back-crest",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 0.5
+  },
+  {
+   "place": "south-rim",
+   "floor": 0,
+   "layer": "ground",
+   "group": "red-side",
+   "radius": 0.5
+  }
+ ],
+ "edits": [
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/dell-road",
+   "body": {
+    "id": "dell-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/front-road",
+   "body": {
+    "id": "front-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/fell-road",
+   "body": {
+    "id": "fell-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/shelf-road",
+   "body": {
+    "id": "shelf-road",
+    "theme": "track",
+    "stroke_seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       2,
+       5
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       6
+      ],
+      "rise": [
+       1,
+       4
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/terrace",
+   "body": {
+    "id": "terrace",
+    "anchor_heights": [
+     18,
+     15,
+     15,
+     18
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/knoll",
+   "body": {
+    "id": "knoll",
+    "anchor_heights": [
+     17,
+     17,
+     17,
+     17
+    ],
+    "frames": [
+     [
+      [
+       -31.5,
+       22.5,
+       19
+      ],
+      [
+       -26.5,
+       22.5,
+       19
+      ],
+      [
+       -26.5,
+       27.5,
+       19
+      ],
+      [
+       -31.5,
+       27.5,
+       19
+      ]
+     ],
+     [
+      [
+       -29.5,
+       24.5,
+       22
+      ],
+      [
+       -28.5,
+       24.5,
+       22
+      ],
+      [
+       -28.5,
+       25.5,
+       22
+      ],
+      [
+       -29.5,
+       25.5,
+       22
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/land/vertices/6",
+   "body": {
+    "x": -106,
+    "z": 0
+   }
+  },
+  {
+   "method": "POST",
+   "route": "sketch/shapes/land/bend",
+   "body": {
+    "edges": [
+     9
+    ],
+    "side": "out",
+    "wander": 2.5,
+    "step": 6,
+    "seed": 5
+   }
+  }
+ ]
+}
