@@ -1,0 +1,317 @@
+{
+ "verdict": "approved",
+ "area": [
+  -110,
+  -60,
+  110,
+  60
+ ],
+ "places": [
+  {
+   "id": "spawn",
+   "name": "The spawn",
+   "shape": "point",
+   "points": [
+    [
+     -81.5,
+     0.5,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "north-monument",
+   "name": "North Monument",
+   "shape": "point",
+   "points": [
+    [
+     -49.5,
+     -29.5,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "south-monument",
+   "name": "South Monument",
+   "shape": "point",
+   "points": [
+    [
+     -47.5,
+     33.5,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "spawn-flat",
+   "name": "Spawn flat",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 22,
+   "points": [
+    [
+     -90,
+     -9
+    ],
+    [
+     -73,
+     -9
+    ],
+    [
+     -73,
+     10
+    ],
+    [
+     -90,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "north-shelf",
+   "name": "North Monument shelf",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 30,
+   "points": [
+    [
+     -56,
+     -36
+    ],
+    [
+     -43,
+     -36
+    ],
+    [
+     -43,
+     -23
+    ],
+    [
+     -56,
+     -23
+    ]
+   ]
+  },
+  {
+   "id": "south-dell",
+   "name": "South Monument dell",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 13,
+   "points": [
+    [
+     -54,
+     27
+    ],
+    [
+     -41,
+     27
+    ],
+    [
+     -41,
+     40
+    ],
+    [
+     -54,
+     40
+    ]
+   ]
+  },
+  {
+   "id": "forecourt",
+   "name": "Forecourt at the front",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 18,
+   "points": [
+    [
+     -26,
+     -8
+    ],
+    [
+     -13,
+     -8
+    ],
+    [
+     -13,
+     9
+    ],
+    [
+     -26,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "hamlet",
+   "name": "Hamlet behind the spawn",
+   "shape": "polygon",
+   "kind": "flat",
+   "floor": 21,
+   "points": [
+    [
+     -99,
+     12
+    ],
+    [
+     -85,
+     12
+    ],
+    [
+     -85,
+     25
+    ],
+    [
+     -99,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "dell-road",
+   "name": "Spawn down to the dell",
+   "shape": "polyline",
+   "kind": "road",
+   "points": [
+    [
+     -79.5,
+     10.5,
+     22
+    ],
+    [
+     -71.5,
+     15.5,
+     19
+    ],
+    [
+     -62.5,
+     20.5,
+     16
+    ],
+    [
+     -54.5,
+     25.5,
+     14
+    ],
+    [
+     -50.5,
+     29.5,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "front-road",
+   "name": "Spawn out to the forecourt",
+   "shape": "polyline",
+   "kind": "road",
+   "points": [
+    [
+     -73.5,
+     -1.5,
+     22
+    ],
+    [
+     -59.5,
+     -3.5,
+     21
+    ],
+    [
+     -43.5,
+     -2.5,
+     19
+    ],
+    [
+     -26.5,
+     0.5,
+     18
+    ]
+   ]
+  },
+  {
+   "id": "shelf-road",
+   "name": "Spawn up to the North shelf",
+   "shape": "polyline",
+   "kind": "road",
+   "points": [
+    [
+     -77.5,
+     -9.5,
+     22
+    ],
+    [
+     -70.5,
+     -17.5,
+     25
+    ],
+    [
+     -62.5,
+     -24.5,
+     28
+    ],
+    [
+     -56.5,
+     -28.5,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "back-crest",
+   "name": "The north crest from the board's back corner",
+   "shape": "polyline",
+   "kind": "crest",
+   "points": [
+    [
+     -97.5,
+     -49.5,
+     36
+    ],
+    [
+     -79.5,
+     -47.5,
+     37
+    ],
+    [
+     -61.5,
+     -45.5,
+     35
+    ],
+    [
+     -43.5,
+     -43.5,
+     34
+    ],
+    [
+     -27.5,
+     -45.5,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "dell-path",
+   "name": "Footpath from the hamlet into the jungle",
+   "shape": "polyline",
+   "kind": "path",
+   "points": [
+    [
+     -87.5,
+     22.5,
+     20
+    ],
+    [
+     -75.5,
+     30.5,
+     16
+    ],
+    [
+     -61.5,
+     38.5,
+     14
+    ]
+   ]
+  }
+ ]
+}

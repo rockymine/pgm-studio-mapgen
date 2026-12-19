@@ -1,0 +1,1068 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "0",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 24,
+    "y": 9,
+    "z": 62
+   },
+   "protection": [
+    {
+     "minX": 20,
+     "minZ": 56,
+     "maxX": 28,
+     "maxZ": 68
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        21,
+        57
+       ],
+       [
+        27,
+        63
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     },
+     {
+      "corners": [
+       [
+        22,
+        64
+       ],
+       [
+        26,
+        67
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     }
+    ],
+    "style": {
+     "foundation": {
+      "plate": {
+       "stack": {
+        "bands": [
+         {
+          "material": {
+           "kind": "solid",
+           "id": 5,
+           "data": 1
+          },
+          "thickness": 1
+         }
+        ],
+        "ending": "hold"
+       },
+       "extent": 2
+      },
+      "surface": {
+       "field": null,
+       "border": null,
+       "borderWidth": 1,
+       "inlay": null,
+       "inlayInset": 2,
+       "isPlain": true
+      },
+      "footing": null
+     },
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "slab": -1,
+      "slabData": 0,
+      "stair": 134,
+      "wear": 0,
+      "overhang": 1,
+      "ridgeCap": true,
+      "hole": false,
+      "body": {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      },
+      "verge": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      },
+      "gable": {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      },
+      "gableWindows": {
+       "form": "open",
+       "block": 102,
+       "hostBlock": -1,
+       "hostData": 0,
+       "data": 0,
+       "sill": 2,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "wall": {
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "noise",
+          "seed": 23063,
+          "scale": 2,
+          "octaves": 1,
+          "stops": [
+           {
+            "kind": "solid",
+            "id": 4,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           }
+          ],
+          "rise": 2
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "checker",
+          "size": 1,
+          "even": {
+           "kind": "solid",
+           "id": 1,
+           "data": 0
+          },
+          "odd": {
+           "kind": "solid",
+           "id": 1,
+           "data": 6
+          }
+         },
+         "thickness": 3
+        }
+       ],
+       "ending": "hold"
+      },
+      "extent": 5
+     },
+     "post": {
+      "kind": "solid",
+      "id": 17,
+      "data": 1
+     },
+     "head": null,
+     "windows": {
+      "form": "arched",
+      "block": 109,
+      "hostBlock": -1,
+      "hostData": 0,
+      "data": 0,
+      "sill": 3,
+      "width": 2,
+      "height": 2,
+      "spacing": 3
+     },
+     "storeys": [],
+     "porch": null,
+     "front": null,
+     "beams": {
+      "block": -1,
+      "data": 0,
+      "reach": 1,
+      "any": false
+     },
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "block": 109,
+       "fill": "upperSlab",
+       "fillBlock": 44,
+       "fillData": 5
+      },
+      "width": null,
+      "height": 3
+     }
+    }
+   },
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "0",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": -24,
+    "y": 9,
+    "z": -62
+   },
+   "protection": [
+    {
+     "minX": -28,
+     "minZ": -68,
+     "maxX": -20,
+     "maxZ": -56
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -28,
+        -64
+       ],
+       [
+        -22,
+        -58
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     },
+     {
+      "corners": [
+       [
+        -27,
+        -68
+       ],
+       [
+        -23,
+        -65
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     }
+    ],
+    "style": {
+     "foundation": {
+      "plate": {
+       "stack": {
+        "bands": [
+         {
+          "material": {
+           "kind": "solid",
+           "id": 5,
+           "data": 1
+          },
+          "thickness": 1
+         }
+        ],
+        "ending": "hold"
+       },
+       "extent": 2
+      },
+      "surface": {
+       "field": null,
+       "border": null,
+       "borderWidth": 1,
+       "inlay": null,
+       "inlayInset": 2,
+       "isPlain": true
+      },
+      "footing": null
+     },
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "slab": -1,
+      "slabData": 0,
+      "stair": 134,
+      "wear": 0,
+      "overhang": 1,
+      "ridgeCap": true,
+      "hole": false,
+      "body": {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      },
+      "verge": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      },
+      "gable": {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      },
+      "gableWindows": {
+       "form": "open",
+       "block": 102,
+       "hostBlock": -1,
+       "hostData": 0,
+       "data": 0,
+       "sill": 2,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "wall": {
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "noise",
+          "seed": 23063,
+          "scale": 2,
+          "octaves": 1,
+          "stops": [
+           {
+            "kind": "solid",
+            "id": 4,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           }
+          ],
+          "rise": 2
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "checker",
+          "size": 1,
+          "even": {
+           "kind": "solid",
+           "id": 1,
+           "data": 0
+          },
+          "odd": {
+           "kind": "solid",
+           "id": 1,
+           "data": 6
+          }
+         },
+         "thickness": 3
+        }
+       ],
+       "ending": "hold"
+      },
+      "extent": 5
+     },
+     "post": {
+      "kind": "solid",
+      "id": 17,
+      "data": 1
+     },
+     "head": null,
+     "windows": {
+      "form": "arched",
+      "block": 109,
+      "hostBlock": -1,
+      "hostData": 0,
+      "data": 0,
+      "sill": 3,
+      "width": 2,
+      "height": 2,
+      "spacing": 3
+     },
+     "storeys": [],
+     "porch": null,
+     "front": null,
+     "beams": {
+      "block": -1,
+      "data": 0,
+      "reach": 1,
+      "any": false
+     },
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "block": 109,
+       "fill": "upperSlab",
+       "fillBlock": 44,
+       "fillData": 5
+      },
+      "width": null,
+      "height": 3
+     }
+    }
+   },
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 24,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 40,
+  "areas": [
+   {
+    "points": [
+     [
+      -12,
+      -20
+     ],
+     [
+      12,
+      -20
+     ],
+     [
+      12,
+      20
+     ],
+     [
+      -12,
+      20
+     ]
+    ],
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [
+   {
+    "minX": -2,
+    "minZ": -2,
+    "maxX": 2,
+    "maxZ": 2
+   }
+  ],
+  "mode": "void",
+  "materials": []
+ },
+ "waterLanes": {
+  "rects": [
+   {
+    "points": [
+     [
+      -4,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      -4,
+      20
+     ]
+    ],
+    "id": "water-lane-1",
+    "stampsOff": null
+   },
+   {
+    "points": [
+     [
+      -4,
+      -20
+     ],
+     [
+      4,
+      -20
+     ],
+     [
+      4,
+      -8
+     ],
+     [
+      -4,
+      -8
+     ]
+    ],
+    "id": "water-lane-2",
+    "stampsOff": null
+   }
+  ]
+ },
+ "wools": [
+  {
+   "id": "wool-red-red",
+   "stampsOff": null,
+   "layer": "enclosure wool-a-9",
+   "stamp": {
+    "unit": "0",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "red",
+   "protection": [
+    {
+     "minX": -16,
+     "minZ": 96,
+     "maxX": -4,
+     "maxZ": 104
+    }
+   ],
+   "spawn": {
+    "x": -10,
+    "y": 9,
+    "z": 100
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "north",
+     "x": -10,
+     "z": 96
+    }
+   ]
+  },
+  {
+   "id": "wool-red-orange",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "minX": -40,
+     "minZ": 44,
+     "maxX": -28,
+     "maxZ": 52
+    }
+   ],
+   "spawn": {
+    "x": -34,
+    "y": 9,
+    "z": 48
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-blue",
+   "stampsOff": null,
+   "layer": "enclosure wool-a-9",
+   "stamp": {
+    "unit": "0",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "blue",
+   "protection": [
+    {
+     "minX": 4,
+     "minZ": -104,
+     "maxX": 16,
+     "maxZ": -96
+    }
+   ],
+   "spawn": {
+    "x": 10,
+    "y": 9,
+    "z": -100
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "south",
+     "x": 10,
+     "z": -96
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "minX": 28,
+     "minZ": -52,
+     "maxX": 40,
+     "maxZ": -44
+    }
+   ],
+   "spawn": {
+    "x": 34,
+    "y": 9,
+    "z": -48
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ]
+  }
+ ],
+ "destroyables": null,
+ "cores": null,
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw"
+ ],
+ "meta": {
+  "name": "Tour Composer",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {
+  "1": "red",
+  "2": "blue",
+  "3": "neutral"
+ },
+ "structures": {
+  "redstoneLines": [
+   {
+    "x1": -16,
+    "z1": 96,
+    "x2": -5,
+    "z2": 96,
+    "stamp": {
+     "unit": "0",
+     "image": 0,
+     "kind": "redstoneLine"
+    },
+    "layer": null
+   },
+   {
+    "x1": 4,
+    "z1": -97,
+    "x2": 15,
+    "z2": -97,
+    "stamp": {
+     "unit": "0",
+     "image": 1,
+     "kind": "redstoneLine"
+    },
+    "layer": null
+   },
+   {
+    "x1": -40,
+    "z1": 51,
+    "x2": -29,
+    "z2": 51,
+    "stamp": {
+     "unit": "1",
+     "image": 0,
+     "kind": "redstoneLine"
+    },
+    "layer": null
+   },
+   {
+    "x1": 28,
+    "z1": -52,
+    "x2": 39,
+    "z2": -52,
+    "stamp": {
+     "unit": "1",
+     "image": 1,
+     "kind": "redstoneLine"
+    },
+    "layer": null
+   }
+  ],
+  "ironCubes": [
+   {
+    "minX": 21,
+    "minZ": 57,
+    "renew": true,
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "ironCube"
+    },
+    "id": "iron-1",
+    "layer": null
+   },
+   {
+    "minX": -24,
+    "minZ": -60,
+    "renew": true,
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "ironCube"
+    },
+    "id": "iron-2",
+    "layer": null
+   }
+  ],
+  "walls": [
+   {
+    "points": [
+     [
+      -16,
+      84
+     ],
+     [
+      -4,
+      84
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "unit": "0",
+     "image": 0,
+     "kind": "wall"
+    },
+    "id": "wall-1",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      4,
+      -84
+     ],
+     [
+      16,
+      -84
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "unit": "0",
+     "image": 1,
+     "kind": "wall"
+    },
+    "id": "wall-2",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      -20,
+      56
+     ],
+     [
+      -20,
+      68
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "unit": "1",
+     "image": 0,
+     "kind": "wall"
+    },
+    "id": "wall-3",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      20,
+      -68
+     ],
+     [
+      20,
+      -56
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "unit": "1",
+     "image": 1,
+     "kind": "wall"
+    },
+    "id": "wall-4",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      -24,
+      56
+     ],
+     [
+      -24,
+      62
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "wall"
+    },
+    "id": "wall-5",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      24,
+      -56
+     ],
+     [
+      24,
+      -62
+     ]
+    ],
+    "topY": 11,
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "wall"
+    },
+    "id": "wall-6",
+    "stampsOff": null,
+    "layer": null
+   }
+  ],
+  "chests": [
+   {
+    "x": -12,
+    "z": 82,
+    "facing": "north",
+    "stamp": {
+     "unit": "0-0",
+     "image": 0,
+     "kind": "chest"
+    },
+    "id": "chest-1",
+    "layer": null
+   },
+   {
+    "x": -8,
+    "z": 82,
+    "facing": "north",
+    "stamp": {
+     "unit": "0-1",
+     "image": 0,
+     "kind": "chest"
+    },
+    "id": "chest-2",
+    "layer": null
+   },
+   {
+    "x": 8,
+    "z": -83,
+    "facing": "south",
+    "stamp": {
+     "unit": "0-0",
+     "image": 1,
+     "kind": "chest"
+    },
+    "id": "chest-3",
+    "layer": null
+   },
+   {
+    "x": 12,
+    "z": -83,
+    "facing": "south",
+    "stamp": {
+     "unit": "0-1",
+     "image": 1,
+     "kind": "chest"
+    },
+    "id": "chest-4",
+    "layer": null
+   },
+   {
+    "x": -19,
+    "z": 60,
+    "facing": "east",
+    "stamp": {
+     "unit": "1-0",
+     "image": 0,
+     "kind": "chest"
+    },
+    "id": "chest-5",
+    "layer": null
+   },
+   {
+    "x": -19,
+    "z": 64,
+    "facing": "east",
+    "stamp": {
+     "unit": "1-1",
+     "image": 0,
+     "kind": "chest"
+    },
+    "id": "chest-6",
+    "layer": null
+   },
+   {
+    "x": 18,
+    "z": -64,
+    "facing": "west",
+    "stamp": {
+     "unit": "1-0",
+     "image": 1,
+     "kind": "chest"
+    },
+    "id": "chest-7",
+    "layer": null
+   },
+   {
+    "x": 18,
+    "z": -60,
+    "facing": "west",
+    "stamp": {
+     "unit": "1-1",
+     "image": 1,
+     "kind": "chest"
+    },
+    "id": "chest-8",
+    "layer": null
+   },
+   {
+    "x": -6,
+    "z": 82,
+    "facing": "north",
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "chest"
+    },
+    "id": "chest-9",
+    "layer": null
+   },
+   {
+    "x": 5,
+    "z": -83,
+    "facing": "south",
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "chest"
+    },
+    "id": "chest-10",
+    "layer": null
+   }
+  ],
+  "isEmpty": false
+ }
+}
