@@ -1,0 +1,415 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 36,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": -78
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": -84,
+     "maxX": 7,
+     "maxZ": -72
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -4,
+        -81
+       ],
+       [
+        3,
+        -75
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     }
+    ],
+    "style": null
+   },
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": 78
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": 72,
+     "maxX": 7,
+     "maxZ": 84
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -4,
+        74
+       ],
+       [
+        3,
+        80
+       ]
+      ],
+      "spec": {
+       "storeysHigh": 0,
+       "form": null,
+       "pitch": 0,
+       "roofSlab": null,
+       "ridge": null,
+       "projects": false
+      }
+     }
+    ],
+    "style": null
+   },
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 40,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 40,
+  "areas": [
+   {
+    "points": [
+     [
+      -56,
+      -36
+     ],
+     [
+      56,
+      -36
+     ],
+     [
+      56,
+      36
+     ],
+     [
+      -56,
+      36
+     ]
+    ],
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": "void",
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [
+  {
+   "id": "wool-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "minX": 36,
+     "minZ": -95,
+     "maxX": 44,
+     "maxZ": -87
+    }
+   ],
+   "spawn": {
+    "x": 40,
+    "y": 0,
+    "z": -91
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "minX": -44,
+     "minZ": 87,
+     "maxX": -36,
+     "maxZ": 95
+    }
+   ],
+   "spawn": {
+    "x": -41,
+    "y": 0,
+    "z": 90
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  }
+ ],
+ "destroyables": [
+  {
+   "id": "destroyable-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "destroyable"
+   },
+   "owner": "red",
+   "name": "Shelf Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": 25.5,
+    "y": 0,
+    "z": -38.5
+   },
+   "float": 4,
+   "box": null
+  },
+  {
+   "id": "destroyable-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "destroyable"
+   },
+   "owner": "blue",
+   "name": "Shelf Monument",
+   "style": "pillar-3",
+   "size": null,
+   "core": null,
+   "materials": "obsidian",
+   "repairable": false,
+   "seal": false,
+   "grounded": false,
+   "anchor": {
+    "x": -27,
+    "y": 0,
+    "z": 38
+   },
+   "float": 4,
+   "box": null
+  }
+ ],
+ "cores": [
+  {
+   "id": "core-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Court Core",
+   "anchor": {
+    "x": -21.5,
+    "y": 0,
+    "z": -36.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Court Core",
+   "anchor": {
+    "x": 21,
+    "y": 0,
+    "z": 36
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  }
+ ],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw",
+  "dtm",
+  "dtc"
+ ],
+ "meta": {
+  "name": "Saltreach",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": {
+  "redstoneLines": [],
+  "ironCubes": [],
+  "walls": [
+   {
+    "points": [
+     [
+      24,
+      -74
+     ],
+     [
+      44,
+      -74
+     ]
+    ],
+    "topY": 2,
+    "stamp": {
+     "unit": "added-1",
+     "image": 0,
+     "kind": "wall"
+    },
+    "id": "wall-1",
+    "stampsOff": null,
+    "layer": null
+   },
+   {
+    "points": [
+     [
+      -24,
+      74
+     ],
+     [
+      -44,
+      74
+     ]
+    ],
+    "topY": 2,
+    "stamp": {
+     "unit": "added-1",
+     "image": 1,
+     "kind": "wall"
+    },
+    "id": "wall-2",
+    "stampsOff": null,
+    "layer": null
+   }
+  ],
+  "chests": [],
+  "isEmpty": false
+ }
+}
