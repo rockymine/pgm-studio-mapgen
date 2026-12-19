@@ -15,6 +15,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `arcade/pillar_dash` | `freeform/lib/boards/pillardash` | `freeform/lib/boards/pillardash` |
 | `arcade/strata_run` | `freeform/lib/boards/stratarun` | `freeform/lib/boards/stratarun` |
 | `blitz/spark` | `freeform/lib/boards/spark` | `freeform/lib/boards/spark` |
+| `ctf/hoarcairn` | `opus55r-hoarcairn` | `specs/opus55r-hoarcairn` |
 | `ctf/tarrow_cleft` | `sonnet55-tarrow-cleft` | `specs/sonnet55-tarrow-cleft` |
 | `ctw/blastworks` | `freeform/lib/boards/blastworks` | `freeform/lib/boards/blastworks` |
 | `ctw/brassmoor_works` | `freeform/lib/boards/brassmoor-works` | `freeform/lib/boards/brassmoor-works` |
@@ -268,6 +269,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/whitegape` | `opus5-whitegape` | `specs/opus5-whitegape` |
 | `dtcm/whitstone_weald` | `whitstone-weald` | `specs/whitstone-weald` |
 | `dtcm/winterfold` | `haiku-winterfold` | `specs/archive/haiku-winterfold` |
+| `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound` |
 | `dtm/map-snow-r8` | `map-snow-r8` | `specs/map-snow-r8` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |
 | `kotf/riad` | `freeform/lib/boards/riad` | `freeform/lib/boards/riad` |
@@ -285,6 +287,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/whitecliff_cistern` | `freeform/lib/boards/whitecliff-cistern` | `freeform/lib/boards/whitecliff-cistern` |
 | `mixed/aerie` | `opus5-aerie` | `specs/archive/opus5-aerie` |
 | `mixed/alderquay` | `opus5b-alderquay` | `specs/opus5b-alderquay` |
+| `mixed/brandholt` | `opus55r-brandholt` | `specs/opus55r-brandholt` |
 | `mixed/break_base` | `break-base` | `specs/break-base` |
 | `mixed/break_looks` | `break-looks` | `specs/break-looks` |
 | `mixed/break_play` | `break-play` | `specs/break-play` |
@@ -312,6 +315,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `mixed/probe_snowfield_1` | `probe-snowfield-1` | `specs/archive/probe-snowfield-1` |
 | `mixed/probe_snowfield_2` | `probe-snowfield-2` | `specs/archive/probe-snowfield-2` |
 | `mixed/saltgate` | `freeform/lib/boards/saltgate` | `freeform/lib/boards/saltgate` |
+| `mixed/saltreach` | `opus55r-saltreach` | `specs/opus55r-saltreach` |
 | `mixed/sandreach` | `freeform/lib/boards/sandreach` | `freeform/lib/boards/sandreach` |
 | `mixed/tallowfleet` | `opus5-tallowfleet` | `specs/opus5-tallowfleet` |
 | `other/bridges` | `freeform/lib/examples/bridges` | `freeform/lib/examples/bridges` |
@@ -352,6 +356,3 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `tdm/tarn_fell` | `tarn-fell` | `specs/tarn-fell` |
 | `tdm/vinewatch_ruins` | `freeform/lib/boards/vinewatch-ruins` | `freeform/lib/boards/vinewatch-ruins` |
 | `tdm/wend_water` | `wend-water` | `specs/wend-water` |
-| `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound`
-
-`dtm/ashwick_sound` exported only with `--override`: the studio refuses it with EX1 (the islands are joined by build area only).
