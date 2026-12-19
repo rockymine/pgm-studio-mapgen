@@ -1,0 +1,1319 @@
+{
+ "setup": {
+  "mirror_mode": "mirror_x",
+  "center": {
+   "cx": 0,
+   "cz": 0
+  },
+  "bbox": {
+   "min_x": -120,
+   "max_x": 120,
+   "min_z": -60,
+   "max_z": 60
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "spawn-deck",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -112,
+      "min_z": -16,
+      "max_x": -96,
+      "max_z": 16,
+      "floor": 0,
+      "height": 20,
+      "theme": "spawn-floor"
+     },
+     {
+      "id": "spawn-stair",
+      "type": "polygon",
+      "operation": "add",
+      "height_mode": "level",
+      "floor": 0,
+      "vertices": [
+       [
+        -96,
+        -8
+       ],
+       [
+        -90,
+        -8
+       ],
+       [
+        -90,
+        8
+       ],
+       [
+        -96,
+        8
+       ]
+      ],
+      "anchor_heights": [
+       20,
+       14,
+       14,
+       20
+      ],
+      "theme": "stair"
+     },
+     {
+      "id": "spine",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -90,
+      "min_z": -8,
+      "max_x": -48,
+      "max_z": 8,
+      "floor": 0,
+      "height": 14,
+      "theme": "spine-floor"
+     },
+     {
+      "id": "forecourt",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -48,
+      "min_z": -16,
+      "max_x": -40,
+      "max_z": 16,
+      "floor": 0,
+      "height": 14,
+      "theme": "spine-floor"
+     },
+     {
+      "id": "mid",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": -16,
+      "max_x": 0,
+      "max_z": 16,
+      "floor": 0,
+      "height": 12,
+      "theme": "mid-floor"
+     },
+     {
+      "id": "north-causeway",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -68,
+      "min_z": -16,
+      "max_x": -60,
+      "max_z": -8,
+      "floor": 0,
+      "height": 14,
+      "theme": "spine-floor"
+     },
+     {
+      "id": "north-stair",
+      "type": "polygon",
+      "operation": "add",
+      "height_mode": "level",
+      "floor": 0,
+      "vertices": [
+       [
+        -68,
+        -24
+       ],
+       [
+        -60,
+        -24
+       ],
+       [
+        -60,
+        -16
+       ],
+       [
+        -68,
+        -16
+       ]
+      ],
+      "anchor_heights": [
+       18,
+       18,
+       14,
+       14
+      ],
+      "theme": "stair"
+     },
+     {
+      "id": "north-court",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -76,
+      "min_z": -48,
+      "max_x": -52,
+      "max_z": -24,
+      "floor": 0,
+      "height": 18,
+      "theme": "court-floor"
+     },
+     {
+      "id": "south-causeway",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -68,
+      "min_z": 8,
+      "max_x": -60,
+      "max_z": 16,
+      "floor": 0,
+      "height": 14,
+      "theme": "spine-floor"
+     },
+     {
+      "id": "south-stair",
+      "type": "polygon",
+      "operation": "add",
+      "height_mode": "level",
+      "floor": 0,
+      "vertices": [
+       [
+        -68,
+        16
+       ],
+       [
+        -60,
+        16
+       ],
+       [
+        -60,
+        24
+       ],
+       [
+        -68,
+        24
+       ]
+      ],
+      "anchor_heights": [
+       14,
+       14,
+       18,
+       18
+      ],
+      "theme": "stair"
+     },
+     {
+      "id": "south-court",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -76,
+      "min_z": 24,
+      "max_x": -52,
+      "max_z": 48,
+      "floor": 0,
+      "height": 18,
+      "theme": "court-floor"
+     },
+     {
+      "id": "spawn-red",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -108,
+      "min_z": -6,
+      "max_x": -100,
+      "max_z": 6,
+      "role": "spawn",
+      "color": "red"
+     },
+     {
+      "id": "spawn-red-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": -107,
+      "min_z": -5,
+      "max_x": -101,
+      "max_z": 5,
+      "role": "building",
+      "color": "red"
+     },
+     {
+      "id": "spawn-blue",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 100,
+      "min_z": -6,
+      "max_x": 108,
+      "max_z": 6,
+      "role": "spawn",
+      "color": "blue"
+     },
+     {
+      "id": "spawn-blue-building",
+      "type": "rectangle",
+      "operation": "add",
+      "override": false,
+      "keepClear": false,
+      "min_x": 101,
+      "min_z": -5,
+      "max_x": 107,
+      "max_z": 5,
+      "role": "building",
+      "color": "blue"
+     }
+    ],
+    "groups": [
+     {
+      "id": "red-side",
+      "name": "Red side",
+      "mirrors": true,
+      "shapeIds": [
+       "spawn-deck",
+       "spawn-stair",
+       "spine",
+       "forecourt",
+       "mid",
+       "north-causeway",
+       "north-stair",
+       "north-court",
+       "south-causeway",
+       "south-stair",
+       "south-court"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pavilion-piers",
+   "name": "pavilion piers",
+   "base_y": 0,
+   "thing": "pavilion-piers",
+   "layout": {
+    "shapes": [
+     {
+      "id": "pavilion-piers-0",
+      "type": "box",
+      "operation": "add",
+      "min_x": -110,
+      "min_z": -10,
+      "max_x": -108,
+      "max_z": -8,
+      "floor": 20,
+      "height": 6,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "pavilion-piers-1",
+      "type": "box",
+      "operation": "add",
+      "min_x": -110,
+      "min_z": 8,
+      "max_x": -108,
+      "max_z": 10,
+      "floor": 20,
+      "height": 6,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "pavilion-piers-2",
+      "type": "box",
+      "operation": "add",
+      "min_x": -100,
+      "min_z": -10,
+      "max_x": -98,
+      "max_z": -8,
+      "floor": 20,
+      "height": 6,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "pavilion-piers-3",
+      "type": "box",
+      "operation": "add",
+      "min_x": -100,
+      "min_z": 8,
+      "max_x": -98,
+      "max_z": 10,
+      "floor": 20,
+      "height": 6,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     }
+    ],
+    "groups": [
+     {
+      "id": "pavilion-piers-body",
+      "name": "pavilion-piers",
+      "mirrors": true,
+      "shapeIds": [
+       "pavilion-piers-0",
+       "pavilion-piers-1",
+       "pavilion-piers-2",
+       "pavilion-piers-3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pavilion-roof",
+   "name": "pavilion roof",
+   "base_y": 0,
+   "thing": "pavilion-roof",
+   "layout": {
+    "shapes": [
+     {
+      "id": "pavilion-roof-0",
+      "type": "box",
+      "operation": "add",
+      "min_x": -111,
+      "min_z": -11,
+      "max_x": -97,
+      "max_z": 11,
+      "floor": 26,
+      "height": 1,
+      "theme": "roof",
+      "relief_scope": "hold",
+      "keepClear": true
+     }
+    ],
+    "groups": [
+     {
+      "id": "pavilion-roof-body",
+      "name": "pavilion-roof",
+      "mirrors": true,
+      "shapeIds": [
+       "pavilion-roof-0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "colonnade",
+   "name": "colonnade",
+   "base_y": 0,
+   "thing": "colonnade",
+   "layout": {
+    "shapes": [
+     {
+      "id": "colonnade-0",
+      "type": "box",
+      "operation": "add",
+      "min_x": -88,
+      "min_z": -8,
+      "max_x": -87,
+      "max_z": -7,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-1",
+      "type": "box",
+      "operation": "add",
+      "min_x": -88,
+      "min_z": 7,
+      "max_x": -87,
+      "max_z": 8,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-2",
+      "type": "box",
+      "operation": "add",
+      "min_x": -80,
+      "min_z": -8,
+      "max_x": -79,
+      "max_z": -7,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-3",
+      "type": "box",
+      "operation": "add",
+      "min_x": -80,
+      "min_z": 7,
+      "max_x": -79,
+      "max_z": 8,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-4",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": -8,
+      "max_x": -71,
+      "max_z": -7,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-5",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": 7,
+      "max_x": -71,
+      "max_z": 8,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-6",
+      "type": "box",
+      "operation": "add",
+      "min_x": -64,
+      "min_z": -8,
+      "max_x": -63,
+      "max_z": -7,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-7",
+      "type": "box",
+      "operation": "add",
+      "min_x": -64,
+      "min_z": 7,
+      "max_x": -63,
+      "max_z": 8,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-8",
+      "type": "box",
+      "operation": "add",
+      "min_x": -56,
+      "min_z": -8,
+      "max_x": -55,
+      "max_z": -7,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "colonnade-9",
+      "type": "box",
+      "operation": "add",
+      "min_x": -56,
+      "min_z": 7,
+      "max_x": -55,
+      "max_z": 8,
+      "floor": 14,
+      "height": 4,
+      "theme": "pillar",
+      "relief_scope": "hold",
+      "keepClear": true
+     }
+    ],
+    "groups": [
+     {
+      "id": "colonnade-body",
+      "name": "colonnade",
+      "mirrors": true,
+      "shapeIds": [
+       "colonnade-0",
+       "colonnade-1",
+       "colonnade-2",
+       "colonnade-3",
+       "colonnade-4",
+       "colonnade-5",
+       "colonnade-6",
+       "colonnade-7",
+       "colonnade-8",
+       "colonnade-9"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "court-walls",
+   "name": "court walls",
+   "base_y": 0,
+   "thing": "court-walls",
+   "layout": {
+    "shapes": [
+     {
+      "id": "court-walls-0",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": -46,
+      "max_x": -56,
+      "max_z": -44,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-1",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": -46,
+      "max_x": -70,
+      "max_z": -30,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-2",
+      "type": "box",
+      "operation": "add",
+      "min_x": -58,
+      "min_z": -46,
+      "max_x": -56,
+      "max_z": -40,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-3",
+      "type": "box",
+      "operation": "add",
+      "min_x": -58,
+      "min_z": -36,
+      "max_x": -56,
+      "max_z": -30,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-4",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": -32,
+      "max_x": -66,
+      "max_z": -30,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-5",
+      "type": "box",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": -32,
+      "max_x": -56,
+      "max_z": -30,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-6",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": 44,
+      "max_x": -56,
+      "max_z": 46,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-7",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": 30,
+      "max_x": -70,
+      "max_z": 46,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-8",
+      "type": "box",
+      "operation": "add",
+      "min_x": -58,
+      "min_z": 30,
+      "max_x": -56,
+      "max_z": 36,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-9",
+      "type": "box",
+      "operation": "add",
+      "min_x": -58,
+      "min_z": 40,
+      "max_x": -56,
+      "max_z": 46,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-10",
+      "type": "box",
+      "operation": "add",
+      "min_x": -72,
+      "min_z": 30,
+      "max_x": -66,
+      "max_z": 32,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     },
+     {
+      "id": "court-walls-11",
+      "type": "box",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": 30,
+      "max_x": -56,
+      "max_z": 32,
+      "floor": 18,
+      "height": 5,
+      "theme": "wall",
+      "relief_scope": "hold",
+      "keepClear": true
+     }
+    ],
+    "groups": [
+     {
+      "id": "court-walls-body",
+      "name": "court-walls",
+      "mirrors": true,
+      "shapeIds": [
+       "court-walls-0",
+       "court-walls-1",
+       "court-walls-2",
+       "court-walls-3",
+       "court-walls-4",
+       "court-walls-5",
+       "court-walls-6",
+       "court-walls-7",
+       "court-walls-8",
+       "court-walls-9",
+       "court-walls-10",
+       "court-walls-11"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "things": [
+  {
+   "id": "pavilion-piers",
+   "kind": "schematic"
+  },
+  {
+   "id": "pavilion-roof",
+   "kind": "schematic"
+  },
+  {
+   "id": "colonnade",
+   "kind": "schematic"
+  },
+  {
+   "id": "court-walls",
+   "kind": "schematic"
+  }
+ ],
+ "themes": {
+  "spawn-floor": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 98,
+     "data": 3
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    },
+    "angle": 60,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 6
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "checker",
+         "size": 2,
+         "even": {
+          "kind": "solid",
+          "id": 43,
+          "data": 8
+         },
+         "odd": {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  "spine-floor": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 98,
+     "data": 3
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    },
+    "angle": 60,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 6
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 43,
+         "data": 8
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 43,
+         "data": 8
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 3
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  "court-floor": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 98,
+     "data": 3
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    },
+    "angle": 60,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 6
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 0
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 43,
+         "data": 8
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  "mid-floor": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 98,
+     "data": 3
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    },
+    "angle": 60,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "banded",
+     "axis": "inward",
+     "stack": {
+      "ending": "hold",
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 1,
+         "data": 6
+        },
+        "thickness": 2
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 98,
+         "data": 3
+        },
+        "thickness": 1
+       },
+       {
+        "material": {
+         "kind": "solid",
+         "id": 43,
+         "data": 8
+        },
+        "thickness": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  "stair": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "wallFrame",
+    "edge": {
+     "kind": "solid",
+     "id": 98,
+     "data": 3
+    },
+    "fill": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    },
+    "angle": 60,
+    "thickness": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   }
+  },
+  "wall": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 98,
+    "data": 0
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 98,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 1,
+     "data": 6
+    }
+   }
+  },
+  "pillar": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "banded",
+    "axis": "height",
+    "from": 0,
+    "stack": {
+     "ending": "cycle",
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 1,
+        "data": 6
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       "thickness": 3
+      }
+     ]
+    }
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 98,
+    "data": 0
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 3
+    }
+   }
+  },
+  "roof": {
+   "bedrock": {
+    "relative": false,
+    "value": 1
+   },
+   "rimEdges": "drop",
+   "wallEnabled": true,
+   "wallOnTerrainFaces": true,
+   "wall": {
+    "kind": "solid",
+    "id": 1,
+    "data": 6
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 43,
+    "data": 8
+   },
+   "rim": {
+    "enabled": false,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 98,
+     "data": 0
+    }
+   },
+   "surface": {
+    "enabled": true,
+    "depth": 1,
+    "material": {
+     "kind": "solid",
+     "id": 43,
+     "data": 8
+    }
+   }
+  }
+ },
+ "mapTheme": "court-floor",
+ "paint": [],
+ "modifiers": [],
+ "rooms": {},
+ "roomStyles": {
+  "spawn": null,
+  "wool": null
+ },
+ "dressing": {
+  "styles": {},
+  "props": []
+ },
+ "biome": {
+  "kind": "solid",
+  "id": 1
+ }
+}

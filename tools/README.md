@@ -180,6 +180,33 @@ Everything after it reads the stored map — the layout and the intent come back
 `GET …/intent`, and the report is asked **after** the store because the dressing's `DR-KEEP` reads the spawn
 doors' approaches and the goal rings, which come off the intent.
 
+### Ground laid from the places
+
+**A spec lays ground from its places with `<base>.takeover.json`.** The places document states what each named
+place is for, and the studio turns a flat, a road or a crest into a sketch shape only when that document's
+verdict is `approved` and `POST /map/{slug}/places/{id}/shape` is asked for the place. The takeover document
+lists those calls in order and the edits after them, and the driver makes every one before its own store.
+
+```json
+{"takeOver": [{"place": "spawn-flat", "floor": 0, "layer": "ground", "group": "red-side"},
+              {"place": "dell-road", "floor": 0, "layer": "ground", "group": "red-side", "radius": 2}],
+ "edits": [{"method": "PATCH", "route": "sketch/shapes/dell-road",
+            "body": {"id": "dell-road", "sides": {"left": {"setback": [3, 6], "rise": [2, 5]}}}},
+           {"method": "PATCH", "route": "sketch/shapes/terrace", "body": {"id": "terrace", "anchor_heights": [18, 15, 15, 18]}},
+           {"method": "POST", "route": "sketch/shapes/land/bend", "body": {"edges": [9], "side": "out", "wander": 2.5}}]}
+```
+
+**The places document cannot state what a shape states on top of its outline.** A road's `sides`, which loft
+banks against it, a flat's tilt as `anchor_heights` at its corners, and a mound's `frames` are edits to the
+shape the place became, and so are a vertex moved and a coast bent. Each edit is one call on a route under
+`/map/{slug}/`, and the route is what the edit means.
+
+**The ground is stored without the shapes the places lay, and they are laid again on every run.** The layout a
+spec writes holds the land, its knots and the modifier stack; the driver stores it, takes every place over, makes
+the edits and reads the layout back, and that layout is the one it stores and reports on. A re-run is therefore
+never refused for a shape already drawn under a place's id, and `--dry` stops before the take-over, since
+the take-over stores the ground first.
+
 ### The escape hatches
 
 **Every run asks the source dry before it stores it**, and prints what it would change. `--dry` stops there and

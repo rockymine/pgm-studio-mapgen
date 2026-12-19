@@ -1,0 +1,250 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": -74,
+    "y": 0,
+    "z": 0
+   },
+   "protection": [
+    {
+     "minX": -80,
+     "minZ": -6,
+     "maxX": -68,
+     "maxZ": 6
+    }
+   ],
+   "yaw": 270,
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "blue",
+   "point": {
+    "x": 74,
+    "y": 0,
+    "z": 0
+   },
+   "protection": [
+    {
+     "minX": 68,
+     "minZ": -6,
+     "maxX": 80,
+     "maxZ": 6
+    }
+   ],
+   "yaw": 90,
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 50,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 52,
+  "areas": [
+   {
+    "points": [
+     [
+      -13,
+      -42
+     ],
+     [
+      13,
+      -42
+     ],
+     [
+      13,
+      42
+     ],
+     [
+      -13,
+      42
+     ]
+    ],
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [],
+ "destroyables": [],
+ "cores": [
+  {
+   "id": "core-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Ring Core",
+   "anchor": {
+    "x": -43.5,
+    "y": 0,
+    "z": -26.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Ring Core",
+   "anchor": {
+    "x": 43,
+    "y": 0,
+    "z": 26
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-red-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 0,
+    "kind": "core"
+   },
+   "owner": "red",
+   "name": "Dome Core",
+   "anchor": {
+    "x": -43.5,
+    "y": 0,
+    "z": 27.5
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  },
+  {
+   "id": "core-blue-2",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-2",
+    "image": 1,
+    "kind": "core"
+   },
+   "owner": "blue",
+   "name": "Dome Core",
+   "anchor": {
+    "x": 43,
+    "y": 0,
+    "z": -29
+   },
+   "lava": 3,
+   "lavaHeight": 3,
+   "openTop": false,
+   "float": 6,
+   "leak": 5,
+   "box": null,
+   "digDepth": 0
+  }
+ ],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "dtc"
+ ],
+ "meta": {
+  "name": "Plinthwork",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

@@ -1,0 +1,274 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "spawn"
+   },
+   "reflected": false,
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": -88
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": -95,
+     "maxX": 7,
+     "maxZ": -81
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": null,
+   "iron": []
+  },
+  {
+   "id": "spawn-blue",
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "spawn"
+   },
+   "reflected": true,
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 0,
+    "z": 88
+   },
+   "protection": [
+    {
+     "minX": -7,
+     "minZ": 81,
+     "maxX": 7,
+     "maxZ": 95
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": null,
+   "iron": []
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 56,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 60,
+  "areas": [
+   {
+    "points": [
+     [
+      -62,
+      -15
+     ],
+     [
+      62,
+      -15
+     ],
+     [
+      62,
+      15
+     ],
+     [
+      -62,
+      15
+     ]
+    ],
+    "id": "build-1",
+    "stampsOff": null
+   }
+  ],
+  "holes": [],
+  "mode": null,
+  "materials": []
+ },
+ "waterLanes": null,
+ "wools": [
+  {
+   "id": "wool-red",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "yellow",
+   "protection": [
+    {
+     "minX": 47,
+     "minZ": -105,
+     "maxX": 61,
+     "maxZ": -91
+    }
+   ],
+   "spawn": {
+    "x": 54,
+    "y": 0,
+    "z": -98
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": true,
+   "owner": "blue",
+   "color": "lime",
+   "protection": [
+    {
+     "minX": 47,
+     "minZ": 91,
+     "maxX": 61,
+     "maxZ": 105
+    }
+   ],
+   "spawn": {
+    "x": 54,
+    "y": 0,
+    "z": 97
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-red-orange",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 0,
+    "kind": "woolRoom"
+   },
+   "reflected": false,
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "minX": -61,
+     "minZ": -105,
+     "maxX": -47,
+     "maxZ": -91
+    }
+   ],
+   "spawn": {
+    "x": -54,
+    "y": 0,
+    "z": -98
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "stampsOff": null,
+   "layer": null,
+   "stamp": {
+    "unit": "added-1",
+    "image": 1,
+    "kind": "woolRoom"
+   },
+   "reflected": true,
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "minX": -61,
+     "minZ": 91,
+     "maxX": -47,
+     "maxZ": 105
+    }
+   ],
+   "spawn": {
+    "x": -54,
+    "y": 0,
+    "z": 97
+   },
+   "supply": null,
+   "monuments": [],
+   "house": null,
+   "doors": []
+  }
+ ],
+ "destroyables": [],
+ "cores": [],
+ "controlPoints": null,
+ "flags": null,
+ "scoreBoxes": null,
+ "zones": null,
+ "shops": null,
+ "spawners": null,
+ "scoreLimit": null,
+ "killPoints": null,
+ "timeLimit": null,
+ "respawn": null,
+ "lives": null,
+ "rage": null,
+ "killHeight": null,
+ "modes": null,
+ "gamemodes": [
+  "ctw"
+ ],
+ "meta": {
+  "name": "Tarnstead",
+  "created": "2026-12-19",
+  "authors": [
+   {
+    "name": "Opus 5.5"
+   }
+  ],
+  "contributors": []
+ },
+ "symmetry": null,
+ "islandTeams": {},
+ "structures": null
+}

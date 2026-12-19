@@ -112,6 +112,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/sunspit` | `sunspit` | `specs/archive/sunspit` |
 | `ctw/tallow_weirgate` | `tallow-weirgate` | `specs/archive/tallow-weirgate` |
 | `ctw/tanglewold` | `tanglewold` | `specs/archive/tanglewold` |
+| `ctw/tarnstead` | `opus55j-tarnstead` | `specs/opus55j-tarnstead` |
 | `ctw/thornfell` | `opus5-thornfell` | `specs/archive/opus5-thornfell` |
 | `ctw/thornwaite` | `opus5-thornwaite` | `specs/opus5-thornwaite` |
 | `ctw/thrushgate` | `opus5-thrushgate` | `specs/opus5-thrushgate` |
@@ -167,6 +168,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/firnline` | `firnline` | `specs/archive/firnline` |
 | `dtcm/frostholm` | `freeform/lib/boards/frostholm` | `freeform/lib/boards/frostholm` |
 | `dtcm/gantry_quarter_works` | `sonnet-gantry` | `specs/archive/sonnet-gantry` |
+| `dtcm/gauntfell` | `opus55j-gauntfell` | `specs/opus55j-gauntfell` |
 | `dtcm/gc_hollowcrown` | `gc-hollowcrown` | `specs/gc-hollowcrown` |
 | `dtcm/gc_interchange` | `gc-interchange` | `specs/gc-interchange` |
 | `dtcm/gc_ironhold` | `gc-ironhold` | `specs/gc-ironhold` |
@@ -200,6 +202,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/kettlemoor` | `opus55d-kettlemoor` | `specs/opus55d-kettlemoor` |
 | `dtcm/kilnbrow` | `opus5-kilnbrow` | `specs/opus5-kilnbrow` |
 | `dtcm/kilnholt_cut` | `sonnet5-kilnholt-cut` | `specs/archive/sonnet5-kilnholt-cut` |
+| `dtcm/lianwold` | `opus55j-lianwold` | `specs/opus55j-lianwold` |
 | `dtcm/liminal_dtm_ii` | `opus5-liminal-dtm-ii` | `specs/archive/opus5-liminal-dtm-ii` |
 | `dtcm/lindenkreuz` | `opus5-lindenkreuz` | `specs/archive/opus5-lindenkreuz` |
 | `dtcm/lynchet_brow` | `opus5-lynchet-brow` | `specs/opus5-lynchet-brow` |
@@ -214,6 +217,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/ochre_ladder` | `haiku-ladder` | `specs/archive/haiku-ladder` |
 | `dtcm/peatgarth` | `opus5-peatgarth` | `specs/opus5-peatgarth` |
 | `dtcm/pippin_coomb` | `sonnet55-pippin-coomb` | `specs/sonnet55-pippin-coomb` |
+| `dtcm/plinthwork` | `opus55j-plinthwork` | `specs/opus55j-plinthwork` |
 | `dtcm/potsherd` | `opus5-potsherd` | `specs/opus5-potsherd` |
 | `dtcm/quillon_barrow` | `quillon-barrow` | `specs/archive/quillon-barrow` |
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
@@ -242,6 +246,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/sonnet_holdfast` | `sonnet-holdfast` | `specs/archive/sonnet-holdfast` |
 | `dtcm/spinebreak` | `spinebreak` | — |
 | `dtcm/stratum` | `freeform/lib/boards/stratum` | `freeform/lib/boards/stratum` |
+| `dtcm/sundergill` | `opus55j-sundergill` | `specs/opus55j-sundergill` |
 | `dtcm/sunk_chancel` | `haiku-chancel` | `specs/archive/haiku-chancel` |
 | `dtcm/swallet_dale` | `opus5-swallet-dale` | `specs/archive/opus5-swallet-dale` |
 | `dtcm/tallow_kilnrow` | `tallow-kilnrow` | `specs/archive/tallow-kilnrow` |
@@ -250,6 +255,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/tamarisk_wash` | `freeform/lib/boards/tamarisk-wash` | `freeform/lib/boards/tamarisk-wash` |
 | `dtcm/tanglecleft` | `sonnet55-tanglecleft` | `specs/sonnet55-tanglecleft` |
 | `dtcm/tarnfell` | `opus5-tarnfell` | `specs/archive/opus5-tarnfell` |
+| `dtcm/tessera` | `opus55j-tessera` | `specs/opus55j-tessera` |
 | `dtcm/tiefkreuz` | `opus5-tiefkreuz` | `specs/archive/opus5-tiefkreuz` |
 | `dtcm/turbary_cut` | `sonnet5b-turbary-cut` | `specs/sonnet5b-turbary-cut` |
 | `dtcm/twingill` | `opus55-twingill` | `specs/opus55-twingill` |
