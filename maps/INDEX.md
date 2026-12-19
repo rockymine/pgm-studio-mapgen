@@ -111,6 +111,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/sunspit` | `sunspit` | `specs/archive/sunspit` |
 | `ctw/tallow_weirgate` | `tallow-weirgate` | `specs/archive/tallow-weirgate` |
 | `ctw/tanglewold` | `tanglewold` | `specs/archive/tanglewold` |
+| `ctw/tarnstead` | `opus55j-tarnstead` | `specs/opus55j-tarnstead` |
 | `ctw/thornfell` | `opus5-thornfell` | `specs/archive/opus5-thornfell` |
 | `ctw/thornwaite` | `opus5-thornwaite` | `specs/opus5-thornwaite` |
 | `ctw/thrushgate` | `opus5-thrushgate` | `specs/opus5-thrushgate` |
@@ -199,6 +200,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/kettlemoor` | `opus55d-kettlemoor` | `specs/opus55d-kettlemoor` |
 | `dtcm/kilnbrow` | `opus5-kilnbrow` | `specs/opus5-kilnbrow` |
 | `dtcm/kilnholt_cut` | `sonnet5-kilnholt-cut` | `specs/archive/sonnet5-kilnholt-cut` |
+| `dtcm/lianwold` | `opus55j-lianwold` | `specs/opus55j-lianwold` |
 | `dtcm/liminal_dtm_ii` | `opus5-liminal-dtm-ii` | `specs/archive/opus5-liminal-dtm-ii` |
 | `dtcm/lindenkreuz` | `opus5-lindenkreuz` | `specs/archive/opus5-lindenkreuz` |
 | `dtcm/lynchet_brow` | `opus5-lynchet-brow` | `specs/opus5-lynchet-brow` |
@@ -213,6 +215,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/ochre_ladder` | `haiku-ladder` | `specs/archive/haiku-ladder` |
 | `dtcm/peatgarth` | `opus5-peatgarth` | `specs/opus5-peatgarth` |
 | `dtcm/pippin_coomb` | `sonnet55-pippin-coomb` | `specs/sonnet55-pippin-coomb` |
+| `dtcm/plinthwork` | `opus55j-plinthwork` | `specs/opus55j-plinthwork` |
 | `dtcm/potsherd` | `opus5-potsherd` | `specs/opus5-potsherd` |
 | `dtcm/quillon_barrow` | `quillon-barrow` | `specs/archive/quillon-barrow` |
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
