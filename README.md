@@ -16,9 +16,7 @@ specs/<slug>/<slug>.png               the board from its long side, the one pict
 specs/<slug>/provenance.json          what each pass placed, and which prop placed it
 review/<slug>.md                      the measured record for that map
 reports/<model>-runN.md               one agent run: what it could not say, what it got wrong, what worked
-techniques/<card>/                    one instrument, its variants side by side in one world, with the reads
 corpus/                               hand-built worlds nothing can re-derive — the tree corpus
-sculpture/                            structures built out of the layer system — the two galleries
 tools/                                the driver that posts those documents to the API, the loop beside it, and the world tools
 ```
 
@@ -41,54 +39,13 @@ A map's `specs/` are the whole of what was authored; the world is derived from t
 the artifact rather than as a source. Rebuilding one needs a running pgm-studio API and a migrated
 database.
 
-## The boards the cards add up to
-
-`maps/ctw/whinnymoor` is the board built out of the techniques one at a time, and
-`review/opus5-whinnymoor.md` says which of them each part came from.
-
-`maps/dtcm/sandcaster` (board `opus5-sandcaster`) is the destroy board built on top of that: 110 × 400, three land regions on one hue
-axis, a chasm down the middle and a tiled service corridor under the reef — two sketch layers, forty-two
-brush strokes and two monuments, one of them twenty blocks underground. `maps/dtcm/sandcaster_ii` (board `opus5-sandcaster-ii`) is the
-same brief on one open landmass: a mountain range drawn with pushes round a dale 32 blocks wide, no chasm
-anywhere, and the workings moved under the middle of it.
-
-`maps/dtcm/ravensmere` (board `opus5-ravensmere`) is the single-layer one: a mere with a group in the middle of it, a beach thirty
-blocks deep round that, rolling downs cut by three crevasses, a wood, a brick-and-granite path with cottages
-off it, and a range standing behind each spawn. `maps/ctw/thornfell` (board `opus5-thornfell`) is the same technique on a capture
-board: void down the middle, two wool rooms hung off the back of each half on spurs a raider walks out along,
-and a range behind every one of them.
-
-## The technique cards
-
-`techniques/` is one card per instrument, each a complete world holding its variants **side by side** so the
-comparison is the lesson. **Twenty-three exist, which is all of them** — from outlines, overlapping shapes and
-Bézier rings through pushes, stacked layers, water and the theme buckets to what a shape must say before it
-owns any paint, on to sculpture built out of nothing but shapes and a board somebody else arranged.
-
-**One of them compares the tiers rather than working an instrument.** `raising-a-lane` puts the same L-shaped lane up
-eight blocks nine ways — by the plan, by the layout, by the relief and by a storey over it — and measures
-what each climb costs a player and what the corner does to it. Each commits the text reads that prove its claims and names no past map.
-[techniques/README.md](techniques/README.md) indexes them; a new card is written when a new instrument
-lands.
-
-**One world a card, with the variants in it, is what the cards settled on.** A teaching set of one board per
-technique was here first and the diff between two boards was meant to be the lesson; putting the variants
-side by side in one world made the comparison the lesson instead, and made a card's claims measurable in
-reads taken over the same ground. `taking-over-a-composed-board` is the one exception and says why: four
-compiles of one plan cannot share a world.
-
 ## Sculpting with layers
 
 The sketch tool's layers were built to stack storeys, and they hold rather more than that: a layer is one
 arbitrary height field, so a dome is eleven circles on one layer and a thirty-block statue is eight layers
 of rectangles. [SCULPTING-WITH-LAYERS.md](SCULPTING-WITH-LAYERS.md) is the account — the six facts that decide
-how far it goes, the four limits, and what could become a tool. `sculpture/` holds the two galleries it was
-written from and `maps/dtcm/automaton` is a played board furnished with them.
-
-`techniques/sculpture-with-layers` is the worked card beside it, and it is the **ladder** rather than a
-catalogue: one shape, a polyline, four layers, rings for a field that will not nest, and a solid put through
-`tools/sculpt/layers.py` — twenty made things on one board with the columns that measure each rung. The
-forms in `sculpture/forms` are what one early exercise reached for and are not a vocabulary to stamp from.
+how far it goes, the four limits, and what could become a tool. `maps/dtcm/automaton`
+is a played board furnished with sculptures.
 
 ## Authoring a map here
 
@@ -104,9 +61,7 @@ in it is enforced by any gate, which is why it is written down.
 an authoring agent is given, end to end.
 
 [GENERATION-NOTES.md](GENERATION-NOTES.md) is what the API cannot state about itself — a fact about how two
-correct mechanisms interact, a number no gate checks, a read-back that lies. Where a technique card
-demonstrates an instrument, the notes state the claim in a sentence and point at the card rather than
-repeating it.
+correct mechanisms interact, a number no gate checks, a read-back that lies.
 [REVAMP-BRIEF.md](REVAMP-BRIEF.md) is the loop after a person has finished a board in game: the two
 worlds read against each other, the commands named, the finish restated as documents, and a new board
 built with what it taught.
@@ -134,7 +89,7 @@ it is appended to, which is why it is not here.
 one worth reading; the archive is a record rather than a catalogue of examples — probes, boards built to find
 the limit of one mechanism, early runs, and boards a later one superseded. The split is there because the
 cheapest thing a model does is imitate whatever it opens first, so what it opens first should be worth
-imitating — and for one technique at a time, `techniques/` is the place rather than either.
+imitating.
 
 **Most of these specs no longer compile, and that is settled rather than pending (author).** 72 of the 127
 plans here state `"plan": 1`, whose marker offsets are in cells where version 2 states them in blocks, so

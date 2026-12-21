@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The breaking boards: one clean base and three copies that carry deliberate faults, so the studio's checks
-can be held against faults it was never shown (`notes/break-faults.md` states what each fault expected and what
+can be held against faults it was never shown (`specs/break-boards.md` states what each fault expected and what
 fired).
 
     python3 specs/break-base/build-spec.py      # writes the layout, the intent and the refinement of one board

@@ -955,7 +955,7 @@ query word in the schema names the colours. Each world's `map.xml` is the board'
 
 ### Opus 5.5 — the goal-check boards (2026-12-11)
 
-**Eleven boards the studio builds, each one of the author's example maps, for holding the goal checks against the author's verdicts.** Eight are restated whole from their old specs or pgmvox scripts, and three keep only what roofs a goal, how a player walks in and what stands round it. `specs/goal-boards.py` states them and their expected verdicts, and `notes/goal-check-boards.md` holds expected against measured.
+**Eleven boards the studio builds, each one of the author's example maps, for holding the goal checks against the author's verdicts.** Eight are restated whole from their old specs or pgmvox scripts, and three keep only what roofs a goal, how a player walks in and what stands round it. `specs/goal-boards.py` states them and their expected verdicts, and `specs/goal-boards.md` holds expected against measured.
 
 | Board | Mode | Author | What it turned out to be |
 |---|---|---|---|
@@ -1096,7 +1096,7 @@ Two boards from `tools/feature-draw.py` seed 1218 (briefs 3 and 4), built on a s
 
 ### Sonnet 5.5 — the breaking boards (2026-12-18)
 
-**One clean base and three copies that carry deliberate faults, so the studio's checks meet faults they were never shown.** specs/break-boards.py states every fault once; notes/break-faults.md has the complaints expected before each build and what fired. Each is driven with --override on a studio of its own and none is stored on the deployed one.
+**One clean base and three copies that carry deliberate faults, so the studio's checks meet faults they were never shown.** specs/break-boards.py states every fault once; specs/break-boards.md has the complaints expected before each build and what fired. Each is driven with --override on a studio of its own and none is stored on the deployed one.
 
 | Board | Mode | Author | What it turned out to be |
 |---|---|---|---|

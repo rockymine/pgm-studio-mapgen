@@ -58,7 +58,7 @@ film/goal-walk/goalwalk.py film/goal-walk/videos/<name>.json --out <dir>
 again after its `Retry-After`.
 
 **The boards have to be built on the studio first.** `tools/drive.py specs/<slug> "<Name>"` stores and exports them
-(`notes/goal-check-boards.md`, *Rebuilding them*). The studio needs block textures for `render/eye`, so it runs with
+(`specs/goal-boards.md`, *Rebuilding them*). The studio needs block textures for `render/eye`, so it runs with
 `Textures__AcceptMojangEula=true` and a network that reaches `launcher.mojang.com`.
 
 **A film takes about a second a picture.** The eye is drawn 15 times a second of film and each picture shown twice, so
