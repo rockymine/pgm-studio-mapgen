@@ -1,6 +1,8 @@
---- name: pgm-board-warmup description: The first ten minutes of an authoring run — what this
-repository costs to read, what must never be opened, what a board is made of, and how its
-grounds are made to meet. Load once, at the start of a run, before pgm-board. ---
+---
+name: pgm-board-warmup
+description: >-
+  The first ten minutes of an authoring run — what this repository costs to read, what must never be opened, what a board is made of, and how its grounds are made to meet. Load once, at the start of a run, before pgm-board.
+---
 
 # Before the first board
 

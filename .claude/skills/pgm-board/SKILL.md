@@ -1,8 +1,8 @@
---- name: pgm-board description: Author, revise or read a PGM map in this repository through the pgm-studio
-API — a destroy/capture/core board, a spec under specs/, a world under maps/. Use whenever the task is to
-build a map, change one, diagnose one that built wrong, or read an existing PGM world. Carries the
-read-before-you-believe procedure and the lookup table from question to the read that answers it, distilled
-from 27 Opus 5 runs. ---
+---
+name: pgm-board
+description: >-
+  Author, revise or read a PGM map in this repository through the pgm-studio API — a destroy/capture/core board, a spec under specs/, a world under maps/. Use whenever the task is to build a map, change one, diagnose one that built wrong, or read an existing PGM world. Carries the read-before-you-believe procedure and the lookup table from question to the read that answers it, distilled from 27 Opus 5 runs.
+---
 
 # Authoring a board here
 
