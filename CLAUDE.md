@@ -21,6 +21,10 @@ and §10 if the whole is too much — and `approaches.md` beside it is the autho
 needs around it. No card and no endpoint answers what makes a match, so a board decided without them is
 decided on look alone.
 
+**The technique cards are gone, and the documents that still send you to `techniques/` have not caught up.**
+Most of them were stated in formats the studio no longer reads. Take a field name from `GET /api/openapi/v1.json` and a
+word from `GET /api/glossary` instead.
+
 **Changing, diagnosing or reading a map: invoke the `pgm-board` skill.** It carries the lookup table from
 question to the read that already answers it, and the three moments to stop at. It is distilled from 27 run
 reports and every rule in it cost at least one build, and it is worth having for an authoring run too.

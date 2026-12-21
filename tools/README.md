@@ -257,29 +257,6 @@ coordinates.
 spawn doors and the goal rings `DR-KEEP` keeps clear. After that every placement question is a loop pass,
 and the drive is the last step rather than the first.
 
-### `seed-studio.py`
-
-**A studio seeds its own library at startup and nothing else.** `LibrarySeed` runs on every boot from the
-studio's seed folder, so the patterns, the houses and their parts, the themes, the biomes, the boulders, the
-seven vanilla tree recipes and the 94 copied trees of `corpus/tree-showcase` are always there. The one thing
-this repository depends on that is not is the technique cards' boards, and this puts them in.
-
-**The technique cards' boards** — thirty-two over twenty-nine cards — so *open it in the studio as
-`technique-<name>`* is true on a database nobody has driven them into.
-
-**A card's files say which road it takes and nothing else decides.** A `<name>.layout.json`, with its
-`<name>.intent.json` beside it where the card has objectives, is stored directly — the shape the Sketch
-tool writes. A `<variant>.plan.json` with a `<variant>.refinement.json` beside it goes through `drive.py`,
-because a plan has to be compiled and refined before it is a board.
-
-**A plan with no refinement beside it is not a board.** `taking-over-a-composed-board/pinned.plan.json` is the
-composer's own answer, committed so the card's starting point is reproducible, and it is the one plan in
-`techniques/` that is not driven.
-
-`--check` says which slugs are missing and stores nothing, which is what a pre-flight wants; `--all`
-re-seeds boards that are already there; `--only <card>` does one. Re-running is safe — a slug is replaced
-rather than added to.
-
 `--candidates` asks whether **this** prop stands at a position. The dressing preview's `claims` raster
 already answers where nothing stands and nothing is kept clear — one call, the whole board, the report's
 `claims` — but a free cell is not a legal seat: seven rules decide where a prop may stand (a fluid
@@ -297,32 +274,6 @@ coordinates. Eight candidates cost one pass.
 ground's surface along a line, or the whole column at a position as its runs with the layer that drew each.
 It is the read that showed a scarp's shelf on the wrong side of its lip, which no render was small enough to
 hide and no render was large enough to show.
-
-## `board.py` — a frozen plan spec as a grid
-
-```bash
-python3 tools/board.py specs/<slug>/<slug>.plan.json ["<note>"]
-```
-
-Renders a plan's pieces and zones as an ASCII cell grid — one character per cell, upper case for a stated
-rect and lower case for its symmetry image — with a legend giving each piece's cell rect, its block rect and
-its size.
-
-**It reads the plan files of the frozen specs.** A plan is written in cell rectangles and the faults that matter are
-relations between two of them: a stepping stone wider than the build zone that reaches it, a wool room
-touching a piece its wall was meant to guard, a spur that connects to nothing. A grid puts the two rects on
-the same rows and a rendered picture does not.
-
-Run 4's own worked example is one line of it. In `specs/archive/opus5-wheal-hazel/renders/00-board.txt`:
-
-```
-  -1 |    MMMMMMMMMMMMMMMM    |     M = the neutral bar, sixteen cells
-   1 |          NNNN    OOOO  |     N = the build zone that reaches it, four
-```
-
-Sixteen against four is the whole of a dead landform, visible at a glance and invisible in the render
-that was actually looked at. `specs/archive/opus5-wheal-hazel-v2/renders/00-board.txt` is
-the same two rows agreeing.
 
 ## The world tools — reading a world a person finished
 
@@ -367,25 +318,15 @@ Each reads a million-block world in seconds and holds it in memory as a dict; a 
 about a minute. They take a world's `region/` directory, which is what `maps/<mode>/<name>/` and a spec's
 `--out` hold.
 
-## `column-probe.cs` and `build.cs` · `world-build.cs`
-
-`column-probe.cs` is the scriptable column read; `pgm-studio`'s
-`tools/PgmStudio.RoundTrip --column <regionDir> <x> <z> …` answers the same question and needs no build here.
-`build.cs` and `world-build.cs` are the C# drivers two earlier runs wrote, kept as the record of how those
-maps were made; they post a plan to the plan-stage routes, which the studio no longer serves, so neither runs.
-**New work uses `drive.py`.** `drive.ps1` was a seventh driver pointed at a port nothing
-serves any more and is gone.
-
 ## `sculpt/` and `render/` — structures built out of the layer system
 
 `sculpt/` writes sketch documents that hold things which are not terrain, and `render/` takes their picture.
 The account of what they are for and what they found is
-[SCULPTING-WITH-LAYERS.md](../SCULPTING-WITH-LAYERS.md), and the worked ladder — one shape, a polyline, four
-layers, rings, and a solid compiled — is `techniques/sculpture-with-layers`.
+[SCULPTING-WITH-LAYERS.md](../SCULPTING-WITH-LAYERS.md).
 
 **Two of these files are the method and the rest are boards that were built once.** `solid.py` and
 `layers.py` are what any made thing goes through, whatever it is: a vocabulary of solids, and the compiler
-that turns a model into layers by run index. They are reused by `specs/*/build.py` and by the technique card,
+that turns a model into layers by run index. They are reused by `specs/*/build.py`,
 and they are the half worth reaching for.
 
 **`props.py` is not a primitive library and nothing should treat it as one.** It is one early answer to
@@ -397,13 +338,9 @@ an annulus as one polygon) and write the thing wanted; do not stamp a drum tower
 
 | File | Is |
 |---|---|
-| `sculpt/props.py` | one board's worth of parametric building forms — `ring_wall`, `dome`, `spire`, `ziggurat`, `arch`, `colonnade`, `tapered_tower`, `bowl`, `crenellated_wall`, `drum_tower`, `gatehouse` — emitted as sketch shapes so they stay draggable. **Examples, not primitives**: they are what `sculpture/forms` is made of and they are building-shaped because that board was |
+| `sculpt/props.py` | one board's worth of parametric building forms — `ring_wall`, `dome`, `spire`, `ziggurat`, `arch`, `colonnade`, `tapered_tower`, `bowl`, `crenellated_wall`, `drum_tower`, `gatehouse` — emitted as sketch shapes so they stay draggable. **Examples, not primitives** |
 | `sculpt/solid.py` | the modelling kit: a solid is a membership test plus its own box. Boxes, ellipsoids, cylinders (upright and laid down), frusta, tori, capsules, half-spaces; plans and side profiles extruded along any axis; revolves about the vertical (`revolve`) **and about the north-south axis** (`revolve_z`, which is what a fuselage or a nacelle is); `tube`, a radius swept along a 3-D polyline, and `sheet`, a plan outline lifted onto a surface — the two a creature needs and nothing else does; union / intersect / difference / shell; translate, mirror, rotate |
 | `sculpt/layers.py` | **the converter, and the general answer**: a `{(x, y, z): material}` model into layers by **run index** — per column, maximal runs of one material, and the *n*-th run of every column onto layer *n*. The layer count is therefore measured rather than chosen, nothing contests anything, so `SK9` and `SK10` stay silent, and every layer it writes states `kind: "made"` with a `part_of`, optionally `seat: "ground"` |
-| `sculpt/models.py` | the nine sculptures `sculpture/models` is made of — robot, droid, Rubik's cube, hooded statue, coupe, walker, dragon, starship, ring station. One board, written once; the reusable part of it is `solid.py` underneath |
-| `sculpt/board.py` | the themes (`solid`, `shaded`), the document, the minimal intent an export needs, and the calls that store a board, read its columns back and unzip its world |
-| `sculpt/gallery_forms.py` · `gallery_sculpture.py` | the two boards in `sculpture/`, each printing what it cost in layers and shapes and exporting a world into the directory named as its second argument |
-| `sculpt/make_board.py` | writes `specs/archive/opus5-automaton`'s plan and refinement, props and all, for `drive.py` to build |
 | `render/png.py` | a PNG writer, a scanline polygon fill and a 5×7 face, in the standard library alone |
 | `render/iso.py` | isometric, orthographic elevation and one-panel-per-layer renders of a `{(x, y, z): material}` model or a `sketch/columns` payload — for a sculpture's gallery and the draft preview below. A stored board's isometric, x-ray and void scan are the studio's own (`render/isometric`, `render/xray`) |
 | `render/preview.py` | the same isometric taken straight off a model's voxels, for correcting a proportion without a build |

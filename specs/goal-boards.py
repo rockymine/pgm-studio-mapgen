@@ -9,7 +9,7 @@ Hollowcrown and Frostvault have specs of their own beside this file. The rest ar
 each keeps the one scenario its verdict is about (`BOARDS`).
 
 `EXPECTED` holds the verdict for every goal, keyed by board and goal name: `fine`, `fault`, or `open` where the
-author has not ruled, with the reason in the author's words. `notes/goal-check-boards.md` holds the table of
+author has not ruled, with the reason in the author's words. `specs/goal-boards.md` holds the table of
 expected against measured.
 
     python3 specs/gc-<board>/build-spec.py           # writes that board's layout and intent
