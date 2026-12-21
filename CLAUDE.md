@@ -108,18 +108,18 @@ been rebuilt, renamed or retired since, and its coordinates mean nothing without
 36 blocks of lane, ten blocks of hill against a wall, twenty-four themes — and leave the board it came off in
 `BOARDS-BUILT.md` and the run report, which is what those are for.
 
-**The studio's `tools/code-check.cs` is the gate.** It holds a brief or a skill to the writing rules the studio
+**The studio's checker, `tools/PgmStudio.CodeCheck`, is the gate.** It holds a brief or a skill to the writing rules the studio
 holds its own rule texts, glossary and screens to: `PgmStudio.Vocabulary.Writing`, one set of rules and one budget
 per kind of text. Here it gates paragraph length, 110 words or 4 sentences, with
-`dotnet run ../pgm-studio/tools/code-check.cs --gate --only length,sentences <file>`. A table, a fenced block, a
+`dotnet run --project ../pgm-studio/tools/PgmStudio.CodeCheck -- gate writing --only length,sentences <file>`. A table, a fenced block, a
 list and a heading carry no length budget.
 
-**The rest of the rules report before they gate.** `dotnet run ../pgm-studio/tools/code-check.cs <file>` also
-lists dashes, contrast phrasing and history in a document, and `--rules` prints every rule and budget. A rule
+**The rest of the rules report before they gate.** `dotnet run --project ../pgm-studio/tools/PgmStudio.CodeCheck -- check writing <file>` also
+lists dashes, contrast phrasing and history in a document, and the `rules` verb prints every rule and budget. A rule
 joins `--only` once the guidance documents carry none of it. The map-name rule holds in the studio only, so this
 repository names its boards freely.
 
-**A structural pass may not lose a claim.** `dotnet run ../pgm-studio/tools/code-check.cs --preserved <before>
+**A structural pass may not lose a claim.** `dotnet run --project ../pgm-studio/tools/PgmStudio.CodeCheck -- preserved <before>
 <after>` compares the two versions word for word and names anything that disappeared, so splitting a paragraph
 cannot quietly drop the clause it was splitting off.
 
