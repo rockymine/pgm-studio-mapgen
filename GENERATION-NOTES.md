@@ -770,7 +770,7 @@ standing at one height. A storey listed after one that stands over it is painted
 A shape the refinement draws naming no layer does not depend on it either: it joins the compiled ground,
 wherever `addLayers` with `"below": true` has put that in the stack.
 
-**`SK20` complains where the list is not in the order the world builds.** The list is what a reader and the
+**`SK20` reports where the list is not in the order the world builds.** The list is what a reader and the
 storey strip walk and `base_y` is what the world is built from, so the two disagreeing is worth saying even
 though nothing is lost. A sculpture drawn out of layers has no stacking order to be in, which is what a
 layer's `thing` says.
@@ -942,12 +942,13 @@ A shape declaring a `height_mode` is a candidate whatever its height and is neve
 meant to lie in the ground must not declare one. `techniques/painting-a-patch` is the worked card.
 
 
-### A fill pattern is a plane until it states a `rise`, and the gate now refuses one without
+### A fill pattern is a plane until it states a `rise`, and the studio complains of one without
 
 A sampled field with no vertical period resolves every block of a column alike, so a face of it comes out in
-vertical stripes. **`PT4` refuses a fill or wall pattern that states no `rise`**, and two or three courses
-against a `cellSize` of nine or ten is what the committed bodies use. **`PT1` refuses a surfacing block as a
-band's whole material** — grass belongs on top of a stack, not inside it.
+vertical stripes. **`PT4` complains of a fill or wall pattern that states no `rise`**, and two or three courses
+against a `cellSize` of nine or ten is what the committed bodies use. **`PT1` complains of a surfacing block as
+a band's whole material** — grass belongs on top of a stack, not inside it. Both are stored and built as
+stated, so read the complaints before the picture.
 
 
 ### A voronoi's bands are rings inward from a cell boundary, and the last one takes the rest
@@ -1045,7 +1046,7 @@ actually stamps — the stated one, or `WX1`'s default. So a wide protected apro
 `wool-cage minX -29 minZ 73 maxX -17 maxZ 81` before a map row existed.*
 
 Watch the marker parity while shrinking it (`WX3`): a piece of an even number of cells takes a whole
-`at`, an odd number takes a half, and mixing them refuses.
+`at`, an odd number takes a half, and mixing them is a complaint.
 
 ### A placed building is capped at 192 blocks of wing, and a storey wall at `clear + 1` courses
 
@@ -1069,7 +1070,8 @@ the footprint is whole. Check a footprint against the rim it sits on rather than
 A wing's rect is inclusive at both ends, so a wing stated the way a rectangle usually is comes out a block
 longer than intended. **Which rectangle is the hall and which the wing follows from the ridges**, not from the
 order they are written: **a roughly square hall ties its ridge `AlongX`, which is `HJ4` waiting to happen.**
-`techniques/a-house-and-its-wings` is the worked card, with all five `HJ` refusals.
+`techniques/a-house-and-its-wings` is the worked card. All five `HJ` rules are
+complaints: the house is built with the joint as it was drawn.
 
 
 ---
@@ -1148,7 +1150,7 @@ Both arrive in the dressing read's `declines` array on a 200, and the `severity`
 difference. A **decline** means the prop was never written; a **complaint** means it stands, minus what was
 cut off it. Measured on one board of 124 props: 20 declines and 4 complaints among 24 entries.
 
-**`DR-CUT` is the complaint that matters for a body.** *"seats clear of what it then reaches into: 62 of its
+**`DR-CUT` is the report that matters for a body.** It carries no `severity`. *"seats clear of what it then reaches into: 62 of its
 99 blocks are inside something already standing and were not written, and that cut 0 more off its own
 footing, which stand in the air. 37 block(s) are in the world"* — a rock seated at the foot of a 63° face.
 A prop seats on its **feet** and is then written wherever it meets air, so standing clear of something is not
@@ -1249,8 +1251,8 @@ two gates heard only at the export.
 
 ### `OB17` refuses at 409 and `OB19` warns at 200
 
-**`OB17` names which of its three places the goal hit** — over the void, inside a spawn's protection, inside a
-wool room — and refuses the whole export at 409. **`OB19` is a warning at 200** about clearance, so a board
+**`OB17` names which of its three places the goal hit** — over the void outside every build zone, inside a
+spawn's protection, inside a wool room — and refuses the whole export at 409. **`OB19` is a warning at 200** about clearance, so a board
 carrying one exports. Nothing earlier sees either: the board stores clean and compiles clean.
 
 
@@ -1294,7 +1296,7 @@ off the board, not the missing piece — so a `null` ratio is a coordinate to ch
 
 ### The export does not object to a goal underground
 
-`OB17` asks whether a goal stands over void, in a spawn or in a wool room, and its `IsLand` is the
+`OB17` asks whether a goal stands over void outside every build zone, in a spawn or in a wool room, and its `IsLand` is the
 set of `(x, z)` the rasterizer produced across **every** layer, so a column under a slab is land.
 `EX1` reads the same spans and a cell on two layers answers twice, so an undercroft is a place the
 walk can stand in. A monument sealed under a concourse exports at 200 as long as something walks to
