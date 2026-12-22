@@ -108,8 +108,7 @@ def board(name, plots, shapes, modifiers=(), created="2026-12-07"):
             "relief_scope": "hold"}
     shapes = [walk] + list(shapes)
     layout = {
-        "setup": {"mirror_mode": "none", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -12, "max_x": x_end + 12, "min_z": -10, "max_z": D + 6}},
+        "setup": {"bbox": {"min_x": -12, "max_x": x_end + 12, "min_z": -10, "max_z": D + 6}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0,
                     "layout": {"groups": [{"id": "lab", "name": "Lab", "mirrors": False,
                                            "shapeIds": [s["id"] for s in shapes]}], "shapes": shapes}}],
@@ -128,7 +127,7 @@ def board(name, plots, shapes, modifiers=(), created="2026-12-07"):
         "timeLimit": None, "respawn": None, "lives": None, "rage": None, "killHeight": None, "modes": None,
         "gamemodes": ["tdm"], "meta": {"name": name, "created": created, "authors": [{"name": "Opus 5.5"}],
                                        "contributors": []},
-        "symmetry": None, "islandTeams": {}, "structures": None,
+        "symmetry": {"mode": "none", "centerX": 0, "centerZ": 0}, "islandTeams": {}, "structures": None,
     }
     return layout, intent
 

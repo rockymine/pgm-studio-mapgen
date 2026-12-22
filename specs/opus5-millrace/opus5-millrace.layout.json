@@ -5,12 +5,7 @@
    "max_x": 130,
    "min_z": -125,
    "max_z": 125
-  },
-  "center": {
-   "cx": 0,
-   "cz": 0
-  },
-  "mirror_mode": "rot_180"
+  }
  },
  "layers": [
   {

@@ -341,7 +341,7 @@
   ],
   "contributors": []
  },
- "symmetry": null,
+ "symmetry": {"mode":"mirror_d2","centerX":0,"centerZ":0},
  "islandTeams": {},
  "structures": null
 }

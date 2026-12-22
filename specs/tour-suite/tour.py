@@ -110,7 +110,7 @@ def teams(*pairs):
     return [{"id": tid, "name": tid.capitalize(), "color": color} for tid, color in pairs]
 
 
-def empty_intent(name, team_list, max_players, observer=None, gamemodes=None):
+def empty_intent(name, team_list, max_players, symmetry, observer=None, gamemodes=None):
     return {
         "teams": team_list, "maxPlayers": max_players, "spawns": [], "observer": observer,
         "build": {"maxHeight": 64, "areas": [], "holes": [], "mode": None, "materials": []},
@@ -119,7 +119,7 @@ def empty_intent(name, team_list, max_players, observer=None, gamemodes=None):
         "timeLimit": None, "respawn": None, "lives": None, "rage": None, "killHeight": None, "modes": None,
         "gamemodes": gamemodes or [],
         "meta": {"name": name, "created": "2026-12-19", "authors": [{"name": "Opus 5.5"}], "contributors": []},
-        "symmetry": None, "islandTeams": {}, "structures": None,
+        "symmetry": {"mode": symmetry, "centerX": 0, "centerZ": 0}, "islandTeams": {}, "structures": None,
     }
 
 

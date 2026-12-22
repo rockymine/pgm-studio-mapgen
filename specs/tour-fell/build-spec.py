@@ -159,8 +159,7 @@ def dressing():
 
 def layout(shapes):
     return {
-        "setup": {"mirror_mode": "mirror_x", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -110, "max_x": 110, "min_z": -60, "max_z": 60}},
+        "setup": {"bbox": {"min_x": -110, "max_x": 110, "min_z": -60, "max_z": 60}},
         "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
             "shapes": shapes, "groups": [{"id": GROUP, "name": "Red side", "mirrors": True,
                                           "shapeIds": [s["id"] for s in shapes]}]}}],
@@ -214,7 +213,7 @@ def main():
     import drive
     lay = layout([land()])
     drive.call("PUT", f"/map/{SLUG}/source", {"name": NAME, "layout": lay, "intent": empty_intent(
-        NAME, teams(("red", "red"), ("blue", "blue")), 24, gamemodes=["dtm"]), "note": "the ground, for the pieces"})
+        NAME, teams(("red", "red"), ("blue", "blue")), 24, "mirror_x", gamemodes=["dtm"]), "note": "the ground, for the pieces"})
     stored = pieces(drive)
     write(HERE, SLUG, intent=stored, layout=lay, places=places(), takeover=takeover())
 

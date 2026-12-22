@@ -157,6 +157,7 @@ def intent():
             "build": {"areas": [{"points": [[-28, -30], [28, -30], [28, 30], [-28, 30]]}], "holes": []},
             "structures": structures,
             "gamemodes": ["ctw"],
+            "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
             "meta": {"name": NAME, "created": "2026-12-06", "authors": [{"name": "Opus 5.5"}], "contributors": []}}
 
 
@@ -165,8 +166,7 @@ def main():
             "vertices": [list(p) for p, _h in OUTLINE], "points": edge_points()}
     mid = {"id": "mid", "type": "polygon", "operation": "add", "floor": 0, "height": FRONT + 1, "vertices": box(-14, 13, -14, 13)}
     shapes = [land, mid] + hall()
-    layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
-                        "bbox": {"min_x": -80, "max_x": 80, "min_z": -180, "max_z": 180}},
+    layout = {"setup": {"bbox": {"min_x": -80, "max_x": 80, "min_z": -180, "max_z": 180}},
               "roomStyles": {"wool": WOOL_SHELL},
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
                   "shapes": shapes,

@@ -324,8 +324,7 @@ def layout(extra_layers=()):
     shapes = [land()]
     extra_layers = list(extra_layers)
     return {
-        "setup": {"mirror_mode": "mirror_z", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -76, "max_x": 76, "min_z": -116, "max_z": 116}},
+        "setup": {"bbox": {"min_x": -76, "max_x": 76, "min_z": -116, "max_z": 116}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
             "shapes": shapes,
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}]
@@ -348,7 +347,7 @@ def intent():
         "timeLimit": None, "respawn": None, "lives": None, "rage": None, "killHeight": None, "modes": None,
         "gamemodes": ["ctw"],
         "meta": {"name": NAME, "created": "2026-12-19", "authors": [{"name": "Opus 5.5"}], "contributors": []},
-        "symmetry": None, "islandTeams": {}, "structures": None,
+        "symmetry": {"mode": "mirror_z", "centerX": 0, "centerZ": 0}, "islandTeams": {}, "structures": None,
     }
 
 

@@ -162,13 +162,14 @@ def intent(got):
     return {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
             "maxPlayers": NUMBERS.PLAYERS, "spawns": spawns, "wools": wools, "destroyables": seals,
             "gamemodes": ["ctw", "dtm"],
+            "symmetry": {"mode": "none", "centerX": 0, "centerZ": 0},
             "meta": {"name": "GC Frostvault", "created": "2026-12-12", "authors": [{"name": "rockymine"}]}}
 
 
 def main():
     record = Record()
     got = BUILT.lay(record, FROSTVAULT.plan(), NUMBERS.H)
-    board = {"setup": {"mirror_mode": "none", "center": {"cx": 0, "cz": 0}}, "layers": layers(record)}
+    board = {"layers": layers(record)}
     for kind, content in (("layout", board), ("intent", intent(got))):
         with open(os.path.join(HERE, f"{SLUG}.{kind}.json"), "w") as handle:
             json.dump(content, handle, indent=1)

@@ -123,7 +123,7 @@ def module(name):
 
 
 def symmetry(mode):
-    return lambda d: (d.get("layout", {}).get("setup") or {}).get("mirror_mode") == mode
+    return lambda d: (intent(d).get("symmetry") or {}).get("mode") == mode
 
 
 def thing_kind(kind):

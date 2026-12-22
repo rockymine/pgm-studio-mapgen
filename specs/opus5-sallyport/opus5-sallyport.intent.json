@@ -320,7 +320,7 @@
   ],
   "contributors": []
  },
- "symmetry": null,
+ "symmetry": {"mode":"rot_180","centerX":0,"centerZ":0},
  "islandTeams": {
   "1": "blue",
   "2": "red",

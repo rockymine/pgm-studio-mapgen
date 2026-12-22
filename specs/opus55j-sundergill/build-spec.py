@@ -284,8 +284,7 @@ def dressing():
 def layout(ground_shapes, extra_layers=()):
     extra_layers = list(extra_layers)
     return {
-        "setup": {"mirror_mode": "mirror_x", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -124, "max_x": 124, "min_z": -64, "max_z": 64}},
+        "setup": {"bbox": {"min_x": -124, "max_x": 124, "min_z": -64, "max_z": 64}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
             "shapes": ground_shapes,
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True,
@@ -307,7 +306,7 @@ def intent():
         "timeLimit": None, "respawn": None, "lives": None, "rage": None, "killHeight": None, "modes": None,
         "gamemodes": ["dtm"],
         "meta": {"name": NAME, "created": "2026-12-19", "authors": [{"name": "Opus 5.5"}], "contributors": []},
-        "symmetry": None, "islandTeams": {}, "structures": None,
+        "symmetry": {"mode": "mirror_x", "centerX": 0, "centerZ": 0}, "islandTeams": {}, "structures": None,
     }
 
 

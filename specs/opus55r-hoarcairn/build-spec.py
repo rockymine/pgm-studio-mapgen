@@ -296,8 +296,7 @@ def layout():
                    {"id": "middle", "name": "Tarn island", "mirrors": False, "shapeIds": ["tarn-isle", "tarn-hollow", "tarn-causeway"]}]}}]
     layers += own_pine("pine-a", -92, -14, TERRACE) + own_pine("pine-b", -96, 8, TERRACE)
     return {
-        "setup": {"mirror_mode": "mirror_x", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -110, "max_x": 110, "min_z": -66, "max_z": 66}},
+        "setup": {"bbox": {"min_x": -110, "max_x": 110, "min_z": -66, "max_z": 66}},
         "layers": layers,
         "things": [{"id": "pine-a", "kind": "tree", "name": "Frost pine"}, {"id": "pine-b", "kind": "tree", "name": "Frost pine"}],
         "themes": {"fell": FELL_THEME, "tarn": TARN_THEME}, "mapTheme": "fell", "paint": [],
@@ -340,6 +339,7 @@ def intent():
         "flags": [{"name": "Red Flag", "team": "red", "posts": [{"at": {"x": fx + 0.5, "y": FELL + 2, "z": fz + 0.5},
                                                                  "yaw": 90}]}],
         "gamemodes": ["ctf"],
+        "symmetry": {"mode": "mirror_x", "centerX": 0, "centerZ": 0},
         "meta": {"name": NAME, "created": "2026-12-19", "authors": [{"name": "Opus 5.5"}], "contributors": []},
         "islandTeams": {},
     }

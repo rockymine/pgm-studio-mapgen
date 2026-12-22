@@ -152,8 +152,7 @@ def spawn(team, z, yaw, image):
 WALLS = [{"points": [[14, -27], [22, -27]], "topY": FIELD + 3}, {"points": [[14, 27], [22, 27]], "topY": FIELD + 3}]
 
 layout = {
-    "setup": {"mirror_mode": "mirror_z", "center": {"cx": 0, "cz": 0},
-              "bbox": {"min_x": -W - 6, "max_x": W + 6, "min_z": -L - 6, "max_z": L + 6}},
+    "setup": {"bbox": {"min_x": -W - 6, "max_x": W + 6, "min_z": -L - 6, "max_z": L + 6}},
     "layers": [
         {"id": "ground", "name": "Ground", "base_y": 0,
          "layout": {"shapes": ground_shapes + team_shapes,
@@ -179,6 +178,7 @@ intent = {
     ],
     "structures": {"walls": [{**w, "stamp": {"kind": "wall", "unit": "wall-1", "image": i}} for i, w in enumerate(WALLS)]},
     "gamemodes": ["ctf"],
+    "symmetry": {"mode": "mirror_z", "centerX": 0, "centerZ": 0},
     "meta": {"name": NAME, "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}], "contributors": []},
     "islandTeams": {},
 }

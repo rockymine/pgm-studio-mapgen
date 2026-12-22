@@ -5,12 +5,7 @@
    "max_x": 60,
    "min_z": -105,
    "max_z": 105
-  },
-  "center": {
-   "cx": 0,
-   "cz": 0
-  },
-  "mirror_mode": "rot_180"
+  }
  },
  "themes": {
   "stonework": {

@@ -152,7 +152,7 @@
   ],
   "contributors": []
  },
- "symmetry": null,
+ "symmetry": {"mode":"none","centerX":0,"centerZ":0},
  "islandTeams": {},
  "structures": null
 }

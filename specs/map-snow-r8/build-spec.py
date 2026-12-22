@@ -197,14 +197,14 @@ def intent():
             "observer": {"point": {"x": 0, "y": 70, "z": 0}, "yaw": 0},
             "destroyables": [monument("red", mx, mz, 0), monument("blue", *turned(mx, mz), 1)],
             "wools": [], "gamemodes": ["dtm"],
+            "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
             "meta": {"name": NAME, "created": "2026-12-04", "authors": [{"name": "the dtm-plot study"}], "contributors": []}}
 
 
 def main():
     outline = [[X0, Z0], [X1 + 1, Z0], [X1 + 1, Z1 + 1], [X0, Z1 + 1]]
     land = {"id": "land", "type": "polygon", "operation": "add", "floor": 0, "vertices": outline, "points": mesh_points()}
-    layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
-                        "bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
+    layout = {"setup": {"bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
               "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"], "biome": FINISH["biome"],
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
                   "shapes": [land, middle()],

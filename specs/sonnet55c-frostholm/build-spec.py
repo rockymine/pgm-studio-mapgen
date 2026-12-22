@@ -29,7 +29,6 @@ WEST = [
     rect("pond", -50, 24, -38, 34, 3, override=True, height_mode="sink", skirt=2),
 ]
 layout = {
-    "setup": {"mirror_mode": "mirror_x", "center": {"cx": 0, "cz": 0}},
     "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
         "shapes": WEST,
         "groups": [{"id": "west", "name": "Team island", "mirrors": True, "shapeIds": [s["id"] for s in WEST]}]}}],
@@ -101,6 +100,7 @@ refinement = {
 BASE_INTENT = {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
                "maxPlayers": 28, "gamemodes": ["cp", "ctf"],
                "flags": [{"team": "red", "name": "Red Flag", "posts": [{"at": {"x": -86, "y": 46, "z": 0}, "yaw": 90}]}],
+               "symmetry": {"mode": "mirror_x", "centerX": 0, "centerZ": 0},
                "meta": {"name": "Frostholm", "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}]}}
 
 PIECES = [
