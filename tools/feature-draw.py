@@ -5,7 +5,7 @@ python3 tools/feature-draw.py [--count N] [--seed S] [--check]
 python3 tools/feature-draw.py --break
 
 Each brief names, for every stage of the studio's build record in the order a build meets them
-(BuildStepKinds.All in pgm-studio), what this map uses. Over a wave of N briefs every option of a
+(GroundKinds, then BuildStages in pgm-studio), what this map uses. Over a wave of N briefs every option of a
 stage is dealt once before any is dealt twice, so the wave touches each builder and each criterion.
 --break prints the deliberate faults for the agent that makes maps to break the rules.
 --check asks the studio's /api/openapi/v1.json whether every word below that the schema names as an

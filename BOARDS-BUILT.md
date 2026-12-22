@@ -933,7 +933,7 @@ note ids are listed in `reports/opus55-notes-run.md`, which is the run's account
 
 **Four of these boards have a world beside them painted by stage.** `maps/ctw/placed_moor_fells_stages`,
 `maps/other/scarrow_butte_stages`, `maps/other/tarn_fell_stages` and `maps/other/wend_water_stages` are each
-board's `GET /map/{slug}/stages?stages=observer&wool=true`, built on a session's own studio from the documents in
+board's `GET /map/{slug}/stages?stages=populate&wool=true`, built on a session's own studio from the documents in
 its spec folder. Every column of the laid ground is one wool for the kind of stage that laid it, and the route's
 query word in the schema names the colours. Each world's `map.xml` is the board's own under the name it had.
 
