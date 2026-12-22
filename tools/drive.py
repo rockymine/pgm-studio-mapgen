@@ -288,7 +288,7 @@ def findings(payload, keys=("findings",)):
 def report(payload, indent="  ", keys=("findings",)):
     for key, entry in findings(payload, keys):
         rule = entry.get("rule") or entry.get("id") or key
-        severity = entry.get("severity") or key
+        severity = entry.get("severity") or "report"
         message = entry.get("message") or entry.get("detail") or json.dumps(entry)
         # A finding names what it is about as `field` on the request routes and as `subjects` on
         # `GET /map/{slug}/findings`, which judges shapes rather than a posted document.

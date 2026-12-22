@@ -51,13 +51,14 @@ anything is posted.
 
 ### What a success carries
 
-**A 200 is not a promise that everything you posted survived.** Three severities say how much was lost:
+**A 200 is not a promise that everything you posted survived.** The severity says how much was lost:
 
 | Severity | Means |
 |---|---|
 | `refusal` | the work stopped; nothing was written |
 | `decline` | the work happened and one piece of what you wrote is not in it — the tree, boulder or building the dressing pass could not seat is not in the world, and ignoring it does not put it back |
 | `complaint` | the work happened and lost nothing; something is worth saying anyway |
+| no `severity` | a report: it counts or describes something and judges nothing |
 
 **A 2xx answer declares a `warnings` array wherever it can carry one**, and every operation declares a
 `Pgm-Warnings` response header — `6 RQ3 SK3 SK31` — which is written whenever the complaint channel collected anything, so
@@ -182,9 +183,12 @@ A wool room on the defenders' own spine compiles clean, evaluates clean, and is 
 pre-flight says so first.
 
 **Two gates are still heard for the first time at the export, at 409, after the whole world is built.**
-`OB17` — a goal overhanging void, in a spawn, or in a wool room — and `OB19` — a tree, boulder or building
+`OB17` — a goal overhanging void outside every build zone, in a spawn, or in a wool room — and `OB19` — a tree, boulder or building
 inside a goal's clearance. Neither is in pre-flight and nothing earlier predicts them.
 `GENERATION-NOTES.md` has `OB19`'s real box.
+
+**A refusal means the map does not load, its match cannot be finished, or a document cannot be read or built.** Every
+other fault is a complaint. `GET /api/rules` names the case of each rule that may refuse in its `stops`.
 
 **A refusal is a fault to fix, not a step to work around.** Do not retry a refused call with a different
 document until you have read why it was refused.
