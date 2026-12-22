@@ -544,7 +544,7 @@ courses, so a stack stated only there bands the head of a 30-block monolith and 
 and the face is the entire point.
 
 **And take the pillar out of the ground's tone family.** On a board whose exposed ground is stone, a pillar
-painted andesite and cobble is terrain wearing a different seed, and `render/surface` shows it as ground. The
+painted andesite and cobble is terrain wearing a different seed, and `render/debug?tone=paint` shows it as ground. The
 rule the brief states for a building is the rule for an erected landform too.
 
 
@@ -1325,11 +1325,15 @@ keeps it out of the way.
 
 Every read but one is a projection. Which one to reach for is decided by what the question is about, and the picture is never the answer to a question about a number.
 
-**Sixteen routes answer under `GET /api/map/{slug}/…`.** Seven draw pictures — `render/topdown`,
-`render/section`, `render/heightmap`, `render/surface`, `render/traversability`, `render/structures`,
-`render/mirror` and `render/walk`. The rest answer numbers: `column` at a coordinate, `transect` along a
-line, `slopes` over the board as steps, `incline` over it as **angles**, `walk` and `reach` for what a
-journey costs, `stroke` for a band, and `themes/census` for what the board is made of.
+**One route draws every flat picture of a board: `render/debug`.** Its query words choose what it shows. `tone` colours
+the columns by block, family, piece, stage, paint, angle, reach, mirror or walk cost, and `contour`, `cut`, `steps`,
+`distance`, `artefacts`, `highlight` and `outline` draw over it. `format=text` answers the same as words.
+
+**Three routes draw in the round: `render/eye`, `render/isometric` and `render/xray`.** They are for how a board looks.
+
+The rest answer numbers: `column` at a coordinate, `transect` along a line, `slopes` over the board as steps, `incline`
+over it as **angles**, `walk` and `reach` for what a journey costs, `stroke` for a band, and `themes/census` for what the
+board is made of.
 
 The schema names each route's own query words, and every summary says what it draws and where it is known to
 mislead, so what follows is only what a summary cannot hold.
@@ -1342,7 +1346,7 @@ skill's lookup table is the rest of this subject.
 
 ### `walk` is the read that says what ground costs
 
-`traversability` answers whether a board joins up; `walk` answers what crossing it charges between two stated
+`reach` answers whether a board joins up; `walk` answers what crossing it charges between two stated
 cells — whether it can be reached, how far in blocks, how many blocks a player must **place**, and what it
 falls. **A step it calls `barrier` is a step, not a verdict**: a four-course bedrock wall is bridged rather
 than walked, and the read has no word for that (`pgm-studio`'s `WS69`). The `pgm-board` skill's table says
@@ -1351,42 +1355,31 @@ which read answers which question.
 
 ### Only two reads keep Y, and one of them is the section
 
-`topdown`, `heightmap`, `surface`, `traversability`, `coverage` and the walk all project
-to one height per column, so a hall under a deck exists in none of them. The isometric preview stacks
-layers, and `render/section` cuts a plane:
+The plan of `render/debug`, `heightmap`, `coverage` and the walk all project to one height per column, so a hall under a
+deck exists in none of them. The isometric preview stacks layers, and `section` cuts a plane:
 
-    GET /map/{slug}/render/section?axis=x&at=<z>&from=<x0>&to=<x1>&ymin=&ymax=
+    GET /map/{slug}/section?axis=x&at=<z>&from=<x0>&to=<x1>&ymin=&ymax=
+
+`render/debug?cut=z:N` draws the same cut as a picture.
 
 **`axis` names the direction the cut runs, so `at` is the other coordinate** — `axis=x` takes a z,
 `axis=z` takes an x, and an `at` outside the world is refused with the range it could have taken.
 
-### A section's horizontal lines are the renderer's, and its vertical divisions are the world's
-
-The picture blends a Y scale over itself — a pale line every few blocks of height and a brighter one every
-fifth. There are **no vertical gridlines at all**, so every vertical division in a section is a real block.
-The two backgrounds are two different answers: pale is air inside a loaded chunk, near-black is no chunk at
-all.
+### A section samples one plane
 
 **It samples one plane unless `depth` says otherwise**, so a cut through a house that misses its walls reads
 floor, air, roof — a correct reading of that plane rather than a broken building. `depth` projects that many
-blocks behind the cut, each column taking the nearest block there, drawn dimmed by how far back it stands.
+blocks behind the cut, each column taking the nearest block there.
 
 An `at` outside the world is refused, and the refusal names the range a cut can be taken at.
 
-### The material top-down draws the top *solid* block, so water reads as its own bed
+### `layer` names a sketch layer, and a kind of thing is asked for by its family
 
-`render/topdown?material=1` over a lake shows sand, not water; the category read
-(`render/topdown`, no `material`) has a `WATER` class and draws it cyan, and
-`…/column?at=0,22` answers `y5 Water · y4 Water · y3 Water · y2 Sand`. When two pictures disagree,
-`column` is the one that is not a projection.
+`render/debug?layer=under` draws the undercroft and nothing over it. A name the board has no layer for is **422 `RQ4`**, and
+the refusal lists the ones it carries.
 
-### `render/topdown?layer=` names a sketch layer, so the category isolations are gone
-
-On a board whose `layers[]` are named, `?layer=structure`, `?layer=foliage` and `?layer=objectives`
-answer **422 `RQ4`**: *"this board has no layer 'structure' — it carries ground, under, catwalk,
-roofs, deck"*. One query word does two jobs and the sketch layer wins. The per-storey read is the
-better half of the trade — `?layer=under` draws the undercroft and nothing over it — but the three
-reads that answer *did the props land where I put them* are unavailable on any stacked board.
+Whether the props landed where they were put is `render/debug?tone=family&only=tree;house`, which works on a stacked board
+too.
 
 ### A storey read only reaches its own top where the spans are read half-open
 

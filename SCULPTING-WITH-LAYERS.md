@@ -199,7 +199,7 @@ compiled wheel raise none between them, though all three are pure overhang.
 count a big model needs — the limit below is the one still standing.
 
 **A board's layer list stops being readable.** `opus5-automaton` carries thirty-one layers, twenty-four of
-which are `colossus-L0 … sentinel-L7`. `GET …/render/topdown?layer=` takes a sketch layer id, and the refusal
+which are `colossus-L0 … sentinel-L7`. `GET …/render/debug?layer=` takes a sketch layer id, and the refusal
 message for a bad one now prints all thirty-one. `thing` is what a strip would group them by; the strip
 itself is still one row a layer.
 

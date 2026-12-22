@@ -140,7 +140,7 @@ in the game's own block sprites. The export's `map.png`, the picture a server li
 `--out` with the world.
 
 **Every other picture stays in the studio.** The report names each one by the `GET` route that draws it —
-the board in the round and in x-ray, from above one question at a time, the sections, the coverage and every
+the board in the round and in x-ray, the debug board one colouring at a time, two upright cuts, the coverage and every
 view from a player's eye — and `GET /map/{slug}/report?pictures=true` draws them all into one answer. A
 board's old `renders/` folder is cleared when it is driven.
 
