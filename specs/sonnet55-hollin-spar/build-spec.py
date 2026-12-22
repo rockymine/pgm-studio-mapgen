@@ -150,8 +150,7 @@ def dressing():
 def layout():
     ground = shapes()
     return {
-        "setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -52, "max_x": 52, "min_z": -72, "max_z": 72}},
+        "setup": {"bbox": {"min_x": -52, "max_x": 52, "min_z": -72, "max_z": 72}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0,
                     "layout": {"shapes": ground, "groups": [
                         {"id": "half", "name": "Half", "mirrors": True, "shapeIds": [s["id"] for s in ground]}]}},
@@ -173,7 +172,7 @@ def intent():
         "timeLimit": None, "respawn": None, "lives": None, "rage": None, "killHeight": None, "modes": None,
         "gamemodes": ["ctw", "dtm"],
         "meta": {"name": NAME, "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}], "contributors": []},
-        "symmetry": None, "islandTeams": {}, "structures": None,
+        "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0}, "islandTeams": {}, "structures": None,
     }
 
 

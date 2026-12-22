@@ -164,12 +164,12 @@ def intent():
                   monument(team, "The Hall of Echoes", place(TEMPLE), "deep", HALL_FLOOR)]
     return {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
             "maxPlayers": 24, "spawns": spawns, "destroyables": goals, "gamemodes": ["dtm"],
+            "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
             "meta": {"name": "GC Hollowcrown", "created": "2026-12-12", "authors": [{"name": "rockymine"}]}}
 
 
 def main():
-    board = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0}},
-             "layers": [deep_layer(), ground_layer(), works_layer()], "modifiers": modifiers()}
+    board = {"layers": [deep_layer(), ground_layer(), works_layer()], "modifiers": modifiers()}
     for kind, content in (("layout", board), ("intent", intent())):
         with open(os.path.join(HERE, f"{SLUG}.{kind}.json"), "w") as handle:
             json.dump(content, handle, indent=1)

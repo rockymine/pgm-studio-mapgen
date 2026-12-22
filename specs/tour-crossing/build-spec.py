@@ -111,8 +111,7 @@ def dressing():
 def layout():
     ground = team_island()
     return {
-        "setup": {"mirror_mode": "rot_90", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -100, "max_x": 100, "min_z": -100, "max_z": 100}},
+        "setup": {"bbox": {"min_x": -100, "max_x": 100, "min_z": -100, "max_z": 100}},
         "things": [{"id": "obelisk", "kind": "schematic", "name": "Obelisk"},
                    {"id": "beacon", "kind": "shape", "name": "Beacon"}],
         "layers": [
@@ -171,7 +170,7 @@ def main():
     lay = layout()
     four = teams(("red", "red"), ("blue", "blue"), ("green", "green"), ("yellow", "yellow"))
     drive.call("PUT", f"/map/{SLUG}/source", {"name": NAME, "layout": lay,
-                                              "intent": empty_intent(NAME, four, 40, gamemodes=["koth"]),
+                                              "intent": empty_intent(NAME, four, 40, "rot_90", gamemodes=["koth"]),
                                               "note": "the ground, for the pieces"})
     stored = pieces(drive)
     write(HERE, SLUG, intent=stored, layout=lay)

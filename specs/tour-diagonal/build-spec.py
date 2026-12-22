@@ -112,8 +112,7 @@ def layout():
     red = ground()
     mid = middle()
     return {
-        "setup": {"mirror_mode": "mirror_d1", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -80, "max_x": 80, "min_z": -80, "max_z": 80}},
+        "setup": {"bbox": {"min_x": -80, "max_x": 80, "min_z": -80, "max_z": 80}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
             "shapes": red + mid,
             "groups": [{"id": "red", "name": "Red half", "mirrors": True, "shapeIds": [s["id"] for s in red]},
@@ -170,7 +169,7 @@ def main():
     import drive
     lay = layout()
     drive.call("PUT", f"/map/{SLUG}/source", {"name": NAME, "layout": lay, "intent": empty_intent(
-        NAME, teams(("red", "red"), ("blue", "blue")), 24, gamemodes=["ctf"]), "note": "the ground, for the pieces"})
+        NAME, teams(("red", "red"), ("blue", "blue")), 24, "mirror_d1", gamemodes=["ctf"]), "note": "the ground, for the pieces"})
     stored = pieces(drive)
     write(HERE, SLUG, intent=stored, layout=lay, places=places())
 

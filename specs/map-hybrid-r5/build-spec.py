@@ -316,6 +316,7 @@ def intent():
             "wools": [wool("red", "orange", 0), wool("blue", "light_blue", 1)],
             "build": {"areas": [{"points": [[-16, -GAP], [16, -GAP], [16, GAP], [-16, GAP]]}], "holes": []},
             "gamemodes": ["dtm", "ctw"],
+            "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
             "meta": {"name": NAME, "created": "2026-12-05", "authors": [{"name": "the dtm-plot study"}], "contributors": []}}
 
 
@@ -323,8 +324,7 @@ def main():
     land = {"id": "land", "type": "polygon", "operation": "add", "floor": 0, "height": 13, "vertices": land_outline(),
             "points": mesh_points()}
     shapes = [land] + ramp() + section()
-    layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
-                        "bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
+    layout = {"setup": {"bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
               "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"],
               "roomStyles": {"wool": WOOL_SHELL},
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {

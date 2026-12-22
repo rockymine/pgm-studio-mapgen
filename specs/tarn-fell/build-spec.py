@@ -120,8 +120,7 @@ def documents():
     layer = layout["layers"][0]["layout"]
     layer["shapes"] = ground + spawn_shapes()
     layer["groups"] = [{"id": "half", "name": "Half", "mirrors": True, "shapeIds": [s["id"] for s in ground]}]
-    layout["setup"] = {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
-                       "bbox": {"min_x": -X - 4, "max_x": X + 4, "min_z": -Z - 4, "max_z": Z + 4}}
+    layout["setup"] = {"bbox": {"min_x": -X - 4, "max_x": X + 4, "min_z": -Z - 4, "max_z": Z + 4}}
     layout["rooms"] = {"spawn-red": {"height": SHELF, "doors": ["north"]}, "spawn-blue": {"height": SHELF, "doors": ["south"]}}
     layout["roomStyles"] = {"spawn": {"library": "spruce-mountain-chalet"}}
     def spawn(sid, team, z, yaw, door, image):
@@ -132,6 +131,7 @@ def documents():
     intent["spawns"] = [spawn("spawn-red", "red", 92, 180, "north", 0), spawn("spawn-blue", "blue", -92, 0, "south", 1)]
     intent["observer"] = {"point": {"x": 0, "y": 40, "z": 0}, "yaw": 0}
     intent["maxPlayers"] = 24
+    intent["symmetry"] = {"mode": "rot_180", "centerX": 0, "centerZ": 0}
     intent["build"]["areas"] = [{"points": [[-X, -Z], [X, -Z], [X, Z], [-X, Z]], "id": "build-1", "stampsOff": None}]
     intent["build"]["maxHeight"] = 48
     return layout, intent

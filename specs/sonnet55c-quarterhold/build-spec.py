@@ -35,7 +35,6 @@ HALL = [dict(id="hall", type="polygon", operation="enclose", floor=0, height=Y -
 # edge 3 is the left side (x = 27) from vertex 3 to vertex 0: it runs along z, as an entry needs
 
 layout = {
-    "setup": {"mirror_mode": "rot_90", "center": {"cx": 0, "cz": 0}},
     "layers": [
         {"id": "ground", "name": "Ground", "base_y": 0, "layout": {
             "shapes": UNIT + CENTRE,
@@ -136,6 +135,7 @@ BASE_INTENT = {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "b
                          {"id": "green", "name": "Green", "color": "green"},
                          {"id": "yellow", "name": "Yellow", "color": "yellow"}],
                "maxPlayers": 32, "gamemodes": ["ctw"],
+               "symmetry": {"mode": "rot_90", "centerX": 0, "centerZ": 0},
                "meta": {"name": "Quarterhold", "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}]}}
 
 PIECES = [

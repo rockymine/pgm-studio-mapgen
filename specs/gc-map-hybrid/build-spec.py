@@ -235,6 +235,7 @@ def intent():
             "wools": [wool("red", wools["color"], 0), wool("blue", wools["image"], 1)],
             "build": {"areas": [{"points": [[-34, -gap], [34, -gap], [34, gap], [-34, gap]]}], "holes": []},
             "gamemodes": ["dtm", "ctw"],
+            "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
             "meta": {"name": NAME, "created": "2026-12-12", "authors": [{"name": "the dtm-plot study"}],
                      "contributors": []}}
 
@@ -244,8 +245,7 @@ def main():
             "vertices": LAND.land_outline(), "points": LAND.mesh_points()}
     x0, x1, z0, z1 = ROOM
     shapes = [land] + cut("room", x0, x1, z0, z1, ROOM_FLOOR) + cut("hall", *HALL, HALL_FLOOR)
-    layout = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0},
-                        "bbox": {"min_x": LAND.X0 - 10, "max_x": LAND.X1 + 11, "min_z": -LAND.Z1 - 11,
+    layout = {"setup": {"bbox": {"min_x": LAND.X0 - 10, "max_x": LAND.X1 + 11, "min_z": -LAND.Z1 - 11,
                                  "max_z": LAND.Z1 + 11}},
               "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"],
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {

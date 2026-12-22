@@ -71,8 +71,7 @@ def solid_house(id, x0, z0, x1, z1, base=GROUND_Y, high=7, door_side="north", do
 
 
 def layout(ground, layers=(), modifiers=()):
-    board = {"setup": {"mirror_mode": "none", "center": {"cx": 0, "cz": 0}},
-             "layers": [layer("ground", ground)] + list(layers)}
+    board = {"layers": [layer("ground", ground)] + list(layers)}
     if modifiers:
         board["modifiers"] = list(modifiers)
     return board
@@ -88,9 +87,11 @@ def monument(name, x, z, layer="ground", y=GROUND_Y, owner="red"):
     return {"owner": owner, "name": name, "layer": layer, "anchor": {"x": x, "y": y, "z": z}}
 
 
-def intent(name, spawns, destroyables=(), wools=()):
+def intent(name, spawns, destroyables=(), wools=(), symmetry="none"):
     doc = {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
-           "maxPlayers": 16, "spawns": list(spawns), "meta": {"name": name, "created": "2026-12-11", "authors": AUTHOR}}
+           "maxPlayers": 16, "spawns": list(spawns),
+           "symmetry": {"mode": symmetry, "centerX": 0, "centerZ": 0},
+           "meta": {"name": name, "created": "2026-12-11", "authors": AUTHOR}}
     if destroyables:
         doc["destroyables"] = list(destroyables)
     if wools:
@@ -166,8 +167,7 @@ def haiku_rush():
         return x0 + placement["at"][0] * cell + cell // 2, z0 + placement["at"][1] * cell + cell // 2
 
     shapes = [rect(piece["id"], *edges(piece), height=piece["surface"]) for piece in plan["pieces"]]
-    board = {"setup": {"mirror_mode": "rot_180", "center": {"cx": 0, "cz": 0}},
-             "layers": [{"id": "ground", "name": "Ground", "base_y": 0,
+    board = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0,
                          "layout": {"shapes": shapes, "groups": [{"id": "team", "name": "Team half", "mirrors": True,
                                                                   "shapeIds": [shape["id"] for shape in shapes]}]}}]}
     surface = plan["globals"]["surface"]
@@ -188,7 +188,7 @@ def haiku_rush():
                       "protection": [{"minX": lo_x, "minZ": lo_z, "maxX": hi_x, "maxZ": hi_z}],
                       "house": {"wings": [{"corners": [[lo_x + 1, lo_z + 1], [hi_x - 2, hi_z - 2]]}]},
                       "doors": [{"edge": "north" if team == "red" else "south"}]})
-    doc = intent("GC Haiku CTW Rush", spawns, wools=wools)
+    doc = intent("GC Haiku CTW Rush", spawns, wools=wools, symmetry="rot_180")
     doc["maxPlayers"] = plan["globals"]["maxPlayers"]
     zone = plan["zones"][0]["rect"]
     doc["build"] = {"areas": [{"minX": zone[0] * cell, "minZ": zone[1] * cell, "maxX": (zone[0] + zone[2]) * cell,

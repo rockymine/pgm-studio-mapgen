@@ -73,8 +73,7 @@ def dressing():
 def layout():
     shapes = ground()
     return {
-        "setup": {"mirror_mode": "none", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -60, "max_x": 60, "min_z": -48, "max_z": 48}},
+        "setup": {"bbox": {"min_x": -60, "max_x": 60, "min_z": -48, "max_z": 48}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
             "shapes": shapes, "groups": [{"id": "arena", "name": "Arena", "mirrors": False,
                                           "shapeIds": [s["id"] for s in shapes]}]}}],
@@ -91,7 +90,7 @@ def main():
     import drive
     lay = layout()
     drive.call("PUT", f"/map/{SLUG}/source", {"name": NAME, "layout": lay, "intent": empty_intent(
-        NAME, teams(("red", "red"), ("blue", "blue")), 16), "note": "the ground, for the pieces"})
+        NAME, teams(("red", "red"), ("blue", "blue")), 16, "none"), "note": "the ground, for the pieces"})
     add = piece_adder(drive, SLUG)
     add(kind="spawn", minX=-46, minZ=-5, maxX=-36, maxZ=5, team="red")
     add(kind="spawn", minX=34, minZ=-5, maxX=44, maxZ=5, team="blue")

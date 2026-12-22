@@ -274,8 +274,7 @@ def layout():
     team = team_ground()
     middle = centre()
     return {
-        "setup": {"mirror_mode": "mirror_d1", "center": {"cx": 0, "cz": 0},
-                  "bbox": {"min_x": -84, "max_x": 84, "min_z": -84, "max_z": 84}},
+        "setup": {"bbox": {"min_x": -84, "max_x": 84, "min_z": -84, "max_z": 84}},
         "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
             "shapes": middle + team,
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True, "shapeIds": [s["id"] for s in team]},
@@ -298,7 +297,7 @@ def intent():
         "timeLimit": None, "respawn": None, "lives": None, "rage": None, "killHeight": None, "modes": None,
         "gamemodes": ["ctw", "dtc"],
         "meta": {"name": NAME, "created": "2026-12-19", "authors": [{"name": "Opus 5.5"}], "contributors": []},
-        "symmetry": None, "islandTeams": {}, "structures": None,
+        "symmetry": {"mode": "mirror_d1", "centerX": 0, "centerZ": 0}, "islandTeams": {}, "structures": None,
     }
 
 

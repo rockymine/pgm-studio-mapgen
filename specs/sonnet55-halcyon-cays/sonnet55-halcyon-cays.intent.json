@@ -158,7 +158,7 @@
   ],
   "contributors": []
  },
- "symmetry": null,
+ "symmetry": {"mode":"mirror_z","centerX":0,"centerZ":0},
  "islandTeams": {
   "1": "red"
  },

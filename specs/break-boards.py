@@ -85,6 +85,7 @@ def clean():
         "maxPlayers": 16, "spawns": spawns, "wools": wools, "cores": cores,
         "observer": {"point": {"x": 0, "y": TOP + 24, "z": 0}, "yaw": 0},
         "build": {"areas": [{"minX": -26, "minZ": -12, "maxX": 26, "maxZ": 12}], "holes": []},
+        "symmetry": {"mode": "none", "centerX": 0, "centerZ": 0},
         "meta": {"name": "Break Base", "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}]},
     }
     grass = {"kind": "cell", "seed": 11, "cellSize": 2, "palette": [{"kind": "solid", "id": 2, "data": 0}] * 3
@@ -182,8 +183,7 @@ def write(slug, specdir):
     for fault in BOARDS[slug]:
         apply(fault, ground, intent, refinement)
     intent["meta"]["name"] = slug.replace("-", " ").title()
-    layout = {"setup": {"mirror_mode": "none", "center": {"cx": 0, "cz": 0}},
-              "layers": [{"id": "ground", "name": "Ground", "base_y": 0,
+    layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0,
                           "layout": {"shapes": ground, "groups": []}}]}
     for doc, name in ((layout, "layout"), (intent, "intent"), (refinement, "refinement")):
         with open(os.path.join(specdir, f"{slug}.{name}.json"), "w") as out:

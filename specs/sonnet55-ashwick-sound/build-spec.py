@@ -166,8 +166,7 @@ ROOMS = {"spawn-red": {"floor": 0, "height": BASE + 5, "height_authored": True, 
          "spawn-blue": {"floor": 0, "height": BASE + 5, "height_authored": True, "relief_scope": "hold"}}
 
 layout = {
-    "setup": {"mirror_mode": "mirror_d1", "center": {"cx": 0, "cz": 0},
-              "bbox": {"min_x": -112, "max_x": 112, "min_z": -112, "max_z": 112}},
+    "setup": {"bbox": {"min_x": -112, "max_x": 112, "min_z": -112, "max_z": 112}},
     "layers": [{"id": "ground", "name": "Ground", "base_y": 0,
                 "layout": {"shapes": centre_shapes + team_shapes,
                            "groups": [{"id": "centre", "name": "Central isle", "mirrors": False, "shapeIds": ["central-isle"]},
@@ -208,6 +207,7 @@ intent = {
     "build": {"maxHeight": 64, "areas": [GAP_RED, GAP_MID, GAP_BLUE], "holes": []},
     "destroyables": [monument("red", MONUMENT_RED, 0), monument("blue", image(MONUMENT_RED), 1)],
     "gamemodes": ["dtm"],
+    "symmetry": {"mode": "mirror_d1", "centerX": 0, "centerZ": 0},
     "meta": {"name": NAME, "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}], "contributors": []},
     "islandTeams": {},
 }

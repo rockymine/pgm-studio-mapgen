@@ -1,11 +1,4 @@
 {
- "setup": {
-  "mirror_mode": "mirror_x",
-  "center": {
-   "cx": 0,
-   "cz": 0
-  }
- },
  "layers": [
   {
    "id": "ground",
