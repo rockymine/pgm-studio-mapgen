@@ -97,8 +97,7 @@ What each key states:
                   or {"library": "<name>"}, a row of the studio's room library with any changes laid
                   beside the name. It was "cage" until 2026-09-07. A key
                   neither of those names is answered RQ3 by the whole-layout write below, and a
-                  kind left unbound stands in the built-in bedrock box, which every build answers
-                  WX14
+                  kind left unbound stands in the built-in bedrock box, which no rule complains of
   dressing        {"styles": ..., "props": [...]};  a house prop's "style" names a library row the
                   same way, and a copied tree is the recipe the studio's tree library answers.
                   A style in "styles" is a discriminated PropStyle: a house is
