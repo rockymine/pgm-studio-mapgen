@@ -275,7 +275,7 @@ that would have answered faster.
 |---|---|
 | What can be asked for, and what does this route take? | `GET /api/openapi/v1.json`, or `/api-docs` in a browser |
 | What does this refusal mean and how is it satisfied? | `GET /api/rules?rule=<id>` |
-| Is there a number for this, and what is the band? | `GET /api/rules/terms` |
+| Is there a number for this, and what is its limit? | `GET /api/rules/terms` |
 | What fields does this pattern take? | `GET /api/terrain/patterns` — fourteen kinds, exact field names |
 | How do two correct mechanisms interact, and where does a read mislead? | `GENERATION-NOTES.md`, the chapter for the stage — not the file |
 | How is *this instrument* used, worked end to end? | `techniques/`, the card nearest what is being built |

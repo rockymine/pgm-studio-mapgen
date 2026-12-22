@@ -208,7 +208,7 @@ the routes and the types, so they are current by construction where a document i
 - `GET /api/openapi/v1.json` — every route, its request, its answer and the failure codes it declares;
 - `GET /api/glossary` — every word the rules and the studio use, defined once;
 - `GET /api/rules` — every refusal the studio can raise, with what it means and how to fix it;
-- `GET /api/rules/terms` — every measured number with its band and where the band came from;
+- `GET /api/rules/terms` — every measured number with the least and the greatest value it is held to;
 - `GET /api/terrain/patterns` — the fourteen material kinds with their exact field names.
 
 Read those rather than any document, including this one. A capability written up as missing is a claim about
