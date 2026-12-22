@@ -99,10 +99,10 @@
    "team": "red",
    "box": {
     "minX": 42,
-    "minY": 11,
+    "minY": 10,
     "minZ": 2,
     "maxX": 46,
-    "maxY": 14,
+    "maxY": 13,
     "maxZ": 6
    },
    "points": 1,
@@ -112,10 +112,10 @@
    "team": "blue",
    "box": {
     "minX": -6,
-    "minY": 11,
+    "minY": 10,
     "minZ": -46,
     "maxX": -2,
-    "maxY": 14,
+    "maxY": 13,
     "maxZ": -42
    },
    "points": 1,

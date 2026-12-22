@@ -90,8 +90,8 @@ def image(x, z):
 def play(stored):
     top = DECK + 1
     stored["scoreBoxes"] = [
-        {"team": "red", "box": box(42, top, 2, 46, top + 3, 6), "points": 1, "home": True},
-        {"team": "blue", "box": box(-6, top, -46, -2, top + 3, -42), "points": 1, "home": True},
+        {"team": "red", "box": box(42, DECK, 2, 46, DECK + 3, 6), "points": 1, "home": True},
+        {"team": "blue", "box": box(-6, DECK, -46, -2, DECK + 3, -42), "points": 1, "home": True},
     ]
     stored["scoreLimit"] = 10
     stored["lives"] = 3
