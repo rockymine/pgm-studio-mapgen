@@ -27,12 +27,7 @@
     "z": 77
    },
    "protection": [
-    {
-     "minX": -65,
-     "minZ": 70,
-     "maxX": -55,
-     "maxZ": 85
-    }
+    { "points": [[-65, 70], [-55, 70], [-55, 85], [-65, 85]] }
    ],
    "yaw": 270,
    "doors": [
@@ -55,12 +50,7 @@
     "z": -77
    },
    "protection": [
-    {
-     "minX": 55,
-     "minZ": -85,
-     "maxX": 65,
-     "maxZ": -70
-    }
+    { "points": [[55, -85], [65, -85], [65, -70], [55, -70]] }
    ],
    "yaw": 90,
    "doors": [
@@ -99,12 +89,7 @@
    "owner": "red",
    "color": "red",
    "protection": [
-    {
-     "minX": 15,
-     "minZ": 135,
-     "maxX": 30,
-     "maxZ": 150
-    }
+    { "points": [[15, 135], [30, 135], [30, 150], [15, 150]] }
    ],
    "spawn": {
     "x": 22.5,
@@ -138,12 +123,7 @@
    "owner": "red",
    "color": "orange",
    "protection": [
-    {
-     "minX": 60,
-     "minZ": 35,
-     "maxX": 70,
-     "maxZ": 50
-    }
+    { "points": [[60, 35], [70, 35], [70, 50], [60, 50]] }
    ],
    "spawn": {
     "x": 65,
@@ -171,12 +151,7 @@
    "owner": "red",
    "color": "light_blue",
    "protection": [
-    {
-     "minX": -75,
-     "minZ": 35,
-     "maxX": -65,
-     "maxZ": 50
-    }
+    { "points": [[-75, 35], [-65, 35], [-65, 50], [-75, 50]] }
    ],
    "spawn": {
     "x": -70,
@@ -204,12 +179,7 @@
    "owner": "blue",
    "color": "blue",
    "protection": [
-    {
-     "minX": -30,
-     "minZ": -150,
-     "maxX": -15,
-     "maxZ": -135
-    }
+    { "points": [[-30, -150], [-15, -150], [-15, -135], [-30, -135]] }
    ],
    "spawn": {
     "x": -22.5,
@@ -243,12 +213,7 @@
    "owner": "blue",
    "color": "pink",
    "protection": [
-    {
-     "minX": -70,
-     "minZ": -50,
-     "maxX": -60,
-     "maxZ": -35
-    }
+    { "points": [[-70, -50], [-60, -50], [-60, -35], [-70, -35]] }
    ],
    "spawn": {
     "x": -65,
@@ -276,12 +241,7 @@
    "owner": "blue",
    "color": "lime",
    "protection": [
-    {
-     "minX": 65,
-     "minZ": -50,
-     "maxX": 75,
-     "maxZ": -35
-    }
+    { "points": [[65, -50], [75, -50], [75, -35], [65, -35]] }
    ],
    "spawn": {
     "x": 70,

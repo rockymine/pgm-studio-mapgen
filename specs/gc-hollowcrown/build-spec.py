@@ -148,7 +148,7 @@ def modifiers():
 def spawn(id, team, at, y, yaw):
     x, z = at
     return {"id": id, "team": team, "point": {"x": x, "y": y, "z": z}, "yaw": yaw,
-            "protection": [{"minX": x - 4, "minZ": z - 4, "maxX": x + 4, "maxZ": z + 4}]}
+            "protection": [{"points": [[x - 4, z - 4], [x + 4, z - 4], [x + 4, z + 4], [x - 4, z + 4]]}]}
 
 
 def monument(owner, name, at, layer, y):

@@ -322,7 +322,7 @@ def spawn(team, image):
             "reflected": image == 1, "team": team,
             "point": {"x": (sx + 0.5) if image == 0 else -(sx + 0.5), "y": TERRACE + 1, "z": sz + 0.5},
             "yaw": -90 if image == 0 else 90,
-            "protection": [{"minX": px0, "minZ": sz - 10, "maxX": px1, "maxZ": sz + 10}],
+            "protection": [{"points": [[px0, sz - 10], [px1, sz - 10], [px1, sz + 10], [px0, sz + 10]]}],
             "doors": [{"edge": "east" if image == 0 else "west"}],
             "house": {"wings": [{"corners": [[hx0, sz - 5], [hx1, sz + 5]]}]},
             "iron": [{"x": mx(sx - 3), "y": TERRACE + 1, "z": sz - 8}]}

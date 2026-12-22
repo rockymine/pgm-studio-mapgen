@@ -290,7 +290,7 @@ def intent():
         yaw = round(math.degrees(math.atan2(-(0.5 - (x + 0.5)), 0.5 - (z + 0.5))))
         return {"id": f"spawn-{team}", "stamp": {"kind": "spawn", "unit": "spawn", "image": image}, "team": team, "yaw": yaw,
                 "iron": [], "point": {"x": x, "y": sy + 1, "z": z},
-                "protection": [{"minX": x - 4, "minZ": z - 4, "maxX": x + 4, "maxZ": z + 4}]}
+                "protection": [{"points": [[x - 4, z - 4], [x + 4, z - 4], [x + 4, z + 4], [x - 4, z + 4]]}]}
 
     def monument(team, x, z, image):
         return {"id": f"destroyable-{team}", "stamp": {"kind": "destroyable", "unit": "monument", "image": image}, "owner": team,
@@ -303,7 +303,7 @@ def intent():
             (x0, x1), (z0, z1), (wx, wz) = sorted(turned(x1, x0)), sorted(turned(z1, z0)), turned(wx, wz)
         return {"id": f"wool-{team}", "stamp": {"kind": "woolRoom", "unit": "wool", "image": image}, "owner": team,
                 "color": colour, "layer": "enclosure landing", "reflected": False,
-                "protection": [{"minX": x0, "minZ": z0, "maxX": x1 + 1, "maxZ": z1 + 1}],
+                "protection": [{"points": [[x0, z0], [x1 + 1, z0], [x1 + 1, z1 + 1], [x0, z1 + 1]]}],
                 "spawn": {"x": wx + 0.5, "y": wy, "z": wz + 0.5}, "monuments": [],
                 "doors": [{"edge": "south" if image else "north"}],
                 "house": {"wings": [{"corners": [[x0, z0], [x1, z1]]}]}}

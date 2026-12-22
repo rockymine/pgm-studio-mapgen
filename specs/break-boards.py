@@ -60,18 +60,18 @@ def clean():
     ]
     spawns = [
         {"id": "red-spawn", "team": "red", "point": {"x": 0, "y": TOP, "z": -72}, "yaw": 0,
-         "protection": [{"minX": -10, "minZ": -82, "maxX": 10, "maxZ": -62}], "doors": [{"edge": "south"}]},
+         "protection": [{"points": [[-10, -82], [10, -82], [10, -62], [-10, -62]]}], "doors": [{"edge": "south"}]},
         {"id": "blue-spawn", "team": "blue", "point": {"x": 0, "y": TOP, "z": 72}, "yaw": 180,
-         "protection": [{"minX": -10, "minZ": 62, "maxX": 10, "maxZ": 82}], "doors": [{"edge": "north"}]},
+         "protection": [{"points": [[-10, 62], [10, 62], [10, 82], [-10, 82]]}], "doors": [{"edge": "north"}]},
     ]
     wools = [
         {"id": "red-wool", "owner": "red", "color": "red", "layer": "ground",
-         "protection": [{"minX": -44, "minZ": -52, "maxX": -24, "maxZ": -28}],
+         "protection": [{"points": [[-44, -52], [-24, -52], [-24, -28], [-44, -28]]}],
          "spawn": {"x": -34, "y": TOP, "z": -40},
          "monuments": [{"team": "blue", "location": {"x": -8, "y": TOP + 1, "z": 68}}],
          "house": {"wings": [{"corners": [[-42, -49], [-26, -31]]}]}, "doors": [{"edge": "east"}]},
         {"id": "blue-wool", "owner": "blue", "color": "blue", "layer": "ground",
-         "protection": [{"minX": 24, "minZ": 28, "maxX": 44, "maxZ": 52}],
+         "protection": [{"points": [[24, 28], [44, 28], [44, 52], [24, 52]]}],
          "spawn": {"x": 34, "y": TOP, "z": 40},
          "monuments": [{"team": "red", "location": {"x": 7, "y": TOP + 1, "z": -69}}],
          "house": {"wings": [{"corners": [[26, 31], [42, 49]]}]}, "doors": [{"edge": "west"}]},
@@ -84,7 +84,7 @@ def clean():
         "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
         "maxPlayers": 16, "spawns": spawns, "wools": wools, "cores": cores,
         "observer": {"point": {"x": 0, "y": TOP + 24, "z": 0}, "yaw": 0},
-        "build": {"areas": [{"minX": -26, "minZ": -12, "maxX": 26, "maxZ": 12}], "holes": []},
+        "build": {"areas": [{"points": [[-26, -12], [26, -12], [26, 12], [-26, 12]]}], "holes": []},
         "symmetry": {"mode": "none", "centerX": 0, "centerZ": 0},
         "meta": {"name": "Break Base", "created": "2026-12-18", "authors": [{"name": "Sonnet 5.5"}]},
     }
@@ -144,19 +144,19 @@ def apply(fault, ground, intent, refinement):
     elif fault == "zone-traps":
         # a pit in the red half: its walls are 14 blocks of ground the build holes forbid breaking
         ground += ring("trap", 14, -50, 22, -42, 3, TOP + 14)
-        intent["build"]["holes"].append({"minX": 11, "minZ": -53, "maxX": 25, "maxZ": -39})
+        intent["build"]["holes"].append({"points": [[11, -53], [25, -53], [25, -39], [11, -39]]})
     elif fault == "zone-out-of-reach":
         ground.append(rect("islet", 60, -10, 76, 10))
-        intent["build"]["areas"].append({"minX": 60, "minZ": -10, "maxX": 76, "maxZ": 10})
+        intent["build"]["areas"].append({"points": [[60, -10], [76, -10], [76, 10], [60, 10]]})
     elif fault == "zone-gap":
         ground += [hole("pit", 10, 18, 22, 30)]
-        intent["build"]["areas"].append({"minX": 6, "minZ": 14, "maxX": 26, "maxZ": 34})
+        intent["build"]["areas"].append({"points": [[6, 14], [26, 14], [26, 34], [6, 34]]})
     elif fault == "zone-over-goal":
-        intent["build"]["areas"].append({"minX": 6, "minZ": -34, "maxX": 24, "maxZ": -22})
+        intent["build"]["areas"].append({"points": [[6, -34], [24, -34], [24, -22], [6, -22]]})
     elif fault == "zone-over-spawn":
-        intent["build"]["areas"].append({"minX": -12, "minZ": 54, "maxX": 12, "maxZ": 72})
+        intent["build"]["areas"].append({"points": [[-12, 54], [12, 54], [12, 72], [-12, 72]]})
     elif fault == "zone-thin":
-        intent["build"]["areas"].append({"minX": -4, "minZ": -50, "maxX": -3, "maxZ": -20})
+        intent["build"]["areas"].append({"points": [[-4, -50], [-3, -50], [-3, -20], [-4, -20]]})
     elif fault == "observer-on-hill":
         ground.append(rect("observer-hill", -8, -8, 8, 8, TOP + 20))
         intent["observer"]["point"] = {"x": 0, "y": TOP + 20, "z": 0}

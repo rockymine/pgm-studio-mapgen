@@ -118,7 +118,7 @@ def documents():
     def spawn(sid, team, z, yaw, door, image):
         return {"id": sid, "layer": None, "stamp": {"kind": "spawn", "unit": "0", "image": image}, "reflected": False,
                 "team": team, "point": {"x": 0, "y": TERRACE, "z": z}, "yaw": yaw, "doors": [{"edge": door}],
-                "protection": [{"minX": -6, "minZ": z - 4, "maxX": 6, "maxZ": z + 4}], "house": None, "iron": []}
+                "protection": [{"points": [[-6, z - 4], [6, z - 4], [6, z + 4], [-6, z + 4]]}], "house": None, "iron": []}
     intent["spawns"] = [spawn("spawn-red", "red", 90, 180, "north", 0), spawn("spawn-blue", "blue", -90, 0, "south", 1)]
     intent["observer"] = {"point": {"x": 0, "y": 40, "z": 0}, "yaw": 0}
     intent["maxPlayers"] = 24

@@ -115,14 +115,14 @@ def play(stored):
                                                   "at": {"x": 56.5, "y": top, "z": 44.5}, "yaw": 90}},
     ]
     stored["zones"] = [
-        {"id": "red-court", "area": [{"minX": -64, "minZ": -64, "maxX": -52, "maxZ": -52}], "team": "red",
+        {"id": "red-court", "area": [{"points": [[-64, -64], [-52, -64], [-52, -52], [-64, -52]]}], "team": "red",
          "enter": "team", "enterMessage": "Only red may enter its court", "place": False, "break": False},
-        {"id": "blue-court", "area": [{"minX": 52, "minZ": 52, "maxX": 64, "maxZ": 64}], "team": "blue",
+        {"id": "blue-court", "area": [{"points": [[52, 52], [64, 52], [64, 64], [52, 64]]}], "team": "blue",
          "enter": "team", "enterMessage": "Only blue may enter its court", "place": False, "break": False},
-        {"id": "tower-tops", "area": [{"minX": -63, "minZ": -63, "maxX": -57, "maxZ": -57},
-                                      {"minX": 57, "minZ": 57, "maxX": 63, "maxZ": 63}],
+        {"id": "tower-tops", "area": [{"points": [[-63, -63], [-57, -63], [-57, -57], [-63, -57]]},
+                                      {"points": [[57, 57], [63, 57], [63, 63], [57, 63]]}],
          "team": "", "enter": "nobody", "enterMessage": "The tower tops are closed"},
-        {"id": "mid-calm", "area": [{"minX": -3, "minZ": -3, "maxX": 3, "maxZ": 3}], "team": "", "enter": "anyone",
+        {"id": "mid-calm", "area": [{"points": [[-3, -3], [3, -3], [3, 3], [-3, 3]]}], "team": "", "enter": "anyone",
          "harm": False},
     ]
     stored["build"]["mode"] = "never"

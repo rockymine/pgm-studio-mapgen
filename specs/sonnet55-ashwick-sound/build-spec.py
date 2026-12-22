@@ -183,7 +183,7 @@ def spawn(team, at, yaw, image_no, iron):
     x, z = at
     return {"id": f"spawn-{team}", "layer": None, "stamp": {"kind": "spawn", "unit": "spawn-1", "image": image_no},
             "reflected": image_no == 1, "team": team, "point": {"x": x, "y": BASE + 5, "z": z}, "yaw": yaw,
-            "protection": [{"minX": int(x - 10), "minZ": int(z - 10), "maxX": int(x + 10), "maxZ": int(z + 10)}],
+            "protection": [{"points": [[int(x - 10), int(z - 10)], [int(x + 10), int(z - 10)], [int(x + 10), int(z + 10)], [int(x - 10), int(z + 10)]]}],
             "doors": [{"edge": "south" if image_no == 0 else "east"}], "house": None, "iron": [{"x": iron[0], "y": BASE + 5, "z": iron[1]}]}
 
 
