@@ -124,9 +124,6 @@ The instrument for cutting a hole *through* ground is a layout `subtract`, and t
 one: every declared `void-N` comes back as a polygon subtract named `void-N-cut`. Shape the **pieces** to
 shape a coast, and cut any further holes in the layout. `techniques/cutting-a-hole` is the worked card.
 
-This is also why `POST /api/plan/evaluate`'s `G8 fill-ratio` reads a board denser than it is built: it
-measures the plan's rectangles, which do not know about a layout `subtract`.
-
 **A wool board is where holes belong.** Over 400 boards composed at `players=32`, `rot_180`, 63% of hubs are
 `ring` or `double-hole`, 19% of frontlines are `twin`, and 10% of wool approaches are `donut` — all bodies
 with a void in them. Of the 98 shape cards, 73 are donuts. `examples/generator-32/` holds six of those boards
@@ -223,9 +220,8 @@ the framing carved for it. On any other piece it falls through to the standalone
 board: the spawn cube framed 18 blocks wide with the marker absent and 14 with it present, and the four blocks
 given up are exactly where the armoury stands.
 
-**`ST2` complains about an iron marker outside the spawn piece and keeps it.** `/plan/evaluate` still answers
-`valid: true`, so a standalone cube is a deliberate choice rather than a mistake the gate caught — and only
-the spawn-bound one is wired to regrow in the `map.xml` the studio writes.
+**An iron marker outside the spawn piece is no fault, and only the spawn-bound one regrows.** The studio writes
+the renewal of the spawn's cube into the `map.xml`; a standalone cube is mined once.
 
 
 ### A `walls` entry closes an interface, not a route
@@ -309,13 +305,12 @@ shapes `i`, `l`, and `donut` five times in forty-eight — five pieces round a h
 
 `players=24&symmetry=rot_180&wools=i` pins a team unit of **142 proxy cells** — hub 66, frontline 30 + 14,
 spawn 6 and its room 6, two wools 10 each — on a **22 × 36** bbox, and both halves with the mid come to about
-**0.36** fill, inside the `fill-ratio` band of [0.201, 0.542] that `G8` reports. That term measures a **wool**
-board and answers `null` for any other kind, so it is not a judgement about a destroy board's density.
+**0.36** fill: about a third of the bounding rectangle is land.
 
 The shape that gets there spans `x −11..3` of a board running `−11..11`: the unit is **offset**, its own
 `rot_180` image takes the other side, and the two interlock so that each row is about half land. A unit
-authored symmetric about `x = 0` fills its own bounding rectangle and is refused at **0.774**, with `FR6` on
-the 24-cell frontline that shape produces and `LN2` on its chain. All three name symptoms; the cause is the
+authored symmetric about `x = 0` fills **0.774** of its own bounding rectangle, and is complained of by `FR6`
+for the 24-cell frontline that shape produces and by `LN2` for its chain. Both name symptoms; the cause is the
 arrangement.
 
 ### The composer's holes are made by arrangement, and nothing marks them
@@ -1086,11 +1081,10 @@ The third is the one that costs a build, because nothing is wrong with the docum
 studio does not bind stores at 200, pre-flights **OPEN**, exports at 200, and builds its rooms as the box:
 `y24 Bedrock · y16 Bedrock` where the bound style reads `y26 Bricks · y16 Gravel`.
 
-**Only the build says so, as `WX14` on `warnings`.** The preview (`POST …/sketch/columns`) and the export
-each carry one complaint per kind of room left in the box, naming the rooms and the `roomStyles` field to
-bind. A binding that copies the box is the box and complains the same; `null` raises nothing.
+**No rule complains about a room left in the box.** The criterion `bedrockWhereAllowed` counts its bedrock, and
+the eye scene shows it. Bind both keys of `roomStyles`, or state `null`, before the first build.
 
-Two things now say so. The per-part route refuses an unknown part outright — 400, *"a map binds a shell for
+Two things name a wrong key. The per-part route refuses an unknown part outright — 400, *"a map binds a shell for
 wool and spawn, and nothing else"* — and the whole-layout write names the key under `RQ3`, because the
 unread walk descends into the type and reports a property it has nowhere to keep. Read the `RQ3`s and a
 mis-keyed shell cannot reach a world.
