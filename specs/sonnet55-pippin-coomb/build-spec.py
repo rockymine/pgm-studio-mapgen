@@ -439,9 +439,9 @@ styles = {
     "barn": kit.library("hay-gambrel-barn", kind="house"),
     "orchard-oak": kit.library("tiny-oak-3", kind="tree"),
     "old-oak": kit.library("large-oak-1", kind="tree"),
-    "flint-cairn": kit.BoulderStyle(form="cairn", size=2.0, mossy=False,
+    "flint-cairn": kit.BoulderStyle(form="cairn", size=2.0,
                                     rock=cell([(1, 0), (1, 5), (4, 0), (1, 0)], size=2, seed=43)),
-    "flint": kit.BoulderStyle(form="angular", size=1.0, mossy=False,
+    "flint": kit.BoulderStyle(form="angular", size=1.0,
                               rock=cell([(1, 0), (1, 5), (4, 0), (1, 0)], size=2, seed=41)),
 }
 props = []
@@ -500,8 +500,8 @@ props.append(kit.TreeProp(id="old-oak", style="old-oak", x=-38, z=-34, seed=40))
 
 
 # boulders: one rock (stone, andesite, cobble) at three sizes, where the open slopes and lynchets have room
-styles["flint-big"] = kit.BoulderStyle(form="angular", size=2.8, mossy=False, rock=cell([(1, 0), (1, 5), (4, 0), (1, 0)], size=2, seed=44))
-styles["flint-mid"] = kit.BoulderStyle(form="outcrop", size=1.9, mossy=False, rock=cell([(1, 0), (1, 5), (4, 0), (1, 0)], size=2, seed=45))
+styles["flint-big"] = kit.BoulderStyle(form="angular", size=2.8, rock=cell([(1, 0), (1, 5), (4, 0), (1, 0)], size=2, seed=44))
+styles["flint-mid"] = kit.BoulderStyle(form="outcrop", size=1.9, rock=cell([(1, 0), (1, 5), (4, 0), (1, 0)], size=2, seed=45))
 props += [
     kit.BoulderProp(id="slope-erratic", style="flint-big", x=41, z=-60, seed=21),
     kit.BoulderProp(id="hill-outcrop", style="flint-mid", x=30, z=-67, seed=22),

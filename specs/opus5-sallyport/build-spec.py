@@ -322,7 +322,7 @@ props_list = [
 # two clints, each on a cell `loop.py --candidates` answered for rather than on a guess
 for i, (bx, bz, form, size) in enumerate([(22, 58, "round", 2), (-10, 58, "angular", 3)]):
     props_list.append({"id": f"clint-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
-                       "size": size, "mossy": i % 2 == 0, "rock": ANDESITE if i % 2 else STONE,
+                       "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(-3, 58, "spruce", 8), (32, 60, "spruce", 11)]):
     props_list.append({"id": f"fir-{i}", "kind": "tree", "x": tx, "z": tz, "form": "Template",

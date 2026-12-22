@@ -443,7 +443,7 @@ def tree(pid, style, x, z):
 
 def rock(pid, x, z, size, seed, form="angular"):
     return {"id": pid, "kind": "boulder", "x": x, "z": z, "layer": "ground",
-            "form": form, "size": size, "mossy": True, "seed": seed,
+            "form": form, "size": size, "seed": seed,
             "rock": cells([STONE, COBBLE, ANDESITE], 5, seed + 80, rise=4)}
 
 

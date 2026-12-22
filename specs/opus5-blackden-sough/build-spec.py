@@ -350,7 +350,7 @@ tree_styles = {key: SHOWCASE[name]["style"] for key, name in {
     "birch-2": "birch-2", "birch-5": "birch-5", "birch-9": "birch-9",
     "holt-3": "olive-3", "holt-5": "olive-5"}.items()}
 
-BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4, "mossy": False,
+BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4,
            "rock": cell_(71, 4, [STONE, COBBLE, ANDESITE], rise=2)}
 BOULDER_SMALL = dict(BOULDER, form="angular", size=3)
 

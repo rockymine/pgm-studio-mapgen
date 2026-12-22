@@ -8130,7 +8130,6 @@
     "size": 2,
     "width": 1.1,
     "height": 1.0,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 101,
@@ -8162,7 +8161,6 @@
     "size": 2,
     "width": 1.1,
     "height": 1.0,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 102,
@@ -8194,7 +8192,6 @@
     "size": 2,
     "width": 1.1,
     "height": 1.0,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 103,
@@ -8226,7 +8223,6 @@
     "size": 2,
     "width": 1.1,
     "height": 1.0,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 104,

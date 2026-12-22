@@ -4843,8 +4843,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-west",
@@ -4873,8 +4872,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-isle",
@@ -4903,8 +4901,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-quarry",
@@ -4933,8 +4930,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    }
   ]
  }

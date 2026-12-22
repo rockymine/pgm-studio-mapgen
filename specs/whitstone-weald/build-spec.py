@@ -495,7 +495,7 @@ def dressing():
         "olive-small-a": "small-olive-1", "olive-small-b": "small-olive-2", "olive-small-c": "small-olive-3"}.items()}
     styles["heath"] = {"kind": "house", "shell": heath_house()}
     styles["barn"] = {"kind": "house", "shell": barn_house()}
-    styles["erratic"] = {"kind": "boulder", "form": "round", "size": 2.5, "mossy": False,
+    styles["erratic"] = {"kind": "boulder", "form": "round", "size": 2.5,
                          "rock": cell(81, 3, DIORITE, DIORITE, POL_DIORITE)}
     pond = {"id": "pond", "kind": "fluid", "layer": "ground", "shape": "pool", "form": "natural", "seed": 90,
             "points": POND_RING, "radius": 3, "depth": 3,

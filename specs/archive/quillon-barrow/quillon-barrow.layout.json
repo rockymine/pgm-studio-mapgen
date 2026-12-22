@@ -2991,7 +2991,6 @@
     "z": -24,
     "form": "outcrop",
     "size": 4,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -3006,7 +3005,6 @@
     "z": -32,
     "form": "angular",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -3021,7 +3019,6 @@
     "z": -18,
     "form": "cairn",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -3036,7 +3033,6 @@
     "z": -58,
     "form": "round",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -3051,7 +3047,6 @@
     "z": -34,
     "form": "angular",
     "size": 2.5,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,

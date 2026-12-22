@@ -474,9 +474,9 @@ def house(ident, x, z, width, depth, style, seed, front="negZ"):
             "wings": [{"corners": [[x, z], [x + width, z + depth]]}], "style": style}
 
 
-def boulder(ident, x, z, size, seed, form="angular", mossy=False):
+def boulder(ident, x, z, size, seed, form="angular"):
     return {"id": ident, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": form, "size": size, "mossy": mossy,
+            "form": form, "size": size,
             "rock": voronoi(18, 5, [(STONE, 2), (ANDESITE, 2), (COBBLE, 1), (MOSSY_COBBLE, 1)])}
 
 
@@ -540,8 +540,7 @@ for k, pos in enumerate(pillar for pillar in PILLARS
         props.append(tree(f"up-{k}", x, z, SPECIES[(k + 1) % len(SPECIES)], 10 + (k % 3), 300 + k))
     else:
         props.append(boulder(f"crag-{k}", x, z, 2.2 + 0.3 * (k % 4), 400 + k,
-                             form=("cairn", "outcrop", "angular", "round")[k % 4],
-                             mossy=k % 3 == 0))
+                             form=("cairn", "outcrop", "angular", "round")[k % 4]))
 
 for k, pos in enumerate(WALL_RUNS):
     # Not the row under the court's wall: the ground in front of a door is kept clear, and the
@@ -554,7 +553,7 @@ for k, pos in enumerate(WALL_RUNS):
 for k, z in enumerate(range(6, 126, 24)):
     props.append(tree(f"edge-w-{k}", -88, z, SPECIES[k % len(SPECIES)], 10 + (k % 3), 600 + k))
     props.append(boulder(f"edge-e-{k}", 88, z + 12, 2.4 + 0.2 * (k % 3), 620 + k,
-                         form="outcrop", mossy=k % 2 == 0))
+                         form="outcrop"))
 
 props.append(flora("turf", [(-BOARD_X, -6), (BOARD_X, -6), (BOARD_X, BACK_Z[1]),
                             (-BOARD_X, BACK_Z[1])], 0.3, 81,

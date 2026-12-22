@@ -184,7 +184,7 @@ def spruce(pid, x, z, h, seed):
     return {"id": pid, "kind": "tree", "seed": seed, "layer": "ground", "form": "template", "species": "spruce", "height": h, "x": x, "z": z}
 ERRATIC = {"kind": "noise", "seed": 51, "scale": 3, "octaves": 1, "stops": [STONE, COBBLE, ANDESITE], "rise": 2}
 def boulder(pid, x, z, form, size, seed):
-    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "mossy": False, "rock": ERRATIC}
+    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}
 ROAD = cell([GRAVEL, ANDESITE, COBBLE], 3, 21)
 FIRS = [(-38, -98, 13), (-30, -106, 12), (-24, -84, 10),
         (38, -98, 13), (36, -105, 10), (20, -101, 12), (44, -88, 11),

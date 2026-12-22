@@ -260,7 +260,7 @@ LIB = studio_trees()
 STYLES = {
     "orchard-oak": LIB["tiny-oak-3"]["style"],
     "hawthorn": LIB["olive-6"]["style"],
-    "outcrop": {"kind": "boulder", "form": "round", "size": 3, "mossy": False, "rock": ROCK},
+    "outcrop": {"kind": "boulder", "form": "round", "size": 3, "rock": ROCK},
     "cottage": {"library": "spruce-roofed-white-clay-cottage", "kind": "house"},
 }
 

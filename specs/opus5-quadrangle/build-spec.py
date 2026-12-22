@@ -300,7 +300,7 @@ props_list = [
 # `loop.py --candidates` answered for -- on a board this tightly claimed, a guess is a decline
 for i, (bx, bz, form, size) in enumerate([(50, 22, "angular", 3), (61, 31, "round", 2)]):
     props_list.append({"id": f"crag-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
-                       "size": size, "mossy": False, "rock": ANDESITE if i % 2 else STONE,
+                       "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(47, 36, "oak", 8), (61, 46, "oak", 9), (30, 31, "oak", 7)]):
     props_list.append({"id": f"thorn-{i}", "kind": "tree", "x": tx, "z": tz, "form": "Template",

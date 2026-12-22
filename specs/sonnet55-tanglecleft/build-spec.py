@@ -281,9 +281,9 @@ if STAGE >= 4:
         "tree-showcase-r16-4": "jungle-4", "tree-showcase-r16-5": "jungle-5", "tree-showcase-r16-6": "jungle-6",
         "tree-showcase-r5-1": "dark-oak-1", "tree-showcase-r5-2": "dark-oak-2",
         "tree-showcase-r5-3": "dark-oak-3"}.items()})
-    styles["rock"] = kit.BoulderStyle(form="outcrop", size=3, mossy=False, rock=kit.CellMaterial(
+    styles["rock"] = kit.BoulderStyle(form="outcrop", size=3, rock=kit.CellMaterial(
         cellSize=2, seed=8, palette=[solid(STONE), solid(*ANDESITE), solid(COBBLE), solid(*ANDESITE)]))
-    styles["wet-rock"] = kit.BoulderStyle(form="outcrop", size=3, mossy=True, rock=kit.CellMaterial(
+    styles["wet-rock"] = kit.BoulderStyle(form="outcrop", size=3, rock=kit.CellMaterial(
         cellSize=2, seed=9, palette=[solid(STONE), solid(*ANDESITE), solid(COBBLE), solid(*ANDESITE)]))
     # The cabin is the tall timber cottage in jungle wood: jungle logs and beam ends, jungle and oak planks.
     styles["cabin"] = kit.library("jungle-framed-cottage", kind="house")

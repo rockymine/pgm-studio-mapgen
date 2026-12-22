@@ -1481,7 +1481,6 @@
     "z": 30,
     "form": "angular",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 8,
@@ -1516,7 +1515,6 @@
     "z": 43,
     "form": "outcrop",
     "size": 3.5,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 9,
@@ -1546,7 +1544,6 @@
     "z": 22,
     "form": "cairn",
     "size": 2.5,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 10,

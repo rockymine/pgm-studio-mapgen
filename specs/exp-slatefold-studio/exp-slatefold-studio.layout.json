@@ -6049,8 +6049,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": false
+    }
    },
    "outcrop": {
     "kind": "boulder",
@@ -6085,8 +6084,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": false
+    }
    },
    "cottage": {
     "kind": "house",

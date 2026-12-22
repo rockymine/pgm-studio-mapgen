@@ -189,9 +189,9 @@ TREE_STYLES = {
 }
 BOULDER_STYLES = {
     "grey-outcrop": {"kind": "boulder", "form": "outcrop", "size": 3.0,
-                     "rock": cellmat([(1, 0), (1, 5), (4, 0)], 4), "mossy": False},
+                     "rock": cellmat([(1, 0), (1, 5), (4, 0)], 4)},
     "grey-round": {"kind": "boulder", "form": "round", "size": 2.2,
-                   "rock": cellmat([(1, 0), (4, 0)], 4), "mossy": False},
+                   "rock": cellmat([(1, 0), (4, 0)], 4)},
 }
 
 trees = [

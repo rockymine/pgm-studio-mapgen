@@ -12292,7 +12292,6 @@
     "size": 3,
     "width": 1,
     "height": 1.2,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 61,
@@ -12329,7 +12328,6 @@
     "size": 4,
     "width": 0.9,
     "height": 0.8,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 62,

@@ -428,7 +428,7 @@ def rock(pid, x, z, size, seed, form="angular"):
     """A boulder is stone: stone, cobblestone and andesite, and nothing else, whatever the
     board is painted in."""
     return {"id": pid, "kind": "boulder", "x": x, "z": z, "layer": "ground",
-            "form": form, "size": size, "mossy": False, "seed": seed,
+            "form": form, "size": size, "seed": seed,
             "rock": cells([STONE, COBBLE, ANDESITE], 5, seed + 40, rise=4)}
 
 

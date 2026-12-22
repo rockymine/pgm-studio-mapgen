@@ -266,10 +266,10 @@ def styles():
     grit = cell(4, solid(1), solid(4), solid(1, 5), solid(1))
     return {
         # Dry-stone, no moss: a summit cairn is built and kept bare.
-        "cairn": {"kind": "boulder", "form": "cairn", "size": 4, "rock": grit, "mossy": False},
-        "outcrop": {"kind": "boulder", "form": "outcrop", "size": 6, "rock": grit, "mossy": True},
-        "shattered": {"kind": "boulder", "form": "angular", "size": 4, "rock": grit, "mossy": False},
-        "erratic": {"kind": "boulder", "form": "round", "size": 5, "rock": solid(1), "mossy": True},
+        "cairn": {"kind": "boulder", "form": "cairn", "size": 4, "rock": grit},
+        "outcrop": {"kind": "boulder", "form": "outcrop", "size": 6, "rock": grit},
+        "shattered": {"kind": "boulder", "form": "angular", "size": 4, "rock": grit},
+        "erratic": {"kind": "boulder", "form": "round", "size": 5, "rock": solid(1)},
         "birch": {"kind": "tree", "form": "template", "species": "birch", "height": 7},
         "rowan": {"kind": "tree", "form": "template", "species": "oak", "height": 6},
     }

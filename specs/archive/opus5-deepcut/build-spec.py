@@ -249,9 +249,9 @@ def tree(ident, x, z, species, height, seed):
             "form": "template", "species": species, "height": height}
 
 
-def boulder(ident, x, z, size, seed, form="angular", mossy=False):
+def boulder(ident, x, z, size, seed, form="angular"):
     return {"id": ident, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": form, "size": size, "mossy": mossy,
+            "form": form, "size": size,
             "rock": voronoi(14, 4, [(CLAY_LGREY, 1), (QUARTZ, 1), (CLAY_WHITE, 1)])}
 
 

@@ -481,8 +481,7 @@ finish = {
                                 # is NOT the ground's own family: pink granite on a grey limestone
                                 # moor, two blocks and no more
                                 clint={"kind": "boulder", "form": "angular", "size": 3,
-                                       "rock": cell_(29, 3, [GRANITE, DIORITE]),
-                                       "mossy": False}),
+                                       "rock": cell_(29, 3, [GRANITE, DIORITE])}),
                  "props": props},
 }
 

@@ -323,7 +323,7 @@ HOUSES = [("sawmill", [[12, 64], [20, 69]], 2, "south")]
 styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in {
     "willow": "willow-2", "birch": "birch-4"}.items()}
 styles["erratic"] = kit.BoulderStyle(
-    form="round", size=2, mossy=True,
+    form="round", size=2,
     rock=kit.TurbulenceMaterial(seed=7161, scale=3, octaves=3, stops=[STONE, COBBLE, ANDESITE], rise=3))
 
 props = [

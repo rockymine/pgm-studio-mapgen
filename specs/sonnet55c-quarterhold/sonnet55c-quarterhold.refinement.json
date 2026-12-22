@@ -659,8 +659,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": true
+    }
    },
    "waystone": {
     "kind": "schematic",

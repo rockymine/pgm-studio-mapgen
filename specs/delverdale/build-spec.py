@@ -385,9 +385,9 @@ TREES = {key: SHOWCASE[name]["style"] for key, name in {
     "oak-great-3": "oak-7", "oak-great-5": "oak-9",
     "birch-1": "birch-1", "birch-4": "birch-4", "birch-6": "birch-6", "birch-9": "birch-9"}.items()}
 
-ROCK_BOULDER = {"kind": "boulder", "form": "round", "size": 3, "mossy": False,
+ROCK_BOULDER = {"kind": "boulder", "form": "round", "size": 3,
                 "rock": cell(51, 3, [STONE, ANDESITE, STONE, COBBLE])}
-OUTCROP = {"kind": "boulder", "form": "outcrop", "size": 4, "mossy": False,
+OUTCROP = {"kind": "boulder", "form": "outcrop", "size": 4,
            "rock": cell(52, 3, [STONE, ANDESITE, STONE, COBBLE])}
 
 SOFT_PATH = cell(61, 2, [DIRT, COARSE, solid(5, 1)])

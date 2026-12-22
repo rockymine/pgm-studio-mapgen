@@ -110010,7 +110010,6 @@
     "kind": "boulder",
     "form": "angular",
     "size": 6,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 51,
@@ -110060,7 +110059,6 @@
     "kind": "boulder",
     "form": "round",
     "size": 5,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 52,
@@ -110095,7 +110093,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 7,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 53,

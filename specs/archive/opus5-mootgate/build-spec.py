@@ -459,9 +459,9 @@ STYLES = {
     "oak-med": {"kind": "tree", "form": "template", "species": "oak", "height": 9},
     "oak-tall": {"kind": "tree", "form": "template", "species": "oak", "height": 12},
     "birch": {"kind": "tree", "form": "template", "species": "birch", "height": 8},
-    "erratic": {"kind": "boulder", "form": "angular", "size": 2.4, "mossy": True,
+    "erratic": {"kind": "boulder", "form": "angular", "size": 2.4,
                 "rock": noise(33, 6, 1, STONE, COBBLE, rise=3)},
-    "erratic-big": {"kind": "boulder", "form": "outcrop", "size": 3.2, "mossy": True,
+    "erratic-big": {"kind": "boulder", "form": "outcrop", "size": 3.2,
                     "rock": noise(33, 6, 1, STONE, COBBLE, rise=3)},
 }
 

@@ -3006,7 +3006,6 @@
     "kind": "boulder",
     "form": "angular",
     "size": 2.5,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 83,

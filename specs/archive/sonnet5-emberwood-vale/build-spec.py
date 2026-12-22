@@ -366,7 +366,7 @@ dressing_styles = {
     "birch-b": {"kind": "tree", "form": "template", "species": "birch", "height": 10},
     "darkoak-a": {"kind": "tree", "form": "template", "species": "dark oak", "height": 9},
     "erratic-a": {"kind": "boulder", "form": "round", "size": 4, "rock": cellmat(
-        8801, 3, ROCK_PALETTE, jitter=30, warp=1), "mossy": True},
+        8801, 3, ROCK_PALETTE, jitter=30, warp=1)},
 }
 
 props = []

@@ -5063,7 +5063,6 @@
     "kind": "boulder",
     "form": "round",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "turbulence",
      "seed": 7161,

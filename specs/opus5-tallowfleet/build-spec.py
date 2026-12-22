@@ -397,7 +397,7 @@ def rock(pid, x, z, size, seed, form="angular"):
     clay over one cobble accent is a mass carried here and left, which is what an erratic is.
     """
     return {"id": pid, "kind": "boulder", "x": x, "z": z, "layer": "ground",
-            "form": form, "size": size, "mossy": False, "seed": seed,
+            "form": form, "size": size, "seed": seed,
             "rock": cells([BLACK_CLAY, BROWN_CLAY, COBBLE], 5, seed + 90, rise=4)}
 
 

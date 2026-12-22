@@ -3418,8 +3418,7 @@
        "data": 6
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "rock-medium": {
     "kind": "boulder",
@@ -3456,8 +3455,7 @@
        "data": 6
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "rock-large": {
     "kind": "boulder",
@@ -3494,8 +3492,7 @@
        "data": 6
       }
      ]
-    },
-    "mossy": false
+    }
    }
   }
  },

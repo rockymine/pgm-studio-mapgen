@@ -466,7 +466,7 @@ def dressing():
 
     # A boulder is stone: stone, cobblestone and andesite is the whole palette that reads as rock
     # from any distance, and the field is resolved in the rock's own frame so every image matches.
-    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3.0, "mossy": False,
+    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3.0,
                       "rock": cell(53, 4, solid(1), solid(4), solid(1, 5), solid(1))}
     return {"styles": styles, "props": props}
 

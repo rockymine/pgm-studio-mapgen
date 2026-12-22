@@ -377,7 +377,7 @@ props_list = [
 for i, (bx, bz, form, size) in enumerate([(-16, 19, "angular", 2), (-3, 21, "angular", 3),
                                           (9, 31, "round", 2), (14, 20, "angular", 2)]):
     props_list.append({"id": f"spall-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
-                       "size": size, "mossy": i % 2 == 0, "rock": ANDESITE if i % 2 else STONE,
+                       "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 80 + i})
 # thorns, and only where nobody walks: the dead ground under the west wall, the lee of the
 # bastion, and the shore the crossing lands on

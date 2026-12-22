@@ -385,7 +385,7 @@ def path(id_, points, radius, pave, style="solid", coverage=1.0, seed=0, claims=
 
 
 WAY = cell_(37, 5, [CHALK, GRAVEL, RUBBLE])              # a chalk track: white, worn through
-BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4, "mossy": False,
+BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4,
            "rock": cell_(38, 4, [STONE, COBBLE, ANDESITE], rise=2)}
 
 props = [

@@ -23055,8 +23055,7 @@
        "data": 5
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "wet-rock": {
     "kind": "boulder",
@@ -23088,8 +23087,7 @@
        "data": 5
       }
      ]
-    },
-    "mossy": true
+    }
    },
    "cabin": {
     "library": "jungle-framed-cottage",

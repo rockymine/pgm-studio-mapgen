@@ -155,7 +155,7 @@ styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in 
     "tree-showcase-r7-1": "tall-spruce-1", "tree-showcase-r7-3": "tall-spruce-3",
     "tree-showcase-r4-2": "tiny-spruce-2", "tree-showcase-r4-4": "tiny-spruce-4"}.items()}
 styles["cabin"] = kit.library("talltimber-cottage", kind="house")
-styles["rock"] = kit.BoulderStyle(form="angular", size=2, mossy=False,
+styles["rock"] = kit.BoulderStyle(form="angular", size=2,
                                   rock=kit.CellMaterial(cellSize=2, seed=31, palette=[solid(1), solid(1, 5), solid(4)]))
 
 

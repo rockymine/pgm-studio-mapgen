@@ -408,8 +408,7 @@ finish = {
     "roomStyles": {"spawn": pithead, "wool": shed},
     "dressing": {"styles": dict(tree_styles, shed={"kind": "house", "shell": shed},
                                 erratic={"kind": "boulder", "form": "angular", "size": 3,
-                                         "rock": cell_(90, 3, [STONE, ANDESITE]),
-                                         "mossy": False}),
+                                         "rock": cell_(90, 3, [STONE, ANDESITE])}),
                  "props": props},
 }
 

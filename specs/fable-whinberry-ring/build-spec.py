@@ -125,7 +125,7 @@ SHOWCASE = studio_trees()
 def oak(pid, x, z, style, seed):
     return {"id": pid, "kind": "tree", "seed": seed, "layer": "ground", "x": x, "z": z, "style": style}
 def boulder(pid, x, z, form, size, seed):
-    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "mossy": False, "rock": ERRATIC}
+    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}
 def track(pid, pts, seed):
     return {"id": pid, "kind": "stroke", "seed": seed, "style": "solid", "claimsGround": True, "radius": 1.5, "points": pts, "pave": TRACK}
 

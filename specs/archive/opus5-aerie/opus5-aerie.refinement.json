@@ -799,7 +799,6 @@
     "z": 54,
     "form": "round",
     "size": 2.4,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 15,
@@ -841,7 +840,6 @@
     "z": 52,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 15,

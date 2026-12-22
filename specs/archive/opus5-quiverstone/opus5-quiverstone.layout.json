@@ -6446,7 +6446,6 @@
     "kind": "boulder",
     "form": "angular",
     "size": 5,
-    "mossy": false,
     "rock": {
      "kind": "turbulence",
      "seed": 631,
@@ -6476,7 +6475,6 @@
     "kind": "boulder",
     "form": "cairn",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "turbulence",
      "seed": 631,

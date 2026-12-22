@@ -93,7 +93,7 @@ def terraform():
 def dressing():
     styles = tree_styles(["acacia-3", "acacia-5", "olive-4", "small-olive-2"])
     styles["sandrock"] = {"kind": "boulder", "form": "outcrop", "size": 3, "width": 1.4, "height": 0.8,
-                          "mossy": False, "rock": noise(95, 2, solid(24), RED_SAND, solid(179))}
+                          "rock": noise(95, 2, solid(24), RED_SAND, solid(179))}
     props = [
         {"id": "acacia-1", "kind": "tree", "seed": 701, "x": -24, "z": -88, "style": "acacia-3"},
         {"id": "acacia-2", "kind": "tree", "seed": 702, "x": 30, "z": -88, "style": "acacia-5"},

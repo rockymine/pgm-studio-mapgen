@@ -633,7 +633,7 @@ def dressing():
             placed.append((bx, bz))
             props.append({"id": f"b{i}{j}", "kind": "boulder", "seed": 240 + 4 * i + j,
                           "x": bx, "z": bz, "form": form, "size": size,
-                          "mossy": form == "round", "rock": DIORITE})
+                          "rock": DIORITE})
 
     # the wash: nothing planted, because a dune field with trees on it is not a dune field. What it
     # gets instead is the one dead thing that grows there, on the swales where water would collect.

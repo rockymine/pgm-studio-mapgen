@@ -7203,7 +7203,6 @@
     "layer": "ground",
     "form": "angular",
     "size": 3,
-    "mossy": false,
     "seed": 21,
     "rock": {
      "kind": "cell",
@@ -7239,7 +7238,6 @@
     "layer": "ground",
     "form": "round",
     "size": 3,
-    "mossy": false,
     "seed": 22,
     "rock": {
      "kind": "cell",
@@ -7275,7 +7273,6 @@
     "layer": "ground",
     "form": "cairn",
     "size": 3,
-    "mossy": false,
     "seed": 23,
     "rock": {
      "kind": "cell",

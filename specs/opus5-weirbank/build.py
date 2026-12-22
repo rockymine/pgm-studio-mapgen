@@ -300,7 +300,7 @@ def template_tree(pid, x, z, species, height):
 
 def boulder(pid, x, z, form, size, rock):
     return {"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground",
-            "x": x, "z": z, "form": form, "size": size, "rock": rock, "mossy": True}
+            "x": x, "z": z, "form": form, "size": size, "rock": rock}
 
 def house(pid, x0, z0, x1, z1, style, front):
     return {"id": pid, "kind": "house", "seed": abs(x0 * 7 + z0 * 13) % 9973, "layer": "ground",

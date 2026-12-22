@@ -340,7 +340,7 @@ SPAWN_ROOM = kit.library("andesite-gabled-house", **stone([
                windows=kit.WindowStyle(form="stairLattice", block=134, hostBlock=-1, hostData=0, data=0, sill=2,
                                        width=2, height=2, spacing=3))]))
 # One kind of rock (note 40): the larger angular boulder; the small round one read as a stone box.
-styles["rock"] = kit.BoulderStyle(form="angular", size=2.5, mossy=False, rock=kit.CellMaterial(
+styles["rock"] = kit.BoulderStyle(form="angular", size=2.5, rock=kit.CellMaterial(
     cellSize=2, seed=51, palette=[solid(1), solid(1, 5), solid(1), solid(4)]))
 
 

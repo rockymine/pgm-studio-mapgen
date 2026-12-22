@@ -560,7 +560,7 @@ def dressing():
     styles["shed"] = drying_shed()
     # A boulder is stone: stone, cobblestone and andesite is the whole palette that reads as rock
     # against any ground, and on a red board a red boulder is a boulder nobody can see.
-    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3.0, "mossy": False,
+    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3.0,
                       "rock": cell(53, 4, STONE, COBBLE, ANDESITE, STONE)}
 
     paving = cell(43, 5, HARDCLAY, COARSE, RED_SAND, HARDCLAY)

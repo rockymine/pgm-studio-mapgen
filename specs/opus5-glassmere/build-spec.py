@@ -194,7 +194,7 @@ tree_styles = {key: SHOWCASE[name]["style"] for key, name in {
     "fir-1": "tiny-spruce-1", "fir-2": "tiny-spruce-2", "fir-3": "tiny-spruce-3",
     "fir-4": "tiny-spruce-4", "fir-5": "tiny-spruce-5"}.items()}
 
-BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4, "mossy": False,
+BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4,
            "rock": cell_(31, 4, [STONE, COBBLE, ANDESITE], rise=2)}
 
 props = [

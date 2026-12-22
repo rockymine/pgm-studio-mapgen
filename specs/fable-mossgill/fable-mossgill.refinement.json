@@ -65193,7 +65193,6 @@
     "kind": "boulder",
     "form": "angular",
     "size": 5,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 51,
@@ -65243,7 +65242,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 53,

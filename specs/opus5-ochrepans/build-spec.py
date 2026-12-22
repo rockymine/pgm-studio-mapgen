@@ -462,7 +462,7 @@ def dressing():
     styles["shed"] = pan_house()
     # A boulder is stone: stone, cobblestone and andesite is the whole palette that reads as rock
     # against any ground. On ochre sand a sandstone boulder is a boulder nobody can see.
-    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3.0, "mossy": False,
+    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3.0,
                       "rock": cell(53, 4, STONE, COBBLE, ANDESITE, STONE)}
 
     paving = cell(43, 5, COARSE, SAND, CLAY_YELLOW, COARSE)

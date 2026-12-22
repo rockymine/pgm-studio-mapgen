@@ -75,11 +75,11 @@
   { "kind": "tree", "id": "t-cyp-2", "seed": 84, "x": -52, "z": 62, "form": "template", "species": "spruce", "height": 11 },
   { "kind": "tree", "id": "t-cyp-3", "seed": 85, "x": -46, "z": 76, "form": "template", "species": "spruce", "height": 13 },
 
-  { "kind": "boulder", "id": "b1", "seed": 101, "x": -40, "z": -8,  "form": "outcrop", "size": 4, "mossy": false, "rock": { "kind": "solid", "id": 1, "data": 5 } },
-  { "kind": "boulder", "id": "b2", "seed": 102, "x":  36, "z":  2,  "form": "angular", "size": 3, "mossy": false, "rock": { "kind": "solid", "id": 1, "data": 0 } },
-  { "kind": "boulder", "id": "b3", "seed": 103, "x": -15, "z": 16,  "form": "round",   "size": 3, "mossy": true,  "rock": { "kind": "solid", "id": 4, "data": 0 } },
-  { "kind": "boulder", "id": "b4", "seed": 104, "x":  48, "z": -14, "form": "cairn",   "size": 2, "mossy": false, "rock": { "kind": "solid", "id": 155, "data": 0 } },
-  { "kind": "boulder", "id": "b5", "seed": 105, "x": -52, "z":  6,  "form": "outcrop", "size": 4, "mossy": false, "rock": { "kind": "solid", "id": 1, "data": 5 } },
+  { "kind": "boulder", "id": "b1", "seed": 101, "x": -40, "z": -8,  "form": "outcrop", "size": 4, "rock": { "kind": "solid", "id": 1, "data": 5 } },
+  { "kind": "boulder", "id": "b2", "seed": 102, "x":  36, "z":  2,  "form": "angular", "size": 3, "rock": { "kind": "solid", "id": 1, "data": 0 } },
+  { "kind": "boulder", "id": "b3", "seed": 103, "x": -15, "z": 16,  "form": "round",   "size": 3,  "rock": { "kind": "solid", "id": 4, "data": 0 } },
+  { "kind": "boulder", "id": "b4", "seed": 104, "x":  48, "z": -14, "form": "cairn",   "size": 2, "rock": { "kind": "solid", "id": 155, "data": 0 } },
+  { "kind": "boulder", "id": "b5", "seed": 105, "x": -52, "z":  6,  "form": "outcrop", "size": 4, "rock": { "kind": "solid", "id": 1, "data": 5 } },
 
   { "kind": "flora", "id": "f-strand", "seed": 111, "points": [[-50,-18],[50,-18],[50,20],[-50,20]],
     "spec": { "coverage": 0.35, "scale": 14, "octaves": 3, "fernShare": 0.2, "flowerShare": 0.1, "flowerScale": 20, "tallShare": 0.1 } },

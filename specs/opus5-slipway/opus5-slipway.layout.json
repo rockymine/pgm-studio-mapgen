@@ -67853,7 +67853,6 @@
     "z": 29,
     "form": "angular",
     "size": 1.4,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 3,
@@ -67887,7 +67886,6 @@
     "z": 21,
     "form": "angular",
     "size": 1.7,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 3,
@@ -67921,7 +67919,6 @@
     "z": 21,
     "form": "angular",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 3,
@@ -67955,7 +67952,6 @@
     "z": 28,
     "form": "angular",
     "size": 1.4,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 3,
@@ -67989,7 +67985,6 @@
     "z": 20,
     "form": "angular",
     "size": 1.7,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 3,

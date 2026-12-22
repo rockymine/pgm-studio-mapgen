@@ -56,7 +56,7 @@ def dressing():
     styles = tree_styles(["birch-2", "birch-7", "birch-9", "tiny-oak-5"])
     styles["well"] = {"kind": "schematic", "body": WELL, "builder": "Opus 5.5"}
     styles["rise-rock"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0,
-                           "mossy": False, "rock": ROCKS}
+                           "rock": ROCKS}
     props = [
         {"id": "birch-a", "kind": "tree", "seed": 901, "x": -38, "z": -14, "style": "birch-2"},
         {"id": "birch-b", "kind": "tree", "seed": 902, "x": -30, "z": 16, "style": "birch-7"},

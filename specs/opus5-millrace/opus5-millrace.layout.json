@@ -8812,8 +8812,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-broken",
@@ -8842,8 +8841,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-shelf",
@@ -8872,8 +8870,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-cairn",
@@ -8902,8 +8899,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-crag",
@@ -8932,8 +8928,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-cobble",
@@ -8962,8 +8957,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-ledge",
@@ -8992,8 +8986,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-stack",
@@ -9022,8 +9015,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    }
   ]
  }

@@ -161,11 +161,11 @@ trees = [
 
 boulders = [
     {"kind": "boulder", "id": f"holm-rock-{i}", "x": x, "z": z, "form": "angular", "size": 2,
-     "mossy": True, "rock": solid(STONE, ANDESITE), "seed": 80 + i}
+     "rock": solid(STONE, ANDESITE), "seed": 80 + i}
     for i, (x, z) in enumerate([(-14, 0), (0, -9)])
 ] + [
     {"kind": "boulder", "id": f"shore-rock-{i}", "x": x, "z": z, "form": "round", "size": 2,
-     "mossy": False, "rock": solid(STONE), "seed": 90 + i}
+     "rock": solid(STONE), "seed": 90 + i}
     for i, (x, z) in enumerate([(-23, -29), (17, -29)])
 ]
 

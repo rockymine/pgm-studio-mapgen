@@ -316,7 +316,7 @@ for i, (bx, bz, size) in enumerate([(-44, -94, 3.0), (-52, -94, 2.5), (-38, -104
                                     (-50, -31, 2.5), (-34, -31, 3.0), (24, -86, 2.5),
                                     (48, -60, 3.0), (44, -80, 2.5)]):
     props.append({"id": f"blk{i}", "kind": "boulder", "seed": 500 + i, "x": bx, "z": bz,
-                  "form": "angular", "size": size, "mossy": False,
+                  "form": "angular", "size": size,
                   "rock": cell(4402 + i, 5, [STONE, ANDESITE])})
 
 # the moor's cover: rough grazing behind the works, nothing inside the quarry

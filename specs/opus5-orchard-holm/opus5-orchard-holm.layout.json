@@ -1855,7 +1855,6 @@
     "z": 0,
     "form": "angular",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -1870,7 +1869,6 @@
     "z": -9,
     "form": "angular",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -1885,7 +1883,6 @@
     "z": -29,
     "form": "round",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -1900,7 +1897,6 @@
     "z": -29,
     "form": "round",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,

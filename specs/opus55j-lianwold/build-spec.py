@@ -171,7 +171,7 @@ def dressing(trees_wanted=TREES):
     styles["stilt"] = {"kind": "house", "shell": {"library": "jungle-trimmed-stilt-house"}}
     styles["lodge"] = {"kind": "house", "shell": {"library": "jungle-framed-cottage"}}
     styles["mossy-lodge"] = {"kind": "house", "shell": {"library": "jungle-mossy-lodge"}}
-    styles["mossrock"] = {"kind": "boulder", "form": "round", "size": 3, "width": 1, "height": 0.8, "mossy": True,
+    styles["mossrock"] = {"kind": "boulder", "form": "round", "size": 3, "width": 1, "height": 0.8,
                           "rock": noise(91, 2, ANDESITE, STONE, STONE, COBBLE)}
     sx, sz = SPAWN
     cx, cz = CANOPY

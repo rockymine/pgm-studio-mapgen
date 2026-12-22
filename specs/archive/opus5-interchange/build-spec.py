@@ -504,7 +504,7 @@ def kiosk(name, x, z, layer):
 
 def cairn(name, x, z, layer, seed):
     prop = {"id": name, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": "cairn", "size": 2.0, "mossy": False,
+            "form": "cairn", "size": 2.0,
             "rock": voronoi(3, 4, [(ANDESITE, 2), (POLISHED_ANDESITE, 1), (CLAY_LTGRAY, 1)])}
     if layer != "ground":
         prop["layer"] = layer

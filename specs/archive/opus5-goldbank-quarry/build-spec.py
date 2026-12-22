@@ -334,7 +334,7 @@ BOULDERS = [(-40, -70, 5), (-28, -66, 4), (48, -60, 5), (18, -90, 3),
             (-46, -20, 6), (-24, -30, 4), (36, -34, 5), (20, -14, 4), (-8, -8, 5)]
 for i, (x, z, size) in enumerate(BOULDERS):
     props.append({"id": f"spoil-{i}", "kind": "boulder", "seed": 150 + i, "x": x, "z": z,
-                  "form": "angular", "size": size, "mossy": False,
+                  "form": "angular", "size": size,
                   "rock": {"kind": "noise", "seed": 51 + i, "scale": 4, "octaves": 3, "rise": 3,
                            "stops": [SANDSTONE, ENDSTONE, SMOOTH]}})
 # Birch on the fell only — the quarry itself is bare, which is what makes it read as worked.

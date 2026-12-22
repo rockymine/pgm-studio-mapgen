@@ -93,7 +93,7 @@ def dressing():
     styles = tree_styles(["birch-5", "oak-6", "tiny-oak-3"])
     for form, seed in (("round", 1), ("angular", 2), ("outcrop", 3), ("cairn", 4)):
         styles[f"{form}-rock"] = {"kind": "boulder", "form": form, "size": 2, "width": 1.1, "height": 1.0,
-                                  "mossy": form == "angular", "rock": noise(100 + seed, 2, STONE, GRANITE, ANDESITE)}
+                                  "rock": noise(100 + seed, 2, STONE, GRANITE, ANDESITE)}
     props = [
         {"id": "birch-1", "kind": "tree", "seed": 801, "x": 66, "z": -46, "style": "birch-5"},
         {"id": "oak-1", "kind": "tree", "seed": 802, "x": 20, "z": -60, "style": "oak-6"},

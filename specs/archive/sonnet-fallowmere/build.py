@@ -262,7 +262,7 @@ layout["dressing"] = {"props": [
   + [fir(f"fir-{n}", x, z, h) for n, (x, z, h) in enumerate((
         (30, 40, 11), (60, 48, 13), (36, 58, 10)))]
   + [{"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground",
-      "x": x, "z": z, "form": form, "size": size, "rock": rock, "mossy": True}
+      "x": x, "z": z, "form": form, "size": size, "rock": rock}
      for pid, x, z, form, size, rock in BOULDERS]}
 
 # No refinement.json: the current driver compiles from the plan whenever a finish exists at all, even

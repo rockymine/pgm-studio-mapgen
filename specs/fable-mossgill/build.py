@@ -187,9 +187,9 @@ styles = {key: SHOWCASE[name]["style"] for key, name in {
     "fir-tall-7": "tall-spruce-6", "fir-tall-8": "tall-spruce-7",
     "fir-small-1": "tiny-spruce-1", "fir-small-2": "tiny-spruce-2", "fir-small-3": "tiny-spruce-3",
     "fir-small-4": "tiny-spruce-4", "fir-small-5": "tiny-spruce-5"}.items()}
-styles["erratic"] = {"kind": "boulder", "form": "angular", "size": 5, "mossy": True,
+styles["erratic"] = {"kind": "boulder", "form": "angular", "size": 5,
                      "rock": noise([MOSSY, MOSSY, PRISMARINE, PRISMARINE, COBBLE, EMERALD_ORE, ANDESITE], 3, 51, rise=3)}
-styles["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 3, "mossy": True,
+styles["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 3,
                    "rock": noise([MOSSY, PRISMARINE, COBBLE, MOSSY, EMERALD_ORE], 3, 53, rise=3)}
 styles["croft"] = {"library": "brick-roofed-stone-cottage", "kind": "house"}
 styles["croft-grey"] = {"library": "brick-roofed-stone-cottage", "kind": "house", "shell": GREY}

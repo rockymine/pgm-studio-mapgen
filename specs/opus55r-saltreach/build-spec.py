@@ -191,7 +191,7 @@ def dressing():
     styles = {
         "hamlet": {"kind": "house", "shell": library_style("brick-roofed-terracotta-and-oak-house")},
         "acacia": trees["acacia-3"]["style"], "olive": trees["small-olive-2"]["style"],
-        "cairn": {"kind": "boulder", "form": "cairn", "size": 1.6, "width": 1, "height": 1, "mossy": False,
+        "cairn": {"kind": "boulder", "form": "cairn", "size": 1.6, "width": 1, "height": 1,
                   "rock": cell(71, 2, solid(1), solid(1, 5), solid(4))},
     }
     mx, mz = MARKET

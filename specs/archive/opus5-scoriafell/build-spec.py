@@ -280,7 +280,7 @@ for i, (x, z, size) in enumerate([(-44, -40, 6), (-24, -34, 5), (22, -38, 6), (4
                                   (-46, -22, 5), (30, -24, 6), (-30, -14, 4), (36, -10, 5),
                                   (-20, -78, 4), (30, -60, 5)]):
     props.append({"id": f"bomb-{i}", "kind": "boulder", "seed": 300 + i, "x": x, "z": z,
-                  "form": "angular", "size": size, "mossy": False,
+                  "form": "angular", "size": size,
                   "rock": {"kind": "noise", "seed": 71 + i, "scale": 4, "octaves": 3, "rise": 3,
                            "stops": [ANDESITE, COALBLOCK, COBBLE]}})
 # Spruce holds on the dale floors only; nothing grows on the fell.

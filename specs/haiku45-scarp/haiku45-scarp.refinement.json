@@ -322,14 +322,12 @@
     "kind": "boulder",
     "form": "round",
     "size": 2,
-    "mossy": true,
     "rock": "granite"
    },
    "boulder-3": {
     "kind": "boulder",
     "form": "round",
     "size": 3,
-    "mossy": true,
     "rock": "granite"
    }
   },

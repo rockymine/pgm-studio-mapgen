@@ -4860,7 +4860,6 @@
     "kind": "boulder",
     "form": "angular",
     "size": 5,
-    "mossy": true,
     "rock": {
      "kind": "turbulence",
      "seed": 806,
@@ -4890,7 +4889,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "turbulence",
      "seed": 806,
@@ -4920,7 +4918,6 @@
     "kind": "boulder",
     "form": "cairn",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "turbulence",
      "seed": 806,

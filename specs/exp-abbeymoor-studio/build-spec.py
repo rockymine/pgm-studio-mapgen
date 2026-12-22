@@ -364,8 +364,8 @@ TREES = showcase.trees()
 OAK = TREES["tiny-oak-3"]["style"]
 OAK2 = TREES["tiny-oak-6"]["style"]
 YEW = TREES["tiny-spruce-2"]["style"]
-ROCKSTYLE = {"kind": "boulder", "form": "angular", "size": 4, "rock": cell(53, 4, [STONE, ANDESITE, COBBLE, STONE], 2, 3), "mossy": False}
-TOR = {"kind": "boulder", "form": "outcrop", "size": 5, "rock": cell(54, 4, [STONE, ANDESITE, STONE, COBBLE], 2, 3), "mossy": False}
+ROCKSTYLE = {"kind": "boulder", "form": "angular", "size": 4, "rock": cell(53, 4, [STONE, ANDESITE, COBBLE, STONE], 2, 3)}
+TOR = {"kind": "boulder", "form": "outcrop", "size": 5, "rock": cell(54, 4, [STONE, ANDESITE, STONE, COBBLE], 2, 3)}
 
 styles = {
     "oak": OAK, "oak-b": OAK2, "yew": YEW, "rock": ROCKSTYLE, "tor": TOR,

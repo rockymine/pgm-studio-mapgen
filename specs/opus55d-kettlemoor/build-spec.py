@@ -181,9 +181,9 @@ def dressing():
         "barn": {"kind": "house", "shell": {"library": "hay-gambrel-barn"}},
         "oak-a": trees["oak-6"]["style"], "oak-b": trees["oak-8"]["style"],
         "birch-a": trees["birch-4"]["style"], "birch-b": trees["birch-7"]["style"],
-        "cairn": {"kind": "boulder", "form": "cairn", "size": 3, "width": 1, "height": 1.2, "mossy": True,
+        "cairn": {"kind": "boulder", "form": "cairn", "size": 3, "width": 1, "height": 1.2,
                   "rock": noise(61, 2, ANDESITE, STONE, STONE, COBBLE)},
-        "erratic": {"kind": "boulder", "form": "angular", "size": 4, "width": 0.9, "height": 0.8, "mossy": True,
+        "erratic": {"kind": "boulder", "form": "angular", "size": 4, "width": 0.9, "height": 0.8,
                     "rock": noise(62, 2, ANDESITE, STONE, STONE, COBBLE)},
     }
     props = [

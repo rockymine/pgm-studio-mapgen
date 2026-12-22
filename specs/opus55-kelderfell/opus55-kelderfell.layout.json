@@ -5901,7 +5901,6 @@
     "kind": "boulder",
     "form": "round",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 7,
@@ -5935,7 +5934,6 @@
     "kind": "boulder",
     "form": "cairn",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 8,

@@ -5711,7 +5711,6 @@
     "size": 3,
     "width": 1.3,
     "height": 0.8,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 94,

@@ -2062,7 +2062,6 @@
     "z": -48,
     "form": "round",
     "size": 5,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 81,
@@ -2096,7 +2095,6 @@
     "z": -46,
     "form": "round",
     "size": 4,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 82,
@@ -2130,7 +2128,6 @@
     "z": -40,
     "form": "round",
     "size": 5,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 83,
@@ -2164,7 +2161,6 @@
     "z": -60,
     "form": "round",
     "size": 4,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 84,
@@ -2198,7 +2194,6 @@
     "z": -78,
     "form": "round",
     "size": 5,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 85,
@@ -2232,7 +2227,6 @@
     "z": -66,
     "form": "round",
     "size": 4,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 86,

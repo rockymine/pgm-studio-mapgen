@@ -178,7 +178,7 @@ def dressing():
     import showcase
     library = showcase.trees()
     styles = {name: library[name]["style"] for name in sorted({n for *_, n in TREES})}
-    styles["crag"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0, "mossy": True,
+    styles["crag"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0,
                       "rock": noise(91, 2, ANDESITE, STONE, STONE, COBBLE)}
     props = [{"id": f"tree-{k}", "kind": "tree", "seed": 400 + k, "x": x, "z": z, "style": n}
              for k, (x, z, n) in enumerate(TREES)]

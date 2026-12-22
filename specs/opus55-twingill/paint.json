@@ -583,8 +583,7 @@
        "data": 1
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "erratic-small": {
     "kind": "boulder",
@@ -613,8 +612,7 @@
        "data": 1
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "cairn": {
     "kind": "boulder",
@@ -643,8 +641,7 @@
        "data": 0
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "barn": {
     "kind": "house",

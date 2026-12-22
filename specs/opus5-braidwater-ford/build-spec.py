@@ -293,7 +293,7 @@ props.append({"id": "fish-hut", "kind": "house", "seed": 602, "front": "south",
 for i, (x, z, size) in enumerate([(-44, -48, 5), (12, -46, 4), (44, -40, 5), (-10, -60, 4),
                                   (30, -78, 5), (-46, -66, 4)]):
     props.append({"id": f"erratic-{i}", "kind": "boulder", "seed": 400 + i, "x": x, "z": z,
-                  "form": "round", "size": size, "mossy": True,
+                  "form": "round", "size": size,
                   "rock": {"kind": "noise", "seed": 81 + i, "scale": 3, "octaves": 3, "rise": 2,
                            "stops": [COBBLE, ANDESITE, MOSSCOB]}})
 # Alder on the west ford's north bank only. Under rot_180 its image lands on the EAST ford's south

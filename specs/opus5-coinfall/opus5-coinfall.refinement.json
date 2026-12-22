@@ -1931,7 +1931,6 @@
     "kind": "boulder",
     "form": "angular",
     "size": 4,
-    "mossy": true,
     "rock": {
      "kind": "turbulence",
      "seed": 41,
@@ -1961,7 +1960,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 4,
-    "mossy": true,
     "rock": {
      "kind": "cell",
      "cellSize": 3,

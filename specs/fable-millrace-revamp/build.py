@@ -170,11 +170,11 @@ styles = {key: SHOWCASE[name]["style"] for key, name in {
     "fir-tall-7": "tall-spruce-6", "fir-tall-8": "tall-spruce-7",
     "fir-small-1": "tiny-spruce-1", "fir-small-2": "tiny-spruce-2", "fir-small-3": "tiny-spruce-3",
     "fir-small-4": "tiny-spruce-4", "fir-small-5": "tiny-spruce-5"}.items()}
-styles["erratic"] = {"kind": "boulder", "form": "angular", "size": 6, "mossy": True,
+styles["erratic"] = {"kind": "boulder", "form": "angular", "size": 6,
                      "rock": noise([MOSSY, MOSSY, PRISMARINE, PRISMARINE, COBBLE, EMERALD_ORE, ANDESITE], 3, 51, rise=3)}
-styles["bed-rock"] = {"kind": "boulder", "form": "round", "size": 5, "mossy": True,
+styles["bed-rock"] = {"kind": "boulder", "form": "round", "size": 5,
                       "rock": noise([MOSSY, PRISMARINE, COBBLE, EMERALD_ORE], 3, 52, rise=3)}
-styles["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 7, "mossy": True,
+styles["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 7,
                    "rock": noise([MOSSY, PRISMARINE, COBBLE, MOSSY, EMERALD_ORE], 3, 53, rise=3)}
 styles["croft"] = {"kind": "house", "shell": STYLE}
 styles["croft-grey"] = {"kind": "house", "shell": VARIANT}

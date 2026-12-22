@@ -10783,7 +10783,6 @@
     "size": 3,
     "width": 1,
     "height": 0.8,
-    "mossy": true,
     "rock": {
      "kind": "noise",
      "seed": 91,

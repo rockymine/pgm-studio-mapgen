@@ -261,7 +261,7 @@ def make_dressing():
 
     def boulder(prop_id, x, z, size, form, seed):
         return {"id": prop_id, "kind": "boulder", "seed": seed, "x": x, "z": z, "form": form,
-                "size": size, "mossy": False,
+                "size": size,
                 "rock": {"kind": "cell", "seed": seed + 900, "cellSize": 3, "jitter": 40,
                           "warp": 1, "rise": 1, "palette": [ANDESITE, STONE, GRAVEL]}}
 

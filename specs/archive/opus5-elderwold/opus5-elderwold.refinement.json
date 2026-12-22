@@ -2261,7 +2261,6 @@
     "z": 74,
     "form": "outcrop",
     "size": 3.0,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2303,7 +2302,6 @@
     "z": 40,
     "form": "angular",
     "size": 3.0,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2345,7 +2343,6 @@
     "z": 20,
     "form": "round",
     "size": 2.0,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2387,7 +2384,6 @@
     "z": 40,
     "form": "angular",
     "size": 2.5,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2429,7 +2425,6 @@
     "z": 28,
     "form": "angular",
     "size": 2.5,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,

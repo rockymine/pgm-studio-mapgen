@@ -76,8 +76,7 @@ dressing = {
     "styles": {
         "birch": {"library": "birch-3"},
         "oak": {"library": "oak-3"},
-        "round-rock": {"kind": "boulder", "form": "round", "size": 2.6, "rock": cell(11, 3, [STONE, ANDESITE, COBBLE]),
-                       "mossy": True},
+        "round-rock": {"kind": "boulder", "form": "round", "size": 2.6, "rock": cell(11, 3, [STONE, ANDESITE, COBBLE])},
         "waystone": {"kind": "schematic", "builder": "Sonnet 5.5", "body": (
             [[0, 0, 0, 1, 0], [1, 0, 0, 1, 0], [0, 0, 1, 1, 0], [1, 0, 1, 1, 0]]
             + [[0, 1, 0, 98, 1], [1, 1, 0, 98, 0], [0, 1, 1, 98, 0], [1, 1, 1, 98, 1]]

@@ -16468,8 +16468,7 @@
        "data": 0
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "flint": {
     "kind": "boulder",
@@ -16503,8 +16502,7 @@
        "data": 0
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "flint-big": {
     "kind": "boulder",
@@ -16538,8 +16536,7 @@
        "data": 0
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "flint-mid": {
     "kind": "boulder",
@@ -16573,8 +16570,7 @@
        "data": 0
       }
      ]
-    },
-    "mossy": false
+    }
    }
   }
  },
