@@ -2030,7 +2030,6 @@
     "z": -70,
     "form": "angular",
     "size": 5,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 51,
@@ -2064,7 +2063,6 @@
     "z": -66,
     "form": "angular",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 52,
@@ -2098,7 +2096,6 @@
     "z": -60,
     "form": "angular",
     "size": 5,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 53,
@@ -2132,7 +2129,6 @@
     "z": -90,
     "form": "angular",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 54,
@@ -2166,7 +2162,6 @@
     "z": -20,
     "form": "angular",
     "size": 6,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 55,
@@ -2200,7 +2195,6 @@
     "z": -30,
     "form": "angular",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 56,
@@ -2234,7 +2228,6 @@
     "z": -34,
     "form": "angular",
     "size": 5,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 57,
@@ -2268,7 +2261,6 @@
     "z": -14,
     "form": "angular",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 58,
@@ -2302,7 +2294,6 @@
     "z": -8,
     "form": "angular",
     "size": 5,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 59,

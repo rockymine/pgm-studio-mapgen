@@ -1489,8 +1489,7 @@
     "x": -24,
     "z": -28,
     "seed": 21,
-    "radius": 3,
-    "mossy": true
+    "radius": 3
    },
    {
     "id": "spoil-1",
@@ -1498,8 +1497,7 @@
     "x": -8,
     "z": -29,
     "seed": 22,
-    "radius": 2,
-    "mossy": true
+    "radius": 2
    },
    {
     "id": "spoil-2",
@@ -1507,8 +1505,7 @@
     "x": 10,
     "z": -28,
     "seed": 23,
-    "radius": 3,
-    "mossy": true
+    "radius": 3
    },
    {
     "id": "spoil-3",
@@ -1516,8 +1513,7 @@
     "x": 26,
     "z": -29,
     "seed": 24,
-    "radius": 2,
-    "mossy": true
+    "radius": 2
    },
    {
     "id": "shelter-0",

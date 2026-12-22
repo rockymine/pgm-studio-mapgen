@@ -330,7 +330,7 @@ styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in 
     "birch": "birch-4",          # birch — the shoulders
     "willow": "willow-2",        # willow — the beck
 }.items()}
-styles["gritstone"] = kit.BoulderStyle(form="round", size=2, mossy=False, rock=kit.TurbulenceMaterial(
+styles["gritstone"] = kit.BoulderStyle(form="round", size=2, rock=kit.TurbulenceMaterial(
     seed=5551, scale=3, octaves=3, stops=[STONE, COBBLE, ANDESITE], rise=3))
 
 # dirt, coarse dirt and spruce planks: three blocks a reader cannot quite tell

@@ -2969,7 +2969,6 @@
     "z": -3,
     "form": "angular",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 48,
@@ -2984,7 +2983,6 @@
     "z": -3,
     "form": "round",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 24,

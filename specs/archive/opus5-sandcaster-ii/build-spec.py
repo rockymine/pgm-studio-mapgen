@@ -696,7 +696,7 @@ def dressing():
             placed.append((x, z))
             props.append({"id": f"b{i}{j}", "kind": "boulder", "seed": 240 + 4 * i + j,
                           "x": x, "z": z, "form": form, "size": size,
-                          "mossy": form == "round", "rock": DIORITE})
+                          "rock": DIORITE})
 
     # the holt: copses of dark oak with birch under them, five stands to a copse and the density
     # falling at the margin so the wood has an edge rather than a boundary

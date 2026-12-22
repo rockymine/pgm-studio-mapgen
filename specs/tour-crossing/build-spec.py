@@ -94,7 +94,7 @@ def beacon_layer():
 
 def dressing():
     styles = tree_styles(["tall-spruce-4", "tiny-spruce-2", "large-pine-2"])
-    styles["erratic"] = {"kind": "boulder", "form": "outcrop", "size": 3, "width": 1.3, "height": 0.8, "mossy": False,
+    styles["erratic"] = {"kind": "boulder", "form": "outcrop", "size": 3, "width": 1.3, "height": 0.8,
                          "rock": noise(94, 2, DIORITE, STONE)}
     props = [
         {"id": "pine-1", "kind": "tree", "seed": 601, "x": -16, "z": -62, "style": "large-pine-2"},

@@ -10020,7 +10020,6 @@
     "z": -28,
     "form": "round",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 51,
@@ -10055,7 +10054,6 @@
     "z": -40,
     "form": "angular",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 51,

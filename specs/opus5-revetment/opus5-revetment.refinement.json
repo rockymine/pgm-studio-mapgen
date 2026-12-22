@@ -9118,7 +9118,6 @@
     "z": 19,
     "form": "angular",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -9133,7 +9132,6 @@
     "z": 21,
     "form": "angular",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -9148,7 +9146,6 @@
     "z": 31,
     "form": "round",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -9163,7 +9160,6 @@
     "z": 20,
     "form": "angular",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,

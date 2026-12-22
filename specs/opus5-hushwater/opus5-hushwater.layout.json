@@ -4426,8 +4426,7 @@
        "data": 5
       }
      ]
-    },
-    "mossy": true
+    }
    },
    "erratic-round": {
     "kind": "boulder",
@@ -4451,8 +4450,7 @@
        "data": 0
       }
      ]
-    },
-    "mossy": true
+    }
    }
   },
   "props": [

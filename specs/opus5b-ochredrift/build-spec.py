@@ -309,7 +309,7 @@ from showcase import trees as studio_trees
 SHOWCASE = studio_trees()
 styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in {
     "scrub": "acacia-3", "olive": "olive-2"}.items()}
-styles["erratic"] = kit.BoulderStyle(form="round", size=2, mossy=False, rock=kit.TurbulenceMaterial(
+styles["erratic"] = kit.BoulderStyle(form="round", size=2, rock=kit.TurbulenceMaterial(
     seed=6161, scale=3, octaves=3, stops=[solid(1, 0), COBBLE, solid(1, 5)], rise=3))
 
 props = [

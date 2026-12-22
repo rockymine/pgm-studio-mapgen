@@ -239,9 +239,9 @@ def tree(ident, x, z, species, height, seed):
             "form": "template", "species": species, "height": height}
 
 
-def boulder(ident, x, z, size, seed, form="angular", mossy=False):
+def boulder(ident, x, z, size, seed, form="angular"):
     return {"id": ident, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": form, "size": size, "mossy": mossy,
+            "form": form, "size": size,
             "rock": voronoi(15, 4, [(MOSSY_COBBLE, 1), (ANDESITE, 1), (STONE_B, 1)])}
 
 
@@ -272,7 +272,7 @@ props = [
     tree("rowan-b", -17, 58, "birch", 7, 202),
     tree("rowan-c", 16, 61, "birch", 6, 203),
 
-    boulder("crag-a", 13, 54, 2.4, 61, form="round", mossy=True),
+    boulder("crag-a", 13, 54, 2.4, 61, form="round"),
     boulder("crag-b", -16, 52, 2.0, 62, form="cairn"),
 
     flora("turf-home", [(-18, 45), (18, 45), (18, 63), (-18, 63)], 0.5, 81),

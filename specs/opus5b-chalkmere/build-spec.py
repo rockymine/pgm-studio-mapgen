@@ -306,7 +306,7 @@ styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in 
     "thorn": "tiny-oak-4",      # the rim
 }.items()}
 styles["flint-rock"] = kit.BoulderStyle(
-    form="round", size=2, mossy=False,
+    form="round", size=2,
     rock=kit.TurbulenceMaterial(seed=4161, scale=3, octaves=3, stops=[solid(1, 0), solid(4, 0), FLINT], rise=3))
 
 PAVE = cells(4162, 3, 0, [GRAVEL, WORN, solid(4, 0)])

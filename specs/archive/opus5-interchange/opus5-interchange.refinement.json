@@ -2927,7 +2927,6 @@
     "z": 8,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2990,7 +2989,6 @@
     "z": 28,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3053,7 +3051,6 @@
     "z": 106,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3116,7 +3113,6 @@
     "z": 54,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3180,7 +3176,6 @@
     "z": 60,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3244,7 +3239,6 @@
     "z": 88,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3307,7 +3301,6 @@
     "z": 94,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3370,7 +3363,6 @@
     "z": 74,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -3434,7 +3426,6 @@
     "z": 68,
     "form": "cairn",
     "size": 2.0,
-    "mossy": false,
     "rock": {
      "kind": "voronoi",
      "seed": 3,

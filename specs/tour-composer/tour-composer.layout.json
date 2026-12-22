@@ -15465,7 +15465,6 @@
     "size": 2,
     "width": 1.0,
     "height": 0.9,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 92,
@@ -15492,7 +15491,6 @@
     "size": 2,
     "width": 1.0,
     "height": 1.2,
-    "mossy": false,
     "rock": {
      "kind": "noise",
      "seed": 93,

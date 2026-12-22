@@ -5068,8 +5068,7 @@
        "data": 7
       }
      ]
-    },
-    "mossy": false
+    }
    },
    "bomb-small": {
     "kind": "boulder",
@@ -5102,8 +5101,7 @@
        "data": 7
       }
      ]
-    },
-    "mossy": false
+    }
    }
   }
  },

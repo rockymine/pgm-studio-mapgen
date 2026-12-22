@@ -180,7 +180,7 @@ styles["stilt"] = kit.library("oak-stilt-house", kind="house", shell={"foundatio
     "plate": {"stack": {"bands": [kit.Band(material=solid(0), thickness=1)], "ending": "repeat"}, "extent": 1},
     "surface": {"field": None, "border": None, "borderWidth": 1, "inlay": None, "inlayInset": 2, "isPlain": True},
     "footing": None}})
-styles["rock"] = kit.BoulderStyle(form="round", size=2, mossy=True,
+styles["rock"] = kit.BoulderStyle(form="round", size=2,
                                   rock=kit.CellMaterial(cellSize=2, seed=51, palette=[solid(1), solid(1, 5), solid(4)]))
 BANK = kit.CellMaterial(cellSize=2, seed=61, palette=[solid(3), solid(3, 1), solid(13)])
 

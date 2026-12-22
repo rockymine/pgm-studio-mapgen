@@ -301,7 +301,7 @@ props.append({"id": "byre", "kind": "house", "seed": 402, "front": "south",
 for i, (x, z, size) in enumerate([(-48, -30, 5), (46, -34, 4), (-48, -62, 5), (46, -66, 4),
                                   (-49, -46, 4), (47, -50, 5)]):
     props.append({"id": f"clearance-{i}", "kind": "boulder", "seed": 220 + i, "x": x, "z": z,
-                  "form": "round", "size": size, "mossy": True,
+                  "form": "round", "size": size,
                   "rock": {"kind": "noise", "seed": 61 + i, "scale": 3, "octaves": 3, "rise": 2,
                            "stops": [COBBLE, STONE, MOSSCOB]}})
 # A hanger of oak along the rough west end, where the plough never went.

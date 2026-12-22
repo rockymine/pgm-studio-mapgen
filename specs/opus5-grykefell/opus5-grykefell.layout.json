@@ -10474,7 +10474,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 20,
@@ -10509,7 +10508,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 20,
@@ -10544,7 +10542,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 20,
@@ -10579,7 +10576,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 20,
@@ -10614,7 +10610,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 4,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 20,
@@ -10649,7 +10644,6 @@
     "kind": "boulder",
     "form": "outcrop",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 20,

@@ -8924,8 +8924,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": false
+    }
    },
    "tor": {
     "kind": "boulder",
@@ -8960,8 +8959,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": false
+    }
    },
    "cot-a": {
     "kind": "house",

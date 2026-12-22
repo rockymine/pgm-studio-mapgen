@@ -164,7 +164,7 @@ def house(sid, x0, z0, x1, z1, style, front="south"):
 
 
 def dressing():
-    cairn = {"kind": "boulder", "form": "cairn", "size": 4, "width": 1, "height": 1, "mossy": True, "rock": solid(1, 5)}
+    cairn = {"kind": "boulder", "form": "cairn", "size": 4, "width": 1, "height": 1, "rock": solid(1, 5)}
     return {
         "styles": {
             "cairn": cairn,

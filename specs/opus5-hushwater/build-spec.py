@@ -568,10 +568,10 @@ DRESSING = {
         "fir":   {"kind": "tree", "form": "template", "species": "spruce", "height": 9},
         "erratic": {"kind": "boulder", "form": "angular", "size": 3,
                     "rock": {"kind": "cell", "seed": 61, "cellSize": 3, "jitter": 40,
-                             "rise": 3, "palette": [STONE, ANDESITE]}, "mossy": True},
+                             "rise": 3, "palette": [STONE, ANDESITE]}},
         "erratic-round": {"kind": "boulder", "form": "round", "size": 2.5,
                           "rock": {"kind": "cell", "seed": 62, "cellSize": 3, "jitter": 40,
-                                   "rise": 3, "palette": [STONE, COBBLE]}, "mossy": True},
+                                   "rise": 3, "palette": [STONE, COBBLE]}},
     },
     "props": [
         # ground cover over the whole of the grown ground rather than in patches — the

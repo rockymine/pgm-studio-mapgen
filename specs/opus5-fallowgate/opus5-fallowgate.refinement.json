@@ -600,7 +600,6 @@
     "z": -30,
     "form": "angular",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 9,

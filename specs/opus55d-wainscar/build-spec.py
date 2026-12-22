@@ -173,9 +173,9 @@ def dressing():
         "timbered": {"kind": "house", "shell": {"library": "sandstone-half-timbered-house"}},
         "acacia-a": trees["acacia-3"]["style"], "acacia-b": trees["acacia-6"]["style"],
         "olive-a": trees["small-olive-2"]["style"],
-        "outcrop": {"kind": "boulder", "form": "outcrop", "size": 5, "width": 1, "height": 1, "mossy": False,
+        "outcrop": {"kind": "boulder", "form": "outcrop", "size": 5, "width": 1, "height": 1,
                     "rock": noise(91, 2, solid(1, 5), solid(1), solid(1), solid(4))},
-        "standing": {"kind": "boulder", "form": "round", "size": 2, "width": 0.7, "height": 3, "mossy": False,
+        "standing": {"kind": "boulder", "form": "round", "size": 2, "width": 0.7, "height": 3,
                      "rock": noise(92, 2, solid(1, 5), solid(1), solid(1), solid(4))},
     }
     px, pz = PLAZA

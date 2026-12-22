@@ -599,8 +599,8 @@ STYLES["bushbed-2"] = {"kind": "tree", "form": "copied",
 
 ROCK = turbulence(631, 3, [solid(SANDSTONE), solid(HARDENED_CLAY),
                            solid(STAINED_CLAY, ORANGE)], rise=3)
-STYLES["erratic"] = {"kind": "boulder", "form": "angular", "size": 5, "mossy": False, "rock": ROCK}
-STYLES["waycairn"] = {"kind": "boulder", "form": "cairn", "size": 3, "mossy": False, "rock": ROCK}
+STYLES["erratic"] = {"kind": "boulder", "form": "angular", "size": 5, "rock": ROCK}
+STYLES["waycairn"] = {"kind": "boulder", "form": "cairn", "size": 3, "rock": ROCK}
 
 STYLES["dwelling"] = {"kind": "house", "shell": dwelling_style()}
 STYLES["assay"] = {"kind": "house", "shell": assay_style()}

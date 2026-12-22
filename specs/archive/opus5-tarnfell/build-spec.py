@@ -449,9 +449,9 @@ def house(ident, x, z, width, depth, style, seed, front="negZ"):
             "wings": [{"corners": [[x, z], [x + width, z + depth]]}], "style": style}
 
 
-def boulder(ident, x, z, size, seed, form="angular", mossy=False):
+def boulder(ident, x, z, size, seed, form="angular"):
     return {"id": ident, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": form, "size": size, "mossy": mossy,
+            "form": form, "size": size,
             "rock": voronoi(34, 5, [(STONE, 2), (ANDESITE, 2), (COBBLE, 1)])}
 
 
@@ -516,9 +516,9 @@ props += [
     boulder("rock-crev-e2", 68, 120, 2.2, 64, form="outcrop"),
     boulder("rock-foot-w", -44, 120, 4.0, 65, form="cairn"),
     boulder("rock-foot-e", 38, 122, 3.6, 66),
-    boulder("rock-shore-w", -46, 40, 2.6, 67, form="round", mossy=True),
-    boulder("rock-shore-e", 44, 34, 2.2, 68, form="round", mossy=True),
-    boulder("rock-isle", 4, -3, 2.0, 69, form="cairn", mossy=True),
+    boulder("rock-shore-w", -46, 40, 2.6, 67, form="round"),
+    boulder("rock-shore-e", 44, 34, 2.2, 68, form="round"),
+    boulder("rock-isle", 4, -3, 2.0, 69, form="cairn"),
 
     # ground cover: dense in the wood, thin on the hills, a fringe on the beach and the island
     flora("turf-wood", [(-86, 58), (86, 58), (86, 102), (-86, 102)], 0.5, 71,
@@ -534,12 +534,12 @@ props += [
     # The band between the beach's outer edge and the flank coast carries no landform and no wood,
     # so nothing was standing on it. Authored on both flanks at +z, because the fan puts the +x
     # half onto -x at -z and there is otherwise a quadrant with nothing in it.
-    boulder("rock-flank-w1", -66, 20, 3.0, 81, form="round", mossy=True),
+    boulder("rock-flank-w1", -66, 20, 3.0, 81, form="round"),
     boulder("rock-flank-w2", -75, 42, 2.6, 82),
     boulder("rock-flank-w3", -59, 7, 2.2, 83, form="outcrop"),
     boulder("rock-flank-e1", 68, 26, 3.2, 84),
-    boulder("rock-flank-e2", 73, 49, 2.4, 85, form="round", mossy=True),
-    boulder("rock-flank-e3", 57, 13, 2.0, 86, form="cairn", mossy=True),
+    boulder("rock-flank-e2", 73, 49, 2.4, 85, form="round"),
+    boulder("rock-flank-e3", 57, 13, 2.0, 86, form="cairn"),
     flora("turf-flank-w", [(-82, 4), (-50, 4), (-50, 56), (-82, 56)], 0.34, 75,
           scale=10, fern=0.14, flower=0.3, tall=0.1),
     flora("turf-flank-e", [(50, 4), (82, 4), (82, 56), (50, 56)], 0.34, 76,

@@ -2717,7 +2717,6 @@
     "z": 60,
     "form": "angular",
     "size": 2.5,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2759,7 +2758,6 @@
     "z": 45,
     "form": "round",
     "size": 2.0,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,
@@ -2801,7 +2799,6 @@
     "z": 90,
     "form": "outcrop",
     "size": 2.0,
-    "mossy": true,
     "rock": {
      "kind": "voronoi",
      "seed": 3,

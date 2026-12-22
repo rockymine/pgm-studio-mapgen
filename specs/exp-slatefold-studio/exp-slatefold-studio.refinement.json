@@ -5248,8 +5248,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": false
+    }
    },
    "outcrop": {
     "kind": "boulder",
@@ -5284,8 +5283,7 @@
       }
      ],
      "rise": 0
-    },
-    "mossy": false
+    }
    },
    "cottage": {
     "library": "dark-oak-roofed-stone-cottage",

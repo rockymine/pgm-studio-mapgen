@@ -231,9 +231,9 @@ def house(ident, x, z, width, depth, style, seed, front="negZ"):
             "wings": [{"corners": [[x, z], [x + width, z + depth]]}], "style": style}
 
 
-def boulder(ident, x, z, size, seed, form="angular", mossy=False):
+def boulder(ident, x, z, size, seed, form="angular"):
     return {"id": ident, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": form, "size": size, "mossy": mossy,
+            "form": form, "size": size,
             "rock": voronoi(14, 5, [(TERRACOTTA, 1), (RED_SANDSTONE, 2), (SANDSTONE, 1)])}
 
 

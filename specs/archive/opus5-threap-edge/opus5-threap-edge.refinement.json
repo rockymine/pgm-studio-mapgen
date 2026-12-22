@@ -444,8 +444,7 @@
               "data": 0
             }
           ]
-        },
-        "mossy": false
+        }
       },
       "outcrop": {
         "kind": "boulder",
@@ -479,8 +478,7 @@
               "data": 0
             }
           ]
-        },
-        "mossy": true
+        }
       },
       "shattered": {
         "kind": "boulder",
@@ -514,8 +512,7 @@
               "data": 0
             }
           ]
-        },
-        "mossy": false
+        }
       },
       "erratic": {
         "kind": "boulder",
@@ -525,8 +522,7 @@
           "kind": "solid",
           "id": 1,
           "data": 0
-        },
-        "mossy": true
+        }
       },
       "birch": {
         "kind": "tree",

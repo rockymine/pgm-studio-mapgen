@@ -1931,7 +1931,6 @@
     "kind": "boulder",
     "form": "round",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "turbulence",
      "seed": 8801,
@@ -1966,7 +1965,6 @@
     "kind": "boulder",
     "form": "round",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "turbulence",
      "seed": 8801,

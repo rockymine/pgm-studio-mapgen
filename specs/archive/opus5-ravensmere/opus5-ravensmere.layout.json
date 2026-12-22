@@ -7315,7 +7315,6 @@
     "z": 136,
     "form": "angular",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7330,7 +7329,6 @@
     "z": 147,
     "form": "round",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7345,7 +7343,6 @@
     "z": 137,
     "form": "outcrop",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7360,7 +7357,6 @@
     "z": 146,
     "form": "angular",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7375,7 +7371,6 @@
     "z": 146,
     "form": "round",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7390,7 +7385,6 @@
     "z": 137,
     "form": "outcrop",
     "size": 3,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7405,7 +7399,6 @@
     "z": 148,
     "form": "angular",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7420,7 +7413,6 @@
     "z": 137,
     "form": "round",
     "size": 3,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7435,7 +7427,6 @@
     "z": 71,
     "form": "round",
     "size": 2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 1,
@@ -7450,7 +7441,6 @@
     "z": 49,
     "form": "outcrop",
     "size": 2,
-    "mossy": false,
     "rock": {
      "kind": "solid",
      "id": 1,

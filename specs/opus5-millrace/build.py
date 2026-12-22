@@ -340,7 +340,7 @@ layout["dressing"] = {"props": [
 ] + [oak(f"oak-{n}", x, z, h) for n, (x, z, h) in enumerate(OAKS)]
   + [fir(f"fir-{n}", x, z, h) for n, (x, z, h) in enumerate(FIRW + FIRI)]
   + [{"id":pid,"kind":"boulder","seed":abs(x*11+z*5)%9973,"layer":"ground",
-      "x":x,"z":z,"form":form,"size":size,"rock":rock,"mossy":True}
+      "x":x,"z":z,"form":form,"size":size,"rock":rock}
      for pid, x, z, form, size, rock in BOULDERS]}
 
 # A drawn spec carries no finish -- the driver reads one as a compile recipe and would run the compile

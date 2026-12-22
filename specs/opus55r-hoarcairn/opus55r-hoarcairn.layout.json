@@ -1811,7 +1811,6 @@
     "size": 5,
     "width": 1,
     "height": 1,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 42,

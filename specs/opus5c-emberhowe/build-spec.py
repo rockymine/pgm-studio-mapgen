@@ -473,7 +473,7 @@ styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in 
     "scrub": "tiny-oak-2",       # tiny oak — the pioneer scrub
     "fir": "tiny-spruce-2",      # tiny spruce — the crest
 }.items()}
-styles["bomb"] = kit.BoulderStyle(form="round", size=2, mossy=False, rock=kit.TurbulenceMaterial(
+styles["bomb"] = kit.BoulderStyle(form="round", size=2, rock=kit.TurbulenceMaterial(
     seed=5161, scale=3, octaves=3, stops=[STONE, COBBLE, ANDESITE], rise=3))
 
 # gravel, andesite and cobblestone: three blocks a reader cannot quite tell

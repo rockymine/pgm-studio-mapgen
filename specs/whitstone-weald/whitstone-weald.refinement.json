@@ -21821,7 +21821,6 @@
     "kind": "boulder",
     "form": "round",
     "size": 2.5,
-    "mossy": false,
     "rock": {
      "kind": "cell",
      "seed": 81,

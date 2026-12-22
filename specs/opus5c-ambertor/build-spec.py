@@ -368,7 +368,7 @@ styles = {key: kit.build("TreeStyle", SHOWCASE[tree]["style"]) for key, tree in 
     "thorn": "tiny-oak-5",      # tiny oak — the scrub
 }.items()}
 styles["erratic"] = kit.BoulderStyle(
-    form="round", size=2, mossy=False,
+    form="round", size=2,
     rock=kit.TurbulenceMaterial(seed=5361, scale=3, octaves=3,
                                 stops=[STONE, COBBLE, solid(1, 5)], rise=3))
 

@@ -165,9 +165,9 @@ def dressing():
         "longhouse": {"kind": "house", "shell": {"library": "spruce-roofed-stone-longhouse"}},
         "pine-a": trees["large-pine-2"]["style"], "pine-b": trees["large-pine-4"]["style"],
         "spruce-a": trees["tall-spruce-3"]["style"], "spruce-b": trees["tall-spruce-5"]["style"],
-        "erratic": {"kind": "boulder", "form": "angular", "size": 3, "width": 1, "height": 0.9, "mossy": False,
+        "erratic": {"kind": "boulder", "form": "angular", "size": 3, "width": 1, "height": 0.9,
                     "rock": cell(91, 2, GRANITE, solid(1, 2))},
-        "cairn": {"kind": "boulder", "form": "cairn", "size": 2, "width": 0.8, "height": 1.6, "mossy": False,
+        "cairn": {"kind": "boulder", "form": "cairn", "size": 2, "width": 0.8, "height": 1.6,
                   "rock": cell(92, 2, GRANITE, solid(48))},
     }
     wx, wz = WOOLS["west"]

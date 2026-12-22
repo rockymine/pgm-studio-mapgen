@@ -81,14 +81,14 @@
     { "kind": "tree", "id": "t29", "seed": 49, "x": -70,  "z": -50, "form": "Template", "species": "birch", "height": 11 },
     { "kind": "tree", "id": "t30", "seed": 50, "x": -108, "z": -60, "form": "Template", "species": "oak",   "height": 10 },
 
-    { "kind": "boulder", "id": "b1", "seed": 61, "x": -54, "z": 44, "form": "Angular", "size": 3.0, "mossy": false,
+    { "kind": "boulder", "id": "b1", "seed": 61, "x": -54, "z": 44, "form": "Angular", "size": 3.0,
       "rock": { "kind": "cell", "seed": 62, "cellSize": 3, "jitter": 70, "warp": 1, "rise": 0,
                 "palette": [ { "kind": "solid", "id": 24, "data": 0 }, { "kind": "solid", "id": 179, "data": 0 } ] } },
-    { "kind": "boulder", "id": "b2", "seed": 63, "x": -46, "z": 60, "form": "Outcrop", "size": 2.6, "mossy": false,
+    { "kind": "boulder", "id": "b2", "seed": 63, "x": -46, "z": 60, "form": "Outcrop", "size": 2.6,
       "rock": { "kind": "solid", "id": 24, "data": 0 } },
-    { "kind": "boulder", "id": "b3", "seed": 64, "x": -86, "z": 40, "form": "Cairn", "size": 2.2, "mossy": true,
+    { "kind": "boulder", "id": "b3", "seed": 64, "x": -86, "z": 40, "form": "Cairn", "size": 2.2,
       "rock": { "kind": "solid", "id": 1, "data": 0 } },
-    { "kind": "boulder", "id": "b4", "seed": 65, "x": -24, "z": -70, "form": "Round", "size": 2.8, "mossy": true,
+    { "kind": "boulder", "id": "b4", "seed": 65, "x": -24, "z": -70, "form": "Round", "size": 2.8,
       "rock": { "kind": "solid", "id": 1, "data": 0 } },
 
     { "kind": "flora", "id": "meadow-front", "seed": 71,

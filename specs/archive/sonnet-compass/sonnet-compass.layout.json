@@ -1319,7 +1319,6 @@
     "z": 12,
     "form": "outcrop",
     "size": 2.2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 4,
@@ -1334,7 +1333,6 @@
     "z": 12,
     "form": "outcrop",
     "size": 2.2,
-    "mossy": true,
     "rock": {
      "kind": "solid",
      "id": 4,

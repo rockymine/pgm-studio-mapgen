@@ -377,7 +377,7 @@ def tree(pid, style, x, z):
 def rock(pid, x, z, size, seed, form="angular"):
     """A boulder is stone — stone, cobblestone and andesite, and nothing else."""
     return {"id": pid, "kind": "boulder", "x": x, "z": z, "layer": "ground",
-            "form": form, "size": size, "mossy": False, "seed": seed,
+            "form": form, "size": size, "seed": seed,
             "rock": cells([STONE, COBBLE, ANDESITE], 5, seed + 60, rise=4)}
 
 

@@ -257,7 +257,7 @@ def dressing():
     names = sorted({name for *_, name in TREES})
     styles = {name: library[name]["style"] for name in names}
     styles["farm"] = {"kind": "house", "shell": library_style("hay-roofed-stone-and-spruce-house")}
-    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.1, "height": 0.9, "mossy": True,
+    styles["rock"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.1, "height": 0.9,
                       "rock": noise(91, 2, ANDESITE, STONE, STONE, COBBLE)}
     sx, sz = SPAWN
     props = [

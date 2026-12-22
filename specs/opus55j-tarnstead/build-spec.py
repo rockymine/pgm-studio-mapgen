@@ -303,7 +303,7 @@ def dressing():
     import showcase
     library = showcase.trees()
     styles = {"willow-a": library["willow-2"]["style"], "willow-b": library["willow-4"]["style"],
-              "scree": {"kind": "boulder", "form": "angular", "size": 3, "width": 1, "height": 0.8, "mossy": False,
+              "scree": {"kind": "boulder", "form": "angular", "size": 3, "width": 1, "height": 0.8,
                         "rock": noise(91, 2, ANDESITE, STONE, STONE, COBBLE)}}
     tx, tz = TARN
     props = [path(pid, pts, wander=1 if pid == "fold-way" else 2, radius=1 if pid == "fold-way" else 1.5)

@@ -599,11 +599,11 @@ STYLES = {
 
 BOULDER_ROCK = turbulence(806, 3, [solid(COBBLE), solid(MOSSY_COBBLE),
                                    solid(STONE, ANDESITE_DATA)], rise=3)
-STYLES["erratic"] = {"kind": "boulder", "form": "angular", "size": 5, "mossy": True,
+STYLES["erratic"] = {"kind": "boulder", "form": "angular", "size": 5,
                      "rock": BOULDER_ROCK}
-STYLES["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 3, "mossy": True,
+STYLES["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 3,
                    "rock": BOULDER_ROCK}
-STYLES["waycairn"] = {"kind": "boulder", "form": "cairn", "size": 3, "mossy": True,
+STYLES["waycairn"] = {"kind": "boulder", "form": "cairn", "size": 3,
                       "rock": BOULDER_ROCK}
 
 STYLES["croft"] = {"kind": "house", "shell": croft_style()}

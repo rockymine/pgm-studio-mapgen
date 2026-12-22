@@ -295,7 +295,7 @@ def path(id_, points, radius, pave, style="solid", coverage=1.0, seed=0, claims=
 # andesite and cobblestone
 WAY = cell_(19, 5, [GRAVEL, ANDESITE, COBBLE])
 
-BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4, "mossy": False,
+BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4,
            "rock": cell_(20, 4, [STONE, COBBLE, ANDESITE], rise=2)}
 
 props = [

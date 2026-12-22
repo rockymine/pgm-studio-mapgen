@@ -234,9 +234,9 @@ def template_tree(pid, x, z, species, height):
     return {"id": pid, "kind": "tree", "seed": abs(x * 13 + z * 19) % 9973, "layer": "ground",
             "form": "template", "x": x, "z": z, "species": species, "height": height}
 
-def boulder(pid, x, z, form, size, rock, mossy=True):
+def boulder(pid, x, z, form, size, rock):
     return {"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground",
-            "x": x, "z": z, "form": form, "size": size, "rock": rock, "mossy": mossy}
+            "x": x, "z": z, "form": form, "size": size, "rock": rock}
 
 # Broadleaf on the bank's grass, both sides of the water; conifer on the island's earth. Every
 # site below is read off the built columns — flat, clear of the goals' clearance and the wall —

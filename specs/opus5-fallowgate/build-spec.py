@@ -294,7 +294,7 @@ def dressing():
     props = []
     for pid, x, z, size, seed in BOULDERS:
         props.append({"kind": "boulder", "id": pid, "x": x, "z": z,
-                      "form": "angular", "size": size, "mossy": True,
+                      "form": "angular", "size": size,
                       "rock": ERRATIC, "seed": seed})
     for i, (pid, x, z, height) in enumerate(BIRCHES):
         props.append({"kind": "tree", "id": pid, "x": x, "z": z,

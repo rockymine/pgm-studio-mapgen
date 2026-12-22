@@ -1454,8 +1454,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": false
+    }
    },
    "talus-big": {
     "kind": "boulder",
@@ -1495,8 +1494,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": false
+    }
    },
    "ranch": {
     "kind": "house",

@@ -533,7 +533,7 @@ def dressing():
         placed.append((x, z))
         props.append({"id": f"b{i}", "kind": "boulder", "seed": 300 + i, "x": x, "z": z,
                       "form": ("angular", "round", "outcrop")[i % 3], "size": 2 + (i % 2),
-                      "mossy": i % 3 == 1, "rock": ANDESITE})
+                      "rock": ANDESITE})
     return {"props": props}
 
 

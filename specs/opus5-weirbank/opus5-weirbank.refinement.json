@@ -1475,8 +1475,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "err-lane",
@@ -1505,8 +1504,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "err-stone",
@@ -1535,8 +1533,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    }
   ]
  },

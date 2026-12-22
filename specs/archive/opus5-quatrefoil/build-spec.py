@@ -275,12 +275,12 @@ for i, (tid, tx, tz, species, height) in enumerate(TREES):
 # approaches and the two tracks claim nearly every cell of a quarter, and `--candidates` answers "none of
 # them" for a third. Bare ground you chose beats dressing that would not stand.
 BOULDERS = [
-    ("b-keep", -14, -3, "angular", 2, True, MOSS),
-    ("b-cape", -46, -3, "round", 2, False, SANDSTONE),
+    ("b-keep", -14, -3, "angular", 2, MOSS),
+    ("b-cape", -46, -3, "round", 2, SANDSTONE),
 ]
-for i, (bid, bx, bz, form, size, mossy, rock) in enumerate(BOULDERS):
+for i, (bid, bx, bz, form, size, rock) in enumerate(BOULDERS):
     DRESSING["props"].append({"id": bid, "kind": "boulder", "seed": 300 + i, "x": bx, "z": bz,
-                              "form": form, "size": size, "mossy": mossy, "rock": rock})
+                              "form": form, "size": size, "rock": rock})
 
 
 def finish():

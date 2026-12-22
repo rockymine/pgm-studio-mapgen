@@ -4860,8 +4860,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-shelf",
@@ -4890,8 +4889,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-cairn",
@@ -4920,8 +4918,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-north",
@@ -4950,8 +4947,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    },
    {
     "id": "erratic-holm",
@@ -4980,8 +4976,7 @@
       }
      ],
      "rise": 2
-    },
-    "mossy": true
+    }
    }
   ]
  }

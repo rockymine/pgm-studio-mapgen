@@ -108,9 +108,9 @@ def extra_shapes():
 
 def dressing():
     styles = tree_styles(["oak-3", "birch-4", "dense-oak-2", "willow-3"])
-    styles["block"] = {"kind": "boulder", "form": "round", "size": 2, "width": 1.0, "height": 0.9, "mossy": False,
+    styles["block"] = {"kind": "boulder", "form": "round", "size": 2, "width": 1.0, "height": 0.9,
                        "rock": noise(92, 2, STONE, ANDESITE)}
-    styles["cairn"] = {"kind": "boulder", "form": "cairn", "size": 2, "width": 1.0, "height": 1.2, "mossy": False,
+    styles["cairn"] = {"kind": "boulder", "form": "cairn", "size": 2, "width": 1.0, "height": 1.2,
                        "rock": noise(93, 2, COBBLE, MOSSY)}
     house_style = library_style("brick-townhouse")
     props = [

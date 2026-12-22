@@ -154,7 +154,7 @@ styles["timbered"] = kit.library("talltimber-cottage", kind="house", shell={
                                  kit.Band(material=solid(159, 0), thickness=4)]}},
     "post": solid(162, 1),
     "roof": {"body": solid(45), "verge": solid(5, 5), "gable": solid(159, 0)}})
-styles["rock"] = kit.BoulderStyle(form="round", size=2.2, mossy=True,
+styles["rock"] = kit.BoulderStyle(form="round", size=2.2,
                                   rock=kit.CellMaterial(cellSize=2, seed=51, palette=[solid(1), solid(1, 5), solid(4)]))
 BANK = kit.CellMaterial(cellSize=2, seed=61, palette=[solid(13), solid(3, 1), solid(4)])
 

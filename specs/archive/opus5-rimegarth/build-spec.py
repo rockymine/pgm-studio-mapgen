@@ -245,9 +245,9 @@ def house(ident, x, z, width, depth, style, seed, front="negZ"):
             "wings": [{"corners": [[x, z], [x + width, z + depth]]}], "style": style}
 
 
-def boulder(ident, x, z, size, seed, form="angular", mossy=False):
+def boulder(ident, x, z, size, seed, form="angular"):
     return {"id": ident, "kind": "boulder", "seed": seed, "x": x, "z": z,
-            "form": form, "size": size, "mossy": mossy,
+            "form": form, "size": size,
             "rock": voronoi(17, 4, [(MOSSY_COBBLE, 1), (ANDESITE, 1), (STONE, 1)])}
 
 
@@ -350,7 +350,7 @@ props += [house(ident, x, z, w, d, style, 11 + k, front=front)
 props += [
     tree(f"fir-{k}", x, z, "spruce", 9 + (k % 4), 200 + k) if k % 2 == 0
     else boulder(f"stone-{k}", x, z, 2.0 + 0.2 * (k % 4), 60 + k,
-                 form=("cairn", "round", "outcrop", "angular")[k % 4], mossy=k % 3 == 0)
+                 form=("cairn", "round", "outcrop", "angular")[k % 4])
     for k, (x, z) in enumerate(SPOTS)
 ]
 

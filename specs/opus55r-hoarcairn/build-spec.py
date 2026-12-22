@@ -250,7 +250,7 @@ PATH = cell(41, 3, GRAVEL, ANDESITE, COBBLE)
 
 
 def dressing():
-    outcrop = {"kind": "boulder", "form": "outcrop", "size": 5, "width": 1, "height": 1, "mossy": False,
+    outcrop = {"kind": "boulder", "form": "outcrop", "size": 5, "width": 1, "height": 1,
                "rock": cell(42, 2, STONE, ANDESITE, ANDESITE, COBBLE)}
     styles = {"outcrop": outcrop, "waystone": {"kind": "schematic", "body": waystone(), "builder": "Opus 5.5"}}
     props = [
