@@ -144,10 +144,10 @@ Everything read after it is read against the stored map: the findings off the dr
 built ground is and where a finish should cut; coverage is the only read that asks whether any journey *goes* somewhere rather
 than whether it *can*. Both are worth more than the render you would have looked at instead.
 
-**Look at what you built, through the API.** `GET /api/map/{slug}/render/topdown` and its seven siblings —
-`section`, `heightmap`, `surface`, `traversability`, `structures`, `mirror`, and `column` — answer the built
-world as pictures and as text. Each route's summary says what it draws and where it misleads; each declares
-its own query words.
+**Look at what you built, through the API.** `GET /api/map/{slug}/render/debug` draws every flat picture of the built world,
+and its query words choose what is shown: the paint, what joins up on foot, the symmetry, an upright cut, a walk, the
+lips. `render/isometric` and `render/eye` show how it looks. Each route's summary says what it draws and where it
+misleads.
 
 **`column` is the workhorse**: every picture beside it is a projection, and it is what is actually at a
 coordinate, which is the read to reach for when a picture and a document disagree.
@@ -158,8 +158,8 @@ reading — the heightmap, the slopes, the two axis sections, a transect through
 fluid, boulder and made thing, a route from every spawn to every goal, the themes and the claims — each under
 its name and the route that answers it alone. It prints the numbers and the short readings inline.
 
-Every one of them can be asked for again at any extent: `render/section`, `transect`, `walk`, `slopes`,
-`render/heightmap`, `themes/census` and `sketch/dressing` all answer `?format=text`.
+Every one of them can be asked for again at any extent: `section`, `transect`, `walk`, `slopes`,
+`heightmap`, `themes/census` and `sketch/dressing` all answer text.
 
 And a finding that has a mechanical fix carries it as `edit`, which the drive prints under the finding's
 sentence.

@@ -148,11 +148,11 @@ compile reads — changing the folder alone is not enough.
 ## Looking at a map without Minecraft
 
 A stored board is read back through the studio — `GET /map/{slug}/report` names every picture of it by
-route. An older board carries `specs/<slug>/renders/` until it is driven again, and two CLI reads answer
-questions no plan view can over a world on disk:
+route. An older board carries `specs/<slug>/renders/` until it is driven again. Two reads answer questions the plain
+plan cannot:
 
-- **`--topdown --layer structure`** reads the provenance record and draws what the build *recorded* itself
-  placing. Its owners list is a literal census of the dressing — every count reads `units × orbit order`, so
+- **`render/debug?tone=family`** reads the provenance record and draws what the build *recorded* itself
+  placing. The record's owners list is a literal census of the dressing — every count reads `units × orbit order`, so
   a prop that landed nothing has no row at all:
 
   ```python
@@ -164,11 +164,9 @@ questions no plan view can over a world on disk:
   Beside it, `specs/<slug>/dressing-report.json` answers what did **not** land, and is written only when
   something dropped — so its absence means everything authored stood.
 
-  The record is written into the exported world's `region/` and the driver moves it out, so a CLI read-back
-  pointed straight at `maps/<mode>/<name>/region` falls back to the material estimate and says so on its scale line.
-  Copy the sidecar back beside the `.mca` files for the run that needs it.
+  The record is written into the exported world's `region/` and the driver moves it out.
 
-- **`--section`** and **`--column`** are the only reads that keep Y. A riser, a ramp's step heights, a
+- **`section`** and **`column`** are the only reads that keep Y. A riser, a ramp's step heights, a
   stamped room's floor and a goal's clearance are none of them visible from above.
 
 ## Reports
