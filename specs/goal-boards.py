@@ -80,7 +80,7 @@ def layout(ground, layers=(), modifiers=()):
 # ── play pieces ────────────────────────────────────────────────────────────────────────────────────────────
 def spawn(team, x, z, yaw, y=GROUND_Y):
     return {"team": team, "point": {"x": x, "y": y + 1, "z": z}, "yaw": yaw,
-            "protection": [{"minX": x - 4, "minZ": z - 4, "maxX": x + 4, "maxZ": z + 4}]}
+            "protection": [{"points": [[x - 4, z - 4], [x + 4, z - 4], [x + 4, z + 4], [x - 4, z + 4]]}]}
 
 
 def monument(name, x, z, layer="ground", y=GROUND_Y, owner="red"):
@@ -178,21 +178,20 @@ def haiku_rush():
         (ax, az), (bx, bz) = turn(x0, z0), turn(x1, z1)
         spawns.append({"id": f"{team}-spawn", "team": team, "point": {"x": sx, "y": surface, "z": sz},
                        "yaw": 0 if team == "red" else 180,
-                       "protection": [{"minX": min(ax, bx), "minZ": min(az, bz), "maxX": max(ax, bx), "maxZ": max(az, bz)}]})
+                       "protection": [{"points": [[min(ax, bx), min(az, bz)], [max(ax, bx), min(az, bz)], [max(ax, bx), max(az, bz)], [min(ax, bx), max(az, bz)]]}]})
         wx, wz = turn(*at(plan["placements"]["wools"][0]))
         x0, z0, x1, z1 = edges(pieces["wool-room"])
         (ax, az), (bx, bz) = turn(x0, z0), turn(x1, z1)
         lo_x, lo_z, hi_x, hi_z = min(ax, bx), min(az, bz), max(ax, bx), max(az, bz)
         wools.append({"id": f"{team}-wool", "owner": team, "color": team, "layer": "ground",
                       "spawn": {"x": wx, "y": surface, "z": wz},
-                      "protection": [{"minX": lo_x, "minZ": lo_z, "maxX": hi_x, "maxZ": hi_z}],
+                      "protection": [{"points": [[lo_x, lo_z], [hi_x, lo_z], [hi_x, hi_z], [lo_x, hi_z]]}],
                       "house": {"wings": [{"corners": [[lo_x + 1, lo_z + 1], [hi_x - 2, hi_z - 2]]}]},
                       "doors": [{"edge": "north" if team == "red" else "south"}]})
     doc = intent("GC Haiku CTW Rush", spawns, wools=wools, symmetry="rot_180")
     doc["maxPlayers"] = plan["globals"]["maxPlayers"]
     zone = plan["zones"][0]["rect"]
-    doc["build"] = {"areas": [{"minX": zone[0] * cell, "minZ": zone[1] * cell, "maxX": (zone[0] + zone[2]) * cell,
-                               "maxZ": (zone[1] + zone[3]) * cell}], "holes": []}
+    doc["build"] = {"areas": [{"points": [[zone[0] * cell, zone[1] * cell], [(zone[0] + zone[2]) * cell, zone[1] * cell], [(zone[0] + zone[2]) * cell, (zone[1] + zone[3]) * cell], [zone[0] * cell, (zone[1] + zone[3]) * cell]]}], "holes": []}
     return board, doc
 
 

@@ -134,7 +134,7 @@ def layers(record):
 
 
 def box(area):
-    return {"minX": area.x0, "minZ": area.z0, "maxX": area.x1 + 1, "maxZ": area.z1 + 1}
+    return {"points": [[area.x0, area.z0], [area.x1 + 1, area.z0], [area.x1 + 1, area.z1 + 1], [area.x0, area.z1 + 1]]}
 
 
 def stamped(area):

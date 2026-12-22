@@ -237,8 +237,7 @@ for spawn in intent["spawns"]:
     sign = 1 if spawn["team"] == "blue" else -1
     # The whole terrace is the author's protection; the studio holds a protection to 20 x 30, so this is the
     # hall and the ground in front of it.
-    spawn["protection"] = [{"minX": min(sign * 100, sign * 80), "maxX": max(sign * 100, sign * 80),
-                            "minZ": min(-sign * 96, -sign * 125), "maxZ": max(-sign * 96, -sign * 125)}]
+    spawn["protection"] = [{"points": [[min(sign * 100, sign * 80), min(-sign * 96, -sign * 125)], [max(sign * 100, sign * 80), min(-sign * 96, -sign * 125)], [max(sign * 100, sign * 80), max(-sign * 96, -sign * 125)], [min(sign * 100, sign * 80), max(-sign * 96, -sign * 125)]]}]
     spawn["iron"] = [{"x": sign * 78, "z": -sign * 116}, {"x": sign * 82, "z": -sign * 116}]
 intent.setdefault("meta", {}).update({
     "name": "Millrace", "created": "2026-09-02",

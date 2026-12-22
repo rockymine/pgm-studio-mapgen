@@ -212,7 +212,7 @@ def pieces(drive, intent):
             w["layer"] = "enclosure wool-a-9"
     stored["build"]["mode"] = "void"
     stored["build"]["maxHeight"] = 40
-    stored["build"]["holes"] = [{"minX": -2, "minZ": -2, "maxX": 2, "maxZ": 2}]
+    stored["build"]["holes"] = [{"points": [[-2, -2], [2, -2], [2, 2], [-2, 2]]}]
     stored["meta"] = {"name": NAME, "created": "2026-12-19", "authors": [{"name": "Opus 5.5"}], "contributors": []}
     return stored
 

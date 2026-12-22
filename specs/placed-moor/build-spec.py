@@ -176,7 +176,7 @@ def documents():
         spawn = next(s for s in intent["spawns"] if s["id"] == room)
         spawn["point"].update(spec["point"]); spawn["yaw"] = spec["yaw"]; spawn["doors"] = [{"edge": d} for d in spec["doors"]]
         box = spec["box"]
-        spawn["protection"] = [{"minX": box["min_x"], "minZ": box["min_z"], "maxX": box["max_x"], "maxZ": box["max_z"]}]
+        spawn["protection"] = [{"points": [[box["min_x"], box["min_z"]], [box["max_x"], box["min_z"]], [box["max_x"], box["max_z"]], [box["min_x"], box["max_z"]]]}]
     for image, source in IMAGE.items(): by_id[image]["height"] = by_id[source]["height"]
     intent["meta"].update({"name": NAME, "created": "2026-12-07", "authors": [{"name": "Opus 5.5"}]})
     return layout, intent

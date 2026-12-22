@@ -184,7 +184,7 @@ def intent():
     def spawn(team, x, z, yaw, image):
         return {"id": f"spawn-{team}", "stamp": {"kind": "spawn", "unit": "spawn", "image": image}, "team": team, "yaw": yaw, "iron": [],
                 "point": {"x": x, "y": sy + 1, "z": z},
-                "protection": [{"minX": x - 4, "minZ": z - 4, "maxX": x + 4, "maxZ": z + 4}]}
+                "protection": [{"points": [[x - 4, z - 4], [x + 4, z - 4], [x + 4, z + 4], [x - 4, z + 4]]}]}
 
     def monument(team, x, z, image):
         return {"id": f"destroyable-{team}", "stamp": {"kind": "destroyable", "unit": "monument", "image": image}, "owner": team,

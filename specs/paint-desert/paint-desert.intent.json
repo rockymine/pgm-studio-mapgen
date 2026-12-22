@@ -28,12 +28,7 @@
     "z": -95
    },
    "protection": [
-    {
-     "minX": 0,
-     "minZ": -100,
-     "maxX": 15,
-     "maxZ": -80
-    }
+    { "points": [[0, -100], [15, -100], [15, -80], [0, -80]] }
    ],
    "yaw": 0,
    "doors": [
@@ -83,12 +78,7 @@
     "z": 95
    },
    "protection": [
-    {
-     "minX": -15,
-     "minZ": 80,
-     "maxX": 0,
-     "maxZ": 100
-    }
+    { "points": [[-15, 80], [0, 80], [0, 100], [-15, 100]] }
    ],
    "yaw": 180,
    "doors": [
@@ -157,12 +147,7 @@
    "owner": "red",
    "color": "red",
    "protection": [
-    {
-     "minX": 45,
-     "minZ": -65,
-     "maxX": 55,
-     "maxZ": -50
-    }
+    { "points": [[45, -65], [55, -65], [55, -50], [45, -50]] }
    ],
    "spawn": {
     "x": 50.5,
@@ -196,12 +181,7 @@
    "owner": "red",
    "color": "orange",
    "protection": [
-    {
-     "minX": -35,
-     "minZ": -90,
-     "maxX": -20,
-     "maxZ": -80
-    }
+    { "points": [[-35, -90], [-20, -90], [-20, -80], [-35, -80]] }
    ],
    "spawn": {
     "x": -30,
@@ -235,12 +215,7 @@
    "owner": "blue",
    "color": "blue",
    "protection": [
-    {
-     "minX": -55,
-     "minZ": 50,
-     "maxX": -45,
-     "maxZ": 65
-    }
+    { "points": [[-55, 50], [-45, 50], [-45, 65], [-55, 65]] }
    ],
    "spawn": {
     "x": -50.5,
@@ -274,12 +249,7 @@
    "owner": "blue",
    "color": "light_blue",
    "protection": [
-    {
-     "minX": 20,
-     "minZ": 80,
-     "maxX": 35,
-     "maxZ": 90
-    }
+    { "points": [[20, 80], [35, 80], [35, 90], [20, 90]] }
    ],
    "spawn": {
     "x": 30,

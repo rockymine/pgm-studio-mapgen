@@ -29,12 +29,7 @@
     "z": 89
    },
    "protection": [
-    {
-     "minX": 18,
-     "minZ": 85,
-     "maxX": 26,
-     "maxZ": 93
-    }
+    { "points": [[18, 85], [26, 85], [26, 93], [18, 93]] }
    ]
   },
   {
@@ -53,12 +48,7 @@
     "z": -90
    },
    "protection": [
-    {
-     "minX": -27,
-     "minZ": -94,
-     "maxX": -19,
-     "maxZ": -86
-    }
+    { "points": [[-27, -94], [-19, -94], [-19, -86], [-27, -86]] }
    ]
   }
  ],
@@ -121,12 +111,7 @@
    "layer": "enclosure landing",
    "reflected": false,
    "protection": [
-    {
-     "minX": -27,
-     "minZ": 81,
-     "maxX": -18,
-     "maxZ": 93
-    }
+    { "points": [[-27, 81], [-18, 81], [-18, 93], [-27, 93]] }
    ],
    "spawn": {
     "x": -22.5,
@@ -168,12 +153,7 @@
    "layer": "enclosure landing",
    "reflected": false,
    "protection": [
-    {
-     "minX": 18,
-     "minZ": -93,
-     "maxX": 27,
-     "maxZ": -81
-    }
+    { "points": [[18, -93], [27, -93], [27, -81], [18, -81]] }
    ],
    "spawn": {
     "x": 22.5,

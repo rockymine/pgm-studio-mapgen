@@ -145,7 +145,7 @@ def spawn(team, z, yaw, image):
     z0 = int(z - 8)
     return {"id": f"spawn-{team}", "layer": None, "stamp": {"kind": "spawn", "unit": "spawn-1", "image": image},
             "reflected": image == 1, "team": team, "point": {"x": 0.5, "y": HALL, "z": z}, "yaw": yaw,
-            "protection": [{"minX": -10, "minZ": z0, "maxX": 10, "maxZ": z0 + 16}], "doors": [], "house": None, "iron": []}
+            "protection": [{"points": [[-10, z0], [10, z0], [10, z0 + 16], [-10, z0 + 16]]}], "doors": [], "house": None, "iron": []}
 
 
 # approach walls: bedrock across each basin's mouth, one a team, three high over the ground
