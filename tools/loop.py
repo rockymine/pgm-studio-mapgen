@@ -49,7 +49,7 @@ def values_after(flag):
 def load(specdir, slug):
     """The layout the spec states, with its refinement applied by the studio in a dry run that stores nothing,
     or the drawn layout as it is where no refinement is stated."""
-    _, layout, intent, refinement, _ = drive.stated(specdir)
+    _, layout, intent, refinement, *_ = drive.stated(specdir)
     if refinement is None:
         return layout
     _, would = drive.call("PUT", f"/map/{slug}/source?dry=true",
