@@ -941,9 +941,9 @@ meant to lie in the ground must not declare one. `techniques/painting-a-patch` i
 
 A sampled field with no vertical period resolves every block of a column alike, so a face of it comes out in
 vertical stripes. **`PT4` complains of a fill or wall pattern that states no `rise`**, and two or three courses
-against a `cellSize` of nine or ten is what the committed bodies use. **`PT1` complains of a surfacing block as
-a band's whole material** — grass belongs on top of a stack, not inside it. Both are stored and built as
-stated, so read the complaints before the picture.
+against a `cellSize` of nine or ten is what the committed bodies use. **The criterion
+`surfaceOneCourse` complains of a surfacing block under other ground** — grass belongs on top of a stack, not
+inside it. Both are stored and built as stated, so read the complaints before the picture.
 
 
 ### A voronoi's bands are rings inward from a cell boundary, and the last one takes the rest
