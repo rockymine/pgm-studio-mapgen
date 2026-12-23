@@ -1030,11 +1030,11 @@ A house is placed by hand rather than scattered, so the gates that filter a prop
 
 ### A room's building defaults to its piece, and `footprint` separates the two
 
-`WX1` makes the shell the piece rect inset one block on every side where the placement says nothing, so
+The default shell is the piece rect inset one block on every side where the placement says nothing, so
 a **20 × 20** spawn piece stamps an **18 × 18** house — a hall, not a spawn hut. `WoolPlacement.footprint`
 and `SpawnPlacement.footprint` state it instead, as `[x, z, w, h]` in blocks from the piece's minimum
 corner; `WX12` refuses one that reaches outside its piece, and `ST9`'s cap reads the rectangle the export
-actually stamps — the stated one, or `WX1`'s default. So a wide protected apron with a small house on it
+actually stamps — the stated one, or the default. So a wide protected apron with a small house on it
 *is* expressible, since the piece is still the protection region and the spawn's own ground.
 
 *Measured: `[3, 3, 12, 8]` on an 18 × 14 piece, and `POST /plan/inspect` answered
