@@ -52,8 +52,8 @@ each spawn and each objective sits, and how a player walks from one to the next.
 after it is detail.
 
 **A goal's position is a walk, and the studio gates it.** The walk from a monument or core to the nearest enemy
-spawn is 3 to 4 times the walk to its own (`GO1`), its own spawn is 40 to 90 blocks of walk away (`GO4`), and
-an enemy goal 85 to 150 (`GO3`). A route that bends round an island or crosses between two meets all three as
+spawn is 3 to 4 times the walk to its own (`goal spawn ratio`), its own spawn is 40 to 90 blocks of walk away (`goal near own spawn`), and
+an enemy goal 85 to 150 (`opposing goals apart`). A route that bends round an island or crosses between two meets all three as
 well as a straight one does, so a refusal moves the goal or a spawn, never the board back into a box.
 
 **Choose the biome now, with the three tone families.** A tinted block takes its colour from the chunk's

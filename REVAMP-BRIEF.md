@@ -165,9 +165,9 @@ Millrace builds taught, and the list is short enough to check:
   few courses under the ground it stands in and leaves no shaft;
 - a theme is scoped by shape and the smaller shape wins a contested cell, so a bed under water is a polygon
   at the bank's own height carrying the bed theme and no geometry;
-- every prop keeps 21 blocks off a goal (`OB19`) and off a spawn's ground, out of the lane in front of a door,
+- every prop keeps 21 blocks off a goal (`prop in a goal's clearance`) and off a spawn's ground, out of the lane in front of a door,
   clear of a fluid prop's bed, three blocks beyond a road's band, and a block beyond a house's footprint;
-- a house at a bench's edge raises `WX11` for the face its foundation fills; give it a bench of its own with
+- a house at a bench's edge raises `spawn level with ground` or `wool room level with ground` for the face its foundation fills; give it a bench of its own with
   a Level over its footprint;
 - on half a box the three goal bands cannot all hold at the plan tier (`GENERATION-NOTES.md` has the
   arithmetic); take the ratio and let the built board decide the walk.
@@ -204,7 +204,7 @@ A finding that became a rule goes into `GENERATION-NOTES.md`; a gap goes into `p
 under an id whose prefix names the document it obliges; a README row per board.
 
 What could not be stated on Millrace is the numbered list in its review, and three of those are filed (`WE73`
-rocks in water, `WE74` team-coloured made things, `TS79` `SK18` per course).
+rocks in water, `WE74` team-coloured made things, `TS79` `thing inside a building` per course).
 
 The largest gap is unfiled because it is a capability rather than a defect: the grain of a block on a block —
 chimneys, pots, slabs at every rise — that a person places in a second and that reads, from the ground, as

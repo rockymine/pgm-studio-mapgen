@@ -20,13 +20,13 @@ describes.
 | `GET /api/openapi/v1.json` | every route, its request body, its answer, and the failure codes it declares. Every answered field carries a description, and every part of a document a route writes has a type in there rather than a sentence about it |
 | `/api-docs` | the same document as a browsable page, if you have a browser |
 | `GET /api/glossary` | every word the rules and the studio use, each defined once. `?term=board` answers the term an older word now goes by |
-| `GET /api/rules` | every rule of the studio, one row for each name, with its verdict, its limits, what it *means* and how to *fix* it. `?rule=GO1`, `?group=goals` and `?family=DR` filter it |
+| `GET /api/rules` | every rule of the studio, one row for each name, with its verdict, its limits, what it *means* and how to *fix* it. `?rule=goal+spawn+ratio`, `?group=goals` and `?family=DR` filter it |
 | the answer itself | a refusal names its rule ids; a success carries `warnings` for what it did not do |
 
 **Read `GET /api/glossary` once at the start of a run.** The rules and the findings use its words and never
 explain them, so it is what makes every later answer readable.
 
-**Look a rule up when a finding cites it, not before.** `GET /api/rules?rule=<id>` answers one rule; the whole
+**Look a rule up when a finding cites it, not before.** `GET /api/rules?rule=<name>` answers one rule; the whole
 catalogue read up front is two hundred rows, most of which no run meets.
 
 ### What a refusal looks like
@@ -36,13 +36,13 @@ Every gate in the studio answers in one shape, so one parser reads all of them:
 ```json
 { "error": "invalid house style",
   "message": "doorHead.block (5) is not a stair. …",
-  "findings": [ { "rule": "HS1", "message": "…", "severity": "refusal", "field": "doorHead.block" } ] }
+  "findings": [ { "name": "wrong block kind", "rule": "HS1", "message": "…", "severity": "refusal", "field": "doorHead.block" } ] }
 ```
 
 `error` names the gate, `message` is the sentences joined, and `findings` is what to act on. A finding carries
-a **rule id**, a **sentence with the measured numbers in it**, and where the fault is — a `field` naming the
+a **rule name** and, where the rule has one, an id, a **sentence with the measured numbers in it**, and where the fault is — a `field` naming the
 JSON path, `subjects` naming the pieces or props an editor would highlight, or neither. When the sentence is
-not enough, `GET /api/rules?rule=<id>` answers what the rule means and how to satisfy it.
+not enough, `GET /api/rules?rule=<name>` answers what the rule means and how to satisfy it.
 
 Status codes are the gate's own: **400** a document wrong as posted · **404** a subject the studio does not
 have · **409** well-formed but conflicting with the map's state · **422** cannot be processed · **500** the
@@ -62,7 +62,7 @@ anything is posted.
 
 **A 2xx answer declares a `warnings` array wherever it can carry one**, and every operation declares a
 `Pgm-Warnings` response header — `6 RQ3 SK3 SK31` — which is written whenever the complaint channel collected anything, so
-the count and the rule ids are readable without parsing the body.
+the count and the rules (by id, or by name where one has none) are readable without parsing the body.
 
 **Read the body either way**: an endpoint that answers `warnings` as its own field — `/plan/compile` is
 one — fills the array without the header.
@@ -72,13 +72,12 @@ answer that says what the map actually became.
 
 ### The one that retires most of the guesswork
 
-**`RQ3` names every field of a posted document that went unread**, by its JSON path:
+**`field not read` names every field of a posted document that went unread**, by its JSON path:
 
 ```
-[complaint] RQ3   layout.shapes[1].x     the document has no field 'layout.shapes[1].x'
-[complaint] SK3   layout.shapes[0].type
-                  shape 'nokind' names the kind '', which is not one of rectangle, circle, polygon, lasso, polyline
-[complaint] SK31  layout.shapes[1]       shape 'rectwh' has no area
+[complaint] field not read (RQ3): the document has no field 'layout.shapes[1].x'   @ layout.shapes[1].x
+[complaint] names nothing (SK3): shape 'nokind' names the kind '', which is not one of rectangle, circle, polygon, lasso, polyline   @ layout.shapes[0].type
+[complaint] shape without area (SK31): shape 'rectwh' has no area   @ layout.shapes[1]
 ```
 
 Guessing a field name, nesting a block one level too deep, writing `x`/`z`/`w`/`h` where the rectangle wants
@@ -87,7 +86,7 @@ They now come back named.
 
 **The check after each post is one line: did anything come back under `warnings`.**
 
-Two things `RQ3` does not reach, and they are in `GENERATION-NOTES.md`: the inside of a **theme** and the
+Two things `field not read` does not reach, and they are in `GENERATION-NOTES.md`: the inside of a **theme** and the
 inside of a **house style**, both of which are stored as snapshots.
 
 ---
@@ -119,7 +118,7 @@ geometry, projects the intent into the map document and applies the authors — 
 order that matters: the projection is what would overwrite a name written before it.
 
 **The refinement is keyed on the layout's shape ids.** A key naming an id the board does not have is answered
-`SR2` with the ids it does have, which is what a re-key is done from.
+`refinement names nothing` with the ids it does have, which is what a re-key is done from.
 
 **A plan is imported, never stored.** A board written as cell rectangles is compiled by `POST /api/plan/compile`
 into a layout and an intent, which a source then states; a source stating a `plan` is refused `400` naming
@@ -134,7 +133,7 @@ A map already at the slug is **replaced**, so a corrected spec re-driven keeps o
 `board`, `board-2` and `board-3` behind.
 
 **A hand edit made between runs is handed to you, not replaced.** The author edits a board in the Sketch tool to
-fix it or to show how, and the next run over it is refused `409`, one `SR1` per edit, each carrying the edit as
+fix it or to show how, and the next run over it is refused `409`, one `unseen change` per edit, each carrying the edit as
 the refinement would state it and naming the change it came in. Take the edits into `build-spec.py` and drive
 with `--after <change>`, or drop them with `--discard <change>` where the author agreed they go.
 
@@ -179,13 +178,13 @@ It runs the same traversability check the export refuses on — **per team**, so
 reaching names the team barring it — plus the codec round-trip, the mirror and buildability, and ends
 `export gate OPEN` or `export gate BLOCKED`.
 
-A wool room on the defenders' own spine compiles clean, evaluates clean, and is refused at export as `EX1`;
+A wool room on the defenders' own spine compiles clean, evaluates clean, and is refused at export as `everything reached`;
 pre-flight says so first.
 
-**Two gates are still heard for the first time at the export, at 409, after the whole world is built.**
-`OB17` — a goal overhanging void outside every build zone, in a spawn, or in a wool room — and `OB19` — a tree, boulder or building
-inside a goal's clearance. Neither is in pre-flight and nothing earlier predicts them.
-`GENERATION-NOTES.md` has `OB19`'s real box.
+**Two faults are still heard for the first time at the export, after the whole world is built.**
+`goal outside spawns` and `goal outside wool rooms` refuse a monument or core overlapping one of those rooms, and
+`prop in a goal's clearance` leaves out a tree, boulder or building inside it. Neither is in pre-flight and nothing earlier predicts them.
+`GENERATION-NOTES.md` has the real box of that clearance.
 
 **A refusal means the map does not load, its match cannot be finished, or a document cannot be read or built.** Every
 other fault is a complaint. `GET /api/rules` names the case of each rule that may refuse in its `stops`.
@@ -219,7 +218,7 @@ before the first theme is written.
 Write each board's identity in one sentence before anything is authored, and write all of them down
 **together**. The sentences are what stops the second board being the first board's arrangement in different
 blocks — and a solved arrangement is precisely what gets reused, because it is the one that already satisfied
-`WL9` and `GO1` without an argument.
+`wool spawn spread` and `goal spawn ratio` without an argument.
 
 The tone families are checked the same way, **across** the set rather than within it, which
 `WHAT-A-BOARD-IS-MADE-OF.md` states and is the commonest way a run of five boards comes out as five greys.
@@ -288,7 +287,7 @@ that would have answered faster.
 | What does a `subtract` do, and what cuts a hole? | `techniques/cutting-a-hole` — the cut, the override add over it, and the `void-N-cut` a compile writes |
 | What does a destroy goal look like, and which words make one? | `techniques/destroy-goals`, or `GET /api/objectives/vocabulary` for the two closed sets alone |
 | What does a `HouseStyle` actually state, and what is it refused for? | `techniques/a-house-style` — twelve pads, one field changed on each |
-| How is a defence wall or an iron cube authored, and where may one stand? | `techniques/walls-and-iron` — both are placed in the sketch's Layout step and stored in the intent, and `PL13` and `WX8` are the two that refuse |
+| How is a defence wall or an iron cube authored, and where may one stand? | `techniques/walls-and-iron` — both are placed in the sketch's Layout step and stored in the intent, and `wall apart from wool room` and `iron does not fit` are the two that speak of them |
 | What does an objective need around it? | `docs/gameplay/approaches.md` — every claim marked `[author]` and settled, so law rather than advice |
 | How does a match actually flow, and what does a player do with the ground? | `docs/gameplay/match-flow.md` — §4, §6, and §10 for a capture board |
 | What is the box model's vocabulary — a hub, a lane, a frontline, a dock? | `docs/generator/model.md` |

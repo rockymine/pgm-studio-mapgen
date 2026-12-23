@@ -47,7 +47,7 @@ and the three numbers are the report's first lines.
 
 **Do not open another board's spec, and that is a rule about authoring rather than about budget.**
 An arrangement read is the arrangement reached for, because it is the one already known to satisfy
-`WL9` and `GO1` without an argument. Every run that has copied one shipped the first board's shape in
+`wool spawn spread` and `goal spawn ratio` without an argument. Every run that has copied one shipped the first board's shape in
 different blocks, and neither the gates nor a render says so.
 
 **`techniques/` is where a technique is read, and it is built for exactly this.** A card states one
@@ -118,10 +118,10 @@ because there is an answer to *why here*:
   `crenellated_wall`, `drum_tower` and a composite `gatehouse` as ordinary sketch shapes —
   circles and polygons with a floor and a height, not stamped block soup. A lighthouse is a
   `tapered_tower` under a `dome`; eight of the nine single forms cost one layer. Give the layer **`thing`**, naming a
-  thing stated in `things`, which keeps `SK10`'s pair walk and `SK11`'s reachability walk off it — a solid
+  thing stated in `things`, which keeps the `layers overlap` pair walk and the `island not reached` reachability walk off it — a solid
   standing in a hill has no gap to lose, and its roof is not a stair somebody forgot.
 - **tunnels, walls and undercrofts out of the same layers**, drawn as the complement of the
-  space rather than cut with a `subtract`: `SK13` reads a subtract as the board's negative
+  space rather than cut with a `subtract`: `drawn over a subtract` reads a subtract as the board's negative
   space and refuses any add that fills it, on any layer.
 - **copied trees rather than the vanilla stamp.** A `copied` recipe carries a `body` block for
   block, and the studio's tree library holds every tree of the showcase world as

@@ -53,7 +53,7 @@ spawn to each wool room, off boards pinned from the live composer:
 
 The shape of the fault is always the same: **wool-a is seated deep behind the hub at the far end of the
 board, wool-b is a short spur off the hub's flank near the front line.** One wool is a raid and the other is
-a walk-in. `GO1`'s band does not catch it — it is measured per goal against that goal's own spawn, and each
+a walk-in. The `goal spawn ratio` band does not catch it — it is measured per goal against that goal's own spawn, and each
 of them passes on its own.
 
 **Fixing it is adaptation work, not a nudge.** Moving the near wool further out, moving the deep wool in,
@@ -107,17 +107,16 @@ in the mid band with build zone either side of it; stepping stones are the same 
 A `water-lane` zone is closed at the first tick and opens 45 minutes in, which is a second crossing that
 arrives late — it can never be the connection the lint reads a board as joined by.
 
-**Add the intra-team build zone.** This is the thing `CT4` calls a **team transient-link** and `BZ5` calls
-the **defender-egress bridge**: a build region every interfacing component of which touches only *one*
+**Add the intra-team build zone.** This is the **team transient-link**, the **defender-egress bridge**: a build region every interfacing component of which touches only *one*
 team's islands — the encased pad between a team's own islands, the bridge off the back of the spawn. It is
-measured, as the `team-stepping-count` term under `CT13`, band **[0, 2]**. The composer models none; a board
+measured by `team stepping stones`, which complains of more than 2. The composer models none; a board
 that chops a piece off its own team's ground and bridges it back has one. It is a lane a defender owns and
 an attacker cannot flank, and it changes how a team rotates between its two wools.
 
 **Add the wall.** `walls: [{"a": "<piece>", "b": "<piece>"}]` marks an interface that carries a pre-built
 approach wall — bedrock, two thick, three courses, across the full interface width, stamped on the attack
-side. It is an error on a pair that shares no land interface (`PL11`) and on the wool room's own interface
-(`PL13`) — the device belongs an approach out, around 15 blocks from the room.
+side. It takes a pair that shares a land interface, and `wall apart from wool room` complains of one on the
+wool room's own interface — the device belongs an approach out, around 15 blocks from the room.
 
 **Add the second dimension.** `addLayers` is `[{id, name, base_y, shapes, groups, below?}]`: the storeys a
 plan cannot state. A tunnel, an underpass, a bottom lane, a deck over a lower street, a bridge a raider
@@ -135,14 +134,14 @@ painted from its own floor to its own top, so `column` a cell where two plain la
 any render.
 
 Draw a tunnel, a wall or an undercroft as the **complement of the space** — the solid around the hole —
-rather than cutting it with a `subtract`: `SK13` reads a subtract as the board's negative space and refuses
+rather than cutting it with a `subtract`: `drawn over a subtract` reads a subtract as the board's negative space and refuses
 any add that fills it, on any layer.
 
 **Sculpt, where a landmark is wanted.** `tools/sculpt/props.py` emits `dome`, `spire`, `ring_wall`,
 `ellipse_wall`, `tapered_tower`, `arch`, `colonnade`, `ziggurat`, `bowl`, `crenellated_wall`, `drum_tower`
 and a composite `gatehouse` as ordinary sketch shapes — circles and polygons with a floor and a height, not
-stamped block soup. Give the layer a `thing`, stated in `things`, which keeps `SK10`'s pair walk and
-`SK11`'s reachability walk off it.
+stamped block soup. Give the layer a `thing`, stated in `things`, which keeps the `layers overlap` pair walk
+and the `island not reached` reachability walk off it.
 
 **Flow with a polyline.** The rasterizer splines a polyline's points before offsetting the band, so four
 points draw as a curve — a wall, a lane, a watercourse. Never a chain of rectangles.
@@ -227,7 +226,7 @@ plan alone, so it costs no build, and it is the read that catches §2's lopsided
 A plan-tier walk now knows *who* is walking, a defence has a second origin at the crossing, and every side
 reads the board over its own ground. Run it after every plan edit.
 
-**House placement is more restricted, so it blocks paths less.** `DR-PASS` complains rather than staying
+**House placement is more restricted, so it blocks paths less.** `way past wide` complains rather than staying
 silent, the passage is measured eight blocks past every side, a lane is not a way round, and a village is
 one block of buildings. And `POST /api/map/{slug}/sketch/seats?kind=&width=&depth=` now answers the question
 **forwards** — where a prop of that kind and footprint *may* stand, over the whole board, including the way
