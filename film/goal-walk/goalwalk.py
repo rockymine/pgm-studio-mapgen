@@ -61,11 +61,11 @@ _preflights = {}
 
 
 def rule(rule_id):
-    """The rule as `GET /rules` answers it, or None where the studio has no such rule; the catalogue is
-    read once a run."""
+    """The row of `GET /rules` with this id, or None where the studio has no such rule. Criteria split from one
+    rule share its id and its meaning; the list is read once a run."""
     global _rules
     if _rules is None:
-        _rules = {entry["rule"]: entry for entry in get("/rules")}
+        _rules = {entry["rule"]: entry for entry in get("/rules") if "rule" in entry}
     return _rules.get(rule_id)
 
 

@@ -389,8 +389,8 @@ refinement = kit.Refinement(
     editShapes={"frontline-t1-9": FRONT_CHAMFER + FRONT_COAST, "mid-stone-0-9": MID_CHAMFER},
     addShapes=shapes,
     addLayers=layers,
-    # note 10 again: a door three tall. Its width is not the style's: the studio cuts a room's door to its wall
-    # (WX7), four on these walls. The wool rooms' doors are filled with stained-glass panes in the wool's colour,
+    # note 10 again: a door three tall. Its width is not the style's: the studio cuts a room's door to its wall,
+    # four on these walls. The wool rooms' doors are filled with stained-glass panes in the wool's colour,
     # which an attacker breaks through; the spawn rooms keep an open door.
     roomStyles={"spawn": kit.library("lk-spawn", **STONE_ROOM, doorway={"width": 2, "height": 3}),
                 "wool": kit.library("lk-spawn", **STONE_ROOM,
