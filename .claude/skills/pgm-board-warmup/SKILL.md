@@ -59,7 +59,7 @@ is the contract and a committed spec is dated evidence of it.
 claim, a review's number, a debt in `BOARDS-BUILT.md`. Eighteen boards sit flat; the other 118 are under
 `specs/archive/`, and nothing there is a model for anything either.
 
-When a *number* is wanted rather than an example, `GET /api/rules` and `GET /api/rules/terms`
+When a *number* is wanted rather than an example, `GET /api/rules` and `GET /api/rules/criteria`
 answer in one fetch and are greppable. That is cheaper than any board.
 
 ## 2. A board is grounds that meet, and the meetings are the craft
