@@ -942,7 +942,7 @@ meant to lie in the ground must not declare one. `techniques/painting-a-patch` i
 A sampled field with no vertical period resolves every block of a column alike, so a face of it comes out in
 vertical stripes. **`PT4` complains of a fill or wall pattern that states no `rise`**, and two or three courses
 against a `cellSize` of nine or ten is what the committed bodies use. **The criterion
-`surfaceOneCourse` complains of a surfacing block with a full block over it** — only plants, leaves and snow
+`surface one course` complains of a surfacing block with a full block over it** — only plants, leaves and snow
 lie on grass. Both are stored and built as stated, so read the complaints before the picture.
 
 
@@ -1081,7 +1081,7 @@ The third is the one that costs a build, because nothing is wrong with the docum
 studio does not bind stores at 200, pre-flights **OPEN**, exports at 200, and builds its rooms as the box:
 `y24 Bedrock · y16 Bedrock` where the bound style reads `y26 Bricks · y16 Gravel`.
 
-**No rule complains about a room left in the box.** The criterion `bedrockWhereAllowed` counts its bedrock, and
+**No rule complains about a room left in the box.** The criterion `bedrock where allowed` counts its bedrock, and
 the eye scene shows it. Bind both keys of `roomStyles`, or state `null`, before the first build.
 
 Two things name a wrong key. The per-part route refuses an unknown part outright — 400, *"a map binds a shell for

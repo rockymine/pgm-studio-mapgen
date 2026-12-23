@@ -49,7 +49,7 @@ def values_after(flag):
 def load(specdir, slug):
     """The layout the spec states, with its refinement applied by the studio in a dry run that stores nothing,
     or the drawn layout as it is where no refinement is stated."""
-    _, layout, intent, refinement, _ = drive.stated(specdir)
+    _, layout, intent, refinement, *_ = drive.stated(specdir)
     if refinement is None:
         return layout
     _, would = drive.call("PUT", f"/map/{slug}/source?dry=true",
@@ -121,7 +121,8 @@ def main():
         _, dressed = drive.call("POST", f"/map/{slug}/sketch/dressing", layout, fatal=False)
         declined = dressed.get("declines") or []
         for decline in declined:
-            print(f"   decline {decline.get('rule')}  {decline.get('message', '')[:200]}")
+            named = " ".join(word for word in (decline.get("name"), decline.get("rule")) if word)
+            print(f"   decline {named}: {decline.get('message', '')[:200]}")
         placed = {p.get("id") for p in dressed.get("props") or []}
         print(f"   placed {len(placed)}, declined {len(declined)}")
         if candidates:
