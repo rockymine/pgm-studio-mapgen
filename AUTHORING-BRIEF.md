@@ -20,7 +20,7 @@ describes.
 | `GET /api/openapi/v1.json` | every route, its request body, its answer, and the failure codes it declares. Every answered field carries a description, and every part of a document a route writes has a type in there rather than a sentence about it |
 | `/api-docs` | the same document as a browsable page, if you have a browser |
 | `GET /api/glossary` | every word the rules and the studio use, each defined once. `?term=board` answers the term an older word now goes by |
-| `GET /api/rules` | every rule id the studio can raise, by family, each with what it *means* and how to *fix* it. `?rule=GO1` and `?family=DR` filter it |
+| `GET /api/rules` | every rule of the studio, one row for each name, with its verdict, its limits, what it *means* and how to *fix* it. `?rule=GO1`, `?group=goals` and `?family=DR` filter it |
 | the answer itself | a refusal names its rule ids; a success carries `warnings` for what it did not do |
 
 **Read `GET /api/glossary` once at the start of a run.** The rules and the findings use its words and never
@@ -279,7 +279,7 @@ that would have answered faster.
 |---|---|
 | What can be asked for, and what does this route take? | `GET /api/openapi/v1.json`, or `/api-docs` in a browser |
 | What does this refusal mean and how is it satisfied? | `GET /api/rules?rule=<id>` |
-| Is there a number for this, and what is its limit? | `GET /api/rules/criteria` |
+| Is there a number for this, and what is its limit? | `GET /api/rules?format=text` |
 | What fields does this pattern take? | `GET /api/terrain/patterns` — fourteen kinds, exact field names |
 | How do two correct mechanisms interact, and where does a read mislead? | `GENERATION-NOTES.md`, the chapter for the stage — not the file |
 | How is *this instrument* used, worked end to end? | `techniques/`, the card nearest what is being built |
