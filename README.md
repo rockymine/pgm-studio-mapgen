@@ -110,7 +110,7 @@ imitating.
 
 **Most of these specs no longer compile, and that is settled rather than pending (author).** 72 of the 127
 plans here state `"plan": 1`, whose marker offsets are in cells where version 2 states them in blocks, so
-`POST /plan/compile` refuses one with `PL15`. The worlds under `maps/` were built from them and are what
+the studio has no route that compiles a plan. The worlds under `maps/` were built from them and are what
 those boards are; migrating the plans would move every marker on 72 boards to rebuild something already
 built. **A version 1 spec is the record of a world, not a thing that rebuilds** — read it, do not re-drive
 it, and do not file the migration again.

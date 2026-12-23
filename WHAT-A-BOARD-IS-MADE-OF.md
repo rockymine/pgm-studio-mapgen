@@ -69,7 +69,7 @@ halves of it were wrong on the first board authored against the brief that used 
 ## A core is the forward objective and a wool is the deep one
 
 A core cannot be carried anywhere; it is breached where it stands, so it belongs where it will be fought over.
-A wool has to be fetched and brought home, so it belongs behind. Drafted the other way round, `WL10` reads a
+A wool has to be fetched and brought home, so it belongs behind. Drafted the other way round, `wool from crossing` reads a
 wool-front-distance of 8.
 
 **A core on a group in open sky has nothing to catch its lava**, so the casing wants ground all round it: a
@@ -86,9 +86,9 @@ Decide at least one board's ground to be warm, or pale, or red, before the first
 
 ## What the studio checks for you, and what it does not
 
-The numbers a board is held to are in `GET /api/rules` — the goal-to-spawn walk ratio (`GO1`), the strait
-between two teams' groups (`CT12`), the ground a spawn door opens onto (`SP8`, `SP9`), the clearance around a
-goal (`OB19`), the passage past a building (`DR-PASS`), how two wings of a house meet (`HJ1`–`HJ4`). Meeting
+The numbers a board is held to are in `GET /api/rules` — the goal-to-spawn walk ratio (`goal spawn ratio`), the strait
+between two teams' groups (`team gap width`), the ground a spawn door opens onto (`spawn exit walked`, `spawn door off void`), the clearance around a
+goal (`prop in a goal's clearance`), the passage past a building (`way past wide`), how two wings of a house meet (the house-joint rules). Meeting
 them is not a design achievement; it is the floor.
 
 What no gate asks is whether the board **looks** like anything, and that is where every previous run's boards
@@ -409,7 +409,7 @@ two where a lane leaves little room either side.
 
 **A path that wanders moves the ground it claims.** A claiming stroke keeps a tree 3 blocks and a boulder 2
 off the line it is paved along, and that line is the bent one, so a prop that cleared a straight path can be
-declined once the path wanders (`DR-ROAD`). Read the pre-flight again after adding wander; the census names
+declined once the path wanders (`road standoff`). Read the pre-flight again after adding wander; the census names
 the cell, and a block or two of move clears it.
 
 **A warm path is granite with brick.** Granite and polished granite carry it, with brick in strips; hardened
@@ -497,7 +497,7 @@ it — `large-pine`, `tall-spruce`, `willow`: `r2` and `r3` are pines built of d
 log and birch leaves, and `r4` is a tiny spruce of the same two blocks. Reading the log is how a spruce ends
 up on a savanna.
 
-**A tree holds the disc its crown covers, and the pass says so.** `DR-CLAIM` refuses a trunk inside another
+**A tree holds the disc its crown covers, and the pass says so.** `ground taken` refuses a trunk inside another
 tree's crown, at `Decorator.CanopyRadius` — the tree's own farthest leaf, measured rather than taken from its
 species — so two trees stand at least their two crowns apart. Crowns that interpenetrate read as one mass of
 foliage, and `r11`'s dense oaks are the worst of it because their crowns are the widest in the corpus.
@@ -513,11 +513,11 @@ block on. The one it does not name is checked nowhere.
 
 **No footing.** `Foundation.Footing` is null by default and that is the answer rather than an omission: a footing
 is the course ringing the plate one block proud, and round a house it reads as a rim rather than as masonry the
-building stands on. The studio complains of one of any block round a plate of any depth (`HS7`).
+building stands on. The studio complains of one of any block round a plate of any depth (`house with a footing`).
 
 **No shed, and no shed roof.** `RoofForm` offers six — `gable`, `flat`, `hip`, `gambrel`, `shed`, `saltbox` — and
 one of them is not for a map. The studio complains of it on a house, on a wing that names its own roof and on a
-porch canopy (`HS14`); a porch that names no roof wears a gable.
+porch canopy (`unknown roof form`); a porch that names no roof wears a gable.
 
 **A porch roof may be one block.** A canopy takes the house roof's body, with the verge along its ridge where the
 roof is capped; where that trim stands out, the `canopy` part lays the whole porch roof in one block.
@@ -533,34 +533,34 @@ timbered house. The log with bark on all six faces is a tree's: a tree is whole 
 into a wall it reads as a trunk.
 
 **A checker in the same log as the posts is one mass.** Where a wall wants a checker it wants a *different*
-log; where it does not, the posts are already doing that work. The studio complains of the checker (`HS15`).
+log; where it does not, the posts are already doing that work. The studio complains of the checker (`checker in post wood`).
 
 **Corner beams need log posts and a laid course at their level.** Where a storey seam lays beam ends, the course
 they come out of is a laid log and the corners beside them are log posts; the studio complains of either missing
-(`HS9`, `HS11`). Log posts with no beam ends need neither.
+(`beams without timber`, `beams without posts`). Log posts with no beam ends need neither.
 
 **A laid log is never the bottom course.** It belongs at the top of a storey, where beam ends come out of it; at
-the foot of the wall it is a log lying round the footprint, and the studio complains of it there (`HS13`).
+the foot of the wall it is a log lying round the footprint, and the studio complains of it there (`log at the foot`).
 
 **The gable is never the overhang's block.** The verge borders the roof at the gable end, and in the gable's own
 block it borders nothing. The author's pairing is spruce planks under a dark oak overhang, and the studio
-complains of the same block on both (`HS12`).
+complains of the same block on both (`gable as verge`).
 
 **No birch log in a building.** Not as a post, a laid course, a beam or a band; birch planks, stairs and slabs
 are allowed. This is the ruling the studio does not check.
 
 **A wall is never the ground's skin.** Grass, podzol, mycelium and farmland are the top of the ground and never a
-wall or a gable (`HS16`). Sand, gravel and even dirt can work in a wall.
+wall or a gable (`wall of a surfacing block`). Sand, gravel and even dirt can work in a wall.
 
 **No snow or ice in a building.** Snow, a snow layer, ice and packed ice are weather, never a wall, a gable or a
-roof (`HS17`). White blocks are not the fault: white clay, white wool and quartz are walls.
+roof (`house of snow or ice`). White blocks are not the fault: white clay, white wool and quartz are walls.
 
 **A storey over the stilts names its floor.** A stilt house's plate is air, and a storey naming no deck stands on
-that air; the studio complains of a storey above the ground with nothing under it (`HS18`).
+that air; the studio complains of a storey above the ground with nothing under it (`storey without a floor`).
 
 **A library style is named for what it is.** Its name is describing words then the kind of building —
 `brick-roofed-stone-cottage`, `oak-stilt-house` — every word from the two lists `GET /api/room-styles/name-words`
-answers (`HS19`). A board's name, a role, an occupation or a place says where a style was used, not what it is.
+answers (`house name in the library`). A board's name, a role, an occupation or a place says where a style was used, not what it is.
 
 **Two buildings are a row when they differ in height and footprint and in nothing else.** One style, three
 plots, one of them a storey taller: that is a town. Three styles is three ideas, and five styles on a board is
@@ -568,7 +568,7 @@ a swatch book. What carries variety instead is shape — a tall wing against a l
 wing, two storeys against three — and a tall building is a perfectly good building where a board wants one.
 
 **Fewer, and each one placed because there is an answer to *why here*.** A yard already standing a spawn hall
-and two wool rooms does not need a fourth building, and `DR-PASS` will eventually say so anyway, which is the
+and two wool rooms does not need a fourth building, and `way past wide` will eventually say so anyway, which is the
 wrong way to find out.
 
 ## Where made ground meets grown ground
@@ -592,9 +592,8 @@ One polygon, two anchors at the foot and two at the head, `height_mode: "level"`
 `keepClear: true`, and a `material` rather than a theme — a stair is a thing somebody built and a theme is a
 place.
 
-Give it at least twice the run as rise, and prove it with a transect: the plan tier walks pieces flat and
-cannot see an authored flight at all, so `EL1` and `WL11` will go on naming the seam and they are not wrong
-about the plan.
+Give it at least twice the run as rise, and prove it with a transect: `flight arrives`
+reads only the two ends of a flight and says nothing about the steps between them.
 
 **The made ground's face is where its paint goes.** A `wallRun` stripes along the perimeter and a
 `wallDiagonal` shears those stripes by height so they climb the wall at a slope. Neither is reachable by

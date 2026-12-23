@@ -34,7 +34,7 @@ about it."*
 | **What did the author say here?** | `GET /notes?status=open` across every map, or `GET /map/{slug}/notes` — each note's `anchor` is the place: a point's `hit` and `ground`, an area's `columns` as `[x, y, z]` and, where it was drawn over the void, `overVoid` — the empty cells it covers, at the level of the ground beside them — and the exact `camera`, which `render/eye?eye=x,y,z&yaw=&pitch=&fov=` draws again; a reply's `mark` is the same shape, the author pointing again | a remark in chat turned into coordinates of your own choosing, which is the place guessed |
 | What is actually at this coordinate? | `GET /map/{slug}/column?at=x,z` | any render — every other read is a projection |
 | Does this climb? Is that step walkable? | `GET …/transect?points=x,z;x,z&beside=2&format=text`, or the report's `slopes` | eyeballing a heightmap shade |
-| Does this **flight** actually walk? | the same transect across the crossing — rises, falls, worst step, walked end to end | `EL1` or `WL11`, which walk the pieces flat and cannot see an authored flight at all |
+| Does this **flight** actually walk? | the same transect across the crossing — rises, falls, worst step, walked end to end | `flight arrives` alone, which reads only the two ends of a drawn shape that climbs |
 | Is the shape I authored in the world at all? | `GET …/column?at=x,z` at a cell it should own | the store's 200 and pre-flight's OPEN, neither of which looks |
 | Did that structure land on **every** team's ground? | `GET …/column?at=x,z` at the exact image — the reflection of block `z` is **`−z−1`**, and a thing's layer is built once unless its group says `mirrors` | pre-flight, whose mirror check reads spawns, wool rooms and build zones and never a thing's geometry |
 | Where does the ground step, over the whole board? | the report's `slopes` (`slopes?format=text`) — `. walked · : scramble · # barrier`, plus a per-face summary | — |
@@ -51,7 +51,7 @@ about it."*
 | Is any ground unused — is it ground anybody **goes** to? | `GET …/coverage` (after) — reached / decorated / dead, with the five largest dead patches and their coordinates | nothing — no gate asks this, and `preflight` asks only whether ground can be *reached* |
 | What is the board made of, and what borders what? | the report's `themes` (`themes/census?format=text`) | counting your own theme dict |
 | Does the finish **look** right where a player stands — do two blocks merge into one ground or into static? | `GET …/render/eye?look=x,z` — the board from a player's eye in the game's own block textures, framed on a thing the document places (a spawn, a goal, a boulder, a house); `from=x,z` stands the eye by hand; `?format=text` names the camera and what fills the frame | `render/debug`, a theme preview or the isometric, which all draw a block as one colour — two noisy blocks of one colour are calm grey there and static in the game |
-| Do the pieces stand in the right relation, before the modifiers? | `GET …/findings` after a first store with no modifiers — the walks to every wool (`PL9`, `SP1`), the front lines, the strait and the seams, all asked of the drawn ground | a render of a built world |
+| Do the pieces stand in the right relation, before the modifiers? | `GET …/findings` after a first store with no modifiers — the walks to every wool (`everything reached`, `spawn off wool way`), the front lines, the strait and the seams, all asked of the drawn ground | a render of a built world |
 | Is this section of the world what I think? | `GET …/section?axis=&at=&from=&to=` — **`axis` names the direction the cut runs, so `at` is the other coordinate** | a picture of the cut, `render/debug?cut=`, where a height is counted off a ruler |
 | Where exactly is the thing a rule or a note talks about? | `GET …/render/debug?box=x0,z0,x1,z1` — heights as numbers, spawns, goals and rule regions outlined; add `distance`, `from` and `to`, `artefacts=lip`, `tone=angle`, `highlight`; `format=text` for the numbers | a board-wide picture with the place somewhere in it |
 | What fields does this pattern take? | `GET /api/terrain/patterns` — fourteen kinds with exact field names | guessing. One run invented **five field names out of five** |
@@ -86,7 +86,7 @@ several.
 **Beside the notes, read what changed since your last run.** `GET /map/{slug}/changes?since=<the change your
 last run landed as>&format=text` lists every change made to the board since, and `GET …/diff?from=&to=&format=text`
 what each did. A hand edit there is the author showing what the board should be, and the next run over it is
-refused `409` with the edit written as the refinement would state it (`SR1`). Take it into `build-spec.py` and
+refused `409` with the edit written as the refinement would state it (`unseen change`). Take it into `build-spec.py` and
 drive with `--after <change>`; drop one with `--discard <change>` only where the author said it goes.
 
 **After the first store, before the modifiers.** Read `GET …/findings` over the bare arrangement. Most of
@@ -185,7 +185,7 @@ spec.** Read source only where two of those disagree, and then read the narrowes
 
 `opus5-run2` had to correct an earlier report: *"per-shape themed materials — missing from the
 system"* — **false**. `opus5-run8` shipped a
-wrong explanation of `SK11` and filed a wrong bug against the 3-D preview that the author caught.
+wrong explanation of `island not reached` and filed a wrong bug against the 3-D preview that the author caught.
 
 Before writing that something is missing, look for it in `GET /api/openapi/v1.json` and say what you
 found.
@@ -203,20 +203,15 @@ read:
   `flowerShare`, `flowerScale` and `tallShare`, every one of them in `openapi.json`. The word **flora** was
   never searched, because the question had been phrased as *grass coverage*.
 - The *intra-team build zone* was written up as something the composer does not model. It is on the wire
-  three times over. `CT4` names it in a clause rather than in its summary — *"a stone whose every
-  interfacing zone component touches only one team's islands is a **team transient-link**, not a mid stone —
-  the encased pad between a team's own islands"*, with `rotate-wide-frontline`'s four 100-block corner pads
-  cited; `BZ5` carries the same motif at the spawn as the **defender-egress bridge**; and it is *measured*,
-  as the `team-stepping-count` term under `CT13`, band **[0, 2]**. Not one of the three contains the word
-  **zone**, and the grep was for *zone*.
+  three times over. `team stepping stones` counts the stones only one team can reach, `shared stepping stones`
+  counts the ones both reach, and neither name contains the word **zone**, which was the word grepped for.
 
 So run **three** searches before writing the word missing: the name you would give it, the sentence
 describing what it would do to a board, and the list of criteria. `GET /api/rules` returns every rule with its
 prose in one fetch and is greppable, `GET /api/rules?format=text` is the second index and answers what is
 *measured* rather than what is stated, and `openapi.json` is greppable for a field name.
 
-Search a rule's prose and not only its summary: `CT4`'s summary is an island-size gradient and the sentence
-wanted is six clauses in.
+Search what a rule means and asks as well as its name.
 
 A gap filed against a surface that has the feature is worse than no gap — it is a capability the
 next run also will not use, and nothing will ever contradict it.
@@ -320,7 +315,7 @@ the section above says, and not by the modifier that made it.
 and *"I tested footprints against the authored polygon instead of the built coast"* — a Bézier edge
 bulges outside the vertex ring on a convex stretch and inside it on a concave one. `opus5-hollowmarch`:
 *"My keep-out model for the dressing was the wrong shape twice"*. `opus5-smallboards`: four buildings
-declined `DR-KEEP` at once.
+declined `kept clear ground` at once.
 
 The report's `claims` is the whole board as one raster of what claims each cell — free, route, structure,
 tree, goal clearance, spawn keep-out.
@@ -346,7 +341,8 @@ clear.
 ```
 build-spec.py            write the layout, the intent and the refinement (drive.py runs it first)
 drive.py --dry           what the run would change, edit by edit, before anything is stored
-drive.py --no-world      the bare arrangement stored, and its findings: GO1/GO3/GO4, PL9, SP1, CT12, FR8
+drive.py --no-world      the bare arrangement stored, and its findings: the goal ratios and distances,
+                         everything reached, spawn off wool way, team gap width, front line share
                          ── iterate here; this is where the board's shape is decided ──
 drive.py --out …         the dry run, the store, one report read back, the export, the board's picture
 the three numbers        the report's head, before the pictures it names
@@ -357,4 +353,5 @@ loop.py                  every placement question after the first drive — two 
 different numbers until you have read why it was refused.
 
 **Every 2xx carries `warnings`, and a `decline` means a piece of what you posted is not in the world.**
-`SK9`, `SK10`, `SK15`, `WX11`, `HS7`, `DR-*` all arrive on a 200. The status code is half the answer.
+`stacked in one layer`, `layers overlap`, `palette hidden under another`, `spawn level with ground`,
+`house with a footing` and every decline of the dressing all arrive on a 200. The status code is half the answer.

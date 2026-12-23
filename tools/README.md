@@ -11,7 +11,7 @@ python3 tools/drive.py specs/<slug> "<Map Name>" [--slug <slug>] [--note "<what 
 ```
 
 **`--override` exports a board its rules refuse, and the world lands in `out/override/<slug>/`.** The studio
-answers every refusal as one `EX10` complaint and writes the world anyway, so a faulty board can be measured in
+answers every refusal as one `refusals overridden` complaint and writes the world anyway, so a faulty board can be measured in
 it. `--out` names another folder; the world never goes to `maps/` or into `maps/INDEX.md`, since `maps/` is what a
 server is handed, and its provenance sidecar stays beside it rather than beside the spec.
 
@@ -51,14 +51,14 @@ decides which form a spec is, because the refinement's statements append: `addLa
 
 | Key | Is |
 |---|---|
-| `themeById` · `themeByHeight` | the theme a shape paints with, by its id or by the height it stands at. The id is the reliable one: read the ids off the layout and key on them. Two pieces at one height fuse into one shape and a height key cannot tell them apart. A key naming an id the board does not have is answered `SR2`, with the ids it has |
+| `themeById` · `themeByHeight` | the theme a shape paints with, by its id or by the height it stands at. The id is the reliable one: read the ids off the layout and key on them. Two pieces at one height fuse into one shape and a height key cannot tell them apart. A key naming an id the board does not have is answered `refinement names nothing`, with the ids it has |
 | `shapePropsById` · `shapePropsByHeight` | any field merged onto a shape — `relief_scope` (`hold`), `controls`, `anchor_heights`, `height_mode` |
-| `editShapes` | `{"garth-14": [{"after": 1, "x": 92, "z": -70}, {"index": 4, "x": 80, "z": -60}, {"remove": 7}, {"pulls": {"0": [[0.5, 2]]}}]}` — the outline reshaped one point at a time, in order, before any bend. `after` inserts a point on that edge (at its midpoint where no `x`/`z` is stated), `index` moves that point, `remove` drops it, and `pulls` inserts points along named edges, each at a fraction `t` of its edge and pulled `in` blocks toward the inside, fanned to the edges the symmetry draws again; each op is stated against the ring as the ops before it left it, and `GET …/sketch/shapes/{id}?format=text` names the edges by index. An op stating none or more than one of the four refuses the whole source (`SR4`). The id reaches every outline carrying it, as `outlines` does: a shape's vertices, a stroke's, a fluid's or a flora's points. A stroke and a fluid channel are lines with two ends: they take `after`, `index` and `remove`, keep two points, and a `pulls` on one is a complaint |
+| `editShapes` | `{"garth-14": [{"after": 1, "x": 92, "z": -70}, {"index": 4, "x": 80, "z": -60}, {"remove": 7}, {"pulls": {"0": [[0.5, 2]]}}]}` — the outline reshaped one point at a time, in order, before any bend. `after` inserts a point on that edge (at its midpoint where no `x`/`z` is stated), `index` moves that point, `remove` drops it, and `pulls` inserts points along named edges, each at a fraction `t` of its edge and pulled `in` blocks toward the inside, fanned to the edges the symmetry draws again; each op is stated against the ring as the ops before it left it, and `GET …/sketch/shapes/{id}?format=text` names the edges by index. An op stating none or more than one of the four refuses the whole source (`point edit without one target`). The id reaches every outline carrying it, as `outlines` does: a shape's vertices, a stroke's, a fluid's or a flora's points. A stroke and a fluid channel are lines with two ends: they take `after`, `index` and `remove`, keep two points, and a `pulls` on one is a complaint |
 | `bendShapes` | `{"dale-9": {"tension": 0.22, "wander": 3, "step": 9, "seed": 5, "side": "out"}}` — the outline drawn as a coast, after every point edit. A drawn ring is the board's shape and not its coast; redrawing the ring by hand states the coast twice, free to disagree with the shape. This resamples the ring along its long edges, pulls each **inserted** point off its edge by a deterministic wander and lays Catmull-Rom handles over the result, `tension` long (0.22 where absent). `side` says which way: `out`, the default, is the slight bloat that reads as land; `in` keeps the drawn footprint, which is what a strait a capture board is measured on wants; `both` wanders across the line. The ring's own vertices never move. It reaches every ring carrying the id, and a bend on a stroke or a fluid channel is a complaint, since a line has no inside |
 | `addShapes` | authored `SketchShape`s — the subtracts, the erected shapes, the ramps, the path-shape causeways. Each takes an optional `layer` and `group` naming where it lands, the way `POST …/sketch/layers/{layerId}/shapes?group=` does; one naming neither joins the ground layer's first group. **The group is where a shape's ground is decided** — the symmetry fan is read off a group's `shapeIds`, so a shape in the wrong group is built once, where it was drawn, and its images are missing |
 | `modifiers` | the terraform stack, passed onto the layout's top-level `modifiers[]`: `[{"id": "west-hill", "op": "mound", "mask": {"areas": [{"kind": "ellipse", "at": [-40, 8], "rx": 14, "rz": 10}]}, "rise": 9}]`. `op` is `mound` (Hill), `crater` (Hollow), `level` or `noise` (Roughness); the list runs in order over the built ground (`pgm-studio/docs/tools/sketch.md`, *The modifier stack*) |
 | `themes` · `mapTheme` | the theme registry and the map default (the first key unless stated) |
-| `roomStyles` | `{"wool": …, "spawn": …}` — the two members `SketchRoomStyles` carries, each a style or `{"library": "<name>"}`, a row of the studio's room-style library with any changes laid beside the name (`pgm-studio/docs/tools/library.md`). A key neither of those names is answered `RQ3` (`refinement.roomStyles.cage`) and the room stamps the built-in bedrock box. It was `cage` until 2026-09-07, so a spec document older than that states the old word and re-driving it stamps the box |
+| `roomStyles` | `{"wool": …, "spawn": …}` — the two members `SketchRoomStyles` carries, each a style or `{"library": "<name>"}`, a row of the studio's room-style library with any changes laid beside the name (`pgm-studio/docs/tools/library.md`). A key neither of those names is answered `field not read` (`refinement.roomStyles.cage`) and the room stamps the built-in bedrock box. It was `cage` until 2026-09-07, so a spec document older than that states the old word and re-driving it stamps the box |
 | `dressing` | `{"styles": …, "props": [...]}`; a house prop's `style` names a library row the same way, and a house in `styles` names one as `{"library": "<name>", "kind": "house", "shell": {…changes…}}`. A copied tree in `styles` is the recipe the studio's tree library answers for the showcase tree it is (`showcase.py`). A style in `styles` is a `PropStyle` and is discriminated — a tree is `{"kind": "tree", …}`, a **house is `{"kind": "house", "shell": <HouseStyle>}`**. A bare `HouseStyle` here is a 500 rather than a 400, because the parse throws before any gate reads it |
 | `authors` | `["Opus 5"]`, or `[{"name": …, "uuid": …, "role": …, "contribution": …}]`. PGM takes a person as an **account or a pseudonym**: a bare name writes `<author>Opus 5</author>`, a uuid writes `<author uuid="…"/>` with the name as a sibling comment, and a pseudonym may still carry a `contribution`. It also rides onto `intent.meta.authors`, because the observer platform's authors board reads that and a compiled intent leaves it empty — the map row's credit never reaches it |
 | `created` | `"2026-08-25"` — when the map was made, onto `intent.meta.created` and out as `<created>`. The studio derives every other identity field and cannot derive this one, so a refinement that states none builds a map with no date and the driver says so |
@@ -79,10 +79,10 @@ It composes nothing and validates nothing. What it does is **print every finding
 its rule id and the JSON path it is about**.
 
 **Every call prints its own complaints, in `call` rather than at the call sites.** A 2xx is not a promise
-that everything posted survived: a `decline` says one piece of the document is not in the world, `RQ3` names
-a posted field that went unread, and `SK3`/`SK4` name a shape that drew no ground.
+that everything posted survived: a `decline` says one piece of the document is not in the world, `field not read` names
+a posted field that went unread, and `names nothing` and `shape draws nothing` name a shape that drew no ground.
 
-**The status line carries the `Pgm-Warnings` header after the code** — `200   ! 6 RQ3 SK3 SK4` — wherever
+**The status line carries the `Pgm-Warnings` header after the code** — `200   ! 6 RQ3 SK3 SK4` (rules by id, or by name where one has none) — wherever
 the complaint channel collected anything. The body's own `warnings` array is read either way, because an
 endpoint answering `warnings` as its own field, as `/plan/compile` does, fills it without the header.
 
@@ -93,12 +93,12 @@ The three places a finding appears:
 1. **at the compile**, for a frozen plan spec only — the completeness gate's complaints among its `warnings`,
    and `422 plan not compilable` with the findings if it refuses;
 
-2. **at the store** — `PUT …/source`'s `SK3`/`SK4`/`SK5`/`SK11`, its `SR2` for a key naming a shape or a layer
-   the board does not have, and its `RQ3` over every document at once, each path named with the member it was
+2. **at the store** — `PUT …/source`'s `names nothing`, `shape draws nothing`, `unbuildable height` and `island not reached`, its `refinement names nothing` for a key naming a shape or a layer
+   the board does not have, and its `field not read` over every document at once, each path named with the member it was
    stated under — `refinement.themeByHeigth`, not `themeByHeigth`;
 
 3. **in the report** — `findings`, `declines` (the
-   dressing's `DR-*`, read off the stored intent because `DR-KEEP` needs the spawn doors and the goal rings),
+   dressing's declines, read off the stored intent because `kept clear ground` needs the spawn doors and the goal rings),
    `preflight` and `coverage`, printed whole after the store.
 
 ### What a run reads back: one report
@@ -171,13 +171,13 @@ the run made to the documents the map held, listed edit by edit where the map wa
 
 **A run over a change the spec has not seen is refused, and the change is handed over.** Where the board was
 edited after its last run — by hand in the Sketch tool, or by another writer's source — the studio answers `409`
-with one `SR1` per edit, naming the change and carrying the edit as the refinement would state it, which the
+with one `unseen change` per edit, naming the change and carrying the edit as the refinement would state it, which the
 driver prints under the finding. `--after <change>` says the spec has taken the change in; `--discard
 <change>,...` replaces it, and the change the run lands as records what it dropped. A board whose source states
 no refinement is never refused this way.
 
 Everything after it reads the stored map — the layout and the intent come back through `GET …/sketch` and
-`GET …/intent`, and the report is asked **after** the store because the dressing's `DR-KEEP` reads the spawn
+`GET …/intent`, and the report is asked **after** the store because the dressing's `kept clear ground` reads the spawn
 doors' approaches and the goal rings, which come off the intent.
 
 ### Ground laid from the places
@@ -254,7 +254,7 @@ without storing anything.
 coordinates.
 
 **The map has to have been driven once**, because the dressing preview reads the stored intent for the
-spawn doors and the goal rings `DR-KEEP` keeps clear. After that every placement question is a loop pass,
+spawn doors and the goal rings `kept clear ground` keeps clear. After that every placement question is a loop pass,
 and the drive is the last step rather than the first.
 
 `--candidates` asks whether **this** prop stands at a position. The dressing preview's `claims` raster
@@ -340,7 +340,7 @@ an annulus as one polygon) and write the thing wanted; do not stamp a drum tower
 |---|---|
 | `sculpt/props.py` | one board's worth of parametric building forms — `ring_wall`, `dome`, `spire`, `ziggurat`, `arch`, `colonnade`, `tapered_tower`, `bowl`, `crenellated_wall`, `drum_tower`, `gatehouse` — emitted as sketch shapes so they stay draggable. **Examples, not primitives** |
 | `sculpt/solid.py` | the modelling kit: a solid is a membership test plus its own box. Boxes, ellipsoids, cylinders (upright and laid down), frusta, tori, capsules, half-spaces; plans and side profiles extruded along any axis; revolves about the vertical (`revolve`) **and about the north-south axis** (`revolve_z`, which is what a fuselage or a nacelle is); `tube`, a radius swept along a 3-D polyline, and `sheet`, a plan outline lifted onto a surface — the two a creature needs and nothing else does; union / intersect / difference / shell; translate, mirror, rotate |
-| `sculpt/layers.py` | **the converter, and the general answer**: a `{(x, y, z): material}` model into layers by **run index** — per column, maximal runs of one material, and the *n*-th run of every column onto layer *n*. The layer count is therefore measured rather than chosen, nothing contests anything, so `SK9` and `SK10` stay silent, and every layer it writes states `kind: "made"` with a `part_of`, optionally `seat: "ground"` |
+| `sculpt/layers.py` | **the converter, and the general answer**: a `{(x, y, z): material}` model into layers by **run index** — per column, maximal runs of one material, and the *n*-th run of every column onto layer *n*. The layer count is therefore measured rather than chosen, nothing contests anything, so `stacked in one layer` and `layers overlap` stay silent, and every layer it writes states `kind: "made"` with a `part_of`, optionally `seat: "ground"` |
 | `render/png.py` | a PNG writer, a scanline polygon fill and a 5×7 face, in the standard library alone |
 | `render/iso.py` | isometric, orthographic elevation and one-panel-per-layer renders of a `{(x, y, z): material}` model or a `sketch/columns` payload — for a sculpture's gallery and the draft preview below. A stored board's isometric, x-ray and void scan are the studio's own (`render/isometric`, `render/xray`) |
 | `render/preview.py` | the same isometric taken straight off a model's voxels, for correcting a proportion without a build |
