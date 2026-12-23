@@ -260,7 +260,8 @@ def call(method, path, body=None, raw=False, fatal=True):
     if isinstance(body, dict) and body.get("message"):
         print(f"    {body['message']}")
     elif not isinstance(body, dict):
-        print(f"    {text[:600]}")
+        # A request for text is refused in text, one finding per line, so it is printed whole.
+        print("\n".join(f"    {line}" for line in (text if "format=text" in path else text[:600]).splitlines()))
     if fatal:
         raise SystemExit(1)
     return status, body
