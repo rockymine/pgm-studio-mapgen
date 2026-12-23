@@ -47,7 +47,8 @@ plan.
 
 **The layout and intent of an older frozen spec may already hold what its refinement adds.** Its last runs
 saved the stored result back into the two files, so a drive applies `addShapes` on top of itself and is refused
-for an `addLayers` id stated twice. Read the two files against the refinement before driving one.
+for an `addLayers` id stated twice. A frozen spec is history and is not expected
+to build on today's studio as committed.
 
 ### What the refinement carries
 
