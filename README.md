@@ -142,8 +142,8 @@ the pipeline had at the time. **Do not load them.**
 
 **A recreation never reuses the original's name.** Both the folder and the `<name>` in `map.xml` carry a
 suffix, because a PGM server loading this repository alongside the community corpus would otherwise see two
-maps calling themselves the same thing. The name lives in the plan document's `meta.name`, which is what the
-compile reads — changing the folder alone is not enough.
+maps calling themselves the same thing. The map's name is the one `tools/drive.py` is given on its
+command line — changing the folder alone is not enough.
 
 ## Looking at a map without Minecraft
 

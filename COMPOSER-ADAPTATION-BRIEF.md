@@ -1,7 +1,7 @@
 # Composer adaptation brief
 
-A composed board is a **suggestion**, not a plan. This brief is what the repository's author stated about
-that gap, what was measured off the running composer to confirm it, and what an authoring agent is
+A composed board is a **suggestion**, not a finished map. This brief is what the repository's author stated about
+that gap, what was measured off the composer to confirm it, and what an authoring agent is
 therefore expected to do with a board it pulls off `GET /api/compose`.
 
 It is what `AUTHORING-BRIEF.md` §4 sends a capture board's author here for. The fifteen boards that looked
@@ -19,28 +19,28 @@ a third land. That arrangement is
 the thing that is hard to invent and easy to get wrong, and a board drawn from scratch that ignores it
 comes out illogical in ways no gate catches. **Take the arrangement.**
 
-**Where it stops.** Every one of these was stated by the author and every one is visible in the documents:
+**Where it stops.** A composed board is handed over as a sketch: one shape per box and the intent it is played by.
 
 | The composer does not | So the board arrives |
 |---|---|
-| tier or elevate the crossing's ground | the mid carries a row of stones funded from the units' own land, and `MidForm` decides where they stand — `SingleRank` astride the axis so each stone merges with its own image, `DoubleRank` clear of it so each team meets its own first, `None` for an open crossing. `MidGrain` cuts the row `Broad` or `Fine`, and a `SplitBand` makes the bay between two crossings the island. What none of them states is a **height**: every stone is flat at `globals.surface`, so a tiered island is authored downstream |
-| place defence walls | `"walls": []`, always. A defence wall is authored, never composed |
-| state any elevation | no piece carries a `surface`; the whole board is flat at `globals.surface` 9 |
-| draw anything but rectangles | every piece is an axis-aligned cell rect; there is no curve, no spur, no taper anywhere in the document |
-| model an intra-team build zone | exactly **one** zone, the mid band. No encased pad between a team's own islands, no defender-egress bridge |
-| carry layers | the plan tier has no storeys at all. No bottom lane, no top lane, no tunnel, no undercroft |
+| tier or elevate the ground | the mid carries a row of stones, and `MidForm` decides where they stand — `SingleRank` astride the axis so each stone merges with its own image, `DoubleRank` clear of it so each team meets its own first, `None` for an open crossing. `MidGrain` cuts the row `Broad` or `Fine`, and a `SplitBand` makes the bay between two crossings the island. Every shape stands at one height, so a tiered island is authored downstream |
+| draw anything but rectangles | every piece it lays is an axis-aligned rectangle; there is no curve, no spur, no taper anywhere in the board |
+| model an intra-team build zone | the mid band is the build area. No encased pad between a team's own islands, no defender-egress bridge |
+| carry layers | one storey. No bottom lane, no top lane, no tunnel, no undercroft |
 | make four-team boards | `GET /api/compose` answers **400** for `rot_90` and for `teams=4` |
 | balance its own wools | see below — this is the one that bites |
 
-And the one sentence that matters more than the table: **it emits a plan, not a layout.** The plan is where
-the board's *arrangement* lives. Everything that makes a place — the shape of the ground, the second storey,
-the edge that is not a straight line, the wall, the island — is downstream of it and is yours.
+**It does place defence walls**, one across each wool approach where a seam qualifies and two on a donut, so
+check where they stand before adding another.
+
+The composer's work is the board's *arrangement*. Everything that makes a place — the shape of the ground, the
+second storey, the edge that is not a straight line, the island — is downstream of it and is yours.
 
 ## 2. The lopsided wool, measured
 
 This is the author's observation and it is real. On a two-wool board the two wools are routinely **not**
 equidistant from the spawn that has to attack them. Straight-line cell distance from the attacking (enemy)
-spawn to each wool room, off boards pinned from the live composer:
+spawn to each wool room, off boards an earlier composer version answered:
 
 | Request | seed | wool-a → enemy spawn | wool-b → enemy spawn | worst ratio |
 |---|---|---|---|---|
@@ -59,33 +59,23 @@ of them passes on its own.
 **Fixing it is adaptation work, not a nudge.** Moving the near wool further out, moving the deep wool in,
 re-hanging one of them off a different face of the hub, giving the near one a wall and the far one a
 shortcut — all legitimate. What is not legitimate is shipping the 1.5× and not mentioning it.
-`GET /api/map/{slug}/plan/flow` is the read that says what the board asks of each side, in prose, off the
-plan alone — run it before and after.
+`GET /api/map/{slug}/walk?from=x,z&to=x,z&team=` walks one journey over the built ground — run it from the
+attacking spawn to each wool, before and after.
 
-## 3. Four teams are reachable — the composer is what refuses, not the studio
+## 3. Four teams are drawn, not composed
 
-Measured, on this branch, against the running API:
+**The library holds two-team boards, so `GET /api/compose` refuses four teams.** A four-team board is drawn: its
+symmetry is `rot_90`, set on the map with `PUT /api/map/{slug}/intent/symmetry`. A unit fanned four ways has to
+fit a quadrant, or it collides with its own images, so shape the unit before turning the symmetry.
 
-```
-plan-p20-rot_180-s0.json  with  globals.symmetry  "rot_180" → "rot_90"
-POST /api/plan/compile    → 200, no warnings, no findings
-POST /api/plan/evaluate   → score 0.024, valid true, no warnings, no hard term firing
-```
-
-The plan tier takes `rot_90` and fans the authored unit into four images; `Symmetry.Order("rot_90")` is 4.
-What refuses four teams is `GET /api/compose`, at the endpoint, before composition. So a four-team board is
-**an adaptation of a composed unit**, not something that has to be drawn from nothing.
-
-Two things go with it. The authored unit has to actually fit a quadrant — a unit 75 cells long fanned four
-ways will collide with its own images, so the unit is reshaped before the symmetry is flipped, not after.
-And **destroy objectives are order-2 only**: a `rot_90` board is CTW and cannot carry a destroyable or a core.
+**Destroy objectives are two-team only.** A `rot_90` board is CTW and cannot carry a destroyable or a core.
 
 ## 4. What to do with the board you pulled
 
 The composer gives a direction. These are the instruments that turn a direction into a place. Reach for
 them by name; every one of them is documented and none of them is new.
 
-**Deform the footprint.** A compiled rectangle is reshaped one point at a time.
+**Deform the footprint.** A composed rectangle is reshaped one point at a time.
 `PATCH …/sketch/shapes/{id}/vertices/{index}` moves one vertex and leaves every other exactly where it was,
 `POST …/vertices {"after": n}` adds one, and `DELETE` takes one out; a spec states them as `editShapes`, an
 ordered list per shape replayed before any bend.
@@ -98,13 +88,12 @@ Widen an approach, taper a spur, eat a bite out of a hub flank, make one edge re
 **Do not add a second shape on top to enlarge the first, and do not `subtract` into it to shrink it.** That
 is the move that produces a board nobody can read.
 
-**Cut with `subtract`, and cut in the plan with `buffer`.** A `subtract` removes ground entirely and is the
-instrument for a channel or a chasm. No modifier cuts a hole. At the plan tier the `buffer`
-role declares a void the compiler would have declared anyway, and it is how a hole is made by *arrangement*.
+**Cut with `subtract`.** A `subtract` removes ground entirely and is the instrument for a channel or a chasm.
+No modifier cuts a hole.
 
-**Add the mid the composer did not.** `zones` takes more than one entry. A centre island is a `piece` seated
-in the mid band with build zone either side of it; stepping stones are the same idea at a smaller grain.
-A `water-lane` zone is closed at the first tick and opens 45 minutes in, which is a second crossing that
+**Add the mid the composer did not.** A board takes more than one build area (`POST …/intent/pieces`,
+`{"kind": "buildArea", …}`). A centre island is a shape seated in the mid band with build area either side of
+it; stepping stones are the same idea at a smaller grain. A water lane (`{"kind": "waterLane", …}`) is closed at the first tick and opens 45 minutes in, which is a second crossing that
 arrives late — it can never be the connection the lint reads a board as joined by.
 
 **Add the intra-team build zone.** This is the **team transient-link**, the **defender-egress bridge**: a build region every interfacing component of which touches only *one*
@@ -113,17 +102,17 @@ measured by `team stepping stones`, which complains of more than 2. The composer
 that chops a piece off its own team's ground and bridges it back has one. It is a lane a defender owns and
 an attacker cannot flank, and it changes how a team rotates between its two wools.
 
-**Add the wall.** `walls: [{"a": "<piece>", "b": "<piece>"}]` marks an interface that carries a pre-built
-approach wall — bedrock, two thick, three courses, across the full interface width, stamped on the attack
-side. It takes a pair that shares a land interface, and `wall apart from wool room` complains of one on the
-wool room's own interface — the device belongs an approach out, around 15 blocks from the room.
+**Add or move a wall.** `POST …/intent/pieces` with `{"kind": "wall", "points": [[x, z], …]}` lays bedrock two
+thick and three courses over the highest ground it crosses, and `PUT …/intent/pieces/{id}/line` moves one.
+`wall apart from wool room` complains of one on the room — the device belongs an approach out, around 15
+blocks from it.
 
 **Add the second dimension.** `addLayers` is `[{id, name, base_y, shapes, groups, below?}]`: the storeys a
-plan cannot state. A tunnel, an underpass, a bottom lane, a deck over a lower street, a bridge a raider
+composed board lacks. A tunnel, an underpass, a bottom lane, a deck over a lower street, a bridge a raider
 walks out along are all of them this.
 
 **The stack is written bottom-up and the painter walks it in document order.** A storey listed after one
-that stands over it finds no stone left to paint. An undercroft goes *before* the compiled ground, and
+that stands over it finds no stone left to paint. An undercroft goes *before* the composed ground, and
 `below` is what puts it there.
 
 **A placement names its storey with `layer`.** Naming none takes the top surface, which on a roofed goal is
@@ -149,7 +138,7 @@ points draw as a curve — a wall, a lane, a watercourse. Never a chain of recta
 ## 4a. What the adaptation must not break
 
 These are the repository author's rulings, and they bind. `pgm-studio/docs/gameplay/approaches.md` is where
-they live in full; this is what they mean when a composed plan is being reshaped.
+they live in full; this is what they mean when a composed board is being reshaped.
 
 **Sixteen blocks is the floor for a bay touching a goal or a spawn.** Negative space between two pieces is
 crossed by jumping long before it is crossed by building. A short gap between a frontline and a wool room, or
@@ -178,16 +167,17 @@ vertex moved near a wool room, check what the room still fronts onto.
 
 A room at the end of a spur is the milder failure: defensible, and one queue.
 
-**The defence wall is meant to be in the way.** A `walls` entry is bedrock across the interface it names, and
+**The defence wall is meant to be in the way.** A wall is bedrock across the approach, and
 blocking the way into a wool is its entire purpose: it gives the defence a prepared line before it has built
 anything and costs a tunneller the shortcut. Reading a walled approach as a wool that cannot be reached is
 reading the wall as damage.
 
-**One wall on one interface**, narrow enough to be a line rather than a barricade.
+**One wall on one way in**, narrow enough to be a line rather than a barricade.
 
-**No ground pulled out past its ends**, and this is the part reshaping breaks. A wall spans the interface it
-is authored on, so terrain widened beyond that interface leaves an open shoulder beside it, and a wall
-players stroll around is only in the defence's way. Reshape the interface with the approach.
+**No ground pulled out past its ends**, and this is the part reshaping breaks. A wall spans the line it states,
+so terrain widened beyond that line leaves an open shoulder beside it, and a wall players stroll around is
+only in the defence's way. Move the wall with the approach; `wall not rounded` complains where ground runs past
+either end.
 
 ## 5. Terraform: the instrument, and the danger
 
@@ -208,26 +198,16 @@ A frontline that has to be fought over, a wool room's apron, a causeway, a keep'
 that should be flat and stated to be flat, and a Level holds a height out to `inner` and eases back to the
 ground by `outer`.
 
-**Finish the ground by its angle, not by its height.** A theme hung on plan pieces or on height bands paints
+**Finish the ground by its angle, not by its height.** A theme hung on shapes or on height bands paints
 a board flat from above however much slope is under it. Give the ground theme's surface a `banded` material
 on the **`slope`** axis — a thickness on that axis is a span of degrees, so one stack finishes the flat, the
 shoulder and the face of the same hill. Read `GET …/incline?format=text` before choosing where the bands
 cut: it answers how much ground stands in each ten degrees, which is the only thing that says whether a cut
 lands where you think it does.
 
-## 6. What this branch added, and why it is worth using
+## 6. Placing buildings
 
-The base is `claude/pgm-studio-backlog-review-gnnhvw`. Two things on it bear directly on this work.
-
-**The player-flow read-backs are better.** `GET /api/map/{slug}/plan/flow` answers what the board asks of
-the two sides in prose — each objective's two walks and the ratio between them, where the ways in part and
-meet, whether the defence shares the attackers' road, and the ground no journey reaches. It reads off the
-plan alone, so it costs no build, and it is the read that catches §2's lopsidedness before a world exists.
-A plan-tier walk now knows *who* is walking, a defence has a second origin at the crossing, and every side
-reads the board over its own ground. Run it after every plan edit.
-
-**House placement is more restricted, so it blocks paths less.** `way past wide` complains rather than staying
-silent, the passage is measured eight blocks past every side, a lane is not a way round, and a village is
+**House placement is restricted, so buildings block paths less.** `way past wide` complains, the passage is measured eight blocks past every side, a lane is not a way round, and a village is
 one block of buildings. And `POST /api/map/{slug}/sketch/seats?kind=&width=&depth=` now answers the question
 **forwards** — where a prop of that kind and footprint *may* stand, over the whole board, including the way
 past a building and the groups the pass forms — instead of you guessing and reading the decline. Use it
@@ -238,7 +218,7 @@ before placing buildings, not after.
 A board is finished when all of these are true, and each one is a read rather than an opinion:
 
 - `GET …/preflight` ends **`export gate OPEN`**, per team.
-- `GET …/plan/flow` says something you meant it to say, and §2's ratio is either near 1 or deliberately not.
+- `GET …/walk` from the attacking spawn to each wool puts §2's ratio near 1, or deliberately not.
 - `03-slopes.txt`, `06-claims.txt` and `04-routes.txt` have been read **before** any picture was opened.
 - `GET …/coverage` is not carrying a quarter of the board as dead ground. Nothing refuses on this, which is
   exactly why it goes unrun. One board went 62.0% dead → 17.9% by moving its objective twelve blocks off the

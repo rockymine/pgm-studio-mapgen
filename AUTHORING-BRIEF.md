@@ -64,8 +64,8 @@ anything is posted.
 `Pgm-Warnings` response header — `6 RQ3 SK3 SK31` — which is written whenever the complaint channel collected anything, so
 the count and the rules (by id, or by name where one has none) are readable without parsing the body.
 
-**Read the body either way**: an endpoint that answers `warnings` as its own field — `/plan/compile` is
-one — fills the array without the header.
+**Read the body either way**: an endpoint that answers `warnings` as its own field fills the array without
+the header.
 
 **Read them after every call.** A driver that reads only the status code is throwing away the half of the
 answer that says what the map actually became.
@@ -120,10 +120,9 @@ order that matters: the projection is what would overwrite a name written before
 **The refinement is keyed on the layout's shape ids.** A key naming an id the board does not have is answered
 `refinement names nothing` with the ids it does have, which is what a re-key is done from.
 
-**A plan is imported, never stored.** A board written as cell rectangles is compiled by `POST /api/plan/compile`
-into a layout and an intent, which a source then states; a source stating a `plan` is refused `400` naming
-that route. The frozen plan specs in `specs/` are driven this way by `drive.py`, and no new board is written
-as one.
+**A plan is not an input.** A source states a `layout` and an `intent`, and one stating a `plan` is refused. The
+frozen plan specs in `specs/` are built from the layout and intent beside their plan (`tools/README.md`), and no
+new board is written as a plan.
 
 **A run is one change of the map, and the change says where it came from.** It carries the commit and the spec
 folder the run was built from and `--note`, a sentence saying what the pass is, and the answer lists every edit
@@ -178,7 +177,7 @@ It runs the same traversability check the export refuses on — **per team**, so
 reaching names the team barring it — plus the codec round-trip, the mirror and buildability, and ends
 `export gate OPEN` or `export gate BLOCKED`.
 
-A wool room on the defenders' own spine compiles clean, evaluates clean, and is refused at export as `everything reached`;
+A wool room on the defenders' own spine stores clean and is refused at export as `everything reached`;
 pre-flight says so first.
 
 **Two faults are still heard for the first time at the export, after the whole world is built.**
@@ -284,7 +283,7 @@ that would have answered faster.
 | How is *this instrument* used, worked end to end? | `techniques/`, the card nearest what is being built |
 | Which read answers the question I am about to compute? | the `pgm-board` skill's lookup table |
 | What are the four levels a map is described at, and what hands off to what? | `pgm-studio/docs/tools/flow.md`, which also carries where each document nests and the address that reads it |
-| What does a `subtract` do, and what cuts a hole? | `techniques/cutting-a-hole` — the cut, the override add over it, and the `void-N-cut` a compile writes |
+| What does a `subtract` do, and what cuts a hole? | `techniques/cutting-a-hole` — the cut and the override add over it |
 | What does a destroy goal look like, and which words make one? | `techniques/destroy-goals`, or `GET /api/objectives/vocabulary` for the two closed sets alone |
 | What does a `HouseStyle` actually state, and what is it refused for? | `techniques/a-house-style` — twelve pads, one field changed on each |
 | How is a defence wall or an iron cube authored, and where may one stand? | `techniques/walls-and-iron` — both are placed in the sketch's Layout step and stored in the intent, and `wall apart from wool room` and `iron does not fit` are the two that speak of them |
@@ -316,7 +315,7 @@ break; read it before pulling a board, and draw a destroy board yourself.
 - **No capability is added in `tools/`.** If the system cannot do something, file it and author the map
   without it. A thin script posting JSON to documented endpoints is fine; anything computing a placement, a
   clearance, a sampler or a validation is a second copy of the system.
-- **No second format.** Author `PlanModel`, `SketchLayout` and `MapIntent` as they are.
+- **No second format.** Author `SketchLayout` and `MapIntent` as they are.
 - **Layers are the sketch's, and each one is painted over its own span.** `layers[]` is a stack of slabs,
   each keeping one span per column, and a wall is that slab carried higher rather than a shape on top of
   it. The painter orders them by the lowest surface each carries, so a storey's bands stop at its own floor

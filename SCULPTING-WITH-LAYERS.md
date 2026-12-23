@@ -65,7 +65,7 @@ libels a board that is exactly symmetric.
 The obvious way to draw a ring is an outer circle minus an inner one. It works, and on a board with anything
 else on it, it is refused.
 
-`drawn over a subtract` reads a subtract as **the board's negative space** — the void a plan's buffer pieces compile to — and
+`drawn over a subtract` reads a subtract as **the board's negative space** — the void the board is cut by — and
 refuses any add that fills it, *on any layer*. So the deck a roundhouse stands on and the roof over it both
 collide with the subtract that hollowed the roundhouse: eleven `drawn over a subtract` findings and a 422 from
 the store, on the first attempt at this.

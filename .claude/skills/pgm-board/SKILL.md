@@ -133,7 +133,7 @@ been wrong every time it has been tried here:
 > *"Then I wrote three ground-finders and two of them were wrong. 'The topmost solid block' reads a
 > roof."* — `opus5-run6-7`
 > *"I measured a stair every two blocks and called it walkable."* — `opus5-run6-7`
-> *"I believed a 200 for two rounds. My scratch loop posted the layout with `PUT …/sketch/from-plan`"*
+> *"I believed a 200 for two rounds. My scratch loop posted the layout"*
 > — `opus5-elderwold` (a home-made driver silently lost every edit)
 
 **The run rules say "no capability is added in `tools/`", and that wording has a hole in it.**
@@ -171,9 +171,8 @@ computed it, **transect the thing you computed** before building on it.
 
 ### A spec in this repository is dated evidence, not the current contract
 
-`opus5-lindenkreuz` copied `"plan": 1` and the marker offsets in cells from the specs it read first, and
-the compile refused: *version 2 states marker offsets in blocks from the piece corner.* Two spec
-documents in `specs/` disagree with the API by exactly one cell size.
+`opus5-lindenkreuz` copied a retired document shape and its marker offsets from the specs it read first, and
+the studio refused it. Two spec documents in `specs/` disagree with the API by exactly one cell size.
 
 The same applied to `GENERATION-NOTES.md`, where nine entries described a fault the studio had since fixed.
 It now carries no task id at all, which is the discipline that keeps it from happening again.
@@ -237,7 +236,7 @@ board with two objectives a side and a spawn between them reads **0.0%** by cons
 
 The ground shapes state the board's **arrangement** — which ground is where, at what height, next to what.
 They are not the board's look, and adding shapes to get a look is the failure. `firnline` is the worked example:
-**13 plan pieces at 6 surface heights**, then `themeByHeight` mapping each height to a theme, so the theme
+**13 shapes at 6 surface heights**, then `themeByHeight` mapping each height to a theme, so the theme
 partition is the piece partition and the board's look was decided by how it happened to be cut up. It reads
 chopped rather than coherent, and no amount of dressing repairs it.
 

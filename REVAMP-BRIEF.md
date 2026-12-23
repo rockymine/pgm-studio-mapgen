@@ -169,7 +169,7 @@ Millrace builds taught, and the list is short enough to check:
   clear of a fluid prop's bed, three blocks beyond a road's band, and a block beyond a house's footprint;
 - a house at a bench's edge raises `spawn level with ground` or `wool room level with ground` for the face its foundation fills; give it a bench of its own with
   a Level over its footprint;
-- on half a box the three goal bands cannot all hold at the plan tier (`GENERATION-NOTES.md` has the
+- on half a box the three goal bands cannot all hold (`GENERATION-NOTES.md` has the
   arithmetic); take the ratio and let the built board decide the walk.
 
 ## 8. The loop, the drive, and the reads that check it

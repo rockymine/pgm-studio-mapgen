@@ -217,8 +217,8 @@ would do, and in the list of criteria.
 
 **`GENERATION-NOTES.md` is what none of them can say** — a fact about how two correct mechanisms interact, a
 number no gate checks, a read-back that misleads. It is twelve chapters in this same order, so open the one
-for the stage being worked on rather than the file: *the board · the plan · a board somebody else arranged ·
-the compile · shapes · layers · painting · buildings · dressing · the export · reading it back ·
+for the stage being worked on rather than the file: *the board · the arrangement · a board somebody else arranged ·
+the layout · shapes · layers · painting · buildings · dressing · the export · reading it back ·
 what an answer says*.
 
 **`WHAT-A-BOARD-IS-MADE-OF.md` is the author's ruling on how a board should look**, and it is the one other
