@@ -119,10 +119,8 @@ def main():
     if "--no-dressing" not in sys.argv or candidates:
         print("== dressing")
         _, dressed = drive.call("POST", f"/map/{slug}/sketch/dressing", layout, fatal=False)
-        declined = dressed.get("declines") or []
-        for decline in declined:
-            named = " ".join(word for word in (decline.get("name"), decline.get("rule")) if word)
-            print(f"   decline {named}: {decline.get('message', '')[:200]}")
+        # `drive.call` has printed each of them; a decline is one prop that is not in the world.
+        declined = [found for found in dressed.get("warnings") or [] if found.get("severity") == "decline"]
         placed = {p.get("id") for p in dressed.get("props") or []}
         print(f"   placed {len(placed)}, declined {len(declined)}")
         if candidates:
