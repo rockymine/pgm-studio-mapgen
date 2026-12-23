@@ -57,7 +57,7 @@ about it."*
 | What fields does this pattern take? | `GET /api/terrain/patterns` — fourteen kinds with exact field names | guessing. One run invented **five field names out of five** |
 | What does this word mean? | `GET /api/glossary?term=<word>` | guessing from the code's name for it |
 | What does this refusal mean? | `GET /api/rules?rule=<id>` | inferring from the sentence |
-| Is there a **number** for this, and what is the band? | `GET /api/rules/terms` — every evaluator term with its rule, its band and where the band came from | reading the rule prose, which states the mechanism and not the envelope |
+| Is there a **number** for this, and what is the limit? | `GET /api/rules/criteria` — every criterion with its limit | reading the rule prose, which states the mechanism and not the limit |
 | What does the house style build? | `POST /room-styles/preview-snapshot?format=png&view=section` (and `plan`; other views 400) | a top-down — every shipped roof fault was visible in a section and invisible from above |
 | What does a whole multi-wing house build? | `POST /terrain/prop-preview` — the prop plus a theme | `preview-snapshot`, which draws a default box |
 | How do I reshape an outline? | `PATCH …/sketch/shapes/{id}/vertices/{index}` moves **one** point; `POST …/vertices {"after": n}` adds one at that edge's midpoint; `DELETE …/vertices/{index}`. A spec states them as `editShapes`, replayed before any bend, and there they also reach a stroke's, fluid's or flora's points by the same id | a second shape added on top to enlarge it, a subtract to eat into it, or a bend to move one corner |
@@ -211,8 +211,8 @@ read:
   **zone**, and the grep was for *zone*.
 
 So run **three** searches before writing the word missing: the name you would give it, the sentence
-describing what it would do to a board, and the term catalogue. `GET /api/rules` returns every rule with its
-prose in one fetch and is greppable, `GET /api/rules/terms` is the second index and answers what is
+describing what it would do to a board, and the list of criteria. `GET /api/rules` returns every rule with its
+prose in one fetch and is greppable, `GET /api/rules/criteria` is the second index and answers what is
 *measured* rather than what is stated, and `openapi.json` is greppable for a field name.
 
 Search a rule's prose and not only its summary: `CT4`'s summary is an island-size gradient and the sentence
