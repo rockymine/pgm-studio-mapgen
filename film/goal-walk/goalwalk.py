@@ -121,10 +121,10 @@ def read_findings(segment, goal):
         if goal["name"] not in (finding.get("subjects") or []):
             return False
         value = (finding.get("measured") or {}).get("value")
-        here = measured_here(goal, finding["rule"])
+        here = measured_here(goal, finding.get("rule"))
         return value is None or here is None or abs(value - here) < 1e-3
 
-    raised = [f for f in preflight(segment["slug"]) if f["rule"] in rules and ours(f)]
+    raised = [f for f in preflight(segment["slug"]) if f.get("rule") in rules and ours(f)]
     return raised, {r: rule(r)["means"] for r in rules}
 
 
@@ -132,7 +132,7 @@ def held_to(slug, rule_id):
     """The range a rule holds its number to, `(low, high)`, from any finding of it on the board; the studio
     states a rule's range on the findings it raises and nowhere else, so a board raising none has no range."""
     for finding in preflight(slug):
-        if finding["rule"] == rule_id and finding.get("measured"):
+        if finding.get("rule") == rule_id and finding.get("measured"):
             return finding["measured"].get("low"), finding["measured"].get("high")
     return None
 
@@ -815,7 +815,7 @@ class Segment:
         image = Image.new("RGB", (W, H), PANEL)
         draw = ImageDraw.Draw(image, "RGBA")
         draw.text((80, 60), f"{self.label}: what the goal checks measure", font=font(40, "Bold"), fill=INK)
-        raised = {f["rule"] for f in self.raised}
+        raised = {f.get("rule") for f in self.raised}
         rows = []
         pct = lambda v: "never" if v is None else f"{round(v * 100)} %"
         if goal["kind"] == "wool room":
@@ -944,7 +944,7 @@ def main():
         segment = Segment(video, spec, os.path.join(work, f"{n}-{spec['slug']}-{spec['goal']}".replace(" ", "_")))
         j = segment.journey
         print(f"   {j['team']} {'attacks' if j['attacks'] else 'defends'}, {segment.walk.length:.0f} blocks, "
-              f"seen ahead {j['seenAhead']}, raised {[f['rule'] for f in segment.raised]}", flush=True)
+              f"seen ahead {j['seenAhead']}, raised {[f.get('name') for f in segment.raised]}", flush=True)
         minimap = segment.top_image.resize((W // 4, H // 4), Image.LANCZOS)
         segment.title_frames(reel)
         segment.overhead_frames(reel)

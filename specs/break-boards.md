@@ -7,7 +7,7 @@ and exported with `tools/drive.py specs/<slug> "<Name>" --override`, and read wi
 
 **The base's own baseline.** Three complaints and one criterion fail on the clean board: `G8` (ground fills
 56 percent of its rectangle), `LN1` (lane to a wool room 52 wide), `GO2` (cores 66 blocks apart) and
-`observerDecorated`. A fault copy is read against that baseline.
+`observer decorated`. A fault copy is read against that baseline.
 
 ## Expected before the build
 
@@ -49,15 +49,15 @@ The studio answered every drive with the export open (`--override`) except where
 | play | wool room sealed (only door on a void side) | `WL21` the west door opens on no ground | the wool is not called unreachable by `EX1` |
 | play | core walled (14 high ring) | `EL1` four edges, `reach` patch inside the ring (63 cells y12, x 8..15, z -32..-25), `OB41` core seen from 3 percent, `OB42` seen at 100 percent of the way, `goals` reads 0 ways in | no unreachable verdict: the walk places blocks over the ring |
 | play | core moated (4 wide void ring) | `EX1` refusal (one objective cannot be walked to) which blocks the export, `route spawn-0 to core-1: unreachable`, `reach` patch | none |
-| play | unpainted | `groundPainted` 7016 blocks, `SK8` | none |
+| play | unpainted | `ground painted` 7016 blocks, `SK8` | none |
 | zones | zone traps (pit walled 14 high, holes over the walls) | `EL1`, `reach` patch of the pit (64 cells y12, x 14..21, z -50..-43) | nothing that names a build zone: the walls the holes forbid are not read |
 | zones | zone out of reach (zone on a separate islet) | `reach` patch (320 cells, x 60..75, z -10..9) | no finding or preflight line about the zone; `Build areas: every build area reaches the coast` still answers |
 | zones | zone gap (zone 20 by 20 over a 12 by 12 void pit) | none | everything: no fall into the void inside the zone |
 | zones | zone over goal (zone over the red core) | none | everything |
 | zones | zone over spawn (zone to z 72, spawn room from z 62) | `BZ5` zone touches the blue spawn region | none |
 | zones | zone thin (1 block wide) | `G2` 1 block across its shorter side | none |
-| looks | observer on hill | `observerFloats` fails | none; `observerDecorated` fails on every board |
-| looks | bedrock houses (no room style) | `bedrockWhereAllowed` 3472 blocks, `WX14` | none |
+| looks | observer on hill | `observer floats` fails | none; `observer decorated` fails on every board |
+| looks | bedrock houses (no room style) | `bedrock where allowed` 3472 blocks, `WX14` | none |
 | looks | theme clash (sand wool rooms on a meadow) | `themes` census borders: dunes and meadow, 128 cells | no measure, as stated |
 | looks | tree spam (16 of one oak at one turn; 4 seated, 12 declined) | the dressing declines (`DR-KEEP`, `DR-TOUCH`) | nothing says the same tree and turn is repeated |
 | looks | lopsided (trench across the red half, one bridge) | none | no `WL15` or any fairness finding; `OB42` reads the red team's first sight of the blue core at 63 percent only |
@@ -72,7 +72,7 @@ need a document statement the studio does not have. The tries were made on an ea
 2. A walled core or buried spawn is walked by placing blocks, so no verdict says it is trapped; `reach` alone lists the pocket, as "None of this is a fault".
 3. Nothing reads what a spawn sees in front of its door.
 4. The same tree and turn repeated, and teams made unequal by a detour, have no check.
-5. Every baseline board fails `observerDecorated`, and the three wool rooms and spawn rooms of any board read as `reach` patches (no-build-zone).
+5. Every baseline board fails `observer decorated`, and the three wool rooms and spawn rooms of any board read as `reach` patches (no-build-zone).
 
 ## The worlds
 

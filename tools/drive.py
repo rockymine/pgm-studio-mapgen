@@ -286,13 +286,13 @@ def findings(payload, keys=("findings",)):
 
 def report(payload, indent="  ", keys=("findings",)):
     for key, entry in findings(payload, keys):
-        rule = entry.get("rule") or entry.get("id") or key
+        rule = " ".join(word for word in (entry.get("name"), f"({entry['rule']})" if entry.get("rule") else None) if word) or key
         severity = entry.get("severity") or "report"
         message = entry.get("message") or entry.get("detail") or json.dumps(entry)
         # A finding names what it is about as `field` on the request routes and as `subjects` on
         # `GET /map/{slug}/findings`, which judges shapes rather than a posted document.
         field = entry.get("field") or ", ".join(entry.get("subjects") or [])
-        print(f"{indent}  [{severity:9}] {rule:8} {message}"
+        print(f"{indent}  [{severity:9}] {rule}: {message}"
               f"{'   @ ' + field if field else ''}")
         # A finding that states its edit says what to change in the document's own words: which document,
         # the path, the operation and the value. Printed under the sentence so it is applied rather than

@@ -605,7 +605,7 @@ are looking at from the far bank.
 That reads as ownership only where the ground under it is ownable. A tint is one colour per **canonical
 island**, so on a board whose land is a single landmass — the ordinary capture board — every tinted cell takes
 whichever team's spawn the ownership read first, and the whole map comes out one colour. The criterion
-`sharedGroundNeutral` says so on the build.
+`shared ground neutral` says so on the build.
 
 Where the land is one piece, put the tint on a **shape's own theme** — the terrace, the wall, the
 structure that actually belongs to somebody — rather than on the terrain.
