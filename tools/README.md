@@ -45,8 +45,9 @@ it.** The studio imports no plans, so the plan is history: `drive.py` builds suc
 `<slug>.layout.json` and `<slug>.intent.json` there, and stops where they are missing. No new spec is written as a
 plan.
 
-**A run of a frozen spec writes the stored layout and intent back over those two files.** `addLayers`,
-`addShapes` and `bendShapes` add rather than replace, so read the diff before driving one again.
+**The layout and intent of an older frozen spec may already hold what its refinement adds.** Its last runs
+saved the stored result back into the two files, so a drive applies `addShapes` on top of itself and is refused
+for an `addLayers` id stated twice. Read the two files against the refinement before driving one.
 
 ### What the refinement carries
 
