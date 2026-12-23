@@ -11,7 +11,7 @@ order, and the three that cannot be taken back. `WHAT-A-BOARD-IS-MADE-OF.md` is 
 a board should look. Read those two, then this skill.
 
 Two things here, in order: what reading costs, and what a board is made of. Together they run about
-12k tokens and ten minutes, and both are done before a plan is written.
+12k tokens and ten minutes, and both are done before a shape is drawn.
 
 ## 1. The budget, because this repository is larger than any context window
 
@@ -97,15 +97,15 @@ A shore board, worked all the way through, as the pattern to copy:
 
 **One map needn't be one ground.** Plains everywhere is not simplicity, it is one instrument.
 
-### The plan phase is small, and stays small
+### The first drawing is small, and stays small
 
-**The plan states the arrangement and nothing else.** Two shapes it may take:
+**The first drawing states the arrangement and nothing else.** Two shapes it may take:
 
-- **three or four distinct height zones** as pieces, which the sketch then pulls into shape; or
-- **one rectangle**, with every landform authored downstream.
+- **three or four distinct height zones** as shapes, which are then pulled into shape; or
+- **one rectangle**, with every landform authored on top of it.
 
-A plan that grows a piece per landform is a plan whose paint will grow a theme per piece, and
-the board's look ends up decided by how it happened to be cut up. The worked failure is 13 pieces
+A drawing that grows a shape per landform is one whose paint will grow a theme per shape, and
+the board's look ends up decided by how it happened to be cut up. The worked failure is 13 shapes
 at 6 surface heights, then a theme per height.
 
 ### What makes an area read as what it is

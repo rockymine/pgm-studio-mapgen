@@ -40,12 +40,13 @@ corrected spec **replaces** the map it had rather than leaving a second one besi
 
 **All three are input and are never written over**, so re-driving a spec is byte-identical by construction.
 
-**A frozen spec holds `<slug>.plan.json` beside its refinement instead of a drawing.** Its plan is compiled by
-`POST /plan/compile` on every run, the refinement is stated on top of what it compiled to, and the driver
-writes the `<slug>.layout.json` and `<slug>.intent.json` the studio stored beside the plan as output. The plan
-decides which form a spec is, because the refinement's statements append: `addLayers`, `addShapes` and
-`bendShapes` all add rather than replace, so a layout the driver wrote, refined again, gives two storeys called
-`under` and a ring bent twice. No new spec is written as a plan.
+**A frozen spec holds `<slug>.plan.json` beside its refinement, and is built from the layout and intent beside
+it.** The studio imports no plans, so the plan is history: `drive.py` builds such a spec from the
+`<slug>.layout.json` and `<slug>.intent.json` there, and stops where they are missing. No new spec is written as a
+plan.
+
+**A run of a frozen spec writes the stored layout and intent back over those two files.** `addLayers`,
+`addShapes` and `bendShapes` add rather than replace, so read the diff before driving one again.
 
 ### What the refinement carries
 
@@ -84,20 +85,17 @@ a posted field that went unread, and `names nothing` and `shape draws nothing` n
 
 **The status line carries the `Pgm-Warnings` header after the code** — `200   ! 6 RQ3 SK3 SK4` (rules by id, or by name where one has none) — wherever
 the complaint channel collected anything. The body's own `warnings` array is read either way, because an
-endpoint answering `warnings` as its own field, as `/plan/compile` does, fills it without the header.
+endpoint answering `warnings` as its own field fills it without the header.
 
-`GET /api/rules?rule=<id>` answers what any id means and how to fix it.
+`GET /api/rules?rule=<name>` answers what a rule means and how to fix it.
 
-The three places a finding appears:
+The two places a finding appears:
 
-1. **at the compile**, for a frozen plan spec only — the completeness gate's complaints among its `warnings`,
-   and `422 plan not compilable` with the findings if it refuses;
-
-2. **at the store** — `PUT …/source`'s `names nothing`, `shape draws nothing`, `unbuildable height` and `island not reached`, its `refinement names nothing` for a key naming a shape or a layer
+1. **at the store** — `PUT …/source`'s `names nothing`, `shape draws nothing`, `unbuildable height` and `island not reached`, its `refinement names nothing` for a key naming a shape or a layer
    the board does not have, and its `field not read` over every document at once, each path named with the member it was
    stated under — `refinement.themeByHeigth`, not `themeByHeigth`;
 
-3. **in the report** — `findings`, `declines` (the
+2. **in the report** — `findings`, `declines` (the
    dressing's declines, read off the stored intent because `kept clear ground` needs the spawn doors and the goal rings),
    `preflight` and `coverage`, printed whole after the store.
 

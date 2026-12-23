@@ -359,7 +359,7 @@ beds.
 ### Themes and places
 
 **Three themes is a map.** A theme is a *place* — the moor, the works, the shore — and a board has two or
-three of them. Giving every piece of the plan its own theme is not variety, it is the plan leaking into the
+three of them. Giving every shape its own theme is not variety, it is the drawing leaking into the
 paint: sixteen boards here carry three themes, but eleven carry five, seven carry six, and five carry between
 sixteen and twenty-four, the worst of them carrying **twenty-four**.
 
@@ -369,7 +369,7 @@ up. The grassy shelf at the top and the sandy floor at the bottom may each have 
 between them having a third is what turns a board into a swatch book.
 
 **A landscape board is one theme, a modifier stack and a handful of patches.** Every destroy board is a landscape
-board. Author a **simple plan with few pieces**, put the shape of the ground into the **modifiers** rather than
+board. Draw a **few simple shapes**, put the shape of the ground into the **modifiers** rather than
 into the piece list, paint the whole thing one ground, and then put the variation in where you *want* it. A
 raised shelf carrying a city may have a theme of its own — but a city is not noise either, so that theme is
 materials laid in courses, not a field sampled over them.
@@ -497,7 +497,7 @@ it — `large-pine`, `tall-spruce`, `willow`: `r2` and `r3` are pines built of d
 log and birch leaves, and `r4` is a tiny spruce of the same two blocks. Reading the log is how a spruce ends
 up on a savanna.
 
-**A tree holds the disc its crown covers, and the pass says so.** `ground taken` refuses a trunk inside another
+**A tree holds the disc its crown covers, and the pass says so.** `ground taken` leaves a tree out where its trunk stands inside another
 tree's crown, at `Decorator.CanopyRadius` — the tree's own farthest leaf, measured rather than taken from its
 species — so two trees stand at least their two crowns apart. Crowns that interpenetrate read as one mass of
 foliage, and `r11`'s dense oaks are the worst of it because their crowns are the widest in the corpus.
@@ -574,7 +574,7 @@ wrong way to find out.
 ## Where made ground meets grown ground
 
 A terrace over a meadow, a yard over a pasture, a quay over a shore: two grounds at two heights, and
-everything a match is about happening where they meet. It is the most useful thing a plan can state, and it is
+everything a match is about happening where they meet. It is the most useful thing a drawing can state, and it is
 four decisions rather than one.
 
 **The made ground is `hold`.** `hold` keeps the shape's own column out of the modifier stack, and the modifiers
