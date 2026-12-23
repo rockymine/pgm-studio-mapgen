@@ -191,8 +191,8 @@ stands on runs past either end, so run the wall from void to void, and bend it w
 Where the ground is too wide to close, cut a neck into it and wall the neck.
 
 **Stand it apart from the room.** `wall apart from wool room` complains of a wall that shares a face with the
-room, `wall back from wool room` wants 10 blocks between them, and `approach wall mouth` wants the wall 10 to 20
-blocks long. A defence chest is its own piece, and one placed beside a wall fronts away from it.
+room, `wall back from wool room` wants 10 blocks between them, and `approach wall mouth` wants the way it
+closes to be 10 to 20 blocks wide. A defence chest is its own piece, and one placed beside a wall fronts away from it.
 
 
 ### On a bridging board the gaps are the design, so state them first
