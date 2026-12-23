@@ -19,10 +19,11 @@ All of them are the spec's input and are never written over. A spec with no refi
 refinement would otherwise say about it -- `authors` and `created`. <base> is the directory's own name and,
 unless --slug says otherwise, the slug the map is stored under.
 
-**A spec written as a plan is built from the layout and intent its last import made.** A frozen spec holds
-<base>.plan.json beside its refinement; the studio no longer imports plans, so the plan is history and the
-<base>.layout.json and <base>.intent.json beside it -- the documents the import made, written back by the
-last run -- are what such a spec is built from, with the refinement stated on top of them.
+**A spec written as a plan is built from the layout and intent beside it.** A frozen spec holds
+<base>.plan.json beside its refinement; the studio no longer imports plans, so the plan is history and
+<base>.layout.json and <base>.intent.json are what such a spec is built from, with the refinement stated on
+top of them. They are input like a sketch spec's: the stored result stays in the studio, so a second run
+sends what the first one sent.
 
 **The refinement is the studio's own document, and the studio applies it.** It carries everything a drawing
 does not state, keyed onto the layout, and `PUT /map/{slug}/source` applies it onto the layout and intent it
@@ -361,8 +362,8 @@ PICTURE = (1280, 720)
 
 def stated(specdir):
     """What a spec states: `(plan, layout, intent, refinement, places, takeover)`. A sketch spec's layout and intent are its own
-    files and its plan is None; a frozen plan spec is built from the layout and intent its last import wrote
-    beside the plan, which the studio no longer compiles. The refinement, the places and the take-over are None
+    files and its plan is None; a frozen plan spec is built from the layout and intent beside its plan, which
+    the studio no longer compiles. The refinement, the places and the take-over are None
     where none is stated."""
     base = os.path.basename(specdir.rstrip("/"))
 
@@ -382,7 +383,7 @@ def stated(specdir):
                              f"the studio no longer imports plans, so state the layout and the intent")
         raise SystemExit(f"{specdir}: needs {base}.layout.json and {base}.intent.json")
     if plan is not None:
-        print("== a plan spec, built from the layout and intent its import made")
+        print("== a plan spec, built from the layout and intent beside its plan")
     return plan, layout, intent, refinement, document("places"), document("takeover")
 
 
@@ -556,7 +557,6 @@ def main():
     print(f"    slug={slug}  change {stored.get('change')}  "
           f"{'replaced' if stored.get('replaced') else 'new'}  "
           f"cells={stored.get('cells')}  islands={stored.get('islands')}")
-    _, layout = call("GET", f"/map/{slug}/sketch")
     _, intent = call("GET", f"/map/{slug}/intent")
     if not (intent.get("meta") or {}).get("created"):
         print("    ! nothing states a `created` date, so the map will carry no <created> element")
@@ -594,13 +594,6 @@ def main():
             print(f"    provenance -> {specdir}/provenance.json")
         picture(slug, specdir, base)
         clear_renders(specdir)
-    # A plan spec's documents are the run's output and are written beside its plan; a sketch spec's are its
-    # input and are left exactly as authored, so re-driving one is byte-identical by construction.
-    if plan is not None:
-        with open(f"{specdir}/{base}.layout.json", "w") as handle:
-            json.dump(layout, handle, indent=1)
-        with open(f"{specdir}/{base}.intent.json", "w") as handle:
-            json.dump(intent, handle, indent=1)
     print(f"DONE slug={slug}")
 
 
