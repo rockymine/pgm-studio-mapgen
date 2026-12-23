@@ -103,7 +103,7 @@ and `r9`.
 `pgm-studio/src/PgmStudio.Minecraft/Library/trees.json`: every filed tree under its name, the foot it stands on
 in this world, and the recipe the studio's library answers for it, body block for block. Every studio files it
 into its tree library at start, and a row filed so is the seed folder's, which the studio refuses to edit
-(`LB6`). It is re-cut from the studio's checkout after any change to the world or to `kinds.json`, and nothing
+(`built-in entry`). It is re-cut from the studio's checkout after any change to the world or to `kinds.json`, and nothing
 edits it by hand.
 
 ```

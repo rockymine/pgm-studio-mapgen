@@ -11,7 +11,7 @@ order, and the three that cannot be taken back. `WHAT-A-BOARD-IS-MADE-OF.md` is 
 a board should look. Read those two, then this skill.
 
 Two things here, in order: what reading costs, and what a board is made of. Together they run about
-12k tokens and ten minutes, and both are done before a plan is written.
+12k tokens and ten minutes, and both are done before a shape is drawn.
 
 ## 1. The budget, because this repository is larger than any context window
 
@@ -47,7 +47,7 @@ and the three numbers are the report's first lines.
 
 **Do not open another board's spec, and that is a rule about authoring rather than about budget.**
 An arrangement read is the arrangement reached for, because it is the one already known to satisfy
-`WL9` and `GO1` without an argument. Every run that has copied one shipped the first board's shape in
+`wool spawn spread` and `goal spawn ratio` without an argument. Every run that has copied one shipped the first board's shape in
 different blocks, and neither the gates nor a render says so.
 
 **`techniques/` is where a technique is read, and it is built for exactly this.** A card states one
@@ -97,15 +97,15 @@ A shore board, worked all the way through, as the pattern to copy:
 
 **One map needn't be one ground.** Plains everywhere is not simplicity, it is one instrument.
 
-### The plan phase is small, and stays small
+### The first drawing is small, and stays small
 
-**The plan states the arrangement and nothing else.** Two shapes it may take:
+**The first drawing states the arrangement and nothing else.** Two shapes it may take:
 
-- **three or four distinct height zones** as pieces, which the sketch then pulls into shape; or
-- **one rectangle**, with every landform authored downstream.
+- **three or four distinct height zones** as shapes, which are then pulled into shape; or
+- **one rectangle**, with every landform authored on top of it.
 
-A plan that grows a piece per landform is a plan whose paint will grow a theme per piece, and
-the board's look ends up decided by how it happened to be cut up. The worked failure is 13 pieces
+A drawing that grows a shape per landform is one whose paint will grow a theme per shape, and
+the board's look ends up decided by how it happened to be cut up. The worked failure is 13 shapes
 at 6 surface heights, then a theme per height.
 
 ### What makes an area read as what it is
@@ -118,10 +118,10 @@ because there is an answer to *why here*:
   `crenellated_wall`, `drum_tower` and a composite `gatehouse` as ordinary sketch shapes —
   circles and polygons with a floor and a height, not stamped block soup. A lighthouse is a
   `tapered_tower` under a `dome`; eight of the nine single forms cost one layer. Give the layer **`thing`**, naming a
-  thing stated in `things`, which keeps `SK10`'s pair walk and `SK11`'s reachability walk off it — a solid
+  thing stated in `things`, which keeps the `layers overlap` pair walk and the `island not reached` reachability walk off it — a solid
   standing in a hill has no gap to lose, and its roof is not a stair somebody forgot.
 - **tunnels, walls and undercrofts out of the same layers**, drawn as the complement of the
-  space rather than cut with a `subtract`: `SK13` reads a subtract as the board's negative
+  space rather than cut with a `subtract`: `drawn over a subtract` reads a subtract as the board's negative
   space and refuses any add that fills it, on any layer.
 - **copied trees rather than the vanilla stamp.** A `copied` recipe carries a `body` block for
   block, and the studio's tree library holds every tree of the showcase world as

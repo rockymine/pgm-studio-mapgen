@@ -7,7 +7,7 @@ on rather than the file.
 
 **What the studio can state about itself is not repeated here**: the routes and their fields are in
 `GET /api/openapi/v1.json`, every rule id is in `GET /api/rules` with what it means and how to fix it, and a
-posted field that went unread comes back as `RQ3` naming its own JSON path.
+posted field that went unread comes back as `field not read` naming its own JSON path.
 
 This file is only what none of those can say — a fact about how two correct mechanisms interact, a number a
 gate does not check, a read-back that lies.
@@ -31,50 +31,50 @@ What is decided before a shape exists, and what cannot be recovered by deciding 
 
 ### Construction before dressing: a coherent terrain first, platforms as layers
 
-The plan states the board's **arrangement** — which ground is where, at what height, next to what. It is not
-the board's shape, and cutting it into more pieces to get a shape is the failure this section exists to name.
+The first drawing states the board's **arrangement** — which ground is where, at what height, next to what. It is not
+the board's finished shape, and cutting it into more shapes to get a shape is the failure this section exists to name.
 
-The worked failure is **13 plan pieces at 6 surface heights**, then
+The worked failure is **13 shapes at 6 surface heights**, then
 `themeByHeight` mapping each of those 6 heights to a theme. The theme partition is therefore the height
-partition, which is the piece partition — the board's look is decided by how it happened to be cut up rather
+partition, which is the shape partition — the board's look is decided by how it happened to be cut up rather
 than by any reading of the terrain, and it comes out chopped instead of coherent.
 
 The order that works is the other way round. Author the terrain the map is played on as **one shape**, or as
 few as the arrangement genuinely needs, and reshape it per vertex until it reads as ground. Then put the
 platforms a match needs — a monument shelf, a middle plateau — on **layers over it**, which is what a layer
-is for: `addLayers` with a `base_y`, a footprint, and its own theme. Those 13 pieces are one terrain shape
+is for: `addLayers` with a `base_y`, a footprint, and its own theme. Those 13 shapes are one terrain shape
 plus two platforms.
 
-A plan piece earns its place by stating something the arrangement needs: a height a lane climbs, a room a
-building is seated in, a footprint the symmetry fans. A piece that exists only so a theme can be hung on it
-is a piece that should have been a shape scope.
+A shape earns its place by stating something the arrangement needs: a height a lane climbs, the ground a room is
+seated on, a footprint the symmetry fans. A shape that exists only so a theme can be hung on it should not exist.
 
 ---
 
-## The plan
+## The arrangement
 
-The plan states the board's arrangement — which ground is where, at what height, next to what — and every rule here is about a relation between two rectangles.
+The arrangement is which ground is where, at what height, next to what, and every rule here is about a
+relation between two areas of ground.
 
-### The board is written in cells, so read it as cells
+### Read the arrangement as a grid
 
-`tools/board.py` renders a plan's rectangles as an ASCII grid off the plan file, and
-`GET /api/map/{slug}/plan/ascii` does the same off the stored plan. Take one before posting anything.
+`GET /api/map/{slug}/render/debug?format=text` answers the stored board as a grid, and it takes `box=x0,z0,x1,z1`
+to cut it down. Take one before dressing anything.
 
-The faults that cost the most are **relations between two rectangles**, and a grid is the only view that puts
-two rectangles on the same rows:
+The faults that cost the most are **relations between two areas**, and a grid is the only view that puts two
+of them on the same rows:
 
 ```
-  -1 |    MMMMMMMMMMMMMMMM    |     M = a neutral bar, sixteen cells wide
+  -1 |    MMMMMMMMMMMMMMMM    |     M = a neutral bar, sixteen wide
    1 |          NNNN    OOOO  |     N = the build zone that reaches it, four
 ```
 
 Sixteen against four is a landform most of which no journey reaches, and it is one glance. The renders that
 get looked at instead — the ground map, the heightmap, the theme swatches — are pictures of a *world*, and a
 picture makes a long bar look like a good idea. Nothing in the picture states the width of the window that
-reaches it. The same grid catches the rest of the family: a wool room touching the spawn apron (`LN1`), an
+reaches it. The same grid catches the rest of the family: a wool room touching the spawn apron (`lane width`), an
 approach whose wall can be walked round because the ground reaches past it, a spur that connects to nothing.
 
-### On half a box the goal bands cannot all hold at the plan tier
+### On half a box the goal bands cannot all hold
 
 Four terms measure where a goal stands and every one of them is a band with two ends. The ratio of the enemy
 walk to the author's own wants **[3.0, 4.0]**; the walk from its own spawn wants **[40, 90]** blocks; two
@@ -84,22 +84,16 @@ With the doors 134 blocks apart on a 130 × 120 board and a goal a distance `d` 
 that is `d` in [27, 34], `d` ≥ 40 and `134 − 2d` ≥ 85 — three of them with no common point. A board too small
 cannot satisfy them, and neither can one whose halves are too far apart to be reached.
 
-The plan tier walks the pieces flat, so a gill cut eight courses deep or a single bridge lengthens no route it
-measures.
-
-The terms are soft, and a board may take `d` = 33 — the ratio in band, the other two read and left —
-because it is the built board that decides the walk, and there the beck makes every enemy route go by the
-bridge.
+All four are complaints, so a board may take `d` = 33 — the ratio in band, the other two read and left —
+where the built ground makes the enemy's walk longer than the straight line, as a beck with one bridge does.
 
 ### Reachable is not used, and every gate before coverage measures the first one
 
-`CT12` on the strait, the traversability components, the goal ratios, the group symmetry error — every gate a
+`team gap width` on the strait, the traversability components, the goal ratios, the group symmetry error — every gate a
 board passes before it exports asks whether ground **can be got to**. None asks whether any journey **goes
 there**. A board can pass all of them while carrying whole landforms no player has a reason to walk.
 
-`GET /api/map/{slug}/coverage` is the read that answers the other question, and
-`GET /api/map/{slug}/plan/flow` is the same question off the plan alone, before a world exists to measure.
-Two builds of one board differing in a single decision read **27.2%** of their ground dead and **0.8%**.
+`GET /api/map/{slug}/coverage` is the read that answers the other question. Two builds of one board differing in a single decision read **27.2%** of their ground dead and **0.8%**.
 The first spanned its neutral bar `x −40..40` while the build zone crossing it spanned `x −10..10`, so every
 journey over the bar was a bridge through that twenty-block window and the ground either side of it was dead
 by construction. The second cut the bar to the build zone's own width.
@@ -113,159 +107,98 @@ no route is walked through one.
 Coverage is a **measurement, not a gate**: nothing refuses on it, which is exactly why a run that does not
 read it lets a board ship with a third of its ground unused.
 
-### A plan carries holes by arrangement, not by subtraction
+### A hole is ground no shape covers, or a subtract
 
-**There is no way to cut a hole inside a piece from a plan.** A `buffer` drawn over a generating piece is
-inert — it can declare a void but never destroy ground — so the fill ratio does not move and no hole appears.
-A hole in a plan is made by **arrangement**: pieces ring a gap, no piece covers it, and `PlanVoids.Declare`
-names every such gap a `void-N` buffer on every compile whether or not the author drew one.
-
-The instrument for cutting a hole *through* ground is a layout `subtract`, and the compiler is what supplies
-one: every declared `void-N` comes back as a polygon subtract named `void-N-cut`. Shape the **pieces** to
-shape a coast, and cut any further holes in the layout. `techniques/cutting-a-hole` is the worked card.
+**A hole is made by arrangement or cut with a layout `subtract`.** Shapes that ring a gap leave one, and a
+`subtract` shape cuts one through ground that is already drawn.
 
 **A wool board is where holes belong.** Over 400 boards composed at `players=32`, `rot_180`, 63% of hubs are
 `ring` or `double-hole`, 19% of frontlines are `twin`, and 10% of wool approaches are `donut` — all bodies
-with a void in them. Of the 98 shape cards, 73 are donuts. `examples/generator-32/` holds six of those boards
-as plans and as grids; `docs/gameplay/match-flow.md` §3.2 is what the holes are for.
+with a void in them. Of the 98 shape cards, 73 are donuts. `docs/gameplay/match-flow.md` §3.2 is what the holes
+are for.
 
-### A piece at a lower surface, enclosed by higher ones, is not a cut
+### A lower shape enclosed by higher ones is not a cut
 
-The compiler traces **one outline per connected component**, and the rasterizer gives a contested column to
-the taller add. So a `beck` piece at surface 7 with hub pieces at 12 either side compiles to a shape that
-exists — `barn-7`, four vertices, listed in its group — and never appears in the world. Measured: a transect
-across it read `11 11 12 12 13 13 14` straight over the top, the fluid prop drawn for its bed sat on the
-surface like a puddle, and `GET …/preflight` answered **export gate OPEN**.
+**The rasterizer gives a contested column to the taller add.** A `beck` shape at surface 7 with ground at 12
+either side of it exists, is listed in its group and never appears in the world. Measured: a transect across it
+read `11 11 12 12 13 13 14` straight over the top, the fluid prop drawn for its bed sat on the surface like a
+puddle, and `GET …/preflight` answered **export gate OPEN**.
 
 What cuts it is an `addShapes` entry with **`override: true`**, which moves the shape into the second pass of
 `((adds − subtracts) ∪ override-adds) − override-subtracts` and overwrites the column it lands on outright.
-The plan then states one piece for the ground and the cut is made downstream, which is the right division
-anyway: a piece is a room or a corridor, and a cut is a shape.
 
-### The plan tier's frontline is the pieces a **build zone** touches
+### A wool room needs a way in
 
-`FannedGraph.Build` sets `Frontline` to the nodes that touch a fanned build zone, and `SP1` asks
-whether a wool is reachable from a frontline node without crossing a spawn. A plan with `zones: []`
-therefore has no frontline at all, and every wool on it refuses with *"only reachable through a spawn
-piece"* however open the board is. The canonical two-wool seed carries a `mid-band` zone for exactly
-this reason.
-
-### Raising the terrain under a stamped room is the plan's statement to make
-
-A piece states its `surface`. Lifting the ground with an override add instead leaves the room correctly
-seated on the higher ground and its spawn marker at the height the plan still states, inside the mass — both
-spawns then leave the objective chain and `EX1` refuses the export.
-
-### A wool room must abut ground, not sit inside a piece
-
-A `wool-room` piece drawn inside a larger `piece` rectangle shares no edge with it, and the plan tier
-answers `WX6 — wool room is unreachable: no land seam and no abutting build zone to enter by`. Split
-the surrounding piece into rectangles that tile around the room instead.
+`room unreachable` refuses a wool room that shares no edge with other ground or a build area, so no door can
+be cut into it. Draw the ground up to the room rather than round a gap.
 
 ### A wool room's foundation is bedrock to y 0, so it needs land on all four sides
 
-A stamped wool room fills its whole piece and fills **downward in bedrock**: the column under
+A stamped wool room fills its whole rectangle and fills **downward in bedrock**: the column under
 such a room reads floor at `y 25` and bedrock from `y 24` to `y 0`. Nothing about that is visible
 in a plan view or at the export gate. It is visible in the world as a 25-course
-bedrock cliff wherever the cell beside the room is void or lower, which on a board where the room piece is the
+bedrock cliff wherever the cell beside the room is void or lower, which on a board where the room is the
 full width of the spur it hangs off is every cell of two of its four sides.
 
-So a room piece gets a piece of ordinary ground either side of it and one behind, all at the same height. Read
+So a room gets ordinary ground either side of it and behind, all at the same height. Read
 back, the ground either side of the room is the room's floor and the room's own wall starts at it: the plinth is
 under the land rather than beside it.
 
-### A spawn hall's doors come from what its piece touches, not from the facing
+### A spawn hall gets one door unless it states more
 
-A spawn is cut with a door on each wall its piece meets more board on, at most two — the same derivation a
-wool cage has always used, capped. So the number of exits is not something a plan states: it follows from
-where the piece was drawn. A corner piece with a neighbour on two sides gets two doors and a piece with one
-neighbour gets one, and there is no way to ask for three.
+A spawn that states no door gets one, on the wall its facing leans into. State the doors with
+`PUT /api/map/{slug}/intent/pieces/{id}/doors`, and read back what a room is built with from
+`GET …/intent/pieces/{id}/doors` and `GET …/intent/pieces/{id}/interior`.
 
-Two things follow. `facing` is a **direction only** and takes eight values, the four walls plus the four
-corners — `back-right` on a corner hall points the player between its two exits and yaws `315`, which names
-no wall at all. And the **march between two rooms becomes an approach the dressing keeps clear at both
-ends**: `DR-KEEP` declined a tree at four separate positions along one before it was moved off the march
-entirely. Read `06-claims.txt` before seating a prop near a room, not after.
-
-### `POST /plan/room` is where the spawn's marker, building and iron all come from
-
-The route answers *what room does this piece carry*, for the piece **as the document states it**: it reads
-the placement's `facing` and its `footprint` and answers `{at, footprint, iron}`, all piece-relative block
-offsets. Asked with a 12 x 12 hall stated in a 20 x 20 spawn piece it gives
-`{"at":[7,7],"footprint":[1,1,12,12],"iron":[3.5,16.5]}` — the marker at the hall's own centre, the
-footprint back verbatim, and the cube beside the door on the player's right as they leave.
-
-**State the building, then copy the answer.** Sizing the hall by hand and then guessing the marker or the
-cube is three numbers that can disagree; asking is one read that cannot. A piece with no placement yet
-answers for the drawing defaults instead — a front door and the room the piece affords.
+`facing` takes eight values, the four walls plus the four corners — `back-right` on a corner hall points the
+player between two walls and yaws `315`, which names no wall at all. The **march between two rooms is an
+approach the dressing keeps clear at both ends**: `kept clear ground` declined a tree at four separate
+positions along one before it was moved off the march entirely. Read `06-claims.txt` before seating a prop near
+a room, not after.
 
 ### The iron cube stands OUTSIDE the room shell
 
-`WX8` reads *"inside the piece"* and it is easy to read that as *inside the room*. The cube is `IronSpan`
-square, stands **in the ring between the shell and the piece edge**, and holds `IronGap` blocks of clear air
+`iron does not fit` reads *"inside the piece"* and it is easy to read that as *inside the room*. The cube is `IronSpan`
+square, stands **in the ring between the shell and the edge of the room's region**, and holds `IronGap` blocks of clear air
 to the wall.
 
-On a 20 × 20 piece whose shell is the piece inset one and five in front of the door, that ring is the
-five-block door apron and nothing else: the cube fills it, three blocks of cube and two of air, and anywhere
-in the hall is unplaceable. Shrinking the building widens the ring, and `/plan/room` hands it over rather than
-being guessed at.
+On a 20 × 20 region whose shell is inset one and five in front of the door, that ring is the five-block door
+apron and nothing else: the cube fills it, three blocks of cube and two of air, and anywhere in the hall is
+unplaceable. Shrinking the building widens the ring.
 
-**The same `placements.iron` entry builds two different structures, and the piece it rides decides which.**
-An iron marker on a piece that also carries a spawn never reaches the standalone loop: it rides
+**An iron marker builds one of two structures, and where it is stated decides which.**
+A marker on the spawn rides
 `SpawnIntent.Iron`, is resolved beside the framed room, and comes out a **3 × 3 × 3** block sized to the slot
-the framing carved for it. On any other piece it falls through to the standalone path and stamps a plain
+the framing carved for it. A standalone iron cube, listed with the intent's structures, stamps a plain
 **4 × 4 × 4** cube.
 
 **An iron marker beside a spawn takes a bite out of the building rather than adding to it.** Measured on one
 board: the spawn cube framed 18 blocks wide with the marker absent and 14 with it present, and the four blocks
 given up are exactly where the armoury stands.
 
-**An iron marker outside the spawn piece is no fault, and only the spawn-bound one regrows.** The studio writes
+**An iron cube away from the spawn is no fault, and only the spawn-bound one regrows.** The studio writes
 the renewal of the spawn's cube into the `map.xml`; a standalone cube is mined once.
 
 
-### A `walls` entry closes an interface, not a route
+### A wall closes one line, not a route
 
-A plan wall stamps bedrock two thick and three tall across the interface it names, over that interface's full
-width, on the attack side — so it closes exactly one seam. On a plan whose pieces enclose something that is not
-the same as closing the way through: a `donut` wool box has a lane down **each** side of its hole, and a wall
-on one is walked past on the other.
+A wall is bedrock two thick along its `points`, three courses over the highest ground it crosses, added with
+`POST /api/map/{slug}/intent/pieces` as `{"kind": "wall", "points": [[x, z], …]}`. It closes exactly that line. A
+`donut` wool box has a lane down **each** side of its hole, and a wall on one is walked past on the other.
 
-Count the ways round the thing before counting the walls. Where the plan has no seam at the place a wall is
-needed, **split a piece to make one**: cutting a ring's two long arms in two level with the middle of its hole
-takes twelve pieces to fourteen, which puts one interface in each lane facing the other across the yard.
+**Count the ways round the thing before counting the walls.** `wall not rounded` complains where ground a player
+stands on runs past either end, so run the wall from void to void, and bend it where the straight line cannot.
+Where the ground is too wide to close, cut a neck into it and wall the neck.
 
-**Two refusals bound where a wall may stand, and both are 422 rather than lint.** `PL11` names a pair with no
-shared land border, and `PL13` names the wool room's own interface — a wall there stamps through the room it
-defends. A pair that is both answers both in one response, so isolating `PL11` takes a pair that touches
-nothing and has no room in it.
-
-**Which face opens for the chests is not a field, and a `side` was removed because the geometry answers it.**
-The wall is two blocks thick, so exactly one face can be opened without breaching it, and
-`ContactGraph.ApproachSide` takes the side further from the wool — the side both the raiders and the defence
-reach the line across. It is carried as a **piece** rather than a compass direction so that it survives the
-orbit, and `GET /api/plan/inspect` reports the resolved answer as `wallChest` before anything is built.
-
-**The chests are two, on the approach column, at a third and two-thirds along the interface.** The defence
-face one block over carries none: the wall does not have two faces with a chest each, it has one face with
-two.
-
-
-### `PL17` compares the two pieces a wall names, so a wall at a T is passed and flanked
-
-The rule asks whether the pieces either side of a wall are the same width, and nothing else. An arm sixteen
-blocks deep walled against a hub side sixteen deep passes it, while the hub's pieces in front of and behind that
-side run on past both ends of the wall, and a player rounds it off either corner of the junction.
-
-**Put a neck between them and wall the neck's seam.** A piece one cell long and as deep as the arm, walled on
-its seam with the arm, has void past both ends of the wall. The room still wants its fifteen or so blocks behind
-the wall (`ST8`), so the arm grows by the neck's length.
+**Stand it apart from the room.** `wall apart from wool room` complains of a wall that shares a face with the
+room, `wall back from wool room` wants 10 blocks between them, and `approach wall mouth` wants the way it
+closes to be 10 to 20 blocks wide. A defence chest is its own piece, and one placed beside a wall fronts away from it.
 
 
 ### On a bridging board the gaps are the design, so state them first
 
-Six-block gaps between groups answer `G2` (a corridor under ten wide), `G5` (a hop outside 10–20)
-and `CT12` (a strait outside 15–40) on every pair, and they are right: a six-block gap is a running
+Six-block gaps between groups answer `corridor width` (a corridor under ten wide), `void hop` (a hop outside 10–20)
+and `team gap width` (a strait outside 15–40) on every pair, and they are right: a six-block gap is a running
 jump. Fix the four numbers — the hops and the strait — and fit the groups round them.
 
 ---
@@ -273,15 +206,13 @@ jump. Fix the four numbers — the hops and the strait — and fit the groups ro
 ## A board somebody else arranged
 
 What the composer answers, what it does not, and what taking one of its boards over costs.
-**`techniques/taking-over-a-composed-board` is the worked card** — one pinned board edited four ways, with
-the compile, the holes, the heights, the build zone, the wall and the planting all measured on it. What is
-here is what the card does not carry: how to browse the composer at all, and the rulings.
+This section is how to browse the composer at all, and the rulings.
 
 ### Browsing the composer is a two-call loop over a library, and its census is the vocabulary
 
 `GET /compose?players=&symmetry=&from=&count=&hub=&front=&wools=` returns a page of the studio's board
-library, best score first: cards carrying the descriptor that names each board, its score, a structural read
-and an SVG. `POST /compose/map` makes a map of one and answers its slug: a sketch with one shape per box and the
+library, fewest complaints first: cards carrying the descriptor that names each board, its complaints, a
+structural read and a picture. `POST /compose/map` makes a map of one and answers its slug: a sketch with one shape per box and the
 intent it is played by, read back by slug like any map.
 
 **The library is 500 boards per size band and symmetry, composed ahead of time, and nothing is composed on
@@ -309,35 +240,33 @@ spawn 6 and its room 6, two wools 10 each — on a **22 × 36** bbox, and both h
 
 The shape that gets there spans `x −11..3` of a board running `−11..11`: the unit is **offset**, its own
 `rot_180` image takes the other side, and the two interlock so that each row is about half land. A unit
-authored symmetric about `x = 0` fills **0.774** of its own bounding rectangle, and is complained of by `FR6`
-for the 24-cell frontline that shape produces and by `LN2` for its chain. Both name symptoms; the cause is the
+authored symmetric about `x = 0` fills **0.774** of its own bounding rectangle, and is complained of by `front line width`
+for the 24-cell frontline that shape produces and by `lane length` for its chain. Both name symptoms; the cause is the
 arrangement.
 
 ### The composer's holes are made by arrangement, and nothing marks them
 
 A double-hole hub's two slots and a U wool's notch are the *shape of the pieces*, not a region: no field
-names them and no gate defends them. The predicate to find one before the compile is a void cell with land in
+names them and no gate defends them. The predicate to find one is a void cell with land in
 all four directions within reach — open sea is void with nothing beyond it, and a shape may hang over that.
 
 **A hole is never scenery, and nothing but this sentence defends one.** What the composer encircles is ground
 players go round, and the walls a board hangs on it are drawn to guard exactly that ground; filling it makes
-them guard nothing (the author's ruling). Both ways of filling one store at **200** with `SK13` — a plain add
+them guard nothing (the author's ruling). Both ways of filling one store at **200** with `drawn over a subtract` — a plain add
 draws nothing, an override add fills it — so the complaint is the whole of the defence. Where the void wants
 to change shape, **redraw the subtract** rather than writing an add over it.
 
 ### Three rulings about taking a board over, which are the author's and not a gate's
 
-**A piece taken out for a build zone is the cheapest edit that changes how a board is fought over.** Drop it
-from `pieces`, add a `zones` entry over its rect, and the compiler turns that into the intent's own
-`build.areas`. On a `rot_180` board with one wool a team both sides spawn, turn the same way and run past each
+**Ground taken out for a build area is the cheapest edit that changes how a board is fought over.** Take it
+out of the layout and add a build area over its rectangle (`POST …/intent/pieces`, `{"kind": "buildArea", …}`). On a `rot_180` board with one wool a team both sides spawn, turn the same way and run past each
 other down the lane furthest from their own spawn; taking that lane out means an attacker takes the near lane
 or bridges under fire, and the two teams meet instead of trading.
 
-**A `walls` entry stamps a barrier with no gate, and that barrier is the feature.** Four courses of bedrock
-over the ground either side, two columns deep, along the whole interval two pieces share: a defender builds on
-it and cannot lose it, and four courses is what an attacker bridges. It goes on the approach and not in the
-hub — on the seam between two approach pieces, or on the outer one where the approach meets the board, since
-`PlanValidator` refuses the wool room's own interface.
+**A wall is a barrier with no gate, and that barrier is the feature.** Three courses of bedrock over the highest
+ground it crosses, two columns deep: a defender builds on it and cannot lose it, and its height is what an
+attacker bridges. It goes on the approach and not in the hub, and `wall apart from wool room` complains of one
+on the room itself.
 
 **Never chamfer a corner a build zone or the front line attaches to.** Taking a compiled outline's corner back
 is an ordinary layout edit, but a diagonal on an edge somebody bridges from leaves them a triangle of ground
@@ -345,7 +274,7 @@ nobody can build on. Take the corner off the outer coast, where a coast is only 
 
 ### A contested middle wants a structure, and a structure is one thing's layer per span
 
-The neutral holm both teams bridge to is the piece most worth building on, and a flat island is nothing to
+The neutral holm both teams bridge to is the ground most worth building on, and a flat island is nothing to
 arrive at. What it wants is a **double deck** — four legs at the corners, a floor with three blocks clear
 under it and a roof with four clear between — so the same piece is a height to hold and a room to hide in
 (the author's ruling).
@@ -357,8 +286,8 @@ board is one team's middle.
 
 ### On a composed board the props are searched for, and the search is not the authority
 
-Every piece is ten blocks wide with a road down the middle and void around it, so there is no landscape to
-place by eye — fourteen declines on one board, half of them `DR-SITE — has no ground`. A search over the
+Every arm is ten blocks wide with a road down the middle and void around it, so there is no landscape to
+place by eye — fourteen declines on one board, half of them `prop with no ground`. A search over the
 authored half is instant and answers the truth, and three things decide whether it answers about the board
 you have.
 
@@ -380,9 +309,9 @@ only row left, so the search's silence there is conservatism and not a refusal.
 
 ---
 
-## The compile
+## The layout
 
-What the plan becomes, and what a refinement is keyed onto.
+What a refinement is keyed onto.
 
 ### The compiler groups groups by mirror, not by landmass
 
@@ -402,18 +331,17 @@ it exactly that, at no cost. A shape that belongs somewhere else names its group
 ### `shapePropsById` reaches a compiled shape's geometry, not only its knobs
 
 `tools/README.md` lists the mergeable fields as `relief_scope`, `controls`, `anchor_heights` and
-`height_mode`. The merge is a plain dict update over the compiled shape, so **`vertices` merges too** —
-which is what lets a plan of three rectangles compile to one polygon and that polygon be replaced by a
+`height_mode`. The merge is a plain dict update over the stored shape, so **`vertices` merges too** —
+which is what lets three rectangles that fuse into one polygon be replaced by a
 hand-authored ring with a full handle table. A 24-vertex ring and 24 control entries posted this way draw
-no `RQ3`. Pieces at one `surface` fuse into one shape, so keeping every generating piece at the same
+no `field not read`. Pieces at one `surface` fuse into one shape, so keeping every generating piece at the same
 height is what makes there be exactly one shape to replace.
 
-### `PUT …/sketch` replaces, and `from-plan` merges
+### `PUT …/sketch` replaces
 
-`PUT …/sketch` replaces the blob verbatim and is what an edit loop wants; `from-plan` merges — it carries a stored
-finish and structural height onto the freshly compiled board. A spec-driven build wants neither, because it states
-a whole source every time: `drive.py` stores through `PUT /map/{slug}/source`, which replaces the map at the slug
-outright, and the merge rules never come into it.
+`PUT …/sketch` replaces the blob verbatim and is what an edit loop wants. A spec-driven build states a whole
+source every time instead: `drive.py` stores through `PUT /map/{slug}/source`, which replaces the map at the
+slug outright.
 
 ---
 
@@ -450,7 +378,7 @@ to is privileged; within that set, document order decides nothing.
 
 **So a wall that meets a ramp is drawn in halves, one either side of it.** An end wall drawn as one rectangle
 across the mouth of a ramp is 15 courses where the ramp under it is 7, so the wall wins every column they share
-and the way down ends in solid rock — measured, a three-block plug sealing both mouths, with `SK11` reporting
+and the way down ends in solid rock — measured, a three-block plug sealing both mouths, with `island not reached` reporting
 676 and 294 places of standable ground with no route onto them. The general form: on one layer, anything
 shorter than what crosses it is not in the world there.
 
@@ -463,7 +391,7 @@ either way.
 
 `RasterGroup` resolves the subtract side of a group as a **set of columns to delete**, so the shape's own
 height never enters the calculation — `height: 1` and `height: 40` on one footprint carve the same
-channel. Only the shape's own bounds are checked, and `SK5` complains about a height past the world roof
+channel. Only the shape's own bounds are checked, and `unbuildable height` complains about a height past the world roof
 while carving exactly as before.
 
 Relief moves a surface and a subtract removes it. What puts ground back over a cut is an override add at a
@@ -477,7 +405,7 @@ shapes write any field that **rises** inward from one shared floor with no subtr
 ziggurat, a cone and a solid dome are all that one move.
 
 **A rising floor is right in the world and wrong in the report** (every nested pair is a span the layer had to
-drop: eleven discs as a hollow dome raise **sixteen** `SK9`), and **a falling surface is wrong in the world and
+drop: eleven discs as a hollow dome raise **sixteen** `stacked in one layer`), and **a falling surface is wrong in the world and
 silent** (eleven nested discs as an amphitheatre build a flat plate 22 cells across, with no finding of any
 kind).
 
@@ -496,8 +424,7 @@ A thing keeps its stated top with `"height_mode": "level"` and `"skirt": 0` — 
 top, skirt zero for a sheer face — because an erected shape is applied over ground the modifiers have already
 made. `relief_scope: "hold"` keeps the shape's own column out of the stack. One or the other, never both.
 
-`SK14` names an override add carrying neither, which is what leaves a twenty-seven-course wall level with the
-ground beside it.
+An override add carrying neither leaves a twenty-seven-course wall level with the ground beside it.
 
 ### An override add standing in ground keeps the ground under its floor
 
@@ -686,8 +613,8 @@ whole-ring transform, and it is reachable one point at a time.
 that is the rule that makes one safe, and it is the studio's.
 
 Which way the cut points go is `side`: `out` is the default and is the slight bloat that makes a compiled
-rectangle read as land, `in` keeps the plan's footprint where shapes abut on a measured strait, and `both`
-wanders across the line the plan drew. The side is decided by offering each inserted point both perpendiculars
+rectangle read as land, `in` keeps the drawn footprint where shapes abut on a measured strait, and `both`
+wanders across the drawn line. The side is decided by offering each inserted point both perpendiculars
 and taking the one that lands where it was asked to — right for a ring wound either way and for a concave
 stretch as readily as a convex one, which a shoelace sign is not.
 
@@ -765,7 +692,7 @@ standing at one height. A storey listed after one that stands over it is painted
 A shape the refinement draws naming no layer does not depend on it either: it joins the compiled ground,
 wherever `addLayers` with `"below": true` has put that in the stack.
 
-**`SK20` reports where the list is not in the order the world builds.** The list is what a reader and the
+**`stack out of order` reports where the list is not in the order the world builds.** The list is what a reader and the
 storey strip walk and `base_y` is what the world is built from, so the two disagreeing is worth saying even
 though nothing is lost. A sculpture drawn out of layers has no stacking order to be in, which is what a
 layer's `thing` says.
@@ -773,7 +700,7 @@ layer's `thing` says.
 ### Two layers may share one course and no more
 
 A layer's segment top is `base_y + height` while its built top block is one lower, so two layers whose
-spans meet exactly share one course and build correctly. **One lower than that is `SK10`**, and the slab is
+spans meet exactly share one course and build correctly. **One lower than that is `layers overlap`**, and the slab is
 absorbed exactly where the layer below reaches it. `techniques/stacking-layers` is the worked card — two solid
 spans in one column, and the three ways the air between them is lost.
 
@@ -783,12 +710,12 @@ spans in one column, and the three ways the air between them is lost.
 **A sketch states its things once, in `things`, each an `id` and a `kind`.** The kind is `structure` (a game
 piece stamped or derived), `prop` (a decorative piece with variables that brings its own paint) or
 `schematic` (a fixed body placed by id and only turned). A layer names the thing it is a slice of with
-`thing`; a thing `things` does not state is `SK35` and is read as a schematic.
+`thing`; a thing `things` does not state is `thing not stated` and is read as a schematic.
 
-A layer naming no thing is ground, and every stacking rule is written for ground: `SK10` reads two layers
-whose spans meet as a lost gap and `SK11` reads an overhang as standable ground nothing reaches. Neither is
+A layer naming no thing is ground, and every stacking rule is written for ground: `layers overlap` reads two layers
+whose spans meet as a lost gap and `island not reached` reads an overhang as standable ground nothing reaches. Neither is
 true of a sculpture, and a layer's `thing` is what takes it out of both walks. Measured on one board of
-twenty things, all fourteen `SK11` findings were ground layers — a torus on edge, a hollow sphere and a
+twenty things, all fourteen `island not reached` findings were ground layers — a torus on edge, a hollow sphere and a
 wheel raised none between them.
 
 **`seat: "ground"` is what puts one on the ground, and it reads the ground itself.** A shape on an ordinary
@@ -818,9 +745,9 @@ than a second system: a 32 × 2 × 7 wall written as a `box` compiled to **one l
 same rectangle the hand states. A torus on edge came out two layers and 116 shapes from 1,472 blocks; a
 hollow sphere two thick, two layers and 190 shapes — two runs is what a hollow ball has, whatever its radius.
 
-**What it costs is editability and `SK23`.** A compiled document is rectangles that happen to look like a
+**What it costs is editability and `palette shows only its edge`.** A compiled document is rectangles that happen to look like a
 wheel, where a drawn one is a circle with a radius an author can still drag; and every compiled shape is a
-thin strip, so 217 of one board's 240 `SK23` shapes were the compiled four of twenty panels. A compiled
+thin strip, so 217 of one board's 240 `palette shows only its edge` shapes were the compiled four of twenty panels. A compiled
 thing wants a solid theme or a material, never five buckets. `techniques/sculpture-with-layers` is the
 worked ladder, one shape to a compiled solid.
 
@@ -846,14 +773,14 @@ the surface top, so nothing can be placed under a deck.
 ### A ground ramp meets an upper slab by touching it, and nothing else is needed
 
 **Overlap the two footprints by a column** and the ramp arrives: no join, no shared course, no field to state.
-**`SK11` at the store door is what reports the miss**, and it is silent on the join itself — a ramp that lands
+**`island not reached` at the store door is what reports the miss**, and it is silent on the join itself — a ramp that lands
 one block short reads as standable ground with no route onto it.
 
 
-### Lifting the ground to make room for a storey under it is a plan edit as well as a refinement edit
+### Lifting the ground to make room for a storey under it moves the markers too
 
 `shapePropsByHeight` moves the landmass's **floor** and leaves its surface where it was, which is what makes
-room for a storey underneath. The plan states where the spawns and the goals sit, so moving the refinement alone
+room for a storey underneath. The intent states where the spawns and the goals sit, so moving the refinement alone
 leaves every marker at its old height under ground that has risen — thirteen courses under, on one measured
 board — and the buildability check then reports every placement as over open void.
 
@@ -887,23 +814,16 @@ the whole fix — every prop kind takes the field. `techniques/water` is the wor
 `GroundClaims` is keyed on the layer as well as the cell and each placement is handed one storey's
 view of it, so two props are in each other's way only where they share ground: a building on the
 `deck` layer at y38 and one on `ground` at y18 do not collide, and neither does an oak on a floating
-group and the river under it. `DR-CLAIM` and `DR-ROAD` both read that book, so the standoff to a
+group and the river under it. `ground taken` and `road standoff` both read that book, so the standoff to a
 road is measured against roads on the prop's own storey. Two props on the **same** layer still have
-to be moved apart in plan.
+to be moved apart on the ground.
 
-### A goal states its storey on the plan
+### A goal states its storey in the intent
 
-`DestroyablePlacement` and `CorePlacement` carry `layer` beside `id · piece · at · style · materials ·
-float · name`, and the compile carries it onto every orbit image. A goal naming none resolves against
-`SurfaceTop` — the highest layer — so a monument stated for a hall lands on the deck roofing it, with
-nothing declined:
-
-```python
-{"id": "destroyable-1", "at": [-16, 56], "layer": "under", "style": "pillar-2", "float": 2}
-```
-
-Naming a layer the board has no ground on is a `DR-LAYER` decline for a prop; for a goal it is the
-top surface again. A wool's or a spawn's storey has no plan field yet and is still the intent's.
+An entry of the intent's `destroyables` or `cores` carries `layer`, beside its `anchor` and `float`. A goal
+naming none resolves against the highest layer, so a monument stated for a hall lands on the deck roofing it,
+with nothing declined. Naming a layer the board has no ground on is a `no such layer` decline for a prop; for a
+goal it is the top surface again.
 
 ### A stroke ignores `layer`, so a floor with a roof over it is marked with a shape
 
@@ -940,7 +860,7 @@ meant to lie in the ground must not declare one. `techniques/painting-a-patch` i
 ### A fill pattern is a plane until it states a `rise`, and the studio complains of one without
 
 A sampled field with no vertical period resolves every block of a column alike, so a face of it comes out in
-vertical stripes. **`PT4` complains of a fill or wall pattern that states no `rise`**, and two or three courses
+vertical stripes. **`flat pattern on a face` complains of a fill or wall pattern that states no `rise`**, and two or three courses
 against a `cellSize` of nine or ten is what the committed bodies use. **The criterion
 `surface one course` complains of a surfacing block with a full block over it** — only plants, leaves and snow
 lie on grass. Both are stored and built as stated, so read the complaints before the picture.
@@ -979,7 +899,7 @@ enough. `techniques/theme-buckets` is the worked card, one bucket at a time over
 
 A column is interior only where it has ground on all eight sides, so a wall two cells wide has none: every
 column of it is an edge, the rim and the wall are the only buckets that reach it, and the theme's surface
-stack is nowhere on the thing. `SK23` says so at the store door and names the layer and a coordinate.
+stack is nowhere on the thing. `palette shows only its edge` says so at the store door and names the layer and a coordinate.
 
 Measured side by side on one board: a rectangle stated at ±1 comes out **two** cells wide and every column
 reads chiseled brick over plain — rim, then wall — while a polyline of radius 1.5 beside it comes out
@@ -999,10 +919,10 @@ entry's two.
 
 They are different numbers and they interact: a board flattened at 9 under a stack 9 deep has exactly
 one stack's worth of ground, so a coast rim cut one block into it leaves two blocks standing over the
-void. Raising the plan's surface is what buys the stack room to be a soil profile — turf, dirt,
+void. Raising the ground's surface is what buys the stack room to be a soil profile — turf, dirt,
 gravel, rock — which is what a cliff face is made of when `rim` and `wall` are both off.
 
-### A theme and a house style are snapshots, and `RQ3` does not reach inside them
+### A theme and a house style are snapshots, and `field not read` does not reach inside them
 
 Everywhere else, a field the studio did not read comes back named. A **theme** and a **house style** are
 stored as opaque snapshots, so a misspelled field inside one is dropped in silence and the pattern renders as
@@ -1028,19 +948,18 @@ whose whole idiom *is* storey 0's wall (air over a beam course) — repaint that
 
 A house is placed by hand rather than scattered, so the gates that filter a prop do not filter it.
 
-### A room's building defaults to its piece, and `footprint` separates the two
+### A room's building defaults to its region, and `house` separates the two
 
-The default shell is the piece rect inset one block on every side where the placement says nothing, so
-a **20 × 20** spawn piece stamps an **18 × 18** house — a hall, not a spawn hut. `WoolPlacement.footprint`
-and `SpawnPlacement.footprint` state it instead, as `[x, z, w, h]` in blocks from the piece's minimum
-corner; `WX12` refuses one that reaches outside its piece, and `ST9`'s cap reads the rectangle the export
-actually stamps — the stated one, or the default. So a wide protected apron with a small house on it
-*is* expressible, since the piece is still the protection region and the spawn's own ground.
+The default shell is the room's region inset one block on every side where the room states no house, so
+a **20 × 20** spawn region stamps an **18 × 18** house — a hall, not a spawn hut. `house.wings`
+states it instead, written with `PUT …/intent/pieces/{id}/house`; `room outside its piece` refuses a room that
+reaches outside its ground, and the `room building not too long` cap reads the rectangle the export
+actually stamps — the stated one, or the default.
 
-*Measured: `[3, 3, 12, 8]` on an 18 × 14 piece, and `POST /plan/inspect` answered
-`wool-cage minX -29 minZ 73 maxX -17 maxZ 81` before a map row existed.*
+So a wide protected apron with a small house on it is expressible, since the region is still the protection
+and the spawn's own ground.
 
-Watch the marker parity while shrinking it (`WX3`): a piece of an even number of cells takes a whole
+Watch the marker parity while shrinking it (`marker between grid and block`): a room of an even width takes a whole
 `at`, an odd number takes a half, and mixing them is a complaint.
 
 ### A placed building is capped at 192 blocks of wing, and a storey wall at `clear + 1` courses
@@ -1050,7 +969,7 @@ The cap is on the wing's own length, and a storey's wall is `clear + 1` courses 
 theme without building a world.
 
 
-### `DR-SLOPE` is gated on the building's own height, not on the wall it stands against
+### `site not level` is gated on the building's own height, not on the wall it stands against
 
 A house straddling the rim of a pit eats the wall. The decline fires at a rise of `wallCourses + 2 × roof
 pitch` — 7 for a one-storey shell, 13 for a two-storey one — so **the taller the building, the deeper the
@@ -1064,8 +983,8 @@ the footprint is whole. Check a footprint against the rim it sits on rather than
 
 A wing's rect is inclusive at both ends, so a wing stated the way a rectangle usually is comes out a block
 longer than intended. **Which rectangle is the hall and which the wing follows from the ridges**, not from the
-order they are written: **a roughly square hall ties its ridge `AlongX`, which is `HJ4` waiting to happen.**
-`techniques/a-house-and-its-wings` is the worked card. All five `HJ` rules are
+order they are written: **a roughly square hall ties its ridge `AlongX`, which is `ridges not end to end` waiting to happen.**
+`techniques/a-house-and-its-wings` is the worked card. All five house-joint rules are
 complaints: the house is built with the joint as it was drawn.
 
 
@@ -1085,15 +1004,15 @@ studio does not bind stores at 200, pre-flights **OPEN**, exports at 200, and bu
 the eye scene shows it. Bind both keys of `roomStyles`, or state `null`, before the first build.
 
 Two things name a wrong key. The per-part route refuses an unknown part outright — 400, *"a map binds a shell for
-wool and spawn, and nothing else"* — and the whole-layout write names the key under `RQ3`, because the
-unread walk descends into the type and reports a property it has nowhere to keep. Read the `RQ3`s and a
+wool and spawn, and nothing else"* — and the whole-layout write names the key under `field not read`, because the
+unread walk descends into the type and reports a property it has nowhere to keep. Read those findings and a
 mis-keyed shell cannot reach a world.
 
 ### A house style in a dressing document is not a house style
 
 `roomStyles` takes a bare `HouseStyle`. `dressing.styles` takes a `PropStyle`, which is polymorphic — so the
 same document two keys away needs the discriminator: `{"kind": "house", "shell": <HouseStyle>}`. Without it
-the answer is **`DR-DOC`** naming the recipe and the field, and the same holds for any material inside the
+the answer is **`unreadable field`** naming the recipe and the field, and the same holds for any material inside the
 shell that names no `kind` — a storey `deck` written as a band stack is `shell.storeys[1].deck`.
 
 ---
@@ -1134,7 +1053,7 @@ and its orbit image against everything.
 
 A Bézier edge bulges *outside* the vertex polygon on a convex stretch and *inside* it on a concave one, so
 testing a footprint against the raw vertices rejects good sites and passes bad ones. One house corner sat 1.5
-blocks inside the drawn polygon and 1 block past the built shore, and `DR-SITE` was the first thing to say so.
+blocks inside the drawn polygon and 1 block past the built shore, and `prop with no ground` was the first thing to say so.
 
 Flatten every ring at the rasterizer's own 16 samples per edge before testing anything against it.
 
@@ -1144,7 +1063,7 @@ Both arrive in the dressing read's `declines` array on a 200, and the `severity`
 difference. A **decline** means the prop was never written; a **complaint** means it stands, minus what was
 cut off it. Measured on one board of 124 props: 20 declines and 4 complaints among 24 entries.
 
-**`DR-CUT` is the report that matters for a body.** It carries no `severity`. *"seats clear of what it then reaches into: 62 of its
+**`prop cut off` is the report that matters for a body.** It carries no `severity`. *"seats clear of what it then reaches into: 62 of its
 99 blocks are inside something already standing and were not written, and that cut 0 more off its own
 footing, which stand in the air. 37 block(s) are in the world"* — a rock seated at the foot of a 63° face.
 A prop seats on its **feet** and is then written wherever it meets air, so standing clear of something is not
@@ -1170,7 +1089,7 @@ and **a boulder's standoff is measured from its body**, so its centre owes the s
 `techniques/trees-and-boulders` is the worked card, one ladder per rule.
 
 
-### DR-CLAIM between props is footprint overlap, not a standoff
+### `ground taken` between props is footprint overlap, not a standoff
 
 Two props contest only where their claimed cells overlap: there is no margin between them beyond their own
 footprints. **The pass runs by kind** — fluids, strokes, houses, boulders, trees, flora — and the document's
@@ -1181,13 +1100,13 @@ order is the order only within a kind, so a rock written after an oak is still p
 
 A polyline's points are run through a centripetal Catmull-Rom spline at eight samples a segment before the
 band is offset, so four clicked points become a twenty-five-point centreline and the band is wider of the
-corners than the points suggest. **A building may end a road and never stand across one** (`DR-CROSS`).
+corners than the points suggest. **A building may end a road and never stand across one** (`road cut by a building`).
 `techniques/polylines` is the worked card.
 
 
 ---
 
-### DR-ROAD measures to the cells a stroke claims, and a wide brush is still a road
+### `road standoff` measures to the cells a stroke claims, and a wide brush is still a road
 
 The standoff is measured to the **paved cells**, not to the centreline, so a wide brush is a keep-out as wide
 as itself plus the kind's standoff — three for a tree, two for a boulder. **A `solid` band has a constant edge
@@ -1195,7 +1114,7 @@ and a `rough` one does not**, so a rough brush's keep-out is a range rather than
 `techniques/trees-and-boulders` prices both against a measured ladder.
 
 
-### `DR-STEEP` is a rock's rule and nobody else's, and it complains rather than refusing
+### `boulder on a face` is a rock's rule and nobody else's, and it complains rather than refusing
 
 Only a boulder is asked about the grade it stands on, and the answer is a **complaint**: the rock is in the
 world, leaning. **The angle it compares against is the theme's own cliff band, not a constant**, so the same
@@ -1243,11 +1162,12 @@ ground cannot leak and a destroyable on the ground is trivially covered.
 two gates heard only at the export.
 
 
-### `OB17` refuses at 409 and `OB19` warns at 200
+### A goal in a room is refused at 409, a prop in its clearance is only reported
 
-**`OB17` names which of its three places the goal hit** — over the void outside every build zone, inside a
-spawn's protection, inside a wool room — and refuses the whole export at 409. **`OB19` is a warning at 200** about clearance, so a board
-carrying one exports. Nothing earlier sees either: the board stores clean and compiles clean.
+**`goal outside spawns` and `goal outside wool rooms` refuse a monument or core that overlaps one of those
+rooms.** A goal over the void is judged by `goal beside land`, `goal clear of edge` and `goal over land
+beside`, which are complaints. **`prop in a goal's clearance` is a decline at 200**: the prop is left out and
+the board exports.
 
 
 ### A placement carrying `"stamp": null` voids the whole intent PUT
@@ -1256,45 +1176,25 @@ The call answers **200** with an empty body and stores nothing — not the place
 `maxPlayers`. Omit the field rather than stating it null. It is the only call in the studio that reports
 success for having done nothing.
 
-### `OB19`'s keep-out is bigger than it sounds, and it is the first thing a prop hits
+### The keep-out of `prop in a goal's clearance` is bigger than it sounds, and it is the first thing a prop hits
 
 A **10-block square about the goal's anchor** — 441 cells reaching Chebyshev 10 — tested against a prop's
 footprint **plus its eaves**, and against **every orbit image** of it. It is the first thing a prop near a
 monument hits, and `techniques/objectives-and-clearances` has the ladder that finds its edge.
 
 
-### A compile cannot see a layout `subtract`
+### Cut the holes first, then place the goal
 
-A goal the plan gate passed can be refused at export. A destroyable placed on the centre of a plan piece, with
-a sally port then cut through that piece in the layout, compiles at 200 and exports
-`OB17 — is 1×1 and overhangs the void`. The plan gate judges rectangles; the export gate judges the ground the
-rasterizer built.
-
-**Cut the holes first, then place the goal.**
-
-### A goal's `at` is in blocks, and naming no piece is not what loses its ratio
-
-`DestroyablePlacement.at` and `CorePlacement.at` are described as *"an [x, z] offset in half-blocks"*. They are
-read as **blocks** — from the piece's minimum corner where one is named, and from the symmetry centre where
-none is. Measured against `/plan/inspect`'s `goalDistances`: a goal stating `piece: "fell"` with
-`at: [38, 42]` and the same goal stating no piece with `at: [-22, -62]` both read 49 blocks from their own
-spawn, 159 from the enemy's and a ratio of **3.24**. The same goal at `at: [-44, -124]` — the half-block
-reading, twice as far out — answers `null` to all three, because that position is off the board.
-
-The two readings are a factor of two apart and both answer 200, so the tell is the ratio rather than a
-finding.
-
-**A goal with no piece keeps its ratio perfectly well** — the `null`s in the third row are that position being
-off the board, not the missing piece — so a `null` ratio is a coordinate to check and never a reason to add a
-`piece`.
+A goal placed before a sally port is cut through the ground under it ends up overhanging the void, and nothing
+says so until the built board is judged.
 
 ### The export does not object to a goal underground
 
-`OB17` asks whether a goal stands over void outside every build zone, in a spawn or in a wool room, and its `IsLand` is the
+A goal over the void is judged against the land, which is the
 set of `(x, z)` the rasterizer produced across **every** layer, so a column under a slab is land.
-`EX1` reads the same spans and a cell on two layers answers twice, so an undercroft is a place the
+`everything reached` reads the same spans and a cell on two layers answers twice, so an undercroft is a place the
 walk can stand in. A monument sealed under a concourse exports at 200 as long as something walks to
-it. Where that way in is a ramp without headroom, `SK11` names the places nothing can reach — 3,336 of
+it. Where that way in is a ramp without headroom, `island not reached` names the places nothing can reach — 3,336 of
 them on one measured board.
 
 ### An erected shape raises the build cap twenty blocks above itself
@@ -1309,9 +1209,8 @@ nobody bridges. The same arithmetic means one tall shape hands the whole board a
 
 ### A board whose ground crosses the origin gets a bedrock observer platform in its middle
 
-The compiled intent puts the observer at `(0, observerY, 0)` and `observerY` defaults to `surface + 15` — a
-bedrock pad over the centre of the board. `globals.observerY` is the only control a plan has over it; 55–60
-keeps it out of the way.
+A composed board's intent puts the observer over the centre, a bedrock pad above the middle of the board. State
+`observer` in the intent to move it; a height of 55–60 keeps it out of the way.
 
 ---
 
@@ -1369,7 +1268,7 @@ An `at` outside the world is refused, and the refusal names the range a cut can 
 
 ### `layer` names a sketch layer, and a kind of thing is asked for by its family
 
-`render/debug?layer=under` draws the undercroft and nothing over it. A name the board has no layer for is **422 `RQ4`**, and
+`render/debug?layer=under` draws the undercroft and nothing over it. A name the board has no layer for is **422 `no such subject`**, and
 the refusal lists the ones it carries.
 
 Whether the props landed where they were put is `render/debug?tone=family&only=tree;house`, which works on a stacked board
@@ -1414,12 +1313,12 @@ from a render is the width it plays, which is what decides whether it can be bui
 
 A 200 is not a promise that everything posted survived, and two documents are stored as snapshots no finding reaches inside.
 
-### A field the intent does not carry is a 200 with an `RQ3` beside it
+### A field the intent does not carry is a 200 with a `field not read` beside it
 
-`PUT /map/{slug}/intent` stores what it reads and reports what it did not as `RQ3`, naming the JSON path — so
+`PUT /map/{slug}/intent` stores what it reads and reports what it did not as `field not read`, naming the JSON path — so
 a key the record has no field for costs nothing, changes nothing, and answers 200. A board posted that way
-**stores, pre-flights OPEN and exports a world missing whatever the key was for**, and the `RQ3` line is the
-only report of it. Read the `RQ3`s on every intent write; they are the difference between a field that landed
+**stores, pre-flights OPEN and exports a world missing whatever the key was for**, and that line is the
+only report of it. Read those lines on every intent write; they are the difference between a field that landed
 and a field that was spelled at a version of the studio that no longer exists.
 
 ### A material's `kind` is written first, though it no longer has to be
@@ -1435,6 +1334,6 @@ turns a document that answers 200 into a **400 naming a kind that is right there
 
 `porch.edge: "front"` is a save-request word. On a **snapshot** — `preview-snapshot`, `roomStyles`, a dressing
 `style` — the field is a nullable enum and the word for "the door wall" is **`null`**; `"front"` refuses with
-`RQ1`. Same document, two layers, two vocabularies.
+`unreadable request`. Same document, two layers, two vocabularies.
 
 ---

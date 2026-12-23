@@ -36,7 +36,7 @@ is the same discs with their floors rising too, by the shell's own curvature, so
 the thickness of the shell at that radius. Thirteen circles, one layer, one number changed between the solid
 and the hollow case.
 
-`SK9` names a pair of stacked shapes only where one shape's **floor sits at or above another's top**. Nested
+`stacked in one layer` names a pair of stacked shapes only where one shape's **floor sits at or above another's top**. Nested
 discs sharing a floor say nothing; nested discs whose floors rise by less than the shell is thick say nothing
 either. The rule is aimed at a roof drawn over a floor, and it does not fire on any of this.
 
@@ -65,9 +65,9 @@ libels a board that is exactly symmetric.
 The obvious way to draw a ring is an outer circle minus an inner one. It works, and on a board with anything
 else on it, it is refused.
 
-`SK13` reads a subtract as **the board's negative space** — the void a plan's buffer pieces compile to — and
+`drawn over a subtract` reads a subtract as **the board's negative space** — the void the board is cut by — and
 refuses any add that fills it, *on any layer*. So the deck a roundhouse stands on and the roof over it both
-collide with the subtract that hollowed the roundhouse: eleven `SK13` findings and a 422 from
+collide with the subtract that hollowed the roundhouse: eleven `drawn over a subtract` findings and a 422 from
 the store, on the first attempt at this.
 
 The exemptions are narrow and do not help: an add listed **earlier than the subtract in the same layer's shape
@@ -75,7 +75,7 @@ array** is exempt, and a same-layer override add whose floor is above the subtra
 
 The way through is that **an outline is filled even-odd**. Run the outer ellipse, slit inward, run the inner
 ellipse the other way round and close: a ray into the middle crosses two boundaries and lands outside the
-fill, and the slit's two coincident edges cancel. That is one polygon, no subtract, no `SK13` — and it is what
+fill, and the slit's two coincident edges cancel. That is one polygon, no subtract, no `drawn over a subtract` — and it is what
 every hollow form in `tools/sculpt/props.py` is written with.
 
 Where a hollow needs a floor rather than a hole, the override plane does it: an override-add disc inside the
@@ -83,11 +83,11 @@ wall, one block thick, at the wall's own floor.
 
 **A ring is also what keeps a curved shell out of the findings, and that is measured.** Nested discs whose
 floors rise build a hollow dome correctly and report every nested pair as a lost span: on radius 11, eleven
-discs raise **sixteen** `SK9` where eleven rings covering the same shell raise none. The world is the same
+discs raise **sixteen** `stacked in one layer` where eleven rings covering the same shell raise none. The world is the same
 either way; what the rings buy is a gate that still means something.
 
 **And a field that falls inward is the case nesting gets silently wrong.** Eleven nested discs sized as an
-amphitheatre come out a **flat plate 22 cells across at one height**, with no `SK9`, no `SK10` and no
+amphitheatre come out a **flat plate 22 cells across at one height**, with no `stacked in one layer`, no `layers overlap` and no
 complaint of any kind, because the disc that should keep only its own ring is also the tallest thing over the
 middle. Stated as rings the same eleven tiers build the bowl.
 
@@ -102,8 +102,8 @@ column to layer *n*.
 Within a layer every column then carries at most one run by construction, so the shapes are the rectangle cover
 of each `(material, floor, top)` group — and the groups are disjoint, so nothing contests anything.
 
-Two runs of one column always have air between them, so no pair of layers is ever driven into another and `SK10`
-stays silent. Two shapes on a layer never overlap, so `SK9` stays silent.
+Two runs of one column always have air between them, so no pair of layers is ever driven into another and `layers overlap`
+stays silent. Two shapes on a layer never overlap, so `stacked in one layer` stays silent.
 
 `tools/sculpt/layers.py` is thirty lines of that. What it costs, over seven models:
 
@@ -190,8 +190,8 @@ under it, comes out brick y15–19 over a gap at y14 and grass at y13 — hoveri
 away with no height stated at all comes out brick y12–16 on grass at y11, where the grade beside it tops at
 y13.
 
-**`SK10` and `SK11` come off a thing's layer, and that is measured too.** A board of twenty sculptures raises
-fourteen `SK11` findings and every one of them is a ground layer: a torus on edge, a hollow sphere and a
+**`layers overlap` and `island not reached` come off a thing's layer, and that is measured too.** A board of twenty sculptures raises
+fourteen `island not reached` findings and every one of them is a ground layer: a torus on edge, a hollow sphere and a
 compiled wheel raise none between them, though all three are pure overhang.
 
 **What is left is the editability the drawn half has and the compiled half does not.** A compiled wheel is
@@ -244,19 +244,19 @@ the house stamper already has and emitting into the sketch document instead of i
 
 ![the gatehouse](sculpture/forms/renders/form-gatehouse-front.png)
 
-**A battlement is where `SK9` earns its keep.** State a merlon as `[wall top, wall top + parapet]` and the
+**A battlement is where `stacked in one layer` earns its keep.** State a merlon as `[wall top, wall top + parapet]` and the
 taller add wins those columns *floor included*, so the wall vanishes under every merlon and the battlement
-builds as a picket fence with daylight between the pales. `SK9` names the pair, and the fix is to state each
+builds as a picket fence with daylight between the pales. `stacked in one layer` names the pair, and the fix is to state each
 merlon from the wall's own floor to the merlon's top — then it is simply the taller shape over its columns
 and the wall beneath survives. It is the one place in this whole exercise where the rule that makes sculpture
 possible also bites.
 
 **Seat a prop against the solved ground. — shipped, as `seat: "ground"`.** It asked for a field on the layer
 taking each shape's floor from the ground under it; what landed drops the thing as a unit to the lowest
-ground under its footprint and cuts the terrain to receive it, which removes the whole `SK10` class.
+ground under its footprint and cuts the terrain to receive it, which removes the whole `layers overlap` class.
 
 **Say that a layer is a thing. — shipped, as the layer's `thing`, naming an entry of `things`.** It takes the
-layer out of `SK10`'s pair walk and `SK11`'s reachability walk, and names the thing a stack of
+layer out of the `layers overlap` pair walk and the `island not reached` reachability walk, and names the thing a stack of
 layers is one slice of, which is what seats them together and what a strip would group by.
 
 And one more, which is the largest of the four and the cheapest:
@@ -304,7 +304,7 @@ python3 tools/drive.py specs/archive/opus5-automaton "Automaton" --out /tmp/auto
 ```
 
 The second argument to either gallery is the world directory to export into — `region/`, `level.dat` and
-`map.xml`, the three things a server reads. A gallery states no objective, and `EX2` refuses to export a map
+`map.xml`, the three things a server reads. A gallery states no objective, and `no spawn` refuses to export a map
 no player can enter, so both boards declare one visitor team and a pad at the south edge; that is the whole
 of their intent.
 

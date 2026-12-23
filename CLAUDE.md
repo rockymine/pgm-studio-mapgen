@@ -73,7 +73,7 @@ Six things that are true before the skill loads:
   is accurate: the SDK and MariaDB by apt, the database and its user, `--migrate-only`, then the API. Expect
   it to take a while and do it in a background shell, because a sandboxed foreground one has no network.
 
-- **Do not write a second copy of the system.** A `specs/<slug>/build-spec.py` that generates the plan
+- **Do not write a second copy of the system.** A `specs/<slug>/build-spec.py` that generates the layout
   and the refinement is the authoring work and is expected. A script that reads the *built world* —
   a ground-finder, a section renderer, a walk or clearance check — is not, wherever it lives, including
   a scratch directory. Those reads exist: `column`, `transect`, `slopes`, `walk`, `sketch/dressing`,
@@ -84,7 +84,7 @@ Six things that are true before the skill loads:
   `GET …/editability` apply that. A script that reads `min`/`max` itself draws a region one block too wide on each
   `max` side while every number it prints looks right. Where a read serves blocks and no edge, one function turns a
   block into space and cites this rule.
-- **Finish the ground by its angle, not by its height.** A theme hung on plan pieces or on height bands
+- **Finish the ground by its angle, not by its height.** A theme hung on shapes or on height bands
   paints a board flat from above however much slope is under it. The `slope` band axis is what tells a
   45° hillside from a meadow, `GET …/incline?format=text` is what says where the bands should cut, and the
   `pgm-board` skill carries both with a worked stack. A board finished any other way is the look every
