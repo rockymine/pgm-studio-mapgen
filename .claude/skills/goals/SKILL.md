@@ -27,7 +27,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   half can land a block apart on the two sides.
 - A goal's `name` is plain text with no angle brackets.
 - A core stamps a loot chest under itself. `goal keeps float` can read one block less than the core's `float`, and a
-  higher float does not clear it.
+  higher float does not clear it. Leave the complaint, name it in the run report and keep the check on.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
 - `GET /objectives/vocabulary` lists designs, dyes and options.
 
