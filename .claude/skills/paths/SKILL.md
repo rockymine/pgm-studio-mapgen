@@ -24,7 +24,8 @@ description: Paint paths and roads between places, and keep them walkable, wande
   to a pad, a room floor, a house, a boulder or an object and leaves it whole. A recipe labelled `object`
   is a place at its part named `door`.
 - **A road does not cross water.** The complaint `road stays dry` names the water and the blocks of the road
-  that were not placed on it. Lead the road round a pond, or state a bridge over a river as an object.
+  that were not placed on it. Lead the road round a pond, or state a bridge over a river as a recipe labelled
+  `object`, with a part named `door` at each end for the roads to end at and piers in the water where it needs them.
 - **The void ends a road only where a build zone begins.** A road to any other edge leads nowhere.
 - **An end at the coast is the last block of land.** Put points on block centres (`x + 0.5`): a whole number lies on a
   block's edge, and one image of an end can pass where the other fails.
