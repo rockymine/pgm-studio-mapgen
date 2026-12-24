@@ -9,8 +9,8 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 ## Both teams
 
-- **State the spawn, wools, walls and chests of every team.** The fold fills a team left out in part only, and the
-  export still answers 200.
+- **State one team in full, or every team in full.** A team that states none of a kind gets the image of every piece
+  of that kind. A team that states one keeps only that one.
 - The half turn of a block `b` is `-b-1`, so a stated region's image starts and ends there.
 
 ## Spawns

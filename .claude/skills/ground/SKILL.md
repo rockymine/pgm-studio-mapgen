@@ -13,8 +13,7 @@ from the modifiers and the paint.
 - **One terrain shape, or three or four height zones.** A shape earns its place by stating a height a lane climbs,
   the ground a room sits on, or a footprint the symmetry fans.
 - **A hole is drawn, never terraformed**: shapes ring a gap, or a `subtract` cuts one. A wool board is where holes belong.
-- **A hole stays on one side of the symmetry seam.** Across it, each image of the island fills the half of the hole
-  the other image cut.
+- A hole may cross the symmetry seam: it and its image are cut from both halves.
 - **Plan the terraform right after the arrangement**, and try two or three stacks before settling one.
 - **Level what a player stands on; leave the flanks to hills.** A Level on every area is a table with bumps.
 - **A hill is measured against the lane it stands in.** Make it walkable (8 rise over 16 is) or keep it off the lane.
