@@ -114,6 +114,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/tallow_weirgate` | `tallow-weirgate` | `specs/archive/tallow-weirgate` |
 | `ctw/tanglewold` | `tanglewold` | `specs/archive/tanglewold` |
 | `ctw/tarnstead` | `opus55j-tarnstead` | `specs/opus55j-tarnstead` |
+| `ctw/tenterdown` | `opus56-tenterdown` | `specs/opus56-tenterdown` |
 | `ctw/thornfell` | `opus5-thornfell` | `specs/archive/opus5-thornfell` |
 | `ctw/thornwaite` | `opus5-thornwaite` | `specs/opus5-thornwaite` |
 | `ctw/thrushgate` | `opus5-thrushgate` | `specs/opus5-thrushgate` |
