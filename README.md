@@ -112,7 +112,7 @@ imitating.
 whose marker offsets are in cells where version 2 states them in blocks, and the studio has no route that compiles
 either. Do not file the migration of the plans again.
 
-**A spec with a plan is built from the layout and intent beside it.** 91 of the 101 directly under `specs/` load on
+**A spec with a plan is built from the layout and intent beside it.** 92 of the 108 directly under `specs/` load on
 today's studio, on ground that differs from their worlds (`tools/README.md`). The worlds under `maps/` are what
 those boards are, and the specs in the archive are not expected to load.
 

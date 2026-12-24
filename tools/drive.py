@@ -20,10 +20,10 @@ refinement would otherwise say about it -- `authors` and `created`. <base> is th
 unless --slug says otherwise, the slug the map is stored under.
 
 **A spec written as a plan is built from the layout and intent beside it.** A frozen spec holds
-<base>.plan.json; the studio no longer imports plans, so <base>.layout.json and <base>.intent.json are all such a
-spec is built from. They hold what its refinement states already, so neither its refinement nor its
-`build-spec.py` is read again. They are input like a sketch spec's: the stored result stays in the studio, so
-a second run sends what the first one sent.
+<base>.plan.json, which the studio no longer imports. Its refinement is left out where the layout holds what it
+states already (`holds`), and its `build-spec.py`, which writes the plan and the refinement, is not run. The two
+files are input like a sketch spec's: the stored result stays in the studio, so a second run sends what the first
+one sent.
 
 **The refinement is the studio's own document, and the studio applies it.** It carries everything a drawing
 does not state, keyed onto the layout, and `PUT /map/{slug}/source` applies it onto the layout and intent it
@@ -360,11 +360,17 @@ PRINTED = ("findings", "declines", "preflight", "coverage")
 PICTURE = (1280, 720)
 
 
+def holds(layout, refinement):
+    """Whether the layout holds what the refinement states already, as one does that a run saved the stored result
+    back into: every theme the refinement registers is in it."""
+    return set(refinement.get("themes") or {}) <= set(layout.get("themes") or {})
+
+
 def stated(specdir):
     """What a spec states: `(plan, layout, intent, refinement, places, takeover)`. A sketch spec's layout and intent are its own
     files and its plan is None; a frozen plan spec is built from the layout and intent beside its plan, which
-    hold what its refinement states, so its refinement is None. The refinement, the places and the take-over are
-    None where none is stated."""
+    hold what its refinement states, so its refinement is None (`holds`). The refinement, the places and the
+    take-over are None where none is stated."""
     base = os.path.basename(specdir.rstrip("/"))
 
     def document(suffix):
@@ -375,8 +381,7 @@ def stated(specdir):
             return json.load(handle)
 
     plan = document("plan")
-    refinement = document("refinement") if plan is None else None
-    layout, intent = document("layout"), document("intent")
+    layout, intent, refinement = document("layout"), document("intent"), document("refinement")
     if layout is None or intent is None:
         if plan is not None:
             raise SystemExit(f"{specdir}: a plan spec with no {base}.layout.json and {base}.intent.json beside it; "
@@ -384,6 +389,8 @@ def stated(specdir):
         raise SystemExit(f"{specdir}: needs {base}.layout.json and {base}.intent.json")
     if plan is not None:
         print("== a plan spec, built from the layout and intent beside its plan")
+        if refinement is not None and holds(layout, refinement):
+            refinement = None
     return plan, layout, intent, refinement, document("places"), document("takeover")
 
 
