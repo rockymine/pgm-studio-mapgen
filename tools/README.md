@@ -321,7 +321,7 @@ about a minute. They take a world's `region/` directory, which is what `maps/<mo
 
 `sculpt/` writes sketch documents that hold things which are not terrain, and `render/` takes their picture.
 The account of what they are for and what they found is
-[SCULPTING-WITH-LAYERS.md](../SCULPTING-WITH-LAYERS.md).
+the `made-things` skill.
 
 **Two of these files are the method and the rest are boards that were built once.** `solid.py` and
 `layers.py` are what any made thing goes through, whatever it is: a vocabulary of solids, and the compiler

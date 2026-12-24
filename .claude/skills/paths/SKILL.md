@@ -1,0 +1,44 @@
+---
+name: paths
+description: Paint paths and roads between places, and keep them walkable, wandering and clear. Load before drawing strokes.
+---
+
+# Paths
+
+**A path states where players go.** One that ends nowhere or runs through a building says the board was assembled.
+
+## Decide
+
+- **Draw the routes before the scenery**: spawn door to goal, goal to flank, wool to hub, between places.
+- **Every walk the players make has a path**: spawn to front, to the other side, to every wool room.
+- **A path wanders.** It need not follow the shortest walk: wind it, split it around a feature, cross water on a
+  bridge, take it through a tunnel, fork it to a hut.
+- Ideas per place: a village street with side lanes, a ridge path, a causeway over marsh, stepping stones over a beck.
+
+## State it
+
+- A `stroke` prop: `points`, `radius`, `style`, `pave` (a material), `claimsGround`, `wander` (0 to 8),
+  `wanderLength` (4 to 64, unstated 16).
+- **Solid, three blocks wide, one tone laid a third each** (a `cell`): dirt, coarse dirt and spruce planks on soft
+  ground; gravel, andesite and cobblestone on hard. `worn` and `rough` read as litter.
+- Wander about 3 blocks over a bend of 14, or 2 on a tight lane.
+- A stroke takes five styles; `stones` draws stepping stones. A pave answers only the surface axis, so banding a
+  path takes two strokes. Only `worn` reads `coverage`.
+- A `path` place kind paints a secondary path; a `road` place is laid through the ground.
+
+## Routes
+
+`POST /map/{slug}/sketch/props`, `GET /terrain/stroke-styles`, `GET /map/{slug}/stroke` (walk a stroke),
+`GET /map/{slug}/walk?from=x,z&to=x,z`.
+
+## Checks
+
+`path level across`, `path walked along`, `path over nothing built`, `stroke outside buildings`,
+`road ends at place`, `road standoff` (a tree keeps 3 blocks off paving, a boulder 2), `stroke laps itself`,
+`goal on a path`, `road cut by a building`.
+
+## Watch for
+
+- A wandering path moves the ground it claims: read pre-flight again after adding `wander`.
+- A stroke ignores `layer` and repaints the top of what it crosses. It stops only at `keepClear` and stamped blocks,
+  so mark a covered floor with a shape instead.

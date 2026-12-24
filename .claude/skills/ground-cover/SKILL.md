@@ -1,0 +1,29 @@
+---
+name: ground-cover
+description: Scatter grass, ferns and flowers, and lay snow. Load for flora and snow cover.
+---
+
+# Ground cover
+
+**Cover is one shape and a few shares.** It is the cheapest pass, sampled per cell, and builds the same each time.
+
+## Decide
+
+- **One outline over the whole board**, not many patches: the density field makes the patchiness.
+- **Keep `coverage` and `tallShare` low.** Tall grass hides players, and dense cover hides the slope paint.
+- Put the character in `scale` (small speckles, large meadows) and `flowerShare` (fields of one kind).
+- Snow lies on the ground only, and a cold biome goes with it.
+
+## State it
+
+- A `flora` prop: `points`, `spec` (`coverage`, `scale`, `octaves`, `fernShare`, `flowerShare`, `flowerScale`,
+  `tallShare`, `deadBushShare`, `cactusShare`, `lilyShare`, `mushroomShare`, `cropShare`, `crops`, `ripeness`).
+- Snow: the theme's `snow` with `above`, `depth`, `reach`.
+
+## Routes
+
+`POST /map/{slug}/sketch/props`, `GET /terrain/biomes`.
+
+## Checks
+
+`snow carried`, `snow shallow`, `surface one course` (only plants, leaves and snow lie on grass).

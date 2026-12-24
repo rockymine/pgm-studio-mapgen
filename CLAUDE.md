@@ -1,35 +1,17 @@
 # pgm-studio-mapgen
 
-Maps authored by driving pgm-studio's HTTP API. `AUTHORING-BRIEF.md` is what a board should be;
+Maps authored by driving pgm-studio's HTTP API. The skills under `.claude/skills/` are what a board should be;
 `README.md` is what is here.
 
-**Building a map: read [ORDER-OF-WORK.md](ORDER-OF-WORK.md) first.** One page, the nine decisions a board
-is made of and the order they are made in, with the three that cannot be taken back named at the end.
+**Building, changing or reading a map: invoke the `pgm-board` skill first.** It lists one skill per feature
+(ground, painting, trees, houses, goals and the rest), and `map-idea` is read before a board is drawn. Those
+skills and the API are the whole of what a run needs; there is no reading list.
 
-**Then [WHAT-A-BOARD-IS-MADE-OF.md](WHAT-A-BOARD-IS-MADE-OF.md), once, before the first theme is written.**
-The author's ruling on how a board should look — the paint, the buildings, the ground cover, where made
-ground meets grown. None of it is enforced anywhere, which is the half of authoring every previous run got
-wrong.
+**One thing outside this repository is read too: how a map is played.** `pgm-studio/docs/gameplay/match-flow.md`
+(sections 4, 6 and 10 if the whole is too much) is read off recorded matches, and `approaches.md` beside it is the
+author's law on what an objective needs around it. No endpoint answers what makes a match.
 
-Those two and `AUTHORING-BRIEF.md` are about 12k tokens together and are the whole of this repository that
-is read before the first request. Everything else here is opened at a question, and the brief's §4 says
-which question opens what.
-
-**One thing outside this repository is read too, and it is the half nothing here can derive: how a map is
-played.** `pgm-studio/docs/gameplay/match-flow.md` is the account of it, read off recorded matches — §4, §6
-and §10 if the whole is too much — and `approaches.md` beside it is the author's law on what an objective
-needs around it. No card and no endpoint answers what makes a match, so a board decided without them is
-decided on look alone.
-
-**The technique cards are gone, and the documents that still send you to `techniques/` have not caught up.**
-Most of them were stated in formats the studio no longer reads. Take a field name from `GET /api/openapi/v1.json` and a
-word from `GET /api/glossary` instead.
-
-**Changing, diagnosing or reading a map: invoke the `pgm-board` skill.** It carries the lookup table from
-question to the read that already answers it, and the three moments to stop at. It is distilled from 27 run
-reports and every rule in it cost at least one build, and it is worth having for an authoring run too.
-
-Six things that are true before the skill loads:
+Five things that are true before a skill loads:
 
 - **Which studio a chat drives is the author's decision, stated in the chat.** There are two: the deployed
   studio at pgmstudio.de, and one the session sets up for itself. Both are wanted, because comparing them —
@@ -84,14 +66,6 @@ Six things that are true before the skill loads:
   `GET …/editability` apply that. A script that reads `min`/`max` itself draws a region one block too wide on each
   `max` side while every number it prints looks right. Where a read serves blocks and no edge, one function turns a
   block into space and cites this rule.
-- **Finish the ground by its angle, not by its height.** A theme hung on shapes or on height bands
-  paints a board flat from above however much slope is under it. The `slope` band axis is what tells a
-  45° hillside from a meadow, `GET …/incline?format=text` is what says where the bands should cut, and the
-  `pgm-board` skill carries both with a worked stack. A board finished any other way is the look every
-  report here has complained about.
-- **Read the text before the pictures.** `tools/drive.py` reads the board back in one report after every
-  store, prints its three numbers, and writes every reading to `out/reports/<slug>.txt`. A picture answers
-  *whether* something came out; a number answers *whether it is right*.
 
 ## How an instruction here is written
 
