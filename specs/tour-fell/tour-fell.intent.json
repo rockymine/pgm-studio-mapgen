@@ -70,9 +70,9 @@
  ],
  "observer": {
   "point": {
-   "x": 0.5,
+   "x": 1,
    "y": 0,
-   "z": 0.5
+   "z": 1
   },
   "yaw": 0
  },
@@ -128,9 +128,9 @@
    "seal": false,
    "grounded": false,
    "anchor": {
-    "x": -49.5,
+    "x": -50,
     "y": 0,
-    "z": -29.5
+    "z": -30
    },
    "float": 4,
    "box": null
@@ -180,9 +180,9 @@
    "seal": false,
    "grounded": false,
    "anchor": {
-    "x": -47.5,
+    "x": -48,
     "y": 0,
-    "z": 33.5
+    "z": 34
    },
    "float": 4,
    "box": null

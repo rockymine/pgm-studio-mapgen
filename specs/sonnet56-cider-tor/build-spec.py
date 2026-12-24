@@ -165,7 +165,7 @@ intent = {
     "maxPlayers": 16,
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "spawns": [spawn("red", 0, 1), spawn("blue", 180, -1)],
-    "observer": {"point": {"x": 0.5, "y": 41, "z": 0.5}, "yaw": 0},
+    "observer": {"point": {"x": 1, "y": 41, "z": 1}, "yaw": 0},
     "build": {"maxHeight": 34},
     # All three are stated: the symmetry names a fanned image "East Barrow 2", though it stands west.
     "controlPoints": [point("Middle Press", 0, 2, 8), point("East Barrow", 44, 1, 6), point("West Barrow", -44, 1, 6)],

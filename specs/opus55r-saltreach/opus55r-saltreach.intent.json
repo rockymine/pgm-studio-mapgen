@@ -227,9 +227,9 @@
    "seal": false,
    "grounded": false,
    "anchor": {
-    "x": 25.5,
+    "x": 26,
     "y": 0,
-    "z": -38.5
+    "z": -39
    },
    "float": 4,
    "box": null
@@ -274,9 +274,9 @@
    "owner": "red",
    "name": "Court Core",
    "anchor": {
-    "x": -21.5,
+    "x": -22,
     "y": 0,
-    "z": -36.5
+    "z": -37
    },
    "lava": 3,
    "lavaHeight": 3,

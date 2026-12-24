@@ -105,9 +105,9 @@
    "owner": "red",
    "name": "",
    "anchor": {
-    "x": 4.5,
+    "x": 5,
     "y": 0,
-    "z": 38.5
+    "z": 39
    },
    "lava": 3,
    "lavaHeight": 3,

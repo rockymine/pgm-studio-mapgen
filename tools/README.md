@@ -118,7 +118,7 @@ asks for it alone, off the board as it stands now.
 
 | Reading | Is |
 |---|---|
-| `findings` · `declines` · `preflight` | everything wrong with the stored map, what the dressing declined, and the export's own verdict asked before the export — its log ends `export gate OPEN` or `export gate BLOCKED` |
+| `findings` · `declines` · `preflight` | everything wrong with the stored map, what the dressing declined, and the export's own verdict asked before the export — its log ends `Export is open.` or `Export is blocked, refused by …` with the names of the rules |
 | `coverage` | the reached, decorated and dead shares and every dead patch with its coordinates — the only read that asks whether any journey **goes** somewhere, where every gate asks whether it can |
 | `heightmap` | the ground's height band above the board's lowest surface, one character per `every` blocks, with the houses, the fluids, the spawn points and the goals overprinted |
 | `slopes` | where the ground steps — `.` walked, `:` a block to scramble, `#` a barrier — and the barrier runs named as faces, largest first. A cliff reads as a line of `#`, a ramp as a band of `.` through it |

@@ -233,7 +233,7 @@ intent = {
         {"team": "red", "point": pt(0.5, -84.5, GROUND), "yaw": 0, "protection": [square(0, -85, 6)]},
         {"team": "blue", "point": pt(-0.5, 84.5, GROUND), "yaw": 180, "protection": [square(-1, 84, 6)]},
     ],
-    "observer": {"point": pt(0.5, 0.5, 40), "yaw": 0},
+    "observer": {"point": pt(1, 1, 40), "yaw": 0},
     "build": {"mode": "void", "maxHeight": 32,
               "areas": [{"id": "gorge", "points": [[-40, -24], [40, -24], [40, 24], [-40, 24]]}]},
     "cores": [

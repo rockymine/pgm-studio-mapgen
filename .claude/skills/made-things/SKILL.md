@@ -42,4 +42,4 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 ## Checks
 
 `thing not stated`, `thing id twice`, `unknown thing kind`, `thing inside a building`, `recipe not stated`,
-`symmetry held`, `shape mirrored`, `cloud over ceiling`, `tree off object`.
+`symmetry held`, `shape mirrored`, `goal mirrored`, `cloud over ceiling`, `tree off object`.
