@@ -1056,6 +1056,14 @@ block textures are in the project's `map-wave/<slug>/` folder.
 | `tour-solids` | scorebox + blitz + rage | Opus 5.5 | **A mirror_d2 board made only of solids (boxes, cylinders, a tilted ramp, a sunk glass sphere, a turned monolith) with score boxes, lives, shops and keepers, and team zones.** 46 features. **5 198 walked · 56 scrambled · 564 barrier**, 32.8% dead, export 200 with override. |
 | `tour-arena` | tdm | Opus 5.5 | **An island with no symmetry, a sunk ring, a causeway with sides, an east rise and a schematic well, for the kill score and the build area rules.** 37 features. **6 324 walked · 36 scrambled · 150 barrier**, 52.8% dead, 8 props placed, export 200 with override. |
 
+### Sonnet 5.6 — a capture the flag board from the skills (2026-12-24)
+
+**One board on the session's own studio, to see how far the skills carry a run.** The account is `reports/sonnet56-olive-ford.md`.
+
+| Board | Mode | Author | What it turned out to be |
+|---|---|---|---|
+| `sonnet56-olive-ford` | ctf | Sonnet 5.6 | **A savanna olive grove for capture the flag: a village of three orange-clay cottages behind a river, a flag meadow in front of it, and a void to bridge to the enemy.** Each team island is about 72 × 70. A river 8 wide runs across it with a plank bridge and narrow shore ways at both ends; a three-walled olive press with its own stone floor stands on the east, a knoll on the west, copied olive and willow trees, a cairn by the bridge. Spawn door west, flag post at (-14, -42). 32-block build zone over void the whole width. **9 450 walked · 0 scrambled · 0 barrier**, 29.7% dead, 40 props placed and none declined, export gate OPEN with 7 complaint rules. Own spawn to flag 44 blocks, enemy 129 |
+
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named

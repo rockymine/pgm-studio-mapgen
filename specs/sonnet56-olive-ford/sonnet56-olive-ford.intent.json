@@ -1,0 +1,135 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 9.5,
+    "y": 12,
+    "z": -74.5
+   },
+   "yaw": 90,
+   "protection": [
+    {
+     "points": [
+      [
+       -2,
+       -81
+      ],
+      [
+       16,
+       -81
+      ],
+      [
+       16,
+       -66
+      ],
+      [
+       -2,
+       -66
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        5,
+        -79
+       ],
+       [
+        14,
+        -70
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": 0,
+     "y": 12,
+     "z": -79
+    }
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "team": "red",
+   "name": "Red Flag",
+   "posts": [
+    {
+     "name": "post",
+     "at": {
+      "x": -14,
+      "y": 12,
+      "z": -42
+     },
+     "yaw": 0
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 30,
+   "z": 0
+  },
+  "yaw": 90
+ },
+ "build": {
+  "mode": "void",
+  "areas": [
+   {
+    "id": "crossing",
+    "points": [
+     [
+      -36,
+      -16
+     ],
+     [
+      36,
+      -16
+     ],
+     [
+      36,
+      16
+     ],
+     [
+      -36,
+      16
+     ]
+    ]
+   }
+  ]
+ },
+ "meta": {
+  "name": "Olive Ford"
+ }
+}
