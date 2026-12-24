@@ -14,6 +14,8 @@ from the modifiers and the paint.
   the ground a room sits on, or a footprint the symmetry fans.
 - **A hole is drawn, never terraformed**: shapes ring a gap, or a `subtract` cuts one. A wool board is where holes belong.
 - A hole may cross the symmetry seam: it and its image are cut from both halves.
+- **`hole width` takes the shortest row or column of blocks across the hole**, and asks at least 12. A pointed or slanted
+  end leaves a row one or two blocks long, so draw a hole with square ends.
 - **Plan the terraform right after the arrangement**, and try two or three stacks before settling one.
 - **Level what a player stands on; leave the flanks to hills.** A Level on every area is a table with bumps.
 - **A hill is measured against the lane it stands in.** Make it walkable (8 rise over 16 is) or keep it off the lane.
@@ -23,13 +25,16 @@ from the modifiers and the paint.
 
 ## State it
 
-- Shapes: `add` or `subtract`, with `floor`, `height` (top block at `height - 1`), `theme`.
+- Shapes: `add` or `subtract`, with `floor`, `height` (the column's thickness over `floor`, so the top block is at
+  `floor + height - 1`), `theme`.
 - **The taller add wins a column**, whatever the order. A cut needs `subtract` or an
   override add. A wall across a ramp is drawn in halves.
 - `points` on a `polygon` or `lasso` lays it as a mesh through `[x, z, height]` points, the height a thickness over
   `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`.
-- `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`) stands it at its
-  own height. Never state both.
+- `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`, `drape`) stands it
+  at its own height. Never state both.
+- **A modifier leaves out every shape that states a `height_mode`.** `drape` holds its height over the ground at each
+  cell, so it rides a slope that `raise` cuts flat.
 - `raise` measures from the median ground under the footprint. `skirt` 0 is a sheer face; skirt at or over the lift
   gives walkable risers.
 - Modifiers: `modifiers[]` in list order, each with a `mask`. `op` includes `mound`, `crater`, `level`, `noise`,
@@ -37,7 +42,10 @@ from the modifiers and the paint.
   `off: true` disables one and keeps its numbers. Masks are mirrored unless `mask.mirror` is false.
 - **Each op reads its own numbers, and another's comes back as `field not read`.** A `crater` reads `floor`, `flat`, `slope` and
   `melt`, a `canyon` `depth`, `bed`, `wall` and `ledges`, a `level` `top`, `inner` and `outer`, a `mound` `rise` and
-  `power`.
+  `power`, a `ridge` `rise` and `wander`.
+- **A `level`'s `inner` and `outer` count in units of its mask, not in blocks**: 1 is the rim, an ellipse's radius or half
+  a line's width. `outer: 4` on a mask of radius 8 eases back to the ground 32 blocks out.
+- A `level`'s `top` is one above the top block it lays: `top: 20` builds ground whose top block is y 19.
 
 ## Outlines
 

@@ -26,11 +26,30 @@ judgement; the API gives the contract.
 ## Start
 
 - Which studio the chat drives is the author's call (`CLAUDE.md`). Ask `GET /api/health` before starting one.
+- A studio of your own needs `ASPNETCORE_ENVIRONMENT=Development`, which `./tools/dev.sh` sets; without it every write is
+  refused `401`.
 - `tools/drive.py` stores a `specs/<slug>/` through `PUT /map/{slug}/source` and reads it back; `tools/README.md`.
 - Read `GET /glossary` once at the start. Look a rule up when a finding cites it.
 - **Read what changed**: `GET /notes?status=open`, then `GET /map/{slug}/changes?since=<your last change>&format=text`
   and `…/diff?from=&to=`. A hand edit is the author showing the board, and the next run is refused `409` until you
   take it into `build-spec.py` with `--after <change>`, or `--discard <change>` where the author agreed.
+
+## The smallest source that stores
+
+`PUT /map/{slug}/source` takes `name`, a `layout` and an `intent`, both stated:
+
+```json
+{"name": "min",
+ "layout": {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": [
+   {"id": "g", "type": "rectangle", "operation": "add", "min_x": -20, "max_x": 20, "min_z": 10, "max_z": 40,
+    "floor": 0, "height": 10}]}}]},
+ "intent": {"symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
+   "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}]}}
+```
+
+Team colours are `red`, `blue`, `green`, `yellow`, `aqua`, `gold`, `light purple`, `dark purple`, `dark aqua`, `dark green`,
+`dark red`, `dark blue`, `gray`, `dark gray`, `white` and `black`. A wool colour is a dye, so a team of a two word colour
+needs `color` stated on its wools.
 
 ## Read what an answer says
 
