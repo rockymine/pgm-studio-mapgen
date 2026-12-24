@@ -122,9 +122,9 @@
    "owner": "red",
    "name": "Red Core",
    "anchor": {
-    "x": -39.5,
+    "x": -40,
     "y": 0,
-    "z": -65.5
+    "z": -66
    },
    "lava": 3,
    "lavaHeight": 3,

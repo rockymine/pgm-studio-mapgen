@@ -162,9 +162,9 @@
    "seal": false,
    "grounded": false,
    "anchor": {
-    "x": 4.5,
+    "x": 5,
     "y": 0,
-    "z": 47.5
+    "z": 48
    },
    "float": 4,
    "box": null

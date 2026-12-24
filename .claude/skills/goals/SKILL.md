@@ -23,8 +23,10 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - Intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes`, `shops`.
   Each names its `layer` where ground is stacked; unnamed takes the top.
 - A goal's base is the standing level plus `float`; 0 is no goal. `leak` is what happens when a core breaks.
-- **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. Anchors ending in a
-  half can land a block apart on the two sides.
+- **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
+  names the block it lies in, so `-34.5` is block `-35`.
+- **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
+  own half turn where the middle of the map is a block edge: give it an even size and an anchor one block before the edge.
 - A goal's `name` is plain text with no angle brackets.
 - A core stamps a loot chest under itself. `goal keeps float` can read one block less than the core's `float`, and a
   higher float does not clear it. Leave the complaint, name it in the run report and keep the check on.

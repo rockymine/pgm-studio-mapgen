@@ -122,9 +122,9 @@
    "owner": "red",
    "name": "Ring Core",
    "anchor": {
-    "x": -43.5,
+    "x": -44,
     "y": 0,
-    "z": -26.5
+    "z": -27
    },
    "lava": 3,
    "lavaHeight": 3,
@@ -170,9 +170,9 @@
    "owner": "red",
    "name": "Dome Core",
    "anchor": {
-    "x": -43.5,
+    "x": -44,
     "y": 0,
-    "z": 27.5
+    "z": 28
    },
    "lava": 3,
    "lavaHeight": 3,

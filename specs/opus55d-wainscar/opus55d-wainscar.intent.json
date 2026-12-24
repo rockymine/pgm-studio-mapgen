@@ -105,9 +105,9 @@
    "owner": "red",
    "name": "Pan Core",
    "anchor": {
-    "x": -45.5,
+    "x": -46,
     "y": 0,
-    "z": -17.5
+    "z": -18
    },
    "lava": 3,
    "lavaHeight": 3,
@@ -153,9 +153,9 @@
    "owner": "red",
    "name": "Terrace Core",
    "anchor": {
-    "x": -48.5,
+    "x": -49,
     "y": 0,
-    "z": 30.5
+    "z": 31
    },
    "lava": 3,
    "lavaHeight": 3,
