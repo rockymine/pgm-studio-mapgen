@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -705,7 +703,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 10,
       "anchor_heights": null,
       "floor": null,
@@ -769,7 +766,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 10,
       "anchor_heights": null,
       "floor": null,
@@ -802,7 +798,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 10,
       "anchor_heights": null,
       "floor": null,
@@ -886,7 +881,7 @@
       "height": 12,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -13,
@@ -948,7 +943,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -8,
@@ -1004,7 +999,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "radius": 1,
       "stroke_edge": "solid",
       "vertices": [
@@ -1056,7 +1051,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "radius": 1,
       "stroke_edge": "solid",
       "vertices": [
@@ -1518,7 +1513,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1579,7 +1574,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -1620,7 +1615,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1679,7 +1674,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1731,7 +1726,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1739,7 +1734,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1800,7 +1795,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -1841,7 +1836,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1908,7 +1903,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -5175,7 +5170,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -5236,7 +5231,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 1,
@@ -5277,7 +5272,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 3,
@@ -5344,7 +5339,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -5567,178 +5562,12 @@
   "id": 35
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 10,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1,
-    "scale": 19,
-    "seed": 21
-   },
-   "marks": [
-    {
-     "id": "staithe-bench",
-     "kind": "area",
-     "h": 12,
-     "ring": [
-      [
-       -16,
-       84
-      ],
-      [
-       6,
-       83
-      ],
-      [
-       7,
-       120
-      ],
-      [
-       -16,
-       120
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "dune",
-     "amount": 7,
-     "crown": 6,
-     "falloff": 10,
-     "roughness": 3,
-     "seed": 22,
-     "ring": [
-      [
-       18,
-       58
-      ],
-      [
-       34,
-       56
-      ],
-      [
-       48,
-       60
-      ],
-      [
-       48,
-       84
-      ],
-      [
-       33,
-       89
-      ],
-      [
-       18,
-       86
-      ]
-     ],
-     "amounts": [
-      6,
-      7,
-      7,
-      6,
-      7,
-      6
-     ]
-    },
-    {
-     "id": "bank",
-     "amount": 4,
-     "crown": 3,
-     "falloff": 7,
-     "roughness": 2,
-     "seed": 23,
-     "ring": [
-      [
-       -36,
-       60
-      ],
-      [
-       -20,
-       58
-      ],
-      [
-       -18,
-       72
-      ],
-      [
-       -34,
-       76
-      ]
-     ],
-     "amounts": [
-      4,
-      4,
-      3,
-      4
-     ]
-    }
-   ]
-  },
-  "neutral": {
-   "base": 11,
-   "reach": 5,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0,
-    "scale": 8,
-    "seed": 24
-   },
-   "marks": [
-    {
-     "id": "skear-w",
-     "kind": "area",
-     "h": 11,
-     "ring": [
-      [
-       -25,
-       -5
-      ],
-      [
-       -10,
-       -5
-      ],
-      [
-       -10,
-       5
-      ],
-      [
-       -25,
-       5
-      ]
-     ]
-    },
-    {
-     "id": "skear-e",
-     "kind": "area",
-     "h": 11,
-     "ring": [
-      [
-       10,
-       -5
-      ],
-      [
-       25,
-       -5
-      ],
-      [
-       25,
-       5
-      ],
-      [
-       10,
-       5
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-staithe-bench", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-16, 84], [6, 83], [7, 120], [-16, 120]]}], "mirror": true}, "top": 12},
+  {"id": "team-dune", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[18, 58], [34, 56], [48, 60], [48, 84], [33, 89], [18, 86]]}], "mirror": true}, "rise": 6.5, "soft": 0.35, "power": 4, "seed": 22},
+  {"id": "team-bank", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-36, 60], [-20, 58], [-18, 72], [-34, 76]]}], "mirror": true}, "rise": 3.75, "soft": 0.35, "power": 4, "seed": 23},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 19, "octaves": 2, "rise": 1}], "seed": 21},
+  {"id": "neutral-skear-w", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-25, -5], [-10, -5], [-10, 5], [-25, 5]]}], "mirror": false}, "top": 11},
+  {"id": "neutral-skear-e", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[10, -5], [25, -5], [25, 5], [10, 5]]}], "mirror": false}, "top": 11}
+ ]
 }

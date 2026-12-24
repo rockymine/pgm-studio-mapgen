@@ -32,9 +32,8 @@
    ],
    "yaw": 270,
    "doors": [
-    "east"
+    {"edge": "east"}
    ],
-   "footprint": null,
    "iron": []
   },
   {
@@ -56,9 +55,8 @@
    ],
    "yaw": 90,
    "doors": [
-    "west"
+    {"edge": "west"}
    ],
-   "footprint": null,
    "iron": []
   }
  ],

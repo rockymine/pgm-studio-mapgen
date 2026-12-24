@@ -32,10 +32,9 @@
    ],
    "yaw": 180,
    "doors": [
-    "north",
-    "west"
+    {"edge": "north"},
+    {"edge": "west"}
    ],
-   "footprint": null,
    "iron": []
   },
   {
@@ -57,10 +56,9 @@
    ],
    "yaw": 0,
    "doors": [
-    "south",
-    "east"
+    {"edge": "south"},
+    {"edge": "east"}
    ],
-   "footprint": null,
    "iron": []
   }
  ],
@@ -102,26 +100,10 @@
     "z": 22
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 36,
-     "minZ": 16,
-     "maxX": 36,
-     "maxZ": 28
-    },
-    {
-     "minX": 36,
-     "minZ": 28,
-     "maxX": 48,
-     "maxZ": 28
-    },
-    {
-     "minX": 36,
-     "minZ": 16,
-     "maxX": 48,
-     "maxZ": 16
-    }
+   "doors": [
+    {"edge": "west", "x": 36, "z": 22},
+    {"edge": "south", "x": 42, "z": 28},
+    {"edge": "north", "x": 42, "z": 16}
    ]
   },
   {
@@ -143,26 +125,10 @@
     "z": 22
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -32,
-     "minZ": 16,
-     "maxX": -32,
-     "maxZ": 28
-    },
-    {
-     "minX": -48,
-     "minZ": 28,
-     "maxX": -32,
-     "maxZ": 28
-    },
-    {
-     "minX": -48,
-     "minZ": 16,
-     "maxX": -32,
-     "maxZ": 16
-    }
+   "doors": [
+    {"edge": "east", "x": -32, "z": 22},
+    {"edge": "south", "x": -40, "z": 28},
+    {"edge": "north", "x": -40, "z": 16}
    ]
   },
   {
@@ -184,26 +150,10 @@
     "z": -22
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -36,
-     "minZ": -28,
-     "maxX": -36,
-     "maxZ": -16
-    },
-    {
-     "minX": -48,
-     "minZ": -28,
-     "maxX": -36,
-     "maxZ": -28
-    },
-    {
-     "minX": -48,
-     "minZ": -16,
-     "maxX": -36,
-     "maxZ": -16
-    }
+   "doors": [
+    {"edge": "east", "x": -36, "z": -22},
+    {"edge": "north", "x": -42, "z": -28},
+    {"edge": "south", "x": -42, "z": -16}
    ]
   },
   {
@@ -225,26 +175,10 @@
     "z": -22
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 32,
-     "minZ": -28,
-     "maxX": 32,
-     "maxZ": -16
-    },
-    {
-     "minX": 32,
-     "minZ": -28,
-     "maxX": 48,
-     "maxZ": -28
-    },
-    {
-     "minX": 32,
-     "minZ": -16,
-     "maxX": 48,
-     "maxZ": -16
-    }
+   "doors": [
+    {"edge": "west", "x": 32, "z": -22},
+    {"edge": "north", "x": 40, "z": -28},
+    {"edge": "south", "x": 40, "z": -16}
    ]
   }
  ],
@@ -274,7 +208,6 @@
   "2": "red"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": 36,

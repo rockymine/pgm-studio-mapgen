@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -484,7 +482,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 15,
       "anchor_heights": null,
       "floor": null,
@@ -610,7 +607,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 12,
       "anchor_heights": null,
       "floor": null,
@@ -674,7 +670,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 12,
       "anchor_heights": null,
       "floor": null,
@@ -893,14 +888,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -958,7 +953,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1012,7 +1007,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1097,7 +1092,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1172,7 +1167,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 4
    },
@@ -1229,7 +1224,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1281,7 +1276,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1329,7 +1324,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1347,7 +1342,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1422,7 +1417,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 4
    },
@@ -1479,7 +1474,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1531,7 +1526,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1583,7 +1578,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1631,7 +1626,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -5128,112 +5123,10 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 12,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0.7,
-    "scale": 10,
-    "seed": 5
-   },
-   "marks": [
-    {
-     "id": "terrace",
-     "kind": "area",
-     "h": 15,
-     "bevel": 4,
-     "ring": [
-      [
-       -17,
-       45
-      ],
-      [
-       17,
-       45
-      ],
-      [
-       17,
-       57
-      ],
-      [
-       12,
-       62
-      ],
-      [
-       12,
-       72
-      ],
-      [
-       -2,
-       72
-      ],
-      [
-       -2,
-       62
-      ],
-      [
-       -17,
-       57
-      ]
-     ]
-    },
-    {
-     "id": "west-lea",
-     "kind": "area",
-     "h": 12,
-     "bevel": 3,
-     "ring": [
-      [
-       -46,
-       43
-      ],
-      [
-       -18,
-       43
-      ],
-      [
-       -18,
-       57
-      ],
-      [
-       -30,
-       61
-      ],
-      [
-       -46,
-       57
-      ]
-     ]
-    },
-    {
-     "id": "front",
-     "kind": "area",
-     "h": 9,
-     "bevel": 3,
-     "ring": [
-      [
-       -17,
-       12
-      ],
-      [
-       17,
-       12
-      ],
-      [
-       17,
-       26
-      ],
-      [
-       -17,
-       26
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-terrace", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-17, 45], [17, 45], [17, 57], [12, 62], [12, 72], [-2, 72], [-2, 62], [-17, 57]]}], "mirror": true}, "top": 15},
+  {"id": "team-west-lea", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-46, 43], [-18, 43], [-18, 57], [-30, 61], [-46, 57]]}], "mirror": true}, "top": 12},
+  {"id": "team-front", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-17, 12], [17, 12], [17, 26], [-17, 26]]}], "mirror": true}, "top": 9},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 10, "octaves": 2, "rise": 0.7}], "seed": 5}
+ ]
 }

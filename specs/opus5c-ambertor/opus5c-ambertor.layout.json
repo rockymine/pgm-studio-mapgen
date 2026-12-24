@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -132,7 +130,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 19,
       "anchor_heights": null,
       "floor": null,
@@ -621,8 +618,6 @@
    "id": "field-wall",
    "name": "the drystone wall",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "fell",
    "layout": {
     "shapes": [
      {
@@ -684,7 +679,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "fell"
   }
  ],
  "themes": {
@@ -761,7 +757,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 20,
@@ -769,7 +765,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -797,7 +793,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -845,7 +841,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 3,
@@ -957,7 +953,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1068,7 +1064,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1129,7 +1125,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1186,7 +1182,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1252,7 +1248,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -1301,7 +1297,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1319,7 +1315,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1376,7 +1372,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1442,7 +1438,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -1491,7 +1487,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -5362,7 +5358,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -5423,7 +5419,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -5489,7 +5485,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -5538,7 +5534,7 @@
        "fillBlock": 126,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -5905,339 +5901,14 @@
   "id": 35
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "landform": "hills",
-   "grain": {
-    "amplitude": 1.4,
-    "scale": 21,
-    "seed": 5301
-   },
-   "marks": [
-    {
-     "id": "strand",
-     "kind": "area",
-     "h": 9,
-     "bevel": 2,
-     "ring": [
-      [
-       -25.29,
-       15.23
-      ],
-      [
-       -10.67,
-       16.31
-      ],
-      [
-       -0.01,
-       16.34
-      ],
-      [
-       12.91,
-       13.52
-      ],
-      [
-       24.75,
-       13.31
-      ],
-      [
-       27.54,
-       19.66
-      ],
-      [
-       26.43,
-       21.91
-      ],
-      [
-       27.15,
-       29.68
-      ],
-      [
-       25.62,
-       33.54
-      ],
-      [
-       11.97,
-       31.55
-      ],
-      [
-       0.5,
-       33.53
-      ],
-      [
-       -11.82,
-       30.63
-      ],
-      [
-       -26.4,
-       30.05
-      ],
-      [
-       -25.95,
-       26.12
-      ],
-      [
-       -27.63,
-       22.69
-      ],
-      [
-       -24.96,
-       17.6
-      ]
-     ]
-    },
-    {
-     "id": "pan",
-     "kind": "area",
-     "h": 14,
-     "bevel": 4,
-     "ring": [
-      [
-       34.63,
-       62.0
-      ],
-      [
-       27.98,
-       70.39
-      ],
-      [
-       23.89,
-       79.23
-      ],
-      [
-       14.58,
-       83.25
-      ],
-      [
-       4.13,
-       82.75
-      ],
-      [
-       -4.44,
-       76.56
-      ],
-      [
-       -5.79,
-       66.39
-      ],
-      [
-       -4.24,
-       58.0
-      ],
-      [
-       -2.91,
-       48.79
-      ],
-      [
-       4.18,
-       41.37
-      ],
-      [
-       14.55,
-       41.04
-      ],
-      [
-       24.81,
-       43.45
-      ],
-      [
-       31.21,
-       51.92
-      ]
-     ]
-    },
-    {
-     "id": "garth-apron",
-     "kind": "area",
-     "h": 19,
-     "bevel": 4,
-     "ring": [
-      [
-       -24.43,
-       91.32
-      ],
-      [
-       -12.16,
-       89.44
-      ],
-      [
-       -2.25,
-       90.11
-      ],
-      [
-       8.99,
-       91.39
-      ],
-      [
-       23.14,
-       88.27
-      ],
-      [
-       21.86,
-       99.02
-      ],
-      [
-       23.7,
-       106.01
-      ],
-      [
-       19.99,
-       109.66
-      ],
-      [
-       21.34,
-       119.0
-      ],
-      [
-       9.74,
-       115.98
-      ],
-      [
-       0.53,
-       119.38
-      ],
-      [
-       -11.51,
-       116.81
-      ],
-      [
-       -23.55,
-       120.02
-      ],
-      [
-       -23.05,
-       112.59
-      ],
-      [
-       -22.42,
-       102.76
-      ],
-      [
-       -19.55,
-       96.9
-      ]
-     ]
-    },
-    {
-     "id": "ramp-spawn",
-     "kind": "line",
-     "width": 6,
-     "points": [
-      [
-       -2,
-       91
-      ],
-      [
-       -2,
-       77
-      ]
-     ],
-     "h": [
-      19,
-      9
-     ],
-     "tread": 2
-    },
-    {
-     "id": "ramp-west",
-     "kind": "line",
-     "width": 6,
-     "points": [
-      [
-       -16,
-       91
-      ],
-      [
-       -16,
-       77
-      ]
-     ],
-     "h": [
-      19,
-      9
-     ],
-     "tread": 2
-    },
-    {
-     "id": "ramp-east",
-     "kind": "line",
-     "width": 6,
-     "points": [
-      [
-       14,
-       91
-      ],
-      [
-       14,
-       77
-      ]
-     ],
-     "h": [
-      19,
-      9
-     ],
-     "tread": 2
-    }
-   ],
-   "pushes": [
-    {
-     "id": "tor",
-     "ring": [
-      [
-       -1.97,
-       48.0
-      ],
-      [
-       -2.47,
-       54.13
-      ],
-      [
-       -7.89,
-       57.0
-      ],
-      [
-       -13.19,
-       56.29
-      ],
-      [
-       -17.9,
-       54.81
-      ],
-      [
-       -22.53,
-       51.09
-      ],
-      [
-       -21.85,
-       45.11
-      ],
-      [
-       -17.97,
-       41.12
-      ],
-      [
-       -13.5,
-       37.57
-      ],
-      [
-       -8.15,
-       39.58
-      ],
-      [
-       -4.83,
-       43.39
-      ]
-     ],
-     "amount": 16,
-     "falloff": 10,
-     "crown": 9,
-     "roughness": 0,
-     "seed": 5322
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-strand", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-25.29, 15.23], [-10.67, 16.31], [-0.01, 16.34], [12.91, 13.52], [24.75, 13.31], [27.54, 19.66], [26.43, 21.91], [27.15, 29.68], [25.62, 33.54], [11.97, 31.55], [0.5, 33.53], [-11.82, 30.63], [-26.4, 30.05], [-25.95, 26.12], [-27.63, 22.69], [-24.96, 17.6]]}], "mirror": true}, "top": 9},
+  {"id": "team-pan", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[34.63, 62], [27.98, 70.39], [23.89, 79.23], [14.58, 83.25], [4.13, 82.75], [-4.44, 76.56], [-5.79, 66.39], [-4.24, 58], [-2.91, 48.79], [4.18, 41.37], [14.55, 41.04], [24.81, 43.45], [31.21, 51.92]]}], "mirror": true}, "top": 14},
+  {"id": "team-garth-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-24.43, 91.32], [-12.16, 89.44], [-2.25, 90.11], [8.99, 91.39], [23.14, 88.27], [21.86, 99.02], [23.7, 106.01], [19.99, 109.66], [21.34, 119], [9.74, 115.98], [0.53, 119.38], [-11.51, 116.81], [-23.55, 120.02], [-23.05, 112.59], [-22.42, 102.76], [-19.55, 96.9]]}], "mirror": true}, "top": 19},
+  {"id": "team-tor", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-1.97, 48], [-2.47, 54.13], [-7.89, 57], [-13.19, 56.29], [-17.9, 54.81], [-22.53, 51.09], [-21.85, 45.11], [-17.97, 41.12], [-13.5, 37.57], [-8.15, 39.58], [-4.83, 43.39]]}], "mirror": true}, "rise": 16, "soft": 0.35, "power": 4, "seed": 5322},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 21, "octaves": 2, "rise": 1.4}], "seed": 5301}
+ ],
+ "things": [
+  {"id": "fell", "kind": "schematic"}
+ ]
 }

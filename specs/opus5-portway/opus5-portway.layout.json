@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -189,7 +187,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 16,
       "anchor_heights": null,
       "floor": null,
@@ -253,7 +251,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 16,
       "anchor_heights": null,
       "floor": null,
@@ -386,7 +384,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -417,7 +415,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 12,
       "anchor_heights": null,
       "floor": null,
@@ -481,7 +478,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 12,
       "anchor_heights": null,
       "floor": null,
@@ -517,7 +513,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 12,
       "anchor_heights": null,
       "floor": null,
@@ -788,8 +783,6 @@
    "id": "gate-w",
    "name": "gate west tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -1353,14 +1346,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-w-crown",
    "name": "gate west tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -2243,14 +2235,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-e",
    "name": "gate east tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -2814,14 +2805,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-e-crown",
    "name": "gate east tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -3704,14 +3694,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-gate",
    "name": "gate gate",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -4087,14 +4076,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-parapet",
    "name": "gate gate parapet",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -4404,14 +4392,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-w-wall",
    "name": "gate west wall",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -4589,14 +4576,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "gate-e-wall",
    "name": "gate east wall",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -4774,14 +4760,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "bat-west",
    "name": "Battlement bat-west",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -5025,14 +5010,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "bat-east",
    "name": "Battlement bat-east",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -5276,14 +5260,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "cheek-west",
    "name": "Battlement cheek-west",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -5461,14 +5444,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "cheek-east",
    "name": "Battlement cheek-east",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -5646,14 +5628,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "tower-west",
    "name": "West bastion tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -6217,14 +6198,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "tower-west-crown",
    "name": "West bastion tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -6846,14 +6826,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "tower-east",
    "name": "East bastion tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -7417,14 +7396,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "tower-east-crown",
    "name": "East bastion tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -8046,14 +8024,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "beacon",
    "name": "The beacon",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -8617,14 +8594,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   },
   {
    "id": "beacon-crown",
    "name": "The beacon crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "portway",
    "layout": {
     "shapes": [
      {
@@ -9333,7 +9309,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portway"
   }
  ],
  "themes": {
@@ -9360,7 +9337,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 14,
@@ -9807,7 +9784,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 2
     },
@@ -9876,7 +9853,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -9919,7 +9896,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -9972,7 +9949,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 3
      },
@@ -10021,7 +9998,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -10039,7 +10016,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -10124,7 +10101,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -10326,7 +10303,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -10404,7 +10381,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -10442,7 +10419,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -10468,176 +10445,18 @@
   "id": 37
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 12,
-   "step": 1,
-   "reach": 16,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 2,
-    "scale": 17,
-    "seed": 11
-   },
-   "marks": [
-    {
-     "id": "gate-flat",
-     "kind": "area",
-     "h": 12,
-     "ring": [
-      [
-       -23,
-       31
-      ],
-      [
-       -10,
-       30
-      ],
-      [
-       6,
-       31
-      ],
-      [
-       21,
-       31
-      ],
-      [
-       26,
-       37
-      ],
-      [
-       25,
-       46
-      ],
-      [
-       12,
-       48
-      ],
-      [
-       -2,
-       47
-      ],
-      [
-       -15,
-       48
-      ],
-      [
-       -23,
-       42
-      ]
-     ]
-    },
-    {
-     "id": "dell",
-     "kind": "point",
-     "at": [
-      -13,
-      57
-     ],
-     "r": 6,
-     "h": 10,
-     "tread": 4
-    },
-    {
-     "id": "knap",
-     "kind": "point",
-     "at": [
-      18,
-      62
-     ],
-     "r": 5,
-     "h": 14,
-     "tread": 3
-    },
-    {
-     "id": "brae-west",
-     "kind": "point",
-     "at": [
-      -43,
-      47
-     ],
-     "r": 4,
-     "h": 15,
-     "tread": 3
-    },
-    {
-     "id": "sike-west",
-     "kind": "point",
-     "at": [
-      -24,
-      63
-     ],
-     "r": 4,
-     "h": 10,
-     "tread": 3
-    },
-    {
-     "id": "brae-east",
-     "kind": "point",
-     "at": [
-      47,
-      37
-     ],
-     "r": 4,
-     "h": 15,
-     "tread": 3
-    },
-    {
-     "id": "sike-east",
-     "kind": "point",
-     "at": [
-      28,
-      56
-     ],
-     "r": 4,
-     "h": 10,
-     "tread": 3
-    }
-   ],
-   "pushes": [
-    {
-     "id": "rigg",
-     "ring": [
-      [
-       -1.0,
-       63.0
-      ],
-      [
-       -3.8,
-       67.2
-      ],
-      [
-       -8.0,
-       70.0
-      ],
-      [
-       -11.5,
-       66.5
-      ],
-      [
-       -15.0,
-       63.0
-      ],
-      [
-       -12.2,
-       58.8
-      ],
-      [
-       -8.0,
-       56.0
-      ],
-      [
-       -4.5,
-       59.5
-      ]
-     ],
-     "amount": 3,
-     "falloff": 6,
-     "crown": 3,
-     "roughness": 1.2,
-     "seed": 7
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-gate-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-23, 31], [-10, 30], [6, 31], [21, 31], [26, 37], [25, 46], [12, 48], [-2, 47], [-15, 48], [-23, 42]]}], "mirror": true}, "top": 12},
+  {"id": "team-dell", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-13, 57], "rx": 6, "rz": 6}], "mirror": true}, "top": 10},
+  {"id": "team-knap", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [18, 62], "rx": 5, "rz": 5}], "mirror": true}, "top": 14},
+  {"id": "team-brae-west", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-43, 47], "rx": 4, "rz": 4}], "mirror": true}, "top": 15},
+  {"id": "team-sike-west", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-24, 63], "rx": 4, "rz": 4}], "mirror": true}, "top": 10},
+  {"id": "team-brae-east", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [47, 37], "rx": 4, "rz": 4}], "mirror": true}, "top": 15},
+  {"id": "team-sike-east", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [28, 56], "rx": 4, "rz": 4}], "mirror": true}, "top": 10},
+  {"id": "team-rigg", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-1, 63], [-3.8, 67.2], [-8, 70], [-11.5, 66.5], [-15, 63], [-12.2, 58.8], [-8, 56], [-4.5, 59.5]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 7},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 17, "octaves": 2, "rise": 2}], "seed": 11}
+ ],
+ "things": [
+  {"id": "portway", "kind": "schematic"}
+ ]
 }

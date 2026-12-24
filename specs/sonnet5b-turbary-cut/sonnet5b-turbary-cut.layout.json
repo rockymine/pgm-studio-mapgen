@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -100,7 +98,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 8,
       "anchor_heights": null,
       "floor": null,
@@ -246,7 +243,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 20,
@@ -254,7 +251,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -282,7 +279,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -310,7 +307,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -365,7 +362,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -434,7 +431,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -472,7 +469,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -631,65 +628,8 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 8,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "cutting",
-     "kind": "area",
-     "h": 2,
-     "bevel": 5,
-     "ring": [
-      [
-       -78,
-       -30
-      ],
-      [
-       -64,
-       -30
-      ],
-      [
-       -64,
-       -13
-      ],
-      [
-       -78,
-       -13
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "turbary",
-     "ring": [
-      [
-       -80,
-       12
-      ],
-      [
-       -55,
-       12
-      ],
-      [
-       -55,
-       30
-      ],
-      [
-       -80,
-       30
-      ]
-     ],
-     "amount": 4,
-     "falloff": 12,
-     "crown": 0,
-     "roughness": 3,
-     "seed": 13
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-cutting", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-78, -30], [-64, -30], [-64, -13], [-78, -13]]}], "mirror": true}, "top": 2},
+  {"id": "team-turbary", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-80, 12], [-55, 12], [-55, 30], [-80, 30]]}], "mirror": true}, "rise": 4, "soft": 0.35, "power": 4, "seed": 13}
+ ]
 }

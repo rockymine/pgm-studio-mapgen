@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -205,7 +203,7 @@
       "floor": 0,
       "height": 32,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -368,7 +366,7 @@
       "floor": 8,
       "height": 20,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -385,7 +383,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -402,7 +400,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -419,7 +417,7 @@
       "floor": 15,
       "height": 13,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -436,7 +434,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -453,7 +451,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -470,7 +468,7 @@
       "floor": 18,
       "height": 10,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -487,7 +485,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -504,7 +502,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -521,7 +519,7 @@
       "floor": 20,
       "height": 8,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -538,7 +536,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -555,7 +553,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -572,7 +570,7 @@
       "floor": 22,
       "height": 6,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -589,7 +587,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -606,7 +604,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -623,7 +621,7 @@
       "floor": 23,
       "height": 5,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -640,7 +638,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -657,7 +655,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -674,7 +672,7 @@
       "floor": 24,
       "height": 4,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -691,7 +689,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -708,7 +706,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -725,7 +723,7 @@
       "floor": 24,
       "height": 4,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -742,7 +740,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -759,7 +757,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -776,7 +774,7 @@
       "floor": 25,
       "height": 3,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -793,7 +791,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -810,7 +808,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -827,7 +825,7 @@
       "floor": 25,
       "height": 3,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -844,7 +842,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -861,7 +859,7 @@
       "floor": 28,
       "height": 2,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      }
@@ -1344,7 +1342,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1405,7 +1403,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1462,7 +1460,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1515,7 +1513,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -1564,7 +1562,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -1683,7 +1681,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -1752,7 +1750,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1790,7 +1788,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -2059,113 +2057,9 @@
    26
   ]
  },
- "relief": {
-  "team": {
-   "base": 29,
-   "reach": 34,
-   "step": 1,
-   "stairs": true,
-   "landform": "moor",
-   "grain": {
-    "amplitude": 0.8,
-    "scale": 22,
-    "seed": 5
-   },
-   "marks": [],
-   "pushes": [
-    {
-     "id": "fell-west",
-     "ring": [
-      [
-       -46,
-       20
-      ],
-      [
-       -49,
-       26
-      ],
-      [
-       -56,
-       29
-      ],
-      [
-       -64,
-       28
-      ],
-      [
-       -69,
-       23
-      ],
-      [
-       -69,
-       17
-      ],
-      [
-       -64,
-       12
-      ],
-      [
-       -56,
-       11
-      ],
-      [
-       -49,
-       14
-      ]
-     ],
-     "amount": 3,
-     "falloff": 38,
-     "roughness": 0.2,
-     "crown": 2,
-     "seed": 8
-    },
-    {
-     "id": "swell-neck",
-     "ring": [
-      [
-       -20,
-       0
-      ],
-      [
-       -23,
-       4
-      ],
-      [
-       -30,
-       7
-      ],
-      [
-       -38,
-       6
-      ],
-      [
-       -43,
-       2
-      ],
-      [
-       -43,
-       -2
-      ],
-      [
-       -38,
-       -6
-      ],
-      [
-       -30,
-       -7
-      ],
-      [
-       -23,
-       -4
-      ]
-     ],
-     "amount": -2,
-     "falloff": 30,
-     "roughness": 0.2,
-     "crown": 2,
-     "seed": 9
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-fell-west", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-46, 20], [-49, 26], [-56, 29], [-64, 28], [-69, 23], [-69, 17], [-64, 12], [-56, 11], [-49, 14]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 8},
+  {"id": "team-swell-neck", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-20, 0], [-23, 4], [-30, 7], [-38, 6], [-43, 2], [-43, -2], [-38, -6], [-30, -7], [-23, -4]]}], "mirror": true}, "rise": -2, "soft": 0.35, "power": 4, "seed": 9},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 22, "octaves": 2, "rise": 0.8}], "seed": 5}
+ ]
 }

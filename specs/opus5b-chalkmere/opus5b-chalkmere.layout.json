@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -132,7 +130,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 19,
       "anchor_heights": null,
       "floor": null,
@@ -396,8 +393,6 @@
    "id": "yard-wall",
    "name": "the steading wall",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "steading",
    "layout": {
     "shapes": [
      {
@@ -508,7 +503,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "steading"
   }
  ],
  "themes": {
@@ -561,7 +557,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 20,
@@ -569,7 +565,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -597,7 +593,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -625,7 +621,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 3,
@@ -708,7 +704,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -795,7 +791,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -856,7 +852,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -913,7 +909,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -979,7 +975,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -1028,7 +1024,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1046,7 +1042,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1103,7 +1099,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1169,7 +1165,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -1218,7 +1214,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -6664,7 +6660,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -6725,7 +6721,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -6791,7 +6787,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -6840,7 +6836,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -7245,323 +7241,15 @@
   "id": 1
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1.5,
-    "scale": 20,
-    "seed": 4103
-   },
-   "marks": [
-    {
-     "id": "strand",
-     "kind": "area",
-     "h": 9,
-     "bevel": 2,
-     "ring": [
-      [
-       -25.56,
-       3.53
-      ],
-      [
-       -10.71,
-       2.05
-      ],
-      [
-       -2.47,
-       5.73
-      ],
-      [
-       13.07,
-       4.32
-      ],
-      [
-       24.41,
-       1.67
-      ],
-      [
-       24.06,
-       6.69
-      ],
-      [
-       23.71,
-       15.17
-      ],
-      [
-       28.49,
-       18.5
-      ],
-      [
-       26.5,
-       24.71
-      ],
-      [
-       11.77,
-       24.14
-      ],
-      [
-       -2.16,
-       22.04
-      ],
-      [
-       -13.93,
-       24.53
-      ],
-      [
-       -26.59,
-       24.42
-      ],
-      [
-       -27.74,
-       18.74
-      ],
-      [
-       -24.12,
-       12.15
-      ],
-      [
-       -24.88,
-       10.32
-      ]
-     ]
-    },
-    {
-     "id": "shoulder",
-     "kind": "area",
-     "h": 17,
-     "bevel": 4,
-     "ring": [
-      [
-       26.43,
-       62.0
-      ],
-      [
-       24.75,
-       70.2
-      ],
-      [
-       17.64,
-       74.34
-      ],
-      [
-       9.91,
-       76.53
-      ],
-      [
-       4.23,
-       70.96
-      ],
-      [
-       -1.09,
-       65.84
-      ],
-      [
-       0.41,
-       58.6
-      ],
-      [
-       4.34,
-       53.16
-      ],
-      [
-       10.21,
-       49.54
-      ],
-      [
-       17.25,
-       50.51
-      ],
-      [
-       24.88,
-       53.72
-      ]
-     ]
-    },
-    {
-     "id": "steading-apron",
-     "kind": "area",
-     "h": 19,
-     "bevel": 4,
-     "ring": [
-      [
-       -23.69,
-       87.62
-      ],
-      [
-       -14.2,
-       88.18
-      ],
-      [
-       0.28,
-       87.5
-      ],
-      [
-       11.15,
-       90.19
-      ],
-      [
-       26.8,
-       89.62
-      ],
-      [
-       27.38,
-       92.55
-      ],
-      [
-       24.98,
-       99.26
-      ],
-      [
-       25.33,
-       106.98
-      ],
-      [
-       26.23,
-       112.17
-      ],
-      [
-       11.54,
-       110.57
-      ],
-      [
-       -2.14,
-       109.89
-      ],
-      [
-       -10.63,
-       112.71
-      ],
-      [
-       -27.74,
-       111.39
-      ],
-      [
-       -23.83,
-       103.71
-      ],
-      [
-       -27.92,
-       102.23
-      ],
-      [
-       -28.47,
-       96.12
-      ]
-     ]
-    },
-    {
-     "id": "combe-pan",
-     "kind": "area",
-     "h": 7,
-     "bevel": 5,
-     "ring": [
-      [
-       -2.27,
-       46.0
-      ],
-      [
-       -5.33,
-       51.6
-      ],
-      [
-       -8.38,
-       57.04
-      ],
-      [
-       -14.45,
-       58.8
-      ],
-      [
-       -19.9,
-       56.28
-      ],
-      [
-       -23.7,
-       52.83
-      ],
-      [
-       -26.18,
-       48.51
-      ],
-      [
-       -29.25,
-       42.73
-      ],
-      [
-       -23.18,
-       39.64
-      ],
-      [
-       -20.77,
-       33.41
-      ],
-      [
-       -14.81,
-       36.19
-      ],
-      [
-       -10.49,
-       38.01
-      ],
-      [
-       -5.06,
-       40.26
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "nab",
-     "ring": [
-      [
-       22.84,
-       28.0
-      ],
-      [
-       21.11,
-       33.13
-      ],
-      [
-       16.37,
-       35.76
-      ],
-      [
-       11.45,
-       34.14
-      ],
-      [
-       6.62,
-       31.05
-      ],
-      [
-       7.08,
-       25.12
-      ],
-      [
-       10.83,
-       20.78
-      ],
-      [
-       16.35,
-       20.34
-      ],
-      [
-       21.31,
-       22.71
-      ]
-     ],
-     "amount": 11,
-     "falloff": 11,
-     "crown": 4,
-     "roughness": 1.2,
-     "seed": 4122
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-strand", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-25.56, 3.53], [-10.71, 2.05], [-2.47, 5.73], [13.07, 4.32], [24.41, 1.67], [24.06, 6.69], [23.71, 15.17], [28.49, 18.5], [26.5, 24.71], [11.77, 24.14], [-2.16, 22.04], [-13.93, 24.53], [-26.59, 24.42], [-27.74, 18.74], [-24.12, 12.15], [-24.88, 10.32]]}], "mirror": true}, "top": 9},
+  {"id": "team-shoulder", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[26.43, 62], [24.75, 70.2], [17.64, 74.34], [9.91, 76.53], [4.23, 70.96], [-1.09, 65.84], [0.41, 58.6], [4.34, 53.16], [10.21, 49.54], [17.25, 50.51], [24.88, 53.72]]}], "mirror": true}, "top": 17},
+  {"id": "team-steading-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-23.69, 87.62], [-14.2, 88.18], [0.28, 87.5], [11.15, 90.19], [26.8, 89.62], [27.38, 92.55], [24.98, 99.26], [25.33, 106.98], [26.23, 112.17], [11.54, 110.57], [-2.14, 109.89], [-10.63, 112.71], [-27.74, 111.39], [-23.83, 103.71], [-27.92, 102.23], [-28.47, 96.12]]}], "mirror": true}, "top": 19},
+  {"id": "team-combe-pan", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-2.27, 46], [-5.33, 51.6], [-8.38, 57.04], [-14.45, 58.8], [-19.9, 56.28], [-23.7, 52.83], [-26.18, 48.51], [-29.25, 42.73], [-23.18, 39.64], [-20.77, 33.41], [-14.81, 36.19], [-10.49, 38.01], [-5.06, 40.26]]}], "mirror": true}, "top": 7},
+  {"id": "team-nab", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[22.84, 28], [21.11, 33.13], [16.37, 35.76], [11.45, 34.14], [6.62, 31.05], [7.08, 25.12], [10.83, 20.78], [16.35, 20.34], [21.31, 22.71]]}], "mirror": true}, "rise": 11, "soft": 0.35, "power": 4, "seed": 4122},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 20, "octaves": 2, "rise": 1.5}], "seed": 4103}
+ ],
+ "things": [
+  {"id": "steading", "kind": "schematic"}
+ ]
 }

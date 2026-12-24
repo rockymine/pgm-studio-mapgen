@@ -31,10 +31,9 @@
    ],
    "yaw": 180,
    "doors": [
-    "north",
-    "west"
+    {"edge": "north"},
+    {"edge": "west"}
    ],
-   "footprint": null,
    "iron": []
   },
   {
@@ -55,10 +54,9 @@
    ],
    "yaw": 0,
    "doors": [
-    "south",
-    "west"
+    {"edge": "south"},
+    {"edge": "west"}
    ],
-   "footprint": null,
    "iron": []
   }
  ],
@@ -108,20 +106,9 @@
     "z": 75
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 35,
-     "minZ": 70,
-     "maxX": 35,
-     "maxZ": 80
-    },
-    {
-     "minX": 45,
-     "minZ": 70,
-     "maxX": 45,
-     "maxZ": 80
-    }
+   "doors": [
+    {"edge": "west", "x": 35, "z": 75},
+    {"edge": "east", "x": 45, "z": 75}
    ]
   },
   {
@@ -142,14 +129,8 @@
     "z": 70
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -40,
-     "minZ": 65,
-     "maxX": -40,
-     "maxZ": 75
-    }
+   "doors": [
+    {"edge": "east", "x": -40, "z": 70}
    ]
   },
   {
@@ -170,20 +151,9 @@
     "z": -75
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 35,
-     "minZ": -80,
-     "maxX": 35,
-     "maxZ": -70
-    },
-    {
-     "minX": 45,
-     "minZ": -80,
-     "maxX": 45,
-     "maxZ": -70
-    }
+   "doors": [
+    {"edge": "west", "x": 35, "z": -75},
+    {"edge": "east", "x": 45, "z": -75}
    ]
   },
   {
@@ -204,14 +174,8 @@
     "z": -70
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -40,
-     "minZ": -75,
-     "maxX": -40,
-     "maxZ": -65
-    }
+   "doors": [
+    {"edge": "east", "x": -40, "z": -70}
    ]
   }
  ],
@@ -241,7 +205,6 @@
   "2": "red"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": 35,
