@@ -4,6 +4,10 @@ the way.
 
     tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--override]
                    [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
+    tools/drive.py --wrong <slug> [piece=<id>] [at=<x>,<z>] [verdict=<word>]
+
+**`--wrong` asks what is wrong with a board the studio holds**, worst first, and stores nothing: about one piece, at one
+column, of one verdict, or all of it (`wrong`).
 
 **A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
 the documents it writes are the ones driven, so a pass can never send the documents the previous pass left
@@ -519,10 +523,30 @@ def home(slug, zip_bytes, chosen):
     return os.path.join(worlds.WORLDS, place)
 
 
+def wrong(slug, words):
+    """What the pre-flight and the criteria say of the stored map, worst first, narrowed by `words`: `piece=<id>`,
+    `at=<x>,<z>`, `verdict=<word>`. A finding both reads hold is printed once, and the pre-flight's verdict stands."""
+    asked = urllib.parse.urlencode(dict(word.split("=", 1) for word in words))
+    said, listed = set(), []
+    for read in ("preflight", "criteria"):
+        _, answer = call("GET", f"/map/{slug}/{read}?{asked}")
+        for finding in answer.get("findings", []):
+            if finding["message"] not in said:
+                said.add(finding["message"])
+                listed.append(finding)
+    worst = ["refusal", "decline", "complaint"]
+    listed.sort(key=lambda finding: worst.index(finding["severity"]) if finding.get("severity") in worst else len(worst))
+    report({"findings": listed})
+    print(f"  {len(listed)} finding(s) of {slug}" + (f" with {', '.join(words)}" if words else ""))
+
+
 def main():
     def option(flag):
         return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None
 
+    if sys.argv[1:2] == ["--wrong"]:
+        wrong(sys.argv[2], sys.argv[3:])
+        return
     specdir, name = sys.argv[1], sys.argv[2]
     global SPECDIR
     SPECDIR = os.path.abspath(specdir)
