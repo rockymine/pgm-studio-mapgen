@@ -72,7 +72,6 @@ ENUM_WORDS = {
     "FluidShape": ["channel", "pool", "basin"],
     "ChannelForm": ["canal", "natural", "stream"],
     "Fluid": ["water", "lava"],
-    "TreeForm": ["template", "copied"],
     "BoulderForm": ["round", "angular", "outcrop", "cairn"],
     "BandAxis": ["slope", "height", "depth", "inward"],
 }
