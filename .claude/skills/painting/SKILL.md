@@ -11,7 +11,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 - `grounds.md`: block sets for stone, meadow, desert, badlands, snow, ash and built floors.
 - `nesting.md`: patches, noise stops, borders, walls and layers.
-- `colour.md`: biome tints, clay colours and blocks with loud textures.
+- `colour.md`: biome tints, which leaves change with the biome, clay colours and blocks with loud textures.
 
 ## Rules of thumb
 
@@ -20,6 +20,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A theme can also key on height.** A `banded` material on the `height` axis inside `surface` lays sand low and turf
   above, each band with its own slope bands inside.
 - **Read `GET …/incline?format=text` first**, then tune where the bands cut. Grass usually ends too early; try 30 degrees.
+- **Grass lies on dirt.** Give the surface a depth of 3 and make its grass a `depth` stack of one grass over two dirt, or a
+  cut edge shows rock straight under the turf.
 - **Two or three themes make a map.** A theme is a place (the moor, the works, the shore), never one per shape.
 - **Steps share one theme** that differs from what they join.
 - **A patch of different ground is a drawn shape with its own theme**, never noise over the whole board.

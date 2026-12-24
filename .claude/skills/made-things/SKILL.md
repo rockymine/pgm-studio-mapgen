@@ -9,7 +9,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 
 ## Decide
 
-- A landmark gives a place its identity; a bridge gives it a purpose.
+- A landmark gives a place its identity; a bridge gives it a purpose. A bridge over water: `water`.
 - A contested middle wants a structure: a double deck (legs, a floor with 3 clear below, a roof with 4) is a height
   to hold and a room to hide in.
 - Draw a tunnel or wall as the solid around the space, never by cutting with a `subtract`.
@@ -25,6 +25,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **Draw an entry floor as a layer of its own.** It names no `thing`, states `seat: "ground"`, is 1 high and covers only
   level ground at the gate, so it lies level with that ground. Leave the gap in the wall with a `subtract` shape. A
   floor that reaches over a slope sinks to the slope's lowest block.
+- **Keep every floor players walk over out of the ground.** A floor one course under the ground beside it reads as dug
+  in. `floor not sunk` complains where the ground is higher on more than half of its sides.
 - A thing is mirrored unless its group says `mirrors: false`. A centred landmark states false. The image of block
   `z` under `mirror_z` is `-z-1`.
 - A leg through a floor is two spans, so it is two layers. Odd footprints stay symmetric about the centre.
@@ -47,5 +49,5 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 
 ## Checks
 
-`thing not stated`, `thing id twice`, `unknown thing kind`, `thing inside a building`, `recipe not stated`,
+`floor not sunk`, `thing not stated`, `thing id twice`, `unknown thing kind`, `thing inside a building`, `recipe not stated`,
 `symmetry held`, `shape mirrored`, `goal mirrored`, `cloud over ceiling`, `tree off object`.

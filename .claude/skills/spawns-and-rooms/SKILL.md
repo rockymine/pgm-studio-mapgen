@@ -19,7 +19,8 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
   own land behind it and ground 8 above within 20. A bare pad at the edge is the common fault.
 - A goal stands in front of the spawn and off to one side.
 - `spawn at the back` takes the middle of the spawn's region along its longer side. Widening the region for iron can
-  raise it though the spawn has not moved; put the iron behind the house.
+  raise it though the spawn has not moved; lengthen it in front instead.
+- **A player who leaves the spawn sees the iron.** Stand it in front of the house, beside the way out.
 - **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room.
   Props also keep 3 blocks from a spawn's and a wool's ground.
 

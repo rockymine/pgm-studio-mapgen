@@ -9,6 +9,48 @@
   `Mesa` beside red sand; a cold biome beside snow.
 - **One biome per colour.** Biomes that share a tint are one biome on the ground.
 
+## Leaves and the biome
+
+**Four kinds of leaves take the biome's colour, two keep their own.** On a savanna, birch and spruce leaves stay green
+between olive trees.
+
+| leaves | block | changes with the biome |
+|---|---|---|
+| oak | `18:0` | yes |
+| spruce | `18:1` | no, one dark green everywhere |
+| birch | `18:2` | no, one light green everywhere |
+| jungle | `18:3` | yes |
+| acacia | `161:0` | yes |
+| dark oak | `161:1` | yes |
+
+The data value may be 4, 8 or 12 higher: those bits say how leaves decay, so the kind is `data & 3`. `foliage` in
+`GET /terrain/biomes` is the colour that the four take.
+
+**Change the leaves of a copied tree in `build-spec.py`.** The tree is a list of `[x, y, z, id, data]` rows, and the
+studio has no setting for it. This works on a copy, so the library's tree stays as it is:
+
+```python
+import copy
+
+OAK, SPRUCE, BIRCH, JUNGLE = 0, 1, 2, 3
+
+
+def tinted(style):
+    """The tree with its birch leaves as oak and its spruce leaves as jungle, which the biome colours."""
+    tree = copy.deepcopy(style)
+    for part in tree["parts"]:
+        for row in part["blocks"]:
+            if row[3] == 18:
+                kind = {BIRCH: OAK, SPRUCE: JUNGLE}.get(row[4] & 3, row[4] & 3)
+                row[4] = (row[4] & 12) | kind
+    return tree
+
+
+styles["baobab"] = tinted(TREES["baobab-1"]["style"])
+```
+
+Look at the result with `render/eye`.
+
 ## Stained clay, as it renders
 
 | name | hex | reads as |

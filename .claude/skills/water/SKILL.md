@@ -11,6 +11,11 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 
 - **Give water a use**: a river splits the land and wants a bridge; a lake carries a boat and a tongue of land.
 - A channel run down a fall is built as a trench. Level the bed or keep the fall out of its band.
+- **A bridge over a river respects the edges of the river.** It reaches past the water on both banks and meets each
+  bank level, so players walk on and off without a step and no gap or half-covered bank is left.
+- **Give a bridge a design; a flat sheet of planks reads as a lid on the water.** Choose one that suits the place: an
+  arch with a rise in the middle, stairs up to a raised deck, posts and rails along the sides, stone piers in the
+  water, or a covered bridge.
 - A water lane is a crossing that opens 45 minutes in and is never the connection the board relies on.
 
 ## State it
@@ -21,6 +26,10 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - Name a `layer` or a bridge over the channel is bitten through.
 - A modifier `river` or `lake` carves and fills with `water`, `bank`, `level`, `shore`, `bed_material`.
 - A water lane: `waterLanes` in the intent.
+- Draw the bridge as in `made-things`: a deck, its rails and its piers are layers of one thing. Read the height of both
+  banks with `GET …/column` first. Where the banks differ, step the deck or level the lower bank.
+- Look at both ends in `GET …/render/isometric` after the build, and correct a deck that stops short of the bank or
+  stands above or below it.
 
 ## Routes
 

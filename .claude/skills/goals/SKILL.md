@@ -28,8 +28,9 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
   own half turn where the middle of the map is a block edge: give it an even size and an anchor one block before the edge.
 - A goal's `name` is plain text with no angle brackets.
-- A core stamps a loot chest under itself. `goal keeps float` can read one block less than the core's `float`, and a
-  higher float does not clear it. Leave the complaint, name it in the run report and keep the check on.
+- A core and a floating monument stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
+- `goal keeps float` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.
+- State `build.maxHeight` to set the height players build to; unstated, it is 20 blocks over the mean ground. `ceiling near ground` complains under 20 or over 30.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
 - `GET /objectives/vocabulary` lists designs, dyes and options.
 

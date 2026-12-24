@@ -29,7 +29,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 ## Checks
 
 `boulder stands out`, `boulder off the face`, `boulder on a face` (compares against the theme's own cliff band),
-`boulder back from road`, `boulder off goal`, `prop cut off`, `ground taken`.
+`road keeps its width`, `prop off goal`, `prop cut off`, `ground taken`.
 
 ## Watch for
 

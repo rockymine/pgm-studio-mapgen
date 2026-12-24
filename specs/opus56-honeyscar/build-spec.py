@@ -32,7 +32,7 @@ MESH = [(-46, 14, 19), (-8, 14, 19), (8, 14, 18), (46, 14, 18), (-6, 22, 20), (6
         (18, 106, 27), (0, 70, 27), (-9, 78, 27), (9, 78, 27), (-9, 98, 27), (9, 98, 27)]
 
 # A room's zone, and the house standing in it: the wing's corners are cells, both ends counted.
-SPAWN, SPAWN_HOUSE = (-9, 78, 9, 98), ((-8, 80), (7, 91))
+SPAWN, SPAWN_HOUSE = (-9, 72, 9, 94), ((-8, 80), (7, 91))
 WEST, WEST_HOUSE = (-75, 72, -61, 86), ((-74, 74), (-63, 84))
 EAST, EAST_HOUSE = (76, 62, 90, 76), ((78, 63), (88, 74))
 
@@ -88,8 +88,12 @@ def yard(id, name, corners, top):
 modifiers = [
     kit.SketchModifierJson(id="swell", name="Rolling veld", op="noise", mask=over(kit.MaskAreaJson(kind="board")),
                            sizes=[kit.NoiseSizeJson(cell=22, octaves=2, rise=1.6)], seed=7),
-    kit.SketchModifierJson(id="kopje", name="The hill behind the spawn", op="mound", rise=8, power=1, soft=0.9,
-                           mask=over(oval(-9, 109, 17, 11), oval(10, 110, 15, 11)), join=2),
+    kit.SketchModifierJson(id="kopje", name="The hill behind the spawn", op="mound", rise=7, power=1, soft=0.9,
+                           mask=over(oval(-13, 107, 13, 11))),
+    kit.SketchModifierJson(id="baobab-rise", name="The rise under the baobab", op="mound", rise=4, power=1, soft=0.9,
+                           mask=over(oval(41, 23, 11, 9))),
+    kit.SketchModifierJson(id="baobab-top", name="The flat top under the baobab", op="level", top=23, inner=1, outer=3,
+                           mask=over(oval(42, 24, 6, 5))),
     kit.SketchModifierJson(id="scar", name="The Honey Scar", op="butte", top=38, cliff=3, talus=4, apron=0.35, jag=0.1,
                            mask=over(oval(-65, 36, 14, 9, 6)), seed=3),
     kit.SketchModifierJson(id="meadow", name="The bee meadow", op="mound", rise=3, power=1, soft=0.9,
@@ -97,7 +101,7 @@ modifiers = [
     kit.SketchModifierJson(id="bluff", name="The bluff over the west front", op="mound", rise=4, power=1.2, soft=0.8,
                            mask=over(oval(-43, 24, 10, 8, 25))),
     yard("scar-yard", "Before the scar room", (-76, 64, -60, 72), 26), yard("meadow-yard", "Before the meadow room", (68, 62, 76, 76), 20),
-    yard("village-green", "Before the spawn", (-9, 68, 9, 78), 26),
+    yard("village-green", "Before the spawn", (-9, 68, 9, 78), 26), yard("store-yard", "Before the store", (0, 97, 16, 104), 26),
     kit.SketchModifierJson(id="hunters-way", name="The honey hunters' tunnel", op="tunnel", brush="tube", cover=4, mouth=1,
                            weave=1, undulation=0, sag=0, level_mouths=True, dress=False,
                            mask=over(line([(-49, 34, 23), (-64, 38, 24), (-73, 50, 25)], 6))),
@@ -116,11 +120,12 @@ def bands(axis, *rows, ending="hold", **beside):
 
 GRASS, DIRT, COARSE = block(2), block(3), block(3, 1)
 CLAY, ORANGE, BROWN, WHITE, YELLOW = block(172), block(159, 1), block(159, 12), block(159), block(159, 4)
+turf = bands("depth", (GRASS, 1), (DIRT, 2))
 earth = kit.CellMaterial(cellSize=3, jitter=1, seed=5, palette=[DIRT, COARSE], rise=2)
 beds = bands("height", (CLAY, 4), (ORANGE, 3), (CLAY, 2), (WHITE, 1), (ORANGE, 2), (BROWN, 1), (CLAY, 3), (YELLOW, 1),
              (ORANGE, 3), ending="cycle", follow=100)
 veld = kit.TerrainTheme(
-    surface=kit.BucketSetting(enabled=True, depth=1, material=bands("slope", (GRASS, 33), (earth, 12), (beds, 45))),
+    surface=kit.BucketSetting(enabled=True, depth=3, material=bands("slope", (turf, 33), (earth, 12), (beds, 45))),
     rim=kit.BucketSetting(enabled=False, depth=1, material=GRASS), wallEnabled=True, wall=beds,
     fill=bands("depth", (earth, 2), (beds, 1)), bedrock=kit.BedrockSpec(relative=False, value=1))
 
@@ -129,13 +134,24 @@ import skep  # noqa: E402  the hives, stated block by block
 import showcase  # noqa: E402
 
 TREES = showcase.trees()
+
+
+def tinted(style):
+    """The tree with its birch and spruce leaves, which no biome colours, as oak and jungle ones, which it does."""
+    tree = json.loads(json.dumps(style))
+    for part in tree["parts"]:
+        for row in part["blocks"]:
+            if row[3] == 18:
+                row[4] = row[4] & 12 | {2: 0, 1: 3}.get(row[4] & 3, row[4] & 3)
+    return tree
+
+
 granite = kit.CellMaterial(cellSize=2, jitter=1, seed=2, palette=[block(1), block(1, 5), block(1), block(4)], rise=2)
 styles = {
     "great-skep": skep.great(kit), "skep": skep.small(kit),
     "acacia-a": TREES["acacia-3"]["style"], "acacia-b": TREES["acacia-5"]["style"], "acacia-c": TREES["acacia-1"]["style"],
-    "baobab": TREES["baobab-1"]["style"],
+    "baobab": tinted(TREES["baobab-1"]["style"]),
     "homestead": kit.library("hay-roofed-stone-and-dark-oak-house", kind="house"),
-    "cottage": kit.library("sandstone-half-timbered-house", kind="house"),
     "barn": kit.library("hay-gambrel-barn", kind="house"),
     "kopje-stone": kit.BoulderStyle(form="outcrop", size=2.6, width=1, height=1.1, rock=granite),
     "kopje-stone-low": kit.BoulderStyle(form="angular", size=2, width=1, height=0.9, rock=granite),
@@ -143,7 +159,7 @@ styles = {
 path = kit.CellMaterial(cellSize=2, jitter=1, seed=9, palette=[DIRT, COARSE, block(5, 1)])
 
 
-def way(id, points, radius=1.5, wander=2):
+def way(id, points, radius=2.5, wander=2):
     return kit.StrokeProp(id=id, points=[[x + 0.5, z + 0.5] for x, z in points], radius=radius, style="solid", claimsGround=True,
                           wander=wander, wanderLength=16, pave=path)
 
@@ -160,23 +176,26 @@ props = [
     way("spawn-path", [(-1, 79), (-1, 66)], wander=0),
     way("village-street", [(-1, 66), (-16, 64), (-33, 60), (-35, 47)]),
     way("west-front-way", [(-35, 47), (-31, 30), (-28, 14)]),
-    way("press-street", [(-1, 66), (16, 64), (30, 61)]),
+    way("press-street", [(-1, 66), (13, 65)]), way("barn-street", [(13, 65), (30, 61)]),
+    way("store-way", [(13, 65), (13, 82), (13, 100), (9, 100)], wander=0),
     way("east-front-way", [(30, 61), (28, 44), (27, 30), (28, 14)]),
     way("scar-way", [(-35, 47), (-46, 52), (-60, 54), (-68, 60), (-69, 73)], wander=0),
     way("meadow-way", [(30, 61), (46, 68), (60, 69), (77, 69)], wander=0),
     homestead("beekeepers-house", "homestead", [(-34, 65), (-25, 71)], "north"),
-    homestead("honey-press", "cottage", [(-43, 58), (-38, 65)], "east"),
+    homestead("honey-press", "homestead", [(-43, 58), (-38, 65)], "east"),
+    homestead("honey-store", "homestead", [(1, 98), (8, 103)], "east"),
     homestead("honey-barn", "barn", [(22, 67), (31, 73)], "north"),
     stated("great-skep-1", "great-skep", -66, 37),
     stated("baobab-1", "baobab", 40, 24),
     stated("acacia-1", "acacia-a", -14, 26), stated("acacia-2", "acacia-b", 43, 53, 90),
-    stated("acacia-5", "acacia-a", 14, 91, 90), stated("acacia-6", "acacia-b", -15, 86),
+    stated("acacia-5", "acacia-a", -10, 102, 90), stated("acacia-6", "acacia-b", -15, 86),
     *[kit.BoulderProp(id=f"stone-{n}", style=style, x=x, z=z, turn=turn) for n, (style, x, z, turn) in enumerate(
-        [("kopje-stone", -21, 21, 90), ("kopje-stone-low", 19, 24, 180),
-         ("kopje-stone-low", 1, 29, 90), ("kopje-stone-low", -42, 20, 0), ("kopje-stone-low", 53, 63, 0)], 1)],
+        [("kopje-stone", -20, 21, 90), ("kopje-stone-low", 17, 24, 180),
+         ("kopje-stone-low", 1, 29, 90), ("kopje-stone-low", -42, 20, 0), ("kopje-stone-low", 53, 61, 0)], 1)],
     *[stated(f"skep-{n}", "skep", x, z, turn) for n, (x, z, turn) in enumerate(
         [(34, 42, 0), (38, 42, 0), (42, 42, 0), (34, 46, 0), (38, 46, 0), (-41, 36, 90), (-41, 32, 90), (54, 74, 0),
-         (-10, 71, 0), (-14, 71, 0), (-18, 71, 0)], 1)],
+         (-14, 71, 0), (-18, 71, 0), (-22, 71, 0),
+         (-14, 97, 0), (-10, 97, 0), (-6, 97, 0)], 1)],
     kit.CloudProp(id="cloud-1", form="bank", size=13, x=-30, z=34, height=kit.Height(at=66)),
     kit.CloudProp(id="cloud-2", form="twin", size=10, x=58, z=20, height=kit.Height(at=72)),
     kit.FloraProp(id="veld-grass", points=[[-96, -110], [96, -110], [96, 110], [-96, 110]], seed=3, spec=kit.FloraSpec(
@@ -210,7 +229,7 @@ def centre(at, y, image):
 def spawn(team, image):
     return kit.SpawnIntent(id=f"spawn-{team}", team=team, point=centre((-1, 88), 27, image), yaw=0 if image else 180,
                            protection=[ring(turned(SPAWN, image))], house=house([cell(c, image) for c in SPAWN_HOUSE]),
-                           doors=[kit.StatedDoor(edge=edge("north", image))], iron=[centre((0, 95), 27, image)])
+                           doors=[kit.StatedDoor(edge=edge("north", image))], iron=[centre((6, 75), 27, image)])
 
 
 def wool(name, owner, color, zone, corners, at, y, door, image):

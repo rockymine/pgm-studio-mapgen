@@ -73,7 +73,19 @@ kit's constructor and is refused at the store: "`turn` … is 60, not one of 0, 
 ## A fault in this repository's tools
 
 `tools/worlds.py` rewrites every row of `maps/INDEX.md` when `drive.py` exports. A row whose spec cell carries a remark after the name,
-"(exported with override)", came back with a stray backtick. I restored the two rows by hand and left the tool as it is, so the next export does it again.
+"(exported with override)", came back with a stray backtick. I restored the two rows by hand and left the tool as it is, so the next new board does it again.
+
+`tools/drive.py --out maps` deletes every world in `maps/`, because `--out` is one world's folder and is cleared first. Git restored it. Without
+`--out` a board goes to the folder the index names.
+
+## After the author looked at it
+
+Studio main `29bcb79` was used for the second build.
+
+- **A wool's stated `monuments` place nothing on a drawn map.** The build seats every wool monument inside the capturing team's spawn, whatever
+  `location` says. The author wanted them at the rim of the void, 20 blocks before the spawn door, in a structure of their own.
+- **Birch and spruce leaves keep their green under every biome.** The baobab of the corpus is built of them and stood out on a savanna.
+- **The isometric draws acacia leaves orange under the savanna biome**, while `render/eye` draws them olive.
 
 ## What worked first time
 
