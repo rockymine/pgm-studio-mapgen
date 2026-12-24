@@ -362,8 +362,9 @@ PICTURE = (1280, 720)
 
 def holds(layout, refinement):
     """Whether the layout holds what the refinement states already, as one does that a run saved the stored result
-    back into: every theme the refinement registers is in it."""
-    return set(refinement.get("themes") or {}) <= set(layout.get("themes") or {})
+    back into: every theme the refinement registers is in it. A refinement that registers none is not held."""
+    themes = set(refinement.get("themes") or {})
+    return bool(themes) and themes <= set(layout.get("themes") or {})
 
 
 def stated(specdir):
