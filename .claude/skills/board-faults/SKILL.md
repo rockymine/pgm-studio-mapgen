@@ -26,8 +26,8 @@ A piece is written `kind:unit#image`:
 
 | Part | Says |
 |---|---|
-| `kind` | what it is: `shape`, `modifier`, `stroke`, `tree`, `boulder`, `house`, `woolRoom`, `wall`. `fix` is the studio smoothing the ground, and nobody states it |
-| `unit` | the author's id. A spawn, room, goal, wall or chest has its place in the intent's list, counted from 0 |
+| `kind` | what it is: `shape`, `modifier`, `stroke`, `tree`, `boulder`, `house`, `wall`. `fix` is the studio smoothing the ground, and nobody states it |
+| `unit` | the author's id. A spawn, room, goal, wall or chest has its place in the intent's list, counted from 0. A spawn or wool room is a house, and its unit starts with what it is used for: `house:woolRoom:0#0` |
 | `#image` | `#0` is as stated, `#1` and up are copies the symmetry made |
 
 **Under a half turn about 0, 0 block `b` has its image at `-b-1`.** A run `a..b` has it at `-b-1..-a-1`.
