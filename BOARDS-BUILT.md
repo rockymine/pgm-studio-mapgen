@@ -1114,6 +1114,7 @@ from `5381e27`.
 |---|---|---|---|
 | `opus56-honeyscar` | ctw | Opus 5.6 | two bee-keeping villages over a dry savanna ravine, half turned: a ring of streets round a void, a scar wool behind a walled neck with a way round or a tunnel under the butte, a meadow wool at the end of a walled lane, a straw hive stated as a recipe on the butte. 69 props, none declined. Complaints left: `goal found early` on the scar wool (seen ahead after 70 and 76 % of the way, at most 60) and `observer decorated` |
 | `opus56-whalebone-sound` | dtm | Opus 5.6 | two whaling stations on golden sea cliffs over a void sound, half turned: a forward monument on the heath above a whale's skeleton, a back one behind a headland with a smugglers' tunnel through it, a skerry in the middle. Skeleton, jaw arch, lighthouse, hearth and boat are stated recipes. 70 props, none missing. Complaints left: `ground off ways` (36 % by one reading, 41 % by the other, at most 12), `path walked along` at one block a side and `observer decorated` |
+| `sonnet56-amphora-scar` | dtc | Sonnet 5.6 | two potters' villages on red clay mesas across a dry gorge, half turned: one core a side hanging ahead of the spawn on the west, a bottle kiln on the east beside a clay mine tunnelled through a hill, olive groves. Kiln and storage jars are stated recipes. 32 props, none missing. Complaints left: `ground off ways` and two on the observer platform |
 
 ## Not yet written up
 
