@@ -56,7 +56,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A rule takes `material`, `depth` (courses, unstated 1), `slope` as `[above, upTo]` degrees, `y` as `[from, to]`, and
   `noise` or `near`. The first rule a column meets wins; a shape's own material is left alone.
 - `noise` is `{cell, above, seed}`: the share of the noise that must be passed. 0.5 lays about half the ground, 0.6 about a
-  third and 0.74 under a tenth.
+  third and 0.74 under a tenth, with no other condition.
 - `near` is `{modifier, width}` or `{place, width}`, the width unstated 3.
 
 ## Routes

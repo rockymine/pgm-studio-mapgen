@@ -44,7 +44,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
   is missing.
 - **A recipe has no `claimsGround`; a road has.** A road stating `claimsGround: false` passes a recipe without it being
-  declined, and the way there is paint. A recipe's `routeStandoff` is read only and states nothing.
+  declined, and the way there is paint. `routeStandoff` stated on a recipe changes nothing: the
+  road's 3 blocks still hold.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Routes
