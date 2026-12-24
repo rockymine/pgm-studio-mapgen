@@ -20,9 +20,12 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **A road ends at an objective, a house, a cave mouth, another road or the void.** A junction is an end point of
   every road that meets there. At least half the width of the road
   touches the place, a corner is not enough, and the finding names the nearest one with the blocks between.
-- **Run the line of a road onto the place itself.** A road repaints ground, water and other roads only, so it paves up
+- **Run the line of a road onto the place itself.** A road repaints ground and other roads only, so it paves up
   to a pad, a room floor, a house, a boulder or an object and leaves it whole. A recipe labelled `object`
   is a place at its part named `door`.
+- **A road does not cross water.** The complaint `road stays dry` counts the water on each side of the road. A few
+  columns on one side: lead the road round. Many on both: state a bridge as an object over the water.
+- **The void ends a road only where a build zone begins.** A road to any other edge leads nowhere.
 - **An end at the coast is the last block of land.** Put points on block centres (`x + 0.5`): a whole number lies on a
   block's edge, and one image of an end can pass where the other fails.
 - A gate or arch over a road keeps each foot 3 blocks off the paving: about 11 wide over a three-wide road.
