@@ -1,0 +1,169 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 20,
+ "spawns": [
+  {
+   "id": "spawn",
+   "team": "red",
+   "point": {
+    "x": -4,
+    "y": 28,
+    "z": -95
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -14,
+       -102
+      ],
+      [
+       6,
+       -102
+      ],
+      [
+       6,
+       -78
+      ],
+      [
+       -14,
+       -78
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -12,
+        -100
+       ],
+       [
+        3,
+        -89
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": -11,
+     "y": 28,
+     "z": -82
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 53,
+   "z": 0
+  },
+  "yaw": 90
+ },
+ "destroyables": [
+  {
+   "id": "red-withering-court",
+   "owner": "red",
+   "name": "Red Withering Court",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 4,
+   "anchor": {
+    "x": -22,
+    "y": 24,
+    "z": -53
+   }
+  },
+  {
+   "id": "blue-withering-court",
+   "owner": "blue",
+   "name": "Blue Withering Court",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 4,
+   "anchor": {
+    "x": 21,
+    "y": 24,
+    "z": 52
+   }
+  },
+  {
+   "id": "red-firing-court",
+   "owner": "red",
+   "name": "Red Firing Court",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 4,
+   "anchor": {
+    "x": 22,
+    "y": 28,
+    "z": -61
+   }
+  },
+  {
+   "id": "blue-firing-court",
+   "owner": "blue",
+   "name": "Blue Firing Court",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "float": 4,
+   "anchor": {
+    "x": -23,
+    "y": 28,
+    "z": 60
+   }
+  }
+ ],
+ "build": {
+  "areas": [
+   {
+    "id": "gorge",
+    "points": [
+     [
+      -36,
+      -10
+     ],
+     [
+      36,
+      -10
+     ],
+     [
+      36,
+      10
+     ],
+     [
+      -36,
+      10
+     ]
+    ]
+   }
+  ]
+ }
+}

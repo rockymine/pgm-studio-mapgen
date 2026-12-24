@@ -133,8 +133,8 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/abbeymoor_studio` | `exp-abbeymoor-studio` | `specs/exp-abbeymoor-studio` |
 | `dtcm/alabaster_rake` | `opus5-alabaster-rake` | `specs/archive/opus5-alabaster-rake` |
 | `dtcm/alderfen_holm` | `opus5-alderfen` | `specs/opus5-alderfen` |
-| `dtcm/amphora_scar` | `sonnet56-amphora-scar` | `specs/sonnet56-amphora-scar` |
 | `dtcm/ambertor` | `opus5c-ambertor` | `specs/opus5c-ambertor` |
+| `dtcm/amphora_scar` | `sonnet56-amphora-scar` | `specs/sonnet56-amphora-scar` |
 | `dtcm/ashcombe_delph` | `fable-ashcombe-delph` | `specs/fable-ashcombe-delph` |
 | `dtcm/ashen_quarry` | `ashen_quarry` | `specs/archive/ashen_quarry` |
 | `dtcm/ashfall_scar` | `ashfall-scar` | `specs/archive/ashfall-scar` |
@@ -275,6 +275,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/winterfold` | `haiku-winterfold` | `specs/archive/haiku-winterfold` |
 | `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound` |
 | `dtm/map-snow-r8` | `map-snow-r8` | `specs/map-snow-r8` |
+| `dtm/steepleaf` | `opus56-steepleaf` | `specs/opus56-steepleaf` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |
 | `kotf/riad` | `freeform/lib/boards/riad` | `freeform/lib/boards/riad` |
 | `koth/basaltmere` | `opus5-basaltmere` | `specs/opus5-basaltmere` |
