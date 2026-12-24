@@ -54,6 +54,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/hoarfrost_reach` | `freeform/lib/boards/hoarfrost-reach` | `freeform/lib/boards/hoarfrost-reach` |
 | `ctw/hollowbeck` | `opus5-hollowbeck` | `specs/opus5-hollowbeck` |
 | `ctw/hollowmarch` | `opus5-hollowmarch` | `specs/archive/opus5-hollowmarch` |
+| `ctw/honeyscar` | `opus56-honeyscar` | `specs/opus56-honeyscar` |
 | `ctw/hushwater` | `opus5-hushwater` | `specs/opus5-hushwater` |
 | `ctw/kettleshulme` | `opus5-kettleshulme` | `specs/opus5-kettleshulme` |
 | `ctw/kiln_row` | `opus5-kiln-row` | `specs/archive/opus5-kiln-row` |
@@ -223,7 +224,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
 | `dtcm/quiverstone_mesa` | `opus5-quiverstone` | `specs/archive/opus5-quiverstone` |
 | `dtcm/ravensmere` | `opus5-ravensmere` | `specs/archive/opus5-ravensmere` |
-| `dtcm/redfane_cut` | `sonnet55-redfane-cut` | `specs/sonnet55-redfane-cut` (exported with override) |
+| `dtcm/redfane_cut` | `sonnet55-redfane-cut` | `specs/sonnet55-redfane-cut` (exported with override)` |
 | `dtcm/redsand_caravanserai` | `sonnet-caravanserai` | `specs/archive/sonnet-caravanserai` |
 | `dtcm/redwash_mesa` | `freeform/lib/boards/redwash-mesa` | `freeform/lib/boards/redwash-mesa` |
 | `dtcm/riftwater` | `freeform/lib/boards/riftwater` | `freeform/lib/boards/riftwater` |
@@ -295,7 +296,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `mixed/frostholm` | `sonnet55c-frostholm` | `specs/sonnet55c-frostholm` |
 | `mixed/gc_map_hybrid` | `gc-map-hybrid` | `specs/gc-map-hybrid` |
 | `mixed/highgarth_fell` | `sonnet5b-highgarth-fell` | `specs/sonnet5b-highgarth-fell` |
-| `mixed/hollin_spar` | `sonnet55-hollin-spar` | `specs/sonnet55-hollin-spar` (exported with override) |
+| `mixed/hollin_spar` | `sonnet55-hollin-spar` | `specs/sonnet55-hollin-spar` (exported with override)` |
 | `mixed/hollowbank` | `opus5-hollowbank` | `specs/archive/opus5-hollowbank` |
 | `mixed/map-hybrid-r5` | `map-hybrid-r5` | `specs/map-hybrid-r5` |
 | `mixed/overwall` | `opus5-overwall` | `specs/archive/opus5-overwall` |

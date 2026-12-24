@@ -1105,6 +1105,14 @@ Two boards from `tools/feature-draw.py` seed 1218 (briefs 3 and 4), built on a s
 | `break-zones` | ctw + dtc | Sonnet 5.5 | Six build zone faults: a walled pit, a zone on an islet, over a void pit, over a core, into a spawn and one block wide; only BZ5, G2 and a reach patch notice. |
 | `break-looks` | ctw + dtc | Sonnet 5.5 | An observer on a hill, bedrock houses, clashing themes, sixteen identical oaks and a trench that favours red; the first two are judged, the last three are not. |
 
+## Map making day (24 Dec), Opus 5.6
+
+One board for capture the wool, built on a session's own studio from main `294670e` with the feature skills and nothing else.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-honeyscar` | ctw | Opus 5.6 | two bee-keeping villages over a dry savanna ravine, half turned: a ring of streets round a void, a scar wool behind a walled neck with a way round or a tunnel under the butte, a meadow wool at the end of a walled lane, a straw hive stated as a recipe on the butte. 69 props, none declined. Complaints left: `goal found early` on the scar wool (seen ahead after 70 and 76 % of the way, at most 60) and `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

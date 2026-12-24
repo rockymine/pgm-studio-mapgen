@@ -1,0 +1,526 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 20,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": -0.5,
+    "y": 27,
+    "z": 88.5
+   },
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       78
+      ],
+      [
+       9,
+       78
+      ],
+      [
+       9,
+       98
+      ],
+      [
+       -9,
+       98
+      ]
+     ]
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -8,
+        80
+       ],
+       [
+        7,
+        91
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": 0.5,
+     "y": 27,
+     "z": 95.5
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "team": "blue",
+   "point": {
+    "x": 0.5,
+    "y": 27,
+    "z": -88.5
+   },
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       -98
+      ],
+      [
+       9,
+       -98
+      ],
+      [
+       9,
+       -78
+      ],
+      [
+       -9,
+       -78
+      ]
+     ]
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        7,
+        -81
+       ],
+       [
+        -8,
+        -92
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": -0.5,
+     "y": 27,
+     "z": -95.5
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 56,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 44,
+  "areas": [
+   {
+    "points": [
+     [
+      -46,
+      -14
+     ],
+     [
+      -8,
+      -14
+     ],
+     [
+      -8,
+      14
+     ],
+     [
+      -46,
+      14
+     ]
+    ]
+   },
+   {
+    "points": [
+     [
+      8,
+      -14
+     ],
+     [
+      46,
+      -14
+     ],
+     [
+      46,
+      14
+     ],
+     [
+      8,
+      14
+     ]
+    ]
+   }
+  ]
+ },
+ "wools": [
+  {
+   "id": "scar-wool-red",
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "points": [
+      [
+       -75,
+       72
+      ],
+      [
+       -61,
+       72
+      ],
+      [
+       -61,
+       86
+      ],
+      [
+       -75,
+       86
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -68.5,
+    "y": 28,
+    "z": 79.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -74,
+        74
+       ],
+       [
+        -63,
+        84
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ]
+  },
+  {
+   "id": "meadow-wool-red",
+   "owner": "red",
+   "color": "yellow",
+   "protection": [
+    {
+     "points": [
+      [
+       76,
+       62
+      ],
+      [
+       90,
+       62
+      ],
+      [
+       90,
+       76
+      ],
+      [
+       76,
+       76
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 83.5,
+    "y": 21,
+    "z": 68.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        78,
+        63
+       ],
+       [
+        88,
+        74
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ]
+  },
+  {
+   "id": "scar-wool-blue",
+   "owner": "blue",
+   "color": "cyan",
+   "protection": [
+    {
+     "points": [
+      [
+       61,
+       -86
+      ],
+      [
+       75,
+       -86
+      ],
+      [
+       75,
+       -72
+      ],
+      [
+       61,
+       -72
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 68.5,
+    "y": 28,
+    "z": -79.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        73,
+        -75
+       ],
+       [
+        62,
+        -85
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ]
+  },
+  {
+   "id": "meadow-wool-blue",
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "points": [
+      [
+       -90,
+       -76
+      ],
+      [
+       -76,
+       -76
+      ],
+      [
+       -76,
+       -62
+      ],
+      [
+       -90,
+       -62
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -83.5,
+    "y": 21,
+    "z": -68.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -79,
+        -64
+       ],
+       [
+        -89,
+        -75
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "name": "Honeyscar",
+  "created": "2026-12-24",
+  "authors": [
+   "Opus 5.6"
+  ]
+ },
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "structures": {
+  "walls": [
+   {
+    "points": [
+     [
+      -79,
+      59
+     ],
+     [
+      -58,
+      59
+     ]
+    ],
+    "topY": 30,
+    "id": "scar-wall-south"
+   },
+   {
+    "points": [
+     [
+      62,
+      60
+     ],
+     [
+      62,
+      78
+     ]
+    ],
+    "topY": 23,
+    "id": "meadow-wall-south"
+   },
+   {
+    "points": [
+     [
+      79,
+      -59
+     ],
+     [
+      58,
+      -59
+     ]
+    ],
+    "topY": 30,
+    "id": "scar-wall-north"
+   },
+   {
+    "points": [
+     [
+      -62,
+      -60
+     ],
+     [
+      -62,
+      -78
+     ]
+    ],
+    "topY": 23,
+    "id": "meadow-wall-north"
+   }
+  ],
+  "chests": [
+   {
+    "x": -74,
+    "z": 57,
+    "facing": "-z",
+    "id": "scar-chest-1-south"
+   },
+   {
+    "x": -62,
+    "z": 57,
+    "facing": "-z",
+    "id": "scar-chest-2-south"
+   },
+   {
+    "x": 60,
+    "z": 64,
+    "facing": "-x",
+    "id": "meadow-chest-1-south"
+   },
+   {
+    "x": 60,
+    "z": 74,
+    "facing": "-x",
+    "id": "meadow-chest-2-south"
+   },
+   {
+    "x": 73,
+    "z": -58,
+    "facing": "+z",
+    "id": "scar-chest-1-north"
+   },
+   {
+    "x": 61,
+    "z": -58,
+    "facing": "+z",
+    "id": "scar-chest-2-north"
+   },
+   {
+    "x": -61,
+    "z": -65,
+    "facing": "+x",
+    "id": "meadow-chest-1-north"
+   },
+   {
+    "x": -61,
+    "z": -75,
+    "facing": "+x",
+    "id": "meadow-chest-2-north"
+   }
+  ]
+ }
+}
