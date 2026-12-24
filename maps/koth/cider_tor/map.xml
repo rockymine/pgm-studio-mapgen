@@ -1,0 +1,103 @@
+<map proto="1.5.1">
+    <name>Cider Tor</name>
+    <version>1.0</version>
+    <gamemode>koth</gamemode>
+    <objective>Hold the hills!</objective>
+    <created>2026-12-24</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>Sonnet 5.6</author>
+    </authors>
+    <contributors>
+        <contributor uuid="fe3608b7-d105-4029-8800-34b3147065b6" contribution="Original builder of the copied trees"/>
+        <!-- rockymine -->
+    </contributors>
+    <teams>
+        <team id="red-team" color="dark red" max="16">Red</team>
+        <team id="blue-team" color="blue" max="16">Blue</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default yaw="90" region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="180" region="blue-spawn-point"/>
+    </spawns>
+    <king>
+        <hills>
+            <hill id="middle-press" name="Middle Press" capture-time="8s" incremental="true" time-multiplier="0" neutral-state="true" points="2" show-progress="true" required="false" capture-region="middle-press-capture" progress-display-region="middle-press-pad" owner-display-region="middle-press-marker"/>
+            <hill id="east-barrow" name="East Barrow" capture-time="8s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="east-barrow-capture" progress-display-region="east-barrow-pad" owner-display-region="east-barrow-marker"/>
+            <hill id="west-barrow" name="West Barrow" capture-time="8s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="west-barrow-capture" progress-display-region="west-barrow-pad" owner-display-region="west-barrow-marker"/>
+        </hills>
+    </king>
+    <score>
+        <limit>1000</limit>
+    </score>
+    <regions>
+        <point id="blue-spawn-point">-0.5,12,67.5</point>
+        <point id="red-spawn-point">0.5,12,-67.5</point>
+        <point id="observer-spawn">1,42,1</point>
+        <rectangle id="blue-spawn" min="-7,61" max="6,74"/>
+        <rectangle id="red-spawn" min="-6,-74" max="7,-61"/>
+        <cuboid id="middle-press-capture" min="-3,17,-3" max="5,20,5"/>
+        <cuboid id="middle-press-pad" min="-3,17,-3" max="5,18,5"/>
+        <cuboid id="middle-press-marker" min="-1,37,-1" max="2,40,2"/>
+        <cuboid id="east-barrow-capture" min="42,13,-2" max="48,16,4"/>
+        <cuboid id="east-barrow-pad" min="42,13,-2" max="48,14,4"/>
+        <cuboid id="east-barrow-marker" min="43,37,-1" max="46,40,2"/>
+        <cuboid id="west-barrow-capture" min="-46,13,-2" max="-40,16,4"/>
+        <cuboid id="west-barrow-pad" min="-46,13,-2" max="-40,14,4"/>
+        <cuboid id="west-barrow-marker" min="-45,37,-1" max="-42,40,2"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+        </union>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>32</maxbuildheight>
+</map>

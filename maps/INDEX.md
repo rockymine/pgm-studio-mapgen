@@ -280,6 +280,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/brittlebush_koth` | `freeform/lib/boards/brittlebush-koth` | `freeform/lib/boards/brittlebush-koth` |
 | `koth/calcite` | `freeform/lib/boards/calcite` | `freeform/lib/boards/calcite` |
 | `koth/casemate` | `opus5-casemate` | `specs/archive/opus5-casemate` |
+| `koth/cider_tor` | `sonnet56-cider-tor` | `specs/sonnet56-cider-tor` |
 | `koth/culvergate` | `opus5c-culvergate` | `specs/opus5c-culvergate` |
 | `koth/islets` | `freeform/lib/examples/islets` | `freeform/lib/examples/islets` |
 | `koth/ochrepans` | `opus5-ochrepans` | `specs/opus5-ochrepans` |
