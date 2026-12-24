@@ -13,6 +13,7 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 - **A row differs in height and footprint only**: one style, one of them a storey taller. Variety is shape (hall
   against wing), not five styles.
 - **A house is never in the ground's tone family**, and never inside a hill.
+- **Every house of a map is in one theme.** One house of another theme strikes the eye at once.
 - Join houses with paths; a village reads by proximity and alignment.
 
 ## State it

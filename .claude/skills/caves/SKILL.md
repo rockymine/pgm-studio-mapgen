@@ -7,6 +7,11 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 
 **A cave is cut through one rock.** Floor, walls and ceiling are the board's rock, never the surface on top.
 
+## Decide
+
+- **A tunnel can be a second way in**, from the front line to the wall before a wool room. Do not make it narrow, and leave a flat way round
+  it on the surface.
+
 ## State it
 
 - Modifiers: `tunnel`, `chamber`, `shaft`, in `modifiers[]`.

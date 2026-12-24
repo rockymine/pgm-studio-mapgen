@@ -15,6 +15,7 @@ description: Choose, place and space trees, copied from the library or built fro
 - None where a player lands after bridging, on the brink they leave from, before a defensive wall or on a
   contested middle.
 - A group of close trees reads as one wood.
+- **One large tree alone is a landmark.** It is the one tree that may stand at the front line, and it may be raised a bit.
 
 ## State it
 
