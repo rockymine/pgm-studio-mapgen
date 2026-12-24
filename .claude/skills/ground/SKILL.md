@@ -36,7 +36,7 @@ from the modifiers and the paint.
 - Modifiers: `modifiers[]` in list order, each with a `mask`. `op` includes `mound`, `crater`, `level`, `noise`,
   `ridge`, `butte`, `scarp`, `canyon`, `road`, `coast` and more; `GET /api/openapi/v1.json` has their numbers.
   `off: true` disables one and keeps its numbers. Masks are mirrored unless `mask.mirror` is false.
-- **Each op reads its own numbers and drops another's without a word.** A `crater` reads `floor`, `flat`, `slope` and
+- **Each op reads its own numbers, and another's comes back as `field not read`.** A `crater` reads `floor`, `flat`, `slope` and
   `melt`, a `canyon` `depth`, `bed`, `wall` and `ledges`, a `level` `top`, `inner` and `outer`, a `mound` `rise` and
   `power`.
 

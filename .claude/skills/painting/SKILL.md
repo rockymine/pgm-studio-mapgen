@@ -35,11 +35,11 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A shape's theme: `themeById`, or the shape's own `theme`. The smallest themed shape at the tallest drawn height
   owns the paint of a cell, so a patch takes the ground's own `floor` and `height` and no `height_mode`.
 - **`surface` and `rim` take a bucket, `{"material": …, "depth": N}`; `fill` and `wall` take the material itself.**
-  The store accepts the wrong form and every report after it answers 400, so send a new theme to
-  `POST /terrain/theme-preview` first: it names the field.
+  The store refuses the wrong form and names the field, such as `themes.meadow.fill`. `POST /terrain/theme-preview`
+  names it too and stores nothing.
 - **The rim is on unless the theme says otherwise**, and it is stone, one course, wherever the ground falls away.
-  Switched off it still needs a material: `{"enabled": false, "material": …}`.
-- `biome` is an object such as `{"kind": "solid", "id": 35}`. A bare number is stored and breaks the report.
+  `{"enabled": false}` switches it off.
+- `biome` is an object such as `{"kind": "solid", "id": 35}`. A bare number is refused.
 - A material without a theme: `material` on the shape. `themes/census` does not list it on its own.
 - Buckets: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
 - A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.
@@ -53,8 +53,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - `GET /themes`, `GET /styles`: the libraries. `GET /map/{slug}/themes/census`: what painted what.
 - `GET /map/{slug}/render/eye?look=x,z`: the board in real textures. Judge merging blocks here, not on flat renders.
 
-A preview draws on grey stone, so it cannot tell what a theme sits next to. A theme or house style is stored as a
-snapshot, so a misspelled field in one is dropped silently and renders flat.
+A preview draws on grey stone, so it cannot tell what a theme sits next to. A misspelled field
+in a theme is stored and renders flat, and the store's `warnings` name it. In a house style it is dropped silently.
 
 ## Checks
 
