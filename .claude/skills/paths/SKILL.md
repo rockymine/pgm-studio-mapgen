@@ -17,6 +17,11 @@ description: Paint paths and roads between places, and keep them walkable, wande
 
 ## State it
 
+- **A road ends at an objective, a house, a cave mouth, another road or the void.** A junction is an end point of
+  every road that meets there. A recipe is no place, and a capture point's pad is not accepted either.
+- **An end at the coast is the last block of land.** Put points on block centres (`x + 0.5`): a whole number lies on a
+  block's edge, and one image of an end can pass where the other fails.
+- A gate or arch over a road keeps each foot 3 blocks off the paving: about 11 wide over a three-wide road.
 - A `stroke` prop: `points`, `radius`, `style`, `pave` (a material), `claimsGround`, `wander` (0 to 8),
   `wanderLength` (4 to 64, unstated 16).
 - **Solid, three blocks wide, one tone laid a third each** (a `cell`): dirt, coarse dirt and spruce planks on soft

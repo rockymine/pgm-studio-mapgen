@@ -15,8 +15,10 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Rules of thumb
 
-- **Finish the ground by its angle, not its height.** Give the theme's surface a `banded` material on the `slope` axis,
+- **Finish the ground by its angle first.** Give the theme's surface a `banded` material on the `slope` axis,
   where thickness is a span of degrees: grass over dirt, then dirt, then rock.
+- **A theme can also key on height.** A `banded` material on the `height` axis inside `surface` lays sand low and turf
+  above, each band with its own slope bands inside.
 - **Read `GET …/incline?format=text` first**, then tune where the bands cut. Grass usually ends too early; try 30 degrees.
 - **Two or three themes make a map.** A theme is a place (the moor, the works, the shore), never one per shape.
 - **Steps share one theme** that differs from what they join.
@@ -32,6 +34,12 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A theme: `themes` and `mapTheme` in the refinement, or `PUT /map/{slug}/sketch/themes/{themeId}`.
 - A shape's theme: `themeById`, or the shape's own `theme`. The smallest themed shape at the tallest drawn height
   owns the paint of a cell, so a patch takes the ground's own `floor` and `height` and no `height_mode`.
+- **`surface` and `rim` take a bucket, `{"material": …, "depth": N}`; `fill` and `wall` take the material itself.**
+  The store accepts the wrong form and every report after it answers 400, so send a new theme to
+  `POST /terrain/theme-preview` first: it names the field.
+- **The rim is on unless the theme says otherwise**, and it is stone, one course, wherever the ground falls away.
+  Switched off it still needs a material: `{"enabled": false, "material": …}`.
+- `biome` is an object such as `{"kind": "solid", "id": 35}`. A bare number is stored and breaks the report.
 - A material without a theme: `material` on the shape. `themes/census` does not list it on its own.
 - Buckets: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
 - A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.

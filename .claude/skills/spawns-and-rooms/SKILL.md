@@ -7,17 +7,29 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 **A spawn is seated in the land at its back, not on a box hung behind it.**
 
+## Both teams
+
+- **State the spawn, wools, walls and chests of every team.** The fold fills a team left out in part only, and the
+  export still answers 200.
+- The half turn of a block `b` is `-b-1`, so a stated region's image starts and ends there.
+
 ## Spawns
 
 - Put it up to 10 blocks into the land, by a hill, rock or mine. Authored boards give a spawn about 20 blocks of its
   own land behind it and ground 8 above within 20. A bare pad at the edge is the common fault.
 - A goal stands in front of the spawn and off to one side.
-- Keep trees, props and hills off the door approach.
+- `spawn at the back` takes the middle of the spawn's region along its longer side. Widening the region for iron can
+  raise it though the spawn has not moved; put the iron behind the house.
+- **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room.
+  Props also keep 3 blocks from a spawn's and a wool's ground.
 
 ## Wool rooms
 
 - **A wool room sits in a corner, two faces on void.** A room with ground all round is nothing to hold.
 - Give it ordinary ground either side and behind: its foundation is bedrock down to y 0.
+- A face counts as on void when the void is within 3 blocks of the **wall** (`wool room in corner` wants two).
+- **A door stands 2 blocks or more inside the edge of the protection**, one free and then the redstone line. A default
+  house can fail this: state the house, its doored wall 2 blocks inside.
 - It needs a way in (an edge with ground or a build area).
 - Two wools are equally far from the attacking spawn. A deep wool and a walk-in beside it is a fault.
 
@@ -25,6 +37,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 - Intent: `spawns` (`point`, `yaw`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`, `doors`, `house`),
   `observer`.
+- A door's `edge` is `north`, `south`, `west` or `east`.
 - `PUT …/intent/pieces/{id}/doors` and `/house`. A spawn with no stated door gets one on its facing wall.
 - A room's building defaults to its region inset one block; `house` separates building and protection area.
 - `roomStyles` in the refinement binds `wool` and `spawn`. An absent key is a bedrock box, `null` is open ground.
