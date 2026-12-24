@@ -75,7 +75,6 @@ and a wrong one is answered with all the names.
 | `path walked along`, `path level across` | `GET …/stroke?id=<id>&format=text`, step by step, then the record for modifiers there |
 | `way steps walked` on the map | `column` at both blocks |
 | `goal found early` | `GET …/goals?format=text`: what hides the goal, and from where |
-| a barrier on a route with a tunnel | `GET …/walk` with `aim=reach`, which places the fewest blocks |
 
 ## When every read answers 400
 
@@ -108,6 +107,4 @@ Put it in the run's report with the request, the answer and the coordinates, and
 
 - **Two heights for one floor.** `column` prints the block. `transect`, `walk`, `stroke` and `render/debug` print where a
   player stands, one higher.
-- **A cloud over the place.** `render/eye` with `look=x,z` or `from=x,z` may take the cloud for the ground. State
-  `eye=x,y,z` with `yaw` and `pitch`.
 - **A clean list.** It says that no rule failed. A front shut by boulders passes every rule, and a picture shows it.
