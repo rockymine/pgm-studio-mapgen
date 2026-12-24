@@ -1,0 +1,288 @@
+{
+ "teams": [
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  },
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  }
+ ],
+ "maxPlayers": 12,
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "spawns": [
+  {
+   "id": "spawn-blue",
+   "team": "blue",
+   "point": {
+    "x": 0,
+    "y": 15,
+    "z": 92
+   },
+   "protection": [
+    {
+     "points": [
+      [
+       -8,
+       78
+      ],
+      [
+       8,
+       78
+      ],
+      [
+       8,
+       100
+      ],
+      [
+       -8,
+       100
+      ]
+     ]
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": 5.5,
+     "y": 15,
+     "z": 81.5
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        87
+       ],
+       [
+        5,
+        97
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "wools": [
+  {
+   "id": "wool-west",
+   "owner": "blue",
+   "color": "yellow",
+   "protection": [
+    {
+     "points": [
+      [
+       -52,
+       100
+      ],
+      [
+       -36,
+       100
+      ],
+      [
+       -36,
+       114
+      ],
+      [
+       -52,
+       114
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -46.5,
+    "y": 12,
+    "z": 108.5
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -51,
+        102
+       ],
+       [
+        -41,
+        112
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wool-east",
+   "owner": "blue",
+   "color": "cyan",
+   "protection": [
+    {
+     "points": [
+      [
+       72,
+       52
+      ],
+      [
+       86,
+       52
+      ],
+      [
+       86,
+       68
+      ],
+      [
+       72,
+       68
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 80.5,
+    "y": 12,
+    "z": 62.5
+   },
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        74,
+        57
+       ],
+       [
+        84,
+        66
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "build": {
+  "areas": [
+   {
+    "id": "strait",
+    "points": [
+     [
+      -30,
+      -13
+     ],
+     [
+      30,
+      -13
+     ],
+     [
+      30,
+      13
+     ],
+     [
+      -30,
+      13
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 40,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "structures": {
+  "walls": [
+   {
+    "id": "west-wall",
+    "points": [
+     [
+      -52,
+      86
+     ],
+     [
+      -34,
+      86
+     ]
+    ],
+    "topY": 14
+   },
+   {
+    "id": "east-wall",
+    "points": [
+     [
+      57,
+      48
+     ],
+     [
+      57,
+      68
+     ]
+    ],
+    "topY": 14
+   }
+  ],
+  "chests": [
+   {
+    "id": "west-chest-1",
+    "x": -50,
+    "z": 83,
+    "facing": "-z"
+   },
+   {
+    "id": "west-chest-2",
+    "x": -37,
+    "z": 83,
+    "facing": "-z"
+   },
+   {
+    "id": "east-chest-1",
+    "x": 54,
+    "z": 53,
+    "facing": "-x"
+   },
+   {
+    "id": "east-chest-2",
+    "x": 54,
+    "z": 64,
+    "facing": "-x"
+   }
+  ]
+ },
+ "meta": {
+  "name": "Hopwater",
+  "created": "2026-12-24",
+  "authors": [
+   "Opus 5.6"
+  ]
+ }
+}
