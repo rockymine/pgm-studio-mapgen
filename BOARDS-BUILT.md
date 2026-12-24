@@ -1107,11 +1107,13 @@ Two boards from `tools/feature-draw.py` seed 1218 (briefs 3 and 4), built on a s
 
 ## Map making day (24 Dec), Opus 5.6
 
-One board for capture the wool, built on a session's own studio from main `294670e` with the feature skills and nothing else.
+Each board is built on a session's own studio with the feature skills and nothing else: the first from main `294670e`, the second
+from `5381e27`.
 
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `opus56-honeyscar` | ctw | Opus 5.6 | two bee-keeping villages over a dry savanna ravine, half turned: a ring of streets round a void, a scar wool behind a walled neck with a way round or a tunnel under the butte, a meadow wool at the end of a walled lane, a straw hive stated as a recipe on the butte. 69 props, none declined. Complaints left: `goal found early` on the scar wool (seen ahead after 70 and 76 % of the way, at most 60) and `observer decorated` |
+| `opus56-whalebone-sound` | dtm | Opus 5.6 | two whaling stations on golden sea cliffs over a void sound, half turned: a forward monument on the heath above a whale's skeleton, a back one behind a headland with a smugglers' tunnel through it, a skerry in the middle. Skeleton, jaw arch, lighthouse, hearth and boat are stated recipes. 70 props, none missing. Complaints left: `ground off ways` (36 % by one reading, 41 % by the other, at most 12), `path walked along` at one block a side and `observer decorated` |
 
 ## Not yet written up
 

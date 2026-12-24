@@ -1,0 +1,150 @@
+{
+ "places": [
+  {
+   "id": "station",
+   "name": "The station the team wakes in",
+   "shape": "rectangle",
+   "points": [
+    [
+     -5,
+     70
+    ],
+    [
+     13,
+     88
+    ]
+   ],
+   "kind": "flat",
+   "floor": 22
+  },
+  {
+   "id": "hamlet",
+   "name": "The whalers' hamlet",
+   "shape": "rectangle",
+   "points": [
+    [
+     34,
+     42
+    ],
+    [
+     57,
+     62
+    ]
+   ],
+   "kind": "flat",
+   "floor": 17
+  },
+  {
+   "id": "strand",
+   "name": "The strand with the whale",
+   "shape": "rectangle",
+   "points": [
+    [
+     17,
+     22
+    ],
+    [
+     49,
+     33
+    ]
+   ],
+   "kind": "flat",
+   "floor": 12
+  },
+  {
+   "id": "lamp-yard",
+   "name": "The lamp yard",
+   "shape": "rectangle",
+   "points": [
+    [
+     -40,
+     53
+    ],
+    [
+     -24,
+     66
+    ]
+   ],
+   "kind": "flat",
+   "floor": 21
+  },
+  {
+   "id": "tryworks-yard",
+   "name": "The tryworks yard",
+   "shape": "rectangle",
+   "points": [
+    [
+     10,
+     37
+    ],
+    [
+     28,
+     55
+    ]
+   ],
+   "kind": "flat",
+   "floor": 17
+  },
+  {
+   "id": "light",
+   "name": "The lighthouse on the Ness",
+   "shape": "point",
+   "points": [
+    [
+     -49,
+     38,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "pond",
+   "name": "The dew pond",
+   "shape": "point",
+   "points": [
+    [
+     -13,
+     41,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "run-foot",
+   "name": "The run's sea mouth",
+   "shape": "point",
+   "points": [
+    [
+     -45,
+     25,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "run-head",
+   "name": "The run's land mouth",
+   "shape": "point",
+   "points": [
+    [
+     -56,
+     61,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "skerry",
+   "name": "The skerry between the shores",
+   "shape": "point",
+   "points": [
+    [
+     0,
+     0,
+     12
+    ]
+   ]
+  }
+ ],
+ "verdict": "proposed"
+}

@@ -1,0 +1,237 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 20,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 4.5,
+    "y": 23,
+    "z": 79.5
+   },
+   "protection": [
+    {
+     "points": [
+      [
+       -5,
+       70
+      ],
+      [
+       13,
+       70
+      ],
+      [
+       13,
+       88
+      ],
+      [
+       -5,
+       88
+      ]
+     ]
+    }
+   ],
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -4,
+        72
+       ],
+       [
+        11,
+        82
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": 4.5,
+     "y": 23,
+     "z": 86.5
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "team": "blue",
+   "point": {
+    "x": -4.5,
+    "y": 23,
+    "z": -79.5
+   },
+   "protection": [
+    {
+     "points": [
+      [
+       -13,
+       -88
+      ],
+      [
+       5,
+       -88
+      ],
+      [
+       5,
+       -70
+      ],
+      [
+       -13,
+       -70
+      ]
+     ]
+    }
+   ],
+   "yaw": 0,
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        3,
+        -73
+       ],
+       [
+        -12,
+        -83
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": -4.5,
+     "y": 23,
+     "z": -86.5
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 52,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 42,
+  "areas": [
+   {
+    "points": [
+     [
+      -59,
+      -21
+     ],
+     [
+      59,
+      -21
+     ],
+     [
+      59,
+      21
+     ],
+     [
+      -59,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "destroyables": [
+  {
+   "id": "lamp-red",
+   "owner": "red",
+   "name": "Red Lamp",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -32,
+    "y": 22,
+    "z": 60
+   },
+   "float": 4
+  },
+  {
+   "id": "tryworks-red",
+   "owner": "red",
+   "name": "Red Tryworks",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 19,
+    "y": 22,
+    "z": 44
+   },
+   "float": 4
+  },
+  {
+   "id": "lamp-blue",
+   "owner": "blue",
+   "name": "Blue Lamp",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 31,
+    "y": 22,
+    "z": -61
+   },
+   "float": 4
+  },
+  {
+   "id": "tryworks-blue",
+   "owner": "blue",
+   "name": "Blue Tryworks",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -20,
+    "y": 22,
+    "z": -45
+   },
+   "float": 4
+  }
+ ],
+ "longMatch": "modes",
+ "meta": {
+  "name": "Whalebone Sound",
+  "created": "2026-12-24",
+  "authors": [
+   "Opus 5.6"
+  ]
+ },
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ }
+}
