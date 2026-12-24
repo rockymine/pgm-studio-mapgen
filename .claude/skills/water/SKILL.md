@@ -31,7 +31,7 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
   blocks under the bed are left out.
 - **A recipe over a fluid with no stated course stands on the bed**, a deck without piers too. Give it piers as long as the
   fluid is deep, or state `{"at": y}`.
-  Trees, houses and chests stay out of a fluid.
+- Trees, houses and chests stay out of a fluid.
 - A bridge may also be drawn as layers of one thing (`made-things`), but no road ends at such a bridge.
 - Read the height of both banks with `GET …/column` first. Where the banks differ, step the deck or level the lower bank.
 - Look at both ends in `GET …/render/isometric` after the build, and correct a deck that stops short of the bank or
