@@ -265,6 +265,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/wainscar` | `opus55d-wainscar` | `specs/opus55d-wainscar` |
 | `dtcm/weirbank` | `opus5-weirbank` | `specs/opus5-weirbank` |
 | `dtcm/wetherslack` | `opus5c-wetherslack` | `specs/opus5c-wetherslack` |
+| `dtcm/whalebone_sound` | `opus56-whalebone-sound` | `specs/opus56-whalebone-sound` |
 | `dtcm/white_scarp` | `sonnet5b-white-scarp` | `specs/sonnet5b-white-scarp` |
 | `dtcm/whitebarrow_down` | `fable-r5-whitebarrow` | `specs/archive/fable-r5-whitebarrow` |
 | `dtcm/whitegape` | `opus5-whitegape` | `specs/opus5-whitegape` |
