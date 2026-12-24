@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -401,7 +399,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 20,
       "anchor_heights": null,
       "floor": null,
@@ -560,7 +558,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -624,7 +621,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -657,7 +653,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -1149,8 +1144,6 @@
    "id": "engine-house",
    "name": "engine house",
    "base_y": 16,
-   "kind": "made",
-   "part_of": "engine-house",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -1480,14 +1473,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "engine-house"
   },
   {
    "id": "portal-frames",
    "name": "portal frames",
    "base_y": 16,
-   "kind": "made",
-   "part_of": "portals",
    "layout": {
     "shapes": [
      {
@@ -1602,14 +1594,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portals"
   },
   {
    "id": "portal-faces",
    "name": "portal faces",
    "base_y": 21,
-   "kind": "made",
-   "part_of": "portals",
    "layout": {
     "shapes": [
      {
@@ -1696,14 +1687,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "portals"
   },
   {
    "id": "well",
    "name": "village well",
    "base_y": 20,
-   "kind": "made",
-   "part_of": "well",
    "layout": {
     "shapes": [
      {
@@ -1801,14 +1791,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "well"
   },
   {
    "id": "well-bar",
    "name": "village well bar",
    "base_y": 23,
-   "kind": "made",
-   "part_of": "well",
    "layout": {
     "shapes": [
      {
@@ -1838,14 +1827,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "well"
   },
   {
    "id": "timbering",
    "name": "drift timbering",
    "base_y": 16,
-   "kind": "made",
-   "part_of": "timbering",
    "layout": {
     "shapes": [
      {
@@ -2368,7 +2356,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "timbering"
   }
  ],
  "themes": {
@@ -2436,7 +2425,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 32,
@@ -2444,7 +2433,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -2472,7 +2461,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -2515,7 +2504,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -2718,7 +2707,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -2823,7 +2812,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -2884,7 +2873,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 2,
@@ -2933,7 +2922,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -2985,7 +2974,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -2993,7 +2982,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -3054,7 +3043,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 2,
@@ -3103,7 +3092,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -3155,7 +3144,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -3168,7 +3157,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -3229,7 +3218,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -3278,7 +3267,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 2,
@@ -3322,7 +3311,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 3,
@@ -3374,7 +3363,7 @@
        "fillBlock": 126,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -25277,631 +25266,27 @@
   "id": 4
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 18,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "tips-w",
-     "kind": "area",
-     "h": 14,
-     "bevel": 0,
-     "ring": [
-      [
-       -52,
-       20
-      ],
-      [
-       -20,
-       20
-      ],
-      [
-       -20,
-       34
-      ],
-      [
-       -52,
-       34
-      ]
-     ]
-    },
-    {
-     "id": "tips-e",
-     "kind": "area",
-     "h": 14,
-     "bevel": 0,
-     "ring": [
-      [
-       20,
-       20
-      ],
-      [
-       52,
-       20
-      ],
-      [
-       52,
-       34
-      ],
-      [
-       20,
-       34
-      ]
-     ]
-    },
-    {
-     "id": "stone",
-     "kind": "area",
-     "h": 14,
-     "bevel": 0,
-     "ring": [
-      [
-       32,
-       -4
-      ],
-      [
-       48,
-       -4
-      ],
-      [
-       48,
-       4
-      ],
-      [
-       32,
-       4
-      ]
-     ]
-    },
-    {
-     "id": "hub-front",
-     "kind": "area",
-     "h": 16,
-     "bevel": 0,
-     "ring": [
-      [
-       -38,
-       40
-      ],
-      [
-       52,
-       40
-      ],
-      [
-       52,
-       50
-      ],
-      [
-       -38,
-       50
-      ]
-     ]
-    },
-    {
-     "id": "hub-back",
-     "kind": "area",
-     "h": 24,
-     "bevel": 0,
-     "ring": [
-      [
-       -60,
-       90
-      ],
-      [
-       38,
-       90
-      ],
-      [
-       38,
-       100
-      ],
-      [
-       -60,
-       100
-      ]
-     ]
-    },
-    {
-     "id": "quarry-landing",
-     "kind": "area",
-     "h": 24,
-     "bevel": 0,
-     "ring": [
-      [
-       38,
-       88
-      ],
-      [
-       48,
-       88
-      ],
-      [
-       48,
-       99
-      ],
-      [
-       38,
-       99
-      ]
-     ]
-    },
-    {
-     "id": "spawn",
-     "kind": "area",
-     "h": 24,
-     "bevel": 0,
-     "ring": [
-      [
-       -20,
-       100
-      ],
-      [
-       4,
-       100
-      ],
-      [
-       4,
-       128
-      ],
-      [
-       -20,
-       128
-      ]
-     ]
-    },
-    {
-     "id": "mine-yard",
-     "kind": "area",
-     "h": 24,
-     "bevel": 0,
-     "ring": [
-      [
-       -72,
-       100
-      ],
-      [
-       -44,
-       100
-      ],
-      [
-       -44,
-       140
-      ],
-      [
-       -72,
-       140
-      ]
-     ]
-    },
-    {
-     "id": "crest",
-     "kind": "line",
-     "points": [
-      [
-       46,
-       57
-      ],
-      [
-       46,
-       58
-      ],
-      [
-       49,
-       72
-      ],
-      [
-       55,
-       86
-      ],
-      [
-       57,
-       95
-      ]
-     ],
-     "h": 28,
-     "r": 5
-    },
-    {
-     "id": "east-flank",
-     "kind": "line",
-     "points": [
-      [
-       71,
-       58
-      ],
-      [
-       71,
-       96
-      ]
-     ],
-     "h": 22,
-     "r": 1
-    },
-    {
-     "id": "rake",
-     "kind": "line",
-     "points": [
-      [
-       53,
-       53
-      ],
-      [
-       60,
-       55
-      ],
-      [
-       67,
-       60
-      ]
-     ],
-     "h": [
-      17,
-      21,
-      25
-     ],
-     "r": 2
-    },
-    {
-     "id": "quarry",
-     "kind": "area",
-     "h": 16,
-     "bevel": 0,
-     "ring": [
-      [
-       40,
-       102
-      ],
-      [
-       72,
-       102
-      ],
-      [
-       72,
-       124
-      ],
-      [
-       40,
-       124
-      ]
-     ]
-    },
-    {
-     "id": "quarry-room",
-     "kind": "area",
-     "h": 16,
-     "bevel": 0,
-     "ring": [
-      [
-       72,
-       112
-      ],
-      [
-       84,
-       112
-      ],
-      [
-       84,
-       128
-      ],
-      [
-       72,
-       128
-      ]
-     ]
-    }
-   ],
-   "grain": {
-    "amplitude": 1,
-    "scale": 28,
-    "seed": 7
-   },
-   "pushes": [
-    {
-     "id": "west-knoll",
-     "ring": [
-      [
-       -58.1,
-       73.0
-      ],
-      [
-       -61.2,
-       75.6
-      ],
-      [
-       -64.9,
-       76.4
-      ],
-      [
-       -68.0,
-       76.8
-      ],
-      [
-       -70.8,
-       77.8
-      ],
-      [
-       -74.5,
-       78.7
-      ],
-      [
-       -78.4,
-       77.7
-      ],
-      [
-       -80.8,
-       74.5
-      ],
-      [
-       -80.7,
-       70.5
-      ],
-      [
-       -79.3,
-       67.2
-      ],
-      [
-       -78.4,
-       64.4
-      ],
-      [
-       -77.9,
-       61.2
-      ],
-      [
-       -76.3,
-       57.6
-      ],
-      [
-       -72.9,
-       55.4
-      ],
-      [
-       -69.0,
-       55.9
-      ],
-      [
-       -66.0,
-       58.5
-      ],
-      [
-       -64.0,
-       61.1
-      ],
-      [
-       -61.9,
-       63.1
-      ],
-      [
-       -59.3,
-       65.5
-      ],
-      [
-       -57.4,
-       69.1
-      ]
-     ],
-     "amount": 7,
-     "falloff": 10,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 3
-    },
-    {
-     "id": "dale-rim",
-     "ring": [
-      [
-       -26.1,
-       91.7
-      ],
-      [
-       -28.7,
-       92.1
-      ],
-      [
-       -31.5,
-       93.2
-      ],
-      [
-       -35.0,
-       93.7
-      ],
-      [
-       -38.3,
-       92.3
-      ],
-      [
-       -40.0,
-       89.1
-      ],
-      [
-       -39.5,
-       85.5
-      ],
-      [
-       -38.2,
-       82.7
-      ],
-      [
-       -37.5,
-       80.2
-      ],
-      [
-       -37.0,
-       77.0
-      ],
-      [
-       -35.2,
-       73.9
-      ],
-      [
-       -31.8,
-       72.4
-      ],
-      [
-       -28.3,
-       73.4
-      ],
-      [
-       -25.9,
-       75.9
-      ],
-      [
-       -24.2,
-       78.2
-      ],
-      [
-       -22.1,
-       80.0
-      ],
-      [
-       -19.7,
-       82.4
-      ],
-      [
-       -18.5,
-       85.8
-      ],
-      [
-       -19.7,
-       89.2
-      ],
-      [
-       -22.8,
-       91.2
-      ]
-     ],
-     "amount": 5,
-     "falloff": 8,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 4
-    }
-   ]
-  },
-  "neutral": {
-   "base": 14,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "holm",
-     "kind": "area",
-     "h": 14,
-     "bevel": 2,
-     "ring": [
-      [
-       -20,
-       -8
-      ],
-      [
-       20,
-       -8
-      ],
-      [
-       20,
-       8
-      ],
-      [
-       -20,
-       8
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "howe",
-     "ring": [
-      [
-       5.6,
-       0.0
-      ],
-      [
-       5.5,
-       1.8
-      ],
-      [
-       4.0,
-       2.9
-      ],
-      [
-       2.4,
-       3.3
-      ],
-      [
-       1.4,
-       4.3
-      ],
-      [
-       0.0,
-       5.6
-      ],
-      [
-       -1.8,
-       5.5
-      ],
-      [
-       -2.9,
-       4.0
-      ],
-      [
-       -3.3,
-       2.4
-      ],
-      [
-       -4.3,
-       1.4
-      ],
-      [
-       -5.6,
-       0.0
-      ],
-      [
-       -5.5,
-       -1.8
-      ],
-      [
-       -4.0,
-       -2.9
-      ],
-      [
-       -2.4,
-       -3.3
-      ],
-      [
-       -1.4,
-       -4.3
-      ],
-      [
-       -0.0,
-       -5.6
-      ],
-      [
-       1.8,
-       -5.5
-      ],
-      [
-       2.9,
-       -4.0
-      ],
-      [
-       3.3,
-       -2.4
-      ],
-      [
-       4.3,
-       -1.4
-      ]
-     ],
-     "amount": 2,
-     "falloff": 6,
-     "crown": 1,
-     "roughness": 0,
-     "seed": 5
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-tips-w", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-52, 20], [-20, 20], [-20, 34], [-52, 34]]}], "mirror": true}, "top": 14},
+  {"id": "team-tips-e", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[20, 20], [52, 20], [52, 34], [20, 34]]}], "mirror": true}, "top": 14},
+  {"id": "team-stone", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[32, -4], [48, -4], [48, 4], [32, 4]]}], "mirror": true}, "top": 14},
+  {"id": "team-hub-front", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-38, 40], [52, 40], [52, 50], [-38, 50]]}], "mirror": true}, "top": 16},
+  {"id": "team-hub-back", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-60, 90], [38, 90], [38, 100], [-60, 100]]}], "mirror": true}, "top": 24},
+  {"id": "team-quarry-landing", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[38, 88], [48, 88], [48, 99], [38, 99]]}], "mirror": true}, "top": 24},
+  {"id": "team-spawn", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-20, 100], [4, 100], [4, 128], [-20, 128]]}], "mirror": true}, "top": 24},
+  {"id": "team-mine-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-72, 100], [-44, 100], [-44, 140], [-72, 140]]}], "mirror": true}, "top": 24},
+  {"id": "team-quarry", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[40, 102], [72, 102], [72, 124], [40, 124]]}], "mirror": true}, "top": 16},
+  {"id": "team-quarry-room", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[72, 112], [84, 112], [84, 128], [72, 128]]}], "mirror": true}, "top": 16},
+  {"id": "team-west-knoll", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-58.1, 73], [-61.2, 75.6], [-64.9, 76.4], [-68, 76.8], [-70.8, 77.8], [-74.5, 78.7], [-78.4, 77.7], [-80.8, 74.5], [-80.7, 70.5], [-79.3, 67.2], [-78.4, 64.4], [-77.9, 61.2], [-76.3, 57.6], [-72.9, 55.4], [-69, 55.9], [-66, 58.5], [-64, 61.1], [-61.9, 63.1], [-59.3, 65.5], [-57.4, 69.1]]}], "mirror": true}, "rise": 7, "soft": 0.35, "power": 4, "seed": 3},
+  {"id": "team-dale-rim", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-26.1, 91.7], [-28.7, 92.1], [-31.5, 93.2], [-35, 93.7], [-38.3, 92.3], [-40, 89.1], [-39.5, 85.5], [-38.2, 82.7], [-37.5, 80.2], [-37, 77], [-35.2, 73.9], [-31.8, 72.4], [-28.3, 73.4], [-25.9, 75.9], [-24.2, 78.2], [-22.1, 80], [-19.7, 82.4], [-18.5, 85.8], [-19.7, 89.2], [-22.8, 91.2]]}], "mirror": true}, "rise": 5, "soft": 0.35, "power": 4, "seed": 4},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 28, "octaves": 2, "rise": 1}], "seed": 7},
+  {"id": "neutral-holm", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-20, -8], [20, -8], [20, 8], [-20, 8]]}], "mirror": false}, "top": 14},
+  {"id": "neutral-howe", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[5.6, 0], [5.5, 1.8], [4, 2.9], [2.4, 3.3], [1.4, 4.3], [0, 5.6], [-1.8, 5.5], [-2.9, 4], [-3.3, 2.4], [-4.3, 1.4], [-5.6, 0], [-5.5, -1.8], [-4, -2.9], [-2.4, -3.3], [-1.4, -4.3], [0, -5.6], [1.8, -5.5], [2.9, -4], [3.3, -2.4], [4.3, -1.4]]}], "mirror": false}, "rise": 2, "soft": 0.35, "power": 4, "seed": 5}
+ ],
+ "things": [
+  {"id": "engine-house", "kind": "schematic"},
+  {"id": "portals", "kind": "schematic"},
+  {"id": "well", "kind": "schematic"},
+  {"id": "timbering", "kind": "schematic"}
+ ]
 }

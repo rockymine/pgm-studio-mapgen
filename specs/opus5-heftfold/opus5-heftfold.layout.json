@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -205,7 +203,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -236,7 +234,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -363,7 +360,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -428,7 +424,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -927,7 +922,7 @@
       "theme": "yard",
       "floor": 0,
       "height": 17,
-      "relief_scope": "exclude"
+      "relief_scope": "hold"
      },
      {
       "id": "yard-back",
@@ -962,7 +957,7 @@
       "theme": "yard",
       "floor": 0,
       "height": 17,
-      "relief_scope": "exclude"
+      "relief_scope": "hold"
      }
     ],
     "groups": [
@@ -1430,7 +1425,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1491,7 +1486,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -1532,7 +1527,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -1591,7 +1586,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1643,7 +1638,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1651,7 +1646,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1712,7 +1707,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -1753,7 +1748,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -1820,7 +1815,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -5400,7 +5395,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -5461,7 +5456,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 1,
@@ -5502,7 +5497,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 2,
@@ -5561,7 +5556,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 3,
@@ -5613,7 +5608,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -5624,7 +5619,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -5685,7 +5680,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 1,
@@ -5726,7 +5721,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 2,
@@ -5793,7 +5788,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -6095,167 +6090,16 @@
   "id": 1
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 12,
-   "reach": 28,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1,
-    "scale": 14,
-    "seed": 6
-   },
-   "marks": [
-    {
-     "id": "haugh",
-     "kind": "area",
-     "h": 12,
-     "ring": [
-      [
-       -55,
-       20
-      ],
-      [
-       15,
-       20
-      ],
-      [
-       15,
-       26
-      ],
-      [
-       -55,
-       26
-      ]
-     ]
-    },
-    {
-     "id": "how-w",
-     "kind": "point",
-     "at": [
-      -50,
-      37
-     ],
-     "r": 4,
-     "h": 18
-    },
-    {
-     "id": "how-e",
-     "kind": "point",
-     "at": [
-      10,
-      36
-     ],
-     "r": 4,
-     "h": 16
-    },
-    {
-     "id": "sike",
-     "kind": "point",
-     "at": [
-      -16,
-      35
-     ],
-     "r": 5,
-     "h": 10
-    },
-    {
-     "id": "gate-foot",
-     "kind": "area",
-     "h": 12,
-     "ring": [
-      [
-       -34,
-       30
-      ],
-      [
-       -18,
-       30
-      ],
-      [
-       -18,
-       40
-      ],
-      [
-       -34,
-       40
-      ]
-     ],
-     "bevel": 3
-    },
-    {
-     "id": "lane-s",
-     "kind": "point",
-     "at": [
-      6,
-      46
-     ],
-     "r": 4,
-     "h": 13
-    },
-    {
-     "id": "lane-head",
-     "kind": "area",
-     "h": 13,
-     "ring": [
-      [
-       -4,
-       54
-      ],
-      [
-       15,
-       54
-      ],
-      [
-       15,
-       68
-      ],
-      [
-       -4,
-       68
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  },
-  "neutral": {
-   "base": 14,
-   "reach": 12,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 1,
-    "scale": 9,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "saddle",
-     "kind": "area",
-     "h": 14,
-     "ring": [
-      [
-       -15,
-       -10
-      ],
-      [
-       15,
-       -10
-      ],
-      [
-       15,
-       10
-      ],
-      [
-       -15,
-       10
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-haugh", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-55, 20], [15, 20], [15, 26], [-55, 26]]}], "mirror": true}, "top": 12},
+  {"id": "team-how-w", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-50, 37], "rx": 4, "rz": 4}], "mirror": true}, "top": 18},
+  {"id": "team-how-e", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [10, 36], "rx": 4, "rz": 4}], "mirror": true}, "top": 16},
+  {"id": "team-sike", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-16, 35], "rx": 5, "rz": 5}], "mirror": true}, "top": 10},
+  {"id": "team-gate-foot", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-34, 30], [-18, 30], [-18, 40], [-34, 40]]}], "mirror": true}, "top": 12},
+  {"id": "team-lane-s", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [6, 46], "rx": 4, "rz": 4}], "mirror": true}, "top": 13},
+  {"id": "team-lane-head", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-4, 54], [15, 54], [15, 68], [-4, 68]]}], "mirror": true}, "top": 13},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 14, "octaves": 2, "rise": 1}], "seed": 6},
+  {"id": "neutral-saddle", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-15, -10], [15, -10], [15, 10], [-15, 10]]}], "mirror": false}, "top": 14},
+  {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 9, "octaves": 2, "rise": 1}], "seed": 7}
+ ]
 }

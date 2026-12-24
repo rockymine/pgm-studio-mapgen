@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -517,7 +515,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -581,7 +578,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -614,7 +610,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -698,7 +693,7 @@
       "height": 11,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -25,
@@ -930,7 +925,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -20,
@@ -991,7 +986,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         10,
@@ -1052,7 +1047,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "radius": 1,
       "stroke_edge": "solid",
       "vertices": [
@@ -1109,7 +1104,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "radius": 1,
       "stroke_edge": "solid",
       "vertices": [
@@ -1166,7 +1161,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "radius": 1,
       "stroke_edge": "solid",
       "vertices": [
@@ -1223,7 +1218,7 @@
       },
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "radius": 1,
       "stroke_edge": "solid",
       "vertices": [
@@ -1729,7 +1724,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1790,7 +1785,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -1831,7 +1826,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1890,7 +1885,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1942,7 +1937,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1950,7 +1945,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -2011,7 +2006,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -2052,7 +2047,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -2119,7 +2114,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -6623,7 +6618,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -6684,7 +6679,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 1,
@@ -6725,7 +6720,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 3,
@@ -6792,7 +6787,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -7128,104 +7123,9 @@
   "id": 3
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 11,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1,
-    "scale": 17,
-    "seed": 5
-   },
-   "marks": [],
-   "pushes": [
-    {
-     "id": "fell",
-     "amount": 6,
-     "crown": 6,
-     "falloff": 9,
-     "roughness": 2,
-     "seed": 9,
-     "ring": [
-      [
-       -12,
-       50
-      ],
-      [
-       6,
-       48
-      ],
-      [
-       24,
-       51
-      ],
-      [
-       28,
-       60
-      ],
-      [
-       20,
-       68
-      ],
-      [
-       0,
-       69
-      ],
-      [
-       -12,
-       64
-      ]
-     ],
-     "amounts": [
-      6,
-      6,
-      6,
-      5,
-      6,
-      6,
-      6
-     ]
-    }
-   ]
-  },
-  "neutral": {
-   "base": 15,
-   "reach": 6,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0,
-    "scale": 8,
-    "seed": 6
-   },
-   "marks": [
-    {
-     "id": "flagstones",
-     "kind": "area",
-     "h": 15,
-     "ring": [
-      [
-       -15,
-       -5
-      ],
-      [
-       15,
-       -5
-      ],
-      [
-       15,
-       5
-      ],
-      [
-       -15,
-       5
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-fell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-12, 50], [6, 48], [24, 51], [28, 60], [20, 68], [0, 69], [-12, 64]]}], "mirror": true}, "rise": 5.857142857142857, "soft": 0.35, "power": 4, "seed": 9},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 17, "octaves": 2, "rise": 1}], "seed": 5},
+  {"id": "neutral-flagstones", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-15, -5], [15, -5], [15, 5], [-15, 5]]}], "mirror": false}, "top": 15}
+ ]
 }

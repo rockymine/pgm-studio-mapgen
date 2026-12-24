@@ -138,8 +138,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -386,7 +384,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 26,
       "anchor_heights": null,
       "floor": null,
@@ -505,7 +502,7 @@
       "theme": "stair",
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -36,
@@ -542,7 +539,7 @@
       "theme": "stair",
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -8,
@@ -579,7 +576,7 @@
       "theme": "stair",
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -3,
@@ -718,14 +715,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -753,7 +750,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -807,7 +804,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1239,7 +1236,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1314,7 +1311,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 4
    },
@@ -1371,7 +1368,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1423,7 +1420,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       }
      },
      "post": {
@@ -1471,7 +1468,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -1618,7 +1615,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -1693,7 +1690,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -1750,7 +1747,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         }
        },
        "post": {
@@ -1802,7 +1799,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         }
        },
        "post": {
@@ -1850,7 +1847,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -1889,7 +1886,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -1964,7 +1961,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -2021,7 +2018,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         }
        },
        "post": {
@@ -2069,7 +2066,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -2312,223 +2309,11 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 12,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0.6,
-    "scale": 11,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "yard-w",
-     "kind": "area",
-     "h": 16,
-     "bevel": 3,
-     "ring": [
-      [
-       -50,
-       -20
-      ],
-      [
-       -27,
-       -20
-      ],
-      [
-       -27,
-       -58
-      ],
-      [
-       -50,
-       -58
-      ]
-     ]
-    },
-    {
-     "id": "yard-e",
-     "kind": "area",
-     "h": 12,
-     "bevel": 3,
-     "ring": [
-      [
-       3,
-       -20
-      ],
-      [
-       50,
-       -20
-      ],
-      [
-       50,
-       -43
-      ],
-      [
-       27,
-       -43
-      ],
-      [
-       23,
-       -53
-      ],
-      [
-       3,
-       -53
-      ]
-     ]
-    },
-    {
-     "id": "face-e",
-     "kind": "scarp",
-     "high": 20,
-     "low": 12,
-     "face": 3,
-     "band": 3,
-     "points": [
-      [
-       60,
-       -46
-      ],
-      [
-       27,
-       -46
-      ],
-      [
-       23,
-       -56
-      ],
-      [
-       2,
-       -56
-      ],
-      [
-       -2,
-       -40
-      ],
-      [
-       -25,
-       -40
-      ]
-     ]
-    },
-    {
-     "id": "face-w",
-     "kind": "scarp",
-     "high": 20,
-     "low": 16,
-     "face": 3,
-     "band": 3,
-     "points": [
-      [
-       -25,
-       -60
-      ],
-      [
-       -60,
-       -60
-      ]
-     ]
-    },
-    {
-     "id": "bench",
-     "kind": "area",
-     "h": 20,
-     "ring": [
-      [
-       -50,
-       -63
-      ],
-      [
-       -24,
-       -63
-      ],
-      [
-       -22,
-       -43
-      ],
-      [
-       -2,
-       -43
-      ],
-      [
-       2,
-       -58
-      ],
-      [
-       23,
-       -58
-      ],
-      [
-       27,
-       -48
-      ],
-      [
-       50,
-       -48
-      ],
-      [
-       50,
-       -78
-      ],
-      [
-       -50,
-       -78
-      ]
-     ]
-    },
-    {
-     "id": "terrace",
-     "kind": "area",
-     "h": 26,
-     "ring": [
-      [
-       -50,
-       -81
-      ],
-      [
-       40,
-       -81
-      ],
-      [
-       40,
-       -110
-      ],
-      [
-       -50,
-       -110
-      ]
-     ]
-    },
-    {
-     "id": "haul",
-     "kind": "line",
-     "points": [
-      [
-       -40,
-       -50
-      ],
-      [
-       -40,
-       -58
-      ],
-      [
-       -40,
-       -66
-      ]
-     ],
-     "h": [
-      16,
-      18,
-      20
-     ],
-     "r": 4,
-     "tread": 1
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-yard-w", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-50, -20], [-27, -20], [-27, -58], [-50, -58]]}], "mirror": true}, "top": 16},
+  {"id": "team-yard-e", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[3, -20], [50, -20], [50, -43], [27, -43], [23, -53], [3, -53]]}], "mirror": true}, "top": 12},
+  {"id": "team-bench", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-50, -63], [-24, -63], [-22, -43], [-2, -43], [2, -58], [23, -58], [27, -48], [50, -48], [50, -78], [-50, -78]]}], "mirror": true}, "top": 20},
+  {"id": "team-terrace", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-50, -81], [40, -81], [40, -110], [-50, -110]]}], "mirror": true}, "top": 26},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 11, "octaves": 2, "rise": 0.6}], "seed": 7}
+ ]
 }

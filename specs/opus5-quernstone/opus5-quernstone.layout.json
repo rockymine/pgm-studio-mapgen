@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -220,7 +218,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -284,7 +281,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -375,7 +371,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 12,
@@ -530,7 +526,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -591,7 +587,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -648,7 +644,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -701,7 +697,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -750,7 +746,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -768,7 +764,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -851,7 +847,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -889,7 +885,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -1095,48 +1091,10 @@
   "biome": 1
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "step": 1,
-   "reach": 26,
-   "grain": {
-    "amplitude": 1,
-    "scale": 15,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "swell-0",
-     "kind": "point",
-     "at": [
-      0,
-      25
-     ],
-     "r": 11,
-     "h": 12
-    },
-    {
-     "id": "swell-1",
-     "kind": "point",
-     "at": [
-      0,
-      60
-     ],
-     "r": 11,
-     "h": 15
-    },
-    {
-     "id": "swell-2",
-     "kind": "point",
-     "at": [
-      -35,
-      60
-     ],
-     "r": 11,
-     "h": 18
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-swell-0", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [0, 25], "rx": 11, "rz": 11}], "mirror": true}, "top": 12},
+  {"id": "team-swell-1", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [0, 60], "rx": 11, "rz": 11}], "mirror": true}, "top": 15},
+  {"id": "team-swell-2", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-35, 60], "rx": 11, "rz": 11}], "mirror": true}, "top": 18},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 1}], "seed": 7}
+ ]
 }

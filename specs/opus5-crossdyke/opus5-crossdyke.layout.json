@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -311,7 +309,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -437,7 +434,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -492,7 +488,7 @@
       "height": 14,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "quay",
       "vertices": [
        [
@@ -539,7 +535,7 @@
       "height_mode": "level",
       "skirt": 0,
       "keepClear": true,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "solid",
        "id": 98,
@@ -580,7 +576,7 @@
       "height_mode": "level",
       "skirt": 0,
       "keepClear": true,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "solid",
        "id": 98,
@@ -656,7 +652,7 @@
       "height_mode": "level",
       "skirt": 0,
       "keepClear": true,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "solid",
        "id": 98,
@@ -697,7 +693,7 @@
       "height_mode": "level",
       "skirt": 0,
       "keepClear": true,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "solid",
        "id": 98,
@@ -759,8 +755,6 @@
    "id": "piers",
    "name": "Causeway piers",
    "base_y": 9,
-   "kind": "made",
-   "part_of": "causeway",
    "layout": {
     "shapes": [
      {
@@ -1077,14 +1071,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "causeway"
   },
   {
    "id": "deck",
    "name": "Causeway deck",
    "base_y": 15,
-   "kind": "made",
-   "part_of": "causeway",
    "layout": {
     "shapes": [
      {
@@ -1135,14 +1128,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "causeway"
   },
   {
    "id": "kerb",
    "name": "Causeway kerb",
    "base_y": 16,
-   "kind": "made",
-   "part_of": "causeway",
    "layout": {
     "shapes": [
      {
@@ -1191,7 +1183,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "causeway"
   }
  ],
  "themes": {
@@ -1218,7 +1211,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1355,7 +1348,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1449,7 +1442,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1591,7 +1584,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1795,7 +1788,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1856,7 +1849,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1913,7 +1906,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1966,7 +1959,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -2015,7 +2008,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -2033,7 +2026,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -2116,7 +2109,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -2154,7 +2147,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -2356,187 +2349,19 @@
   "id": 1
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 14,
-   "reach": 16,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1.5,
-    "scale": 17,
-    "seed": 5
-   },
-   "marks": [
-    {
-     "id": "shore",
-     "kind": "area",
-     "h": 14,
-     "bevel": 2,
-     "ring": [
-      [
-       -26,
-       25
-      ],
-      [
-       16,
-       25
-      ],
-      [
-       16,
-       32
-      ],
-      [
-       -26,
-       32
-      ]
-     ]
-    },
-    {
-     "id": "knoll-w",
-     "kind": "point",
-     "at": [
-      -18,
-      37
-     ],
-     "r": 5,
-     "h": 19
-    },
-    {
-     "id": "knoll-e",
-     "kind": "point",
-     "at": [
-      9,
-      41
-     ],
-     "r": 4,
-     "h": 18
-    },
-    {
-     "id": "spawn-flat",
-     "kind": "area",
-     "h": 17,
-     "tread": 4,
-     "bevel": 2,
-     "ring": [
-      [
-       -46,
-       27
-      ],
-      [
-       -24,
-       27
-      ],
-      [
-       -24,
-       43
-      ],
-      [
-       -46,
-       43
-      ]
-     ]
-    },
-    {
-     "id": "wool-flat",
-     "kind": "area",
-     "h": 16,
-     "tread": 4,
-     "bevel": 2,
-     "ring": [
-      [
-       3,
-       46
-      ],
-      [
-       17,
-       46
-      ],
-      [
-       17,
-       66
-      ],
-      [
-       3,
-       66
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "swell",
-     "ring": [
-      [
-       -24,
-       36
-      ],
-      [
-       -12,
-       34
-      ],
-      [
-       2,
-       36
-      ],
-      [
-       10,
-       41
-      ],
-      [
-       2,
-       47
-      ],
-      [
-       -12,
-       46
-      ],
-      [
-       -22,
-       43
-      ]
-     ],
-     "amount": 3,
-     "falloff": 9,
-     "crown": 1.7,
-     "roughness": 1,
-     "seed": 11
-    }
-   ]
-  },
-  "neutral": {
-   "base": 9,
-   "reach": 8,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0.7,
-    "scale": 11,
-    "seed": 3
-   },
-   "marks": [
-    {
-     "id": "hump-w",
-     "kind": "point",
-     "at": [
-      -17,
-      4
-     ],
-     "r": 4,
-     "h": 11
-    },
-    {
-     "id": "hump-e",
-     "kind": "point",
-     "at": [
-      17,
-      -4
-     ],
-     "r": 4,
-     "h": 11
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-shore", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-26, 25], [16, 25], [16, 32], [-26, 32]]}], "mirror": true}, "top": 14},
+  {"id": "team-knoll-w", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-18, 37], "rx": 5, "rz": 5}], "mirror": true}, "top": 19},
+  {"id": "team-knoll-e", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [9, 41], "rx": 4, "rz": 4}], "mirror": true}, "top": 18},
+  {"id": "team-spawn-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-46, 27], [-24, 27], [-24, 43], [-46, 43]]}], "mirror": true}, "top": 17},
+  {"id": "team-wool-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[3, 46], [17, 46], [17, 66], [3, 66]]}], "mirror": true}, "top": 16},
+  {"id": "team-swell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-24, 36], [-12, 34], [2, 36], [10, 41], [2, 47], [-12, 46], [-22, 43]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 11},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 17, "octaves": 2, "rise": 1.5}], "seed": 5},
+  {"id": "neutral-hump-w", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-17, 4], "rx": 4, "rz": 4}], "mirror": false}, "top": 11},
+  {"id": "neutral-hump-e", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [17, -4], "rx": 4, "rz": 4}], "mirror": false}, "top": 11},
+  {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 11, "octaves": 2, "rise": 0.7}], "seed": 3}
+ ],
+ "things": [
+  {"id": "causeway", "kind": "schematic"}
+ ]
 }

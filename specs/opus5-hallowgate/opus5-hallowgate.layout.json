@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -404,7 +402,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -531,7 +529,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -657,7 +654,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -716,7 +712,7 @@
        "kind": "banded",
        "axis": "depth",
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "material": {
@@ -883,8 +879,6 @@
    "id": "gate-posts",
    "name": "gate-posts",
    "base_y": 9,
-   "kind": "made",
-   "part_of": "lychgate",
    "layout": {
     "shapes": [
      {
@@ -923,14 +917,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lychgate"
   },
   {
    "id": "chapel-walls",
    "name": "chapel-walls",
    "base_y": 14,
-   "kind": "made",
-   "part_of": "chapel",
    "layout": {
     "shapes": [
      {
@@ -982,14 +975,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "chapel"
   },
   {
    "id": "chapel-roof",
    "name": "chapel-roof",
    "base_y": 19,
-   "kind": "made",
-   "part_of": "chapel",
    "layout": {
     "shapes": [
      {
@@ -1015,14 +1007,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "chapel"
   },
   {
    "id": "gate-roof",
    "name": "gate-roof",
    "base_y": 14,
-   "kind": "made",
-   "part_of": "lychgate",
    "layout": {
     "shapes": [
      {
@@ -1048,7 +1039,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lychgate"
   }
  ],
  "themes": {
@@ -1074,14 +1066,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1124,7 +1116,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1167,7 +1159,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1215,7 +1207,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1299,7 +1291,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1430,7 +1422,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1473,7 +1465,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1545,7 +1537,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1622,7 +1614,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 8
    },
@@ -1660,7 +1652,7 @@
      "fillBlock": 126,
      "fillData": 2
     },
-    "width": 2,
+    "width": null,
     "height": 4
    }
   },
@@ -1678,7 +1670,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1755,7 +1747,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 8
    },
@@ -1793,7 +1785,7 @@
      "fillBlock": 126,
      "fillData": 2
     },
-    "width": 3,
+    "width": null,
     "height": 4
    }
   }
@@ -8425,137 +8417,16 @@
   "id": 6
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 0.6,
-    "scale": 12,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "hub-floor",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -16,
-       42
-      ],
-      [
-       28,
-       42
-      ],
-      [
-       28,
-       74
-      ],
-      [
-       -16,
-       74
-      ]
-     ]
-    },
-    {
-     "id": "shore",
-     "kind": "area",
-     "h": 7,
-     "bevel": 0,
-     "ring": [
-      [
-       -16,
-       28
-      ],
-      [
-       24,
-       28
-      ],
-      [
-       24,
-       38
-      ],
-      [
-       -16,
-       38
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "barrow",
-     "amount": 6,
-     "falloff": 8,
-     "crown": 4,
-     "roughness": 0,
-     "seed": 2,
-     "ring": [
-      [
-       18,
-       55
-      ],
-      [
-       26,
-       54
-      ],
-      [
-       28,
-       59
-      ],
-      [
-       26,
-       62
-      ],
-      [
-       19,
-       61
-      ]
-     ]
-    }
-   ]
-  },
-  "neutral": {
-   "base": 7,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0.3,
-    "scale": 9,
-    "seed": 11
-   },
-   "marks": [
-    {
-     "id": "stone-top",
-     "kind": "area",
-     "h": 7,
-     "bevel": 1,
-     "ring": [
-      [
-       -12,
-       -8
-      ],
-      [
-       12,
-       -8
-      ],
-      [
-       12,
-       8
-      ],
-      [
-       -12,
-       8
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-hub-floor", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-16, 42], [28, 42], [28, 74], [-16, 74]]}], "mirror": true}, "top": 9},
+  {"id": "team-shore", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-16, 28], [24, 28], [24, 38], [-16, 38]]}], "mirror": true}, "top": 7},
+  {"id": "team-barrow", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[18, 55], [26, 54], [28, 59], [26, 62], [19, 61]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 2},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 12, "octaves": 2, "rise": 0.6}], "seed": 7},
+  {"id": "neutral-stone-top", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-12, -8], [12, -8], [12, 8], [-12, 8]]}], "mirror": false}, "top": 7},
+  {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 9, "octaves": 2, "rise": 0.3}], "seed": 11}
+ ],
+ "things": [
+  {"id": "lychgate", "kind": "schematic"},
+  {"id": "chapel", "kind": "schematic"}
+ ]
 }

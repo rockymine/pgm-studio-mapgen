@@ -31,14 +31,9 @@
    ],
    "yaw": 180,
    "doors": [
-    "north"
+    {"edge": "north"}
    ],
-   "footprint": {
-    "minX": -9,
-    "minZ": 103,
-    "maxX": 4,
-    "maxZ": 114
-   },
+   "house": {"wings": [{"corners": [[-9, 103], [3, 113]]}]},
    "iron": [
     {
      "x": -12,
@@ -70,14 +65,9 @@
    ],
    "yaw": 0,
    "doors": [
-    "south"
+    {"edge": "south"}
    ],
-   "footprint": {
-    "minX": -4,
-    "minZ": -114,
-    "maxX": 9,
-    "maxZ": -103
-   },
+   "house": {"wings": [{"corners": [[-4, -114], [8, -104]]}]},
    "iron": [
     {
      "x": 12,
@@ -129,19 +119,9 @@
     "z": 92
    },
    "monuments": [],
-   "footprint": {
-    "minX": -53,
-    "minZ": 87,
-    "maxX": -42,
-    "maxZ": 98
-   },
-   "entries": [
-    {
-     "minX": -40,
-     "minZ": 85,
-     "maxX": -40,
-     "maxZ": 100
-    }
+   "house": {"wings": [{"corners": [[-53, 87], [-43, 97]]}]},
+   "doors": [
+    {"edge": "east", "x": -40, "z": 92.5}
    ]
   },
   {
@@ -162,19 +142,9 @@
     "z": 92
    },
    "monuments": [],
-   "footprint": {
-    "minX": 37,
-    "minZ": 87,
-    "maxX": 48,
-    "maxZ": 98
-   },
-   "entries": [
-    {
-     "minX": 35,
-     "minZ": 85,
-     "maxX": 35,
-     "maxZ": 100
-    }
+   "house": {"wings": [{"corners": [[37, 87], [47, 97]]}]},
+   "doors": [
+    {"edge": "west", "x": 35, "z": 92.5}
    ]
   },
   {
@@ -195,19 +165,9 @@
     "z": -92
    },
    "monuments": [],
-   "footprint": {
-    "minX": 42,
-    "minZ": -98,
-    "maxX": 53,
-    "maxZ": -87
-   },
-   "entries": [
-    {
-     "minX": 40,
-     "minZ": -100,
-     "maxX": 40,
-     "maxZ": -85
-    }
+   "house": {"wings": [{"corners": [[42, -98], [52, -88]]}]},
+   "doors": [
+    {"edge": "west", "x": 40, "z": -92.5}
    ]
   },
   {
@@ -228,19 +188,9 @@
     "z": -92
    },
    "monuments": [],
-   "footprint": {
-    "minX": -48,
-    "minZ": -98,
-    "maxX": -37,
-    "maxZ": -87
-   },
-   "entries": [
-    {
-     "minX": -35,
-     "minZ": -100,
-     "maxX": -35,
-     "maxZ": -85
-    }
+   "house": {"wings": [{"corners": [[-48, -98], [-38, -88]]}]},
+   "doors": [
+    {"edge": "east", "x": -35, "z": -92.5}
    ]
   }
  ],
@@ -270,7 +220,6 @@
   "2": "blue"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": -41,

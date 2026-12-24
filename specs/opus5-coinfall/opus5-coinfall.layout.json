@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -385,7 +383,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 20,
       "anchor_heights": null,
       "floor": null,
@@ -449,7 +446,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 25,
       "anchor_heights": null,
       "floor": null,
@@ -504,7 +500,7 @@
       "height": 9,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "cell",
        "cellSize": 3,
@@ -556,7 +552,7 @@
       "height": 7,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "cell",
        "cellSize": 3,
@@ -608,7 +604,7 @@
       "height": 7,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "cell",
        "cellSize": 3,
@@ -660,7 +656,7 @@
       "height": 9,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "material": {
        "kind": "cell",
        "cellSize": 3,
@@ -817,13 +813,13 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -850,7 +846,7 @@
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -901,7 +897,7 @@
    "wall": {
     "kind": "banded",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1071,7 +1067,7 @@
     "material": {
      "kind": "banded",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1114,7 +1110,7 @@
    "wall": {
     "kind": "banded",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1285,13 +1281,13 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1326,7 +1322,7 @@
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1389,7 +1385,7 @@
    "wall": {
     "kind": "banded",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1535,7 +1531,7 @@
     "material": {
      "kind": "banded",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1596,7 +1592,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1669,7 +1665,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1724,7 +1720,7 @@
      "clear": 4,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -1787,7 +1783,7 @@
      "clear": 4,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -1843,7 +1839,7 @@
      "clear": 4,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -1913,7 +1909,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 3,
+    "width": null,
     "height": 5
    }
   },
@@ -1921,7 +1917,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1994,7 +1990,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -2049,7 +2045,7 @@
      "clear": 5,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -2112,7 +2108,7 @@
      "clear": 4,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -2194,7 +2190,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 3,
+    "width": null,
     "height": 5
    }
   }
@@ -2425,230 +2421,13 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 20,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 0.6,
-    "scale": 13,
-    "seed": 17
-   },
-   "marks": [
-    {
-     "id": "run",
-     "kind": "area",
-     "bevel": 3,
-     "h": 20,
-     "ring": [
-      [
-       -25,
-       -65
-      ],
-      [
-       50,
-       -65
-      ],
-      [
-       50,
-       -50
-      ],
-      [
-       -25,
-       -50
-      ]
-     ]
-    },
-    {
-     "id": "camp",
-     "kind": "area",
-     "bevel": 2,
-     "h": 20,
-     "ring": [
-      [
-       -10,
-       -80
-      ],
-      [
-       10,
-       -80
-      ],
-      [
-       10,
-       -65
-      ],
-      [
-       -10,
-       -65
-      ]
-     ]
-    },
-    {
-     "id": "plinth",
-     "kind": "area",
-     "h": 25,
-     "ring": [
-      [
-       50,
-       -65
-      ],
-      [
-       70,
-       -65
-      ],
-      [
-       70,
-       -50
-      ],
-      [
-       50,
-       -50
-      ]
-     ]
-    },
-    {
-     "id": "plinth-stair",
-     "kind": "line",
-     "r": 7,
-     "step": 1,
-     "points": [
-      [
-       38,
-       -57
-      ],
-      [
-       50,
-       -57
-      ]
-     ],
-     "h": [
-      20,
-      25
-     ]
-    },
-    {
-     "id": "bank",
-     "kind": "area",
-     "bevel": 3,
-     "h": 17,
-     "ring": [
-      [
-       -20,
-       -50
-      ],
-      [
-       40,
-       -50
-      ],
-      [
-       40,
-       -30
-      ],
-      [
-       -20,
-       -30
-      ]
-     ]
-    },
-    {
-     "id": "bank-stair",
-     "kind": "line",
-     "r": 5,
-     "step": 1,
-     "points": [
-      [
-       -6,
-       -56
-      ],
-      [
-       -6,
-       -44
-      ]
-     ],
-     "h": [
-      20,
-      17
-     ]
-    },
-    {
-     "id": "bank-ramp",
-     "kind": "line",
-     "r": 4,
-     "step": 1,
-     "points": [
-      [
-       33,
-       -56
-      ],
-      [
-       33,
-       -44
-      ]
-     ],
-     "h": [
-      20,
-      17
-     ]
-    },
-    {
-     "id": "shore",
-     "kind": "area",
-     "bevel": 4,
-     "h": 18,
-     "ring": [
-      [
-       -25,
-       -10
-      ],
-      [
-       25,
-       -10
-      ],
-      [
-       25,
-       10
-      ],
-      [
-       -25,
-       10
-      ]
-     ]
-    },
-    {
-     "id": "crown",
-     "kind": "area",
-     "bevel": 7,
-     "h": 23,
-     "ring": [
-      [
-       -11,
-       -8
-      ],
-      [
-       11,
-       -8
-      ],
-      [
-       13,
-       0
-      ],
-      [
-       11,
-       8
-      ],
-      [
-       -11,
-       8
-      ],
-      [
-       -13,
-       0
-      ]
-     ]
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-run", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-25, -65], [50, -65], [50, -50], [-25, -50]]}], "mirror": true}, "top": 20},
+  {"id": "team-camp", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-10, -80], [10, -80], [10, -65], [-10, -65]]}], "mirror": true}, "top": 20},
+  {"id": "team-plinth", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[50, -65], [70, -65], [70, -50], [50, -50]]}], "mirror": true}, "top": 25},
+  {"id": "team-bank", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-20, -50], [40, -50], [40, -30], [-20, -30]]}], "mirror": true}, "top": 17},
+  {"id": "team-shore", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-25, -10], [25, -10], [25, 10], [-25, 10]]}], "mirror": true}, "top": 18},
+  {"id": "team-crown", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-11, -8], [11, -8], [13, 0], [11, 8], [-11, 8], [-13, 0]]}], "mirror": true}, "top": 23},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 13, "octaves": 2, "rise": 0.6}], "seed": 17}
+ ]
 }

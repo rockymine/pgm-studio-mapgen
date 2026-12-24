@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -197,7 +195,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 34,
       "anchor_heights": null,
       "floor": null,
@@ -1261,8 +1258,6 @@
    "id": "cellar-roof",
    "name": "cellar-roof",
    "base_y": 33,
-   "kind": "made",
-   "part_of": "undercroft",
    "layout": {
     "shapes": [
      {
@@ -1289,14 +1284,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "undercroft"
   },
   {
    "id": "crawl-roof",
    "name": "crawl-roof",
    "base_y": 32,
-   "kind": "made",
-   "part_of": "undercroft",
    "layout": {
     "shapes": [
      {
@@ -1323,14 +1317,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "undercroft"
   },
   {
    "id": "barrow-mound",
    "name": "barrow-mound",
    "base_y": 33,
-   "kind": "made",
-   "part_of": "barrow",
    "layout": {
     "shapes": [
      {
@@ -1395,14 +1388,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "barrow"
   },
   {
    "id": "barrels",
    "name": "barrels",
    "base_y": 30,
-   "kind": "made",
-   "part_of": "undercroft",
    "layout": {
     "shapes": [
      {
@@ -1523,14 +1515,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "undercroft"
   },
   {
    "id": "well",
    "name": "well",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "well",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -1834,14 +1825,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "well"
   },
   {
    "id": "cider-press",
    "name": "cider-press",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "press",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -1986,14 +1976,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "press"
   },
   {
    "id": "bench",
    "name": "bench",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "bench",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -2115,14 +2104,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "bench"
   },
   {
    "id": "hayricks",
    "name": "hayricks",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "hayricks",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -2241,14 +2229,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "hayricks"
   },
   {
    "id": "mill-lower",
    "name": "mill-lower",
    "base_y": 38,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -2295,7 +2282,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2344,7 +2331,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2393,7 +2380,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2442,7 +2429,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2491,7 +2478,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2583,14 +2570,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-upper",
    "name": "mill-upper",
    "base_y": 47,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -2630,7 +2616,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2672,7 +2658,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2714,7 +2700,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2756,7 +2742,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -2847,14 +2833,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-ledge",
    "name": "mill-ledge",
    "base_y": 46,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -2939,14 +2924,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-cap",
    "name": "mill-cap",
    "base_y": 53,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -3025,14 +3009,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-axle",
    "name": "mill-axle",
    "base_y": 55,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -3063,14 +3046,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-beams",
    "name": "mill-beams",
    "base_y": 46,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -3137,14 +3119,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-wool-a",
    "name": "mill-wool-a",
    "base_y": 46,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -3193,14 +3174,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "mill-wool-b",
    "name": "mill-wool-b",
    "base_y": 46,
-   "kind": "made",
-   "part_of": "windmill",
    "layout": {
     "shapes": [
      {
@@ -3249,14 +3229,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "windmill"
   },
   {
    "id": "tractor",
    "name": "tractor",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tractor",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -3684,14 +3663,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tractor"
   },
   {
    "id": "flatbed",
    "name": "flatbed",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "flatbed",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -4051,14 +4029,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "flatbed"
   },
   {
    "id": "scarecrow-0",
    "name": "scarecrow-0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "scarecrow-0",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -4100,7 +4077,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -4150,14 +4127,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "scarecrow-0"
   },
   {
    "id": "scarecrow-1",
    "name": "scarecrow-1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "scarecrow-1",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -4199,7 +4175,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -4249,14 +4225,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "scarecrow-1"
   },
   {
    "id": "scarecrow-2",
    "name": "scarecrow-2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "scarecrow-2",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -4298,7 +4273,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -4348,14 +4323,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "scarecrow-2"
   },
   {
    "id": "scarecrow-3",
    "name": "scarecrow-3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "scarecrow-3",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -4397,7 +4371,7 @@
           "thickness": 3
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "depth"
       }
@@ -4447,7 +4421,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "scarecrow-3"
   }
  ],
  "themes": {
@@ -4541,7 +4516,7 @@
         "thickness": 2
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      }
     },
     "depth": 3,
@@ -4959,7 +4934,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -5379,7 +5354,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -5453,7 +5428,7 @@
         "thickness": 2
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      }
     },
     "depth": 3,
@@ -5871,7 +5846,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -6291,7 +6266,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -6795,7 +6770,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -7215,7 +7190,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -7294,7 +7269,7 @@
             "thickness": 2
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          }
         },
         "thickness": 36
@@ -7334,7 +7309,7 @@
             "thickness": 2
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          }
         },
         "thickness": 9
@@ -7474,13 +7449,13 @@
             "thickness": 1
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          }
         },
         "thickness": 45
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "slope"
     },
@@ -7899,7 +7874,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -8319,7 +8294,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "height",
     "from": -60,
@@ -8344,7 +8319,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -8407,7 +8382,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -8472,7 +8447,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -8517,7 +8492,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -8566,7 +8541,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -10033,7 +10008,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -10096,7 +10071,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -10147,7 +10122,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -10200,7 +10175,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -10249,7 +10224,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -10270,7 +10245,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -10363,7 +10338,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 6
      },
@@ -10428,7 +10403,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 6
        },
@@ -16584,526 +16559,31 @@
   "kind": "solid",
   "id": 35
  },
- "relief": {
-  "team": {
-   "base": 30,
-   "reach": 0,
-   "step": 1,
-   "landform": "hills",
-   "marks": [
-    {
-     "id": "spawn-pad",
-     "kind": "area",
-     "bevel": 2,
-     "ring": [
-      [
-       -14,
-       -113
-      ],
-      [
-       10,
-       -113
-      ],
-      [
-       10,
-       -83
-      ],
-      [
-       -14,
-       -83
-      ]
-     ],
-     "h": 36
-    },
-    {
-     "id": "yard",
-     "kind": "area",
-     "bevel": 3,
-     "ring": [
-      [
-       -34,
-       -81
-      ],
-      [
-       52,
-       -81
-      ],
-      [
-       52,
-       -66
-      ],
-      [
-       -34,
-       -66
-      ]
-     ],
-     "h": 34
-    },
-    {
-     "id": "shelf",
-     "kind": "area",
-     "bevel": 3,
-     "ring": [
-      [
-       17.0,
-       -58.0
-      ],
-      [
-       16.3,
-       -54.6
-      ],
-      [
-       14.4,
-       -51.6
-      ],
-      [
-       11.4,
-       -49.7
-      ],
-      [
-       8.0,
-       -49.0
-      ],
-      [
-       4.6,
-       -49.7
-      ],
-      [
-       1.6,
-       -51.6
-      ],
-      [
-       -0.3,
-       -54.6
-      ],
-      [
-       -1.0,
-       -58.0
-      ],
-      [
-       -0.3,
-       -61.4
-      ],
-      [
-       1.6,
-       -64.4
-      ],
-      [
-       4.6,
-       -66.3
-      ],
-      [
-       8.0,
-       -67.0
-      ],
-      [
-       11.4,
-       -66.3
-      ],
-      [
-       14.4,
-       -64.4
-      ],
-      [
-       16.3,
-       -61.4
-      ]
-     ],
-     "h": 32
-    },
-    {
-     "id": "bank-1",
-     "kind": "scarp",
-     "points": [
-      [
-       -14,
-       -55
-      ],
-      [
-       -44,
-       -55
-      ]
-     ],
-     "high": 31,
-     "low": 29,
-     "face": 2,
-     "band": 5
-    },
-    {
-     "id": "bank-2",
-     "kind": "scarp",
-     "points": [
-      [
-       -14,
-       -43
-      ],
-      [
-       -44,
-       -43
-      ]
-     ],
-     "high": 29,
-     "low": 27,
-     "face": 2,
-     "band": 5
-    },
-    {
-     "id": "apron",
-     "kind": "area",
-     "bevel": 1,
-     "ring": [
-      [
-       -43,
-       -26
-      ],
-      [
-       43,
-       -26
-      ],
-      [
-       43,
-       -13
-      ],
-      [
-       -43,
-       -13
-      ]
-     ],
-     "h": 24
-    },
-    {
-     "id": "cellar-ramp",
-     "kind": "line",
-     "r": 2,
-     "tread": 2,
-     "points": [
-      [
-       2,
-       -74
-      ],
-      [
-       14,
-       -74
-      ]
-     ],
-     "h": [
-      34,
-      30
-     ]
-    },
-    {
-     "id": "cellar-pit",
-     "kind": "area",
-     "bevel": 0,
-     "ring": [
-      [
-       14,
-       -78
-      ],
-      [
-       26,
-       -78
-      ],
-      [
-       26,
-       -69
-      ],
-      [
-       14,
-       -69
-      ]
-     ],
-     "h": 30
-    },
-    {
-     "id": "crawl",
-     "kind": "area",
-     "bevel": 0,
-     "ring": [
-      [
-       26,
-       -75
-      ],
-      [
-       31,
-       -75
-      ],
-      [
-       31,
-       -73
-      ],
-      [
-       26,
-       -73
-      ]
-     ],
-     "h": 30
-    },
-    {
-     "id": "chamber",
-     "kind": "area",
-     "bevel": 0,
-     "ring": [
-      [
-       31,
-       -78
-      ],
-      [
-       41,
-       -78
-      ],
-      [
-       41,
-       -70
-      ],
-      [
-       31,
-       -70
-      ]
-     ],
-     "h": 30
-    }
-   ],
-   "pushes": [
-    {
-     "id": "horse-hill",
-     "ring": [
-      [
-       45.0,
-       -42.0
-      ],
-      [
-       44.3,
-       -38.6
-      ],
-      [
-       42.4,
-       -35.6
-      ],
-      [
-       39.4,
-       -33.7
-      ],
-      [
-       36.0,
-       -33.0
-      ],
-      [
-       32.6,
-       -33.7
-      ],
-      [
-       29.6,
-       -35.6
-      ],
-      [
-       27.7,
-       -38.6
-      ],
-      [
-       27.0,
-       -42.0
-      ],
-      [
-       27.7,
-       -45.4
-      ],
-      [
-       29.6,
-       -48.4
-      ],
-      [
-       32.6,
-       -50.3
-      ],
-      [
-       36.0,
-       -51.0
-      ],
-      [
-       39.4,
-       -50.3
-      ],
-      [
-       42.4,
-       -48.4
-      ],
-      [
-       44.3,
-       -45.4
-      ]
-     ],
-     "amount": 6,
-     "falloff": 14,
-     "roughness": 1,
-     "crown": 1,
-     "seed": 3
-    },
-    {
-     "id": "dew-pond-pit",
-     "ring": [
-      [
-       -18.7,
-       -37.8
-      ],
-      [
-       -19.3,
-       -37.1
-      ],
-      [
-       -20.3,
-       -36.8
-      ],
-      [
-       -21.1,
-       -36.5
-      ],
-      [
-       -22,
-       -36.1
-      ],
-      [
-       -23,
-       -36.2
-      ],
-      [
-       -23.9,
-       -36.8
-      ],
-      [
-       -24.3,
-       -37.7
-      ],
-      [
-       -24.7,
-       -38.4
-      ],
-      [
-       -25.2,
-       -39.3
-      ],
-      [
-       -25.3,
-       -40.2
-      ],
-      [
-       -24.7,
-       -40.9
-      ],
-      [
-       -23.7,
-       -41.2
-      ],
-      [
-       -22.9,
-       -41.5
-      ],
-      [
-       -22,
-       -41.9
-      ],
-      [
-       -21,
-       -41.8
-      ],
-      [
-       -20.1,
-       -41.2
-      ],
-      [
-       -19.7,
-       -40.3
-      ],
-      [
-       -19.3,
-       -39.6
-      ],
-      [
-       -18.8,
-       -38.7
-      ]
-     ],
-     "amount": -3,
-     "falloff": 2,
-     "roughness": 0,
-     "crown": 0,
-     "seed": 5
-    },
-    {
-     "id": "oak-knoll",
-     "ring": [
-      [
-       -29.0,
-       -29.0
-      ],
-      [
-       -29.5,
-       -26.7
-      ],
-      [
-       -30.8,
-       -24.8
-      ],
-      [
-       -32.7,
-       -23.5
-      ],
-      [
-       -35.0,
-       -23.0
-      ],
-      [
-       -37.3,
-       -23.5
-      ],
-      [
-       -39.2,
-       -24.8
-      ],
-      [
-       -40.5,
-       -26.7
-      ],
-      [
-       -41.0,
-       -29.0
-      ],
-      [
-       -40.5,
-       -31.3
-      ],
-      [
-       -39.2,
-       -33.2
-      ],
-      [
-       -37.3,
-       -34.5
-      ],
-      [
-       -35.0,
-       -35.0
-      ],
-      [
-       -32.7,
-       -34.5
-      ],
-      [
-       -30.8,
-       -33.2
-      ],
-      [
-       -29.5,
-       -31.3
-      ]
-     ],
-     "amount": 4,
-     "falloff": 9,
-     "roughness": 1,
-     "crown": 1,
-     "seed": 4
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-spawn-pad", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-14, -113], [10, -113], [10, -83], [-14, -83]]}], "mirror": true}, "top": 36},
+  {"id": "team-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-34, -81], [52, -81], [52, -66], [-34, -66]]}], "mirror": true}, "top": 34},
+  {"id": "team-shelf", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[17, -58], [16.3, -54.6], [14.4, -51.6], [11.4, -49.7], [8, -49], [4.6, -49.7], [1.6, -51.6], [-0.3, -54.6], [-1, -58], [-0.3, -61.4], [1.6, -64.4], [4.6, -66.3], [8, -67], [11.4, -66.3], [14.4, -64.4], [16.3, -61.4]]}], "mirror": true}, "top": 32},
+  {"id": "team-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-43, -26], [43, -26], [43, -13], [-43, -13]]}], "mirror": true}, "top": 24},
+  {"id": "team-cellar-pit", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[14, -78], [26, -78], [26, -69], [14, -69]]}], "mirror": true}, "top": 30},
+  {"id": "team-crawl", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[26, -75], [31, -75], [31, -73], [26, -73]]}], "mirror": true}, "top": 30},
+  {"id": "team-chamber", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[31, -78], [41, -78], [41, -70], [31, -70]]}], "mirror": true}, "top": 30},
+  {"id": "team-horse-hill", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[45, -42], [44.3, -38.6], [42.4, -35.6], [39.4, -33.7], [36, -33], [32.6, -33.7], [29.6, -35.6], [27.7, -38.6], [27, -42], [27.7, -45.4], [29.6, -48.4], [32.6, -50.3], [36, -51], [39.4, -50.3], [42.4, -48.4], [44.3, -45.4]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 3},
+  {"id": "team-dew-pond-pit", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-18.7, -37.8], [-19.3, -37.1], [-20.3, -36.8], [-21.1, -36.5], [-22, -36.1], [-23, -36.2], [-23.9, -36.8], [-24.3, -37.7], [-24.7, -38.4], [-25.2, -39.3], [-25.3, -40.2], [-24.7, -40.9], [-23.7, -41.2], [-22.9, -41.5], [-22, -41.9], [-21, -41.8], [-20.1, -41.2], [-19.7, -40.3], [-19.3, -39.6], [-18.8, -38.7]]}], "mirror": true}, "rise": -3, "soft": 0.35, "power": 4, "seed": 5},
+  {"id": "team-oak-knoll", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-29, -29], [-29.5, -26.7], [-30.8, -24.8], [-32.7, -23.5], [-35, -23], [-37.3, -23.5], [-39.2, -24.8], [-40.5, -26.7], [-41, -29], [-40.5, -31.3], [-39.2, -33.2], [-37.3, -34.5], [-35, -35], [-32.7, -34.5], [-30.8, -33.2], [-29.5, -31.3]]}], "mirror": true}, "rise": 4, "soft": 0.35, "power": 4, "seed": 4}
+ ],
+ "things": [
+  {"id": "undercroft", "kind": "schematic"},
+  {"id": "barrow", "kind": "schematic"},
+  {"id": "well", "kind": "schematic"},
+  {"id": "press", "kind": "schematic"},
+  {"id": "bench", "kind": "schematic"},
+  {"id": "hayricks", "kind": "schematic"},
+  {"id": "windmill", "kind": "schematic"},
+  {"id": "tractor", "kind": "schematic"},
+  {"id": "flatbed", "kind": "schematic"},
+  {"id": "scarecrow-0", "kind": "schematic"},
+  {"id": "scarecrow-1", "kind": "schematic"},
+  {"id": "scarecrow-2", "kind": "schematic"},
+  {"id": "scarecrow-3", "kind": "schematic"}
+ ]
 }

@@ -31,15 +31,10 @@
    ],
    "yaw": 180,
    "doors": [
-    "north",
-    "south"
+    {"edge": "north"},
+    {"edge": "south"}
    ],
-   "footprint": {
-    "minX": -32,
-    "minZ": 74,
-    "maxX": -16,
-    "maxZ": 84
-   },
+   "house": {"wings": [{"corners": [[-32, 74], [-17, 83]]}]},
    "iron": [
     {
      "x": -36,
@@ -71,15 +66,10 @@
    ],
    "yaw": 0,
    "doors": [
-    "south",
-    "north"
+    {"edge": "south"},
+    {"edge": "north"}
    ],
-   "footprint": {
-    "minX": 16,
-    "minZ": -84,
-    "maxX": 32,
-    "maxZ": -74
-   },
+   "house": {"wings": [{"corners": [[16, -84], [31, -75]]}]},
    "iron": [
     {
      "x": 36,
@@ -134,9 +124,7 @@
     "y": 26,
     "z": -49
    },
-   "monuments": [],
-   "footprint": null,
-   "entries": []
+   "monuments": []
   },
   {
    "layer": null,
@@ -155,9 +143,7 @@
     "y": 26,
     "z": 49
    },
-   "monuments": [],
-   "footprint": null,
-   "entries": []
+   "monuments": []
   }
  ],
  "destroyables": null,

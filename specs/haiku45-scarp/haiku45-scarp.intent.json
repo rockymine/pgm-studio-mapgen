@@ -31,15 +31,10 @@
    ],
    "yaw": 180,
    "doors": [
-    "north",
-    "west"
+    {"edge": "north"},
+    {"edge": "west"}
    ],
-   "footprint": {
-    "minX": -29,
-    "minZ": 73,
-    "maxX": -11,
-    "maxZ": 82
-   },
+   "house": {"wings": [{"corners": [[-29, 73], [-12, 81]]}]},
    "iron": []
   },
   {
@@ -60,15 +55,10 @@
    ],
    "yaw": 0,
    "doors": [
-    "south",
-    "east"
+    {"edge": "south"},
+    {"edge": "east"}
    ],
-   "footprint": {
-    "minX": 11,
-    "minZ": -82,
-    "maxX": 29,
-    "maxZ": -73
-   },
+   "house": {"wings": [{"corners": [[11, -82], [28, -74]]}]},
    "iron": []
   }
  ],
@@ -160,7 +150,6 @@
   "3": "neutral"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [],
   "ironCubes": [
    {

@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -253,7 +251,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 21,
       "anchor_heights": null,
       "floor": null,
@@ -284,7 +282,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 21,
       "anchor_heights": null,
       "floor": null,
@@ -411,7 +408,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 15,
       "anchor_heights": null,
       "floor": null,
@@ -444,7 +440,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 15,
       "anchor_heights": null,
       "floor": null,
@@ -615,8 +610,6 @@
    "id": "crusher-steps",
    "name": "the crusher steps",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crusher",
    "layout": {
     "shapes": [
      {
@@ -681,7 +674,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crusher"
   }
  ],
  "themes": {
@@ -734,7 +728,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 10,
@@ -742,7 +736,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -785,7 +779,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -828,7 +822,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 3,
@@ -911,7 +905,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -998,7 +992,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1059,7 +1053,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1116,7 +1110,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1182,7 +1176,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -1231,7 +1225,7 @@
      "fillBlock": 126,
      "fillData": 2
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1249,7 +1243,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1306,7 +1300,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1372,7 +1366,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 6
      },
@@ -1421,7 +1415,7 @@
      "fillBlock": 126,
      "fillData": 2
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -3492,7 +3486,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -3553,7 +3547,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -3619,7 +3613,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -3668,7 +3662,7 @@
        "fillBlock": 126,
        "fillData": 2
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -4047,441 +4041,16 @@
   "id": 37
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1.2,
-    "scale": 16,
-    "seed": 6103
-   },
-   "marks": [
-    {
-     "id": "wash-shelf",
-     "kind": "area",
-     "h": 9,
-     "bevel": 2,
-     "ring": [
-      [
-       -52.94,
-       12.84
-      ],
-      [
-       -24.17,
-       12.18
-      ],
-      [
-       1.96,
-       9.29
-      ],
-      [
-       22.76,
-       10.78
-      ],
-      [
-       52.78,
-       12.49
-      ],
-      [
-       50.63,
-       15.67
-      ],
-      [
-       48.68,
-       25.89
-      ],
-      [
-       52.31,
-       27.26
-      ],
-      [
-       48.83,
-       34.52
-      ],
-      [
-       25.93,
-       36.99
-      ],
-      [
-       -1.26,
-       32.62
-      ],
-      [
-       -27.89,
-       34.83
-      ],
-      [
-       -50.33,
-       35.77
-      ],
-      [
-       -48.51,
-       25.95
-      ],
-      [
-       -50.76,
-       23.85
-      ],
-      [
-       -50.82,
-       18.64
-      ]
-     ]
-    },
-    {
-     "id": "hub-bar",
-     "kind": "area",
-     "h": 15,
-     "bevel": 3,
-     "ring": [
-      [
-       -51.82,
-       43.9
-      ],
-      [
-       -26.26,
-       44.46
-      ],
-      [
-       -2.38,
-       47.95
-      ],
-      [
-       27.61,
-       48.91
-      ],
-      [
-       48.21,
-       48.86
-      ],
-      [
-       49.62,
-       49.68
-      ],
-      [
-       49.45,
-       54.75
-      ],
-      [
-       50.42,
-       63.65
-      ],
-      [
-       51.66,
-       63.19
-      ],
-      [
-       22.79,
-       65.05
-      ],
-      [
-       1.75,
-       64.53
-      ],
-      [
-       -25.91,
-       63.93
-      ],
-      [
-       -51.02,
-       67.15
-      ],
-      [
-       -52.17,
-       63.23
-      ],
-      [
-       -47.04,
-       56.3
-      ],
-      [
-       -49.97,
-       49.62
-      ]
-     ]
-    },
-    {
-     "id": "spur-west",
-     "kind": "area",
-     "h": 15,
-     "bevel": 3,
-     "ring": [
-      [
-       -50.46,
-       38.63
-      ],
-      [
-       -43.24,
-       39.83
-      ],
-      [
-       -40.49,
-       38.41
-      ],
-      [
-       -34.02,
-       38.69
-      ],
-      [
-       -30.24,
-       37.49
-      ],
-      [
-       -30.92,
-       51.46
-      ],
-      [
-       -29.86,
-       66.4
-      ],
-      [
-       -30.99,
-       80.36
-      ],
-      [
-       -31.0,
-       93.91
-      ],
-      [
-       -34.56,
-       94.74
-      ],
-      [
-       -40.82,
-       92.97
-      ],
-      [
-       -44.28,
-       94.7
-      ],
-      [
-       -51.14,
-       94.36
-      ],
-      [
-       -49.89,
-       80.68
-      ],
-      [
-       -49.54,
-       65.83
-      ],
-      [
-       -49.42,
-       53.4
-      ]
-     ]
-    },
-    {
-     "id": "spur-east",
-     "kind": "area",
-     "h": 15,
-     "bevel": 3,
-     "ring": [
-      [
-       30.28,
-       36.67
-      ],
-      [
-       35.36,
-       38.68
-      ],
-      [
-       40.61,
-       37.52
-      ],
-      [
-       45.21,
-       37.44
-      ],
-      [
-       50.71,
-       39.07
-      ],
-      [
-       48.41,
-       51.81
-      ],
-      [
-       50.65,
-       67.64
-      ],
-      [
-       51.75,
-       78.95
-      ],
-      [
-       50.89,
-       95.7
-      ],
-      [
-       43.34,
-       92.11
-      ],
-      [
-       41.18,
-       92.91
-      ],
-      [
-       33.04,
-       92.77
-      ],
-      [
-       28.4,
-       93.94
-      ],
-      [
-       31.67,
-       79.87
-      ],
-      [
-       28.94,
-       65.46
-      ],
-      [
-       31.15,
-       51.73
-      ]
-     ]
-    },
-    {
-     "id": "ramp-west",
-     "kind": "line",
-     "r": 5,
-     "tread": 3,
-     "points": [
-      [
-       -40,
-       28
-      ],
-      [
-       -40,
-       46
-      ]
-     ],
-     "h": [
-      9,
-      15
-     ]
-    },
-    {
-     "id": "ramp-east",
-     "kind": "line",
-     "r": 5,
-     "tread": 3,
-     "points": [
-      [
-       40,
-       28
-      ],
-      [
-       40,
-       46
-      ]
-     ],
-     "h": [
-      9,
-      15
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "butte-west",
-     "ring": [
-      [
-       -11.94,
-       26.0
-      ],
-      [
-       -14.15,
-       30.91
-      ],
-      [
-       -18.96,
-       31.92
-      ],
-      [
-       -23.73,
-       32.46
-      ],
-      [
-       -26.79,
-       28.47
-      ],
-      [
-       -27.43,
-       23.3
-      ],
-      [
-       -23.09,
-       20.64
-      ],
-      [
-       -18.94,
-       20.01
-      ],
-      [
-       -14.97,
-       21.78
-      ]
-     ],
-     "amount": 9,
-     "falloff": 9,
-     "crown": 4,
-     "roughness": 1.4,
-     "seed": 6122
-    },
-    {
-     "id": "butte-east",
-     "ring": [
-      [
-       27.28,
-       24.0
-      ],
-      [
-       27.13,
-       28.31
-      ],
-      [
-       23.02,
-       29.76
-      ],
-      [
-       19.59,
-       28.17
-      ],
-      [
-       17.36,
-       25.69
-      ],
-      [
-       16.69,
-       22.07
-      ],
-      [
-       18.53,
-       17.99
-      ],
-      [
-       23.06,
-       17.96
-      ],
-      [
-       27.31,
-       19.54
-      ]
-     ],
-     "amount": 6,
-     "falloff": 8,
-     "crown": 3,
-     "roughness": 1.2,
-     "seed": 6124
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-wash-shelf", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-52.94, 12.84], [-24.17, 12.18], [1.96, 9.29], [22.76, 10.78], [52.78, 12.49], [50.63, 15.67], [48.68, 25.89], [52.31, 27.26], [48.83, 34.52], [25.93, 36.99], [-1.26, 32.62], [-27.89, 34.83], [-50.33, 35.77], [-48.51, 25.95], [-50.76, 23.85], [-50.82, 18.64]]}], "mirror": true}, "top": 9},
+  {"id": "team-hub-bar", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-51.82, 43.9], [-26.26, 44.46], [-2.38, 47.95], [27.61, 48.91], [48.21, 48.86], [49.62, 49.68], [49.45, 54.75], [50.42, 63.65], [51.66, 63.19], [22.79, 65.05], [1.75, 64.53], [-25.91, 63.93], [-51.02, 67.15], [-52.17, 63.23], [-47.04, 56.3], [-49.97, 49.62]]}], "mirror": true}, "top": 15},
+  {"id": "team-spur-west", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-50.46, 38.63], [-43.24, 39.83], [-40.49, 38.41], [-34.02, 38.69], [-30.24, 37.49], [-30.92, 51.46], [-29.86, 66.4], [-30.99, 80.36], [-31, 93.91], [-34.56, 94.74], [-40.82, 92.97], [-44.28, 94.7], [-51.14, 94.36], [-49.89, 80.68], [-49.54, 65.83], [-49.42, 53.4]]}], "mirror": true}, "top": 15},
+  {"id": "team-spur-east", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[30.28, 36.67], [35.36, 38.68], [40.61, 37.52], [45.21, 37.44], [50.71, 39.07], [48.41, 51.81], [50.65, 67.64], [51.75, 78.95], [50.89, 95.7], [43.34, 92.11], [41.18, 92.91], [33.04, 92.77], [28.4, 93.94], [31.67, 79.87], [28.94, 65.46], [31.15, 51.73]]}], "mirror": true}, "top": 15},
+  {"id": "team-butte-west", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-11.94, 26], [-14.15, 30.91], [-18.96, 31.92], [-23.73, 32.46], [-26.79, 28.47], [-27.43, 23.3], [-23.09, 20.64], [-18.94, 20.01], [-14.97, 21.78]]}], "mirror": true}, "rise": 9, "soft": 0.35, "power": 4, "seed": 6122},
+  {"id": "team-butte-east", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[27.28, 24], [27.13, 28.31], [23.02, 29.76], [19.59, 28.17], [17.36, 25.69], [16.69, 22.07], [18.53, 17.99], [23.06, 17.96], [27.31, 19.54]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 6124},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 16, "octaves": 2, "rise": 1.2}], "seed": 6103}
+ ],
+ "things": [
+  {"id": "crusher", "kind": "schematic"}
+ ]
 }

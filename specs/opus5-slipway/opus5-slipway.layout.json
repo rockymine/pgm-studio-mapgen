@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -108,7 +106,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 20,
       "anchor_heights": null,
       "floor": null,
@@ -174,7 +172,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 22,
       "anchor_heights": null,
       "floor": null,
@@ -248,7 +246,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 24,
       "anchor_heights": null,
       "floor": null,
@@ -447,7 +445,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 30,
       "anchor_heights": null,
       "floor": null,
@@ -494,7 +492,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 30,
       "anchor_heights": null,
       "floor": null,
@@ -750,8 +748,6 @@
    "id": "ship-L0",
    "name": "ship run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -3564,14 +3560,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L1",
    "name": "ship run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -5012,14 +5007,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L2",
    "name": "ship run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -6586,14 +6580,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L3",
    "name": "ship run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -7950,14 +7943,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L4",
    "name": "ship run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -8754,14 +8746,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L5",
    "name": "ship run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -9110,14 +9101,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L6",
    "name": "ship run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -9214,14 +9204,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "ship-L7",
    "name": "ship run 7",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "ship",
    "layout": {
     "shapes": [
      {
@@ -9276,14 +9265,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "ship"
   },
   {
    "id": "balloon-w-L0",
    "name": "balloon-w run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -15582,14 +15570,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L1",
    "name": "balloon-w run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -21342,14 +21329,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L2",
    "name": "balloon-w run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -23266,14 +23252,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L3",
    "name": "balloon-w run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -24070,14 +24055,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L4",
    "name": "balloon-w run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -24706,14 +24690,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L5",
    "name": "balloon-w run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -25300,14 +25283,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L6",
    "name": "balloon-w run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -25544,14 +25526,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-w-L7",
    "name": "balloon-w run 7",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-w",
    "layout": {
     "shapes": [
      {
@@ -25620,14 +25601,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-w"
   },
   {
    "id": "balloon-e-L0",
    "name": "balloon-e run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -31926,14 +31906,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L1",
    "name": "balloon-e run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -37686,14 +37665,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L2",
    "name": "balloon-e run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -39610,14 +39588,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L3",
    "name": "balloon-e run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -40414,14 +40391,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L4",
    "name": "balloon-e run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -41050,14 +41026,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L5",
    "name": "balloon-e run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -41644,14 +41619,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L6",
    "name": "balloon-e run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -41888,14 +41862,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "balloon-e-L7",
    "name": "balloon-e run 7",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon-e",
    "layout": {
     "shapes": [
      {
@@ -41964,14 +41937,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon-e"
   },
   {
    "id": "crane-w-L0",
    "name": "crane-w run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-w",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -42867,14 +42839,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-w"
   },
   {
    "id": "crane-w-L1",
    "name": "crane-w run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-w",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -43378,14 +43349,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-w"
   },
   {
    "id": "crane-w-L2",
    "name": "crane-w run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-w",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -43511,14 +43481,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-w"
   },
   {
    "id": "crane-w-L3",
    "name": "crane-w run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-w",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -43546,14 +43515,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-w"
   },
   {
    "id": "crane-e-L0",
    "name": "crane-e run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-e",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -44449,14 +44417,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-e"
   },
   {
    "id": "crane-e-L1",
    "name": "crane-e run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-e",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -44960,14 +44927,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-e"
   },
   {
    "id": "crane-e-L2",
    "name": "crane-e run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-e",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -45093,14 +45059,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-e"
   },
   {
    "id": "crane-e-L3",
    "name": "crane-e run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crane-e",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -45128,14 +45093,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crane-e"
   },
   {
    "id": "cloud-mid-0-L0",
    "name": "cloud-mid-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-mid-0",
    "layout": {
     "shapes": [
      {
@@ -47304,14 +47268,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-mid-0"
   },
   {
    "id": "cloud-mid-1-L0",
    "name": "cloud-mid-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-mid-1",
    "layout": {
     "shapes": [
      {
@@ -49480,14 +49443,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-mid-1"
   },
   {
    "id": "cloud-back-0-L0",
    "name": "cloud-back-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-back-0",
    "layout": {
     "shapes": [
      {
@@ -52048,14 +52010,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-back-0"
   },
   {
    "id": "cloud-back-1-L0",
    "name": "cloud-back-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-back-1",
    "layout": {
     "shapes": [
      {
@@ -54616,14 +54577,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-back-1"
   },
   {
    "id": "cloud-town-0-L0",
    "name": "cloud-town-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-town-0",
    "layout": {
     "shapes": [
      {
@@ -57016,14 +56976,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-town-0"
   },
   {
    "id": "cloud-town-1-L0",
    "name": "cloud-town-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-town-1",
    "layout": {
     "shapes": [
      {
@@ -59416,14 +59375,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-town-1"
   },
   {
    "id": "car-0-0-L0",
    "name": "car-0-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-0",
    "layout": {
     "shapes": [
      {
@@ -59632,14 +59590,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-0"
   },
   {
    "id": "car-0-0-L1",
    "name": "car-0-0 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-0",
    "layout": {
     "shapes": [
      {
@@ -59694,14 +59651,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-0"
   },
   {
    "id": "car-0-0-L2",
    "name": "car-0-0 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-0",
    "layout": {
     "shapes": [
      {
@@ -59728,14 +59684,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-0"
   },
   {
    "id": "car-0-0-L3",
    "name": "car-0-0 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-0",
    "layout": {
     "shapes": [
      {
@@ -59762,14 +59717,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-0"
   },
   {
    "id": "car-0-1-L0",
    "name": "car-0-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-1",
    "layout": {
     "shapes": [
      {
@@ -59978,14 +59932,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-1"
   },
   {
    "id": "car-0-1-L1",
    "name": "car-0-1 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-1",
    "layout": {
     "shapes": [
      {
@@ -60040,14 +59993,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-1"
   },
   {
    "id": "car-0-1-L2",
    "name": "car-0-1 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-1",
    "layout": {
     "shapes": [
      {
@@ -60074,14 +60026,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-1"
   },
   {
    "id": "car-0-1-L3",
    "name": "car-0-1 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-0-1",
    "layout": {
     "shapes": [
      {
@@ -60108,14 +60059,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-0-1"
   },
   {
    "id": "car-1-0-L0",
    "name": "car-1-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-0",
    "layout": {
     "shapes": [
      {
@@ -60324,14 +60274,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-0"
   },
   {
    "id": "car-1-0-L1",
    "name": "car-1-0 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-0",
    "layout": {
     "shapes": [
      {
@@ -60386,14 +60335,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-0"
   },
   {
    "id": "car-1-0-L2",
    "name": "car-1-0 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-0",
    "layout": {
     "shapes": [
      {
@@ -60420,14 +60368,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-0"
   },
   {
    "id": "car-1-0-L3",
    "name": "car-1-0 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-0",
    "layout": {
     "shapes": [
      {
@@ -60454,14 +60401,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-0"
   },
   {
    "id": "car-1-1-L0",
    "name": "car-1-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-1",
    "layout": {
     "shapes": [
      {
@@ -60670,14 +60616,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-1"
   },
   {
    "id": "car-1-1-L1",
    "name": "car-1-1 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-1",
    "layout": {
     "shapes": [
      {
@@ -60732,14 +60677,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-1"
   },
   {
    "id": "car-1-1-L2",
    "name": "car-1-1 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-1",
    "layout": {
     "shapes": [
      {
@@ -60766,14 +60710,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-1"
   },
   {
    "id": "car-1-1-L3",
    "name": "car-1-1 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-1-1",
    "layout": {
     "shapes": [
      {
@@ -60800,14 +60743,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-1-1"
   },
   {
    "id": "car-2-0-L0",
    "name": "car-2-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-0",
    "layout": {
     "shapes": [
      {
@@ -61016,14 +60958,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-0"
   },
   {
    "id": "car-2-0-L1",
    "name": "car-2-0 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-0",
    "layout": {
     "shapes": [
      {
@@ -61078,14 +61019,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-0"
   },
   {
    "id": "car-2-0-L2",
    "name": "car-2-0 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-0",
    "layout": {
     "shapes": [
      {
@@ -61112,14 +61052,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-0"
   },
   {
    "id": "car-2-0-L3",
    "name": "car-2-0 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-0",
    "layout": {
     "shapes": [
      {
@@ -61146,14 +61085,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-0"
   },
   {
    "id": "car-2-1-L0",
    "name": "car-2-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-1",
    "layout": {
     "shapes": [
      {
@@ -61362,14 +61300,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-1"
   },
   {
    "id": "car-2-1-L1",
    "name": "car-2-1 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-1",
    "layout": {
     "shapes": [
      {
@@ -61424,14 +61361,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-1"
   },
   {
    "id": "car-2-1-L2",
    "name": "car-2-1 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-1",
    "layout": {
     "shapes": [
      {
@@ -61458,14 +61394,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-1"
   },
   {
    "id": "car-2-1-L3",
    "name": "car-2-1 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-2-1",
    "layout": {
     "shapes": [
      {
@@ -61492,14 +61427,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-2-1"
   },
   {
    "id": "car-3-0-L0",
    "name": "car-3-0 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-0",
    "layout": {
     "shapes": [
      {
@@ -61708,14 +61642,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-0"
   },
   {
    "id": "car-3-0-L1",
    "name": "car-3-0 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-0",
    "layout": {
     "shapes": [
      {
@@ -61770,14 +61703,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-0"
   },
   {
    "id": "car-3-0-L2",
    "name": "car-3-0 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-0",
    "layout": {
     "shapes": [
      {
@@ -61804,14 +61736,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-0"
   },
   {
    "id": "car-3-0-L3",
    "name": "car-3-0 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-0",
    "layout": {
     "shapes": [
      {
@@ -61838,14 +61769,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-0"
   },
   {
    "id": "car-3-1-L0",
    "name": "car-3-1 run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-1",
    "layout": {
     "shapes": [
      {
@@ -62054,14 +61984,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-1"
   },
   {
    "id": "car-3-1-L1",
    "name": "car-3-1 run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-1",
    "layout": {
     "shapes": [
      {
@@ -62116,14 +62045,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-1"
   },
   {
    "id": "car-3-1-L2",
    "name": "car-3-1 run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-1",
    "layout": {
     "shapes": [
      {
@@ -62150,14 +62078,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-1"
   },
   {
    "id": "car-3-1-L3",
    "name": "car-3-1 run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "car-3-1",
    "layout": {
     "shapes": [
      {
@@ -62184,7 +62111,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "car-3-1"
   }
  ],
  "themes": {
@@ -62492,7 +62420,7 @@
            "thickness": 2
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "axis": "depth"
        },
@@ -62568,7 +62496,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     }
    }
   },
@@ -62783,7 +62711,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     }
    }
   },
@@ -62955,7 +62883,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     }
    }
   },
@@ -63827,7 +63755,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -63896,7 +63824,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -63939,7 +63867,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -63992,7 +63920,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -64035,7 +63963,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -64300,7 +64228,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -64369,7 +64297,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -64412,7 +64340,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -64465,7 +64393,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -64508,7 +64436,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -64542,7 +64470,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -64603,7 +64531,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -64646,7 +64574,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -64699,7 +64627,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -64748,7 +64676,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -64782,7 +64710,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -64839,7 +64767,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -64878,7 +64806,7 @@
            "thickness": 4
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -64919,7 +64847,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -64964,7 +64892,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -64998,7 +64926,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -65059,7 +64987,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -65102,7 +65030,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -65155,7 +65083,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -65204,7 +65132,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -65238,7 +65166,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -65307,7 +65235,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -65350,7 +65278,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -65403,7 +65331,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -65446,7 +65374,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -65480,7 +65408,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -65541,7 +65469,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -65584,7 +65512,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -65637,7 +65565,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -65686,7 +65614,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -65720,7 +65648,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -65781,7 +65709,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -65824,7 +65752,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -65877,7 +65805,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -65926,7 +65854,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -65960,7 +65888,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -66029,7 +65957,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -66072,7 +66000,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -66125,7 +66053,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -66168,7 +66096,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -66202,7 +66130,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -66263,7 +66191,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -66306,7 +66234,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -66359,7 +66287,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -66408,7 +66336,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -66442,7 +66370,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -66534,7 +66462,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 6
      },
@@ -66572,7 +66500,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 4
      }
     }
@@ -66606,7 +66534,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -66675,7 +66603,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -66718,7 +66646,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -66771,7 +66699,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -66814,7 +66742,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -66848,7 +66776,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -66940,7 +66868,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 6
      },
@@ -66978,7 +66906,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 4
      }
     }
@@ -67012,7 +66940,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -67081,7 +67009,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -67124,7 +67052,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -67177,7 +67105,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -67220,7 +67148,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -67254,7 +67182,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -67346,7 +67274,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 6
      },
@@ -67384,7 +67312,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 4
      }
     }
@@ -67418,7 +67346,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -67475,7 +67403,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -67514,7 +67442,7 @@
            "thickness": 4
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -67555,7 +67483,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -67600,7 +67528,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -67634,7 +67562,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -67695,7 +67623,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -67738,7 +67666,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -67791,7 +67719,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -67840,7 +67768,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -68499,162 +68427,32 @@
   ]
  },
  "biome": null,
- "relief": {
-  "team": {
-   "base": 24,
-   "reach": 26,
-   "step": 1,
-   "stairs": true,
-   "marks": [
-    {
-     "id": "harbour-floor",
-     "kind": "area",
-     "h": 6,
-     "ring": [
-      [
-       -50,
-       -14
-      ],
-      [
-       50,
-       -14
-      ],
-      [
-       50,
-       14
-      ],
-      [
-       -50,
-       14
-      ]
-     ]
-    },
-    {
-     "id": "quay-line",
-     "kind": "line",
-     "h": 22,
-     "points": [
-      [
-       -52,
-       20
-      ],
-      [
-       -10,
-       22
-      ],
-      [
-       30,
-       20
-      ],
-      [
-       96,
-       22
-      ]
-     ]
-    },
-    {
-     "id": "town-roll",
-     "kind": "area",
-     "h": 26,
-     "ring": [
-      [
-       -70,
-       34
-      ],
-      [
-       -32,
-       32
-      ],
-      [
-       -28,
-       58
-      ],
-      [
-       -68,
-       62
-      ]
-     ]
-    },
-    {
-     "id": "field-crown",
-     "kind": "point",
-     "at": [
-      -80,
-      -12
-     ],
-     "h": 29,
-     "r": 22
-    },
-    {
-     "id": "port-flat",
-     "kind": "area",
-     "h": 22,
-     "ring": [
-      [
-       46,
-       18
-      ],
-      [
-       98,
-       18
-      ],
-      [
-       98,
-       54
-      ],
-      [
-       46,
-       54
-      ]
-     ]
-    },
-    {
-     "id": "hill-crown",
-     "kind": "line",
-     "h": 33,
-     "points": [
-      [
-       -66,
-       76
-      ],
-      [
-       -16,
-       82
-      ],
-      [
-       22,
-       80
-      ],
-      [
-       66,
-       78
-      ]
-     ]
-    },
-    {
-     "id": "back-flat",
-     "kind": "area",
-     "h": 30,
-     "ring": [
-      [
-       30,
-       58
-      ],
-      [
-       70,
-       58
-      ],
-      [
-       70,
-       94
-      ],
-      [
-       30,
-       94
-      ]
-     ]
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-harbour-floor", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-50, -14], [50, -14], [50, 14], [-50, 14]]}], "mirror": true}, "top": 6},
+  {"id": "team-town-roll", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-70, 34], [-32, 32], [-28, 58], [-68, 62]]}], "mirror": true}, "top": 26},
+  {"id": "team-field-crown", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-80, -12], "rx": 22, "rz": 22}], "mirror": true}, "top": 29},
+  {"id": "team-port-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[46, 18], [98, 18], [98, 54], [46, 54]]}], "mirror": true}, "top": 22},
+  {"id": "team-back-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[30, 58], [70, 58], [70, 94], [30, 94]]}], "mirror": true}, "top": 30}
+ ],
+ "things": [
+  {"id": "ship", "kind": "schematic"},
+  {"id": "balloon-w", "kind": "schematic"},
+  {"id": "balloon-e", "kind": "schematic"},
+  {"id": "crane-w", "kind": "schematic"},
+  {"id": "crane-e", "kind": "schematic"},
+  {"id": "cloud-mid-0", "kind": "schematic"},
+  {"id": "cloud-mid-1", "kind": "schematic"},
+  {"id": "cloud-back-0", "kind": "schematic"},
+  {"id": "cloud-back-1", "kind": "schematic"},
+  {"id": "cloud-town-0", "kind": "schematic"},
+  {"id": "cloud-town-1", "kind": "schematic"},
+  {"id": "car-0-0", "kind": "schematic"},
+  {"id": "car-0-1", "kind": "schematic"},
+  {"id": "car-1-0", "kind": "schematic"},
+  {"id": "car-1-1", "kind": "schematic"},
+  {"id": "car-2-0", "kind": "schematic"},
+  {"id": "car-2-1", "kind": "schematic"},
+  {"id": "car-3-0", "kind": "schematic"},
+  {"id": "car-3-1", "kind": "schematic"}
+ ]
 }

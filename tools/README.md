@@ -40,15 +40,14 @@ corrected spec **replaces** the map it had rather than leaving a second one besi
 
 **All three are input and are never written over**, so re-driving a spec is byte-identical by construction.
 
-**A frozen spec holds `<slug>.plan.json` beside its refinement, and is built from the layout and intent beside
-it.** The studio imports no plans, so the plan is history: `drive.py` builds such a spec from the
-`<slug>.layout.json` and `<slug>.intent.json` there, and stops where they are missing. No new spec is written as a
-plan.
+**A frozen spec holds `<slug>.plan.json`, and is built from the layout and intent beside it alone.** The studio
+imports no plans, and the last runs of most of these specs saved the stored result back into the two files.
+`drive.py` leaves the refinement out where the layout holds its themes, never runs the `build-spec.py`, and stops
+where the layout or the intent is missing. No new spec is written as a plan.
 
-**The layout and intent of an older frozen spec may already hold what its refinement adds.** Its last runs
-saved the stored result back into the two files, so a drive applies `addShapes` on top of itself and is refused
-for an `addLayers` id stated twice. A frozen spec is history and is not expected
-to build on today's studio as committed.
+**A frozen spec's ground differs from its world under `maps/`.** These layouts once stated their ground as `relief`
+marks. They state it as `modifiers`, which have no form for a line, a scarp or a rim mark, so a room may stand at
+another height than in the world.
 
 ### What the refinement carries
 

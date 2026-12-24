@@ -31,15 +31,10 @@
    ],
    "yaw": 0,
    "doors": [
-    "south",
-    "west"
+    {"edge": "south"},
+    {"edge": "west"}
    ],
-   "footprint": {
-    "minX": -26,
-    "minZ": -101,
-    "maxX": -10,
-    "maxZ": -91
-   },
+   "house": {"wings": [{"corners": [[-26, -101], [-11, -92]]}]},
    "iron": [
     {
      "x": -29,
@@ -71,15 +66,10 @@
    ],
    "yaw": 180,
    "doors": [
-    "north",
-    "east"
+    {"edge": "north"},
+    {"edge": "east"}
    ],
-   "footprint": {
-    "minX": 10,
-    "minZ": 91,
-    "maxX": 26,
-    "maxZ": 101
-   },
+   "house": {"wings": [{"corners": [[10, 91], [25, 100]]}]},
    "iron": [
     {
      "x": 29,
@@ -131,19 +121,9 @@
     "z": -124
    },
    "monuments": [],
-   "footprint": {
-    "minX": -50,
-    "minZ": -126,
-    "maxX": -34,
-    "maxZ": -114
-   },
-   "entries": [
-    {
-     "minX": -52,
-     "minZ": -112,
-     "maxX": -32,
-     "maxZ": -112
-    }
+   "house": {"wings": [{"corners": [[-50, -126], [-35, -115]]}]},
+   "doors": [
+    {"edge": "south", "x": -42, "z": -112}
    ]
   },
   {
@@ -164,19 +144,9 @@
     "z": -124
    },
    "monuments": [],
-   "footprint": {
-    "minX": -2,
-    "minZ": -126,
-    "maxX": 14,
-    "maxZ": -114
-   },
-   "entries": [
-    {
-     "minX": -4,
-     "minZ": -112,
-     "maxX": 16,
-     "maxZ": -112
-    }
+   "house": {"wings": [{"corners": [[-2, -126], [13, -115]]}]},
+   "doors": [
+    {"edge": "south", "x": 6, "z": -112}
    ]
   },
   {
@@ -197,19 +167,9 @@
     "z": 124
    },
    "monuments": [],
-   "footprint": {
-    "minX": 34,
-    "minZ": 114,
-    "maxX": 50,
-    "maxZ": 126
-   },
-   "entries": [
-    {
-     "minX": 32,
-     "minZ": 112,
-     "maxX": 52,
-     "maxZ": 112
-    }
+   "house": {"wings": [{"corners": [[34, 114], [49, 125]]}]},
+   "doors": [
+    {"edge": "north", "x": 42, "z": 112}
    ]
   },
   {
@@ -230,19 +190,9 @@
     "z": 124
    },
    "monuments": [],
-   "footprint": {
-    "minX": -14,
-    "minZ": 114,
-    "maxX": 2,
-    "maxZ": 126
-   },
-   "entries": [
-    {
-     "minX": -16,
-     "minZ": 112,
-     "maxX": 4,
-     "maxZ": 112
-    }
+   "house": {"wings": [{"corners": [[-14, 114], [1, 125]]}]},
+   "doors": [
+    {"edge": "north", "x": -6, "z": 112}
    ]
   }
  ],
@@ -271,7 +221,6 @@
   "1": "red"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": -52,

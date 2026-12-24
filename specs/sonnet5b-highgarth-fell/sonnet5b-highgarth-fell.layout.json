@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -116,7 +114,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -242,7 +239,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -388,7 +384,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 20,
@@ -396,7 +392,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -424,7 +420,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -452,7 +448,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -507,7 +503,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -576,7 +572,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -614,7 +610,7 @@
      "fillBlock": 126,
      "fillData": 4
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -632,7 +628,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -701,7 +697,7 @@
        "thickness": 5
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -739,7 +735,7 @@
      "fillBlock": 126,
      "fillData": 4
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -922,13 +918,5 @@
   ]
  },
  "biome": null,
- "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 11,
-   "reach": 0,
-   "step": 1,
-   "marks": []
-  }
- }
+ "biomeSource": null
 }

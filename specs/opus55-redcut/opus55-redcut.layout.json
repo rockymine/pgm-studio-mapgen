@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -236,7 +234,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -362,7 +359,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -718,7 +714,7 @@
          "axis": "height",
          "from": 0,
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -840,7 +836,7 @@
     "axis": "height",
     "from": 0,
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -954,7 +950,7 @@
     "axis": "height",
     "from": 0,
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1072,7 +1068,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1161,7 +1157,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1196,7 +1192,7 @@
      "clear": 4,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -1271,7 +1267,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 3,
+    "width": null,
     "height": 3
    }
   },
@@ -1279,7 +1275,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1368,7 +1364,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1403,7 +1399,7 @@
      "clear": 4,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -1464,7 +1460,7 @@
      "clear": 3,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -1531,7 +1527,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 3,
+    "width": null,
     "height": 3
    }
   }
@@ -1796,255 +1792,10 @@
   "id": 37
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "lip",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -16,
-       8
-      ],
-      [
-       18,
-       8
-      ],
-      [
-       18,
-       20
-      ],
-      [
-       -16,
-       20
-      ]
-     ]
-    },
-    {
-     "id": "bench-face-0",
-     "kind": "scarp",
-     "points": [
-      [
-       -18,
-       25
-      ],
-      [
-       -6,
-       23
-      ]
-     ],
-     "low": 9,
-     "high": 12,
-     "face": 1,
-     "band": 2
-    },
-    {
-     "id": "bench-face-1",
-     "kind": "scarp",
-     "points": [
-      [
-       -6,
-       23
-      ],
-      [
-       4,
-       25
-      ]
-     ],
-     "low": 9,
-     "high": 12,
-     "face": 1,
-     "band": 2
-    },
-    {
-     "id": "bench-face-2",
-     "kind": "scarp",
-     "points": [
-      [
-       4,
-       25
-      ],
-      [
-       16,
-       24
-      ]
-     ],
-     "low": 9,
-     "high": 12,
-     "face": 1,
-     "band": 2
-    },
-    {
-     "id": "butte-face-0",
-     "kind": "scarp",
-     "points": [
-      [
-       -18,
-       33
-      ],
-      [
-       -8,
-       31
-      ]
-     ],
-     "low": 12,
-     "high": 17,
-     "face": 1,
-     "band": 2
-    },
-    {
-     "id": "butte-face-1",
-     "kind": "scarp",
-     "points": [
-      [
-       -8,
-       31
-      ],
-      [
-       2,
-       34
-      ]
-     ],
-     "low": 12,
-     "high": 17,
-     "face": 1,
-     "band": 2
-    },
-    {
-     "id": "butte-face-2",
-     "kind": "scarp",
-     "points": [
-      [
-       2,
-       34
-      ],
-      [
-       18,
-       32
-      ]
-     ],
-     "low": 12,
-     "high": 17,
-     "face": 1,
-     "band": 2
-    },
-    {
-     "id": "spawn-yard",
-     "kind": "area",
-     "h": 19,
-     "bevel": 0,
-     "ring": [
-      [
-       2,
-       78
-      ],
-      [
-       18,
-       78
-      ],
-      [
-       18,
-       98
-      ],
-      [
-       2,
-       98
-      ]
-     ]
-    },
-    {
-     "id": "hub-west",
-     "kind": "area",
-     "h": 17,
-     "bevel": 0,
-     "ring": [
-      [
-       -14,
-       34
-      ],
-      [
-       -8,
-       34
-      ],
-      [
-       -8,
-       66
-      ],
-      [
-       -14,
-       66
-      ]
-     ]
-    },
-    {
-     "id": "canyon",
-     "kind": "area",
-     "h": 13,
-     "bevel": 0,
-     "ring": [
-      [
-       -54,
-       34
-      ],
-      [
-       -24,
-       34
-      ],
-      [
-       -24,
-       74
-      ],
-      [
-       -54,
-       74
-      ]
-     ]
-    },
-    {
-     "id": "bench-stair",
-     "kind": "line",
-     "r": 2,
-     "points": [
-      [
-       8,
-       24.5
-      ],
-      [
-       8,
-       27.5
-      ]
-     ],
-     "h": [
-      9,
-      12
-     ]
-    },
-    {
-     "id": "butte-stair",
-     "kind": "line",
-     "r": 2,
-     "points": [
-      [
-       -4,
-       31.5
-      ],
-      [
-       -4,
-       36.5
-      ]
-     ],
-     "h": [
-      12,
-      17
-     ]
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-lip", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-16, 8], [18, 8], [18, 20], [-16, 20]]}], "mirror": true}, "top": 9},
+  {"id": "team-spawn-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[2, 78], [18, 78], [18, 98], [2, 98]]}], "mirror": true}, "top": 19},
+  {"id": "team-hub-west", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-14, 34], [-8, 34], [-8, 66], [-14, 66]]}], "mirror": true}, "top": 17},
+  {"id": "team-canyon", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-54, 34], [-24, 34], [-24, 74], [-54, 74]]}], "mirror": true}, "top": 13}
+ ]
 }

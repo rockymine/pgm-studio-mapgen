@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -348,7 +346,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -412,7 +409,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -445,7 +441,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -764,8 +759,6 @@
    "id": "hut-deck",
    "name": "Stilt platform deck",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "stilt-platform",
    "layout": {
     "shapes": [
      {
@@ -792,14 +785,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stilt-platform"
   },
   {
    "id": "hut-legs",
    "name": "Stilt platform legs",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "stilt-platform",
    "layout": {
     "shapes": [
      {
@@ -910,14 +902,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stilt-platform"
   },
   {
    "id": "hut-posts",
    "name": "Roof posts",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "stilt-platform",
    "layout": {
     "shapes": [
      {
@@ -986,14 +977,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stilt-platform"
   },
   {
    "id": "hut-roof",
    "name": "Thatch roof",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "stilt-platform",
    "layout": {
     "shapes": [
      {
@@ -1118,14 +1108,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stilt-platform"
   },
   {
    "id": "pond-walk",
    "name": "Pond walks",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "pond-walk",
    "layout": {
     "shapes": [
      {
@@ -1166,14 +1155,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "pond-walk"
   },
   {
    "id": "hay-stacks",
    "name": "Hay stacks",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "hay-stacks",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -1257,7 +1245,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "hay-stacks"
   }
  ],
  "themes": {
@@ -1285,7 +1274,7 @@
     "follow": 100,
     "reach": 16,
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -2261,7 +2250,7 @@
     "follow": 100,
     "reach": 16,
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -3237,14 +3226,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 40,
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -3339,7 +3328,7 @@
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -3505,7 +3494,7 @@
     "material": {
      "kind": "banded",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -3629,7 +3618,7 @@
     "material": {
      "kind": "banded",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -3910,7 +3899,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -3971,7 +3960,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -4028,7 +4017,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -4081,7 +4070,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -4130,7 +4119,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -4148,7 +4137,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -4209,7 +4198,7 @@
        "thickness": 5
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -4252,7 +4241,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -4305,7 +4294,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -4354,7 +4343,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -18766,599 +18755,24 @@
   "id": 6
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "marks": [
-    {
-     "id": "front",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -24,
-       22
-      ],
-      [
-       24,
-       22
-      ],
-      [
-       24,
-       44
-      ],
-      [
-       -24,
-       44
-      ]
-     ]
-    },
-    {
-     "id": "mid",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -17,
-       -13
-      ],
-      [
-       17,
-       -13
-      ],
-      [
-       17,
-       13
-      ],
-      [
-       -17,
-       13
-      ]
-     ]
-    },
-    {
-     "id": "spur-a",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -50,
-       64
-      ],
-      [
-       -26,
-       64
-      ],
-      [
-       -26,
-       84
-      ],
-      [
-       -50,
-       84
-      ]
-     ]
-    },
-    {
-     "id": "spur-b",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       26,
-       56
-      ],
-      [
-       50,
-       56
-      ],
-      [
-       50,
-       76
-      ],
-      [
-       26,
-       76
-      ]
-     ]
-    },
-    {
-     "id": "hub",
-     "kind": "area",
-     "h": 12,
-     "bevel": 0,
-     "ring": [
-      [
-       -21,
-       52
-      ],
-      [
-       21,
-       52
-      ],
-      [
-       21,
-       98
-      ],
-      [
-       -21,
-       98
-      ]
-     ]
-    },
-    {
-     "id": "spawn",
-     "kind": "area",
-     "h": 12,
-     "bevel": 0,
-     "ring": [
-      [
-       -6,
-       98
-      ],
-      [
-       14,
-       98
-      ],
-      [
-       14,
-       110
-      ],
-      [
-       -6,
-       110
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "hummock-w",
-     "ring": [
-      [
-       -14.6,
-       29.0
-      ],
-      [
-       -15.5,
-       30.5
-      ],
-      [
-       -17.2,
-       31.3
-      ],
-      [
-       -19.0,
-       32.0
-      ],
-      [
-       -21.2,
-       31.9
-      ],
-      [
-       -22.5,
-       30.5
-      ],
-      [
-       -22.6,
-       29.0
-      ],
-      [
-       -22.5,
-       27.5
-      ],
-      [
-       -21.2,
-       26.1
-      ],
-      [
-       -19.0,
-       26.0
-      ],
-      [
-       -17.2,
-       26.7
-      ],
-      [
-       -15.5,
-       27.5
-      ]
-     ],
-     "amount": 2,
-     "falloff": 5,
-     "crown": 0,
-     "seed": 4
-    },
-    {
-     "id": "hummock-e",
-     "ring": [
-      [
-       23.4,
-       30.0
-      ],
-      [
-       22.5,
-       31.5
-      ],
-      [
-       20.8,
-       32.3
-      ],
-      [
-       19.0,
-       33.0
-      ],
-      [
-       16.8,
-       32.9
-      ],
-      [
-       15.5,
-       31.5
-      ],
-      [
-       15.4,
-       30.0
-      ],
-      [
-       15.5,
-       28.5
-      ],
-      [
-       16.8,
-       27.1
-      ],
-      [
-       19.0,
-       27.0
-      ],
-      [
-       20.8,
-       27.7
-      ],
-      [
-       22.5,
-       28.5
-      ]
-     ],
-     "amount": 2,
-     "falloff": 5,
-     "crown": 0,
-     "seed": 5
-    },
-    {
-     "id": "ham-1",
-     "ring": [
-      [
-       20.6,
-       57.0
-      ],
-      [
-       19.6,
-       58.8
-      ],
-      [
-       17.8,
-       59.8
-      ],
-      [
-       16.0,
-       60.6
-      ],
-      [
-       13.8,
-       61.2
-      ],
-      [
-       11.5,
-       60.5
-      ],
-      [
-       10.6,
-       58.7
-      ],
-      [
-       10.6,
-       57.0
-      ],
-      [
-       10.6,
-       55.3
-      ],
-      [
-       11.5,
-       53.5
-      ],
-      [
-       13.8,
-       52.8
-      ],
-      [
-       16.0,
-       53.4
-      ],
-      [
-       17.8,
-       54.2
-      ],
-      [
-       19.6,
-       55.2
-      ]
-     ],
-     "amount": 3,
-     "falloff": 6,
-     "crown": 0,
-     "seed": 6
-    },
-    {
-     "id": "ham-2",
-     "ring": [
-      [
-       21.5,
-       88.0
-      ],
-      [
-       20.7,
-       89.8
-      ],
-      [
-       19.2,
-       90.8
-      ],
-      [
-       17.8,
-       91.6
-      ],
-      [
-       16.0,
-       92.2
-      ],
-      [
-       14.2,
-       91.5
-      ],
-      [
-       13.5,
-       89.7
-      ],
-      [
-       13.5,
-       88.0
-      ],
-      [
-       13.5,
-       86.3
-      ],
-      [
-       14.2,
-       84.5
-      ],
-      [
-       16.0,
-       83.8
-      ],
-      [
-       17.8,
-       84.4
-      ],
-      [
-       19.2,
-       85.2
-      ],
-      [
-       20.7,
-       86.2
-      ]
-     ],
-     "amount": 3,
-     "falloff": 5,
-     "crown": 0,
-     "seed": 7
-    },
-    {
-     "id": "ham-3",
-     "ring": [
-      [
-       -11.5,
-       72.0
-      ],
-      [
-       -12.3,
-       74.2
-      ],
-      [
-       -13.8,
-       75.5
-      ],
-      [
-       -15.2,
-       76.5
-      ],
-      [
-       -17.0,
-       77.2
-      ],
-      [
-       -18.8,
-       76.3
-      ],
-      [
-       -19.5,
-       74.1
-      ],
-      [
-       -19.5,
-       72.0
-      ],
-      [
-       -19.5,
-       69.9
-      ],
-      [
-       -18.8,
-       67.7
-      ],
-      [
-       -17.0,
-       66.8
-      ],
-      [
-       -15.2,
-       67.5
-      ],
-      [
-       -13.8,
-       68.5
-      ],
-      [
-       -12.3,
-       69.8
-      ]
-     ],
-     "amount": 2,
-     "falloff": 5,
-     "crown": 0,
-     "seed": 8
-    },
-    {
-     "id": "ham-4",
-     "ring": [
-      [
-       20.4,
-       74.0
-      ],
-      [
-       19.8,
-       75.8
-      ],
-      [
-       18.7,
-       76.8
-      ],
-      [
-       17.6,
-       77.6
-      ],
-      [
-       16.3,
-       78.2
-      ],
-      [
-       14.9,
-       77.5
-      ],
-      [
-       14.4,
-       75.7
-      ],
-      [
-       14.4,
-       74.0
-      ],
-      [
-       14.4,
-       72.3
-      ],
-      [
-       14.9,
-       70.5
-      ],
-      [
-       16.3,
-       69.8
-      ],
-      [
-       17.6,
-       70.4
-      ],
-      [
-       18.7,
-       71.2
-      ],
-      [
-       19.8,
-       72.2
-      ]
-     ],
-     "amount": 2,
-     "falloff": 5,
-     "crown": 0,
-     "seed": 9
-    },
-    {
-     "id": "ham-5",
-     "ring": [
-      [
-       -10.6,
-       60.0
-      ],
-      [
-       -11.2,
-       61.3
-      ],
-      [
-       -12.3,
-       62.1
-      ],
-      [
-       -13.4,
-       62.7
-      ],
-      [
-       -14.7,
-       63.1
-      ],
-      [
-       -16.1,
-       62.6
-      ],
-      [
-       -16.6,
-       61.3
-      ],
-      [
-       -16.6,
-       60.0
-      ],
-      [
-       -16.6,
-       58.7
-      ],
-      [
-       -16.1,
-       57.4
-      ],
-      [
-       -14.7,
-       56.9
-      ],
-      [
-       -13.4,
-       57.3
-      ],
-      [
-       -12.3,
-       57.9
-      ],
-      [
-       -11.2,
-       58.7
-      ]
-     ],
-     "amount": 2,
-     "falloff": 4,
-     "crown": 0,
-     "seed": 10
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-front", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-24, 22], [24, 22], [24, 44], [-24, 44]]}], "mirror": true}, "top": 9},
+  {"id": "team-mid", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-17, -13], [17, -13], [17, 13], [-17, 13]]}], "mirror": true}, "top": 9},
+  {"id": "team-spur-a", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-50, 64], [-26, 64], [-26, 84], [-50, 84]]}], "mirror": true}, "top": 9},
+  {"id": "team-spur-b", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[26, 56], [50, 56], [50, 76], [26, 76]]}], "mirror": true}, "top": 9},
+  {"id": "team-hub", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-21, 52], [21, 52], [21, 98], [-21, 98]]}], "mirror": true}, "top": 12},
+  {"id": "team-spawn", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-6, 98], [14, 98], [14, 110], [-6, 110]]}], "mirror": true}, "top": 12},
+  {"id": "team-hummock-w", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-14.6, 29], [-15.5, 30.5], [-17.2, 31.3], [-19, 32], [-21.2, 31.9], [-22.5, 30.5], [-22.6, 29], [-22.5, 27.5], [-21.2, 26.1], [-19, 26], [-17.2, 26.7], [-15.5, 27.5]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 4},
+  {"id": "team-hummock-e", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[23.4, 30], [22.5, 31.5], [20.8, 32.3], [19, 33], [16.8, 32.9], [15.5, 31.5], [15.4, 30], [15.5, 28.5], [16.8, 27.1], [19, 27], [20.8, 27.7], [22.5, 28.5]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 5},
+  {"id": "team-ham-1", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[20.6, 57], [19.6, 58.8], [17.8, 59.8], [16, 60.6], [13.8, 61.2], [11.5, 60.5], [10.6, 58.7], [10.6, 57], [10.6, 55.3], [11.5, 53.5], [13.8, 52.8], [16, 53.4], [17.8, 54.2], [19.6, 55.2]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 6},
+  {"id": "team-ham-2", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[21.5, 88], [20.7, 89.8], [19.2, 90.8], [17.8, 91.6], [16, 92.2], [14.2, 91.5], [13.5, 89.7], [13.5, 88], [13.5, 86.3], [14.2, 84.5], [16, 83.8], [17.8, 84.4], [19.2, 85.2], [20.7, 86.2]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 7},
+  {"id": "team-ham-3", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-11.5, 72], [-12.3, 74.2], [-13.8, 75.5], [-15.2, 76.5], [-17, 77.2], [-18.8, 76.3], [-19.5, 74.1], [-19.5, 72], [-19.5, 69.9], [-18.8, 67.7], [-17, 66.8], [-15.2, 67.5], [-13.8, 68.5], [-12.3, 69.8]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 8},
+  {"id": "team-ham-4", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[20.4, 74], [19.8, 75.8], [18.7, 76.8], [17.6, 77.6], [16.3, 78.2], [14.9, 77.5], [14.4, 75.7], [14.4, 74], [14.4, 72.3], [14.9, 70.5], [16.3, 69.8], [17.6, 70.4], [18.7, 71.2], [19.8, 72.2]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 9},
+  {"id": "team-ham-5", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-10.6, 60], [-11.2, 61.3], [-12.3, 62.1], [-13.4, 62.7], [-14.7, 63.1], [-16.1, 62.6], [-16.6, 61.3], [-16.6, 60], [-16.6, 58.7], [-16.1, 57.4], [-14.7, 56.9], [-13.4, 57.3], [-12.3, 57.9], [-11.2, 58.7]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 10}
+ ],
+ "things": [
+  {"id": "stilt-platform", "kind": "schematic"},
+  {"id": "pond-walk", "kind": "schematic"},
+  {"id": "hay-stacks", "kind": "schematic"}
+ ]
 }

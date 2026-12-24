@@ -374,7 +374,7 @@
       "floor": 12,
       "height": 19,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "quay",
       "height_mode": "level"
      },
@@ -408,7 +408,7 @@
       "floor": 12,
       "height": 19,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "quay",
       "height_mode": "level"
      },
@@ -438,7 +438,7 @@
       "floor": 12,
       "height": 19,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "quay",
       "height_mode": "level"
      },
@@ -475,7 +475,7 @@
       "floor": 12,
       "height": 18,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -528,7 +528,7 @@
       "floor": 24,
       "height": 11,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -586,7 +586,7 @@
       "floor": 24,
       "height": 11,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -640,7 +640,7 @@
       "floor": 24,
       "height": 11,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry",
       "height_mode": "level"
      },
@@ -658,7 +658,7 @@
       "height": 40,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -694,7 +694,7 @@
       "floor": 24,
       "height": 16,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      }
     ],
@@ -749,7 +749,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -766,7 +766,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -783,7 +783,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -800,7 +800,7 @@
       "height": 11,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -817,7 +817,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -834,7 +834,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -851,7 +851,7 @@
       "height": 9,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -868,7 +868,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -885,7 +885,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -902,7 +902,7 @@
       "height": 7,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -919,7 +919,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -936,7 +936,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -953,7 +953,7 @@
       "height": 7,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -970,7 +970,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -987,7 +987,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1004,7 +1004,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1021,7 +1021,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1038,7 +1038,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1055,7 +1055,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1072,7 +1072,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1089,7 +1089,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1106,7 +1106,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1123,7 +1123,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1140,7 +1140,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1157,7 +1157,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1174,7 +1174,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1191,7 +1191,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1208,7 +1208,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1225,7 +1225,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1242,7 +1242,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1259,7 +1259,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1276,7 +1276,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1293,7 +1293,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1310,7 +1310,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1327,7 +1327,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1344,7 +1344,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1361,7 +1361,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1378,7 +1378,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1395,7 +1395,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1412,7 +1412,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1429,7 +1429,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1446,7 +1446,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1463,7 +1463,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1480,7 +1480,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1497,7 +1497,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1514,7 +1514,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1531,7 +1531,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1548,7 +1548,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1565,7 +1565,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1582,7 +1582,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1599,7 +1599,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1616,7 +1616,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1633,7 +1633,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1650,7 +1650,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1667,7 +1667,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1684,7 +1684,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1701,7 +1701,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1718,7 +1718,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1735,7 +1735,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1752,7 +1752,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1769,7 +1769,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1786,7 +1786,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1803,7 +1803,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1820,7 +1820,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1837,7 +1837,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1854,7 +1854,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1871,7 +1871,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1888,7 +1888,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1905,7 +1905,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1922,7 +1922,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1939,7 +1939,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1956,7 +1956,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1973,7 +1973,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -1990,7 +1990,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2007,7 +2007,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2024,7 +2024,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2041,7 +2041,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2058,7 +2058,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2075,7 +2075,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2092,7 +2092,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2109,7 +2109,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2126,7 +2126,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2143,7 +2143,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2160,7 +2160,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2177,7 +2177,7 @@
       "height": 23,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2194,7 +2194,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2211,7 +2211,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2228,7 +2228,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2245,7 +2245,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2262,7 +2262,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2279,7 +2279,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2296,7 +2296,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2313,7 +2313,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2330,7 +2330,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2347,7 +2347,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2364,7 +2364,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2381,7 +2381,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2398,7 +2398,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2415,7 +2415,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2432,7 +2432,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2449,7 +2449,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2466,7 +2466,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2483,7 +2483,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2500,7 +2500,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2517,7 +2517,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2534,7 +2534,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2551,7 +2551,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2568,7 +2568,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2585,7 +2585,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2602,7 +2602,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2619,7 +2619,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2636,7 +2636,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2653,7 +2653,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2670,7 +2670,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2687,7 +2687,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2704,7 +2704,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2721,7 +2721,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2738,7 +2738,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2755,7 +2755,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2772,7 +2772,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2789,7 +2789,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2806,7 +2806,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2823,7 +2823,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2840,7 +2840,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2857,7 +2857,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2874,7 +2874,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2891,7 +2891,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2908,7 +2908,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2925,7 +2925,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2942,7 +2942,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2959,7 +2959,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2976,7 +2976,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -2993,7 +2993,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3010,7 +3010,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3027,7 +3027,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3044,7 +3044,7 @@
       "height": 7,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3061,7 +3061,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3078,7 +3078,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3095,7 +3095,7 @@
       "height": 8,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3112,7 +3112,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3129,7 +3129,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3146,7 +3146,7 @@
       "height": 9,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3163,7 +3163,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3180,7 +3180,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3197,7 +3197,7 @@
       "height": 11,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3214,7 +3214,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3231,7 +3231,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3248,7 +3248,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3265,7 +3265,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3282,7 +3282,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3299,7 +3299,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3316,7 +3316,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3333,7 +3333,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3350,7 +3350,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3367,7 +3367,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3384,7 +3384,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3401,7 +3401,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3418,7 +3418,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3435,7 +3435,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3452,7 +3452,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3469,7 +3469,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3486,7 +3486,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3503,7 +3503,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3520,7 +3520,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3537,7 +3537,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3554,7 +3554,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3571,7 +3571,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3588,7 +3588,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3605,7 +3605,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3622,7 +3622,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3639,7 +3639,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3656,7 +3656,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3673,7 +3673,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3690,7 +3690,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3707,7 +3707,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3724,7 +3724,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3741,7 +3741,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3758,7 +3758,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3775,7 +3775,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3792,7 +3792,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3809,7 +3809,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3826,7 +3826,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3843,7 +3843,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3860,7 +3860,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3877,7 +3877,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3894,7 +3894,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3911,7 +3911,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3928,7 +3928,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3945,7 +3945,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3962,7 +3962,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3979,7 +3979,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -3996,7 +3996,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4013,7 +4013,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4030,7 +4030,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4047,7 +4047,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4064,7 +4064,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4081,7 +4081,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4098,7 +4098,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4115,7 +4115,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4132,7 +4132,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4149,7 +4149,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4166,7 +4166,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4183,7 +4183,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4200,7 +4200,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4217,7 +4217,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4234,7 +4234,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4251,7 +4251,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4268,7 +4268,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4285,7 +4285,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4302,7 +4302,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4319,7 +4319,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4336,7 +4336,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4353,7 +4353,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4370,7 +4370,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4387,7 +4387,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4404,7 +4404,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4421,7 +4421,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4438,7 +4438,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4455,7 +4455,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4472,7 +4472,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4489,7 +4489,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4506,7 +4506,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4523,7 +4523,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4540,7 +4540,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4557,7 +4557,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4574,7 +4574,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4591,7 +4591,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4608,7 +4608,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4625,7 +4625,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4642,7 +4642,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4659,7 +4659,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4676,7 +4676,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4693,7 +4693,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4710,7 +4710,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4727,7 +4727,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4744,7 +4744,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4761,7 +4761,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4778,7 +4778,7 @@
       "height": 4,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4795,7 +4795,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4812,7 +4812,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4829,7 +4829,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4846,7 +4846,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4863,7 +4863,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4880,7 +4880,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4897,7 +4897,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4914,7 +4914,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4931,7 +4931,7 @@
       "height": 5,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4948,7 +4948,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4965,7 +4965,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4982,7 +4982,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -4999,7 +4999,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5016,7 +5016,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5033,7 +5033,7 @@
       "height": 6,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5050,7 +5050,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5067,7 +5067,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5084,7 +5084,7 @@
       "height": 7,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5101,7 +5101,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5118,7 +5118,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5135,7 +5135,7 @@
       "height": 8,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5152,7 +5152,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5169,7 +5169,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5186,7 +5186,7 @@
       "height": 8,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5203,7 +5203,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5220,7 +5220,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5237,7 +5237,7 @@
       "height": 9,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5254,7 +5254,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5271,7 +5271,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5288,7 +5288,7 @@
       "height": 10,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5305,7 +5305,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5322,7 +5322,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5339,7 +5339,7 @@
       "height": 12,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5356,7 +5356,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5373,7 +5373,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5390,7 +5390,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5407,7 +5407,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      },
      {
@@ -5424,7 +5424,7 @@
       "height": 3,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "theme": "masonry"
      }
     ],
@@ -5719,8 +5719,6 @@
    "id": "cloud-0",
    "name": "cloud-0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-0",
    "layout": {
     "shapes": [
      {
@@ -5785,14 +5783,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-0"
   },
   {
    "id": "cloud-1",
    "name": "cloud-1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "cloud-1",
    "layout": {
     "shapes": [
      {
@@ -5857,14 +5854,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "cloud-1"
   },
   {
    "id": "balloon-L0",
    "name": "balloon run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -12723,14 +12719,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "balloon-L1",
    "name": "balloon run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -18917,14 +18912,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "balloon-L2",
    "name": "balloon run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -20855,14 +20849,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "balloon-L3",
    "name": "balloon run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -21729,14 +21722,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "balloon-L4",
    "name": "balloon run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -22155,14 +22147,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "balloon-L5",
    "name": "balloon run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -22455,14 +22446,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "balloon-L6",
    "name": "balloon run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "balloon",
    "layout": {
     "shapes": [
      {
@@ -22531,14 +22521,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "balloon"
   },
   {
    "id": "statue-red-L0",
    "name": "statue-red run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -23825,14 +23814,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L1",
    "name": "statue-red run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -25315,14 +25303,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L2",
    "name": "statue-red run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -26371,14 +26358,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L3",
    "name": "statue-red run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -27203,14 +27189,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L4",
    "name": "statue-red run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -27797,14 +27782,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L5",
    "name": "statue-red run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -28139,14 +28123,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L6",
    "name": "statue-red run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -28243,14 +28226,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-red-L7",
    "name": "statue-red run 7",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-red",
    "layout": {
     "shapes": [
      {
@@ -28319,14 +28301,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-red"
   },
   {
    "id": "statue-blue-L0",
    "name": "statue-blue run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -29613,14 +29594,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L1",
    "name": "statue-blue run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -31103,14 +31083,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L2",
    "name": "statue-blue run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -32159,14 +32138,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L3",
    "name": "statue-blue run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -32991,14 +32969,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L4",
    "name": "statue-blue run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -33585,14 +33562,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L5",
    "name": "statue-blue run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -33927,14 +33903,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L6",
    "name": "statue-blue run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -34031,14 +34006,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "statue-blue-L7",
    "name": "statue-blue run 7",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "statue-blue",
    "layout": {
     "shapes": [
      {
@@ -34107,14 +34081,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "statue-blue"
   },
   {
    "id": "tug-L0",
    "name": "tug run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -35667,14 +35640,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L1",
    "name": "tug run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -36863,14 +36835,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L2",
    "name": "tug run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -37835,14 +37806,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L3",
    "name": "tug run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -38429,14 +38399,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L4",
    "name": "tug run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -38911,14 +38880,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L5",
    "name": "tug run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -39337,14 +39305,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L6",
    "name": "tug run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -39623,14 +39590,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L7",
    "name": "tug run 7",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -39811,14 +39777,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L8",
    "name": "tug run 8",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -39901,14 +39866,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L9",
    "name": "tug run 9",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -39963,14 +39927,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "tug-L10",
    "name": "tug run 10",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "tug",
    "layout": {
     "shapes": [
      {
@@ -39997,14 +39960,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "tug"
   },
   {
    "id": "beacon-front-L0",
    "name": "beacon-front run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -40311,14 +40273,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-front-L1",
    "name": "beacon-front run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -40625,14 +40586,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-front-L2",
    "name": "beacon-front run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -40827,14 +40787,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-front-L3",
    "name": "beacon-front run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -40917,14 +40876,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-front-L4",
    "name": "beacon-front run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -40951,14 +40909,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-front-L5",
    "name": "beacon-front run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -40985,14 +40942,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-front-L6",
    "name": "beacon-front run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-front",
    "layout": {
     "shapes": [
      {
@@ -41019,14 +40975,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-front"
   },
   {
    "id": "beacon-back-L0",
    "name": "beacon-back run 0",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -41333,14 +41288,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   },
   {
    "id": "beacon-back-L1",
    "name": "beacon-back run 1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -41647,14 +41601,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   },
   {
    "id": "beacon-back-L2",
    "name": "beacon-back run 2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -41849,14 +41802,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   },
   {
    "id": "beacon-back-L3",
    "name": "beacon-back run 3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -41939,14 +41891,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   },
   {
    "id": "beacon-back-L4",
    "name": "beacon-back run 4",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -41973,14 +41924,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   },
   {
    "id": "beacon-back-L5",
    "name": "beacon-back run 5",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -42007,14 +41957,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   },
   {
    "id": "beacon-back-L6",
    "name": "beacon-back run 6",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beacon-back",
    "layout": {
     "shapes": [
      {
@@ -42041,459 +41990,10 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beacon-back"
   }
  ],
- "relief": {
-  "team": {
-   "base": 30,
-   "reach": 34,
-   "step": 1,
-   "stairs": true,
-   "landform": "moor",
-   "grain": {
-    "amplitude": 1.1,
-    "scale": 19,
-    "seed": 5
-   },
-   "marks": [
-    {
-     "id": "basin",
-     "kind": "area",
-     "h": 17,
-     "ring": [
-      [
-       -132,
-       49
-      ],
-      [
-       -125,
-       35
-      ],
-      [
-       -82,
-       43
-      ],
-      [
-       -46,
-       30
-      ],
-      [
-       -15,
-       35
-      ],
-      [
-       -7,
-       54
-      ],
-      [
-       -15,
-       70
-      ],
-      [
-       -40,
-       62
-      ],
-      [
-       -90,
-       76
-      ],
-      [
-       -108,
-       73
-      ],
-      [
-       -125,
-       70
-      ]
-     ]
-    },
-    {
-     "id": "moor-bank",
-     "kind": "area",
-     "h": 30,
-     "ring": [
-      [
-       -113,
-       95
-      ],
-      [
-       -108,
-       73
-      ],
-      [
-       -90,
-       76
-      ],
-      [
-       -40,
-       62
-      ],
-      [
-       1,
-       75
-      ],
-      [
-       13,
-       96
-      ],
-      [
-       5,
-       120
-      ],
-      [
-       -34,
-       131
-      ],
-      [
-       -68,
-       122
-      ],
-      [
-       -105,
-       120
-      ]
-     ]
-    },
-    {
-     "id": "wold-bank",
-     "kind": "area",
-     "h": 30,
-     "ring": [
-      [
-       -122,
-       15
-      ],
-      [
-       -115,
-       0
-      ],
-      [
-       -89,
-       -20
-      ],
-      [
-       -65,
-       -2
-      ],
-      [
-       -33,
-       6
-      ],
-      [
-       -15,
-       35
-      ],
-      [
-       -46,
-       30
-      ],
-      [
-       -82,
-       43
-      ],
-      [
-       -125,
-       35
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "moor-brow",
-     "ring": [
-      [
-       -8,
-       116
-      ],
-      [
-       -16,
-       126
-      ],
-      [
-       -36,
-       131
-      ],
-      [
-       -59,
-       129
-      ],
-      [
-       -74,
-       121
-      ],
-      [
-       -74,
-       111
-      ],
-      [
-       -59,
-       103
-      ],
-      [
-       -36,
-       101
-      ],
-      [
-       -16,
-       106
-      ]
-     ],
-     "amount": 6,
-     "falloff": 30,
-     "roughness": 0.4,
-     "crown": 4,
-     "seed": 5
-    },
-    {
-     "id": "moor-swell",
-     "ring": [
-      [
-       -68,
-       106
-      ],
-      [
-       -73,
-       114
-      ],
-      [
-       -85,
-       118
-      ],
-      [
-       -98,
-       116
-      ],
-      [
-       -107,
-       110
-      ],
-      [
-       -107,
-       102
-      ],
-      [
-       -98,
-       96
-      ],
-      [
-       -85,
-       94
-      ],
-      [
-       -73,
-       98
-      ]
-     ],
-     "amount": 5,
-     "falloff": 20,
-     "roughness": 0.35,
-     "crown": 3,
-     "seed": 6
-    },
-    {
-     "id": "wold-fell",
-     "ring": [
-      [
-       -74,
-       6
-      ],
-      [
-       -81,
-       17
-      ],
-      [
-       -99,
-       23
-      ],
-      [
-       -119,
-       21
-      ],
-      [
-       -132,
-       12
-      ],
-      [
-       -132,
-       0
-      ],
-      [
-       -119,
-       -9
-      ],
-      [
-       -99,
-       -11
-      ],
-      [
-       -81,
-       -5
-      ]
-     ],
-     "amount": 7,
-     "falloff": 32,
-     "roughness": 0.45,
-     "crown": 4,
-     "seed": 7
-    },
-    {
-     "id": "wold-swell",
-     "ring": [
-      [
-       -24,
-       8
-      ],
-      [
-       -29,
-       16
-      ],
-      [
-       -42,
-       21
-      ],
-      [
-       -57,
-       19
-      ],
-      [
-       -67,
-       12
-      ],
-      [
-       -67,
-       4
-      ],
-      [
-       -57,
-       -3
-      ],
-      [
-       -42,
-       -5
-      ],
-      [
-       -29,
-       0
-      ]
-     ],
-     "amount": 5,
-     "falloff": 20,
-     "roughness": 0.35,
-     "crown": 3,
-     "seed": 8
-    },
-    {
-     "id": "quarry",
-     "ring": [
-      [
-       -74,
-       18
-      ],
-      [
-       -78,
-       25
-      ],
-      [
-       -87,
-       29
-      ],
-      [
-       -98,
-       28
-      ],
-      [
-       -105,
-       22
-      ],
-      [
-       -105,
-       14
-      ],
-      [
-       -98,
-       8
-      ],
-      [
-       -87,
-       7
-      ],
-      [
-       -78,
-       11
-      ]
-     ],
-     "amount": -7,
-     "falloff": 18,
-     "roughness": 0.3,
-     "crown": 3,
-     "seed": 9
-    }
-   ]
-  },
-  "isl_1788043672416_1": {
-   "base": 25,
-   "reach": 26,
-   "step": 1,
-   "stairs": true,
-   "landform": "knoll",
-   "grain": {
-    "amplitude": 0.8,
-    "scale": 14,
-    "seed": 9
-   },
-   "marks": [],
-   "pushes": [
-    {
-     "id": "crown",
-     "ring": [
-      [
-       68,
-       50
-      ],
-      [
-       63,
-       58
-      ],
-      [
-       51,
-       63
-      ],
-      [
-       38,
-       61
-      ],
-      [
-       29,
-       54
-      ],
-      [
-       29,
-       46
-      ],
-      [
-       38,
-       39
-      ],
-      [
-       51,
-       37
-      ],
-      [
-       63,
-       42
-      ]
-     ],
-     "amount": 6,
-     "falloff": 26,
-     "roughness": 0.4,
-     "crown": 4,
-     "seed": 11
-    }
-   ]
-  }
- },
  "themes": {
   "moor": {
    "bedrock": {
@@ -47299,7 +46799,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -47360,7 +46860,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -47417,7 +46917,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -47470,7 +46970,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -47519,7 +47019,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -110210,7 +109710,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -110283,7 +109783,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -110321,7 +109821,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -110342,7 +109842,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -110415,7 +109915,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -110453,7 +109953,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -110475,5 +109975,28 @@
    21,
    27
   ]
- }
+ },
+ "modifiers": [
+  {"id": "team-basin", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-132, 49], [-125, 35], [-82, 43], [-46, 30], [-15, 35], [-7, 54], [-15, 70], [-40, 62], [-90, 76], [-108, 73], [-125, 70]]}], "mirror": true}, "top": 17},
+  {"id": "team-moor-bank", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-113, 95], [-108, 73], [-90, 76], [-40, 62], [1, 75], [13, 96], [5, 120], [-34, 131], [-68, 122], [-105, 120]]}], "mirror": true}, "top": 30},
+  {"id": "team-wold-bank", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-122, 15], [-115, 0], [-89, -20], [-65, -2], [-33, 6], [-15, 35], [-46, 30], [-82, 43], [-125, 35]]}], "mirror": true}, "top": 30},
+  {"id": "team-moor-brow", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-8, 116], [-16, 126], [-36, 131], [-59, 129], [-74, 121], [-74, 111], [-59, 103], [-36, 101], [-16, 106]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 5},
+  {"id": "team-moor-swell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-68, 106], [-73, 114], [-85, 118], [-98, 116], [-107, 110], [-107, 102], [-98, 96], [-85, 94], [-73, 98]]}], "mirror": true}, "rise": 5, "soft": 0.35, "power": 4, "seed": 6},
+  {"id": "team-wold-fell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-74, 6], [-81, 17], [-99, 23], [-119, 21], [-132, 12], [-132, 0], [-119, -9], [-99, -11], [-81, -5]]}], "mirror": true}, "rise": 7, "soft": 0.35, "power": 4, "seed": 7},
+  {"id": "team-wold-swell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-24, 8], [-29, 16], [-42, 21], [-57, 19], [-67, 12], [-67, 4], [-57, -3], [-42, -5], [-29, 0]]}], "mirror": true}, "rise": 5, "soft": 0.35, "power": 4, "seed": 8},
+  {"id": "team-quarry", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-74, 18], [-78, 25], [-87, 29], [-98, 28], [-105, 22], [-105, 14], [-98, 8], [-87, 7], [-78, 11]]}], "mirror": true}, "rise": -7, "soft": 0.35, "power": 4, "seed": 9},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 19, "octaves": 2, "rise": 1.1}], "seed": 5},
+  {"id": "isl_1788043672416_1-crown", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[68, 50], [63, 58], [51, 63], [38, 61], [29, 54], [29, 46], [38, 39], [51, 37], [63, 42]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 11},
+  {"id": "isl_1788043672416_1-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 14, "octaves": 2, "rise": 0.8}], "seed": 9}
+ ],
+ "things": [
+  {"id": "cloud-0", "kind": "schematic"},
+  {"id": "cloud-1", "kind": "schematic"},
+  {"id": "balloon", "kind": "schematic"},
+  {"id": "statue-red", "kind": "schematic"},
+  {"id": "statue-blue", "kind": "schematic"},
+  {"id": "tug", "kind": "schematic"},
+  {"id": "beacon-front", "kind": "schematic"},
+  {"id": "beacon-back", "kind": "schematic"}
+ ]
 }

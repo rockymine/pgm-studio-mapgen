@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -594,7 +592,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 21,
       "anchor_heights": null,
       "floor": null,
@@ -796,7 +793,7 @@
       "type": "polygon",
       "operation": "add",
       "height": 16,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "keepClear": true,
       "theme": "works",
       "vertices": [
@@ -836,7 +833,7 @@
       "operation": "add",
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "keepClear": true,
       "floor": 0,
       "vertices": [
@@ -901,7 +898,7 @@
       "radius": 1,
       "stroke_edge": "solid",
       "height": 20,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "keepClear": true,
       "vertices": [
        [
@@ -925,7 +922,7 @@
        "kind": "banded",
        "axis": "depth",
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "material": {
@@ -954,7 +951,7 @@
       "radius": 1,
       "stroke_edge": "solid",
       "height": 20,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "keepClear": true,
       "vertices": [
        [
@@ -978,7 +975,7 @@
        "kind": "banded",
        "axis": "depth",
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "material": {
@@ -1515,14 +1512,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1583,7 +1580,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1644,7 +1641,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1765,7 +1762,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1890,7 +1887,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1996,7 +1993,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -2106,7 +2103,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -2167,7 +2164,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -2210,7 +2207,7 @@
      "clear": 5,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -2270,7 +2267,7 @@
    },
    "doorway": {
     "door": "air",
-    "width": 2,
+    "width": null,
     "height": 3,
     "head": {
      "form": "arched",
@@ -5840,7 +5837,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "material": {
@@ -5901,7 +5898,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "material": {
@@ -5950,7 +5947,7 @@
      },
      "doorway": {
       "door": "air",
-      "width": 2,
+      "width": null,
       "height": 3,
       "head": {
        "form": "arched",
@@ -6508,365 +6505,15 @@
   "id": 35
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 20,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 1.2,
-    "scale": 20,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "back-pan",
-     "kind": "area",
-     "h": 21,
-     "bevel": 3,
-     "ring": [
-      [
-       -31,
-       -103
-      ],
-      [
-       -12,
-       -101
-      ],
-      [
-       14,
-       -103
-      ],
-      [
-       31,
-       -100
-      ],
-      [
-       30,
-       -84
-      ],
-      [
-       10,
-       -82
-      ],
-      [
-       -16,
-       -83
-      ],
-      [
-       -30,
-       -85
-      ]
-     ]
-    },
-    {
-     "id": "apron-pan",
-     "kind": "area",
-     "h": 20,
-     "bevel": 4,
-     "ring": [
-      [
-       -43,
-       -78
-      ],
-      [
-       -12,
-       -76
-      ],
-      [
-       20,
-       -78
-      ],
-      [
-       43,
-       -75
-      ],
-      [
-       42,
-       -59
-      ],
-      [
-       8,
-       -57
-      ],
-      [
-       -22,
-       -59
-      ],
-      [
-       -42,
-       -60
-      ]
-     ]
-    },
-    {
-     "id": "flats-pan",
-     "kind": "area",
-     "h": 19,
-     "bevel": 3,
-     "ring": [
-      [
-       -43,
-       -39
-      ],
-      [
-       -10,
-       -37
-      ],
-      [
-       22,
-       -39
-      ],
-      [
-       43,
-       -37
-      ],
-      [
-       43,
-       -25
-      ],
-      [
-       10,
-       -25
-      ],
-      [
-       -14,
-       -25
-      ],
-      [
-       -43,
-       -26
-      ]
-     ]
-    },
-    {
-     "id": "sand-bench",
-     "kind": "area",
-     "h": 23,
-     "bevel": 5,
-     "ring": [
-      [
-       -30,
-       -54
-      ],
-      [
-       -16,
-       -55
-      ],
-      [
-       2,
-       -53
-      ],
-      [
-       18,
-       -54
-      ],
-      [
-       28,
-       -50
-      ],
-      [
-       26,
-       -43
-      ],
-      [
-       8,
-       -41
-      ],
-      [
-       -12,
-       -42
-      ],
-      [
-       -26,
-       -44
-      ],
-      [
-       -31,
-       -49
-      ]
-     ]
-    },
-    {
-     "id": "hollow",
-     "kind": "area",
-     "h": 16,
-     "bevel": 2,
-     "ring": [
-      [
-       -14,
-       -42
-      ],
-      [
-       -4,
-       -44
-      ],
-      [
-       6,
-       -41
-      ],
-      [
-       9,
-       -35
-      ],
-      [
-       2,
-       -31
-      ],
-      [
-       -8,
-       -31
-      ],
-      [
-       -15,
-       -36
-      ]
-     ]
-    },
-    {
-     "id": "braid-w",
-     "kind": "line",
-     "h": 17.5,
-     "r": 6,
-     "tread": 1,
-     "points": [
-      [
-       -40,
-       -66
-      ],
-      [
-       -34,
-       -56
-      ],
-      [
-       -31,
-       -44
-      ],
-      [
-       -28,
-       -30
-      ]
-     ]
-    },
-    {
-     "id": "braid-e",
-     "kind": "line",
-     "h": 18,
-     "r": 5,
-     "tread": 1,
-     "points": [
-      [
-       36,
-       -72
-      ],
-      [
-       31,
-       -60
-      ],
-      [
-       27,
-       -46
-      ],
-      [
-       24,
-       -31
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "dune-w",
-     "ring": [
-      [
-       -31,
-       -102
-      ],
-      [
-       -22,
-       -100
-      ],
-      [
-       -18,
-       -92
-      ],
-      [
-       -24,
-       -85
-      ],
-      [
-       -30,
-       -88
-      ]
-     ],
-     "amount": 3.0,
-     "falloff": 10,
-     "crown": 2.5,
-     "roughness": 1.5,
-     "seed": 4
-    },
-    {
-     "id": "dune-e",
-     "ring": [
-      [
-       17,
-       -103
-      ],
-      [
-       28,
-       -101
-      ],
-      [
-       31,
-       -93
-      ],
-      [
-       24,
-       -86
-      ],
-      [
-       17,
-       -92
-      ]
-     ],
-     "amount": 2.2,
-     "falloff": 9,
-     "crown": 2.0,
-     "roughness": 1.2,
-     "seed": 11
-    },
-    {
-     "id": "swell",
-     "ring": [
-      [
-       16,
-       -76
-      ],
-      [
-       38,
-       -74
-      ],
-      [
-       42,
-       -64
-      ],
-      [
-       26,
-       -60
-      ],
-      [
-       14,
-       -66
-      ]
-     ],
-     "amount": 1.6,
-     "falloff": 12,
-     "crown": 1.5,
-     "roughness": 1.0,
-     "seed": 21
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-back-pan", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-31, -103], [-12, -101], [14, -103], [31, -100], [30, -84], [10, -82], [-16, -83], [-30, -85]]}], "mirror": true}, "top": 21},
+  {"id": "team-apron-pan", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-43, -78], [-12, -76], [20, -78], [43, -75], [42, -59], [8, -57], [-22, -59], [-42, -60]]}], "mirror": true}, "top": 20},
+  {"id": "team-flats-pan", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-43, -39], [-10, -37], [22, -39], [43, -37], [43, -25], [10, -25], [-14, -25], [-43, -26]]}], "mirror": true}, "top": 19},
+  {"id": "team-sand-bench", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-30, -54], [-16, -55], [2, -53], [18, -54], [28, -50], [26, -43], [8, -41], [-12, -42], [-26, -44], [-31, -49]]}], "mirror": true}, "top": 23},
+  {"id": "team-hollow", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-14, -42], [-4, -44], [6, -41], [9, -35], [2, -31], [-8, -31], [-15, -36]]}], "mirror": true}, "top": 16},
+  {"id": "team-dune-w", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-31, -102], [-22, -100], [-18, -92], [-24, -85], [-30, -88]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 4},
+  {"id": "team-dune-e", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[17, -103], [28, -101], [31, -93], [24, -86], [17, -92]]}], "mirror": true}, "rise": 2.2, "soft": 0.35, "power": 4, "seed": 11},
+  {"id": "team-swell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[16, -76], [38, -74], [42, -64], [26, -60], [14, -66]]}], "mirror": true}, "rise": 1.6, "soft": 0.35, "power": 4, "seed": 21},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 20, "octaves": 2, "rise": 1.2}], "seed": 7}
+ ]
 }
