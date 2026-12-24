@@ -55,7 +55,10 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - The floor is yours: an object as a `recipe` at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
   on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once.
 - Draw the floor whole: the pad takes the place of the four blocks it lies on.
-- Keep it where no player gets, or `observer floats` complains. Over the board it needs two holders or more.
+- Take one of two ways. On an island players reach, lay only the pad and the holders on its ground. Otherwise build a
+  structure of its own above or beside the map; out of reach it need not match its image.
+- On ground players reach, `observer floats` reports it and the ground still matches its image. Over the board a stand
+  needs two holders or more.
 - A door's `edge` is `north`, `south`, `west` or `east`.
 - `PUT …/intent/pieces/{id}/doors` and `/house`. A spawn with no stated door gets one on its facing wall.
 - A room's building defaults to its region inset one block; `house` separates building and protection area.
