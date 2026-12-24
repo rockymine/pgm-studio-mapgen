@@ -31,7 +31,8 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - A gate or arch over a road keeps each foot 3 blocks off the paving: about 11 wide over a three-wide road.
 - A `stroke` prop: `points`, `radius`, `style`, `pave` (a material), `claimsGround`, `wander` (0 to 8),
   `wanderLength` (4 to 64, unstated 16).
-- **Solid, three blocks wide, one tone laid a third each** (a `cell`): dirt, coarse dirt and spruce planks on soft
+- **A street players run along is five blocks wide** (`radius` 2.5), a side path three.
+- **Solid, one tone laid a third each** (a `cell`): dirt, coarse dirt and spruce planks on soft
   ground; gravel, andesite and cobblestone on hard. `worn` and `rough` read as litter.
 - Wander about 3 blocks over a bend of 14, or 2 on a tight lane.
 - A stroke takes five styles; `stones` draws stepping stones. A pave answers only the surface axis, so banding a

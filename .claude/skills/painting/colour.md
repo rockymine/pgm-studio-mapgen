@@ -7,6 +7,9 @@
 - Grass with podzol is harsh on `Plains` and calm on `Mesa` or `Swampland`, where the tint meets it.
 - **Grass may go on sand, badlands or ash under a fitting biome**: `Savanna` (`#bfb755`) beside sand; `Swampland` or
   `Mesa` beside red sand; a cold biome beside snow.
+- **The biome colours oak, jungle, acacia and dark oak leaves.** Spruce and birch leaves (`18:1`, `18:2`) keep one green
+  everywhere, so on a dry board they stay green. In a copied tree, change those rows to `18:0` or `18:3` before storing it,
+  and keep the 4 and 8 in the data.
 - **One biome per colour.** Biomes that share a tint are one biome on the ground.
 
 ## Stained clay, as it renders
