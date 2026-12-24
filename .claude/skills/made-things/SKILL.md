@@ -29,6 +29,9 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - A copied or hand-written block list is a style of kind `recipe` with a `label` (`object`, `tree`, `boulder` or
   `house`) and `parts`, each a `name` and `blocks` rows. A prop of kind `recipe` places it: `style`, `x`, `z`, `turn`
   and a `height` of `{"over": n}` or `{"at": y}`.
+- **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
+  is missing.
+- `claimsGround: false` lets a road or a way pass to a recipe without being declined; the way there is paint.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Routes

@@ -24,7 +24,8 @@ description: Choose, place and space trees, copied from the library or built fro
   It is the weaker choice, and a tree style stating a `body` is refused.
 - A tree's name says its species, not its log: a pine may be built of dark oak under spruce leaves.
   `corpus/README.md` states the names.
-- A tree claims the disc out to its farthest leaf, so trunks stand two crowns apart.
+- A tree claims the disc out to its farthest leaf, so trunks stand two crowns apart. Large pines and oaks want about
+  15 blocks from trunk to trunk.
 
 ## Routes
 

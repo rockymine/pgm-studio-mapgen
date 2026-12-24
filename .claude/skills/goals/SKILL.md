@@ -23,9 +23,21 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - Intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes`, `shops`.
   Each names its `layer` where ground is stacked; unnamed takes the top.
 - A goal's base is the standing level plus `float`; 0 is no goal. `leak` is what happens when a core breaks.
+- **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. Anchors ending in a
+  half can land a block apart on the two sides.
 - A goal's `name` is plain text with no angle brackets.
+- A core stamps a loot chest under itself. `goal keeps float` can read one block less than the core's `float`, and a
+  higher float does not clear it.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
 - `GET /objectives/vocabulary` lists designs, dyes and options.
+
+## Capture points
+
+- State every point in `controlPoints`, each with its own `name`: `anchor`, `size` (3 to 15, unstated 7), `shape`
+  (`square` or `disc`), `points` a second (unstated 1), `captureTime` (a duration such as `"8s"`, unstated 5) and
+  `captureMode` (`hold` or `touch`). State `scoreLimit` with them.
+- **Use an even `size` under a half turn.** An odd pad is not its own half turn, and two stated odd pads miss each
+  other by a block.
 
 ## Routes
 

@@ -159,7 +159,8 @@ each one by its route — so a board's old `renders/` folder is cleared when it 
 **The world lands in `maps/<mode>/<name>/`**, the folder `maps/INDEX.md` names for the slug: `region/`,
 `level.dat`, `map.xml` and `map.png`, which is what a server is handed. A slug the index does not name yet is added
 under its map's name and game mode (`tools/worlds.py`); `--world <name>` names the folder where that name is
-another board's. `--out` writes somewhere else instead, and `--no-world` writes no world. The provenance sidecar
+another board's. `--out` writes somewhere else instead (indexed where that is a world folder
+under `maps/`), and `--no-world` writes no world. The provenance sidecar
 lands beside the documents.
 
 **`--override` exports a board its rules refuse.** The studio writes the world and its `map.xml` regardless, and
@@ -529,6 +530,15 @@ def home(slug, zip_bytes, chosen):
     return os.path.join(worlds.WORLDS, place)
 
 
+def index(slug, out):
+    """Give an `--out` folder under `maps/<mode>/<name>/` its row in maps/INDEX.md, refusing one another board holds."""
+    place = os.path.relpath(os.path.abspath(out), worlds.WORLDS).replace(os.sep, "/")
+    if place.startswith("..") or place.count("/") != 1:
+        return
+    source = os.path.relpath(SPECDIR, worlds.ROOT) if SPECDIR else ""
+    worlds.register(place, slug, source)
+
+
 def wrong(slug, words):
     """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece=<id>`, `at=<x>,<z>`,
     `verdict=<word>`. It names every criterion the map fails and what the build said."""
@@ -601,6 +611,8 @@ def main():
         _, zip_bytes = call("GET", f"/map/{slug}/export{'?override=true' if overriding else ''}", raw=True)
         if not out:
             out = os.path.join(OVERRIDDEN, slug) if overriding else home(slug, zip_bytes, option("--world"))
+        elif not overriding:
+            index(slug, out)           # before the folder is cleared, so another board's world is left alone
         if os.path.isdir(out):
             shutil.rmtree(out)          # never export over a region dir that was not cleared
         os.makedirs(out)

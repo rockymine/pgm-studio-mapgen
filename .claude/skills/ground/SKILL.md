@@ -13,6 +13,8 @@ from the modifiers and the paint.
 - **One terrain shape, or three or four height zones.** A shape earns its place by stating a height a lane climbs,
   the ground a room sits on, or a footprint the symmetry fans.
 - **A hole is drawn, never terraformed**: shapes ring a gap, or a `subtract` cuts one. A wool board is where holes belong.
+- **A hole stays on one side of the symmetry seam.** Across it, each image of the island fills the half of the hole
+  the other image cut.
 - **Plan the terraform right after the arrangement**, and try two or three stacks before settling one.
 - **Level what a player stands on; leave the flanks to hills.** A Level on every area is a table with bumps.
 - **A hill is measured against the lane it stands in.** Make it walkable (8 rise over 16 is) or keep it off the lane.
@@ -25,6 +27,8 @@ from the modifiers and the paint.
 - Shapes: `add` or `subtract`, with `floor`, `height` (top block at `height - 1`), `theme`.
 - **The taller add wins a column**, whatever the order. A cut needs `subtract` or an
   override add. A wall across a ramp is drawn in halves.
+- `points` on a `polygon` or `lasso` lays it as a mesh through `[x, z, height]` points, the height a thickness over
+  `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`.
 - `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`) stands it at its
   own height. Never state both.
 - `raise` measures from the median ground under the footprint. `skirt` 0 is a sheer face; skirt at or over the lift
@@ -32,6 +36,9 @@ from the modifiers and the paint.
 - Modifiers: `modifiers[]` in list order, each with a `mask`. `op` includes `mound`, `crater`, `level`, `noise`,
   `ridge`, `butte`, `scarp`, `canyon`, `road`, `coast` and more; `GET /api/openapi/v1.json` has their numbers.
   `off: true` disables one and keeps its numbers. Masks are mirrored unless `mask.mirror` is false.
+- **Each op reads its own numbers and drops another's without a word.** A `crater` reads `floor`, `flat`, `slope` and
+  `melt`, a `canyon` `depth`, `bed`, `wall` and `ledges`, a `level` `top`, `inner` and `outer`, a `mound` `rise` and
+  `power`.
 
 ## Outlines
 

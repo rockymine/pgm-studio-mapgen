@@ -84,9 +84,15 @@ def rows():
         return []
     found = []
     for line in open(INDEX, encoding="utf-8"):
-        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
-        if len(cells) == 3 and "/" in cells[0] and not cells[0].startswith("-"):
-            found.append((cells[0], cells[1], "" if cells[2] == "—" else cells[2]))
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) != 3:
+            continue
+        world, board = cells[0].strip("`"), cells[1].strip("`")
+        if "/" in world and not world.startswith("-"):
+            source = "" if cells[2] == "—" else cells[2]
+            if re.fullmatch(r"`[^`]*`", source):
+                source = source[1:-1]                      # a cell with a remark after the path is kept whole
+            found.append((world, board, source))
     return found
 
 
@@ -129,7 +135,8 @@ def write(entries):
     with open(INDEX, "w", encoding="utf-8") as handle:
         handle.write(HEADER)
         for world, board, source in sorted(entries):
-            handle.write(f"| `{world}` | `{board}` | {f'`{source}`' if source else '—'} |\n")
+            cell = source if "`" in source else f"`{source}`" if source else "—"
+            handle.write(f"| `{world}` | `{board}` | {cell} |\n")
 
 
 if __name__ == "__main__":
