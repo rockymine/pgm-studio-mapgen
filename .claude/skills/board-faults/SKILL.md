@@ -39,13 +39,22 @@ A piece is written `kind:unit#image`:
 - `tools/drive.py --wrong <slug> at=x,z` gives what names a block in that column, and what is about a piece or a zone
   covering it. Add `verdict=refusal` to see first what stops the map.
 - An empty answer clears a prop, a room or a goal. A modifier or a shape is named inside a sentence, as "laid by
-  `modifier:hill#0`", so search the whole list for it.
+  `modifier:hill#0`", so take it from `--wrong <slug> | grep 'modifier:hill'`.
 - `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
 
 ## Read the build record
 
 **`GET …/record` lists every step of the build in order.** A line gives the stage, the piece, the blocks laid, painted and
 removed, and the courses, x and z it reached. Under the steps stand the routes, then the blocks of props that did not land.
+
+**Print only the lines you ask for.** A whole record is 100 to 230 lines, and a question needs 2 to 40 of them:
+
+```bash
+record() { curl -s "$PGM_STUDIO_API/map/<slug>/record" | grep -E "^  #|$1"; }
+record 'modifier:hill#'      # one piece
+record ' ground '            # what shaped the ground, in order
+record 'game pieces'         # spawns, rooms, goals and walls, to count and to compare images
+```
 
 - **A stated piece with no line was not built.** Count the game pieces of each team against the intent.
 - **Hold the x and z of two images against each other.** One block off is a coordinate stated on the wrong block.
