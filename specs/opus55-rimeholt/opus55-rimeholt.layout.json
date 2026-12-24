@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -188,7 +186,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -253,7 +250,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -286,7 +282,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -530,8 +525,6 @@
    "id": "stones",
    "name": "stones",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "stones",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -649,14 +642,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stones"
   },
   {
    "id": "lookout-legs",
    "name": "lookout-legs",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lookout",
    "layout": {
     "shapes": [
      {
@@ -725,14 +717,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lookout"
   },
   {
    "id": "lookout-deck",
    "name": "lookout-deck",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lookout",
    "layout": {
     "shapes": [
      {
@@ -759,14 +750,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lookout"
   },
   {
    "id": "lookout-roof",
    "name": "lookout-roof",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lookout",
    "layout": {
     "shapes": [
      {
@@ -793,14 +783,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lookout"
   },
   {
    "id": "log-piles",
    "name": "log-piles",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "log-piles",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -870,7 +859,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "log-piles"
   }
  ],
  "themes": {
@@ -954,14 +944,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 32,
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1010,7 +1000,7 @@
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1164,14 +1154,14 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 46,
         "material": {
          "kind": "banded",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "material": {
@@ -1324,7 +1314,7 @@
     "material": {
      "kind": "banded",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -1565,7 +1555,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 2
     },
@@ -1622,7 +1612,7 @@
        "thickness": 5
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1674,7 +1664,7 @@
          "thickness": 2
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -1719,7 +1709,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 3
      },
@@ -1764,7 +1754,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 3
      },
@@ -1813,7 +1803,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1831,7 +1821,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 2
     },
@@ -1888,7 +1878,7 @@
        "thickness": 5
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1940,7 +1930,7 @@
          "thickness": 2
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -1985,7 +1975,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 3
      },
@@ -2030,7 +2020,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 3
      },
@@ -2079,7 +2069,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -7843,7 +7833,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -7921,7 +7911,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -7959,7 +7949,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -8220,403 +8210,16 @@
   "id": 30
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 10,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "marks": [
-    {
-     "id": "front",
-     "kind": "area",
-     "h": 9,
-     "ring": [
-      [
-       -17,
-       20
-      ],
-      [
-       17,
-       20
-      ],
-      [
-       17,
-       36
-      ],
-      [
-       -17,
-       36
-      ]
-     ]
-    },
-    {
-     "id": "hub-back",
-     "kind": "area",
-     "h": 14,
-     "bevel": 4,
-     "ring": [
-      [
-       -17,
-       66
-      ],
-      [
-       17,
-       66
-      ],
-      [
-       17,
-       93
-      ],
-      [
-       -17,
-       93
-      ]
-     ]
-    },
-    {
-     "id": "tarn-bed",
-     "kind": "area",
-     "h": 11,
-     "bevel": 2,
-     "ring": [
-      [
-       -2.3,
-       52.0
-      ],
-      [
-       -2.9,
-       53.7
-      ],
-      [
-       -4.3,
-       54.8
-      ],
-      [
-       -5.9,
-       55.6
-      ],
-      [
-       -7.3,
-       56.3
-      ],
-      [
-       -9.0,
-       57.0
-      ],
-      [
-       -11.0,
-       57.2
-      ],
-      [
-       -12.9,
-       56.5
-      ],
-      [
-       -14.0,
-       55.0
-      ],
-      [
-       -14.3,
-       53.4
-      ],
-      [
-       -14.3,
-       52.0
-      ],
-      [
-       -14.3,
-       50.6
-      ],
-      [
-       -14.0,
-       49.0
-      ],
-      [
-       -12.9,
-       47.5
-      ],
-      [
-       -11.0,
-       46.8
-      ],
-      [
-       -9.0,
-       47.0
-      ],
-      [
-       -7.3,
-       47.7
-      ],
-      [
-       -5.9,
-       48.4
-      ],
-      [
-       -4.3,
-       49.2
-      ],
-      [
-       -2.9,
-       50.3
-      ]
-     ]
-    },
-    {
-     "id": "spur-a",
-     "kind": "line",
-     "r": 6,
-     "tread": 4,
-     "points": [
-      [
-       -18,
-       74
-      ],
-      [
-       -38,
-       74
-      ]
-     ],
-     "h": [
-      13,
-      12
-     ]
-    },
-    {
-     "id": "spur-b",
-     "kind": "line",
-     "r": 6,
-     "tread": 4,
-     "points": [
-      [
-       18,
-       58
-      ],
-      [
-       38,
-       58
-      ]
-     ],
-     "h": [
-      12,
-      11
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "fell-west",
-     "ring": [
-      [
-       -15.5,
-       50.0
-      ],
-      [
-       -16.3,
-       53.4
-      ],
-      [
-       -18.3,
-       56.0
-      ],
-      [
-       -20.7,
-       57.6
-      ],
-      [
-       -22.8,
-       58.8
-      ],
-      [
-       -24.7,
-       60.4
-      ],
-      [
-       -27.0,
-       62.0
-      ],
-      [
-       -29.9,
-       62.8
-      ],
-      [
-       -32.8,
-       62.0
-      ],
-      [
-       -34.8,
-       59.4
-      ],
-      [
-       -35.7,
-       56.0
-      ],
-      [
-       -35.6,
-       52.8
-      ],
-      [
-       -35.5,
-       50.0
-      ],
-      [
-       -35.6,
-       47.2
-      ],
-      [
-       -35.7,
-       44.0
-      ],
-      [
-       -34.8,
-       40.6
-      ],
-      [
-       -32.8,
-       38.0
-      ],
-      [
-       -29.9,
-       37.2
-      ],
-      [
-       -27.0,
-       38.0
-      ],
-      [
-       -24.7,
-       39.6
-      ],
-      [
-       -22.8,
-       41.2
-      ],
-      [
-       -20.7,
-       42.4
-      ],
-      [
-       -18.3,
-       44.0
-      ],
-      [
-       -16.3,
-       46.6
-      ]
-     ],
-     "amount": 8,
-     "falloff": 7,
-     "roughness": 0.4,
-     "crown": 0,
-     "seed": 5
-    },
-    {
-     "id": "fell-east",
-     "ring": [
-      [
-       36.6,
-       36.0
-      ],
-      [
-       35.5,
-       37.8
-      ],
-      [
-       34.1,
-       39.1
-      ],
-      [
-       32.8,
-       40.2
-      ],
-      [
-       31.7,
-       41.6
-      ],
-      [
-       30.1,
-       43.0
-      ],
-      [
-       28.0,
-       43.9
-      ],
-      [
-       25.6,
-       43.8
-      ],
-      [
-       23.7,
-       42.6
-      ],
-      [
-       22.5,
-       40.8
-      ],
-      [
-       21.9,
-       39.1
-      ],
-      [
-       21.4,
-       37.5
-      ],
-      [
-       20.6,
-       36.0
-      ],
-      [
-       20.0,
-       34.1
-      ],
-      [
-       20.2,
-       32.1
-      ],
-      [
-       21.5,
-       30.3
-      ],
-      [
-       23.7,
-       29.4
-      ],
-      [
-       26.0,
-       29.5
-      ],
-      [
-       28.0,
-       29.9
-      ],
-      [
-       29.8,
-       30.2
-      ],
-      [
-       31.7,
-       30.4
-      ],
-      [
-       33.8,
-       30.9
-      ],
-      [
-       35.8,
-       32.1
-      ],
-      [
-       36.9,
-       33.9
-      ]
-     ],
-     "amount": 6,
-     "falloff": 6,
-     "roughness": 0.4,
-     "crown": 0,
-     "seed": 6
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-front", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-17, 20], [17, 20], [17, 36], [-17, 36]]}], "mirror": true}, "top": 9},
+  {"id": "team-hub-back", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-17, 66], [17, 66], [17, 93], [-17, 93]]}], "mirror": true}, "top": 14},
+  {"id": "team-tarn-bed", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-2.3, 52], [-2.9, 53.7], [-4.3, 54.8], [-5.9, 55.6], [-7.3, 56.3], [-9, 57], [-11, 57.2], [-12.9, 56.5], [-14, 55], [-14.3, 53.4], [-14.3, 52], [-14.3, 50.6], [-14, 49], [-12.9, 47.5], [-11, 46.8], [-9, 47], [-7.3, 47.7], [-5.9, 48.4], [-4.3, 49.2], [-2.9, 50.3]]}], "mirror": true}, "top": 11},
+  {"id": "team-fell-west", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-15.5, 50], [-16.3, 53.4], [-18.3, 56], [-20.7, 57.6], [-22.8, 58.8], [-24.7, 60.4], [-27, 62], [-29.9, 62.8], [-32.8, 62], [-34.8, 59.4], [-35.7, 56], [-35.6, 52.8], [-35.5, 50], [-35.6, 47.2], [-35.7, 44], [-34.8, 40.6], [-32.8, 38], [-29.9, 37.2], [-27, 38], [-24.7, 39.6], [-22.8, 41.2], [-20.7, 42.4], [-18.3, 44], [-16.3, 46.6]]}], "mirror": true}, "rise": 8, "soft": 0.35, "power": 4, "seed": 5},
+  {"id": "team-fell-east", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[36.6, 36], [35.5, 37.8], [34.1, 39.1], [32.8, 40.2], [31.7, 41.6], [30.1, 43], [28, 43.9], [25.6, 43.8], [23.7, 42.6], [22.5, 40.8], [21.9, 39.1], [21.4, 37.5], [20.6, 36], [20, 34.1], [20.2, 32.1], [21.5, 30.3], [23.7, 29.4], [26, 29.5], [28, 29.9], [29.8, 30.2], [31.7, 30.4], [33.8, 30.9], [35.8, 32.1], [36.9, 33.9]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 6}
+ ],
+ "things": [
+  {"id": "stones", "kind": "schematic"},
+  {"id": "lookout", "kind": "schematic"},
+  {"id": "log-piles", "kind": "schematic"}
+ ]
 }

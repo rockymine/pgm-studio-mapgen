@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -148,7 +146,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -568,8 +565,6 @@
    "id": "works-walls",
    "name": "the works' walls",
    "base_y": 9,
-   "kind": "made",
-   "part_of": "works-mid",
    "layout": {
     "shapes": [
      {
@@ -1342,14 +1337,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "works-mid"
   },
   {
    "id": "works-cover",
    "name": "the works' cover",
    "base_y": 9,
-   "kind": "made",
-   "part_of": "works-mid",
    "layout": {
     "shapes": [
      {
@@ -1692,14 +1686,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "works-mid"
   },
   {
    "id": "works-upper",
    "name": "the roof and the gantries",
    "base_y": 15,
-   "kind": "made",
-   "part_of": "works-mid",
    "layout": {
     "shapes": [
      {
@@ -1811,7 +1804,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "works-mid"
   }
  ],
  "themes": {
@@ -1888,7 +1882,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1999,7 +1993,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -2110,7 +2104,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -2171,7 +2165,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -2228,7 +2222,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -2294,7 +2288,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -2343,7 +2337,7 @@
      "fillBlock": 44,
      "fillData": 4
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -2361,7 +2355,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -2418,7 +2412,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -2484,7 +2478,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 7
      },
@@ -2533,7 +2527,7 @@
      "fillBlock": 44,
      "fillData": 4
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -3063,14 +3057,7 @@
   "id": 1
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "landform": "plain",
-   "marks": [],
-   "pushes": []
-  }
- }
+ "things": [
+  {"id": "works-mid", "kind": "schematic"}
+ ]
 }

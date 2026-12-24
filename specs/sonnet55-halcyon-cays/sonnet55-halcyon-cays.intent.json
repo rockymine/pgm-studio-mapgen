@@ -32,14 +32,9 @@
    ],
    "yaw": 0,
    "doors": [
-    "south"
+    {"edge": "south"}
    ],
-   "footprint": {
-    "minX": -8,
-    "minZ": -103,
-    "maxX": 8,
-    "maxZ": -87
-   },
+   "house": {"wings": [{"corners": [[-8, -103], [7, -88]]}]},
    "iron": []
   },
   {
@@ -61,14 +56,9 @@
    ],
    "yaw": 180,
    "doors": [
-    "north"
+    {"edge": "north"}
    ],
-   "footprint": {
-    "minX": -8,
-    "minZ": 87,
-    "maxX": 8,
-    "maxZ": 103
-   },
+   "house": {"wings": [{"corners": [[-8, 87], [7, 102]]}]},
    "iron": []
   }
  ],

@@ -172,8 +172,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -292,7 +290,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 25,
       "anchor_heights": null,
       "floor": null,
@@ -530,8 +527,6 @@
    "id": "shed",
    "name": "Cutting shed",
    "base_y": 25,
-   "kind": "made",
-   "part_of": "shed",
    "seat": "ground",
    "layout": {
     "shapes": [
@@ -976,14 +971,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "shed"
   },
   {
    "id": "shed-roof",
    "name": "Shed roof",
    "base_y": 33,
-   "kind": "made",
-   "part_of": "shed",
    "layout": {
     "shapes": [
      {
@@ -1097,14 +1091,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "shed"
   },
   {
    "id": "frames",
    "name": "Saw frames",
    "base_y": 25,
-   "kind": "made",
-   "part_of": "frames",
    "layout": {
     "shapes": [
      {
@@ -1422,14 +1415,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "frames"
   },
   {
    "id": "stacks",
    "name": "Block stacks",
    "base_y": 26,
-   "kind": "made",
-   "part_of": "stacks",
    "layout": {
     "shapes": [
      {
@@ -2029,7 +2021,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stacks"
   }
  ],
  "themes": {
@@ -2504,7 +2497,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -2569,7 +2562,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -2638,7 +2631,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -2682,7 +2675,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -2734,7 +2727,7 @@
      "fillBlock": 44,
      "fillData": 7
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -2985,92 +2978,13 @@
   "id": 3
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 24,
-   "reach": 0,
-   "step": 1,
-   "landform": "flat",
-   "grain": {
-    "amplitude": 0,
-    "scale": 24,
-    "seed": 1
-   },
-   "marks": [
-    {
-     "id": "bank",
-     "kind": "area",
-     "h": 26,
-     "bevel": 1,
-     "ring": [
-      [
-       -34,
-       52
-      ],
-      [
-       34,
-       52
-      ],
-      [
-       34,
-       40
-      ],
-      [
-       22,
-       37
-      ],
-      [
-       -22,
-       37
-      ],
-      [
-       -34,
-       40
-      ]
-     ]
-    },
-    {
-     "id": "apron",
-     "kind": "area",
-     "h": 26,
-     "bevel": 1,
-     "ring": [
-      [
-       21.9,
-       68.2
-      ],
-      [
-       11.4,
-       79.9
-      ],
-      [
-       -2.1,
-       86.9
-      ],
-      [
-       -12.4,
-       76.1
-      ],
-      [
-       -21.9,
-       63.8
-      ],
-      [
-       -11.4,
-       52.1
-      ],
-      [
-       2.1,
-       45.1
-      ],
-      [
-       12.4,
-       55.9
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-bank", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-34, 52], [34, 52], [34, 40], [22, 37], [-22, 37], [-34, 40]]}], "mirror": true}, "top": 26},
+  {"id": "team-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[21.9, 68.2], [11.4, 79.9], [-2.1, 86.9], [-12.4, 76.1], [-21.9, 63.8], [-11.4, 52.1], [2.1, 45.1], [12.4, 55.9]]}], "mirror": true}, "top": 26}
+ ],
+ "things": [
+  {"id": "shed", "kind": "schematic"},
+  {"id": "frames", "kind": "schematic"},
+  {"id": "stacks", "kind": "schematic"}
+ ]
 }

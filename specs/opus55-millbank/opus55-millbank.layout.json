@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -296,7 +294,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -422,7 +419,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -486,7 +482,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -701,7 +696,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 40,
@@ -709,7 +704,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -737,7 +732,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -780,7 +775,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -930,7 +925,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -978,7 +973,7 @@
       "kind": "banded",
       "axis": "slope",
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 40,
@@ -986,7 +981,7 @@
           "kind": "banded",
           "axis": "depth",
           "stack": {
-           "ending": "repeat",
+           "ending": "hold",
            "bands": [
             {
              "thickness": 1,
@@ -1014,7 +1009,7 @@
           "kind": "banded",
           "axis": "depth",
           "stack": {
-           "ending": "repeat",
+           "ending": "hold",
            "bands": [
             {
              "thickness": 1,
@@ -1057,7 +1052,7 @@
           "kind": "banded",
           "axis": "depth",
           "stack": {
-           "ending": "repeat",
+           "ending": "hold",
            "bands": [
             {
              "thickness": 1,
@@ -1199,7 +1194,7 @@
      "kind": "banded",
      "axis": "depth",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1317,7 +1312,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1382,7 +1377,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -1431,7 +1426,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -1483,7 +1478,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1491,7 +1486,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1556,7 +1551,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -1605,7 +1600,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -1649,7 +1644,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1701,7 +1696,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -2137,7 +2132,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -2202,7 +2197,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -2251,7 +2246,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 4,
@@ -2295,7 +2290,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 3,
@@ -2347,7 +2342,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -8124,409 +8119,16 @@
   "id": 3
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "lip",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -20,
-       34
-      ],
-      [
-       36,
-       34
-      ],
-      [
-       36,
-       40
-      ],
-      [
-       -20,
-       40
-      ]
-     ]
-    },
-    {
-     "id": "hamlet-face",
-     "kind": "scarp",
-     "points": [
-      [
-       -22,
-       60
-      ],
-      [
-       -8,
-       56
-      ],
-      [
-       4,
-       59
-      ],
-      [
-       14,
-       65
-      ],
-      [
-       24,
-       62
-      ],
-      [
-       38,
-       57
-      ]
-     ],
-     "low": 12,
-     "high": 19,
-     "face": 2,
-     "band": 4
-    },
-    {
-     "id": "wall-west",
-     "kind": "area",
-     "h": 20,
-     "bevel": 0,
-     "ring": [
-      [
-       -26,
-       74
-      ],
-      [
-       -12,
-       74
-      ],
-      [
-       -12,
-       102
-      ],
-      [
-       -26,
-       102
-      ]
-     ]
-    },
-    {
-     "id": "orchard-east",
-     "kind": "area",
-     "h": 20,
-     "bevel": 0,
-     "ring": [
-      [
-       28,
-       74
-      ],
-      [
-       76,
-       74
-      ],
-      [
-       76,
-       94
-      ],
-      [
-       28,
-       94
-      ]
-     ]
-    },
-    {
-     "id": "wool-a-yard",
-     "kind": "area",
-     "h": 17,
-     "bevel": 0,
-     "ring": [
-      [
-       -52,
-       90
-      ],
-      [
-       -34,
-       90
-      ],
-      [
-       -34,
-       112
-      ],
-      [
-       -52,
-       112
-      ]
-     ]
-    },
-    {
-     "id": "spawn-yard",
-     "kind": "area",
-     "h": 23,
-     "bevel": 0,
-     "ring": [
-      [
-       6,
-       110
-      ],
-      [
-       26,
-       110
-      ],
-      [
-       26,
-       134
-      ],
-      [
-       6,
-       134
-      ]
-     ]
-    },
-    {
-     "id": "stair-west",
-     "kind": "line",
-     "r": 2,
-     "points": [
-      [
-       -12,
-       56.5
-      ],
-      [
-       -12,
-       63.5
-      ]
-     ],
-     "h": [
-      12,
-      19
-     ]
-    },
-    {
-     "id": "stair-east",
-     "kind": "line",
-     "r": 2,
-     "points": [
-      [
-       28,
-       60.5
-      ],
-      [
-       28,
-       67.5
-      ]
-     ],
-     "h": [
-      12,
-      19
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "wool-a-swell",
-     "ring": [
-      [
-       -44,
-       72
-      ],
-      [
-       -32,
-       72
-      ],
-      [
-       -32,
-       78
-      ],
-      [
-       -44,
-       78
-      ]
-     ],
-     "amount": 3,
-     "falloff": 6,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 1
-    },
-    {
-     "id": "wool-b-tilt",
-     "ring": [
-      [
-       34,
-       90
-      ],
-      [
-       46,
-       90
-      ],
-      [
-       46,
-       96
-      ],
-      [
-       34,
-       96
-      ]
-     ],
-     "amount": -2,
-     "falloff": 10,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 1
-    },
-    {
-     "id": "hole-lip",
-     "ring": [
-      [
-       -0.2,
-       72.4
-      ],
-      [
-       12.6,
-       70.1
-      ],
-      [
-       18.9,
-       80.4
-      ],
-      [
-       16.1,
-       95.7
-      ],
-      [
-       3.4,
-       97.9
-      ],
-      [
-       -3.0,
-       85.3
-      ]
-     ],
-     "amount": -2,
-     "falloff": 5,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 1
-    }
-   ]
-  },
-  "neutral": {
-   "base": 11,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "river-bed",
-     "kind": "area",
-     "h": 7,
-     "bevel": 0,
-     "ring": [
-      [
-       -24,
-       -3
-      ],
-      [
-       24,
-       -3
-      ],
-      [
-       24,
-       3
-      ],
-      [
-       -24,
-       3
-      ]
-     ]
-    },
-    {
-     "id": "bank",
-     "kind": "scarp",
-     "points": [
-      [
-       24,
-       -5
-      ],
-      [
-       22,
-       -5
-      ],
-      [
-       10,
-       -3
-      ],
-      [
-       -2,
-       -4
-      ],
-      [
-       -12,
-       -6
-      ],
-      [
-       -22,
-       -4
-      ],
-      [
-       -24,
-       -4
-      ]
-     ],
-     "low": 7,
-     "high": 11,
-     "face": 1,
-     "band": 6
-    },
-    {
-     "id": "bank-stair",
-     "kind": "line",
-     "r": 2,
-     "points": [
-      [
-       6,
-       -2.5
-      ],
-      [
-       6,
-       -6.5
-      ]
-     ],
-     "h": [
-      7,
-      11
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "bank-knoll",
-     "ring": [
-      [
-       -14,
-       -12
-      ],
-      [
-       -4,
-       -12
-      ],
-      [
-       -4,
-       -8
-      ],
-      [
-       -14,
-       -8
-      ]
-     ],
-     "amount": 2,
-     "falloff": 8,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 1
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-lip", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-20, 34], [36, 34], [36, 40], [-20, 40]]}], "mirror": true}, "top": 9},
+  {"id": "team-wall-west", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-26, 74], [-12, 74], [-12, 102], [-26, 102]]}], "mirror": true}, "top": 20},
+  {"id": "team-orchard-east", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[28, 74], [76, 74], [76, 94], [28, 94]]}], "mirror": true}, "top": 20},
+  {"id": "team-wool-a-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-52, 90], [-34, 90], [-34, 112], [-52, 112]]}], "mirror": true}, "top": 17},
+  {"id": "team-spawn-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[6, 110], [26, 110], [26, 134], [6, 134]]}], "mirror": true}, "top": 23},
+  {"id": "team-wool-a-swell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-44, 72], [-32, 72], [-32, 78], [-44, 78]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 1},
+  {"id": "team-wool-b-tilt", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[34, 90], [46, 90], [46, 96], [34, 96]]}], "mirror": true}, "rise": -2, "soft": 0.35, "power": 4, "seed": 1},
+  {"id": "team-hole-lip", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-0.2, 72.4], [12.6, 70.1], [18.9, 80.4], [16.1, 95.7], [3.4, 97.9], [-3, 85.3]]}], "mirror": true}, "rise": -2, "soft": 0.35, "power": 4, "seed": 1},
+  {"id": "neutral-river-bed", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-24, -3], [24, -3], [24, 3], [-24, 3]]}], "mirror": false}, "top": 7},
+  {"id": "neutral-bank-knoll", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-14, -12], [-4, -12], [-4, -8], [-14, -8]]}], "mirror": false}, "rise": 2, "soft": 0.35, "power": 4, "seed": 1}
+ ]
 }

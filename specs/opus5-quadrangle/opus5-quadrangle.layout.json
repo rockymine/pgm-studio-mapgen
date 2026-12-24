@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -213,7 +211,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -292,7 +290,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -418,7 +415,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -454,7 +450,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -1318,8 +1313,6 @@
    "id": "curtain-s",
    "name": "South curtain",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "quadrangle",
    "layout": {
     "shapes": [
      {
@@ -1893,14 +1886,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "quadrangle"
   },
   {
    "id": "curtain-w",
    "name": "West curtain",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "quadrangle",
    "layout": {
     "shapes": [
      {
@@ -2540,14 +2532,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "quadrangle"
   },
   {
    "id": "angle-tower",
    "name": "Angle tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "quadrangle",
    "layout": {
     "shapes": [
      {
@@ -3111,14 +3102,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "quadrangle"
   },
   {
    "id": "angle-tower-crown",
    "name": "Angle tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "quadrangle",
    "layout": {
     "shapes": [
      {
@@ -3827,14 +3817,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "quadrangle"
   },
   {
    "id": "cloister",
    "name": "The cloister",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "quadrangle",
    "layout": {
     "shapes": [
      {
@@ -4231,7 +4220,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "quadrangle"
   }
  ],
  "themes": {
@@ -4258,7 +4248,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 14,
@@ -4724,7 +4714,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -4801,7 +4791,7 @@
        "thickness": 3
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 6
    },
@@ -4839,7 +4829,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -4857,7 +4847,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -4940,7 +4930,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -4978,7 +4968,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -5154,146 +5144,16 @@
   "id": 35
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 11,
-   "step": 1,
-   "reach": 16,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 2,
-    "scale": 15,
-    "seed": 31
-   },
-   "marks": [
-    {
-     "id": "cloister-pad",
-     "kind": "area",
-     "h": 11,
-     "ring": [
-      [
-       55.0,
-       40.0
-      ],
-      [
-       49.9,
-       49.9
-      ],
-      [
-       40.0,
-       55.0
-      ],
-      [
-       30.1,
-       49.9
-      ],
-      [
-       25.0,
-       40.0
-      ],
-      [
-       30.1,
-       30.1
-      ],
-      [
-       40.0,
-       25.0
-      ],
-      [
-       49.9,
-       30.1
-      ]
-     ]
-    },
-    {
-     "id": "hollow",
-     "kind": "point",
-     "at": [
-      30,
-      56
-     ],
-     "r": 4,
-     "h": 9,
-     "tread": 3
-    },
-    {
-     "id": "rise",
-     "kind": "point",
-     "at": [
-      51,
-      24
-     ],
-     "r": 4,
-     "h": 13,
-     "tread": 3
-    },
-    {
-     "id": "brae",
-     "kind": "point",
-     "at": [
-      33,
-      82
-     ],
-     "r": 4,
-     "h": 13,
-     "tread": 3
-    },
-    {
-     "id": "sike",
-     "kind": "point",
-     "at": [
-      73,
-      28
-     ],
-     "r": 3,
-     "h": 9,
-     "tread": 2
-    }
-   ],
-   "pushes": [
-    {
-     "id": "swell",
-     "ring": [
-      [
-       55.0,
-       72.0
-      ],
-      [
-       52.2,
-       76.2
-      ],
-      [
-       48.0,
-       79.0
-      ],
-      [
-       43.8,
-       76.2
-      ],
-      [
-       41.0,
-       72.0
-      ],
-      [
-       43.8,
-       67.8
-      ],
-      [
-       48.0,
-       65.0
-      ],
-      [
-       52.2,
-       67.8
-      ]
-     ],
-     "amount": 3,
-     "falloff": 6,
-     "crown": 3,
-     "roughness": 1.2,
-     "seed": 9
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-cloister-pad", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[55, 40], [49.9, 49.9], [40, 55], [30.1, 49.9], [25, 40], [30.1, 30.1], [40, 25], [49.9, 30.1]]}], "mirror": true}, "top": 11},
+  {"id": "team-hollow", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [30, 56], "rx": 4, "rz": 4}], "mirror": true}, "top": 9},
+  {"id": "team-rise", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [51, 24], "rx": 4, "rz": 4}], "mirror": true}, "top": 13},
+  {"id": "team-brae", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [33, 82], "rx": 4, "rz": 4}], "mirror": true}, "top": 13},
+  {"id": "team-sike", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [73, 28], "rx": 3, "rz": 3}], "mirror": true}, "top": 9},
+  {"id": "team-swell", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[55, 72], [52.2, 76.2], [48, 79], [43.8, 76.2], [41, 72], [43.8, 67.8], [48, 65], [52.2, 67.8]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 9},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 2}], "seed": 31}
+ ],
+ "things": [
+  {"id": "quadrangle", "kind": "schematic"}
+ ]
 }

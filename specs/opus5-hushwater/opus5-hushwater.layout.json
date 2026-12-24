@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -277,7 +275,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 18,
       "anchor_heights": null,
       "floor": null,
@@ -325,7 +323,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 18,
       "anchor_heights": null,
       "floor": null,
@@ -373,7 +371,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 19,
       "anchor_heights": null,
       "floor": null,
@@ -421,7 +419,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 18,
       "anchor_heights": null,
       "floor": null,
@@ -564,7 +562,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 19,
       "anchor_heights": null,
       "floor": null,
@@ -628,7 +625,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 16,
       "anchor_heights": null,
       "floor": null,
@@ -662,7 +658,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 18,
       "anchor_heights": null,
       "floor": null,
@@ -878,7 +873,7 @@
         }
        ]
       },
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -6,
@@ -927,7 +922,7 @@
         }
        ]
       },
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         38,
@@ -1064,7 +1059,7 @@
       "height_mode": "level",
       "height": 18,
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "vertices": [
        [
         -16,
@@ -1126,8 +1121,6 @@
    "id": "enginehouse",
    "name": "Engine house",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "enginehouse",
    "layout": {
     "shapes": [
      {
@@ -2094,14 +2087,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "enginehouse"
   },
   {
    "id": "stonework",
    "name": "Head walls",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "stonework",
    "layout": {
     "shapes": [
      {
@@ -2189,7 +2181,7 @@
         "data": 0
        },
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 2,
@@ -2244,7 +2236,7 @@
         "data": 0
        },
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 2,
@@ -2299,7 +2291,7 @@
         "data": 0
        },
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 2,
@@ -2420,7 +2412,7 @@
         "data": 0
        },
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 2,
@@ -2472,7 +2464,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "stonework"
   }
  ],
  "themes": {
@@ -2504,7 +2497,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 12,
@@ -2598,7 +2591,7 @@
           "data": 0
          },
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 4,
@@ -2700,7 +2693,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 4,
@@ -2815,7 +2808,7 @@
      "data": 0
     },
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -2922,7 +2915,7 @@
        "data": 0
       },
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -3158,7 +3151,7 @@
      "data": 0
     },
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -3261,7 +3254,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 12,
@@ -3369,7 +3362,7 @@
           "data": 0
          },
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 4,
@@ -3461,7 +3454,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 4,
@@ -3568,7 +3561,7 @@
      "data": 0
     },
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -3675,7 +3668,7 @@
        "data": 0
       },
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 4,
@@ -3838,7 +3831,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 4,
@@ -3953,7 +3946,7 @@
      "data": 0
     },
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -4046,7 +4039,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -4115,7 +4108,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -4158,7 +4151,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -4211,7 +4204,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -4260,7 +4253,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -4278,7 +4271,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -4347,7 +4340,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -4385,7 +4378,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -4721,7 +4714,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -4826,7 +4819,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -4905,7 +4898,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -4994,7 +4987,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -5043,7 +5036,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -5081,7 +5074,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -5150,7 +5143,7 @@
          "thickness": 4
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -5193,7 +5186,7 @@
            "thickness": 4
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -5246,7 +5239,7 @@
            "thickness": 4
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -5295,7 +5288,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -5420,184 +5413,20 @@
   "biome": 3
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 16,
-   "reach": 24,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1,
-    "scale": 13,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "wash",
-     "kind": "area",
-     "h": 11,
-     "bevel": 2,
-     "ring": [
-      [
-       -20,
-       16
-      ],
-      [
-       20,
-       16
-      ],
-      [
-       20,
-       30
-      ],
-      [
-       -20,
-       30
-      ]
-     ]
-    },
-    {
-     "id": "knowe",
-     "kind": "point",
-     "at": [
-      25,
-      37
-     ],
-     "r": 9,
-     "h": 18
-    },
-    {
-     "id": "scar",
-     "kind": "line",
-     "r": 6,
-     "tread": 2,
-     "points": [
-      [
-       -13,
-       47
-      ],
-      [
-       -11,
-       36
-      ],
-      [
-       -9,
-       26
-      ]
-     ],
-     "h": [
-      16,
-      13,
-      11
-     ]
-    },
-    {
-     "id": "yard",
-     "kind": "area",
-     "h": 17,
-     "bevel": 2,
-     "ring": [
-      [
-       -16,
-       44
-      ],
-      [
-       38,
-       44
-      ],
-      [
-       38,
-       78
-      ],
-      [
-       -16,
-       78
-      ]
-     ]
-    },
-    {
-     "id": "spurhead",
-     "kind": "point",
-     "at": [
-      -34,
-      68
-     ],
-     "r": 11,
-     "h": 18
-    }
-   ],
-   "pushes": [
-    {
-     "id": "brow",
-     "amount": 2,
-     "falloff": 12,
-     "roughness": 2,
-     "crown": 1,
-     "seed": 5,
-     "ring": [
-      [
-       -12,
-       32
-      ],
-      [
-       20,
-       32
-      ],
-      [
-       20,
-       44
-      ],
-      [
-       -12,
-       44
-      ]
-     ]
-    }
-   ]
-  },
-  "neutral": {
-   "base": 12,
-   "reach": 7,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1,
-    "scale": 7,
-    "seed": 11
-   },
-   "marks": [
-    {
-     "id": "heap",
-     "kind": "point",
-     "at": [
-      0,
-      0
-     ],
-     "r": 5,
-     "h": 15
-    },
-    {
-     "id": "tail-w",
-     "kind": "point",
-     "at": [
-      -13,
-      5
-     ],
-     "r": 4,
-     "h": 12
-    },
-    {
-     "id": "tail-e",
-     "kind": "point",
-     "at": [
-      13,
-      -5
-     ],
-     "r": 4,
-     "h": 12
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-wash", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-20, 16], [20, 16], [20, 30], [-20, 30]]}], "mirror": true}, "top": 11},
+  {"id": "team-knowe", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [25, 37], "rx": 9, "rz": 9}], "mirror": true}, "top": 18},
+  {"id": "team-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-16, 44], [38, 44], [38, 78], [-16, 78]]}], "mirror": true}, "top": 17},
+  {"id": "team-spurhead", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-34, 68], "rx": 11, "rz": 11}], "mirror": true}, "top": 18},
+  {"id": "team-brow", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-12, 32], [20, 32], [20, 44], [-12, 44]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 5},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 13, "octaves": 2, "rise": 1}], "seed": 7},
+  {"id": "neutral-heap", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [0, 0], "rx": 5, "rz": 5}], "mirror": false}, "top": 15},
+  {"id": "neutral-tail-w", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-13, 5], "rx": 4, "rz": 4}], "mirror": false}, "top": 12},
+  {"id": "neutral-tail-e", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [13, -5], "rx": 4, "rz": 4}], "mirror": false}, "top": 12},
+  {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 7, "octaves": 2, "rise": 1}], "seed": 11}
+ ],
+ "things": [
+  {"id": "enginehouse", "kind": "schematic"},
+  {"id": "stonework", "kind": "schematic"}
+ ]
 }

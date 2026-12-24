@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -276,7 +274,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -402,7 +399,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -570,7 +566,7 @@
     "axis": "height",
     "from": 1,
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 4,
@@ -722,7 +718,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 30,
@@ -730,7 +726,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -772,7 +768,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -902,7 +898,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 2,
@@ -1011,7 +1007,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1087,7 +1083,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1176,7 +1172,7 @@
      "fillBlock": 44,
      "fillData": 4
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1218,7 +1214,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1294,7 +1290,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1383,7 +1379,7 @@
      "fillBlock": 44,
      "fillData": 4
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -6506,260 +6502,15 @@
   "id": 3
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "front-edge",
-     "kind": "area",
-     "h": 9,
-     "bevel": 0,
-     "ring": [
-      [
-       -40,
-       18
-      ],
-      [
-       28,
-       18
-      ],
-      [
-       28,
-       27
-      ],
-      [
-       -40,
-       27
-      ]
-     ]
-    },
-    {
-     "id": "back-bar",
-     "kind": "area",
-     "h": 13,
-     "bevel": 0,
-     "ring": [
-      [
-       -34,
-       56
-      ],
-      [
-       22,
-       56
-      ],
-      [
-       22,
-       62
-      ],
-      [
-       -34,
-       62
-      ]
-     ]
-    },
-    {
-     "id": "wall",
-     "kind": "area",
-     "h": 13,
-     "bevel": 0,
-     "ring": [
-      [
-       -26,
-       58
-      ],
-      [
-       -10,
-       58
-      ],
-      [
-       -10,
-       70
-      ],
-      [
-       -26,
-       70
-      ]
-     ]
-    },
-    {
-     "id": "spawn-yard",
-     "kind": "area",
-     "h": 14,
-     "bevel": 0,
-     "ring": [
-      [
-       26,
-       42
-      ],
-      [
-       46,
-       42
-      ],
-      [
-       46,
-       58
-      ],
-      [
-       26,
-       58
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "west-down",
-     "ring": [
-      [
-       -44,
-       34
-      ],
-      [
-       -32,
-       32
-      ],
-      [
-       -30,
-       42
-      ],
-      [
-       -34,
-       50
-      ],
-      [
-       -44,
-       50
-      ]
-     ],
-     "amount": 3,
-     "falloff": 12,
-     "crown": 2,
-     "roughness": 0,
-     "seed": 1
-    },
-    {
-     "id": "wool-down",
-     "ring": [
-      [
-       -20,
-       82
-      ],
-      [
-       -10,
-       80
-      ],
-      [
-       -6,
-       86
-      ],
-      [
-       -10,
-       94
-      ],
-      [
-       -20,
-       94
-      ]
-     ],
-     "amount": 3,
-     "falloff": 10,
-     "crown": 2,
-     "roughness": 0,
-     "seed": 1
-    },
-    {
-     "id": "dene-lip",
-     "ring": [
-      [
-       -24.6,
-       36.8
-      ],
-      [
-       -15.5,
-       33.1
-      ],
-      [
-       -9.1,
-       39.4
-      ],
-      [
-       -10.5,
-       48.3
-      ],
-      [
-       -19.4,
-       51.0
-      ],
-      [
-       -26.9,
-       44.5
-      ]
-     ],
-     "amount": -2,
-     "falloff": 5,
-     "crown": 0,
-     "roughness": 0,
-     "seed": 1
-    }
-   ]
-  },
-  "neutral": {
-   "base": 9,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "island-edge",
-     "kind": "area",
-     "h": 10,
-     "bevel": 0,
-     "ring": [
-      [
-       -14,
-       -11
-      ],
-      [
-       14,
-       -11
-      ],
-      [
-       14,
-       -6
-      ],
-      [
-       -14,
-       -6
-      ]
-     ]
-    },
-    {
-     "id": "island-crest",
-     "kind": "area",
-     "h": 11,
-     "bevel": 0,
-     "ring": [
-      [
-       -14,
-       -4
-      ],
-      [
-       14,
-       -4
-      ],
-      [
-       14,
-       0
-      ],
-      [
-       -14,
-       0
-      ]
-     ]
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-front-edge", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-40, 18], [28, 18], [28, 27], [-40, 27]]}], "mirror": true}, "top": 9},
+  {"id": "team-back-bar", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-34, 56], [22, 56], [22, 62], [-34, 62]]}], "mirror": true}, "top": 13},
+  {"id": "team-wall", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-26, 58], [-10, 58], [-10, 70], [-26, 70]]}], "mirror": true}, "top": 13},
+  {"id": "team-spawn-yard", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[26, 42], [46, 42], [46, 58], [26, 58]]}], "mirror": true}, "top": 14},
+  {"id": "team-west-down", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-44, 34], [-32, 32], [-30, 42], [-34, 50], [-44, 50]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 1},
+  {"id": "team-wool-down", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-20, 82], [-10, 80], [-6, 86], [-10, 94], [-20, 94]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 1},
+  {"id": "team-dene-lip", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-24.6, 36.8], [-15.5, 33.1], [-9.1, 39.4], [-10.5, 48.3], [-19.4, 51], [-26.9, 44.5]]}], "mirror": true}, "rise": -2, "soft": 0.35, "power": 4, "seed": 1},
+  {"id": "neutral-island-edge", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-14, -11], [14, -11], [14, -6], [-14, -6]]}], "mirror": false}, "top": 10},
+  {"id": "neutral-island-crest", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-14, -4], [14, -4], [14, 0], [-14, 0]]}], "mirror": false}, "top": 11}
+ ]
 }

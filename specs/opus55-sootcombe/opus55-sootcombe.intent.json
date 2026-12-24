@@ -32,9 +32,8 @@
    ],
    "yaw": 180,
    "doors": [
-    "north"
+    {"edge": "north"}
    ],
-   "footprint": null,
    "iron": []
   },
   {
@@ -56,9 +55,8 @@
    ],
    "yaw": 0,
    "doors": [
-    "south"
+    {"edge": "south"}
    ],
-   "footprint": null,
    "iron": []
   }
  ],
@@ -106,14 +104,8 @@
     "z": 62
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -40,
-     "minZ": 56,
-     "maxX": -40,
-     "maxZ": 68
-    }
+   "doors": [
+    {"edge": "east", "x": -40, "z": 62}
    ]
   },
   {
@@ -135,14 +127,8 @@
     "z": 74
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 28,
-     "minZ": 68,
-     "maxX": 28,
-     "maxZ": 80
-    }
+   "doors": [
+    {"edge": "west", "x": 28, "z": 74}
    ]
   },
   {
@@ -164,14 +150,8 @@
     "z": -62
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 40,
-     "minZ": -68,
-     "maxX": 40,
-     "maxZ": -56
-    }
+   "doors": [
+    {"edge": "west", "x": 40, "z": -62}
    ]
   },
   {
@@ -193,14 +173,8 @@
     "z": -74
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -28,
-     "minZ": -80,
-     "maxX": -28,
-     "maxZ": -68
-    }
+   "doors": [
+    {"edge": "east", "x": -28, "z": -74}
    ]
   }
  ],
@@ -231,7 +205,6 @@
   "3": "neutral"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": -41,
@@ -281,58 +254,168 @@
   "ironCubes": [],
   "walls": [
    {
-    "minX": 11,
-    "minZ": 68,
-    "maxX": 13,
-    "maxZ": 80,
     "topY": 11,
-    "chestOnMinFace": true,
     "stamp": {
      "kind": "wall",
      "unit": "0",
      "image": 0
-    }
+    },
+    "points": [
+     [
+      12,
+      68
+     ],
+     [
+      12,
+      80
+     ]
+    ]
    },
    {
-    "minX": -13,
-    "minZ": -80,
-    "maxX": -11,
-    "maxZ": -68,
     "topY": 11,
-    "chestOnMinFace": false,
     "stamp": {
      "kind": "wall",
      "unit": "0",
      "image": 1
-    }
+    },
+    "points": [
+     [
+      -12,
+      -80
+     ],
+     [
+      -12,
+      -68
+     ]
+    ]
    },
    {
-    "minX": -29,
-    "minZ": 56,
-    "maxX": -27,
-    "maxZ": 68,
     "topY": 11,
-    "chestOnMinFace": false,
     "stamp": {
      "kind": "wall",
      "unit": "1",
      "image": 0
-    }
+    },
+    "points": [
+     [
+      -28,
+      56
+     ],
+     [
+      -28,
+      68
+     ]
+    ]
    },
    {
-    "minX": 27,
-    "minZ": -68,
-    "maxX": 29,
-    "maxZ": -56,
     "topY": 11,
-    "chestOnMinFace": true,
     "stamp": {
      "kind": "wall",
      "unit": "1",
      "image": 1
-    }
+    },
+    "points": [
+     [
+      28,
+      -68
+     ],
+     [
+      28,
+      -56
+     ]
+    ]
    }
   ],
-  "isEmpty": false
+  "isEmpty": false,
+  "chests": [
+   {
+    "x": 10,
+    "z": 72,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-0",
+     "image": 0
+    },
+    "id": "chest-1"
+   },
+   {
+    "x": 10,
+    "z": 76,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-1",
+     "image": 0
+    },
+    "id": "chest-2"
+   },
+   {
+    "x": -11,
+    "z": -76,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-0",
+     "image": 1
+    },
+    "id": "chest-3"
+   },
+   {
+    "x": -11,
+    "z": -72,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-1",
+     "image": 1
+    },
+    "id": "chest-4"
+   },
+   {
+    "x": -27,
+    "z": 60,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 0
+    },
+    "id": "chest-5"
+   },
+   {
+    "x": -27,
+    "z": 64,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-1",
+     "image": 0
+    },
+    "id": "chest-6"
+   },
+   {
+    "x": 26,
+    "z": -64,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 1
+    },
+    "id": "chest-7"
+   },
+   {
+    "x": 26,
+    "z": -60,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-1",
+     "image": 1
+    },
+    "id": "chest-8"
+   }
+  ]
  }
 }

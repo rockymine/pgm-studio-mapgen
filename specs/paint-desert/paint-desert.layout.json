@@ -2392,7 +2392,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "depth"
    },
@@ -2536,7 +2536,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "axis": "depth"
    },
@@ -2590,7 +2590,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -2691,7 +2691,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -2729,7 +2729,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -2772,7 +2772,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -2873,7 +2873,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 7
    },
@@ -2911,7 +2911,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 4
    }
   }
@@ -3240,7 +3240,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -3313,7 +3313,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -3364,7 +3364,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -3409,7 +3409,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -3462,7 +3462,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }

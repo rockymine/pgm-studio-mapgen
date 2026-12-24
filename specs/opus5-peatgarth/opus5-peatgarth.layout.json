@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -527,7 +525,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -641,7 +638,7 @@
       "operation": "add",
       "floor": 0,
       "height": 19,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "skirt": 0,
       "theme": "works",
       "keepClear": true,
@@ -689,7 +686,7 @@
       "height": 14,
       "height_mode": "level",
       "skirt": 0,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "keepClear": true,
       "material": {
        "kind": "solid",
@@ -793,7 +790,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "material": {
@@ -930,7 +927,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1078,7 +1075,7 @@
     "kind": "banded",
     "axis": "depth",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "material": {
@@ -1274,7 +1271,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1343,7 +1340,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1386,7 +1383,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1439,7 +1436,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -1482,7 +1479,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -1517,7 +1514,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -1586,7 +1583,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1629,7 +1626,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -1682,7 +1679,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -1725,7 +1722,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      },
      "beams": {
@@ -2073,229 +2070,13 @@
   "id": 6
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 13,
-   "reach": 0,
-   "step": 1,
-   "grain": {
-    "amplitude": 1.9,
-    "scale": 15,
-    "seed": 5
-   },
-   "marks": [
-    {
-     "id": "moor-flat",
-     "kind": "area",
-     "h": 14,
-     "bevel": 3,
-     "ring": [
-      [
-       -36,
-       13
-      ],
-      [
-       -18,
-       11
-      ],
-      [
-       0,
-       12
-      ],
-      [
-       18,
-       11
-      ],
-      [
-       36,
-       14
-      ],
-      [
-       34,
-       34
-      ],
-      [
-       16,
-       40
-      ],
-      [
-       -2,
-       38
-      ],
-      [
-       -20,
-       40
-      ],
-      [
-       -36,
-       36
-      ]
-     ]
-    },
-    {
-     "id": "back-flat",
-     "kind": "area",
-     "h": 14,
-     "bevel": 4,
-     "tread": 5,
-     "ring": [
-      [
-       -28,
-       72
-      ],
-      [
-       -10,
-       70
-      ],
-      [
-       10,
-       71
-      ],
-      [
-       28,
-       72
-      ],
-      [
-       28,
-       96
-      ],
-      [
-       -28,
-       96
-      ]
-     ]
-    },
-    {
-     "id": "hag-e",
-     "kind": "area",
-     "h": 11,
-     "bevel": 2,
-     "ring": [
-      [
-       9,
-       48
-      ],
-      [
-       18,
-       46
-      ],
-      [
-       26,
-       50
-      ],
-      [
-       27,
-       60
-      ],
-      [
-       21,
-       68
-      ],
-      [
-       12,
-       66
-      ],
-      [
-       8,
-       57
-      ]
-     ]
-    },
-    {
-     "id": "hag-w",
-     "kind": "area",
-     "h": 12,
-     "bevel": 2,
-     "ring": [
-      [
-       -34,
-       18
-      ],
-      [
-       -26,
-       16
-      ],
-      [
-       -20,
-       21
-      ],
-      [
-       -21,
-       29
-      ],
-      [
-       -28,
-       32
-      ],
-      [
-       -34,
-       28
-      ]
-     ]
-    }
-   ],
-   "pushes": [
-    {
-     "id": "knott",
-     "ring": [
-      [
-       14,
-       16
-      ],
-      [
-       26,
-       14
-      ],
-      [
-       34,
-       20
-      ],
-      [
-       33,
-       31
-      ],
-      [
-       22,
-       34
-      ],
-      [
-       15,
-       29
-      ]
-     ],
-     "amount": 6,
-     "falloff": 18,
-     "crown": 3.3,
-     "roughness": 1,
-     "seed": 3
-    },
-    {
-     "id": "rigg",
-     "ring": [
-      [
-       -36,
-       30
-      ],
-      [
-       -26,
-       31
-      ],
-      [
-       -24,
-       39
-      ],
-      [
-       -32,
-       42
-      ]
-     ],
-     "amount": 3,
-     "falloff": 9,
-     "crown": 1.7,
-     "roughness": 1,
-     "seed": 11
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-moor-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-36, 13], [-18, 11], [0, 12], [18, 11], [36, 14], [34, 34], [16, 40], [-2, 38], [-20, 40], [-36, 36]]}], "mirror": true}, "top": 14},
+  {"id": "team-back-flat", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-28, 72], [-10, 70], [10, 71], [28, 72], [28, 96], [-28, 96]]}], "mirror": true}, "top": 14},
+  {"id": "team-hag-e", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[9, 48], [18, 46], [26, 50], [27, 60], [21, 68], [12, 66], [8, 57]]}], "mirror": true}, "top": 11},
+  {"id": "team-hag-w", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-34, 18], [-26, 16], [-20, 21], [-21, 29], [-28, 32], [-34, 28]]}], "mirror": true}, "top": 12},
+  {"id": "team-knott", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[14, 16], [26, 14], [34, 20], [33, 31], [22, 34], [15, 29]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 3},
+  {"id": "team-rigg", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-36, 30], [-26, 31], [-24, 39], [-32, 42]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 11},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 1.9}], "seed": 5}
+ ]
 }

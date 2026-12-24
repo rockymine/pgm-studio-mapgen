@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -149,7 +147,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 11,
       "anchor_heights": null,
       "floor": null,
@@ -228,7 +226,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -292,7 +289,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 9,
       "anchor_heights": null,
       "floor": null,
@@ -383,7 +379,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 10,
@@ -587,7 +583,7 @@
       "data": 0
      },
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 10,
@@ -799,7 +795,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -860,7 +856,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -917,7 +913,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -970,7 +966,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -1019,7 +1015,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -1037,7 +1033,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1120,7 +1116,7 @@
        "thickness": 4
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -1158,7 +1154,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -1184,7 +1180,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -1245,7 +1241,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1288,7 +1284,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -1341,7 +1337,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -1390,7 +1386,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -1428,7 +1424,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -1501,7 +1497,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1539,7 +1535,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -1577,7 +1573,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -1659,7 +1655,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -1711,7 +1707,7 @@
            "thickness": 3
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         }
        },
        "post": {
@@ -1759,7 +1755,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -1908,68 +1904,12 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 9,
-   "step": 1,
-   "reach": 26,
-   "grain": {
-    "amplitude": 1,
-    "scale": 13,
-    "seed": 7
-   },
-   "marks": [
-    {
-     "id": "spawn-brow",
-     "kind": "point",
-     "at": [
-      -13,
-      -80
-     ],
-     "r": 15,
-     "h": 12
-    },
-    {
-     "id": "wool-bluff",
-     "kind": "point",
-     "at": [
-      50,
-      -40
-     ],
-     "r": 19,
-     "h": 14
-    },
-    {
-     "id": "wool-shelf",
-     "kind": "point",
-     "at": [
-      47,
-      -63
-     ],
-     "r": 12,
-     "h": 13
-    },
-    {
-     "id": "lane-swell",
-     "kind": "point",
-     "at": [
-      -8,
-      -58
-     ],
-     "r": 10,
-     "h": 11
-    },
-    {
-     "id": "front-hollow",
-     "kind": "point",
-     "at": [
-      -2,
-      -28
-     ],
-     "r": 9,
-     "h": 8
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-spawn-brow", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-13, -80], "rx": 15, "rz": 15}], "mirror": true}, "top": 12},
+  {"id": "team-wool-bluff", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [50, -40], "rx": 19, "rz": 19}], "mirror": true}, "top": 14},
+  {"id": "team-wool-shelf", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [47, -63], "rx": 12, "rz": 12}], "mirror": true}, "top": 13},
+  {"id": "team-lane-swell", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-8, -58], "rx": 10, "rz": 10}], "mirror": true}, "top": 11},
+  {"id": "team-front-hollow", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-2, -28], "rx": 9, "rz": 9}], "mirror": true}, "top": 8},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 13, "octaves": 2, "rise": 1}], "seed": 7}
+ ]
 }

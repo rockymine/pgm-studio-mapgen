@@ -32,15 +32,10 @@
    ],
    "yaw": 0,
    "doors": [
-    "south",
-    "west"
+    {"edge": "south"},
+    {"edge": "west"}
    ],
-   "footprint": {
-    "minX": -9,
-    "minZ": -111,
-    "maxX": 11,
-    "maxZ": -96
-   },
+   "house": {"wings": [{"corners": [[-9, -111], [10, -97]]}]},
    "iron": [
     {
      "x": -14.5,
@@ -68,15 +63,10 @@
    ],
    "yaw": 180,
    "doors": [
-    "north",
-    "east"
+    {"edge": "north"},
+    {"edge": "east"}
    ],
-   "footprint": {
-    "minX": -11,
-    "minZ": 96,
-    "maxX": 9,
-    "maxZ": 111
-   },
+   "house": {"wings": [{"corners": [[-11, 96], [8, 110]]}]},
    "iron": [
     {
      "x": 14.5,
@@ -124,31 +114,11 @@
     "z": -70
    },
    "monuments": [],
-   "footprint": {
-    "minX": -45,
-    "minZ": -77,
-    "maxX": -31,
-    "maxZ": -63
-   },
-   "entries": [
-    {
-     "minX": -48,
-     "minZ": -80,
-     "maxX": -28,
-     "maxZ": -80
-    },
-    {
-     "minX": -28,
-     "minZ": -80,
-     "maxX": -28,
-     "maxZ": -60
-    },
-    {
-     "minX": -48,
-     "minZ": -60,
-     "maxX": -28,
-     "maxZ": -60
-    }
+   "house": {"wings": [{"corners": [[-45, -77], [-32, -64]]}]},
+   "doors": [
+    {"edge": "north", "x": -38, "z": -80},
+    {"edge": "east", "x": -28, "z": -70},
+    {"edge": "south", "x": -38, "z": -60}
    ]
   },
   {
@@ -170,31 +140,11 @@
     "z": -68
    },
    "monuments": [],
-   "footprint": {
-    "minX": 35,
-    "minZ": -73,
-    "maxX": 45,
-    "maxZ": -63
-   },
-   "entries": [
-    {
-     "minX": 32,
-     "minZ": -80,
-     "maxX": 48,
-     "maxZ": -80
-    },
-    {
-     "minX": 32,
-     "minZ": -80,
-     "maxX": 32,
-     "maxZ": -56
-    },
-    {
-     "minX": 32,
-     "minZ": -56,
-     "maxX": 48,
-     "maxZ": -56
-    }
+   "house": {"wings": [{"corners": [[35, -73], [44, -64]]}]},
+   "doors": [
+    {"edge": "north", "x": 40, "z": -80},
+    {"edge": "west", "x": 32, "z": -68},
+    {"edge": "south", "x": 40, "z": -56}
    ]
   },
   {
@@ -216,31 +166,11 @@
     "z": 70
    },
    "monuments": [],
-   "footprint": {
-    "minX": 31,
-    "minZ": 63,
-    "maxX": 45,
-    "maxZ": 77
-   },
-   "entries": [
-    {
-     "minX": 28,
-     "minZ": 80,
-     "maxX": 48,
-     "maxZ": 80
-    },
-    {
-     "minX": 28,
-     "minZ": 60,
-     "maxX": 28,
-     "maxZ": 80
-    },
-    {
-     "minX": 28,
-     "minZ": 60,
-     "maxX": 48,
-     "maxZ": 60
-    }
+   "house": {"wings": [{"corners": [[31, 63], [44, 76]]}]},
+   "doors": [
+    {"edge": "south", "x": 38, "z": 80},
+    {"edge": "west", "x": 28, "z": 70},
+    {"edge": "north", "x": 38, "z": 60}
    ]
   },
   {
@@ -262,31 +192,11 @@
     "z": 68
    },
    "monuments": [],
-   "footprint": {
-    "minX": -45,
-    "minZ": 63,
-    "maxX": -35,
-    "maxZ": 73
-   },
-   "entries": [
-    {
-     "minX": -48,
-     "minZ": 80,
-     "maxX": -32,
-     "maxZ": 80
-    },
-    {
-     "minX": -32,
-     "minZ": 56,
-     "maxX": -32,
-     "maxZ": 80
-    },
-    {
-     "minX": -48,
-     "minZ": 56,
-     "maxX": -32,
-     "maxZ": 56
-    }
+   "house": {"wings": [{"corners": [[-45, 63], [-36, 72]]}]},
+   "doors": [
+    {"edge": "south", "x": -40, "z": 80},
+    {"edge": "east", "x": -32, "z": 68},
+    {"edge": "north", "x": -40, "z": 56}
    ]
   }
  ],
@@ -317,7 +227,6 @@
   "2": "blue"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": -48,

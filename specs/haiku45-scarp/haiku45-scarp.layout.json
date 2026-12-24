@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -234,7 +232,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 20,
@@ -242,7 +240,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -270,7 +268,7 @@
          "kind": "banded",
          "axis": "depth",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 1,
@@ -315,32 +313,8 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "neutral": {
-   "base": 12,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 0.6,
-    "scale": 12,
-    "seed": 4601
-   },
-   "marks": [],
-   "pushes": []
-  },
-  "team": {
-   "base": 12,
-   "reach": 0,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 0.6,
-    "scale": 12,
-    "seed": 4601
-   },
-   "marks": [],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 12, "octaves": 2, "rise": 0.6}], "seed": 4601},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 12, "octaves": 2, "rise": 0.6}], "seed": 4601}
+ ]
 }

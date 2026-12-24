@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -233,7 +231,7 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -360,7 +358,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -424,7 +421,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -460,7 +456,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 17,
       "anchor_heights": null,
       "floor": null,
@@ -739,8 +734,6 @@
    "id": "par-west",
    "name": "Parapet par-west",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -918,14 +911,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "par-gate",
    "name": "Parapet par-gate",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -1037,14 +1029,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "par-mid",
    "name": "Parapet par-mid",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -1222,14 +1213,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "par-east",
    "name": "Parapet par-east",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -1407,14 +1397,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "par-bastion",
    "name": "Bastion breastwork",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -1592,14 +1581,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-wl",
    "name": "West gate tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -2163,14 +2151,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-wl-crown",
    "name": "West gate tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -2792,14 +2779,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-wr",
    "name": "West gate tower, east side",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -3363,14 +3349,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-wr-crown",
    "name": "West gate tower, east side crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -4079,14 +4064,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "turret-east",
    "name": "East turret",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -5752,14 +5736,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-ward-w",
    "name": "West ward tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -6323,14 +6306,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-ward-w-crown",
    "name": "West ward tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -7126,14 +7108,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-ward-e",
    "name": "East ward tower",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -7697,14 +7678,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "tower-ward-e-crown",
    "name": "East ward tower crown",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -8500,14 +8480,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   },
   {
    "id": "well-rails",
    "name": "Well rails",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "revetment",
    "layout": {
     "shapes": [
      {
@@ -8784,7 +8763,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "revetment"
   }
  ],
  "themes": {
@@ -8811,7 +8791,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 14,
@@ -9239,7 +9219,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -9308,7 +9288,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -9351,7 +9331,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -9404,7 +9384,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -9447,7 +9427,7 @@
      "fillBlock": 126,
      "fillData": 0
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   },
@@ -9465,7 +9445,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 2
     },
@@ -9557,7 +9537,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -9595,7 +9575,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -9855,7 +9835,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 2
       },
@@ -9929,7 +9909,7 @@
          "thickness": 3
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -9967,7 +9947,7 @@
        "fillBlock": 44,
        "fillData": 5
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     },
@@ -9990,173 +9970,16 @@
  },
  "biome": null,
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 11,
-   "step": 1,
-   "reach": 18,
-   "landform": "plain",
-   "grain": {
-    "amplitude": 1,
-    "scale": 15,
-    "seed": 6
-   },
-   "marks": [
-    {
-     "id": "apron",
-     "kind": "area",
-     "h": 10,
-     "ring": [
-      [
-       22.0,
-       19.0
-      ],
-      [
-       12.4,
-       32.4
-      ],
-      [
-       -1.0,
-       41.0
-      ],
-      [
-       -10.2,
-       28.2
-      ],
-      [
-       -22.0,
-       19.0
-      ],
-      [
-       -14.4,
-       5.6
-      ],
-      [
-       -1.0,
-       -4.0
-      ],
-      [
-       8.2,
-       9.8
-      ]
-     ]
-    },
-    {
-     "id": "knoll-west",
-     "kind": "point",
-     "at": [
-      -22,
-      30
-     ],
-     "r": 5,
-     "h": 14
-    },
-    {
-     "id": "knoll-east",
-     "kind": "point",
-     "at": [
-      23,
-      21
-     ],
-     "r": 4,
-     "h": 12,
-     "tread": 3
-    },
-    {
-     "id": "bench",
-     "kind": "area",
-     "h": 12,
-     "ring": [
-      [
-       22.0,
-       31.0
-      ],
-      [
-       18.8,
-       33.8
-      ],
-      [
-       16.0,
-       36.0
-      ],
-      [
-       13.2,
-       33.8
-      ],
-      [
-       10.0,
-       31.0
-      ],
-      [
-       13.2,
-       28.2
-      ],
-      [
-       16.0,
-       26.0
-      ],
-      [
-       18.8,
-       28.2
-      ]
-     ]
-    },
-    {
-     "id": "sump",
-     "kind": "point",
-     "at": [
-      7,
-      32
-     ],
-     "r": 4,
-     "h": 10,
-     "tread": 3
-    }
-   ],
-   "pushes": [
-    {
-     "id": "knowe",
-     "ring": [
-      [
-       11.0,
-       15.0
-      ],
-      [
-       6.4,
-       21.4
-      ],
-      [
-       0.0,
-       25.0
-      ],
-      [
-       -5.7,
-       20.7
-      ],
-      [
-       -11.0,
-       15.0
-      ],
-      [
-       -6.4,
-       8.6
-      ],
-      [
-       -0.0,
-       5.0
-      ],
-      [
-       5.7,
-       9.3
-      ]
-     ],
-     "amount": 2,
-     "falloff": 8,
-     "crown": 2,
-     "roughness": 1.2,
-     "seed": 4
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[22, 19], [12.4, 32.4], [-1, 41], [-10.2, 28.2], [-22, 19], [-14.4, 5.6], [-1, -4], [8.2, 9.8]]}], "mirror": true}, "top": 10},
+  {"id": "team-knoll-west", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-22, 30], "rx": 5, "rz": 5}], "mirror": true}, "top": 14},
+  {"id": "team-knoll-east", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [23, 21], "rx": 4, "rz": 4}], "mirror": true}, "top": 12},
+  {"id": "team-bench", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[22, 31], [18.8, 33.8], [16, 36], [13.2, 33.8], [10, 31], [13.2, 28.2], [16, 26], [18.8, 28.2]]}], "mirror": true}, "top": 12},
+  {"id": "team-sump", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [7, 32], "rx": 4, "rz": 4}], "mirror": true}, "top": 10},
+  {"id": "team-knowe", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[11, 15], [6.4, 21.4], [0, 25], [-5.7, 20.7], [-11, 15], [-6.4, 8.6], [0, 5], [5.7, 9.3]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 4},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 1}], "seed": 6}
+ ],
+ "things": [
+  {"id": "revetment", "kind": "schematic"}
+ ]
 }

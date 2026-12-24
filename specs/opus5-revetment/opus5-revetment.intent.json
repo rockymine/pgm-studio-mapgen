@@ -31,9 +31,8 @@
    ],
    "yaw": 180,
    "doors": [
-    "north"
+    {"edge": "north"}
    ],
-   "footprint": null,
    "iron": []
   },
   {
@@ -54,9 +53,8 @@
    ],
    "yaw": 0,
    "doors": [
-    "south"
+    {"edge": "south"}
    ],
-   "footprint": null,
    "iron": []
   }
  ],
@@ -97,32 +95,11 @@
     "z": 50
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -35,
-     "minZ": 45,
-     "maxX": -35,
-     "maxZ": 55
-    },
-    {
-     "minX": -45,
-     "minZ": 45,
-     "maxX": -35,
-     "maxZ": 45
-    },
-    {
-     "minX": -45,
-     "minZ": 45,
-     "maxX": -45,
-     "maxZ": 55
-    },
-    {
-     "minX": -45,
-     "minZ": 55,
-     "maxX": -35,
-     "maxZ": 55
-    }
+   "doors": [
+    {"edge": "east", "x": -35, "z": 50},
+    {"edge": "north", "x": -40, "z": 45},
+    {"edge": "west", "x": -45, "z": 50},
+    {"edge": "south", "x": -40, "z": 55}
    ]
   },
   {
@@ -143,32 +120,11 @@
     "z": 50
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 35,
-     "minZ": 45,
-     "maxX": 35,
-     "maxZ": 55
-    },
-    {
-     "minX": 35,
-     "minZ": 45,
-     "maxX": 45,
-     "maxZ": 45
-    },
-    {
-     "minX": 45,
-     "minZ": 45,
-     "maxX": 45,
-     "maxZ": 55
-    },
-    {
-     "minX": 35,
-     "minZ": 55,
-     "maxX": 45,
-     "maxZ": 55
-    }
+   "doors": [
+    {"edge": "west", "x": 35, "z": 50},
+    {"edge": "north", "x": 40, "z": 45},
+    {"edge": "east", "x": 45, "z": 50},
+    {"edge": "south", "x": 40, "z": 55}
    ]
   },
   {
@@ -189,32 +145,11 @@
     "z": -50
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": 35,
-     "minZ": -55,
-     "maxX": 35,
-     "maxZ": -45
-    },
-    {
-     "minX": 35,
-     "minZ": -45,
-     "maxX": 45,
-     "maxZ": -45
-    },
-    {
-     "minX": 45,
-     "minZ": -55,
-     "maxX": 45,
-     "maxZ": -45
-    },
-    {
-     "minX": 35,
-     "minZ": -55,
-     "maxX": 45,
-     "maxZ": -55
-    }
+   "doors": [
+    {"edge": "west", "x": 35, "z": -50},
+    {"edge": "south", "x": 40, "z": -45},
+    {"edge": "east", "x": 45, "z": -50},
+    {"edge": "north", "x": 40, "z": -55}
    ]
   },
   {
@@ -235,32 +170,11 @@
     "z": -50
    },
    "monuments": [],
-   "footprint": null,
-   "entries": [
-    {
-     "minX": -35,
-     "minZ": -55,
-     "maxX": -35,
-     "maxZ": -45
-    },
-    {
-     "minX": -45,
-     "minZ": -45,
-     "maxX": -35,
-     "maxZ": -45
-    },
-    {
-     "minX": -45,
-     "minZ": -55,
-     "maxX": -45,
-     "maxZ": -45
-    },
-    {
-     "minX": -45,
-     "minZ": -55,
-     "maxX": -35,
-     "maxZ": -55
-    }
+   "doors": [
+    {"edge": "east", "x": -35, "z": -50},
+    {"edge": "south", "x": -40, "z": -45},
+    {"edge": "west", "x": -45, "z": -50},
+    {"edge": "north", "x": -40, "z": -55}
    ]
   }
  ],
@@ -290,7 +204,6 @@
   "2": "red"
  },
  "structures": {
-  "layer": null,
   "redstoneLines": [
    {
     "x1": -36,
@@ -472,110 +385,240 @@
   "ironCubes": [],
   "walls": [
    {
-    "minX": -26,
-    "minZ": 55,
-    "maxX": -24,
-    "maxZ": 65,
     "topY": 19,
-    "chestOnMinFace": false,
     "stamp": {
      "kind": "wall",
      "unit": "0",
      "image": 0
-    }
+    },
+    "points": [
+     [
+      -25,
+      55
+     ],
+     [
+      -25,
+      65
+     ]
+    ]
    },
    {
-    "minX": 24,
-    "minZ": -65,
-    "maxX": 26,
-    "maxZ": -55,
     "topY": 19,
-    "chestOnMinFace": true,
     "stamp": {
      "kind": "wall",
      "unit": "0",
      "image": 1
-    }
+    },
+    "points": [
+     [
+      25,
+      -65
+     ],
+     [
+      25,
+      -55
+     ]
+    ]
    },
    {
-    "minX": -26,
-    "minZ": 35,
-    "maxX": -24,
-    "maxZ": 45,
     "topY": 19,
-    "chestOnMinFace": false,
     "stamp": {
      "kind": "wall",
      "unit": "1",
      "image": 0
-    }
+    },
+    "points": [
+     [
+      -25,
+      35
+     ],
+     [
+      -25,
+      45
+     ]
+    ]
    },
    {
-    "minX": 24,
-    "minZ": -45,
-    "maxX": 26,
-    "maxZ": -35,
     "topY": 19,
-    "chestOnMinFace": true,
     "stamp": {
      "kind": "wall",
      "unit": "1",
      "image": 1
-    }
+    },
+    "points": [
+     [
+      25,
+      -45
+     ],
+     [
+      25,
+      -35
+     ]
+    ]
    },
    {
-    "minX": 24,
-    "minZ": 55,
-    "maxX": 26,
-    "maxZ": 65,
     "topY": 19,
-    "chestOnMinFace": true,
     "stamp": {
      "kind": "wall",
      "unit": "2",
      "image": 0
-    }
+    },
+    "points": [
+     [
+      25,
+      55
+     ],
+     [
+      25,
+      65
+     ]
+    ]
    },
    {
-    "minX": -26,
-    "minZ": -65,
-    "maxX": -24,
-    "maxZ": -55,
     "topY": 19,
-    "chestOnMinFace": false,
     "stamp": {
      "kind": "wall",
      "unit": "2",
      "image": 1
-    }
+    },
+    "points": [
+     [
+      -25,
+      -65
+     ],
+     [
+      -25,
+      -55
+     ]
+    ]
    },
    {
-    "minX": 24,
-    "minZ": 35,
-    "maxX": 26,
-    "maxZ": 45,
     "topY": 19,
-    "chestOnMinFace": true,
     "stamp": {
      "kind": "wall",
      "unit": "3",
      "image": 0
-    }
+    },
+    "points": [
+     [
+      25,
+      35
+     ],
+     [
+      25,
+      45
+     ]
+    ]
    },
    {
-    "minX": -26,
-    "minZ": -45,
-    "maxX": -24,
-    "maxZ": -35,
     "topY": 19,
-    "chestOnMinFace": false,
     "stamp": {
      "kind": "wall",
      "unit": "3",
      "image": 1
-    }
+    },
+    "points": [
+     [
+      -25,
+      -45
+     ],
+     [
+      -25,
+      -35
+     ]
+    ]
    }
   ],
-  "isEmpty": false
+  "isEmpty": false,
+  "chests": [
+   {
+    "x": -24,
+    "z": 60,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-0",
+     "image": 0
+    },
+    "id": "chest-1"
+   },
+   {
+    "x": 23,
+    "z": -60,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "0-0",
+     "image": 1
+    },
+    "id": "chest-2"
+   },
+   {
+    "x": -24,
+    "z": 40,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 0
+    },
+    "id": "chest-3"
+   },
+   {
+    "x": 23,
+    "z": -40,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "1-0",
+     "image": 1
+    },
+    "id": "chest-4"
+   },
+   {
+    "x": 23,
+    "z": 60,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "2-0",
+     "image": 0
+    },
+    "id": "chest-5"
+   },
+   {
+    "x": -24,
+    "z": -60,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "2-0",
+     "image": 1
+    },
+    "id": "chest-6"
+   },
+   {
+    "x": 23,
+    "z": 40,
+    "facing": "west",
+    "stamp": {
+     "kind": "chest",
+     "unit": "3-0",
+     "image": 0
+    },
+    "id": "chest-7"
+   },
+   {
+    "x": -24,
+    "z": -40,
+    "facing": "east",
+    "stamp": {
+     "kind": "chest",
+     "unit": "3-0",
+     "image": 1
+    },
+    "id": "chest-8"
+   }
+  ]
  }
 }

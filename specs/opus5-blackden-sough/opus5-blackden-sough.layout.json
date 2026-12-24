@@ -202,8 +202,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -326,7 +324,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 28,
       "anchor_heights": null,
       "floor": null,
@@ -1020,7 +1017,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -1081,7 +1078,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -1122,7 +1119,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -1181,7 +1178,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 3,
@@ -1233,7 +1230,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -9774,230 +9771,17 @@
   "id": 3
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 31,
-   "reach": 34,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 2,
-    "scale": 18,
-    "seed": 9
-   },
-   "marks": [
-    {
-     "id": "shelf",
-     "kind": "area",
-     "h": 28,
-     "ring": [
-      [
-       -35,
-       13
-      ],
-      [
-       35,
-       13
-      ],
-      [
-       35,
-       22
-      ],
-      [
-       -35,
-       22
-      ]
-     ]
-    },
-    {
-     "id": "scarp-w",
-     "kind": "scarp",
-     "points": [
-      [
-       -35,
-       30
-      ],
-      [
-       -9,
-       31
-      ]
-     ],
-     "high": 40,
-     "low": 28,
-     "face": 3,
-     "band": 4
-    },
-    {
-     "id": "scarp-e",
-     "kind": "scarp",
-     "points": [
-      [
-       9,
-       31
-      ],
-      [
-       35,
-       29
-      ]
-     ],
-     "high": 40,
-     "low": 28,
-     "face": 3,
-     "band": 4
-    },
-    {
-     "id": "crest",
-     "kind": "line",
-     "r": 6,
-     "h": 40,
-     "points": [
-      [
-       -35,
-       45
-      ],
-      [
-       0,
-       47
-      ],
-      [
-       35,
-       44
-      ]
-     ]
-    },
-    {
-     "id": "tail",
-     "kind": "area",
-     "h": 32,
-     "ring": [
-      [
-       -30,
-       62
-      ],
-      [
-       -12,
-       62
-      ],
-      [
-       -12,
-       84
-      ],
-      [
-       -30,
-       84
-      ]
-     ],
-     "bevel": 4
-    },
-    {
-     "id": "bank",
-     "kind": "area",
-     "h": 32,
-     "ring": [
-      [
-       2,
-       54
-      ],
-      [
-       24,
-       54
-      ],
-      [
-       24,
-       70
-      ],
-      [
-       2,
-       70
-      ]
-     ],
-     "bevel": 4
-    },
-    {
-     "id": "apron",
-     "kind": "area",
-     "h": 32,
-     "ring": [
-      [
-       -17,
-       98
-      ],
-      [
-       17,
-       98
-      ],
-      [
-       17,
-       120
-      ],
-      [
-       -17,
-       120
-      ]
-     ]
-    },
-    {
-     "id": "rig-w",
-     "kind": "point",
-     "at": [
-      -32,
-      68
-     ],
-     "r": 4,
-     "h": 30
-    },
-    {
-     "id": "rig-e",
-     "kind": "point",
-     "at": [
-      30,
-      62
-     ],
-     "r": 5,
-     "h": 35
-    },
-    {
-     "id": "knowe",
-     "kind": "point",
-     "at": [
-      26,
-      84
-     ],
-     "r": 6,
-     "h": 38
-    },
-    {
-     "id": "slack",
-     "kind": "point",
-     "at": [
-      -4,
-      88
-     ],
-     "r": 5,
-     "h": 29
-    },
-    {
-     "id": "rig-n",
-     "kind": "point",
-     "at": [
-      -32,
-      96
-     ],
-     "r": 5,
-     "h": 32
-    },
-    {
-     "id": "howe",
-     "kind": "point",
-     "at": [
-      10,
-      100
-     ],
-     "r": 5,
-     "h": 34
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-shelf", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-35, 13], [35, 13], [35, 22], [-35, 22]]}], "mirror": true}, "top": 28},
+  {"id": "team-tail", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-30, 62], [-12, 62], [-12, 84], [-30, 84]]}], "mirror": true}, "top": 32},
+  {"id": "team-bank", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[2, 54], [24, 54], [24, 70], [2, 70]]}], "mirror": true}, "top": 32},
+  {"id": "team-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-17, 98], [17, 98], [17, 120], [-17, 120]]}], "mirror": true}, "top": 32},
+  {"id": "team-rig-w", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-32, 68], "rx": 4, "rz": 4}], "mirror": true}, "top": 30},
+  {"id": "team-rig-e", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [30, 62], "rx": 5, "rz": 5}], "mirror": true}, "top": 35},
+  {"id": "team-knowe", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [26, 84], "rx": 6, "rz": 6}], "mirror": true}, "top": 38},
+  {"id": "team-slack", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-4, 88], "rx": 5, "rz": 5}], "mirror": true}, "top": 29},
+  {"id": "team-rig-n", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-32, 96], "rx": 5, "rz": 5}], "mirror": true}, "top": 32},
+  {"id": "team-howe", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [10, 100], "rx": 5, "rz": 5}], "mirror": true}, "top": 34},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 18, "octaves": 2, "rise": 2}], "seed": 9}
+ ]
 }

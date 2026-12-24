@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -776,7 +774,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 16,
       "anchor_heights": null,
       "floor": null,
@@ -841,7 +838,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 8,
       "anchor_heights": null,
       "floor": null,
@@ -876,7 +872,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 16,
       "anchor_heights": null,
       "floor": null,
@@ -983,8 +978,6 @@
    "id": "pier-stone",
    "name": "pier-stone",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crossing-piers",
    "layout": {
     "shapes": [
      {
@@ -1039,14 +1032,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crossing-piers"
   },
   {
    "id": "pier-bedrock",
    "name": "pier-bedrock",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "crossing-piers",
    "layout": {
     "shapes": [
      {
@@ -1076,7 +1068,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "crossing-piers"
   }
  ],
  "themes": {
@@ -1089,7 +1082,7 @@
     "kind": "banded",
     "axis": "height",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 3,
@@ -1167,7 +1160,7 @@
     "kind": "banded",
     "axis": "height",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 3,
@@ -1236,7 +1229,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 32,
@@ -1324,7 +1317,7 @@
          "kind": "banded",
          "axis": "height",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 3,
@@ -1401,7 +1394,7 @@
     "kind": "banded",
     "axis": "height",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 3,
@@ -1479,7 +1472,7 @@
     "kind": "banded",
     "axis": "height",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 3,
@@ -1548,7 +1541,7 @@
      "kind": "banded",
      "axis": "slope",
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 40,
@@ -1613,7 +1606,7 @@
          "kind": "banded",
          "axis": "height",
          "stack": {
-          "ending": "repeat",
+          "ending": "hold",
           "bands": [
            {
             "thickness": 3,
@@ -1690,7 +1683,7 @@
     "kind": "banded",
     "axis": "height",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 3,
@@ -1768,7 +1761,7 @@
     "kind": "banded",
     "axis": "height",
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 3,
@@ -1882,7 +1875,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -1961,7 +1954,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -2012,7 +2005,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -2073,7 +2066,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -2134,7 +2127,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -2183,7 +2176,7 @@
      "fillBlock": 44,
      "fillData": 5
     },
-    "width": 3,
+    "width": null,
     "height": 4
    }
   },
@@ -2201,7 +2194,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -2293,7 +2286,7 @@
        "thickness": 1
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -2344,7 +2337,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 4
      },
@@ -2397,7 +2390,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 3
      },
@@ -2446,7 +2439,7 @@
      "fillBlock": 126,
      "fillData": 5
     },
-    "width": 3,
+    "width": null,
     "height": 3
    }
   }
@@ -2469,7 +2462,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -2561,7 +2554,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -2612,7 +2605,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -2665,7 +2658,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 3
        },
@@ -3450,148 +3443,12 @@
   "kind": "solid",
   "id": 3
  },
- "relief": {
-  "team": {
-   "base": 13,
-   "reach": 0,
-   "step": 1,
-   "marks": [],
-   "pushes": [
-    {
-     "id": "pit",
-     "ring": [
-      [
-       18,
-       27
-      ],
-      [
-       13,
-       29
-      ],
-      [
-       7,
-       32
-      ],
-      [
-       0,
-       30
-      ],
-      [
-       -1,
-       26
-      ],
-      [
-       -2,
-       23
-      ],
-      [
-       2,
-       19
-      ],
-      [
-       9,
-       20
-      ],
-      [
-       15,
-       21
-      ],
-      [
-       20,
-       23
-      ]
-     ],
-     "amount": -3,
-     "falloff": 6,
-     "crown": 0,
-     "roughness": 0.3,
-     "seed": 3
-    },
-    {
-     "id": "heap-shelf",
-     "ring": [
-      [
-       -18,
-       27
-      ],
-      [
-       -22,
-       30
-      ],
-      [
-       -25,
-       31
-      ],
-      [
-       -29,
-       29
-      ],
-      [
-       -28,
-       25
-      ],
-      [
-       -27,
-       21
-      ],
-      [
-       -23,
-       21
-      ],
-      [
-       -20,
-       24
-      ]
-     ],
-     "amount": 3,
-     "falloff": 5,
-     "crown": 2,
-     "roughness": 0.4,
-     "seed": 5
-    },
-    {
-     "id": "heap-floor",
-     "ring": [
-      [
-       -8,
-       33
-      ],
-      [
-       -11,
-       32
-      ],
-      [
-       -13,
-       32
-      ],
-      [
-       -13,
-       29
-      ],
-      [
-       -11,
-       28
-      ],
-      [
-       -9,
-       27
-      ],
-      [
-       -8,
-       28
-      ],
-      [
-       -7,
-       31
-      ]
-     ],
-     "amount": 3,
-     "falloff": 4,
-     "crown": 1.5,
-     "roughness": 0.4,
-     "seed": 6
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-pit", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[18, 27], [13, 29], [7, 32], [0, 30], [-1, 26], [-2, 23], [2, 19], [9, 20], [15, 21], [20, 23]]}], "mirror": true}, "rise": -3, "soft": 0.35, "power": 4, "seed": 3},
+  {"id": "team-heap-shelf", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-18, 27], [-22, 30], [-25, 31], [-29, 29], [-28, 25], [-27, 21], [-23, 21], [-20, 24]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 5},
+  {"id": "team-heap-floor", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-8, 33], [-11, 32], [-13, 32], [-13, 29], [-11, 28], [-9, 27], [-8, 28], [-7, 31]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 6}
+ ],
+ "things": [
+  {"id": "crossing-piers", "kind": "schematic"}
+ ]
 }

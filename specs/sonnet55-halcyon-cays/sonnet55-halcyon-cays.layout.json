@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -1929,7 +1927,7 @@
         -55
        ]
       ],
-      "relief_scope": "exclude",
+      "relief_scope": "hold",
       "height": 14,
       "material": {
        "kind": "cell",
@@ -2121,8 +2119,6 @@
    "id": "halcyon-hotel-lobby",
    "name": "halcyon-hotel-lobby",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -2231,7 +2227,7 @@
              "thickness": 2
             }
            ],
-           "ending": "repeat"
+           "ending": "hold"
           },
           "axis": "height",
           "from": 14
@@ -2382,14 +2378,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-piers",
    "name": "halcyon-hotel-piers",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -2674,14 +2669,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-lintels",
    "name": "halcyon-hotel-lintels",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -2778,7 +2772,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "height",
        "from": 14
@@ -2879,7 +2873,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "height",
        "from": 14
@@ -2980,7 +2974,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "height",
        "from": 14
@@ -3081,7 +3075,7 @@
           "thickness": 2
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "axis": "height",
        "from": 14
@@ -3102,14 +3096,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-main",
    "name": "halcyon-hotel-main",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -3218,7 +3211,7 @@
              "thickness": 2
             }
            ],
-           "ending": "repeat"
+           "ending": "hold"
           },
           "axis": "height",
           "from": 14
@@ -3283,14 +3276,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-slab-2",
    "name": "halcyon-hotel-slab-2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -3429,14 +3421,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-slab-3",
    "name": "halcyon-hotel-slab-3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -3491,14 +3482,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-wings",
    "name": "halcyon-hotel-wings",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -3607,7 +3597,7 @@
              "thickness": 2
             }
            ],
-           "ending": "repeat"
+           "ending": "hold"
           },
           "axis": "height",
           "from": 14
@@ -3766,7 +3756,7 @@
              "thickness": 2
             }
            ],
-           "ending": "repeat"
+           "ending": "hold"
           },
           "axis": "height",
           "from": 14
@@ -3919,14 +3909,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-slab-1",
    "name": "halcyon-hotel-slab-1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4023,14 +4012,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-balcony-1",
    "name": "halcyon-hotel-balcony-1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4085,14 +4073,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-rail-1",
    "name": "halcyon-hotel-rail-1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4156,14 +4143,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-balcony-2",
    "name": "halcyon-hotel-balcony-2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4218,14 +4204,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-rail-2",
    "name": "halcyon-hotel-rail-2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4289,14 +4274,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-roof-loungers",
    "name": "halcyon-hotel-roof-loungers",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4411,14 +4395,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-roof-poles",
    "name": "halcyon-hotel-roof-poles",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4465,14 +4448,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "halcyon-hotel-roof-canopy",
    "name": "halcyon-hotel-roof-canopy",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "halcyon-hotel",
    "layout": {
     "shapes": [
      {
@@ -4549,14 +4531,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "halcyon-hotel"
   },
   {
    "id": "driftwood-bar-deck",
    "name": "driftwood-bar-deck",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -4611,14 +4592,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "driftwood-bar-posts",
    "name": "driftwood-bar-posts",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -4767,14 +4747,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "driftwood-bar-roof-1",
    "name": "driftwood-bar-roof-1",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -4804,14 +4783,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "driftwood-bar-roof-2",
    "name": "driftwood-bar-roof-2",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -4841,14 +4819,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "driftwood-bar-roof-3",
    "name": "driftwood-bar-roof-3",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -4878,14 +4855,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "driftwood-bar-counter",
    "name": "driftwood-bar-counter",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -4940,14 +4916,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "driftwood-bar-stools",
    "name": "driftwood-bar-stools",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "driftwood-bar",
    "layout": {
     "shapes": [
      {
@@ -5096,14 +5071,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "driftwood-bar"
   },
   {
    "id": "lifeguard-tower-stilts",
    "name": "lifeguard-tower-stilts",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lifeguard-tower",
    "layout": {
     "shapes": [
      {
@@ -5184,14 +5158,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lifeguard-tower"
   },
   {
    "id": "lifeguard-tower-platform",
    "name": "lifeguard-tower-platform",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lifeguard-tower",
    "layout": {
     "shapes": [
      {
@@ -5246,14 +5219,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lifeguard-tower"
   },
   {
    "id": "lifeguard-tower-cabin",
    "name": "lifeguard-tower-cabin",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lifeguard-tower",
    "layout": {
     "shapes": [
      {
@@ -5481,14 +5453,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lifeguard-tower"
   },
   {
    "id": "lifeguard-tower-roof",
    "name": "lifeguard-tower-roof",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lifeguard-tower",
    "layout": {
     "shapes": [
      {
@@ -5518,14 +5489,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lifeguard-tower"
   },
   {
    "id": "lifeguard-tower-ladder",
    "name": "lifeguard-tower-ladder",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "lifeguard-tower",
    "layout": {
     "shapes": [
      {
@@ -5555,14 +5525,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "lifeguard-tower"
   },
   {
    "id": "pool-deck-loungers",
    "name": "pool-deck-loungers",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "pool-deck",
    "layout": {
     "shapes": [
      {
@@ -5643,14 +5612,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "pool-deck"
   },
   {
    "id": "pool-deck-backrests",
    "name": "pool-deck-backrests",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "pool-deck",
    "layout": {
     "shapes": [
      {
@@ -5731,14 +5699,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "pool-deck"
   },
   {
    "id": "pool-deck-poles",
    "name": "pool-deck-poles",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "pool-deck",
    "layout": {
     "shapes": [
      {
@@ -5802,14 +5769,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "pool-deck"
   },
   {
    "id": "pool-deck-canopies",
    "name": "pool-deck-canopies",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "pool-deck",
    "layout": {
     "shapes": [
      {
@@ -5918,14 +5884,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "pool-deck"
   },
   {
    "id": "beach-cabanas-posts",
    "name": "beach-cabanas-posts",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beach-cabanas",
    "layout": {
     "shapes": [
      {
@@ -6074,14 +6039,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beach-cabanas"
   },
   {
    "id": "beach-cabanas-canopies",
    "name": "beach-cabanas-canopies",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "beach-cabanas",
    "layout": {
     "shapes": [
      {
@@ -6158,14 +6122,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "beach-cabanas"
   },
   {
    "id": "palm-walk-deck",
    "name": "palm-walk-deck",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "palm-walk",
    "layout": {
     "shapes": [
      {
@@ -6322,14 +6285,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "palm-walk"
   },
   {
    "id": "palm-walk-stilts",
    "name": "palm-walk-stilts",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "palm-walk",
    "layout": {
     "shapes": [
      {
@@ -6410,14 +6372,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "palm-walk"
   },
   {
    "id": "sunset-pier-deck",
    "name": "sunset-pier-deck",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "sunset-pier",
    "layout": {
     "shapes": [
      {
@@ -6574,14 +6535,13 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "sunset-pier"
   },
   {
    "id": "sunset-pier-stilts",
    "name": "sunset-pier-stilts",
    "base_y": 0,
-   "kind": "made",
-   "part_of": "sunset-pier",
    "layout": {
     "shapes": [
      {
@@ -6662,7 +6622,8 @@
       ]
      }
     ]
-   }
+   },
+   "thing": "sunset-pier"
   }
  ],
  "themes": {
@@ -6725,7 +6686,7 @@
             "thickness": 1
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -6770,7 +6731,7 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -6835,14 +6796,14 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
         "thickness": 45
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "slope"
     },
@@ -6901,7 +6862,7 @@
             "thickness": 1
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -6946,7 +6907,7 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -7011,14 +6972,14 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
         "thickness": 45
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "slope"
     },
@@ -7121,7 +7082,7 @@
             "thickness": 2
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -7166,7 +7127,7 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -7231,14 +7192,14 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
         "thickness": 45
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "slope"
     },
@@ -7272,7 +7233,7 @@
             "thickness": 2
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -7317,7 +7278,7 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
@@ -7382,14 +7343,14 @@
             "thickness": 3
            }
           ],
-          "ending": "repeat"
+          "ending": "hold"
          },
          "axis": "depth"
         },
         "thickness": 45
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "slope"
     },
@@ -7524,7 +7485,7 @@
         "thickness": 3
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "depth"
     },
@@ -7590,7 +7551,7 @@
         "thickness": 3
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "axis": "depth"
     },
@@ -7741,7 +7702,7 @@
         "thickness": 1
        }
       ],
-      "ending": "repeat"
+      "ending": "hold"
      },
      "extent": 1
     },
@@ -7802,7 +7763,7 @@
        "thickness": 5
       }
      ],
-     "ending": "repeat"
+     "ending": "hold"
     },
     "extent": 5
    },
@@ -7840,7 +7801,7 @@
      "fillBlock": 44,
      "fillData": 7
     },
-    "width": 3,
+    "width": null,
     "height": 4
    }
   }
@@ -8454,7 +8415,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -8517,7 +8478,7 @@
          "thickness": 1
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -8560,7 +8521,7 @@
            "thickness": 1
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 5
        },
@@ -8605,7 +8566,7 @@
            "thickness": 4
           }
          ],
-         "ending": "repeat"
+         "ending": "hold"
         },
         "extent": 4
        },
@@ -8683,7 +8644,7 @@
        "fillBlock": 126,
        "fillData": 0
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -8729,7 +8690,7 @@
           "thickness": 1
          }
         ],
-        "ending": "repeat"
+        "ending": "hold"
        },
        "extent": 1
       },
@@ -8792,7 +8753,7 @@
          "thickness": 5
         }
        ],
-       "ending": "repeat"
+       "ending": "hold"
       },
       "extent": 5
      },
@@ -12774,1809 +12735,30 @@
   "kind": "solid",
   "id": 6
  },
- "relief": {
-  "team": {
-   "base": 7,
-   "reach": 0,
-   "step": 1,
-   "marks": [
-    {
-     "id": "lagoon-floor",
-     "kind": "area",
-     "bevel": 0,
-     "ring": [
-      [
-       -49,
-       -104
-      ],
-      [
-       49,
-       -104
-      ],
-      [
-       49,
-       1
-      ],
-      [
-       -49,
-       1
-      ]
-     ],
-     "h": 7
-    },
-    {
-     "id": "hotel-cay",
-     "kind": "area",
-     "bevel": 7,
-     "ring": [
-      [
-       29.0,
-       -64.0
-      ],
-      [
-       24.1,
-       -57.5
-      ],
-      [
-       18.7,
-       -52.2
-      ],
-      [
-       13.6,
-       -47.2
-      ],
-      [
-       6.8,
-       -43.2
-      ],
-      [
-       -1.5,
-       -41.4
-      ],
-      [
-       -10.0,
-       -40.1
-      ],
-      [
-       -19.5,
-       -38.6
-      ],
-      [
-       -30.0,
-       -39.3
-      ],
-      [
-       -37.5,
-       -44.3
-      ],
-      [
-       -39.4,
-       -51.9
-      ],
-      [
-       -39.1,
-       -58.4
-      ],
-      [
-       -41.0,
-       -64.0
-      ],
-      [
-       -43.5,
-       -70.4
-      ],
-      [
-       -42.0,
-       -77.2
-      ],
-      [
-       -35.9,
-       -82.5
-      ],
-      [
-       -28.2,
-       -86.5
-      ],
-      [
-       -19.6,
-       -89.7
-      ],
-      [
-       -10.0,
-       -90.1
-      ],
-      [
-       -1.4,
-       -86.9
-      ],
-      [
-       5.0,
-       -82.6
-      ],
-      [
-       12.0,
-       -79.7
-      ],
-      [
-       21.2,
-       -76.9
-      ],
-      [
-       28.5,
-       -71.4
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "spawn-cay",
-     "kind": "area",
-     "bevel": 3,
-     "ring": [
-      [
-       11.3,
-       -95.0
-      ],
-      [
-       11.0,
-       -92.1
-      ],
-      [
-       9.8,
-       -89.3
-      ],
-      [
-       8.0,
-       -87.0
-      ],
-      [
-       5.7,
-       -85.1
-      ],
-      [
-       3.0,
-       -83.6
-      ],
-      [
-       0.0,
-       -83.0
-      ],
-      [
-       -3.1,
-       -83.6
-      ],
-      [
-       -5.7,
-       -85.2
-      ],
-      [
-       -7.8,
-       -87.2
-      ],
-      [
-       -9.7,
-       -89.4
-      ],
-      [
-       -11.1,
-       -92.0
-      ],
-      [
-       -11.7,
-       -95.0
-      ],
-      [
-       -11.2,
-       -98.0
-      ],
-      [
-       -10.1,
-       -100.8
-      ],
-      [
-       -8.3,
-       -103.3
-      ],
-      [
-       -5.8,
-       -105.1
-      ],
-      [
-       -2.9,
-       -105.9
-      ],
-      [
-       -0.0,
-       -106.0
-      ],
-      [
-       2.9,
-       -105.8
-      ],
-      [
-       5.8,
-       -105.1
-      ],
-      [
-       8.5,
-       -103.5
-      ],
-      [
-       10.2,
-       -100.9
-      ],
-      [
-       11.1,
-       -98.0
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "neck",
-     "kind": "area",
-     "bevel": 3,
-     "ring": [
-      [
-       -13.0,
-       -91.1
-      ],
-      [
-       -13.1,
-       -90.0
-      ],
-      [
-       -13.2,
-       -88.4
-      ],
-      [
-       -13.3,
-       -86.6
-      ],
-      [
-       -13.5,
-       -84.9
-      ],
-      [
-       -13.7,
-       -83.3
-      ],
-      [
-       -13.8,
-       -82.1
-      ],
-      [
-       -14.0,
-       -81.2
-      ],
-      [
-       -14.3,
-       -80.0
-      ],
-      [
-       -14.6,
-       -78.8
-      ],
-      [
-       -15.0,
-       -77.5
-      ],
-      [
-       -15.3,
-       -76.3
-      ],
-      [
-       -15.5,
-       -75.4
-      ],
-      [
-       9.5,
-       -68.6
-      ],
-      [
-       9.8,
-       -69.4
-      ],
-      [
-       10.1,
-       -70.5
-      ],
-      [
-       10.5,
-       -72.0
-      ],
-      [
-       11.0,
-       -73.8
-      ],
-      [
-       11.4,
-       -75.7
-      ],
-      [
-       11.8,
-       -77.9
-      ],
-      [
-       12.1,
-       -80.1
-      ],
-      [
-       12.4,
-       -82.2
-      ],
-      [
-       12.6,
-       -84.4
-      ],
-      [
-       12.7,
-       -86.3
-      ],
-      [
-       12.9,
-       -87.8
-      ],
-      [
-       13.0,
-       -88.9
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "palm-cay",
-     "kind": "area",
-     "bevel": 6,
-     "ring": [
-      [
-       56.0,
-       -70.0
-      ],
-      [
-       57.5,
-       -65.4
-      ],
-      [
-       55.9,
-       -60.8
-      ],
-      [
-       50.9,
-       -58.3
-      ],
-      [
-       45.5,
-       -57.6
-      ],
-      [
-       41.3,
-       -56.6
-      ],
-      [
-       37.0,
-       -54.8
-      ],
-      [
-       31.9,
-       -54.1
-      ],
-      [
-       27.1,
-       -55.5
-      ],
-      [
-       23.1,
-       -58.3
-      ],
-      [
-       19.5,
-       -61.5
-      ],
-      [
-       17.3,
-       -65.6
-      ],
-      [
-       18.0,
-       -70.0
-      ],
-      [
-       20.8,
-       -73.7
-      ],
-      [
-       23.0,
-       -76.8
-      ],
-      [
-       24.1,
-       -80.9
-      ],
-      [
-       26.5,
-       -85.3
-      ],
-      [
-       31.4,
-       -87.5
-      ],
-      [
-       37.0,
-       -86.8
-      ],
-      [
-       41.8,
-       -85.0
-      ],
-      [
-       46.1,
-       -83.2
-      ],
-      [
-       49.9,
-       -80.9
-      ],
-      [
-       52.4,
-       -77.5
-      ],
-      [
-       54.0,
-       -73.8
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "spit",
-     "kind": "area",
-     "bevel": 5,
-     "ring": [
-      [
-       -8.3,
-       -40.6
-      ],
-      [
-       -7.2,
-       -39.5
-      ],
-      [
-       -5.6,
-       -38.1
-      ],
-      [
-       -4.1,
-       -36.7
-      ],
-      [
-       -2.9,
-       -35.4
-      ],
-      [
-       -2.4,
-       -34.7
-      ],
-      [
-       -2.6,
-       -35.3
-      ],
-      [
-       -2.8,
-       -36.6
-      ],
-      [
-       -2.8,
-       -37.1
-      ],
-      [
-       -2.9,
-       -36.9
-      ],
-      [
-       -3.3,
-       -36.1
-      ],
-      [
-       -3.9,
-       -35.0
-      ],
-      [
-       -4.5,
-       -34.0
-      ],
-      [
-       -4.8,
-       -33.6
-      ],
-      [
-       -5.5,
-       -32.9
-      ],
-      [
-       -6.9,
-       -31.7
-      ],
-      [
-       -8.8,
-       -29.9
-      ],
-      [
-       -10.9,
-       -27.3
-      ],
-      [
-       -12.7,
-       -23.2
-      ],
-      [
-       -13.0,
-       -18.7
-      ],
-      [
-       -12.3,
-       -15.2
-      ],
-      [
-       -11.2,
-       -12.8
-      ],
-      [
-       -10.4,
-       -11.0
-      ],
-      [
-       -9.8,
-       -9.8
-      ],
-      [
-       -9.5,
-       -9.2
-      ],
-      [
-       -9.3,
-       -8.2
-      ],
-      [
-       -8.9,
-       -6.8
-      ],
-      [
-       -8.6,
-       -5.3
-      ],
-      [
-       -8.2,
-       -4.0
-      ],
-      [
-       -8.0,
-       -2.8
-      ],
-      [
-       -7.8,
-       -1.9
-      ],
-      [
-       9.8,
-       -6.1
-      ],
-      [
-       9.6,
-       -6.9
-      ],
-      [
-       9.3,
-       -8.1
-      ],
-      [
-       8.9,
-       -9.5
-      ],
-      [
-       8.5,
-       -11.2
-      ],
-      [
-       8.1,
-       -12.8
-      ],
-      [
-       7.5,
-       -14.8
-      ],
-      [
-       6.7,
-       -17.1
-      ],
-      [
-       5.8,
-       -18.9
-      ],
-      [
-       5.1,
-       -20.2
-      ],
-      [
-       4.8,
-       -20.9
-      ],
-      [
-       4.9,
-       -20.4
-      ],
-      [
-       4.7,
-       -18.8
-      ],
-      [
-       4.2,
-       -17.5
-      ],
-      [
-       4.3,
-       -17.5
-      ],
-      [
-       5.2,
-       -18.3
-      ],
-      [
-       6.7,
-       -19.7
-      ],
-      [
-       8.7,
-       -21.6
-      ],
-      [
-       10.5,
-       -24.0
-      ],
-      [
-       11.6,
-       -25.9
-      ],
-      [
-       12.7,
-       -27.7
-      ],
-      [
-       13.8,
-       -30.0
-      ],
-      [
-       14.7,
-       -32.8
-      ],
-      [
-       15.2,
-       -36.4
-      ],
-      [
-       14.6,
-       -40.7
-      ],
-      [
-       12.8,
-       -44.5
-      ],
-      [
-       10.6,
-       -47.3
-      ],
-      [
-       8.5,
-       -49.5
-      ],
-      [
-       6.6,
-       -51.3
-      ],
-      [
-       5.2,
-       -52.6
-      ],
-      [
-       4.3,
-       -53.4
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "bar-cay",
-     "kind": "area",
-     "bevel": 4,
-     "ring": [
-      [
-       16.2,
-       -1.0
-      ],
-      [
-       14.6,
-       1.6
-      ],
-      [
-       12.1,
-       3.6
-      ],
-      [
-       9.8,
-       5.5
-      ],
-      [
-       7.3,
-       7.5
-      ],
-      [
-       4.0,
-       8.9
-      ],
-      [
-       0.0,
-       9.2
-      ],
-      [
-       -4.0,
-       8.9
-      ],
-      [
-       -7.8,
-       8.0
-      ],
-      [
-       -11.0,
-       6.4
-      ],
-      [
-       -12.8,
-       3.9
-      ],
-      [
-       -13.3,
-       1.4
-      ],
-      [
-       -13.8,
-       -1.0
-      ],
-      [
-       -14.4,
-       -3.6
-      ],
-      [
-       -13.9,
-       -6.4
-      ],
-      [
-       -11.4,
-       -8.6
-      ],
-      [
-       -7.7,
-       -9.8
-      ],
-      [
-       -3.8,
-       -10.5
-      ],
-      [
-       -0.0,
-       -10.8
-      ],
-      [
-       3.8,
-       -10.4
-      ],
-      [
-       7.2,
-       -9.3
-      ],
-      [
-       10.2,
-       -7.8
-      ],
-      [
-       13.2,
-       -6.1
-      ],
-      [
-       15.7,
-       -3.8
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "east-reef",
-     "kind": "area",
-     "bevel": 4,
-     "ring": [
-      [
-       24.6,
-       -54.6
-      ],
-      [
-       25.2,
-       -52.9
-      ],
-      [
-       26.1,
-       -50.7
-      ],
-      [
-       27.0,
-       -48.5
-      ],
-      [
-       27.6,
-       -46.4
-      ],
-      [
-       28.0,
-       -45.0
-      ],
-      [
-       28.0,
-       -44.6
-      ],
-      [
-       28.0,
-       -44.5
-      ],
-      [
-       27.6,
-       -43.6
-      ],
-      [
-       26.9,
-       -42.2
-      ],
-      [
-       25.7,
-       -40.3
-      ],
-      [
-       24.4,
-       -38.0
-      ],
-      [
-       23.0,
-       -35.5
-      ],
-      [
-       21.9,
-       -33.1
-      ],
-      [
-       21.0,
-       -31.0
-      ],
-      [
-       20.1,
-       -29.1
-      ],
-      [
-       19.3,
-       -27.4
-      ],
-      [
-       18.5,
-       -25.9
-      ],
-      [
-       17.7,
-       -24.6
-      ],
-      [
-       16.7,
-       -23.2
-      ],
-      [
-       15.6,
-       -21.7
-      ],
-      [
-       14.3,
-       -20.3
-      ],
-      [
-       13.1,
-       -19.0
-      ],
-      [
-       11.8,
-       -17.7
-      ],
-      [
-       10.7,
-       -16.7
-      ],
-      [
-       9.6,
-       -15.9
-      ],
-      [
-       8.2,
-       -15.0
-      ],
-      [
-       6.6,
-       -14.1
-      ],
-      [
-       4.9,
-       -13.2
-      ],
-      [
-       3.4,
-       -12.4
-      ],
-      [
-       2.2,
-       -11.8
-      ],
-      [
-       11.8,
-       5.8
-      ],
-      [
-       12.8,
-       5.2
-      ],
-      [
-       14.3,
-       4.4
-      ],
-      [
-       16.3,
-       3.4
-      ],
-      [
-       18.6,
-       2.1
-      ],
-      [
-       21.0,
-       0.5
-      ],
-      [
-       23.3,
-       -1.3
-      ],
-      [
-       25.4,
-       -3.1
-      ],
-      [
-       27.3,
-       -5.0
-      ],
-      [
-       29.2,
-       -6.9
-      ],
-      [
-       31.0,
-       -9.0
-      ],
-      [
-       32.7,
-       -11.1
-      ],
-      [
-       34.3,
-       -13.4
-      ],
-      [
-       35.8,
-       -15.8
-      ],
-      [
-       37.1,
-       -18.3
-      ],
-      [
-       38.2,
-       -20.6
-      ],
-      [
-       39.2,
-       -22.7
-      ],
-      [
-       40.1,
-       -24.8
-      ],
-      [
-       41.0,
-       -26.5
-      ],
-      [
-       41.8,
-       -28.2
-      ],
-      [
-       43.0,
-       -30.2
-      ],
-      [
-       44.4,
-       -32.6
-      ],
-      [
-       45.9,
-       -35.5
-      ],
-      [
-       47.2,
-       -39.0
-      ],
-      [
-       48.0,
-       -43.4
-      ],
-      [
-       47.8,
-       -47.9
-      ],
-      [
-       46.9,
-       -51.8
-      ],
-      [
-       45.8,
-       -55.2
-      ],
-      [
-       44.7,
-       -58.0
-      ],
-      [
-       43.9,
-       -60.0
-      ],
-      [
-       43.4,
-       -61.4
-      ]
-     ],
-     "h": 10
-    },
-    {
-     "id": "lifeguard-bar",
-     "kind": "area",
-     "bevel": 3,
-     "ring": [
-      [
-       17.5,
-       -33.0
-      ],
-      [
-       17.6,
-       -31.2
-      ],
-      [
-       16.9,
-       -29.6
-      ],
-      [
-       15.6,
-       -28.4
-      ],
-      [
-       14.2,
-       -27.4
-      ],
-      [
-       12.7,
-       -26.8
-      ],
-      [
-       11.0,
-       -26.6
-      ],
-      [
-       9.4,
-       -27.0
-      ],
-      [
-       7.9,
-       -27.6
-      ],
-      [
-       6.3,
-       -28.3
-      ],
-      [
-       4.9,
-       -29.5
-      ],
-      [
-       4.3,
-       -31.2
-      ],
-      [
-       4.5,
-       -33.0
-      ],
-      [
-       5.1,
-       -34.6
-      ],
-      [
-       5.7,
-       -36.1
-      ],
-      [
-       6.5,
-       -37.5
-      ],
-      [
-       7.7,
-       -38.7
-      ],
-      [
-       9.3,
-       -39.3
-      ],
-      [
-       11.0,
-       -39.6
-      ],
-      [
-       12.8,
-       -39.6
-      ],
-      [
-       14.4,
-       -38.8
-      ],
-      [
-       15.5,
-       -37.5
-      ],
-      [
-       16.2,
-       -36.0
-      ],
-      [
-       16.9,
-       -34.6
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "reef-cay",
-     "kind": "area",
-     "bevel": 4,
-     "ring": [
-      [
-       37.8,
-       -27.0
-      ],
-      [
-       36.8,
-       -24.9
-      ],
-      [
-       35.7,
-       -23.1
-      ],
-      [
-       34.3,
-       -21.4
-      ],
-      [
-       32.2,
-       -20.5
-      ],
-      [
-       30.1,
-       -20.1
-      ],
-      [
-       28.0,
-       -19.5
-      ],
-      [
-       25.5,
-       -18.7
-      ],
-      [
-       22.8,
-       -19.0
-      ],
-      [
-       21.0,
-       -20.8
-      ],
-      [
-       20.5,
-       -23.2
-      ],
-      [
-       20.4,
-       -25.2
-      ],
-      [
-       19.8,
-       -27.0
-      ],
-      [
-       19.4,
-       -29.0
-      ],
-      [
-       20.1,
-       -31.1
-      ],
-      [
-       21.5,
-       -32.8
-      ],
-      [
-       23.2,
-       -34.3
-      ],
-      [
-       25.4,
-       -35.5
-      ],
-      [
-       28.0,
-       -35.5
-      ],
-      [
-       30.2,
-       -34.2
-      ],
-      [
-       31.8,
-       -32.8
-      ],
-      [
-       33.7,
-       -32.1
-      ],
-      [
-       36.1,
-       -31.2
-      ],
-      [
-       37.8,
-       -29.3
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "reef-islet",
-     "kind": "area",
-     "bevel": 3,
-     "ring": [
-      [
-       27.9,
-       -13.0
-      ],
-      [
-       27.6,
-       -11.5
-      ],
-      [
-       26.6,
-       -10.2
-      ],
-      [
-       25.4,
-       -9.2
-      ],
-      [
-       24.4,
-       -8.0
-      ],
-      [
-       23.0,
-       -6.7
-      ],
-      [
-       21.0,
-       -6.0
-      ],
-      [
-       19.0,
-       -6.8
-      ],
-      [
-       17.7,
-       -8.1
-      ],
-      [
-       16.6,
-       -9.3
-      ],
-      [
-       15.4,
-       -10.2
-      ],
-      [
-       14.3,
-       -11.5
-      ],
-      [
-       13.9,
-       -13.0
-      ],
-      [
-       14.1,
-       -14.6
-      ],
-      [
-       14.5,
-       -16.2
-      ],
-      [
-       15.5,
-       -17.7
-      ],
-      [
-       17.4,
-       -18.4
-      ],
-      [
-       19.4,
-       -18.3
-      ],
-      [
-       21.0,
-       -18.0
-      ],
-      [
-       22.7,
-       -18.3
-      ],
-      [
-       24.7,
-       -18.5
-      ],
-      [
-       26.5,
-       -17.8
-      ],
-      [
-       27.5,
-       -16.2
-      ],
-      [
-       27.8,
-       -14.6
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "tern-i",
-     "kind": "area",
-     "bevel": 5,
-     "ring": [
-      [
-       -28.4,
-       -40.0
-      ],
-      [
-       -28.5,
-       -37.8
-      ],
-      [
-       -28.6,
-       -35.3
-      ],
-      [
-       -29.9,
-       -33.0
-      ],
-      [
-       -32.3,
-       -31.5
-      ],
-      [
-       -35.0,
-       -30.4
-      ],
-      [
-       -38.0,
-       -29.8
-      ],
-      [
-       -41.0,
-       -30.3
-      ],
-      [
-       -43.2,
-       -32.2
-      ],
-      [
-       -44.6,
-       -34.3
-      ],
-      [
-       -46.4,
-       -35.8
-      ],
-      [
-       -48.9,
-       -37.5
-      ],
-      [
-       -50.4,
-       -40.0
-      ],
-      [
-       -49.8,
-       -42.7
-      ],
-      [
-       -47.7,
-       -44.8
-      ],
-      [
-       -45.5,
-       -46.5
-      ],
-      [
-       -43.3,
-       -47.9
-      ],
-      [
-       -40.7,
-       -48.8
-      ],
-      [
-       -38.0,
-       -48.8
-      ],
-      [
-       -35.3,
-       -48.6
-      ],
-      [
-       -32.2,
-       -48.6
-      ],
-      [
-       -29.1,
-       -47.7
-      ],
-      [
-       -27.3,
-       -45.3
-      ],
-      [
-       -27.6,
-       -42.4
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "tern-ii",
-     "kind": "area",
-     "bevel": 5,
-     "ring": [
-      [
-       -20.5,
-       -23.0
-      ],
-      [
-       -20.5,
-       -20.6
-      ],
-      [
-       -21.6,
-       -18.4
-      ],
-      [
-       -23.2,
-       -16.3
-      ],
-      [
-       -25.3,
-       -14.5
-      ],
-      [
-       -28.2,
-       -13.9
-      ],
-      [
-       -31.0,
-       -14.6
-      ],
-      [
-       -33.3,
-       -15.7
-      ],
-      [
-       -35.7,
-       -16.0
-      ],
-      [
-       -38.8,
-       -16.3
-      ],
-      [
-       -41.3,
-       -17.9
-      ],
-      [
-       -42.1,
-       -20.5
-      ],
-      [
-       -41.5,
-       -23.0
-      ],
-      [
-       -40.8,
-       -25.2
-      ],
-      [
-       -39.8,
-       -27.4
-      ],
-      [
-       -38.0,
-       -29.0
-      ],
-      [
-       -35.8,
-       -30.1
-      ],
-      [
-       -33.6,
-       -31.3
-      ],
-      [
-       -31.0,
-       -32.6
-      ],
-      [
-       -27.9,
-       -33.0
-      ],
-      [
-       -25.2,
-       -31.6
-      ],
-      [
-       -23.9,
-       -29.1
-      ],
-      [
-       -23.1,
-       -26.9
-      ],
-      [
-       -21.8,
-       -25.1
-      ]
-     ],
-     "h": 12
-    },
-    {
-     "id": "tern-iii",
-     "kind": "area",
-     "bevel": 4,
-     "ring": [
-      [
-       -9.7,
-       -8.0
-      ],
-      [
-       -9.7,
-       -5.9
-      ],
-      [
-       -10.6,
-       -3.9
-      ],
-      [
-       -12.7,
-       -2.5
-      ],
-      [
-       -15.5,
-       -2.1
-      ],
-      [
-       -17.8,
-       -1.9
-      ],
-      [
-       -20.0,
-       -1.0
-      ],
-      [
-       -22.8,
-       -0.2
-      ],
-      [
-       -25.7,
-       -0.6
-      ],
-      [
-       -27.6,
-       -2.3
-      ],
-      [
-       -28.6,
-       -4.3
-      ],
-      [
-       -29.4,
-       -6.1
-      ],
-      [
-       -29.7,
-       -8.0
-      ],
-      [
-       -29.1,
-       -9.8
-      ],
-      [
-       -27.9,
-       -11.4
-      ],
-      [
-       -26.9,
-       -13.1
-      ],
-      [
-       -25.5,
-       -15.1
-      ],
-      [
-       -23.0,
-       -16.4
-      ],
-      [
-       -20.0,
-       -16.0
-      ],
-      [
-       -17.6,
-       -14.7
-      ],
-      [
-       -15.7,
-       -13.6
-      ],
-      [
-       -13.4,
-       -12.9
-      ],
-      [
-       -11.3,
-       -11.8
-      ],
-      [
-       -10.0,
-       -10.0
-      ]
-     ],
-     "h": 12
-    }
-   ],
-   "pushes": [
-    {
-     "id": "garden-hill",
-     "ring": [
-      [
-       10.6,
-       -68.0
-      ],
-      [
-       9.9,
-       -67.0
-      ],
-      [
-       8.5,
-       -66.3
-      ],
-      [
-       7.5,
-       -65.7
-      ],
-      [
-       6.8,
-       -64.7
-      ],
-      [
-       5.7,
-       -63.7
-      ],
-      [
-       4.0,
-       -63.4
-      ],
-      [
-       2.3,
-       -63.9
-      ],
-      [
-       1.1,
-       -64.6
-      ],
-      [
-       -0.1,
-       -65.3
-      ],
-      [
-       -1.0,
-       -66.1
-      ],
-      [
-       -1.3,
-       -67.1
-      ],
-      [
-       -1.4,
-       -68.0
-      ],
-      [
-       -1.7,
-       -69.0
-      ],
-      [
-       -1.9,
-       -70.3
-      ],
-      [
-       -1.0,
-       -71.3
-      ],
-      [
-       0.8,
-       -71.6
-      ],
-      [
-       2.6,
-       -71.4
-      ],
-      [
-       4.0,
-       -71.4
-      ],
-      [
-       5.5,
-       -71.6
-      ],
-      [
-       7.1,
-       -71.5
-      ],
-      [
-       8.4,
-       -70.9
-      ],
-      [
-       9.4,
-       -70.1
-      ],
-      [
-       10.3,
-       -69.1
-      ]
-     ],
-     "amount": 2,
-     "falloff": 5,
-     "roughness": 0,
-     "crown": 1.5,
-     "seed": 1
-    }
-   ]
-  }
- }
+ "modifiers": [
+  {"id": "team-lagoon-floor", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-49, -104], [49, -104], [49, 1], [-49, 1]]}], "mirror": true}, "top": 7},
+  {"id": "team-hotel-cay", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[29, -64], [24.1, -57.5], [18.7, -52.2], [13.6, -47.2], [6.8, -43.2], [-1.5, -41.4], [-10, -40.1], [-19.5, -38.6], [-30, -39.3], [-37.5, -44.3], [-39.4, -51.9], [-39.1, -58.4], [-41, -64], [-43.5, -70.4], [-42, -77.2], [-35.9, -82.5], [-28.2, -86.5], [-19.6, -89.7], [-10, -90.1], [-1.4, -86.9], [5, -82.6], [12, -79.7], [21.2, -76.9], [28.5, -71.4]]}], "mirror": true}, "top": 12},
+  {"id": "team-spawn-cay", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[11.3, -95], [11, -92.1], [9.8, -89.3], [8, -87], [5.7, -85.1], [3, -83.6], [0, -83], [-3.1, -83.6], [-5.7, -85.2], [-7.8, -87.2], [-9.7, -89.4], [-11.1, -92], [-11.7, -95], [-11.2, -98], [-10.1, -100.8], [-8.3, -103.3], [-5.8, -105.1], [-2.9, -105.9], [0, -106], [2.9, -105.8], [5.8, -105.1], [8.5, -103.5], [10.2, -100.9], [11.1, -98]]}], "mirror": true}, "top": 12},
+  {"id": "team-neck", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-13, -91.1], [-13.1, -90], [-13.2, -88.4], [-13.3, -86.6], [-13.5, -84.9], [-13.7, -83.3], [-13.8, -82.1], [-14, -81.2], [-14.3, -80], [-14.6, -78.8], [-15, -77.5], [-15.3, -76.3], [-15.5, -75.4], [9.5, -68.6], [9.8, -69.4], [10.1, -70.5], [10.5, -72], [11, -73.8], [11.4, -75.7], [11.8, -77.9], [12.1, -80.1], [12.4, -82.2], [12.6, -84.4], [12.7, -86.3], [12.9, -87.8], [13, -88.9]]}], "mirror": true}, "top": 12},
+  {"id": "team-palm-cay", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[56, -70], [57.5, -65.4], [55.9, -60.8], [50.9, -58.3], [45.5, -57.6], [41.3, -56.6], [37, -54.8], [31.9, -54.1], [27.1, -55.5], [23.1, -58.3], [19.5, -61.5], [17.3, -65.6], [18, -70], [20.8, -73.7], [23, -76.8], [24.1, -80.9], [26.5, -85.3], [31.4, -87.5], [37, -86.8], [41.8, -85], [46.1, -83.2], [49.9, -80.9], [52.4, -77.5], [54, -73.8]]}], "mirror": true}, "top": 12},
+  {"id": "team-spit", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-8.3, -40.6], [-7.2, -39.5], [-5.6, -38.1], [-4.1, -36.7], [-2.9, -35.4], [-2.4, -34.7], [-2.6, -35.3], [-2.8, -36.6], [-2.8, -37.1], [-2.9, -36.9], [-3.3, -36.1], [-3.9, -35], [-4.5, -34], [-4.8, -33.6], [-5.5, -32.9], [-6.9, -31.7], [-8.8, -29.9], [-10.9, -27.3], [-12.7, -23.2], [-13, -18.7], [-12.3, -15.2], [-11.2, -12.8], [-10.4, -11], [-9.8, -9.8], [-9.5, -9.2], [-9.3, -8.2], [-8.9, -6.8], [-8.6, -5.3], [-8.2, -4], [-8, -2.8], [-7.8, -1.9], [9.8, -6.1], [9.6, -6.9], [9.3, -8.1], [8.9, -9.5], [8.5, -11.2], [8.1, -12.8], [7.5, -14.8], [6.7, -17.1], [5.8, -18.9], [5.1, -20.2], [4.8, -20.9], [4.9, -20.4], [4.7, -18.8], [4.2, -17.5], [4.3, -17.5], [5.2, -18.3], [6.7, -19.7], [8.7, -21.6], [10.5, -24], [11.6, -25.9], [12.7, -27.7], [13.8, -30], [14.7, -32.8], [15.2, -36.4], [14.6, -40.7], [12.8, -44.5], [10.6, -47.3], [8.5, -49.5], [6.6, -51.3], [5.2, -52.6], [4.3, -53.4]]}], "mirror": true}, "top": 12},
+  {"id": "team-bar-cay", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[16.2, -1], [14.6, 1.6], [12.1, 3.6], [9.8, 5.5], [7.3, 7.5], [4, 8.9], [0, 9.2], [-4, 8.9], [-7.8, 8], [-11, 6.4], [-12.8, 3.9], [-13.3, 1.4], [-13.8, -1], [-14.4, -3.6], [-13.9, -6.4], [-11.4, -8.6], [-7.7, -9.8], [-3.8, -10.5], [0, -10.8], [3.8, -10.4], [7.2, -9.3], [10.2, -7.8], [13.2, -6.1], [15.7, -3.8]]}], "mirror": true}, "top": 12},
+  {"id": "team-east-reef", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[24.6, -54.6], [25.2, -52.9], [26.1, -50.7], [27, -48.5], [27.6, -46.4], [28, -45], [28, -44.6], [28, -44.5], [27.6, -43.6], [26.9, -42.2], [25.7, -40.3], [24.4, -38], [23, -35.5], [21.9, -33.1], [21, -31], [20.1, -29.1], [19.3, -27.4], [18.5, -25.9], [17.7, -24.6], [16.7, -23.2], [15.6, -21.7], [14.3, -20.3], [13.1, -19], [11.8, -17.7], [10.7, -16.7], [9.6, -15.9], [8.2, -15], [6.6, -14.1], [4.9, -13.2], [3.4, -12.4], [2.2, -11.8], [11.8, 5.8], [12.8, 5.2], [14.3, 4.4], [16.3, 3.4], [18.6, 2.1], [21, 0.5], [23.3, -1.3], [25.4, -3.1], [27.3, -5], [29.2, -6.9], [31, -9], [32.7, -11.1], [34.3, -13.4], [35.8, -15.8], [37.1, -18.3], [38.2, -20.6], [39.2, -22.7], [40.1, -24.8], [41, -26.5], [41.8, -28.2], [43, -30.2], [44.4, -32.6], [45.9, -35.5], [47.2, -39], [48, -43.4], [47.8, -47.9], [46.9, -51.8], [45.8, -55.2], [44.7, -58], [43.9, -60], [43.4, -61.4]]}], "mirror": true}, "top": 10},
+  {"id": "team-lifeguard-bar", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[17.5, -33], [17.6, -31.2], [16.9, -29.6], [15.6, -28.4], [14.2, -27.4], [12.7, -26.8], [11, -26.6], [9.4, -27], [7.9, -27.6], [6.3, -28.3], [4.9, -29.5], [4.3, -31.2], [4.5, -33], [5.1, -34.6], [5.7, -36.1], [6.5, -37.5], [7.7, -38.7], [9.3, -39.3], [11, -39.6], [12.8, -39.6], [14.4, -38.8], [15.5, -37.5], [16.2, -36], [16.9, -34.6]]}], "mirror": true}, "top": 12},
+  {"id": "team-reef-cay", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[37.8, -27], [36.8, -24.9], [35.7, -23.1], [34.3, -21.4], [32.2, -20.5], [30.1, -20.1], [28, -19.5], [25.5, -18.7], [22.8, -19], [21, -20.8], [20.5, -23.2], [20.4, -25.2], [19.8, -27], [19.4, -29], [20.1, -31.1], [21.5, -32.8], [23.2, -34.3], [25.4, -35.5], [28, -35.5], [30.2, -34.2], [31.8, -32.8], [33.7, -32.1], [36.1, -31.2], [37.8, -29.3]]}], "mirror": true}, "top": 12},
+  {"id": "team-reef-islet", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[27.9, -13], [27.6, -11.5], [26.6, -10.2], [25.4, -9.2], [24.4, -8], [23, -6.7], [21, -6], [19, -6.8], [17.7, -8.1], [16.6, -9.3], [15.4, -10.2], [14.3, -11.5], [13.9, -13], [14.1, -14.6], [14.5, -16.2], [15.5, -17.7], [17.4, -18.4], [19.4, -18.3], [21, -18], [22.7, -18.3], [24.7, -18.5], [26.5, -17.8], [27.5, -16.2], [27.8, -14.6]]}], "mirror": true}, "top": 12},
+  {"id": "team-tern-i", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-28.4, -40], [-28.5, -37.8], [-28.6, -35.3], [-29.9, -33], [-32.3, -31.5], [-35, -30.4], [-38, -29.8], [-41, -30.3], [-43.2, -32.2], [-44.6, -34.3], [-46.4, -35.8], [-48.9, -37.5], [-50.4, -40], [-49.8, -42.7], [-47.7, -44.8], [-45.5, -46.5], [-43.3, -47.9], [-40.7, -48.8], [-38, -48.8], [-35.3, -48.6], [-32.2, -48.6], [-29.1, -47.7], [-27.3, -45.3], [-27.6, -42.4]]}], "mirror": true}, "top": 12},
+  {"id": "team-tern-ii", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-20.5, -23], [-20.5, -20.6], [-21.6, -18.4], [-23.2, -16.3], [-25.3, -14.5], [-28.2, -13.9], [-31, -14.6], [-33.3, -15.7], [-35.7, -16], [-38.8, -16.3], [-41.3, -17.9], [-42.1, -20.5], [-41.5, -23], [-40.8, -25.2], [-39.8, -27.4], [-38, -29], [-35.8, -30.1], [-33.6, -31.3], [-31, -32.6], [-27.9, -33], [-25.2, -31.6], [-23.9, -29.1], [-23.1, -26.9], [-21.8, -25.1]]}], "mirror": true}, "top": 12},
+  {"id": "team-tern-iii", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-9.7, -8], [-9.7, -5.9], [-10.6, -3.9], [-12.7, -2.5], [-15.5, -2.1], [-17.8, -1.9], [-20, -1], [-22.8, -0.2], [-25.7, -0.6], [-27.6, -2.3], [-28.6, -4.3], [-29.4, -6.1], [-29.7, -8], [-29.1, -9.8], [-27.9, -11.4], [-26.9, -13.1], [-25.5, -15.1], [-23, -16.4], [-20, -16], [-17.6, -14.7], [-15.7, -13.6], [-13.4, -12.9], [-11.3, -11.8], [-10, -10]]}], "mirror": true}, "top": 12},
+  {"id": "team-garden-hill", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[10.6, -68], [9.9, -67], [8.5, -66.3], [7.5, -65.7], [6.8, -64.7], [5.7, -63.7], [4, -63.4], [2.3, -63.9], [1.1, -64.6], [-0.1, -65.3], [-1, -66.1], [-1.3, -67.1], [-1.4, -68], [-1.7, -69], [-1.9, -70.3], [-1, -71.3], [0.8, -71.6], [2.6, -71.4], [4, -71.4], [5.5, -71.6], [7.1, -71.5], [8.4, -70.9], [9.4, -70.1], [10.3, -69.1]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 1}
+ ],
+ "things": [
+  {"id": "halcyon-hotel", "kind": "schematic"},
+  {"id": "driftwood-bar", "kind": "schematic"},
+  {"id": "lifeguard-tower", "kind": "schematic"},
+  {"id": "pool-deck", "kind": "schematic"},
+  {"id": "beach-cabanas", "kind": "schematic"},
+  {"id": "palm-walk", "kind": "schematic"},
+  {"id": "sunset-pier", "kind": "schematic"}
+ ]
 }

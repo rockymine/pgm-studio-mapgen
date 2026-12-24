@@ -12,8 +12,6 @@
    "id": "ground",
    "name": "Ground",
    "base_y": 0,
-   "kind": null,
-   "part_of": null,
    "seat": null,
    "layout": {
     "shapes": [
@@ -136,7 +134,6 @@
       "stroke_seed": null,
       "height_mode": null,
       "skirt": null,
-      "relief_scope": "follow",
       "height": 14,
       "anchor_heights": null,
       "floor": null,
@@ -537,7 +534,7 @@
    "foundation": {
     "plate": {
      "stack": {
-      "ending": "repeat",
+      "ending": "hold",
       "bands": [
        {
         "thickness": 1,
@@ -598,7 +595,7 @@
    },
    "wall": {
     "stack": {
-     "ending": "repeat",
+     "ending": "hold",
      "bands": [
       {
        "thickness": 1,
@@ -639,7 +636,7 @@
      "deck": null,
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 2,
@@ -706,7 +703,7 @@
      "fillBlock": 126,
      "fillData": 1
     },
-    "width": 2,
+    "width": null,
     "height": 3
    }
   }
@@ -3190,7 +3187,7 @@
      "foundation": {
       "plate": {
        "stack": {
-        "ending": "repeat",
+        "ending": "hold",
         "bands": [
          {
           "thickness": 1,
@@ -3251,7 +3248,7 @@
      },
      "wall": {
       "stack": {
-       "ending": "repeat",
+       "ending": "hold",
        "bands": [
         {
          "thickness": 1,
@@ -3292,7 +3289,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 2,
@@ -3351,7 +3348,7 @@
        "deck": null,
        "wall": {
         "stack": {
-         "ending": "repeat",
+         "ending": "hold",
          "bands": [
           {
            "thickness": 3,
@@ -3403,7 +3400,7 @@
        "fillBlock": 126,
        "fillData": 1
       },
-      "width": 2,
+      "width": null,
       "height": 3
      }
     }
@@ -3958,130 +3955,14 @@
   "id": 12
  },
  "biomeSource": null,
- "relief": {
-  "team": {
-   "base": 14,
-   "reach": 30,
-   "step": 1,
-   "landform": "rolling",
-   "grain": {
-    "amplitude": 1,
-    "scale": 15,
-    "seed": 4
-   },
-   "marks": [
-    {
-     "id": "apron",
-     "kind": "area",
-     "h": 14,
-     "ring": [
-      [
-       -40,
-       18
-      ],
-      [
-       40,
-       18
-      ],
-      [
-       40,
-       30
-      ],
-      [
-       -40,
-       30
-      ]
-     ]
-    },
-    {
-     "id": "shelf",
-     "kind": "area",
-     "h": 20,
-     "ring": [
-      [
-       -30,
-       46
-      ],
-      [
-       20,
-       46
-      ],
-      [
-       20,
-       66
-      ],
-      [
-       -30,
-       66
-      ]
-     ],
-     "bevel": 5
-    },
-    {
-     "id": "crag",
-     "kind": "point",
-     "at": [
-      -30,
-      78
-     ],
-     "r": 5,
-     "h": 34
-    },
-    {
-     "id": "brow",
-     "kind": "point",
-     "at": [
-      -34,
-      38
-     ],
-     "r": 4,
-     "h": 26
-    },
-    {
-     "id": "rigg",
-     "kind": "point",
-     "at": [
-      30,
-      44
-     ],
-     "r": 4,
-     "h": 24
-    },
-    {
-     "id": "slack",
-     "kind": "point",
-     "at": [
-      26,
-      74
-     ],
-     "r": 5,
-     "h": 18
-    },
-    {
-     "id": "bield-floor",
-     "kind": "area",
-     "h": 18,
-     "ring": [
-      [
-       -18,
-       92
-      ],
-      [
-       18,
-       92
-      ],
-      [
-       18,
-       110
-      ],
-      [
-       -18,
-       110
-      ]
-     ]
-    }
-   ],
-   "pushes": []
-  }
- }
+ "modifiers": [
+  {"id": "team-apron", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-40, 18], [40, 18], [40, 30], [-40, 30]]}], "mirror": true}, "top": 14},
+  {"id": "team-shelf", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-30, 46], [20, 46], [20, 66], [-30, 66]]}], "mirror": true}, "top": 20},
+  {"id": "team-crag", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-30, 78], "rx": 5, "rz": 5}], "mirror": true}, "top": 34},
+  {"id": "team-brow", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-34, 38], "rx": 4, "rz": 4}], "mirror": true}, "top": 26},
+  {"id": "team-rigg", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [30, 44], "rx": 4, "rz": 4}], "mirror": true}, "top": 24},
+  {"id": "team-slack", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [26, 74], "rx": 5, "rz": 5}], "mirror": true}, "top": 18},
+  {"id": "team-bield-floor", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-18, 92], [18, 92], [18, 110], [-18, 110]]}], "mirror": true}, "top": 18},
+  {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 1}], "seed": 4}
+ ]
 }
