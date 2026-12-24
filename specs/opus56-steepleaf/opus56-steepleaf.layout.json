@@ -1,0 +1,1743 @@
+{
+ "setup": {
+  "bbox": {
+   "min_x": -80,
+   "max_x": 80,
+   "min_z": -130,
+   "max_z": 130
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -36,
+        -10
+       ],
+       [
+        -42,
+        -16
+       ],
+       [
+        -46,
+        -20
+       ],
+       [
+        -47,
+        -24
+       ],
+       [
+        -52,
+        -29
+       ],
+       [
+        -52,
+        -34
+       ],
+       [
+        -54,
+        -39
+       ],
+       [
+        -51,
+        -44
+       ],
+       [
+        -51,
+        -49
+       ],
+       [
+        -53,
+        -54
+       ],
+       [
+        -52,
+        -59
+       ],
+       [
+        -49,
+        -64
+       ],
+       [
+        -46,
+        -68
+       ],
+       [
+        -45,
+        -72
+       ],
+       [
+        -41,
+        -77
+       ],
+       [
+        -40,
+        -82
+       ],
+       [
+        -39,
+        -86
+       ],
+       [
+        -37,
+        -90
+       ],
+       [
+        -36,
+        -94
+       ],
+       [
+        -30,
+        -98
+       ],
+       [
+        -23,
+        -105
+       ],
+       [
+        -14,
+        -110
+       ],
+       [
+        -5,
+        -113
+       ],
+       [
+        8,
+        -111
+       ],
+       [
+        17,
+        -105
+       ],
+       [
+        30,
+        -98
+       ],
+       [
+        36,
+        -91
+       ],
+       [
+        35,
+        -86
+       ],
+       [
+        38,
+        -82
+       ],
+       [
+        39,
+        -77
+       ],
+       [
+        38,
+        -72
+       ],
+       [
+        38,
+        -67
+       ],
+       [
+        43,
+        -62
+       ],
+       [
+        42,
+        -57
+       ],
+       [
+        45,
+        -52
+       ],
+       [
+        44,
+        -48
+       ],
+       [
+        47,
+        -43
+       ],
+       [
+        50,
+        -38
+       ],
+       [
+        49,
+        -32
+       ],
+       [
+        47,
+        -28
+       ],
+       [
+        46,
+        -24
+       ],
+       [
+        45,
+        -20
+       ],
+       [
+        41,
+        -15
+       ],
+       [
+        36,
+        -10
+       ]
+      ],
+      "floor": 0,
+      "height": 24
+     },
+     {
+      "id": "ledge",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -46,
+        -70
+       ],
+       [
+        -39,
+        -69
+       ],
+       [
+        -31,
+        -67
+       ],
+       [
+        -21,
+        -70
+       ],
+       [
+        -14,
+        -68
+       ],
+       [
+        -10,
+        -64
+       ],
+       [
+        2,
+        -64
+       ],
+       [
+        4,
+        -65
+       ],
+       [
+        5,
+        -55
+       ],
+       [
+        11,
+        -46
+       ],
+       [
+        32,
+        -44
+       ],
+       [
+        38,
+        -48
+       ],
+       [
+        45,
+        -49
+       ],
+       [
+        45,
+        -52
+       ],
+       [
+        42,
+        -57
+       ],
+       [
+        43,
+        -62
+       ],
+       [
+        38,
+        -67
+       ],
+       [
+        38,
+        -72
+       ],
+       [
+        39,
+        -77
+       ],
+       [
+        38,
+        -82
+       ],
+       [
+        35,
+        -86
+       ],
+       [
+        36,
+        -91
+       ],
+       [
+        30,
+        -98
+       ],
+       [
+        17,
+        -105
+       ],
+       [
+        8,
+        -111
+       ],
+       [
+        -5,
+        -113
+       ],
+       [
+        -14,
+        -110
+       ],
+       [
+        -23,
+        -105
+       ],
+       [
+        -30,
+        -98
+       ],
+       [
+        -36,
+        -94
+       ],
+       [
+        -37,
+        -90
+       ],
+       [
+        -39,
+        -86
+       ],
+       [
+        -40,
+        -82
+       ],
+       [
+        -41,
+        -77
+       ],
+       [
+        -45,
+        -72
+       ]
+      ],
+      "floor": 0,
+      "height": 26,
+      "theme": "terrace"
+     },
+     {
+      "id": "bench",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -45,
+        -74
+       ],
+       [
+        -39,
+        -73
+       ],
+       [
+        -31,
+        -71
+       ],
+       [
+        -22,
+        -74
+       ],
+       [
+        -14,
+        -72
+       ],
+       [
+        -10,
+        -68
+       ],
+       [
+        2,
+        -68
+       ],
+       [
+        7,
+        -66
+       ],
+       [
+        9,
+        -55
+       ],
+       [
+        14,
+        -49
+       ],
+       [
+        31,
+        -48
+       ],
+       [
+        36,
+        -52
+       ],
+       [
+        44,
+        -53
+       ],
+       [
+        42,
+        -57
+       ],
+       [
+        43,
+        -62
+       ],
+       [
+        38,
+        -67
+       ],
+       [
+        38,
+        -72
+       ],
+       [
+        39,
+        -77
+       ],
+       [
+        38,
+        -82
+       ],
+       [
+        35,
+        -86
+       ],
+       [
+        36,
+        -91
+       ],
+       [
+        30,
+        -98
+       ],
+       [
+        17,
+        -105
+       ],
+       [
+        8,
+        -111
+       ],
+       [
+        -5,
+        -113
+       ],
+       [
+        -14,
+        -110
+       ],
+       [
+        -23,
+        -105
+       ],
+       [
+        -30,
+        -98
+       ],
+       [
+        -36,
+        -94
+       ],
+       [
+        -37,
+        -90
+       ],
+       [
+        -39,
+        -86
+       ],
+       [
+        -40,
+        -82
+       ],
+       [
+        -41,
+        -77
+       ]
+      ],
+      "floor": 0,
+      "height": 28,
+      "theme": "upland"
+     },
+     {
+      "id": "bench-kerb",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 28,
+      "theme": "terrace",
+      "vertices": [
+       [
+        -39,
+        -73
+       ],
+       [
+        -31,
+        -71
+       ],
+       [
+        -22,
+        -74
+       ],
+       [
+        -14,
+        -72
+       ],
+       [
+        -10,
+        -68
+       ],
+       [
+        2,
+        -68
+       ],
+       [
+        7,
+        -66
+       ],
+       [
+        9,
+        -55
+       ],
+       [
+        14,
+        -49
+       ],
+       [
+        31,
+        -48
+       ],
+       [
+        36,
+        -52
+       ],
+       [
+        38,
+        -55
+       ],
+       [
+        33,
+        -51
+       ],
+       [
+        16,
+        -52
+       ],
+       [
+        11,
+        -58
+       ],
+       [
+        9,
+        -69
+       ],
+       [
+        4,
+        -71
+       ],
+       [
+        -8,
+        -71
+       ],
+       [
+        -12,
+        -75
+       ],
+       [
+        -20,
+        -77
+       ],
+       [
+        -29,
+        -74
+       ],
+       [
+        -37,
+        -76
+       ]
+      ]
+     },
+     {
+      "id": "tea-1",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -47,
+        -24
+       ],
+       [
+        -42,
+        -24
+       ],
+       [
+        -39,
+        -30
+       ],
+       [
+        -35,
+        -36
+       ],
+       [
+        -32,
+        -42
+       ],
+       [
+        -31,
+        -48
+       ],
+       [
+        -33,
+        -54
+       ],
+       [
+        -38,
+        -60
+       ],
+       [
+        -43,
+        -65
+       ],
+       [
+        -48,
+        -65
+       ],
+       [
+        -49,
+        -64
+       ],
+       [
+        -52,
+        -59
+       ],
+       [
+        -53,
+        -54
+       ],
+       [
+        -51,
+        -49
+       ],
+       [
+        -51,
+        -44
+       ],
+       [
+        -54,
+        -39
+       ],
+       [
+        -52,
+        -34
+       ],
+       [
+        -52,
+        -29
+       ]
+      ],
+      "floor": 0,
+      "height": 26,
+      "height_mode": "level",
+      "skirt": 0,
+      "theme": "terrace"
+     },
+     {
+      "id": "tea-2",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -52,
+        -30
+       ],
+       [
+        -44,
+        -30
+       ],
+       [
+        -40,
+        -36
+       ],
+       [
+        -36,
+        -42
+       ],
+       [
+        -35,
+        -48
+       ],
+       [
+        -37,
+        -54
+       ],
+       [
+        -42,
+        -60
+       ],
+       [
+        -51,
+        -60
+       ],
+       [
+        -52,
+        -59
+       ],
+       [
+        -53,
+        -54
+       ],
+       [
+        -51,
+        -49
+       ],
+       [
+        -51,
+        -44
+       ],
+       [
+        -54,
+        -39
+       ],
+       [
+        -52,
+        -34
+       ]
+      ],
+      "floor": 0,
+      "height": 28,
+      "height_mode": "level",
+      "skirt": 0,
+      "theme": "terrace"
+     },
+     {
+      "id": "tea-3",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -53,
+        -36
+       ],
+       [
+        -45,
+        -36
+       ],
+       [
+        -40,
+        -42
+       ],
+       [
+        -40,
+        -48
+       ],
+       [
+        -41,
+        -54
+       ],
+       [
+        -46,
+        -60
+       ],
+       [
+        -51,
+        -60
+       ],
+       [
+        -52,
+        -59
+       ],
+       [
+        -53,
+        -54
+       ],
+       [
+        -51,
+        -49
+       ],
+       [
+        -51,
+        -44
+       ],
+       [
+        -54,
+        -39
+       ]
+      ],
+      "floor": 0,
+      "height": 30,
+      "height_mode": "level",
+      "skirt": 0,
+      "theme": "terrace"
+     },
+     {
+      "id": "tea-4",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -53,
+        -36
+       ],
+       [
+        -49,
+        -36
+       ],
+       [
+        -43,
+        -42
+       ],
+       [
+        -42,
+        -48
+       ],
+       [
+        -46,
+        -54
+       ],
+       [
+        -53,
+        -54
+       ],
+       [
+        -51,
+        -49
+       ],
+       [
+        -51,
+        -44
+       ],
+       [
+        -54,
+        -39
+       ]
+      ],
+      "floor": 0,
+      "height": 32,
+      "height_mode": "level",
+      "skirt": 0,
+      "theme": "terrace"
+     },
+     {
+      "id": "main-stair",
+      "type": "polygon",
+      "operation": "add",
+      "override": true,
+      "vertices": [
+       [
+        -1,
+        -59
+       ],
+       [
+        -7,
+        -59
+       ],
+       [
+        -7,
+        -69
+       ],
+       [
+        -1,
+        -69
+       ]
+      ],
+      "floor": 0,
+      "height": 28,
+      "anchor_heights": [
+       24,
+       24,
+       28,
+       28
+      ],
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 2
+      }
+     },
+     {
+      "id": "court-stair",
+      "type": "polygon",
+      "operation": "add",
+      "override": true,
+      "vertices": [
+       [
+        25,
+        -40
+       ],
+       [
+        19,
+        -40
+       ],
+       [
+        19,
+        -50
+       ],
+       [
+        25,
+        -50
+       ]
+      ],
+      "floor": 0,
+      "height": 28,
+      "anchor_heights": [
+       24,
+       24,
+       28,
+       28
+      ],
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 2
+      }
+     },
+     {
+      "id": "west-stair",
+      "type": "polygon",
+      "operation": "add",
+      "override": true,
+      "vertices": [
+       [
+        -36,
+        -60
+       ],
+       [
+        -30,
+        -60
+       ],
+       [
+        -30,
+        -73
+       ],
+       [
+        -36,
+        -73
+       ]
+      ],
+      "floor": 0,
+      "height": 28,
+      "anchor_heights": [
+       24,
+       24,
+       28,
+       28
+      ],
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 2
+      }
+     },
+     {
+      "id": "pickers-stair",
+      "type": "polygon",
+      "operation": "add",
+      "override": true,
+      "vertices": [
+       [
+        -28,
+        -46
+       ],
+       [
+        -28,
+        -42
+       ],
+       [
+        -44,
+        -42
+       ],
+       [
+        -44,
+        -46
+       ]
+      ],
+      "floor": 0,
+      "height": 32,
+      "anchor_heights": [
+       24,
+       24,
+       32,
+       32
+      ],
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 2
+      }
+     },
+     {
+      "id": "withering-floor",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -28,
+        -56
+       ],
+       [
+        -25,
+        -59
+       ],
+       [
+        -18,
+        -59
+       ],
+       [
+        -15,
+        -56
+       ],
+       [
+        -15,
+        -49
+       ],
+       [
+        -18,
+        -46
+       ],
+       [
+        -25,
+        -46
+       ],
+       [
+        -28,
+        -49
+       ]
+      ],
+      "floor": 0,
+      "height": 24,
+      "height_mode": "level",
+      "skirt": 0,
+      "theme": "court"
+     },
+     {
+      "id": "firing-floor",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        16,
+        -64
+       ],
+       [
+        19,
+        -67
+       ],
+       [
+        26,
+        -67
+       ],
+       [
+        29,
+        -64
+       ],
+       [
+        29,
+        -57
+       ],
+       [
+        26,
+        -54
+       ],
+       [
+        19,
+        -54
+       ],
+       [
+        16,
+        -57
+       ]
+      ],
+      "floor": 0,
+      "height": 28,
+      "height_mode": "level",
+      "skirt": 0,
+      "theme": "court"
+     },
+     {
+      "id": "tea-row-1a",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -45,
+        -24
+       ],
+       [
+        -42,
+        -30
+       ],
+       [
+        -38,
+        -36
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "tea-row-1b",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -34,
+        -48
+       ],
+       [
+        -36,
+        -54
+       ],
+       [
+        -41,
+        -60
+       ],
+       [
+        -46,
+        -65
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "tea-row-2a",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -47,
+        -30
+       ],
+       [
+        -43,
+        -36
+       ],
+       [
+        -39,
+        -39
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "tea-row-2b",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -38,
+        -48
+       ],
+       [
+        -40,
+        -54
+       ],
+       [
+        -45,
+        -60
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "tea-row-3a",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -48,
+        -36
+       ],
+       [
+        -43,
+        -39
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "tea-row-3b",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -43,
+        -48
+       ],
+       [
+        -44,
+        -54
+       ],
+       [
+        -49,
+        -60
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "tea-row-4b",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -45,
+        -48
+       ],
+       [
+        -49,
+        -54
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "nursery-1",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -35,
+        -87
+       ],
+       [
+        -24,
+        -87
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "nursery-2",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -35,
+        -83
+       ],
+       [
+        -24,
+        -83
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "nursery-3",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -35,
+        -79
+       ],
+       [
+        -24,
+        -79
+       ]
+      ],
+      "radius": 1,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "ledge-tea-1",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        -28,
+        -70
+       ],
+       [
+        -22,
+        -72
+       ],
+       [
+        -15,
+        -70
+       ]
+      ],
+      "radius": 0.5,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "ledge-tea-2",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        4,
+        -67
+       ],
+       [
+        6,
+        -64
+       ],
+       [
+        7,
+        -55
+       ],
+       [
+        11,
+        -49
+       ],
+       [
+        17,
+        -47
+       ]
+      ],
+      "radius": 0.5,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "ledge-tea-3",
+      "type": "polyline",
+      "operation": "add",
+      "vertices": [
+       [
+        27,
+        -46
+       ],
+       [
+        32,
+        -46
+       ],
+       [
+        37,
+        -50
+       ],
+       [
+        42,
+        -51
+       ]
+      ],
+      "radius": 0.5,
+      "floor": 0,
+      "height": 1,
+      "height_mode": "drape",
+      "material": {
+       "kind": "solid",
+       "id": 18,
+       "data": 4
+      },
+      "keepClear": true
+     },
+     {
+      "id": "lamp-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -58,
+      "max_x": -8,
+      "max_z": -57,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 0,
+      "min_z": -58,
+      "max_x": 1,
+      "max_z": -57,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 17,
+      "min_z": -39,
+      "max_x": 18,
+      "max_z": -38,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 26,
+      "min_z": -39,
+      "max_x": 27,
+      "max_z": -38,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -38,
+      "min_z": -59,
+      "max_x": -37,
+      "max_z": -58,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": -59,
+      "max_x": -28,
+      "max_z": -58,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -26,
+      "min_z": -12,
+      "max_x": -25,
+      "max_z": -11,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -18,
+      "min_z": -12,
+      "max_x": -17,
+      "max_z": -11,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 13,
+      "min_z": -12,
+      "max_x": 14,
+      "max_z": -11,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     },
+     {
+      "id": "lamp-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 21,
+      "min_z": -12,
+      "max_x": 22,
+      "max_z": -11,
+      "floor": 0,
+      "height": 3,
+      "height_mode": "drape",
+      "keepClear": true,
+      "material": {
+       "kind": "teamTint",
+       "blockId": 159,
+       "neutral": {
+        "kind": "solid",
+        "id": 159,
+        "data": 0
+       }
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "north",
+      "name": "North",
+      "mirrors": true,
+      "shapeIds": [
+       "land",
+       "ledge",
+       "bench",
+       "bench-kerb",
+       "tea-1",
+       "tea-2",
+       "tea-3",
+       "tea-4",
+       "main-stair",
+       "court-stair",
+       "west-stair",
+       "pickers-stair",
+       "withering-floor",
+       "firing-floor",
+       "tea-row-1a",
+       "tea-row-1b",
+       "tea-row-2a",
+       "tea-row-2b",
+       "tea-row-3a",
+       "tea-row-3b",
+       "tea-row-4b",
+       "nursery-1",
+       "nursery-2",
+       "nursery-3",
+       "ledge-tea-1",
+       "ledge-tea-2",
+       "ledge-tea-3",
+       "lamp-1",
+       "lamp-2",
+       "lamp-3",
+       "lamp-4",
+       "lamp-5",
+       "lamp-6",
+       "lamp-7",
+       "lamp-8",
+       "lamp-9",
+       "lamp-10"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

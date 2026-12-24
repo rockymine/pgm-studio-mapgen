@@ -1125,6 +1125,14 @@ Built on a session's own studio, main `3e0917de`, from the skills alone and with
 |---|---|---|---|
 | `opus56-tenterdown` | ctw | Opus 5.6 | two dyers' villages on a chalk down over a void strait, half turned: a chalk pit open to the void before each spawn sends every way round it, west through frames of drying cloth and over a leat, east under a great oak; a wool in each outer corner behind a bedrock wall; a two-floor drying loft on a stack in the middle; a chalk ram on the hill behind the spawn. 84 props, none declined. Complaints left: `ground off ways` (14.8 %, at most 12: the hill), `house floor hidden` on the four wool rooms, which stand flush with the void, and `observer decorated` |
 
+## Steepleaf (24 Dec), Opus 5.6
+
+Built on a session's own studio, main `d5bdbcf0`, from the skills alone and with theme and layout left to the run.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-steepleaf` | dtm | Opus 5.6 | two halves of a rock tea valley on banded red cliffs, half turned, 20 blocks of void between them: a forward monument on a paved court under four tea terraces, a back one on a bench four blocks higher behind a bamboo wood, a pond with an arched bridge on the way between, a lookout pagoda on the front flank. Pagoda, bridge, gate, shelter, racks and bamboo are stated recipes. 84 props, none declined. Complaints left: `ground off ways` (24 % by one reading, 27 % by the other, at most 12: terraces, crags and the ground behind the houses) and `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
