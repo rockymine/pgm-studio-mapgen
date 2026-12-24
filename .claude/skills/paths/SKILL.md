@@ -13,7 +13,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **Every walk the players make has a path**: spawn to front, to the other side, to every wool room.
 - **A path wanders.** It need not follow the shortest walk: wind it, split it around a feature, cross water on a
   bridge, take it through a tunnel, fork it to a hut.
-- Ideas per place: a village street with side lanes, a ridge path, a causeway over marsh, stepping stones over a beck.
+- Ideas per place: a village street with side lanes, a ridge path, a causeway over marsh (stated as an object, since a road does not cross water), stepping stones over a beck.
 
 ## State it
 
