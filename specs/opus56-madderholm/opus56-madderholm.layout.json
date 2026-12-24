@@ -1,0 +1,6576 @@
+{
+ "setup": {
+  "bbox": {
+   "min_x": -80,
+   "max_x": 80,
+   "min_z": -90,
+   "max_z": 90
+  }
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -64,
+        0
+       ],
+       [
+        -64,
+        -12
+       ],
+       [
+        -59,
+        -18
+       ],
+       [
+        -60,
+        -26
+       ],
+       [
+        -65,
+        -32
+       ],
+       [
+        -64,
+        -39
+       ],
+       [
+        -57,
+        -45
+       ],
+       [
+        -49,
+        -52
+       ],
+       [
+        -40,
+        -57
+       ],
+       [
+        -29,
+        -61
+       ],
+       [
+        -17,
+        -68
+       ],
+       [
+        -4,
+        -75
+       ],
+       [
+        10,
+        -77
+       ],
+       [
+        22,
+        -73
+       ],
+       [
+        32,
+        -64
+       ],
+       [
+        42,
+        -59
+       ],
+       [
+        52,
+        -50
+       ],
+       [
+        60,
+        -42
+       ],
+       [
+        62,
+        -34
+       ],
+       [
+        58,
+        -27
+       ],
+       [
+        58,
+        -19
+       ],
+       [
+        64,
+        -13
+       ],
+       [
+        64,
+        0
+       ]
+      ],
+      "floor": 0,
+      "height": 14,
+      "theme": "savanna"
+     },
+     {
+      "id": "works-floor",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -29,
+        0
+       ],
+       [
+        -29,
+        -7
+       ],
+       [
+        -24,
+        -7
+       ],
+       [
+        -24,
+        -12
+       ],
+       [
+        -13,
+        -12
+       ],
+       [
+        -13,
+        -16
+       ],
+       [
+        0,
+        -16
+       ],
+       [
+        0,
+        -13
+       ],
+       [
+        15,
+        -13
+       ],
+       [
+        15,
+        -11
+       ],
+       [
+        23,
+        -11
+       ],
+       [
+        23,
+        -6
+       ],
+       [
+        29,
+        -6
+       ],
+       [
+        29,
+        0
+       ]
+      ],
+      "floor": 0,
+      "height": 14,
+      "theme": "works"
+     },
+     {
+      "id": "yard-floor",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -63,
+        -10
+       ],
+       [
+        -59,
+        -13
+       ],
+       [
+        -46,
+        -13
+       ],
+       [
+        -46,
+        -8
+       ],
+       [
+        -43,
+        -8
+       ],
+       [
+        -43,
+        8
+       ],
+       [
+        -46,
+        8
+       ],
+       [
+        -46,
+        13
+       ],
+       [
+        -59,
+        13
+       ],
+       [
+        -63,
+        10
+       ]
+      ],
+      "floor": 0,
+      "height": 14,
+      "theme": "works"
+     },
+     {
+      "id": "madder-field",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -47,
+        -50
+       ],
+       [
+        -36,
+        -53
+       ],
+       [
+        -34,
+        -44
+       ],
+       [
+        -44,
+        -41
+       ]
+      ],
+      "floor": 0,
+      "height": 14,
+      "theme": "field"
+     }
+    ],
+    "groups": [
+     {
+      "id": "land",
+      "name": "Land",
+      "mirrors": true,
+      "shapeIds": [
+       "land",
+       "works-floor",
+       "yard-floor",
+       "madder-field"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "entry",
+   "name": "Entry floors",
+   "base_y": 0,
+   "seat": "ground",
+   "layout": {
+    "shapes": [
+     {
+      "id": "entry-north",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -11,
+      "max_x": -3,
+      "max_z": -8,
+      "floor": 13,
+      "height": 1,
+      "keepClear": true,
+      "material": {
+       "kind": "cell",
+       "seed": 41,
+       "cellSize": 3,
+       "jitter": 1,
+       "warp": 1,
+       "palette": [
+        {
+         "kind": "solid",
+         "id": 5,
+         "data": 1
+        },
+        {
+         "kind": "solid",
+         "id": 5,
+         "data": 5
+        },
+        {
+         "kind": "solid",
+         "id": 5,
+         "data": 1
+        }
+       ],
+       "rise": 2
+      }
+     },
+     {
+      "id": "entry-west",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -13,
+      "min_z": 1,
+      "max_x": -10,
+      "max_z": 7,
+      "floor": 13,
+      "height": 1,
+      "keepClear": true,
+      "material": {
+       "kind": "cell",
+       "seed": 41,
+       "cellSize": 3,
+       "jitter": 1,
+       "warp": 1,
+       "palette": [
+        {
+         "kind": "solid",
+         "id": 5,
+         "data": 1
+        },
+        {
+         "kind": "solid",
+         "id": 5,
+         "data": 5
+        },
+        {
+         "kind": "solid",
+         "id": 5,
+         "data": 1
+        }
+       ],
+       "rise": 2
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "entry-doors",
+      "name": "entry",
+      "mirrors": true,
+      "shapeIds": [
+       "entry-north",
+       "entry-west"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "brick-bridge-0",
+   "name": "brick-bridge run 0",
+   "base_y": 0,
+   "thing": "brick-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "brick-bridge-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -31,
+      "max_x": -9,
+      "max_z": -30,
+      "floor": 7,
+      "height": 9,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -31,
+      "max_x": -2,
+      "max_z": -30,
+      "floor": 7,
+      "height": 9,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -19,
+      "max_x": -9,
+      "max_z": -18,
+      "floor": 7,
+      "height": 9,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -19,
+      "max_x": -2,
+      "max_z": -18,
+      "floor": 7,
+      "height": 9,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -31,
+      "max_x": -3,
+      "max_z": -29,
+      "floor": 7,
+      "height": 6,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -20,
+      "max_x": -3,
+      "max_z": -18,
+      "floor": 7,
+      "height": 6,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -30,
+      "max_x": -9,
+      "max_z": -29,
+      "floor": 7,
+      "height": 10,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -30,
+      "max_x": -2,
+      "max_z": -29,
+      "floor": 7,
+      "height": 10,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -20,
+      "max_x": -9,
+      "max_z": -19,
+      "floor": 7,
+      "height": 10,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -20,
+      "max_x": -2,
+      "max_z": -19,
+      "floor": 7,
+      "height": 10,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -34,
+      "max_x": -9,
+      "max_z": -31,
+      "floor": 13,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-11",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -34,
+      "max_x": -2,
+      "max_z": -31,
+      "floor": 13,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-12",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -18,
+      "max_x": -9,
+      "max_z": -15,
+      "floor": 13,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-13",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -18,
+      "max_x": -2,
+      "max_z": -15,
+      "floor": 13,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-14",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -29,
+      "max_x": -9,
+      "max_z": -27,
+      "floor": 13,
+      "height": 4,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-15",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -29,
+      "max_x": -2,
+      "max_z": -27,
+      "floor": 13,
+      "height": 4,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-16",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -22,
+      "max_x": -9,
+      "max_z": -20,
+      "floor": 13,
+      "height": 4,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-17",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -22,
+      "max_x": -2,
+      "max_z": -20,
+      "floor": 13,
+      "height": 4,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-18",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -34,
+      "max_x": -3,
+      "max_z": -32,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-19",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -17,
+      "max_x": -3,
+      "max_z": -15,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-20",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -32,
+      "max_x": -3,
+      "max_z": -31,
+      "floor": 13,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-21",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -29,
+      "max_x": -3,
+      "max_z": -28,
+      "floor": 13,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-22",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -21,
+      "max_x": -3,
+      "max_z": -20,
+      "floor": 13,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-23",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -18,
+      "max_x": -3,
+      "max_z": -17,
+      "floor": 13,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-24",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -28,
+      "max_x": -3,
+      "max_z": -27,
+      "floor": 13,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-25",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -22,
+      "max_x": -3,
+      "max_z": -21,
+      "floor": 13,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-26",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -27,
+      "max_x": -9,
+      "max_z": -22,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-27",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -27,
+      "max_x": -2,
+      "max_z": -22,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-28",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -27,
+      "max_x": -3,
+      "max_z": -22,
+      "floor": 14,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "brick-bridge-0-body",
+      "name": "brick-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "brick-bridge-0",
+       "brick-bridge-1",
+       "brick-bridge-2",
+       "brick-bridge-3",
+       "brick-bridge-4",
+       "brick-bridge-5",
+       "brick-bridge-6",
+       "brick-bridge-7",
+       "brick-bridge-8",
+       "brick-bridge-9",
+       "brick-bridge-10",
+       "brick-bridge-11",
+       "brick-bridge-12",
+       "brick-bridge-13",
+       "brick-bridge-14",
+       "brick-bridge-15",
+       "brick-bridge-16",
+       "brick-bridge-17",
+       "brick-bridge-18",
+       "brick-bridge-19",
+       "brick-bridge-20",
+       "brick-bridge-21",
+       "brick-bridge-22",
+       "brick-bridge-23",
+       "brick-bridge-24",
+       "brick-bridge-25",
+       "brick-bridge-26",
+       "brick-bridge-27",
+       "brick-bridge-28"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "brick-bridge-1",
+   "name": "brick-bridge run 1",
+   "base_y": 0,
+   "thing": "brick-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "brick-bridge-29",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -31,
+      "max_x": -3,
+      "max_z": -29,
+      "floor": 13,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-30",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -20,
+      "max_x": -3,
+      "max_z": -18,
+      "floor": 13,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-31",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -34,
+      "max_x": -3,
+      "max_z": -32,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 44,
+       "data": 1
+      }
+     },
+     {
+      "id": "brick-bridge-32",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -17,
+      "max_x": -3,
+      "max_z": -15,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 44,
+       "data": 1
+      }
+     },
+     {
+      "id": "brick-bridge-33",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -29,
+      "max_x": -3,
+      "max_z": -28,
+      "floor": 15,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 44,
+       "data": 1
+      }
+     },
+     {
+      "id": "brick-bridge-34",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -21,
+      "max_x": -3,
+      "max_z": -20,
+      "floor": 15,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 44,
+       "data": 1
+      }
+     },
+     {
+      "id": "brick-bridge-35",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -34,
+      "max_x": -9,
+      "max_z": -33,
+      "floor": 16,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-36",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -34,
+      "max_x": -2,
+      "max_z": -33,
+      "floor": 16,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-37",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -16,
+      "max_x": -9,
+      "max_z": -15,
+      "floor": 16,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-38",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -16,
+      "max_x": -2,
+      "max_z": -15,
+      "floor": 16,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-39",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -29,
+      "max_x": -9,
+      "max_z": -28,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-40",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -29,
+      "max_x": -2,
+      "max_z": -28,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-41",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -25,
+      "max_x": -9,
+      "max_z": -24,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-42",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -25,
+      "max_x": -2,
+      "max_z": -24,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-43",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -21,
+      "max_x": -9,
+      "max_z": -20,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     },
+     {
+      "id": "brick-bridge-44",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -21,
+      "max_x": -2,
+      "max_z": -20,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 24,
+       "data": 0
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "brick-bridge-1-body",
+      "name": "brick-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "brick-bridge-29",
+       "brick-bridge-30",
+       "brick-bridge-31",
+       "brick-bridge-32",
+       "brick-bridge-33",
+       "brick-bridge-34",
+       "brick-bridge-35",
+       "brick-bridge-36",
+       "brick-bridge-37",
+       "brick-bridge-38",
+       "brick-bridge-39",
+       "brick-bridge-40",
+       "brick-bridge-41",
+       "brick-bridge-42",
+       "brick-bridge-43",
+       "brick-bridge-44"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "brick-bridge-2",
+   "name": "brick-bridge run 2",
+   "base_y": 0,
+   "thing": "brick-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "brick-bridge-45",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -30,
+      "max_x": -3,
+      "max_z": -29,
+      "floor": 15,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 44,
+       "data": 1
+      }
+     },
+     {
+      "id": "brick-bridge-46",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -20,
+      "max_x": -3,
+      "max_z": -19,
+      "floor": 15,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 44,
+       "data": 1
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "brick-bridge-2-body",
+      "name": "brick-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "brick-bridge-45",
+       "brick-bridge-46"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "covered-bridge-0",
+   "name": "covered-bridge run 0",
+   "base_y": 0,
+   "thing": "covered-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "covered-bridge-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -4,
+      "max_x": -44,
+      "max_z": -3,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -41,
+      "min_z": -4,
+      "max_x": -40,
+      "max_z": -3,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -37,
+      "min_z": -4,
+      "max_x": -36,
+      "max_z": -3,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -33,
+      "min_z": -4,
+      "max_x": -32,
+      "max_z": -3,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": -4,
+      "max_x": -28,
+      "max_z": -3,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": 3,
+      "max_x": -44,
+      "max_z": 4,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -41,
+      "min_z": 3,
+      "max_x": -40,
+      "max_z": 4,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -37,
+      "min_z": 3,
+      "max_x": -36,
+      "max_z": 4,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -33,
+      "min_z": 3,
+      "max_x": -32,
+      "max_z": 4,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": 3,
+      "max_x": -28,
+      "max_z": 4,
+      "floor": 8,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": -4,
+      "max_x": -45,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-11",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": -4,
+      "max_x": -41,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-12",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -4,
+      "max_x": -37,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-13",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -36,
+      "min_z": -4,
+      "max_x": -33,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-14",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -32,
+      "min_z": -4,
+      "max_x": -29,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-15",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": -4,
+      "max_x": -26,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-16",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": 3,
+      "max_x": -45,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-17",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": 3,
+      "max_x": -41,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-18",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": 3,
+      "max_x": -37,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-19",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -36,
+      "min_z": 3,
+      "max_x": -33,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-20",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -32,
+      "min_z": 3,
+      "max_x": -29,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-21",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": 3,
+      "max_x": -26,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-22",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": -3,
+      "max_x": -26,
+      "max_z": 3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "covered-bridge-0-body",
+      "name": "covered-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "covered-bridge-0",
+       "covered-bridge-1",
+       "covered-bridge-2",
+       "covered-bridge-3",
+       "covered-bridge-4",
+       "covered-bridge-5",
+       "covered-bridge-6",
+       "covered-bridge-7",
+       "covered-bridge-8",
+       "covered-bridge-9",
+       "covered-bridge-10",
+       "covered-bridge-11",
+       "covered-bridge-12",
+       "covered-bridge-13",
+       "covered-bridge-14",
+       "covered-bridge-15",
+       "covered-bridge-16",
+       "covered-bridge-17",
+       "covered-bridge-18",
+       "covered-bridge-19",
+       "covered-bridge-20",
+       "covered-bridge-21",
+       "covered-bridge-22"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "covered-bridge-1",
+   "name": "covered-bridge run 1",
+   "base_y": 0,
+   "thing": "covered-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "covered-bridge-23",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -4,
+      "max_x": -44,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-24",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -41,
+      "min_z": -4,
+      "max_x": -40,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-25",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -37,
+      "min_z": -4,
+      "max_x": -36,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-26",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -33,
+      "min_z": -4,
+      "max_x": -32,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-27",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": -4,
+      "max_x": -28,
+      "max_z": -3,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-28",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": 3,
+      "max_x": -44,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-29",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -41,
+      "min_z": 3,
+      "max_x": -40,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-30",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -37,
+      "min_z": 3,
+      "max_x": -36,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-31",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -33,
+      "min_z": 3,
+      "max_x": -32,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-32",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": 3,
+      "max_x": -28,
+      "max_z": 4,
+      "floor": 13,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-33",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": -4,
+      "max_x": -41,
+      "max_z": -3,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-34",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -4,
+      "max_x": -37,
+      "max_z": -3,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-35",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -36,
+      "min_z": -4,
+      "max_x": -33,
+      "max_z": -3,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-36",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -32,
+      "min_z": -4,
+      "max_x": -29,
+      "max_z": -3,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-37",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": -4,
+      "max_x": -27,
+      "max_z": -3,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-38",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": 3,
+      "max_x": -41,
+      "max_z": 4,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-39",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": 3,
+      "max_x": -37,
+      "max_z": 4,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-40",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -36,
+      "min_z": 3,
+      "max_x": -33,
+      "max_z": 4,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-41",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -32,
+      "min_z": 3,
+      "max_x": -29,
+      "max_z": 4,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-42",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": 3,
+      "max_x": -27,
+      "max_z": 4,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 191,
+       "data": 0
+      }
+     },
+     {
+      "id": "covered-bridge-43",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -3,
+      "max_x": -27,
+      "max_z": -2,
+      "floor": 19,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "covered-bridge-44",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": 2,
+      "max_x": -27,
+      "max_z": 3,
+      "floor": 19,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "covered-bridge-45",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -2,
+      "max_x": -27,
+      "max_z": -1,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "covered-bridge-46",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": 1,
+      "max_x": -27,
+      "max_z": 2,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "covered-bridge-47",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -1,
+      "max_x": -27,
+      "max_z": 1,
+      "floor": 20,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "covered-bridge-1-body",
+      "name": "covered-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "covered-bridge-23",
+       "covered-bridge-24",
+       "covered-bridge-25",
+       "covered-bridge-26",
+       "covered-bridge-27",
+       "covered-bridge-28",
+       "covered-bridge-29",
+       "covered-bridge-30",
+       "covered-bridge-31",
+       "covered-bridge-32",
+       "covered-bridge-33",
+       "covered-bridge-34",
+       "covered-bridge-35",
+       "covered-bridge-36",
+       "covered-bridge-37",
+       "covered-bridge-38",
+       "covered-bridge-39",
+       "covered-bridge-40",
+       "covered-bridge-41",
+       "covered-bridge-42",
+       "covered-bridge-43",
+       "covered-bridge-44",
+       "covered-bridge-45",
+       "covered-bridge-46",
+       "covered-bridge-47"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "covered-bridge-2",
+   "name": "covered-bridge run 2",
+   "base_y": 0,
+   "thing": "covered-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "covered-bridge-48",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -4,
+      "max_x": -44,
+      "max_z": -3,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-49",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -41,
+      "min_z": -4,
+      "max_x": -40,
+      "max_z": -3,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-50",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -37,
+      "min_z": -4,
+      "max_x": -36,
+      "max_z": -3,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-51",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -33,
+      "min_z": -4,
+      "max_x": -32,
+      "max_z": -3,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-52",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": -4,
+      "max_x": -28,
+      "max_z": -3,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-53",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": 3,
+      "max_x": -44,
+      "max_z": 4,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-54",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -41,
+      "min_z": 3,
+      "max_x": -40,
+      "max_z": 4,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-55",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -37,
+      "min_z": 3,
+      "max_x": -36,
+      "max_z": 4,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-56",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -33,
+      "min_z": 3,
+      "max_x": -32,
+      "max_z": 4,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-57",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -29,
+      "min_z": 3,
+      "max_x": -28,
+      "max_z": 4,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "covered-bridge-58",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": -4,
+      "max_x": -41,
+      "max_z": -3,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-59",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": -4,
+      "max_x": -37,
+      "max_z": -3,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-60",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -36,
+      "min_z": -4,
+      "max_x": -33,
+      "max_z": -3,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-61",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -32,
+      "min_z": -4,
+      "max_x": -29,
+      "max_z": -3,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-62",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": -4,
+      "max_x": -27,
+      "max_z": -3,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-63",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -44,
+      "min_z": 3,
+      "max_x": -41,
+      "max_z": 4,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-64",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -40,
+      "min_z": 3,
+      "max_x": -37,
+      "max_z": 4,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-65",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -36,
+      "min_z": 3,
+      "max_x": -33,
+      "max_z": 4,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-66",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -32,
+      "min_z": 3,
+      "max_x": -29,
+      "max_z": 4,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-67",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -28,
+      "min_z": 3,
+      "max_x": -27,
+      "max_z": 4,
+      "floor": 18,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 5
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "covered-bridge-2-body",
+      "name": "covered-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "covered-bridge-48",
+       "covered-bridge-49",
+       "covered-bridge-50",
+       "covered-bridge-51",
+       "covered-bridge-52",
+       "covered-bridge-53",
+       "covered-bridge-54",
+       "covered-bridge-55",
+       "covered-bridge-56",
+       "covered-bridge-57",
+       "covered-bridge-58",
+       "covered-bridge-59",
+       "covered-bridge-60",
+       "covered-bridge-61",
+       "covered-bridge-62",
+       "covered-bridge-63",
+       "covered-bridge-64",
+       "covered-bridge-65",
+       "covered-bridge-66",
+       "covered-bridge-67"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "covered-bridge-3",
+   "name": "covered-bridge run 3",
+   "base_y": 0,
+   "thing": "covered-bridge",
+   "layout": {
+    "shapes": [
+     {
+      "id": "covered-bridge-68",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": -4,
+      "max_x": -27,
+      "max_z": -3,
+      "floor": 19,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "covered-bridge-69",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -45,
+      "min_z": 3,
+      "max_x": -27,
+      "max_z": 4,
+      "floor": 19,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "covered-bridge-3-body",
+      "name": "covered-bridge",
+      "mirrors": true,
+      "shapeIds": [
+       "covered-bridge-68",
+       "covered-bridge-69"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dye-hall-0",
+   "name": "dye-hall run 0",
+   "base_y": 0,
+   "thing": "dye-hall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "dye-hall-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -10,
+      "max_x": -10,
+      "max_z": -9,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": -10,
+      "max_x": 11,
+      "max_z": -9,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -9,
+      "max_x": -11,
+      "max_z": 0,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -9,
+      "max_x": 12,
+      "max_z": -8,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 0,
+      "max_x": 12,
+      "max_z": 9,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 8,
+      "max_x": -11,
+      "max_z": 9,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 9,
+      "max_x": 2,
+      "max_z": 10,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 10,
+      "min_z": 9,
+      "max_x": 11,
+      "max_z": 10,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -10,
+      "max_x": -11,
+      "max_z": -9,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -10,
+      "max_x": -9,
+      "max_z": -9,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -10,
+      "max_x": -2,
+      "max_z": -9,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-11",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -10,
+      "max_x": 12,
+      "max_z": -9,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-12",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -8,
+      "max_x": 12,
+      "max_z": -7,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-13",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -1,
+      "max_x": 12,
+      "max_z": 0,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-14",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 0,
+      "max_x": -11,
+      "max_z": 1,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-15",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 7,
+      "max_x": -11,
+      "max_z": 8,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-16",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 9,
+      "max_x": -11,
+      "max_z": 10,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-17",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": 9,
+      "max_x": 3,
+      "max_z": 10,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-18",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": 9,
+      "max_x": 10,
+      "max_z": 10,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-19",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 9,
+      "max_x": 12,
+      "max_z": 10,
+      "floor": 14,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "dye-hall-20",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 6,
+      "max_x": -9,
+      "max_z": 7,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 11
+      }
+     },
+     {
+      "id": "dye-hall-21",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "min_z": 6,
+      "max_x": -4,
+      "max_z": 7,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 11
+      }
+     },
+     {
+      "id": "dye-hall-22",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": 6,
+      "max_x": 1,
+      "max_z": 7,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 11
+      }
+     },
+     {
+      "id": "dye-hall-23",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 6,
+      "max_x": 6,
+      "max_z": 7,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 11
+      }
+     },
+     {
+      "id": "dye-hall-24",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 6,
+      "max_x": 11,
+      "max_z": 7,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 11
+      }
+     },
+     {
+      "id": "dye-hall-25",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -7,
+      "max_x": -8,
+      "max_z": -6,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
+     },
+     {
+      "id": "dye-hall-26",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -7,
+      "max_x": -3,
+      "max_z": -6,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
+     },
+     {
+      "id": "dye-hall-27",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "min_z": -7,
+      "max_x": 2,
+      "max_z": -6,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
+     },
+     {
+      "id": "dye-hall-28",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "min_z": -7,
+      "max_x": 7,
+      "max_z": -6,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
+     },
+     {
+      "id": "dye-hall-29",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": -7,
+      "max_x": 11,
+      "max_z": -6,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 14
+      }
+     },
+     {
+      "id": "dye-hall-30",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -5,
+      "max_x": -8,
+      "max_z": -4,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-31",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -5,
+      "max_x": -3,
+      "max_z": -4,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-32",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "min_z": -5,
+      "max_x": 2,
+      "max_z": -4,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-33",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "min_z": -5,
+      "max_x": 7,
+      "max_z": -4,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-34",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": -5,
+      "max_x": 11,
+      "max_z": -4,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-35",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 4,
+      "max_x": -9,
+      "max_z": 5,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-36",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "min_z": 4,
+      "max_x": -4,
+      "max_z": 5,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-37",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": 4,
+      "max_x": 1,
+      "max_z": 5,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-38",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 4,
+      "max_x": 6,
+      "max_z": 5,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-39",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 4,
+      "max_x": 11,
+      "max_z": 5,
+      "floor": 19,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 35,
+       "data": 4
+      }
+     },
+     {
+      "id": "dye-hall-40",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": -10,
+      "max_x": -3,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-41",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -9,
+      "max_x": 11,
+      "max_z": -8,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-42",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -8,
+      "min_z": -7,
+      "max_x": -6,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-43",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -7,
+      "max_x": -1,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-44",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": -7,
+      "max_x": 4,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-45",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 7,
+      "min_z": -7,
+      "max_x": 9,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-46",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -7,
+      "max_x": 12,
+      "max_z": -1,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-47",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -8,
+      "min_z": -5,
+      "max_x": -6,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-48",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -5,
+      "max_x": -1,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-49",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": -5,
+      "max_x": 4,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-50",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 7,
+      "min_z": -5,
+      "max_x": 9,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-51",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 1,
+      "max_x": -11,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-52",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": 4,
+      "max_x": -7,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-53",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -4,
+      "min_z": 4,
+      "max_x": -2,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-54",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 1,
+      "min_z": 4,
+      "max_x": 3,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-55",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "min_z": 4,
+      "max_x": 8,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-56",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": 6,
+      "max_x": -7,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-57",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -4,
+      "min_z": 6,
+      "max_x": -2,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-58",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 1,
+      "min_z": 6,
+      "max_x": 3,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-59",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "min_z": 6,
+      "max_x": 8,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-60",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 8,
+      "max_x": 11,
+      "max_z": 9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-61",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 9,
+      "max_x": 9,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-62",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -8,
+      "max_x": 11,
+      "max_z": -7,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-63",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 7,
+      "max_x": 11,
+      "max_z": 8,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-64",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -6,
+      "max_x": 11,
+      "max_z": -5,
+      "floor": 23,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-65",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 5,
+      "max_x": 11,
+      "max_z": 6,
+      "floor": 23,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-66",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -4,
+      "max_x": 6,
+      "max_z": -3,
+      "floor": 24,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-67",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": 3,
+      "max_x": 6,
+      "max_z": 4,
+      "floor": 24,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-68",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -4,
+      "max_x": -6,
+      "max_z": 4,
+      "floor": 24,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-69",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "min_z": -4,
+      "max_x": 11,
+      "max_z": 4,
+      "floor": 24,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "dye-hall-0-body",
+      "name": "dye-hall",
+      "mirrors": false,
+      "shapeIds": [
+       "dye-hall-0",
+       "dye-hall-1",
+       "dye-hall-2",
+       "dye-hall-3",
+       "dye-hall-4",
+       "dye-hall-5",
+       "dye-hall-6",
+       "dye-hall-7",
+       "dye-hall-8",
+       "dye-hall-9",
+       "dye-hall-10",
+       "dye-hall-11",
+       "dye-hall-12",
+       "dye-hall-13",
+       "dye-hall-14",
+       "dye-hall-15",
+       "dye-hall-16",
+       "dye-hall-17",
+       "dye-hall-18",
+       "dye-hall-19",
+       "dye-hall-20",
+       "dye-hall-21",
+       "dye-hall-22",
+       "dye-hall-23",
+       "dye-hall-24",
+       "dye-hall-25",
+       "dye-hall-26",
+       "dye-hall-27",
+       "dye-hall-28",
+       "dye-hall-29",
+       "dye-hall-30",
+       "dye-hall-31",
+       "dye-hall-32",
+       "dye-hall-33",
+       "dye-hall-34",
+       "dye-hall-35",
+       "dye-hall-36",
+       "dye-hall-37",
+       "dye-hall-38",
+       "dye-hall-39",
+       "dye-hall-40",
+       "dye-hall-41",
+       "dye-hall-42",
+       "dye-hall-43",
+       "dye-hall-44",
+       "dye-hall-45",
+       "dye-hall-46",
+       "dye-hall-47",
+       "dye-hall-48",
+       "dye-hall-49",
+       "dye-hall-50",
+       "dye-hall-51",
+       "dye-hall-52",
+       "dye-hall-53",
+       "dye-hall-54",
+       "dye-hall-55",
+       "dye-hall-56",
+       "dye-hall-57",
+       "dye-hall-58",
+       "dye-hall-59",
+       "dye-hall-60",
+       "dye-hall-61",
+       "dye-hall-62",
+       "dye-hall-63",
+       "dye-hall-64",
+       "dye-hall-65",
+       "dye-hall-66",
+       "dye-hall-67",
+       "dye-hall-68",
+       "dye-hall-69"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dye-hall-1",
+   "name": "dye-hall run 1",
+   "base_y": 0,
+   "thing": "dye-hall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "dye-hall-70",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -10,
+      "max_x": -10,
+      "max_z": -9,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-71",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": -10,
+      "max_x": 11,
+      "max_z": -9,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-72",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -9,
+      "max_x": -11,
+      "max_z": 0,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-73",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -9,
+      "max_x": 12,
+      "max_z": -8,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-74",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 0,
+      "max_x": 12,
+      "max_z": 9,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-75",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 8,
+      "max_x": -11,
+      "max_z": 9,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-76",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 9,
+      "max_x": 2,
+      "max_z": 10,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-77",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 10,
+      "min_z": 9,
+      "max_x": 11,
+      "max_z": 10,
+      "floor": 15,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-78",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -10,
+      "max_x": -11,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-79",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -10,
+      "min_z": -10,
+      "max_x": -9,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-80",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -10,
+      "max_x": -2,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-81",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -10,
+      "max_x": 12,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-82",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -8,
+      "max_x": 12,
+      "max_z": -7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-83",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -7,
+      "max_x": -8,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-84",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -7,
+      "max_x": -3,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-85",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "min_z": -7,
+      "max_x": 2,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-86",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "min_z": -7,
+      "max_x": 7,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-87",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": -7,
+      "max_x": 11,
+      "max_z": -6,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-88",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -5,
+      "max_x": -8,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-89",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -5,
+      "max_x": -3,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-90",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "min_z": -5,
+      "max_x": 2,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-91",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "min_z": -5,
+      "max_x": 7,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-92",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": -5,
+      "max_x": 11,
+      "max_z": -4,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-93",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -1,
+      "max_x": 12,
+      "max_z": 0,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-94",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 0,
+      "max_x": -11,
+      "max_z": 1,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-95",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 4,
+      "max_x": -9,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-96",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "min_z": 4,
+      "max_x": -4,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-97",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": 4,
+      "max_x": 1,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-98",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 4,
+      "max_x": 6,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-99",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 4,
+      "max_x": 11,
+      "max_z": 5,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-100",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 6,
+      "max_x": -9,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-101",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "min_z": 6,
+      "max_x": -4,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-102",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": 6,
+      "max_x": 1,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-103",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 6,
+      "max_x": 6,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-104",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 6,
+      "max_x": 11,
+      "max_z": 7,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-105",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 7,
+      "max_x": -11,
+      "max_z": 8,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-106",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 9,
+      "max_x": -11,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-107",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": 9,
+      "max_x": 3,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-108",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": 9,
+      "max_x": 10,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-109",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 9,
+      "max_x": 12,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-110",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -9,
+      "max_x": 11,
+      "max_z": -8,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-111",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 8,
+      "max_x": 11,
+      "max_z": 9,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-112",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -8,
+      "min_z": -7,
+      "max_x": -6,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-113",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -7,
+      "max_x": -1,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-114",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": -7,
+      "max_x": 4,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-115",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 7,
+      "min_z": -7,
+      "max_x": 9,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-116",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": 6,
+      "max_x": -7,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-117",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -4,
+      "min_z": 6,
+      "max_x": -2,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-118",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 1,
+      "min_z": 6,
+      "max_x": 3,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-119",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "min_z": 6,
+      "max_x": 8,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-120",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -5,
+      "max_x": 12,
+      "max_z": -1,
+      "floor": 22,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-121",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 1,
+      "max_x": -11,
+      "max_z": 5,
+      "floor": 22,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-122",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -7,
+      "max_x": 12,
+      "max_z": -5,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-123",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 5,
+      "max_x": -11,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-124",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -8,
+      "min_z": -5,
+      "max_x": -6,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-125",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "min_z": -5,
+      "max_x": -1,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-126",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 2,
+      "min_z": -5,
+      "max_x": 4,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-127",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 7,
+      "min_z": -5,
+      "max_x": 9,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-128",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -9,
+      "min_z": 4,
+      "max_x": -7,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-129",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -4,
+      "min_z": 4,
+      "max_x": -2,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-130",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 1,
+      "min_z": 4,
+      "max_x": 3,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-131",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "min_z": 4,
+      "max_x": 8,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "dye-hall-1-body",
+      "name": "dye-hall",
+      "mirrors": false,
+      "shapeIds": [
+       "dye-hall-70",
+       "dye-hall-71",
+       "dye-hall-72",
+       "dye-hall-73",
+       "dye-hall-74",
+       "dye-hall-75",
+       "dye-hall-76",
+       "dye-hall-77",
+       "dye-hall-78",
+       "dye-hall-79",
+       "dye-hall-80",
+       "dye-hall-81",
+       "dye-hall-82",
+       "dye-hall-83",
+       "dye-hall-84",
+       "dye-hall-85",
+       "dye-hall-86",
+       "dye-hall-87",
+       "dye-hall-88",
+       "dye-hall-89",
+       "dye-hall-90",
+       "dye-hall-91",
+       "dye-hall-92",
+       "dye-hall-93",
+       "dye-hall-94",
+       "dye-hall-95",
+       "dye-hall-96",
+       "dye-hall-97",
+       "dye-hall-98",
+       "dye-hall-99",
+       "dye-hall-100",
+       "dye-hall-101",
+       "dye-hall-102",
+       "dye-hall-103",
+       "dye-hall-104",
+       "dye-hall-105",
+       "dye-hall-106",
+       "dye-hall-107",
+       "dye-hall-108",
+       "dye-hall-109",
+       "dye-hall-110",
+       "dye-hall-111",
+       "dye-hall-112",
+       "dye-hall-113",
+       "dye-hall-114",
+       "dye-hall-115",
+       "dye-hall-116",
+       "dye-hall-117",
+       "dye-hall-118",
+       "dye-hall-119",
+       "dye-hall-120",
+       "dye-hall-121",
+       "dye-hall-122",
+       "dye-hall-123",
+       "dye-hall-124",
+       "dye-hall-125",
+       "dye-hall-126",
+       "dye-hall-127",
+       "dye-hall-128",
+       "dye-hall-129",
+       "dye-hall-130",
+       "dye-hall-131"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dye-hall-2",
+   "name": "dye-hall run 2",
+   "base_y": 0,
+   "thing": "dye-hall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "dye-hall-132",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -10,
+      "max_x": -10,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-133",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": -10,
+      "max_x": 11,
+      "max_z": -9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-134",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -9,
+      "max_x": -11,
+      "max_z": 0,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-135",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -9,
+      "max_x": 12,
+      "max_z": -8,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-136",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 0,
+      "max_x": 12,
+      "max_z": 9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-137",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 8,
+      "max_x": -11,
+      "max_z": 9,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-138",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 9,
+      "max_x": 2,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-139",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 10,
+      "min_z": 9,
+      "max_x": 11,
+      "max_z": 10,
+      "floor": 21,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "dye-hall-140",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -7,
+      "max_x": -8,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-141",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -7,
+      "max_x": -3,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-142",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "min_z": -7,
+      "max_x": 2,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-143",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "min_z": -7,
+      "max_x": 7,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-144",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": -7,
+      "max_x": 11,
+      "max_z": -6,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-145",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 6,
+      "max_x": -9,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-146",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "min_z": 6,
+      "max_x": -4,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-147",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": 6,
+      "max_x": 1,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-148",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 6,
+      "max_x": 6,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-149",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 6,
+      "max_x": 11,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-150",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -1,
+      "max_x": 12,
+      "max_z": 0,
+      "floor": 22,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-151",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 0,
+      "max_x": -11,
+      "max_z": 1,
+      "floor": 22,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-152",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -8,
+      "max_x": 12,
+      "max_z": -7,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-153",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 7,
+      "max_x": -11,
+      "max_z": 8,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-154",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": -5,
+      "max_x": -8,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-155",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "min_z": -5,
+      "max_x": -3,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-156",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "min_z": -5,
+      "max_x": 2,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-157",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "min_z": -5,
+      "max_x": 7,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-158",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "min_z": -5,
+      "max_x": 11,
+      "max_z": -4,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-159",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "min_z": 4,
+      "max_x": -9,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-160",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "min_z": 4,
+      "max_x": -4,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-161",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -2,
+      "min_z": 4,
+      "max_x": 1,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-162",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 3,
+      "min_z": 4,
+      "max_x": 6,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "dye-hall-163",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
+      "min_z": 4,
+      "max_x": 11,
+      "max_z": 5,
+      "floor": 23,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "dye-hall-2-body",
+      "name": "dye-hall",
+      "mirrors": false,
+      "shapeIds": [
+       "dye-hall-132",
+       "dye-hall-133",
+       "dye-hall-134",
+       "dye-hall-135",
+       "dye-hall-136",
+       "dye-hall-137",
+       "dye-hall-138",
+       "dye-hall-139",
+       "dye-hall-140",
+       "dye-hall-141",
+       "dye-hall-142",
+       "dye-hall-143",
+       "dye-hall-144",
+       "dye-hall-145",
+       "dye-hall-146",
+       "dye-hall-147",
+       "dye-hall-148",
+       "dye-hall-149",
+       "dye-hall-150",
+       "dye-hall-151",
+       "dye-hall-152",
+       "dye-hall-153",
+       "dye-hall-154",
+       "dye-hall-155",
+       "dye-hall-156",
+       "dye-hall-157",
+       "dye-hall-158",
+       "dye-hall-159",
+       "dye-hall-160",
+       "dye-hall-161",
+       "dye-hall-162",
+       "dye-hall-163"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dye-hall-3",
+   "name": "dye-hall run 3",
+   "base_y": 0,
+   "thing": "dye-hall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "dye-hall-164",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -9,
+      "max_x": -11,
+      "max_z": -7,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-165",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": -9,
+      "max_x": 12,
+      "max_z": -8,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-166",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 7,
+      "max_x": 12,
+      "max_z": 9,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-167",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": 8,
+      "max_x": -11,
+      "max_z": 9,
+      "floor": 22,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-168",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -7,
+      "max_x": -11,
+      "max_z": -5,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-169",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 5,
+      "max_x": 12,
+      "max_z": 7,
+      "floor": 22,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-170",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "min_z": -5,
+      "max_x": -11,
+      "max_z": 0,
+      "floor": 22,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "dye-hall-171",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 11,
+      "min_z": 0,
+      "max_x": 12,
+      "max_z": 5,
+      "floor": 22,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "dye-hall-3-body",
+      "name": "dye-hall",
+      "mirrors": false,
+      "shapeIds": [
+       "dye-hall-164",
+       "dye-hall-165",
+       "dye-hall-166",
+       "dye-hall-167",
+       "dye-hall-168",
+       "dye-hall-169",
+       "dye-hall-170",
+       "dye-hall-171"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "yard-wall-0",
+   "name": "yard-wall run 0",
+   "base_y": 0,
+   "thing": "yard-wall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "yard-wall-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -61,
+      "min_z": -9,
+      "max_x": -57,
+      "max_z": -8,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "yard-wall-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": -8,
+      "max_x": -61,
+      "max_z": 8,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "yard-wall-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -61,
+      "min_z": 8,
+      "max_x": -57,
+      "max_z": 9,
+      "floor": 14,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 45,
+       "data": 0
+      }
+     },
+     {
+      "id": "yard-wall-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": -9,
+      "max_x": -61,
+      "max_z": -8,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "yard-wall-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -57,
+      "min_z": -9,
+      "max_x": -56,
+      "max_z": -8,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "yard-wall-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": 8,
+      "max_x": -61,
+      "max_z": 9,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     },
+     {
+      "id": "yard-wall-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -57,
+      "min_z": 8,
+      "max_x": -56,
+      "max_z": 9,
+      "floor": 14,
+      "height": 5,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 162,
+       "data": 1
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "yard-wall-0-body",
+      "name": "yard-wall",
+      "mirrors": true,
+      "shapeIds": [
+       "yard-wall-0",
+       "yard-wall-1",
+       "yard-wall-2",
+       "yard-wall-3",
+       "yard-wall-4",
+       "yard-wall-5",
+       "yard-wall-6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "yard-wall-1",
+   "name": "yard-wall run 1",
+   "base_y": 0,
+   "thing": "yard-wall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "yard-wall-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -61,
+      "min_z": -9,
+      "max_x": -57,
+      "max_z": -8,
+      "floor": 15,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "yard-wall-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": -8,
+      "max_x": -61,
+      "max_z": 8,
+      "floor": 15,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     },
+     {
+      "id": "yard-wall-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -61,
+      "min_z": 8,
+      "max_x": -57,
+      "max_z": 9,
+      "floor": 15,
+      "height": 2,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 0
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "yard-wall-1-body",
+      "name": "yard-wall",
+      "mirrors": true,
+      "shapeIds": [
+       "yard-wall-7",
+       "yard-wall-8",
+       "yard-wall-9"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "yard-wall-2",
+   "name": "yard-wall run 2",
+   "base_y": 0,
+   "thing": "yard-wall",
+   "layout": {
+    "shapes": [
+     {
+      "id": "yard-wall-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -61,
+      "min_z": -9,
+      "max_x": -57,
+      "max_z": -8,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "yard-wall-11",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -62,
+      "min_z": -8,
+      "max_x": -61,
+      "max_z": 8,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     },
+     {
+      "id": "yard-wall-12",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -61,
+      "min_z": 8,
+      "max_x": -57,
+      "max_z": 9,
+      "floor": 17,
+      "height": 1,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 9
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "yard-wall-2-body",
+      "name": "yard-wall",
+      "mirrors": true,
+      "shapeIds": [
+       "yard-wall-10",
+       "yard-wall-11",
+       "yard-wall-12"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "yard-vats-0",
+   "name": "yard-vats run 0",
+   "base_y": 0,
+   "thing": "yard-vats",
+   "layout": {
+    "shapes": [
+     {
+      "id": "yard-vats-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": -11,
+      "max_x": -43,
+      "max_z": -8,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 11
+      }
+     },
+     {
+      "id": "yard-vats-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": 8,
+      "max_x": -43,
+      "max_z": 11,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 159,
+       "data": 14
+      }
+     },
+     {
+      "id": "yard-vats-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": -12,
+      "max_x": -43,
+      "max_z": -11,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -47,
+      "min_z": -11,
+      "max_x": -46,
+      "max_z": -8,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -43,
+      "min_z": -11,
+      "max_x": -42,
+      "max_z": -8,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": -8,
+      "max_x": -43,
+      "max_z": -7,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": 7,
+      "max_x": -43,
+      "max_z": 8,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -47,
+      "min_z": 8,
+      "max_x": -46,
+      "max_z": 11,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -43,
+      "min_z": 8,
+      "max_x": -42,
+      "max_z": 11,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     },
+     {
+      "id": "yard-vats-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -46,
+      "min_z": 11,
+      "max_x": -43,
+      "max_z": 12,
+      "floor": 14,
+      "height": 3,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 5,
+       "data": 5
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "yard-vats-0-body",
+      "name": "yard-vats",
+      "mirrors": true,
+      "shapeIds": [
+       "yard-vats-0",
+       "yard-vats-1",
+       "yard-vats-2",
+       "yard-vats-3",
+       "yard-vats-4",
+       "yard-vats-5",
+       "yard-vats-6",
+       "yard-vats-7",
+       "yard-vats-8",
+       "yard-vats-9"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stepping-stones-0",
+   "name": "stepping-stones run 0",
+   "base_y": 0,
+   "thing": "stepping-stones",
+   "layout": {
+    "shapes": [
+     {
+      "id": "stepping-stones-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 21,
+      "min_z": -28,
+      "max_x": 24,
+      "max_z": -26,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 21,
+      "min_z": -26,
+      "max_x": 23,
+      "max_z": -25,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 22,
+      "min_z": -24,
+      "max_x": 24,
+      "max_z": -23,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 22,
+      "min_z": -23,
+      "max_x": 25,
+      "max_z": -21,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 21,
+      "min_z": -20,
+      "max_x": 24,
+      "max_z": -18,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 21,
+      "min_z": -18,
+      "max_x": 23,
+      "max_z": -17,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 22,
+      "min_z": -16,
+      "max_x": 24,
+      "max_z": -15,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 22,
+      "min_z": -15,
+      "max_x": 25,
+      "max_z": -13,
+      "floor": 7,
+      "height": 7,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 23,
+      "min_z": -26,
+      "max_x": 24,
+      "max_z": -25,
+      "floor": 7,
+      "height": 6,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 24,
+      "min_z": -24,
+      "max_x": 25,
+      "max_z": -23,
+      "floor": 7,
+      "height": 6,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 23,
+      "min_z": -18,
+      "max_x": 24,
+      "max_z": -17,
+      "floor": 7,
+      "height": 6,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     },
+     {
+      "id": "stepping-stones-11",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 24,
+      "min_z": -16,
+      "max_x": 25,
+      "max_z": -15,
+      "floor": 7,
+      "height": 6,
+      "keepClear": false,
+      "material": {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      }
+     }
+    ],
+    "groups": [
+     {
+      "id": "stepping-stones-0-body",
+      "name": "stepping-stones",
+      "mirrors": true,
+      "shapeIds": [
+       "stepping-stones-0",
+       "stepping-stones-1",
+       "stepping-stones-2",
+       "stepping-stones-3",
+       "stepping-stones-4",
+       "stepping-stones-5",
+       "stepping-stones-6",
+       "stepping-stones-7",
+       "stepping-stones-8",
+       "stepping-stones-9",
+       "stepping-stones-10",
+       "stepping-stones-11"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "things": [
+  {
+   "id": "brick-bridge",
+   "kind": "object"
+  },
+  {
+   "id": "covered-bridge",
+   "kind": "object"
+  },
+  {
+   "id": "dye-hall",
+   "kind": "object"
+  },
+  {
+   "id": "yard-wall",
+   "kind": "object"
+  },
+  {
+   "id": "yard-vats",
+   "kind": "object"
+  },
+  {
+   "id": "stepping-stones",
+   "kind": "object"
+  }
+ ],
+ "paint": [
+  {
+   "id": "trodden",
+   "name": "Worn soil in the grass",
+   "material": {
+    "kind": "cell",
+    "seed": 11,
+    "cellSize": 3,
+    "jitter": 1,
+    "warp": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 3,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 3,
+      "data": 1
+     },
+     {
+      "kind": "solid",
+      "id": 3,
+      "data": 0
+     }
+    ],
+    "rise": 0
+   },
+   "depth": 1,
+   "slope": [
+    null,
+    30
+   ],
+   "noise": {
+    "cell": 9,
+    "above": 0.66,
+    "seed": 5
+   }
+  }
+ ]
+}

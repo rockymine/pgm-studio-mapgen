@@ -1,0 +1,139 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "layer": "ground",
+   "point": {
+    "x": 0,
+    "y": 14,
+    "z": -64
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -8,
+       -72
+      ],
+      [
+       8,
+       -72
+      ],
+      [
+       8,
+       -53
+      ],
+      [
+       -8,
+       -53
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        -69
+       ],
+       [
+        5,
+        -59
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 44,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 34
+ },
+ "controlPoints": [
+  {
+   "id": "hall",
+   "name": "Middle Dye Hall",
+   "layer": "ground",
+   "anchor": {
+    "x": -1,
+    "y": 0,
+    "z": -1
+   },
+   "size": 8,
+   "points": 2,
+   "captureTime": "8s",
+   "captureMode": "hold"
+  },
+  {
+   "id": "madder",
+   "name": "West Vat Yard",
+   "layer": "ground",
+   "anchor": {
+    "x": -53,
+    "y": 0,
+    "z": -1
+   },
+   "size": 8,
+   "points": 1,
+   "captureTime": "6s",
+   "captureMode": "hold"
+  },
+  {
+   "id": "woad",
+   "name": "East Vat Yard",
+   "layer": "ground",
+   "anchor": {
+    "x": 51,
+    "y": 0,
+    "z": -1
+   },
+   "size": 8,
+   "points": 1,
+   "captureTime": "6s",
+   "captureMode": "hold"
+  }
+ ],
+ "scoreLimit": 750,
+ "meta": {
+  "name": "Madderholm",
+  "created": "2026-12-24",
+  "authors": [
+   "Opus 5.6"
+  ]
+ }
+}
