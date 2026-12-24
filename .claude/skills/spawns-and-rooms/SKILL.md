@@ -54,7 +54,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
   0, 28, 0 the default is `{"point": {"x": 0, "y": 29, "z": -2}, "facing": "south"}`.
 - The floor is yours: an object as a `recipe` at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
   on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once.
-- Leave the four blocks of the pad out of a recipe's floor, x and z -1 and 0 round the corner.
+- Draw the floor whole: the pad takes the place of the four blocks it lies on.
 - Keep it where no player gets, or `observer floats` complains. Over the board it needs two holders or more.
 - A door's `edge` is `north`, `south`, `west` or `east`.
 - `PUT …/intent/pieces/{id}/doors` and `/house`. A spawn with no stated door gets one on its facing wall.
