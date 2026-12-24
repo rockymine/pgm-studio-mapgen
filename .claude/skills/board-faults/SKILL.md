@@ -40,8 +40,13 @@ A piece is written `kind:unit#image`:
   covering it. Add `verdict=refusal` to see first what stops the map.
 - `/findings` reads the flat drawing and builds nothing. Once the ground is made, take a walk's number from `/preflight`:
   what the drawing fails and the built map meets is not a fault.
-- An empty answer clears a prop, a room or a goal. A modifier or a shape is named inside a sentence, as "laid by
-  `modifier:hill#0`", so take it from `--wrong <slug> | grep 'modifier:hill'`.
+- An empty answer clears a prop, a room or a goal. A modifier, a shape or a theme is named as the cause
+  of a finding about another piece, so take it from `--wrong <slug> | grep 'modifier:hill'`.
+- **A finding names its cause where another piece has a part in it.** "`modifier:hill` dug beside 12 of 17" names the piece
+  to change. For a walk or a distance the cause is the position of both ends.
+- **Without a cause in the sentence, the piece it is about is alone at fault.** "No cause found" is different: the build log
+  names no piece there, so read the column. "No suggestion" means the studio measured no change that settles it, not that
+  there is none.
 - `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
 
 ## Read the build record
