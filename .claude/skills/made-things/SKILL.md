@@ -18,7 +18,13 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 
 - State each thing in `things` with a `kind` (`structure`, `prop`, `object`) and name it on each of its layers.
   Its layers skip the overlap and reachability walks.
-- `seat: "ground"` on a layer drops it onto the ground and cuts the ground under it; one `thing` keeps layers together.
+- **A `seat: "ground"` on one layer seats the whole `thing`.** The layer that states it is what stands on the ground;
+  every other layer moves by the same number of blocks. Only ground is cut, never a drawn layer.
+- **A seated thing takes one height, one course under the lowest ground it stands on.** On a slope it can sink several
+  blocks. Read `GET …/column` at a wall and a tower after the build, and draw both taller by what the ground hides.
+- **Draw an entry floor as a layer of its own.** It names no `thing`, states `seat: "ground"`, is 1 high and covers only
+  level ground at the gate, so it lies level with that ground. Leave the gap in the wall with a `subtract` shape. A
+  floor that reaches over a slope sinks to the slope's lowest block.
 - A thing is mirrored unless its group says `mirrors: false`. A centred landmark states false. The image of block
   `z` under `mirror_z` is `-z-1`.
 - A leg through a floor is two spans, so it is two layers. Odd footprints stay symmetric about the centre.
