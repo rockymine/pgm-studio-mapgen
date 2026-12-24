@@ -55,6 +55,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/hollowbeck` | `opus5-hollowbeck` | `specs/opus5-hollowbeck` |
 | `ctw/hollowmarch` | `opus5-hollowmarch` | `specs/archive/opus5-hollowmarch` |
 | `ctw/honeyscar` | `opus56-honeyscar` | `specs/opus56-honeyscar` |
+| `ctw/hopwater` | `opus56-hopwater` | `specs/opus56-hopwater` |
 | `ctw/hushwater` | `opus5-hushwater` | `specs/opus5-hushwater` |
 | `ctw/kettleshulme` | `opus5-kettleshulme` | `specs/opus5-kettleshulme` |
 | `ctw/kiln_row` | `opus5-kiln-row` | `specs/archive/opus5-kiln-row` |

@@ -1149,6 +1149,14 @@ Built on a session's own studio, main `4bf3acfc`, from the skills alone and with
 |---|---|---|---|
 | `opus56-madderholm` | koth | Opus 5.6 | a dyers' works on an island in a ring of river, dry grassland, half turned: the middle point in an open hall hung with cloth pays double, a walled vat yard on each outer bank pays one, a street rings the water. Brick bridge, covered bridge, hall and stepping stones are layers; vats and drying racks are stated recipes. 51 props, none declined. Complaints left: `ground off ways` (20.8 %, at most 12: the river is counted) and `observer decorated` |
 
+## Hopwater (24 Dec), Opus 5.6
+
+Built on a session's own studio, main `1bdb4cf0`, from the skills alone and with theme and layout left to the run.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-hopwater` | ctw | Opus 5.6 | two halves of an autumn hop valley on cream rock, half turned, 26 blocks of void between them: a pit splits each front into two roads, each over a humped brick bridge on the stream that runs the width of the half; a village street behind it, a brick oast house whose floor lies level with its lane, a wool in each outer corner behind a bedrock wall. Bridge, oast house and hop rows are stated recipes. 68 props, none declined. Complaint left: `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
