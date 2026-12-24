@@ -18,9 +18,10 @@ description: Choose, place and space trees, copied from the library or built fro
 
 ## State it
 
-- A `tree` prop: `x`, `z`, `turn`, `height`, `style`, `routeStandoff`.
-- **Use copied trees**: a style of kind `tree` with a `body`; `GET /tree-styles` lists them. The vanilla form is the
-  weaker choice.
+- **Use copied trees**: a style of kind `recipe` labelled `tree`, with the parts `foot`, `trunk` and `crown`, or one
+  pulled from the library (`GET /tree-styles`). A prop of kind `recipe` places it.
+- A generated tree is a `tree` prop (`x`, `z`, `turn`, `height`, `style`, `routeStandoff`) with a style of kind `tree`.
+  It is the weaker choice, and a tree style stating a `body` is refused.
 - A tree's name says its species, not its log: a pine may be built of dark oak under spruce leaves.
   `corpus/README.md` states the names.
 - A tree claims the disc out to its farthest leaf, so trunks stand two crowns apart.

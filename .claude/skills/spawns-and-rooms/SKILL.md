@@ -41,6 +41,6 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 `no spawn`, `spawn walks out`, `spawn point clear`, `spawn faces way out`, `spawn door off void`,
 `spawn exit walked`, `spawn at the back`, `spawn level with ground`, `wool room in corner`,
-`wool room not walked round`, `wool door meets ground`, `wool room apart from spawn`, `wool room level with ground`,
+`wool room not walked round`, `wool door meets ground`, `wool room apart from spawn`, `wool room level with ground`, `wool zone has room for its line`,
 `room unreachable`, `room outside its piece`, `too few monument seats`, `bedrock where allowed`, `wool spawn spread`,
 `wool spawn ratio`, `wool front balance`, `observer floats`, `observer decorated`.

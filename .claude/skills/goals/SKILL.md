@@ -36,5 +36,5 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 `goal spawn ratio`, `goal near own spawn`, `opposing goals apart`, `own goals apart`, `goal behind front`,
 `goal on a path`, `goal centred`, `goal near open sky`, `goal seen around`, `goal found early`, `goal stands low`,
 `goal under no thing`, `goal outside spawns` and `goal outside wool rooms` (refuse), `goal beside land`,
-`goal clear of edge`, `goal over land beside`, `goal keeps float`, `monument left to break`, `core lava across`,
+`goal clear of edge`, `goal over land beside`, `goal keeps float`, `wool monument over ground` (refuses), `monument over plate`, `monument on solid ground`, `monument left to break`, `core lava across`,
 `prop in a goal's clearance`, `everything reached`, `spawn off wool way`, `nothing ends the match`.

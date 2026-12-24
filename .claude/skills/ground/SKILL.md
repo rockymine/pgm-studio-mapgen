@@ -66,4 +66,4 @@ from the modifiers and the paint.
 
 `layers overlap`, `stacked in one layer`, `island not reached`, `shape without area`, `drawn over a subtract`,
 `ground off the land`, `bend held back`, `ground joins without lip`, `flat joins land`, `dead ground`,
-`bedrock under ground`, `symmetry held`, `shape mirrored`.
+`bedrock under ground`, `ground marked over void`, `symmetry held`, `shape mirrored`.

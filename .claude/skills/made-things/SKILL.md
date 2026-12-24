@@ -1,6 +1,6 @@
 ---
 name: made-things
-description: Build landmarks, bridges, towers, statues and schematics out of layers or copied blocks. Load for any structure other than a house.
+description: Build landmarks, bridges, towers and statues out of layers or block recipes. Load for any structure other than a house.
 ---
 
 # Made things
@@ -26,8 +26,10 @@ description: Build landmarks, bridges, towers, statues and schematics out of lay
 - `tools/sculpt/props.py` emits dome, spire, ring wall, tapered tower, arch, colonnade, ziggurat, bowl, drum tower
   and gatehouse as shapes. `tools/sculpt/solid.py` with `layers.py` compiles a voxel model into layers.
 - The layer count is the number of differently painted runs in the busiest column; height has no part in it.
-- A copied build: a `schematic` prop (`style`, `x`, `z`, `turn`) of kind `schematic`. A cloud: a `cloud` prop
-  (`form`, `size`, `height`).
+- A copied or hand-written block list is a style of kind `recipe` with a `label` (`object`, `tree`, `boulder` or
+  `house`) and `parts`, each a `name` and `blocks` rows. A prop of kind `recipe` places it: `style`, `x`, `z`, `turn`
+  and a `height` of `{"over": n}` or `{"at": y}`.
+- A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Routes
 
@@ -37,4 +39,4 @@ description: Build landmarks, bridges, towers, statues and schematics out of lay
 ## Checks
 
 `thing not stated`, `thing id twice`, `unknown thing kind`, `thing inside a building`, `recipe not stated`,
-`symmetry held`, `shape mirrored`, `cloud over ceiling`, `tree off schematic`.
+`symmetry held`, `shape mirrored`, `cloud over ceiling`, `tree off object`.
