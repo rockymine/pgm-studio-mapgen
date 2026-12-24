@@ -1,0 +1,146 @@
+{
+ "verdict": "proposed",
+ "area": [
+  -90,
+  -120,
+  90,
+  120
+ ],
+ "places": [
+  {
+   "id": "tenter-ground",
+   "name": "Tenter ground: frames of drying cloth, the cover before the west lane",
+   "shape": "rectangle",
+   "points": [
+    [
+     -44,
+     -44
+    ],
+    [
+     -26,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "bleach-field",
+   "name": "Bleach field under the great oak: open turf before the east lane",
+   "shape": "rectangle",
+   "points": [
+    [
+     24,
+     -48
+    ],
+    [
+     46,
+     -20
+    ]
+   ]
+  },
+  {
+   "id": "old-chalk-pit",
+   "name": "Chalk pit dug through to the void: every way in goes round it",
+   "shape": "rectangle",
+   "points": [
+    [
+     -16,
+     -62
+    ],
+    [
+     16,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "dyers-green",
+   "name": "Dyers' green: spawn hall, dyehouse, cloth hall and vats",
+   "shape": "rectangle",
+   "points": [
+    [
+     -20,
+     -96
+    ],
+    [
+     42,
+     -65
+    ]
+   ]
+  },
+  {
+   "id": "mill-reach",
+   "name": "Mill reach: pond, wheel, leat and the packhorse bridge the defence crosses",
+   "shape": "rectangle",
+   "points": [
+    [
+     -46,
+     -92
+    ],
+    [
+     -20,
+     -58
+    ]
+   ]
+  },
+  {
+   "id": "ram-hill",
+   "name": "Ram hill: the chalk ram that names the home side from the middle",
+   "shape": "rectangle",
+   "points": [
+    [
+     -24,
+     -119
+    ],
+    [
+     24,
+     -97
+    ]
+   ]
+  },
+  {
+   "id": "fulling-head",
+   "name": "Fulling head: wool room in a corner behind the race wall",
+   "shape": "rectangle",
+   "points": [
+    [
+     -88,
+     -74
+    ],
+    [
+     -62,
+     -48
+    ]
+   ]
+  },
+  {
+   "id": "fleece-head",
+   "name": "Fleece head: wool room in a corner behind the drove wall, a sheepfold before it",
+   "shape": "rectangle",
+   "points": [
+    [
+     66,
+     -84
+    ],
+    [
+     90,
+     -56
+    ]
+   ]
+  },
+  {
+   "id": "drying-loft",
+   "name": "Drying loft on the stack: a floor to hold over the strait",
+   "shape": "rectangle",
+   "points": [
+    [
+     -11,
+     -6
+    ],
+    [
+     11,
+     6
+    ]
+   ]
+  }
+ ]
+}

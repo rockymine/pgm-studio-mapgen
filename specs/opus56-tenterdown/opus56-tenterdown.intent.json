@@ -1,0 +1,526 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Madder",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Woad",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 14,
+    "z": -90
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       -96
+      ],
+      [
+       9,
+       -96
+      ],
+      [
+       9,
+       -74
+      ],
+      [
+       -9,
+       -74
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -7,
+        -94
+       ],
+       [
+        6,
+        -84
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "iron": [
+    {
+     "x": -7,
+     "y": 14,
+     "z": -77
+    },
+    {
+     "x": 6,
+     "y": 14,
+     "z": -77
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "team": "blue",
+   "point": {
+    "x": -1,
+    "y": 14,
+    "z": 89
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       74
+      ],
+      [
+       9,
+       74
+      ],
+      [
+       9,
+       96
+      ],
+      [
+       -9,
+       96
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -7,
+        83
+       ],
+       [
+        6,
+        93
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": 6,
+     "y": 14,
+     "z": 76
+    },
+    {
+     "x": -7,
+     "y": 14,
+     "z": 76
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 42,
+   "z": 0
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 42,
+  "areas": [
+   {
+    "id": "strait",
+    "points": [
+     [
+      -36,
+      -18
+     ],
+     [
+      36,
+      -18
+     ],
+     [
+      36,
+      18
+     ],
+     [
+      -36,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "bay",
+    "points": [
+     [
+      -12,
+      -24
+     ],
+     [
+      12,
+      -24
+     ],
+     [
+      12,
+      24
+     ],
+     [
+      -12,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "wools": [
+  {
+   "id": "fulling-red",
+   "owner": "red",
+   "color": "yellow",
+   "protection": [
+    {
+     "points": [
+      [
+       -88,
+       -74
+      ],
+      [
+       -74,
+       -74
+      ],
+      [
+       -74,
+       -60
+      ],
+      [
+       -88,
+       -60
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -88,
+        -74
+       ],
+       [
+        -77,
+        -63
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "spawn": {
+    "x": -84,
+    "y": 13,
+    "z": -69
+   },
+   "supply": "spawner",
+   "monuments": [
+    {
+     "team": "blue",
+     "location": {
+      "x": -6,
+      "y": 15,
+      "z": 84
+     }
+    }
+   ]
+  },
+  {
+   "id": "fleece-red",
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "points": [
+      [
+       76,
+       -84
+      ],
+      [
+       90,
+       -84
+      ],
+      [
+       90,
+       -70
+      ],
+      [
+       76,
+       -70
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        79,
+        -84
+       ],
+       [
+        89,
+        -73
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "spawn": {
+    "x": 84,
+    "y": 13,
+    "z": -80
+   },
+   "supply": "spawner",
+   "monuments": [
+    {
+     "team": "blue",
+     "location": {
+      "x": 5,
+      "y": 15,
+      "z": 84
+     }
+    }
+   ]
+  },
+  {
+   "id": "fulling-blue",
+   "owner": "blue",
+   "color": "cyan",
+   "protection": [
+    {
+     "points": [
+      [
+       74,
+       60
+      ],
+      [
+       88,
+       60
+      ],
+      [
+       88,
+       74
+      ],
+      [
+       74,
+       74
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        76,
+        62
+       ],
+       [
+        87,
+        73
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ],
+   "spawn": {
+    "x": 83,
+    "y": 13,
+    "z": 68
+   },
+   "supply": "spawner",
+   "monuments": [
+    {
+     "team": "red",
+     "location": {
+      "x": 5,
+      "y": 15,
+      "z": -85
+     }
+    }
+   ]
+  },
+  {
+   "id": "fleece-blue",
+   "owner": "blue",
+   "color": "green",
+   "protection": [
+    {
+     "points": [
+      [
+       -90,
+       70
+      ],
+      [
+       -76,
+       70
+      ],
+      [
+       -76,
+       84
+      ],
+      [
+       -90,
+       84
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -90,
+        72
+       ],
+       [
+        -80,
+        83
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "spawn": {
+    "x": -85,
+    "y": 13,
+    "z": 79
+   },
+   "supply": "spawner",
+   "monuments": [
+    {
+     "team": "red",
+     "location": {
+      "x": -6,
+      "y": 15,
+      "z": -85
+     }
+    }
+   ]
+  }
+ ],
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "structures": {
+  "walls": [
+   {
+    "id": "race",
+    "points": [
+     [
+      -60,
+      -66
+     ],
+     [
+      -60,
+      -52
+     ]
+    ],
+    "topY": 14
+   },
+   {
+    "id": "drove",
+    "points": [
+     [
+      60,
+      -76
+     ],
+     [
+      60,
+      -62
+     ]
+    ],
+    "topY": 18
+   }
+  ],
+  "chests": [
+   {
+    "id": "race-n",
+    "x": -58,
+    "z": -64,
+    "facing": "+x"
+   },
+   {
+    "id": "race-s",
+    "x": -58,
+    "z": -55,
+    "facing": "+x"
+   },
+   {
+    "id": "drove-n",
+    "x": 58,
+    "z": -74,
+    "facing": "-x"
+   },
+   {
+    "id": "drove-s",
+    "x": 58,
+    "z": -65,
+    "facing": "-x"
+   }
+  ]
+ },
+ "meta": {
+  "name": "Tenterdown"
+ }
+}

@@ -1117,6 +1117,14 @@ from `5381e27`.
 | `sonnet56-amphora-scar` | dtc | Sonnet 5.6 | two potters' villages on red clay mesas across a dry gorge, half turned: one core a side hanging ahead of the spawn on the west, a bottle kiln on the east beside a clay mine tunnelled through a hill, olive groves. Kiln and storage jars are stated recipes. 32 props, none missing. Complaints left: `ground off ways` and two on the observer platform |
 | `sonnet56-cider-tor` | koth | Sonnet 5.6 | a late-summer orchard island, half turned: three capture points, the middle one on a low tor paying double between two holes, a barrow out on each flank, a cellar tunnel through a rock spur on each side, two farm yards behind the spawns, hay wains and cider casks stated as recipes. Three roads end short of their pads, which the road rule cannot accept |
 
+## Tenterdown (24 Dec), Opus 5.6
+
+Built on a session's own studio, main `3e0917de`, from the skills alone and with theme and layout left to the run.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-tenterdown` | ctw | Opus 5.6 | two dyers' villages on a chalk down over a void strait, half turned: a chalk pit open to the void before each spawn sends every way round it, west through frames of drying cloth and over a leat, east under a great oak; a wool in each outer corner behind a bedrock wall; a two-floor drying loft on a stack in the middle; a chalk ram on the hill behind the spawn. 84 props, none declined. Complaints left: `ground off ways` (14.8 %, at most 12: the hill), `house floor hidden` on the four wool rooms, which stand flush with the void, and `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
