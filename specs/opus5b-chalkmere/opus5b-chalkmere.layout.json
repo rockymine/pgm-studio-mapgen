@@ -7256,6 +7256,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 20, "octaves": 2, "rise": 1.5}], "seed": 4103}
  ],
  "things": [
-  {"id": "steading", "kind": "schematic"}
+  {"id": "steading", "kind": "object"}
  ]
 }

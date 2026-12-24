@@ -9977,6 +9977,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 1}], "seed": 6}
  ],
  "things": [
-  {"id": "revetment", "kind": "schematic"}
+  {"id": "revetment", "kind": "object"}
  ]
 }

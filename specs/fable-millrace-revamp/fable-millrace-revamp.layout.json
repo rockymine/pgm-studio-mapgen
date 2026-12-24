@@ -109990,13 +109990,13 @@
   {"id": "isl_1788043672416_1-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 14, "octaves": 2, "rise": 0.8}], "seed": 9}
  ],
  "things": [
-  {"id": "cloud-0", "kind": "schematic"},
-  {"id": "cloud-1", "kind": "schematic"},
-  {"id": "balloon", "kind": "schematic"},
-  {"id": "statue-red", "kind": "schematic"},
-  {"id": "statue-blue", "kind": "schematic"},
-  {"id": "tug", "kind": "schematic"},
-  {"id": "beacon-front", "kind": "schematic"},
-  {"id": "beacon-back", "kind": "schematic"}
+  {"id": "cloud-0", "kind": "object"},
+  {"id": "cloud-1", "kind": "object"},
+  {"id": "balloon", "kind": "object"},
+  {"id": "statue-red", "kind": "object"},
+  {"id": "statue-blue", "kind": "object"},
+  {"id": "tug", "kind": "object"},
+  {"id": "beacon-front", "kind": "object"},
+  {"id": "beacon-back", "kind": "object"}
  ]
 }

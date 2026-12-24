@@ -7858,8 +7858,8 @@
   {"id": "team-spoil-w2", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-27.4, -61], [-28.7, -59.5], [-30.2, -58.5], [-31.4, -57.4], [-32.8, -56.2], [-35, -55.4], [-37.5, -55.6], [-39.3, -56.8], [-40.1, -58.3], [-40.7, -59.7], [-41.4, -61], [-42, -62.6], [-41.5, -64.4], [-39.6, -65.5], [-37.1, -65.7], [-35, -65.4], [-33.1, -65.1], [-31, -64.9], [-28.8, -64.2], [-27.3, -62.8]]}], "mirror": true}, "rise": 5, "soft": 0.35, "power": 4, "seed": 4}
  ],
  "things": [
-  {"id": "crusher-house", "kind": "schematic"},
-  {"id": "gantry", "kind": "schematic"},
-  {"id": "cover-blocks", "kind": "schematic"}
+  {"id": "crusher-house", "kind": "object"},
+  {"id": "gantry", "kind": "object"},
+  {"id": "cover-blocks", "kind": "object"}
  ]
 }

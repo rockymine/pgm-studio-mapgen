@@ -283,7 +283,7 @@ def dress(unit, origin, house):
         corner = prop['wings'][0][0]
         props.append({'kind': 'tree', 'id': f'acacia-{n}', 'seed': 31 + n,
                       'x': corner[0] - 5, 'z': corner[1] + 4,
-                      'form': 'template', 'species': 'acacia', 'height': 8})
+                      'species': 'acacia', 'height': 8})
     return {'props': props}
 
 

@@ -10727,6 +10727,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 19, "octaves": 2, "rise": 1.3}], "seed": 5501}
  ],
  "things": [
-  {"id": "slack", "kind": "schematic"}
+  {"id": "slack", "kind": "object"}
  ]
 }

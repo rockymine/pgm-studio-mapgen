@@ -5560,11 +5560,11 @@
   {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 11, "octaves": 2, "rise": 1}], "seed": 42}
  ],
  "things": [
-  {"id": "cloud-brae", "kind": "schematic"},
-  {"id": "cloud-edge", "kind": "schematic"},
-  {"id": "cloud-holm", "kind": "schematic"},
-  {"id": "pile-steading", "kind": "schematic"},
-  {"id": "pile-hut", "kind": "schematic"},
-  {"id": "pile-wood", "kind": "schematic"}
+  {"id": "cloud-brae", "kind": "object"},
+  {"id": "cloud-edge", "kind": "object"},
+  {"id": "cloud-holm", "kind": "object"},
+  {"id": "pile-steading", "kind": "object"},
+  {"id": "pile-hut", "kind": "object"},
+  {"id": "pile-wood", "kind": "object"}
  ]
 }

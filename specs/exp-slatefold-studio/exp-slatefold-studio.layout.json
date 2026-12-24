@@ -8086,11 +8086,11 @@
   {"id": "team-mid", "op": "level", "mask": {"areas": [{"kind": "polygon", "points": [[-48, -80], [48, -80], [48, -56], [-48, -56]]}], "mirror": true}, "top": 22}
  ],
  "things": [
-  {"id": "headframe", "kind": "schematic"},
-  {"id": "kiln-stack", "kind": "schematic"},
-  {"id": "bottle-0", "kind": "schematic"},
-  {"id": "bottle-1", "kind": "schematic"},
-  {"id": "lip-0", "kind": "schematic"},
-  {"id": "lip-1", "kind": "schematic"}
+  {"id": "headframe", "kind": "object"},
+  {"id": "kiln-stack", "kind": "object"},
+  {"id": "bottle-0", "kind": "object"},
+  {"id": "bottle-1", "kind": "object"},
+  {"id": "lip-0", "kind": "object"},
+  {"id": "lip-1", "kind": "object"}
  ]
 }

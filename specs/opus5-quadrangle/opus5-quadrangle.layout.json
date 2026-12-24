@@ -5151,6 +5151,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 2}], "seed": 31}
  ],
  "things": [
-  {"id": "quadrangle", "kind": "schematic"}
+  {"id": "quadrangle", "kind": "object"}
  ]
 }

@@ -5915,6 +5915,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 21, "octaves": 2, "rise": 1.4}], "seed": 5301}
  ],
  "things": [
-  {"id": "fell", "kind": "schematic"}
+  {"id": "fell", "kind": "object"}
  ]
 }

@@ -4414,6 +4414,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 18, "octaves": 2, "rise": 1.2}], "seed": 5103}
  ],
  "things": [
-  {"id": "fold", "kind": "schematic"}
+  {"id": "fold", "kind": "object"}
  ]
 }

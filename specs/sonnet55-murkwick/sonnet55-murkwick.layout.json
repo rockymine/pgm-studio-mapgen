@@ -18771,8 +18771,8 @@
   {"id": "team-ham-5", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-10.6, 60], [-11.2, 61.3], [-12.3, 62.1], [-13.4, 62.7], [-14.7, 63.1], [-16.1, 62.6], [-16.6, 61.3], [-16.6, 60], [-16.6, 58.7], [-16.1, 57.4], [-14.7, 56.9], [-13.4, 57.3], [-12.3, 57.9], [-11.2, 58.7]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 10}
  ],
  "things": [
-  {"id": "stilt-platform", "kind": "schematic"},
-  {"id": "pond-walk", "kind": "schematic"},
-  {"id": "hay-stacks", "kind": "schematic"}
+  {"id": "stilt-platform", "kind": "object"},
+  {"id": "pond-walk", "kind": "object"},
+  {"id": "hay-stacks", "kind": "object"}
  ]
 }

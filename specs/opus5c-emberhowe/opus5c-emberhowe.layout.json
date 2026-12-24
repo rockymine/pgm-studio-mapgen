@@ -4943,6 +4943,6 @@
   {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 14, "octaves": 2, "rise": 1}], "seed": 5102}
  ],
  "things": [
-  {"id": "spawn", "kind": "schematic"}
+  {"id": "spawn", "kind": "object"}
  ]
 }

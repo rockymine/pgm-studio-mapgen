@@ -7153,6 +7153,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 17, "octaves": 2, "rise": 0.8}], "seed": 7}
  ],
  "things": [
-  {"id": "saltworks", "kind": "schematic"}
+  {"id": "saltworks", "kind": "object"}
  ]
 }

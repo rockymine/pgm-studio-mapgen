@@ -11719,6 +11719,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 16, "octaves": 2, "rise": 1.2}], "seed": 7}
  ],
  "things": [
-  {"id": "kiln", "kind": "schematic"}
+  {"id": "kiln", "kind": "object"}
  ]
 }

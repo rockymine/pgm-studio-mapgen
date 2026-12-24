@@ -10454,6 +10454,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 17, "octaves": 2, "rise": 2}], "seed": 11}
  ],
  "things": [
-  {"id": "portway", "kind": "schematic"}
+  {"id": "portway", "kind": "object"}
  ]
 }

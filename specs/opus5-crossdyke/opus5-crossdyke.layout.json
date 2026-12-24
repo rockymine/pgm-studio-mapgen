@@ -2362,6 +2362,6 @@
   {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 11, "octaves": 2, "rise": 0.7}], "seed": 3}
  ],
  "things": [
-  {"id": "causeway", "kind": "schematic"}
+  {"id": "causeway", "kind": "object"}
  ]
 }

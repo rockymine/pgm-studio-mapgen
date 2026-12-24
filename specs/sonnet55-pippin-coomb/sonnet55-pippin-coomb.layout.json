@@ -16572,18 +16572,18 @@
   {"id": "team-oak-knoll", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-29, -29], [-29.5, -26.7], [-30.8, -24.8], [-32.7, -23.5], [-35, -23], [-37.3, -23.5], [-39.2, -24.8], [-40.5, -26.7], [-41, -29], [-40.5, -31.3], [-39.2, -33.2], [-37.3, -34.5], [-35, -35], [-32.7, -34.5], [-30.8, -33.2], [-29.5, -31.3]]}], "mirror": true}, "rise": 4, "soft": 0.35, "power": 4, "seed": 4}
  ],
  "things": [
-  {"id": "undercroft", "kind": "schematic"},
-  {"id": "barrow", "kind": "schematic"},
-  {"id": "well", "kind": "schematic"},
-  {"id": "press", "kind": "schematic"},
-  {"id": "bench", "kind": "schematic"},
-  {"id": "hayricks", "kind": "schematic"},
-  {"id": "windmill", "kind": "schematic"},
-  {"id": "tractor", "kind": "schematic"},
-  {"id": "flatbed", "kind": "schematic"},
-  {"id": "scarecrow-0", "kind": "schematic"},
-  {"id": "scarecrow-1", "kind": "schematic"},
-  {"id": "scarecrow-2", "kind": "schematic"},
-  {"id": "scarecrow-3", "kind": "schematic"}
+  {"id": "undercroft", "kind": "object"},
+  {"id": "barrow", "kind": "object"},
+  {"id": "well", "kind": "object"},
+  {"id": "press", "kind": "object"},
+  {"id": "bench", "kind": "object"},
+  {"id": "hayricks", "kind": "object"},
+  {"id": "windmill", "kind": "object"},
+  {"id": "tractor", "kind": "object"},
+  {"id": "flatbed", "kind": "object"},
+  {"id": "scarecrow-0", "kind": "object"},
+  {"id": "scarecrow-1", "kind": "object"},
+  {"id": "scarecrow-2", "kind": "object"},
+  {"id": "scarecrow-3", "kind": "object"}
  ]
 }

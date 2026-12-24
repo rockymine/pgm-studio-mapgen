@@ -12762,12 +12762,12 @@
   {"id": "team-garden-hill", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[10.6, -68], [9.9, -67], [8.5, -66.3], [7.5, -65.7], [6.8, -64.7], [5.7, -63.7], [4, -63.4], [2.3, -63.9], [1.1, -64.6], [-0.1, -65.3], [-1, -66.1], [-1.3, -67.1], [-1.4, -68], [-1.7, -69], [-1.9, -70.3], [-1, -71.3], [0.8, -71.6], [2.6, -71.4], [4, -71.4], [5.5, -71.6], [7.1, -71.5], [8.4, -70.9], [9.4, -70.1], [10.3, -69.1]]}], "mirror": true}, "rise": 2, "soft": 0.35, "power": 4, "seed": 1}
  ],
  "things": [
-  {"id": "halcyon-hotel", "kind": "schematic"},
-  {"id": "driftwood-bar", "kind": "schematic"},
-  {"id": "lifeguard-tower", "kind": "schematic"},
-  {"id": "pool-deck", "kind": "schematic"},
-  {"id": "beach-cabanas", "kind": "schematic"},
-  {"id": "palm-walk", "kind": "schematic"},
-  {"id": "sunset-pier", "kind": "schematic"}
+  {"id": "halcyon-hotel", "kind": "object"},
+  {"id": "driftwood-bar", "kind": "object"},
+  {"id": "lifeguard-tower", "kind": "object"},
+  {"id": "pool-deck", "kind": "object"},
+  {"id": "beach-cabanas", "kind": "object"},
+  {"id": "palm-walk", "kind": "object"},
+  {"id": "sunset-pier", "kind": "object"}
  ]
 }

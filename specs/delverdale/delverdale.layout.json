@@ -25284,9 +25284,9 @@
   {"id": "neutral-howe", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[5.6, 0], [5.5, 1.8], [4, 2.9], [2.4, 3.3], [1.4, 4.3], [0, 5.6], [-1.8, 5.5], [-2.9, 4], [-3.3, 2.4], [-4.3, 1.4], [-5.6, 0], [-5.5, -1.8], [-4, -2.9], [-2.4, -3.3], [-1.4, -4.3], [0, -5.6], [1.8, -5.5], [2.9, -4], [3.3, -2.4], [4.3, -1.4]]}], "mirror": false}, "rise": 2, "soft": 0.35, "power": 4, "seed": 5}
  ],
  "things": [
-  {"id": "engine-house", "kind": "schematic"},
-  {"id": "portals", "kind": "schematic"},
-  {"id": "well", "kind": "schematic"},
-  {"id": "timbering", "kind": "schematic"}
+  {"id": "engine-house", "kind": "object"},
+  {"id": "portals", "kind": "object"},
+  {"id": "well", "kind": "object"},
+  {"id": "timbering", "kind": "object"}
  ]
 }

@@ -3447,6 +3447,6 @@
   {"id": "team-heap-floor", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-8, 33], [-11, 32], [-13, 32], [-13, 29], [-11, 28], [-9, 27], [-8, 28], [-7, 31]]}], "mirror": true}, "rise": 3, "soft": 0.35, "power": 4, "seed": 6}
  ],
  "things": [
-  {"id": "crossing-piers", "kind": "schematic"}
+  {"id": "crossing-piers", "kind": "object"}
  ]
 }

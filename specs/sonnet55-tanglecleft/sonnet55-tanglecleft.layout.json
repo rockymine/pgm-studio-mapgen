@@ -23756,7 +23756,7 @@
   {"id": "team-hum-3", "op": "mound", "mask": {"areas": [{"kind": "polygon", "points": [[-60.8, -38], [-62.5, -36], [-66.1, -34.7], [-69.8, -33.8], [-74, -33], [-79, -33], [-83.1, -34.2], [-84.7, -36.2], [-84.8, -38], [-84.7, -39.8], [-83.1, -41.8], [-79, -43], [-74, -43], [-69.8, -42.2], [-66.1, -41.3], [-62.5, -40]]}], "mirror": true}, "rise": 6, "soft": 0.35, "power": 4, "seed": 9}
  ],
  "things": [
-  {"id": "temple", "kind": "schematic"},
-  {"id": "cleft-bridge", "kind": "schematic"}
+  {"id": "temple", "kind": "object"},
+  {"id": "cleft-bridge", "kind": "object"}
  ]
 }

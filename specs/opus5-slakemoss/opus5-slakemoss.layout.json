@@ -12045,7 +12045,7 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 13, "octaves": 2, "rise": 1.7}], "seed": 7}
  ],
  "things": [
-  {"id": "chapter", "kind": "schematic"},
-  {"id": "arcade", "kind": "schematic"}
+  {"id": "chapter", "kind": "object"},
+  {"id": "arcade", "kind": "object"}
  ]
 }

@@ -8775,6 +8775,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 19, "octaves": 2, "rise": 1.1}], "seed": 7}
  ],
  "things": [
-  {"id": "dyeworks", "kind": "schematic"}
+  {"id": "dyeworks", "kind": "object"}
  ]
 }

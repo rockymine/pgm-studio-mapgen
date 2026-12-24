@@ -5641,8 +5641,8 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 16, "octaves": 2, "rise": 2}], "seed": 21}
  ],
  "things": [
-  {"id": "rampart", "kind": "schematic"},
-  {"id": "barrow", "kind": "schematic"},
-  {"id": "outwork", "kind": "schematic"}
+  {"id": "rampart", "kind": "object"},
+  {"id": "barrow", "kind": "object"},
+  {"id": "outwork", "kind": "object"}
  ]
 }

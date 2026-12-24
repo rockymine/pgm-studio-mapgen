@@ -4051,6 +4051,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 16, "octaves": 2, "rise": 1.2}], "seed": 6103}
  ],
  "things": [
-  {"id": "crusher", "kind": "schematic"}
+  {"id": "crusher", "kind": "object"}
  ]
 }

@@ -8426,7 +8426,7 @@
   {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 9, "octaves": 2, "rise": 0.3}], "seed": 11}
  ],
  "things": [
-  {"id": "lychgate", "kind": "schematic"},
-  {"id": "chapel", "kind": "schematic"}
+  {"id": "lychgate", "kind": "object"},
+  {"id": "chapel", "kind": "object"}
  ]
 }
