@@ -24,7 +24,7 @@ A corridor is a place a defender stands.
 - Run it from void to void, bending it, or cut a neck and wall the neck. A donut wool lane has two ways round.
 - Keep it about 10 to 15 blocks from the room, closing a way 10 to 20 wide, with no ground pulled out past its ends.
 - A wall carries two chests on the approach side.
-- **State a wall and its chests once for each team**: the fold does not carry them to a team left out.
+- A wall and its chests stated on one side stand on every side. A chest within a block of the image is taken as it.
 - A chest's `facing` is `-z`, `+z`, `-x` or `+x`, not a compass word.
 
 ## State it
