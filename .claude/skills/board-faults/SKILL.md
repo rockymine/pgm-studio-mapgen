@@ -45,8 +45,10 @@ A piece is written `kind:unit#image`:
 - **A finding names its cause where another piece has a part in it.** "`modifier:hill` dug beside 12 of 17" names the piece
   to change. For a walk or a distance the cause is the position of both ends.
 - **Without a cause in the sentence, the piece it is about is alone at fault.** "No cause found" is different: the build log
-  names no piece there, so read the column. "No suggestion" means the studio measured no change that settles it, not that
-  there is none.
+  names no piece there, so read the column.
+- **Each suggested move was asked again at the new place, and any one of them is enough.** It moves a tree, boulder, chest,
+  cloud or object up to 16 blocks with its copies. Take the one that suits the place, or another change of your own.
+- "No suggestion" means the studio measured no change that settles it, not that there is none.
 - `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
 
 ## Read the build record
