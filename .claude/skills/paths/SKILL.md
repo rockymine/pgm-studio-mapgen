@@ -18,8 +18,10 @@ description: Paint paths and roads between places, and keep them walkable, wande
 ## State it
 
 - **A road ends at an objective, a house, a cave mouth, another road or the void.** A junction is an end point of
-  every road that meets there. The end lies at most 3 blocks from the place, and the finding names the nearest one.
-- **Run a road onto a capture point's pad**: it paves up to the pad and leaves it whole. A recipe labelled `object`
+  every road that meets there. At least half the width of the road
+  touches the place, a corner is not enough, and the finding names the nearest one with the blocks between.
+- **Run the line of a road onto the place itself.** A road repaints ground, water and other roads only, so it paves up
+  to a pad, a room floor, a house, a boulder or an object and leaves it whole. A recipe labelled `object`
   is a place at its part named `door`.
 - **An end at the coast is the last block of land.** Put points on block centres (`x + 0.5`): a whole number lies on a
   block's edge, and one image of an end can pass where the other fails.
