@@ -133,8 +133,8 @@
         <block id="cyan-red-monument">-7,28,81</block>
         <block id="yellow-blue-monument">-7,28,-82</block>
         <block id="orange-blue-monument">6,28,-82</block>
-        <rectangle id="blue-spawn" min="-9,-98" max="9,-78"/>
-        <rectangle id="red-spawn" min="-9,78" max="9,98"/>
+        <rectangle id="blue-spawn" min="-9,-94" max="9,-72"/>
+        <rectangle id="red-spawn" min="-9,72" max="9,94"/>
         <rectangle id="light_blue-wool" min="-90,-76" max="-76,-62"/>
         <rectangle id="cyan-wool" min="61,-86" max="75,-72"/>
         <rectangle id="yellow-wool" min="76,62" max="90,76"/>
@@ -152,8 +152,8 @@
             <region id="blues-woolrooms"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="-1,94" max="2,97"/>
-            <rectangle id="iron-cube-1" min="-2,-97" max="1,-94"/>
+            <rectangle id="iron-cube-0" min="5,74" max="8,77"/>
+            <rectangle id="iron-cube-1" min="-8,-77" max="-5,-74"/>
         </union>
         <negative id="not-build-area">
             <union id="build-area">
