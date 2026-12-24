@@ -122,7 +122,7 @@ asks for it alone, off the board as it stands now.
 | `coverage` | the reached, decorated and dead shares and every dead patch with its coordinates — the only read that asks whether any journey **goes** somewhere, where every gate asks whether it can |
 | `heightmap` | the ground's height band above the board's lowest surface, one character per `every` blocks, with the houses, the fluids, the spawn points and the goals overprinted |
 | `slopes` | where the ground steps — `.` walked, `:` a block to scramble, `#` a barrier — and the barrier runs named as faces, largest first. A cliff reads as a line of `#`, a ramp as a band of `.` through it |
-| `reach` | the standing ground no player can get to, and why |
+| `reach` | the standing ground a player reaches on foot, with blocks (and how few) or not at all, and why |
 | `section along x at z N` · `section along z at x N` | the two cuts through the middle of the board as characters — `#` ground, `L` a storey over it, `~` liquid, `I`/`T` a tree, `H` a house, `M` a schematic, `S`/`!`/`W` a spawn, a goal, a wool — with a y axis and a ruler |
 | `transect <thing> along x` · `along z` | through every spawn, goal, house, fluid, boulder and thing, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the step from the station before, and what stands within two cells |
 | `route spawn-N to <goal>` | each spawn's walk to each goal: the storey stood on at every place, every step that left a walk, and what stands within two blocks — the read for a thing thrown in the players' way |
