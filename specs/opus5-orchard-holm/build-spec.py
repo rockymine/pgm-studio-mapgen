@@ -150,11 +150,11 @@ houses = [
 # A prop is stated once and stamped at every image of its orbit, so one side is the whole board. A mark
 # is not: the relief group is one side's ground and the rasterizer mirrors what it solves.
 trees = [
-    {"kind": "tree", "id": f"holm-apple-{i}", "x": x, "z": z, "form": "Template",
+    {"kind": "tree", "id": f"holm-apple-{i}", "x": x, "z": z, 
      "species": "oak", "height": 7, "seed": 60 + i}
     for i, (x, z) in enumerate([(-12, -7), (-6, -8), (-12, 4)])
 ] + [
-    {"kind": "tree", "id": f"bank-{i}", "x": x, "z": z, "form": "Template",
+    {"kind": "tree", "id": f"bank-{i}", "x": x, "z": z, 
      "species": "birch", "height": 9, "seed": 70 + i}
     for i, (x, z) in enumerate([(-21, -66), (-21, -60), (49, -34), (46, -36)])
 ]

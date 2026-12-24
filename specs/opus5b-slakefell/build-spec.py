@@ -322,9 +322,9 @@ props = [
                   wings=[kit.AuthoredWing(corners=[[-2, 18], [6, 23]], spec=kit.WingSpec(storeysHigh=1))]),
 ]
 
-props += [kit.TreeProp(id=f"pine-{i}", seed=5200 + i, x=x, z=z, style="pine")
+props += [kit.RecipeProp(id=f"pine-{i}", seed=5200 + i, x=x, z=z, style="pine")
           for i, (x, z) in enumerate(PINES)]
-props += [kit.TreeProp(id=f"fir-{i}", seed=5220 + i, x=x, z=z, style="fir")
+props += [kit.RecipeProp(id=f"fir-{i}", seed=5220 + i, x=x, z=z, style="fir")
           for i, (x, z) in enumerate(FIRS)]
 props += [kit.BoulderProp(id=f"erratic-{i}", seed=5240 + i, x=x, z=z, style="erratic")
           for i, (x, z) in enumerate(BOULDERS)]

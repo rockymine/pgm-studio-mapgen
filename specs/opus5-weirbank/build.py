@@ -27,9 +27,7 @@ Three things are deliberately not Millrace's, and each was forced by a refusal r
 Measured on the final plan: goal 41 blocks from its own spawn (GO4 [40, 90]), ratio 3.41 (GO1
 [3.0, 4.0]), opposing goals 99 apart (GO3 [85, 150]), no violations.
 
-No grown trees on this board. `TreeForm` has exactly two values and the other one is `template`, the
-vanilla tree of a named species, so the copses are template oak, birch and spruce; a template takes a
-`species` where a grown tree takes a `wood`.
+The copses are oak, birch and spruce, each grown from its species.
 """
 import json, math, os
 
@@ -292,11 +290,9 @@ RELIEF = {"team": {
 # DR-KEEP's is the spawn door's approach, twenty blocks out from the room's face, here x -60..-50 and
 # z 30..50; and DR-CLAIM refuses anything standing in a column the tarn's own channel has claimed.
 def template_tree(pid, x, z, species, height):
-    """A vanilla tree of a named species. `form: "template"` is the other half of TreeForm -- the grown
-    skeleton is what this board does not use -- and a template takes a `species` where a grown tree
-    takes a `wood`, because the species carries the canopy profile and the proportions."""
+    """A vanilla tree of a named species."""
     return {"id": pid, "kind": "tree", "seed": abs(x * 31 + z * 17) % 9973, "layer": "ground",
-            "form": "template", "species": species, "x": x, "z": z, "height": height}
+            "species": species, "x": x, "z": z, "height": height}
 
 def boulder(pid, x, z, form, size, rock):
     return {"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground",

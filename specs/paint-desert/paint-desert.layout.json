@@ -2941,7 +2941,7 @@
     "seed": 11
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": -32,
     "z": -54,
@@ -2952,7 +2952,7 @@
     "seed": 1
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": 25,
     "z": -61,
@@ -2963,7 +2963,7 @@
     "seed": 2
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": -18,
     "z": -48,
@@ -2974,7 +2974,7 @@
     "seed": 4
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": 19,
     "z": -27,
@@ -2985,7 +2985,7 @@
     "seed": 5
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": -8,
     "z": -28,
@@ -2996,7 +2996,7 @@
     "seed": 6
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": 13,
     "z": -47,
@@ -3007,7 +3007,7 @@
     "seed": 7
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": 9,
     "z": -70,
@@ -3018,7 +3018,7 @@
     "seed": 9
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "placementOrder": 4,
     "x": 33,
     "z": -63,
@@ -3134,70 +3134,79 @@
     }
    },
    "paint-desert-cactus3": {
-    "kind": "tree",
-    "form": "copied",
-    "body": [
-     [
-      0,
-      0,
-      0,
-      81,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      81,
-      0
-     ],
-     [
-      0,
-      2,
-      0,
-      81,
-      0
-     ]
-    ],
-    "species": "oak",
-    "height": 3
+    "kind": "recipe",
+    "label": "object",
+    "parts": [
+     {
+      "name": "body",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        81,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        81,
+        0
+       ],
+       [
+        0,
+        2,
+        0,
+        81,
+        0
+       ]
+      ]
+     }
+    ]
    },
    "paint-desert-cactus2": {
-    "kind": "tree",
-    "form": "copied",
-    "body": [
-     [
-      0,
-      0,
-      0,
-      81,
-      0
-     ],
-     [
-      0,
-      1,
-      0,
-      81,
-      0
-     ]
-    ],
-    "species": "oak",
-    "height": 2
+    "kind": "recipe",
+    "label": "object",
+    "parts": [
+     {
+      "name": "body",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        81,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        81,
+        0
+       ]
+      ]
+     }
+    ]
    },
    "paint-desert-deadbush": {
-    "kind": "tree",
-    "form": "copied",
-    "body": [
-     [
-      0,
-      0,
-      0,
-      32,
-      0
-     ]
-    ],
-    "species": "oak",
-    "height": 1
+    "kind": "recipe",
+    "label": "object",
+    "parts": [
+     {
+      "name": "body",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        32,
+        0
+       ]
+      ]
+     }
+    ]
    },
    "paint-desert-house": {
     "kind": "house",

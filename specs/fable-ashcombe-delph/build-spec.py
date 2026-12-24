@@ -181,7 +181,7 @@ HALL = office([GROUND_STOREY, LOFT])
 def house(pid, x0, z0, x1, z1, style, front, seed):
     return {"id": pid, "kind": "house", "seed": seed, "layer": "ground", "wings": [{"corners": [[x0, z0], [x1, z1]]}], "front": front, "style": style}
 def spruce(pid, x, z, h, seed):
-    return {"id": pid, "kind": "tree", "seed": seed, "layer": "ground", "form": "template", "species": "spruce", "height": h, "x": x, "z": z}
+    return {"id": pid, "kind": "tree", "seed": seed, "layer": "ground", "species": "spruce", "height": h, "x": x, "z": z}
 ERRATIC = {"kind": "noise", "seed": 51, "scale": 3, "octaves": 1, "stops": [STONE, COBBLE, ANDESITE], "rise": 2}
 def boulder(pid, x, z, form, size, seed):
     return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}

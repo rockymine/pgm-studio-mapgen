@@ -232,7 +232,7 @@ def fir(pid, x, z, height):
 
 def template_tree(pid, x, z, species, height):
     return {"id": pid, "kind": "tree", "seed": abs(x * 13 + z * 19) % 9973, "layer": "ground",
-            "form": "template", "x": x, "z": z, "species": species, "height": height}
+            "x": x, "z": z, "species": species, "height": height}
 
 def boulder(pid, x, z, form, size, rock):
     return {"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground",

@@ -3048,19 +3048,16 @@
    },
    "oak-med": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 9
    },
    "oak-tall": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 12
    },
    "birch": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 8
    },

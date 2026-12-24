@@ -360,11 +360,11 @@ add_shapes = [
 
 dressing_styles = {
     "cottage-b": {**cottage_b, "kind": "house"},
-    "oak-a": {"kind": "tree", "form": "template", "species": "oak", "height": 9},
-    "oak-b": {"kind": "tree", "form": "template", "species": "oak", "height": 12},
-    "birch-a": {"kind": "tree", "form": "template", "species": "birch", "height": 8},
-    "birch-b": {"kind": "tree", "form": "template", "species": "birch", "height": 10},
-    "darkoak-a": {"kind": "tree", "form": "template", "species": "dark oak", "height": 9},
+    "oak-a": {"kind": "tree", "species": "oak", "height": 9},
+    "oak-b": {"kind": "tree", "species": "oak", "height": 12},
+    "birch-a": {"kind": "tree", "species": "birch", "height": 8},
+    "birch-b": {"kind": "tree", "species": "birch", "height": 10},
+    "darkoak-a": {"kind": "tree", "species": "dark oak", "height": 9},
     "erratic-a": {"kind": "boulder", "form": "round", "size": 4, "rock": cellmat(
         8801, 3, ROCK_PALETTE, jitter=30, warp=1)},
 }

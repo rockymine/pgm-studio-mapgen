@@ -10282,7 +10282,6 @@
     "kind": "tree",
     "x": -11,
     "z": 60,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 95
@@ -10292,7 +10291,6 @@
     "kind": "tree",
     "x": -14,
     "z": 58,
-    "form": "Template",
     "species": "oak",
     "height": 6,
     "seed": 96
@@ -10302,7 +10300,6 @@
     "kind": "tree",
     "x": 14,
     "z": 62,
-    "form": "Template",
     "species": "oak",
     "height": 8,
     "seed": 97

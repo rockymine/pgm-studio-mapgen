@@ -310,8 +310,8 @@ def dressing():
              for pid, pts in PATHS.items()]
     props += [
         # two willows on the tarn's far shore, and a scree boulder at the west barn's yard edge
-        {"id": "willow-1", "kind": "tree", "seed": 11, "x": tx + 9, "z": tz - 10, "style": "willow-a"},
-        {"id": "willow-2", "kind": "tree", "seed": 12, "x": tx + 13, "z": tz + 7, "style": "willow-b"},
+        {"id": "willow-1", "kind": "recipe", "seed": 11, "x": tx + 9, "z": tz - 10, "style": "willow-a"},
+        {"id": "willow-2", "kind": "recipe", "seed": 12, "x": tx + 13, "z": tz + 7, "style": "willow-b"},
         {"id": "scree-1", "kind": "boulder", "seed": 21, "x": -36, "z": -84, "turn": 0, "style": "scree"},
         {"id": "ground-cover", "kind": "flora", "seed": 65, "points": [[-62, FRONT], [62, FRONT], [62, -106], [-62, -106]],
          "coverage": 0.12, "scale": 10, "octaves": 2, "fernShare": 0.3, "flowerShare": 0.05, "flowerScale": 18,
@@ -329,7 +329,7 @@ def layout(extra_layers=()):
             "shapes": shapes,
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}]
         + extra_layers,
-        "things": [{"id": thing, "kind": "schematic"} for thing in dict.fromkeys(layer["thing"] for layer in extra_layers)],
+        "things": [{"id": thing, "kind": "object"} for thing in dict.fromkeys(layer["thing"] for layer in extra_layers)],
         "themes": THEMES, "mapTheme": "moor", "paint": [], "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": library_style("spruce-roofed-stone-longhouse"),
                        "wool": library_style("stone-and-spruce-barn")},

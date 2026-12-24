@@ -409,10 +409,10 @@ props = [
 # thorn on the open down, birch down in the coombe. Nothing on the strand: the landing ground is
 # bare, and that is what makes crossing the sound the decision the board is about.
 for i, (x, z) in enumerate([(-34, 50), (-38, 56), (-37, 48), (16, 44), (36, 64), (16, 58)]):
-    props.append({"id": f"thorn-{i}", "kind": "tree", "seed": 701 + i, "x": x, "z": z,
+    props.append({"id": f"thorn-{i}", "kind": "recipe", "seed": 701 + i, "x": x, "z": z,
                   "style": THORN[i % len(THORN)]})
 for i, (x, z) in enumerate([(-8, 58), (8, 62), (6, 54)]):
-    props.append({"id": f"birk-{i}", "kind": "tree", "seed": 721 + i, "x": x, "z": z,
+    props.append({"id": f"birk-{i}", "kind": "recipe", "seed": 721 + i, "x": x, "z": z,
                   "style": BIRCH[i % len(BIRCH)]})
 # sarsens: stone, cobblestone and andesite and nothing else. Pale ground is exactly where a paled
 # boulder disappears, so these are left the colour stone is. One of them lies on the strand, which is

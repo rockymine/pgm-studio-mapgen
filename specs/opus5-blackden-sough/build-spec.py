@@ -373,7 +373,7 @@ for i, (x, z) in enumerate([(-30, 25), (-14, 26), (16, 25), (28, 26), (-20, 38),
 # declined; and every image of the orbit is judged, which is what puts the holt clear of z 100.
 for i, (x, z, style) in enumerate([(-27, 80, "birch-2"), (-16, 77, "holt-3"), (-28, 91, "holt-5"),
                                    (-17, 88, "birch-5"), (-10, 78, "birch-9")]):
-    props.append({"id": f"holt-{i}", "kind": "tree", "seed": 400 + i, "x": x, "z": z, "style": style})
+    props.append({"id": f"holt-{i}", "kind": "recipe", "seed": 400 + i, "x": x, "z": z, "style": style})
 
 finish = {
     "authors": ["Opus 5"],

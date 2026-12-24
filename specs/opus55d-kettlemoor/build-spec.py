@@ -156,7 +156,7 @@ def house(sid, x0, z0, x1, z1, style, front):
 
 
 def tree(tid, x, z, style):
-    return {"id": tid, "kind": "tree", "seed": sum(map(ord, tid)) % 991, "x": x, "z": z, "style": style}
+    return {"id": tid, "kind": "recipe", "seed": sum(map(ord, tid)) % 991, "x": x, "z": z, "style": style}
 
 
 def path(pid, points, wander=3, radius=1.5, pave=TRACK):

@@ -128,7 +128,7 @@ SCHEMATIC = [[x, 0, z, 98, 1] for x in (-1, 0, 1) for z in (-1, 0, 1)] + \
 def dressing():
     kind = {"kind": "solid"}
     return {
-        "styles": {"obelisk": {"kind": "schematic", "body": SCHEMATIC, "builder": "Sonnet 5.5"}},
+        "styles": {"obelisk": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": SCHEMATIC}], "builder": "Sonnet 5.5"}},
         "props": [
             # the stones across the void between the two home and forward slabs
             {"id": "stones", "kind": "stroke", "seed": 3, "points": [[-3, 36], [-1, 34], [-3, 32], [-1, 30]],
@@ -136,7 +136,7 @@ def dressing():
              "pave": solid(98, 1)},
             {"id": "pool", "kind": "fluid", "seed": 5, "shape": "pool", "fluid": "water", "depth": 2, "radius": 2,
              "points": [[22, 26], [30, 26], [30, 29], [22, 29]]},
-            {"id": "obelisk-1", "kind": "schematic", "seed": 2, "x": -18, "z": 62, "turn": 0, "style": "obelisk",
+            {"id": "obelisk-1", "kind": "recipe", "seed": 2, "x": -18, "z": 62, "turn": 0, "style": "obelisk",
              "height": {"over": 0}},
             {"id": "chest-1", "kind": "chest", "seed": 1, "x": 17, "z": 23, "turn": 0, "items": [
                 {"slot": 0, "item": "minecraft:bow", "count": 1, "damage": 0,

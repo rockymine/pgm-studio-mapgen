@@ -742,7 +742,6 @@
   "styles": {
    "oak-street": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 9
    }

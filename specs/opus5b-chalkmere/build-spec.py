@@ -343,12 +343,12 @@ props = [
 # the shaw — five beeches west of the monument, trunk to trunk no closer than
 # the larger of two crowns, and the nearest of them fifteen blocks off the
 # monument's own anchor
-props += [kit.TreeProp(id=f"beech-{i}", seed=4200 + i, x=x, z=z, style="beech")
+props += [kit.RecipeProp(id=f"beech-{i}", seed=4200 + i, x=x, z=z, style="beech")
           for i, (x, z) in enumerate([(-10, 52), (-4, 57), (-9, 63), (-2, 68),
                                       (-4, 48)])]
 # two thorns on the combe's rim, to the outside of the piece rather than down
 # the middle of it
-props += [kit.TreeProp(id=f"thorn-{i}", seed=4220 + i, x=x, z=z, style="thorn")
+props += [kit.RecipeProp(id=f"thorn-{i}", seed=4220 + i, x=x, z=z, style="thorn")
           for i, (x, z) in enumerate([(-20, 30), (-8, 34)])]
 # three flints, each on ground flat enough to hold one
 # Three flints, each on ground the incline read calls flat: a boulder is a

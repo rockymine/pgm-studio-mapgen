@@ -280,12 +280,12 @@ if STAGE >= 4:
     placed += [pool("marsh", depth=1, shelf=1, shore=1)]
     outlines["marsh"] = kit.Outline(at=[-2, 39], radius=12, radiusZ=5, points=18, wobble=0.15, lobes=3)
     placed += [
-        kit.TreeProp(id="w-2", x=-13, z=68, style=WILLOW[2], seed=2),
-        kit.TreeProp(id="w-3", x=10, z=74, style=WILLOW[1], seed=3),
-        kit.TreeProp(id="w-4", x=19, z=92, style=WILLOW[3], seed=4),
-        kit.TreeProp(id="w-5", x=-17, z=44, style=WILLOW[4], seed=5),
-        kit.TreeProp(id="o-1", x=6, z=61, style=OAK[0], seed=6),
-        kit.TreeProp(id="o-2", x=-6, z=81, style=OAK[1], seed=7),
+        kit.RecipeProp(id="w-2", x=-13, z=68, style=WILLOW[2], seed=2),
+        kit.RecipeProp(id="w-3", x=10, z=74, style=WILLOW[1], seed=3),
+        kit.RecipeProp(id="w-4", x=19, z=92, style=WILLOW[3], seed=4),
+        kit.RecipeProp(id="w-5", x=-17, z=44, style=WILLOW[4], seed=5),
+        kit.RecipeProp(id="o-1", x=6, z=61, style=OAK[0], seed=6),
+        kit.RecipeProp(id="o-2", x=-6, z=81, style=OAK[1], seed=7),
     ]
 
 if outlines:

@@ -421,7 +421,7 @@ TREE_KEYS = {"acacia-a": "acacia-2", "acacia-b": "acacia-5",
 
 
 def tree(pid, style, x, z):
-    return {"id": pid, "kind": "tree", "style": style, "x": x, "z": z, "layer": "ground"}
+    return {"id": pid, "kind": "recipe", "style": style, "x": x, "z": z, "layer": "ground"}
 
 
 def rock(pid, x, z, size, seed, form="angular"):

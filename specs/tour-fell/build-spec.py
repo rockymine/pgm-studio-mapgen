@@ -129,7 +129,7 @@ def dressing():
     styles = tree_styles(sorted({n for *_, n in JUNGLE + OTHERS}))
     styles["crag"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0,
                       "rock": noise(91, 2, ANDESITE, STONE, STONE, COBBLE)}
-    props = [{"id": f"tree-{k}", "kind": "tree", "seed": 400 + k, "x": x, "z": z, "style": n}
+    props = [{"id": f"tree-{k}", "kind": "recipe", "seed": 400 + k, "x": x, "z": z, "style": n}
              for k, (x, z, n) in enumerate(JUNGLE + OTHERS)]
     props += [
         {"id": "crag-1", "kind": "boulder", "seed": 61, "x": -36, "z": -36, "turn": 0, "style": "crag"},

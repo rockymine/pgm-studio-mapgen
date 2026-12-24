@@ -2163,13 +2163,11 @@
   "styles": {
    "oak-broad": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 9
    },
    "birch-thin": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 11
    }

@@ -298,7 +298,7 @@ def dressing():
                       "rock": ERRATIC, "seed": seed})
     for i, (pid, x, z, height) in enumerate(BIRCHES):
         props.append({"kind": "tree", "id": pid, "x": x, "z": z,
-                      "form": "Template", "species": "birch",
+                      "species": "birch",
                       "height": height, "seed": 20 + i})
     props.append({
         "kind": "flora", "id": "sward", "seed": 9,

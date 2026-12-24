@@ -405,7 +405,7 @@ def path(pid, points, radius, pave, seed):
 
 
 def tree(tid, x, z, style, seed, layer=None):
-    t = {"id": tid, "kind": "tree", "seed": seed, "x": x, "z": z, "style": style}
+    t = {"id": tid, "kind": "recipe", "seed": seed, "x": x, "z": z, "style": style}
     if layer:
         t["layer"] = layer
     return t

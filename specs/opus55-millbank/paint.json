@@ -1409,7 +1409,7 @@
     "front": "west"
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "id": "village-oak",
     "x": -7,
     "z": 103,
@@ -1447,7 +1447,7 @@
     }
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "id": "hole-oak-e",
     "x": 12,
     "z": 95,

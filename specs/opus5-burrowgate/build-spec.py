@@ -254,8 +254,8 @@ def boulder(pid, x, z, r, h, seed):
 
 DRESSING = {
     "styles": {
-        "pine-tall": {"kind": "tree", "form": "template", "species": "spruce", "height": 13},
-        "pine-low": {"kind": "tree", "form": "template", "species": "spruce", "height": 9},
+        "pine-tall": {"kind": "tree", "species": "spruce", "height": 13},
+        "pine-low": {"kind": "tree", "species": "spruce", "height": 9},
         "steading": house_shell("hoar-steading"),
         "blockhouse": house_shell("sb-blockhouse-lo"),
     },

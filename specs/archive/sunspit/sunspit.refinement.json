@@ -722,7 +722,6 @@
         "seed": 9,
         "x": -36,
         "z": 78,
-        "form": "template",
         "species": "jungle",
         "height": 11
       },
@@ -732,7 +731,6 @@
         "seed": 10,
         "x": -22,
         "z": 80,
-        "form": "template",
         "species": "jungle",
         "height": 9
       },
@@ -742,7 +740,6 @@
         "seed": 11,
         "x": 8,
         "z": 80,
-        "form": "template",
         "species": "jungle",
         "height": 12
       },
@@ -752,7 +749,6 @@
         "seed": 12,
         "x": 13,
         "z": 68,
-        "form": "template",
         "species": "acacia",
         "height": 8
       },
@@ -762,7 +758,6 @@
         "seed": 13,
         "x": -38,
         "z": 56,
-        "form": "template",
         "species": "acacia",
         "height": 7
       },
@@ -772,7 +767,6 @@
         "seed": 14,
         "x": 34,
         "z": 62,
-        "form": "template",
         "species": "jungle",
         "height": 10
       },

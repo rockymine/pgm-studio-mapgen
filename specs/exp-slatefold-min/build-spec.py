@@ -145,8 +145,8 @@ KILN_HOUSE = json.load(open(os.path.join(HERE, "kiln-house.style.json")))
 DRESSING = {
     "styles": {
         "cottage": {"kind": "house", "shell": COTTAGE},
-        "spruce-8": {"kind": "tree", "form": "template", "species": "spruce", "height": 8},
-        "oak-6": {"kind": "tree", "form": "template", "species": "oak", "height": 6},
+        "spruce-8": {"kind": "tree", "species": "spruce", "height": 8},
+        "oak-6": {"kind": "tree", "species": "oak", "height": 6},
         "slate-3": {"kind": "boulder", "form": "round", "size": 3, "rock": SLATE},
         "slate-2": {"kind": "boulder", "form": "round", "size": 2, "rock": SLATE},
     },

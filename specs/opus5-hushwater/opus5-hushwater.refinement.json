@@ -3455,13 +3455,11 @@
   "styles": {
    "birk": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 7
    },
    "fir": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 9
    },

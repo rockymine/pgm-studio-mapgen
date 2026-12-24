@@ -252,7 +252,7 @@ PATH = cell(41, 3, GRAVEL, ANDESITE, COBBLE)
 def dressing():
     outcrop = {"kind": "boulder", "form": "outcrop", "size": 5, "width": 1, "height": 1,
                "rock": cell(42, 2, STONE, ANDESITE, ANDESITE, COBBLE)}
-    styles = {"outcrop": outcrop, "waystone": {"kind": "schematic", "body": waystone(), "builder": "Opus 5.5"}}
+    styles = {"outcrop": outcrop, "waystone": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": waystone()}], "builder": "Opus 5.5"}}
     props = [
         # the paths: from the road's foot to the knoll, and on to the coast where the strait is bridged
         stroke("to-knoll", [(-50, 2), (-52, -8), (-54, -16)], 1.5, "solid", PATH, claims=True, wander=2),
@@ -262,7 +262,7 @@ def dressing():
         stroke("scree-north", [(-64, 16), (-58, 18), (-53, 21)], 3, "tapered", SCREE),
         stroke("scree-south", [(-64, -34), (-59, -37), (-53, -36)], 3, "tapered", SCREE),
         stroke("scree-spur", [(-76, 42), (-70, 46), (-64, 47)], 2.5, "tapered", SCREE),
-        {"id": "waystone", "kind": "schematic", "seed": 51, "x": SPUR_AT[0], "z": SPUR_AT[1], "turn": 0,
+        {"id": "waystone", "kind": "recipe", "seed": 51, "x": SPUR_AT[0], "z": SPUR_AT[1], "turn": 0,
          "style": "waystone"},
         {"id": "outcrop-2", "kind": "boulder", "seed": 62, "x": -44, "z": 26, "turn": 90, "style": "outcrop"},
         {"id": "outcrop-3", "kind": "boulder", "seed": 63, "x": -88, "z": -36, "turn": 270, "style": "outcrop"},

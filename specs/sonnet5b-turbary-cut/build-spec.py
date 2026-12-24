@@ -146,7 +146,7 @@ finish = {
     },
     "dressing": {
         "styles": {
-            "alder": {"kind": "tree", "form": "template", "species": "birch", "height": 7},
+            "alder": {"kind": "tree", "species": "birch", "height": 7},
             "peat-boulder": {"kind": "boulder", "form": "round", "size": 2.0, "rock": ANDESITE},
         },
         "props": [

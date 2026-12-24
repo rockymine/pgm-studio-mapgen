@@ -820,7 +820,6 @@
     "x": -36,
     "z": -64,
     "seed": 71,
-    "form": "template",
     "species": "spruce",
     "height": 11
    },
@@ -830,7 +829,6 @@
     "x": -33,
     "z": -34,
     "seed": 44,
-    "form": "template",
     "species": "spruce",
     "height": 14
    },
@@ -840,7 +838,6 @@
     "x": 36,
     "z": -60,
     "seed": 19,
-    "form": "template",
     "species": "spruce",
     "height": 14
    },
@@ -850,7 +847,6 @@
     "x": 33,
     "z": -30,
     "seed": 8,
-    "form": "template",
     "species": "spruce",
     "height": 13
    },
@@ -860,7 +856,6 @@
     "x": -37,
     "z": -50,
     "seed": 63,
-    "form": "template",
     "species": "spruce",
     "height": 13
    },
@@ -870,7 +865,6 @@
     "x": 37,
     "z": -46,
     "seed": 27,
-    "form": "template",
     "species": "spruce",
     "height": 12
    }

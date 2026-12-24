@@ -395,7 +395,6 @@
   "styles": {
    "mast-pine": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 8
    },

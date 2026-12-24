@@ -338,7 +338,7 @@ STYLES = {key: SHOWCASE[name]["style"] for key, name in {
 STYLES["watch"] = {"library": "hoar-watch", "kind": "house", "shell": watch_shell()}
 
 def tree(pid, st, x, z):
-    return {"id": pid, "kind": "tree", "style": st, "x": x, "z": z, "layer": "ground"}
+    return {"id": pid, "kind": "recipe", "style": st, "x": x, "z": z, "layer": "ground"}
 
 def boulder(pid, x, z, r, h, seed):
     # boulders are stone: stone, cobblestone, andesite and nothing else, whatever the

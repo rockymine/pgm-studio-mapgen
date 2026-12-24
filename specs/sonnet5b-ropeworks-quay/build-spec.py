@@ -182,7 +182,7 @@ finish = {
     },
     "dressing": {
         "styles": {
-            "mast-pine": {"kind": "tree", "form": "template", "species": "spruce", "height": 8},
+            "mast-pine": {"kind": "tree", "species": "spruce", "height": 8},
             "quay-rock": {"kind": "boulder", "form": "angular", "size": 2.2, "rock": ANDESITE},
             "ropewalk": {"kind": "house", "shell": ropewalk_style},
         },

@@ -6342,7 +6342,6 @@
     "seed": 200,
     "x": -46,
     "z": 146,
-    "form": "template",
     "species": "dark oak",
     "height": 13
    },
@@ -6352,7 +6351,6 @@
     "seed": 201,
     "x": -28,
     "z": 150,
-    "form": "template",
     "species": "dark oak",
     "height": 15
    },
@@ -6362,7 +6360,6 @@
     "seed": 202,
     "x": -22,
     "z": 145,
-    "form": "template",
     "species": "birch",
     "height": 11
    },
@@ -6372,7 +6369,6 @@
     "seed": 203,
     "x": -29,
     "z": 163,
-    "form": "template",
     "species": "dark oak",
     "height": 14
    },
@@ -6382,7 +6378,6 @@
     "seed": 204,
     "x": -23,
     "z": 157,
-    "form": "template",
     "species": "birch",
     "height": 12
    },
@@ -6392,7 +6387,6 @@
     "seed": 205,
     "x": -17,
     "z": 152,
-    "form": "template",
     "species": "birch",
     "height": 9
    },
@@ -6402,7 +6396,6 @@
     "seed": 206,
     "x": 12,
     "z": 147,
-    "form": "template",
     "species": "dark oak",
     "height": 14
    },
@@ -6412,7 +6405,6 @@
     "seed": 207,
     "x": 19,
     "z": 153,
-    "form": "template",
     "species": "dark oak",
     "height": 13
    },
@@ -6422,7 +6414,6 @@
     "seed": 208,
     "x": 25,
     "z": 147,
-    "form": "template",
     "species": "birch",
     "height": 11
    },
@@ -6432,7 +6423,6 @@
     "seed": 209,
     "x": 14,
     "z": 159,
-    "form": "template",
     "species": "birch",
     "height": 12
    },
@@ -6442,7 +6432,6 @@
     "seed": 210,
     "x": 11,
     "z": 167,
-    "form": "template",
     "species": "dark oak",
     "height": 15
    },
@@ -6452,7 +6441,6 @@
     "seed": 211,
     "x": 41,
     "z": 156,
-    "form": "template",
     "species": "birch",
     "height": 9
    },
@@ -6462,7 +6450,6 @@
     "seed": 212,
     "x": -8,
     "z": 150,
-    "form": "template",
     "species": "birch",
     "height": 11
    },
@@ -6472,7 +6459,6 @@
     "seed": 213,
     "x": -24,
     "z": 183,
-    "form": "template",
     "species": "dark oak",
     "height": 13
    },
@@ -6482,7 +6468,6 @@
     "seed": 214,
     "x": -14,
     "z": 164,
-    "form": "template",
     "species": "birch",
     "height": 10
    },
@@ -6492,7 +6477,6 @@
     "seed": 215,
     "x": 33,
     "z": 174,
-    "form": "template",
     "species": "birch",
     "height": 10
    },
@@ -6502,7 +6486,6 @@
     "seed": 216,
     "x": 44,
     "z": 166,
-    "form": "template",
     "species": "dark oak",
     "height": 12
    },
@@ -6512,7 +6495,6 @@
     "seed": 217,
     "x": -46,
     "z": 172,
-    "form": "template",
     "species": "birch",
     "height": 9
    },
@@ -6522,7 +6504,6 @@
     "seed": 218,
     "x": 24,
     "z": 179,
-    "form": "template",
     "species": "dark oak",
     "height": 12
    },
@@ -6532,7 +6513,6 @@
     "seed": 219,
     "x": -38,
     "z": 178,
-    "form": "template",
     "species": "birch",
     "height": 10
    },
@@ -6778,7 +6758,6 @@
     "seed": 260,
     "x": 36,
     "z": 50,
-    "form": "template",
     "species": "acacia",
     "height": 7
    },
@@ -6788,7 +6767,6 @@
     "seed": 261,
     "x": 22,
     "z": 114,
-    "form": "template",
     "species": "acacia",
     "height": 7
    },

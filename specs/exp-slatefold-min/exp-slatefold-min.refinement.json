@@ -1917,13 +1917,11 @@
    },
    "spruce-8": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 8
    },
    "oak-6": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 6
    },

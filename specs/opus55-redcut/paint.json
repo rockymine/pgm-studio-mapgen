@@ -1058,7 +1058,6 @@
   "styles": {
    "acacia-7": {
     "kind": "tree",
-    "form": "template",
     "species": "acacia",
     "height": 7
    }

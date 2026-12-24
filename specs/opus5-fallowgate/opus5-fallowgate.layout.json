@@ -1276,7 +1276,6 @@
     "id": "shelter-1",
     "x": 19,
     "z": -60,
-    "form": "Template",
     "species": "birch",
     "height": 8,
     "seed": 20
@@ -1286,7 +1285,6 @@
     "id": "shelter-2",
     "x": 22,
     "z": -57,
-    "form": "Template",
     "species": "birch",
     "height": 7,
     "seed": 21
@@ -1296,7 +1294,6 @@
     "id": "shelter-3",
     "x": 17,
     "z": -55,
-    "form": "Template",
     "species": "birch",
     "height": 9,
     "seed": 22

@@ -327,7 +327,7 @@ props = [
 # No road runs through a wood.
 for i, (x, z) in enumerate([(-36, 40), (-34, 58), (-36, 76), (-30, 68), (-24, 46),
                             (-30, 36)]):
-    props.append({"id": f"birk-{i}", "kind": "tree", "seed": 700 + i, "x": x, "z": z,
+    props.append({"id": f"birk-{i}", "kind": "recipe", "seed": 700 + i, "x": x, "z": z,
                   "style": BIRCHES[i % len(BIRCHES)]})
 # erratics: stone, cobblestone and andesite and nothing else, each standing where the pavement gives
 # it a reason — along the slab's rim, at the gill's mouth, and on the open shore

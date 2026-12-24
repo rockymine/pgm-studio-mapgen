@@ -309,7 +309,7 @@ props = [
 # off the built world and carries soil — podzol, coarse dirt, grass or snow over them.
 for i, (x, z) in enumerate([(-36, 30), (24, 30), (-36, 68), (-38, 64), (32, 52), (36, 62),
                             (28, 72), (38, 74), (10, 44), (30, 44), (2, 34)]):
-    props.append({"id": f"birk-{i}", "kind": "tree", "seed": 710 + i, "x": x, "z": z,
+    props.append({"id": f"birk-{i}", "kind": "recipe", "seed": 710 + i, "x": x, "z": z,
                   "style": BIRCH_KEYS[i % len(BIRCH_KEYS)]})
 # erratics: stone, cobblestone and andesite and nothing else. Each is on the mire's own ground at a
 # place a player would otherwise cross without a decision.

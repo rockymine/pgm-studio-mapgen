@@ -382,7 +382,7 @@ for i, (bx, bz, form, size) in enumerate([(-16, 19, "angular", 2), (-3, 21, "ang
 # thorns, and only where nobody walks: the dead ground under the west wall, the lee of the
 # bastion, and the shore the crossing lands on
 for i, (tx, tz, sp, h) in enumerate([(-22, 32, "oak", 8), (12, 30, "birch", 9), (-6, 18, "oak", 7)]):
-    props_list.append({"id": f"thorn-{i}", "kind": "tree", "x": tx, "z": tz, "form": "Template",
+    props_list.append({"id": f"thorn-{i}", "kind": "tree", "x": tx, "z": tz, 
                        "species": sp, "height": h, "seed": 90 + i})
 
 # the one building on the board, and it is not made of what it stands on: a timber byre standing

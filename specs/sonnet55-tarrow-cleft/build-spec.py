@@ -118,10 +118,10 @@ WATCH += [(1, y, 1, 98, 1) for y in range(0, 3)] + [(1, 4, 1, 50, 5)]
 WATCH = list({(x, y, z): (x, y, z, block, data) for x, y, z, block, data in WATCH}.values())
 DRESSING = {
     "styles": {
-        "oak-9": {"kind": "tree", "form": "template", "species": "oak", "height": 9},
-        "spruce-13": {"kind": "tree", "form": "template", "species": "spruce", "height": 13},
+        "oak-9": {"kind": "tree", "species": "oak", "height": 9},
+        "spruce-13": {"kind": "tree", "species": "spruce", "height": 13},
         "angular-5": {"kind": "boulder", "form": "angular", "size": 5, "rock": patch(11, 3, solid(179), solid(24), solid(172))},
-        "watch-post": {"kind": "schematic", "body": [list(b) for b in WATCH], "builder": "Sonnet 5.5"},
+        "watch-post": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": [list(b) for b in WATCH]}], "builder": "Sonnet 5.5"},
     },
     "props": [
         rock_stroke("scree-lane", 21, [[2, -34], [4, -30], [0, -26], [6, -22]], 2, "rough"),
@@ -132,7 +132,7 @@ DRESSING = {
         {"id": "spruce-2", "kind": "tree", "seed": 34, "x": 28, "z": -14, "style": "spruce-13"},
         {"id": "rock-1", "kind": "boulder", "seed": 41, "x": 8, "z": -18, "style": "angular-5"},
         {"id": "rock-2", "kind": "boulder", "seed": 42, "x": 20, "z": -8, "style": "angular-5"},
-        {"id": "watch-1", "kind": "schematic", "seed": 51, "x": -3, "z": -12, "style": "watch-post"},
+        {"id": "watch-1", "kind": "recipe", "seed": 51, "x": -3, "z": -12, "style": "watch-post"},
         {"id": "chest-1", "kind": "chest", "seed": 61, "x": -24, "z": -45, "turn": 180,
          "items": [{"item": "apple", "count": 6}, {"item": "bread", "count": 4}]},
         {"id": "chest-2", "kind": "chest", "seed": 62, "x": -22, "z": -48, "turn": 90,

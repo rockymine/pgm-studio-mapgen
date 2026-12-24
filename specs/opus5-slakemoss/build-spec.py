@@ -317,7 +317,7 @@ STYLES["cot"] = house("hoar-store", beams=False)
 
 
 def tree(pid, st, x, z):
-    return {"id": pid, "kind": "tree", "style": st, "x": x, "z": z, "layer": "ground"}
+    return {"id": pid, "kind": "recipe", "style": st, "x": x, "z": z, "layer": "ground"}
 
 
 def boulder(pid, x, z, r, h, seed):

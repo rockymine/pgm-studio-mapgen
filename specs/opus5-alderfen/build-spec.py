@@ -591,9 +591,9 @@ def mirehut_style():
 # The fen's trees are the vanilla willow, its leaves hanging in curtains off the crown: the studio grows each
 # from its prop's seed, so one recipe at two sizes reads as a stand rather than as one tree repeated.
 STYLES = {
-    "fenwillow": {"kind": "tree", "form": "template", "species": "willow", "height": 11},
-    "fenwillow-small": {"kind": "tree", "form": "template", "species": "willow", "height": 8},
-    "sprucefen": {"kind": "tree", "form": "template", "species": "spruce", "height": 13},
+    "fenwillow": {"kind": "tree", "species": "willow", "height": 11},
+    "fenwillow-small": {"kind": "tree", "species": "willow", "height": 8},
+    "sprucefen": {"kind": "tree", "species": "spruce", "height": 13},
 }
 
 
@@ -756,9 +756,6 @@ def main():
     print(f"{SLUG}: {len(PLAN['pieces'])} pieces · {len(ADD_SHAPES)} paint shapes · "
           f"{len(ADD_LAYERS)} made layers · {len(THEMES)} themes · "
           f"{len(PROPS)} props ({trees} tree-kind) · {len(STYLES)} recipes")
-    for key, style in STYLES.items():
-        if style.get("form") == "copied":
-            print(f"    {key}: {len(style['body'])} cells")
 
 
 if __name__ == "__main__":

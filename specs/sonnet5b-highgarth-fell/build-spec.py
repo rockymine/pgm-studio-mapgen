@@ -157,7 +157,7 @@ finish = {
     },
     "dressing": {
         "styles": {
-            "windbent": {"kind": "tree", "form": "template", "species": "acacia", "height": 7},
+            "windbent": {"kind": "tree", "species": "acacia", "height": 7},
             "fell-rock": {"kind": "boulder", "form": "outcrop", "size": 2.4, "rock": ANDESITE},
         },
         "props": [

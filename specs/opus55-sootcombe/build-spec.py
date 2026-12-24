@@ -322,8 +322,8 @@ shapes = [
 # --- dressing ------------------------------------------------------------------------------------------
 # One willow in the regrowth and smaller ones at the mid stone's edge, on the west rise and at the terrace
 # (notes 62, 63, 64, 70): the studio's willow, dark-oak bark under oak leaves hanging from the crown's rim.
-styles = {"willow": kit.TreeStyle(form="template", species="willow", height=11),
-          "willow-small": kit.TreeStyle(form="template", species="willow", height=9)}
+styles = {"willow": kit.TreeStyle(species="willow", height=11),
+          "willow-small": kit.TreeStyle(species="willow", height=9)}
 # The boulders (notes 34 and 33), small and medium, all of cyan stained clay, which the 1.8 textures draw
 # as a dark grey.
 # note 33 again: andesite and cobblestone, whose texture stands off the flat clay ground; two larger rocks on

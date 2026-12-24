@@ -962,7 +962,6 @@
     "seed": 201,
     "x": -16,
     "z": 46,
-    "form": "template",
     "species": "birch",
     "height": 7
    },
@@ -972,7 +971,6 @@
     "seed": 202,
     "x": 20,
     "z": 46,
-    "form": "template",
     "species": "birch",
     "height": 6
    },
@@ -982,7 +980,6 @@
     "seed": 203,
     "x": 30,
     "z": 58,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -992,7 +989,6 @@
     "seed": 204,
     "x": -30,
     "z": 60,
-    "form": "template",
     "species": "oak",
     "height": 7
    },

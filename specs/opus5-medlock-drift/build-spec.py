@@ -345,7 +345,7 @@ props += [
 # stated and judges it at every image of its orbit, and the seats mask answers for the exact cell.
 for i, (x, z, style) in enumerate([(-30, 24, "birk-1"), (10, 30, "birk-2"), (-32, 60, "birk-3"),
                                    (20, 66, "roundel-1"), (40, 84, "birk-1")]):
-    props.append({"id": f"birk-{i}", "kind": "tree", "seed": 670 + i, "x": x, "z": z,
+    props.append({"id": f"birk-{i}", "kind": "recipe", "seed": 670 + i, "x": x, "z": z,
                   "style": style})
 for i, (x, z) in enumerate([(-25, 72), (-12, 30), (-38, 18)]):
     props.append({"id": f"erratic-{i}", "kind": "boulder", "seed": 680 + i, "x": x, "z": z,

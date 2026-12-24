@@ -123,8 +123,8 @@ because there is an answer to *why here*:
 - **tunnels, walls and undercrofts out of the same layers**, drawn as the complement of the
   space rather than cut with a `subtract`: `drawn over a subtract` reads a subtract as the board's negative
   space and refuses any add that fills it, on any layer.
-- **copied trees rather than the vanilla stamp.** A `copied` recipe carries a `body` block for
-  block, and the studio's tree library holds every tree of the showcase world as
+- **copied trees rather than the vanilla stamp.** A copied tree is a style of kind `recipe` that carries its
+  blocks in named parts, placed by a prop of kind `recipe`, and the studio's tree library holds every tree of the showcase world as
   `pgm-studio/tools/seed-trees.cs` cuts it. State each under a name of the board's own in
   `dressing.styles`, as the recipe `tools/showcase.py` reads for the showcase tree it is, and let
   the placements name those.
@@ -188,7 +188,7 @@ print("made ground", sum(1 for s in shapes if s.get("relief_scope")))
 print("polyline", sum(1 for s in shapes if s.get("type") == "polyline"))
 print("thing layers", sum(1 for L in layers if L.get("thing")))
 print("copied trees", sum(1 for v in styles.values()
-                          if isinstance(v, dict) and v.get("form") == "copied"))
+                          if isinstance(v, dict) and v.get("kind") == "recipe" and v.get("label") == "tree"))
 ```
 
 It reads the **refinement the spec generated**, not the script that generated it. A

@@ -4595,7 +4595,6 @@
     "kind": "tree",
     "x": -3,
     "z": 58,
-    "form": "Template",
     "species": "spruce",
     "height": 8,
     "seed": 95
@@ -4605,7 +4604,6 @@
     "kind": "tree",
     "x": 32,
     "z": 60,
-    "form": "Template",
     "species": "spruce",
     "height": 11,
     "seed": 96

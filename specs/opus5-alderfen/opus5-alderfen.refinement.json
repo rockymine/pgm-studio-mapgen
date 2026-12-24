@@ -4604,19 +4604,16 @@
   "styles": {
    "fenwillow": {
     "kind": "tree",
-    "form": "template",
     "species": "willow",
     "height": 11
    },
    "fenwillow-small": {
     "kind": "tree",
-    "form": "template",
     "species": "willow",
     "height": 8
    },
    "sprucefen": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 13
    },

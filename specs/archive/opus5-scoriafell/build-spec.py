@@ -287,7 +287,7 @@ for i, (x, z, size) in enumerate([(-44, -40, 6), (-24, -34, 5), (22, -38, 6), (4
 for i, (x, z, h) in enumerate([(-44, -74, 12), (-46, -78, 14), (-24, -80, 11), (14, -76, 13),
                                (24, -84, 12), (42, -70, 11), (-46, -58, 13), (46, -58, 12),
                                (-30, -96, 11), (16, -90, 12)]):
-    props.append({"id": f"holt-{i}", "kind": "tree", "seed": 1900 + i, "form": "template",
+    props.append({"id": f"holt-{i}", "kind": "tree", "seed": 1900 + i, 
                   "species": "spruce", "x": x, "z": z, "height": h})
 
 finish = {

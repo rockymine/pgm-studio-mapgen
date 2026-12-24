@@ -5,7 +5,7 @@ both teams, built to state the board that folds nothing.
 One oval island. Red spawns in a birch wood on the west, blue on a rocky rise on the east, the two halves drawn
 differently and weighed to play alike: each spawn is the same walk from the middle. Across the north runs a
 lofted causeway whose sides are raised from the line, in the middle a sunk ring, and south of it a hand-built
-well stands as a schematic. Kills pay, the match runs to a score or the clock, and blocks may be placed only in
+well stands as an object. Kills pay, the match runs to a score or the clock, and blocks may be placed only in
 the build areas round the ring.
 
     PGM_STUDIO_API=http://localhost:<port>/api tools/drive.py specs/tour-arena "Tour Arena" --override
@@ -54,18 +54,18 @@ WELL += [[x, 0, z, 9, 0] for x in (1, 2) for z in (1, 2)]
 
 def dressing():
     styles = tree_styles(["birch-2", "birch-7", "birch-9", "tiny-oak-5"])
-    styles["well"] = {"kind": "schematic", "body": WELL, "builder": "Opus 5.5"}
+    styles["well"] = {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": WELL}], "builder": "Opus 5.5"}
     styles["rise-rock"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0,
                            "rock": ROCKS}
     props = [
-        {"id": "birch-a", "kind": "tree", "seed": 901, "x": -38, "z": -14, "style": "birch-2"},
-        {"id": "birch-b", "kind": "tree", "seed": 902, "x": -30, "z": 16, "style": "birch-7"},
-        {"id": "birch-c", "kind": "tree", "seed": 903, "x": -20, "z": -18, "style": "birch-9"},
-        {"id": "oak-a", "kind": "tree", "seed": 904, "x": -16, "z": 30, "style": "tiny-oak-5"},
+        {"id": "birch-a", "kind": "recipe", "seed": 901, "x": -38, "z": -14, "style": "birch-2"},
+        {"id": "birch-b", "kind": "recipe", "seed": 902, "x": -30, "z": 16, "style": "birch-7"},
+        {"id": "birch-c", "kind": "recipe", "seed": 903, "x": -20, "z": -18, "style": "birch-9"},
+        {"id": "oak-a", "kind": "recipe", "seed": 904, "x": -16, "z": 30, "style": "tiny-oak-5"},
         {"id": "rock-a", "kind": "boulder", "seed": 905, "x": 26, "z": -18, "style": "rise-rock"},
         {"id": "rock-b", "kind": "boulder", "seed": 906, "x": 24, "z": 20, "style": "rise-rock"},
         {"id": "rock-c", "kind": "boulder", "seed": 907, "x": 8, "z": 26, "style": "rise-rock"},
-        {"id": "well", "kind": "schematic", "seed": 908, "x": -2, "z": 20, "style": "well"},
+        {"id": "well", "kind": "recipe", "seed": 908, "x": -2, "z": 20, "style": "well"},
     ]
     return {"styles": styles, "props": props}
 

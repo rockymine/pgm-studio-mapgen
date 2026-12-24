@@ -684,7 +684,7 @@ DRESSING = {"props": [
     for i, (h, style, lo, hi, front) in enumerate(HOUSES)
 ] + [
     {"id": f"t{i}", "kind": "tree", "seed": 300 + i, "x": x, "z": z,
-     "form": "template", "species": "oak", "height": h}
+     "species": "oak", "height": h}
     for i, (x, z, h) in enumerate(TREES)
 ] + [
     {"id": "fl-garden-w", "kind": "flora", "seed": 71,

@@ -11332,7 +11332,6 @@
   "styles": {
    "platane": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "wood": "oak",
     "height": 8,

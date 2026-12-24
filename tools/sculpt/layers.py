@@ -69,10 +69,10 @@ def rectangles(cells):
     return out
 
 
-def things_of(layers, kind="schematic"):
+def things_of(layers, kind="object"):
     """The `things` entries the layers name, each once, in the order first named: what a layout or a refinement
-    states beside the layers. A kind is `structure`, `prop` or `schematic`; a model cut from a world is a
-    schematic, a fixed body placed by id."""
+    states beside the layers. A kind is `structure`, `prop` or `object`; a model cut from a world is an
+    object, a fixed body placed by id."""
     seen = []
     for layer in layers:
         if layer.get("thing") and layer["thing"] not in seen:

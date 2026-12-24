@@ -716,7 +716,7 @@ def dressing():
                 continue
             placed.append((x, z))
             props.append({"id": f"t{trees}", "kind": "tree", "seed": 200 + trees, "x": x, "z": z,
-                          "form": "template", "species": species, "height": height})
+                          "species": species, "height": height})
             trees += 1
     for i, (cx, cz, rx, rz) in enumerate(COPSES[:6]):
         props.append({"id": f"f{i}", "kind": "flora", "seed": 220 + i,
@@ -733,7 +733,7 @@ def dressing():
             continue
         placed.append((x, z))
         props.append({"id": f"w{i}", "kind": "tree", "seed": 260 + i, "x": x, "z": z,
-                      "form": "template", "species": "acacia", "height": 7})
+                      "species": "acacia", "height": 7})
     props.append({"id": "wf", "kind": "flora", "seed": 262,
                   "points": [[-30, 30], [-16, 30], [-16, 120], [-30, 120]],
                   "spec": {"coverage": 0.12, "scale": 20, "octaves": 2, "fernShare": 0.0,

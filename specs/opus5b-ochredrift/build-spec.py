@@ -322,9 +322,9 @@ props = [
                    points=[[-40, 60], [-40, 48], [-38, 36], [-34, 26], [-30, 18]]),
 ]
 
-props += [kit.TreeProp(id=f"scrub-{i}", seed=6200 + i, x=x, z=z, style="scrub")
+props += [kit.RecipeProp(id=f"scrub-{i}", seed=6200 + i, x=x, z=z, style="scrub")
           for i, (x, z) in enumerate(SCRUBS)]
-props += [kit.TreeProp(id=f"olive-{i}", seed=6220 + i, x=x, z=z, style="olive")
+props += [kit.RecipeProp(id=f"olive-{i}", seed=6220 + i, x=x, z=z, style="olive")
           for i, (x, z) in enumerate(OLIVES)]
 props += [kit.BoulderProp(id=f"rock-{i}", seed=6240 + i, x=x, z=z, style="erratic")
           for i, (x, z) in enumerate(ROCKS)]

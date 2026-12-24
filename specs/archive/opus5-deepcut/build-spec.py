@@ -246,7 +246,7 @@ RELIEF = {"*": {
 # ── what stands on it ─────────────────────────────────────────────────────────────────────────
 def tree(ident, x, z, species, height, seed):
     return {"id": ident, "kind": "tree", "seed": seed, "x": x, "z": z,
-            "form": "template", "species": species, "height": height}
+            "species": species, "height": height}
 
 
 def boulder(ident, x, z, size, seed, form="angular"):

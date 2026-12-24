@@ -590,7 +590,7 @@ def house(prop_id, style, wings, front="south", seed=1):
 
 
 def tree(prop_id, style, x, z):
-    return kit.TreeProp(id=prop_id, layer="ground", seed=zlib.crc32(prop_id.encode()) % 997, x=x, z=z, style=style)
+    return kit.RecipeProp(id=prop_id, layer="ground", seed=zlib.crc32(prop_id.encode()) % 997, x=x, z=z, style=style)
 
 
 def path(prop_id, points, pave, radius=1.5, wander=2, wander_length=14):

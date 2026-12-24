@@ -1783,7 +1783,6 @@
     "id": "holm-apple-0",
     "x": -12,
     "z": -7,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 60
@@ -1793,7 +1792,6 @@
     "id": "holm-apple-1",
     "x": -6,
     "z": -8,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 61
@@ -1803,7 +1801,6 @@
     "id": "holm-apple-2",
     "x": -12,
     "z": 4,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 62
@@ -1813,7 +1810,6 @@
     "id": "bank-0",
     "x": -21,
     "z": -66,
-    "form": "Template",
     "species": "birch",
     "height": 9,
     "seed": 70
@@ -1823,7 +1819,6 @@
     "id": "bank-1",
     "x": -21,
     "z": -60,
-    "form": "Template",
     "species": "birch",
     "height": 9,
     "seed": 71
@@ -1833,7 +1828,6 @@
     "id": "bank-2",
     "x": 49,
     "z": -34,
-    "form": "Template",
     "species": "birch",
     "height": 9,
     "seed": 72
@@ -1843,7 +1837,6 @@
     "id": "bank-3",
     "x": 46,
     "z": -36,
-    "form": "Template",
     "species": "birch",
     "height": 9,
     "seed": 73

@@ -114,10 +114,10 @@ def dressing():
                        "rock": noise(93, 2, COBBLE, MOSSY)}
     house_style = library_style("brick-townhouse")
     props = [
-        {"id": "hub-oak", "kind": "tree", "seed": 501, "x": -10, "z": 46, "style": "oak-3"},
-        {"id": "hub-birch", "kind": "tree", "seed": 502, "x": 11, "z": 47, "style": "birch-4"},
-        {"id": "front-willow", "kind": "tree", "seed": 503, "x": 8, "z": 34, "style": "willow-3", "turn": 90},
-        {"id": "wool-b-oak", "kind": "tree", "seed": 504, "x": -36, "z": 64, "style": "dense-oak-2"},
+        {"id": "hub-oak", "kind": "recipe", "seed": 501, "x": -10, "z": 46, "style": "oak-3"},
+        {"id": "hub-birch", "kind": "recipe", "seed": 502, "x": 11, "z": 47, "style": "birch-4"},
+        {"id": "front-willow", "kind": "recipe", "seed": 503, "x": 8, "z": 34, "style": "willow-3", "turn": 90},
+        {"id": "wool-b-oak", "kind": "recipe", "seed": 504, "x": -36, "z": 64, "style": "dense-oak-2"},
         {"id": "hub-boulder", "kind": "boulder", "seed": 505, "x": -14, "z": 44, "style": "block",
          "restsItsEdgeOnRoutes": True},
         {"id": "mid-cairn", "kind": "boulder", "seed": 506, "x": 4, "z": 2, "style": "cairn"},

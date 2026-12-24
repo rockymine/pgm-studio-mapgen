@@ -494,9 +494,9 @@ props += [
 
 # the orchard: two rows on the two lynchets, each tree where a row of trees would be planted
 for k, (xa, xb) in enumerate(((-42, -42), (-34, -34), (-16, -17), (-8, -9))):
-    props.append(kit.TreeProp(id=f"apple-a{k}", style="orchard-oak", x=xa, z=-60, seed=20 + k))
-    props.append(kit.TreeProp(id=f"apple-b{k}", style="orchard-oak", x=xb, z=-48, seed=30 + k))
-props.append(kit.TreeProp(id="old-oak", style="old-oak", x=-38, z=-34, seed=40))
+    props.append(kit.RecipeProp(id=f"apple-a{k}", style="orchard-oak", x=xa, z=-60, seed=20 + k))
+    props.append(kit.RecipeProp(id=f"apple-b{k}", style="orchard-oak", x=xb, z=-48, seed=30 + k))
+props.append(kit.RecipeProp(id="old-oak", style="old-oak", x=-38, z=-34, seed=40))
 
 
 # boulders: one rock (stone, andesite, cobble) at three sizes, where the open slopes and lynchets have room
@@ -513,12 +513,12 @@ props += [
 
 # trees at the back, to the outside of the hamlets: two large oaks, four small, three down the west edge
 props += [
-    kit.TreeProp(id="back-oak-w", style="old-oak", x=-37, z=-111, seed=61),
-    kit.TreeProp(id="back-oak-e", style="old-oak", x=41, z=-111, seed=62),
-    kit.TreeProp(id="back-tiny-e1", style="orchard-oak", x=41, z=-93, seed=63),
-    kit.TreeProp(id="edge-tiny-1", style="orchard-oak", x=-41, z=-86, seed=67),
-    kit.TreeProp(id="edge-tiny-2", style="orchard-oak", x=-40, z=-79, seed=68),
-    kit.TreeProp(id="edge-tiny-3", style="orchard-oak", x=-41, z=-72, seed=69),
+    kit.RecipeProp(id="back-oak-w", style="old-oak", x=-37, z=-111, seed=61),
+    kit.RecipeProp(id="back-oak-e", style="old-oak", x=41, z=-111, seed=62),
+    kit.RecipeProp(id="back-tiny-e1", style="orchard-oak", x=41, z=-93, seed=63),
+    kit.RecipeProp(id="edge-tiny-1", style="orchard-oak", x=-41, z=-86, seed=67),
+    kit.RecipeProp(id="edge-tiny-2", style="orchard-oak", x=-40, z=-79, seed=68),
+    kit.RecipeProp(id="edge-tiny-3", style="orchard-oak", x=-41, z=-72, seed=69),
 ]
 
 # the hidden room's chest

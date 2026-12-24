@@ -4415,7 +4415,6 @@
     "kind": "tree",
     "x": 47,
     "z": 36,
-    "form": "Template",
     "species": "oak",
     "height": 8,
     "seed": 95
@@ -4425,7 +4424,6 @@
     "kind": "tree",
     "x": 61,
     "z": 46,
-    "form": "Template",
     "species": "oak",
     "height": 9,
     "seed": 96
@@ -4435,7 +4433,6 @@
     "kind": "tree",
     "x": 30,
     "z": 31,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 97

@@ -564,8 +564,8 @@ def stonework():
 
 DRESSING = {
     "styles": {
-        "birk":  {"kind": "tree", "form": "template", "species": "birch", "height": 7},
-        "fir":   {"kind": "tree", "form": "template", "species": "spruce", "height": 9},
+        "birk":  {"kind": "tree", "species": "birch", "height": 7},
+        "fir":   {"kind": "tree", "species": "spruce", "height": 9},
         "erratic": {"kind": "boulder", "form": "angular", "size": 3,
                     "rock": {"kind": "cell", "seed": 61, "cellSize": 3, "jitter": 40,
                              "rise": 3, "palette": [STONE, ANDESITE]}},

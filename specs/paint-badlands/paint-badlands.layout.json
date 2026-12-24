@@ -3919,7 +3919,6 @@
   "styles": {
    "paint-badlands-acacia": {
     "kind": "tree",
-    "form": "template",
     "species": "acacia",
     "height": 7
    },

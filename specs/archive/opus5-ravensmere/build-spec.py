@@ -631,7 +631,7 @@ def dressing():
                 continue
             placed.append((x, z))
             props.append({"id": f"t{trees}", "kind": "tree", "seed": 200 + trees, "x": x, "z": z,
-                          "form": "template", "species": species, "height": height})
+                          "species": species, "height": height})
             trees += 1
     # a few standing alone on the downs, so the wood has an outrunner rather than a boundary
     for i, (x, z) in enumerate([(-52, 70), (-20, 56), (44, 66), (18, 74), (-40, 58)]):
@@ -640,7 +640,7 @@ def dressing():
             continue
         placed.append((x, z))
         props.append({"id": f"lone-{i}", "kind": "tree", "seed": 230 + i, "x": x, "z": z,
-                      "form": "template", "species": "oak", "height": 11})
+                      "species": "oak", "height": 11})
 
     for i, (cx, cz, rx, rz) in enumerate(COPSES[:5]):
         props.append({"id": f"f{i}", "kind": "flora", "seed": 250 + i,

@@ -325,7 +325,7 @@ for i, (bx, bz, form, size) in enumerate([(22, 58, "round", 2), (-10, 58, "angul
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(-3, 58, "spruce", 8), (32, 60, "spruce", 11)]):
-    props_list.append({"id": f"fir-{i}", "kind": "tree", "x": tx, "z": tz, "form": "Template",
+    props_list.append({"id": f"fir-{i}", "kind": "tree", "x": tx, "z": tz, 
                        "species": sp, "height": h, "seed": 95 + i})
 
 # Two buildings, one style family, differing in proportion rather than in material -- which is

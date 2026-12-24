@@ -607,7 +607,7 @@ def dressing():
             (24, 179, "dark oak", 12), (-38, 178, "birch", 10)]
     for i, (x, z, sp, h) in enumerate(wood):
         props.append({"id": f"t{i}", "kind": "tree", "seed": 200 + i, "x": x, "z": z,
-                      "form": "template", "species": sp, "height": h})
+                      "species": sp, "height": h})
     for i, (x, z, rx, rz, cov) in enumerate(((-27, 154, 15, 12, 0.5), (20, 156, 15, 12, 0.5),
                                              (-20, 174, 11, 8, 0.35))):
         props.append({"id": f"f{i}", "kind": "flora", "seed": 220 + i,
@@ -639,7 +639,7 @@ def dressing():
     # gets instead is the one dead thing that grows there, on the swales where water would collect.
     for i, (x, z) in enumerate(SWALES):
         props.append({"id": f"w{i}", "kind": "tree", "seed": 260 + i, "x": x, "z": z - 4,
-                      "form": "template", "species": "acacia", "height": 7})
+                      "species": "acacia", "height": 7})
     props.append({"id": "wf", "kind": "flora", "seed": 262,
                   "points": [[18, 40], [30, 40], [30, 130], [18, 130]],
                   "spec": {"coverage": 0.12, "scale": 20, "octaves": 2, "fernShare": 0.0,

@@ -622,7 +622,7 @@ def dressing():
              ("holt-1", -42, -42), ("holt-2", -30, -28),
              ("scrub-1", 20, -20), ("scrub-1", -10, -14)]
     for at, (style, tx, tz) in enumerate(plant):
-        props_out.append({"id": f"holt-{at}", "kind": "tree", "seed": 700 + at,
+        props_out.append({"id": f"holt-{at}", "kind": "recipe", "seed": 700 + at,
                           "x": tx, "z": tz, "style": style})
 
     # Ground cover over the whole board rather than in patches: the density field is better at

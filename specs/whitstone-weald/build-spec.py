@@ -471,7 +471,7 @@ def trees():
               (-115, 31, "olive-small-a"), (-106, 18, "olive-c")]
     placed = []
     for index, (x, z, style) in enumerate(acacias + olives + grove + hamlet):
-        placed.append({"id": f"tree-{index + 1}", "kind": "tree", "seed": 100 + index, "x": x, "z": z,
+        placed.append({"id": f"tree-{index + 1}", "kind": "recipe", "seed": 100 + index, "x": x, "z": z,
                        "style": style})
     return placed
 

@@ -5066,7 +5066,6 @@
     "seed": 111,
     "x": -29,
     "z": 87,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -5076,7 +5075,6 @@
     "seed": 112,
     "x": -22,
     "z": 94,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -5086,7 +5084,6 @@
     "seed": 113,
     "x": -15,
     "z": 87,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -5096,7 +5093,6 @@
     "seed": 114,
     "x": 38,
     "z": 94,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -5106,7 +5102,6 @@
     "seed": 101,
     "x": -40,
     "z": 95,
-    "form": "template",
     "species": "birch",
     "height": 9
    },
@@ -5116,7 +5111,6 @@
     "seed": 104,
     "x": -12,
     "z": 80,
-    "form": "template",
     "species": "oak",
     "height": 11,
     "layer": "deck"
@@ -5127,7 +5121,6 @@
     "seed": 121,
     "x": -26,
     "z": 110,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -5137,7 +5130,6 @@
     "seed": 122,
     "x": 26,
     "z": 110,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -5147,7 +5139,6 @@
     "seed": 102,
     "x": 14,
     "z": 103,
-    "form": "template",
     "species": "birch",
     "height": 8
    },
@@ -5189,7 +5180,6 @@
     "seed": 105,
     "x": 26,
     "z": 6,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -5199,7 +5189,6 @@
     "seed": 106,
     "x": -8,
     "z": 12,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -5209,7 +5198,6 @@
     "seed": 107,
     "x": 12,
     "z": 14,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -5219,7 +5207,6 @@
     "seed": 108,
     "x": -30,
     "z": 10,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -5229,7 +5216,6 @@
     "seed": 109,
     "x": 40,
     "z": 26,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -5239,7 +5225,6 @@
     "seed": 110,
     "x": -44,
     "z": 32,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -5249,7 +5234,6 @@
     "seed": 115,
     "x": -28,
     "z": 22,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -5259,7 +5243,6 @@
     "seed": 116,
     "x": 8,
     "z": 34,
-    "form": "template",
     "species": "oak",
     "height": 10
    },

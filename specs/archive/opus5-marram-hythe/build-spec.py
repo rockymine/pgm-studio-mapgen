@@ -595,7 +595,7 @@ spawn_style = {
 # stops at ten, and a fifteen-block crown beside a goal floating four is still
 # the defender's problem.
 trees = json.load(open(os.path.join(D, "trees.json")))
-tree_styles = {k: {"kind": "tree", "form": "copied", "body": v["body"]}
+tree_styles = {k: {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": v["body"]}]}
                for k, v in trees.items()}
 
 # `cell` takes `palette`, and `jitter` and `warp` are required. `entries` is
@@ -665,14 +665,14 @@ dressing_props = [
      "radius": 2, "seed": 11, "pave": PAVE,
      "points": [[0, -98], [-14, -90], [-30, -84], [-40, -76], [-41, -62]]},
     # Scrub on the dune crests, pines in the slacks where there is shelter.
-    {"id": "scrub-a", "kind": "tree", "seed": 700, "x": -34, "z": -92, "style": "scrub-1"},
-    {"id": "scrub-b", "kind": "tree", "seed": 701, "x": -26, "z": -92, "style": "scrub-2"},
-    {"id": "scrub-c", "kind": "tree", "seed": 702, "x": 24,  "z": -94, "style": "scrub-3"},
-    {"id": "scrub-d", "kind": "tree", "seed": 703, "x": 36,  "z": -76, "style": "scrub-1"},
-    {"id": "pine-a",  "kind": "tree", "seed": 710, "x": -42, "z": -90, "style": "pine-1"},
-    {"id": "pine-b",  "kind": "tree", "seed": 711, "x": 16,  "z": -84, "style": "pine-2"},
-    {"id": "pine-c",  "kind": "tree", "seed": 712, "x": 36,  "z": -60, "style": "pine-4"},
-    {"id": "pine-d",  "kind": "tree", "seed": 713, "x": 30,  "z": -60, "style": "pine-5"},
+    {"id": "scrub-a", "kind": "recipe", "seed": 700, "x": -34, "z": -92, "style": "scrub-1"},
+    {"id": "scrub-b", "kind": "recipe", "seed": 701, "x": -26, "z": -92, "style": "scrub-2"},
+    {"id": "scrub-c", "kind": "recipe", "seed": 702, "x": 24,  "z": -94, "style": "scrub-3"},
+    {"id": "scrub-d", "kind": "recipe", "seed": 703, "x": 36,  "z": -76, "style": "scrub-1"},
+    {"id": "pine-a",  "kind": "recipe", "seed": 710, "x": -42, "z": -90, "style": "pine-1"},
+    {"id": "pine-b",  "kind": "recipe", "seed": 711, "x": 16,  "z": -84, "style": "pine-2"},
+    {"id": "pine-c",  "kind": "recipe", "seed": 712, "x": 36,  "z": -60, "style": "pine-4"},
+    {"id": "pine-d",  "kind": "recipe", "seed": 713, "x": 30,  "z": -60, "style": "pine-5"},
     # A boulder is stone, and these are the ones the tide left on the strand.
     {"id": "skerry-0", "kind": "boulder", "x": -30, "z": -36, "seed": 61, "radius": 3},
     {"id": "skerry-1", "kind": "boulder", "x": 14,  "z": -40, "seed": 62, "radius": 2},

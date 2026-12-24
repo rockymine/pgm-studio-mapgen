@@ -312,7 +312,7 @@ props = [
 ]
 # a shelterbelt behind the yard, which is what a hill farm plants and where it plants it
 for i, (x, z) in enumerate([(-36, 22), (-8, 44), (-36, 60), (4, 40), (10, 30)]):
-    props.append({"id": f"shelter-{i}", "kind": "tree", "seed": 600 + i, "x": x, "z": z,
+    props.append({"id": f"shelter-{i}", "kind": "recipe", "seed": 600 + i, "x": x, "z": z,
                   "style": ["fir-1", "fir-3", "fir-5", "holt-2", "holt-4"][i]})
 
 finish = {

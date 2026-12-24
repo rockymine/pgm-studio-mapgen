@@ -221,7 +221,7 @@ rim_trees = [(-36, -64, 71), (-33, -34, 44), (36, -60, 19), (33, -30, 8),
              (-37, -50, 63), (37, -46, 27)]
 for tx, tz, seed in rim_trees:
     dressing_props.append({"id": f"tree-rim-{seed}", "kind": "tree", "x": tx, "z": tz,
-                            "seed": seed, "form": "template", "species": "spruce",
+                            "seed": seed, "species": "spruce",
                             "height": 10 + seed % 5})
 
 finish = {

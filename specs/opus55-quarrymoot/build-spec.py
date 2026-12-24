@@ -224,10 +224,10 @@ props_ = [
                   bank=kit.CellMaterial(cellSize=2, seed=61, palette=[solid(13), solid(12, 1)])),
     house("works-a", [[-54, 50], [-46, 58]], "east", 31, storeys=2),
     house("works-b", [[44, 52], [52, 59]], "west", 32),
-    kit.TreeProp(id="a1", x=-56, z=36, style="tree-showcase-r8-2", seed=1),
-    kit.TreeProp(id="a2", x=-58, z=64, style="tree-showcase-r8-4", seed=2),
-    kit.TreeProp(id="a3", x=56, z=36, style="tree-showcase-r8-4", seed=3),
-    kit.TreeProp(id="a4", x=24, z=66, style="tree-showcase-r8-2", seed=4),
+    kit.RecipeProp(id="a1", x=-56, z=36, style="tree-showcase-r8-2", seed=1),
+    kit.RecipeProp(id="a2", x=-58, z=64, style="tree-showcase-r8-4", seed=2),
+    kit.RecipeProp(id="a3", x=56, z=36, style="tree-showcase-r8-4", seed=3),
+    kit.RecipeProp(id="a4", x=24, z=66, style="tree-showcase-r8-2", seed=4),
 ]
 
 refinement = kit.Refinement(

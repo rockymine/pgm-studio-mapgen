@@ -1831,13 +1831,11 @@
   "styles": {
    "pine-tall": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 13
    },
    "pine-low": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 9
    },

@@ -524,7 +524,7 @@ def dressing():
              ("birk-3", -38, -80), ("roundel-1", 30, -74), ("birk-1", -40, -20),
              ("birk-2", 24, -16), ("birk-3", -8, -18), ("roundel-1", 46, -42)]
     for at, (style, tx, tz) in enumerate(plant):
-        props_out.append({"id": f"birk-{at}", "kind": "tree", "seed": 700 + at,
+        props_out.append({"id": f"birk-{at}", "kind": "recipe", "seed": 700 + at,
                           "x": tx, "z": tz, "style": style})
 
     # Ground cover over the whole board rather than in patches: the density field is better at

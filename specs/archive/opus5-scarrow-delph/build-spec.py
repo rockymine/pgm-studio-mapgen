@@ -323,7 +323,7 @@ for i, (bx, bz, size) in enumerate([(-44, -94, 3.0), (-52, -94, 2.5), (-38, -104
 for i, (tx, tz) in enumerate([(-52, -100), (-36, -107), (-24, -104), (24, -108),
                               (46, -106), (52, -92), (-44, -108), (36, -100)]):
     props.append({"id": f"tr{i}", "kind": "tree", "seed": 600 + i, "x": tx, "z": tz,
-                  "form": "template", "species": "spruce", "height": 9 + (i % 4)})
+                  "species": "spruce", "height": 9 + (i % 4)})
 
 props.append({"id": "fl-moor", "kind": "flora", "seed": 31,
               "points": [[-53, -109], [53, -109], [53, -88], [-53, -88]],

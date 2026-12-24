@@ -8868,7 +8868,6 @@
     "layer": "ground",
     "x": -39,
     "z": -41,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8879,7 +8878,6 @@
     "layer": "ground",
     "x": -34,
     "z": -41,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8890,7 +8888,6 @@
     "layer": "ground",
     "x": -37,
     "z": -37,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8901,7 +8898,6 @@
     "layer": "ground",
     "x": 9,
     "z": -32,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8912,7 +8908,6 @@
     "layer": "ground",
     "x": 14,
     "z": -32,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8923,7 +8918,6 @@
     "layer": "ground",
     "x": 11,
     "z": -28,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8934,7 +8928,6 @@
     "layer": "ground",
     "x": 51,
     "z": 4,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8945,7 +8938,6 @@
     "layer": "ground",
     "x": 56,
     "z": 4,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8956,7 +8948,6 @@
     "layer": "ground",
     "x": 53,
     "z": 8,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -8967,7 +8958,6 @@
     "layer": "sky",
     "x": 29,
     "z": 56,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -8978,7 +8968,6 @@
     "layer": "sky",
     "x": -33,
     "z": 57,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -8989,7 +8978,6 @@
     "layer": "sky",
     "x": -75,
     "z": 24,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -9790,7 +9778,6 @@
     "layer": "ground",
     "x": -120,
     "z": 12,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -9801,7 +9788,6 @@
     "layer": "ground",
     "x": -98,
     "z": 26,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -9812,7 +9798,6 @@
     "layer": "ground",
     "x": -118,
     "z": 40,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -9823,7 +9808,6 @@
     "layer": "ground",
     "x": -92,
     "z": 46,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -9834,7 +9818,6 @@
     "layer": "ground",
     "x": -110,
     "z": 66,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -9845,7 +9828,6 @@
     "layer": "ground",
     "x": -120,
     "z": 72,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -9856,7 +9838,6 @@
     "layer": "ground",
     "x": -100,
     "z": 8,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },

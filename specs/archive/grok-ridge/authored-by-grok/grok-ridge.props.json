@@ -150,7 +150,7 @@
     "id": "t1",
     "seed": 301,
     "x": -9, "z": 16,
-    "form": "template",
+    
     "species": "spruce",
     "height": 7
   },
@@ -159,7 +159,7 @@
     "id": "t2",
     "seed": 302,
     "x": 9, "z": 16,
-    "form": "template",
+    
     "species": "spruce",
     "height": 8
   },
@@ -168,7 +168,7 @@
     "id": "t3",
     "seed": 303,
     "x": -5, "z": 5,
-    "form": "template",
+    
     "species": "spruce",
     "height": 6
   },
@@ -177,7 +177,7 @@
     "id": "t4",
     "seed": 304,
     "x": 5, "z": 5,
-    "form": "template",
+    
     "species": "spruce",
     "height": 6
   }

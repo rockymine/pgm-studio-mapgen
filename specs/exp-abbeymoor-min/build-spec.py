@@ -265,7 +265,7 @@ STYLES = {
 }
 
 def tree(pid, x, z, style):
-    return {"id": pid, "kind": "tree", "layer": "ground", "seed": 100 + abs(x * 7 + z), "x": x, "z": z, "style": style}
+    return {"id": pid, "kind": "recipe", "layer": "ground", "seed": 100 + abs(x * 7 + z), "x": x, "z": z, "style": style}
 
 def boulder(pid, x, z):
     return {"id": pid, "kind": "boulder", "layer": "ground", "seed": 200 + abs(x * 3 + z), "x": x, "z": z, "style": "outcrop"}

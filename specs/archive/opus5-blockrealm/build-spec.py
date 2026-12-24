@@ -619,14 +619,11 @@ tree_rng = random.Random(2211)
 STYLES = {}
 for index in range(4):
     STYLES[f"blocktree-{index + 1}"] = {
-        "kind": "tree", "form": "copied",
-        "body": block_tree(tree_rng, trunk=tree_rng.randint(3, 5),
-                           radius=tree_rng.randint(3, 4), tiers=2),
+        "kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": block_tree(tree_rng, trunk=tree_rng.randint(3, 5),
+                           radius=tree_rng.randint(3, 4), tiers=2)}],
     }
-STYLES["flowerbed"] = {"kind": "tree", "form": "copied",
-                       "body": clump_body([(0, 0), (2, 1), (1, 3), (3, 2)], 38, 0)}
-STYLES["flowerbed-2"] = {"kind": "tree", "form": "copied",
-                         "body": clump_body([(0, 0), (2, 2), (3, 0)], 37, 0)}
+STYLES["flowerbed"] = {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": clump_body([(0, 0), (2, 1), (1, 3), (3, 2)], 38, 0)}]}
+STYLES["flowerbed-2"] = {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": clump_body([(0, 0), (2, 2), (3, 0)], 37, 0)}]}
 
 STYLES["keep"] = {"kind": "house", "shell": keep_style()}
 STYLES["blockhouse"] = {"kind": "house", "shell": blockhouse_style()}
@@ -674,15 +671,15 @@ STAND_MID = [(-4, 12), (6, 2)]
 
 TREE_STYLES = ["blocktree-1", "blocktree-2", "blocktree-3", "blocktree-4"]
 for index, (x, z) in enumerate(STAND_FIELD + STAND_MID):
-    PROPS.append({"id": f"tree-{index}", "kind": "tree", "seed": 3000 + index * 7,
+    PROPS.append({"id": f"tree-{index}", "kind": "recipe", "seed": 3000 + index * 7,
                   "x": x, "z": z, "style": TREE_STYLES[index % len(TREE_STYLES)]})
 
 # the flower beds, on the field's own grass
-PROPS.append({"id": "flower-w", "kind": "tree", "seed": 451, "x": -36, "z": -74,
+PROPS.append({"id": "flower-w", "kind": "recipe", "seed": 451, "x": -36, "z": -74,
               "style": "flowerbed"})
-PROPS.append({"id": "flower-e", "kind": "tree", "seed": 452, "x": 36, "z": -74,
+PROPS.append({"id": "flower-e", "kind": "recipe", "seed": 452, "x": 36, "z": -74,
               "style": "flowerbed-2"})
-PROPS.append({"id": "flower-mid", "kind": "tree", "seed": 453, "x": -26, "z": 10,
+PROPS.append({"id": "flower-mid", "kind": "recipe", "seed": 453, "x": -26, "z": 10,
               "style": "flowerbed"})
 
 # the cover: flower-heavy and no fern, which is what a drawn meadow is
@@ -726,7 +723,7 @@ def main():
     with open(os.path.join(HERE, f"{SLUG}.refinement.json"), "w") as handle:
         json.dump(FINISH, handle, indent=1)
         handle.write("\n")
-    trees = sum(1 for prop in PROPS if prop["kind"] == "tree")
+    trees = sum(1 for prop in PROPS if prop["kind"] == "recipe")
     print(f"{SLUG}: {len(PLAN['pieces'])} pieces · {len(ADD_SHAPES)} authored shapes · "
           f"{len(ADD_LAYERS)} made layers · {len(THEMES)} themes · "
           f"{len(PROPS)} props ({trees} tree-kind) · {len(STYLES)} recipes")

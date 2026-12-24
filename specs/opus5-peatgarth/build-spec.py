@@ -206,8 +206,8 @@ def boulder(pid, x, z, r, h, seed):
 DRESSING = {
     "styles": {
         # drowned spruce: the only trees a peat moss carries, and they stand in a stand
-        "spruce-tall":  {"kind": "tree", "form": "template", "species": "spruce", "height": 15},
-        "spruce-short": {"kind": "tree", "form": "template", "species": "spruce", "height": 10},
+        "spruce-tall":  {"kind": "tree", "species": "spruce", "height": 15},
+        "spruce-short": {"kind": "tree", "species": "spruce", "height": 10},
         # the same shell the spawn hall is built from, so the two buildings at the head
         # of the tramway are one family rather than two styles eleven blocks apart. A
         # house prop reads `beams` and a null is not a shape it reads, so a building with

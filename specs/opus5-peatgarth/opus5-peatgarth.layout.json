@@ -1491,13 +1491,11 @@
   "styles": {
    "spruce-tall": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 15
    },
    "spruce-short": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 10
    },
