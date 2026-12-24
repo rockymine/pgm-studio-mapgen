@@ -22,16 +22,24 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 
 - Intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes`, `shops`.
   Each names its `layer` where ground is stacked; unnamed takes the top.
-- A goal's base is the standing level plus `float`; 0 is no goal. `leak` is what happens when a core breaks.
+- A goal's base is the standing level plus `float`; 0 is no goal.
+- **A core is stated by its lava**: `lava` (its width, 2 to 5, unstated 3), `lavaHeight` (2 to 5, unstated 3), `float`
+  (air under the casing, unstated 6), `leak` (unstated 5) and `openTop`.
+- The casing is `lava + 2` wide and `lavaHeight + 2` tall, one less with `openTop`. Lava must fall `leak` blocks below it to
+  count, so players dig `leak - float` where that is above 0.
 - **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
   names the block it lies in, so `-34.5` is block `-35`.
 - **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
   own half turn where the middle of the map is a block edge: give it an even size and an anchor one block before the edge.
 - A goal's `name` is plain text with no angle brackets.
+- A flag (`flags`): `posts` (each `at` and `yaw`, the first where it starts), `team` (empty for nobody's), `name`, `color`,
+  `pointsRate`, `carrier` (`lowered`, `absorption`, `boost`, `none`), `carrierHearts`, `recoverTime`.
+- A team's flag also takes `net` (the boxes it scores in) and `capture` (`anytime` or `home`).
 - A core and a floating monument stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
 - `goal keeps float` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.
 - State `build.maxHeight` to set the height players build to; unstated, it is 20 blocks over the mean ground. `ceiling near ground` complains under 20 or over 30.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
+- A capture point keeps props 10 blocks from its anchor (`prop off goal marker`).
 - `GET /objectives/vocabulary` lists designs, dyes and options.
 
 ## Capture points
@@ -39,6 +47,8 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - State every point in `controlPoints`, each with its own `name`: `anchor`, `size` (3 to 15, unstated 7), `shape`
   (`square` or `disc`), `points` a second (unstated 1), `captureTime` (a duration such as `"8s"`, unstated 5) and
   `captureMode` (`hold` or `touch`). State `scoreLimit` with them.
+- **`point named` wants a compass word or a team in the name**: `north`, `south`, `east`, `west`, `centre`, `center`, `middle`,
+  `mid`, or a team's id or name. A point with no name is called `Hill` by PGM and fails it.
 - **Use an even `size` under a half turn.** An odd pad is not its own half turn, and two stated odd pads miss each
   other by a block.
 

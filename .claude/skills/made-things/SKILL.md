@@ -16,7 +16,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 
 ## State it
 
-- State each thing in `things` with a `kind` (`structure`, `prop`, `object`) and name it on each of its layers.
+- State each thing in `things` with the `kind` `object` and name it on each of its layers. `structure` and `prop` are no
+  kinds and are refused.
   Its layers skip the overlap and reachability walks.
 - **A `seat: "ground"` on one layer seats the whole `thing`.** The layer that states it is what stands on the ground;
   every other layer moves by the same number of blocks. Only ground is cut, never a drawn layer.
@@ -37,9 +38,14 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - A copied or hand-written block list is a style of kind `recipe` with a `label` (`object`, `tree`, `boulder` or
   `house`) and `parts`, each a `name` and `blocks` rows. A prop of kind `recipe` places it: `style`, `x`, `z`, `turn`
   and a `height` of `{"over": n}` or `{"at": y}`.
+- A block row is `[x, y, z, id, data]`, with y 0 on the ground.
+- **A recipe never replaces ground.** Blocks in a course the ground fills are dropped with no finding, so a floor in the
+  ground's top course is a layer.
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
   is missing.
-- `claimsGround: false` lets a road or a way pass to a recipe without being declined; the way there is paint.
+- **A recipe has no `claimsGround`; a road has.** A road stating `claimsGround: false` passes a recipe without it being
+  declined, and the way there is paint. `routeStandoff` stated on a recipe changes nothing: the
+  road's 3 blocks still hold.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Routes

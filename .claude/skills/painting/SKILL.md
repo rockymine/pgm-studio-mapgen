@@ -43,8 +43,21 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `{"enabled": false}` switches it off.
 - `biome` is an object such as `{"kind": "solid", "id": 35}`. A bare number is refused.
 - A material without a theme: `material` on the shape. `themes/census` does not list it on its own.
+- A `banded` material's `stack` is `{"bands": [{"material": …, "thickness": n}], "ending": "hold"}`; `ending` is `hold`,
+  `handOver` or `cycle`, and a bare list of bands is refused.
+- `{"use": name}` stands for a material named in `refinement.materials`, and only the refinement reads it.
 - Buckets: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
 - A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.
+
+## Paint rules
+
+- **A paint rule lays a material over a column's top courses where a condition holds.** The rules are `paint` in the
+  layout document; the refinement has no such field, and one written there is named `field not read`.
+- A rule takes `material`, `depth` (courses, unstated 1), `slope` as `[above, upTo]` degrees, `y` as `[from, to]`, and
+  `noise` or `near`. The first rule a column meets wins; a shape's own material is left alone.
+- `noise` is `{cell, above, seed}`: the share of the noise that must be passed. 0.5 lays about half the ground, 0.6 about a
+  third and 0.74 under a tenth, with no other condition.
+- `near` is `{modifier, width}` or `{place, width}`, the width unstated 3.
 
 ## Routes
 

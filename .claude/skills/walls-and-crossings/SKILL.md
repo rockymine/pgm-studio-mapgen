@@ -21,6 +21,8 @@ A corridor is a place a defender stands.
 
 - A wall is bedrock two thick along its line, three courses over the highest ground it crosses. It is meant to be
   in the way, on one way in, never touching the room.
+- **A wall's `points` are block corners.** From `[-60,60]` to `[-40,60]` fills x -60 to -41 and z 59 to 60. A point one short of
+  the coast leaves a column open, which `wall not rounded` names.
 - Run it from void to void, bending it, or cut a neck and wall the neck. A donut wool lane has two ways round.
 - Keep it about 10 to 15 blocks from the room, closing a way 10 to 20 wide, with no ground pulled out past its ends.
 - A wall carries two chests on the approach side.

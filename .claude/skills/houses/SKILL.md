@@ -18,7 +18,7 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 
 ## State it
 
-- A `house` prop: `wings`, `front`, `style`. A style in `dressing.styles` is `{"kind": "house", "shell": …}`;
+- A `house` prop: `wings`, `front` (the side with the door: `north`, `south`, `west`, `east`), `style`. A style in `dressing.styles` is `{"kind": "house", "shell": …}`;
   `roomStyles` takes a bare style.
 - A fork repaints `storeys[*].wall` as well as `wall`. A stilt house's storey 0 wall is its stilts.
 - Wing corners are inclusive; a roughly square hall ties its ridge `AlongX`. A wing is capped at 192 blocks.
