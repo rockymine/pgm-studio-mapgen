@@ -23,8 +23,8 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **Run the line of a road onto the place itself.** A road repaints ground and other roads only, so it paves up
   to a pad, a room floor, a house, a boulder or an object and leaves it whole. A recipe labelled `object`
   is a place at its part named `door`.
-- **A road does not cross water.** The complaint `road stays dry` counts the water on each side of the road. A few
-  columns on one side: lead the road round. Many on both: state a bridge as an object over the water.
+- **A road does not cross water.** The complaint `road stays dry` names the water and the blocks of the road
+  that were not placed on it. Lead the road round a pond, or state a bridge over a river as an object.
 - **The void ends a road only where a build zone begins.** A road to any other edge leads nowhere.
 - **An end at the coast is the last block of land.** Put points on block centres (`x + 0.5`): a whole number lies on a
   block's edge, and one image of an end can pass where the other fails.
