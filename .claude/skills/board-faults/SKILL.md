@@ -60,9 +60,8 @@ and a wrong one is answered with all the names.
 
 | Finding | Read |
 |---|---|
-| `symmetry held` on air | the record, for a piece that one side lacks; `render/debug?tone=mirror&format=text` for the box |
+| `symmetry held` on air | the record, for a piece that one side lacks (a team stating any piece of a kind keeps only its own); `render/debug?tone=mirror&format=text` for the box |
 | `ground off ways`, a box as large as the board | the dead patches of `GET …/coverage` |
-| `hole width` at the seam between the halves | `column` in both halves: a piece ending in `#1` filled the hole |
 | `road ends at place` | `against` in the rule, for the pieces a road may end on, and `column` at the last block of land |
 | `path walked along`, `path level across` | `GET …/stroke?id=<id>&format=text`, step by step, then the record for modifiers there |
 | `way steps walked` on the map | `column` at both blocks |
@@ -71,9 +70,11 @@ and a wrong one is answered with all the names.
 
 ## When every read answers 400
 
-**A stored document that will not read stops every read of the world.** The refusal says `serializerErrors` and names no
-field. Send each part alone to a preview, which stores nothing and names the field: a theme to
-`POST /terrain/theme-preview`, a biome to `POST /biome-patterns/preview`.
+**A stored document that will not read stops every read of the world.** The store refuses a theme or a biome that does not
+read, and names the field. A map stored before that check can still hold one, and its refusal says `serializerErrors`.
+
+Send the theme to `POST /terrain/theme-preview`, or the biome to `POST /biome-patterns/preview`. Both store nothing and say
+what is wrong. Then replace that part of the map. The previews also try a new theme without storing it.
 
 ## Is it the board or the studio?
 
@@ -81,6 +82,7 @@ field. Send each part alone to a preview, which stores nothing and names the fie
 
 1. Stated: the document the spec writes.
 2. Stored: `GET …/intent`, `GET …/sketch`, `GET …/refinement`. A value missing here was misspelled or not read.
+   `warnings` of the store say `field not read`, also for a number that a modifier of that kind does not use.
 3. Laid: `GET …/record` and `GET …/column`.
 4. Written: `GET …/xml`.
 
