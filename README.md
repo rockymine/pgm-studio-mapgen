@@ -108,12 +108,13 @@ the limit of one mechanism, early runs, and boards a later one superseded. The s
 cheapest thing a model does is imitate whatever it opens first, so what it opens first should be worth
 imitating.
 
-**Most of these specs no longer compile, and that is settled rather than pending (author).** 72 of the 127
-plans here state `"plan": 1`, whose marker offsets are in cells where version 2 states them in blocks, so
-the studio has no route that compiles a plan. The worlds under `maps/` were built from them and are what
-those boards are; migrating the plans would move every marker on 72 boards to rebuild something already
-built. **A version 1 spec is the record of a world, not a thing that rebuilds** — read it, do not re-drive
-it, and do not file the migration again.
+**No plan here compiles, and that is settled rather than pending (author).** 72 of the 127 plans state `"plan": 1`,
+whose marker offsets are in cells where version 2 states them in blocks, and the studio has no route that compiles
+either. Do not file the migration of the plans again.
+
+**A spec with a plan is built from the layout and intent beside it.** 91 of the 101 directly under `specs/` load on
+today's studio, on ground that differs from their worlds (`tools/README.md`). The worlds under `maps/` are what
+those boards are, and the specs in the archive are not expected to load.
 
 ## Three caveats about what is committed here
 

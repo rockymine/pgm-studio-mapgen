@@ -20,10 +20,10 @@ refinement would otherwise say about it -- `authors` and `created`. <base> is th
 unless --slug says otherwise, the slug the map is stored under.
 
 **A spec written as a plan is built from the layout and intent beside it.** A frozen spec holds
-<base>.plan.json beside its refinement; the studio no longer imports plans, so the plan is history and
-<base>.layout.json and <base>.intent.json are what such a spec is built from, with the refinement stated on
-top of them. They are input like a sketch spec's: the stored result stays in the studio, so a second run
-sends what the first one sent.
+<base>.plan.json; the studio no longer imports plans, so <base>.layout.json and <base>.intent.json are all such a
+spec is built from. They hold what its refinement states already, so neither its refinement nor its
+`build-spec.py` is read again. They are input like a sketch spec's: the stored result stays in the studio, so
+a second run sends what the first one sent.
 
 **The refinement is the studio's own document, and the studio applies it.** It carries everything a drawing
 does not state, keyed onto the layout, and `PUT /map/{slug}/source` applies it onto the layout and intent it
@@ -363,8 +363,8 @@ PICTURE = (1280, 720)
 def stated(specdir):
     """What a spec states: `(plan, layout, intent, refinement, places, takeover)`. A sketch spec's layout and intent are its own
     files and its plan is None; a frozen plan spec is built from the layout and intent beside its plan, which
-    the studio no longer compiles. The refinement, the places and the take-over are None
-    where none is stated."""
+    hold what its refinement states, so its refinement is None. The refinement, the places and the take-over are
+    None where none is stated."""
     base = os.path.basename(specdir.rstrip("/"))
 
     def document(suffix):
@@ -374,8 +374,8 @@ def stated(specdir):
         with open(path) as handle:
             return json.load(handle)
 
-    refinement = document("refinement")
-    plan = document("plan") if refinement is not None else None
+    plan = document("plan")
+    refinement = document("refinement") if plan is None else None
     layout, intent = document("layout"), document("intent")
     if layout is None or intent is None:
         if plan is not None:
@@ -389,9 +389,11 @@ def stated(specdir):
 
 def build_spec(specdir):
     """Run `<specdir>/build-spec.py` where there is one, against the studio being driven, so the documents
-    sent are the ones the script writes now. A script that fails stops the run."""
+    sent are the ones the script writes now. A script that fails stops the run. A frozen plan spec's script
+    writes the plan and the refinement, which nothing reads, so it is not run."""
     script = os.path.join(specdir, "build-spec.py")
-    if not os.path.exists(script):
+    base = os.path.basename(specdir.rstrip("/"))
+    if not os.path.exists(script) or os.path.exists(f"{specdir}/{base}.plan.json"):
         return
     print("== the spec, written by its script")
     done = subprocess.run([sys.executable, os.path.abspath(script)], cwd=specdir, env={**os.environ, "PGM_STUDIO_API": endpoint()})
