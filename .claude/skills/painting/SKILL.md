@@ -11,7 +11,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 - `grounds.md`: block sets for stone, meadow, desert, badlands, snow, ash and built floors.
 - `nesting.md`: patches, noise stops, borders, walls and layers.
-- `colour.md`: biome tints, clay colours and blocks with loud textures.
+- `colour.md`: biome tints, which leaves change with the biome, clay colours and blocks with loud textures.
 
 ## Rules of thumb
 
