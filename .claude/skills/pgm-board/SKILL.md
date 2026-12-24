@@ -82,7 +82,9 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
    play, and often several; say which you took it for. Where it could mean two things, reply with
    `"status": "needs-info"` and build nothing.
 2. **After the first store, before modifiers**, read `GET …/findings` over the bare arrangement. Relations between
-   pieces cannot be seen once the ground and paint are on.
+   pieces cannot be seen once the ground and paint are on. **Its walks are measured on flat ground**, so hills, stairs
+   and modifiers will change them. Where a walk is a little outside its limit, build the ground first and ask
+   `GET …/preflight`, which drops what the built map meets. Move a goal now only where the walk is far outside.
 3. **After every drive, before a picture**, say the report's three numbers: ground walked, scrambled and barrier;
    props placed and declined; worst step on each route. A picture says whether a thing came out, a number whether it
    is right. Then reply on every note the drive answered, naming what changed and the number that moved.

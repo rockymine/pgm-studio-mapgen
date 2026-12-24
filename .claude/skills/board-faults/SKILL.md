@@ -38,6 +38,8 @@ A piece is written `kind:unit#image`:
   id as `column` prints it (`house:kiosk#0`), or the author's own (`kiosk`) for every image.
 - `tools/drive.py --wrong <slug> at=x,z` gives what names a block in that column, and what is about a piece or a zone
   covering it. Add `verdict=refusal` to see first what stops the map.
+- `/findings` reads the flat drawing and builds nothing. Once the ground is made, take a walk's number from `/preflight`:
+  what the drawing fails and the built map meets is not a fault.
 - An empty answer clears a prop, a room or a goal. A modifier or a shape is named inside a sentence, as "laid by
   `modifier:hill#0`", so take it from `--wrong <slug> | grep 'modifier:hill'`.
 - `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
