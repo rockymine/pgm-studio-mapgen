@@ -1165,6 +1165,15 @@ Built on a session's own studio, main `1bdb4cf0`, from the skills alone and with
 |---|---|---|---|
 | `opus56-hopwater` | ctw | Opus 5.6 | two halves of an autumn hop valley on cream rock, half turned, 26 blocks of void between them: a pit splits each front into two roads, each over a humped brick bridge on the stream that runs the width of the half; a village street behind it, a brick oast house whose floor lies level with its lane, a wool in each outer corner behind a bedrock wall. Bridge, oast house and hop rows are stated recipes. 68 props, none declined. Complaint left: `observer decorated` |
 
+## Tourbillon (24 Dec), Opus 5.6
+
+Built on a session's own studio, main `e85d0f32`, from the skills alone and with theme and layout left to the run. The account is
+`reports/opus56-tourbillon.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-tourbillon` | ctw | Opus 5.6 | the inside of a watch, an abstract board with no landscape, half turned: brass gears as islands, a great wheel with two windows into the void as each team's hub, two front wheels, a jewelled cage on the island in the strait, a lever to each wool with a bedrock wall across it and a bridged second way over a small pinion. A dial with a pendulum hangs behind each spawn and loose wheels float outside. 26 props, none declined, 2.5 % unused. Complaints left: `front line width` (104, at most 80), `hole width` (it counts a wheel overhead), `piece held` (the loose wheels) and `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

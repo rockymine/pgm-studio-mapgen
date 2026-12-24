@@ -124,6 +124,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/thunderhead_reconstruction` | `thunder-series/thunderhead` | — |
 | `ctw/thundershock_reconstruction` | `thunder-series/thundershock` | — |
 | `ctw/thunderstorm_reconstruction` | `thunder-series/thunderstorm` | — |
+| `ctw/tourbillon` | `opus56-tourbillon` | `specs/opus56-tourbillon` |
 | `ctw/undermarket` | `opus5-undermarket` | `specs/archive/opus5-undermarket` |
 | `ctw/viridian` | `hk1_viridian` | — |
 | `ctw/wheal_hazel` | `opus5-wheal-hazel` | `specs/archive/opus5-wheal-hazel` |
