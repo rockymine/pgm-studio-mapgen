@@ -202,9 +202,9 @@
    "owner": "red",
    "name": "Terrace Core",
    "anchor": {
-    "x": 70.5,
+    "x": 71,
     "y": 0,
-    "z": -19.5
+    "z": -20
    },
    "lava": 3,
    "lavaHeight": 3,

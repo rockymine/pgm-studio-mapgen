@@ -111,9 +111,9 @@
    "seal": false,
    "grounded": false,
    "anchor": {
-    "x": -26.5,
+    "x": -27,
     "y": 0,
-    "z": -54.5
+    "z": -55
    },
    "float": 4,
    "box": null
@@ -163,9 +163,9 @@
    "seal": false,
    "grounded": false,
    "anchor": {
-    "x": 27.5,
+    "x": 28,
     "y": 0,
-    "z": -54.5
+    "z": -55
    },
    "float": 4,
    "box": null

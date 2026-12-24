@@ -118,9 +118,9 @@
    "materials": "obsidian",
    "repairable": false,
    "anchor": {
-    "x": 48.5,
+    "x": 49,
     "y": 20,
-    "z": -60.5
+    "z": -61
    },
    "float": 4
   },
@@ -138,9 +138,9 @@
    "materials": "obsidian",
    "repairable": false,
    "anchor": {
-    "x": -60.5,
+    "x": -61,
     "y": 20,
-    "z": 48.5
+    "z": 49
    },
    "float": 4
   }
