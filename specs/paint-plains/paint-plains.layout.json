@@ -1274,13 +1274,11 @@
   "styles": {
    "paint-plains-oak": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 7
    },
    "paint-plains-birch": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 8
    },

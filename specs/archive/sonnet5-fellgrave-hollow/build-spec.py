@@ -184,8 +184,8 @@ SPAWN_HUT_STYLE = {
 }
 
 TREE_STYLES = {
-    "spruce-tall": {"kind": "tree", "form": "template", "species": "spruce", "height": 13},
-    "spruce-short": {"kind": "tree", "form": "template", "species": "spruce", "height": 9},
+    "spruce-tall": {"kind": "tree", "species": "spruce", "height": 13},
+    "spruce-short": {"kind": "tree", "species": "spruce", "height": 9},
 }
 BOULDER_STYLES = {
     "grey-outcrop": {"kind": "boulder", "form": "outcrop", "size": 3.0,

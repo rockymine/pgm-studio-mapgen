@@ -95,10 +95,10 @@ def dressing():
     styles["sandrock"] = {"kind": "boulder", "form": "outcrop", "size": 3, "width": 1.4, "height": 0.8,
                           "rock": noise(95, 2, solid(24), RED_SAND, solid(179))}
     props = [
-        {"id": "acacia-1", "kind": "tree", "seed": 701, "x": -24, "z": -88, "style": "acacia-3"},
-        {"id": "acacia-2", "kind": "tree", "seed": 702, "x": 30, "z": -88, "style": "acacia-5"},
-        {"id": "olive-1", "kind": "tree", "seed": 703, "x": -50, "z": -20, "style": "olive-4"},
-        {"id": "olive-2", "kind": "tree", "seed": 704, "x": 54, "z": -48, "style": "small-olive-2"},
+        {"id": "acacia-1", "kind": "recipe", "seed": 701, "x": -24, "z": -88, "style": "acacia-3"},
+        {"id": "acacia-2", "kind": "recipe", "seed": 702, "x": 30, "z": -88, "style": "acacia-5"},
+        {"id": "olive-1", "kind": "recipe", "seed": 703, "x": -50, "z": -20, "style": "olive-4"},
+        {"id": "olive-2", "kind": "recipe", "seed": 704, "x": 54, "z": -48, "style": "small-olive-2"},
         {"id": "rock-1", "kind": "boulder", "seed": 705, "x": -20, "z": -30, "style": "sandrock"},
         {"id": "rock-2", "kind": "boulder", "seed": 706, "x": 20, "z": -50, "style": "sandrock"},
         {"id": "trail", "kind": "stroke", "seed": 707, "style": "worn", "coverage": 0.7,

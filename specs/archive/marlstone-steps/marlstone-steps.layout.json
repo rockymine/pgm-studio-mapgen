@@ -4471,7 +4471,6 @@
     "seed": 61,
     "x": -21,
     "z": 39,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -4481,7 +4480,6 @@
     "seed": 62,
     "x": -16,
     "z": 39,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -4491,7 +4489,6 @@
     "seed": 63,
     "x": 16,
     "z": 39,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -4501,7 +4498,6 @@
     "seed": 64,
     "x": 21,
     "z": 39,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -4511,7 +4507,6 @@
     "seed": 65,
     "x": -21,
     "z": 45,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -4521,7 +4516,6 @@
     "seed": 66,
     "x": -16,
     "z": 45,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -4531,7 +4525,6 @@
     "seed": 67,
     "x": 16,
     "z": 45,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -4541,7 +4534,6 @@
     "seed": 68,
     "x": 21,
     "z": 45,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -4551,7 +4543,6 @@
     "seed": 69,
     "x": -21,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -4561,7 +4552,6 @@
     "seed": 70,
     "x": -16,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -4571,7 +4561,6 @@
     "seed": 71,
     "x": 16,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -4581,7 +4570,6 @@
     "seed": 72,
     "x": 21,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -4591,7 +4579,6 @@
     "seed": 73,
     "x": -52,
     "z": 41,
-    "form": "template",
     "species": "acacia",
     "height": 9
    },
@@ -4601,7 +4588,6 @@
     "seed": 74,
     "x": -40,
     "z": 37,
-    "form": "template",
     "species": "acacia",
     "height": 8
    },
@@ -4611,7 +4597,6 @@
     "seed": 75,
     "x": -38,
     "z": 45,
-    "form": "template",
     "species": "acacia",
     "height": 10
    },
@@ -4621,7 +4606,6 @@
     "seed": 76,
     "x": -55,
     "z": 48,
-    "form": "template",
     "species": "acacia",
     "height": 8
    },
@@ -4631,7 +4615,6 @@
     "seed": 77,
     "x": -40,
     "z": 52,
-    "form": "template",
     "species": "acacia",
     "height": 9
    },
@@ -4641,7 +4624,6 @@
     "seed": 78,
     "x": 52,
     "z": 41,
-    "form": "template",
     "species": "acacia",
     "height": 9
    },
@@ -4651,7 +4633,6 @@
     "seed": 79,
     "x": 40,
     "z": 37,
-    "form": "template",
     "species": "acacia",
     "height": 8
    },
@@ -4661,7 +4642,6 @@
     "seed": 80,
     "x": 38,
     "z": 45,
-    "form": "template",
     "species": "acacia",
     "height": 10
    },
@@ -4671,7 +4651,6 @@
     "seed": 81,
     "x": 55,
     "z": 48,
-    "form": "template",
     "species": "acacia",
     "height": 8
    },
@@ -4681,7 +4660,6 @@
     "seed": 82,
     "x": 38,
     "z": 52,
-    "form": "template",
     "species": "acacia",
     "height": 9
    },
@@ -4691,7 +4669,6 @@
     "seed": 83,
     "x": -58,
     "z": 70,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -4701,7 +4678,6 @@
     "seed": 84,
     "x": -52,
     "z": 62,
-    "form": "template",
     "species": "spruce",
     "height": 11
    },
@@ -4711,7 +4687,6 @@
     "seed": 85,
     "x": -46,
     "z": 76,
-    "form": "template",
     "species": "spruce",
     "height": 13
    },

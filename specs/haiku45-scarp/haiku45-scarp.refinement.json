@@ -308,13 +308,11 @@
   "styles": {
    "oak-9": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 9
    },
    "oak-11": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 11
    },

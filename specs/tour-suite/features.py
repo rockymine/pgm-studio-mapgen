@@ -115,7 +115,7 @@ def prop_has(kind, field):
 
 
 def tree_style(prefix):
-    return lambda d: any(p.get("kind") == "tree" and str(p.get("style", "")).startswith(prefix) for p in props(d))
+    return lambda d: any(p.get("kind") in ("tree", "recipe") and str(p.get("style", "")).startswith(prefix) for p in props(d))
 
 
 def module(name):
@@ -221,7 +221,7 @@ FEATURES = [
     ("layer", "underside (floating landmass)", layer_field("underside")),
     ("layer", "seat ground", layer_field("seat", "ground")),
     ("layer", "thing layer", layer_field("thing")),
-    *[("thing kind", k, thing_kind(k)) for k in ("schematic", "shape")],
+    *[("thing kind", k, thing_kind(k)) for k in ("object", "shape")],
     ("group", "group that does not mirror", lambda d: any(g.get("mirrors") is False
                                                           for layer in d.get("layout", {}).get("layers", [])
                                                           for g in (layer.get("layout") or {}).get("groups", []))),
@@ -256,7 +256,7 @@ FEATURES = [
       for k in ("solid", "noise", "cell")],
     # props
     *[("prop", k, prop(k)) for k in ("tree", "boulder", "house", "stroke", "fluid", "flora", "chest", "cloud",
-                                     "schematic")],
+                                     "recipe")],
     ("prop", "jungle tree set", tree_style("jungle")),
     *[("stroke style", k, prop("stroke", style=k)) for k in ("solid", "worn", "rough", "stones", "tapered")],
     ("stroke", "wander", prop_has("stroke", "wander")),

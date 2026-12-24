@@ -357,7 +357,7 @@ props = [
 # judges it at every image of its orbit — a cell at the edge of a legal run is nudged out of one
 for i, (x, z, style) in enumerate([(-20, 24, "birk-1"), (-3, 32, "birk-2"), (14, 32, "birk-3"),
                                    (-8, 48, "roundel-1"), (-27, 64, "birk-1")]):
-    props.append({"id": f"birk-{i}", "kind": "tree", "seed": 660 + i, "x": x, "z": z,
+    props.append({"id": f"birk-{i}", "kind": "recipe", "seed": 660 + i, "x": x, "z": z,
                   "style": style})
 
 finish = {

@@ -77,20 +77,20 @@ dressing = {
         "birch": {"library": "birch-3"},
         "oak": {"library": "oak-3"},
         "round-rock": {"kind": "boulder", "form": "round", "size": 2.6, "rock": cell(11, 3, [STONE, ANDESITE, COBBLE])},
-        "waystone": {"kind": "schematic", "builder": "Sonnet 5.5", "body": (
+        "waystone": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": (
             [[0, 0, 0, 1, 0], [1, 0, 0, 1, 0], [0, 0, 1, 1, 0], [1, 0, 1, 1, 0]]
             + [[0, 1, 0, 98, 1], [1, 1, 0, 98, 0], [0, 1, 1, 98, 0], [1, 1, 1, 98, 1]]
-            + [[0, 2, 0, 98, 0], [1, 2, 1, 98, 0], [0, 3, 0, 44, 5], [1, 3, 1, 44, 5], [0, 3, 1, 98, 3]])},
+            + [[0, 2, 0, 98, 0], [1, 2, 1, 98, 0], [0, 3, 0, 44, 5], [1, 3, 1, 44, 5], [0, 3, 1, 98, 3]])}], "builder": "Sonnet 5.5"},
     },
     "props": [
         {"kind": "fluid", "id": "brook", "shape": "channel", "form": "natural", "fluid": "water",
          "points": [[-33, 70], [-29, 78], [-31, 88], [-33, 100]], "radius": 2, "depth": 2, "seed": 4},
-        {"kind": "tree", "id": "tree-1", "x": 30, "z": 86, "style": "birch", "seed": 1},
-        {"kind": "tree", "id": "tree-2", "x": -17, "z": 92, "style": "oak", "seed": 2},
-        {"kind": "tree", "id": "tree-3", "x": -24, "z": 98, "style": "birch", "seed": 3},
+        {"kind": "recipe", "id": "tree-1", "x": 30, "z": 86, "style": "birch", "seed": 1},
+        {"kind": "recipe", "id": "tree-2", "x": -17, "z": 92, "style": "oak", "seed": 2},
+        {"kind": "recipe", "id": "tree-3", "x": -24, "z": 98, "style": "birch", "seed": 3},
         {"kind": "boulder", "id": "rock-1", "x": 28, "z": 92, "style": "round-rock", "seed": 1},
         {"kind": "boulder", "id": "rock-2", "x": -14, "z": 86, "style": "round-rock", "seed": 2},
-        {"kind": "schematic", "id": "waystone-1", "x": 14, "z": 92, "style": "waystone"},
+        {"kind": "recipe", "id": "waystone-1", "x": 14, "z": 92, "style": "waystone"},
         {"kind": "chest", "id": "chest-1", "x": 10, "z": 96, "turn": 0, "items": []},
         {"kind": "chest", "id": "chest-2", "x": -10, "z": 96, "turn": 0, "items": []},
     ],

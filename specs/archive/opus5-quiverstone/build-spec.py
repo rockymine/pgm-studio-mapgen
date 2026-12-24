@@ -584,18 +584,15 @@ tree_rng = random.Random(7311)
 STYLES = {}
 for index in range(4):
     STYLES[f"quiver-acacia-{index + 1}"] = {
-        "kind": "tree", "form": "copied",
-        "body": acacia_body(tree_rng, trunk=tree_rng.randint(5, 7), lean=tree_rng.randint(2, 4),
-                            radius=tree_rng.randint(3, 4)),
+        "kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": acacia_body(tree_rng, trunk=tree_rng.randint(5, 7), lean=tree_rng.randint(2, 4),
+                            radius=tree_rng.randint(3, 4))}],
     }
-STYLES["quiver-birch"] = {"kind": "tree", "form": "template", "species": "birch", "height": 8}
+STYLES["quiver-birch"] = {"kind": "tree", "species": "birch", "height": 8}
 for index in range(3):
     STYLES[f"bonepile-{index + 1}"] = {
-        "kind": "tree", "form": "copied", "body": bonepile_body(tree_rng)}
-STYLES["bushbed"] = {"kind": "tree", "form": "copied",
-                     "body": clump_body([(0, 0), (2, 1), (1, 3), (3, 2)], DEAD_BUSH)}
-STYLES["bushbed-2"] = {"kind": "tree", "form": "copied",
-                       "body": clump_body([(0, 0), (2, 2), (3, 0)], DEAD_BUSH)}
+        "kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": bonepile_body(tree_rng)}]}
+STYLES["bushbed"] = {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": clump_body([(0, 0), (2, 1), (1, 3), (3, 2)], DEAD_BUSH)}]}
+STYLES["bushbed-2"] = {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": clump_body([(0, 0), (2, 2), (3, 0)], DEAD_BUSH)}]}
 
 ROCK = turbulence(631, 3, [solid(SANDSTONE), solid(HARDENED_CLAY),
                            solid(STAINED_CLAY, ORANGE)], rise=3)
@@ -663,26 +660,26 @@ STAND_REEF = [(-20, -4), (4, -10)]
 
 TREE_STYLES = ["quiver-acacia-1", "quiver-acacia-2", "quiver-acacia-3", "quiver-acacia-4"]
 for index, (x, z) in enumerate(STAND_WASH + STAND_SCREE + STAND_REEF):
-    PROPS.append({"id": f"tree-{index}", "kind": "tree", "seed": 2000 + index * 7,
+    PROPS.append({"id": f"tree-{index}", "kind": "recipe", "seed": 2000 + index * 7,
                   "x": x, "z": z, "style": TREE_STYLES[index % len(TREE_STYLES)]})
 for index, (x, z) in enumerate([(-64, -94), (-52, -100), (60, -96)]):
     PROPS.append({"id": f"birch-{index}", "kind": "tree", "seed": 2300 + index * 11,
                   "x": x, "z": z, "style": "quiver-birch"})
 
 # the bone piles: stripped acacia laid on the pan
-PROPS.append({"id": "pile-camp", "kind": "tree", "seed": 861, "x": -34, "z": -94,
+PROPS.append({"id": "pile-camp", "kind": "recipe", "seed": 861, "x": -34, "z": -94,
               "style": "bonepile-1"})
-PROPS.append({"id": "pile-shoulder", "kind": "tree", "seed": 862, "x": -34, "z": -88,
+PROPS.append({"id": "pile-shoulder", "kind": "recipe", "seed": 862, "x": -34, "z": -88,
               "style": "bonepile-2"})
-PROPS.append({"id": "pile-reef", "kind": "tree", "seed": 863, "x": -16, "z": 8,
+PROPS.append({"id": "pile-reef", "kind": "recipe", "seed": 863, "x": -16, "z": 8,
               "style": "bonepile-3"})
 
 # the dead-bush beds
-PROPS.append({"id": "bush-w", "kind": "tree", "seed": 871, "x": -34, "z": -72,
+PROPS.append({"id": "bush-w", "kind": "recipe", "seed": 871, "x": -34, "z": -72,
               "style": "bushbed"})
-PROPS.append({"id": "bush-e", "kind": "tree", "seed": 872, "x": 34, "z": -72,
+PROPS.append({"id": "bush-e", "kind": "recipe", "seed": 872, "x": 34, "z": -72,
               "style": "bushbed-2"})
-PROPS.append({"id": "bush-reef", "kind": "tree", "seed": 873, "x": 10, "z": 4,
+PROPS.append({"id": "bush-reef", "kind": "recipe", "seed": 873, "x": 10, "z": 4,
               "style": "bushbed"})
 
 # the cover: sparse, and no flowers — a badlands floor is grass in the lee of a rock and nothing else
@@ -726,7 +723,7 @@ def main():
     with open(os.path.join(HERE, f"{SLUG}.refinement.json"), "w") as handle:
         json.dump(FINISH, handle, indent=1)
         handle.write("\n")
-    trees = sum(1 for prop in PROPS if prop["kind"] == "tree")
+    trees = sum(1 for prop in PROPS if prop["kind"] in ("tree", "recipe"))
     print(f"{SLUG}: {len(PLAN['pieces'])} pieces · {len(ADD_SHAPES)} authored shapes · "
           f"{len(ADD_LAYERS)} made layers · {len(THEMES)} themes · "
           f"{len(PROPS)} props ({trees} tree-kind) · {len(STYLES)} recipes")

@@ -179,7 +179,7 @@ styles["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 7,
 styles["croft"] = {"kind": "house", "shell": STYLE}
 styles["croft-grey"] = {"kind": "house", "shell": VARIANT}
 
-def tree(pid, x, z, style): return {"id": pid, "kind": "tree", "seed": abs(x * 31 + z * 17) % 9973, "layer": "ground", "x": x, "z": z, "style": style}
+def tree(pid, x, z, style): return {"id": pid, "kind": "recipe", "seed": abs(x * 31 + z * 17) % 9973, "layer": "ground", "x": x, "z": z, "style": style}
 def boulder(pid, x, z, style): return {"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground", "x": x, "z": z, "style": style}
 def house(pid, x0, z0, x1, z1, style, front):
     return {"id": pid, "kind": "house", "seed": abs(x0 * 7 + z0 * 13) % 9973, "layer": "ground",

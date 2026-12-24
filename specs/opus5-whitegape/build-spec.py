@@ -488,7 +488,7 @@ props = []
 
 
 def tree(pid, x, z, style):
-    props.append({"id": pid, "kind": "tree", "seed": abs(x * 31 + z * 17) % 9973,
+    props.append({"id": pid, "kind": "recipe", "seed": abs(x * 31 + z * 17) % 9973,
                   "x": x, "z": z, "style": style})
 
 

@@ -53,7 +53,7 @@ def kind_class(owner):
         return "ground"
     if kind in GROWN:
         return "prop"
-    return "schematic" if kind == "schematic" else "structure"
+    return "object" if kind in ("object", "schematic") else "structure"
 
 
 def claims(provenance_path):
@@ -168,7 +168,7 @@ def main():
             substitution[(which, zone(top - y))][(blocks_a.get(y, (0, 0)), blocks_b.get(y, (0, 0)))] += 1
     print("\n== what each block became on the unmoved columns, by kind and depth under the surface")
     table = {}
-    for which in ["ground", "prop", "structure", "schematic", "unclaimed", "all"]:
+    for which in ["ground", "prop", "structure", "object", "unclaimed", "all"]:
         for depth in ZONES:
             counter = substitution.get((which, depth))
             if not counter:

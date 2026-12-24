@@ -66,7 +66,7 @@ def corner_layer():
 
 
 def obelisk_layer():
-    """The centre's obelisk, a schematic thing seated on the centre island."""
+    """The centre's obelisk, an object seated on the centre island."""
     foot = [
         {"id": "obelisk-foot", "type": "rectangle", "operation": "add", "min_x": 8, "min_z": -2, "max_x": 10,
          "max_z": 0, "floor": CENTRE_TOP, "height": 2, "material": STONE_BRICK}]
@@ -97,8 +97,8 @@ def dressing():
     styles["erratic"] = {"kind": "boulder", "form": "outcrop", "size": 3, "width": 1.3, "height": 0.8,
                          "rock": noise(94, 2, DIORITE, STONE)}
     props = [
-        {"id": "pine-1", "kind": "tree", "seed": 601, "x": -16, "z": -62, "style": "large-pine-2"},
-        {"id": "spruce-1", "kind": "tree", "seed": 602, "x": 15, "z": -66, "style": "tall-spruce-4"},
+        {"id": "pine-1", "kind": "recipe", "seed": 601, "x": -16, "z": -62, "style": "large-pine-2"},
+        {"id": "spruce-1", "kind": "recipe", "seed": 602, "x": 15, "z": -66, "style": "tall-spruce-4"},
         {"id": "erratic-1", "kind": "boulder", "seed": 604, "x": -12, "z": -54, "style": "erratic"},
         {"id": "heap-cloud", "kind": "cloud", "seed": 605, "x": 0, "z": -100, "height": {"at": 46}, "form": "heap",
          "size": 7},
@@ -112,7 +112,7 @@ def layout():
     ground = team_island()
     return {
         "setup": {"bbox": {"min_x": -100, "max_x": 100, "min_z": -100, "max_z": 100}},
-        "things": [{"id": "obelisk", "kind": "schematic", "name": "Obelisk"},
+        "things": [{"id": "obelisk", "kind": "object", "name": "Obelisk"},
                    {"id": "beacon", "kind": "shape", "name": "Beacon"}],
         "layers": [
             {"id": "ground", "name": "Ground", "base_y": 0, "layout": {

@@ -968,31 +968,26 @@
       },
       "oak-a": {
         "kind": "tree",
-        "form": "template",
         "species": "oak",
         "height": 9
       },
       "oak-b": {
         "kind": "tree",
-        "form": "template",
         "species": "oak",
         "height": 12
       },
       "birch-a": {
         "kind": "tree",
-        "form": "template",
         "species": "birch",
         "height": 8
       },
       "birch-b": {
         "kind": "tree",
-        "form": "template",
         "species": "birch",
         "height": 10
       },
       "darkoak-a": {
         "kind": "tree",
-        "form": "template",
         "species": "dark oak",
         "height": 9
       },

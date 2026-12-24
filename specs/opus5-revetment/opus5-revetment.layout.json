@@ -9791,7 +9791,6 @@
     "kind": "tree",
     "x": -22,
     "z": 32,
-    "form": "Template",
     "species": "oak",
     "height": 8,
     "seed": 90
@@ -9801,7 +9800,6 @@
     "kind": "tree",
     "x": 12,
     "z": 30,
-    "form": "Template",
     "species": "birch",
     "height": 9,
     "seed": 91
@@ -9811,7 +9809,6 @@
     "kind": "tree",
     "x": -6,
     "z": 18,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 92
@@ -9980,6 +9977,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 1}], "seed": 6}
  ],
  "things": [
-  {"id": "revetment", "kind": "schematic"}
+  {"id": "revetment", "kind": "object"}
  ]
 }

@@ -67,7 +67,7 @@ def hut(id, x0, z0, x1, z1, style, front):
 
 dressing = {
     "styles": {
-        "spruce": {"kind": "tree", "form": "template", "species": "spruce", "height": 11},
+        "spruce": {"kind": "tree", "species": "spruce", "height": 11},
         "barn": {"kind": "house", "library": "stone-and-spruce-barn"},
         "cottage": {"kind": "house", "library": "spruce-roofed-stone-cottage"},
         "chalet": {"kind": "house", "library": "spruce-mountain-chalet"},

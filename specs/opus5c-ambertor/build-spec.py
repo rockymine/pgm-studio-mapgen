@@ -401,10 +401,10 @@ props = [
 
 # three pines, the one deep-green thing on a gold board, standing to the
 # outside of the fell rather than down the middle of it
-props += [kit.TreeProp(id=f"pine-{i}", seed=5400 + i, x=x, z=z, style="pine")
+props += [kit.RecipeProp(id=f"pine-{i}", seed=5400 + i, x=x, z=z, style="pine")
           for i, (x, z) in enumerate([(-22, 54), (20, 74), (-20, 66)])]
 # thorn scrub, and none of it on the strand a bridger lands on
-props += [kit.TreeProp(id=f"thorn-{i}", seed=5420 + i, x=x, z=z, style="thorn")
+props += [kit.RecipeProp(id=f"thorn-{i}", seed=5420 + i, x=x, z=z, style="thorn")
           for i, (x, z) in enumerate([(-18, 20), (-8, 34), (-16, 38),
                                       (12, 42), (-14, 52)])]
 # Three erratics on the strand, which the relief pins flat: the tor's own foot

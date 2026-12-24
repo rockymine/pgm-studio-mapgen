@@ -514,9 +514,9 @@ props = [
 # for a boulder. The grit in ASH_FLAT and in the drift's own cells is what those
 # 1 091 are made of, and the causeway is taken out of them by hand — a lane two
 # teams rotate through is not somewhere to put a wood.
-props += [kit.TreeProp(id=f"scrub-{i}", seed=5200 + i, x=x, z=z, style="scrub")
+props += [kit.RecipeProp(id=f"scrub-{i}", seed=5200 + i, x=x, z=z, style="scrub")
           for i, (x, z) in enumerate([(-36, 56), (-32, 44), (-43, 94)])]
-props += [kit.TreeProp(id=f"fir-{i}", seed=5220 + i, x=x, z=z, style="fir")
+props += [kit.RecipeProp(id=f"fir-{i}", seed=5220 + i, x=x, z=z, style="fir")
           for i, (x, z) in enumerate([(36, 56), (32, 44)])]
 # volcanic bombs, each on ground the incline read calls flat — a boulder is a
 # mass that was thrown, so DR-STEEP turns one away from a face

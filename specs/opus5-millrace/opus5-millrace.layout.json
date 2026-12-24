@@ -8571,9 +8571,9 @@
   {"id": "isl_1788043672416_1-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 14, "octaves": 2, "rise": 0.8}], "seed": 9}
  ],
  "things": [
-  {"id": "cloud-0", "kind": "schematic"},
-  {"id": "cloud-1", "kind": "schematic"},
-  {"id": "statue", "kind": "schematic"},
-  {"id": "lighter", "kind": "schematic"}
+  {"id": "cloud-0", "kind": "object"},
+  {"id": "cloud-1", "kind": "object"},
+  {"id": "statue", "kind": "object"},
+  {"id": "lighter", "kind": "object"}
  ]
 }

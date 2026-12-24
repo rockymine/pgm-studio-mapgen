@@ -111,8 +111,8 @@ addShapes = [
 
 dressing = {
     "styles": {
-        "oak-8": {"kind": "tree", "form": "template", "species": "oak", "height": 8},
-        "oak-10": {"kind": "tree", "form": "template", "species": "oak", "height": 10},
+        "oak-8": {"kind": "tree", "species": "oak", "height": 8},
+        "oak-10": {"kind": "tree", "species": "oak", "height": 10},
         "boulder-2": {"kind": "boulder", "form": "round", "size": 2,
                       "rock": "granite"},
         "boulder-3": {"kind": "boulder", "form": "round", "size": 3,

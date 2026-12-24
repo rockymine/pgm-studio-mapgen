@@ -323,7 +323,6 @@
   "styles": {
    "alder": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 7
    },

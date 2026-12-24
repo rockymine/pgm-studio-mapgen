@@ -526,13 +526,11 @@
       },
       "birch": {
         "kind": "tree",
-        "form": "template",
         "species": "birch",
         "height": 7
       },
       "rowan": {
         "kind": "tree",
-        "form": "template",
         "species": "oak",
         "height": 6
       }

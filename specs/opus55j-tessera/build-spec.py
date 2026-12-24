@@ -175,7 +175,7 @@ def layout():
             "shapes": shapes,
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}]
         + extra,
-        "things": [{"id": layer["thing"], "kind": "schematic"} for layer in extra],
+        "things": [{"id": layer["thing"], "kind": "object"} for layer in extra],
         "themes": THEMES, "mapTheme": "court-floor", "paint": [], "modifiers": [], "rooms": {},
         "roomStyles": {"spawn": None, "wool": None},
         "dressing": {"styles": {}, "props": []}, "biome": {"kind": "solid", "id": 1},

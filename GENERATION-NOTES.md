@@ -709,8 +709,8 @@ spans in one column, and the three ways the air between them is lost.
 
 **A sketch states its things once, in `things`, each an `id` and a `kind`.** The kind is `structure` (a game
 piece stamped or derived), `prop` (a decorative piece with variables that brings its own paint) or
-`schematic` (a fixed body placed by id and only turned). A layer names the thing it is a slice of with
-`thing`; a thing `things` does not state is `thing not stated` and is read as a schematic.
+`object` (a fixed body placed by id and only turned). A layer names the thing it is a slice of with
+`thing`; a thing `things` does not state is `thing not stated` and is read as an object.
 
 A layer naming no thing is ground, and every stacking rule is written for ground: `layers overlap` reads two layers
 whose spans meet as a lost gap and `island not reached` reads an overhang as standable ground nothing reaches. Neither is
@@ -1071,7 +1071,7 @@ the same as fitting beside it.
 
 ### A copied tree is a recipe with a body, and the body is the whole of it
 
-A `copied` style carries the blocks that were cut out of a world, so its footprint, its foot and its crown are
+A style of kind `recipe` labelled `tree` carries the blocks that were cut out of a world, so its footprint, its foot and its crown are
 whatever was cut rather than whatever was asked for. **A body's foot is every cell of its lowest course**, and
 that is what a standoff is measured from — a nine-cell foot owes three blocks from each of its nine.
 

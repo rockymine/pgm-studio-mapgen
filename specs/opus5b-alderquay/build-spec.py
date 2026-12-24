@@ -347,9 +347,9 @@ props = [
         [-32.99, 56.54], [-32.17, 53.18], [-28.89, 51.8], [-25.85, 53.3], [-23.73, 55.26]]),
 ]
 
-props += [kit.TreeProp(id=f"willow-{i}", seed=7200 + i, x=x, z=z, style="willow")
+props += [kit.RecipeProp(id=f"willow-{i}", seed=7200 + i, x=x, z=z, style="willow")
           for i, (x, z) in enumerate(WILLOWS)]
-props += [kit.TreeProp(id=f"birch-{i}", seed=7220 + i, x=x, z=z, style="birch")
+props += [kit.RecipeProp(id=f"birch-{i}", seed=7220 + i, x=x, z=z, style="birch")
           for i, (x, z) in enumerate(BIRCHES)]
 props += [kit.BoulderProp(id=f"rock-{i}", seed=7240 + i, x=x, z=z, style="erratic")
           for i, (x, z) in enumerate(ROCKS)]

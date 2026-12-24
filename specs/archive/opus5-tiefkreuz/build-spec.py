@@ -627,7 +627,7 @@ PROPS = [
 for i, (x, z) in enumerate(((-7, 71), (6, 71), (-7, 76), (6, 76), (-7, 81), (6, 81))):
     PROPS.append(tree(f"allee-{i}", x, z, seed=11 + i))
 
-TREE_STYLE = {"kind": "tree", "form": "template", "species": "oak", "wood": "oak",
+TREE_STYLE = {"kind": "tree", "species": "oak", "wood": "oak",
               "height": 8, "stems": 1, "leader": 0.55, "flow": 0.45, "branchAngle": 1.1,
               "levels": 2, "whorled": False, "leafSize": 0.6}
 

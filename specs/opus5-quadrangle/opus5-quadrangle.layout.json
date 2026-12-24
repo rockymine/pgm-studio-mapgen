@@ -5112,7 +5112,6 @@
     "kind": "tree",
     "x": 47,
     "z": 36,
-    "form": "Template",
     "species": "oak",
     "height": 8,
     "seed": 95
@@ -5122,7 +5121,6 @@
     "kind": "tree",
     "x": 61,
     "z": 46,
-    "form": "Template",
     "species": "oak",
     "height": 9,
     "seed": 96
@@ -5132,7 +5130,6 @@
     "kind": "tree",
     "x": 30,
     "z": 31,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 97
@@ -5154,6 +5151,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 15, "octaves": 2, "rise": 2}], "seed": 31}
  ],
  "things": [
-  {"id": "quadrangle", "kind": "schematic"}
+  {"id": "quadrangle", "kind": "object"}
  ]
 }

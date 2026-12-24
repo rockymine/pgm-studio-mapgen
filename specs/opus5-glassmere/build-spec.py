@@ -216,7 +216,7 @@ props = [
                {"corners": [[-13, 53], [-7, 59]], "spec": {"storeysHigh": 1, "ridge": "alongX"}}]},
 ]
 for i, (x, z) in enumerate([(-26, 44), (-28, 90), (-34, 84), (30, 50), (20, 70)]):
-    props.append({"id": f"fir-{i}", "kind": "tree", "seed": 700 + i, "x": x, "z": z,
+    props.append({"id": f"fir-{i}", "kind": "recipe", "seed": 700 + i, "x": x, "z": z,
                   "style": ["fir-1", "fir-2", "fir-3", "fir-4", "fir-5"][i]})
 for i, (x, z) in enumerate([(-33, 72), (-8, 66), (-33, 48), (24, 34), (-14, 34)]):
     props.append(dict(BOULDER, id=f"scar-{i}", kind="boulder", seed=800 + i, x=x, z=z,

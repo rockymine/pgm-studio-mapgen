@@ -1177,7 +1177,7 @@
     }
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "id": "lone-beech",
     "x": -38,
     "z": 43,
@@ -1185,7 +1185,7 @@
     "seed": 1
    },
    {
-    "kind": "tree",
+    "kind": "recipe",
     "id": "thorn",
     "x": -34,
     "z": 56,

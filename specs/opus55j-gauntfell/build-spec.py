@@ -180,7 +180,7 @@ def dressing():
     styles = {name: library[name]["style"] for name in sorted({n for *_, n in TREES})}
     styles["crag"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0,
                       "rock": noise(91, 2, ANDESITE, STONE, STONE, COBBLE)}
-    props = [{"id": f"tree-{k}", "kind": "tree", "seed": 400 + k, "x": x, "z": z, "style": n}
+    props = [{"id": f"tree-{k}", "kind": "recipe", "seed": 400 + k, "x": x, "z": z, "style": n}
              for k, (x, z, n) in enumerate(TREES)]
     props += [{"id": "crag-1", "kind": "boulder", "seed": 61, "x": -36, "z": -36, "turn": 0, "style": "crag"},
               {"id": "crag-2", "kind": "boulder", "seed": 62, "x": -22, "z": 30, "turn": 0, "style": "crag"},

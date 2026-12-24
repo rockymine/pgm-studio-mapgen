@@ -499,7 +499,7 @@ def dressing():
     plant = [("thorn-1", -51, -56), ("thorn-2", 51, -56),
              ("thorn-2", -51, -42), ("thorn-1", 51, -42)]
     for at, (style, tx, tz) in enumerate(plant):
-        props_out.append({"id": f"thorn-{at}", "kind": "tree", "seed": 700 + at,
+        props_out.append({"id": f"thorn-{at}", "kind": "recipe", "seed": 700 + at,
                           "x": tx, "z": tz, "style": style})
 
     # Ground cover, thinner than any other board in the run, because scraped ground is scraped.

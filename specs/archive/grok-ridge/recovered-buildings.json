@@ -1378,7 +1378,6 @@
     "seed": 301,
     "x": -45,
     "z": 80,
-    "form": "template",
     "species": "spruce",
     "height": 7
    },
@@ -1388,7 +1387,6 @@
     "seed": 302,
     "x": 45,
     "z": 80,
-    "form": "template",
     "species": "spruce",
     "height": 8
    },
@@ -1398,7 +1396,6 @@
     "seed": 303,
     "x": -25,
     "z": 25,
-    "form": "template",
     "species": "spruce",
     "height": 6
    },
@@ -1408,7 +1405,6 @@
     "seed": 304,
     "x": 25,
     "z": 25,
-    "form": "template",
     "species": "spruce",
     "height": 6
    }

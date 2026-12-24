@@ -3373,13 +3373,11 @@
   "styles": {
    "willow": {
     "kind": "tree",
-    "form": "template",
     "species": "willow",
     "height": 11
    },
    "willow-small": {
     "kind": "tree",
-    "form": "template",
     "species": "willow",
     "height": 9
    },

@@ -378,12 +378,12 @@ props_ = [
                   shoreWander=True, edge=1.5, fluid="water",
                   bank=kit.CellMaterial(cellSize=2, seed=61, palette=[solid(12), solid(24), solid(12)])),
     # palms of the warm kinds: acacias round the water, olives by the houses
-    kit.TreeProp(id="t1", x=-78, z=25, style="tree-showcase-r8-1", seed=1),
-    kit.TreeProp(id="t2", x=-69, z=41, style="tree-showcase-r8-3", seed=2),
-    kit.TreeProp(id="t4", x=-52, z=24, style="tree-showcase-r8-1", seed=4),
-    kit.TreeProp(id="t5", x=-50, z=34, style="tree-showcase-r10-1", seed=5),
-    kit.TreeProp(id="t7", x=-51, z=-34, style="tree-showcase-r10-1", seed=7),
-    kit.TreeProp(id="t-mesa", x=-72, z=-40, style="tree-showcase-r8-3", seed=8),
+    kit.RecipeProp(id="t1", x=-78, z=25, style="tree-showcase-r8-1", seed=1),
+    kit.RecipeProp(id="t2", x=-69, z=41, style="tree-showcase-r8-3", seed=2),
+    kit.RecipeProp(id="t4", x=-52, z=24, style="tree-showcase-r8-1", seed=4),
+    kit.RecipeProp(id="t5", x=-50, z=34, style="tree-showcase-r10-1", seed=5),
+    kit.RecipeProp(id="t7", x=-51, z=-34, style="tree-showcase-r10-1", seed=7),
+    kit.RecipeProp(id="t-mesa", x=-72, z=-40, style="tree-showcase-r8-3", seed=8),
     # rocks at the wash's head, the mesa top, the lip and the middle island
     kit.BoulderProp(id="b1", x=-36, z=-40, style="rock", seed=8),
     kit.BoulderProp(id="b2", x=-36, z=22, style="rock", seed=9),

@@ -3058,6 +3058,6 @@
  },
  "biomeSource": null,
  "things": [
-  {"id": "works-mid", "kind": "schematic"}
+  {"id": "works-mid", "kind": "object"}
  ]
 }

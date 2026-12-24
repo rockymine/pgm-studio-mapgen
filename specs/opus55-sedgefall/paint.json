@@ -1058,7 +1058,7 @@
    },
    {
     "id": "olive-north",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 108,
     "x": -20,
     "z": 81,
@@ -1066,7 +1066,7 @@
    },
    {
     "id": "willow-east",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 109,
     "x": 11,
     "z": 46,
@@ -1074,7 +1074,7 @@
    },
    {
     "id": "olive-corner",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 110,
     "x": 8,
     "z": 79,

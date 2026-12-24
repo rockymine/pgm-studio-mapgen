@@ -7,7 +7,7 @@ was driven lives in `maps/`; what is here was built by hand and is read by tools
 |---|---|---|
 | `tree-showcase` | 95 author-built trees, one per 19 × 19 platform, in 20 bands along z | `pgm-studio/tools/seed-trees.cs`, which cuts it into the studio's seed folder; `tools/trees.py catalogue\|match\|verify` |
 
-**A tree here is the only thing a `copied` style may be cut from.** `copied` means cut out of a world, so a
+**A tree here is the only thing a copied tree may be cut from.** Copied means cut out of a world, so a
 body assembled by hand and filed as one is a recipe claiming a provenance it does not have.
 
 **Every tree here was built by rockymine, and a board planting one credits them.** The seeder records the
@@ -100,7 +100,7 @@ and `r9`.
 ## Where a board reads its trees
 
 **The studio keeps the one cut of this world, and this repository keeps none.** The cut is
-`pgm-studio/src/PgmStudio.Minecraft/Library/trees.json`: every filed tree under its name, the foot it stands on
+`pgm-studio/src/PgmStudio.Build/Library/trees.json`: every filed tree under its name, the foot it stands on
 in this world, and the recipe the studio's library answers for it, body block for block. Every studio files it
 into its tree library at start, and a row filed so is the seed folder's, which the studio refuses to edit
 (`built-in entry`). It is re-cut from the studio's checkout after any change to the world or to `kinds.json`, and nothing

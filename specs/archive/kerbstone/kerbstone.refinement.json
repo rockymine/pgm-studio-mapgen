@@ -621,7 +621,6 @@
     "seed": 13,
     "x": -4,
     "z": -66,
-    "form": "template",
     "species": "oak",
     "height": 7
    },
@@ -631,7 +630,6 @@
     "seed": 14,
     "x": 9,
     "z": -66,
-    "form": "template",
     "species": "oak",
     "height": 7
    }

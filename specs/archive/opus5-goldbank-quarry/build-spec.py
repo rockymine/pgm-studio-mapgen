@@ -342,7 +342,7 @@ TREES = [(-46, -104, 11), (-34, -108, 13), (-18, -106, 12), (-24, -108, 11),
          (14, -108, 13), (30, -104, 12), (44, -108, 11), (48, -96, 12),
          (-48, -92, 10), (20, -94, 11)]
 for i, (x, z, h) in enumerate(TREES):
-    props.append({"id": f"fell-tree-{i}", "kind": "tree", "seed": 1700 + i, "form": "template",
+    props.append({"id": f"fell-tree-{i}", "kind": "tree", "seed": 1700 + i, 
                   "species": "birch", "x": x, "z": z, "height": h})
 # Ground cover on the fell's turf, and nowhere else.
 props.append({"id": "fell-cover", "kind": "flora",

@@ -269,7 +269,7 @@ TREES = [
 ]
 for i, (tid, tx, tz, species, height) in enumerate(TREES):
     DRESSING["props"].append({"id": tid, "kind": "tree", "seed": 200 + i, "x": tx, "z": tz,
-                              "form": "template", "species": species, "height": height})
+                              "species": species, "height": height})
 
 # Two erratics and no more: on a 98-block board the four spawn keep-outs, the four wool-room door
 # approaches and the two tracks claim nearly every cell of a quarter, and `--candidates` answers "none of

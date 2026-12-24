@@ -573,7 +573,7 @@ GOAL_SKY   = (74, 22)               # the Skyblock Monument, on the island neare
 SKY_OAKS = [
     {"kind": "tree", "id": f"sky-oak-{i}", "seed": 80 + i, "layer": "sky",
      "x": cx - n // 2 + 1, "z": cz - n // 2 + n - 1,
-     "form": "template", "species": "oak", "height": 7}
+     "species": "oak", "height": 7}
     for i, (cx, cz, n) in enumerate(SKYBLOCKS) if (cx, cz) != GOAL_SKY
 ]
 
@@ -641,7 +641,7 @@ ROADS = [
 # Three oaks a hill, and nothing else on them: a hill is a place to fight over, not a wood.
 OAKS = [
     {"kind": "tree", "id": f"oak-{i}-{j}", "seed": 20 + 3 * i + j, "layer": "ground",
-     "x": cx + dx, "z": cz + dz, "form": "template", "species": "oak", "height": 8}
+     "x": cx + dx, "z": cz + dz, "species": "oak", "height": 8}
     for i, (cx, cz) in enumerate(HILLS)
     for j, (dx, dz) in enumerate(((-5, -2), (0, -2), (-3, 2)))
 ]
@@ -672,7 +672,7 @@ HOUSES = [
 TAIGA_TREES = [(-120, 12), (-98, 26), (-118, 40), (-92, 46), (-110, 66), (-120, 72), (-100, 8)]
 SPRUCE = [
     {"kind": "tree", "id": f"spruce-{i}", "seed": 40 + i, "layer": "ground",
-     "x": x, "z": z, "form": "template", "species": "spruce", "height": 12}
+     "x": x, "z": z, "species": "spruce", "height": 12}
     for i, (x, z) in enumerate(TAIGA_TREES)
 ]
 

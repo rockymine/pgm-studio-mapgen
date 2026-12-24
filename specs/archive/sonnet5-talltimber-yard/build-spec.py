@@ -211,7 +211,7 @@ finish["dressing"]["props"] = [
 ]
 
 finish["dressing"]["styles"] = {
-    "oak-street": {"kind": "tree", "form": "template", "species": "oak", "height": 9},
+    "oak-street": {"kind": "tree", "species": "oak", "height": 9},
 }
 
 if __name__ == "__main__":

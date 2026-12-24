@@ -4387,13 +4387,11 @@
   "styles": {
    "birk": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 7
    },
    "fir": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 9
    },
@@ -5426,7 +5424,7 @@
   {"id": "neutral-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": false}, "sizes": [{"cell": 7, "octaves": 2, "rise": 1}], "seed": 11}
  ],
  "things": [
-  {"id": "enginehouse", "kind": "schematic"},
-  {"id": "stonework", "kind": "schematic"}
+  {"id": "enginehouse", "kind": "object"},
+  {"id": "stonework", "kind": "object"}
  ]
 }

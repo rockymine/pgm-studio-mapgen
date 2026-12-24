@@ -2255,13 +2255,11 @@
    },
    "fir": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 11
    },
    "birch": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 8
    }

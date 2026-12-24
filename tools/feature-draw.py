@@ -62,7 +62,7 @@ STAGES = [
                                 "water pool", "water basin", "lava pool", "lava channel"]),
     ("props", "extras, made to fit this map", (1, 3), [
         "shapes stuck into the terrain (spires, ruins, arches)", "a village of several houses",
-        "a schematic built for this map", "clouds", "chests", "a bridge over a gap or river"]),
+        "an object built for this map", "clouds", "chests", "a bridge over a gap or river"]),
     ("snow", "snow", (1, 1), ["none", "none", "none", "snow"]),
 ]
 
@@ -72,7 +72,6 @@ ENUM_WORDS = {
     "FluidShape": ["channel", "pool", "basin"],
     "ChannelForm": ["canal", "natural", "stream"],
     "Fluid": ["water", "lava"],
-    "TreeForm": ["template", "copied"],
     "BoulderForm": ["round", "angular", "outcrop", "cairn"],
     "BandAxis": ["slope", "height", "depth", "inward"],
 }

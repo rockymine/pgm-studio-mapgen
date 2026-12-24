@@ -453,7 +453,7 @@ def dressing():
              ("thorn-3", -40, -58), ("thorn-1", 38, -60), ("thorn-2", -42, -36),
              ("thorn-3", 8, -52), ("thorn-2", -18, -101), ("thorn-1", 18, -100)]
     for at, (style, tx, tz) in enumerate(plant):
-        props.append({"id": f"thorn-{at}", "kind": "tree", "seed": 700 + at,
+        props.append({"id": f"thorn-{at}", "kind": "recipe", "seed": 700 + at,
                       "x": tx, "z": tz, "style": style})
 
     # Ground cover over the whole board rather than in patches: the density field is better at

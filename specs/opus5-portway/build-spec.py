@@ -330,7 +330,7 @@ for i, (bx, bz, form, size) in enumerate([(13, 55, "round", 2), (20, 52, "angula
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(-11, 60, "oak", 7), (-14, 58, "oak", 6), (14, 62, "oak", 8)]):
-    props_list.append({"id": f"scrub-{i}", "kind": "tree", "x": tx, "z": tz, "form": "Template",
+    props_list.append({"id": f"scrub-{i}", "kind": "tree", "x": tx, "z": tz, 
                        "species": sp, "height": h, "seed": 95 + i})
 
 # the one building on the board, in the lee of the gatehouse where `sketch/seats` answered for a

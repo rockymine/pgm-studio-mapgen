@@ -253,7 +253,7 @@ props = [
 ]
 for i, (x, z, style) in enumerate([(-34, 44, "holt-1"), (30, 44, "holt-2"), (10, 30, "birch-3"),
                                    (-28, 26, "birch-7"), (16, 34, "holt-4")]):
-    props.append({"id": f"lime-{i}", "kind": "tree", "seed": 900 + i, "x": x, "z": z,
+    props.append({"id": f"lime-{i}", "kind": "recipe", "seed": 900 + i, "x": x, "z": z,
                   "style": style})
 
 finish = {

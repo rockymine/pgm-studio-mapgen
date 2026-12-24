@@ -169,7 +169,7 @@ def apply(fault, ground, intent, refinement):
         sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
         import showcase
         refinement["dressing"] = {"styles": {"oak": showcase.trees()["large-oak-1"]["style"]}, "props": [
-            {"kind": "tree", "id": f"oak-{i}", "seed": 1, "x": x, "z": z, "turn": 90, "style": "oak"}
+            {"kind": "recipe", "id": f"oak-{i}", "seed": 1, "x": x, "z": z, "turn": 90, "style": "oak"}
             for i, (x, z) in enumerate((x, z) for x in (-18, -10, 10, 18) for z in (-56, -44, 44, 56))]}
     elif fault == "lopsided":
         # a trench across the red half leaves one bridge on the east side: blue reaches the red wool by a long way

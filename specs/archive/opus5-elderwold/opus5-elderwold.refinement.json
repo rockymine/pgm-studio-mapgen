@@ -1729,7 +1729,6 @@
     "seed": 100,
     "x": 18,
     "z": 71,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -1739,7 +1738,6 @@
     "seed": 107,
     "x": 9,
     "z": 80,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -1749,7 +1747,6 @@
     "seed": 114,
     "x": 40,
     "z": 56,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1759,7 +1756,6 @@
     "seed": 121,
     "x": 34,
     "z": 48,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1769,7 +1765,6 @@
     "seed": 128,
     "x": 21,
     "z": 79,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -1779,7 +1774,6 @@
     "seed": 135,
     "x": 28,
     "z": 82,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1789,7 +1783,6 @@
     "seed": 142,
     "x": 35,
     "z": 62,
-    "form": "template",
     "species": "oak",
     "height": 13
    },
@@ -1799,7 +1792,6 @@
     "seed": 149,
     "x": 14,
     "z": 93,
-    "form": "template",
     "species": "oak",
     "height": 14
    },
@@ -1809,7 +1801,6 @@
     "seed": 156,
     "x": 25,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 14
    },
@@ -1819,7 +1810,6 @@
     "seed": 163,
     "x": 50,
     "z": 62,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -1829,7 +1819,6 @@
     "seed": 170,
     "x": 45,
     "z": 58,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1839,7 +1828,6 @@
     "seed": 177,
     "x": 10,
     "z": 67,
-    "form": "template",
     "species": "oak",
     "height": 14
    },
@@ -1849,7 +1837,6 @@
     "seed": 184,
     "x": 30,
     "z": 53,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -1859,7 +1846,6 @@
     "seed": 191,
     "x": 47,
     "z": 75,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1869,7 +1855,6 @@
     "seed": 198,
     "x": 27,
     "z": 88,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1879,7 +1864,6 @@
     "seed": 205,
     "x": 23,
     "z": 97,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -1889,7 +1873,6 @@
     "seed": 212,
     "x": 17,
     "z": 86,
-    "form": "template",
     "species": "oak",
     "height": 13
    },
@@ -1899,7 +1882,6 @@
     "seed": 219,
     "x": 11,
     "z": 87,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1909,7 +1891,6 @@
     "seed": 226,
     "x": 40,
     "z": 68,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1919,7 +1900,6 @@
     "seed": 233,
     "x": 45,
     "z": 65,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -1929,7 +1909,6 @@
     "seed": 240,
     "x": 19,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1939,7 +1918,6 @@
     "seed": 247,
     "x": 29,
     "z": 59,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1949,7 +1927,6 @@
     "seed": 254,
     "x": 47,
     "z": 70,
-    "form": "template",
     "species": "oak",
     "height": 12
    },
@@ -1959,7 +1936,6 @@
     "seed": 261,
     "x": 14,
     "z": 78,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -1969,7 +1945,6 @@
     "seed": 268,
     "x": 21,
     "z": 93,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -1979,7 +1954,6 @@
     "seed": 275,
     "x": 8,
     "z": 73,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -1989,7 +1963,6 @@
     "seed": 282,
     "x": 26,
     "z": 77,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -1999,7 +1972,6 @@
     "seed": 289,
     "x": 28,
     "z": 93,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -2009,7 +1981,6 @@
     "seed": 296,
     "x": 42,
     "z": 74,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2019,7 +1990,6 @@
     "seed": 303,
     "x": 39,
     "z": 50,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2029,7 +1999,6 @@
     "seed": 310,
     "x": 22,
     "z": 88,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2039,7 +2008,6 @@
     "seed": 317,
     "x": 44,
     "z": 51,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2049,7 +2017,6 @@
     "seed": 324,
     "x": 13,
     "z": 73,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2059,7 +2026,6 @@
     "seed": 331,
     "x": 35,
     "z": 57,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2069,7 +2035,6 @@
     "seed": 338,
     "x": 14,
     "z": 49,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2079,7 +2044,6 @@
     "seed": 345,
     "x": 40,
     "z": 62,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2089,7 +2053,6 @@
     "seed": 352,
     "x": 44,
     "z": 80,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -2099,7 +2062,6 @@
     "seed": 359,
     "x": 7,
     "z": 62,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2109,7 +2071,6 @@
     "seed": 366,
     "x": 19,
     "z": 97,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2119,7 +2080,6 @@
     "seed": 300,
     "x": -50,
     "z": 67,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2129,7 +2089,6 @@
     "seed": 700,
     "x": 39,
     "z": 26,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2139,7 +2098,6 @@
     "seed": 707,
     "x": 44,
     "z": 28,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2149,7 +2107,6 @@
     "seed": 714,
     "x": 42,
     "z": 32,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2159,7 +2116,6 @@
     "seed": 721,
     "x": 34,
     "z": 25,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2169,7 +2125,6 @@
     "seed": 728,
     "x": 44,
     "z": 24,
-    "form": "template",
     "species": "oak",
     "height": 9
    },
@@ -2179,7 +2134,6 @@
     "seed": 400,
     "x": -15,
     "z": 44,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -2189,7 +2143,6 @@
     "seed": 413,
     "x": -17,
     "z": 52,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2199,7 +2152,6 @@
     "seed": 426,
     "x": -14,
     "z": 60,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -2209,7 +2161,6 @@
     "seed": 439,
     "x": -16,
     "z": 68,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -2219,7 +2170,6 @@
     "seed": 595,
     "x": -37,
     "z": 113,
-    "form": "template",
     "species": "oak",
     "height": 11
    },
@@ -2229,7 +2179,6 @@
     "seed": 621,
     "x": -40,
     "z": 100,
-    "form": "template",
     "species": "oak",
     "height": 8
    },
@@ -2239,7 +2188,6 @@
     "seed": 699,
     "x": 2,
     "z": 100,
-    "form": "template",
     "species": "oak",
     "height": 10
    },
@@ -2249,7 +2197,6 @@
     "seed": 777,
     "x": -20,
     "z": 138,
-    "form": "template",
     "species": "oak",
     "height": 8
    },

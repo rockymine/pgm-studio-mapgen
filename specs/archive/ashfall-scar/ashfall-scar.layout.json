@@ -1944,7 +1944,6 @@
     "seed": 11,
     "x": -72,
     "z": -38,
-    "form": "template",
     "species": "spruce",
     "height": 10
    },
@@ -1954,7 +1953,6 @@
     "seed": 12,
     "x": -80,
     "z": -30,
-    "form": "template",
     "species": "dark_oak",
     "height": 11
    },
@@ -1964,7 +1962,6 @@
     "seed": 13,
     "x": -90,
     "z": -20,
-    "form": "template",
     "species": "dark_oak",
     "height": 12
    },
@@ -1974,7 +1971,6 @@
     "seed": 14,
     "x": -100,
     "z": -10,
-    "form": "template",
     "species": "spruce",
     "height": 13
    },
@@ -1984,7 +1980,6 @@
     "seed": 15,
     "x": -70,
     "z": -18,
-    "form": "template",
     "species": "dark_oak",
     "height": 10
    },
@@ -1994,7 +1989,6 @@
     "seed": 16,
     "x": -84,
     "z": -14,
-    "form": "template",
     "species": "dark_oak",
     "height": 11
    },
@@ -2004,7 +1998,6 @@
     "seed": 17,
     "x": -96,
     "z": -30,
-    "form": "template",
     "species": "spruce",
     "height": 12
    },
@@ -2014,7 +2007,6 @@
     "seed": 18,
     "x": -108,
     "z": -22,
-    "form": "template",
     "species": "dark_oak",
     "height": 13
    },
@@ -2024,7 +2016,6 @@
     "seed": 19,
     "x": -76,
     "z": -8,
-    "form": "template",
     "species": "dark_oak",
     "height": 10
    },
@@ -2034,7 +2025,6 @@
     "seed": 20,
     "x": -92,
     "z": -4,
-    "form": "template",
     "species": "spruce",
     "height": 11
    },
@@ -2044,7 +2034,6 @@
     "seed": 21,
     "x": -64,
     "z": -28,
-    "form": "template",
     "species": "dark_oak",
     "height": 12
    },

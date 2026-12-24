@@ -268,8 +268,8 @@ def boulder(pid, x, z, r, h, seed):
 
 DRESSING = {
     "styles": {
-        "spruce-tall": {"kind": "tree", "form": "template", "species": "spruce", "height": 14},
-        "spruce-low": {"kind": "tree", "form": "template", "species": "spruce", "height": 10},
+        "spruce-tall": {"kind": "tree", "species": "spruce", "height": 14},
+        "spruce-low": {"kind": "tree", "species": "spruce", "height": 10},
     },
     "props": [
         {"id": "ring-road", "kind": "stroke", "seed": 5, "layer": "ground",

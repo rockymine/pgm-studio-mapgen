@@ -678,15 +678,14 @@ STYLES = {
     "berth": {"kind": "house", "shell": berth_style()},
     "vault": {"kind": "house", "shell": vault_style()},
     "shed": {"kind": "house", "shell": shed_style()},
-    "crate-1": {"kind": "tree", "form": "copied", "body": crate_stack(body_rng, 3, 3)},
-    "crate-2": {"kind": "tree", "form": "copied", "body": crate_stack(body_rng, 2, 4)},
-    "crate-3": {"kind": "tree", "form": "copied", "body": crate_stack(body_rng, 4, 2)},
-    "dish-1": {"kind": "tree", "form": "copied", "body": dish(body_rng, 3, 4)},
-    "dish-2": {"kind": "tree", "form": "copied", "body": dish(body_rng, 2, 6)},
-    "conduit-x": {"kind": "tree", "form": "copied", "body": conduit(body_rng, 9, True)},
-    "conduit-z": {"kind": "tree", "form": "copied", "body": conduit(body_rng, 9, False)},
-    "debris-1": {"kind": "tree", "form": "copied",
-                 "body": debris(body_rng, [(0, 0), (2, 1), (1, 3), (3, 2), (4, 0), (2, 4)])},
+    "crate-1": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": crate_stack(body_rng, 3, 3)}]},
+    "crate-2": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": crate_stack(body_rng, 2, 4)}]},
+    "crate-3": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": crate_stack(body_rng, 4, 2)}]},
+    "dish-1": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": dish(body_rng, 3, 4)}]},
+    "dish-2": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": dish(body_rng, 2, 6)}]},
+    "conduit-x": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": conduit(body_rng, 9, True)}]},
+    "conduit-z": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": conduit(body_rng, 9, False)}]},
+    "debris-1": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": debris(body_rng, [(0, 0), (2, 1), (1, 3), (3, 2), (4, 0), (2, 4)])}]},
 }
 
 
@@ -777,7 +776,7 @@ DOCK_DRESS = [
     ("scrap-e", "debris-1", 26, -58),
 ]
 for index, (name, style, x, z) in enumerate(DOCK_DRESS):
-    PROPS.append({"id": name, "kind": "tree", "seed": 3100 + index * 7,
+    PROPS.append({"id": name, "kind": "recipe", "seed": 3100 + index * 7,
                   "x": x, "z": z, "style": style})
 
 # the gantry carries four, and four is the count rather than eight: a stated prop is two footprints,
@@ -786,7 +785,7 @@ for index, (name, style, x, z) in enumerate(DOCK_DRESS):
 SPINE_DRESS = [("dish-mid", "dish-1", -24, 4),
                ("pipe-mid", "conduit-x", 14, -12)]
 for index, (name, style, x, z) in enumerate(SPINE_DRESS):
-    PROPS.append({"id": name, "kind": "tree", "seed": 3200 + index * 11,
+    PROPS.append({"id": name, "kind": "recipe", "seed": 3200 + index * 11,
                   "x": x, "z": z, "style": style})
 
 
@@ -852,7 +851,7 @@ def main():
     with open(os.path.join(HERE, f"{SLUG}.refinement.json"), "w") as handle:
         json.dump(FINISH, handle, indent=1)
         handle.write("\n")
-    copied = sum(1 for prop in PROPS if prop["kind"] == "tree")
+    copied = sum(1 for prop in PROPS if prop["kind"] == "recipe")
     print(f"{SLUG}: {len(PLAN['pieces'])} pieces · {len(ADD_SHAPES)} plates · {len(PAINT)} patches · "
           f"{len(ADD_LAYERS)} made layers · {len(THEMES)} themes · "
           f"{len(PROPS)} props ({copied} copied bodies) · {len(STYLES)} recipes")

@@ -352,7 +352,7 @@ props += [
 # seats mask rather than guessed and then declined
 for i, (x, z, style) in enumerate([(-25, 20, "scrub-1"), (10, 27, "scrub-3"), (25, 54, "pine-1"),
                                    (35, 63, "pine-3"), (-48, 90, "pine-5")]):
-    props.append({"id": f"pine-{i}", "kind": "tree", "seed": 640 + i, "x": x, "z": z,
+    props.append({"id": f"pine-{i}", "kind": "recipe", "seed": 640 + i, "x": x, "z": z,
                   "style": style})
 
 finish = {

@@ -540,19 +540,16 @@
   "styles": {
    "oak": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 8
    },
    "oak-tall": {
     "kind": "tree",
-    "form": "template",
     "species": "oak",
     "height": 10
    },
    "birch": {
     "kind": "tree",
-    "form": "template",
     "species": "birch",
     "height": 9
    },

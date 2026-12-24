@@ -119,7 +119,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from showcase import trees as studio_trees
 SHOWCASE = studio_trees()
 def tree(pid, x, z, style, seed):
-    return {"id": pid, "kind": "tree", "seed": seed, "layer": "ground", "x": x, "z": z, "style": style}
+    return {"id": pid, "kind": "recipe", "seed": seed, "layer": "ground", "x": x, "z": z, "style": style}
 ERRATIC = {"kind": "noise", "seed": 51, "scale": 3, "octaves": 1, "stops": [STONE, COBBLE, ANDESITE], "rise": 2}
 def boulder(pid, x, z, form, size, seed):
     return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}

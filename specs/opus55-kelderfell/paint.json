@@ -1329,7 +1329,7 @@
    },
    {
     "id": "s1",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 41,
     "x": -58,
     "z": 42,
@@ -1337,7 +1337,7 @@
    },
    {
     "id": "s2",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 42,
     "x": -52,
     "z": 47,
@@ -1345,7 +1345,7 @@
    },
    {
     "id": "s3",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 43,
     "x": -64,
     "z": 47,
@@ -1353,7 +1353,7 @@
    },
    {
     "id": "s4",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 44,
     "x": -60,
     "z": 32,
@@ -1361,7 +1361,7 @@
    },
    {
     "id": "b1",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 45,
     "x": -45,
     "z": 47,
@@ -1369,7 +1369,7 @@
    },
    {
     "id": "b2",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 46,
     "x": -35,
     "z": 38,
@@ -1377,7 +1377,7 @@
    },
    {
     "id": "s5",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 47,
     "x": -129,
     "z": -31,
@@ -1385,7 +1385,7 @@
    },
    {
     "id": "s6",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 48,
     "x": -128,
     "z": -21,
@@ -1393,7 +1393,7 @@
    },
    {
     "id": "s7",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 49,
     "x": -120,
     "z": 46,
@@ -1401,7 +1401,7 @@
    },
    {
     "id": "s8",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 50,
     "x": -112,
     "z": 43,

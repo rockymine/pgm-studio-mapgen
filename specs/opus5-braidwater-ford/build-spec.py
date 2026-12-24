@@ -301,12 +301,12 @@ for i, (x, z, size) in enumerate([(-44, -48, 5), (12, -46, 4), (44, -40, 5), (-1
 # two crossings out of one authored shape that are not the same way round drawn twice.
 for i, (x, z, h) in enumerate([(-46, -26, 11), (-44, -30, 12), (-28, -22, 10), (-28, -31, 11),
                                (-48, -34, 12), (-26, -38, 10)]):
-    props.append({"id": f"alder-{i}", "kind": "tree", "seed": 2000 + i, "form": "template",
+    props.append({"id": f"alder-{i}", "kind": "tree", "seed": 2000 + i, 
                   "species": "oak", "x": x, "z": z, "height": h})
 # Birch on the carr, well back from the river.
 for i, (x, z, h) in enumerate([(-46, -80, 13), (-30, -86, 12), (-14, -78, 14), (12, -78, 12),
                                (20, -86, 13), (44, -86, 12), (-40, -64, 11), (40, -62, 12)]):
-    props.append({"id": f"carr-tree-{i}", "kind": "tree", "seed": 2100 + i, "form": "template",
+    props.append({"id": f"carr-tree-{i}", "kind": "tree", "seed": 2100 + i, 
                   "species": "birch", "x": x, "z": z, "height": h})
 props.append({"id": "carr-cover", "kind": "flora",
               "points": [[-50, -92], [50, -92], [50, -58], [-50, -58]],

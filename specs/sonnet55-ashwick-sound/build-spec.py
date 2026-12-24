@@ -139,7 +139,7 @@ HOUSES = [("rubble-and-spruce-house", [[52, -49], [58, -43]], "north"),
 
 DRESSING = {
     "styles": {
-        "spruce-14": {"kind": "tree", "form": "template", "species": "spruce", "height": 14},
+        "spruce-14": {"kind": "tree", "species": "spruce", "height": 14},
         **{style: {"kind": "house", "library": style} for style, _, _ in HOUSES},
         "outcrop-6": {"kind": "boulder", "form": "outcrop", "size": 6, "rock": patch(12, 3, solid(1, 5), solid(1), solid(4))},
     },

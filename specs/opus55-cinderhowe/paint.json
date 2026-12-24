@@ -1178,7 +1178,7 @@
    },
    {
     "id": "olive-1",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 40,
     "x": -133,
     "z": -18,
@@ -1186,7 +1186,7 @@
    },
    {
     "id": "olive-2",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 41,
     "x": -126,
     "z": -26,
@@ -1194,7 +1194,7 @@
    },
    {
     "id": "olive-4",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 43,
     "x": -133,
     "z": 18,
@@ -1202,7 +1202,7 @@
    },
    {
     "id": "olive-5",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 44,
     "x": -126,
     "z": 27,
@@ -1210,7 +1210,7 @@
    },
    {
     "id": "olive-6",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 45,
     "x": -117,
     "z": 35,
@@ -1218,7 +1218,7 @@
    },
    {
     "id": "olive-7",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 46,
     "x": -70,
     "z": 48,

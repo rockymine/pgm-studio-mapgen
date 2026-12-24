@@ -466,7 +466,7 @@ ON_ROUTE = {step for chain in (ROUTE_GOAL, ROUTE_WOOL, ROUTE_EAST) for step in c
 # ── what stands on it ─────────────────────────────────────────────────────────────────────────
 def tree(ident, x, z, species, height, seed):
     return {"id": ident, "kind": "tree", "seed": seed, "x": x, "z": z,
-            "form": "template", "species": species, "height": height}
+            "species": species, "height": height}
 
 
 def house(ident, x, z, width, depth, style, seed, front="negZ"):

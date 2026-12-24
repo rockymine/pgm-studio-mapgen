@@ -358,8 +358,8 @@ ERRATIC = {
 }
 CRAG = dict(ERRATIC, form="outcrop", size=4, rock={"kind": "cell", "cellSize": 3, "rise": 2,
                                                    "palette": [ANDESITE, solid(COBBLE), DIORITE]})
-FIR = {"kind": "tree", "form": "template", "species": "spruce", "height": 11}
-BIRCH = {"kind": "tree", "form": "template", "species": "birch", "height": 8}
+FIR = {"kind": "tree", "species": "spruce", "height": 11}
+BIRCH = {"kind": "tree", "species": "birch", "height": 8}
 
 
 def tree(prop_id, style, x, z, seed):

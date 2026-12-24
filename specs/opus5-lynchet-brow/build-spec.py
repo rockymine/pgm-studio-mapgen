@@ -308,7 +308,7 @@ for i, (x, z, size) in enumerate([(-48, -30, 5), (46, -34, 4), (-48, -62, 5), (4
 for i, (x, z, h) in enumerate([(-49, -24, 11), (-47, -38, 13), (-50, -52, 12), (-48, -70, 11),
                                (48, -28, 12), (50, -44, 11), (47, -58, 13), (49, -74, 12),
                                (-30, -101, 12), (44, -100, 11)]):
-    props.append({"id": f"hanger-{i}", "kind": "tree", "seed": 1800 + i, "form": "template",
+    props.append({"id": f"hanger-{i}", "kind": "tree", "seed": 1800 + i, 
                   "species": "oak", "x": x, "z": z, "height": h})
 props.append({"id": "pasture-cover", "kind": "flora",
               "points": [[-50, -102], [50, -102], [50, -22], [-50, -22]],

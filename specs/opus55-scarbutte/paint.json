@@ -1283,7 +1283,7 @@
    },
    {
     "id": "grove-1",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 11,
     "x": -75,
     "z": 24,
@@ -1291,7 +1291,7 @@
    },
    {
     "id": "grove-2",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 12,
     "x": -76,
     "z": 38,
@@ -1299,7 +1299,7 @@
    },
    {
     "id": "grove-3",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 13,
     "x": -79,
     "z": 53,
@@ -1307,7 +1307,7 @@
    },
    {
     "id": "grove-4",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 14,
     "x": -67,
     "z": 31,
@@ -1315,7 +1315,7 @@
    },
    {
     "id": "table-1",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 15,
     "x": -108,
     "z": 32,
@@ -1323,7 +1323,7 @@
    },
    {
     "id": "table-2",
-    "kind": "tree",
+    "kind": "recipe",
     "seed": 16,
     "x": -118,
     "z": 42,

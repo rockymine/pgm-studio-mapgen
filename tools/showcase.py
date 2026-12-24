@@ -8,7 +8,7 @@
     SHOWCASE["tall-spruce-4"]["foot"]    # where it stands in corpus/tree-showcase
 
 **The trees are the studio's, and this repository keeps no copy of them.** The studio's seed folder holds the one
-cut of `corpus/tree-showcase` (`pgm-studio/src/PgmStudio.Minecraft/Library/trees.json`, written by
+cut of `corpus/tree-showcase` (`pgm-studio/src/PgmStudio.Build/Library/trees.json`, written by
 `pgm-studio/tools/seed-trees.cs`), every start files it into the tree library, and a row filed so is the folder's:
 the studio refuses to edit it (`LB6`). So a tree read here by its name is the cut, on whichever studio answers.
 

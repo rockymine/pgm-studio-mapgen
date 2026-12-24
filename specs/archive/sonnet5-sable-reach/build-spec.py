@@ -270,7 +270,7 @@ def make_dressing():
     props.append(boulder("b3", -20, 0, 3, "angular", 33))
 
     def tree(prop_id, x, z, species, height, seed):
-        return {"id": prop_id, "kind": "tree", "seed": seed, "x": x, "z": z, "form": "template",
+        return {"id": prop_id, "kind": "tree", "seed": seed, "x": x, "z": z, 
                 "species": species, "height": height}
 
     for index, x in enumerate((-45, -37, 37, 45)):

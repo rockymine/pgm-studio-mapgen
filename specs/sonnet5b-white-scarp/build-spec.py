@@ -172,7 +172,7 @@ finish = {
     },
     "dressing": {
         "styles": {
-            "pine": {"kind": "tree", "form": "template", "species": "spruce", "height": 9},
+            "pine": {"kind": "tree", "species": "spruce", "height": 9},
             "chalk-erratic": {"kind": "boulder", "form": "outcrop", "size": 2.2, "rock": ANDESITE},
         },
         "props": [

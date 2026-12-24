@@ -303,7 +303,7 @@ for i, (bx, bz, form, size) in enumerate([(50, 22, "angular", 3), (61, 31, "roun
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(47, 36, "oak", 8), (61, 46, "oak", 9), (30, 31, "oak", 7)]):
-    props_list.append({"id": f"thorn-{i}", "kind": "tree", "x": tx, "z": tz, "form": "Template",
+    props_list.append({"id": f"thorn-{i}", "kind": "tree", "x": tx, "z": tz, 
                        "species": sp, "height": h, "seed": 95 + i})
 
 # NO BUILDING. A quadrant unit is built from ranges ten blocks deep, and `DR-PASS` wants eight

@@ -117,7 +117,7 @@
     "id": "t1",
     "seed": 301,
     "x": -8, "z": 8,
-    "form": "template",
+    
     "species": "acacia",
     "height": 6
   },
@@ -126,7 +126,7 @@
     "id": "t2",
     "seed": 302,
     "x": 8, "z": 8,
-    "form": "template",
+    
     "species": "acacia",
     "height": 7
   },
@@ -135,7 +135,7 @@
     "id": "t3",
     "seed": 303,
     "x": -4, "z": 19,
-    "form": "template",
+    
     "species": "acacia",
     "height": 5
   },
@@ -144,7 +144,7 @@
     "id": "t4",
     "seed": 304,
     "x": 4, "z": 19,
-    "form": "template",
+    
     "species": "acacia",
     "height": 5
   }

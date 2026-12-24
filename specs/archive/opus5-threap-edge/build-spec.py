@@ -270,8 +270,8 @@ def styles():
         "outcrop": {"kind": "boulder", "form": "outcrop", "size": 6, "rock": grit},
         "shattered": {"kind": "boulder", "form": "angular", "size": 4, "rock": grit},
         "erratic": {"kind": "boulder", "form": "round", "size": 5, "rock": solid(1)},
-        "birch": {"kind": "tree", "form": "template", "species": "birch", "height": 7},
-        "rowan": {"kind": "tree", "form": "template", "species": "oak", "height": 6},
+        "birch": {"kind": "tree", "species": "birch", "height": 7},
+        "rowan": {"kind": "tree", "species": "oak", "height": 6},
     }
 
 

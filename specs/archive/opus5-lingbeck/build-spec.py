@@ -238,7 +238,7 @@ shieling = bastle_style([dict(BYRE_STOREY, clear=4)], DARKOAK)
 
 # ── what stands on it ────────────────────────────────────────────────────────────────────────────
 trees = json.load(open(os.path.join(HERE, "trees.json")))
-tree_styles = {name: {"kind": "tree", "form": "copied", "body": trees[name]["body"]}
+tree_styles = {name: {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": trees[name]["body"]}]}
                for name in ("birch-3", "birch-7", "birch-9", "holt-2", "holt-4", "fir-3")}
 
 props = [
@@ -281,7 +281,7 @@ props = [
 # anyway (DR-ROAD), so the wood went where there was room for one rather than where the story wanted.
 for i, (x, z, style) in enumerate([(-38, 40, "birch-3"), (-44, 50, "birch-7"), (-30, 34, "holt-2"),
                                    (-13, 56, "fir-3")]):
-    props.append({"id": f"shaw-{i}", "kind": "tree", "seed": 950 + i, "x": x, "z": z, "style": style})
+    props.append({"id": f"shaw-{i}", "kind": "recipe", "seed": 950 + i, "x": x, "z": z, "style": style})
 
 finish = {
     "authors": ["Opus 5"],

@@ -277,7 +277,7 @@ def dressing():
          "tallShare": 0.03},
     ]
     for k, (x, z, name) in enumerate(TREES):
-        props.append({"id": f"tree-{k}", "kind": "tree", "seed": 300 + k, "x": x, "z": z, "style": name})
+        props.append({"id": f"tree-{k}", "kind": "recipe", "seed": 300 + k, "x": x, "z": z, "style": name})
     return {"styles": styles, "props": props}
 
 
@@ -289,7 +289,7 @@ def layout(ground_shapes, extra_layers=()):
             "shapes": ground_shapes,
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True,
                         "shapeIds": [s["id"] for s in ground_shapes]}]}}] + extra_layers,
-        "things": [{"id": thing, "kind": "schematic"} for thing in dict.fromkeys(l["thing"] for l in extra_layers)],
+        "things": [{"id": thing, "kind": "object"} for thing in dict.fromkeys(l["thing"] for l in extra_layers)],
         "themes": THEMES, "mapTheme": "upland", "paint": [], "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": library_style("dark-oak-roofed-stone-brick-house"), "wool": None},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 4},

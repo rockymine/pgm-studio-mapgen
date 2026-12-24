@@ -1180,7 +1180,7 @@
    },
    {
     "id": "spruce-tall",
-    "kind": "tree",
+    "kind": "recipe",
     "x": 19,
     "z": 96,
     "style": "spruce-tall",
@@ -1188,7 +1188,7 @@
    },
    {
     "id": "spruce-small",
-    "kind": "tree",
+    "kind": "recipe",
     "x": 9,
     "z": 96,
     "style": "spruce-small",

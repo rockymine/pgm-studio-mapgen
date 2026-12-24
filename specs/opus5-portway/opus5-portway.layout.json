@@ -10259,7 +10259,6 @@
     "kind": "tree",
     "x": -11,
     "z": 60,
-    "form": "Template",
     "species": "oak",
     "height": 7,
     "seed": 95
@@ -10269,7 +10268,6 @@
     "kind": "tree",
     "x": -14,
     "z": 58,
-    "form": "Template",
     "species": "oak",
     "height": 6,
     "seed": 96
@@ -10279,7 +10277,6 @@
     "kind": "tree",
     "x": 14,
     "z": 62,
-    "form": "Template",
     "species": "oak",
     "height": 8,
     "seed": 97
@@ -10457,6 +10454,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 17, "octaves": 2, "rise": 2}], "seed": 11}
  ],
  "things": [
-  {"id": "portway", "kind": "schematic"}
+  {"id": "portway", "kind": "object"}
  ]
 }

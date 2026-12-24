@@ -718,7 +718,6 @@
     "seed": 301,
     "x": -40,
     "z": 40,
-    "form": "template",
     "species": "acacia",
     "height": 6
    },
@@ -728,7 +727,6 @@
     "seed": 302,
     "x": 40,
     "z": 40,
-    "form": "template",
     "species": "acacia",
     "height": 7
    },
@@ -738,7 +736,6 @@
     "seed": 303,
     "x": -20,
     "z": 95,
-    "form": "template",
     "species": "acacia",
     "height": 5
    },
@@ -748,7 +745,6 @@
     "seed": 304,
     "x": 20,
     "z": 95,
-    "form": "template",
     "species": "acacia",
     "height": 5
    }

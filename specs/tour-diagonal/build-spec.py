@@ -95,9 +95,9 @@ def dressing():
         styles[f"{form}-rock"] = {"kind": "boulder", "form": form, "size": 2, "width": 1.1, "height": 1.0,
                                   "rock": noise(100 + seed, 2, STONE, GRANITE, ANDESITE)}
     props = [
-        {"id": "birch-1", "kind": "tree", "seed": 801, "x": 66, "z": -46, "style": "birch-5"},
-        {"id": "oak-1", "kind": "tree", "seed": 802, "x": 20, "z": -60, "style": "oak-6"},
-        {"id": "oak-2", "kind": "tree", "seed": 803, "x": -40, "z": -66, "style": "tiny-oak-3"},
+        {"id": "birch-1", "kind": "recipe", "seed": 801, "x": 66, "z": -46, "style": "birch-5"},
+        {"id": "oak-1", "kind": "recipe", "seed": 802, "x": 20, "z": -60, "style": "oak-6"},
+        {"id": "oak-2", "kind": "recipe", "seed": 803, "x": -40, "z": -66, "style": "tiny-oak-3"},
         {"id": "rock-round", "kind": "boulder", "seed": 804, "x": 0, "z": -50, "style": "round-rock"},
         {"id": "rock-angular", "kind": "boulder", "seed": 805, "x": 40, "z": -30, "style": "angular-rock"},
         {"id": "rock-outcrop", "kind": "boulder", "seed": 806, "x": 56, "z": 0, "style": "outcrop-rock"},

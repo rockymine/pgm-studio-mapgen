@@ -1967,7 +1967,6 @@
     "seed": 31,
     "x": 22,
     "z": -3,
-    "form": "template",
     "species": "acacia",
     "height": 8
    },
@@ -1977,7 +1976,6 @@
     "seed": 32,
     "x": 36,
     "z": 14,
-    "form": "template",
     "species": "acacia",
     "height": 8
    },
@@ -1987,7 +1985,6 @@
     "seed": 33,
     "x": 60,
     "z": -37,
-    "form": "template",
     "species": "acacia",
     "height": 8
    }

@@ -303,7 +303,7 @@ def stroke(pid, pts, radius=2, wander=1.5, claims=True):
 
 
 def tree(pid, style, x, z):
-    return {"id": pid, "kind": "tree", "layer": "ground", "seed": 7, "x": x, "z": z, "style": style}
+    return {"id": pid, "kind": "recipe", "layer": "ground", "seed": 7, "x": x, "z": z, "style": style}
 
 
 def boulder(pid, style, x, z):

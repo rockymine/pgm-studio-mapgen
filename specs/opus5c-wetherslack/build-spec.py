@@ -361,12 +361,12 @@ props = [
 # drawn on the channel's own cells is claimed by the water and is not in the
 # world. Three of each, to the outside of the gill rather than down the middle
 # of it, and none within four blocks of a road or of the flight's keep-clear.
-props += [kit.TreeProp(id=f"oak-{i}", seed=5600 + i, x=x, z=z, style="oak")
+props += [kit.RecipeProp(id=f"oak-{i}", seed=5600 + i, x=x, z=z, style="oak")
           for i, (x, z) in enumerate([(-6, 42), (-20, 30), (-16, 93),
                                       (-14, 84), (-4, 84)])]
-props += [kit.TreeProp(id=f"birch-{i}", seed=5620 + i, x=x, z=z, style="birch")
+props += [kit.RecipeProp(id=f"birch-{i}", seed=5620 + i, x=x, z=z, style="birch")
           for i, (x, z) in enumerate([(17, 42), (0, 25)])]
-props += [kit.TreeProp(id=f"willow-{i}", seed=5640 + i, x=x, z=z, style="willow")
+props += [kit.RecipeProp(id=f"willow-{i}", seed=5640 + i, x=x, z=z, style="willow")
           for i, (x, z) in enumerate([(15, 30), (4, 35), (22, 78)])]
 props += [kit.BoulderProp(id=f"gritstone-{i}", seed=5660 + i, x=x, z=z, style="gritstone")
           for i, (x, z) in enumerate([(-6, 25), (22, 88)])]

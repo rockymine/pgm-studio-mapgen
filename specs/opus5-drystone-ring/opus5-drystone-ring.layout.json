@@ -1931,13 +1931,11 @@
   "styles": {
    "spruce-tall": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 14
    },
    "spruce-low": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 10
    }
@@ -2145,6 +2143,6 @@
   {"id": "team-grain", "op": "noise", "mask": {"areas": [{"kind": "board"}], "mirror": true}, "sizes": [{"cell": 14, "octaves": 2, "rise": 1.1}], "seed": 5}
  ],
  "things": [
-  {"id": "causeway", "kind": "schematic"}
+  {"id": "causeway", "kind": "object"}
  ]
 }

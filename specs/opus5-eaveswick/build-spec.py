@@ -256,8 +256,8 @@ def boulder(pid, x, z, r, h, seed):
 
 DRESSING = {
     "styles": {
-        "oak-broad": {"kind": "tree", "form": "template", "species": "oak", "height": 10},
-        "birch-thin": {"kind": "tree", "form": "template", "species": "birch", "height": 12},
+        "oak-broad": {"kind": "tree", "species": "oak", "height": 10},
+        "birch-thin": {"kind": "tree", "species": "birch", "height": 12},
         "warehouse": house_shell("hoar-store"),
     },
     "props": [

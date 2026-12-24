@@ -744,7 +744,6 @@
   "styles": {
    "windbent": {
     "kind": "tree",
-    "form": "template",
     "species": "acacia",
     "height": 7
    },

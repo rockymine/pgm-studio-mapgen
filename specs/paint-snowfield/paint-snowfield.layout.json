@@ -3228,13 +3228,11 @@
   "styles": {
    "paint-snowfield-spruce": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 8
    },
    "paint-snowfield-spruce-small": {
     "kind": "tree",
-    "form": "template",
     "species": "spruce",
     "height": 6
    },

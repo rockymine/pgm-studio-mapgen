@@ -373,7 +373,7 @@ props += [
 # same seats mask rather than guessed and then declined
 for i, (x, z, style) in enumerate([(-23, 26, "thorn-1"), (20, 30, "thorn-2"), (-33, 66, "thorn-3"),
                                    (-3, 57, "spar-1"), (3, 70, "spar-2")]):
-    props.append({"id": f"thorn-{i}", "kind": "tree", "seed": 620 + i, "x": x, "z": z,
+    props.append({"id": f"thorn-{i}", "kind": "recipe", "seed": 620 + i, "x": x, "z": z,
                   "style": style})
 # the erratics: on the flat, because a rock pinned to a 37-degree face reads as neither rock nor
 # slope, and the slope is already the feature there

@@ -292,8 +292,8 @@ def boulder(pid, x, z, r, h, seed, layer="ground"):
 
 DRESSING = {
     "styles": {
-        "oak-broad": {"kind": "tree", "form": "template", "species": "oak", "height": 9},
-        "birch-thin": {"kind": "tree", "form": "template", "species": "birch", "height": 11},
+        "oak-broad": {"kind": "tree", "species": "oak", "height": 9},
+        "birch-thin": {"kind": "tree", "species": "birch", "height": 11},
         # the watch-house: the one building on the board, and it is not grey
             },
     "props": [

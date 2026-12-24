@@ -766,19 +766,19 @@
  "things": [
   {
    "id": "pavilion-piers",
-   "kind": "schematic"
+   "kind": "object"
   },
   {
    "id": "pavilion-roof",
-   "kind": "schematic"
+   "kind": "object"
   },
   {
    "id": "colonnade",
-   "kind": "schematic"
+   "kind": "object"
   },
   {
    "id": "court-walls",
-   "kind": "schematic"
+   "kind": "object"
   }
  ],
  "themes": {

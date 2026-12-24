@@ -174,9 +174,9 @@ props_ = [
     path("path-wool-b", 53, [[4, 58], [16, 58], [24, 58]], wander=1),
     house("cabin-a", [[-16, 63], [-9, 70]], "east", 31),
     house("cabin-b", [[12, 44], [16, 49]], "west", 32),
-    kit.TreeProp(id="s1", x=-15, z=44, style="tree-showcase-r7-1", seed=1),
-    kit.TreeProp(id="s2", x=-15, z=58, style="tree-showcase-r7-3", seed=2),
-    kit.TreeProp(id="s6", x=14, z=52, style="tree-showcase-r4-2", seed=6),
+    kit.RecipeProp(id="s1", x=-15, z=44, style="tree-showcase-r7-1", seed=1),
+    kit.RecipeProp(id="s2", x=-15, z=58, style="tree-showcase-r7-3", seed=2),
+    kit.RecipeProp(id="s6", x=14, z=52, style="tree-showcase-r4-2", seed=6),
     kit.BoulderProp(id="r1", x=-12, z=26, style="rock", seed=7),
 ]
 
