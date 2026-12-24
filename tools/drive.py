@@ -358,8 +358,9 @@ REPORTS = os.path.join(ROOT, "out", "reports")
 # Where an `--override` export lands when `--out` names nowhere: a world its rules refuse is not one a server is
 # handed, so it stays out of `maps/` and out of the index.
 OVERRIDDEN = os.path.join(ROOT, "out", "override")
-# The readings short enough to print whole after a store; the rest are in the report file.
-PRINTED = ("findings", "declines", "preflight", "coverage")
+# The readings short enough to print whole after a store; the rest are in the report file. The pre-flight names every
+# decline too.
+PRINTED = ("findings", "preflight", "coverage")
 # The picture a board keeps, in pixels: wide enough to read a board's length at a glance.
 PICTURE = (1280, 720)
 
@@ -465,8 +466,13 @@ def read_back(slug):
         head, _, body = section.partition("\n")
         if head.split("   ")[0] in PRINTED:
             print(f"  -- {head}")
-            for line in body.rstrip("\n").splitlines():
-                print(f"    {line}")
+            lines = body.rstrip("\n").splitlines()
+            measured = [line for line in lines if line.startswith("report ") and "checks not asked" not in line]
+            for line in lines:
+                if line not in measured:
+                    print(f"    {line}")
+            if measured:
+                print(f"    and {len(measured)} report(s) that judge nothing, in the report file")
     print(f"    {len(sections) - 1} readings -> {os.path.relpath(written, ROOT)}")
 
 
@@ -524,20 +530,12 @@ def home(slug, zip_bytes, chosen):
 
 
 def wrong(slug, words):
-    """What the pre-flight and the criteria say of the stored map, worst first, narrowed by `words`: `piece=<id>`,
-    `at=<x>,<z>`, `verdict=<word>`. A finding both reads hold is printed once, and the pre-flight's verdict stands."""
+    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece=<id>`, `at=<x>,<z>`,
+    `verdict=<word>`. It names every criterion the map fails and what the build said."""
     asked = urllib.parse.urlencode(dict(word.split("=", 1) for word in words))
-    said, listed = set(), []
-    for read in ("preflight", "criteria"):
-        _, answer = call("GET", f"/map/{slug}/{read}?{asked}")
-        for finding in answer.get("findings", []):
-            if finding["message"] not in said:
-                said.add(finding["message"])
-                listed.append(finding)
-    worst = ["refusal", "decline", "complaint"]
-    listed.sort(key=lambda finding: worst.index(finding["severity"]) if finding.get("severity") in worst else len(worst))
-    report({"findings": listed})
-    print(f"  {len(listed)} finding(s) of {slug}" + (f" with {', '.join(words)}" if words else ""))
+    _, answer = call("GET", f"/map/{slug}/preflight?{asked}")
+    report(answer)
+    print(f"  {len(answer.get('findings', []))} finding(s) of {slug}" + (f" with {', '.join(words)}" if words else ""))
 
 
 def main():
