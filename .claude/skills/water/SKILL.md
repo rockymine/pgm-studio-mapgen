@@ -26,8 +26,15 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - Name a `layer` or a bridge over the channel is bitten through.
 - A modifier `river` or `lake` carves and fills with `water`, `bank`, `level`, `shore`, `bed_material`.
 - A water lane: `waterLanes` in the intent.
-- Draw the bridge as in `made-things`: a deck, its rails and its piers are layers of one thing. Read the height of both
-  banks with `GET …/column` first. Where the banks differ, step the deck or level the lower bank.
+- **State a bridge as a recipe labelled `object`; its piers may stand in the water or lava.** State the course
+  its `y` 0 lies on (`"height": {"at": y}`), so the deck meets the banks, and draw the piers down to the bed or deeper:
+  blocks under the bed are left out.
+- **A recipe over a fluid with no stated course stands on the bed**, a deck without piers too. Give it piers as long as the
+  fluid is deep, or state `{"at": y}`.
+- Trees, houses and chests stay out of a fluid.
+- A bridge may also be drawn as layers of one thing (`made-things`), but no road ends at such a bridge, and a `fluid` prop
+  digs through its piers. The modifier `river` leaves them whole.
+- Read the height of both banks with `GET …/column` first. Where the banks differ, step the deck or level the lower bank.
 - Look at both ends in `GET …/render/isometric` after the build, and correct a deck that stops short of the bank or
   stands above or below it.
 
