@@ -9,7 +9,7 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 
 ## Decide
 
-- **A tunnel can be a second way in**, from the front line to the wall before a wool room. Keep it wide, and leave a flat way round
+- **A tunnel can be a second way in**, from the front line to the wall before a wool room. Do not make it narrow, and leave a flat way round
   it on the surface.
 
 ## State it
