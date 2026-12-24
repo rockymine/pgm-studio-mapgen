@@ -1,0 +1,102 @@
+---
+name: board-faults
+description: >-
+  Find out what is wrong with a stored board, from a coordinate to the piece, from a piece to its findings, and through
+  the build record. Load when a finding, a refusal or a place that looks wrong needs its cause.
+---
+
+# What is wrong with a board
+
+**Every block has a piece that laid it, and every piece has something stated behind it.** Finding a fault is walking
+that line back: the place, the piece, the build step, the field.
+
+## Decide
+
+- Take refusals first, then declines, then complaints. A report judges nothing.
+- Take one finding at a time, and change one thing in one store.
+- Know the cause before the change: name the piece and the field, then edit `build-spec.py`.
+
+## From a coordinate to the piece
+
+- `GET …/column?at=x,z` (repeat `at`) names the piece and the part beside every block, and the paint that coloured it.
+- `GET …/render/debug?box=x0,z0,x1,z1&tone=piece&format=text` lists the pieces lying on top of an area, with a box for each.
+- A pixel of a `render/eye` picture is a block: `GET …/render/eye/pick`, with the picture's own words and `at=x,y`.
+
+A piece is written `kind:unit#image`:
+
+| Part | Says |
+|---|---|
+| `kind` | what it is: `shape`, `modifier`, `stroke`, `tree`, `boulder`, `house`, `woolRoom`, `wall`. `fix` is the studio smoothing the ground, and nobody states it |
+| `unit` | the author's id. A spawn, room, goal, wall or chest has its place in the intent's list, counted from 0 |
+| `#image` | `#0` is as stated, `#1` and up are copies the symmetry made |
+
+**Under a half turn about 0, 0 block `b` has its image at `-b-1`.** A run `a..b` has it at `-b-1..-a-1`.
+
+## From a piece to its findings
+
+- `tools/drive.py --wrong <slug> piece=<id>`, or `piece=<id>` on `GET …/findings`, `/preflight` and `/criteria`. Take the
+  id as `column` prints it (`house:kiosk#0`), or the author's own (`kiosk`) for every image.
+- `tools/drive.py --wrong <slug> at=x,z` gives what names a block in that column, and what is about a piece or a zone
+  covering it. Add `verdict=refusal` to see first what stops the map.
+- An empty answer clears a prop, a room or a goal. A modifier or a shape is named inside a sentence, as "laid by
+  `modifier:hill#0`", so search the whole list for it.
+- `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
+
+## Read the build record
+
+**`GET …/record` lists every step of the build in order.** A line gives the stage, the piece, the blocks laid, painted and
+removed, and the courses, x and z it reached. Under the steps stand the routes, then the blocks of props that did not land.
+
+- **A stated piece with no line was not built.** Count the game pieces of each team against the intent.
+- **Hold the x and z of two images against each other.** One block off is a coordinate stated on the wrong block.
+- **A step that digs lays nothing**, so `column` never names it. Its line has a number under `removed`.
+- **A later step wins.** The column names the last piece that laid the block.
+
+**To see which step moved the ground, ask one block after each step**:
+`GET …/render/debug?box=x,z,x,z&stage=modifier:hill&format=text` prints its height there. A stage name has no `#image`,
+and a wrong one is answered with all the names.
+
+## Findings that do not name the cause
+
+| Finding | Read |
+|---|---|
+| `symmetry held` on air | the record, for a piece that one side lacks; `render/debug?tone=mirror&format=text` for the box |
+| `ground off ways`, a box as large as the board | the dead patches of `GET …/coverage` |
+| `hole width` at the seam between the halves | `column` in both halves: a piece ending in `#1` filled the hole |
+| `road ends at place` | `against` in the rule, for the pieces a road may end on, and `column` at the last block of land |
+| `path walked along`, `path level across` | `GET …/stroke?id=<id>&format=text`, step by step, then the record for modifiers there |
+| `way steps walked` on the map | `column` at both blocks |
+| `goal found early` | `GET …/goals?format=text`: what hides the goal, and from where |
+| a barrier on a route with a tunnel | `GET …/walk` with `aim=reach`, which places the fewest blocks |
+
+## When every read answers 400
+
+**A stored document that will not read stops every read of the world.** The refusal says `serializerErrors` and names no
+field. Send each part alone to a preview, which stores nothing and names the field: a theme to
+`POST /terrain/theme-preview`, a biome to `POST /biome-patterns/preview`.
+
+## Is it the board or the studio?
+
+**Follow the value through its four places, and the first one that differs has the fault.**
+
+1. Stated: the document the spec writes.
+2. Stored: `GET …/intent`, `GET …/sketch`, `GET …/refinement`. A value missing here was misspelled or not read.
+3. Laid: `GET …/record` and `GET …/column`.
+4. Written: `GET …/xml`.
+
+A value stored as stated and laid or written otherwise is a fault of the studio. So is a finding that `column` contradicts.
+Put it in the run's report with the request, the answer and the coordinates, and leave the studio as it is.
+
+## After the change
+
+- `GET …/diff?world=true&format=text` lists the columns that changed and the piece that touched each last. A piece you did
+  not mean to touch is the next fault.
+- Ask `--wrong` for the same piece again, and read `column` at the place and at its image.
+
+## Watch for
+
+- **Two heights for one floor.** `column` prints the block. `transect`, `walk`, `stroke` and `render/debug` print where a
+  player stands, one higher.
+- **A cloud over the place.** `render/eye` with `look=x,z` or `from=x,z` may take the cloud for the ground. State
+  `eye=x,y,z` with `yaw` and `pitch`.
+- **A clean list.** It says that no rule failed. A front shut by boulders passes every rule, and a picture shows it.
