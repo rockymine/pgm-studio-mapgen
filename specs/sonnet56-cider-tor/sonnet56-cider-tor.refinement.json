@@ -1,0 +1,1211 @@
+{
+ "themes": {
+  "orchard": {
+   "surface": {
+    "material": {
+     "kind": "banded",
+     "axis": "slope",
+     "stack": {
+      "bands": [
+       {
+        "material": {
+         "kind": "solid",
+         "id": 2,
+         "data": 0
+        },
+        "thickness": 38
+       },
+       {
+        "material": {
+         "kind": "cell",
+         "seed": 3,
+         "cellSize": 4,
+         "jitter": 3,
+         "rise": 2,
+         "palette": [
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 3,
+           "data": 1
+          }
+         ]
+        },
+        "thickness": 16
+       },
+       {
+        "material": {
+         "kind": "cell",
+         "seed": 11,
+         "cellSize": 5,
+         "jitter": 3,
+         "rise": 2,
+         "palette": [
+          {
+           "kind": "solid",
+           "id": 1,
+           "data": 0
+          },
+          {
+           "kind": "solid",
+           "id": 1,
+           "data": 5
+          },
+          {
+           "kind": "solid",
+           "id": 4,
+           "data": 0
+          }
+         ]
+        },
+        "thickness": 36
+       }
+      ],
+      "ending": "hold"
+     }
+    },
+    "depth": 1
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "wall": {
+    "kind": "cell",
+    "seed": 17,
+    "cellSize": 4,
+    "jitter": 3,
+    "rise": 2,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    ]
+   },
+   "rim": {
+    "enabled": false,
+    "material": {
+     "kind": "solid",
+     "id": 2,
+     "data": 0
+    }
+   }
+  }
+ },
+ "mapTheme": "orchard",
+ "biome": {
+  "kind": "solid",
+  "id": 35
+ },
+ "modifiers": [
+  {
+   "id": "tor",
+   "op": "mound",
+   "rise": 6,
+   "power": 1.6,
+   "mask": {
+    "mirror": false,
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       0,
+       0
+      ],
+      "rx": 22,
+      "rz": 18
+     }
+    ]
+   }
+  },
+  {
+   "id": "barrow",
+   "op": "mound",
+   "rise": 2,
+   "power": 1.0,
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       44,
+       0
+      ],
+      "rx": 12,
+      "rz": 14
+     }
+    ]
+   }
+  },
+  {
+   "id": "spur",
+   "op": "ridge",
+   "rise": 9,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -34,
+        -30
+       ],
+       [
+        -16,
+        -28
+       ]
+      ],
+      "width": 13
+     }
+    ]
+   }
+  },
+  {
+   "id": "yard",
+   "op": "level",
+   "inner": 0.8,
+   "outer": 1.4,
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       0,
+       -68
+      ],
+      "rx": 24,
+      "rz": 14
+     }
+    ]
+   }
+  },
+  {
+   "id": "cellar",
+   "op": "tunnel",
+   "cover": 3,
+   "brush": "tube",
+   "mouth": 2,
+   "dress": false,
+   "mask": {
+    "areas": [
+     {
+      "kind": "line",
+      "points": [
+       [
+        -26,
+        -44
+       ],
+       [
+        -26,
+        -12
+       ]
+      ],
+      "width": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "rough",
+   "op": "noise",
+   "rise": 1,
+   "off": true,
+   "mask": {
+    "areas": [
+     {
+      "kind": "ellipse",
+      "at": [
+       0,
+       -30
+      ],
+      "rx": 60,
+      "rz": 30
+     }
+    ]
+   }
+  }
+ ],
+ "roomStyles": {
+  "spawn": {
+   "library": "spruce-roofed-stone-cottage"
+  }
+ },
+ "dressing": {
+  "styles": {
+   "cask": {
+    "kind": "recipe",
+    "label": "object",
+    "parts": [
+     {
+      "name": "cask",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        5,
+        5
+       ],
+       [
+        0,
+        1,
+        0,
+        5,
+        5
+       ],
+       [
+        0,
+        0,
+        1,
+        5,
+        5
+       ],
+       [
+        0,
+        1,
+        1,
+        5,
+        5
+       ],
+       [
+        0,
+        2,
+        1,
+        5,
+        5
+       ],
+       [
+        0,
+        0,
+        2,
+        5,
+        5
+       ],
+       [
+        0,
+        1,
+        2,
+        5,
+        5
+       ],
+       [
+        1,
+        0,
+        0,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        0,
+        5,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        1,
+        5,
+        1
+       ],
+       [
+        1,
+        0,
+        2,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        2,
+        5,
+        1
+       ],
+       [
+        2,
+        0,
+        0,
+        5,
+        5
+       ],
+       [
+        2,
+        1,
+        0,
+        5,
+        5
+       ],
+       [
+        2,
+        2,
+        0,
+        5,
+        5
+       ],
+       [
+        2,
+        0,
+        1,
+        5,
+        5
+       ],
+       [
+        2,
+        1,
+        1,
+        5,
+        5
+       ],
+       [
+        2,
+        2,
+        1,
+        5,
+        5
+       ],
+       [
+        2,
+        0,
+        2,
+        5,
+        5
+       ],
+       [
+        2,
+        1,
+        2,
+        5,
+        5
+       ],
+       [
+        2,
+        2,
+        2,
+        5,
+        5
+       ],
+       [
+        3,
+        0,
+        0,
+        5,
+        1
+       ],
+       [
+        3,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        3,
+        2,
+        0,
+        5,
+        1
+       ],
+       [
+        3,
+        0,
+        1,
+        5,
+        1
+       ],
+       [
+        3,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        3,
+        2,
+        1,
+        5,
+        1
+       ],
+       [
+        3,
+        0,
+        2,
+        5,
+        1
+       ],
+       [
+        3,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        3,
+        2,
+        2,
+        5,
+        1
+       ],
+       [
+        4,
+        0,
+        0,
+        5,
+        5
+       ],
+       [
+        4,
+        1,
+        0,
+        5,
+        5
+       ],
+       [
+        4,
+        0,
+        1,
+        5,
+        5
+       ],
+       [
+        4,
+        1,
+        1,
+        5,
+        5
+       ],
+       [
+        4,
+        2,
+        1,
+        5,
+        5
+       ],
+       [
+        4,
+        0,
+        2,
+        5,
+        5
+       ],
+       [
+        4,
+        1,
+        2,
+        5,
+        5
+       ]
+      ]
+     }
+    ]
+   },
+   "wain": {
+    "kind": "recipe",
+    "label": "object",
+    "parts": [
+     {
+      "name": "wain",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        162,
+        9
+       ],
+       [
+        0,
+        0,
+        2,
+        162,
+        9
+       ],
+       [
+        4,
+        0,
+        0,
+        162,
+        9
+       ],
+       [
+        4,
+        0,
+        2,
+        162,
+        9
+       ],
+       [
+        0,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        0,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        2,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        2,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        2,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        3,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        3,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        3,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        4,
+        1,
+        0,
+        5,
+        1
+       ],
+       [
+        4,
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        4,
+        1,
+        2,
+        5,
+        1
+       ],
+       [
+        1,
+        2,
+        0,
+        170,
+        0
+       ],
+       [
+        1,
+        2,
+        1,
+        170,
+        0
+       ],
+       [
+        1,
+        2,
+        2,
+        170,
+        0
+       ],
+       [
+        2,
+        2,
+        0,
+        170,
+        0
+       ],
+       [
+        2,
+        2,
+        1,
+        170,
+        0
+       ],
+       [
+        2,
+        2,
+        2,
+        170,
+        0
+       ],
+       [
+        3,
+        2,
+        0,
+        170,
+        0
+       ],
+       [
+        3,
+        2,
+        1,
+        170,
+        0
+       ],
+       [
+        3,
+        2,
+        2,
+        170,
+        0
+       ],
+       [
+        2,
+        3,
+        1,
+        170,
+        0
+       ],
+       [
+        0,
+        2,
+        0,
+        188,
+        0
+       ],
+       [
+        0,
+        2,
+        2,
+        188,
+        0
+       ],
+       [
+        4,
+        2,
+        0,
+        188,
+        0
+       ],
+       [
+        4,
+        2,
+        2,
+        188,
+        0
+       ],
+       [
+        5,
+        1,
+        1,
+        188,
+        0
+       ],
+       [
+        6,
+        1,
+        1,
+        188,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "barn": {
+    "library": "stone-and-spruce-barn",
+    "kind": "house"
+   },
+   "cottage": {
+    "library": "dark-oak-roofed-rubble-cottage",
+    "kind": "house"
+   },
+   "thatch": {
+    "library": "hay-roofed-stone-and-spruce-house",
+    "kind": "house"
+   },
+   "oak-a": {
+    "library": "oak-3"
+   },
+   "oak-b": {
+    "library": "oak-7"
+   },
+   "boulder": {
+    "kind": "boulder",
+    "form": "outcrop",
+    "size": 2.0,
+    "rock": {
+     "kind": "cell",
+     "seed": 11,
+     "cellSize": 5,
+     "jitter": 3,
+     "rise": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 1,
+       "data": 5
+      },
+      {
+       "kind": "solid",
+       "id": 4,
+       "data": 0
+      }
+     ]
+    }
+   }
+  },
+  "props": [
+   {
+    "kind": "stroke",
+    "id": "lane-press",
+    "points": [
+     [
+      0.5,
+      -57.5
+     ],
+     [
+      0.5,
+      -40.5
+     ],
+     [
+      6.5,
+      -26.5
+     ],
+     [
+      0.5,
+      -5.5
+     ]
+    ],
+    "radius": 1.5,
+    "style": "solid",
+    "claimsGround": true,
+    "wander": 2,
+    "wanderLength": 14,
+    "pave": {
+     "kind": "cell",
+     "seed": 7,
+     "cellSize": 3,
+     "jitter": 3,
+     "rise": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 1
+      },
+      {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      }
+     ]
+    }
+   },
+   {
+    "kind": "stroke",
+    "id": "lane-east",
+    "points": [
+     [
+      0.5,
+      -57.5
+     ],
+     [
+      18.5,
+      -48.5
+     ],
+     [
+      36.5,
+      -30.5
+     ],
+     [
+      43.5,
+      -5.5
+     ]
+    ],
+    "radius": 1.5,
+    "style": "solid",
+    "claimsGround": true,
+    "wander": 2,
+    "wanderLength": 14,
+    "pave": {
+     "kind": "cell",
+     "seed": 7,
+     "cellSize": 3,
+     "jitter": 3,
+     "rise": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 1
+      },
+      {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      }
+     ]
+    }
+   },
+   {
+    "kind": "stroke",
+    "id": "lane-west",
+    "points": [
+     [
+      0.5,
+      -57.5
+     ],
+     [
+      -20.5,
+      -52.5
+     ],
+     [
+      -45.5,
+      -38.5
+     ],
+     [
+      -48.5,
+      -18.5
+     ],
+     [
+      -43.5,
+      -5.5
+     ]
+    ],
+    "radius": 1.5,
+    "style": "solid",
+    "claimsGround": true,
+    "wander": 2,
+    "wanderLength": 14,
+    "pave": {
+     "kind": "cell",
+     "seed": 7,
+     "cellSize": 3,
+     "jitter": 3,
+     "rise": 2,
+     "palette": [
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 0
+      },
+      {
+       "kind": "solid",
+       "id": 3,
+       "data": 1
+      },
+      {
+       "kind": "solid",
+       "id": 5,
+       "data": 1
+      }
+     ]
+    }
+   },
+   {
+    "kind": "house",
+    "id": "barn",
+    "style": "barn",
+    "front": "east",
+    "wings": [
+     {
+      "corners": [
+       [
+        -24,
+        -75
+       ],
+       [
+        -14,
+        -66
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "house",
+    "id": "cottage",
+    "style": "cottage",
+    "front": "west",
+    "wings": [
+     {
+      "corners": [
+       [
+        12,
+        -76
+       ],
+       [
+        20,
+        -68
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "house",
+    "id": "thatch",
+    "style": "thatch",
+    "front": "west",
+    "wings": [
+     {
+      "corners": [
+       [
+        13,
+        -41
+       ],
+       [
+        21,
+        -33
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "recipe",
+    "id": "cask-yard",
+    "style": "cask",
+    "x": -20,
+    "z": -62,
+    "turn": 0
+   },
+   {
+    "kind": "recipe",
+    "id": "cask-barn",
+    "style": "cask",
+    "x": -28,
+    "z": -60,
+    "turn": 90
+   },
+   {
+    "kind": "recipe",
+    "id": "wain-road",
+    "style": "wain",
+    "x": -11,
+    "z": -46,
+    "turn": 90
+   },
+   {
+    "kind": "recipe",
+    "id": "wain-field",
+    "style": "wain",
+    "x": 11,
+    "z": -14,
+    "turn": 0
+   },
+   {
+    "kind": "recipe",
+    "id": "oak-0",
+    "style": "oak-b",
+    "x": 30,
+    "z": -47,
+    "turn": 0
+   },
+   {
+    "kind": "recipe",
+    "id": "oak-1",
+    "style": "oak-a",
+    "x": 44,
+    "z": -37,
+    "turn": 0
+   },
+   {
+    "kind": "recipe",
+    "id": "oak-2",
+    "style": "oak-b",
+    "x": 50,
+    "z": -20,
+    "turn": 90
+   },
+   {
+    "kind": "recipe",
+    "id": "oak-3",
+    "style": "oak-a",
+    "x": -33,
+    "z": -12,
+    "turn": 90
+   },
+   {
+    "kind": "boulder",
+    "id": "stone-0",
+    "style": "boulder",
+    "x": -14,
+    "z": -18,
+    "turn": 0
+   },
+   {
+    "kind": "boulder",
+    "id": "stone-1",
+    "style": "boulder",
+    "x": 10,
+    "z": -24,
+    "turn": 0
+   },
+   {
+    "kind": "flora",
+    "id": "meadow",
+    "points": [
+     [
+      -60,
+      -90
+     ],
+     [
+      60,
+      -90
+     ],
+     [
+      60,
+      0
+     ],
+     [
+      -60,
+      0
+     ]
+    ],
+    "spec": {
+     "coverage": 0.22,
+     "scale": 14,
+     "octaves": 2,
+     "fernShare": 0.12,
+     "flowerShare": 0.06,
+     "flowerScale": 9,
+     "tallShare": 0.05
+    }
+   },
+   {
+    "kind": "cloud",
+    "id": "cloud-0",
+    "x": -36,
+    "z": -50,
+    "form": "bank",
+    "size": 8,
+    "height": {
+     "at": 46
+    }
+   },
+   {
+    "kind": "cloud",
+    "id": "cloud-1",
+    "x": 40,
+    "z": -18,
+    "form": "bank",
+    "size": 6,
+    "height": {
+     "at": 46
+    }
+   }
+  ]
+ },
+ "authors": [
+  "Sonnet 5.6"
+ ],
+ "created": "2026-12-24"
+}

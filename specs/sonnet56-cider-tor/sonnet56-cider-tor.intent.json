@@ -1,0 +1,136 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "dark red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 0.5,
+    "y": 12,
+    "z": -67.5
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -6,
+       -74
+      ],
+      [
+       7,
+       -74
+      ],
+      [
+       7,
+       -61
+      ],
+      [
+       -6,
+       -61
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "team": "blue",
+   "point": {
+    "x": -0.5,
+    "y": 12,
+    "z": 67.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       6,
+       74
+      ],
+      [
+       -7,
+       74
+      ],
+      [
+       -7,
+       61
+      ],
+      [
+       6,
+       61
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0.5,
+   "y": 41,
+   "z": 0.5
+  },
+  "yaw": 0
+ },
+ "build": {
+  "maxHeight": 34
+ },
+ "controlPoints": [
+  {
+   "name": "Middle Press",
+   "anchor": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "size": 8,
+   "points": 2,
+   "captureTime": "8s"
+  },
+  {
+   "name": "East Barrow",
+   "anchor": {
+    "x": 44,
+    "y": 0,
+    "z": 0
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "8s"
+  },
+  {
+   "name": "West Barrow",
+   "anchor": {
+    "x": -44,
+    "y": 0,
+    "z": 0
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "8s"
+  }
+ ],
+ "scoreLimit": 1000,
+ "meta": {
+  "name": "Cider Tor"
+ }
+}
