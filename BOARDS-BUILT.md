@@ -4,7 +4,7 @@ One entry per board, grouped by the run that produced it, with what the run was 
 turned out to be. Mode is what the map's own `<gamemode>` declares.
 
 **This is a log and it is appended to, which is why it is not in `README.md`.** A board lands here when its
-world and its spec are committed, written up by the run that built it (`AUTHORING-BRIEF.md` §6);
+world and its spec are committed, written up by the run that built it (the `authoring-run` skill);
 `tools/boards-check.py` fails on a folder nobody wrote up. The README says what the repository is and stays
 the size a reader will read. Measured on disk: **60 spec folders under `specs/`**, **118 more under `specs/archive/`**, **187
 worlds** under `maps/` and **71 reports**.

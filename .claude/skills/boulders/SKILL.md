@@ -1,0 +1,36 @@
+---
+name: boulders
+description: Choose rock, size and place boulders, alone or grouped. Load before placing rocks.
+---
+
+# Boulders
+
+**A boulder is one rock.** Two rocks in one boulder read as two geological features.
+
+## Decide
+
+- Stone and andesite, with cobblestone for grain. Mossy cobblestone only as rare specks beside them.
+- A boulder in the ground's own block set looks like a lump.
+- **Each board gets its own rock.** The same library recipe on every board is a default.
+- A stylised rock carries one hue. See `painting/colour.md`.
+- Group a boulder with a reason: at a cliff's foot, by a path bend, beside a tree, at a shore.
+
+## State it
+
+- A `boulder` prop: `x`, `z`, `turn`, `height`, `style`, `restsItsEdgeOnRoutes`.
+- A style: `form`, `size`, `width`, `height`, `rock`.
+- A boulder's standoff is measured from its body, so its centre owes the standoff plus its reach.
+
+## Routes
+
+`GET /boulder-styles`, `GET /terrain/boulder-forms`, `POST /boulder-styles/preview`,
+`POST /map/{slug}/sketch/seats?kind=boulder`.
+
+## Checks
+
+`boulder stands out`, `boulder off the face`, `boulder on a face` (compares against the theme's own cliff band),
+`boulder back from road`, `boulder off goal`, `prop cut off`, `ground taken`.
+
+## Watch for
+
+A boulder seats on its feet and is written only where it meets air. Read `prop cut off` for what was lost.

@@ -1,0 +1,47 @@
+---
+name: houses
+description: Build houses and halls: styles, wings, storeys, roofs, material rulings. Load before placing or styling a building.
+---
+
+# Houses
+
+**Start from a shipped style and fork it.** Look at it in section before building a world.
+
+## Decide
+
+- **Each house has a reason and a kind.** Fewer, each placed for a reason.
+- **A row differs in height and footprint only**: one style, one of them a storey taller. Variety is shape (hall
+  against wing), not five styles.
+- **A house is never in the ground's tone family**, and never inside a hill.
+- Join houses with paths; a village reads by proximity and alignment.
+
+## State it
+
+- A `house` prop: `wings`, `front`, `style`. A style in `dressing.styles` is `{"kind": "house", "shell": …}`;
+  `roomStyles` takes a bare style.
+- A fork repaints `storeys[*].wall` as well as `wall`. A stilt house's storey 0 wall is its stilts.
+- Wing corners are inclusive; a roughly square hall ties its ridge `AlongX`. A wing is capped at 192 blocks.
+- A shell's wall is `clear + 1` courses. A straddle over a pit wall may carve it away: check the footprint.
+
+## Material rulings
+
+- No footing, no shed roof. A porch roof may be one block.
+- A log is a post or a beam, never a wall. Posts upright, beams lying, sawn ends out, no bark-on-all-sides logs.
+- Beam ends need a laid log course and log posts. No laid log at the foot of a wall.
+- The gable is never the overhang's block (spruce planks under a dark oak overhang works).
+- No checker in the posts' own log.
+- No birch log in a building (nothing checks this). No grass, podzol, mycelium or farmland walls. No snow or ice.
+- A storey over stilts names its floor. A library style is named for what it is (`GET /room-styles/name-words`).
+
+## Routes
+
+`GET /room-styles` (and `/block-kinds`, `/doors`), `GET /roof-styles`, `/storey-styles`, `/porch-styles`,
+`POST /room-styles/preview-snapshot?format=png&view=section` (and `plan`), `POST /terrain/prop-preview` (multi-wing),
+`POST /map/{slug}/sketch/seats?kind=house&width=&depth=`.
+
+## Checks
+
+`house with a footing`, `unknown roof form`, `beams without timber`, `beams without posts`, `log at the foot`,
+`gable as verge`, `checker in post wood`, `wall of a surfacing block`, `house of snow or ice`,
+`storey without a floor`, `house name in the library`, `house entered`, `house floor hidden`, `house stands out`,
+`house on gentle ground`, `house off goal`, `site not level`, `way past wide`.

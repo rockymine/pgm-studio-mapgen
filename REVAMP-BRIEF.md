@@ -6,7 +6,7 @@ command did, find which of it the studio can state, state it, build a new board 
 what could not be stated. It was run once, on Millrace, and every step below cites where that run's result
 is, so a step can be checked against a worked example before it is run again.
 
-It is read after [AUTHORING-BRIEF.md](AUTHORING-BRIEF.md), which is how a board is authored from nothing;
+It is read after the `pgm-board` skill, which is how a board is authored from nothing;
 this is what happens after a person has touched one. The tools are in `tools/` and documented in
 [tools/README.md](tools/README.md).
 
@@ -169,8 +169,8 @@ Millrace builds taught, and the list is short enough to check:
   clear of a fluid prop's bed, three blocks beyond a road's band, and a block beyond a house's footprint;
 - a house at a bench's edge raises `spawn level with ground` or `wool room level with ground` for the face its foundation fills; give it a bench of its own with
   a Level over its footprint;
-- on half a box the three goal bands cannot all hold (`GENERATION-NOTES.md` has the
-  arithmetic); take the ratio and let the built board decide the walk.
+- on half a box the three goal bands cannot all hold (the `goals` skill has the
+  distances); take the ratio and let the built board decide the walk.
 
 ## 8. The loop, the drive, and the reads that check it
 
@@ -200,7 +200,7 @@ matched; the commands and the studio's word for each; **what the studio cannot s
 build and named by what happened**; what the build says (declines, complaints, coverage, the export gate); and
 what to look at, as `column?at=` and render URLs.
 
-A finding that became a rule goes into `GENERATION-NOTES.md`; a gap goes into `pgm-studio`'s `BACKLOG.md`
+A finding that became a rule goes into the skill of its feature; a gap goes into `pgm-studio`'s `BACKLOG.md`
 under an id whose prefix names the document it obliges; a README row per board.
 
 What could not be stated on Millrace is the numbered list in its review, and three of those are filed (`WE73`

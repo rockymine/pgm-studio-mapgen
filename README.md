@@ -56,45 +56,18 @@ off it, and a range standing behind each spawn. `maps/ctw/thornfell` (board `opu
 board: void down the middle, two wool rooms hung off the back of each half on spurs a raider walks out along,
 and a range behind every one of them.
 
-## Sculpting with layers
-
-The sketch tool's layers were built to stack storeys, and they hold rather more than that: a layer is one
-arbitrary height field, so a dome is eleven circles on one layer and a thirty-block statue is eight layers
-of rectangles. [SCULPTING-WITH-LAYERS.md](SCULPTING-WITH-LAYERS.md) is the account — the six facts that decide
-how far it goes, the four limits, and what could become a tool. `maps/dtcm/automaton`
-is a played board furnished with sculptures.
-
 ## Authoring a map here
 
-**[ORDER-OF-WORK.md](ORDER-OF-WORK.md) is the one page that is read before anything is posted** — the nine
-decisions a board is made of, in the order they are made, and the three that cannot be taken back. It explains
-no instrument; it says when each one is reached for and what is unrecoverable if it is reached for late.
+**One skill per feature lives under `.claude/skills/`, and the API describes the rest.** `pgm-board` is the one to
+load first; it lists the others. Sculpting with layers is in `made-things`, and `maps/dtcm/automaton` is a played
+board furnished with sculptures.
 
-**[WHAT-A-BOARD-IS-MADE-OF.md](WHAT-A-BOARD-IS-MADE-OF.md) is the author's ruling on how a board should
-look** — the paint, the buildings, the ground cover, the seam where made ground meets grown ground. Nothing
-in it is enforced by any gate, which is why it is written down.
+[REVAMP-BRIEF.md](REVAMP-BRIEF.md) is the loop after a person has finished a board in game: the two worlds read
+against each other, the commands named, the finish restated as documents, and a new board built with what it
+taught.
 
-**Then the API, and three documents opened at a question.** [AUTHORING-BRIEF.md](AUTHORING-BRIEF.md) is what
-an authoring agent is given, end to end.
-
-[GENERATION-NOTES.md](GENERATION-NOTES.md) is what the API cannot state about itself — a fact about how two
-correct mechanisms interact, a number no gate checks, a read-back that lies.
-[REVAMP-BRIEF.md](REVAMP-BRIEF.md) is the loop after a person has finished a board in game: the two
-worlds read against each other, the commands named, the finish restated as documents, and a new board
-built with what it taught.
-
-Everything else comes from the studio, which describes itself: `GET /api/openapi/v1.json` is every route
-with its request, its answer and the failure codes it declares; `GET /api/rules` is every rule id with what
-it means and how to fix it; and every answer carries its own findings — a refusal under `findings`, a
-success under `warnings`. A hand-written capability list would be a copy free to disagree with the running
-system, so there is not one.
-
-**One agent authors a board.** There is no reviewer agent and no art-direction agent. Feedback on a board
-comes from the repository's author.
-
-**What that agent reads first is three documents and two skills, about 22k tokens.** Everything else is
-opened at a question, and `AUTHORING-BRIEF.md` §4 is the table from question to what answers it. The
-reading list that used to sit in its place was larger than a context window.
+**One agent authors a board.** There is no reviewer agent and no art-direction agent. Feedback on a board comes
+from the repository's author.
 
 ## Maps
 
@@ -175,7 +148,7 @@ plan cannot:
 `reports/` holds one account per run and `review/` one measured record per board. Both are **dated accounts**:
 each describes the studio and the documents as they were on the day it was written, and several name briefs
 that have since been retired. They are kept as the record of what was found, not as instruction — an
-authoring agent reads `AUTHORING-BRIEF.md` and the API.
+authoring agent reads the skills and the API.
 
 **A report separates a claim from a limitation.** An agent's account of what it could not do is evidence about
 the *surface*, not about the system, and the two have diverged badly: a run reported five of six requirements

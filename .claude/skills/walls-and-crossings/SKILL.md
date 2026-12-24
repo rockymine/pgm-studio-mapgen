@@ -1,0 +1,42 @@
+---
+name: walls-and-crossings
+description: Defence walls, enclosures, redstone lines, build zones and the void between the sides. Load when setting the fight between teams.
+---
+
+# Walls and crossings
+
+**The two teams' ground is joined by a build zone over void, not by land**, on a destroy or core board.
+A corridor is a place a defender stands.
+
+## Crossings
+
+- Name the hops and the strait first, then fit the ground to them: hops 10 to 20, strait 15 to 40.
+- **A gap touching a goal or spawn is at least 16 blocks** (a plain hole in a team's own ground may be 12).
+- A mid stepping stone is used only across the width of the build zone that reaches it.
+- Never chamfer a corner a build zone or front line attaches to.
+- Take a lane out of a symmetric board and build over its space: teams meet instead of running past each other.
+- A build zone over the team's own gap (a defender's bridge) makes the team rotate differently.
+
+## Walls
+
+- A wall is bedrock two thick along its line, three courses over the highest ground it crosses. It is meant to be
+  in the way, on one way in, never touching the room.
+- Run it from void to void, bending it, or cut a neck and wall the neck. A donut wool lane has two ways round.
+- Keep it about 10 to 15 blocks from the room, closing a way 10 to 20 wide, with no ground pulled out past its ends.
+- A wall carries two chests on the approach side.
+
+## State it
+
+- `POST /map/{slug}/intent/pieces` with `kind` `wall` (`points`), `buildArea`, `waterLane`, `redstoneLine`, `ironCube`,
+  `chest`. `PUT …/intent/pieces/{id}/line` moves a wall.
+- A four-team board has `rot_90` symmetry (`PUT /map/{slug}/intent/symmetry`) and is capture the wool only.
+
+## Checks
+
+`team gap width`, `zone touches a spawn`, `gap between coast and zone`, `crossing without a zone`,
+`zone short of the front`, `zone over void`, `zone reachable`, `zone off objectives`, `front is crossed`,
+`wall not rounded`, `wall apart from wool room`, `wall back from wool room`, `wall without a wool`,
+`wall has air over`, `wool neck contrast`, `enclosure void open`, `enclosure in bedrock`, `enclosure holds objective`,
+`corridor width`, `void hop`, `lane width`, `front line width`, `dead ground`.
+
+`GET /map/{slug}/editability` says which columns a player may change.

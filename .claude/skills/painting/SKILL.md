@@ -1,0 +1,62 @@
+---
+name: painting
+description: Paint the ground and faces of a board: themes, slope bands, block sets, nesting, biomes, colours. Load before writing the first theme.
+---
+
+# Painting
+
+**Paint is decided before dressing, and it follows the ground.** A bad construction cannot be painted out.
+
+## Related lessons
+
+- `grounds.md`: block sets for stone, meadow, desert, badlands, snow, ash and built floors.
+- `nesting.md`: patches, noise stops, borders, walls and layers.
+- `colour.md`: biome tints, clay colours and blocks with loud textures.
+
+## Rules of thumb
+
+- **Finish the ground by its angle, not its height.** Give the theme's surface a `banded` material on the `slope` axis,
+  where thickness is a span of degrees: grass over dirt, then dirt, then rock.
+- **Read `GET …/incline?format=text` first**, then tune where the bands cut. Grass usually ends too early; try 30 degrees.
+- **Two or three themes make a map.** A theme is a place (the moor, the works, the shore), never one per shape.
+- **Steps share one theme** that differs from what they join.
+- **A patch of different ground is a drawn shape with its own theme**, never noise over the whole board.
+- **A landscape board is one theme, a modifier stack and a few patches.**
+- **A rim belongs on made edges** (a coast, a platform lip, a retaining wall's top), never on terraformed relief.
+  A `rim` on ground the modifiers shaped draws contour lines; use it on square, flat things only.
+- **A tunnel is one rock.** Its floor, walls and ceiling are the board's rock. See `caves`.
+- **Name three families first**: ground, built, accent. A building is never in the family of the ground under it.
+
+## State it
+
+- A theme: `themes` and `mapTheme` in the refinement, or `PUT /map/{slug}/sketch/themes/{themeId}`.
+- A shape's theme: `themeById`, or the shape's own `theme`. The smallest themed shape at the tallest drawn height
+  owns the paint of a cell, so a patch takes the ground's own `floor` and `height` and no `height_mode`.
+- A material without a theme: `material` on the shape. `themes/census` does not list it on its own.
+- Buckets: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
+- A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.
+
+## Routes
+
+- `GET /terrain/patterns`: every material kind and its field names. Take names from here, never guess.
+- `GET /terrain/blocks`: every block, its colour and how loud its texture is.
+- `GET /terrain/biomes`: every biome's grass, leaf and water colour.
+- `POST /terrain/material-preview` and `/terrain/theme-preview`, with `?format=png&view=…&scale=…`.
+- `GET /themes`, `GET /styles`: the libraries. `GET /map/{slug}/themes/census`: what painted what.
+- `GET /map/{slug}/render/eye?look=x,z`: the board in real textures. Judge merging blocks here, not on flat renders.
+
+A preview draws on grey stone, so it cannot tell what a theme sits next to. A theme or house style is stored as a
+snapshot, so a misspelled field in one is dropped silently and renders flat.
+
+## Checks
+
+`ground painted`, `material missing`, `pattern too fine`, `flat pattern on a face` (a pattern with no `rise`),
+`surface one course`, `palette shows only its edge` (thinner than 3 cells), `paint stated twice`,
+`plateaus painted apart`, `palette hidden under another`, `paint rule near nothing`.
+
+Look up a limit with `GET /rules?rule=<name>`.
+
+## Watch for
+
+A theme on no ground raises nothing: read the census. A `teamTint` reads as ownership only on separate islands; on
+one landmass put it on a shape's own theme.

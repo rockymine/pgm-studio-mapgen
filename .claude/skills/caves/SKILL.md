@@ -1,0 +1,26 @@
+---
+name: caves
+description: Carve tunnels, chambers and shafts, and dress them. Load before cutting under the ground.
+---
+
+# Caves
+
+**A cave is cut through one rock.** Floor, walls and ceiling are the board's rock, never the surface on top.
+
+## State it
+
+- Modifiers: `tunnel`, `chamber`, `shaft`, in `modifiers[]`.
+- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `sag`, `weave`, `undulation`, `max_climb`,
+  `level_mouths`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
+- `dress` lays gravel and clay floors, stalactites and ore.
+- A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
+- **Symmetry holds.** A cave on one side stands on every image.
+- A goal or spawn inside a cave names its `layer`.
+
+## Routes
+
+`GET /api/openapi/v1.json` (modifier numbers), `GET …/column`, `GET …/section`, `GET …/walk?from=x,z,y`.
+
+## Checks
+
+`cuts it may not make`, `record disagrees`, `island not reached`, `everything reached`.
