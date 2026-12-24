@@ -1133,6 +1133,14 @@ Built on a session's own studio, main `d5bdbcf0`, from the skills alone and with
 |---|---|---|---|
 | `opus56-steepleaf` | dtm | Opus 5.6 | two halves of a rock tea valley on banded red cliffs, half turned, 20 blocks of void between them: a forward monument on a paved court under four tea terraces, a back one on a bench four blocks higher behind a bamboo wood, a pond with an arched bridge on the way between, a lookout pagoda on the front flank. Pagoda, bridge, gate, shelter, racks and bamboo are stated recipes. 84 props, none declined. Complaints left: `ground off ways` (24 % by one reading, 27 % by the other, at most 12: terraces, crags and the ground behind the houses) and `observer decorated` |
 
+## Belcaster (24 Dec), Sonnet 5.6
+
+Built on a session's own studio, main `0c473c50`, from the skills alone and with theme and layout left to the run.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `sonnet56-belcaster` | dtc | Sonnet 5.6 | two bell founders' villages on green uplands, half turned, 28 blocks of void between them: one crucible core a side over a gravel casting yard, a tunnel under the west hill, a quench pond to the east, a gold bell in a dark oak frame as a stated recipe, three houses. 30 props, none declined. Complaints left: `ground off ways` (31 % dead) and `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

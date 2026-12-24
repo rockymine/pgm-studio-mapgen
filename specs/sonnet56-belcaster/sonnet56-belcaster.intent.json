@@ -1,0 +1,129 @@
+{
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "dark red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "spawns": [
+  {
+   "id": "red-spawn",
+   "team": "red",
+   "point": {
+    "x": -10,
+    "y": 16,
+    "z": -84
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -17,
+       -91
+      ],
+      [
+       -2,
+       -91
+      ],
+      [
+       -2,
+       -72
+      ],
+      [
+       -17,
+       -72
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -15,
+        -89
+       ],
+       [
+        -6,
+        -81
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south",
+     "x": -10,
+     "z": -79
+    }
+   ],
+   "iron": [
+    {
+     "x": -5,
+     "y": 16,
+     "z": -76
+    }
+   ]
+  }
+ ],
+ "cores": [
+  {
+   "owner": "red",
+   "name": "Crucible",
+   "anchor": {
+    "x": 7,
+    "y": 14,
+    "z": -50
+   }
+  }
+ ],
+ "build": {
+  "maxHeight": 42,
+  "areas": [
+   {
+    "id": "crossing",
+    "points": [
+     [
+      -22,
+      -16
+     ],
+     [
+      22,
+      -16
+     ],
+     [
+      22,
+      16
+     ],
+     [
+      -22,
+      16
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 36,
+   "z": 0
+  },
+  "yaw": 90
+ }
+}

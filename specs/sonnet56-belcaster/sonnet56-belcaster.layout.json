@@ -1,0 +1,141 @@
+{
+ "setup": {
+  "bbox": {
+   "min_x": -60,
+   "max_x": 60,
+   "min_z": -124,
+   "max_z": 124
+  }
+ },
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "land",
+      "type": "polygon",
+      "operation": "add",
+      "vertices": [
+       [
+        -30,
+        -97
+       ],
+       [
+        -10,
+        -94
+       ],
+       [
+        8,
+        -100
+       ],
+       [
+        34,
+        -94
+       ],
+       [
+        41,
+        -76
+       ],
+       [
+        35,
+        -60
+       ],
+       [
+        45,
+        -44
+       ],
+       [
+        40,
+        -24
+       ],
+       [
+        24,
+        -14
+       ],
+       [
+        -22,
+        -14
+       ],
+       [
+        -34,
+        -23
+       ],
+       [
+        -45,
+        -44
+       ],
+       [
+        -39,
+        -66
+       ],
+       [
+        -41,
+        -86
+       ]
+      ],
+      "floor": 0,
+      "height": 14,
+      "theme": "heath"
+     },
+     {
+      "id": "casting-yard",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height": 14,
+      "theme": "yard",
+      "vertices": [
+       [
+        1,
+        -56
+       ],
+       [
+        14,
+        -57
+       ],
+       [
+        18,
+        -51
+       ],
+       [
+        17,
+        -41
+       ],
+       [
+        11,
+        -38
+       ],
+       [
+        2,
+        -39
+       ],
+       [
+        -2,
+        -46
+       ]
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "id": "north-half",
+      "name": "North half",
+      "mirrors": true,
+      "shapeIds": [
+       "land",
+       "casting-yard"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

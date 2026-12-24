@@ -140,6 +140,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/ashfall_scar` | `ashfall-scar` | `specs/archive/ashfall-scar` |
 | `dtcm/automaton` | `opus5-automaton` | `specs/archive/opus5-automaton` |
 | `dtcm/basalt_reach` | `basalt-reach` | `specs/archive/basalt-reach` |
+| `dtcm/belcaster` | `sonnet56-belcaster` | `specs/sonnet56-belcaster` |
 | `dtcm/biome_test` | `biome-test` | — |
 | `dtcm/biome_test_pattern` | `biome-test-pattern` | — |
 | `dtcm/biome_test_wide` | `biome-test-wide` | — |
