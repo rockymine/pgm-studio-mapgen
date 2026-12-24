@@ -1174,6 +1174,12 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-tourbillon` | ctw | Opus 5.6 | the inside of a watch, an abstract board with no landscape, half turned: brass gears as islands, a great wheel with two windows into the void as each team's hub, two front wheels, a jewelled cage on the island in the strait, a lever to each wool with a bedrock wall across it and a bridged second way over a small pinion. A dial with a pendulum hangs behind each spawn and loose wheels float outside. 26 props, none declined, 2.5 % unused. Complaints left: `front line width` (104, at most 80), `hole width` (it counts a wheel overhead), `piece held` (the loose wheels) and `observer decorated` |
 
+**One board on a single landmass, made from the skills alone.** Its report is `reports/opus56-grand-orrery.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-grand-orrery` | koth | Opus 5.6 | the round plate of a giant planetarium, one connected ground with no gap to cross, mirrored: the middle point in a sunken court under a sun on four legs pays double, the western one lies in a moon basin, the eastern one on a terrace over a crystal cave, and tunnels join all three. Planets on brass arms hang outside play. 4 props, none declined, 3.6 % unused. Complaints left: 31 of `ground joins without lip` and `flat joins land` (the built walls), `ground off ways` (it counts the planets) and `observer decorated` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
