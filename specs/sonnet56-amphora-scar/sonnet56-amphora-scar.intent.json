@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "name": "Amphora Scar",
+  "authors": [
+   "Sonnet 5.6"
+  ],
+  "created": "2026-12-24"
+ },
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "dark red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0.5,
+    "y": 14,
+    "z": -84.5
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -6,
+       -91
+      ],
+      [
+       7,
+       -91
+      ],
+      [
+       7,
+       -78
+      ],
+      [
+       -6,
+       -78
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "team": "blue",
+   "point": {
+    "x": -0.5,
+    "y": 14,
+    "z": 84.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -7,
+       78
+      ],
+      [
+       6,
+       78
+      ],
+      [
+       6,
+       91
+      ],
+      [
+       -7,
+       91
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 0.5,
+   "y": 40,
+   "z": 0.5
+  },
+  "yaw": 0
+ },
+ "build": {
+  "mode": "void",
+  "maxHeight": 32,
+  "areas": [
+   {
+    "id": "gorge",
+    "points": [
+     [
+      -40,
+      -24
+     ],
+     [
+      40,
+      -24
+     ],
+     [
+      40,
+      24
+     ],
+     [
+      -40,
+      24
+     ]
+    ]
+   }
+  ]
+ },
+ "cores": [
+  {
+   "owner": "red",
+   "name": "Red Kiln",
+   "anchor": {
+    "x": -20,
+    "y": 0,
+    "z": -50
+   },
+   "float": 7,
+   "stampsOff": [
+    "floatCheck"
+   ]
+  },
+  {
+   "owner": "blue",
+   "name": "Blue Kiln",
+   "anchor": {
+    "x": 19,
+    "y": 0,
+    "z": 49
+   },
+   "float": 7,
+   "stampsOff": [
+    "floatCheck"
+   ]
+  }
+ ]
+}
