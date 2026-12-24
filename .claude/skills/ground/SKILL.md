@@ -43,6 +43,7 @@ from the modifiers and the paint.
 
 - **Move one point at a time**: `PATCH`, `POST` and `DELETE` on `/map/{slug}/sketch/shapes/{shapeId}/vertices`
   (`editShapes` in a refinement). Never add a second shape to enlarge the first.
+- **Pull the outline irregular and leave the edge at a build zone straight.**
 - `POST …/shapes/{shapeId}/bend` roughens a coast; `side` is `out`, `in` or `both`. Run edits before bends.
 - A `polyline` shape is a flowing wall or lane (the studio splines it), with `stroke_edge` `solid`, `rough` or
   `tapered`. Bezier `controls` bulge past the vertex ring.
