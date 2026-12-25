@@ -1186,6 +1186,12 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-hollowlight` | dtcm | Opus 5.6 | caves under a mountain, half turned, a rift of 34 blocks between the sides with an oak on an isle under the one hole in the roof: each team has a planted garden cave with its monument, a grotto of giant mushrooms, and a bunker of halls and corridors with its core, and a low passage leads from the rift up behind the core. Floors, storey and mountain are three layers. 75 props, none declined. Coverage reads 45.5 % unused, nearly all of it the mountain's top. 25 complaints left, most from checks that read the top of the column, and `goal found early` |
 
+**One king of the hill board from the skill for its mode.** Its report is `reports/opus56-clampfire.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-clampfire` | koth | Opus 5.6 | a brickworks on one landmass, mirrored: the middle point pays double and lies in the court of an oval ring kiln with a tunnel in its body and a firing floor on top to drop from, the western one lies in a blue clay pit under a quarry face, the eastern one beside a loading dock between beehive kilns. A timber incline leads one way from the kiln to the pit, a tunnel with golden apples lies under it, and a bell wall hides each spawn from the kiln. 25 props, none declined, 5.9 % unused. Complaints left: 13 of `ground joins without lip` and `flat joins land` (built walls and the quarry face) |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

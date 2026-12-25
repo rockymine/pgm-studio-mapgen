@@ -288,6 +288,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/calcite` | `freeform/lib/boards/calcite` | `freeform/lib/boards/calcite` |
 | `koth/casemate` | `opus5-casemate` | `specs/archive/opus5-casemate` |
 | `koth/cider_tor` | `sonnet56-cider-tor` | `specs/sonnet56-cider-tor` |
+| `koth/clampfire` | `opus56-clampfire` | `specs/opus56-clampfire` |
 | `koth/culvergate` | `opus5c-culvergate` | `specs/opus5c-culvergate` |
 | `koth/grand_orrery` | `opus56-grand-orrery` | `specs/opus56-grand-orrery` |
 | `koth/islets` | `freeform/lib/examples/islets` | `freeform/lib/examples/islets` |
