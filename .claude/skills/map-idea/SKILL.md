@@ -65,6 +65,6 @@ No number says whether a thing serves a purpose, so only the plan of places can.
 
 ## Before building
 
-- Read `pgm-studio/docs/gameplay/match-flow.md` (sections 4, 6 and 10) and `approaches.md`. They say how a map is
-  played, which no rule or endpoint answers.
+- Load `game-modes`, and `match-flow` for a wool or destroy board. They say how a map is played, which no rule or
+  endpoint answers.
 - A question of play that neither settles: decide, build it, and record it in your report as an open question.

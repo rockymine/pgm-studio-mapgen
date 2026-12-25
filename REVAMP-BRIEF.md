@@ -214,7 +214,7 @@ care.
 
 - **In a cloud container neither MariaDB nor the API survives the session idling.** Start both at the
   beginning of a turn's work — `sudo service mariadb start`, then `bash tools/dev.sh restart` in
-  `pgm-studio` with `ConnectionStrings__PgmStudio` exported as `docs/cloud-setup.md` says — and expect to
+  `pgm-studio` with `ConnectionStrings__PgmStudio` exported as the `run-studio` skill says — and expect to
   start them again after a pause. A drive against a dead API is a connection refused on the first call,
   not a partial build, and an API started without the connection string aborts at once.
 - The API must be restarted after a change to `Export`, and a drive gives no hint that it was not.
