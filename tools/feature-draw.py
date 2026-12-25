@@ -43,7 +43,7 @@ STAGES = [
                                                   "sunk into it", "some very high, some low"]),
     ("modifier", "modifiers", (1, 4), [
         "mound", "crater", "level", "noise", "ridge", "butte", "spire", "scarp", "canyon",
-        "river", "lake", "road", "gullies", "warp", "profile", "coast", "lumps", "shatter"]),
+        "river", "road", "gullies", "warp", "profile", "coast", "lumps", "shatter"]),
     ("room", "play room stating a height", (1, 1), ["none", "none", "an underground room", "a raised room"]),
     ("enclosure", "enclosure", (1, 1), ["none", "none", "none", "an enclosure"]),
     ("layers", "stacked layers", (1, 1), ["none", "none", "a second layer over part of the ground"]),
