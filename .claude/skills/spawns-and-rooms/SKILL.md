@@ -51,6 +51,8 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
   `observer`.
 - The observer takes `point` and `yaw`. Stating nothing more lays a stone platform with the signs, which
   `observer decorated` reports.
+- Put the observer on the middle line between the teams, out to the side of the map, on it or above its middle, and
+  never just behind one team's spawn. `observer between teams` reports a place more than two blocks off that line.
 - To build the observer spawn, state `observer.signHolders`: a list of `{point, facing}`. The platform is gone then,
   and the pad lies at exactly `point.y`. An empty list lays the pad alone.
 - A holder's `point` is the corner between its two blocks and its two signs, `y` one over the floor. Behind a pad at
