@@ -36,6 +36,9 @@ heights and a little `undulation`. Wider also means higher, so keep it under abo
  "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "width": 8}]}}
 ```
 
+**Look at the mold after carving.** `GET …/render/xray?mold=all` draws only the blocks the carves took away, `upside=true`
+turns it over to show the floors, and `?format=text` counts them.
+
 ## A built underground
 
 **A polygon with `operation: enclose` is the floor of an underground hall**: the build derives the air, a void round it,
