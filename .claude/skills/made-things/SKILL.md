@@ -46,6 +46,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **A recipe has no `claimsGround`; a road has.** A road stating `claimsGround: false` passes a recipe without it being
   declined, and the way there is paint. `routeStandoff` stated on a recipe changes nothing: the
   road's 3 blocks still hold.
+- A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
+  Modifiers leave it alone unless it states `relief_scope: "follow"`.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Routes

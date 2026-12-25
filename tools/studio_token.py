@@ -1,5 +1,5 @@
 """The token a caller without a browser signs in to an invited studio with -- the deployed one takes a write
-only from someone signed in (pgm-studio/docs/access.md). `PGM_STUDIO_TOKEN` holds it, and it is sent only over
+only from someone signed in. `PGM_STUDIO_TOKEN` holds it, and it is sent only over
 https or to this machine: over plain http anywhere else it would cross the network readable."""
 import os
 import sys

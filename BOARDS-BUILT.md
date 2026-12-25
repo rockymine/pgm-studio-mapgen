@@ -1186,6 +1186,17 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-hollowlight` | dtcm | Opus 5.6 | caves under a mountain, half turned, a rift of 34 blocks between the sides with an oak on an isle under the one hole in the roof: each team has a planted garden cave with its monument, a grotto of giant mushrooms, and a bunker of halls and corridors with its core, and a low passage leads from the rift up behind the core. Floors, storey and mountain are three layers. 75 props, none declined. Coverage reads 45.5 % unused, nearly all of it the mountain's top. 25 complaints left, most from checks that read the top of the column, and `goal found early` |
 
+## Hypocaust (25 Dec), Opus 5.6
+
+**One capture the flag board without building, from the game mode skills of PR 139.** Its report is
+`reports/opus56-hypocaust.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-hypocaust` | ctf | Opus 5.6 | a Roman bath house, half turned, 76 by 132 and walled all round: each flag stands on a mosaic floor in an open hall with a ledge four higher, entered by a gate on its spawn's side or by a one-way drop from an upper walk, and a heating passage under the street comes up at the gate. A sand yard with a round temple and two pools joins the sides. Buildings, arches and columns are stated recipes. 84 props, none declined, 0.3 % unused. Complaints left: `ground joins without lip` on built walls, and two about how trees are turned |
+
+## Clampfire (25 Dec), Opus 5.6
+
 **One king of the hill board from the skill for its mode.** Its report is `reports/opus56-clampfire.md`.
 
 | Board | Mode | Model | What it is |

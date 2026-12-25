@@ -1,7 +1,7 @@
 # Clampfire: a king of the hill map from the new mode skills
 
 Model: Opus 5.6. Board: `opus56-clampfire`, world `maps/koth/clampfire`. Studio: a session's own, built from
-`pgm-studio` at `12ca9ee`. Skills read from the branch of pull request 139, which is not merged yet.
+`pgm-studio` at `12ca9ee`. Skills read from the branch of pull request 139, before it merged.
 
 ## What I set out to build
 

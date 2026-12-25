@@ -31,8 +31,7 @@ one sent.
 
 **The refinement is the studio's own document, and the studio applies it.** It carries everything a drawing
 does not state, keyed onto the layout, and `PUT /map/{slug}/source` applies it onto the layout and intent it
-is stated over and stores the result as one change (`pgm-studio/docs/tools/flow.md`, *A map's source is the
-way in*). Nothing here applies a key.
+is stated over and stores the result as one change. Nothing here applies a key.
 
 **Every key below is the batched form of one studio route, and the route is what the key means.** The
 studio addresses each part of a stored layout on its own — a layer, a group, a shape, a theme, a
@@ -94,7 +93,7 @@ What each key states:
                   stacking rules; `seat: "ground"` settles a thing's layers onto the terrain together
   things          [{id, kind: structure|prop|object, name?}]  the things the layers name, stated once
   modifiers       [{id, op: mound|crater|level|noise, mask, ...}, ...]  the terraform stack, run in list order over
-                  the built ground; stated as `docs/tools/sketch.md` § The modifier stack states it
+                  the built ground
   themes          the theme registry;  mapTheme  the map default (first key unless stated)
   biome           SketchLayout's own biome field: {"kind": "cell"|"noise"|"solid", ...}. The byte each
                   chunk carries, which tints grass, leaves and water. Absent is plains everywhere

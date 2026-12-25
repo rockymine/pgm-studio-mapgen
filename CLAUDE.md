@@ -7,10 +7,6 @@ Maps authored by driving pgm-studio's HTTP API. The skills under `.claude/skills
 (ground, painting, trees, houses, goals and the rest), and `map-idea` is read before a board is drawn. Those
 skills and the API are the whole of what a run needs; there is no reading list.
 
-**One thing outside this repository is read too: how a map is played.** `pgm-studio/docs/gameplay/match-flow.md`
-(sections 4, 6 and 10 if the whole is too much) is read off recorded matches, and `approaches.md` beside it is the
-author's law on what an objective needs around it. No endpoint answers what makes a match.
-
 Five things that are true before a skill loads:
 
 - **Which studio a chat drives is the author's decision, stated in the chat.** There are two: the deployed
@@ -23,7 +19,7 @@ Five things that are true before a skill loads:
   `curl https://pgmstudio.de/api/me` answers signed in and `tools/drive.py` needs nothing but
   `PGM_STUDIO_API=https://pgmstudio.de/api`, which the session sets when the chat asks for the deployed studio.
   The token is issued from *Tokens* in the studio's account menu and acts as the person it was issued for,
-  with at most a member's rights (`pgm-studio/docs/access.md`). It never goes in a prompt, a document or a
+  with at most a member's rights. It never goes in a prompt, a document or a
   commit.
 
   **Off the cloud the token is `PGM_STUDIO_TOKEN`, and the tools send it only over https or to this
@@ -37,8 +33,7 @@ Five things that are true before a skill loads:
 
   **A build on the deployed studio waits its turn.** It runs three at once and one per caller, so a board's
   renders and reads are answered one after another, and a request that cannot wait is refused 429 with a
-  `Retry-After`. `tools/drive.py` asks again after that wait; a `curl` of your own should too
-  (`pgm-studio/docs/access.md`).
+  `Retry-After`. `tools/drive.py` asks again after that wait; a `curl` of your own should too.
 
 - **Ask the studio whether it is running before doing anything about it, and where it listens is not a
   constant.** It has been a different port on every environment the boards here were built on, so nothing
@@ -51,9 +46,8 @@ Five things that are true before a skill loads:
   page faults. Drive the one that is there.
 
   **A studio that does not answer has to be started, and in a fresh cloud container nothing is installed
-  at all.** That is not this repository's business — `pgm-studio/docs/cloud-setup.md` is the runbook, and it
-  is accurate: the SDK and MariaDB by apt, the database and its user, `--migrate-only`, then the API. Expect
-  it to take a while and do it in a background shell, because a sandboxed foreground one has no network.
+  at all.** That is not this repository's business — the `run-studio` skill of `pgm-studio` is the runbook:
+  the SDK and MariaDB by apt, the database and its user, `--migrate-only`, then the API. Expect it to take a while and do it in a background shell, because a sandboxed foreground one has no network.
 
 - **Do not write a second copy of the system.** A `specs/<slug>/build-spec.py` that generates the layout
   and the refinement is the authoring work and is expected. A script that reads the *built world* —
