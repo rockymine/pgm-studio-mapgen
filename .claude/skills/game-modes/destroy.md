@@ -7,10 +7,11 @@ clear the ground round the goal, trees and foliage first.
 
 - **The early rush** is 7 to 10 players. One builds in below and breaks from there, others pillar up and break from
   above and cover themselves, one shoots defenders. Two rushes can pass each other, and an undefended goal can end
-  the match in a minute.
+  the match in a minute. A match needs someone willing to defend.
 - **Early defence is buttons and pressure plates** on the ground and on the goal. A block is then hard to place, so an
   attacker cannot stack up or build cover.
-- **Then the defenders dig a pit**, slice by slice, a reverse pyramid down to bedrock. A bedrock platform under the
+- **Goals often stand in open ground, so the defenders then dig**: trenches and a pit, slice by slice, a reverse
+  pyramid down to bedrock. A bedrock platform under the
   goal serves both sides. Defenders set fences and plates on it in a checkerboard, plates on the fences and buttons on
   its edges.
 - Later they stack opened fence gates round the goal, dig to the last bedrock, block that too and leave a small stair
@@ -22,8 +23,8 @@ clear the ground round the goal, trees and foliage first.
 ## Decide
 
 - **The goal is a short walk from its team's spawn, and the contested space lies beyond it.**
-- **A goal has some flat ground round it.** It may stand raised or lowered, on a field, a plateau or the front, and
-  needs no room. It does not stand right in a corner of the map.
+- **A goal has some flat ground round it.** It may stand raised or lowered. It does not stand right in a corner of
+  the map.
 - **Up to 3 monuments, and up to 2 cores.** Place several against each other: west and east, or two forward and one
   back.
 - **Void in the middle is a choice.** The middle may hold an island, or one layer of water at the world floor, and

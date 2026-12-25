@@ -24,8 +24,7 @@ layer of the same argument. These are the author's rules of play, which no endpo
 hands a few blocks at most, such as leaves; they can be broken and the map cannot.
 
 - State no build zone across a void.
-- **A one-way route is taken in one direction**: a drop, or a tunnel that only leads in. Getting to a goal can be
-  safer than leaving it. This suits hills and flags.
+- **A one-way route is taken in one direction**: a drop, or a tunnel that only leads in. This suits hills and flags.
 - **A height has a use**: a deck to jump from, a ramp, a stair. A stair of whole blocks is slower than one of stair
   blocks.
 - Get up by a ladder, a stair or a ramp.
@@ -41,7 +40,7 @@ watch and an attacker what to pay.
 | height beside the goal: a cliff, a house, a tree | a second way, from **above**. Where players build, they bridge across and block themselves in |
 | a small depression, or a low canyon with a tunnel up | an entrance from **below**, a second level of play |
 | a forest | height as above, and unseen cover |
-| a river or a drop without a bridge | crossed by placing blocks, so a chokepoint |
+| a river or a drop without a bridge | crossed by placing blocks |
 | open ground | a player is seen early and builds their own cover |
 
 - **A fighting board of open ground alone is a fault.** Its players cannot build cover.
