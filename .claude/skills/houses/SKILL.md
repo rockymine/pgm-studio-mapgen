@@ -14,6 +14,13 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
   against wing), not five styles.
 - **A house is never in the ground's tone family**, and never inside a hill.
 - **Every house of a map is in one theme.** One house of another theme strikes the eye at once.
+- **Houses fit the setting.** A board with its own theme, such as a clock works, builds its own houses in that theme and
+  leaves the stock ones out. This goes for the spawn and wool room buildings too (`roomStyles`).
+- **Vary which way houses run.** A ridge follows the longer side, and a square one runs along x. State some footprints
+  deeper in z than wide in x, above all out in the landscape.
+- **Vary proportions.** Long and narrow, deep, and near square, not one size. The 9 by 7 the report offers as a seat
+  is a probe, not a size to build.
+- **Use wings in a settlement.** Two rectangles that share a whole side make an L or a T: a hall with a side wing.
 - Join houses with paths; a village reads by proximity and alignment.
 
 ## State it

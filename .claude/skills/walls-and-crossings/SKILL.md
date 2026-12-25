@@ -8,6 +8,10 @@ description: Defence walls, enclosures, redstone lines, build zones and the void
 **The two teams' ground is joined by a build zone over void, not by land**, on a destroy or core board.
 A corridor is a place a defender stands.
 
+**Capture the flag, king of the hill, team deathmatch, rage and conquest boards take no build zone.** They are about
+meeting and fighting. Join the sides by ground. The kit may hand a few soft blocks, such as leaves, and each kill some
+more. Digging and building belong to destroy and wool boards.
+
 ## Crossings
 
 - Name the hops and the strait first, then fit the ground to them: hops 10 to 20, strait 15 to 40.
@@ -25,6 +29,8 @@ A corridor is a place a defender stands.
   the coast leaves a column open, which `wall not rounded` names.
 - Run it from void to void, bending it, or cut a neck and wall the neck. A donut wool lane has two ways round.
 - Keep it about 10 to 15 blocks from the room, closing a way 10 to 20 wide, with no ground pulled out past its ends.
+- **The ground keeps the wall's width for 4 blocks or more in front of it and behind it.** Where the land widens
+  sooner, a player sprint jumps from in front of the wall to the wider ground behind it. No check reads this.
 - A wall carries two chests on the approach side.
 - A wall and its chests stated on one side stand on every side. A chest within a block of the image is taken as it.
 - A chest's `facing` is `-z`, `+z`, `-x` or `+x`, not a compass word.
