@@ -58,8 +58,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - `noise` is `{cell, above, seed}`: the share of the noise that must be passed. 0.5 lays about half the ground, 0.6 about a
   third and 0.74 under a tenth, with no other condition.
 - `near` is `{modifier, width}`, `{place, width}` or `{fluid, width}`, the width unstated 3.
-- **`near.fluid` names a fluid prop by id.** Width 0 is the bed under a basin, width 2 also the shore 2 blocks round it.
-  A channel or a pool digs its bed after the paint, so there only the shore takes the rule.
+- **`near.fluid` names a water by id**: a fluid prop, or a `river` or `coast` modifier. Width 0 is the bed under it,
+  width 2 also the shore 2 blocks round it. The bed a channel or a pool digs takes only rules that name its water.
 
 ## Routes
 
