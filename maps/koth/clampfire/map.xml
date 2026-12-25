@@ -1,0 +1,108 @@
+<map proto="1.5.1">
+    <name>Clampfire</name>
+    <version>1.0</version>
+    <gamemode>koth</gamemode>
+    <objective>Hold the hills!</objective>
+    <created>2026-12-25</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>Opus 5.6</author>
+    </authors>
+    <teams>
+        <team id="red-team" color="red" max="12">Red</team>
+        <team id="blue-team" color="blue" max="12">Blue</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default yaw="-90" region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="180" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" region="blue-spawn-point"/>
+    </spawns>
+    <king>
+        <hills>
+            <hill id="kiln-middle" name="Kiln Middle" capture-time="6s" incremental="true" time-multiplier="0" neutral-state="true" points="2" show-progress="true" required="false" capture-region="kiln-middle-capture" progress-display-region="kiln-middle-pad" owner-display-region="kiln-middle-marker"/>
+            <hill id="clay-pit-west" name="Clay Pit West" capture-time="6s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="clay-pit-west-capture" progress-display-region="clay-pit-west-pad" owner-display-region="clay-pit-west-marker"/>
+            <hill id="loading-yard-east" name="Loading Yard East" capture-time="6s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="loading-yard-east-capture" progress-display-region="loading-yard-east-pad" owner-display-region="loading-yard-east-marker"/>
+        </hills>
+    </king>
+    <score>
+        <limit>1000</limit>
+    </score>
+    <regions>
+        <point id="blue-spawn-point">0,22,-52</point>
+        <point id="red-spawn-point">0,22,52</point>
+        <point id="observer-spawn">-84,41,0</point>
+        <point id="drift-apples-drop">-24,16,0</point>
+        <cylinder id="drift-apples-reach" base="-24,16,0" radius="5" height="3"/>
+        <rectangle id="blue-spawn" min="-8,-57" max="8,-46"/>
+        <rectangle id="red-spawn" min="-8,46" max="8,57"/>
+        <cuboid id="drift-apples-keep" min="-26,14,-2" max="-21,18,3"/>
+        <cuboid id="kiln-middle-capture" min="-4,17,-4" max="4,20,4"/>
+        <cuboid id="kiln-middle-pad" min="-4,17,-4" max="4,18,4"/>
+        <cuboid id="kiln-middle-marker" min="-2,46,-2" max="2,49,2"/>
+        <cuboid id="clay-pit-west-capture" min="-49,17,-4" max="-41,20,4"/>
+        <cuboid id="clay-pit-west-pad" min="-49,17,-4" max="-41,18,4"/>
+        <cuboid id="clay-pit-west-marker" min="-47,46,-2" max="-43,49,2"/>
+        <cuboid id="loading-yard-east-capture" min="42,19,-4" max="50,22,4"/>
+        <cuboid id="loading-yard-east-pad" min="42,19,-4" max="50,20,4"/>
+        <cuboid id="loading-yard-east-marker" min="44,46,-2" max="48,49,2"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+        </union>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block="never" region="drift-apples-keep" message="You may not build or break around a spawner!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <spawners>
+        <spawner spawn-region="drift-apples-drop" player-region="drift-apples-reach" delay="30s" max-entities="2">
+            <item material="golden apple"/>
+        </spawner>
+    </spawners>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>41</maxbuildheight>
+</map>

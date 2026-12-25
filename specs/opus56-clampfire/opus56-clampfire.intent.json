@@ -1,0 +1,144 @@
+{
+ "symmetry": {
+  "mode": "mirror_z",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "maxPlayers": 12,
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 22,
+    "z": 52
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -8,
+       46
+      ],
+      [
+       8,
+       46
+      ],
+      [
+       8,
+       57
+      ],
+      [
+       -8,
+       57
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        48
+       ],
+       [
+        5,
+        55
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "controlPoints": [
+  {
+   "name": "Kiln Middle",
+   "anchor": {
+    "x": -1,
+    "z": -1
+   },
+   "size": 8,
+   "points": 2,
+   "captureTime": "6s"
+  },
+  {
+   "name": "Clay Pit West",
+   "anchor": {
+    "x": -46,
+    "z": -1
+   },
+   "size": 8,
+   "points": 1,
+   "captureTime": "6s"
+  },
+  {
+   "name": "Loading Yard East",
+   "anchor": {
+    "x": 45,
+    "z": -1
+   },
+   "size": 8,
+   "points": 1,
+   "captureTime": "6s"
+  }
+ ],
+ "spawners": [
+  {
+   "id": "drift-apples",
+   "at": {
+    "x": -24,
+    "y": 16,
+    "z": 0
+   },
+   "pad": "gold block",
+   "delay": "30s",
+   "maxEntities": 2,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  }
+ ],
+ "scoreLimit": 1000,
+ "observer": {
+  "point": {
+   "x": -84,
+   "y": 40,
+   "z": 0
+  },
+  "yaw": -90,
+  "signHolders": [
+   {
+    "point": {
+     "x": -86,
+     "y": 41,
+     "z": 0
+    },
+    "facing": "east"
+   }
+  ]
+ }
+}

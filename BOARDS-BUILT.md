@@ -1195,6 +1195,14 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-hypocaust` | ctf | Opus 5.6 | a Roman bath house, half turned, 76 by 132 and walled all round: each flag stands on a mosaic floor in an open hall with a ledge four higher, entered by a gate on its spawn's side or by a one-way drop from an upper walk, and a heating passage under the street comes up at the gate. A sand yard with a round temple and two pools joins the sides. Buildings, arches and columns are stated recipes. 84 props, none declined, 0.3 % unused. Complaints left: `ground joins without lip` on built walls, and two about how trees are turned |
 
+## Clampfire (25 Dec), Opus 5.6
+
+**One king of the hill board from the skill for its mode.** Its report is `reports/opus56-clampfire.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-clampfire` | koth | Opus 5.6 | a brickworks on one landmass, mirrored: the middle point pays double and lies in the court of an oval ring kiln with a tunnel in its body and a firing floor on top to drop from, the western one lies in a blue clay pit under a quarry face, the eastern one beside a loading dock between beehive kilns. A timber incline leads one way from the kiln to the pit, a tunnel with golden apples lies under it, and a bell wall hides each spawn from the kiln. 25 props, none declined, 5.9 % unused. Complaints left: 13 of `ground joins without lip` and `flat joins land` (built walls and the quarry face) |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
