@@ -23,10 +23,32 @@ puts one keeper at every team's spawn.
 
 ## Decide
 
-- **State what mints the currency.** No spawn kit carries emeralds, gold or nether stars, so without a spawner nobody
-  can buy.
+- **The currency is something that looks valuable**: diamond, iron ingot, emerald, gold ingot, gold nugget or nether
+  star. Never a block.
+- **State what mints it.** No spawn kit carries it, so without a spawner nobody can buy.
+- **A shop gives an edge in a fight**: better armor, a sword one step up (stone to iron, iron to diamond), arrows,
+  golden apples.
 - One tab of about eight icons is the usual shop. Prices are small numbers.
 - A second shop, for team upgrades, stands on the other side of the spawn.
+
+## What real maps sell
+
+Read off 25 community and public maps with a shop. Emerald is the commonest currency.
+
+| Mode | Sold |
+|---|---|
+| wool | blocks, tools and tool upgrades, armor, bows, TNT, water buckets, potions, golden apples |
+| monument, core | potions, swords, tools, TNT, fireballs, golden apples, armor; redstone parts and fences on one core map |
+| hill, points | golden apples, TNT, fireballs, swords, bows and axes in steps, armor in steps |
+| deathmatch, score boxes | arrows, bows, potions, armor, ender pearls, snowballs |
+| flag | a few supplies only, on the one map read |
+
+Prices seen: a golden apple 2, an iron sword or a bow 5, an iron chestplate 12, a diamond one 16.
+
+## What the studio cannot state
+
+An item has no enchantment, damage or potion effect, so a half-used fire bow or a speed potion needs an `action` an
+include defines. A kill cannot drop currency: there are no kill rewards. Name what the board wanted in the run report.
 
 ## The fields
 

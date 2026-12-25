@@ -1,12 +1,34 @@
 ---
 name: game-modes
-description: What each game mode asks of the ground: approaches round a goal, destroy, wool and capture boards. Load before drawing the arrangement.
+description: How each game mode is played and what it asks of the ground. Load before drawing, then read the file of your mode.
 ---
 
 # Game modes
 
 **The layout decides where a player can go, how long it takes and what they see on the way.** Scenery is the second
 layer of the same argument. These are the author's rules of play, which no endpoint answers.
+
+**Read the file of the mode you build**, then the ways into an objective below.
+
+| Mode | File | Players |
+|---|---|---|
+| destroy the monument, destroy the core | `destroy.md` | place and dig |
+| capture the wool | `wool.md` | place and dig |
+| king of the hill, control points, conquest | `capture-points.md` | fight, no building |
+| capture the flag, king of the flag | `flags.md` | fight, no building |
+| team deathmatch, score boxes, rage | `deathmatch.md` | fight, no building |
+
+## Fighting modes
+
+**Where players cannot build, the board is a shooter map.** Routes, cover, strategy and movement decide it. The kit
+hands a few blocks at most, such as leaves; they can be broken and the map cannot.
+
+- State no build zone across a void.
+- **A one-way route is taken in one direction**: a drop, or a tunnel that only leads in. Getting to a goal can be
+  safer than leaving it. This suits hills and flags.
+- **A height has a use**: a deck to jump from, a ramp, a stair. A stair of whole blocks is slower than one of stair
+  blocks.
+- Get up by a ladder, a stair or a ramp.
 
 ## Ways into an objective
 
@@ -15,56 +37,23 @@ watch and an attacker what to pay.
 
 | The thing | What it does |
 |---|---|
-| a hole in front of the goal | sends players **around**, two ways to split a defender's attention |
-| a hill | a ledge to bridge from, arriving from **above** |
-| a small depression | an entrance from **below**: drop in, tunnel, come up under the goal |
-| a forest | unseen cover to within a few blocks, strongest early; a tree is also a climb |
-| a river or a drop | a bridge that has to be built first, a chokepoint |
-| a village | cover the whole way **through**, fought room by room |
-| open ground | exposure, which the objective itself wants round it |
+| a hole | players go round it. A front line's shape makes holes with a build zone either side; one near a goal splits the defence |
+| height beside the goal: a cliff, a house, a tree | a second way, from **above**. Where players build, they bridge across and block themselves in |
+| a small depression, or a low canyon with a tunnel up | an entrance from **below**, a second level of play |
+| a forest | height as above, and unseen cover |
+| a river or a drop without a bridge | crossed by placing blocks, so a chokepoint |
+| open ground | a player is seen early and builds their own cover |
 
-Flat ground in a fine setting is a real style. Choose it; do not arrive at it.
+- **A fighting board of open ground alone is a fault.** Its players cannot build cover.
+- **Cover has two forms**: big, which is the board's own walls and structure, and tiny, which is boxes and other
+  objects placed on it.
 
-## Capture the wool
+## Ground and void
 
-- **The void is the design.** The gaps between pieces steer the players. A hole some twenty blocks across in front of
-  an objective turns a plain rectangle into two ways round it.
-- A wool's monument may stand anywhere near its team's spawn, and a player carrying a wool finds it without searching.
-- Rooms, walls and gaps: `spawns-and-rooms`, `walls-and-crossings`.
-
-## Destroy the monument or core
-
-- **The team defends its own goal.** The spawn sits at the back, the goal a short walk forward, and the contested
-  space lies beyond. It is larger and emptier than on a wool board, with room for scenery.
-- **Void belongs between the teams, never across an approach.** In the middle of a team's own ground use a pond or a
-  depression in place of a hole. A hole there squeezes play into side channels.
-- Several small holes round a connected middle draw everyone to the centre and leave the flanks dead.
-- A goal may stand on a field, a plateau or the front; it needs no room and no dead end.
-- **A large board with one goal is common.** With more, place them against each other: west and east, or two
-  forward and one back.
-- A goal over void inside a build area is held by land on two sides, 1 to 5 blocks away, at most 6 above that land.
-
-## Capture points
-
-- **The fight is the objective**, so decide first: how many ways into each point, what it sees, where a player can stand
-  out of sight, and what a team does after losing it.
-- **The ground is built**: plazas, yards, decks, walls. A hill on a hill lets relief decide the fight.
-- **A point raised high is a point nobody gets back.** A raised middle also shoots into both spawns: lower it, or put a
-  wall, a roof or a bend between it and each spawn.
-- **No dead ground.** Each part is another way to a point. Stack the ways: stairs, tunnels five or six wide, bridges.
-  A one-way drop onto a point makes an approach a commitment.
-- **Cover has two sizes.** Boxes two or three tall inside the spaces, and pillars or walls about ten wide that split a
-  space into two ways. Strewn boulders are not cover.
-- A point is often in a corner or walled on two sides. It may be underground, or one point over another.
-
-### Where the points stand
-
-- Two teams take two or three points, three as a rule. Four teams take one each and a centre.
-- One stands dead centre and the rest to the sides, **across** the line between the spawns, the same walk for both.
-- A side point stands about two thirds of the way out to a spawn's distance, and towards the far end of 0.5 to 0.9 if
-  each is to be fought for on its own.
-- Four-team rings stand on the diagonals between spawns.
-- **The middle pays about double the flanks.**
+- **Flat in places, never flat everywhere.** Flat sections are where players fight. On natural ground, modifiers
+  make several flat grounds at different heights.
+- **A board is a tiny world with limits.** The void draws them on wool boards, and in part on core, monument and
+  deathmatch boards. Holes and islands inside it steer players.
 
 ## Water lanes and holes
 

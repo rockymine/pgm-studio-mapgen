@@ -34,6 +34,21 @@ flight out.
 form one hall, and a piece inside names the layer `enclosure <id>`. It reads as straight corridors and bunkers, where
 a modifier gives a natural cave.
 
+## Carved or drawn
+
+**Only a drawn cave can be planted.** A `chamber` or `tunnel` is cut after the paint and has no layer, so it takes no
+theme, grass, flowers or trees. A drawn cave is a floor layer and a roof layer.
+
+- On a drawn cave, `layer` goes on every cover, prop, goal and spawn. A prop on a storey without it sinks to the
+  lowest one.
+- State the roof one course thick with `underside`; a thicker stated floor wins and leaves the ceiling flat.
+- Give each cave floor `relief_scope: "hold"`, or the hills above lift it.
+- A modifier works on the topmost ground only, so compute cave floor heights in `build-spec.py`.
+- Draw only the rock that is left. A `subtract` is compared with shapes on other layers.
+- `render/isometric` with `box` cut at roof height is the overview.
+
+A deep cave goal fails `goal near open sky`. Mycelium is not counted as soil by `tree on soil`.
+
 ## Routes
 
 `GET /api/openapi/v1.json` (modifier numbers), `GET …/column`, `GET …/section`, `GET …/walk?from=x,z,y`.

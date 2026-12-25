@@ -19,10 +19,12 @@ description: Choose, place and space trees, copied from the library or built fro
 
 ## State it
 
-- **Use copied trees**: a style of kind `recipe` labelled `tree`, with the parts `foot`, `trunk` and `crown`, or one
-  pulled from the library (`GET /tree-styles`). A prop of kind `recipe` places it.
+- **A board takes one family of trees: copied or generated, never both.** Side by side they are told apart at once.
+  A plant you build yourself, such as bamboo, may stand with either.
+- A copied tree is a style of kind `recipe` labelled `tree`, with the parts `foot`, `trunk` and `crown`, or one pulled
+  from the library (`GET /tree-styles`, `form` `copied`). A prop of kind `recipe` places it.
 - A generated tree is a `tree` prop (`x`, `z`, `turn`, `height`, `style`, `routeStandoff`) with a style of kind `tree`.
-  It is the weaker choice, and a tree style stating a `body` is refused.
+  The library's `template` rows are its species. A tree style stating a `body` is refused.
 - Birch and spruce leaves do not take the biome's colour: `colour.md` of `painting` lists which leaves do, with a script
   that changes them in a copied tree.
 - A tree's name says its species, not its log: a pine may be built of dark oak under spruce leaves.

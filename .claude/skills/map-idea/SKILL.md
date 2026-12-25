@@ -19,6 +19,11 @@ something somebody started and left. Build it like a diorama: few assets, each m
 
 The arrangement, the biome and the board's size cannot be edited afterwards without redoing what came after.
 
+## Islands
+
+**A side may be several islands.** A smaller middle island, say on a destroy the monument board, gives a fight of its
+own. One square platform per side makes boards look alike.
+
 ## Kinds of board
 
 - **Abstract**: rectilinear geometry, little or no greenery, geometric patterns and structure.
@@ -65,6 +70,5 @@ No number says whether a thing serves a purpose, so only the plan of places can.
 
 ## Before building
 
-- Load `game-modes`, and `match-flow` for a wool or destroy board. They say how a map is played, which no rule or
-  endpoint answers.
+- Load `game-modes` and read the file of your mode. It says how a map is played, which no rule or endpoint answers.
 - A question of play that neither settles: decide, build it, and record it in your report as an open question.

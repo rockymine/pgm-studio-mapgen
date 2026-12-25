@@ -18,7 +18,7 @@ judgement; the API gives the contract.
 | `map-idea` | what the board is, places, how things read together |
 | `ground`, `painting`, `paths`, `water`, `ground-cover` | the land and its surface |
 | `trees`, `boulders`, `houses`, `made-things`, `caves` | what stands on it and under it |
-| `game-modes`, `match-flow` | what each mode asks of the ground, how a match unfolds |
+| `game-modes` | how each mode is played and what it asks of the ground |
 | `spawns-and-rooms`, `goals`, `walls-and-crossings` | how it is played |
 | `library`, `shops` | naming a stored style; selling things |
 | `composed-boards` | starting from a library board |

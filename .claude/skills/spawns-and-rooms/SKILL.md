@@ -18,8 +18,11 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - Put it up to 10 blocks into the land, by a hill, rock or mine. Authored boards give a spawn about 20 blocks of its
   own land behind it and ground 8 above within 20. A bare pad at the edge is the common fault.
 - A goal stands in front of the spawn and off to one side.
-- **The spawn house seats the wool monuments.** A stated `monuments[].location` is not used today: a place that differs
-  draws `monument built elsewhere`.
+- **The spawn house seats the wool monuments** unless a `monuments[].location` says otherwise: corners first, then the back
+  wall. State a location only to stand a monument elsewhere. It stands on the ground of that column; a `y` that differs from
+  the built block draws `monument built elsewhere`.
+- **A monument outside the spawn stands about 20 blocks out, the way a player walks out facing.** Two stand left and right of
+  the path, or both on one side, side by side 1 block apart. Never buried. Its sign and cap can be broken there.
 - `spawn at the back` takes the middle of the spawn's region along its longer side. Widening the region for iron can
   raise it though the spawn has not moved; lengthen it in front instead.
 - **A player who leaves the spawn sees the iron.** Stand it in front of the house, beside the way out.
