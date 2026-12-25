@@ -41,6 +41,8 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - A core and a floating monument stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
 - `goal keeps float` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.
 - State `build.maxHeight` to set the height players build to; unstated, it is 20 blocks over the mean ground. `ceiling near ground` complains under 20 or over 30.
+- **A goal over the build height needs ground or a stair to it.** No block is placed there, so `everything reached`
+  finds no way up through open air.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
 - A capture point keeps props 10 blocks from its anchor (`prop off goal marker`).
 - `GET /objectives/vocabulary` lists designs, dyes and options.
