@@ -78,6 +78,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 This is a prop of `dressing.props`, and its style is a recipe labelled `house` (skill `made-things`). `room` is the id of the spawn or
 wool, as `GET …/intent/pieces` lists it. Each image of the object stands for the image of the room.
+An object that stands on one side alone states `mirrors: false`.
 
 - **The room builds no house of its own.** State `"house": {"wings": [{"corners": [[x, z], [x, z]]}], "style": null}` on it.
   A room that still builds one refuses the dressing.
