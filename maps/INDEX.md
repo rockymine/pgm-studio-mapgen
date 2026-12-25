@@ -280,6 +280,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/whitstone_weald` | `whitstone-weald` | `specs/whitstone-weald` |
 | `dtcm/winterfold` | `haiku-winterfold` | `specs/archive/haiku-winterfold` |
 | `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound` |
+| `dtm/jadewater` | `opus56-jadewater` | `specs/opus56-jadewater` |
 | `dtm/map-snow-r8` | `map-snow-r8` | `specs/map-snow-r8` |
 | `dtm/steepleaf` | `opus56-steepleaf` | `specs/opus56-steepleaf` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |

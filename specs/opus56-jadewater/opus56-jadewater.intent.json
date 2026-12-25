@@ -1,0 +1,166 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 17,
+    "z": 102
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -12,
+       91
+      ],
+      [
+       8,
+       91
+      ],
+      [
+       8,
+       112
+      ],
+      [
+       -12,
+       112
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -5,
+        97
+       ],
+       [
+        5,
+        105
+       ]
+      ]
+     }
+    ]
+   },
+   "iron": [
+    {
+     "x": -9.5,
+     "y": 17,
+     "z": 95.5
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "West Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -29,
+    "y": 14,
+    "z": 56
+   },
+   "float": 4
+  },
+  {
+   "owner": "red",
+   "name": "East Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 28,
+    "y": 14,
+    "z": 53
+   },
+   "float": 4
+  }
+ ],
+ "build": {
+  "areas": [
+   {
+    "points": [
+     [
+      -46,
+      -27
+     ],
+     [
+      46,
+      -27
+     ],
+     [
+      46,
+      27
+     ],
+     [
+      -46,
+      27
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": -66,
+   "y": 30,
+   "z": 0
+  },
+  "yaw": -90,
+  "signHolders": [
+   {
+    "point": {
+     "x": -66,
+     "y": 31,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": -66,
+     "y": 31,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "meta": {
+  "name": "Jadewater",
+  "created": "2026-12-25",
+  "authors": [
+   {
+    "name": "Opus 5.6"
+   }
+  ]
+ }
+}
