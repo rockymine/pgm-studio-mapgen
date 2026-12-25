@@ -72,7 +72,7 @@ Reach for a row before writing anything that computes an answer.
 | Does this **flight** actually walk? | the same transect across the crossing, rises, falls, worst step, walked end to end | `flight arrives` alone, which reads only the two ends of a drawn shape that climbs |
 | Is the shape I authored in the world at all? | `GET …/column?at=x,z` at a cell it should own | the store's 200 and pre-flight's OPEN, neither of which looks |
 | Did that structure land on **every** team's ground? | `GET …/column?at=x,z` at the exact image, the reflection of block `z` is **`−z−1`**, and a thing's layer is built once unless its group says `mirrors` | pre-flight, whose mirror check reads spawns, wool rooms and build zones and never a thing's geometry |
-| Where does the ground step, over the whole board? | the report's `slopes` (`slopes?format=text`), `. walked · : scramble · # barrier`, plus a per-face summary |, |
+| Where does the ground step, over the whole board? | the report's `slopes` (`slopes?format=text`), `. walked · : scramble · # barrier`, `H` over a house or hall and `~` over water or lava, plus a per-face summary |, |
 | How high is the ground along this line? | `tools/loop.py --profile x=<x>,z=<a>..<b>,step=1` | your own arithmetic over the anchors |
 | How **steep** is the ground, and where? | `GET …/incline?format=text`, the glyph is the tens of degrees, and under the grid, how much ground stands in each ten | the report's `slopes`, which answers a *step* (can it be walked) and not an *angle* (how should it be finished) |
 | Is there anywhere to **stand**? | the first ten-degree row of `GET …/incline?format=text`, how much ground stands under ten degrees | the walk tier, which answers one place and no ledge for a board that is one long ramp |
@@ -95,6 +95,18 @@ Reach for a row before writing anything that computes an answer.
 | How do I lay ground from **places**, flats, roads with banks, crests, a tilted flat, a lofted mound? | an approved places document plus `<base>.takeover.json`: `tools/drive.py` takes each place over as a shape (`POST …/places/{id}/shape`) and makes the edits after it (`sides`, `anchor_heights`, `frames`, vertices, bends); `tools/README.md`, *Ground laid from the places* | a level shape of your own at the place's height, which is the place restated, or the places document alone, which lays nothing |
 
 `transect`, `stroke` and `walk` give where a player's feet are, one block over the top block `column` prints.
+
+**`section`, `heightmap`, `slopes` and `transect` read the ground that is left when the build ends.** A
+fluid is looked through to its bed, so a lava basin reads as a basin, and ground a later piece cut away reads lower.
+`incline` and `artefacts` keep the drawn ground, so judge the shape you drew there.
+
+**A thing that fills the ground's place keeps the drawn course in those reads, with no mark.** A wall, a house or a
+boulder sunk into a slope does not read as a pit. `column` names the blocks there, and `section` prints them as the
+piece that laid them.
+
+**A transect follows the player.** It climbs onto a deck at most two blocks up and passes under one higher. A station
+that says `under` and a piece has that piece hanging over it.
+
 `GET /map/{slug}/state` answers what a map holds and which moves are open, and
 `POST /map/{slug}/changes/{number}/restore` puts an earlier change back.
 

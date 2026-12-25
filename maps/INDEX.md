@@ -280,6 +280,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/whitstone_weald` | `whitstone-weald` | `specs/whitstone-weald` |
 | `dtcm/winterfold` | `haiku-winterfold` | `specs/archive/haiku-winterfold` |
 | `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound` |
+| `dtm/jadewater` | `opus56-jadewater` | `specs/opus56-jadewater` |
 | `dtm/map-snow-r8` | `map-snow-r8` | `specs/map-snow-r8` |
 | `dtm/steepleaf` | `opus56-steepleaf` | `specs/opus56-steepleaf` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |
@@ -365,6 +366,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/tarn_fell_stages` | `tarn-fell` | `specs/tarn-fell` |
 | `other/vale` | `freeform/lib/examples/vale` | `freeform/lib/examples/vale` |
 | `other/wend_water_stages` | `wend-water` | `specs/wend-water` |
+| `tdm/cochineal` | `opus56-cochineal` | `specs/opus56-cochineal` |
 | `tdm/overgrowth` | `freeform/lib/boards/overgrowth` | `freeform/lib/boards/overgrowth` |
 | `tdm/penstock` | `freeform/lib/boards/penstock` | `freeform/lib/boards/penstock` |
 | `tdm/scarrow_butte` | `scarrow-butte` | `specs/scarrow-butte` |
