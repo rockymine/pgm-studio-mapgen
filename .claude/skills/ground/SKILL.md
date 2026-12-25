@@ -26,12 +26,12 @@ from the modifiers and the paint.
   lane may drop at its start and run flat, or drop at the front and rise toward the back.
 - **A flat ground with one modifier pulling on it or pushing into it reads as an accident.** Either the whole lane or
   side has levels, or it stays flat.
-- **How flat depends on the mode.** Wool and conquest boards want ground a player sprints on without stopping. A king
-  of the hill board, and the ground round a monument, may be flat.
+- **How flat depends on the mode.** Wool and conquest boards want flatter ground than destroy boards, with changes of
+  height a sprint takes in. A king of the hill board, and the ground round a monument, may be flat.
 - **Keep hills inside the landscape.** A hill that sticks up out of flat ground looks placed; one at the back of a
   side may be steep, and the front takes a change of one or two blocks.
-- **Keep the dig to bedrock at about 12 blocks, and about 10 at a front line.** More than 20 is a chore. This matters
-  where players dig: capture the wool, destroy the monument and destroy the core.
+- **Where players dig, keep bedrock close.** About 12 blocks down at most in front of a wool room, and about 10 at a
+  front line. More than 20 is a chore. This is for capture the wool, destroy the monument and destroy the core.
 
 ## Digging depth
 

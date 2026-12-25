@@ -15,7 +15,9 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 - **A house is never in the ground's tone family**, and never inside a hill.
 - **Every house of a map is in one theme.** One house of another theme strikes the eye at once.
 - **Houses fit the setting.** A board with its own theme, such as a clock works, builds its own houses in that theme and
-  leaves the stock ones out. This goes for the spawn and wool room buildings too (`roomStyles`).
+  leaves the stock ones out.
+- **The spawn and wool room buildings take the theme too.** State a style of its own in `roomStyles` for `spawn` and
+  for `wool`. A thing labelled `house` placed round a room in their stead is declined.
 - **Vary which way houses run.** A ridge follows the longer side, and a square one runs along x. State some footprints
   deeper in z than wide in x, above all out in the landscape.
 - **Vary proportions.** Long and narrow, deep, and near square, not one size. The 9 by 7 the report offers as a seat

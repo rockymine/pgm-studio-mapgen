@@ -9,7 +9,7 @@ description: Defence walls, enclosures, redstone lines, build zones and the void
 A corridor is a place a defender stands.
 
 **Capture the flag, king of the hill, team deathmatch, rage and conquest boards take no build zone.** They are about
-meeting and fighting. Join the sides by ground. The kit may hand a few soft blocks, such as leaves, and each kill some
+meeting and fighting. Join the sides by ground, which the studio stores and exports with no complaint asking for a zone. The kit may hand a few soft blocks, such as leaves, and each kill some
 more. Digging and building belong to destroy and wool boards.
 
 ## Crossings
