@@ -32,6 +32,9 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
   own half turn where the middle of the map is a block edge: give it an even size and an anchor one block before the edge.
 - A goal's `name` is plain text with no angle brackets.
+- **A monument or core is named by where it sits, or not at all.** `Front` and `Back`, or `East` and `West`; never a place.
+  An unnamed monument is "Blue Monument", then "Blue Monument 2". Both teams may use one name, and a copy keeps it, its side
+  word turned.
 - A flag (`flags`): `posts` (each `at` and `yaw`, the first where it starts), `team` (empty for nobody's), `name`, `color`,
   `pointsRate`, `carrier` (`lowered`, `absorption`, `boost`, `none`), `carrierHearts`, `recoverTime`.
 - A team's flag also takes `net` (the boxes it scores in) and `capture` (`anytime` or `home`).
