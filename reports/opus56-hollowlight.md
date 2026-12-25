@@ -137,7 +137,7 @@ These are guesses for the author to judge.
 
 - A rift 34 wide with one isle of radius 7 in the middle.
 - Build limit at y 35, under the roof and 22 over the floor.
-- One monument and one core a team, 78 blocks apart on foot.
+- One monument and one core a team, 51 blocks apart on foot.
 - The undercroft gives attackers a second way that comes out behind the core.
 
 ## Measurements
