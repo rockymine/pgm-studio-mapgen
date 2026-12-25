@@ -101,7 +101,7 @@ stands 4 or more over both sides of a climbing shape whose floor does not wear t
 underground wants a retaining wall in its own material, as a shape beside it, which makes the transition clear.
 
 **A retaining wall is three thin shapes.** For ground at height 20 and a stair 4 wide, lay a rectangle one block thick
-along each side, `height: 21`, and one over the entrance, `floor: 16`, `height: 5`, which leaves the way 4 high. Give them
+along each side, `height: 21`, and one over the entrance, `floor: 16`, `height: 5`, over a floor at height 12, which leaves the way 4 high. Give them
 the material of the rooms below. Level with the ground works too.
 
 A way to a lower part of the map can have the land eased down with a `road` modifier, and a `canyon` suits a gully.
