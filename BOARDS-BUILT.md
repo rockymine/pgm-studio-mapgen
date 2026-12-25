@@ -1180,6 +1180,12 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-grand-orrery` | koth | Opus 5.6 | the round plate of a giant planetarium, one connected ground with no gap to cross, mirrored: the middle point in a sunken court under a sun on four legs pays double, the western one lies in a moon basin, the eastern one on a terrace over a crystal cave, and tunnels join all three. Planets on brass arms hang outside play. 4 props, none declined, 3.6 % unused. Complaints left: 31 of `ground joins without lip` and `flat joins land` (the built walls), `ground off ways` (it counts the planets) and `observer decorated` |
 
+**One board played underground, inside a hollow mountain.** Its report is `reports/opus56-hollowlight.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-hollowlight` | dtcm | Opus 5.6 | caves under a mountain, half turned, a rift of 34 blocks between the sides with an oak on an isle under the one hole in the roof: each team has a planted garden cave with its monument, a grotto of giant mushrooms, and a bunker of halls and corridors with its core, and a low passage leads from the rift up behind the core. Floors, storey and mountain are three layers. 75 props, none declined. Coverage reads 45.5 % unused, nearly all of it the mountain's top. 25 complaints left, most from checks that read the top of the column, and `goal found early` |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
