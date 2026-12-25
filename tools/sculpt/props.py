@@ -56,7 +56,7 @@ class LayerBuilder:
         return shape
 
     def disc(self, cx, cz, r, floor, height, theme, **rest):
-        return self.add({"type": "circle", "center_x": cx, "center_z": cz, "radius": r,
+        return self.add({"type": "ellipse", "center_x": cx, "center_z": cz, "radius": r,
                          "floor": floor, "height": height, "theme": theme, **rest})
 
     def rect(self, x0, z0, x1, z1, floor, height, theme, **rest):
@@ -76,8 +76,8 @@ class LayerBuilder:
 
 
 def ellipse(cx, cz, rx, rz, points=64, rotate=0.0, reverse=False):
-    """An ellipse as a polygon ring. The sketch has a circle primitive and no ellipse, so this is what an
-    ellipse is: the outline an author would place by hand, at whatever resolution the shape deserves."""
+    """An ellipse as a ring of points, for an outline built from more than one. A whole ellipse is the sketch's own
+    `ellipse` shape, with `radius`, `radius_z` and `turn`."""
     turn = math.radians(rotate)
     order = range(points - 1, -1, -1) if reverse else range(points)
     out = []

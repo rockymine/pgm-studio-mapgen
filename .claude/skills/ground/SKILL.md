@@ -45,9 +45,13 @@ from the modifiers and the paint.
 
 - Shapes: `add` or `subtract`, with `floor`, `height` (the column's thickness over `floor`, so the top block is at
   `floor + height - 1`), `theme`.
+- A shape's `type` is `rectangle` (`min_x`, `min_z`, `max_x`, `max_z`), `ellipse` (`center_x`, `center_z`, `radius`, and
+  for a longer one `radius_z` and `turn` in degrees), `polygon` (`vertices`, `controls` for curved edges) or `polyline`
+  (`vertices` and `radius`, its reach to each side). A field left out of these is refused; `radius_z`, `turn` and
+  `controls` may be.
 - **The taller add wins a column**, whatever the order. A cut needs `subtract` or an
   override add. A wall across a ramp is drawn in halves.
-- `points` on a `polygon` or `lasso` lays it as a mesh through `[x, z, height]` points, the height a thickness over
+- `points` on a `polygon` lays it as a mesh through `[x, z, height]` points, the height a thickness over
   `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`.
 - `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`, `drape`) stands it
   at its own height. Never state both.
