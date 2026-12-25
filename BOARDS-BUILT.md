@@ -1203,6 +1203,14 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-clampfire` | koth | Opus 5.6 | a brickworks on one landmass, mirrored: the middle point pays double and lies in the court of an oval ring kiln with a tunnel in its body and a firing floor on top to drop from, the western one lies in a blue clay pit under a quarry face, the eastern one beside a loading dock between beehive kilns. A timber incline leads one way from the kiln to the pit, a tunnel with golden apples lies under it, and a bell wall hides each spawn from the kiln. 25 props, none declined, 5.9 % unused. Complaints left: 13 of `ground joins without lip` and `flat joins land` (built walls and the quarry face) |
 
+## Cochineal (25 Dec), Opus 5.6
+
+**One team deathmatch board from the skill for its mode.** Its report is `reports/opus56-cochineal.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-cochineal` | tdm | Opus 5.6 | a walled dyers' quarter, half turned, 124 by 76: a sunken yard of dye vats with a domed well house in the middle, an arcade with a gallery on it along both sides, streets with a market, and roof terraces over all of it. Each team's score box lies at the end of a covered lane beside the enemy spawn. Emeralds on the terraces pay for a shop. 160 props, none declined, no unused ground. Complaints left: the bedrock of the score boxes, and `ground joins without lip` and `flat joins land` on house walls |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

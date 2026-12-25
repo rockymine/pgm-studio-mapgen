@@ -365,6 +365,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/tarn_fell_stages` | `tarn-fell` | `specs/tarn-fell` |
 | `other/vale` | `freeform/lib/examples/vale` | `freeform/lib/examples/vale` |
 | `other/wend_water_stages` | `wend-water` | `specs/wend-water` |
+| `tdm/cochineal` | `opus56-cochineal` | `specs/opus56-cochineal` |
 | `tdm/overgrowth` | `freeform/lib/boards/overgrowth` | `freeform/lib/boards/overgrowth` |
 | `tdm/penstock` | `freeform/lib/boards/penstock` | `freeform/lib/boards/penstock` |
 | `tdm/scarrow_butte` | `scarrow-butte` | `specs/scarrow-butte` |
