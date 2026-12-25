@@ -119,8 +119,8 @@ two valleys.
 **A canyon looks better with a lightly worn rim.** Cut one about 3 deep and a little wider first, then the deep one along
 the same line, with broad noise. To hold water, flood it to one height with a fluid prop of shape `basin` drawn loosely
 round it, rather than a row of puddles. Keep the ends of a flooded canyon closed with ground, because water at the void
-passes the checks and runs off once a block beside it changes. With no `bank` stated, the bed is a mix of three
-materials.
+passes the checks and runs off once a block beside it changes. With no `bank` stated, the bed keeps the ground, its
+grass aside.
 
 ```json
 {"id": "rim", "op": "canyon", "depth": 3, "bed": 0.6, "wall": 1.2,
