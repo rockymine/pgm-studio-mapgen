@@ -92,7 +92,8 @@ and leaves walls. A `road` modifier along the same line, straight or curved, low
 with banks.
 
 **Rock reads better when it stands on ground that already rolls.** Stacked flat shapes look like cylinders. A `butte`
-or spire wants more `jag`, a longer `talus` and a `noise` modifier over it, so its top is not flat.
+wants more `jag` and a longer `talus`, a `spire` more `jag` and its own `taper`. A `noise` modifier over either keeps
+its top from being flat.
 
 **Several mountains make a range.** Put them at different heights, offset and partly over each other, on one wide
 `mound`. A range suits the outer edge of a map. In the middle it wants a wide, open cave or tunnel through it that joins
@@ -100,7 +101,9 @@ two valleys.
 
 **A canyon looks better with a lightly worn rim.** Cut one about 3 deep and a little wider first, then the deep one along
 the same line, with broad noise. To hold water, flood it to one height with a fluid prop of shape `basin` drawn loosely
-round it, rather than a row of puddles.
+round it, rather than a row of puddles. Keep the ends of a flooded canyon closed with ground, because water at the void
+passes the checks and runs off once a block beside it changes. With no `bank` stated, the bed is a mix of three
+materials.
 
 ```json
 {"id": "rim", "op": "canyon", "depth": 3, "bed": 0.6, "wall": 1.2,
@@ -108,7 +111,7 @@ round it, rather than a row of puddles.
 {"id": "deep", "op": "canyon", "depth": 18, "bed": 0.4, "wall": 2.2,
  "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[14, -4], [34, 20], [54, 64]], "width": 23}]}}
 {"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "edge": 0, "fluid": "water", "shore": 0,
- "points": [[0, 0], [70, 0], [70, 60], [0, 60]]}
+ "bank": {"kind": "solid", "id": 13, "data": 0}, "points": [[0, 0], [70, 0], [70, 60], [0, 60]]}
 ```
 
 The first two are `modifiers`, the third a prop in `dressing.props`.
