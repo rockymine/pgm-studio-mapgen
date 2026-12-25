@@ -90,7 +90,7 @@ modifiers = [
      "top": GROUND + 2, "inner": 1, "outer": 1.5},
     {"id": "cottage-level", "op": "level", "mask": {"areas": [{"kind": "ellipse", "at": [-27, -78], "rx": 9, "rz": 8}]},
      "top": GROUND, "inner": 1, "outer": 1.6},
-    {"id": "hill-way", "op": "tunnel", "brush": "tube", "dress": False, "cover": 3,
+    {"id": "hill-way", "op": "tunnel", "brush": "tube", "dress": False, "cover": 3, "mouth": 4,
      "mask": {"areas": [{"kind": "line", "width": 5, "points": [[-27, -26], [-38, -45], [-33, -68]]}]}},
 ]
 

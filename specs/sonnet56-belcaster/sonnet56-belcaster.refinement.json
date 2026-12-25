@@ -321,6 +321,7 @@
    "brush": "tube",
    "dress": false,
    "cover": 3,
+   "mouth": 4,
    "mask": {
     "areas": [
      {
