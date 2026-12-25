@@ -10,6 +10,9 @@ layer of the same argument. These are the author's rules of play, which no endpo
 
 **Read the file of the mode you build**, then the ways into an objective below.
 
+**The things named here are examples.** A tree, a house, a boulder or any object can be cover or a way up. Take the
+idea of how the mode plays from them, and judge your board by it, beyond what a walk reads.
+
 | Mode | File | Players |
 |---|---|---|
 | destroy the monument, destroy the core | `destroy.md` | place and dig |
