@@ -22,6 +22,24 @@ from the modifiers and the paint.
 - **A hill at the board's edge may be placed over the void**: centre its mask outside the coast, and only its flank
   lands, which reads as a cliff. The mask must still cover some land.
 - No hill on the front line or before a wall, and no house inside a hill.
+- **Give the ground height lines, in broad terraces.** Changes of one block, on large treads, keep a lane runnable. A
+  lane may drop at its start and run flat, or drop at the front and rise toward the back.
+- **A flat ground with one modifier pulling on it or pushing into it reads as an accident.** Either the whole lane or
+  side has levels, or it stays flat.
+- **How flat depends on the mode.** Wool and conquest boards want flatter ground than destroy boards, with changes of
+  height a sprint takes in. A king of the hill board, and the ground round a monument, may be flat.
+- **Keep hills inside the landscape.** A hill that sticks up out of flat ground looks placed; one at the back of a
+  side may be steep, and the front takes a change of one or two blocks.
+- **Where players dig, keep bedrock close.** About 12 blocks down at most in front of a wool room, and about 10 at a
+  front line. More than 20 is a chore. This is for capture the wool, destroy the monument and destroy the core.
+
+## Digging depth
+
+- Depth is the surface height over bedrock. Lower the ground's `height` to shorten it.
+- A theme's `bedrock` keeps the look and shortens the dig: `{"relative": true, "value": 12}` leaves 12 painted
+  blocks under each surface and fills the rest with bedrock. A theme is per shape, so an area is its own shape.
+- `bedrock where allowed` and `bedrock hidden` complain about bedrock laid this way. Leave them and name them in the
+  run report.
 
 ## State it
 
