@@ -1,0 +1,141 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": -29.5,
+    "y": 17,
+    "z": 60.5
+   },
+   "yaw": -135,
+   "protection": [
+    {
+     "points": [
+      [
+       -35,
+       55
+      ],
+      [
+       -23,
+       55
+      ],
+      [
+       -23,
+       65
+      ],
+      [
+       -35,
+       65
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "north"
+    },
+    {
+     "edge": "east"
+    }
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "team": "red",
+   "name": "Red Flag",
+   "posts": [
+    {
+     "at": {
+      "x": 15.5,
+      "y": 16,
+      "z": 37.5
+     },
+     "yaw": 90
+    }
+   ],
+   "capture": "anytime"
+  }
+ ],
+ "build": {
+  "mode": "never"
+ },
+ "spawners": [
+  {
+   "id": "temple-apple",
+   "at": {
+    "x": 0,
+    "y": 14,
+    "z": 0
+   },
+   "reach": 6,
+   "protect": 0,
+   "delay": "45s",
+   "maxEntities": 1,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ],
+   "pad": "sea lantern"
+  }
+ ],
+ "scoreLimit": 5,
+ "timeLimit": {
+  "duration": "12m"
+ },
+ "observer": {
+  "point": {
+   "x": 22,
+   "y": 30,
+   "z": 58
+  },
+  "yaw": 159,
+  "signHolders": [
+   {
+    "point": {
+     "x": 22,
+     "y": 31,
+     "z": 55
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 22,
+     "y": 31,
+     "z": 61
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "meta": {
+  "name": "Hypocaust",
+  "created": "2026-12-25",
+  "authors": [
+   {
+    "name": "Opus 5.6"
+   }
+  ]
+ }
+}
