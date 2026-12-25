@@ -46,7 +46,19 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 - Intent: `spawns` (`point`, `yaw`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`, `doors`, `house`),
   `observer`.
-- The observer takes `point` and `yaw`. No field takes its default platform away, so `observer decorated` stays.
+- The observer takes `point` and `yaw`. Stating nothing more lays a stone platform with the signs, which
+  `observer decorated` reports.
+- To build the observer spawn, state `observer.signHolders`: a list of `{point, facing}`. The platform is gone then,
+  and the pad lies at exactly `point.y`. An empty list lays the pad alone.
+- A holder's `point` is the corner between its two blocks and its two signs, `y` one over the floor. Behind a pad at
+  0, 28, 0 the default is `{"point": {"x": 0, "y": 29, "z": -2}, "facing": "south"}`.
+- The floor is yours: an object as a `recipe` at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
+  on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once.
+- Draw the floor whole: the pad takes the place of the four blocks it lies on.
+- Take one of two ways. On an island players reach, lay only the pad and the holders on its ground. Otherwise build a
+  structure of its own above or beside the map; out of reach it need not match its image.
+- On ground players reach, `observer floats` reports it and the ground still matches its image. Over the board a stand
+  needs two holders or more.
 - A door's `edge` is `north`, `south`, `west` or `east`.
 - `PUT …/intent/pieces/{id}/doors` and `/house`. A spawn with no stated door gets one on its facing wall.
 - A room's building defaults to its region inset one block; `house` separates building and protection area.
