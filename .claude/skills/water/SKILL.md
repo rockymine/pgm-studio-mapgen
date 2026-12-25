@@ -29,7 +29,8 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
   `shoreWander`, `bank`.
 - A level above the surrounding ground floods out to where it still holds; a level under the bed fills nothing.
 - Name a `layer` or a bridge over the channel is bitten through.
-- A modifier `river` or `lake` carves and fills with `water`, `bank`, `level`, `shore`, `bed_material`.
+- A modifier `river` carves and fills with `water`, `bank` and `bed_material`; `coast` floods a sea at a `level`.
+- A lake is a hollow with water in it: a `crater` modifier and a `basin` over it.
 - A water lane: `waterLanes` in the intent.
 - **State a bridge as a recipe labelled `object`; its piers may stand in the water or lava.** State the course
   its `y` 0 lies on (`"height": {"at": y}`), so the deck meets the banks, and draw the piers down to the bed or deeper:
