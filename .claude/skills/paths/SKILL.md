@@ -23,6 +23,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **Run the line of a road onto the place itself.** A road repaints ground and other roads only, so it paves up
   to a pad, a room floor, a house, a boulder or an object and leaves it whole. A recipe labelled `object`
   is a place at its part named `door`.
+- **A road to a room without a building ends at the edge of its protection.** It may also run on to the pad.
 - **A road ends at an object by reaching the blocks of its `door` part.** The part stands on the ground, since a recipe
   replaces no ground: paving stated as the door is dropped.
 - A road that claims ground also stays 3 blocks from the object's lowest course (`prop back from road`). Let the `door`
