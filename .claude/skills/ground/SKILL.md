@@ -91,6 +91,12 @@ and leaves walls. A `road` modifier along the same line, straight or curved, low
 `shoulder: 0` a wall stays, which can become a retaining wall in its own material. A polyline with sides lays a road
 with banks.
 
+**A road's end can start high.** It takes the height of the land before shapes at a fixed height are set, so a line starting on a
+low landing cut into high land starts high.
+
+**The studio complains about a stair walled in by the land.** `stair cut into the land` speaks where natural ground
+stands 4 or more over both sides of a climbing shape whose floor does not wear that ground. It never refuses.
+
 **Rock reads better when it stands on ground that already rolls.** Stacked flat shapes look like cylinders. A `butte`
 wants more `jag` and a longer `talus`, a `spire` more `jag` and its own `taper`. A `noise` modifier over either keeps
 its top from being flat.
