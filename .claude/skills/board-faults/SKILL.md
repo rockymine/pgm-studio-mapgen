@@ -36,6 +36,9 @@ A piece is written `kind:unit#image`:
 
 - `tools/drive.py --wrong <slug> piece=<id>`, or `piece=<id>` on `GET …/findings`, `/preflight` and `/criteria`. Take the
   id as `column` prints it (`house:kiosk#0`), or the author's own (`kiosk`) for every image.
+- **A rule with nothing to judge on a board has not been passed.** `GET …/criteria` marks it `nothingToJudge` where the map
+  holds nothing for it, as snow height without snow, or where the built map is never asked it, as a rule of a stated or composed layout. With `?met=1` a met rule gives the number read and its limit, or `None found` where
+  nothing breaks it.
 - `tools/drive.py --wrong <slug> at=x,z` gives what names a block in that column, and what is about a piece or a zone
   covering it. Add `verdict=refusal` to see first what stops the map.
 - `/findings` reads the flat drawing and builds nothing. Once the ground is made, take a walk's number from `/preflight`:
