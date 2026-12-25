@@ -97,6 +97,17 @@ low landing cut into high land starts high.
 **The studio complains about a stair walled in by the land.** `stair cut into the land` speaks where natural ground
 stands 4 or more over both sides of a climbing shape whose floor does not wear that ground. It never refuses.
 
+**Which fix suits depends on where the way leads.** The straight cut shows the layers of the ground. A way that leads
+underground wants a retaining wall in its own material, as a shape beside it, which makes the transition clear.
+
+**A retaining wall is three thin shapes.** For ground at height 20 and a stair 4 wide, lay a rectangle one block thick
+along each side, `height: 21`, and one over the entrance, `floor: 16`, `height: 5`, over a floor at height 12, which leaves the way 4 high. Give them
+the material of the rooms below. Level with the ground works too.
+
+A way to a lower part of the map can have the land eased down with a `road` modifier, and a `canyon` suits a gully.
+Layers that show at the edge or front of the map, against the void, are normal. A wall only painted onto the face
+keeps grass on top, so the complaint may still stand there.
+
 **Rock reads better when it stands on ground that already rolls.** Stacked flat shapes look like cylinders. A `butte`
 wants more `jag` and a longer `talus`, a `spire` more `jag` and its own `taper`. A `noise` modifier over either keeps
 its top from being flat.
