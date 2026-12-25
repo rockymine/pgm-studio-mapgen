@@ -57,7 +57,8 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 
 ## Routes
 
-`GET …/goals` (how each is found from the spawns), `GET …/walk`, `GET …/preflight`, `GET …/criteria`.
+`GET …/goals` (how each is found from the spawns, control points and flags among them), `GET …/walk`, `GET …/preflight`,
+`GET …/criteria`. No check judges a control point or flag, so report every team's walk to each.
 
 ## Checks
 
