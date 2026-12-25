@@ -34,8 +34,15 @@ own. One square platform per side makes boards look alike.
 
 - **Every place has a reason.** A player goes there, or it frames the board.
 - **Cut what has no reason.** If nothing changes without a large area, remove it and move its land to the front.
-- **State the places before building**, with `PUT /map/{slug}/places`. A place has a shape (point, rectangle,
-  polygon, polyline) and a kind (`road`, `crest`, `path`, `flat`, `room`, `hall`, `lane`, `stair`), or none for a mark.
+- **State the places before building**, with `PUT /map/{slug}/places`. A place has an `outline`, stated with the words
+  of a ground shape (see `ground`), and a kind (`road`, `crest`, `path`, `flat`, `room`, `hall`, `lane`, `stair`), or none
+  for a mark. A single spot is a `point` with its `reach` in blocks:
+
+```json
+{"id": "tower", "name": "Tower", "outline": {"type": "point", "vertices": [[12, 30]]}, "reach": 2}
+{"id": "track", "name": "Hill track", "kind": "road", "outline": {"type": "polyline", "vertices": [[0, 0, 12], [20, 5, 14]], "radius": 2}}
+```
+
 - **Use the places as the markers for scenery.** A search for free ground answers where a prop may stand, and
   props planted on its answers look random. Spawns and wool rooms become places only when you add one that `holds` them.
 - **Read the places from above**, over a top-down, before the terraform goes on.
