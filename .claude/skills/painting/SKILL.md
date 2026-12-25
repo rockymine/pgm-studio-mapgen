@@ -19,7 +19,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   where thickness is a span of degrees: grass over dirt, then dirt, then rock.
 - **A theme can also key on height.** A `banded` material on the `height` axis inside `surface` lays sand low and turf
   above, each band with its own slope bands inside.
-- **Read `GET …/incline?format=text` first**, then tune where the bands cut. Grass usually ends too early; try 30 degrees. Where a fluid or a later piece cut the ground, this reads the ground left, which is another angle than the band was picked by.
+- **Read `GET …/incline?format=text` first**, then tune where the bands cut. Grass usually ends too early; try 30 degrees.
 - **Grass lies on dirt, never straight on stone.** At least one layer of dirt and at most three. Give the surface a depth of 3 and make its grass a `depth` stack of one grass over two dirt, or a
   cut edge shows rock straight under the turf.
 - **Two or three themes make a map.** A theme is a place (the moor, the works, the shore), never one per shape.

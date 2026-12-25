@@ -96,9 +96,9 @@ Reach for a row before writing anything that computes an answer.
 
 `transect`, `stroke` and `walk` give where a player's feet are, one block over the top block `column` prints.
 
-**`section`, `heightmap`, `slopes`, `incline` and `transect` read the ground that is left when the build ends.** A
+**`section`, `heightmap`, `slopes` and `transect` read the ground that is left when the build ends.** A
 fluid is looked through to its bed, so a lava basin reads as a basin, and ground a later piece cut away reads lower.
-`artefacts` keeps the drawn ground, so judge the shape you drew there.
+`incline` and `artefacts` keep the drawn ground, so judge the shape you drew there.
 
 **A thing that fills the ground's place keeps the drawn course in those reads, with no mark.** A wall, a house or a
 boulder sunk into a slope does not read as a pit. `column` names the blocks there, and `section` prints them as the
@@ -106,6 +106,7 @@ piece that laid them.
 
 **A transect follows the player.** It climbs onto a deck at most two blocks up and passes under one higher. A station
 that says `under` and a piece has that piece hanging over it.
+
 `GET /map/{slug}/state` answers what a map holds and which moves are open, and
 `POST /map/{slug}/changes/{number}/restore` puts an earlier change back.
 
