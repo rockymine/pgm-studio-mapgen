@@ -1,6 +1,5 @@
 """The words a board is stated in: `GET /api/kit.py`, which the studio writes from its own schema — a constructor per
-shape a route takes, `library()` and `use()` for a name, and `Studio` for every route
-(`pgm-studio/docs/architecture.md`). A build-spec takes it from here:
+shape a route takes, `library()` and `use()` for a name, and `Studio` for every route. A build-spec takes it from here:
 
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from studio_kit import kit

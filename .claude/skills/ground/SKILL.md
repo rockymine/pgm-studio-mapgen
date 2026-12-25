@@ -89,6 +89,11 @@ from the modifiers and the paint.
 - Two layers may share one course and no more. Reads past the rasterizer take the top surface.
 - Overlap a ramp and a slab by one column and it arrives.
 
+## Floating ground
+
+A layer stating `underside` hangs rock under itself: `edge` blocks thick at the rim (unstated 4), `taper` more for each
+block inward, `rough` noise, and `sheer` shape ids whose sides drop steeply.
+
 ## Routes
 
 `PUT /map/{slug}/source` (the whole map), `…/sketch/layers`, `…/sketch/relief`, `…/sketch/modifiers/changes`,

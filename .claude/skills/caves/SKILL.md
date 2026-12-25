@@ -23,6 +23,17 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - **Symmetry holds.** A cave on one side stands on every image.
 - A goal or spawn inside a cave names its `layer`.
 
+## A built underground
+
+**A polygon with `operation: enclose` is the floor of an underground hall**: the build derives the air, a void round it,
+a bedrock ring and one flat roof. State its `floor` and `height`, `clearance` (roof, unstated 13; 3 to 12 for a lower
+room), `cover` (1 or 2 deep) and `entries`, each on an edge along x or z with a `width`, and a `rise` of up to 7 for a
+flight out.
+
+`no_void`, `added_void`, `openings` and `cores` shape what the floor cannot. Polygons whose floors touch
+form one hall, and a piece inside names the layer `enclosure <id>`. It reads as straight corridors and bunkers, where
+a modifier gives a natural cave.
+
 ## Carved or drawn
 
 **Only a drawn cave can be planted.** A `chamber` or `tunnel` is cut after the paint and has no layer, so it takes no

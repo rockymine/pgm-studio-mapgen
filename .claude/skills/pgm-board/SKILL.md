@@ -18,7 +18,9 @@ judgement; the API gives the contract.
 | `map-idea` | what the board is, places, how things read together |
 | `ground`, `painting`, `paths`, `water`, `ground-cover` | the land and its surface |
 | `trees`, `boulders`, `houses`, `made-things`, `caves` | what stands on it and under it |
+| `game-modes` | how each mode is played and what it asks of the ground |
 | `spawns-and-rooms`, `goals`, `walls-and-crossings` | how it is played |
+| `library`, `shops` | naming a stored style; selling things |
 | `composed-boards` | starting from a library board |
 | `board-faults` | finding the cause of a finding, a refusal or a place that looks wrong |
 | `authoring-run` | what a run delivers |
@@ -91,6 +93,10 @@ Reach for a row before writing anything that computes an answer.
 | What does this refusal mean? | `GET /api/rules?rule=<name>` | inferring from the sentence |
 | Is there a **number** for this, and what is the limit? | `GET /api/rules?format=text`, every criterion with its limit | reading the rule prose, which states the mechanism and not the limit |
 | How do I lay ground from **places**, flats, roads with banks, crests, a tilted flat, a lofted mound? | an approved places document plus `<base>.takeover.json`: `tools/drive.py` takes each place over as a shape (`POST …/places/{id}/shape`) and makes the edits after it (`sides`, `anchor_heights`, `frames`, vertices, bends); `tools/README.md`, *Ground laid from the places* | a level shape of your own at the place's height, which is the place restated, or the places document alone, which lays nothing |
+
+`transect`, `stroke` and `walk` give where a player's feet are, one block over the top block `column` prints.
+`GET /map/{slug}/state` answers what a map holds and which moves are open, and
+`POST /map/{slug}/changes/{number}/restore` puts an earlier change back.
 
 A world that is not a stored map (a community map, a hand-finished world) is read with `tools/anvil.py`, `probe.py`,
 `trees.py`, `lift.py` and `world-diff.py`.
