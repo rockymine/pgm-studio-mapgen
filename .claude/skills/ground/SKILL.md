@@ -132,7 +132,7 @@ grass aside.
 {"id": "deep", "op": "canyon", "depth": 18, "bed": 0.4, "wall": 2.2,
  "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[14, -4], [34, 20], [54, 64]], "width": 23}]}}
 {"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "edge": 0, "fluid": "water", "shore": 0,
- "bank": {"kind": "solid", "id": 13, "data": 0}, "points": [[0, 0], [70, 0], [70, 60], [0, 60]]}
+ "bank": {"kind": "solid", "id": 13, "data": 0}, "outline": {"type": "rectangle", "min_x": 0, "min_z": 0, "max_x": 70, "max_z": 60}}
 ```
 
 The first two are `modifiers`, the third a prop in `dressing.props`.
