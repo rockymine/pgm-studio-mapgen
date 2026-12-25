@@ -86,8 +86,8 @@ An object that stands on one side alone states `mirrors: false`.
   seats take its corners.
 - **Chests and monuments keep their blocks.** They cut into a wall that is not square. State `house.chests` and `house.monuments`
   on free cells inside, or `monuments[].location`.
-- **Leave the opening on the side of the stated door.** On another side a spawn is complained about, and a wool room is not. An object with
-  no way in refuses the export.
+- **State the room's door and leave the object open there.** More openings on other sides are fine and draw no complaint. A spawn that faces
+  away from its only way out does, and an object with no way in refuses the export.
 - **Bring no floor.** A recipe replaces no ground, so the ground stays the floor and the pad lies in it.
 - **Keep it inside the protection.** Nothing complains where it reaches past, and players can break what stands outside. In a wool
   room attackers break planks, stained clay, stained glass and cobweb, as in any wool room.
