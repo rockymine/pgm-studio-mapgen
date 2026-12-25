@@ -1,0 +1,269 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": -51,
+    "y": 14,
+    "z": 20
+   },
+   "yaw": -90,
+   "protection": [
+    {
+     "points": [
+      [
+       -56,
+       13
+      ],
+      [
+       -45,
+       13
+      ],
+      [
+       -45,
+       26
+      ],
+      [
+       -56,
+       26
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -55,
+        14
+       ],
+       [
+        -48,
+        24
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "scoreBoxes": [
+  {
+   "team": "blue",
+   "door": "east",
+   "points": 3,
+   "box": {
+    "minX": -55,
+    "maxX": -53,
+    "minY": 14,
+    "maxY": 17,
+    "minZ": -30,
+    "maxZ": -27
+   }
+  }
+ ],
+ "killPoints": 1,
+ "build": {
+  "mode": "never"
+ },
+ "spawners": [
+  {
+   "id": "well-apple",
+   "at": {
+    "x": 0,
+    "y": 8,
+    "z": 0
+   },
+   "reach": 5,
+   "protect": 0,
+   "delay": "40s",
+   "maxEntities": 1,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ],
+   "pad": "sea lantern"
+  },
+  {
+   "id": "west-terrace-emerald",
+   "at": {
+    "x": -30,
+    "y": 19,
+    "z": -14
+   },
+   "reach": 5,
+   "protect": 0,
+   "delay": "12s",
+   "maxEntities": 4,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ],
+   "pad": "emerald block"
+  },
+  {
+   "id": "east-terrace-emerald",
+   "at": {
+    "x": 30,
+    "y": 19,
+    "z": 14
+   },
+   "reach": 5,
+   "protect": 0,
+   "delay": "12s",
+   "maxEntities": 4,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ],
+   "pad": "emerald block"
+  }
+ ],
+ "shops": [
+  {
+   "id": "outfitter",
+   "name": "Outfitter",
+   "keeper": {
+    "name": "Outfitter",
+    "mob": "Villager"
+   },
+   "categories": [
+    {
+     "id": "arms",
+     "material": "iron sword",
+     "name": "Arms",
+     "items": [
+      {
+       "material": "golden apple",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 2,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron helmet",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 3,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron boots",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 3,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron leggings",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 5,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron chestplate",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 6,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "diamond sword",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 8,
+         "currency": "emerald"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "timeLimit": {
+  "duration": "10m"
+ },
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 33,
+   "z": -53
+  },
+  "yaw": 0,
+  "signHolders": [
+   {
+    "point": {
+     "x": -3,
+     "y": 34,
+     "z": -53
+    },
+    "facing": "east"
+   },
+   {
+    "point": {
+     "x": 3,
+     "y": 34,
+     "z": -53
+    },
+    "facing": "west"
+   }
+  ]
+ },
+ "meta": {
+  "name": "Cochineal",
+  "created": "2026-12-25",
+  "authors": [
+   {
+    "name": "Opus 5.6"
+   }
+  ]
+ }
+}

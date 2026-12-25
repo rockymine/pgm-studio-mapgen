@@ -1,0 +1,126 @@
+<map proto="1.5.1">
+    <name>Cochineal</name>
+    <version>1.0</version>
+    <gamemode>tdm</gamemode>
+    <gamemode>scorebox</gamemode>
+    <objective>Reach your score box and get the most kills!</objective>
+    <created>2026-12-25</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>Opus 5.6</author>
+    </authors>
+    <teams>
+        <team id="red-team" color="red" max="12">Red</team>
+        <team id="blue-team" color="blue" max="12">Blue</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="-90" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="90" region="blue-spawn-point"/>
+    </spawns>
+    <portals>
+        <portal yaw="@90" region="blue-1-score-box" destination="blue-spawn-point" filter="blue-team"/>
+        <portal yaw="@-90" region="red-2-score-box" destination="red-spawn-point" filter="red-team"/>
+    </portals>
+    <score>
+        <kills>1</kills>
+        <box points="3" region="blue-1-score-box" filter="blue-team"/>
+        <box points="3" region="red-2-score-box" filter="red-team"/>
+    </score>
+    <time>10m</time>
+    <shops>
+        <shop id="outfitter" name="Outfitter">
+            <category id="arms" material="iron sword" name="Arms">
+                <item material="golden apple" price="2" currency="emerald"/>
+                <item material="iron helmet" price="3" currency="emerald"/>
+                <item material="iron boots" price="3" currency="emerald"/>
+                <item material="iron leggings" price="5" currency="emerald"/>
+                <item material="iron chestplate" price="6" currency="emerald"/>
+                <item material="diamond sword" price="8" currency="emerald"/>
+            </category>
+        </shop>
+    </shops>
+    <shopkeepers>
+        <shopkeeper shop="outfitter" name="Outfitter" mob="Villager" yaw="0">-50.5,14,18.5</shopkeeper>
+        <shopkeeper shop="outfitter" name="Outfitter" mob="Villager" yaw="180">51.5,14,-17.5</shopkeeper>
+    </shopkeepers>
+    <regions>
+        <point id="blue-spawn-point">51,14,-20</point>
+        <point id="red-spawn-point">-51,14,20</point>
+        <point id="observer-spawn">0,34,-53</point>
+        <point id="east-terrace-emerald-drop">30,19,14</point>
+        <point id="west-terrace-emerald-drop">-30,19,-14</point>
+        <point id="well-apple-drop">0,8,0</point>
+        <cylinder id="east-terrace-emerald-reach" base="30,19,14" radius="5" height="3"/>
+        <cylinder id="west-terrace-emerald-reach" base="-30,19,-14" radius="5" height="3"/>
+        <cylinder id="well-apple-reach" base="0,8,0" radius="5" height="3"/>
+        <rectangle id="blue-spawn" min="45,-26" max="56,-13"/>
+        <rectangle id="red-spawn" min="-56,13" max="-45,26"/>
+        <cuboid id="red-2-score-box" min="53,14,27" max="55,17,30"/>
+        <cuboid id="blue-1-score-box" min="-55,14,-30" max="-53,17,-27"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+        </union>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <spawners>
+        <spawner spawn-region="well-apple-drop" player-region="well-apple-reach" delay="40s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="west-terrace-emerald-drop" player-region="west-terrace-emerald-reach" delay="12s" max-entities="4">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="east-terrace-emerald-drop" player-region="east-terrace-emerald-reach" delay="12s" max-entities="4">
+            <item material="emerald"/>
+        </spawner>
+    </spawners>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>34</maxbuildheight>
+</map>
