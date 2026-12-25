@@ -31,9 +31,9 @@ heights and a little `undulation`. Wider also means higher, so keep it under abo
 
 ```json
 {"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "weave": 1.5, "undulation": 2,
- "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "width": 6}]}}
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "radius": 3}]}}
 {"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "weave": 1.5, "undulation": 1.5,
- "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "width": 8}]}}
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "radius": 4}]}}
 ```
 
 **Look at the mold after carving.** `GET …/render/xray?mold=all` draws only the blocks the carves took away, `upside=true`
