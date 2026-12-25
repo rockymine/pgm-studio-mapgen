@@ -23,16 +23,16 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - **Symmetry holds.** A cave on one side stands on every image.
 - A goal or spawn inside a cave names its `layer`.
 
-**A hall in the side of a mountain reads well with a tunnel as its entrance.** A `tunnel` is cut open to the sky at both
-ends, even where it ends inside a hall, and `mouth: 0` keeps the mountain whole.
+**A hall in the side of a mountain reads well with a tunnel as its entrance.** A `tunnel` opens to the sky only where its
+roof is thinner than `cover`, so one that ends inside a hall keeps the mountain whole. State `mouth` to open its ends.
 
 **A `chamber` has a flat floor.** A more natural hall is a wide tunnel with the `boulder` brush, points at different
 heights and a little `undulation`. Wider also means higher, so keep it under about 9 wide where the roof is thin.
 
 ```json
-{"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "mouth": 0, "weave": 1.5, "undulation": 2,
+{"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "weave": 1.5, "undulation": 2,
  "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "width": 6}]}}
-{"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "mouth": 0, "weave": 1.5, "undulation": 1.5,
+{"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "weave": 1.5, "undulation": 1.5,
  "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "width": 8}]}}
 ```
 
