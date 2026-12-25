@@ -21,6 +21,7 @@ held point turns neutral before it turns to the other team.
 - **The ground is built**: plazas, yards, decks, walls. A raised middle also shoots into both spawns: lower it, or put
   a wall, a roof or a bend between.
 - **No dead ground.** Each part is another way to a point: stairs, tunnels five or six wide, bridges, a one-way drop.
+- A one-way way in counts here too: a drop onto the point from a longer way round, with the way out past the holders.
 - Strewn boulders are not cover.
 - A point is often in a corner or walled on two sides. It may be underground, or one point over another.
 - Conquest boards want flatter ground, which a player sprints over without stopping.

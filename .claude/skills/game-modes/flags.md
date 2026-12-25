@@ -23,3 +23,5 @@ lead of 2.
   with a ledge round it, reached from the floor or jumped to from the ledge.
 - **Keep the ground short.** The mode is running there and back.
 - **Give a sneaky route**, one that is not seen at once.
+- **Make leaving harder than entering.** For example, a flat way runs close to the defenders' spawn, and an easier one
+  goes round behind it and ends in a drop onto the flag. The carrier cannot climb back, so escapes past the spawn.

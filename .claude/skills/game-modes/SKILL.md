@@ -24,7 +24,8 @@ layer of the same argument. These are the author's rules of play, which no endpo
 hands a few blocks at most, such as leaves; they can be broken and the map cannot.
 
 - State no build zone across a void.
-- **A one-way route is taken in one direction**: a drop, or a tunnel that only leads in. This suits hills and flags.
+- **A one-way route is taken in one direction**: a drop, or a tunnel that only leads in. This suits hills and flags: give two ways in, one
+  of them one-way, and the other the way back out.
 - **A height has a use**: a deck to jump from, a ramp, a stair. A stair of whole blocks is slower than one of stair
   blocks.
 - Get up by a ladder, a stair or a ramp.
