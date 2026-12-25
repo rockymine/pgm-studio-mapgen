@@ -37,8 +37,8 @@ A corridor is a place a defender stands.
 
 ## Checks
 
-`team gap width`, `zone touches a spawn`, `gap between coast and zone`, `crossing without a zone`,
-`zone short of the front`, `zone over void`, `zone reachable`, `zone off spawn rooms`, `middle zone off wool rooms`, `front is crossed`,
+`team gap width`, `zone touches a spawn`, `no void slit`, `straight front covered`,
+`zone over void`, `zone reachable`, `zone off spawn rooms`, `middle zone off wool rooms`, `front is crossed`,
 `wall not rounded`, `wall apart from wool room`, `wall back from wool room`, `wall without a wool`,
 `wall has air over`, `wool neck contrast`, `enclosure void open`, `enclosure in bedrock`, `enclosure holds objective`,
 `corridor width`, `void hop`, `lane width`, `front line width`, `dead ground`.
