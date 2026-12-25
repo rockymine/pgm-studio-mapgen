@@ -198,6 +198,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/hollow_crown` | `haiku-r5-hollow-crown` | `specs/archive/haiku-r5-hollow-crown` |
 | `dtcm/hollow_mesa` | `freeform/lib/boards/hollow-mesa` | `freeform/lib/boards/hollow-mesa` |
 | `dtcm/hollowcrown` | `freeform/lib/boards/hollowcrown` | `freeform/lib/boards/hollowcrown` |
+| `dtcm/hollowlight` | `opus56-hollowlight` | `specs/opus56-hollowlight` |
 | `dtcm/hollowmere` | `hollowmere` | — |
 | `dtcm/hollowstack` | `freeform/lib/boards/hollowstack` | `freeform/lib/boards/hollowstack` |
 | `dtcm/interchange` | `opus5-interchange` | `specs/archive/opus5-interchange` |

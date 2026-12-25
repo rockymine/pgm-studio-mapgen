@@ -1,0 +1,136 @@
+{
+ "meta": {
+  "name": "Hollowlight",
+  "created": "2026-12-25",
+  "authors": [
+   "Opus 5.6"
+  ]
+ },
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  },
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  }
+ ],
+ "maxPlayers": 20,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 13,
+    "z": 86
+   },
+   "yaw": 180,
+   "layer": "cave",
+   "protection": [
+    {
+     "points": [
+      [
+       -10,
+       75
+      ],
+      [
+       10,
+       75
+      ],
+      [
+       10,
+       96
+      ],
+      [
+       -10,
+       96
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "north"
+    },
+    {
+     "edge": "west"
+    },
+    {
+     "edge": "east"
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "id": "bloom",
+   "owner": "red",
+   "name": "Monument",
+   "style": "cube-3",
+   "materials": "emerald block",
+   "float": 4,
+   "anchor": {
+    "x": -22,
+    "z": 51
+   },
+   "layer": "cave"
+  }
+ ],
+ "cores": [
+  {
+   "id": "reactor",
+   "owner": "red",
+   "lava": 3,
+   "lavaHeight": 3,
+   "float": 6,
+   "leak": 5,
+   "anchor": {
+    "x": 27,
+    "z": 49
+   },
+   "layer": "cave"
+  }
+ ],
+ "build": {
+  "maxHeight": 35,
+  "areas": [
+   {
+    "id": "rift",
+    "points": [
+     [
+      -43,
+      -19
+     ],
+     [
+      45,
+      -19
+     ],
+     [
+      45,
+      19
+     ],
+     [
+      -43,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 66,
+   "z": 0
+  },
+  "yaw": 180
+ }
+}
