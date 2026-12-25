@@ -16,8 +16,8 @@ description: Scatter grass, ferns and flowers, and lay snow. Load for flora and 
 
 ## State it
 
-- A `flora` prop: `points`, `spec` (`coverage`, `scale`, `octaves`, `fernShare`, `flowerShare`, `flowerScale`,
-  `tallShare`, `deadBushShare`, `cactusShare`, `lilyShare`, `mushroomShare`, `cropShare`, `crops`, `ripeness`).
+- A `flora` prop: `outline` (a `rectangle`, `polygon`, `ellipse` or `point`, with the fields a shape has),
+  `spec` (`coverage`, `scale`, `octaves`, `fernShare`, `flowerShare`, `flowerScale`, `tallShare`, `deadBushShare`, `cactusShare`, `lilyShare`, `mushroomShare`, `cropShare`, `crops`, `ripeness`).
 - Snow: the theme's `snow` with `above`, `depth`, `reach`.
 
 ## Routes

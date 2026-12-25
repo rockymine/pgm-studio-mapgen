@@ -72,7 +72,8 @@ What each key states:
   shapePropsById  {"s3": {...}}
   editShapes      {"garth-14": [{"after": 1, "x": 92, "z": -70}, {"index": 4, "x": 80, "z": -60},
                   {"remove": 7}, {"pulls": {"0": [[0.5, 2]]}}]}  every outline carrying the id -- a
-                  shape's vertices, a stroke's, fluid's or flora's points --
+                  shape's vertices, a stroke's or channel's points, the vertices of a flora's, pool's
+                  or basin's outline --
                   reshaped one point at a time, in order, before any bend. `after` inserts a point on that
                   edge (at its midpoint when no x/z is stated), `index` moves the point there, `remove`
                   drops it, `pulls` moves points a fraction along an edge in or out; every other point stays

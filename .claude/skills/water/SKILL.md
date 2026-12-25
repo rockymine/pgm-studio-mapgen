@@ -25,8 +25,11 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - **A fluid lays no bed or beach of its own.** The ground keeps what its theme laid, and grass under water takes the
   block beneath it. Paint the bed and shore with one or two materials, by a paint rule whose `near` names the fluid
   (`painting`).
-- A `fluid` prop: `fluid`, `shape`, `points`, `radius`, `depth`, `level`, `form`, `ends`, `edge`, `shore`,
-  `shoreWander`, `bank`.
+- A `channel` is drawn along `points`. A `pool` and a `basin` lie in an `outline`: a `rectangle`, a `polygon` or an
+  `ellipse`, with the fields a shape has, so a round pond is
+  `"outline": {"type": "ellipse", "center_x": 6, "center_z": 5, "radius": 7}`.
+- A `fluid` prop: `fluid`, `shape`, `points` or `outline`, `radius`, `depth`, `level`, `form`, `ends`, `edge`,
+  `shore`, `shoreWander`, `bank`.
 - A level above the surrounding ground floods out to where it still holds; a level under the bed fills nothing.
 - Name a `layer` or a bridge over the channel is bitten through.
 - A modifier `river` carves and fills with `water`, `bank` and `bed_material`; `coast` floods a sea at a `level`.
