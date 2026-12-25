@@ -109,7 +109,7 @@ short readings above, and writes the whole report to `out/reports/<slug>.txt`, w
 studio draws it again from any change.
 
 **The report opens on the three numbers a board is wrong or right by.** How much of the ground steps further
-than a player walks, how many props the document names and the world does not hold, and the worst step on
+than a player walks, how many props the document names and the world does not hold, and the greatest height difference on
 any route from a spawn to a goal, with the route it is on. Each is the number its reading carries.
 
 **A reading is read on its own by its name or its route.** Every one opens with `== <name>   (<route>)`, so
@@ -121,7 +121,7 @@ asks for it alone, off the board as it stands now.
 | `findings` · `declines` · `preflight` | everything wrong with the stored map, what the dressing declined, and the export's own verdict asked before the export — its log ends `Export is open.` or `Export is blocked, refused by …` with the names of the rules |
 | `coverage` | the reached, decorated and dead shares and every dead patch with its coordinates — the only read that asks whether any journey **goes** somewhere, where every gate asks whether it can |
 | `heightmap` | the ground's height band above the board's lowest surface, one character per `every` blocks, with the houses, the fluids, the spawn points and the goals overprinted |
-| `slopes` | where the ground steps — `.` walked, `:` a block to scramble, `#` a barrier — and the barrier runs named as faces, largest first. A cliff reads as a line of `#`, a ramp as a band of `.` through it |
+| `slopes` | where the ground changes height: `.` walk, `:` climb 1 block, `#` climb 2 or more, and the `#` runs named as climb runs, largest first. A cliff reads as a line of `#`, a ramp as a band of `.` through it |
 | `reach` | the standing ground a player reaches on foot, with blocks (and how few) or not at all, and why |
 | `section along x at z N` · `section along z at x N` | the two cuts through the middle of the board as characters — `#` ground, `L` a storey over it, `~` liquid, `I`/`T` a tree, `H` a house, `M` a schematic, `S`/`!`/`W` a spawn, a goal, a wool — with a y axis and a ruler |
 | `transect <thing> along x` · `along z` | through every spawn, goal, house, fluid, boulder and thing, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the step from the station before, and what stands within two cells |
