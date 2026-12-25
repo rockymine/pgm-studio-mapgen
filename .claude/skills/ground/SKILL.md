@@ -62,11 +62,13 @@ from the modifiers and the paint.
 - Modifiers: `modifiers[]` in list order, each with a `mask`. `op` includes `mound`, `crater`, `level`, `noise`,
   `ridge`, `butte`, `scarp`, `canyon`, `road`, `coast` and more; `GET /api/openapi/v1.json` has their numbers.
   `off: true` disables one and keeps its numbers. Masks are mirrored unless `mask.mirror` is false.
+- An area of a mask is a `rectangle`, `polygon`, `ellipse` or `polyline` with the fields a shape has, or
+  `{"type": "board"}` for the whole map. A `polyline`'s `radius` is half the width of a road, a river or a tunnel.
 - **Each op reads its own numbers, and another's comes back as `field not read`.** A `crater` reads `floor`, `flat`, `slope` and
   `melt`, a `canyon` `depth`, `bed`, `wall` and `ledges`, a `level` `top`, `inner` and `outer`, a `mound` `rise` and
   `power`, a `ridge` `rise` and `wander`.
-- **A `level`'s `inner` and `outer` count in units of its mask, not in blocks**: 1 is the rim, an ellipse's radius or half
-  a line's width. `outer: 4` on a mask of radius 8 eases back to the ground 32 blocks out.
+- **A `level`'s `inner` and `outer` count in units of its mask, not in blocks**: 1 is the rim, the `radius` of an ellipse
+  or a `polyline`. `outer: 4` on a mask of radius 8 eases back to the ground 32 blocks out.
 - A `level`'s `top` is one above the top block it lays: `top: 20` builds ground whose top block is y 19.
 
 ## Outlines
@@ -128,9 +130,9 @@ grass aside.
 
 ```json
 {"id": "rim", "op": "canyon", "depth": 3, "bed": 0.6, "wall": 1.2,
- "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[14, -4], [34, 20], [54, 64]], "width": 30}]}}
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[14, -4], [34, 20], [54, 64]], "radius": 15}]}}
 {"id": "deep", "op": "canyon", "depth": 18, "bed": 0.4, "wall": 2.2,
- "mask": {"mirror": false, "areas": [{"kind": "line", "points": [[14, -4], [34, 20], [54, 64]], "width": 23}]}}
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[14, -4], [34, 20], [54, 64]], "radius": 11.5}]}}
 {"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "edge": 0, "fluid": "water", "shore": 0,
  "bank": {"kind": "solid", "id": 13, "data": 0}, "outline": {"type": "rectangle", "min_x": 0, "min_z": 0, "max_x": 70, "max_z": 60}}
 ```
