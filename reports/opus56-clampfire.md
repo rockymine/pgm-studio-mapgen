@@ -52,7 +52,7 @@ layout comes from `capture-points.md`.
 | What | The request | What it did |
 |---|---|---|
 | The smoke of the chimney hung some 45 blocks over the eastern point | `PUT …/source`, then the report | `everything reached` refused the export: "more blocks than the kit pays". The point was walkable. The finding names only the point. Moving the smoke cleared it |
-| **More players do not take a point faster** | `GET …/export` | the map file says `time-multiplier="0"`, written by `ControlPointGenerator.cs:83`. PGM's own value for a hill is 0.1. The skill says the opposite of what the map does, and the intent has no field for it |
+| **More players do not take a point faster** | `GET …/export` | the map file says `time-multiplier="0"`, written by `ControlPointGenerator.cs:83`. The code turns the bonus off on purpose, since 163 of 316 real points do; PGM on its own gives a hill 0.1. The skill says the opposite of what the map does, and the intent has no field for it |
 | Built walls judged as ground | `GET …/preflight` | 13 complaints of `ground joins without lip` and `flat joins land`, on the kiln, the incline, the dock and the quarry face, with no suggestion |
 | The clay pit counted as unused | the report's `coverage` | 429 of the 639 unused blocks are one patch at the pit and the bank behind it, though a point lies there |
 | A bank as a frame | the report | `piece top reached` reports that nobody walks to its top, which is the intent |
