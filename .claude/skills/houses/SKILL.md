@@ -17,7 +17,9 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 - **Houses fit the setting.** A board with its own theme, such as a clock works, builds its own houses in that theme and
   leaves the stock ones out.
 - **The spawn and wool room buildings take the theme too.** State a style of its own in `roomStyles` for `spawn` and
-  for `wool`. A thing labelled `house` placed round a room in their stead is declined.
+  for `wool`.
+- **A spawn or a wool room can have a building of your own.** Draw it as a block recipe labelled `house` and place it with
+  `room`. Skill `spawns-and-rooms`, "An object as the room's house".
 - **Vary which way houses run.** A ridge follows the longer side, and a square one runs along x. State some footprints
   deeper in z than wide in x, above all out in the landscape.
 - **Vary proportions.** Long and narrow, deep, and near square, not one size. The 9 by 7 the report offers as a seat

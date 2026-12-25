@@ -70,6 +70,30 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - An iron cube stands outside the shell, in the ring; on a spawn it is 3 cubed and regrows, alone it is 4 cubed and
   mined once. An iron marker beside a spawn takes space from the hall.
 
+## An object as the room's house
+
+```json
+{"kind": "recipe", "id": "dovecote", "x": -38, "z": 82, "style": "dovecote-blocks", "room": "wool-red-red"}
+```
+
+This is a prop of `dressing.props`, and its style is a recipe labelled `house` (skill `made-things`). `room` is the id of the spawn or
+wool, as `GET …/intent/pieces` lists it. Each image of the object stands for the image of the room.
+An object that stands on one side alone states `mirrors: false`.
+
+- **The room builds no house of its own.** State `"house": {"wings": [{"corners": [[x, z], [x, z]]}], "style": null}` on it.
+  A room that still builds one refuses the dressing.
+- **State the object's own rectangle as the wing.** The way kept free before the door starts at that rectangle, and the chests and monument
+  seats take its corners.
+- **Chests and monuments keep their blocks.** They cut into a wall that is not square. State `house.chests` and `house.monuments`
+  on free cells inside, or `monuments[].location`.
+- **State the room's door and leave the object open there.** More openings on other sides are fine and draw no complaint. A spawn that faces
+  away from its only way out does, and an object with no way in refuses the export.
+- **Bring no floor.** A recipe replaces no ground, so the ground stays the floor and the pad lies in it.
+- **Keep it inside the protection.** Nothing complains where it reaches past, and players can break what stands outside. In a wool
+  room attackers break planks, stained clay, stained glass and cobweb, as in any wool room.
+- **Pick a tone the ground does not have.** `house stands out` reads the object as it reads a house. `door off wall` and
+  `wool door marked` do not read it, so look at the door yourself.
+
 ## Routes
 
 `GET …/intent/pieces`, `…/intent/pieces/{id}/interior`, `GET …/traversability`, `GET …/kit-reach`,
