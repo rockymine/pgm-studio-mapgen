@@ -40,7 +40,7 @@ description: Choose, place and space trees, copied from the library or built fro
 ## Checks
 
 `trees apart`, `tree on soil`, `tree off object`, `prop back from road`, `prop back from house`, `prop off goal`,
-`prop off spawn ground`, `prop off wool ground`, `prop off door approach`, `prop off enclosure`, `prop off fluid`,
+`prop keeps clear`, `prop off door approach`, `prop off fluid`,
 `prop off chest`, `prop off boulder`, `tree turns used`, `tree keeps its trunk`, `tree keeps its crown`,
 `prop off kept clear`, `prop over ground`, `prop cut off`.
 
