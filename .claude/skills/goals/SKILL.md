@@ -14,7 +14,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   front and a back.
 - A core is the forward goal, a wool the deep one. A core wants ground all round its casing: a breach near an edge
   ends it at once.
-- A board 100 blocks or less across has one destroyable a team.
+- A board 100 blocks or less across has one monument a team.
 - Distances of walking (complaints): own spawn 40 to 90, enemy goal 85 to 150, enemy walk 3 to 4 times own walk,
   two goals of a team 35 to 65. A board too small cannot satisfy all of them.
 
