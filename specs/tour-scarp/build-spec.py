@@ -5,7 +5,7 @@ landform modifiers, a lofted shape, a mesa standing out of the stack, a deck ove
 Each half is a red-rock plateau. The spawn stands on a mesa at the back, a ridge runs behind it, a spire marks the
 west corner, a scarp lifts the east flank, a canyon cuts across the west half with a plank deck over it, a river
 runs from the back to the board's edge and falls into the void, and a road is graded from the spawn down to the
-core's plateau. At the front a gallery under a roof gives a covered way across, its mouth climbing out by a flight.
+core's plateau. At the front a gallery under a roof gives a covered way across, the land raised over it and each mouth a block's step up onto flat ground.
 
     PGM_STUDIO_API=http://localhost:<port>/api tools/drive.py specs/tour-scarp "Tour Scarp" --override
 
@@ -20,6 +20,23 @@ from tour import *  # noqa: E402,F401,F403
 
 SLUG, NAME = "tour-scarp", "Tour Scarp"
 TOP = 16
+
+
+def ellipse(centre, radius, radius_z=None, turn=0):
+    area = {"type": "ellipse", "center_x": centre[0], "center_z": centre[1], "radius": radius, "turn": turn}
+    return area if radius_z is None else {**area, "radius_z": radius_z}
+
+
+def line(points, width):
+    return {"type": "polyline", "vertices": [list(p) for p in points], "radius": width / 2}
+
+
+def board():
+    return {"type": "board"}
+
+
+def polygon(points):
+    return {"type": "polygon", "vertices": [list(p) for p in points]}
 
 CLAYS = [solid(159, 1), solid(159, 4), HARD_CLAY, solid(159, 0), solid(159, 14), solid(159, 12)]
 STRATA = {"kind": "banded", "axis": "height", "from": 0, "stack": {"ending": "cycle", "bands": [
@@ -43,13 +60,13 @@ def ground():
              "theme": "badland", "vertices": [[30, -34], [44, -34], [44, -22], [30, -22]], "anchor_heights": [TOP + 1] * 4,
              "frames": [[[33, -31, 3], [41, -31, 3], [41, -25, 3], [33, -25, 3]],
                         [[36, -29, 6], [38, -29, 6], [38, -27, 6], [36, -27, 6]]]}
-    core_shelf = {"id": "core-shelf", "type": "circle", "operation": "add", "center_x": -40, "center_z": -66,
+    core_shelf = {"id": "core-shelf", "type": "ellipse", "operation": "add", "center_x": -40, "center_z": -66,
                   "radius": 8, "floor": 0, "height": TOP + 2, "relief_scope": "hold", "theme": "mesa"}
     gallery = {"id": "gallery", "type": "polygon", "operation": "enclose", "floor": 0, "height": TOP,
                "vertices": [[-8, -40], [8, -40], [8, -14], [-8, -14]], "clearance": 6, "cover": 1,
                "theme": "badland",
-               "entries": [{"edge": 0, "width": 5, "rise": 3, "place": 10, "cheeks": "level", "cheek_height": 1},
-                           {"edge": 2, "width": 5}],
+               "entries": [{"edge": 0, "width": 5, "rise": 1, "place": 12},
+                           {"edge": 2, "width": 5, "rise": 1, "place": 10}],
                "openings": [[[8, -30], [14, -30], [14, -26], [8, -26]]],
                "cores": [[[-2, -28], [1, -28], [1, -25], [-2, -25]]],
                "added_void": [[[-14, -24], [-8, -24], [-8, -18], [-14, -18]]],
@@ -87,6 +104,10 @@ def terraform():
         {"id": "scrub-roll", "op": "noise", "seed": 24,
          "mask": {**mirrored, "areas": [board()], "leaves": ["spawn-mesa", "core-shelf"]},
          "sizes": [{"cell": 14, "octaves": 2, "rise": 1.5}]},
+        # the land raised round and over the gallery, so that no side of its bedrock shows
+        {"id": "gallery-hill", "op": "level", "top": TOP + 8, "inner": 1.1, "outer": 1.9,
+         "mask": {**mirrored, "areas": [polygon([(-15, -44), (15, -44), (15, -11), (-18, -11), (-18, -33),
+                                                 (-15, -33)])], "leaves": ["gallery"]}},
     ]
 
 
@@ -99,7 +120,7 @@ def dressing():
         {"id": "acacia-2", "kind": "recipe", "seed": 702, "x": 30, "z": -88, "style": "acacia-5"},
         {"id": "olive-1", "kind": "recipe", "seed": 703, "x": -50, "z": -20, "style": "olive-4"},
         {"id": "olive-2", "kind": "recipe", "seed": 704, "x": 54, "z": -48, "style": "small-olive-2"},
-        {"id": "rock-1", "kind": "boulder", "seed": 705, "x": -20, "z": -30, "style": "sandrock"},
+        {"id": "rock-1", "kind": "boulder", "seed": 705, "x": -26, "z": -30, "style": "sandrock"},
         {"id": "rock-2", "kind": "boulder", "seed": 706, "x": 20, "z": -50, "style": "sandrock"},
         {"id": "trail", "kind": "stroke", "seed": 707, "style": "worn", "coverage": 0.7,
          "points": [[0, -80], [0, -60], [0, -42]], "radius": 1.5, "pave": cell(84, 2, GRAVEL, solid(12, 1))},
