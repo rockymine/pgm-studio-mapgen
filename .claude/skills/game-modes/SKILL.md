@@ -8,7 +8,7 @@ description: How each game mode is played and what it asks of the ground. Load b
 **The layout decides where a player can go, how long it takes and what they see on the way.** Scenery is the second
 layer of the same argument. These are the author's rules of play, which no endpoint answers.
 
-**Read the file of the mode you build**, then the ways into an objective below.
+**Read the file of the mode you build**, then the ways into a goal below.
 
 **The things named here are examples.** A tree, a house, a boulder or any object can be cover or a way up. Take the
 idea of how the mode plays from them, and judge your board by it, beyond what a walk reads.
@@ -33,9 +33,9 @@ hands a few blocks at most, such as leaves; they can be broken and the map canno
   blocks.
 - Get up by a ladder, a stair or a ramp.
 
-## Ways into an objective
+## Ways into a goal
 
-**An objective stands exposed, and the ground round it gives ways in that differ.** A defender has to choose what to
+**A goal stands exposed, and the ground round it gives ways in that differ.** A defender has to choose what to
 watch and an attacker what to pay.
 
 | The thing | What it does |

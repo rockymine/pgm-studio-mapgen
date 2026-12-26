@@ -1,6 +1,6 @@
 ---
 name: goals
-description: Monuments, cores, control points, flags, score boxes and spawners: where they stand and how far. Load when placing an objective.
+description: Monuments, cores, control points, flags, score boxes and spawners: where they stand and how far. Load when placing a goal.
 ---
 
 # Goals
