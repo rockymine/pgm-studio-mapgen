@@ -36,7 +36,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A theme: `themes` and `mapTheme` in the refinement, or `PUT /map/{slug}/sketch/themes/{themeId}`.
 - A shape's theme: `themeById`, or the shape's own `theme`. The smallest themed shape at the tallest drawn height
   owns the paint of a cell, so a patch takes the ground's own `floor` and `height` and no `height_mode`.
-- **`surface` and `rim` take a bucket, `{"material": …, "depth": N}`; `fill` and `wall` take the material itself.**
+- **`surface` and `rim` take a part, `{"material": …, "depth": N}`; `fill` and `wall` take the material itself.**
   The store refuses the wrong form and names the field, such as `themes.meadow.fill`. `POST /terrain/theme-preview`
   names it too and stores nothing.
 - **The rim is on unless the theme says otherwise**, and it is stone, one course, wherever the ground falls away.
@@ -46,7 +46,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A `banded` material's `stack` is `{"bands": [{"material": …, "thickness": n}], "ending": "hold"}`; `ending` is `hold`,
   `handOver` or `cycle`, and a bare list of bands is refused.
 - `{"use": name}` stands for a material named in `refinement.materials`, and only the refinement reads it.
-- Buckets: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
+- Parts: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
 - A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.
 
 ## Paint rules
@@ -95,8 +95,8 @@ in a theme is stored and renders flat, and the store's `warnings` name it. In a 
 ## Checks
 
 `ground painted`, `material missing`, `pattern too fine`, `flat pattern on a face` (a pattern with no `rise`),
-`surface one course`, `palette shows only its edge` (thinner than 3 cells), `paint stated twice`,
-`plateaus painted apart`, `palette hidden under another`, `paint rule of nothing`.
+`surface one course`, `theme shows only its edge` (thinner than 3 cells), `paint stated twice`,
+`plateaus painted apart`, `theme hidden under another`, `paint rule of nothing`.
 
 Look up a limit with `GET /rules?rule=<name>`.
 
