@@ -63,14 +63,20 @@ outline and higher, break the flat top. A single small butte reads as a lump on 
 **For both, state a butte after the raised land.** An ellipse of radius 8 by 10 with its `top` 6 over the land stands on
 it as a rock. Keep it off the flat places of the entries.
 
-**Never name the hall in the `leaves` of what covers it.** Its columns then stay at the roof, and ground raised higher
-than the roof stands round them as vertical walls.
+**Never leave the hall out of what covers it.** A mask `of` the hall with `not` holds its columns at the roof, and ground
+raised higher than the roof then stands round them as vertical walls.
+
+**Shape the lanes inside with a modifier on the floor.** `"masks": [{"kind": "blocks", "of": "<hall>", "parts": ["floor"]}]`
+keeps a hill, a dip or noise inside the hall. The 3 blocks inside each mouth stay at their stated height.
+
+**State the floor low and dig, more than raise.** The roof stays over the stated floor, so a raised lane loses headroom.
+Keep the slopes gentle, and check the walk from each entrance, because no fix smooths a step inside a hall.
 
 **A raised hill closes a flat entrance.** Give each entry `rise: 1` and a `place` of 10 or more: the build levels the
 flat place into the hill after the modifiers, and the way in stays open.
 
 **A wall round the hall hides the bedrock and keeps the cliff.** It is one block thick, hugs the ring on every side but
-the mouths, and stands to the cover's height. Name its shapes in every modifier's `leaves`, or the modifier moves them.
+the mouths, and stands to the cover's height. Name its shapes in every modifier's `masks` with `not`, or the modifier moves them.
 
 **A wall that holds back land where an entrance's flat place ends is a feature.** Paint it in its own material, as a
 retaining wall.
