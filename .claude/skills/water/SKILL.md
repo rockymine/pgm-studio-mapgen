@@ -24,10 +24,11 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
   inside the outline fills too. It moves no block of ground.
 - **Water only fills.** The ground keeps what its theme laid, and grass under water takes the block beneath it. Bed and
   shore are paint rules of your own (below).
-- A `channel` is drawn along `points`. A `pool` and a `basin` lie in an `outline`: a `rectangle`, a `polygon` or an
+- A fluid is drawn by its `outline`. A `channel` takes a `polyline`: `"outline": {"type": "polyline", "vertices": [[0, 4], [30, 9]], "radius": 3}`,
+  with `ends` `square` or `round`. A `pool` and a `basin` take a `rectangle`, a `polygon` or an
   `ellipse`, with the fields a shape has, so a round pond is
   `"outline": {"type": "ellipse", "center_x": 6, "center_z": 5, "radius": 7}`.
-- A `fluid` prop: `fluid`, `shape`, `points` or `outline`, `radius`, `depth`, `level`, `form`, `ends`, `edge`.
+- A `fluid` prop: `fluid`, `shape`, `outline`, `depth`, `level`, `form`, `edge`, and for a `pool` `shallows`: blocks from the shore to full depth.
 - A level above the surrounding ground floods out to where it still holds; a level under the bed fills nothing.
 - Name a `layer` or a bridge over the channel is bitten through.
 - A modifier `river` carves and fills: `water` is how deep it stands, and over `bank` blocks its sides climb to the ground.
