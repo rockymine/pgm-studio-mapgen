@@ -32,7 +32,7 @@
 - **A hue jump is a boundary, never a noise**: red sand beside sand is two areas, never one field.
 - **On the flat, the edge is ragged or blended.** Never lay a strip of a third material between them.
 - **Rock showing through grass, sand or snow belongs to steep ground.** A shore is sand, then stone where it steepens.
-- **A theme cannot key on altitude.** Rock above a treeline is a second shape with `relief_scope: "hold"`.
+- **A theme keys on altitude with a `banded` material on the `height` axis** inside `surface`: sand low, turf above.
 
 ## Walls and faces
 
