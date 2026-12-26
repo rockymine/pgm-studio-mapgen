@@ -5,7 +5,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 # Painting
 
-**Paint is decided before dressing, and it follows the ground.** A bad construction cannot be painted out.
+**Paint is decided before decoration, and it follows the ground.** A bad construction cannot be painted out.
 
 ## Related lessons
 

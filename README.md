@@ -126,7 +126,7 @@ route. An older board carries `specs/<slug>/renders/` until it is driven again. 
 plan cannot:
 
 - **`render/debug?tone=family`** reads the provenance record and draws what the build *recorded* itself
-  placing. The record's owners list is a literal census of the dressing — every count reads `units × orbit order`, so
+  placing. The record's owners list is a literal census of the decoration — every count reads `units × orbit order`, so
   a prop that landed nothing has no row at all:
 
   ```python

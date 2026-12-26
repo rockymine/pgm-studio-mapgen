@@ -83,7 +83,7 @@ wool, as `GET …/intent/pieces` lists it. Each image of the object stands for t
 An object that stands on one side alone states `mirrors: false`.
 
 - **The room builds no house of its own.** State `"house": {"wings": [{"corners": [[x, z], [x, z]]}], "style": null}` on it.
-  A room that still builds one refuses the dressing.
+  A room that still builds one refuses the decoration.
 - **State the object's own rectangle as the wing.** The way kept free before the door starts at that rectangle, and the chests and monument
   seats take its corners.
 - **Chests and monuments keep their blocks.** They cut into a wall that is not square. State `house.chests` and `house.monuments`
