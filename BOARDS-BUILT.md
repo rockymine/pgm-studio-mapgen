@@ -1228,6 +1228,14 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `outlook-leatmill` | dtm | Claude | a mill meadow over red clay, half turned, 88 by 194: a pond, the leat that leads its water to a mill, a road over it on a brick bridge and a monument to each side of the road. 42 props, none declined. Complaints left: `goal spawn ratio` of the east monument (2.96, at least 3), `goal found early` (69 to 71 %, at most 60) and `ground off ways` (14 %, at most 12) |
 
+## Ravenkeld (26 Dec), ground from places and a mesh
+
+**The same mode as Leatmill, with its ground made the other way.** Its report is `reports/outlook-ravenkeld.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-ravenkeld` | dtm | Claude | a hill farm under two rose crags, half turned, 134 by 272: a tarn held in one crag, a cavern through the other, a cliff to the front, a monument below and one on the moor. Four flats, three roads and a crest taken over from places, one mesh between them. 50 props, none declined. Complaints left: `ground off ways` (29 %, at most 12), `ground joins without lip` on the west crags and `piece meets by face` at the mouth of the cavern |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

@@ -14,13 +14,17 @@ bridge, houses have ways to the road. The question was which of these relations 
 
 | Wanted | Times | What the documents take |
 |---|---|---|
-| level ground under a thing, as wide as the thing | 6 | a `level` modifier with the coordinates repeated |
+| level ground under a thing, as wide as the thing (three were houses, see below) | 6 | a `level` modifier with the coordinates repeated |
 | a point before the middle of a house's side | 4 | coordinates |
 | the nearest point of a road, for a side way to end at | 2 | coordinates |
 | a pair, one to each side of a road | 1 | coordinates |
 | trees beside a road at a spacing | 1 | coordinates for each tree |
 | the place where a road crosses the water | 1 | coordinates |
 | grass over the outline of the land | 1 | the outline written again |
+
+**The three plates under houses were not needed.** A house digs its own site. Without them the board has no new complaint and the
+export stays open. Without the plates of the spawn and the monuments as well, the floor of the barn is hidden at one block and
+one oak loses a branch.
 
 **Moving the leat by 2 blocks changes 33 numbers in 19 statements.** One of them is the leat, the other 18 follow it.
 

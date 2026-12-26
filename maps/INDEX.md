@@ -232,6 +232,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/quillon_barrow` | `quillon-barrow` | `specs/archive/quillon-barrow` |
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
 | `dtcm/quiverstone_mesa` | `opus5-quiverstone` | `specs/archive/opus5-quiverstone` |
+| `dtcm/ravenkeld` | `outlook-ravenkeld` | `specs/outlook-ravenkeld` |
 | `dtcm/ravensmere` | `opus5-ravensmere` | `specs/archive/opus5-ravensmere` |
 | `dtcm/redfane_cut` | `sonnet55-redfane-cut` | `specs/sonnet55-redfane-cut` (exported with override) |
 | `dtcm/redsand_caravanserai` | `sonnet-caravanserai` | `specs/archive/sonnet-caravanserai` |
