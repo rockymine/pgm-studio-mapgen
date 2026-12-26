@@ -31,8 +31,10 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - A `fluid` prop: `fluid`, `shape`, `outline`, `depth`, `level`, and for a `pool` `shallows`: blocks from the shore to full depth.
 - **A shore is straight unless its outline states `rough`.** `"rough": {"cell": 5, "share": 0.25, "seed": 3}` is a natural
   bank: `cell` is the width of a bump in blocks, `share` how far the shore moves, counted from the middle.
-- A brook is narrow and shallow with wide bumps: radius 2 to 3, `depth` 2, `"cell": 8, "share": 0.4`. A lake wants a small
-  share, 0.05 to 0.15, since its middle is far away. A canal or a harbour wall states no `rough`.
+- A brook is narrow and shallow with wide bumps: radius 2 to 3, `depth` 2, `"cell": 8, "share": 0.4`. A canal or
+  a harbour wall states no `rough`.
+- A lake wants a small share, 0.05 to 0.15, and a `cell` that grows with it: 15 blocks to the middle and share 0.15 want
+  `"cell": 8`. Its narrow arms move as far as its wide part, so at share 0.3 an arm 4 wide can break.
 - A level above the surrounding ground floods out to where it still holds; a level under the bed fills nothing.
 - Name a `layer` or a bridge over the channel is bitten through.
 - A modifier `river` carves and fills: `water` is how deep it stands, and over `bank` blocks its sides climb to the ground.
