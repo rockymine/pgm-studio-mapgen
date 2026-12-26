@@ -15,8 +15,10 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 ## State it
 
 - Modifiers: `tunnel`, `chamber`, `shaft`, in `modifiers[]`.
-- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `sag`, `weave`, `undulation`, `max_climb`,
+- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `sag`, `undulation`, `max_climb`,
   `level_mouths`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
+- **A tunnel's line bends like any other**: `"bend": {"way": {"wander": 2, "step": 14, "seed": 5}}` in the refinement, or
+  `POST …/sketch/shapes/{id}/bend`, by the modifier's id. Every floor `[x, z, y]` stays with its place.
 - `dress` lays gravel and clay floors, stalactites and ore. State `dress: false` to keep one rock, above all in a clay
   or sand hill.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
@@ -30,9 +32,9 @@ roof is thinner than `cover`, so one that ends inside a hall keeps the mountain 
 heights and a little `undulation`. Wider also means higher, so keep it under about 9 wide where the roof is thin.
 
 ```json
-{"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "weave": 1.5, "undulation": 2,
+{"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "undulation": 2,
  "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "radius": 3}]}}
-{"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "weave": 1.5, "undulation": 1.5,
+{"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "undulation": 1.5,
  "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "radius": 4}]}}
 ```
 
