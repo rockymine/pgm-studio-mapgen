@@ -22,17 +22,16 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 
 - **Flood a hollow with a `basin`**: draw it loosely round a canyon or a crater and state its `level`. A lower hollow
   inside the outline fills too. It moves no block of ground.
-- **A fluid lays no bed or beach of its own.** The ground keeps what its theme laid, and grass under water takes the
-  block beneath it. Paint the bed and shore with one or two materials, by a paint rule whose `blocks` mask
-  looks for the water `of` the fluid (`painting`).
+- **Water only fills.** The ground keeps what its theme laid, and grass under water takes the block beneath it. Bed and
+  shore are paint rules of your own (below).
 - A `channel` is drawn along `points`. A `pool` and a `basin` lie in an `outline`: a `rectangle`, a `polygon` or an
   `ellipse`, with the fields a shape has, so a round pond is
   `"outline": {"type": "ellipse", "center_x": 6, "center_z": 5, "radius": 7}`.
-- A `fluid` prop: `fluid`, `shape`, `points` or `outline`, `radius`, `depth`, `level`, `form`, `ends`, `edge`,
-  `shore`, `shoreWander`, `bank`.
+- A `fluid` prop: `fluid`, `shape`, `points` or `outline`, `radius`, `depth`, `level`, `form`, `ends`, `edge`.
 - A level above the surrounding ground floods out to where it still holds; a level under the bed fills nothing.
 - Name a `layer` or a bridge over the channel is bitten through.
-- A modifier `river` carves and fills with `water`, `bank` and `bed_material`; `coast` floods a sea at a `level`.
+- A modifier `river` carves and fills: `water` is how deep it stands, and over `bank` blocks its sides climb to the ground.
+  `coast` floods a sea at a `level`.
 - A lake is a hollow with water in it: a `crater` modifier and a `basin` over it.
 - A water lane: `waterLanes` in the intent.
 - **State a bridge as a recipe labelled `object`; its piers may stand in the water or lava.** State the course
@@ -46,6 +45,28 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - Read the height of both banks with `GET …/column` first. Where the banks differ, step the deck or level the lower bank.
 - Look at both ends in `GET …/render/isometric` after the build, and correct a deck that stops short of the bank or
   stands above or below it.
+
+## Bed and shore
+
+Two rules in the layout's `paint` list, the shore first, because the later one shows where both hold:
+
+```json
+{"id": "beck-shore", "material": {"kind": "solid", "id": 12},
+ "masks": [{"kind": "blocks", "blocks": ["air", "water", "lava"], "side": "above"},
+           {"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}]}
+{"id": "beck-bed", "material": {"kind": "solid", "id": 13},
+ "masks": [{"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "above"}]}
+```
+
+- **`of` is the id of the fluid or of the modifier `river` or `coast`.** For lava, `blocks` is `["lava"]`.
+- **State a floor by what lies on it, not by `depth`.** Depth counts from the top of the column, so under a bridge it
+  finds the bridge and leaves the bed bare.
+- **One or two materials are enough.** A shore of the same material as the bed is one rule with `around`.
+- **A shore that comes and goes** is a second, wider rule with one mask more: `{"kind": "noise", "seed": 4, "scale": 6, "from": 0.5}`.
+- **`within` is measured in space**, so a cliff over the water keeps its own top. Many shores need no rule at all: grass
+  down to the water looks right on a small pond.
+- A bridge drawn as ground is ground too. Keep the shore off it with `{"kind": "blocks", "of": "<bridge>", "not": true}`.
+- A rule holds no ground: a house or a tree may stand on a shore.
 
 ## Routes
 
