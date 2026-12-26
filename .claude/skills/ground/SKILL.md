@@ -53,6 +53,12 @@ from the modifiers and the paint.
   override add. A wall across a ramp is drawn in halves.
 - `points` on a `polygon` lays it as a mesh through `[x, z, height]` points, the height a thickness over
   `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`.
+- **State mesh points past the outline too, all the way round**, about 3 blocks out and at the height the coast should have.
+  With none out there the ground falls to one block at the edge, and water runs off it. A low point past the outline makes a
+  shore that falls on purpose.
+- **A mesh joins places, and modifiers go on top.** Flats and roads taken over from places keep their heights, and the mesh
+  follows when one is raised. Two rows of points about 4 blocks apart make a cliff. A `butte`, `crater` or `tunnel` works on
+  a mesh as on any ground.
 - `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`, `drape`) stands it
   at its own height. Never state both.
 - **A modifier leaves out every shape that states a `height_mode`.** `drape` holds its height over the ground at each
@@ -66,7 +72,7 @@ from the modifiers and the paint.
   `{"type": "board"}` for the whole map. A `polyline`'s `radius` is half the width of a road, a river or a tunnel.
 - **Each op reads its own numbers, and another's comes back as `field not read`.** A `crater` reads `floor`, `flat`, `slope` and
   `melt`, a `canyon` `depth`, `bed`, `wall` and `ledges`, a `level` `top`, `inner` and `outer`, a `mound` `rise` and
-  `power`, a `ridge` `rise` and `wander`.
+  `power`, a `ridge` its `rise`.
 - **A `level`'s `inner` and `outer` count in units of its mask, not in blocks**: 1 is the rim, the `radius` of an ellipse
   or a `polyline`. `outer: 4` on a mask of radius 8 eases back to the ground 32 blocks out.
 - A `level`'s `top` is one above the top block it lays: `top: 20` builds ground whose top block is y 19.
@@ -125,6 +131,9 @@ its top from being flat.
 **The edge is `rough` on the area of the mask**: `{"type": "ellipse", "center_x": 25, "center_z": 12, "radius": 8,
 "rough": {"cell": 8, "share": 0.3, "seed": 8}}`. `share` is how far the edge moves, as a share of its distance from the
 middle, 0 to 0.5. Without `rough` the edge is as smooth as it is drawn.
+
+**A `ridge`, a `profile`, a `tunnel` and a `chamber` take the same `rough` on their area.** `lumps` state it on the modifier instead,
+`"rough": {"cell": 4, "share": 0.25}`, since their area only says where they are strewn.
 
 **Several mountains make a range.** Put them at different heights, offset and partly over each other, on one wide
 `mound`. A range suits the outer edge of a map. In the middle it wants a wide, open cave or tunnel through it that joins

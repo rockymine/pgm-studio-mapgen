@@ -1,0 +1,165 @@
+{
+ "takeOver": [
+  {
+   "place": "spawn-flat",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "shore",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "moor",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "front-field",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "farm-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "tarn-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "moor-road",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  },
+  {
+   "place": "back-crest",
+   "floor": 0,
+   "layer": "ground",
+   "group": "side"
+  }
+ ],
+ "edits": [
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/farm-road",
+   "body": {
+    "id": "farm-road",
+    "seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       5
+      ],
+      "rise": [
+       1,
+       3
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       5
+      ],
+      "rise": [
+       0,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/tarn-road",
+   "body": {
+    "id": "tarn-road",
+    "seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       5
+      ],
+      "rise": [
+       1,
+       3
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       5
+      ],
+      "rise": [
+       0,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "PATCH",
+   "route": "sketch/shapes/moor-road",
+   "body": {
+    "id": "moor-road",
+    "seed": 11,
+    "sides": {
+     "left": {
+      "setback": [
+       3,
+       5
+      ],
+      "rise": [
+       1,
+       3
+      ]
+     },
+     "right": {
+      "setback": [
+       3,
+       5
+      ],
+      "rise": [
+       0,
+       2
+      ]
+     }
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "route": "sketch/shapes/land/bend",
+   "body": {
+    "edges": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     16,
+     17,
+     18,
+     19
+    ],
+    "side": "out",
+    "wander": 2,
+    "step": 6,
+    "seed": 5
+   }
+  }
+ ]
+}

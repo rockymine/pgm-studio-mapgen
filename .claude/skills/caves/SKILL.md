@@ -17,8 +17,13 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - Modifiers: `tunnel`, `chamber`, `shaft`, in `modifiers[]`.
 - Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `sag`, `undulation`, `max_climb`,
   `level_mouths`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
+- `"rough": {"cell": 12, "share": 0.23, "seed": 5}` on a tunnel's `polyline` makes it wider here and narrower there; without it the
+  passage is as wide all along.
 - **A tunnel's line bends like any other**: `"bend": {"way": {"wander": 2, "step": 14, "seed": 5}}` in the refinement, or
   `POST …/sketch/shapes/{id}/bend`, by the modifier's id. Every floor `[x, z, y]` stays with its place.
+- Chamber: `floor`, `height`, `cover`, `dress`. Its outline takes `"rough": {"cell": 5, "share": 0.15, "seed": 3}`; without it the
+  wall is smooth. `cover` is how many blocks stay over the room, 3 when unstated. With 0 the room may open to the sky, and a
+  rough edge can then leave single blocks loose.
 - `dress` lays gravel and clay floors, stalactites and ore. State `dress: false` to keep one rock, above all in a clay
   or sand hill.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
@@ -33,9 +38,11 @@ heights and a little `undulation`. Wider also means higher, so keep it under abo
 
 ```json
 {"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "undulation": 2,
- "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "radius": 3}]}}
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "radius": 3,
+   "rough": {"cell": 12, "share": 0.23, "seed": 76}}]}}
 {"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "undulation": 1.5,
- "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "radius": 4}]}}
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "radius": 4,
+   "rough": {"cell": 12, "share": 0.3, "seed": 20}}]}}
 ```
 
 **Look at the mold after carving.** `GET …/render/xray?mold=all` draws only the blocks the carves took away, `upside=true`

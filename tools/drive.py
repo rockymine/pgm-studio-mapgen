@@ -587,7 +587,9 @@ def main():
                   f"{len(takeover.get('edits', []))} edit(s) is not dry-run: it stores the ground first")
             raise SystemExit(0)
         source["layout"] = take_over(slug, source, takeover, dropping)
-        source["after"], dropping = None, ""
+        # The first store above refused any edit the spec has not seen, so every change since is the take-over's own.
+        _, log = call("GET", f"/map/{slug}/changes")
+        source["after"], dropping = log["changes"][-1]["number"], ""
     print("== what the run would change")
     _, would = call("PUT", f"/map/{slug}/source?dry=true{'&' + dropping if dropping else ''}", source)
     changed(would)
