@@ -157,7 +157,7 @@ it can hold lava, or smaller buttes as platforms, which gives two levels of play
 ## Floating ground
 
 A layer stating `underside` hangs rock under itself: `edge` blocks thick at the rim (unstated 4), `taper` more for each
-block inward, `rough` noise, and `sheer` shape ids whose sides drop steeply.
+block inward, `undulation` blocks of noise, and `sheer` shape ids whose sides drop steeply.
 
 ## Routes
 
