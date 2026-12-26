@@ -76,8 +76,12 @@ from the modifiers and the paint.
 - **Move one point at a time**: `PATCH`, `POST` and `DELETE` on `/map/{slug}/sketch/shapes/{shapeId}/vertices`
   (`editShapes` in a refinement). Never add a second shape to enlarge the first.
 - `POST …/shapes/{shapeId}/bend` roughens a coast; `side` is `out`, `in` or `both`. Run edits before bends.
-- A `polyline` shape is a flowing wall or lane (the studio splines it), with `stroke_edge` `solid`, `rough` or
+- A `polyline` shape is a flowing wall or lane (the studio splines it), with `ends` `square`, `round` or
   `tapered`. Bezier `controls` bulge past the vertex ring.
+- `"rough": {"cell": 8, "share": 0.3, "seed": 3}` lets the edges of a `polyline` wander: `cell` is the width of a bump in
+  blocks, `share` how far the edge moves, 0 to 0.5: at 0.5 it reaches from two thirds to twice the half width. Keep
+  `share` times `radius` under 0.3 of `cell`, or blocks come loose from the edge. A wall under 2 blocks to each side
+  hardly shows it.
 - A ring is one polygon (outer loop, slit, inner loop reversed). Nested discs with a falling top build a flat plate.
 - A folded ring stores and exports without complaint: check a `column` after many inserts.
 

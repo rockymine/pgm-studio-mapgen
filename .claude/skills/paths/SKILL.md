@@ -43,6 +43,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 ```
 
 - `radius` is half the width. `ends` is `square`, `round` or `tapered`, narrow at both ends and whole in the middle.
+- `rough` lets both sides wander, as on a ground line: `{"cell": 8, "share": 0.3}`; absent, they are even.
 - **A street players run along is five blocks wide** (`radius` 2.5), a side path three.
 - **A line wanders by a bend**: `"bend": {"to-mill": {"wander": 3, "step": 14, "seed": 5}}` in the refinement, or
   `POST …/sketch/shapes/{id}/bend`. About 3 blocks over 14, or 2 on a tight lane.
