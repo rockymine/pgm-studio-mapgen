@@ -31,7 +31,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 ## Checks
 
 `boulder stands out`, `boulder off steep ground`, `boulder off the steep band` (compares against the theme's own steep band),
-`road keeps its width`, `prop off goal`, `prop cut off`, `ground taken`.
+`road keeps its width`, `prop off goal`, `prop cut off`, `prop keeps its blocks`.
 
 ## Watch for
 
