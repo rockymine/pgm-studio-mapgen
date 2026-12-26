@@ -52,12 +52,15 @@ Two rules in the layout's `paint` list, the shore first, because the later one s
 
 ```json
 {"id": "beck-shore", "material": {"kind": "solid", "id": 12},
- "masks": [{"kind": "depth", "to": 1}, {"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}]}
+ "masks": [{"kind": "blocks", "blocks": ["air", "water", "lava"], "side": "above"},
+           {"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}]}
 {"id": "beck-bed", "material": {"kind": "solid", "id": 13},
- "masks": [{"kind": "depth", "to": 1}, {"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "above"}]}
+ "masks": [{"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "above"}]}
 ```
 
 - **`of` is the id of the fluid or of the modifier `river` or `coast`.** For lava, `blocks` is `["lava"]`.
+- **State a floor by what lies on it, not by `depth`.** Depth counts from the top of the column, so under a bridge it
+  finds the bridge and leaves the bed bare.
 - **One or two materials are enough.** A shore of the same material as the bed is one rule with `around`.
 - **A shore that comes and goes** is a second, wider rule with one mask more: `{"kind": "noise", "seed": 4, "scale": 6, "from": 0.5}`.
 - **`within` is measured in space**, so a cliff over the water keeps its own top. Many shores need no rule at all: grass
