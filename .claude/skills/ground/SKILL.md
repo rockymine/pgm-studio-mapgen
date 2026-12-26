@@ -119,8 +119,12 @@ Layers that show at the edge or front of the map, against the void, are normal. 
 keeps grass on top, so the complaint may still stand there.
 
 **Rock reads better when it stands on ground that already rolls.** Stacked flat shapes look like cylinders. A `butte`
-wants more `jag` and a longer `talus`, a `spire` more `jag` and its own `taper`. A `noise` modifier over either keeps
+wants a `rough` edge and a longer `talus`, a `spire` a `rough` edge and its own `taper`. A `noise` modifier over either keeps
 its top from being flat.
+
+**The edge is `rough` on the area of the mask**: `{"type": "ellipse", "center_x": 25, "center_z": 12, "radius": 8,
+"rough": {"cell": 8, "share": 0.3, "seed": 8}}`. `share` is how far the edge moves, as a share of its distance from the
+middle, 0 to 0.5. Without `rough` the edge is as smooth as it is drawn.
 
 **Several mountains make a range.** Put them at different heights, offset and partly over each other, on one wide
 `mound`. A range suits the outer edge of a map. In the middle it wants a wide, open cave or tunnel through it that joins
