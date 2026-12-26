@@ -1255,7 +1255,7 @@
   {
    "id": "gallery-hill",
    "op": "level",
-   "top": 24,
+   "top": 28,
    "inner": 1.1,
    "outer": 1.9,
    "mask": {

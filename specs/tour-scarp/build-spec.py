@@ -105,7 +105,7 @@ def terraform():
          "mask": {**mirrored, "areas": [board()], "leaves": ["spawn-mesa", "core-shelf"]},
          "sizes": [{"cell": 14, "octaves": 2, "rise": 1.5}]},
         # the land raised round and over the gallery, so that no side of its bedrock shows
-        {"id": "gallery-hill", "op": "level", "top": TOP + 8, "inner": 1.1, "outer": 1.9,
+        {"id": "gallery-hill", "op": "level", "top": TOP + 12, "inner": 1.1, "outer": 1.9,
          "mask": {**mirrored, "areas": [polygon([(-15, -44), (15, -44), (15, -11), (-18, -11), (-18, -33),
                                                  (-15, -33)])]}},
     ]
