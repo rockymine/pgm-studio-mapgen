@@ -43,6 +43,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - Wander about 3 blocks over a bend of 14, or 2 on a tight lane.
 - A stroke takes five styles; `stones` draws stepping stones. A pave answers only the surface axis, so banding a
   path takes two strokes. Only `worn` reads `coverage`.
+- A plaza or a river shore is no road: state it as a paint rule with an `outline` or a `near` (`painting`).
 - A `path` place kind paints a secondary path; a `road` place is laid through the ground.
 
 ## Routes

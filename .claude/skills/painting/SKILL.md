@@ -61,6 +61,20 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **`near.fluid` names a water by id**: a fluid prop, or a `river` or `coast` modifier. Width 0 is the bed under it,
   width 2 also the shore 2 blocks round it. The bed a channel or a pool digs takes only rules that name its water.
 
+- **`outline` holds a rule to ground of its own**: a `rectangle`, `polygon`, `ellipse` or `polyline` with the fields a shape
+  has, set on every image of the symmetry. Use it for a plaza round a monument or a yard before a house.
+- **`replaces` lists the blocks a rule may lay over**, such as `[{"id": 2}, {"id": 3}]` for grass and dirt. A quay or a
+  road in another block then stays as it is.
+
+A plaza one block deep that ends where the ground gets steeper than 30 degrees, and a shore on grass and dirt alone:
+
+```json
+{"id": "plaza", "depth": 1, "slope": [null, 30], "material": {"kind": "solid", "id": 98},
+ "outline": {"type": "ellipse", "center_x": 40, "center_z": 0, "radius": 13}}
+{"id": "shore", "depth": 1, "near": {"modifier": "beck", "width": 4}, "replaces": [{"id": 2}, {"id": 3}],
+ "material": {"kind": "solid", "id": 12}}
+```
+
 ## Routes
 
 - `GET /terrain/patterns`: every material kind and its field names. Take names from here, never guess.
