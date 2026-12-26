@@ -39,7 +39,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   `pointsRate`, `carrier` (`lowered`, `absorption`, `boost`, `none`), `carrierHearts`, `recoverTime`.
 - A team's flag also takes `net` (the boxes it scores in) and `capture` (`anytime` or `home`).
 - A core and a floating monument stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
-- `goal keeps float` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.
+- `goal raised as stated` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.
 - State `build.maxHeight` to set the height players build to; unstated, it is 20 blocks over the mean ground. `ceiling near ground` complains under 20 or over 30.
 - **A goal over the build height needs ground or a stair to it.** No block is placed there, so `everything reached`
   finds no way up through open air.
@@ -67,5 +67,5 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 `goal spawn ratio`, `goal near own spawn`, `opposing goals apart`, `own goals apart`, `goal behind front`,
 `goal on a path`, `goal centred`, `goal near open sky`, `goal seen around`, `goal found early`, `goal stands low`,
 `goal under no roof`, `goal outside spawns` and `goal outside wool rooms` (refuse), `goal beside land`,
-`goal clear of edge`, `goal over land beside`, `goal keeps float`, `wool monument over ground` (refuses), `monument over plate`, `monument on solid ground`, `monument left to break`, `core lava across`,
+`goal clear of edge`, `goal over land beside`, `goal raised as stated`, `wool monument over ground` (refuses), `monument over plate`, `monument on solid ground`, `monument left to break`, `core lava across`,
 `prop in a goal's clearance`, `everything reached`, `spawn off wool way`, `nothing ends the match`.

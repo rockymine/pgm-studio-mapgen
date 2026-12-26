@@ -85,7 +85,7 @@ and a wrong one is answered with all the names.
 | `ground off ways`, a box as large as the board | the dead patches of `GET …/coverage` |
 | `road ends at place` | `against` in the rule, for the pieces a road may end on, and `column` at the last block of land |
 | `path walked along`, `path level across` | `GET …/stroke?id=<id>&format=text`, step by step, then the record for modifiers there |
-| `way steps walked` on the map | `column` at both blocks |
+| `way walked` on the map | `column` at both blocks |
 | `goal found early` | `GET …/goals?format=text`: what hides the goal, and from where |
 
 ## When every read answers 400

@@ -69,10 +69,10 @@ Reach for a row before writing anything that computes an answer.
 | What is actually at this coordinate? | `GET /map/{slug}/column?at=x,z` | any render, every other read is a projection |
 | **What is wrong with this piece, or at this coordinate, and what caused it?** | the skill `board-faults` | reading the whole list and looking for the name, or a box drawn round the place by eye |
 | Does this climb? Is that step walkable? | `GET …/transect?points=x,z;x,z&beside=2&format=text`, or the report's `slopes` | eyeballing a heightmap shade |
-| Does this **flight** actually walk? | the same transect across the crossing, rises, falls, worst step, walked end to end | `flight arrives` alone, which reads only the two ends of a drawn shape that climbs |
+| Does this **flight** actually walk? | the same transect across the crossing: up, down, greatest difference, walked end to end | `flight arrives` alone, which reads only the two ends of a drawn shape that climbs |
 | Is the shape I authored in the world at all? | `GET …/column?at=x,z` at a cell it should own | the store's 200 and pre-flight's OPEN, neither of which looks |
 | Did that structure land on **every** team's ground? | `GET …/column?at=x,z` at the exact image, the reflection of block `z` is **`−z−1`**, and a thing's layer is built once unless its group says `mirrors` | pre-flight, whose mirror check reads spawns, wool rooms and build zones and never a thing's geometry |
-| Where does the ground step, over the whole board? | the report's `slopes` (`slopes?format=text`), `. walked · : scramble · # barrier`, `H` over a house or hall and `~` over water or lava, plus a per-face summary |, |
+| Where does the ground change height, over the whole board? | the report's `slopes` (`slopes?format=text`), `. walk · : climb 1 block · # climb 2 or more`, `H` over a house or hall and `~` over water or lava, plus the climb runs |, |
 | How high is the ground along this line? | `tools/loop.py --profile x=<x>,z=<a>..<b>,step=1` | your own arithmetic over the anchors |
 | How **steep** is the ground, and where? | `GET …/incline?format=text`, the glyph is the tens of degrees, and under the grid, how much ground stands in each ten | the report's `slopes`, which answers a *step* (can it be walked) and not an *angle* (how should it be finished) |
 | Is there anywhere to **stand**? | the first ten-degree row of `GET …/incline?format=text`, how much ground stands under ten degrees | the walk tier, which answers one place and no ledge for a board that is one long ramp |
@@ -122,8 +122,8 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
    pieces cannot be seen once the ground and paint are on. **Its walks are measured on flat ground**, so hills, stairs
    and modifiers will change them. Where a walk is a little outside its limit, build the ground first and ask
    `GET …/preflight`, which drops what the built map meets. Move a goal now only where the walk is far outside.
-3. **After every drive, before a picture**, say the report's three numbers: ground walked, scrambled and barrier;
-   props placed and declined; worst step on each route. A picture says whether a thing came out, a number whether it
+3. **After every drive, before a picture**, say the report's three numbers: ground walked, climbing 1 block and climbing 2 or more;
+   props placed and declined; greatest difference on each route. A picture says whether a thing came out, a number whether it
    is right. Then reply on every note the drive answered, naming what changed and the number that moved.
 
 ## The order of a run
