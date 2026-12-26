@@ -17,7 +17,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 
 ## State it
 
-- A `boulder` prop: `x`, `z`, `turn`, `height`, `style`, `restsItsEdgeOnRoutes`.
+- A `boulder` prop: `x`, `z`, `turn`, `height`, `style`.
 - A style: `form`, `size`, `width`, `height`, `rock`.
 - A boulder's standoff is measured from its body, so its centre owes the standoff plus its reach.
 
