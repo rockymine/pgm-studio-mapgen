@@ -49,7 +49,7 @@ means, the route is right and this file is wrong. Each row names its route.
   shapePropsById      PATCH  /map/{slug}/sketch/shapes/{shapeId}
   shapePropsByHeight  the same, by height
   editShapes          PATCH/POST/DELETE /map/{slug}/sketch/shapes/{shapeId}/vertices[/{index}]
-  bendShapes          POST   /map/{slug}/sketch/shapes/{shapeId}/bend
+  bend                POST   /map/{slug}/sketch/shapes/{shapeId}/bend
   modifiers           PUT    /map/{slug}/sketch   the layout's top-level modifiers[]
   themes              PUT    /map/{slug}/sketch/themes/{themeId}
   mapTheme            PUT    /map/{slug}/sketch/map-theme
@@ -58,7 +58,7 @@ means, the route is right and this file is wrong. Each row names its route.
   biome               PUT    /map/{slug}/sketch/biome
   authors · created   PUT    /map/{slug}/intent
 
-**Four keys address a shape by its id.** `themeById`, `shapePropsById`, `editShapes` and `bendShapes` name
+**Four keys address a shape by its id.** `themeById`, `shapePropsById`, `editShapes` and `bend` name
 a shape of the layout. In a drawn layout the id is whatever the drawing states; in a compiled plan it is the
 id the compiler mints, its component's first piece and the surface it stands at — `bahnhof-30`, and
 `bahnhof-30-2` where one surface fuses into two. A key naming no shape is answered `SR2` with the ids the
@@ -80,7 +80,7 @@ What each key states:
                   exactly where it was drawn, and each op is stated against the ring as the ops before it
                   left it. An op naming none or more than one of the four refuses the whole source (`SR4`);
                   a pull on a stroke or a fluid channel, which is a line, is a complaint
-  bendShapes      {"bahnhof-30": {"tension": 0.22, "wander": 3, "step": 10, "seed": 5, "side": "out"}}
+  bend            {"bahnhof-30": {"tension": 0.22, "wander": 3, "step": 10, "seed": 5, "side": "out"}}
                   every ring carrying the id drawn as a coast, after every point edit. The outline's own vertices
                   never move; `tension` is the Bezier handle's length as a fraction of its edge (0.22 where
                   absent); `side` is "out" (the default -- the slight bloat that reads as land), "in" (keeps
