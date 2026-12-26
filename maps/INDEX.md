@@ -211,6 +211,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/kettlemoor` | `opus55d-kettlemoor` | `specs/opus55d-kettlemoor` |
 | `dtcm/kilnbrow` | `opus5-kilnbrow` | `specs/opus5-kilnbrow` |
 | `dtcm/kilnholt_cut` | `sonnet5-kilnholt-cut` | `specs/archive/sonnet5-kilnholt-cut` |
+| `dtcm/leatmill` | `outlook-leatmill` | `specs/outlook-leatmill` |
 | `dtcm/lianwold` | `opus55j-lianwold` | `specs/opus55j-lianwold` |
 | `dtcm/liminal_dtm_ii` | `opus5-liminal-dtm-ii` | `specs/archive/opus5-liminal-dtm-ii` |
 | `dtcm/lindenkreuz` | `opus5-lindenkreuz` | `specs/archive/opus5-lindenkreuz` |

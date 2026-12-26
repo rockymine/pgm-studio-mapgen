@@ -1219,6 +1219,15 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `opus56-jadewater` | dtm | Opus 5.6 | rice terraces on both sides of a lake one block deep, half turned, 114 by 246: a pavilion island between limestone towers in the middle, an islet off each front, two stairs a side cut from the water up into the terraces. Two monuments a team stand side by side on a broad terrace with paddies, ripe fields and houses. 86 props, none declined. Complaints left: `opposing goals apart` (167 and 170, at most 150), `goal spawn ratio` of the east monument (2.77, at least 3), `ground off ways` (16 %, at most 12), `zone over void`, and `ground joins without lip` and `flat joins land` on towers and stairs |
 
+## Leatmill (26 Dec), a test of what a script can state
+
+**One small destroy the monument board, drawn to see which relations between things have no field.** Its report is
+`reports/outlook-leatmill.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-leatmill` | dtm | Claude | a mill meadow over red clay, half turned, 88 by 194: a pond, the leat that leads its water to a mill, a road over it on a brick bridge and a monument to each side of the road. 42 props, none declined. Complaints left: `goal spawn ratio` of the east monument (2.96, at least 3), `goal found early` (69 to 71 %, at most 60) and `ground off ways` (14 %, at most 12) |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
