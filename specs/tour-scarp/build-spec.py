@@ -107,7 +107,7 @@ def terraform():
         # the land raised round and over the gallery, so that no side of its bedrock shows
         {"id": "gallery-hill", "op": "level", "top": TOP + 8, "inner": 1.1, "outer": 1.9,
          "mask": {**mirrored, "areas": [polygon([(-15, -44), (15, -44), (15, -11), (-18, -11), (-18, -33),
-                                                 (-15, -33)])], "leaves": ["gallery"]}},
+                                                 (-15, -33)])]}},
     ]
 
 
