@@ -137,7 +137,7 @@ aside, until a paint rule colours it (`water`).
  "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[14, -4], [34, 20], [54, 64]], "radius": 15}]}}
 {"id": "deep", "op": "canyon", "depth": 18, "bed": 0.4, "wall": 2.2,
  "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[14, -4], [34, 20], [54, 64]], "radius": 11.5}]}}
-{"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "edge": 0, "fluid": "water",
+{"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "fluid": "water",
  "outline": {"type": "rectangle", "min_x": 0, "min_z": 0, "max_x": 70, "max_z": 60}}
 ```
 
