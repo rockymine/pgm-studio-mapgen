@@ -5,7 +5,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 # Painting
 
-**Paint is decided before dressing, and it follows the ground.** A bad construction cannot be painted out.
+**Paint is decided before decoration, and it follows the ground.** A bad construction cannot be painted out.
 
 ## Related lessons
 
@@ -67,6 +67,11 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A `blocks` mask looks for a block by name, by group or by its owner**, on the `side` stated and `within` so many
   blocks: `at` is the place itself, `above` finds a cave's floor, `below` its roof, `beside` its walls, `around` its hull.
 - `of` takes the id of a ground shape, a modifier or a fluid, and counts what it dug as well as what it laid.
+- **The roof of an enclosure is ground like any other**, so a rule paints it wherever its outline and masks hold.
+  `{"kind": "blocks", "of": "gallery", "not": true}` keeps the enclosure `gallery` free of it.
+- **The floor inside an enclosure takes two masks**, air above it and the enclosure's roof over that:
+  `{"kind": "blocks", "blocks": ["air"], "side": "above"}` and `{"kind": "blocks", "of": "gallery", "side": "above", "within": 16}`.
+- **A rule never paints a house, a tree or an object.** It lays on ground alone, the raised ground round a spawn included.
 - **A shore is `around` the water of a river; the whole valley is the outline `of` the river.**
   `{"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}` is the shore, with the bed in it.
   `"side": "above"` in its place is the bed alone.

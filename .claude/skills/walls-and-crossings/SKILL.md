@@ -41,6 +41,42 @@ the columns as void. It is off unless a map states it.
 - A wall and its chests stated on one side stand on every side. A chest within a block of the image is taken as it.
 - A chest's `facing` is `-z`, `+z`, `-x` or `+x`, not a compass word.
 
+## Hiding an enclosure's bedrock
+
+**An `enclose` hall whose floor is at the height of the land stands on it, bedrock and all.** Its roof's cover tops out
+`clearance` + `cover` + 1 over the floor. Sink the floor that far, or cover the hall.
+
+**Hide a hall with raised land, with a butte, or with both.** Raised land reads as one rise in the ground. A butte reads
+as a rock of its own. How a butte is shaped and roughened is in the `ground` skill.
+
+**Raising the land round the hall looks best.** A `level` modifier over the hall's footprint, 1 wider than its ring,
+with `top` at the cover's height, `inner` 1.1 and `outer` 1.9, runs out into the land around. Last in `modifiers`, it is
+not dug again by the roll before it.
+
+**Ground lies on the roof where its top is stated over the cover's height.** A `top` 4 over the cover puts 4 more blocks
+on the slab. At the cover's height the land only meets the roof.
+
+**A butte that hides a hall is wide, with a wide foot.** One `butte` covers the whole hall, its outline 3 blocks wider
+than the hall's ring, `top` 2 over the cover, `talus` 12 and `apron` 0.55. Smaller buttes stated after it, inside its
+outline and higher, break the flat top. A single small butte reads as a lump on the roof.
+
+**For both, state a butte after the raised land.** An ellipse of radius 8 by 10 with its `top` 6 over the land stands on
+it as a rock. Keep it off the flat places of the entries.
+
+**Never name the hall in the `leaves` of what covers it.** Its columns then stay at the roof, and ground raised higher
+than the roof stands round them as vertical walls.
+
+**A raised hill closes a flat entrance.** Give each entry `rise: 1` and a `place` of 10 or more: the build levels the
+flat place into the hill after the modifiers, and the way in stays open.
+
+**A wall round the hall hides the bedrock and keeps the cliff.** It is one block thick, hugs the ring on every side but
+the mouths, and stands to the cover's height. Name its shapes in every modifier's `leaves`, or the modifier moves them.
+
+**A wall that holds back land where an entrance's flat place ends is a feature.** Paint it in its own material, as a
+retaining wall.
+
+`bedrock hidden` counts the bedrock a player can see; a few blocks at each mouth remain.
+
 ## State it
 
 - `POST /map/{slug}/intent/pieces` with `kind` `wall` (`points`), `buildArea`, `waterLane`, `redstoneLine`, `ironCube`,

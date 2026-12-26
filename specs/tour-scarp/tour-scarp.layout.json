@@ -156,7 +156,7 @@
      },
      {
       "id": "core-shelf",
-      "type": "circle",
+      "type": "ellipse",
       "operation": "add",
       "center_x": -40,
       "center_z": -66,
@@ -197,14 +197,14 @@
        {
         "edge": 0,
         "width": 5,
-        "rise": 3,
-        "place": 10,
-        "cheeks": "level",
-        "cheek_height": 1
+        "rise": 1,
+        "place": 12
        },
        {
         "edge": 2,
-        "width": 5
+        "width": 5,
+        "rise": 1,
+        "place": 10
        }
       ],
       "openings": [
@@ -982,8 +982,8 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "line",
-      "points": [
+      "type": "polyline",
+      "vertices": [
        [
         -60,
         -96
@@ -1001,7 +1001,7 @@
         -96
        ]
       ],
-      "width": 10
+      "radius": 5.0
      }
     ]
    }
@@ -1017,14 +1017,12 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "ellipse",
-      "at": [
-       -62,
-       -90
-      ],
-      "rx": 5,
-      "rz": 5,
-      "angle": 0
+      "type": "ellipse",
+      "center_x": -62,
+      "center_z": -90,
+      "radius": 5,
+      "turn": 0,
+      "radius_z": 5
      }
     ]
    }
@@ -1041,8 +1039,8 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "line",
-      "points": [
+      "type": "polyline",
+      "vertices": [
        [
         44,
         -92
@@ -1056,7 +1054,7 @@
         -30
        ]
       ],
-      "width": 24
+      "radius": 12.0
      }
     ]
    }
@@ -1072,8 +1070,8 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "line",
-      "points": [
+      "type": "polyline",
+      "vertices": [
        [
         -70,
         -40
@@ -1091,7 +1089,7 @@
         -44
        ]
       ],
-      "width": 14
+      "radius": 7.0
      }
     ]
    }
@@ -1126,8 +1124,8 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "line",
-      "points": [
+      "type": "polyline",
+      "vertices": [
        [
         20,
         -80
@@ -1149,7 +1147,7 @@
         -12
        ]
       ],
-      "width": 6
+      "radius": 3.0
      }
     ]
    }
@@ -1163,8 +1161,8 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "line",
-      "points": [
+      "type": "polyline",
+      "vertices": [
        [
         -10,
         -82
@@ -1178,7 +1176,7 @@
         -70
        ]
       ],
-      "width": 5
+      "radius": 2.5
      }
     ]
    }
@@ -1196,14 +1194,12 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "ellipse",
-      "at": [
-       58,
-       -78
-      ],
-      "rx": 6,
-      "rz": 5,
-      "angle": 20
+      "type": "ellipse",
+      "center_x": 58,
+      "center_z": -78,
+      "radius": 6,
+      "turn": 20,
+      "radius_z": 5
      }
     ]
    }
@@ -1219,14 +1215,12 @@
     "mirror": false,
     "areas": [
      {
-      "kind": "ellipse",
-      "at": [
-       0,
-       -12
-      ],
-      "rx": 6,
-      "rz": 2,
-      "angle": 0
+      "type": "ellipse",
+      "center_x": 0,
+      "center_z": -12,
+      "radius": 6,
+      "turn": 0,
+      "radius_z": 2
      }
     ],
     "leaves": [
@@ -1242,7 +1236,7 @@
     "mirror": true,
     "areas": [
      {
-      "kind": "board"
+      "type": "board"
      }
     ],
     "leaves": [
@@ -1257,6 +1251,47 @@
      "rise": 1.5
     }
    ]
+  },
+  {
+   "id": "gallery-hill",
+   "op": "level",
+   "top": 28,
+   "inner": 1.1,
+   "outer": 1.9,
+   "mask": {
+    "mirror": true,
+    "areas": [
+     {
+      "type": "polygon",
+      "vertices": [
+       [
+        -15,
+        -44
+       ],
+       [
+        15,
+        -44
+       ],
+       [
+        15,
+        -11
+       ],
+       [
+        -18,
+        -11
+       ],
+       [
+        -18,
+        -33
+       ],
+       [
+        -15,
+        -33
+       ]
+      ]
+     }
+    ]
+   }
   }
  ],
  "roomStyles": {
@@ -1401,7 +1436,7 @@
      "x": 49,
      "y": 1,
      "z": -200,
-     "at": "2026-12-19T13:53:12Z"
+     "at": "2026-12-26T10:12:28Z"
     },
     "parts": [
      {
@@ -2459,7 +2494,7 @@
      "x": 92,
      "y": 1,
      "z": -201,
-     "at": "2026-12-19T13:53:12Z"
+     "at": "2026-12-26T10:12:28Z"
     },
     "parts": [
      {
@@ -3636,7 +3671,7 @@
      "x": 69,
      "y": 1,
      "z": -115,
-     "at": "2026-12-19T13:53:12Z"
+     "at": "2026-12-26T10:12:28Z"
     },
     "parts": [
      {
@@ -4687,7 +4722,7 @@
      "x": 30,
      "y": 1,
      "z": -494,
-     "at": "2026-12-19T13:53:12Z"
+     "at": "2026-12-26T10:12:28Z"
     },
     "parts": [
      {
@@ -5602,7 +5637,7 @@
     "id": "rock-1",
     "kind": "boulder",
     "seed": 705,
-    "x": -20,
+    "x": -26,
     "z": -30,
     "style": "sandrock"
    },
