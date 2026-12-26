@@ -54,12 +54,18 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A paint rule lays a material over a column's top courses where a condition holds.** The rules are `paint` in the
   layout document; the refinement has no such field, and one written there is named `field not read`.
 - A rule takes `material`, `depth` (courses, unstated 1), `slope` as `[above, upTo]` degrees, `y` as `[from, to]`, and
-  `noise` or `near`. The first rule a column meets wins; a shape's own material is left alone.
+  `noise` or `near`. A shape's own material is left alone.
 - `noise` is `{cell, above, seed}`: the share of the noise that must be passed. 0.5 lays about half the ground, 0.6 about a
   third and 0.74 under a tenth, with no other condition.
+- `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
+  worn road leaves it out.
 - `near` is `{modifier, width}`, `{place, width}` or `{fluid, width}`, the width unstated 3.
 - **`near.fluid` names a water by id**: a fluid prop, or a `river` or `coast` modifier. Width 0 is the bed under it,
-  width 2 also the shore 2 blocks round it. The bed a channel or a pool digs takes only rules that name its water.
+  width 2 also the shore 2 blocks round it.
+- **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:
+  write the wide rule first and the exception after it.
+- **Rules are laid after caves and water**, on ground open to the sky. A river bed and the floor of an open shaft take
+  every rule that holds there. Ground under a roof, a deck or a cave's ceiling takes none.
 
 ## Routes
 
