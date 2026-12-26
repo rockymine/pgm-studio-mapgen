@@ -22,11 +22,11 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 
 - Intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes`, `shops`.
   Each names its `layer` where ground is stacked; unnamed takes the top.
-- A goal's base is the standing level plus `float`; 0 is no goal.
-- **A core is stated by its lava**: `lava` (its width, 2 to 5, unstated 3), `lavaHeight` (2 to 5, unstated 3), `float`
-  (air under the casing, unstated 6), `leak` (unstated 5) and `openTop`.
+- A goal states `height`: `{"over": n}` for n blocks of air under it, or `{"at": y}` for the course of its lowest block.
+- **A core is stated by its lava**: `lava` (its width, 2 to 5, unstated 3), `lavaHeight` (2 to 5, unstated 3), `height`
+  (unstated `{"over": 6}`), `leak` (unstated 5) and `openTop`.
 - The casing is `lava + 2` wide and `lavaHeight + 2` tall, one less with `openTop`. Lava must fall `leak` blocks below it to
-  count, so players dig `leak - float` where that is above 0.
+  count, so players dig `leak - over` where that is above 0.
 - **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
   names the block it lies in, so `-34.5` is block `-35`.
 - **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
