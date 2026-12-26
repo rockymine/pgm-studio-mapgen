@@ -1,0 +1,320 @@
+{
+ "verdict": "approved",
+ "area": [
+  -70,
+  -146,
+  70,
+  146
+ ],
+ "places": [
+  {
+   "id": "spawn-flat",
+   "name": "The farm",
+   "kind": "flat",
+   "floor": 24,
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -13,
+      -123
+     ],
+     [
+      12,
+      -123
+     ],
+     [
+      15,
+      -112
+     ],
+     [
+      11,
+      -100
+     ],
+     [
+      -11,
+      -100
+     ],
+     [
+      -15,
+      -111
+     ]
+    ]
+   }
+  },
+  {
+   "id": "shore",
+   "name": "Under the tarn",
+   "kind": "flat",
+   "floor": 18,
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -40,
+      -73
+     ],
+     [
+      -29,
+      -76
+     ],
+     [
+      -22,
+      -68
+     ],
+     [
+      -23,
+      -58
+     ],
+     [
+      -33,
+      -54
+     ],
+     [
+      -41,
+      -61
+     ]
+    ]
+   }
+  },
+  {
+   "id": "moor",
+   "name": "Over the cliff",
+   "kind": "flat",
+   "floor": 26,
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      25,
+      -73
+     ],
+     [
+      36,
+      -75
+     ],
+     [
+      42,
+      -66
+     ],
+     [
+      40,
+      -56
+     ],
+     [
+      29,
+      -54
+     ],
+     [
+      23,
+      -62
+     ]
+    ]
+   }
+  },
+  {
+   "id": "front-field",
+   "name": "Front field",
+   "kind": "flat",
+   "floor": 16,
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -12,
+      -36
+     ],
+     [
+      11,
+      -37
+     ],
+     [
+      15,
+      -28
+     ],
+     [
+      8,
+      -22
+     ],
+     [
+      -9,
+      -22
+     ],
+     [
+      -15,
+      -29
+     ]
+    ]
+   }
+  },
+  {
+   "id": "farm-road",
+   "name": "Farm to the front",
+   "kind": "road",
+   "outline": {
+    "type": "polyline",
+    "radius": 2.5,
+    "vertices": [
+     [
+      0.5,
+      -99.5,
+      24
+     ],
+     [
+      2.5,
+      -92.5,
+      22
+     ],
+     [
+      -0.5,
+      -86.5,
+      21
+     ],
+     [
+      -2.5,
+      -71.5,
+      19
+     ],
+     [
+      1.5,
+      -53.5,
+      17
+     ],
+     [
+      0.5,
+      -35.5,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tarn-road",
+   "name": "Down to the tarn",
+   "kind": "road",
+   "outline": {
+    "type": "polyline",
+    "radius": 2,
+    "vertices": [
+     [
+      -0.5,
+      -86.5,
+      21
+     ],
+     [
+      -10.5,
+      -79.5,
+      20
+     ],
+     [
+      -19.5,
+      -71.5,
+      19
+     ],
+     [
+      -24.5,
+      -66.5,
+      18
+     ]
+    ]
+   }
+  },
+  {
+   "id": "moor-road",
+   "name": "Up on the moor",
+   "kind": "road",
+   "outline": {
+    "type": "polyline",
+    "radius": 2,
+    "vertices": [
+     [
+      -0.5,
+      -86.5,
+      21
+     ],
+     [
+      9.5,
+      -84.5,
+      22
+     ],
+     [
+      18.5,
+      -77.5,
+      24
+     ],
+     [
+      26.5,
+      -68.5,
+      26
+     ]
+    ]
+   }
+  },
+  {
+   "id": "back-crest",
+   "name": "The fell behind the farm",
+   "kind": "crest",
+   "outline": {
+    "type": "polyline",
+    "radius": 0.5,
+    "vertices": [
+     [
+      -37.5,
+      -125.5,
+      38
+     ],
+     [
+      -19.5,
+      -129.5,
+      35
+     ],
+     [
+      0.5,
+      -131.5,
+      32
+     ],
+     [
+      18.5,
+      -129.5,
+      34
+     ],
+     [
+      36.5,
+      -124.5,
+      38
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tarn",
+   "name": "The tarn",
+   "outline": {
+    "type": "point",
+    "vertices": [
+     [
+      -50,
+      -88,
+      17
+     ]
+    ]
+   },
+   "reach": 3
+  },
+  {
+   "id": "cavern",
+   "name": "Cavern in the east crag",
+   "outline": {
+    "type": "point",
+    "vertices": [
+     [
+      52,
+      -80,
+      18
+     ]
+    ]
+   },
+   "reach": 3
+  }
+ ]
+}
