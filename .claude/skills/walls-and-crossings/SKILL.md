@@ -46,9 +46,15 @@ the columns as void. It is off unless a map states it.
 **An `enclose` hall whose floor is at the height of the land stands on it, bedrock and all.** Its roof's cover tops out
 `clearance` + `cover` + 1 over the floor. Sink the floor that far, or cover the hall.
 
-**Raising the land round and over it looks best.** A `level` modifier over the hall's footprint, 1 wider than its ring,
+**Raising the land round the hall looks best.** A `level` modifier over the hall's footprint, 1 wider than its ring,
 with `top` at the cover's height, `inner` 1.1 and `outer` 1.9, runs out into the land around. Last in `modifiers`, it is
 not dug again by the roll before it.
+
+**Ground lies on the roof where its top is stated over the cover's height.** A `top` 4 over the cover puts 4 more blocks
+on the slab. At the cover's height the land only meets the roof.
+
+**Never name the hall in the `leaves` of what covers it.** Its columns then stay at the roof, and ground raised higher
+than the roof stands round them as vertical walls.
 
 **A raised hill closes a flat entrance.** Give each entry `rise: 1` and a `place` of 10 or more: the build levels the
 flat place into the hill after the modifiers, and the way in stays open.
