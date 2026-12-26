@@ -24,7 +24,7 @@ a choke matters as much as the choke. These come from recorded matches.
 ## Decide
 
 - **The void is the design.** The gaps between pieces steer the players. A hole some twenty blocks across in front of
-  an objective turns a plain rectangle into two ways round it.
+  a goal turns a plain rectangle into two ways round it.
 - **A void with no build area over it is never bridged**, so the ways round it last the whole match. Over land, a
   player may build anywhere.
 - A route forks only where a void forces it. **A second way is used when it costs little**, and ignored when the main
@@ -33,5 +33,5 @@ a choke matters as much as the choke. These come from recorded matches.
 - The defender's way to the second wool always crosses the attacker's. A hole in the hub lets the attacker go the far
   side and meet less of it.
 - A wool's monument may stand anywhere near its team's spawn.
-- Match length follows the number of players and objectives far more than the geometry.
+- Match length follows the number of players and goals far more than the geometry.
 - Rooms, walls and gaps: `spawns-and-rooms`, `walls-and-crossings`.

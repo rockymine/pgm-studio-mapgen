@@ -1,6 +1,6 @@
 ---
 name: goals
-description: Monuments, cores, control points, flags, score boxes and spawners: where they stand and how far. Load when placing an objective.
+description: Monuments, cores, control points, flags, score boxes and spawners: where they stand and how far. Load when placing a goal.
 ---
 
 # Goals
@@ -46,10 +46,10 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - **A goal over the build height needs ground or a stair to it.** No block is placed there, so `everything reached`
   finds no way up through open air.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
-- A capture point keeps props 10 blocks from its anchor (`prop off goal marker`).
+- A control point keeps props 10 blocks from its anchor (`prop off goal marker`).
 - `GET /objectives/vocabulary` lists designs, dyes and options.
 
-## Capture points
+## Control points
 
 - State every point in `controlPoints`, each with its own `name`: `anchor`, `size` (3 to 15, unstated 7), `shape`
   (`square` or `disc`), `points` a second (unstated 1), `captureTime` (a duration such as `"8s"`, unstated 5) and

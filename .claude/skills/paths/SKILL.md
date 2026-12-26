@@ -17,7 +17,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 
 ## State it
 
-- **A road ends at an objective, a house, a cave mouth, another road or the void.** A junction is an end point of
+- **A road ends at a goal, a house, a cave mouth, another road or the void.** A junction is an end point of
   every road that meets there. At least half the width of the road
   touches the place, a corner is not enough, and the finding names the nearest one with the blocks between.
 - **Run the line of a road onto the place itself.** A road repaints ground and other roads only, so it paves up
