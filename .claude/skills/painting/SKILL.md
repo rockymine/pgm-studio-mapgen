@@ -67,7 +67,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A `blocks` mask looks for a block by name, by group or by its owner**, on the `side` stated and `within` so many
   blocks: `at` is the place itself, `above` finds a cave's floor, `below` its roof, `beside` its walls, `around` its hull.
 - `of` takes the id of a ground shape, a modifier or a fluid, and counts what it dug as well as what it laid.
-- **A rule without an outline also paints the roof of an enclosure**, wherever its other masks hold.
+- **The roof of an enclosure is ground like any other**, so a rule paints it wherever its outline and masks hold.
   `{"kind": "blocks", "of": "gallery", "not": true}` keeps the enclosure `gallery` free of it.
 - **A shore is `around` the water of a river; the whole valley is the outline `of` the river.**
   `{"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}` is the shore, with the bed in it.
