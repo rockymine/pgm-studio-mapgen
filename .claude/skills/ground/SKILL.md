@@ -53,6 +53,12 @@ from the modifiers and the paint.
   override add. A wall across a ramp is drawn in halves.
 - `points` on a `polygon` lays it as a mesh through `[x, z, height]` points, the height a thickness over
   `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`.
+- **State mesh points past the outline too, all the way round**, about 3 blocks out and at the height the coast should have.
+  With none out there the ground falls to one block at the edge, and water runs off it. A low point past the outline makes a
+  shore that falls on purpose.
+- **A mesh joins places, and modifiers go on top.** Flats and roads taken over from places keep their heights, and the mesh
+  follows when one is raised. Two rows of points about 4 blocks apart make a cliff. A `butte`, `crater` or `tunnel` works on
+  a mesh as on any ground.
 - `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`, `drape`) stands it
   at its own height. Never state both.
 - **A modifier leaves out every shape that states a `height_mode`.** `drape` holds its height over the ground at each

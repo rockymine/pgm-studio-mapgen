@@ -32,6 +32,9 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 - A `house` prop: `wings` (one or more; see below), `front` (the side with the door: `north`, `south`, `west`, `east`), `style`. A style in `dressing.styles` is `{"kind": "house", "shell": …}`;
   `roomStyles` takes a bare style.
 - A fork repaints `storeys[*].wall` as well as `wall`. A stilt house's storey 0 wall is its stilts.
+- **A house needs no level ground made for it.** Its floor is the lowest ground under its walls, and it digs out what stands
+  higher. Over 3 blocks of digging is a complaint (`site dug`), so run a house along the slope, not up it.
+- **The door goes on the downhill side.** A door facing uphill opens into the bank, and `house entered` complains.
 - Wing corners are inclusive; a roughly square hall ties its ridge `AlongX`. A wing is capped at 192 blocks.
 - A shell's wall is `clear + 1` courses. A straddle over a pit wall may carve it away: check the footprint.
 

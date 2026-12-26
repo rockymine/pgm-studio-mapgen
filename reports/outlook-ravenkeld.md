@@ -32,7 +32,8 @@ slopes with no `level` modifier, and none of them has a finding.
   first place. Facing east all four doors were blocked, north two, south one, and west, where the ground falls, none. The check is
   `house entered`.
 
-The skill `houses` states neither the digging nor the side of the door.
+The skill `houses` stated neither the digging nor the side of the door, and the skill `ground` did not say that a mesh needs points
+past its outline. Both do now.
 
 ## What went wrong
 
