@@ -67,7 +67,7 @@ it as a rock. Keep it off the flat places of the entries.
 raised higher than the roof then stands round them as vertical walls.
 
 **Shape the lanes inside with a modifier on the floor.** `"masks": [{"kind": "blocks", "of": "<hall>", "parts": ["floor"]}]`
-keeps a hill, a dip or noise inside the hall. The 3 blocks inside each mouth stay at their stated height.
+keeps a hill, a dip or noise inside the hall. The 3 blocks inside each mouth and round a wool room stay at their stated height.
 
 **State the floor low and dig, more than raise.** The roof stays over the stated floor, so a raised lane loses headroom.
 Keep the slopes gentle, and check the walk from each entrance, because no fix smooths a step inside a hall.
