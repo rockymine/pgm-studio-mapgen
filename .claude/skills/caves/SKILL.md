@@ -19,6 +19,9 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
   `level_mouths`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
 - **A tunnel's line bends like any other**: `"bend": {"way": {"wander": 2, "step": 14, "seed": 5}}` in the refinement, or
   `POST …/sketch/shapes/{id}/bend`, by the modifier's id. Every floor `[x, z, y]` stays with its place.
+- Chamber: `floor`, `height`, `cover`, `dress`. Its outline takes `"rough": {"cell": 5, "share": 0.15, "seed": 3}`; without it the
+  wall is smooth. `cover` is how many blocks stay over the room, 3 when unstated. With 0 the room may open to the sky, and a
+  rough edge can then leave single blocks loose.
 - `dress` lays gravel and clay floors, stalactites and ore. State `dress: false` to keep one rock, above all in a clay
   or sand hill.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
