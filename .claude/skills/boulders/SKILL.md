@@ -18,7 +18,9 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 ## State it
 
 - A `boulder` prop: `x`, `z`, `turn`, `height`, `style`.
-- A style: `form`, `size`, `width`, `height`, `rock`.
+- A style: `form`, `size`, `width`, `height`, `rough`, `rock`.
+- `rough` says how far the rock's corners move, as a share of its size from 0 to 0.5: `"rough": {"share": 0}` is a smooth
+  ball, `"rough": {"share": 0.25}` a round rock as it comes without the field.
 - A boulder's standoff is measured from its body, so its centre owes the standoff plus its reach.
 
 ## Routes
