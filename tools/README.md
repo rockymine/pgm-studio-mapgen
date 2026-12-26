@@ -213,6 +213,17 @@ stores nothing. `--no-world` stores the board and reads it back without exportin
 iterate the arrangement on: its findings are asked of the stored ground. `--slug` overrides the slug
 the spec directory's name would give, for a board stored under a name of its own.
 
+## `skills-check.py` — the names a skill states, against the studio
+
+```bash
+python3 tools/skills-check.py [--studio URL] [folder]
+```
+
+**Every route, field, rule and example a skill names has to exist.** The studio lists all four, at
+`/openapi/v1.json`, `/rules` and `/examples`, so the check compares names and judges nothing else. It runs on
+every pull request that touches a skill, against the deployed studio, so a skill that names something new waits
+until the studio has deployed it.
+
 ## `feature-draw.py` — what each map of a wave is made of
 
 **A wave of agents starts from one draw, so every builder and criterion is touched before any repeats.**
