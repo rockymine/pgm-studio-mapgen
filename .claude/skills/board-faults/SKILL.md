@@ -26,7 +26,7 @@ A piece is written `kind:unit#image`:
 
 | Part | Says |
 |---|---|
-| `kind` | what it is: `shape`, `modifier`, `stroke`, `tree`, `boulder`, `house`, `wall`. `fix` is the studio smoothing the ground, and nobody states it |
+| `kind` | what it is: `shape`, `modifier`, `path`, `tree`, `boulder`, `house`, `wall`. `fix` is the studio smoothing the ground, and nobody states it |
 | `unit` | the author's id. A spawn, room, goal, wall or chest has its place in the intent's list, counted from 0. A spawn or wool room is a house, and its unit starts with what it is used for: `house:woolRoom:0#0` |
 | `#image` | `#0` is as stated, `#1` and up are copies the symmetry made |
 
@@ -84,7 +84,7 @@ and a wrong one is answered with all the names.
 | `symmetry held` on air | the record, for a piece that one side lacks (a team stating any piece of a kind keeps only its own); `render/debug?tone=mirror&format=text` for the box |
 | `ground off ways`, a box as large as the board | the dead patches of `GET …/coverage` |
 | `road ends at place` | `against` in the rule, for the pieces a road may end on, and `column` at the last block of land |
-| `path walked along`, `path level across` | `GET …/stroke?id=<id>&format=text`, step by step, then the record for modifiers there |
+| `path walked along`, `path level across` | `GET …/path?id=<id>&format=text`, step by step, then the record for modifiers there |
 | `way walked` on the map | `column` at both blocks |
 | `goal found early` | `GET …/goals?format=text`: what hides the goal, and from where |
 
@@ -117,6 +117,6 @@ Put it in the run's report with the request, the answer and the coordinates, and
 
 ## Watch for
 
-- **Two heights for one floor.** `column` prints the block. `transect`, `walk`, `stroke` and `render/debug` print where a
+- **Two heights for one floor.** `column` prints the block. `transect`, `walk`, `path` and `render/debug` print where a
   player stands, one higher.
 - **A clean list.** It says that no rule failed. A front shut by boulders passes every rule, and a picture shows it.

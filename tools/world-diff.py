@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from anvil import World, TREE, WATER, PLANT, name, census  # noqa: E402
 
 GROUND = {"shape", "modifier", "fix", "carve", "room", "ground"}
-GROWN = {"fluid", "stroke", "flora", "tree", "boulder", "cloud"}
+GROWN = {"fluid", "path", "flora", "tree", "boulder", "cloud"}
 ZONES = ["top", "d1", "d2", "d3", "d4-6", "d7+"]
 N26 = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dy, dz) != (0, 0, 0)]
 FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1))
