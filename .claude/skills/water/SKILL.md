@@ -25,10 +25,14 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - **Water only fills.** The ground keeps what its theme laid, and grass under water takes the block beneath it. Bed and
   shore are paint rules of your own (below).
 - A fluid is drawn by its `outline`. A `channel` takes a `polyline`: `"outline": {"type": "polyline", "vertices": [[0, 4], [30, 9]], "radius": 3}`,
-  with `ends` `square` or `round`. A `pool` and a `basin` take a `rectangle`, a `polygon` or an
+  with `ends` `square`, `round` or `tapered`. A `pool` and a `basin` take a `rectangle`, a `polygon` or an
   `ellipse`, with the fields a shape has, so a round pond is
   `"outline": {"type": "ellipse", "center_x": 6, "center_z": 5, "radius": 7}`.
-- A `fluid` prop: `fluid`, `shape`, `outline`, `depth`, `level`, `form`, `edge`, and for a `pool` `shallows`: blocks from the shore to full depth.
+- A `fluid` prop: `fluid`, `shape`, `outline`, `depth`, `level`, and for a `pool` `shallows`: blocks from the shore to full depth.
+- **A shore is straight unless its outline states `rough`.** `"rough": {"cell": 5, "share": 0.25, "seed": 3}` is a natural
+  bank: `cell` is the width of a bump in blocks, `share` how far the shore moves, counted from the middle.
+- A brook is narrow and shallow with wide bumps: radius 2 to 3, `depth` 2, `"cell": 8, "share": 0.4`. A lake wants a small
+  share, 0.05 to 0.15, since its middle is far away. A canal or a harbour wall states no `rough`.
 - A level above the surrounding ground floods out to where it still holds; a level under the bed fills nothing.
 - Name a `layer` or a bridge over the channel is bitten through.
 - A modifier `river` carves and fills: `water` is how deep it stands, and over `bank` blocks its sides climb to the ground.
@@ -71,7 +75,7 @@ Two rules in the layout's `paint` list, the shore first, because the later one s
 
 ## Routes
 
-`GET /terrain/fluid-forms`, `POST /map/{slug}/sketch/props`, `GET …/column`, `GET …/section`.
+`POST /map/{slug}/sketch/props`, `GET …/column`, `GET …/section`.
 
 ## Checks
 

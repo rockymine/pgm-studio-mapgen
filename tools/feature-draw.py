@@ -58,7 +58,7 @@ STAGES = [
                                 "two kinds mixed", "a tree of your own made from sketch shapes"]),
     ("props", "boulders", (1, 1), ["none", "round", "angular", "outcrop", "cairn"]),
     ("props", "paths", (1, 1), ["none", "one tone", "three tones", "worn track", "stepping stones", "loose edge"]),
-    ("props", "fluid", (1, 1), ["none", "water channel (canal)", "water channel (natural)", "water stream",
+    ("props", "fluid", (1, 1), ["none", "water channel, straight", "water channel, rough", "water stream",
                                 "water pool", "water basin", "lava pool", "lava channel"]),
     ("props", "extras, made to fit this map", (1, 3), [
         "shapes stuck into the terrain (spires, ruins, arches)", "a village of several houses",
@@ -69,7 +69,6 @@ STAGES = [
 # Words the schema states as enums, checked by --check: (schema name, words used above).
 ENUM_WORDS = {
     "FluidShape": ["channel", "pool", "basin"],
-    "ChannelForm": ["canal", "natural", "stream"],
     "Fluid": ["water", "lava"],
     "BoulderForm": ["round", "angular", "outcrop", "cairn"],
     "BandAxis": ["slope", "height", "depth", "inward"],
