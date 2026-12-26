@@ -15,8 +15,10 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 ## State it
 
 - Modifiers: `tunnel`, `chamber`, `shaft`, in `modifiers[]`.
-- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `sag`, `undulation`, `max_climb`,
-  `level_mouths`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
+- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
+- **A tunnel's points say how it goes up and down.** A point is `[x, z, y]`, `y` the floor there, and the floor runs straight
+  between two points. An end without `y` stands on the ground there. Two points of one height make a level mouth, one lower
+  point a dip, and a floor that rises and falls has a point every 6 to 10 blocks.
 - `"rough": {"cell": 12, "share": 0.23, "seed": 5}` on a tunnel's `polyline` makes it wider here and narrower there; without it the
   passage is as wide all along.
 - **A tunnel's line bends like any other**: `"bend": {"way": {"wander": 2, "step": 14, "seed": 5}}` in the refinement, or
@@ -34,15 +36,16 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 roof is thinner than `cover`, so one that ends inside a hall keeps the mountain whole. State `mouth` to open its ends.
 
 **A `chamber` has a flat floor.** A more natural hall is a wide tunnel with the `boulder` brush, points at different
-heights and a little `undulation`. Wider also means higher, so keep it under about 9 wide where the roof is thin.
+heights. Wider also means higher, so keep it under about 9 wide where the roof is thin.
 
 ```json
-{"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "undulation": 2,
- "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[24, 33], [25, 24, 8], [27, 14, 12], [36, 13, 9]], "radius": 3,
-   "rough": {"cell": 12, "share": 0.23, "seed": 76}}]}}
-{"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "undulation": 1.5,
- "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[15, 13, 8], [21, 12, 11], [28, 13, 12], [35, 13, 9]], "radius": 4,
-   "rough": {"cell": 12, "share": 0.3, "seed": 20}}]}}
+{"id": "way", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 2,
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "radius": 3, "rough": {"cell": 12, "share": 0.23, "seed": 76},
+   "vertices": [[24, 33, 8], [24.6, 27, 8.3], [25, 23.9, 7.1], [27.1, 14, 13.9], [31.6, 12.6, 10.8], [35.9, 13, 7],
+     [43.2, 15.8, 12.2], [45.9, 17.9, 12.4], [50, 25.5, 8.8], [52, 31, 8]]}]}}
+{"id": "hall", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 5,
+ "mask": {"mirror": false, "areas": [{"type": "polyline", "radius": 4, "rough": {"cell": 12, "share": 0.3, "seed": 20},
+   "vertices": [[15, 13, 8], [21, 12, 10.5], [28, 13, 13.5], [35, 13, 8.8], [40, 13, 9]]}]}}
 ```
 
 **Look at the mold after carving.** `GET …/render/xray?mold=all` draws only the blocks the carves took away, `upside=true`
