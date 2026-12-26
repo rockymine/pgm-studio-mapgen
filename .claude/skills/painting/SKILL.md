@@ -99,6 +99,9 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **Sand that leaves the yard out** states the yard's `around` mask with `"not": true`, plus `depth` 1.
 - **A rule on a house is laid after the houses**, and so is every rule below it, so write paths above it. It states no
   `slope` and no `depth`, and only whole blocks, stairs and slabs take its material.
+- **A house style states its own paint** in `paint`, the same rules with `of` left out, and every house built from it
+  comes painted. A `height` there counts courses up from the floor, which is 0:
+  `"masks": [{"kind": "blocks", "parts": ["wall"]}, {"kind": "height", "from": 1, "to": 2}]` is the lowest two courses.
 
 ## Routes
 
