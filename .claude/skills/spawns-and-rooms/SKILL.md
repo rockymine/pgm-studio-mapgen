@@ -20,7 +20,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - A goal stands in front of the spawn and off to one side.
 - **The spawn house seats the wool monuments** unless a `monuments[].location` says otherwise: corners first, then the back
   wall. State a location only to stand a monument elsewhere. It stands on the ground of that column; a `y` that differs from
-  the built block draws `monument built elsewhere`.
+  the built block draws `wool monument built elsewhere`.
 - **A monument outside the spawn stands about 20 blocks out, the way a player walks out facing.** Two stand left and right of
   the path, or both on one side, side by side 1 block apart. Never buried. Its sign and cap can be broken there.
 - `spawn at the back` takes the middle of the spawn's region along its longer side. Widening the region for iron can
@@ -83,7 +83,7 @@ wool, as `GET …/intent/pieces` lists it. Each image of the object stands for t
 An object that stands on one side alone states `mirrors: false`.
 
 - **The room builds no house of its own.** State `"house": {"wings": [{"corners": [[x, z], [x, z]]}], "style": null}` on it.
-  A room that still builds one refuses the dressing.
+  A room that still builds one refuses the decoration.
 - **State the object's own rectangle as the wing.** The way kept free before the door starts at that rectangle, and the chests and monument
   seats take its corners.
 - **Chests and monuments keep their blocks.** They cut into a wall that is not square. State `house.chests` and `house.monuments`
