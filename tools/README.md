@@ -223,6 +223,7 @@ python3 tools/skills-check.py [--studio URL] [folder]
 `/openapi/v1.json`, `/rules` and `/examples`, so the check compares names and judges nothing else. It runs on
 every pull request that touches a skill, against the deployed studio, so a skill that names something new waits
 until the studio has deployed it.
+`skills-check-test.py` holds one dead name of each kind the check has to find.
 
 ## `feature-draw.py` — what each map of a wave is made of
 

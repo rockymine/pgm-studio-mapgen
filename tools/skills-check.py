@@ -6,13 +6,14 @@
 The four lists are the studio's own: GET /openapi/v1.json, /rules and /examples. The studio is PGM_STUDIO_API
 where no --studio is given. The folder is .claude/skills where none is given. Exit 1 where a name is not there.
 
-What counts as a name, inside backticks and outside code blocks:
-  a route    a token with a path that starts with / or …/, with or without a verb
-  a rule     every token in a list under a "Checks" heading, and `?rule=<name>`
-  a field    a camelCase or snake_case word and a key of `key: value` or "key":
-  a word     a bare word under "State it", which any sentence of the API may state
-  an example `example `name``, and ?name= or ?group= of /examples
-A skill's own name is one too.
+What counts as a name, inside backticks:
+  a route      a token with a path that starts with / or …/, with or without a verb; only <…>, {…} or … fill a slot
+  a parameter  a word after ? in a route, held to that route, and a lone `word=value`, held to any route
+  a rule       every token under a "Checks" heading, a phrase of several words anywhere, and `?rule=<name>`
+  a field      a camelCase or snake_case word and a key of `key: value` or "key":
+  a word       a lone word: a field, a part of a route, or a word of any sentence of the API
+  an example   `example `name``, and ?name= or ?group= of /examples
+A skill's own name is one too. In a code block the "key": words are read, as fields.
 """
 import argparse
 import json
@@ -26,6 +27,9 @@ from pathlib import Path
 NOT_ROUTES = {"/api-docs", "/openapi/v1.json"}
 # Said by the web framework and by no list of the studio's.
 NOT_FIELDS = {"null", "true", "false", "serializerErrors"}
+# Programs a skill runs, and words of Minecraft that no list of the studio's states.
+NOT_WORDS = {"jq", "grep", "plates", "aqua", "light purple", "dark purple", "dark aqua", "dark green", "dark red",
+             "dark blue", "dark gray"}
 VERBS = ("get", "post", "put", "patch", "delete")
 
 
@@ -36,8 +40,11 @@ def read(studio, path):
 
 class Studio:
     def __init__(self, document, rules, examples):
-        self.paths = [(verb, segments(path)) for path, verbs in document["paths"].items()
-                      for verb in verbs if verb in VERBS]
+        self.paths = [(verb, segments(path), {parameter.get("name", "") for parameter in operation.get("parameters", [])})
+                      for path, verbs in document["paths"].items()
+                      for verb, operation in verbs.items() if verb in VERBS]
+        self.parameters = {name for _, _, names in self.paths for name in names}
+        self.parts = {part for _, path, _ in self.paths for part in path}
         self.fields, self.words = set(), set()
         collect(document, self.fields, self.words)
         self.fields |= NOT_FIELDS
@@ -45,16 +52,18 @@ class Studio:
         self.examples = {row["name"] for row in examples}
         self.groups = {row["group"] for row in examples}
 
-    def route(self, verb, path):
+    def routes(self, verb, path):
+        """The parameters of every route the path may mean, one set each; none where the studio has no such route."""
         elided = path.startswith("…") or not verb
         asked = segments(path.lstrip("…"))
-        for known_verb, known in self.paths:
+        found = []
+        for known_verb, known, parameters in self.paths:
             if verb and known_verb != verb.lower():
                 continue
             tail = known[len(known) - len(asked):] if elided else known
             if len(tail) == len(asked) and all(same(a, b) for a, b in zip(tail, asked)):
-                return True
-        return False
+                found.append(parameters)
+        return found
 
 
 def segments(path):
@@ -63,7 +72,9 @@ def segments(path):
 
 
 def same(known, asked):
-    return known == asked or known.startswith("{") or re.fullmatch(r"[<{].*[>}]", asked) is not None
+    if known.startswith("{"):
+        return re.fullmatch(r"<.*>|\{.*\}|…", asked) is not None
+    return known == asked
 
 
 def collect(node, into, words):
@@ -87,7 +98,20 @@ def collect(node, into, words):
 ROUTE = re.compile(r"^(?:(GET|POST|PUT|PATCH|DELETE)\s+)?((?:…)?/\S*)$")
 CAMEL = re.compile(r"^[a-z]+(?:(?:[A-Z][a-z0-9]*)+|(?:_[a-z0-9]+)+)$")
 KEY = re.compile(r'"([A-Za-z_]+)"\s*:|^([A-Za-z_]+):\s')
-BARE = re.compile(r"^[a-z][A-Za-z_]*$")
+BARE = re.compile(r"^[a-z]+$")
+PHRASE = re.compile(r"^[a-z][a-z']*(?: [a-z']+)+$")
+ASSIGNED = re.compile(r"^([a-z][A-Za-z_]*)=\S*$")
+
+
+def block_keys(text):
+    """Each "key": inside a code block with its line."""
+    fenced = False
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif fenced:
+            for key in re.findall(r'"([A-Za-z_]+)"\s*:', line):
+                yield number, key
 
 
 def names(text):
@@ -118,24 +142,14 @@ def names(text):
 
 
 def faults(studio, skills, text):
+    for line, key in block_keys(text):
+        if key not in studio.fields:
+            yield line, "field", key
     for line, heading, token, before in names(text):
         route = ROUTE.match(token)
         if route:
-            verb, path = route.groups()
-            bare = "/" + "/".join(segments(path.lstrip("…")))
-            query = urllib.parse.parse_qs(path.partition("?")[2])
-            if bare not in NOT_ROUTES and not studio.route(verb, path):
-                yield line, "route", token
-            elif segments(path)[-1:] == ["examples"]:
-                for asked, known in (("name", studio.examples), ("group", studio.groups)):
-                    for word in query.get(asked, []):
-                        if not word.startswith("<") and word not in known:
-                            yield line, "example", word
-            for word in query.get("rule", []):
-                if not word.startswith("<") and word.lower() not in studio.rules:
-                    yield line, "rule", word
-            continue
-        if re.search(r"\bexample\s+$", before, re.IGNORECASE):
+            yield from ((line, kind, name) for kind, name in route_faults(studio, token, *route.groups()))
+        elif re.search(r"\bexample\s+$", before, re.IGNORECASE):
             if token not in studio.examples:
                 yield line, "example", token
         elif token in skills:
@@ -143,14 +157,47 @@ def faults(studio, skills, text):
         elif heading == "Checks":
             if token.lower() not in studio.rules and token not in studio.fields:
                 yield line, "rule", token
+        elif ASSIGNED.match(token):
+            word = ASSIGNED.match(token).group(1)
+            if word not in studio.parameters and word not in studio.fields:
+                yield line, "parameter", word
+        elif PHRASE.match(token):
+            if token not in studio.rules and token not in NOT_WORDS:
+                yield line, "rule", token
+        elif BARE.match(token):
+            if not (token in studio.fields or token in studio.words or token in studio.parts
+                    or token in NOT_WORDS):
+                yield line, "word", token
         else:
             keys = [a or b for a, b in KEY.findall(token)]
-            # A bare word may be a value as well as a field, so a sentence of the API stating it is enough.
-            if CAMEL.match(token) or (heading == "State it" and BARE.match(token) and token not in studio.words):
+            if CAMEL.match(token):
                 keys.append(token)
             for key in keys:
                 if key not in studio.fields:
                     yield line, "field", key
+
+
+def route_faults(studio, token, verb, path):
+    path = path.rstrip(")")
+    bare = "/" + "/".join(segments(path.lstrip("…")))
+    if bare in NOT_ROUTES:
+        return
+    routes = studio.routes(verb, path)
+    if not routes:
+        yield "route", token
+        return
+    query = urllib.parse.parse_qs(path.partition("?")[2].replace("[", "&").replace("]", ""), keep_blank_values=True)
+    for asked in query:
+        if re.fullmatch(r"[A-Za-z_]+", asked) and not any(asked in parameters for parameters in routes):
+            yield "parameter", f"{asked} of {token}"
+    if segments(path)[-1:] == ["examples"]:
+        for asked, known in (("name", studio.examples), ("group", studio.groups)):
+            for word in query.get(asked, []):
+                if word and not word.startswith("<") and word not in known:
+                    yield "example", word
+    for word in query.get("rule", []):
+        if word and not word.startswith("<") and word.lower() not in studio.rules:
+            yield "rule", word
 
 
 def main():
