@@ -57,6 +57,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `noise` or `near`. A shape's own material is left alone.
 - `noise` is `{cell, above, seed}`: the share of the noise that must be passed. 0.5 lays about half the ground, 0.6 about a
   third and 0.74 under a tenth, with no other condition.
+- `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
+  worn road leaves it out.
 - `near` is `{modifier, width}`, `{place, width}` or `{fluid, width}`, the width unstated 3.
 - **`near.fluid` names a water by id**: a fluid prop, or a `river` or `coast` modifier. Width 0 is the bed under it,
   width 2 also the shore 2 blocks round it.
