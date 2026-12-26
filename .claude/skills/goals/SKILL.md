@@ -70,4 +70,4 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 `goal on a path`, `goal centred`, `goal near open sky`, `goal seen around`, `goal found early`, `goal stands low`,
 `goal under no roof`, `goal outside spawns` and `goal outside wool rooms` (refuse), `goal beside land`,
 `goal clear of edge`, `goal over land beside`, `goal raised as stated`, `wool monument over ground` (refuses), `monument over plate`, `monument on solid ground`, `monument left to break`, `core lava across`,
-`prop in a goal's clearance`, `everything reached`, `spawn off wool way`, `nothing ends the match`.
+`prop off goal`, `everything reached`, `spawn off wool way`, `nothing ends the match`.

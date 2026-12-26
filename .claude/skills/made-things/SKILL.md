@@ -16,8 +16,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 
 ## State it
 
-- State each thing in `things` with the `kind` `object` and name it on each of its layers. `structure` and `prop` are no
-  kinds and are refused.
+- State each thing in `things` with the `kind` `object` and name it on each of its layers. Any other word is refused.
   Its layers skip the overlap and reachability walks.
 - **A `seat: "ground"` on one layer seats the whole `thing`.** The layer that states it is what stands on the ground;
   every other layer moves by the same number of blocks. Only ground is cut, never a drawn layer.
