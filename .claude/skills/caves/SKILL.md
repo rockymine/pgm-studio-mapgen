@@ -48,8 +48,9 @@ heights. Wider also means higher, so keep it under about 9 wide where the roof i
    "vertices": [[15, 13, 8], [21, 12, 10.5], [28, 13, 13.5], [35, 13, 8.8], [40, 13, 9]]}]}}
 ```
 
-**Look at the mold after carving.** `GET …/render/xray?mold=all` draws only the blocks the carves took away, `upside=true`
-turns it over to show the floors, and `?format=text` counts them.
+**Look at what the carves took after carving.** `GET …/record?format=png&piece=carve&did=removed` draws those blocks, and
+`upside=true` turns them over to show the floors. Without `format` the same words count them; `piece=carve:way` asks
+one carve.
 
 ## A built underground
 
