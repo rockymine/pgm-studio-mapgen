@@ -51,21 +51,34 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Paint rules
 
-- **A paint rule lays a material over a column's top courses where a condition holds.** The rules are `paint` in the
-  layout document; the refinement has no such field, and one written there is named `field not read`.
-- A rule takes `material`, `depth` (courses, unstated 1), `slope` as `[above, upTo]` degrees, `y` as `[from, to]`, and
-  `noise` or `near`. A shape's own material is left alone.
-- `noise` is `{cell, above, seed}`: the share of the noise that must be passed. 0.5 lays about half the ground, 0.6 about a
-  third and 0.74 under a tenth, with no other condition.
+- **A paint rule is a material, an `outline` and `masks`.** The rules are `paint` in the layout document; the refinement
+  has no such field, and one written there is named `field not read`.
+- **The `outline` says on which ground a rule lays**: a `rectangle`, a `polygon`, an `ellipse` or a `polyline` with a
+  `radius`, or `{"of": id}` for that of a modifier or a place. Without one it lays on all ground whose shape states no
+  material.
+- **A rule with an outline also paints walls and slabs that state their material.** To spare one, a mask `blocks` with
+  `of` its id and `not`.
+- **The `masks` say which blocks of that ground it lays, and all of them have to hold.** A rule lays the top block unless a
+  mask says where else: `{"kind": "depth", "to": 3}` lays the top three.
+- `slope`, `height`, `depth` and the noises take `from` and `to`, both included:
+  `{"kind": "slope", "from": 30, "to": 50}`.
+- `{"kind": "noise", "seed": 4, "scale": 8, "from": 0.49}` lays about half the ground, `from` 0.6 about a third and 0.78
+  under a tenth. `voronoi` counts blocks from the seam between two cells, so `"to": 1` lays the cracks of dry mud.
+- **A `blocks` mask looks for a block by name, by group or by its owner**, on the `side` stated and `within` so many
+  blocks: `at` is the place itself, `above` finds a cave's floor, `below` its roof, `beside` its walls, `around` its hull.
+- `of` takes the id of a ground shape, a modifier or a fluid, and counts what it dug as well as what it laid.
+- **A shore is `around` the water of a river; the whole valley is the outline `of` the river.**
+  `{"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}` is the shore, with the bed in it.
+  `"side": "above"` in its place is the bed alone.
+- **A path on a cave's floor is an outline and a mask**: a `polyline` along the tunnel, and `blocks` `of` the cave with
+  `"side": "above"`.
 - `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
   worn road leaves it out.
-- `near` is `{modifier, width}`, `{place, width}` or `{fluid, width}`, the width unstated 3.
-- **`near.fluid` names a water by id**: a fluid prop, or a `river` or `coast` modifier. Width 0 is the bed under it,
-  width 2 also the shore 2 blocks round it.
 - **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:
   write the wide rule first and the exception after it.
-- **Rules are laid after caves and water**, on ground open to the sky. A river bed and the floor of an open shaft take
-  every rule that holds there. Ground under a roof, a deck or a cave's ceiling takes none.
+- **Rules are laid after caves and water.** A rule without `depth` or a `side` lays the top block open to the sky: a river
+  bed and the floor of an open shaft take it, ground under a deck or a cave's ceiling does not. With `depth` a rule goes
+  down into the ground, and with a `side` it reaches a cave's floor, walls and roof.
 
 ## Routes
 
@@ -83,7 +96,7 @@ in a theme is stored and renders flat, and the store's `warnings` name it. In a 
 
 `ground painted`, `material missing`, `pattern too fine`, `flat pattern on a face` (a pattern with no `rise`),
 `surface one course`, `palette shows only its edge` (thinner than 3 cells), `paint stated twice`,
-`plateaus painted apart`, `palette hidden under another`, `paint rule near nothing`.
+`plateaus painted apart`, `palette hidden under another`, `paint rule of nothing`.
 
 Look up a limit with `GET /rules?rule=<name>`.
 
