@@ -33,5 +33,5 @@ description: What a board-building run delivers: folders, review, report and cla
 
 - Add no capability in `tools/`, and write nothing that reads the built world: those reads exist.
 - Author `SketchLayout` and `MapIntent` as they are. A `plan` is not an input.
-- Look at every stage before the next uses it: arrangement, ground, paint, dressing.
+- Look at every stage before the next uses it: arrangement, ground, paint, decoration.
 - Every open note on a board has a reply before it is done.

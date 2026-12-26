@@ -63,7 +63,7 @@ watch and an attacker what to pay.
 - A water lane opens 45 minutes in, so it never joins two teams' land. It is a second, late approach.
 - A gap with a build area over it is crossed from the first minute; without one it is permanent. Decide which.
 
-## Before dressing
+## Before decoration
 
 **State the movement first**: the walk from spawn to goal, the flank, the street. Those runs and a margin are kept
 free of foliage, and the rest is where woods and houses may stand. A second storey or tunnel is a route: join it, and

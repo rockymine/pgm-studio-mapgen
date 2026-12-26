@@ -33,4 +33,4 @@ the wool approaches, so read them before adding one.
 6. Paint last (`painting`). Painting a composed board and stopping makes boards that look alike.
 
 Props: store the intent first, then search (`seats`) on a board with no props; a search is narrower than the
-dressing pass, so check sites there.
+decoration pass, so check sites there.
