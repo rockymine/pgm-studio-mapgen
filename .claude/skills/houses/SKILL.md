@@ -35,6 +35,9 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 - Wing corners are inclusive; a roughly square hall ties its ridge `AlongX`. A wing is capped at 192 blocks.
 - A shell's wall is `clear + 1` courses. A straddle over a pit wall may carve it away: check the footprint.
 
+- **A wall, a roof or a yard is painted by a paint rule** that names the house, after the style (skill `painting`,
+  *Paint a house*).
+
 ## A second wing
 
 ```json

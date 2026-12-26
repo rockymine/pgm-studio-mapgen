@@ -69,9 +69,23 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - `of` takes the id of a ground shape, a modifier or a fluid, and counts what it dug as well as what it laid.
 - **The roof of an enclosure is ground like any other**, so a rule paints it wherever its outline and masks hold.
   `{"kind": "blocks", "of": "gallery", "not": true}` keeps the enclosure `gallery` free of it.
-- **The floor inside an enclosure takes two masks**, air above it and the enclosure's roof over that:
-  `{"kind": "blocks", "blocks": ["air"], "side": "above"}` and `{"kind": "blocks", "of": "gallery", "side": "above", "within": 16}`.
-- **A rule never paints a house, a tree or an object.** It lays on ground alone, the raised ground round a spawn included.
+- **The floor inside an enclosure is `of` the enclosure with `parts`**:
+  `{"kind": "blocks", "of": "gallery", "parts": ["floor"]}`. A mask `parts` also takes `roof`, `surround` and the other
+  parts of an enclosure.
+- **A rule that names no house leaves every house out**, and never paints a tree or an object. It lays on ground alone,
+  the raised ground round a spawn included.
+
+## Paint a house
+
+- **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to `foundation`, `floor`,
+  `wall`, `door`, `window`, `postAndBeam`, `roof`, `gable`, `porch` or `wayUp`.
+- **Moss on the lowest courses of the walls** is `{"kind": "blocks", "of": "mill", "parts": ["wall"]}` with
+  `{"kind": "height", "to": 9}` and a mossy material, `to` set two courses over the floor.
+- **A yard of gravel round a house** is `{"kind": "blocks", "of": "mill", "side": "around", "within": 3}` with
+  `{"kind": "depth", "to": 1}`.
+- **Sand that leaves the yard out** states the yard's `around` mask with `"not": true`, plus `depth` 1.
+- **A rule on a house is laid after the houses**, and so is every rule below it, so write paths above it. It states no
+  `slope` and no `depth`, and only whole blocks, stairs and slabs take its material.
 - **A shore is `around` the water of a river; the whole valley is the outline `of` the river.**
   `{"kind": "blocks", "blocks": ["water"], "of": "beck", "side": "around", "within": 2}` is the shore, with the bed in it.
   `"side": "above"` in its place is the bed alone.
