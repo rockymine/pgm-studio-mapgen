@@ -70,7 +70,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **The roof of an enclosure is ground like any other**, so a rule paints it wherever its outline and masks hold.
   `{"kind": "blocks", "of": "gallery", "not": true}` keeps the enclosure `gallery` free of it.
 - **The floor inside an enclosure is `of` the enclosure with `parts`**:
-  `{"kind": "blocks", "of": "gallery", "parts": ["floor"]}`. A mask `parts` also takes `roof`, `treads`, `plates`, `flights`
+  `{"kind": "blocks", "of": "gallery", "parts": ["floor"]}`. A mask `parts` also takes `roof`, `treads`, `plates`
   and `cheeks`.
 - **A rule that names no house leaves every house out**, and never paints a tree or an object. It lays on ground alone,
   the raised ground round a spawn included.
