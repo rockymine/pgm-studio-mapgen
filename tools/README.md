@@ -124,7 +124,7 @@ asks for it alone, off the board as it stands now.
 | `slopes` | where the ground changes height: `.` walk, `:` climb 1 block, `#` climb 2 or more, and the `#` runs named as climb runs, largest first. A cliff reads as a line of `#`, a ramp as a band of `.` through it |
 | `reach` | the standing ground a player reaches on foot, with blocks (and how few) or not at all, and why |
 | `section along x at z N` · `section along z at x N` | the two cuts through the middle of the board as characters — `#` ground, `L` a storey over it, `~` liquid, `I`/`T` a tree, `H` a house, `M` a schematic, `S`/`!`/`W` a spawn, a goal, a wool — with a y axis and a ruler |
-| `transect <thing> along x` · `along z` | through every spawn, goal, house, fluid, boulder and thing, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the step from the station before, and what stands within two cells |
+| `transect <thing> along x` · `along z` | through every spawn, goal, house, fluid, boulder and thing, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the height difference from the station before, and what stands within two cells |
 | `route spawn-N to <goal>` | each spawn's walk to each goal: the storey stood on at every place, every step that left a walk, and what stands within two blocks — the read for a thing thrown in the players' way |
 | `themes` | cells and share per theme, the materials each spends, and which theme borders which over how many cells |
 | `claims` | every cell as the digit of what claims it — a prop, a goal's clearance, a keep-out, or free — so a candidate site is looked up rather than tried |
