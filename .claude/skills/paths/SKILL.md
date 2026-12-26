@@ -75,7 +75,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 ## Checks
 
 `path level across`, `path walked along`, `road keeps its width` (two thirds of the stated width stay free beside a boulder, house or object), `path outside buildings`,
-`road ends at place`, `road standoff` (a tree or an object keeps 3 blocks off paving), `stroke laps itself`,
+`road ends at place`, `prop back from road` (a tree or an object keeps 3 blocks off paving), `stroke laps itself`,
 `goal on a path`, `road cut by a building`.
 
 ## Watch for

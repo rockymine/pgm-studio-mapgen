@@ -81,7 +81,7 @@ Two rules in the layout's `paint` list, the shore first, because the later one s
 
 ## Checks
 
-`fluid held`, `fluid not alone`, `fluid over kept clear ground`, `held lava`, `water lane over ground`, `tree off fluid`.
+`fluid held`, `fluid not alone`, `fluid over kept clear ground`, `held lava`, `water lane over ground`, `prop off fluid`.
 
 ## Watch for
 
