@@ -76,8 +76,8 @@ in a theme is stored and renders flat, and the store's `warnings` name it. In a 
 ## Checks
 
 `ground painted`, `material missing`, `pattern too fine`, `flat pattern on a face` (a pattern with no `rise`),
-`surface one course`, `palette shows only its edge` (thinner than 3 cells), `paint stated twice`,
-`plateaus painted apart`, `palette hidden under another`, `paint rule near nothing`.
+`surface one course`, `theme shows only its edge` (thinner than 3 cells), `paint stated twice`,
+`plateaus painted apart`, `theme hidden under another`, `paint rule near nothing`.
 
 Look up a limit with `GET /rules?rule=<name>`.
 
