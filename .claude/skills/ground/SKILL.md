@@ -125,16 +125,16 @@ two valleys.
 **A canyon looks better with a lightly worn rim.** Cut one about 3 deep and a little wider first, then the deep one along
 the same line, with broad noise. To hold water, flood it to one height with a fluid prop of shape `basin` drawn loosely
 round it, rather than a row of puddles. Keep the ends of a flooded canyon closed with ground, because water at the void
-passes the checks and runs off once a block beside it changes. With no `bank` stated, the bed keeps the ground, its
-grass aside.
+passes the checks and runs off once a block beside it changes. The bed keeps the ground, its grass
+aside, until a paint rule colours it (`water`).
 
 ```json
 {"id": "rim", "op": "canyon", "depth": 3, "bed": 0.6, "wall": 1.2,
  "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[14, -4], [34, 20], [54, 64]], "radius": 15}]}}
 {"id": "deep", "op": "canyon", "depth": 18, "bed": 0.4, "wall": 2.2,
  "mask": {"mirror": false, "areas": [{"type": "polyline", "vertices": [[14, -4], [34, 20], [54, 64]], "radius": 11.5}]}}
-{"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "edge": 0, "fluid": "water", "shore": 0,
- "bank": {"kind": "solid", "id": 13, "data": 0}, "outline": {"type": "rectangle", "min_x": 0, "min_z": 0, "max_x": 70, "max_z": 60}}
+{"kind": "fluid", "id": "flood", "shape": "basin", "level": 8, "edge": 0, "fluid": "water",
+ "outline": {"type": "rectangle", "min_x": 0, "min_z": 0, "max_x": 70, "max_z": 60}}
 ```
 
 The first two are `modifiers`, the third a prop in `dressing.props`.
