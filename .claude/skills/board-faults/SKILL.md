@@ -56,17 +56,25 @@ A piece is written `kind:unit#image`:
 
 ## Read the build record
 
-**`GET …/record` lists every step of the build in order.** A line gives the stage, the piece, the blocks laid, painted and
-removed, and the courses, x and z it reached. Under the steps stand the routes, then the blocks of props that did not land.
+**`GET …/record` lists every step of the build in order, and its words cut the list to the question.** A line gives the
+stage, the piece, the blocks laid, painted and removed, and the courses, x and z it reached. A whole record is 100 to 230
+lines, so ask for the part.
 
-**Print only the lines you ask for.** A whole record is 100 to 230 lines, and a question needs 2 to 40 of them:
+| Question | Call, after `GET …/record` |
+|---|---|
+| What did one piece do? | `?piece=modifier:hill` |
+| What did a whole kind do? | `?piece=carve` |
+| What shaped the ground, in order? | `?to=ground` |
+| Which spawns, rooms, goals and walls were built? | `?from=ground&to=game%20pieces` |
+| What happened after one step? | `?from=modifier:hill` |
+| What did the second run of a fix do? | `?piece=fix:corners%20%232` |
+| What took blocks away? | `?did=removed` |
+| What touched this volume? | `?box=x0,y0,z0,x1,y1,z1`, the far corner one past |
+| What did the caves take, as a picture? | `?format=png&piece=carve&did=removed` |
+| What was placed on the ground, as a picture? | `?format=png&piece=house,tree,boulder,fluid` |
 
-```bash
-record() { curl -s "$PGM_STUDIO_API/map/<slug>/record" | grep -E "^  #|$1"; }
-record 'modifier:hill#'      # one piece
-record ' ground '            # what shaped the ground, in order
-record 'game pieces'         # spawns, rooms, goals and walls, to count and to compare images
-```
+**The words combine, and `format=json` answers the same steps as data.** A picture draws the blocks of the answer as
+cubes with a legend. `tone=piece` colours each piece apart, `corner` turns the view, and `upside=true` shows floors.
 
 - **A stated piece with no line was not built.** Count the game pieces of each team against the intent.
 - **Hold the x and z of two images against each other.** One block off is a coordinate stated on the wrong block.
