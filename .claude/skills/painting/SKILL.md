@@ -51,8 +51,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Paint rules
 
-- **A paint rule is a material, an `outline` and `masks`.** The rules are `paint` in the layout document; the refinement
-  has no such field, and one written there is named `field not read`.
+- **A paint rule is a material, an `outline` and `masks`.** The rules are `paint` in the layout document and in the
+  refinement.
 - **The `outline` says on which ground a rule lays**: a `rectangle`, a `polygon`, an `ellipse` or a `polyline` with a
   `radius`, or `{"of": id}` for that of a modifier or a place. Without one it lays on all ground whose shape states no
   material.
@@ -77,8 +77,9 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `"side": "above"` in its place is the bed alone.
 - **A path on a cave's floor is an outline and a mask**: a `polyline` along the tunnel, and `blocks` `of` the cave with
   `"side": "above"`.
+- **`"label": "path"` makes the ground a path**, and `"keepClear": true` keeps trees and things off a plaza (skill `paths`).
 - `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
-  worn road leaves it out.
+  worn path leaves it out.
 - **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:
   write the wide rule first and the exception after it.
 - **Rules are laid after caves and water.** A rule without `depth` or a `side` lays the top block open to the sky: a river

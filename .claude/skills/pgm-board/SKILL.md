@@ -94,7 +94,7 @@ Reach for a row before writing anything that computes an answer.
 | Is there a **number** for this, and what is the limit? | `GET /api/rules?format=text`, every criterion with its limit | reading the rule prose, which states the mechanism and not the limit |
 | How do I lay ground from **places**, flats, roads with banks, crests, a tilted flat, a lofted mound? | an approved places document plus `<base>.takeover.json`: `tools/drive.py` takes each place over as a shape (`POST …/places/{id}/shape`) and makes the edits after it (`sides`, `anchor_heights`, `frames`, vertices, bends); `tools/README.md`, *Ground laid from the places* | a level shape of your own at the place's height, which is the place restated, or the places document alone, which lays nothing |
 
-`transect`, `stroke` and `walk` give where a player's feet are, one block over the top block `column` prints.
+`transect`, `path` and `walk` give where a player's feet are, one block over the top block `column` prints.
 
 **`section`, `heightmap`, `slopes` and `transect` read the ground that is left when the build ends.** A
 fluid is looked through to its bed, so a lava basin reads as a basin, and ground a later piece cut away reads lower.

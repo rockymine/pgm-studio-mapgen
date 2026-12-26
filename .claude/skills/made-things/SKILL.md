@@ -44,8 +44,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   ground's top course is a layer.
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
   is missing.
-- **A recipe has no `claimsGround`; a road has.** A road stating `claimsGround: false` passes a recipe without it being
-  declined, and the way there is paint. `routeStandoff` stated on a recipe changes nothing: the
+- **A path keeps 3 blocks off a recipe.** Painted ground without the label `path` passes it without the recipe being
+  declined. `routeStandoff` stated on a recipe changes nothing: the
   road's 3 blocks still hold.
 - A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
