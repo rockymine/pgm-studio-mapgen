@@ -126,7 +126,7 @@ its top from being flat.
 "rough": {"cell": 8, "share": 0.3, "seed": 8}}`. `share` is how far the edge moves, as a share of its distance from the
 middle, 0 to 0.5. Without `rough` the edge is as smooth as it is drawn.
 
-**A `ridge`, a `profile` and a `chamber` take the same `rough` on their area.** `lumps` state it on the modifier instead,
+**A `ridge`, a `profile`, a `tunnel` and a `chamber` take the same `rough` on their area.** `lumps` state it on the modifier instead,
 `"rough": {"cell": 4, "share": 0.25}`, since their area only says where they are strewn.
 
 **Several mountains make a range.** Put them at different heights, offset and partly over each other, on one wide
