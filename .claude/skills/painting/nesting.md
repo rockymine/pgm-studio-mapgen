@@ -39,7 +39,7 @@
 - **Wall faces take `wallRun` (stripes around the perimeter) and `wallDiagonal` (stripes climbing at a slope)**;
   `wallFrame` inks edges and fills panels. `checker`, `logChecker` and `laidLog` also paint faces.
 - A retaining wall is the surface that wants them. A `teamTint` in one run shows who holds the terrace.
-- **Cliff strata go in `wall`.** A `height` stack leaves anything under its `from` to the bucket below.
+- **Cliff strata go in `wall`.** A `height` stack leaves anything under its `from` to the part below.
 - **Strata follow the ground** with `follow` (100) and `reach` (1 to 64, unstated 16): each bed rises and falls with
   the land. State the same stack as `fill` and as the steepest slope band, so every cut face shows one set of beds.
 - **A fill or wall pattern states a `rise`**, 2 or 3 courses, or it stripes vertically.

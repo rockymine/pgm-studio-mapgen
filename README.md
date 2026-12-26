@@ -30,9 +30,9 @@ named for the map, so a mode folder copies straight into a server's map reposito
 a studio slug, whose documents are `specs/<slug>/`, or a freeform board folder.
 
 **A map's folder is chosen by what it holds, the way CommunityMaps files it.** Wool makes `ctw`, monuments and cores
-`dtcm`, hills `koth`, flags `ctf` or `kotf`, and two of those at once `mixed`; a map with no objective goes by its
+`dtcm`, hills `koth`, flags `ctf` or `kotf`, and two of those at once `mixed`; a map with no goal goes by its
 `<gamemode>` tag to `tdm`, `ffa`, `scorebox` and the like, and `arcade` and `blitz` tags win outright. A tag that
-names an objective the map does not hold is overruled by the map. `tools/worlds.py` holds the rule, and over the
+names a goal the map does not hold is overruled by the map. `tools/worlds.py` holds the rule, and over the
 two corpora it files ctw 360 of 366 maps, dtcm 310 of 315 and koth 105 of 105 where the curators did.
 
 A map's `specs/` are the whole of what was authored; the world is derived from them and is committed as
@@ -92,8 +92,8 @@ those boards are, and the specs in the archive are not expected to load.
 ## Three caveats about what is committed here
 
 **`*` — the mode is wrong, and the map is not.** Every board marked `ctw*` is a destroy board whose `map.xml`
-says `ctw`, because it was built before `MetaGenerator` learned to derive `<gamemode>` and the objective line
-from the objective modules the intent actually carries. Nothing about those worlds is wrong; only the label
+says `ctw`, because it was built before `MetaGenerator` learned to derive `<gamemode>` and the goal line
+from the goal modules the intent actually carries. Nothing about those worlds is wrong; only the label
 is. `ctw` is a valid `Gamemode` id, so these boards load.
 
 **Three boards did not load at all, and are now corrected by hand.** PGM parses `<gamemode>` as a **repeated**
@@ -110,7 +110,7 @@ they are in no run, and they are the reason the map tables below do not add up t
 load; there is simply nothing on them to play.
 
 **Two folders in run 2 contain no map.** `haiku-r2-canonical-8` and `haiku-r2-ctw-mid` export a 245-byte
-`map.xml` with no teams, no spawns and no objectives, over region files that are largely empty. They are kept
+`map.xml` with no teams, no spawns and no goals, over region files that are largely empty. They are kept
 because they are evidence, not because they are playable — a map with nothing on it satisfies every refusal
 the pipeline had at the time. **Do not load them.**
 
