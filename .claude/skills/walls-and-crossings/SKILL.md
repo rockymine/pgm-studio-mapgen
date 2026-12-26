@@ -21,6 +21,12 @@ more. Digging and building belong to destroy and wool boards.
 - Take a lane out of a symmetric board and build over its space: teams meet instead of running past each other.
 - A build zone over the team's own gap (a defender's bridge) makes the team rotate differently.
 
+## Water under a build zone
+
+**`"water": true` in the intent's `build` lays still water at y 0 under every build area.** Players see where they
+may bridge, so the redstone line round the areas is left out. Holes and ground stay dry, and the checks still read
+the columns as void. It is off unless a map states it.
+
 ## Walls
 
 - A wall is bedrock two thick along its line, three courses over the highest ground it crosses. It is meant to be
