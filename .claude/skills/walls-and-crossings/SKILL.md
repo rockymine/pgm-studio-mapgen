@@ -41,6 +41,26 @@ the columns as void. It is off unless a map states it.
 - A wall and its chests stated on one side stand on every side. A chest within a block of the image is taken as it.
 - A chest's `facing` is `-z`, `+z`, `-x` or `+x`, not a compass word.
 
+## Hiding an enclosure's bedrock
+
+**An `enclose` hall whose floor is at the height of the land stands on it, bedrock and all.** Its roof's cover tops out
+`clearance` + `cover` + 1 over the floor. Sink the floor that far, or cover the hall.
+
+**Raising the land round and over it looks best.** A `level` modifier over the hall's footprint, 1 wider than its ring,
+with `top` at the cover's height, `inner` 1.1 and `outer` 1.9, runs out into the land around. Last in `modifiers`, it is
+not dug again by the roll before it.
+
+**A raised hill closes a flat entrance.** Give each entry `rise: 1` and a `place` of 10 or more: the build levels the
+flat place into the hill after the modifiers, and the way in stays open.
+
+**A wall round the hall hides the bedrock and keeps the cliff.** It is one block thick, hugs the ring on every side but
+the mouths, and stands to the cover's height. Name its shapes in every modifier's `leaves`, or the modifier moves them.
+
+**A wall that holds back land where an entrance's flat place ends is a feature.** Paint it in its own material, as a
+retaining wall.
+
+`bedrock hidden` counts the bedrock a player can see; a few blocks at each mouth remain.
+
 ## State it
 
 - `POST /map/{slug}/intent/pieces` with `kind` `wall` (`points`), `buildArea`, `waterLane`, `redstoneLine`, `ironCube`,

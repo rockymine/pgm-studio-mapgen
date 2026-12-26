@@ -29,7 +29,26 @@
     "z": -89
    },
    "protection": [
-    { "points": [[-5, -94], [5, -94], [5, -84], [-5, -84]] }
+    {
+     "points": [
+      [
+       -5,
+       -94
+      ],
+      [
+       5,
+       -94
+      ],
+      [
+       5,
+       -84
+      ],
+      [
+       -5,
+       -84
+      ]
+     ]
+    }
    ],
    "yaw": 0,
    "doors": [
@@ -56,7 +75,26 @@
     "z": 89
    },
    "protection": [
-    { "points": [[-5, 84], [5, 84], [5, 94], [-5, 94]] }
+    {
+     "points": [
+      [
+       -5,
+       84
+      ],
+      [
+       5,
+       84
+      ],
+      [
+       5,
+       94
+      ],
+      [
+       -5,
+       94
+      ]
+     ]
+    }
    ],
    "yaw": 180,
    "doors": [
@@ -80,6 +118,8 @@
   "maxHeight": 64,
   "areas": [
    {
+    "id": "build-1",
+    "stampsOff": null,
     "points": [
      [
       -60,
@@ -97,9 +137,7 @@
       -60,
       12
      ]
-    ],
-    "id": "build-1",
-    "stampsOff": null
+    ]
    }
   ],
   "holes": [],
@@ -122,14 +160,16 @@
    "owner": "red",
    "name": "Red Core",
    "anchor": {
-    "x": -40,
+    "x": -39.5,
     "y": 0,
-    "z": -66
+    "z": -65.5
    },
    "lava": 3,
    "lavaHeight": 3,
    "openTop": true,
-   "float": 6,
+   "height": {
+    "over": 6
+   },
    "leak": 6,
    "box": null,
    "digDepth": 1
@@ -153,7 +193,9 @@
    "lava": 3,
    "lavaHeight": 3,
    "openTop": true,
-   "float": 6,
+   "height": {
+    "over": 6
+   },
    "leak": 6,
    "box": null,
    "digDepth": 1
@@ -192,7 +234,11 @@
   ],
   "contributors": []
  },
- "symmetry": {"mode":"mirror_z","centerX":0,"centerZ":0},
+ "symmetry": {
+  "mode": "mirror_z",
+  "centerX": 0,
+  "centerZ": 0
+ },
  "islandTeams": {},
  "structures": null
 }
