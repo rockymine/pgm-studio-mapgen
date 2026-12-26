@@ -46,7 +46,7 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 A hall 12 by 7 with a side wing 5 by 6, an L. The second wing starts on the row after the first one ends, and its
 whole side lies against it. `POST /terrain/prop-preview` with `{"propJson": "<that prop, as a string>"}` draws it and
 lists its `warnings`: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
-A gap between the wings raises no warning, so check that they touch.
+A gap between the wings raises no complaint, so check that they touch.
 
 ## Material rulings
 
