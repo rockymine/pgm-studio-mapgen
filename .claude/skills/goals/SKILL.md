@@ -22,11 +22,13 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 
 - Intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes`, `shops`.
   Each names its `layer` where ground is stacked; unnamed takes the top.
-- A goal states `height`: `{"over": n}` for n blocks of air under it, or `{"at": y}` for the course of its lowest block.
+- A goal states `height`: `{"over": n}` for n blocks of air under it, or `{"at": y}` for the course of its lowest block. An unstated
+  monument is `{"over": 4}`.
+- A goal stated `at` lays no plate and no chest, and its height is not checked.
 - **A core is stated by its lava**: `lava` (its width, 2 to 5, unstated 3), `lavaHeight` (2 to 5, unstated 3), `height`
   (unstated `{"over": 6}`), `leak` (unstated 5) and `openTop`.
 - The casing is `lava + 2` wide and `lavaHeight + 2` tall, one less with `openTop`. Lava must fall `leak` blocks below it to
-  count, so players dig `leak - over` where that is above 0.
+  count, so players dig `leak + 1 - over` where that is above 0.
 - **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
   names the block it lies in, so `-34.5` is block `-35`.
 - **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
@@ -38,7 +40,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - A flag (`flags`): `posts` (each `at` and `yaw`, the first where it starts), `team` (empty for nobody's), `name`, `color`,
   `pointsRate`, `carrier` (`lowered`, `absorption`, `boost`, `none`), `carrierHearts`, `recoverTime`.
 - A team's flag also takes `net` (the boxes it scores in) and `capture` (`anytime` or `home`).
-- A core and a floating monument stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
+- A core and a monument stated `over` stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
 - `goal raised as stated` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.
 - State `build.maxHeight` to set the height players build to; unstated, it is 20 blocks over the mean ground. `ceiling near ground` complains under 20 or over 30.
 - **A goal over the build height needs ground or a stair to it.** No block is placed there, so `everything reached`
