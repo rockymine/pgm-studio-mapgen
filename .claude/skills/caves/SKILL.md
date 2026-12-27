@@ -27,7 +27,7 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
   wall is smooth. `cover` is how many blocks stay over the room, 3 when unstated. With 0 the room may open to the sky, and a
   rough edge can then leave single blocks loose.
 - **A shaft into a chamber stands at the chamber's wall.** Its ladder needs rock behind it, so in the middle of a room it ends at
-  the ceiling, and no finding says so. Ask `walk` from the floor to the top.
+  the ceiling, and `ladder reached` says so. Ask `walk` from the floor to the top.
 - `dress` lays gravel and clay floors, stalactites and ore. State `dress: false` to keep one rock, above all in a clay
   or sand hill.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
