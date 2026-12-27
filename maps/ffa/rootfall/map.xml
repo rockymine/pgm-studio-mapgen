@@ -79,7 +79,7 @@
         </spawn>
         <default yaw="180">
             <region>
-                <point>-2,46,74</point>
+                <point>-2,47,74</point>
             </region>
         </default>
     </spawns>
