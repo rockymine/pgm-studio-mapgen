@@ -30,7 +30,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 
 ## Checks
 
-`boulder stands out`, `boulder off steep ground`, `boulder off the steep band` (compares against the theme's own steep band),
+`boulder stands out`, `boulder off steep ground` (60 degrees at every column under it, a placement line a map may replace),
 `road keeps its width`, `prop off goal`, `prop cut off`, `prop keeps its blocks`.
 
 ## Watch for
