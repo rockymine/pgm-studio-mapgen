@@ -20,6 +20,10 @@ description: Scatter grass, ferns and flowers, and lay snow. Load for flora and 
   `spec` (`coverage`, `scale`, `octaves`, `fernShare`, `flowerShare`, `flowerScale`, `tallShare`, `deadBushShare`, `cactusShare`, `lilyShare`, `mushroomShare`, `cropShare`, `crops`, `ripeness`).
 - Snow: the theme's `snow` with `above`, `depth`, `reach`.
 
+**Grass keeps off rooms, goals and `keepClear` ground, and off what a prop holds.** It grows up to walls and in front
+of doors. To bare more, state a line in `dressing.placement` with `"for": ["flora"]`, in the shape of the `bare verge`
+line of `GET /api/examples`, which does it for water.
+
 ## Routes
 
 `POST /map/{slug}/sketch/props`, `GET /terrain/biomes`.

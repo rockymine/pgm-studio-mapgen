@@ -78,6 +78,9 @@ description: Paint paths and roads between places, and keep them walkable, wande
 `road ends at place`, `prop back from road` (a tree or an object keeps 3 blocks off paving), `stroke laps itself`,
 `goal on a path`, `road cut by a building`.
 
+**What a tree or an object keeps from paving is a placement line.** `GET /api/examples`, group `placement`, lists it,
+and a map states its own in `dressing.placement`.
+
 ## Watch for
 
 - A bend moves the ground a path keeps clear: read pre-flight again after it.
