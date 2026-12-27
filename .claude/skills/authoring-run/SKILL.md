@@ -23,6 +23,9 @@ description: What a board-building run delivers: folders, review, report and cla
 ## The report
 
 - What you set out to build.
+- **What the run cost, per map**: the model, the minutes from the first store to the last export, and the output tokens,
+  with the first version and the feedback rounds apart. Take them from the session's log, and write `not known` for a
+  figure the log does not hold.
 - What you could not say: wanted, tried, the route or field looked for, and whether it is missing, unreachable or
   mistaken. Search by the name, by what it would do and in `GET /rules` before writing missing.
 - What you got wrong and why it looked right, and what worked first time.
