@@ -6,6 +6,7 @@ the floor of a warehouse whose roof fell in: open from the quay, and from the to
 Red is north, z < 0.
 """
 import json
+import math
 import os
 import sys
 
@@ -39,6 +40,38 @@ def flight(name, x0, x1, foot, low, head, high):
             "vertices": [[x0, foot], [x1 + 1, foot], [x1 + 1, head], [x0, head]], "anchor_heights": [low + 1, low + 1, high + 1, high + 1]}
 
 
+def wall(name, x0, x1, z0, z1, course):
+    """A wall of brick that holds a level up, or stands on its edge."""
+    return slab(name, x0, x1, z0, z1, course, "masonry")
+
+
+def cheek(name, x, foot, low, head, high):
+    """The wall along one side of a stair, one block over its steps."""
+    return flight(name, x, x, foot, low + 1, head, high + 1) | {"theme": "masonry"}
+
+
+EDGE = -45                                                                             # the row of the town's wall
+BUTTRESSES = (-50, -42, -34, -20, -12, 38, 45, 51)
+WALLS = [
+    *[wall(f"town-wall-{n}", x0, x1, EDGE, EDGE, TOWN + 1) for n, (x0, x1) in enumerate(((-52, -32), (-23, -7), (15, 28), (36, 52)))],
+    *[wall(f"pier-{n}", x, x + 1, EDGE, EDGE, TOWN + 2) for n, x in enumerate((*BUTTRESSES, 16, 24))],
+    *[wall(f"buttress-{n}", x, x + 1, EDGE + 1, EDGE + 1, TOWN - 1) for n, x in enumerate(BUTTRESSES)],
+    *[wall(f"buttress-foot-{n}", x, x + 1, EDGE + 2, EDGE + 2, QUAY + 2) for n, x in enumerate(BUTTRESSES)],
+    cheek("cheek-0", -31, -31, QUAY, -44, TOWN), cheek("cheek-1", -24, -31, QUAY, -44, TOWN), cheek("cheek-2", 29, -31, QUAY, -44, TOWN), cheek("cheek-3", 35, -31, QUAY, -44, TOWN),
+    wall("quay-wall-west", -52, 15, -19, -19, QUAY), wall("quay-wall-east", 26, 35, -19, -19, QUAY), wall("quay-wall-end", 49, 52, -19, -19, QUAY),
+    wall("canal-wall-west", 15, 15, -44, -19, QUAY), wall("canal-wall-east", 26, 26, -44, -19, QUAY),
+    wall("mole-wall-west", 35, 35, -19, -5, QUAY), wall("mole-wall-east", 49, 49, -19, -5, QUAY), wall("mole-wall-head", 35, 49, -5, -5, QUAY),
+]
+DRIFTS = [(-42, -6, 7, 4), (26, -3, 7, 4), (-27, -14, 6, 3)]                           # snow blown over the ice: x, z, half its size
+
+
+
+def blown(x, z, wide, deep, seed):
+    """An outline that bulges and draws in, longer to one side as wind leaves snow."""
+    return [[round(x + wide * (1 + .22 * math.sin(2 * a + seed) + .12 * math.cos(5 * a)) * math.cos(a), 1), round(z + deep * (1 + .22 * math.cos(3 * a + seed)) * math.sin(a), 1)]
+            for a in (step * math.pi / 8 for step in range(16))]
+
+
 FELL = [(-52, -86), (-20, -89), (12, -88), (52, -85), (56, -96), (51, -107), (34, -113), (10, -116), (-14, -114), (-36, -112), (-50, -106), (-57, -96)]
 
 
@@ -49,6 +82,7 @@ def fell_top(x, z):
 
 
 shapes = [
+    *WALLS,
     land("harbour", ICE, "ice", (-52, -20), (-55, -12), (-53, -3), (-56, 6), (-52, 14), (-54, 20), (52, 20), (55, 12), (53, 3), (56, -6), (52, -14), (54, -20)),
     slab("quay-west", -52, 15, -45, -19, QUAY, "quay"),
     slab("quay-east", 26, 52, -45, -19, QUAY, "quay"),
@@ -57,7 +91,7 @@ shapes = [
     land("town", TOWN, "town", (-52, -44), (52, -44), (55, -58), (52, -70), (54, -90), (-53, -90), (-55, -74), (-52, -60)),
     {"id": "fell", "type": "polygon", "operation": "add", "floor": 0, "theme": "fell", "vertices": [list(at) for at in FELL],
      "points": [[x + .5, z + .5, round(fell_top(x, z) + 1, 2)] for x in range(-62, 63, 6) for z in range(-122, -83, 4)]},
-    flight("stair-west", -30, -25, -31, QUAY, -45, TOWN), flight("stair-east", 30, 34, -31, QUAY, -45, TOWN),
+    flight("stair-west", -30, -25, -31, QUAY, -46, TOWN), flight("stair-east", 30, 34, -31, QUAY, -46, TOWN),
     flight("slip-west", -34, -30, -10, ICE, -19, QUAY), flight("slip-middle", -2, 1, -10, ICE, -19, QUAY), flight("slip-east", 28, 31, -10, ICE, -19, QUAY),
 ]
 layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [
@@ -78,7 +112,12 @@ layout["layers"] += built("warehouse", made.ALL["warehouse"], FLAG[0], QUAY + 1,
 layout["layers"] += built("floe", made.ALL["floe"], 74, 33, 0)                          # where those who watch stand
 layout["things"] = [{"id": "warehouse", "kind": "object"}, {"id": "floe", "kind": "object"}]
 
+for shape in shapes:
+    if shape["id"] == "harbour":
+        del shape["relief_scope"]                                                      # the drifts lie on it
+
 modifiers = [
+    *[{"id": f"drift-{n}", "op": "mound", "rise": 2, "power": 1.5, "mask": {"areas": [{"type": "polygon", "vertices": blown(x, z, wide, deep, n)}]}} for n, (x, z, wide, deep) in enumerate(DRIFTS)],
     {"id": "crags", "op": "noise", "seed": 9, "sizes": [{"cell": 13, "octaves": 2, "rise": 5}], "mask": {"areas": [
         {"type": "polygon", "vertices": [[-48, -97], [48, -97], [44, -106], [10, -112], [-34, -108]]}]}},
     # the old drain: out of the canal, under the houses, up a ladder into the yard behind them
@@ -108,12 +147,14 @@ WALLING = cell(5, 3, BRICK, BRICK, ANDESITE, BRICK, COBBLE, CRACKED)
 PAVING = cell(6, 2, BRICK, ANDESITE, BRICK, solid(1, 6))
 ROCK = cell(7, 5, STONE, ANDESITE, STONE, ANDESITE, COBBLE, rise=3)
 STREET = cell(8, 2, COBBLE, GRAVEL, ANDESITE)
+BRICKWORK = cell(12, 3, solid(45), solid(45), solid(45), solid(1, 1), rise=2)
 FALLEN = {"depth": 2, "reach": 4}
 THEMES = {
     "ice": {"surface": {"material": PACKED, "depth": 2}, "wall": PACKED, "fill": PACKED, "rim": {"enabled": False}},
-    "quay": {"surface": {"material": PAVING, "depth": 1}, "wall": WALLING, "fill": WALLING, "rim": {"material": solid(1, 6), "depth": 1}},
+    "quay": {"surface": {"material": PAVING, "depth": 1}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1}},
+    "masonry": {"surface": {"material": solid(1, 6), "depth": 1}, "wall": BRICKWORK, "fill": BRICKWORK, "rim": {"enabled": False}},
     "steps": {"surface": {"material": solid(1, 6), "depth": 1}, "wall": WALLING, "fill": WALLING, "rim": {"enabled": False}},
-    "town": {"surface": {"material": bands("depth", (SNOW, 1), (solid(3), 2)), "depth": 3}, "wall": WALLING, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1},
+    "town": {"surface": {"material": bands("depth", (SNOW, 1), (solid(3), 2)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1},
              "snow": FALLEN},
     "fell": {"surface": {"material": bands("slope", (bands("depth", (SNOW, 1), (solid(3), 2)), 42), (cell(3, 3, SNOW, ANDESITE, STONE), 10), (ROCK, 38)), "depth": 3},
              "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}, "snow": {"depth": 3, "reach": 5}},
@@ -135,6 +176,8 @@ def road(name, radius, *points):
 paint = [
     {"id": "drift-ice", "material": SNOW, "outline": area(-57, 57, -45, 20), "masks": [{"kind": "height", "from": ICE, "to": ICE}, {"kind": "noise", "seed": 14, "scale": 9, "from": .5}]},
     {"id": "clear-ice", "material": solid(174), "outline": area(-57, 57, -45, 20), "masks": [{"kind": "height", "from": ICE, "to": ICE}, {"kind": "voronoi", "seed": 3, "cellSize": 11, "to": .8}]},
+    *[{"id": f"drift-snow-{n}", "material": SNOW, "outline": {"type": "ellipse", "center_x": x, "center_z": z, "radius": wide + 1, "radius_z": deep + 1},
+       "masks": [{"kind": "height", "from": ICE + 1, "to": ICE + 3}]} for n, (x, z, wide, deep) in enumerate(DRIFTS)],
     {"id": "drift-quay", "material": SNOW, "outline": area(-52, 52, -45, -5), "masks": [{"kind": "height", "from": QUAY, "to": QUAY}, {"kind": "noise", "seed": 15, "scale": 7, "from": .58}]},
     {"id": "floor", "material": cell(9, 2, PLANK, PLANK, DARK), "outline": area(-4, 12, -43, -31)},
     road("front", 1.5, (-48, -48), (-27, -48), (4, -48), (32, -48), (48, -48)),
@@ -142,6 +185,8 @@ paint = [
     road("spawn-way", 2.5, (-27, -73), (-27, -65), (-27, -45)),
     road("alley", 1.5, (4, -65), (4, -45)),
     road("canal-way", 1.5, (32, -48), (32, -55), (32, -65)),
+    *[{"id": f"cliff-{n}", "material": ROCK, "outline": area(x0, x1, z, z), "masks": [{"kind": "depth", "to": 24}, {"kind": "height", "to": course}]}
+      for n, (x0, x1, z, course) in enumerate(((-52, -51, EDGE, QUAY), (51, 52, EDGE, QUAY), (-52, -51, -19, ICE), (51, 52, -19, ICE)))],
     {"id": "drain-hatch", "label": "path", "material": DARK, "outline": area(14, 17, -56, -53)},
     {"id": "threshold", "material": PLANK, "outline": area(2, 6, -46, -45)},
 ]
@@ -162,10 +207,10 @@ GOODS = [recipe(f"goods-{n}", x, z, style, turn=turn, height={"at": y + 1}) for 
     ("stack", 38, -26, 0, QUAY), ("barrels", 45, -33, 0, QUAY), ("crates", 28, -39, 90, QUAY), ("crates", 47, -8, 0, QUAY),
     ("crates", 25, -52, 90, TOWN), ("barrels", 27, -56, 0, TOWN), ("barrels", 10, -70, 0, TOWN), ("crates", -47, -68, 0, TOWN)))]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp", height={"at": y + 1}) for n, (x, z, y) in enumerate((
-    (-22, -21, QUAY), (-44, -21, QUAY), (14, -26, QUAY), (28, -21, QUAY), (48, -21, QUAY), (-14, -45, TOWN), (20, -45, TOWN), (-40, -45, TOWN), (45, -45, TOWN), (-34, -69, TOWN), (-20, -69, TOWN), (19, -58, TOWN), (41, -68, TOWN), (-42, -67, TOWN)))]
+    (-22, -21, QUAY), (-44, -21, QUAY), (14, -26, QUAY), (28, -21, QUAY), (48, -21, QUAY), (-14, -46, TOWN), (20, -46, TOWN), (-40, -46, TOWN), (45, -46, TOWN), (-34, -69, TOWN), (-20, -69, TOWN), (19, -58, TOWN), (41, -68, TOWN), (-42, -67, TOWN)))]
 TREES = showcase.trees()
 SPRUCES = [n for n in TREES if n.startswith(("tiny-spruce", "tall-spruce"))]
-styles = {**made.ALL, "hummock": {"kind": "boulder", "form": "angular", "size": 2.2, "rock": cell(31, 2, PACKED, PACKED, SNOW)}, **{n: TREES[n]["style"] for n in SPRUCES}}
+styles = {**made.ALL, **{n: TREES[n]["style"] for n in SPRUCES}}
 WOOD = [("tall-spruce-1", -46, -96), ("tiny-spruce-1", -38, -92), ("tall-spruce-4", -34, -101), ("tiny-spruce-3", -16, -92), ("tall-spruce-2", -9, -101), ("tiny-spruce-2", 14, -93),
         ("tall-spruce-5", 21, -100), ("tiny-spruce-4", 30, -92), ("tall-spruce-3", 40, -101), ("tiny-spruce-5", 48, -93), ("tall-spruce-7", 5, -105), ("tall-spruce-6", -23, -106),
         ("tiny-spruce-1", 17, -76), ("tiny-spruce-4", 50, -64)]
@@ -181,11 +226,12 @@ props = [
     recipe("racks", -46, -31, height={"at": QUAY + 1}), recipe("racks-2", -46, -27, "racks", height={"at": QUAY + 1}),
     recipe("boat-0", -23, -10, "boat", turn=90, height={"at": ICE + 1}), recipe("boat-1", 44, 2, "boat", height={"at": ICE + 1}),
     recipe("boat-3", 23, -34, "boat", height={"at": ICE + 1}),
-    *[{"id": f"hummock-{n}", "kind": "boulder", "style": "hummock", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((-32, -3), (-48, -13), (22, 1), (22, -13)))],
+    recipe("hut", 23, -13, height={"at": ICE + 1}, turn=270), recipe("sledge-0", -39, -14, "sledge", height={"at": ICE + 1}, turn=90),
+    recipe("sledge-1", 34, 1, "sledge", height={"at": ICE + 1}),
     *HOUSES, *GOODS, *LAMPS, *[recipe(f"tree-{n}", x, z, style, turn=90 * (n % 4)) for n, (style, x, z) in enumerate(WOOD)],
 ]
 # the harbour is close: goods lean on walls, the warehouse is the flag's own room, lamps stand on the edge of a street
-CLOSE = [thing["id"] for thing in (*HOUSES, *GOODS, *LAMPS)] + ["crane", "church", "lighthouse", "canal-bridge", "town-hall"]
+CLOSE = [thing["id"] for thing in (*HOUSES, *GOODS, *LAMPS)] + ["hut", "crane", "church", "lighthouse", "canal-bridge", "town-hall"]
 placement = [{"id": "prop back from house", "for": CLOSE, "masks": []},
              {"id": "prop back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 

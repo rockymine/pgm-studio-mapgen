@@ -1252,7 +1252,7 @@ Its report is `reports/outlook-rimequay.md`.
 
 | Board | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-rimequay` | ctf | Claude | a snowed-in harbour town, half turned, 112 by 232: two ships frozen in side by side as the way across, a quay and a town six blocks over it on each side, the flag in a warehouse with a fallen roof, open from the quay by two gates and from the town by a loft that drops in. A drain under the houses, a lighthouse on each mole. 157 props with their images, none declined. Complaints left: `ground joins without lip` and `flat joins land` on the quay walls, `snow shallow` on the hill and `boulder stands out` on the ice |
+| `outlook-rimequay` | ctf | Claude | a snowed-in harbour town, half turned, 112 by 232: two ships frozen in side by side as the way across, a quay and a town six blocks over it on each side, the flag in a warehouse with a fallen roof, open from the quay by two gates and from the town by a loft that drops in. A drain under the houses, a lighthouse on each mole. 155 props with their images, none declined. Walls of brick hold the levels. Complaints left: `ground joins without lip` and `flat joins land` on the walls and `snow shallow` on the hill |
 
 ## Not yet written up
 

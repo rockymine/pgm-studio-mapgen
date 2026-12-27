@@ -7,12 +7,641 @@
    "layout": {
     "shapes": [
      {
+      "id": "town-wall-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 20,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -52,
+      "max_x": -31,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "town-wall-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 20,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -23,
+      "max_x": -6,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "town-wall-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 20,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 15,
+      "max_x": 29,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "town-wall-3",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 20,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 36,
+      "max_x": 53,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -50,
+      "max_x": -48,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -42,
+      "max_x": -40,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -34,
+      "max_x": -32,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-3",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -20,
+      "max_x": -18,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-4",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -12,
+      "max_x": -10,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-5",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 38,
+      "max_x": 40,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-6",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 45,
+      "max_x": 47,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-7",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 51,
+      "max_x": 53,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-8",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 16,
+      "max_x": 18,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "pier-9",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 21,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 24,
+      "max_x": 26,
+      "min_z": -45,
+      "max_z": -44
+     },
+     {
+      "id": "buttress-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -50,
+      "max_x": -48,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -42,
+      "max_x": -40,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -34,
+      "max_x": -32,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-3",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -20,
+      "max_x": -18,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-4",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -12,
+      "max_x": -10,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-5",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 38,
+      "max_x": 40,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-6",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 45,
+      "max_x": 47,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-7",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 18,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 51,
+      "max_x": 53,
+      "min_z": -44,
+      "max_z": -43
+     },
+     {
+      "id": "buttress-foot-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -50,
+      "max_x": -48,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -42,
+      "max_x": -40,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -34,
+      "max_x": -32,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-3",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -20,
+      "max_x": -18,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-4",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -12,
+      "max_x": -10,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-5",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 38,
+      "max_x": 40,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-6",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 45,
+      "max_x": 47,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "buttress-foot-7",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 15,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 51,
+      "max_x": 53,
+      "min_z": -43,
+      "max_z": -42
+     },
+     {
+      "id": "cheek-0",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "theme": "masonry",
+      "vertices": [
+       [
+        -31,
+        -31
+       ],
+       [
+        -30,
+        -31
+       ],
+       [
+        -30,
+        -44
+       ],
+       [
+        -31,
+        -44
+       ]
+      ],
+      "anchor_heights": [
+       14,
+       14,
+       20,
+       20
+      ]
+     },
+     {
+      "id": "cheek-1",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "theme": "masonry",
+      "vertices": [
+       [
+        -24,
+        -31
+       ],
+       [
+        -23,
+        -31
+       ],
+       [
+        -23,
+        -44
+       ],
+       [
+        -24,
+        -44
+       ]
+      ],
+      "anchor_heights": [
+       14,
+       14,
+       20,
+       20
+      ]
+     },
+     {
+      "id": "cheek-2",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "theme": "masonry",
+      "vertices": [
+       [
+        29,
+        -31
+       ],
+       [
+        30,
+        -31
+       ],
+       [
+        30,
+        -44
+       ],
+       [
+        29,
+        -44
+       ]
+      ],
+      "anchor_heights": [
+       14,
+       14,
+       20,
+       20
+      ]
+     },
+     {
+      "id": "cheek-3",
+      "type": "polygon",
+      "operation": "add",
+      "floor": 0,
+      "height_mode": "level",
+      "skirt": 0,
+      "keepClear": true,
+      "theme": "masonry",
+      "vertices": [
+       [
+        35,
+        -31
+       ],
+       [
+        36,
+        -31
+       ],
+       [
+        36,
+        -44
+       ],
+       [
+        35,
+        -44
+       ]
+      ],
+      "anchor_heights": [
+       14,
+       14,
+       20,
+       20
+      ]
+     },
+     {
+      "id": "quay-wall-west",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": -52,
+      "max_x": 16,
+      "min_z": -19,
+      "max_z": -18
+     },
+     {
+      "id": "quay-wall-east",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 26,
+      "max_x": 36,
+      "min_z": -19,
+      "max_z": -18
+     },
+     {
+      "id": "quay-wall-end",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 49,
+      "max_x": 53,
+      "min_z": -19,
+      "max_z": -18
+     },
+     {
+      "id": "canal-wall-west",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 15,
+      "max_x": 16,
+      "min_z": -44,
+      "max_z": -18
+     },
+     {
+      "id": "canal-wall-east",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 26,
+      "max_x": 27,
+      "min_z": -44,
+      "max_z": -18
+     },
+     {
+      "id": "mole-wall-west",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 35,
+      "max_x": 36,
+      "min_z": -19,
+      "max_z": -4
+     },
+     {
+      "id": "mole-wall-east",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 49,
+      "max_x": 50,
+      "min_z": -19,
+      "max_z": -4
+     },
+     {
+      "id": "mole-wall-head",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "height": 13,
+      "relief_scope": "hold",
+      "theme": "masonry",
+      "min_x": 35,
+      "max_x": 50,
+      "min_z": -5,
+      "max_z": -4
+     },
+     {
       "id": "harbour",
       "type": "polygon",
       "operation": "add",
       "floor": 0,
       "height": 9,
-      "relief_scope": "hold",
       "theme": "ice",
       "vertices": [
        [
@@ -1289,11 +1918,11 @@
        ],
        [
         -24,
-        -45
+        -46
        ],
        [
         -30,
-        -45
+        -46
        ]
       ],
       "anchor_heights": [
@@ -1323,11 +1952,11 @@
        ],
        [
         35,
-        -45
+        -46
        ],
        [
         30,
-        -45
+        -46
        ]
       ],
       "anchor_heights": [
@@ -1446,6 +2075,48 @@
       "name": "One side",
       "mirrors": true,
       "shapeIds": [
+       "town-wall-0",
+       "town-wall-1",
+       "town-wall-2",
+       "town-wall-3",
+       "pier-0",
+       "pier-1",
+       "pier-2",
+       "pier-3",
+       "pier-4",
+       "pier-5",
+       "pier-6",
+       "pier-7",
+       "pier-8",
+       "pier-9",
+       "buttress-0",
+       "buttress-1",
+       "buttress-2",
+       "buttress-3",
+       "buttress-4",
+       "buttress-5",
+       "buttress-6",
+       "buttress-7",
+       "buttress-foot-0",
+       "buttress-foot-1",
+       "buttress-foot-2",
+       "buttress-foot-3",
+       "buttress-foot-4",
+       "buttress-foot-5",
+       "buttress-foot-6",
+       "buttress-foot-7",
+       "cheek-0",
+       "cheek-1",
+       "cheek-2",
+       "cheek-3",
+       "quay-wall-west",
+       "quay-wall-east",
+       "quay-wall-end",
+       "canal-wall-west",
+       "canal-wall-east",
+       "mole-wall-west",
+       "mole-wall-east",
+       "mole-wall-head",
        "harbour",
        "quay-west",
        "quay-east",

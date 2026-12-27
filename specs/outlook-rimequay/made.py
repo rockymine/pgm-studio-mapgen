@@ -510,6 +510,46 @@ def boat():
     return recipe("object", hull=hull)
 
 
+def hut():
+    """A hut for ice fishing, five by five, open toward +z, with a stove pipe and snow on the roof."""
+    body, roof = {}, {}
+    for x in range(-2, 3):
+        for z in range(-2, 3):
+            if abs(x) == 2 or z == -2 or (z == 2 and abs(x) == 1):
+                for y in range(3):
+                    body[x, y, z] = LOG if abs(x) == 2 and abs(z) == 2 else SPRUCE if y != 1 or z == 2 else DARK
+    body[0, 2, 2] = LOG_X
+    for z in range(-3, 4):
+        for x in range(-3, 4):
+            roof[x, 5 - abs(x), z] = ROOF if x == 0 else (SNOW_STAIR, EAST if x < 0 else WEST)
+            if abs(x) < 3 and abs(z) <= 2:
+                for y in range(3, 5 - abs(x)):
+                    roof[x, y, z] = SPRUCE
+    for x in (0,):
+        for z in (-3, 3):
+            roof[x, 5, z] = LOG_Z
+    for y in range(4, 7):
+        body[1, y, -1] = COBBLE if y > 3 else SPRUCE
+    body[1, 7, -1] = (139, 0)
+    return recipe("object", roof=roof, body=body)
+
+
+def sledge():
+    """A freight sledge along z with crates under snow, to stand behind."""
+    run, load = {}, {}
+    for x in (-1, 1):
+        for z in range(-3, 3):
+            run[x, 0, z] = LOG_Z
+        run[x, 0, 3] = (STAIR, NORTH)
+    for x in (-1, 0, 1):
+        for z in range(-3, 3):
+            run[x, 1, z] = DARK if x else SPRUCE
+    for x, y, z, block in ((-1, 2, -2, (25, 0)), (0, 2, -2, SPRUCE), (1, 2, -2, (25, 0)), (-1, 2, -1, SPRUCE), (0, 2, -1, (25, 0)), (0, 3, -2, (25, 0)), (0, 2, 1, LOG_X), (1, 2, 1, LOG_X),
+                           (-1, 2, 1, LOG_X), (1, 2, -1, SNOW)):
+        load[x, y, z] = block
+    return recipe("object", run=run, load=load)
+
+
 def racks():
     """Drying racks for fish, seven long along x."""
     rack = {}
@@ -558,7 +598,7 @@ def floe():
 CRATES = goods((0, 0, 0, "c"), (1, 0, 0, "c"), (0, 0, 1, "c"), (0, 1, 0, "c"), (1, 0, 1, "s"), (2, 0, 0, "b"), (2, 1, 0, "b"))
 STACK = goods(*((x, y, z, "c") for x in (0, 1, 2) for y in (0, 1) for z in (0, 1)), (0, 2, 0, "c"), (1, 2, 0, "s"), (3, 0, 0, "b"))
 BARRELS = goods((0, 0, 0, "b"), (1, 0, 0, "b"), (0, 0, 1, "b"), (1, 1, 0, "l"), (0, 1, 0, "b"))
-ALL = {"light": recipe("object", light={(0, 0, 0): torch()}), "ship": ship(), "planks": planks(), "warehouse": warehouse(), "church": church(), "lighthouse": lighthouse(), "crane": crane(), "boat": boat(), "racks": racks(),
+ALL = {"hut": hut(), "sledge": sledge(), "light": recipe("object", light={(0, 0, 0): torch()}), "ship": ship(), "planks": planks(), "warehouse": warehouse(), "church": church(), "lighthouse": lighthouse(), "crane": crane(), "boat": boat(), "racks": racks(),
        "lamp": lamp(), "footbridge": footbridge(), "floe": floe(), "crates": CRATES, "stack": STACK, "barrels": BARRELS,
        "house-white": gabled(3, 4, 7, CREAM, 1), "house-orange": gabled(3, 4, 8, ORANGE, -1, hoist=True), "house-slate": gabled(2, 4, 7, SLATE, 1),
        "house-ochre": gabled(3, 5, 8, OCHRE, -1), "house-spawn": gabled(5, 5, 7, CREAM, 2, open_door=1)}
