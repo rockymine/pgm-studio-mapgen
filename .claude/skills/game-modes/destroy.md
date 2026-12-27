@@ -37,7 +37,7 @@ clear the ground round the goal, trees and foliage first.
 **Players shoot at the goal with cannons, so it has to be large.** A monument of a few blocks is gone at the first hit.
 
 - **Size the goal by how many hits it should take.** One TNT opens a hole a few blocks wide. A goal of hundreds of blocks falls piece by piece,
-  and `completion` says which share has to go.
+  and the attribute completion of the `map.xml` says which share has to go.
 - **TNT breaks no obsidian**, so the goal is a softer block, such as emerald, gold, end stone, clay or wool.
 - **Chests hold what a cannon takes**: much TNT, redstone, torches, repeaters, buttons, dispensers, water, and stone to build with. They stand in a
   building with a reason to hold them, a short walk from where a cannon is built.
@@ -49,7 +49,7 @@ clear the ground round the goal, trees and foliage first.
 
 **The goal is a whole object: a ship, a dam, a machine, a beard.** The object is the landmark, the goal and the fight in one, and what it is decides the map.
 
-- It is a monument like any other, a `destroyable` whose region is the box round the object and whose `materials` list its blocks. `completion` is usually
+- It is a monument like any other, a `destroyable` whose region is the box round the object and whose `materials` list its blocks. The share to destroy is usually
   75 to 90 percent, so nobody hunts for the last block.
 - **State which materials count.** An outer coat of one material that players peel off, with an inside that stays, keeps the shape to the end.
 - **The tool fits the coat**: shears for wool, a pickaxe for clay, TNT for all of it.
