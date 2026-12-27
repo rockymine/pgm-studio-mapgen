@@ -10,6 +10,16 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 ## Decide
 
 - A landmark gives a place its identity; a bridge gives it a purpose. A bridge over water: `water`.
+- **The parts of a thing are told apart by their material.** Whatever is a part of its own, such as a chimney on a wall, a hatch in a hull
+  or a handle on a tool, takes another block family or another tone than what it sits on. In one material it is a mass, and
+  nobody sees the part.
+- **The material fits what it stands for.** What light goes through, such as fire or a beam, is stained glass. Nothing is on the map that
+  the theme has no place for.
+- **Size makes a shape clean.** A curve or a slant needs many blocks to read, so draw a round or leaning thing larger than seems needed and
+  keep its surface smooth. Lumps look like a mistake.
+- **What flies, floats or has fallen lies at an angle**, turned and tilted off the grid.
+- **Stairs that meet share a landing as wide as they are.** A figure or a post at the corner leaves a way one block wide.
+  `pgm-board`, *Walk the map*, finds it.
 - A contested middle wants a structure: a double deck (legs, a floor with 3 clear below, a roof with 4) is a height
   to hold and a room to hide in.
 - Draw a tunnel or wall as the solid around the space, never by cutting with a `subtract`.
