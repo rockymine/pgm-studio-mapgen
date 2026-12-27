@@ -72,10 +72,13 @@ lines, so ask for the part.
 | What touched this volume? | `?box=x0,y0,z0,x1,y1,z1`, the far corner one past |
 | What did the caves take, as a picture? | `?format=png&piece=carve&did=removed` |
 | What was placed on the ground, as a picture? | `?format=png&piece=house,tree,boulder,fluid` |
+| What is steep and still stone? | `?did=stands&masks=[{"kind":"slope","from":50},{"kind":"blocks","blocks":["stone"]}]` |
+| What is left of one piece? | `?piece=modifier:hill&did=stands` |
 
 **The words also take the masks of a paint rule, and a call tells what they pick before anything is painted.**
 `masks` is the JSON list, `did=stands` counts what is there at the end or after `to`, and every row names its three most
-frequent blocks. A rule without a `depth` mask paints the top of the ground, so add one with `to` 1.
+frequent blocks. Add a `depth` mask with `to` 1 only where the rule itself speaks of the top, since a shore under a
+deck is lost by it.
 
 `GET …/record?did=stands&format=png&masks=[{"kind":"slope","from":50},{"kind":"depth","to":1}]` draws the steep top
 blocks in their own colours on white ground. Escape the JSON in the address, or pass it with `curl -G --data-urlencode`.
