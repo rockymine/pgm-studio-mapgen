@@ -16453,7 +16453,10 @@
    },
    "flint": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 1.0,
     "rock": {
      "kind": "cell",
@@ -16487,7 +16490,10 @@
    },
    "flint-big": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2.8,
     "rock": {
      "kind": "cell",

@@ -352,7 +352,7 @@ tree_styles = {key: SHOWCASE[name]["style"] for key, name in {
 
 BOULDER = {"kind": "boulder", "form": "outcrop", "size": 4,
            "rock": cell_(71, 4, [STONE, COBBLE, ANDESITE], rise=2)}
-BOULDER_SMALL = dict(BOULDER, form="angular", size=3)
+BOULDER_SMALL = dict(BOULDER, form="round", rough={"share": 0.5}, size=3)
 
 props = [
     # the way: door -> Stone -> the nick in the edge. Solid, because a broken track reads as litter.

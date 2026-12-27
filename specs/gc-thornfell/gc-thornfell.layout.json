@@ -7964,7 +7964,10 @@
     "seed": 303,
     "x": 32,
     "z": 135,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",
@@ -7992,7 +7995,10 @@
     "seed": 312,
     "x": -18,
     "z": 28,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2,
     "rock": {
      "kind": "solid",

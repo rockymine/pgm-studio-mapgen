@@ -241,7 +241,7 @@ paint = [
     {"id": "quays", "material": PAVING, "masks": [FLAT, {"kind": "height", "from": 9, "to": 11}], "outline": {
         "type": "polygon", "vertices": [*(list(at(z, -13.5)) for z in (-85, -74, -54, -36, -20, -13)),
                                         *(list(at(z, 13.5)) for z in (-13, -20, -36, -54, -74, -85))]}},
-    *[{"id": f"plaza-{side.lower()}{ring}", "material": material, "keepClear": ring == "", "masks": [FLAT, *masks],
+    *[{"id": f"plaza-{side.lower()}{ring}", "material": material, "masks": [FLAT, *masks],
        "outline": {"type": "ellipse", "center_x": x + .5, "center_z": z + .5, "radius": r, "radius_z": r + 2}} for side, (x, z, _) in {**GOALS, "Old": (*at(-45, -27), WEST)}.items()
       for ring, material, r, masks in (("-worn", COARSE, 10, [{"kind": "noise", "seed": 12, "scale": 3, "from": .5}]),
                                        ("-edge", SAND, 8, [{"kind": "noise", "seed": 31, "scale": 3, "from": .5}]), ("", SAND, 4, []))],
@@ -284,7 +284,7 @@ FENCES = [recipe(f"fence-{n}", x, z, style, turn=turn) for n, (style, x, z, turn
 
 TREES = showcase.trees()
 styles = {**{name: made.ALL[name] for name in made.ALL}, "acacia": TREES["acacia-2"]["style"], "wide-acacia": TREES["acacia-5"]["style"], "olive": TREES["small-olive-1"]["style"],
-          "rock": {"kind": "boulder", "form": "angular", "size": 2.4, "rock": cell(51, 2, CLAY, ORANGE)}}
+          "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.4, "rock": cell(51, 2, CLAY, ORANGE)}}
 RIVER = (-85, -74, -54, -36, -20, -14)
 props = [
     recipe("outpost", 82, 0, height={"at": 48}, mirrors=False),                         # where those who watch stand
@@ -346,6 +346,8 @@ intent = {
                   "drops": [{"material": "golden apple", "amount": 1}]} for n, (x, z) in enumerate(((17.5, -152.5), (-17.5, 152.5)))],
     "observer": {"point": {"x": 82, "y": 48, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 82, "y": 49, "z": -3}, "facing": "south"}, {"point": {"x": 82, "y": 49, "z": 3}, "facing": "north"}]},
 }
+placement.append({"id": "plazas stay open", "for": ["tree", "boulder", "object", "chest", "house", "flora", "fluid"],
+                  "masks": [{"kind": "blocks", "of": f"plaza-{side}", "not": True} for side in ("west", "east", "old")]})
 refinement = {
     "themes": THEMES, "mapTheme": "gorge", "biome": {"kind": "solid", "id": 35}, "modifiers": modifiers, "paint": paint,
     "dressing": {"styles": styles, "props": props, "placement": placement},
