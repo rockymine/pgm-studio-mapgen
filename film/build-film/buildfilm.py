@@ -376,10 +376,12 @@ class Board:
         self.high = [max(run[key] for run in whole) for key in ("MaxX", "top", "Z")]
         half = self.reached(self.words)[0] if self.box else everything
         rows = sorted(half + [row for row in everything if self.box and row[1] in ("ground", "fluids")], key=lambda row: row[0])
-        shown = [row[2] for row in half if not (self.box and row[3].startswith(("observer", "outline")))]
         ground = {(x, run["Z"]) for row in everything if row[1] == "ground" and row[2] for run in row[2][2] for x in range(run["MinX"], run["MaxX"] + 1)}
-        self.aside = [run for row in everything if row[3].startswith("observer") and row[2] for run in row[2][2]      # what floats beside the land
-                      if not any((x, run["Z"]) in ground for x in range(run["MinX"], run["MaxX"] + 1))]
+        copied = {row[3].split("#")[0] for row in everything if "#1" in row[3]}
+        beside = {row[3]: row[2][2] for row in everything if row[2] and row[1] != "ground" and row[3].split("#")[0] not in copied
+                  and not any((x, run["Z"]) in ground for run in row[2][2] for x in range(run["MinX"], run["MaxX"] + 1))}
+        self.aside = [run for piece, runs in beside.items() if not piece.startswith(("outline", "zoneWater")) for run in runs]    # what floats beside the land, once
+        shown = [row[2] for row in half if not (self.box and (row[3].startswith(("observer", "outline")) or row[3] in beside and "zoneWater" not in row[3]))]
         self.numbers, reach, self.cube = [row[0] for row in rows], [row[2] for row in rows], 1
         for cube in range(1, 9):
             left, right, top, bottom = self.framed(shown, cube)[-1]

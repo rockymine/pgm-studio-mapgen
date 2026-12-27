@@ -1254,6 +1254,22 @@ Its report is `reports/outlook-rimequay.md`.
 |---|---|---|---|
 | `outlook-rimequay` | ctf | Claude | a snowed-in harbour town, half turned, 112 by 232: two ships frozen in side by side as the way across, a quay and a town six blocks over it on each side, the flag in a warehouse with a fallen roof, open from the quay by two gates and from the town by a loft that drops in. A drain under the houses, a lighthouse on each mole. 155 props with their images, none declined. Walls of brick hold the levels. Complaints left: `ground joins without lip` and `flat joins land` on the walls and `snow shallow` on the hill |
 
+## The abbey on a composed board
+
+Its report is `reports/outlook-vesperhold.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-vesperhold` | ctw | Claude | an abbey on chalk over the sea, half turned, 100 by 240, on a board of the composer. The composer's hole is the shaft inside a cloister, its front line three terraces of vines, its two stones the piers of a fallen bridge. A wool each in the scriptorium and the press house, each with a wall across its lane. Church, refectory and rooms are furnished, and the grass is gold but for the green round the cloister. 87 props with their images, none declined. Complaints left: `front line share` and `piece on ground` from the composer, `wool spawn ratio` (1.24, at most 1.22) and `wool off crossing` (58, at least 59) |
+
+## Rootfall
+
+Its report is `reports/outlook-rootfall.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. The `map.xml` is written by `match.py`, since the studio has no match without teams. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

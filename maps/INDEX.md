@@ -128,6 +128,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/thunderstorm_reconstruction` | `thunder-series/thunderstorm` | — |
 | `ctw/tourbillon` | `opus56-tourbillon` | `specs/opus56-tourbillon` |
 | `ctw/undermarket` | `opus5-undermarket` | `specs/archive/opus5-undermarket` |
+| `ctw/vesperhold` | `outlook-vesperhold` | `specs/outlook-vesperhold` |
 | `ctw/viridian` | `hk1_viridian` | — |
 | `ctw/wheal_hazel` | `opus5-wheal-hazel` | `specs/archive/opus5-wheal-hazel` |
 | `ctw/whinberry_ring` | `fable-whinberry-ring` | `specs/fable-whinberry-ring` |
@@ -288,6 +289,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtm/ochregate` | `outlook-ochregate` | `specs/outlook-ochregate` |
 | `dtm/steepleaf` | `opus56-steepleaf` | `specs/opus56-steepleaf` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |
+| `ffa/rootfall` | `outlook-rootfall` | `specs/outlook-rootfall` |
 | `kotf/riad` | `freeform/lib/boards/riad` | `freeform/lib/boards/riad` |
 | `koth/basaltmere` | `opus5-basaltmere` | `specs/opus5-basaltmere` |
 | `koth/brittlebush_koth` | `freeform/lib/boards/brittlebush-koth` | `freeform/lib/boards/brittlebush-koth` |

@@ -1,0 +1,56 @@
+{
+ "symmetry": {
+  "mode": "none",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "players",
+   "name": "Players",
+   "color": "red"
+  }
+ ],
+ "maxPlayers": 32,
+ "spawns": [
+  {
+   "id": "camp-bed",
+   "team": "players",
+   "point": {
+    "x": 49,
+    "y": 21,
+    "z": 9
+   },
+   "yaw": 270
+  }
+ ],
+ "rage": true,
+ "killPoints": 1,
+ "timeLimit": {
+  "duration": "8m",
+  "result": "score"
+ },
+ "respawn": {
+  "auto": true,
+  "delay": "1s"
+ },
+ "killHeight": -4,
+ "observer": {
+  "point": {
+   "x": -2,
+   "y": 46,
+   "z": 74
+  },
+  "yaw": 180,
+  "signHolders": [
+   {
+    "point": {
+     "x": -2,
+     "y": 47,
+     "z": 78
+    },
+    "facing": "north"
+   }
+  ]
+ }
+}
