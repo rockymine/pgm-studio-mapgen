@@ -1,0 +1,256 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 42,
+    "y": 15,
+    "z": 77
+   },
+   "yaw": 180,
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "protection": [
+    {
+     "points": [
+      [
+       33,
+       67
+      ],
+      [
+       51,
+       67
+      ],
+      [
+       51,
+       84
+      ],
+      [
+       33,
+       84
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        34,
+        69
+       ],
+       [
+        49,
+        82
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "monuments": [
+     [
+      7,
+      11
+     ]
+    ]
+   }
+  }
+ ],
+ "wools": [
+  {
+   "id": "wool-red-red",
+   "owner": "red",
+   "color": "red",
+   "protection": [
+    {
+     "points": [
+      [
+       -38,
+       104
+      ],
+      [
+       -22,
+       104
+      ],
+      [
+       -22,
+       122
+      ],
+      [
+       -38,
+       122
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -30,
+    "y": 15,
+    "z": 115
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -37,
+        107
+       ],
+       [
+        -24,
+        120
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      1,
+      12
+     ],
+     [
+      12,
+      12
+     ]
+    ]
+   }
+  }
+ ],
+ "structures": {
+  "walls": [
+   {
+    "id": "wall-red",
+    "points": [
+     [
+      -38,
+      91
+     ],
+     [
+      -22,
+      91
+     ]
+    ]
+   }
+  ]
+ },
+ "build": {
+  "maxHeight": 36,
+  "areas": [
+   {
+    "points": [
+     [
+      -36,
+      -16
+     ],
+     [
+      36,
+      -16
+     ],
+     [
+      36,
+      16
+     ],
+     [
+      -36,
+      16
+     ]
+    ]
+   },
+   {
+    "points": [
+     [
+      6,
+      84
+     ],
+     [
+      24,
+      84
+     ],
+     [
+      24,
+      97
+     ],
+     [
+      6,
+      97
+     ]
+    ]
+   },
+   {
+    "points": [
+     [
+      -22,
+      84
+     ],
+     [
+      -6,
+      84
+     ],
+     [
+      -6,
+      97
+     ],
+     [
+      -22,
+      97
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 63,
+   "z": 0
+  },
+  "yaw": 180,
+  "signHolders": [
+   {
+    "point": {
+     "x": 0,
+     "y": 63,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 0,
+     "y": 63,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
+ }
+}

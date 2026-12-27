@@ -31,6 +31,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/coldharbour` | `coldharbour` | `specs/archive/coldharbour` |
 | `ctw/coldharbour_v2` | `coldharbour_v2` | `specs/archive/coldharbour_v2` |
 | `ctw/coldstore` | `freeform/lib/boards/coldstore` | `freeform/lib/boards/coldstore` |
+| `ctw/coralline` | `outlook-coralline` | `specs/outlook-coralline` |
 | `ctw/crossdyke` | `opus5-crossdyke` | `specs/opus5-crossdyke` |
 | `ctw/crystalline_quarry` | `hk2_crystalline_quarry` | — |
 | `ctw/delverdale` | `delverdale` | `specs/delverdale` |
@@ -205,6 +206,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/hollowmere` | `hollowmere` | — |
 | `dtcm/hollowstack` | `freeform/lib/boards/hollowstack` | `freeform/lib/boards/hollowstack` |
 | `dtcm/interchange` | `opus5-interchange` | `specs/archive/opus5-interchange` |
+| `dtcm/interloper` | `outlook-interloper` | `specs/outlook-interloper` |
 | `dtcm/ironhold` | `ironhold` | — |
 | `dtcm/karnbeck` | `opus55-karnbeck` | `specs/opus55-karnbeck` |
 | `dtcm/kelderfell` | `opus55-kelderfell` | `specs/opus55-kelderfell` |
@@ -374,6 +376,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/vale` | `freeform/lib/examples/vale` | `freeform/lib/examples/vale` |
 | `other/wend_water_stages` | `wend-water` | `specs/wend-water` |
 | `tdm/cochineal` | `opus56-cochineal` | `specs/opus56-cochineal` |
+| `tdm/foursuns` | `outlook-foursuns` | `specs/outlook-foursuns` |
 | `tdm/overgrowth` | `freeform/lib/boards/overgrowth` | `freeform/lib/boards/overgrowth` |
 | `tdm/penstock` | `freeform/lib/boards/penstock` | `freeform/lib/boards/penstock` |
 | `tdm/scarrow_butte` | `scarrow-butte` | `specs/scarrow-butte` |

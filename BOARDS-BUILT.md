@@ -1270,6 +1270,30 @@ Its report is `reports/outlook-rootfall.md`.
 |---|---|---|---|
 | `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. The `map.xml` is written by `match.py`, since the studio has no match without teams. |
 
+## Four Suns
+
+Its report is `reports/outlook-foursuns.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-foursuns` | tdm | Claude | four teams, quarter turned, about 170 by 170. A hollow step pyramid in a jungle city: kills and ball courts give gold nuggets, and one pit under the pyramid turns them into points. |
+
+## Interloper
+
+Its report is `reports/outlook-interloper.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-interloper` | dtcm | Claude | two teams, half turned, two cores each. Each side is one long leaning asteroid with a landing craft, a drill and a dish on it, stepping rocks between them, and stations, rocks and a ringed planet drifting round. |
+
+## Coralline
+
+Its report is `reports/outlook-coralline.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-coralline` | ctw | Claude | two teams, half turned, one wool each. A sandy sea bed without water: clay corals, leaf weed and a wreck, a shell to wake in, a sunken shrine behind a wall, and fish, whales and jellyfish in the air. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
