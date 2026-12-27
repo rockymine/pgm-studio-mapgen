@@ -13,7 +13,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **Every walk the players make has a path**: spawn to front, to the other side, to every wool room.
 - **A path wanders.** It need not follow the shortest walk: wind it, split it around a feature, cross water on a
   bridge, take it through a tunnel, fork it to a hut.
-- Ideas per place: a village street with side lanes, a ridge path, a causeway over marsh (stated as an object, since a road does not cross water), stepping stones over a beck.
+- Ideas per place: a village street with side lanes, a ridge path, a causeway over marsh (stated as a bridge, since a road does not cross water), stepping stones over a beck.
 
 ## State it
 
@@ -30,7 +30,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
   past the foot, or paint the last blocks with a rule that has no `label`.
 - **A road does not cross water.** Its colour lies on the bed, and the complaint `road stays dry` names the channel or
   pool in its way. Lead the road round a pond, or state a bridge over a river as a recipe labelled
-  `object`, with a part named `door` at each end for the roads to end at and piers in the water where it needs them.
+  `bridge`, with piers in the water where it needs them. The road is drawn through under it as one line.
 - **The void ends a road only where a build zone begins.** A road to any other edge leads nowhere.
 - **An end at the coast is the last block of land.** Put points on block centres (`x + 0.5`): a whole number lies on a
   block's edge, and one image of an end can pass where the other fails.
