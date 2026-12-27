@@ -61,6 +61,22 @@ These are the ideas of Gestalt psychology, used on a map.
 - **Enclosure**: a wall, a ring of trees or a hollow makes an area a place of its own.
 - **Belonging**: a field comes with its scarecrow, a clearing with stumps and log piles, a lake with a boat.
 
+## Nothing stands alone
+
+**Every thing has a tie to something else on the map.** Before placing one, answer what it stands on, who uses it, and what it
+acts on. A mill has a stream and a path for its sacks, a crane a quay and a load, a mast the hut of whoever tends it. Take the
+question to your own theme: these three are examples, not parts to build.
+
+## What lies outside the play
+
+**A map may have a background, out of every player's reach.** It stands beyond the edge of the board, or over the build height where
+there is one. It goes round the map and carries the theme on.
+
+- The theme decides what it is, and whether there is any. Some boards want plain sky.
+- Fill the whole round, near and far, large and small. Two or three things on one side read as left over.
+- Give it one or two large things to know the place by, and many quiet ones between.
+- Look at it from a spawn, from the middle and from the observer.
+
 ## Relief and purpose
 
 - **Relief is layered.** A ridge carries spurs, ground climbs in steps, hills are textured and planted.
@@ -68,6 +84,17 @@ These are the ideas of Gestalt psychology, used on a map.
 - **A building is what it is called.** A house named `store` tells a player nothing.
 
 No number says whether a thing serves a purpose, so only the plan of places can.
+
+## The name
+
+**The name says what a player sees on the map, or its one idea.** Somebody who has played it should know why it is called that, and
+somebody who has not should have a picture in mind.
+
+- Write the identity sentence first and take the name out of it.
+- **Two old word parts joined together make every map sound alike**: a `-gate`, `-holm`, `-mere`, `-fell`, `-mill`, `-thorn` or `-reach`
+  behind a first half that names nothing on the board. Leave that pattern alone.
+- A plain word, two words, a word of the trade or the sea, a pun or a line from a song may all be names.
+- Read `maps/INDEX.md` before settling: the name shares neither its beginning nor its end with the ones there.
 
 ## A set of boards
 

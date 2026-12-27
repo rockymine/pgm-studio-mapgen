@@ -26,6 +26,10 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
   is a probe, not a size to build.
 - **Use wings in a settlement.** Two rectangles that share a whole side make an L or a T: a hall with a side wing.
 - Join houses with paths; a village reads by proximity and alignment.
+- **The parts of a house differ in material**: a chimney, a frame, a plinth and a roof are each seen for what they are. A chimney takes
+  a rough stone that the wall beside it does not have.
+- **A house a player can enter is furnished** for what it is, and the way through it stays free.
+- **A chest stands clear of the posts and beams** of its house. Look into the room after the build.
 
 ## State it
 
