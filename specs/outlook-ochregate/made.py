@@ -5,6 +5,8 @@ import math
 
 STONE, WALL, PLANK, LOG, FENCE, SLATE, SLAB = (98, 0), (139, 0), (5, 5), (162, 1), (191, 0), (159, 9), (126, 5)
 WHITE, CREAM, WOOL, AIRY, LAMP = (159, 0), (24, 2), (35, 0), (171, 0), (89, 0)
+CRATE = (25, 0)                                                                         # a note block reads as a crate
+PLASTER = (155, 0)                                                                      # a second, whiter plaster
 LYING_X, LYING_Z = (162, 5), (162, 9)
 
 
@@ -168,26 +170,38 @@ def water_wheel(radius=5):
 
 
 def crane():
-    """A quay crane with its load over the water, which lies toward +x."""
-    mast, load = {}, {}
+    """A quay crane with its load over the water, which lies toward +x: one post, a jib of planks and a brace of stairs."""
+    foot, mast, jib, load = {}, {}, {}, {}
     for x in (-1, 0, 1):
         for z in (-1, 0, 1):
-            mast[x, 0, z] = STONE
-    for y in range(1, 9):
+            foot[x, 0, z] = STONE
+    for x, z, way in ((2, 0, 1), (-2, 0, 0), (0, 2, 3), (0, -2, 2)):
+        for aside in (-1, 0, 1):
+            foot[(x, 0, aside) if x else (aside, 0, z)] = (109, way)
+    for y in range(1, 11):
         mast[0, y, 0] = LOG
-    for x in range(-2, 7):
-        mast[x, 9, 0] = LYING_X
-    for step in range(3):
-        mast[1 + step, 6 + step, 0] = LOG
-        mast[1 + step, 7 + step, 0] = LOG
-    for y in range(5, 9):
-        load[6, y, 0] = FENCE
-    for x in (5, 6, 7):
+    for z, way in ((-1, 2), (1, 3)):
+        mast[0, 1, z] = (164, way)
+        mast[0, 8, z] = (164, way + 4)
+    mast[0, 11, 0] = (126, 5)
+    for x in range(-3, 8):
+        jib[x, 9, 0] = PLANK
+    jib[8, 9, 0] = (164, 5)
+    for x in range(1, 7):
+        jib[x, 10, 0] = SLAB
+    for x in (-3, -2):
         for z in (-1, 0, 1):
-            load[x, 4, z] = PLANK
-    load[6, 4, 0] = (170, 0)
-    mast[-2, 8, 0] = STONE
-    return recipe("object", mast=mast, load=load)
+            jib[x, 8, z] = STONE
+    for step in range(4):                                                              # stairs up, and stairs head down under them
+        jib[1 + step, 5 + step, 0] = (164, 0)
+        jib[1 + step, 4 + step, 0] = (164, 5)
+    for y in range(5, 9):
+        load[7, y, 0] = FENCE
+    for x in (6, 7, 8):
+        for z in (-1, 0, 1):
+            load[x, 3, z] = (126, 13)
+            load[x, 4, z] = CRATE if (x + z) % 2 else (17, 1)
+    return recipe("object", foot=foot, mast=mast, jib=jib, load=load)
 
 
 def boat():
@@ -229,5 +243,173 @@ def waterfall(tall=15, wide=1):
     return recipe("object", water={(x, y, 0): (9, 0) for x in range(-wide, wide + 1) for y in range(tall)})
 
 
+# stairs that climb toward +x, -x, +z, -z; 4 more turns one head down
+EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3
+TILE, TRIM, COBBLE, PANE = 109, 164, (4, 0), (102, 0)
+
+
+def town_house(w=3, d=3, tall=2, gable=False, jetty=False, balcony=False, lower=WHITE, upper=WHITE, chimney=1):
+    """A timber framed house 2w + 1 wide and 2d + 1 deep whose front looks toward +z.
+
+    `jetty` pushes the upper storey one block over the street, `gable` turns a gable to it."""
+    foot, wall, frame, glass, trim, roof, inside = {}, {}, {}, {}, {}, {}, {}
+    for x in range(-w, w + 1):
+        for z in range(-d, d + 1):
+            edge = abs(x) == w or abs(z) == d
+            foot[x, 0, z] = COBBLE if edge else (5, 1)
+    door = -1 if w == 3 else -2
+    front = d
+    for storey in range(tall):
+        base, skin = 4 * storey, upper if storey else lower
+        front = d + 1 if storey and jetty else d
+        for x in range(-w, w + 1):
+            for z in range(-d, front + 1):
+                if abs(x) == w or z in (-d, front):
+                    post = (abs(x) == w and z in (-d, front)) or x == 0 and z in (-d, front)
+                    for y in range(1, 4):
+                        (frame if post else wall)[x, base + y, z] = LOG if post else skin
+                    frame[x, base + 4, z] = LYING_Z if abs(x) == w and z not in (-d, front) else LYING_X
+                elif storey + 1 < tall:
+                    inside[x, base + 4, z] = (5, 1)
+        # windows: two panes in a narrow bay, one between shutters in a wide one
+        for z, out, leaf in ((front, front + 1, 5), (-d, -d - 1, 4)):
+            for sign in (-1, 1):
+                if not storey and z == d and sign < 0:
+                    continue
+                panes = (1, 2) if w == 3 else (2,)
+                for x in panes:
+                    for y in (2, 3) if storey else (2,):
+                        wall.pop((sign * x, base + y, z), None)
+                        glass[sign * x, base + y, z] = PANE
+                    trim[sign * x, base + 1, out] = (TRIM, (NORTH if z > 0 else SOUTH) + 4)      # the sill
+                if w > 3:
+                    for x in (1, 3):
+                        for y in (2, 3) if storey else (2,):
+                            trim[sign * x, base + y, out] = (96, leaf)
+                if storey and z > 0:
+                    for x in panes:
+                        trim[sign * x, base + 2, out] = (18, 4)                                    # a box of green on the sill
+        middle = 0
+        for x in (-w, w):
+            for y in (2, 3) if storey else (2,):
+                wall.pop((x, base + y, middle), None)
+                glass[x, base + y, middle] = PANE
+                for z in (-1, 1):
+                    trim[x + (1 if x > 0 else -1), base + y, z] = (96, 7 if x > 0 else 6)
+    # the door, its step and a small roof over it
+    for y in (1, 2):
+        wall.pop((door, y, d), None)
+        frame[door, y, d] = (193, 3 if y == 1 else 8)
+    trim[door, 0, d + 1] = (67, NORTH)
+    if not jetty and not balcony:
+        for x in (door - 1, door, door + 1):
+            trim[x, 3, d + 1] = (TRIM, NORTH)
+    if jetty:
+        for x in (-w, 0, w):
+            trim[x, 3, d + 1] = (TRIM, NORTH + 4)
+    if balcony:
+        for x in range(-w + 1, w):
+            for z in (d + 1, d + 2):
+                trim[x, 4, z] = PLANK
+            trim[x, 5, d + 2] = FENCE
+        for x in (-w + 1, w - 1):
+            trim[x, 5, d + 1] = FENCE
+            for y in range(4):
+                trim[x, y, d + 2] = FENCE
+        for y in (5, 6, 7):
+            for x in (1, 2) if w == 3 else (1, 2, 3):
+                trim.pop((x, y, d + 1), None)
+        for y in (5, 6):
+            glass.pop((1, y, d), None)
+            wall.pop((1, y, d), None)
+            frame[1, y, d] = (193, 3 if y == 5 else 8)
+    # the roof: a skin of stairs, and at both ends a verge with stairs head down under it
+    top = 4 * tall
+    across, ends = ((-w, w), (-d, front)) if gable else ((-d, front), (-w, w))
+    up, down = (EAST, WEST) if gable else (SOUTH, NORTH)
+    for p in range(across[0] - 1, across[1] + 2):
+        low, high = p - across[0] + 1, across[1] + 1 - p
+        h, ridge = min(low, high), low == high
+        climbs = up if low < high else down
+        for q in range(ends[0] - 1, ends[1] + 2):
+            place = (lambda y: (p, y, q)) if gable else (lambda y: (q, y, p))
+            verge = q in (ends[0] - 1, ends[1] + 1)
+            roof[place(top + h)] = ((5, 5) if verge else STONE) if ridge else (TRIM if verge else TILE, climbs)
+            if verge and h and not ridge:
+                roof[place(top + h - 1)] = (TRIM, (EAST + WEST if gable else SOUTH + NORTH) - climbs + 4)
+            if ridge:
+                roof[place(top + h + 1)] = SLAB if verge else (44, 5)
+                if verge:
+                    roof[place(top + h - 1)] = PLANK
+            if q in ends:
+                for y in range(top + 1, top + h):
+                    wall[place(y)] = LOG if ridge and y > top + 2 else upper if tall > 1 else lower
+                    if y == top + 2 and (ridge or low + 1 == high or high + 1 == low):
+                        wall.pop(place(y))
+                        glass[place(y)] = PANE
+    if chimney:
+        for y in range(top + 6):
+            for z in (-2, -1) if y < top - 2 else (-2,):
+                roof[chimney * (w + 1), y, z] = (98, 0) if y % 5 else COBBLE
+        roof[chimney * (w + 1), top - 2, -1] = (TILE, NORTH)
+        roof[chimney * (w + 1), top + 6, -2] = WALL
+        trim = {at: block for at, block in trim.items() if at[0] != chimney * (w + 1)}
+    # a ladder up, a lamp in each ceiling, a table and shelves
+    for y in range(1, 4 * (tall - 1) + 1):
+        inside[-w + 1, y, -d + 1] = (65, 3)
+    for storey in range(tall):
+        inside[0, 4 * storey + 4, 0] = LAMP
+        for x in range(-w + 1, w):
+            inside.setdefault((x, 4 * storey + 4, 0), PLANK)
+    inside[w - 1, 1, -d + 1], inside[w - 2, 1, -d + 1] = (47, 0), (58, 0)
+    inside[w - 1, 2, -d + 1] = (47, 0)
+    parts = {"foot": foot, "wall": wall, "inside": inside, "trim": trim, "glass": glass, "frame": frame, "roof": roof}
+    return recipe("house", **parts)
+
+
+def spawn_house():
+    """The town house of a spawn: a hall 9 by 9 with an open gate three wide in its front, and the ground for a floor."""
+    parts = {part["name"]: {tuple(row[:3]): tuple(row[3:]) for row in part["blocks"]} for part in town_house(w=4, d=4, gable=True, lower=WHITE, upper=PLASTER)["parts"]}
+    gate = {(x, y, z) for x in range(-3, 4) for y in range(4) for z in (4, 5)}
+    for blocks in parts.values():
+        for place in list(blocks):
+            if place in gate or place[1] == 0 or blocks is parts["inside"] and place[1] < 4:
+                del blocks[place]
+    for sign in (-1, 1):
+        for y in (1, 2, 3):
+            parts["wall"][sign * 3, y, 4] = WHITE
+            parts["frame"][sign * 2, y, 4] = LOG
+        parts["trim"][sign, 3, 4] = (TRIM, (WEST if sign < 0 else EAST) + 4)
+    for x in range(-2, 3):
+        parts["roof"][x, 3, 5] = (TRIM, NORTH)
+    return recipe("house", **{name: {(x, y - 1, z): block for (x, y, z), block in blocks.items()} for name, blocks in parts.items()})
+
+
+def goods(kind):
+    """What stands beside a house: crates and barrels, a pile of wood, or hay and a trough."""
+    if kind == "crates":
+        blocks = {(0, 0, 0): CRATE, (1, 0, 0): (17, 1), (0, 0, 1): (17, 1), (0, 1, 0): CRATE, (1, 1, 0): (96, 0), (0, 1, 1): (96, 0)}
+    elif kind == "wood":
+        blocks = {(x, y, z): (17, 9) for z in (0, 1) for x, y in ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1))}
+    else:
+        blocks = {(0, 0, 0): (170, 0), (1, 0, 0): (170, 4), (0, 1, 0): (170, 8), (0, 0, 1): (118, 3)}
+    return recipe("object", goods=blocks)
+
+
+def fence(length, lamp=False):
+    """A short run of old fence beside a way."""
+    blocks = {(x, 0, 0): FENCE for x in range(length)}
+    blocks[0, 1, 0] = FENCE
+    if lamp:
+        blocks[0, 2, 0] = LAMP
+        blocks[0, 3, 0] = SLAB
+    return recipe("object", fence=blocks)
+
+
+HOUSES = {"house-spawn": spawn_house(), "house-jetty": town_house(jetty=True, gable=True, lower=PLASTER), "house-eaves": town_house(chimney=-1, upper=PLASTER),
+          "house-balcony": town_house(w=4, balcony=True), "house-hall": town_house(w=4, d=3, gable=True, jetty=True, lower=COBBLE, chimney=-1),
+          "house-low": town_house(tall=1, lower=COBBLE), "house-farm": town_house(w=4, tall=1, chimney=-1),
+          "house-mill": town_house(gable=True, lower=COBBLE), "house-store": town_house(gable=True, lower=COBBLE, chimney=-1, upper=PLASTER)}
 ALL = {"stone-bridge": stone_bridge(), "covered-bridge": covered_bridge(), "rope-bridge": rope_bridge(), "windmill": windmill(),
-       "wheel": water_wheel(), "crane": crane(), "boat": boat(), "stall-red": stall(14), "stall-blue": stall(11), "waterfall": waterfall()}
+       "wheel": water_wheel(), "crane": crane(), "boat": boat(), "crates": goods("crates"), "wood": goods("wood"), "hay": goods("hay"), "fence": fence(3), "fence-short": fence(2), "fence-lamp": fence(2, True),
+       **HOUSES, "stall-red": stall(14), "stall-blue": stall(11), "waterfall": waterfall()}

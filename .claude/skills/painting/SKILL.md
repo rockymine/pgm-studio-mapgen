@@ -28,6 +28,9 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A landscape board is one theme, a modifier stack and a few patches.**
 - **A rim belongs on made edges** (a coast, a platform lip, a retaining wall's top), never on terraformed relief.
   A `rim` on ground the modifiers shaped draws contour lines; use it on square, flat things only.
+- **A checker marks one kind of place**, such as the team decks. Spread over every floor it reads as chance. An abstract floor is
+  cut into rectangles, each in square rings from its edge: a border, a line, a field.
+- **One way, one material.** A paved shape under a painted path shows scraps of its paving beside the path.
 - **A tunnel is one rock.** Its floor, walls and ceiling are the board's rock. See `caves`.
 - **Name three families first**: ground, built, accent. A building is never in the family of the ground under it.
 

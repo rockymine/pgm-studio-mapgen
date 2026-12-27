@@ -1236,16 +1236,15 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 |---|---|---|---|
 | `outlook-ravenkeld` | dtm | Claude | a hill farm under two rose crags, half turned, 134 by 272: a tarn held in one crag, a cavern through the other, a cliff to the front, a monument below and one on the moor. Four flats, three roads and a crest taken over from places, one mesh between them. 50 props, none declined. Complaints left: `ground off ways` (29 %, at most 12), `ground joins without lip` on the west crags and `piece meets by face` at the mouth of the cavern |
 
-## Ochregate, Prismwell and Glowmere (27 Dec), three boards to find the limits
+## Ochregate and Prismwell (27 Dec), two boards to find the limits
 
-**Three boards drawn from their ideas before asking what the studio can do.** The faults they met are in
-`reports/outlook-three-limits.md`.
+**Two boards drawn from their ideas before asking what the studio can do.** The faults they met, and a third board that was
+thrown away, are in `reports/outlook-three-limits.md`.
 
 | Board | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-ochregate` | dtm | Claude | a town on both walls of an ochre gorge, half turned, 136 by 252: a river with two quays, two terraces, three bridges at three heights and a tunnel to the moor. All the ground is one mesh of 613 points. 98 props, none declined. Complaints left: `goal spawn ratio` (2.2, at least 3), `goal found early` (68 %, at most 60) and `path level across` where streets run beside a cliff or a stair |
-| `outlook-prismwell` | koth | Claude | an abstract slab over the void for four teams, quarter turned, 172 square: a stepped well with the middle point, a gallery over it, a court on each diagonal and undersides as pyramids. Complaints left: `ground marked over void`, `shared ground neutral` on the team decks and lips at the edges of the gallery |
-| `outlook-glowmere` | ctw | Claude | two caves of giant mushrooms under a lid with a meadow, half turned, 112 by 240: one wool in the cave, one on the meadow, a way up through a hatch. 42 props, none declined. Complaints left: `wool room in corner`, `goal near open sky`, `wool off crossing` (54, at least 59) and `drawn over a subtract` |
+| `outlook-ochregate` | dtm | Claude | a town on both walls of an ochre gorge, half turned, 136 by 252: a river with two quays, two terraces, three bridges at three heights and a tunnel to the moor. The houses are timber framed recipes of its own. All the ground is one mesh of 613 points. 150 props with their images, none declined. Complaints left: `goal spawn ratio` (2.2, at least 3) and `path level across` where streets run beside a cliff or a stair |
+| `outlook-prismwell` | koth | Claude | an abstract slab over the void for four teams, quarter turned, 172 square: a stepped well with the middle point, a gallery over it, a court on each diagonal and undersides as pyramids. Floors in square rings, a checker on the team decks alone. Complaints left: `ground marked over void`, `shared ground neutral` on the team decks and lips at the edges of the gallery |
 
 ## Not yet written up
 

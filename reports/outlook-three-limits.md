@@ -13,7 +13,26 @@ Three boards as unlike each other as possible, each drawn from its idea before a
 | `outlook-prismwell` | koth | an abstract slab in the sky for four teams, a coloured well in its middle | hard edges, a quarter turn, undersides |
 | `outlook-glowmere` | ctw | caves of glowing mushrooms under a meadow, a wool on each storey | ground, water, props and goals on layers |
 
-All three were built and exported with no prop declined.
+All three were built and exported with no prop declined. The author then looked at them: the first two were reworked, and Glowmere was
+thrown away. Its folders are gone from the repository.
+
+## What the author saw
+
+- **Glowmere is no setting for a wool map.** One wool lay in a cave and the other on a flat meadow over it. A board is played under the
+  ground or on top of it, and the other storey may only dress it.
+- **Its ground was noise.** Podzol and mycelium lay mixed, the path was grainy, and patches of two sizes made square edges. Forms met in
+  walls two blocks high, and mushrooms stood deep in the rock.
+- **Ochregate wore two pavings on one way**, sandstone under a dirt path, and scraps of sand showed beside it. Its houses were bare, its
+  crane was logs only, and its rock lay in level beds under rolling land. A market stall stood half in the terrace.
+- **Prismwell was checkered everywhere**, so nothing stood out and the order read as chance.
+
+## What the rework did
+
+- Ochregate has timber framed houses of its own with shutters, sills, jetties and chimneys, drawn by one function with six forms, and a
+  spawn house to match. Crates, barrels, wood and hay stand beside them, and short fences along the ways.
+- The crane's brace is stairs with stairs head down under them. The beds of the rock follow the land. Each way has one material, and the
+  squares fade into the grass.
+- Prismwell keeps the checker for the team decks. The other floors are rectangles in square rings, and all that climbs is one block on posts.
 
 ## Faults
 
@@ -26,7 +45,8 @@ All three were built and exported with no prop declined.
 | 5 | a road over that bridge | the house under it is declined, `road cut by a building`. No `placement` line reaches this rule | the same plate with a `path` |
 | 6 | a cave floor under a hole in the lid over it | `drawn over a subtract`, five times. A `subtract` on one layer is compared with shapes on another | a floor, and a lid with one hole |
 | 7 | `height` on a prop sent to `POST /preview` without `layers` | the height is dropped without a word, and a bridge lies half in the grass | any recipe with `"height": {"at": 12}` |
-| 8 | `GET …/record?box=` with no volume, such as `32,0,-46,32,60,-46` | "No step of the record answers it", where a refusal would name the box | that box on any map |
+| 8 | a stall with 16 of 27 blocks lost to a wall, a house with 57 lost to the ground | `prop stands whole` names both, as a report that judges nothing. No complaint, so it is easily passed over | a recipe at the foot of a slope |
+| 9 | `GET …/record?box=` with no volume, such as `32,0,-46,32,60,-46` | "No step of the record answers it", where a refusal would name the box | that box on any map |
 
 ## Missing
 
@@ -39,7 +59,9 @@ All three were built and exported with no prop declined.
 - `ground`: a way at a fixed height beside a mesh gives it points of its own, so the author's points go on the flat beside it.
 - `caves`: `mouth` is a number of blocks.
 - `painting`: a team colour on ground that touches needs a `thing`, and two masks together paint the ground under a deck.
-- `made-things`: a preview without `layers` leaves out a prop's height.
+- `painting`: beds that follow the ground count from the ground, so their stack states `cycle`.
+- `trees`: a giant mushroom is a recipe labelled `tree`. `wool`: a board is played on one storey.
+- `made-things`: goods may lean on a house, and a preview without `layers` leaves out a prop's height.
 
 ## What worked the first time
 
@@ -67,4 +89,3 @@ All three were built and exported with no prop declined.
 - On Ochregate the enemy walks 2.2 times as far to a monument as its owner, where at least 3 is asked. The town is close together on
   purpose, and nobody has played it.
 - On Prismwell the well is shot at from every side. Whether it can be held at all wants a match.
-- On Glowmere the meadow wool is 129 blocks from its own spawn and 175 from the enemy's by the shortest way, which is close.

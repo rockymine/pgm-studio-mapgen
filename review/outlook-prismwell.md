@@ -22,7 +22,11 @@ three cubes, each inside the next, carry the observers.
 - The colours of the well are themes of its rings.
 - The team colours are a `thing` let into the deck, since ground that touches takes one team's colour.
 
+- Each floor is a list of rectangles, and one function paints square rings into it, held to the course of the floor.
+- The stairs, the gallery and its posts are one block, dark prismarine.
+
 ## What went wrong
 
+- A checker over every floor first read as chance. It marks the team decks alone now.
 - The rings first wore red, yellow and blue, which are teams here. `shared ground neutral` found it.
 - The four court names had to be stated one by one, and the first anchors missed the turn by one block.

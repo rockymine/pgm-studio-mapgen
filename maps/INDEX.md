@@ -47,7 +47,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
 | `ctw/gc_mootgate` | `gc-mootgate` | `specs/gc-mootgate` |
 | `ctw/gc_thornfell` | `gc-thornfell` | `specs/gc-thornfell` |
-| `ctw/glowmere` | `outlook-glowmere` | `specs/outlook-glowmere` |
 | `ctw/grok_ridge` | `grok-ridge` | `specs/archive/grok-ridge` |
 | `ctw/haiku_ctw_rush` | `haiku-ctw-rush-2` | `specs/archive/haiku-ctw-rush-2` |
 | `ctw/haiku_r2_canonical` | `haiku-r2-canonical-8` | `specs/archive/haiku-r2-canonical-8` |

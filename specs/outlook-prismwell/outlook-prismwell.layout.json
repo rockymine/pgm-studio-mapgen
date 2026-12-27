@@ -339,7 +339,7 @@
       "max_z": -24,
       "floor": 41,
       "height": 1,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "step-1",
@@ -351,7 +351,7 @@
       "max_z": -24,
       "floor": 41,
       "height": 2,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "step-2",
@@ -363,7 +363,7 @@
       "max_z": -24,
       "floor": 42,
       "height": 2,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "step-3",
@@ -375,7 +375,7 @@
       "max_z": -24,
       "floor": 43,
       "height": 2,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "step-4",
@@ -387,7 +387,7 @@
       "max_z": -24,
       "floor": 44,
       "height": 2,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "landing",
@@ -399,7 +399,7 @@
       "max_z": -16,
       "floor": 45,
       "height": 1,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "gallery",
@@ -411,7 +411,7 @@
       "max_z": -16,
       "floor": 45,
       "height": 1,
-      "theme": "white"
+      "theme": "way"
      },
      {
       "id": "board",
@@ -423,7 +423,7 @@
       "max_z": -9,
       "floor": 45,
       "height": 1,
-      "theme": "white"
+      "theme": "way"
      }
     ],
     "groups": [
@@ -446,6 +446,102 @@
    }
   },
   {
+   "id": "posts",
+   "name": "Posts",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "post-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -20,
+      "max_x": -18,
+      "min_z": -20,
+      "max_z": -18,
+      "floor": 39,
+      "height": 6,
+      "theme": "way"
+     },
+     {
+      "id": "post-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "max_x": -5,
+      "min_z": -19,
+      "max_z": -17,
+      "floor": 39,
+      "height": 6,
+      "theme": "way"
+     },
+     {
+      "id": "post-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 5,
+      "max_x": 7,
+      "min_z": -19,
+      "max_z": -17,
+      "floor": 39,
+      "height": 6,
+      "theme": "way"
+     },
+     {
+      "id": "post-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 23,
+      "max_x": 25,
+      "min_z": -28,
+      "max_z": -26,
+      "floor": 41,
+      "height": 4,
+      "theme": "way"
+     },
+     {
+      "id": "post-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 23,
+      "max_x": 25,
+      "min_z": -18,
+      "max_z": -16,
+      "floor": 41,
+      "height": 4,
+      "theme": "way"
+     },
+     {
+      "id": "post-stair",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 14,
+      "max_x": 16,
+      "min_z": -27,
+      "max_z": -25,
+      "floor": 41,
+      "height": 2,
+      "theme": "way"
+     }
+    ],
+    "groups": [
+     {
+      "id": "posts-arm",
+      "name": "One arm",
+      "mirrors": true,
+      "shapeIds": [
+       "post-0",
+       "post-1",
+       "post-2",
+       "post-3",
+       "post-4",
+       "post-stair"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "colours",
    "name": "Colours",
    "base_y": 0,
@@ -458,8 +554,8 @@
       "operation": "add",
       "min_x": -16,
       "max_x": -12,
-      "min_z": -80,
-      "max_z": -76,
+      "min_z": -82,
+      "max_z": -78,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -470,8 +566,8 @@
       "operation": "add",
       "min_x": -16,
       "max_x": -12,
-      "min_z": -72,
-      "max_z": -68,
+      "min_z": -74,
+      "max_z": -70,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -482,8 +578,8 @@
       "operation": "add",
       "min_x": -16,
       "max_x": -12,
-      "min_z": -64,
-      "max_z": -60,
+      "min_z": -66,
+      "max_z": -62,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -494,8 +590,8 @@
       "operation": "add",
       "min_x": -12,
       "max_x": -8,
-      "min_z": -84,
-      "max_z": -80,
+      "min_z": -86,
+      "max_z": -82,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -506,8 +602,8 @@
       "operation": "add",
       "min_x": -12,
       "max_x": -8,
-      "min_z": -76,
-      "max_z": -72,
+      "min_z": -78,
+      "max_z": -74,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -518,8 +614,8 @@
       "operation": "add",
       "min_x": -12,
       "max_x": -8,
-      "min_z": -68,
-      "max_z": -64,
+      "min_z": -70,
+      "max_z": -66,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -528,10 +624,10 @@
       "id": "tile-6",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -8,
-      "max_x": -4,
-      "min_z": -80,
-      "max_z": -76,
+      "min_x": -12,
+      "max_x": -8,
+      "min_z": -62,
+      "max_z": -58,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -542,8 +638,8 @@
       "operation": "add",
       "min_x": -8,
       "max_x": -4,
-      "min_z": -72,
-      "max_z": -68,
+      "min_z": -82,
+      "max_z": -78,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -554,8 +650,8 @@
       "operation": "add",
       "min_x": -8,
       "max_x": -4,
-      "min_z": -64,
-      "max_z": -60,
+      "min_z": -74,
+      "max_z": -70,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -564,10 +660,10 @@
       "id": "tile-9",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -4,
-      "max_x": 0,
-      "min_z": -84,
-      "max_z": -80,
+      "min_x": -8,
+      "max_x": -4,
+      "min_z": -66,
+      "max_z": -62,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -578,8 +674,8 @@
       "operation": "add",
       "min_x": -4,
       "max_x": 0,
-      "min_z": -76,
-      "max_z": -72,
+      "min_z": -86,
+      "max_z": -82,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -590,8 +686,8 @@
       "operation": "add",
       "min_x": -4,
       "max_x": 0,
-      "min_z": -68,
-      "max_z": -64,
+      "min_z": -78,
+      "max_z": -74,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -600,10 +696,10 @@
       "id": "tile-12",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 0,
-      "max_x": 4,
-      "min_z": -80,
-      "max_z": -76,
+      "min_x": -4,
+      "max_x": 0,
+      "min_z": -70,
+      "max_z": -66,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -612,10 +708,10 @@
       "id": "tile-13",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 0,
-      "max_x": 4,
-      "min_z": -72,
-      "max_z": -68,
+      "min_x": -4,
+      "max_x": 0,
+      "min_z": -62,
+      "max_z": -58,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -626,8 +722,8 @@
       "operation": "add",
       "min_x": 0,
       "max_x": 4,
-      "min_z": -64,
-      "max_z": -60,
+      "min_z": -82,
+      "max_z": -78,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -636,10 +732,10 @@
       "id": "tile-15",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 4,
-      "max_x": 8,
-      "min_z": -84,
-      "max_z": -80,
+      "min_x": 0,
+      "max_x": 4,
+      "min_z": -74,
+      "max_z": -70,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -648,10 +744,10 @@
       "id": "tile-16",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 4,
-      "max_x": 8,
-      "min_z": -76,
-      "max_z": -72,
+      "min_x": 0,
+      "max_x": 4,
+      "min_z": -66,
+      "max_z": -62,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -662,8 +758,8 @@
       "operation": "add",
       "min_x": 4,
       "max_x": 8,
-      "min_z": -68,
-      "max_z": -64,
+      "min_z": -86,
+      "max_z": -82,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -672,10 +768,10 @@
       "id": "tile-18",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 8,
-      "max_x": 12,
-      "min_z": -80,
-      "max_z": -76,
+      "min_x": 4,
+      "max_x": 8,
+      "min_z": -78,
+      "max_z": -74,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -684,10 +780,10 @@
       "id": "tile-19",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 8,
-      "max_x": 12,
-      "min_z": -72,
-      "max_z": -68,
+      "min_x": 4,
+      "max_x": 8,
+      "min_z": -70,
+      "max_z": -66,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -696,10 +792,10 @@
       "id": "tile-20",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 8,
-      "max_x": 12,
-      "min_z": -64,
-      "max_z": -60,
+      "min_x": 4,
+      "max_x": 8,
+      "min_z": -62,
+      "max_z": -58,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -708,10 +804,10 @@
       "id": "tile-21",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 12,
-      "max_x": 16,
-      "min_z": -84,
-      "max_z": -80,
+      "min_x": 8,
+      "max_x": 12,
+      "min_z": -82,
+      "max_z": -78,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -720,10 +816,10 @@
       "id": "tile-22",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 12,
-      "max_x": 16,
-      "min_z": -76,
-      "max_z": -72,
+      "min_x": 8,
+      "max_x": 12,
+      "min_z": -74,
+      "max_z": -70,
       "floor": 44,
       "height": 1,
       "theme": "team"
@@ -732,14 +828,109 @@
       "id": "tile-23",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 12,
-      "max_x": 16,
-      "min_z": -68,
-      "max_z": -64,
+      "min_x": 8,
+      "max_x": 12,
+      "min_z": -66,
+      "max_z": -62,
       "floor": 44,
       "height": 1,
       "theme": "team"
      },
+     {
+      "id": "tile-24",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 12,
+      "max_x": 16,
+      "min_z": -86,
+      "max_z": -82,
+      "floor": 44,
+      "height": 1,
+      "theme": "team"
+     },
+     {
+      "id": "tile-25",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 12,
+      "max_x": 16,
+      "min_z": -78,
+      "max_z": -74,
+      "floor": 44,
+      "height": 1,
+      "theme": "team"
+     },
+     {
+      "id": "tile-26",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 12,
+      "max_x": 16,
+      "min_z": -70,
+      "max_z": -66,
+      "floor": 44,
+      "height": 1,
+      "theme": "team"
+     },
+     {
+      "id": "tile-27",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 12,
+      "max_x": 16,
+      "min_z": -62,
+      "max_z": -58,
+      "floor": 44,
+      "height": 1,
+      "theme": "team"
+     }
+    ],
+    "groups": [
+     {
+      "id": "colours-arm",
+      "name": "One arm",
+      "mirrors": true,
+      "shapeIds": [
+       "tile-0",
+       "tile-1",
+       "tile-2",
+       "tile-3",
+       "tile-4",
+       "tile-5",
+       "tile-6",
+       "tile-7",
+       "tile-8",
+       "tile-9",
+       "tile-10",
+       "tile-11",
+       "tile-12",
+       "tile-13",
+       "tile-14",
+       "tile-15",
+       "tile-16",
+       "tile-17",
+       "tile-18",
+       "tile-19",
+       "tile-20",
+       "tile-21",
+       "tile-22",
+       "tile-23",
+       "tile-24",
+       "tile-25",
+       "tile-26",
+       "tile-27"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pylons",
+   "name": "Pylons",
+   "base_y": 0,
+   "thing": "pylons",
+   "layout": {
+    "shapes": [
      {
       "id": "pylon-0",
       "type": "rectangle",
@@ -839,34 +1030,10 @@
     ],
     "groups": [
      {
-      "id": "colours-arm",
+      "id": "pylons-arm",
       "name": "One arm",
       "mirrors": true,
       "shapeIds": [
-       "tile-0",
-       "tile-1",
-       "tile-2",
-       "tile-3",
-       "tile-4",
-       "tile-5",
-       "tile-6",
-       "tile-7",
-       "tile-8",
-       "tile-9",
-       "tile-10",
-       "tile-11",
-       "tile-12",
-       "tile-13",
-       "tile-14",
-       "tile-15",
-       "tile-16",
-       "tile-17",
-       "tile-18",
-       "tile-19",
-       "tile-20",
-       "tile-21",
-       "tile-22",
-       "tile-23",
        "pylon-0",
        "pylon-1",
        "pylon-2",
@@ -884,6 +1051,10 @@
  "things": [
   {
    "id": "colours",
+   "kind": "object"
+  },
+  {
+   "id": "pylons",
    "kind": "object"
   }
  ]

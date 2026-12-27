@@ -47,6 +47,9 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   declined.
 - A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
+- **Crates, barrels and wood may lean on a house.** A `placement` line `prop back from house` with empty `masks`, `for` their ids,
+  lifts the distance. Then read `prop stands whole` in the report, which names every block the ground took from a prop.
+- **A diagonal beam is stairs**, with stairs head down under them, and reads finer than a run of logs.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Look before a map holds it

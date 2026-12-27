@@ -22,8 +22,13 @@ street from the west terrace up to the east one, and a rope bridge from moor to 
 - The bridges, windmill, water wheel, crane, boats and stalls are recipes in `made.py`, each looked at with `POST /preview`.
 - A `placement` line with empty `masks` lets the rope bridge hang over houses.
 
+- `town_house` in `made.py` draws every house: two storeys with shutters, sills, a chimney and furniture, as a jetty, a balcony or a hall.
+- A level yard under each house keeps the ground out of it.
+- The beds of the rock follow the land at 60 %.
+
 ## What went wrong
 
+- Sandstone lay under the dirt ways, and scraps of it showed. A stall stood half in a wall.
 - The east stair first came down right under the covered bridge, and the moor ramp ran through a house plot.
 - The terrace sloped to the stair, since no point of the mesh stood between the two.
 - The rope bridge sagged into a roof once its spacing was lifted. A flatter rope cleared it.

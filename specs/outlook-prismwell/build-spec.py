@@ -44,19 +44,27 @@ ground = [
     slab("walk-block-a", -22, -19, -50, -46, WALK + 2, 3, "dark"), slab("walk-block-b", 19, 22, -50, -46, WALK + 2, 3, "dark"),
     slab("plate-block", -18, -12, -27, -25, PLATE + 2, 3, "dark"),
 ]
-stair = [slab(f"step-{n}", 5 + 3 * n, 8 + 3 * n, -28, -24, PLATE + 1 + n, 1 + (n > 0)) for n in range(5)]
+stair = [slab(f"step-{n}", 5 + 3 * n, 8 + 3 * n, -28, -24, PLATE + 1 + n, 1 + (n > 0), "way") for n in range(5)]
+# what holds the way up and the gallery: square posts down to the ring or the plate under them
+posts = [
+    *[slab(f"post-{n}", x, x + 2, z, z + 2, GALLERY - 1, GALLERY - 1 - foot, theme="way") for n, (x, z, foot) in enumerate(
+        ((-20, -20, 38), (-7, -19, 38), (5, -19, 38), (23, -28, PLATE), (23, -18, PLATE)))],
+    slab("post-stair", 14, 16, -27, -25, GALLERY - 3, GALLERY - 3 - PLATE, theme="way"),
+]
 gallery = [
     *stair,
-    slab("landing", 20, 25, -28, -16, GALLERY),
-    side("gallery", 20, 4, GALLERY),
-    slab("board", -2, 2, -16, -9, GALLERY),
+    slab("landing", 20, 25, -28, -16, GALLERY, theme="way"),
+    side("gallery", 20, 4, GALLERY, theme="way"),
+    slab("board", -2, 2, -16, -9, GALLERY, theme="way"),
 ]
 
 
 # the team's own colour: a frame let into its deck and four pylons, a thing so that every quarter wears its own
 colours = [
     *[slab(f"tile-{n}", x, x + 4, z, z + 4, SPAWN, theme="team") for n, (x, z) in enumerate(
-        (x, z) for x in range(-16, 16, 4) for z in range(-84, -60, 4) if (x + z) // 4 % 2 == 0)],
+        (x, z) for x in range(-16, 16, 4) for z in range(-86, -58, 4) if (x + z + 2) // 4 % 2 == 0)],
+]
+pylons = [
     *[slab(f"pylon-{n}", x, x + 2, z, z + 2, SPAWN + tall, tall, theme="team") for n, (x, z, tall) in enumerate(
         (x, z, tall) for z, tall in ((-86, 12), (-79, 9), (-72, 6), (-65, 3)) for x in (-16, 14))],
 ]
@@ -67,18 +75,14 @@ def layer(name, shapes, **rest):
         {"id": f"{name}-arm", "name": "One arm", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}
 
 
-layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("colours", colours, thing="colours")],
-          "things": [{"id": "colours", "kind": "object"}]}
+layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("posts", posts), layer("colours", colours, thing="colours"), layer("pylons", pylons, thing="pylons")],
+          "things": [{"id": "colours", "kind": "object"}, {"id": "pylons", "kind": "object"}]}
 
 
 # ---------------------------------------------------------------- its colours
 
 def solid(block, data=0):
     return {"kind": "solid", "id": block, "data": data}
-
-
-def checker(size, even, odd):
-    return {"kind": "checker", "size": size, "even": even, "odd": odd}
 
 
 def bands(axis, *rows):
@@ -89,14 +93,34 @@ QUARTZ, DIORITE, BLACK, GREY = solid(155), solid(1, 4), solid(159, 15), solid(15
 TINT = {"kind": "teamTint", "blockId": 159, "neutral": GREY}
 SUNSET = {39: solid(159, 1), 38: solid(172), 37: solid(159, 6), 36: solid(159, 2), 35: solid(159, 10), 34: BLACK}     # no team's colour
 UNDER = bands("depth", (QUARTZ, 2), (GREY, 1), (BLACK, 60))
-FLOOR = checker(4, QUARTZ, DIORITE)
+WAY = solid(168, 2)                                                                   # every way up, one block
 THEMES = {
-    "white": {"surface": {"material": FLOOR, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}},
+    "way": {"surface": {"material": WAY, "depth": 1}, "wall": WAY, "fill": WAY, "rim": {"enabled": False}},
+    "white": {"surface": {"material": QUARTZ, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}},
     "team": {"surface": {"material": TINT, "depth": 1}, "wall": TINT, "fill": TINT, "rim": {"enabled": False}},
     "dark": {"surface": {"material": GREY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
 }
 THEMES |= {f"ring-{top}": {"surface": {"material": colour, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}}
            for top, colour in SUNSET.items()}
+
+
+def panel(name, x0, x1, z0, z1, top):
+    """A rectangle of the floor in square rings from its edge: quartz, a dark line, diorite, and in a wide one a second frame."""
+    rings, inset = [(QUARTZ, 1), (GREY, 1), (DIORITE, 2), (QUARTZ, 1), (GREY, 1), (DIORITE, 2), (QUARTZ, 1), (GREY, 1), (DIORITE, 99)], 0
+    for n, (material, wide) in enumerate(rings):
+        a, b, c, d = x0 + inset, x1 - inset, z0 + inset, z1 - inset
+        if min(b - a, d - c) < 1 or n % 3 == 0 and n and min(b - a, d - c) < 4:
+            return
+        yield {"id": f"{name}-{n}", "material": material, "outline": {"type": "rectangle", "min_x": a, "max_x": b, "min_z": c, "max_z": d},
+               "masks": [{"kind": "height", "from": top, "to": top}, {"kind": "blocks", "blocks": ["air"], "side": "above"}]}
+        inset += wide
+
+
+# the flat parts, cut into rectangles that meet edge to edge
+FLOOR = [("plate-corner", -30, -22, -30, -22, PLATE), ("plate-west", -22, -6, -30, -22, PLATE), ("plate-middle", -6, 6, -30, -22, PLATE), ("plate-east", 6, 22, -30, -22, PLATE),
+         ("arm", -5, 5, -42, -30, PLATE + 1), ("walk-west", -34, -14, -54, -42, WALK), ("walk-middle", -14, 14, -54, -42, WALK), ("walk-east", 14, 34, -54, -42, WALK),
+         ("corner", 26, 34, -42, -30, PLATE), ("corner-east", 34, 42, -34, -30, PLATE), ("court", 34, 58, -58, -34, COURT), ("porch", -14, 14, -58, -54, SPAWN - 1)]
+paint = [rule for part in FLOOR for rule in panel(*part)]
 
 
 # ---------------------------------------------------------------- what hangs over it
@@ -151,7 +175,7 @@ intent = {
                  "signHolders": [{"point": {"x": 0, "y": 81, "z": z}, "facing": facing} for z, facing in ((-3, "south"), (3, "north"))]},
 }
 refinement = {
-    "themes": THEMES, "mapTheme": "white", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": [],
+    "themes": THEMES, "mapTheme": "white", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,
     "dressing": {"styles": styles, "props": props}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-27",
 }
