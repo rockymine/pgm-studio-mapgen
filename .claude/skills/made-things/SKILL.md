@@ -50,9 +50,18 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
+## Look before a map holds it
+
+**`POST /preview` draws a design without a map.** The body is that of `PUT /map/{slug}/sketch`. It answers one picture
+of the four corners, above and below. A body without `layers` stands on flat grass. A recipe is named from
+`dressing.styles`.
+
+`?yaw=` and `?pitch=` draw one large picture from any side. `?format=text` answers the size, the block count and every
+complaint, such as `piece held` for a loose block.
+
 ## Routes
 
-`…/sketch/layers`, `POST /map/{slug}/sketch/props`, `POST …/sketch/columns`, `GET …/column`, `GET …/section`,
+`POST /preview`, `…/sketch/layers`, `POST /map/{slug}/sketch/props`, `POST …/sketch/columns`, `GET …/column`, `GET …/section`,
 `GET …/render/isometric`.
 
 ## Checks

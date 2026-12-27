@@ -50,8 +50,10 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 ```
 
 A hall 12 by 7 with a side wing 5 by 6, an L. The second wing starts on the row after the first one ends, and its
-whole side lies against it. `POST /terrain/prop-preview` with `{"propJson": "<that prop, as a string>"}` draws it and
-lists its `warnings`: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
+whole side lies against it.
+
+`POST /preview` with the prop in `dressing.props`, and the recipes it names in
+`dressing.styles`, draws it from every side. With `?format=text` it lists the complaints: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
 A gap between the wings raises no complaint, so check that they touch.
 
 ## Material rulings
@@ -67,7 +69,7 @@ A gap between the wings raises no complaint, so check that they touch.
 ## Routes
 
 `GET /room-styles` (and `/block-kinds`, `/doors`), `GET /roof-styles`, `/storey-styles`, `/porch-styles`,
-`POST /room-styles/preview-snapshot?format=png&view=section` (and `plan`), `POST /terrain/prop-preview` (multi-wing),
+`POST /room-styles/preview-snapshot?format=png&view=section` (and `plan`), `POST /preview` (multi-wing),
 `POST /map/{slug}/sketch/seats?kind=house&width=&depth=`.
 
 ## Checks
