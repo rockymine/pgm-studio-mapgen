@@ -7,8 +7,8 @@
 - Grass with podzol is harsh on `Plains` and calm on `Mesa` or `Swampland`, where the tint meets it.
 - **Grass may go on sand, badlands or ash under a fitting biome**: `Savanna` (`#bfb755`) beside sand; `Swampland` or
   `Mesa` beside red sand; a cold biome beside snow.
-- **A biome covers the whole map**, as one, in cells or as noise. It takes no outline, so a swamp on a savanna is made of blocks: podzol,
-  coarse dirt and brown clay, shallow pools, and spruce leaves, which keep their green.
+- **The map's `biome` covers the whole map**, as one, in cells or as noise. A paint rule with a `biome` gives one area
+  its own, so a swamp on a savanna is a rule with an `outline` and `Swampland`.
 - **One biome per colour.** Biomes that share a tint are one biome on the ground.
 
 ## Leaves and the biome
