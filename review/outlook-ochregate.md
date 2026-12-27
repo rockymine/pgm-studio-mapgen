@@ -15,10 +15,12 @@ street from the west terrace up to the east one, and a rope bridge from moor to 
 - The rope bridge sees both squares and gives a drop onto the roofs.
 - A tunnel leads from the west quay to the moor behind the west square.
 - The attackers cross a void of about 28 blocks over a build zone and meet either the river mouth or a terrace street.
+- Behind each spawn stands a wall of buttes with a window in it. Nothing is played there.
 
 ## Techniques
 
-- One mesh of 613 points is all the ground. Its points come from a cut across the gorge, stated every four blocks.
+- Twelve `butte` modifiers in list order: three wide aprons first, then the rocks, then a crown on two of them. A `tunnel` cuts the window.
+- One mesh of 681 points is all the ground. Its points come from a cut across the gorge, stated every four blocks.
 - The bridges, windmill, water wheel, crane, boats and stalls are recipes in `made.py`, each looked at with `POST /preview`.
 - A `placement` line with empty `masks` lets the rope bridge hang over houses.
 

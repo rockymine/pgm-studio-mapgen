@@ -58,12 +58,42 @@
     <score>
         <limit>900</limit>
     </score>
+    <shops>
+        <shop id="prism-shop" name="Prism Trader">
+            <category id="supplies" material="golden apple" name="Supplies">
+                <item material="golden apple" price="2" currency="emerald"/>
+                <item material="arrow" amount="16" price="1" currency="emerald"/>
+                <item material="wood" amount="32" price="1" currency="emerald"/>
+                <item material="ender pearl" price="4" currency="emerald"/>
+                <item material="iron sword" price="5" currency="emerald"/>
+                <item material="bow" price="5" currency="emerald"/>
+                <item material="iron chestplate" price="8" currency="emerald"/>
+                <item material="diamond chestplate" price="16" currency="emerald"/>
+            </category>
+        </shop>
+    </shops>
+    <shopkeepers>
+        <shopkeeper shop="prism-shop" name="Prism Trader" mob="Villager" yaw="90">2.5,45,-73.5</shopkeeper>
+        <shopkeeper shop="prism-shop" name="Prism Trader" mob="Villager" yaw="180">74.5,45,2.5</shopkeeper>
+        <shopkeeper shop="prism-shop" name="Prism Trader" mob="Villager" yaw="-90">-1.5,45,74.5</shopkeeper>
+        <shopkeeper shop="prism-shop" name="Prism Trader" mob="Villager" yaw="0">-73.5,45,-1.5</shopkeeper>
+    </shopkeepers>
     <regions>
         <point id="yellow-spawn-point">-74,45,0</point>
         <point id="green-spawn-point">0,45,74</point>
         <point id="blue-spawn-point">74,45,0</point>
         <point id="red-spawn-point">0,45,-74</point>
         <point id="observer-spawn">0,81,0</point>
+        <point id="court-emerald-3-drop">-55,42,-55</point>
+        <point id="court-emerald-2-drop">-55,42,55</point>
+        <point id="court-emerald-1-drop">55,42,55</point>
+        <point id="court-emerald-0-drop">55,42,-55</point>
+        <point id="perch-emerald-drop">0,46,0</point>
+        <cylinder id="court-emerald-3-reach" base="-55,42,-55" radius="5" height="3"/>
+        <cylinder id="court-emerald-2-reach" base="-55,42,55" radius="5" height="3"/>
+        <cylinder id="court-emerald-1-reach" base="55,42,55" radius="5" height="3"/>
+        <cylinder id="court-emerald-0-reach" base="55,42,-55" radius="5" height="3"/>
+        <cylinder id="perch-emerald-reach" base="0,46,0" radius="5" height="3"/>
         <rectangle id="yellow-spawn" min="-82,-9" max="-64,9"/>
         <rectangle id="green-spawn" min="-9,64" max="9,82"/>
         <rectangle id="blue-spawn" min="64,-9" max="82,9"/>
@@ -71,31 +101,56 @@
         <cuboid id="middle-well-capture" min="-4,34,-4" max="4,37,4"/>
         <cuboid id="middle-well-pad" min="-4,34,-4" max="4,35,4"/>
         <cuboid id="middle-well-marker" min="-2,68,-2" max="2,71,2"/>
-        <cuboid id="north-east-court-capture" min="44,41,-48" max="50,44,-42"/>
-        <cuboid id="north-east-court-pad" min="44,41,-48" max="50,42,-42"/>
-        <cuboid id="north-east-court-marker" min="45,68,-47" max="49,71,-43"/>
-        <cuboid id="south-east-court-capture" min="42,41,44" max="48,44,50"/>
-        <cuboid id="south-east-court-pad" min="42,41,44" max="48,42,50"/>
-        <cuboid id="south-east-court-marker" min="43,68,45" max="47,71,49"/>
-        <cuboid id="south-west-court-capture" min="-50,41,42" max="-44,44,48"/>
-        <cuboid id="south-west-court-pad" min="-50,41,42" max="-44,42,48"/>
-        <cuboid id="south-west-court-marker" min="-49,68,43" max="-45,71,47"/>
-        <cuboid id="north-west-court-capture" min="-48,41,-50" max="-42,44,-44"/>
-        <cuboid id="north-west-court-pad" min="-48,41,-50" max="-42,42,-44"/>
-        <cuboid id="north-west-court-marker" min="-47,68,-49" max="-43,71,-45"/>
+        <cuboid id="north-east-court-capture" min="43,41,-49" max="49,44,-43"/>
+        <cuboid id="north-east-court-pad" min="43,41,-49" max="49,42,-43"/>
+        <cuboid id="north-east-court-marker" min="44,68,-48" max="48,71,-44"/>
+        <cuboid id="south-east-court-capture" min="43,41,43" max="49,44,49"/>
+        <cuboid id="south-east-court-pad" min="43,41,43" max="49,42,49"/>
+        <cuboid id="south-east-court-marker" min="44,68,44" max="48,71,48"/>
+        <cuboid id="south-west-court-capture" min="-49,41,43" max="-43,44,49"/>
+        <cuboid id="south-west-court-pad" min="-49,41,43" max="-43,42,49"/>
+        <cuboid id="south-west-court-marker" min="-48,68,44" max="-44,71,48"/>
+        <cuboid id="north-west-court-capture" min="-49,41,-49" max="-43,44,-43"/>
+        <cuboid id="north-west-court-pad" min="-49,41,-49" max="-43,42,-43"/>
+        <cuboid id="north-west-court-marker" min="-48,68,-48" max="-44,71,-44"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
             <region id="green-spawn"/>
             <region id="yellow-spawn"/>
         </union>
+        <union id="spawner-protection">
+            <cuboid id="perch-emerald-keep" min="-2,44,-2" max="3,48,3"/>
+            <cuboid id="court-emerald-0-keep" min="53,40,-57" max="58,44,-52"/>
+            <cuboid id="court-emerald-1-keep" min="53,40,53" max="58,44,58"/>
+            <cuboid id="court-emerald-2-keep" min="-57,40,53" max="-52,44,58"/>
+            <cuboid id="court-emerald-3-keep" min="-57,40,-57" max="-52,44,-52"/>
+        </union>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="green-team" region="green-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="yellow-team" region="yellow-spawn" message="You may not enter the enemy's spawn!"/>
         <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block="never" region="spawner-protection" message="You may not build or break around a spawner!"/>
         <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
     </regions>
+    <spawners>
+        <spawner spawn-region="perch-emerald-drop" player-region="perch-emerald-reach" delay="6s" max-entities="6">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="court-emerald-0-drop" player-region="court-emerald-0-reach" delay="20s" max-entities="3">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="court-emerald-1-drop" player-region="court-emerald-1-reach" delay="20s" max-entities="3">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="court-emerald-2-drop" player-region="court-emerald-2-reach" delay="20s" max-entities="3">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="court-emerald-3-drop" player-region="court-emerald-3-reach" delay="20s" max-entities="3">
+            <item material="emerald"/>
+        </spawner>
+    </spawners>
     <itemkeep>
         <item>iron sword</item>
         <item>bow</item>

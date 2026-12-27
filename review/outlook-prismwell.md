@@ -13,8 +13,13 @@ three cubes, each inside the next, carry the observers.
 - The middle point pays two a second and each court one. The score to reach is 900.
 - A team walks 58 to 60 blocks to its two near courts and 73 to the well.
 - The well is lower than all the ground round it, so its holders are shot at from every side.
-- The gallery is reached by one stair on each side. A board on each side gives a drop of 11 blocks into the well.
-- Each court is walled on its two outer sides and has two blocks to stand behind.
+- The gallery is reached by ladders on two posts a side, or by four blocks two wide, each a sprinting jump from the last.
+- Four boards run from the gallery toward the middle. Between them hangs a perch, a jump of two blocks from each. It mints an emerald
+  every six seconds, a court one every twenty.
+- A shop at each spawn sells golden apples, arrows, wood, pearls and better arms for emeralds.
+- Under each board a level pier is let into the well, a way round over the rings. Twelve blocks in the well give cover.
+- Each court is walled on its two outer sides and has a block to stand behind at each corner of its rings.
+- The spawn deck has pylons on three sides with glass panes between them, and a wall in front.
 
 ## Techniques
 

@@ -193,71 +193,35 @@
       "theme": "white"
      },
      {
+      "id": "spawn-wall",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -8,
+      "max_x": 8,
+      "min_z": -60,
+      "max_z": -58,
+      "floor": 44,
+      "height": 4,
+      "theme": "dark"
+     },
+     {
       "id": "baffle",
       "type": "rectangle",
       "operation": "add",
       "min_x": -7,
       "max_x": 7,
-      "min_z": -48,
-      "max_z": -46,
+      "min_z": -49,
+      "max_z": -47,
       "floor": 42,
       "height": 4,
-      "theme": "dark"
-     },
-     {
-      "id": "court-wall-north",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 34,
-      "max_x": 58,
-      "min_z": -58,
-      "max_z": -56,
-      "floor": 41,
-      "height": 4,
-      "theme": "dark"
-     },
-     {
-      "id": "court-wall-east",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 56,
-      "max_x": 58,
-      "min_z": -56,
-      "max_z": -34,
-      "floor": 41,
-      "height": 4,
-      "theme": "dark"
-     },
-     {
-      "id": "court-block-a",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 38,
-      "max_x": 41,
-      "min_z": -43,
-      "max_z": -40,
-      "floor": 41,
-      "height": 3,
-      "theme": "dark"
-     },
-     {
-      "id": "court-block-b",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 50,
-      "max_x": 53,
-      "min_z": -52,
-      "max_z": -49,
-      "floor": 41,
-      "height": 3,
       "theme": "dark"
      },
      {
       "id": "walk-block-a",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -22,
-      "max_x": -19,
+      "min_x": -25,
+      "max_x": -23,
       "min_z": -50,
       "max_z": -46,
       "floor": 42,
@@ -268,8 +232,8 @@
       "id": "walk-block-b",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 19,
-      "max_x": 22,
+      "min_x": 23,
+      "max_x": 25,
       "min_z": -50,
       "max_z": -46,
       "floor": 42,
@@ -280,11 +244,83 @@
       "id": "plate-block",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -18,
-      "max_x": -12,
+      "min_x": -17,
+      "max_x": -11,
       "min_z": -27,
       "max_z": -25,
       "floor": 40,
+      "height": 3,
+      "theme": "dark"
+     },
+     {
+      "id": "court-wall-north",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 34,
+      "max_x": 60,
+      "min_z": -60,
+      "max_z": -58,
+      "floor": 39,
+      "height": 6,
+      "theme": "dark"
+     },
+     {
+      "id": "court-wall-east",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 58,
+      "max_x": 60,
+      "min_z": -58,
+      "max_z": -34,
+      "floor": 39,
+      "height": 6,
+      "theme": "dark"
+     },
+     {
+      "id": "court-block-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 37,
+      "max_x": 39,
+      "min_z": -55,
+      "max_z": -53,
+      "floor": 41,
+      "height": 3,
+      "theme": "dark"
+     },
+     {
+      "id": "court-block-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 53,
+      "max_x": 55,
+      "min_z": -55,
+      "max_z": -53,
+      "floor": 41,
+      "height": 3,
+      "theme": "dark"
+     },
+     {
+      "id": "court-block-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 37,
+      "max_x": 39,
+      "min_z": -39,
+      "max_z": -37,
+      "floor": 41,
+      "height": 3,
+      "theme": "dark"
+     },
+     {
+      "id": "court-block-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 53,
+      "max_x": 55,
+      "min_z": -39,
+      "max_z": -37,
+      "floor": 41,
       "height": 3,
       "theme": "dark"
      }
@@ -310,14 +346,17 @@
        "court",
        "porch",
        "home",
+       "spawn-wall",
        "baffle",
-       "court-wall-north",
-       "court-wall-east",
-       "court-block-a",
-       "court-block-b",
        "walk-block-a",
        "walk-block-b",
-       "plate-block"
+       "plate-block",
+       "court-wall-north",
+       "court-wall-east",
+       "court-block-0",
+       "court-block-1",
+       "court-block-2",
+       "court-block-3"
       ]
      }
     ]
@@ -329,78 +368,6 @@
    "base_y": 0,
    "layout": {
     "shapes": [
-     {
-      "id": "step-0",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 5,
-      "max_x": 8,
-      "min_z": -28,
-      "max_z": -24,
-      "floor": 41,
-      "height": 1,
-      "theme": "way"
-     },
-     {
-      "id": "step-1",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 8,
-      "max_x": 11,
-      "min_z": -28,
-      "max_z": -24,
-      "floor": 41,
-      "height": 2,
-      "theme": "way"
-     },
-     {
-      "id": "step-2",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 11,
-      "max_x": 14,
-      "min_z": -28,
-      "max_z": -24,
-      "floor": 42,
-      "height": 2,
-      "theme": "way"
-     },
-     {
-      "id": "step-3",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 14,
-      "max_x": 17,
-      "min_z": -28,
-      "max_z": -24,
-      "floor": 43,
-      "height": 2,
-      "theme": "way"
-     },
-     {
-      "id": "step-4",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 17,
-      "max_x": 20,
-      "min_z": -28,
-      "max_z": -24,
-      "floor": 44,
-      "height": 2,
-      "theme": "way"
-     },
-     {
-      "id": "landing",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 20,
-      "max_x": 25,
-      "min_z": -28,
-      "max_z": -16,
-      "floor": 45,
-      "height": 1,
-      "theme": "way"
-     },
      {
       "id": "gallery",
       "type": "rectangle",
@@ -420,9 +387,21 @@
       "min_x": -2,
       "max_x": 2,
       "min_z": -16,
-      "max_z": -9,
+      "max_z": -5,
       "floor": 45,
       "height": 1,
+      "theme": "way"
+     },
+     {
+      "id": "perch",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "max_x": 0,
+      "min_z": -3,
+      "max_z": 0,
+      "floor": 44,
+      "height": 2,
       "theme": "way"
      }
     ],
@@ -432,25 +411,68 @@
       "name": "One arm",
       "mirrors": true,
       "shapeIds": [
-       "step-0",
-       "step-1",
-       "step-2",
-       "step-3",
-       "step-4",
-       "landing",
        "gallery",
-       "board"
+       "board",
+       "perch"
       ]
      }
     ]
    }
   },
   {
-   "id": "posts",
-   "name": "Posts",
+   "id": "inset",
+   "name": "Inset",
    "base_y": 0,
    "layout": {
     "shapes": [
+     {
+      "id": "pier",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -3,
+      "max_x": 3,
+      "min_z": -19,
+      "max_z": -8,
+      "floor": 34,
+      "height": 5,
+      "theme": "pier"
+     },
+     {
+      "id": "ring-block-a",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "max_x": -9,
+      "min_z": -15,
+      "max_z": -13,
+      "floor": 37,
+      "height": 3,
+      "theme": "dark"
+     },
+     {
+      "id": "ring-block-b",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 9,
+      "max_x": 11,
+      "min_z": -15,
+      "max_z": -13,
+      "floor": 37,
+      "height": 3,
+      "theme": "dark"
+     },
+     {
+      "id": "bottom-block",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "max_x": -5,
+      "min_z": -7,
+      "max_z": -5,
+      "floor": 34,
+      "height": 3,
+      "theme": "dark"
+     },
      {
       "id": "post-0",
       "type": "rectangle",
@@ -469,8 +491,8 @@
       "operation": "add",
       "min_x": -7,
       "max_x": -5,
-      "min_z": -19,
-      "max_z": -17,
+      "min_z": -20,
+      "max_z": -18,
       "floor": 39,
       "height": 6,
       "theme": "way"
@@ -481,61 +503,96 @@
       "operation": "add",
       "min_x": 5,
       "max_x": 7,
-      "min_z": -19,
-      "max_z": -17,
+      "min_z": -20,
+      "max_z": -18,
       "floor": 39,
       "height": 6,
-      "theme": "way"
-     },
-     {
-      "id": "post-3",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 23,
-      "max_x": 25,
-      "min_z": -28,
-      "max_z": -26,
-      "floor": 41,
-      "height": 4,
-      "theme": "way"
-     },
-     {
-      "id": "post-4",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 23,
-      "max_x": 25,
-      "min_z": -18,
-      "max_z": -16,
-      "floor": 41,
-      "height": 4,
-      "theme": "way"
-     },
-     {
-      "id": "post-stair",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 14,
-      "max_x": 16,
-      "min_z": -27,
-      "max_z": -25,
-      "floor": 41,
-      "height": 2,
       "theme": "way"
      }
     ],
     "groups": [
      {
-      "id": "posts-arm",
+      "id": "inset-arm",
       "name": "One arm",
       "mirrors": true,
       "shapeIds": [
+       "pier",
+       "ring-block-a",
+       "ring-block-b",
+       "bottom-block",
        "post-0",
        "post-1",
-       "post-2",
-       "post-3",
-       "post-4",
-       "post-stair"
+       "post-2"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hops",
+   "name": "Hops",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "hop-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "max_x": 8,
+      "min_z": -24,
+      "max_z": -22,
+      "floor": 41,
+      "height": 1,
+      "theme": "hop"
+     },
+     {
+      "id": "hop-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 10,
+      "max_x": 12,
+      "min_z": -24,
+      "max_z": -22,
+      "floor": 41,
+      "height": 2,
+      "theme": "hop"
+     },
+     {
+      "id": "hop-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 14,
+      "max_x": 16,
+      "min_z": -24,
+      "max_z": -22,
+      "floor": 41,
+      "height": 3,
+      "theme": "hop"
+     },
+     {
+      "id": "hop-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 18,
+      "max_x": 20,
+      "min_z": -24,
+      "max_z": -22,
+      "floor": 41,
+      "height": 4,
+      "theme": "hop"
+     }
+    ],
+    "groups": [
+     {
+      "id": "hops-arm",
+      "name": "One arm",
+      "mirrors": true,
+      "shapeIds": [
+       "hop-0",
+       "hop-1",
+       "hop-2",
+       "hop-3"
       ]
      }
     ]
@@ -964,7 +1021,7 @@
       "min_z": -79,
       "max_z": -77,
       "floor": 45,
-      "height": 9,
+      "height": 10,
       "theme": "team"
      },
      {
@@ -976,7 +1033,7 @@
       "min_z": -79,
       "max_z": -77,
       "floor": 45,
-      "height": 9,
+      "height": 10,
       "theme": "team"
      },
      {
@@ -988,7 +1045,7 @@
       "min_z": -72,
       "max_z": -70,
       "floor": 45,
-      "height": 6,
+      "height": 8,
       "theme": "team"
      },
      {
@@ -1000,7 +1057,7 @@
       "min_z": -72,
       "max_z": -70,
       "floor": 45,
-      "height": 6,
+      "height": 8,
       "theme": "team"
      },
      {
@@ -1012,7 +1069,7 @@
       "min_z": -65,
       "max_z": -63,
       "floor": 45,
-      "height": 3,
+      "height": 6,
       "theme": "team"
      },
      {
@@ -1024,7 +1081,55 @@
       "min_z": -65,
       "max_z": -63,
       "floor": 45,
-      "height": 3,
+      "height": 6,
+      "theme": "team"
+     },
+     {
+      "id": "pylon-8",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -16,
+      "max_x": -14,
+      "min_z": -60,
+      "max_z": -58,
+      "floor": 45,
+      "height": 4,
+      "theme": "team"
+     },
+     {
+      "id": "pylon-9",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 14,
+      "max_x": 16,
+      "min_z": -60,
+      "max_z": -58,
+      "floor": 45,
+      "height": 4,
+      "theme": "team"
+     },
+     {
+      "id": "pylon-10",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -6,
+      "max_x": -4,
+      "min_z": -86,
+      "max_z": -84,
+      "floor": 45,
+      "height": 14,
+      "theme": "team"
+     },
+     {
+      "id": "pylon-11",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "max_x": 6,
+      "min_z": -86,
+      "max_z": -84,
+      "floor": 45,
+      "height": 14,
       "theme": "team"
      }
     ],
@@ -1041,7 +1146,173 @@
        "pylon-4",
        "pylon-5",
        "pylon-6",
-       "pylon-7"
+       "pylon-7",
+       "pylon-8",
+       "pylon-9",
+       "pylon-10",
+       "pylon-11"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "panes",
+   "name": "Panes",
+   "base_y": 0,
+   "thing": "pylons",
+   "layout": {
+    "shapes": [
+     {
+      "id": "pane-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -16,
+      "max_x": -15,
+      "min_z": -84,
+      "max_z": -79,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 15,
+      "max_x": 16,
+      "min_z": -84,
+      "max_z": -79,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -16,
+      "max_x": -15,
+      "min_z": -77,
+      "max_z": -72,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 15,
+      "max_x": 16,
+      "min_z": -77,
+      "max_z": -72,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -16,
+      "max_x": -15,
+      "min_z": -70,
+      "max_z": -65,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-5",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 15,
+      "max_x": 16,
+      "min_z": -70,
+      "max_z": -65,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-6",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -16,
+      "max_x": -15,
+      "min_z": -63,
+      "max_z": -60,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-7",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 15,
+      "max_x": 16,
+      "min_z": -63,
+      "max_z": -60,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-back-0",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -14,
+      "max_x": -6,
+      "min_z": -86,
+      "max_z": -85,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-back-1",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -4,
+      "max_x": 4,
+      "min_z": -86,
+      "max_z": -85,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     },
+     {
+      "id": "pane-back-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 6,
+      "max_x": 14,
+      "min_z": -86,
+      "max_z": -85,
+      "floor": 46,
+      "height": 2,
+      "theme": "pane"
+     }
+    ],
+    "groups": [
+     {
+      "id": "panes-arm",
+      "name": "One arm",
+      "mirrors": true,
+      "shapeIds": [
+       "pane-0",
+       "pane-1",
+       "pane-2",
+       "pane-3",
+       "pane-4",
+       "pane-5",
+       "pane-6",
+       "pane-7",
+       "pane-back-0",
+       "pane-back-1",
+       "pane-back-2"
       ]
      }
     ]

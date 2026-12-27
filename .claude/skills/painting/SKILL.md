@@ -59,7 +59,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **The `outline` says on which ground a rule lays**: a `rectangle`, a `polygon`, an `ellipse` or a `polyline` with a
   `radius`, or `{"of": id}` for that of a modifier or a place. Without one it lays on all ground whose shape states no
   material.
-- **A rule with an outline also paints walls and slabs that state their material.** To spare one, a mask `blocks` with
+- **A rule with an outline also paints walls and slabs that state their material**, with no finding. To spare all of them, a
+  `height` mask holds the rule to the course of the floor. To spare one, a mask `blocks` with
   `of` its id and `not`.
 - **The `masks` say which blocks of that ground it lays, and all of them have to hold.** A rule lays the top block unless a
   mask says where else: `{"kind": "depth", "to": 3}` lays the top three.

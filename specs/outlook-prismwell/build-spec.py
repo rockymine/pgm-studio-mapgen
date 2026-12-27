@@ -37,25 +37,28 @@ ground = [
     slab("court", 34, 58, -58, -34, COURT),
     slab("porch", -14, 14, -58, -54, SPAWN - 1),
     slab("home", -16, 16, -86, -58, SPAWN),
-    # what a player stands behind
-    slab("baffle", -7, 7, -48, -46, WALK + 3, 4, "dark"),
-    slab("court-wall-north", 34, 58, -58, -56, COURT + 3, 4, "dark"), slab("court-wall-east", 56, 58, -56, -34, COURT + 3, 4, "dark"),
-    slab("court-block-a", 38, 41, -43, -40, COURT + 2, 3, "dark"), slab("court-block-b", 50, 53, -52, -49, COURT + 2, 3, "dark"),
-    slab("walk-block-a", -22, -19, -50, -46, WALK + 2, 3, "dark"), slab("walk-block-b", 19, 22, -50, -46, WALK + 2, 3, "dark"),
-    slab("plate-block", -18, -12, -27, -25, PLATE + 2, 3, "dark"),
+    # what a player stands behind, each in the middle of its rectangle of the floor
+    slab("spawn-wall", -8, 8, -60, -58, SPAWN + 3, 4, "dark"),
+    slab("baffle", -7, 7, -49, -47, WALK + 3, 4, "dark"),
+    slab("walk-block-a", -25, -23, -50, -46, WALK + 2, 3, "dark"), slab("walk-block-b", 23, 25, -50, -46, WALK + 2, 3, "dark"),
+    slab("plate-block", -17, -11, -27, -25, PLATE + 2, 3, "dark"),
+    slab("court-wall-north", 34, 60, -60, -58, COURT + 3, 6, "dark"), slab("court-wall-east", 58, 60, -58, -34, COURT + 3, 6, "dark"),
+    *[slab(f"court-block-{n}", 46 + x, 48 + x, -46 + z, -44 + z, COURT + 2, 3, "dark") for n, (x, z) in enumerate(((-9, -9), (7, -9), (-9, 7), (7, 7)))],
 ]
-stair = [slab(f"step-{n}", 5 + 3 * n, 8 + 3 * n, -28, -24, PLATE + 1 + n, 1 + (n > 0), "way") for n in range(5)]
-# what holds the way up and the gallery: square posts down to the ring or the plate under them
-posts = [
-    *[slab(f"post-{n}", x, x + 2, z, z + 2, GALLERY - 1, GALLERY - 1 - foot, theme="way") for n, (x, z, foot) in enumerate(
-        ((-20, -20, 38), (-7, -19, 38), (5, -19, 38), (23, -28, PLATE), (23, -18, PLATE)))],
-    slab("post-stair", 14, 16, -27, -25, GALLERY - 3, GALLERY - 3 - PLATE, theme="way"),
+# let into the well: under each board a pier that keeps the height of the second ring, and blocks to hide behind
+inset = [
+    slab("pier", -3, 3, -19, -8, 38, 5, "pier"),
+    slab("ring-block-a", -11, -9, -15, -13, 39, 3, "dark"), slab("ring-block-b", 9, 11, -15, -13, 39, 3, "dark"),
+    slab("bottom-block", -7, -5, -7, -5, BOTTOM + 2, 3, "dark"),
+    # square posts under the gallery, their outer face flush with it
+    *[slab(f"post-{n}", x, x + 2, -20, -18, GALLERY - 1, GALLERY - 39, theme="way") for n, x in enumerate((-20, -7, 5))],
 ]
+# four blocks of two by two, each a sprinting jump from the one before, and the gallery is the fifth
+hops = [slab(f"hop-{n}", 6 + 4 * n, 8 + 4 * n, -24, -22, PLATE + 1 + n, 1 + n, "hop") for n in range(4)]
 gallery = [
-    *stair,
-    slab("landing", 20, 25, -28, -16, GALLERY, theme="way"),
     side("gallery", 20, 4, GALLERY, theme="way"),
-    slab("board", -2, 2, -16, -9, GALLERY, theme="way"),
+    slab("board", -2, 2, -16, -5, GALLERY, theme="way"),
+    slab("perch", -3, 0, -3, 0, GALLERY, 2, "way"),                                    # hangs over the middle, two blocks from every board
 ]
 
 
@@ -64,9 +67,17 @@ colours = [
     *[slab(f"tile-{n}", x, x + 4, z, z + 4, SPAWN, theme="team") for n, (x, z) in enumerate(
         (x, z) for x in range(-16, 16, 4) for z in range(-86, -58, 4) if (x + z + 2) // 4 % 2 == 0)],
 ]
+SIDE = ((-86, 12), (-79, 10), (-72, 8), (-65, 6), (-60, 4))                              # where a pylon stands along the deck, how tall
+BACK = ((-6, 14), (4, 14))
 pylons = [
     *[slab(f"pylon-{n}", x, x + 2, z, z + 2, SPAWN + tall, tall, theme="team") for n, (x, z, tall) in enumerate(
-        (x, z, tall) for z, tall in ((-86, 12), (-79, 9), (-72, 6), (-65, 3)) for x in (-16, 14))],
+        [(x, z, tall) for z, tall in SIDE for x in (-16, 14)] + [(x, -86, tall) for x, tall in BACK])],
+]
+# panes between the pylons from the second course up, so nobody walks off the deck
+panes = [
+    *[slab(f"pane-{n}", x, x + 1, z + 2, end, SPAWN + 3, 2, theme="pane") for n, (x, z, end) in enumerate(
+        (x, z, end) for (z, _), (end, _) in zip(SIDE, SIDE[1:]) for x in (-16, 15))],
+    *[slab(f"pane-back-{n}", x, end, -86, -85, SPAWN + 3, 2, theme="pane") for n, (x, end) in enumerate(((-14, -6), (-4, 4), (6, 14)))],
 ]
 
 
@@ -75,7 +86,7 @@ def layer(name, shapes, **rest):
         {"id": f"{name}-arm", "name": "One arm", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}
 
 
-layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("posts", posts), layer("colours", colours, thing="colours"), layer("pylons", pylons, thing="pylons")],
+layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("inset", inset), layer("hops", hops), layer("colours", colours, thing="colours"), layer("pylons", pylons, thing="pylons"), layer("panes", panes, thing="pylons")],
           "things": [{"id": "colours", "kind": "object"}, {"id": "pylons", "kind": "object"}]}
 
 
@@ -91,6 +102,7 @@ def bands(axis, *rows):
 
 QUARTZ, DIORITE, BLACK, GREY = solid(155), solid(1, 4), solid(159, 15), solid(159, 9)
 TINT = {"kind": "teamTint", "blockId": 159, "neutral": GREY}
+PANE = {"kind": "teamTint", "blockId": 160, "neutral": solid(160, 9)}
 SUNSET = {39: solid(159, 1), 38: solid(172), 37: solid(159, 6), 36: solid(159, 2), 35: solid(159, 10), 34: BLACK}     # no team's colour
 UNDER = bands("depth", (QUARTZ, 2), (GREY, 1), (BLACK, 60))
 WAY = solid(168, 2)                                                                   # every way up, one block
@@ -98,15 +110,18 @@ THEMES = {
     "way": {"surface": {"material": WAY, "depth": 1}, "wall": WAY, "fill": WAY, "rim": {"enabled": False}},
     "white": {"surface": {"material": QUARTZ, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}},
     "team": {"surface": {"material": TINT, "depth": 1}, "wall": TINT, "fill": TINT, "rim": {"enabled": False}},
+    "pane": {part: {"material": PANE, "depth": 1} if part == "surface" else PANE for part in ("surface", "wall", "fill")} | {"rim": {"enabled": False}},
+    "pier": {"surface": {"material": QUARTZ, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
+    "hop": {"surface": {"material": WAY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
     "dark": {"surface": {"material": GREY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
 }
 THEMES |= {f"ring-{top}": {"surface": {"material": colour, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}}
            for top, colour in SUNSET.items()}
 
 
-def panel(name, x0, x1, z0, z1, top):
+def panel(name, x0, x1, z0, z1, top, rings=None):
     """A rectangle of the floor in square rings from its edge: quartz, a dark line, diorite, and in a wide one a second frame."""
-    rings, inset = [(QUARTZ, 1), (GREY, 1), (DIORITE, 2), (QUARTZ, 1), (GREY, 1), (DIORITE, 2), (QUARTZ, 1), (GREY, 1), (DIORITE, 99)], 0
+    rings, inset = rings or [(QUARTZ, 1), (GREY, 1), (DIORITE, 2), (QUARTZ, 1), (GREY, 1), (DIORITE, 2), (QUARTZ, 1), (GREY, 1), (DIORITE, 99)], 0
     for n, (material, wide) in enumerate(rings):
         a, b, c, d = x0 + inset, x1 - inset, z0 + inset, z1 - inset
         if min(b - a, d - c) < 1 or n % 3 == 0 and n and min(b - a, d - c) < 4:
@@ -116,10 +131,14 @@ def panel(name, x0, x1, z0, z1, top):
         inset += wide
 
 
+# the rings of a court close on its point, six wide
+COURT_RINGS = [(QUARTZ, 1), (GREY, 1), (DIORITE, 3), (QUARTZ, 1), (GREY, 1), (DIORITE, 1), (QUARTZ, 1), (GREY, 99)]
+
+
 # the flat parts, cut into rectangles that meet edge to edge
 FLOOR = [("plate-corner", -30, -22, -30, -22, PLATE), ("plate-west", -22, -6, -30, -22, PLATE), ("plate-middle", -6, 6, -30, -22, PLATE), ("plate-east", 6, 22, -30, -22, PLATE),
          ("arm", -5, 5, -42, -30, PLATE + 1), ("walk-west", -34, -14, -54, -42, WALK), ("walk-middle", -14, 14, -54, -42, WALK), ("walk-east", 14, 34, -54, -42, WALK),
-         ("corner", 26, 34, -42, -30, PLATE), ("corner-east", 34, 42, -34, -30, PLATE), ("court", 34, 58, -58, -34, COURT), ("porch", -14, 14, -58, -54, SPAWN - 1)]
+         ("corner", 26, 34, -42, -30, PLATE), ("corner-east", 34, 42, -34, -30, PLATE), ("court", 34, 58, -58, -34, COURT, COURT_RINGS), ("porch", -14, 14, -58, -54, SPAWN - 1)]
 paint = [rule for part in FLOOR for rule in panel(*part)]
 
 
@@ -153,10 +172,14 @@ def prism():
     return {"kind": "recipe", "label": "object", "parts": rows}
 
 
-styles = {"prism": prism()}
-props = [{"id": "prism", "kind": "recipe", "style": "prism", "x": 0, "z": 0, "height": {"at": 70}, "mirrors": False}]
+LADDER = {"kind": "recipe", "label": "object", "parts": [{"name": "rungs", "blocks": [[x, y, 0, 65, 2] for x in (0, 1) for y in range(6)]}]}
+styles = {"prism": prism(), "ladder": LADDER}
+props = [{"id": "prism", "kind": "recipe", "style": "prism", "x": 0, "z": 0, "height": {"at": 70}, "mirrors": False},
+         *[{"id": f"ladder-{n}", "kind": "recipe", "style": "ladder", "x": x, "z": -21, "height": {"at": 40}} for n, x in enumerate((-20, -7))]]
 
 # ---------------------------------------------------------------- how it is played
+GOODS = (("golden apple", 1, 2), ("arrow", 16, 1), ("wood", 32, 1), ("ender pearl", 1, 4), ("iron sword", 1, 5), ("bow", 1, 5), ("iron chestplate", 1, 8),
+         ("diamond chestplate", 1, 16))
 TEAMS = ("red", "blue", "green", "yellow")
 intent = {
     "symmetry": {"mode": "rot_90", "centerX": 0, "centerZ": 0},
@@ -166,10 +189,18 @@ intent = {
                 "protection": [{"points": [[-9, -82], [9, -82], [9, -64], [-9, -64]]}],
                 "house": {"wings": [{"corners": [[-6, -80], [5, -69]]}]}, "doors": [{"edge": "south"}]}],
     "controlPoints": [
-        {"id": "well", "name": "Middle Well", "anchor": {"x": -1, "z": -1}, "size": 8, "points": 2, "captureTime": "8s"},
+        {"id": "well", "name": "Middle Well", "layer": "ground", "anchor": {"x": -1, "z": -1}, "size": 8, "points": 2, "captureTime": "8s"},
         *[{"id": f"court-{n}", "name": f"{name} Court", "anchor": {"x": x, "z": z}, "size": 6, "points": 1, "captureTime": "5s"}
-          for n, (name, x, z) in enumerate((("North East", 46, -46), ("South East", 44, 46), ("South West", -48, 44), ("North West", -46, -48)))],
+          for n, (name, x, z) in enumerate((("North East", 45, -47), ("South East", 45, 45), ("South West", -47, 45), ("North West", -47, -47)))],
     ],
+    # the perch over the well pays best, a court a little, and the shop at each spawn takes it
+    "spawners": [{"id": "perch-emerald", "at": {"x": 0, "y": GALLERY + 1, "z": 0}, "pad": "emerald block", "delay": "6s", "maxEntities": 6,
+                  "drops": [{"material": "emerald", "amount": 1}]},
+                 *[{"id": f"court-emerald-{n}", "at": {"x": x, "y": COURT + 1, "z": z}, "pad": "emerald block", "delay": "20s", "maxEntities": 3,
+                    "drops": [{"material": "emerald", "amount": 1}]} for n, (x, z) in enumerate(((55, -55), (55, 55), (-55, 55), (-55, -55)))]],
+    "shops": [{"id": "prism-shop", "name": "Prism Trader", "keeper": {"name": "Prism Trader", "mob": "Villager"}, "categories": [
+        {"id": "supplies", "material": "golden apple", "name": "Supplies", "items": [
+            {"material": material, "amount": amount, "payments": [{"price": price, "currency": "emerald"}]} for material, amount, price in GOODS]}]}],
     "scoreLimit": 900,
     "observer": {"point": {"x": 0, "y": 80, "z": 0}, "yaw": 0,
                  "signHolders": [{"point": {"x": 0, "y": 81, "z": z}, "facing": facing} for z, facing in ((-3, "south"), (3, "north"))]},

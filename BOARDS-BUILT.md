@@ -1243,8 +1243,8 @@ thrown away, are in `reports/outlook-three-limits.md`.
 
 | Board | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-ochregate` | dtm | Claude | a town on both walls of an ochre gorge, half turned, 136 by 252: a river with two quays, two terraces, three bridges at three heights and a tunnel to the moor. The houses are timber framed recipes of its own. All the ground is one mesh of 613 points. 150 props with their images, none declined. Complaints left: `goal spawn ratio` (2.2, at least 3) and `path level across` where streets run beside a cliff or a stair |
-| `outlook-prismwell` | koth | Claude | an abstract slab over the void for four teams, quarter turned, 172 square: a stepped well with the middle point, a gallery over it, a court on each diagonal and undersides as pyramids. Floors in square rings, a checker on the team decks alone. Complaints left: `ground marked over void`, `shared ground neutral` on the team decks and lips at the edges of the gallery |
+| `outlook-ochregate` | dtm | Claude | a town on both walls of an ochre gorge, half turned, 136 by 336: a river with two quays, two terraces, three bridges at three heights and a tunnel to the moor. The houses are timber framed recipes of its own. All the ground is one mesh, with a wall of twelve buttes and a rock window behind each spawn. 150 props with their images, none declined. Complaints left: `goal spawn ratio` (2.2, at least 3), `goal behind front` (20 %, at least 25), `ground off ways` for the rock and `path level across` where streets run beside a cliff or a stair |
+| `outlook-prismwell` | koth | Claude | an abstract slab over the void for four teams, quarter turned, 172 square: a stepped well with the middle point, a gallery over it reached by ladders and jumps, a perch that mints emeralds for the shops, a court on each diagonal and undersides as pyramids. Floors in square rings, a checker on the team decks alone. Complaints left: `ground marked over void`, `shared ground neutral` on the team decks, `piece held` on the perch and lips at the edges of the gallery |
 
 ## Not yet written up
 

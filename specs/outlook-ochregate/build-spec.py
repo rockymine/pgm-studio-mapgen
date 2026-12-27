@@ -55,8 +55,8 @@ def top(x, z):
     return max(height, between(z, [(-122, 37), (-114, HEAD)])) if z < -114 else height   # the ridge behind the spawn
 
 
-COAST = [(-32, -122), (-12, -126), (10, -125), (34, -121), (54, -108), (64, -90), (66, -72), (68, -58), (68, -44), (64, -32), (54, -21), (42, -15),
-         (20, -13), (-20, -13), (-40, -15), (-56, -21), (-66, -36), (-65, -52), (-68, -70), (-63, -92), (-52, -109)]
+COAST = [(-58, -140), (-44, -158), (-20, -168), (6, -166), (30, -168), (52, -154), (64, -134), (62, -112), (64, -90), (66, -72), (68, -58), (68, -44), (64, -32), (54, -21), (42, -15),
+         (20, -13), (-20, -13), (-40, -15), (-56, -21), (-66, -36), (-65, -52), (-68, -70), (-63, -92), (-60, -112)]
 LAND = [[x, z] for x, z in COAST]
 
 
@@ -85,6 +85,14 @@ def knots():
         for away, height in section(z):
             x = middle(z) + away
             if inside(x, z) and abs(away) < 60:
+                yield x, z, top(x, z)
+
+
+def behind():
+    """Points of the land behind the spawn, under the buttes."""
+    for z in range(-162, -121, 8):
+        for x in range(-56, 65, 12):
+            if inside(x, z):
                 yield x, z, top(x, z)
 
 
@@ -120,12 +128,31 @@ def yard(name, style, z, away, turn, course):
 
 
 shapes = [{"id": "land", "type": "polygon", "operation": "add", "floor": 0, "theme": "gorge", "vertices": LAND,
-           "points": [[round(x + .5, 1), round(z + .5, 1), round(y + 1, 2)] for x, z, y in [*knots(), *past_the_coast()]]},
+           "points": [[round(x + .5, 1), round(z + .5, 1), round(y + 1, 2)] for x, z, y in [*knots(), *behind(), *past_the_coast()]]},
           *(yard(*seat) for seat in SEATS), *CLIMBS]
 layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [
     {"id": "side", "name": "One side", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}]}
 
-modifiers = [{"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 16, "octaves": 2, "rise": 3}], "mask": {"areas": [
+# the wall of rock behind the spawn: name, x, z, half its size, top course. Later ones grow out of earlier ones.
+BUTTES = [("apron-west", -34, -138, 21, 15, 46), ("apron-east", 34, -139, 22, 16, 48), ("apron-middle", 0, -150, 24, 12, 52),
+          ("west", -40, -140, 12, 10, 63), ("west-crown", -36, -146, 7, 8, 76), ("fin", -13, -147, 13, 6, 70), ("middle", 8, -154, 12, 8, 62), ("tower", 13, -155, 7, 6, 88),
+          ("east", 38, -144, 13, 11, 66), ("east-crown", 34, -150, 8, 7, 80), ("shoulder", 53, -128, 8, 9, 57), ("outpost", -51, -124, 7, 8, 54)]
+
+
+def butte(name, x, z, wide, deep, height):
+    """A flat topped rock whose outline bulges and draws in by turns."""
+    ring = [(x + wide * (1 + .16 * math.cos(3 * n + x)) * math.cos(n * math.pi / 7), z + deep * (1 + .16 * math.sin(2 * n + z)) * math.sin(n * math.pi / 7)) for n in range(14)]
+    apron = name.startswith("apron")
+    return {"id": f"butte-{name}", "op": "butte", "top": height, "cliff": 2 if apron else 1.5, "talus": 7 if apron else 3, "apron": .45 if apron else .25,
+            "mask": {"areas": [{"type": "polygon", "vertices": [[round(a, 1), round(b, 1)] for a, b in ring]}]}}
+
+
+modifiers = [*[butte(*rock) for rock in BUTTES],
+    {"id": "hoodoo-a", "op": "spire", "top": 58, "taper": 1.6, "mask": {"areas": [{"type": "ellipse", "center_x": -17, "center_z": -130, "radius": 4, "radius_z": 4}]}},
+    {"id": "hoodoo-b", "op": "spire", "top": 52, "taper": 1.6, "mask": {"areas": [{"type": "ellipse", "center_x": 14, "center_z": -133, "radius": 4, "radius_z": 3}]}},
+    {"id": "window", "op": "tunnel", "brush": "tube", "cover": 5, "dress": False, "mask": {"areas": [
+        {"type": "polyline", "radius": 5, "vertices": [[-13, -128, 56], [-13, -147, 56], [-13, -166, 56]]}]}},
+    {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 16, "octaves": 2, "rise": 3}], "mask": {"areas": [
     {"type": "polygon", "vertices": [[-72, -126], [-24, -126], [-47, -84], [-46, -40], [-46, -10], [-72, -10]]},
     {"type": "polygon", "vertices": [[72, -126], [24, -126], [46, -84], [47, -40], [46, -10], [72, -10]]}]}},
     {"id": "smugglers", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 5, "mouth": 3, "mask": {"areas": [
@@ -239,7 +266,7 @@ props = [
     recipe("waterfall", 0, -83, height={"at": WATER + 1}),
 ]
 for n, (style, x, z) in enumerate((("acacia", -60, -80), ("wide-acacia", -59, -48), ("acacia", -56, -26), ("wide-acacia", 57, -84), ("acacia", 58, -34),
-                                   ("acacia", 38, -106), ("wide-acacia", -38, -106), ("acacia", 20, -115))):
+                                   ("acacia", 38, -106), ("wide-acacia", -38, -106), ("acacia", 25, -114))):
     props.append(recipe(f"acacia-{n}", x, z, style, turn=90 * (n % 4)))
 for n, (z, away) in enumerate(((-68, 34), (-20, -35))):
     props.append(recipe(f"olive-{n}", *at(z, away), "olive", turn=90 * (n % 4)))

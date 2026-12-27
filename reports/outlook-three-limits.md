@@ -48,6 +48,10 @@ thrown away. Its folders are gone from the repository.
 | 8 | a stall with 16 of 27 blocks lost to a wall, a house with 57 lost to the ground | `prop stands whole` names both, as a report that judges nothing. No complaint, so it is easily passed over | a recipe at the foot of a slope |
 | 9 | `GET …/record?box=` with no volume, such as `32,0,-46,32,60,-46` | "No step of the record answers it", where a refusal would name the box | that box on any map |
 
+| 10 | a `spawners` entry in the intent of a map with four sides | one spawner, so one court of four mints. The same entry in the refinement is copied to every side. Nothing says so | one spawner off the middle, `rot_90` |
+| 11 | a paint rule whose outline covers a block with a theme of its own | the rule paints the block's top, and no finding names the theme that lost it | a wall of `dark` on a floor with a `paint` rectangle |
+| 12 | 40 blocks of rock laid behind a spawn as scenery | `goal behind front` fails, since the share is counted over all the team's land, scenery included | any board with land behind its spawn |
+
 ## Missing
 
 - **A waterfall has no word.** Still water down a cliff is reported as `fluid held`, 39 blocks a side.
@@ -72,6 +76,16 @@ thrown away. Its folders are gone from the repository.
 - `underside` as pyramids on one board and as a dripping ceiling on another.
 - `shared ground neutral` found that the rings of the well wore the colours of three teams.
 - A road over water one block below it, silent before, now has its complaint at every level tried.
+
+## What the second look changed
+
+- Ochregate has a wall of rock behind each spawn: twelve buttes that grow out of each other, up to 60 blocks over the spawn, two
+  hoodoos, and a window cut through a fin with a `tunnel`.
+- Prismwell lost its stairs. Ladders on the posts and four blocks two wide, two apart, lead up to the gallery. Each court's point lies in
+  the middle of its rings, and every barricade in the middle of its rectangle.
+- The gallery now has a reason: a perch over the well, two blocks from every board, mints emeralds three times as fast as a court. A shop
+  at each spawn takes them.
+- Under each board a level pier is let into the well. Pylons stand behind the spawns too, with glass panes between them and a wall in front.
 
 ## What I got wrong
 

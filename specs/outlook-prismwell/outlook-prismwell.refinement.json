@@ -137,6 +137,87 @@
     "enabled": false
    }
   },
+  "pane": {
+   "surface": {
+    "material": {
+     "kind": "teamTint",
+     "blockId": 160,
+     "neutral": {
+      "kind": "solid",
+      "id": 160,
+      "data": 9
+     }
+    },
+    "depth": 1
+   },
+   "wall": {
+    "kind": "teamTint",
+    "blockId": 160,
+    "neutral": {
+     "kind": "solid",
+     "id": 160,
+     "data": 9
+    }
+   },
+   "fill": {
+    "kind": "teamTint",
+    "blockId": 160,
+    "neutral": {
+     "kind": "solid",
+     "id": 160,
+     "data": 9
+    }
+   },
+   "rim": {
+    "enabled": false
+   }
+  },
+  "pier": {
+   "surface": {
+    "material": {
+     "kind": "solid",
+     "id": 155,
+     "data": 0
+    },
+    "depth": 1
+   },
+   "wall": {
+    "kind": "solid",
+    "id": 159,
+    "data": 15
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 159,
+    "data": 15
+   },
+   "rim": {
+    "enabled": false
+   }
+  },
+  "hop": {
+   "surface": {
+    "material": {
+     "kind": "solid",
+     "id": 168,
+     "data": 2
+    },
+    "depth": 1
+   },
+   "wall": {
+    "kind": "solid",
+    "id": 159,
+    "data": 15
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 159,
+    "data": 15
+   },
+   "rim": {
+    "enabled": false
+   }
+  },
   "dark": {
    "surface": {
     "material": {
@@ -1753,10 +1834,10 @@
    },
    "outline": {
     "type": "rectangle",
-    "min_x": 38,
-    "max_x": 54,
-    "min_z": -54,
-    "max_z": -38
+    "min_x": 39,
+    "max_x": 53,
+    "min_z": -53,
+    "max_z": -39
    },
    "masks": [
     {
@@ -1782,10 +1863,10 @@
    },
    "outline": {
     "type": "rectangle",
-    "min_x": 39,
-    "max_x": 53,
-    "min_z": -53,
-    "max_z": -39
+    "min_x": 40,
+    "max_x": 52,
+    "min_z": -52,
+    "max_z": -40
    },
    "masks": [
     {
@@ -1811,10 +1892,10 @@
    },
    "outline": {
     "type": "rectangle",
-    "min_x": 40,
-    "max_x": 52,
-    "min_z": -52,
-    "max_z": -40
+    "min_x": 41,
+    "max_x": 51,
+    "min_z": -51,
+    "max_z": -41
    },
    "masks": [
     {
@@ -1873,35 +1954,6 @@
     "max_x": 49,
     "min_z": -49,
     "max_z": -43
-   },
-   "masks": [
-    {
-     "kind": "height",
-     "from": 41,
-     "to": 41
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
-     ],
-     "side": "above"
-    }
-   ]
-  },
-  {
-   "id": "court-8",
-   "material": {
-    "kind": "solid",
-    "id": 1,
-    "data": 4
-   },
-   "outline": {
-    "type": "rectangle",
-    "min_x": 44,
-    "max_x": 48,
-    "min_z": -48,
-    "max_z": -44
    },
    "masks": [
     {
@@ -7670,6 +7722,101 @@
       ]
      }
     ]
+   },
+   "ladder": {
+    "kind": "recipe",
+    "label": "object",
+    "parts": [
+     {
+      "name": "rungs",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        65,
+        2
+       ],
+       [
+        0,
+        1,
+        0,
+        65,
+        2
+       ],
+       [
+        0,
+        2,
+        0,
+        65,
+        2
+       ],
+       [
+        0,
+        3,
+        0,
+        65,
+        2
+       ],
+       [
+        0,
+        4,
+        0,
+        65,
+        2
+       ],
+       [
+        0,
+        5,
+        0,
+        65,
+        2
+       ],
+       [
+        1,
+        0,
+        0,
+        65,
+        2
+       ],
+       [
+        1,
+        1,
+        0,
+        65,
+        2
+       ],
+       [
+        1,
+        2,
+        0,
+        65,
+        2
+       ],
+       [
+        1,
+        3,
+        0,
+        65,
+        2
+       ],
+       [
+        1,
+        4,
+        0,
+        65,
+        2
+       ],
+       [
+        1,
+        5,
+        0,
+        65,
+        2
+       ]
+      ]
+     }
+    ]
    }
   },
   "props": [
@@ -7683,6 +7830,26 @@
      "at": 70
     },
     "mirrors": false
+   },
+   {
+    "id": "ladder-0",
+    "kind": "recipe",
+    "style": "ladder",
+    "x": -20,
+    "z": -21,
+    "height": {
+     "at": 40
+    }
+   },
+   {
+    "id": "ladder-1",
+    "kind": "recipe",
+    "style": "ladder",
+    "x": -7,
+    "z": -21,
+    "height": {
+     "at": 40
+    }
    }
   ]
  },

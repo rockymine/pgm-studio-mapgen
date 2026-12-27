@@ -58,4 +58,6 @@ include defines. A kill cannot drop currency: there are no kill rewards. Name wh
 - `action` names an action or kit that only an include can define; leave it out to hand over the item.
 - A spawner's `at.y` is written as stated: read it off `GET …/column`. `reach` (unstated 5) is how near a player must
   stand, `protect` (unstated 6) the side of the square nobody may dig.
-- The fold copies a spawner. A spawner cannot take a filter.
+- **The fold copies a spawner stated in the refinement, and leaves one in the intent alone.** State every side's there, or put
+  `spawners` in the refinement. Then count `<spawner` in the `map.xml`.
+- A spawner cannot take a filter.
