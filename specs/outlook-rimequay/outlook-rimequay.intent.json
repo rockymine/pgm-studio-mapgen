@@ -1,0 +1,122 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 16,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": -26.5,
+    "y": 19,
+    "z": -79.5
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -34,
+       -87
+      ],
+      [
+       -19,
+       -87
+      ],
+      [
+       -19,
+       -71
+      ],
+      [
+       -34,
+       -71
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -32,
+        -85
+       ],
+       [
+        -22,
+        -75
+       ]
+      ]
+     }
+    ],
+    "style": null
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "team": "red",
+   "name": "Red Flag",
+   "posts": [
+    {
+     "at": {
+      "x": 4.5,
+      "y": 13,
+      "z": -35.5
+     },
+     "yaw": 0
+    }
+   ],
+   "capture": "anytime"
+  }
+ ],
+ "scoreLimit": 5,
+ "timeLimit": {
+  "duration": "15m"
+ },
+ "observer": {
+  "point": {
+   "x": 74,
+   "y": 33,
+   "z": 0
+  },
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 74,
+     "y": 34,
+     "z": -4
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 74,
+     "y": 34,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
+ }
+}
