@@ -30,7 +30,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 
 ## Checks
 
-`boulder stands out`, `boulder off steep ground` (at most 60 degrees under each of its columns, a line of `dressing.placement` changes it),
+`boulder stands out`, `boulder off steep ground` (at most 60 degrees under each of its columns),
 `road keeps its width`, `prop off goal`, `prop cut off`, `prop keeps its blocks`.
 
 ## Watch for
