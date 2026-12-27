@@ -40,6 +40,8 @@
   `wallFrame` inks edges and fills panels. `checker`, `logChecker` and `laidLog` also paint faces.
 - A retaining wall is the surface that wants them. A `teamTint` in one run shows who holds the terrace.
 - **Cliff strata go in `wall`.** A `height` stack leaves anything under its `from` to the part below.
+- **Nature has no ruled line.** Where two grounds, two beds or two biomes meet, the edge wanders and the two reach into each other. A band
+  cut level through a dune or a hill is the usual slip, so look at every cut face from the side.
 - **Strata follow the ground** with `follow` (100) and `reach` (1 to 64, unstated 16): each bed rises and falls with
   the land. State the same stack as `fill` and as the steepest slope band, so every cut face shows one set of beds.
 - **Long beds are broken by paint rules on the faces.** Masks: `blocks` `air` `beside`, and a `not` on grass, dirt and coarse dirt.

@@ -14,6 +14,9 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 - **Each board gets its own rock.** The same library recipe on every board is a default.
 - A stylised rock carries one hue. See `painting/colour.md`.
 - Group a boulder with a reason: at a cliff's foot, by a path bend, beside a tree, at a shore.
+- **A small rock turns out lumpy, and it looks unfinished.** With few blocks across there is no curve to see. Make it larger and turn its
+  roughness down until the outline is clean.
+- **A rock is longer than it is wide, and it leans.** A ball, or a body in line with the grid, looks placed.
 
 ## State it
 

@@ -18,7 +18,7 @@ description: What a board-building run delivers: folders, review, report and cla
 - `review/<slug>.md`: what the board is, how it plays, the techniques used and what went wrong.
 - A row in `BOARDS-BUILT.md` saying what the board turned out to be. `tools/boards-check.py` fails without it.
 - `reports/<model>-<run>.md`, one per run.
-- Each map gets a new name; the folder is `<run-prefix>-<something>`.
+- Each map gets a new name (`map-idea`, *The name*); the folder is `<run-prefix>-<something>`.
 
 ## The report
 
@@ -37,4 +37,6 @@ description: What a board-building run delivers: folders, review, report and cla
 - Add no capability in `tools/`, and write nothing that reads the built world: those reads exist.
 - Author `SketchLayout` and `MapIntent` as they are. A `plan` is not an input.
 - Look at every stage before the next uses it: arrangement, ground, paint, decoration.
+- **Before showing a map, look at what no check sees**: each cut face from the side, the inside of each building with its chests, the meeting
+  point of stairs, and the background from a spawn. Then walk it (`pgm-board`, *Walk the map*).
 - Every open note on a board has a reply before it is done.
