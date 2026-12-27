@@ -17,11 +17,15 @@ top right. The skill `build-pictures` explains the read.
 **The order of an object's blocks is chosen for the film.** The studio lays an object in one step, so the record holds
 no order inside it. The board's order is the studio's own.
 
+**A column on the left shows what is written.** Over an object it lists the blocks of its recipe as they are laid. Over the
+board it prints the entry of the stored map that the step was built from, and under it the step's line of the record. A
+text stays for a second and a half, so it names one step out of those that pass meanwhile. `written.py` finds the entry.
+
 **The last card names who directed the map and which model built it.** The head is the player's own skin, read from Mojang.
 
 **A small orange figure hammers in the corner while something is built, and jumps once an object stands.** `mascot.py` draws
 it from the block characters Claude Code shows at its start. `claude.png` is the logo on the first card, from the
-package `simple-icons`.
+package `simple-icons`. `fonts/` holds JetBrains Mono under its licence.
 
 ## Making one
 

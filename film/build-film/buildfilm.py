@@ -31,12 +31,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "film", "goal-walk"))
 import goalwalk as walk  # noqa: E402
 import mascot  # noqa: E402
+from written import WIDE as SIDE, Column, Written  # noqa: E402
 
 walk.W, walk.H, walk.FPS = W, H, FPS = 1920, 1080, 24
 FOV = 55                                    # degrees across the picture
 BENCH, BENCH_TOP = 26, 4                    # half the bench's side, and the course an object stands on
 MARGIN, FOOT = 30, 26                       # the edge and the foot line of a picture of the record
 PAPER, DARK, SOFT = (247, 247, 244), (38, 42, 50), (120, 122, 126)
+HOLD, LEAD, REVEAL = 36, 30, 3               # frames a text stays, a chapter waits, and lines a frame adds
 GLOW, GLOW_FRAMES = np.array([255, 176, 32], np.float32), 5
 WORKERS = 3
 
@@ -78,11 +80,11 @@ def camera(target, distance, yaw, pitch, fov=FOV):
                                    "width": W, "height": H})
 
 
-def words(image, title, line="", ink=DARK, soft=SOFT):
+def words(image, title, line="", ink=DARK, soft=SOFT, left=SIDE + 48):
     draw = ImageDraw.Draw(image)
-    draw.text((64, 48), title, font=walk.font(58, "Bold"), fill=ink)
+    draw.text((left, 48), title, font=walk.font(58, "Bold"), fill=ink)
     if line:
-        draw.text((66, 124), line, font=walk.font(36, "Medium"), fill=soft)
+        draw.text((left + 2, 124), line, font=walk.font(36, "Medium"), fill=soft)
     return draw
 
 
@@ -260,9 +262,14 @@ def object_frames(emit, spec, style, work, draft):
             return data
         return cached(os.path.join(folder, f"{n:04d}.png"), draw), laid
 
+    column, beside, shown = Column(H), None, None
     for n, (picture, laid) in enumerate(ahead([lambda n=n: job(n) for n in range(count)])):
         part = rows[laid - 1][0] if laid else rows[0][0]
         name = spec.get("parts", {}).get(part, "") if spec.get("order") == "parts" and laid < len(rows) else ""
+        if laid != shown:
+            beside, shown = column.blocks(spec["recipe"], rows, laid), laid
+        picture = Image.fromarray(np.roll(np.asarray(picture), SIDE // 2, axis=1))
+        picture.paste(beside, (0, 0))
         draw = words(picture, spec["title"], name or spec.get("line", ""), (255, 255, 255), (232, 238, 248))
         draw.text((W - 64, 60), f"{laid} / {len(rows)}", font=walk.font(44, "Bold"), fill=(255, 255, 255), anchor="ra")
         mascot.sit(picture, n, "hammer" if laid < len(rows) else "cheer", W - 56, H - 48, 7)
@@ -277,6 +284,24 @@ ROW = re.compile(r"^ *(\d+)  (\S+(?: \S+)?) +(lay|solve|change|place|paint|overl
 def steps_of(slug, words=""):
     text = walk.get(f"/map/{slug}/record{words}", raw=True).decode()
     return [(int(row[1]), row[2].strip(), row[4].strip()) for row in map(ROW.match, text.splitlines()) if row]
+
+
+def answers_of(slug):
+    """What came of each step: its number, stage and piece, how many blocks, and which."""
+    answers, number = {}, None
+    asked = [walk.get(f"/map/{slug}/record{words}", raw=True).decode() for words in ("", "?did=painted", "?did=laid")]
+    for text in "\n".join(asked).splitlines():
+        row = ROW.match(text)
+        if row:
+            number = int(row[1])
+            counts = re.findall(r"\d+", text[row.end():])[:3]
+            done = ", ".join(f"{many} {word}" for many, word in zip(counts, ("laid", "painted", "removed")) if many != "0")
+            answers[number] = [f"step {number}: {row[4].strip()}", *([done] if done else [])]
+        elif number and text.strip():
+            if "===" not in text:
+                answers[number].append(text.strip())
+            number = None
+    return answers
 
 
 def unit(piece):
@@ -333,6 +358,7 @@ class Board:
         self.edges = self.framed(reach, self.cube)
         left, right, top, bottom = self.edges[-1]
         self.at = ((W - (right - left)) // 2 - left, H - 96 - bottom)
+        self.share = min(1.0, (W - SIDE - 72) / (right - left), (H - 230) / (bottom - top))
 
     @staticmethod
     def framed(reach, cube):
@@ -359,31 +385,54 @@ class Board:
         page = Image.new("RGB", (W, H), PAPER)
         page.paste(drawn.crop((MARGIN, MARGIN, MARGIN + right - left, MARGIN + bottom - top)),
                    (self.at[0] + left, self.at[1] + top))
-        return page
+        half, up = (W - SIDE) / 2 / self.share, (H - 230) / self.share
+        beside = Image.new("RGB", (W, H), PAPER)
+        beside.paste(page.resize((W - SIDE, H - 230), Image.LANCZOS, (max(0, W / 2 - half), max(0, H - 96 - up),
+                     min(W, W / 2 + half), H - 96)) if half <= W / 2 and up <= H - 96 else self.shrunk(page), (SIDE, 134))
+        return beside
+
+    def shrunk(self, page):
+        """The page in the space beside the column, where it is wider or higher than the page itself."""
+        small = page.resize((round(W * self.share), round(H * self.share)), Image.LANCZOS)
+        held = Image.new("RGB", (W - SIDE, H - 230), PAPER)
+        held.paste(small, ((held.width - small.width) // 2, held.height - round((H - 96) * self.share)))
+        return held
 
 
 def board_frames(emit, video, board):
     steps = steps_of(video["slug"])
-    pieces, total, plan, after = {step[0]: unit(step[2]) for step in steps}, steps[-1][0], [], 0
+    total, plan, after = steps[-1][0], [], 0
     for chapter in video["board"]:
         numbers, after = cuts(steps, chapter, after)
         plan += [(chapter, number, n, len(numbers)) for n, number in enumerate(numbers)]
     print(f"   {len(plan)} pictures of {total} steps", flush=True)
+    written = Written(walk.get(f"/map/{video['slug']}/sketch"), walk.get(f"/map/{video['slug']}/intent"))
+    answers, column, piece, since, typed, beside = answers_of(video["slug"]), Column(H), None, HOLD, 0, None
+    whole = {step[0]: step[2] for step in steps}
     before = np.asarray(Image.new("RGB", (W, H), PAPER), np.float32)
     for (chapter, step, n, of), page in zip(plan, ahead([lambda s=row[1]: board.picture(s) for row in plan])):
-        frames = round(chapter["seconds"] * FPS * (n + 1) / of) - round(chapter["seconds"] * FPS * n / of)
+        frames = round(chapter["seconds"] * FPS * (n + 1) / of) - round(chapter["seconds"] * FPS * n / of) + (0 if n else LEAD)
         now = np.asarray(page, np.float32)
         fresh = (np.abs(now - before).sum(2) > 6)[..., None] * float(chapter.get("glow", 0.75))
         for frame in range(frames):
             left = max(0.0, 1 - frame / GLOW_FRAMES)
+            if since >= HOLD or not n and not frame:
+                fresh_entry = written.of(whole[step])
+                if piece is None or fresh_entry != piece[1]:
+                    since, typed = 0, 0
+                piece = (step, fresh_entry)
+            since += 1
+            if typed < 80:
+                typed += REVEAL
+                beside = column.entries(piece[1], answers[piece[0]], typed)
             shown = Image.fromarray((now + (GLOW - now) * fresh * left).astype(np.uint8)) if left else page.copy()
             draw = words(shown, chapter["title"], chapter.get("line", ""))
             draw.text((W - 64, 60), video["step"].format(step=step, total=total), font=walk.font(34, "Bold"), fill=DARK, anchor="ra")
-            draw.text((W - 64, 108), pieces[step], font=walk.font(26, "Regular"), fill=SOFT, anchor="ra")
+            shown.paste(beside, (0, 0))
             chapters = video["board"]
-            wide = (W - 128 - 8 * (len(chapters) - 1)) / len(chapters)
+            wide = (W - SIDE - 112 - 8 * (len(chapters) - 1)) / len(chapters)
             for k, other in enumerate(chapters):
-                x = 64 + k * (wide + 8)
+                x = SIDE + 48 + k * (wide + 8)
                 draw.rectangle([x, H - 40, x + wide, H - 32], fill=(222, 222, 217))
                 share = 1 if k < chapters.index(chapter) else (n + (frame + 1) / max(1, frames)) / of if other is chapter else 0
                 if share:
