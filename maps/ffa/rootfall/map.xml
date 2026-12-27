@@ -1,0 +1,119 @@
+<map proto="1.5.0">
+    <name>Rootfall</name>
+    <version>1.0.0</version>
+    <gamemode>ffa</gamemode>
+    <gamemode>rage</gamemode>
+    <created>2026-12-27</created>
+    <objective>Get the most kills!</objective>
+    <authors>
+        <author>Claude</author>
+    </authors>
+    <players min="2" max="32" colors="true"/>
+    <rules>
+        <rule>Every hit kills. Fall damage is disabled!</rule>
+    </rules>
+    <score>
+        <kills>1</kills>
+    </score>
+    <time result="score">8m</time>
+    <rage/>
+    <kits>
+        <kit id="rage-kit">
+            <clear/>
+            <item slot="0" material="stone sword" unbreakable="true">
+                <enchantment>sharpness</enchantment>
+            </item>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment>power</enchantment>
+                <enchantment>sharpness</enchantment>
+            </item>
+            <item slot="2" material="arrow" amount="2"/>
+            <helmet material="leather helmet" team-color="true" unbreakable="true" locked="true"/>
+            <chestplate material="leather chestplate" team-color="true" unbreakable="true" locked="true"/>
+            <leggings material="leather leggings" team-color="true" unbreakable="true" locked="true"/>
+            <boots material="leather boots" team-color="true" unbreakable="true" locked="true"/>
+            <game-mode>adventure</game-mode>
+            <effect duration="2s" amplifier="255">resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <spawn kit="rage-kit" spread="true">
+            <regions>
+                <point yaw="-50">-49.5,23,-43.5</point>
+                <point yaw="20">-41.5,22,-31.5</point>
+                <point yaw="90">-21.5,21,-51.5</point>
+                <point yaw="-110">-53.5,21,-27.5</point>
+                <point yaw="-75">-45.5,27,-11.5</point>
+                <point yaw="-90">-52.5,26,4.5</point>
+                <point yaw="-80">-43.5,11,22.5</point>
+                <point yaw="-50">-25.5,21,-7.5</point>
+                <point yaw="60">-13.5,21,-35.5</point>
+                <point yaw="15">14.5,29,-30.5</point>
+                <point yaw="5">12.5,35,-51.5</point>
+                <point yaw="0">33.5,32,-49.5</point>
+                <point yaw="20">50.5,22,-50.5</point>
+                <point yaw="60">53.5,15,-37.5</point>
+                <point yaw="-85">12.5,20,-42.5</point>
+                <point yaw="60">12.5,11,-9.5</point>
+                <point yaw="65">38.5,20,-10.5</point>
+                <point yaw="85">55.5,21,-2.5</point>
+                <point yaw="130">25.5,21,12.5</point>
+                <point yaw="105">54.5,23,14.5</point>
+                <point yaw="125">53.5,22,37.5</point>
+                <point yaw="110">45.5,24,51.5</point>
+                <point yaw="120">38.5,21,55.5</point>
+                <point yaw="165">20.5,21,56.5</point>
+                <point yaw="-180">4.5,21,39.5</point>
+                <point yaw="-170">-3.5,21,53.5</point>
+                <point yaw="-150">-20.5,21,46.5</point>
+                <point yaw="-140">-27.5,21,46.5</point>
+                <point yaw="-130">-47.5,21,50.5</point>
+                <point yaw="-120">-53.5,21,38.5</point>
+                <point yaw="-140">-13.5,15,24.5</point>
+                <point yaw="-90">4.5,21,27.5</point>
+                <point yaw="150">22.5,21,35.5</point>
+                <point yaw="70">20.5,21,-1.5</point>
+                <point yaw="-40">-29.5,13,-5.5</point>
+                <point yaw="110">42.5,21,36.5</point>
+            </regions>
+        </spawn>
+        <default yaw="180">
+            <region>
+                <point>-2,46,74</point>
+            </region>
+        </default>
+    </spawns>
+    <regions>
+        <below id="under-the-wood" y="0"/>
+        <apply block="never" message="You may not edit the map!"/>
+    </regions>
+    <portals>
+        <portal y="@-64" sound="false" region="under-the-wood" observers="never"/>
+    </portals>
+    <kill-rewards>
+        <kill-reward>
+            <item material="arrow" amount="1"/>
+        </kill-reward>
+    </kill-rewards>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>leather leggings</item>
+        <item>leather boots</item>
+        <item>stone sword</item>
+        <item>bow</item>
+        <item>arrow</item>
+    </itemremove>
+    <toolrepair>
+        <tool>stone sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <disabledamage>
+        <damage>fall</damage>
+    </disabledamage>
+    <timelock>on</timelock>
+    <respawn delay="1s" auto="true"/>
+</map>
