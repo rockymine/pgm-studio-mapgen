@@ -55,6 +55,9 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 of the four corners, above and below. A body without `layers` stands on flat grass. A recipe is named from
 `dressing.styles`.
 
+**A body with `layers` gets no ground, so draw a ground layer into it.** Without one the thing floats and `piece held`
+complains.
+
 `?yaw=` and `?pitch=` draw one large picture from any side. `?format=text` answers the size, the block count and every
 complaint, such as `piece held` for a loose block.
 
