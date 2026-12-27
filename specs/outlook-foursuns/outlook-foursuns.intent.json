@@ -1,0 +1,365 @@
+{
+ "symmetry": {
+  "mode": "rot_90",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  },
+  {
+   "id": "green",
+   "name": "Green",
+   "color": "green"
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow",
+   "color": "yellow"
+  }
+ ],
+ "maxPlayers": 10,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 21,
+    "z": 73
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -7,
+       65
+      ],
+      [
+       7,
+       65
+      ],
+      [
+       7,
+       80
+      ],
+      [
+       -7,
+       80
+      ]
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        67
+       ],
+       [
+        5,
+        78
+       ]
+      ]
+     }
+    ],
+    "style": null
+   }
+  }
+ ],
+ "scoreBoxes": [
+  {
+   "team": "red",
+   "box": {
+    "minX": -2,
+    "maxX": 2,
+    "minY": 16,
+    "maxY": 19,
+    "minZ": -20,
+    "maxZ": -17
+   },
+   "door": "north",
+   "points": 1,
+   "home": true
+  }
+ ],
+ "shops": [
+  {
+   "id": "sun-market",
+   "name": "Sun market",
+   "keeper": {
+    "name": "Sun priest",
+    "mob": "Villager"
+   },
+   "categories": [
+    {
+     "id": "supplies",
+     "material": "emerald",
+     "name": "Supplies",
+     "items": [
+      {
+       "material": "golden apple",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 2,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "diamond sword",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 6,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "ender pearl",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 4,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron helmet",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 3,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron boots",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 3,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron leggings",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 6,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron chestplate",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 8,
+         "currency": "emerald"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "spawners": [
+  {
+   "id": "hall-emerald-0",
+   "at": {
+    "x": 11.5,
+    "y": 8,
+    "z": 11.5
+   },
+   "pad": "emerald block",
+   "delay": "8s",
+   "maxEntities": 6,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "hall-emerald-1",
+   "at": {
+    "x": -11.5,
+    "y": 8,
+    "z": 11.5
+   },
+   "pad": "emerald block",
+   "delay": "8s",
+   "maxEntities": 6,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "hall-emerald-2",
+   "at": {
+    "x": -11.5,
+    "y": 8,
+    "z": -11.5
+   },
+   "pad": "emerald block",
+   "delay": "8s",
+   "maxEntities": 6,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "hall-emerald-3",
+   "at": {
+    "x": 11.5,
+    "y": 8,
+    "z": -11.5
+   },
+   "pad": "emerald block",
+   "delay": "8s",
+   "maxEntities": 6,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "crag-apple-0",
+   "at": {
+    "x": 57.5,
+    "y": 32,
+    "z": 53.5
+   },
+   "pad": "gold block",
+   "delay": "45s",
+   "maxEntities": 1,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "crag-apple-1",
+   "at": {
+    "x": -53.5,
+    "y": 32,
+    "z": 57.5
+   },
+   "pad": "gold block",
+   "delay": "45s",
+   "maxEntities": 1,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "crag-apple-2",
+   "at": {
+    "x": -57.5,
+    "y": 32,
+    "z": -53.5
+   },
+   "pad": "gold block",
+   "delay": "45s",
+   "maxEntities": 1,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "crag-apple-3",
+   "at": {
+    "x": 53.5,
+    "y": 32,
+    "z": -57.5
+   },
+   "pad": "gold block",
+   "delay": "45s",
+   "maxEntities": 1,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  }
+ ],
+ "scoreLimit": 10,
+ "timeLimit": {
+  "duration": "12m",
+  "result": "score"
+ },
+ "respawn": {
+  "auto": true,
+  "delay": "3s"
+ },
+ "killHeight": -4,
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 59,
+   "z": 0
+  },
+  "yaw": 180,
+  "signHolders": [
+   {
+    "point": {
+     "x": 0,
+     "y": 60,
+     "z": -5
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 0,
+     "y": 60,
+     "z": 5
+    },
+    "facing": "north"
+   }
+  ]
+ }
+}

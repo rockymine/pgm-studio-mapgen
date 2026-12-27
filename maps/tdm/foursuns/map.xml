@@ -1,0 +1,185 @@
+<map proto="1.5.1">
+    <name>Four Suns</name>
+    <version>1.0</version>
+    <gamemode>scorebox</gamemode>
+    <objective>Reach your score box!</objective>
+    <created>2026-12-27</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>Claude</author>
+    </authors>
+    <teams>
+        <team id="red-team" color="red" max="10">Red</team>
+        <team id="blue-team" color="blue" max="10">Blue</team>
+        <team id="green-team" color="green" max="10">Green</team>
+        <team id="yellow-team" color="yellow" max="10">Yellow</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default yaw="180" region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="180" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="270" region="blue-spawn-point"/>
+        <spawn team="green-team" kit="spawn-kit" region="green-spawn-point"/>
+        <spawn team="yellow-team" kit="spawn-kit" yaw="90" region="yellow-spawn-point"/>
+    </spawns>
+    <portals>
+        <portal yaw="@180" region="red-1-score-box" destination="red-spawn-point" filter="red-team"/>
+        <portal yaw="@270" region="blue-2-score-box" destination="blue-spawn-point" filter="blue-team"/>
+        <portal yaw="@0" region="green-3-score-box" destination="green-spawn-point" filter="green-team"/>
+        <portal yaw="@90" region="yellow-4-score-box" destination="yellow-spawn-point" filter="yellow-team"/>
+        <portal y="@-64" sound="false" region="kill-height" observers="never"/>
+    </portals>
+    <score>
+        <limit>10</limit>
+        <box points="1" region="red-1-score-box" filter="red-team"/>
+        <box points="1" region="blue-2-score-box" filter="blue-team"/>
+        <box points="1" region="green-3-score-box" filter="green-team"/>
+        <box points="1" region="yellow-4-score-box" filter="yellow-team"/>
+    </score>
+    <time result="score">12m</time>
+    <respawn delay="3s" auto="true"/>
+    <shops>
+        <shop id="sun-market" name="Sun market">
+            <category id="supplies" material="emerald" name="Supplies">
+                <item material="golden apple" price="2" currency="emerald"/>
+                <item material="diamond sword" price="6" currency="emerald"/>
+                <item material="ender pearl" price="4" currency="emerald"/>
+                <item material="iron helmet" price="3" currency="emerald"/>
+                <item material="iron boots" price="3" currency="emerald"/>
+                <item material="iron leggings" price="6" currency="emerald"/>
+                <item material="iron chestplate" price="8" currency="emerald"/>
+            </category>
+        </shop>
+    </shops>
+    <shopkeepers>
+        <shopkeeper shop="sun-market" name="Sun priest" mob="Villager" yaw="-90">-1.5,21,73.5</shopkeeper>
+        <shopkeeper shop="sun-market" name="Sun priest" mob="Villager" yaw="0">-72.5,21,-1.5</shopkeeper>
+        <shopkeeper shop="sun-market" name="Sun priest" mob="Villager" yaw="90">2.5,21,-72.5</shopkeeper>
+        <shopkeeper shop="sun-market" name="Sun priest" mob="Villager" yaw="180">73.5,21,2.5</shopkeeper>
+    </shopkeepers>
+    <regions>
+        <point id="yellow-spawn-point">73,21,0</point>
+        <point id="green-spawn-point">0,21,-73</point>
+        <point id="blue-spawn-point">-73,21,0</point>
+        <point id="red-spawn-point">0,21,73</point>
+        <point id="observer-spawn">0,60,0</point>
+        <point id="crag-apple-3-drop">53.5,32,-57.5</point>
+        <point id="crag-apple-2-drop">-57.5,32,-53.5</point>
+        <point id="crag-apple-1-drop">-53.5,32,57.5</point>
+        <point id="crag-apple-0-drop">57.5,32,53.5</point>
+        <point id="hall-emerald-3-drop">11.5,8,-11.5</point>
+        <point id="hall-emerald-2-drop">-11.5,8,-11.5</point>
+        <point id="hall-emerald-1-drop">-11.5,8,11.5</point>
+        <point id="hall-emerald-0-drop">11.5,8,11.5</point>
+        <cylinder id="crag-apple-3-reach" base="53.5,32,-57.5" radius="5" height="3"/>
+        <cylinder id="crag-apple-2-reach" base="-57.5,32,-53.5" radius="5" height="3"/>
+        <cylinder id="crag-apple-1-reach" base="-53.5,32,57.5" radius="5" height="3"/>
+        <cylinder id="crag-apple-0-reach" base="57.5,32,53.5" radius="5" height="3"/>
+        <cylinder id="hall-emerald-3-reach" base="11.5,8,-11.5" radius="5" height="3"/>
+        <cylinder id="hall-emerald-2-reach" base="-11.5,8,-11.5" radius="5" height="3"/>
+        <cylinder id="hall-emerald-1-reach" base="-11.5,8,11.5" radius="5" height="3"/>
+        <cylinder id="hall-emerald-0-reach" base="11.5,8,11.5" radius="5" height="3"/>
+        <rectangle id="yellow-spawn" min="65,-7" max="80,7"/>
+        <rectangle id="green-spawn" min="-7,-80" max="7,-65"/>
+        <rectangle id="blue-spawn" min="-80,-7" max="-65,7"/>
+        <rectangle id="red-spawn" min="-7,65" max="7,80"/>
+        <cuboid id="yellow-4-score-box" min="-20,16,-2" max="-17,19,2"/>
+        <cuboid id="green-3-score-box" min="-2,16,17" max="2,19,20"/>
+        <cuboid id="blue-2-score-box" min="17,16,-2" max="20,19,2"/>
+        <cuboid id="red-1-score-box" min="-2,16,-20" max="2,19,-17"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+            <region id="green-spawn"/>
+            <region id="yellow-spawn"/>
+        </union>
+        <union id="spawner-protection">
+            <cuboid id="hall-emerald-0-keep" min="9,6,9" max="14,10,14"/>
+            <cuboid id="hall-emerald-1-keep" min="-14,6,9" max="-9,10,14"/>
+            <cuboid id="hall-emerald-2-keep" min="-14,6,-14" max="-9,10,-9"/>
+            <cuboid id="hall-emerald-3-keep" min="9,6,-14" max="14,10,-9"/>
+            <cuboid id="crag-apple-0-keep" min="55,30,51" max="60,34,56"/>
+            <cuboid id="crag-apple-1-keep" min="-56,30,55" max="-51,34,60"/>
+            <cuboid id="crag-apple-2-keep" min="-60,30,-56" max="-55,34,-51"/>
+            <cuboid id="crag-apple-3-keep" min="51,30,-60" max="56,34,-55"/>
+        </union>
+        <below id="kill-height" y="-4"/>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="green-team" region="green-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="yellow-team" region="yellow-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block="never" region="spawner-protection" message="You may not build or break around a spawner!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <spawners>
+        <spawner spawn-region="hall-emerald-0-drop" player-region="hall-emerald-0-reach" delay="8s" max-entities="6">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="hall-emerald-1-drop" player-region="hall-emerald-1-reach" delay="8s" max-entities="6">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="hall-emerald-2-drop" player-region="hall-emerald-2-reach" delay="8s" max-entities="6">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="hall-emerald-3-drop" player-region="hall-emerald-3-reach" delay="8s" max-entities="6">
+            <item material="emerald"/>
+        </spawner>
+        <spawner spawn-region="crag-apple-0-drop" player-region="crag-apple-0-reach" delay="45s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="crag-apple-1-drop" player-region="crag-apple-1-reach" delay="45s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="crag-apple-2-drop" player-region="crag-apple-2-reach" delay="45s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="crag-apple-3-drop" player-region="crag-apple-3-reach" delay="45s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+    </spawners>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>38</maxbuildheight>
+</map>
