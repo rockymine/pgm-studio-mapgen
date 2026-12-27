@@ -47,12 +47,21 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   declined.
 - A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
+- **Crates, barrels and wood may lean on a house.** A `placement` line `prop back from house` with empty `masks`, `for` their ids,
+  lifts the distance. Then read `prop stands whole` in the report, which names every block the ground took from a prop.
+- **A diagonal beam is stairs**, with stairs head down under them, and reads finer than a run of logs.
+- **Bones and other thin curves are stairs and slabs**, turned block by block: upright stairs on the way out, stairs head down on
+  the way back in. Take the plain quartz block with them, since the grooves of a quartz pillar show. Such blocks may touch by an edge
+  alone, and the complaints `piece held` and `piece meets by face` then stay.
+- **A light is a torch, never glowstone.** Hang it on a post or stand it on a fence or a cobblestone wall. A cave takes redstone torches,
+  which are darker.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Look before a map holds it
 
 **`POST /preview` draws a design without a map.** The body is that of `PUT /map/{slug}/sketch`. It answers one picture
-of the four corners, above and below. A body without `layers` stands on flat grass. A recipe is named from
+of the four corners, above and below. A body without `layers` stands on flat grass, and
+a prop's `height` is left out there, so draw both banks of a bridge as layers. A recipe is named from
 `dressing.styles`.
 
 **A body with `layers` gets no ground, so draw a ground layer into it.** Without one the thing floats and `piece held`

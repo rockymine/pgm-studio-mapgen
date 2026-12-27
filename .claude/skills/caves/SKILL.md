@@ -26,6 +26,8 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - Chamber: `floor`, `height`, `cover`, `dress`. Its outline takes `"rough": {"cell": 5, "share": 0.15, "seed": 3}`; without it the
   wall is smooth. `cover` is how many blocks stay over the room, 3 when unstated. With 0 the room may open to the sky, and a
   rough edge can then leave single blocks loose.
+- **A shaft into a chamber stands at the chamber's wall.** Its ladder needs rock behind it, so in the middle of a room it ends at
+  the ceiling, and no finding says so. Ask `walk` from the floor to the top.
 - `dress` lays gravel and clay floors, stalactites and ore. State `dress: false` to keep one rock, above all in a clay
   or sand hill.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
@@ -33,7 +35,8 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - A goal or spawn inside a cave names its `layer`.
 
 **A hall in the side of a mountain reads well with a tunnel as its entrance.** A `tunnel` opens to the sky only where its
-roof is thinner than `cover`, so one that ends inside a hall keeps the mountain whole. State `mouth` to open its ends.
+roof is thinner than `cover`, so one that ends inside a hall keeps the mountain whole. State `mouth`, a number of blocks, to open
+that much of each end.
 
 **A `chamber` has a flat floor.** A more natural hall is a wide tunnel with the `boulder` brush, points at different
 heights. Wider also means higher, so keep it under about 9 wide where the roof is thin.

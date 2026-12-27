@@ -284,6 +284,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound` |
 | `dtm/jadewater` | `opus56-jadewater` | `specs/opus56-jadewater` |
 | `dtm/map-snow-r8` | `map-snow-r8` | `specs/map-snow-r8` |
+| `dtm/ochregate` | `outlook-ochregate` | `specs/outlook-ochregate` |
 | `dtm/steepleaf` | `opus56-steepleaf` | `specs/opus56-steepleaf` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |
 | `kotf/riad` | `freeform/lib/boards/riad` | `freeform/lib/boards/riad` |
@@ -298,6 +299,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/islets` | `freeform/lib/examples/islets` | `freeform/lib/examples/islets` |
 | `koth/madderholm` | `opus56-madderholm` | `specs/opus56-madderholm` |
 | `koth/ochrepans` | `opus5-ochrepans` | `specs/opus5-ochrepans` |
+| `koth/prismwell` | `outlook-prismwell` | `specs/outlook-prismwell` |
 | `koth/quarrymoot` | `opus55-quarrymoot` | `specs/opus55-quarrymoot` |
 | `koth/sparholt` | `opus5-sparholt` | `specs/opus5-sparholt` |
 | `koth/threap_edge` | `opus5-threap-edge` | `specs/archive/opus5-threap-edge` |
