@@ -409,7 +409,29 @@ FAR = {                                                                         
     "slab": (20, 6, 11, 15, -35, "slate", 14), "horn": (18, 7, 6, -55, 50, "rust", 17)}
 NEAR = {"cigar": (14, 5, 5, 35, 38, "dust", 21), "bean": (11, 5, 6, -25, -28, "slate", 24), "nut": (8, 4, 4, 70, 30, "rust", 27), "chip": (5, 3, 3, 10, -40, "dark", 30)}
 
-ALL = {"lander": lander(), "greenhouse": greenhouse(), "drill": drill(), "station": station(), "beam": beam(), "satellite": satellite(), "power": power(), "panels": panels(), "rover": rover(), "crates": crates(),
+def landing():
+    """The landing place of those who watch, on the crown of the great planet: a round deck on four legs, its floor in y 0, with a flag, a mast and a small capsule."""
+    deck, legs, things = disc(7.4, 0, QUARTZ), {}, {}
+    deck.update(disc(7.4, 0, DARK, 6.4))
+    deck.update(disc(4.6, 0, ORANGE, 3.6))
+    deck.update({place: IRON for place in disc(1.6, 0, IRON)})
+    for x, z in ((-5, -5), (4, -5), (-5, 4), (4, 4)):
+        legs.update({(x, y, z): IRON for y in range(-6, 0)})
+        things[x, 1, z] = LAMP
+    for y in range(1, 8):
+        things[-6, y, 0] = BARS
+    for x in range(-5, 0):                                                              # a flag that wind never moves
+        for y in range(5, 8):
+            things[x, y, 0] = (35, 1) if y == 6 or x == -3 else (35, 0)
+    for y in range(1, 5):                                                               # the capsule, a blunt cone on its shield
+        for x in range(3, 8):
+            for z in range(-2, 3):
+                if math.hypot(x - 5, z) <= (2.3, 2.3, 1.5, .5)[y - 1]:
+                    things[x, y, z] = DARK if y == 1 else ORANGE if y == 4 else GLASS if x == 3 and z == 0 else WHITE
+    return recipe("object", deck=deck, legs=legs, things=things)
+
+
+ALL = {"landing": landing(), "lander": lander(), "greenhouse": greenhouse(), "drill": drill(), "station": station(), "beam": beam(), "satellite": satellite(), "power": power(), "panels": panels(), "rover": rover(), "crates": crates(),
        "rocket": rocket(-62, 34), **{name: asteroid(*how, hollow=True) for name, how in FAR.items()}, **{name: asteroid(*how) for name, how in NEAR.items()},
        "giant": world(15.6, (CREAM, RUST, CREAM, ORANGE, SAND, RUST, SAND), 1, (SAND, CREAM), level=True), "blue": world(19, (NAVY, BLUE_CLAY, CYAN, BLUE_CLAY, WHITE, BLUE_CLAY), 2),
        "moon": world(10, (STONE, ANDESITE, STONE, ANDESITE, GREY), 4, craters=9), "ember": world(13, (RED, ORANGE, RED, BROWN, ORANGE, RED), 5), "violet": world(12, (VIOLET, MAUVE, VIOLET, PINK, MAUVE), 6, (MAUVE, PINK))}

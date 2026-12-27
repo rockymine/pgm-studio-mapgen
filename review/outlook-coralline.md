@@ -8,7 +8,7 @@ Two sandy reefs over the void, each about 110 blocks wide and 105 deep, with wal
 leaves grow in gardens on them, beside a broken ship, an anchor and an open clam.
 
 The sea is told by what swims in it. Clownfish, tangs, angelfish and a shoal of small yellow fish hang in the air over the reefs. Round them drift two
-whales, two mantas, sharks, red squids and jellyfish of glass. Observers stand on the back of a turtle over the middle.
+whales, two mantas, sharks, red squids and jellyfish of glass. Observers start in a howdah of temple stone on the back of a turtle over the middle.
 
 ## How it plays
 

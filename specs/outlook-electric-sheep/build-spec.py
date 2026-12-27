@@ -201,6 +201,7 @@ TREES = showcase.trees()
 OAKS = [("dense-oak-2", -50, 88), ("dense-oak-5", -30, 97), ("dense-oak-7", 7, 99), ("dense-oak-2", 48, 81), ("dense-oak-5", -53, 56), ("tiny-oak-3", 19, 63), ("tiny-oak-6", -28, 82), ("tiny-oak-3", 48, 45), ("tiny-oak-6", -47, 41), ("tiny-oak-3", 47, 14), ("tiny-oak-6", -43, 15)]
 LAMBS = [("lamb", 40, 62, 0), ("lamb", 46, 59, 90), ("shorn-lamb", 46, 65, 180), ("lamb", -30, 40, 90), ("lamb", 24, 43, 180), ("shorn-lamb", 24, 74, 90), ("lamb", -34, 88, 0), ("lamb", 12, 5, 0), ("lamb", -27, 66, 270)]
 props = [
+    recipe("dream", 0, 0, height={"at": 114}, mirrors=False),                          # where those who watch stand
     recipe("barn", *SPAWN, room="spawn-red", height=flat(1)), recipe("sheep", *SHEEP, height={"at": GROUND + 1}), recipe("workshop", *WORKSHOP, height=flat(2, 0)), recipe("windmill", *WINDMILL, height=flat(3)),
     recipe("paddock", *PADDOCK, height=flat(4)), recipe("shears", 0, 0, height={"at": GROUND - 1}),
     *[recipe(f"pylon-{n}", x, z, "pylon") for n, (x, z) in enumerate(((-32, 71), (-23, 73)))], *[recipe(f"bales-{n}", x, z, "bales", turn=turn) for n, (x, z, turn) in enumerate(((-3, 95, 0), (17, 97, 90), (-26, 90, 90), (24, 66, 0)))],
@@ -226,7 +227,7 @@ intent = {
     "destroyables": [{"owner": "red", "name": "Sheep", "style": "block", "size": {"width": 3, "height": 3, "depth": 3}, "materials": "gold block", "anchor": {"x": BATTERY[0], "z": BATTERY[1]}, "height": {"at": GROUND + 1}}],
     "modes": [],
     "build": {"maxHeight": GROUND + 50, "areas": [{"points": [[-64, -110], [64, -110], [64, 110], [-64, 110]]}], "holes": [{"points": HOME}]},
-    "observer": {"point": {"x": 0, "y": 112, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 112, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 112, "z": 3}, "facing": "north"}]},
+    "observer": {"point": {"x": 0, "y": 114, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 115, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 115, "z": 3}, "facing": "north"}]},
 }
 refinement = {
     "themes": THEMES, "mapTheme": "pasture", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,

@@ -13,6 +13,8 @@ satellite that turns its own small dish back. A power house stands among solar p
 The long rocks are brown, red and grey clay under pale dust, and the small ones slate and andesite. It is always night, and every player sees in
 the dark.
 
+Observers start on a landing deck on the crown of the great planet, with a flag and a small capsule.
+
 ## How it plays
 
 - A player wakes in the landing craft in the middle of the rock. The core hangs on the high end before the research station, the monument over a

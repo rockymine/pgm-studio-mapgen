@@ -258,6 +258,7 @@ def belt():
 HEAVENS = [("giant", (0, 128, 0), 33), ("rocket", (112, 74, 20), 48), ("blue", (-150, 120, 70), 20), ("moon", (-112, 142, 92), 11), ("ember", (90, 150, 130), 14), ("violet", (150, 60, 120), 25)]
 HEAVENS += [(name, (-x, y, -z), reach) for name, (x, y, z), reach in HEAVENS[1:]]
 props = [
+    recipe("landing", 0, 0, height={"at": 147}, mirrors=False),                         # where those who watch stand
     recipe("lander", *SPAWN, room="spawn-red", height={"at": CABIN + 1}), recipe("greenhouse", *GREENHOUSE, turn=90, height=top(GREENHOUSE)), recipe("drill", *DRILL, height=top(DRILL)), recipe("station", *STATION, height=top(STATION, 0)),
     recipe("beam", *STATION, height=top(STATION, 0)), recipe("satellite", *STATION, height=top(STATION, 0)), recipe("power", *POWER, height=top(POWER, 0)),
     *[recipe(f"panels-{n}", x, z, "panels") for n, (x, z) in enumerate(PANELS)], recipe("rover", *on_rock(8, 1), turn=90), recipe("crates-a", *on_rock(-22, -3), "crates"), recipe("crates-b", *on_rock(44, -11), "crates", turn=90),
@@ -267,7 +268,7 @@ props = [
 BALLS = {name: {"kind": "boulder", "form": "round", "size": size, "width": .7, "height": .8, "rough": {"share": 0}, "rock": rock}
          for name, size, rock in (("rust-ball", 3, cell(51, 3, BROWN, RUST, BROWN)), ("slate-ball", 4, cell(52, 3, ANDESITE, SLATE, STONE)))}
 placement = [{"id": "prop off drawn object", "for": [thing["id"] for thing in props if thing["kind"] in ("recipe", "chest")], "masks": []},
-             {"id": "prop off object", "for": ["beam", "satellite", *(chest["id"] for chest in chests)], "masks": []},
+             {"id": "prop off object", "for": ["landing", "beam", "satellite", *(chest["id"] for chest in chests)], "masks": []},
              {"id": "prop off chest", "for": list(DEPOTS), "masks": []}]
 sz0, sz1 = sz - 8, sz + 8
 HOME = [[sx - 8, sz0], [sx + 8, sz0], [sx + 8, sz1], [sx - 8, sz1]]
@@ -280,7 +281,7 @@ intent = {
     "destroyables": [{"owner": "red", "name": "Monument", "style": "pillar-3", "size": {"width": 5, "height": 9, "depth": 5}, "materials": "emerald block", "anchor": {"x": MONUMENT[0], "z": MONUMENT[1]}, "height": {"over": 4}}],
     "build": {"maxHeight": 72, "areas": [{"points": [[-90, -116], [90, -116], [90, 116], [-90, 116]]}],          # over the rocks too: PGM reads ground with nothing at y 0 as void
               "holes": [{"points": HOME}]},
-    "observer": {"point": {"x": 0, "y": 144, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 144, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 144, "z": 3}, "facing": "north"}]},
+    "observer": {"point": {"x": 0, "y": 147, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 148, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 148, "z": 3}, "facing": "north"}]},
 }
 refinement = {
     "themes": THEMES, "mapTheme": "rust", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,

@@ -89,7 +89,7 @@
     <regions>
         <point id="blue-spawn-point">14,46,-91</point>
         <point id="red-spawn-point">-14,46,91</point>
-        <point id="observer-spawn">0,113,0</point>
+        <point id="observer-spawn">0,115,0</point>
         <rectangle id="blue-spawn" min="6,-99" max="22,-82"/>
         <rectangle id="red-spawn" min="-22,82" max="-6,99"/>
         <cuboid id="sheep-region" min="-35,56,35" max="32,101,65"/>

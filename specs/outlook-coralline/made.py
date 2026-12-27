@@ -291,7 +291,39 @@ def arch(main, tip):
     return recipe("object", rock=out, coral=grown)
 
 
+def howdah():
+    """The seat of those who watch, on the back of the turtle: a floor of old temple stone, its y 0, under four pillars and a broken ring, grown over with coral."""
+    floor, frame, growth = {}, {}, {}
+    for x in range(-7, 7):
+        for z in range(-6, 6):
+            far = math.hypot((x + .5) / 6.8, (z + .5) / 5.8)
+            if far <= 1:
+                floor[x, 0, z] = DARK if far > .84 else BRICK if (x // 2 + z // 2) % 2 else PRISM
+                floor[x, -1, z] = DARK
+    corners = [(-5, -4), (4, -4), (-5, 3), (4, 3)]
+    for x, z in corners:
+        for y in range(1, 6):
+            frame[x, y, z] = DARK if y in (1, 5) else BRICK
+    for x in range(-5, 5):
+        for z in (-4, 3):
+            if not (z == 3 and -1 < x < 3):                                             # the gap where the ring broke
+                frame[x, 6, z] = DARK
+    for z in range(-4, 4):
+        for x in (-5, 4):
+            frame[x, 6, z] = DARK
+    for x, z in corners:
+        frame[x, 7, z] = LAMP
+    for x, y, z, block in ((-6, 1, 1, PINK), (-6, 2, 1, PINK), (-6, 1, 2, PINK), (5, 1, -2, ORANGE), (5, 2, -2, ORANGE), (5, 3, -2, YELLOW), (5, 1, -1, YELLOW),
+                           (5, 1, 1, PURPLE), (5, 2, 1, PURPLE), (-6, 1, -2, YELLOW), (-4, 7, -4, MAGENTA), (-3, 7, -4, MAGENTA), (-4, 8, -4, PINK)):
+        growth[x, y, z] = block
+    for x, z, down in ((-2, -4, 3), (2, -4, 2), (-3, 3, 3), (3, 3, 2), (4, 1, 3), (-5, 0, 2)):
+        for y in range(6 - down, 6):
+            growth[x, y, z] = WEED
+    return recipe("object", floor=floor, frame=frame, growth=growth)
+
+
 ALL = {
+    "howdah": howdah(),
     "staghorn-pink": staghorn(PINK, WHITE, 1), "staghorn-orange": staghorn(ORANGE, YELLOW, 2, 6, 7), "staghorn-purple": staghorn(PURPLE, PINK, 3, 5, 8), "staghorn-red": staghorn(RED, ORANGE, 5, 4, 5),
     "brain-yellow": brain(YELLOW, ORANGE, 3.4), "brain-pink": brain(PINK, MAGENTA, 2.6), "brain-lime": brain(LIME, YELLOW, 2.3),
     "table-magenta": table(MAGENTA, PURPLE, 4.6, 5), "table-orange": table(ORANGE, RED, 3.8, 4), "table-blue": table(BLUE, CYAN, 4.2, 6),
