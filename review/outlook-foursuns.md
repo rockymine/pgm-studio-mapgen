@@ -31,3 +31,5 @@ stalls and a crag of hardened clay.
   to be anywhere else.
 - It mixed stone bricks and mossy cobblestone into sandstone, and it stood full of small things to walk into.
 - Four boxes in one pit, one a team, came out as a bedrock chamber with webs in it.
+- Serpents' heads stood where the side stairs reach the first step, so nobody could walk from there onto the wide stair. A landing over the gate
+  joins the three stairs now, and the heads carry it.
