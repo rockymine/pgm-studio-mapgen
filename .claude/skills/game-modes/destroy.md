@@ -37,7 +37,8 @@ clear the ground round the goal, trees and foliage first.
 **Players shoot at the goal with cannons, so it has to be large.** A monument of a few blocks is gone at the first hit.
 
 - **Size the goal by how many hits it should take.** One TNT opens a hole a few blocks wide. A goal of hundreds of blocks falls piece by piece,
-  and the attribute completion of the `map.xml` says which share has to go.
+  and a share under 100 percent ends it before the last block (*Destroy the everything* says how to write it). `monument not too large` asks for 4 blocks
+  at most and complains about such a goal, and that is fine here.
 - **TNT breaks no obsidian**, so the goal is a softer block, such as emerald, gold, end stone, clay or wool.
 - **Chests hold what a cannon takes**: much TNT, redstone, torches, repeaters, buttons, dispensers, water, and stone to build with. They stand in a
   building with a reason to hold them, a short walk from where a cannon is built.
@@ -49,11 +50,14 @@ clear the ground round the goal, trees and foliage first.
 
 **The goal is a whole object: a ship, a dam, a machine, a beard.** The object is the landmark, the goal and the fight in one, and what it is decides the map.
 
-- It is a monument like any other, a `destroyable` whose region is the box round the object and whose `materials` list its blocks. The share to destroy is usually
-  75 to 90 percent, so nobody hunts for the last block.
+- In the map.xml it is a monument like any other: its region is the box round the object, and its `materials` list the blocks that count. The share that has
+  to go is usually 75 to 90 percent, so nobody hunts for the last block.
+- **The studio cannot state this goal yet.** It builds a monument of its own in one of four materials. State a small one beside the object, and let a `match.py`
+  beside the spec put the object in its place after each export: the region, the materials, and
+  `<destroyables show-progress="true" completion="75%">`. The distances in the findings are then those of the small one, so walk to the object by hand.
 - **State which materials count.** An outer coat of one material that players peel off, with an inside that stays, keeps the shape to the end.
 - **The tool fits the coat**: shears for wool, a pickaxe for clay, TNT for all of it.
-- **Kits can split the work**: one fights, one builds cannons, one shoots.
+- **Kits can split the work**: one fights, one builds cannons, one shoots. The studio hands out one kit, so further ones are written by `match.py` too.
 
 ## Floating maps
 
