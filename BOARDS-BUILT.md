@@ -1286,6 +1286,14 @@ Its report is `reports/outlook-interloper.md`.
 |---|---|---|---|
 | `outlook-interloper` | dtcm | Claude | a TNT map: two teams, half turned, a core and an emerald monument each, and chests of TNT and redstone for cannons. Each side is one long leaning asteroid with a heart of bedrock and a research station on its high end, whose dish sends a beam to a satellite. Stepping rocks lie between them, and a belt of smooth rocks, planets and a rocket all round. |
 
+## Electric Sheep
+
+One board that asks what the studio does with a goal that is an object. Its report is `reports/outlook-electric-sheep.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-electric-sheep` | dtm | Claude | destroy the everything: two teams, half turned, each with a machine in the shape of a sheep, 72 blocks long, whose coat of 4,458 blocks of wool the enemy shears off. A ladder leads through its belly and engine room to its back. Floating pastures with a windmill, a workshop, a barn and lambs, giant shears in the middle, and files of sheep that leap over a fence in the sky all round. |
+
 ## Coralline
 
 Its report is `reports/outlook-coralline.md`.
