@@ -62,7 +62,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **A diagonal beam is stairs**, with stairs head down under them, and reads finer than a run of logs.
 - **Bones and other thin curves are stairs and slabs**, turned block by block: upright stairs on the way out, stairs head down on
   the way back in. Take the plain quartz block with them, since the grooves of a quartz pillar show. Such blocks may touch by an edge
-  alone, and draws the complaints `piece held` and `piece meets by face`. A `placement` line of that name with empty `masks`
+  alone, which draws the complaints `piece held` and `piece meets by face`. A `placement` line of that name with empty `masks`
   and `for` the thing's id silences one.
 - **A light is a torch, never glowstone.** Hang it on a post or stand it on a fence or a cobblestone wall. A cave takes redstone torches,
   which are darker.
