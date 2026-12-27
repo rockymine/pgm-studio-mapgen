@@ -83,176 +83,72 @@
    }
   }
  ],
- "scoreBoxes": [
-  {
-   "team": "red",
-   "box": {
-    "minX": -2,
-    "maxX": 2,
-    "minY": 16,
-    "maxY": 19,
-    "minZ": -20,
-    "maxZ": -17
-   },
-   "door": "north",
-   "points": 1,
-   "home": true
-  }
- ],
- "shops": [
-  {
-   "id": "sun-market",
-   "name": "Sun market",
-   "keeper": {
-    "name": "Sun priest",
-    "mob": "Villager"
-   },
-   "categories": [
-    {
-     "id": "supplies",
-     "material": "emerald",
-     "name": "Supplies",
-     "items": [
-      {
-       "material": "golden apple",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 2,
-         "currency": "emerald"
-        }
-       ]
-      },
-      {
-       "material": "diamond sword",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 6,
-         "currency": "emerald"
-        }
-       ]
-      },
-      {
-       "material": "ender pearl",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 4,
-         "currency": "emerald"
-        }
-       ]
-      },
-      {
-       "material": "iron helmet",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 3,
-         "currency": "emerald"
-        }
-       ]
-      },
-      {
-       "material": "iron boots",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 3,
-         "currency": "emerald"
-        }
-       ]
-      },
-      {
-       "material": "iron leggings",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 6,
-         "currency": "emerald"
-        }
-       ]
-      },
-      {
-       "material": "iron chestplate",
-       "amount": 1,
-       "payments": [
-        {
-         "price": 8,
-         "currency": "emerald"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  }
- ],
+ "killPoints": 1,
  "spawners": [
   {
-   "id": "hall-emerald-0",
+   "id": "court-coin-0",
    "at": {
-    "x": 11.5,
-    "y": 8,
-    "z": 11.5
+    "x": -26.5,
+    "y": 16,
+    "z": 54.5
    },
-   "pad": "emerald block",
-   "delay": "8s",
-   "maxEntities": 6,
+   "pad": "gold block",
+   "delay": "5s",
+   "maxEntities": 4,
    "drops": [
     {
-     "material": "emerald",
+     "material": "gold nugget",
      "amount": 1
     }
    ]
   },
   {
-   "id": "hall-emerald-1",
+   "id": "court-coin-1",
    "at": {
-    "x": -11.5,
-    "y": 8,
-    "z": 11.5
+    "x": -54.5,
+    "y": 16,
+    "z": -26.5
    },
-   "pad": "emerald block",
-   "delay": "8s",
-   "maxEntities": 6,
+   "pad": "gold block",
+   "delay": "5s",
+   "maxEntities": 4,
    "drops": [
     {
-     "material": "emerald",
+     "material": "gold nugget",
      "amount": 1
     }
    ]
   },
   {
-   "id": "hall-emerald-2",
+   "id": "court-coin-2",
    "at": {
-    "x": -11.5,
-    "y": 8,
-    "z": -11.5
+    "x": 26.5,
+    "y": 16,
+    "z": -54.5
    },
-   "pad": "emerald block",
-   "delay": "8s",
-   "maxEntities": 6,
+   "pad": "gold block",
+   "delay": "5s",
+   "maxEntities": 4,
    "drops": [
     {
-     "material": "emerald",
+     "material": "gold nugget",
      "amount": 1
     }
    ]
   },
   {
-   "id": "hall-emerald-3",
+   "id": "court-coin-3",
    "at": {
-    "x": 11.5,
-    "y": 8,
-    "z": -11.5
+    "x": 54.5,
+    "y": 16,
+    "z": 26.5
    },
-   "pad": "emerald block",
-   "delay": "8s",
-   "maxEntities": 6,
+   "pad": "gold block",
+   "delay": "5s",
+   "maxEntities": 4,
    "drops": [
     {
-     "material": "emerald",
+     "material": "gold nugget",
      "amount": 1
     }
    ]
@@ -326,9 +222,8 @@
    ]
   }
  ],
- "scoreLimit": 10,
  "timeLimit": {
-  "duration": "12m",
+  "duration": "10m",
   "result": "score"
  },
  "respawn": {

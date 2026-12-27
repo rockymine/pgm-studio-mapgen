@@ -1,49 +1,50 @@
-# Four Suns: four teams, score boxes and a hall
+# Four Suns: four teams, coins and one pit
 
 27 December 2026. Studio `rockymine/pgm-studio` main at `eb1a23c8f`, on a server of this session. Nothing was written to the
 deployed studio, and no studio code was changed.
 
 ## What was set out to be built
 
-A map of the parts the boards here had hardly used: four teams, a quarter turn, score boxes, an enclosed hall and a shop. The setting
-is a temple city in a sunny jungle.
+A map of the parts the boards here had hardly used: four teams, a quarter turn and a score box. The setting is a temple city in a sunny
+jungle. After the author's review the four boxes became one that pays for collected coins, and city and pyramid were built again.
 
 ## What the run cost
 
 | | Model | Minutes | Output tokens |
 |---|---|---|---|
-| idea to the exported world | Opus 5.6 | not known | not known |
+| first version | Opus 5.6 | not known | not known |
+| second version | Opus 5.6 | not known | not known |
 
 ## What could not be said
 
 | Wanted | Tried | What came of it |
 |---|---|---|
-| water in an enclosed hall | a `basin` fluid over its floor | nothing was laid, and no finding said so. A layer with a shape of water does it |
-| the stairs as one recipe, turned by the studio | a recipe on each face | declined by `prop keeps clear`, which holds the ground over a hall free and takes no `placement` line. The stairs are layers |
-| a roof of the hall in colour | a paint rule with `parts: ["roof"]` | it painted the pyramid over the hall and left the ceiling bedrock. A layer under the roof does it |
-| more emeralds for a kill | the members of the intent | missing: there are no kill rewards |
+| a box that pays for items carried in | the intent, `docs/pgm/score-boxes.md` | missing: the reader refuses a map with `redeemables`, and the intent has no word for them |
+| an item for a kill | the members of the intent | missing: the export writes only what the kit's blocks lead to |
+| one box for all teams | four boxes on one place | each builds its own shell and web inside the last. A box always belongs to one team |
+| the stair before a spawn as a recipe | a recipe at the terrace's edge | declined by `prop off door approach`, which no `placement` line lifts. A layer does it, with each side stated, since a stair block keeps its direction there |
+
+Fourteen maps of CommunityMaps state `redeemables`, ten of them listed under `scorebox`. Most pay a point an item and give an item a kill.
 
 ## What was wrong and looked right
 
-- `score box level` spoke for a ground that rose at the foot of the pyramid. The mesh eases up to a taller shape beside it. A ring of
-  mesh points close to the foot keeps the plaza flat.
-- `everything reached` read the four boxes and said nothing of the hall, which could not be entered for four builds. A
-  `walk` to its floor showed it.
-- `teamTint` takes `blockId`. With `id` it laid nothing on the pyramid and raised only `prop keeps its blocks`.
+- A level shape beside a mesh pulls the mesh up to it, and dirt then stands round its foot. Mesh points a tenth of a block outside the
+  shape keep the ground down.
+- A `shaft` lays gravel and podzol on its floor. A paint rule with `depth` and one course more covers it.
 
 ## What worked the first time
 
-The quarter turn of ground, props, boxes and spawns; the ways home from the boxes; the shop with a keeper in each shrine.
+The quarter turn of ground, props and spawns; the pyramid as one recipe of 14,000 blocks; the ways, all without a block to place.
 
 ## Decided for play, to be tried
 
 | Value | Set to | Range | What it decides |
 |---|---|---|---|
-| players a team | 10 | 6 to 12 | how full the middle is |
-| points to win | 10 | 7 to 15 | the length of a match |
-| time | 12 minutes | 10 to 15 | the same, where nobody gets there |
-| emerald | every 8 seconds, 6 lying | 5 to 15 | how much the hall is worth |
-| diamond sword | 6 emeralds | 4 to 10 | when a team pulls ahead |
+| players a team | 10 | 6 to 20 | how full the middle is |
+| time | 10 minutes | 8 to 12 | the length of a match, with no limit of points |
+| nuggets a kill | 1 | 1 to 3 | how much fighting pays against collecting |
+| nugget in a ball court | every 5 seconds, 4 lying | 3 to 10 | how much the courts are worth |
+| points for a jump alone | 0 | 0 to 1 | whether running without coins pays |
 | golden apple on a crag | every 45 seconds | 30 to 90 | whether a crag is held |
 
 No PGM server has loaded the map yet.
@@ -52,10 +53,11 @@ No PGM server has loaded the map yet.
 
 | From the way before red's shrine to | Blocks | Placed |
 |---|---|---|
-| red's box, on the far face | 97 over the pyramid, 120 round it | 0 |
-| the box on the near face | 44 | 0 |
-| the hall | 58 | 0 |
-| the temple | 58 | 0 |
-| the crag | 71 | 0 |
+| the pit through the gate | 57 | 0 |
+| the temple over the stairs | 72 | 0 |
+| the own ball court | 36 | 0 |
+| the next ball court | 68 | 0 |
+| the crag | 65 | 0 |
+| the opposite team | 126 | 0 |
 
-142 props placed, none declined.
+90 props placed, none declined.
