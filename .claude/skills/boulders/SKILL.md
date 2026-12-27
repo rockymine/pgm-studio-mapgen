@@ -26,7 +26,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 ## Routes
 
 `GET /boulder-styles`, `GET /terrain/boulder-forms`, `POST /preview` (a draft, without a map),
-`POST /map/{slug}/sketch/seats?kind=boulder`.
+`POST /map/{slug}/sketch/placement?for=<style or id>` (where it may stand).
 
 ## Checks
 

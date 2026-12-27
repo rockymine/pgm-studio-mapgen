@@ -32,5 +32,4 @@ the wool approaches, so read them before adding one.
    then terraform part of it and hold the rest flat (`ground`).
 6. Paint last (`painting`). Painting a composed board and stopping makes boards that look alike.
 
-Props: store the intent first, then search (`seats`) on a board with no props; a search is narrower than the
-decoration pass, so check sites there.
+Props: store the intent first, then ask `sketch/placement` where each may stand.
