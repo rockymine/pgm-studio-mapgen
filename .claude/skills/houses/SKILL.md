@@ -69,7 +69,7 @@ A gap between the wings raises no complaint, so check that they touch.
 ## Routes
 
 `GET /room-styles` (and `/block-kinds`, `/doors`), `GET /roof-styles`, `/storey-styles`, `/porch-styles`,
-`POST /room-styles/preview-snapshot?format=png&view=section` (and `plan`), `POST /preview` (multi-wing),
+`POST /preview` (a house from every side),
 `POST /map/{slug}/sketch/seats?kind=house&width=&depth=`.
 
 ## Checks

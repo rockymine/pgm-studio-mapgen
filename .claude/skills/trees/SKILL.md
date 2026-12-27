@@ -34,7 +34,7 @@ description: Choose, place and space trees, copied from the library or built fro
 
 ## Routes
 
-`GET /tree-styles`, `GET /terrain/species`, `POST /tree-styles/preview`, `POST /map/{slug}/sketch/seats?kind=tree`,
+`GET /tree-styles`, `GET /terrain/species`, `POST /preview` (a draft, without a map), `POST /map/{slug}/sketch/seats?kind=tree`,
 `POST /map/{slug}/sketch/props`, `POST /map/{slug}/sketch/dressing` (what would be placed).
 
 ## Checks

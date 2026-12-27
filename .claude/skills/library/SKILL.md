@@ -34,5 +34,5 @@ Seeded rows cannot be edited.
 
 `POST /styles` for a pattern, `POST /themes` to bind them, or `POST /themes/import` with a whole theme document. A
 house is built from `POST /roof-styles`, `/storey-styles`, `/porch-styles` and then `/room-styles`. Preview with
-`POST /terrain/material-preview`, `/terrain/theme-preview` or `/room-styles/preview-snapshot`. Routes and fields are
+`POST /terrain/material-preview`, `/terrain/theme-preview` or `/preview`, which draws a recipe without a map. Routes and fields are
 in the schema, under `Library`.
