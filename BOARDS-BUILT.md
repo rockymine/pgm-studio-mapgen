@@ -1284,7 +1284,7 @@ Its report is `reports/outlook-interloper.md`.
 
 | Board | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-interloper` | dtcm | Claude | two teams, half turned, two cores each. Each side is one long leaning asteroid with a landing craft, a drill and a dish on it, stepping rocks between them, and stations, rocks and a ringed planet drifting round. |
+| `outlook-interloper` | dtcm | Claude | a TNT map: two teams, half turned, a core and an emerald monument each, and chests of TNT and redstone for cannons. Each side is one long leaning asteroid with a heart of bedrock and a research station on its high end, whose dish sends a beam to a satellite. Stepping rocks lie between them, and a belt of smooth rocks, planets and a rocket all round. |
 
 ## Coralline
 
