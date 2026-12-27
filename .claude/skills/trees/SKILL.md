@@ -23,7 +23,7 @@ description: Choose, place and space trees, copied from the library or built fro
   A plant you build yourself, such as bamboo, may stand with either.
 - A copied tree is a style of kind `recipe` labelled `tree`, with the parts `foot`, `trunk` and `crown`, or one pulled
   from the library (`GET /tree-styles`, `form` `copied`). A prop of kind `recipe` places it.
-- A generated tree is a `tree` prop (`x`, `z`, `turn`, `height`, `style`, `routeStandoff`) with a style of kind `tree`.
+- A generated tree is a `tree` prop (`x`, `z`, `turn`, `height`, `style`) with a style of kind `tree`.
   The library's `template` rows are its species. A tree style stating a `body` is refused.
 - Birch and spruce leaves do not take the biome's colour: `colour.md` of `painting` lists which leaves do, with a script
   that changes them in a copied tree.
