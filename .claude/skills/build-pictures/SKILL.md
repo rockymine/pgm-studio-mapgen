@@ -72,3 +72,9 @@ curl -s "$PGM_STUDIO_API/map/<slug>/record?from=fluids" | grep -E "^ *[0-9]+ +po
 
 - This is the order in which the studio builds. The author's order was another one, and a change after feedback shows in the first steps.
 - What is drawn as ground or as a layer of a thing stands from the first picture on.
+
+## A film of it
+
+**One command makes a film of any stored map**: `python film/build-film/buildfilm.py <slug> --by <player> --model "<model>"`.
+It shows the largest objects built block by block, the board step by step and a flight round it.
+`film/build-film/README.md` says how to change its chapters, its words and its camera.

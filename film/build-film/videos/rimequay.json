@@ -1,0 +1,35 @@
+{
+  "slug": "outlook-rimequay",
+  "recipes": "specs/outlook-rimequay/made.py",
+  "by": "rockymine",
+  "step": "Step {step} of {total}",
+  "title": {"title": "RIMEQUAY", "lines": ["How a map is made", "Block by block, step by step"], "seconds": 4},
+  "objects": [
+    {"recipe": "ship", "title": "The ship", "order": "parts", "seconds": 11, "yaw": 105, "turn": 60, "pitch": 20, "room": 0.85,
+     "parts": {"hull": "Hull", "deck": "Deck", "hold": "Hold", "rail": "Rail", "sail": "Sails", "mast": "Mast", "house": "Cabin"}},
+    {"recipe": "warehouse", "title": "The warehouse", "line": "The flag stands in here. Its roof has fallen in.", "seconds": 9, "yaw": 120, "turn": 55, "pitch": 22},
+    {"recipe": "lighthouse", "title": "The lighthouse", "seconds": 7, "yaw": 100, "turn": 60, "pitch": 14},
+    {"recipe": "church", "title": "The church", "seconds": 7, "yaw": 115, "turn": 50, "pitch": 18},
+    {"recipe": "crane", "title": "The crane", "seconds": 4, "yaw": 110, "turn": 45, "pitch": 16},
+    {"recipe": "house-ochre", "title": "A house", "seconds": 5, "yaw": 115, "turn": 45, "pitch": 18}
+  ],
+  "board": [
+    {"until": "shape:cheek-0", "title": "The first shapes", "line": "Ice, quay and town, with the walls and the warehouse", "pictures": 64, "seconds": 11},
+    {"until": "ground", "title": "The ground", "line": "Stairs, hillside, crags and snow drifts", "seconds": 5},
+    {"until": "paint:material:floe", "title": "Timber and clay", "line": "The warehouse gets its colours, block by block", "pictures": 40, "seconds": 4, "glow": 0},
+    {"until": "paint", "title": "The colours", "line": "Brick, ice, paving and snow", "seconds": 5, "glow": 0.3},
+    {"until": "fluids", "title": "Drain and roads", "line": "A tunnel is dug, then roads and snow are laid", "seconds": 5, "glow": 0.5},
+    {"until": "house", "title": "The town", "line": "Church, town hall and houses", "seconds": 5},
+    {"until": "tree", "title": "The woods", "seconds": 3.5},
+    {"until": "object:crane", "title": "The harbour", "line": "Ships, lighthouses, bridges and cranes", "seconds": 4},
+    {"until": "object", "title": "The daily work", "line": "Boats, sledges, crates and lamps", "seconds": 5},
+    {"until": "biome", "title": "The last snow", "seconds": 2.4, "glow": 0.3}
+  ],
+  "flight": {"target": [0, 14, 0], "seconds": 22, "fov": 50, "points": [[0, 285, 125, 30], [0.5, 135, 225, 24], [1, 250, 335, 28]]},
+  "end": {"title": "RIMEQUAY", "lines": ["1575 steps"], "seconds": 7},
+  "music": [
+    {"file": "lobby_muzak.wav", "at": "title", "loop": 1, "volume": 0.6},
+    {"file": "machine.wav", "at": "board", "loop": 1, "volume": 0.5},
+    {"file": "hero.wav", "at": "flight", "volume": 0.85}
+  ]
+}
