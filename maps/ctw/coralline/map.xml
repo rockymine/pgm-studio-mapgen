@@ -114,7 +114,7 @@
         <point id="red-spawn-point">42,15,77</point>
         <point id="red-wool-spawn">-30,14,115</point>
         <point id="blue-wool-spawn">30,14,-115</point>
-        <point id="observer-spawn">0,64,0</point>
+        <point id="observer-spawn">0,65,0</point>
         <block id="blue-red-monument">41,16,80</block>
         <block id="red-blue-monument">-42,16,-81</block>
         <rectangle id="blue-spawn" min="-51,-84" max="-33,-67"/>

@@ -8,6 +8,8 @@ A town on both walls of an ochre gorge. A river runs at the bottom between two q
 different height, and dry moor lies over both. Two bridges cross at two heights: a stone arch from quay to quay and a covered
 street from the west terrace up to the east one. A rope bridge hangs high behind the spawn, between two rocks.
 
+Observers start on a small butte of the same beds beside the gorge, in a camp with an acacia, a spyglass and a pillar of rock.
+
 ## How it plays
 
 - Each team holds two monuments: one on a square of the east terrace, one on the moor road before the west farm.

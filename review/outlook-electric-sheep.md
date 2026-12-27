@@ -13,6 +13,8 @@ on, and a workshop has a spare leg on its bench. Lambs graze in the open and in 
 Giant shears stand stuck in the rock in the middle. Out of reach all round, sheep leap over a fence on a cloud, five to a file, one file on each side of the map.
 Clouds drift between them, and a thin moon hangs behind each pasture.
 
+Observers start in a large bed on a cloud over the middle, as if the map were its dream. The blanket wears both teams' colours, and a lamb sleeps beside it.
+
 ## How it plays
 
 - **Shear the enemy's sheep before yours is shorn.** Its coat is 4,458 blocks of wool, and 70 percent of it has to go. What is under it, the iron hull with its

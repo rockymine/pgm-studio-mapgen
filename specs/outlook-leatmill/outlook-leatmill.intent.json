@@ -138,6 +138,24 @@
    "y": 30,
    "z": 0
   },
-  "yaw": 90
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 62,
+     "y": 31,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 62,
+     "y": 31,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
  }
 }

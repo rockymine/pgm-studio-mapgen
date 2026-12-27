@@ -130,6 +130,21 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
    props placed and declined; greatest difference on each route. A picture says whether a thing came out, a number whether it
    is right. Then reply on every note the drive answered, naming what changed and the number that moved.
 
+## Walk the map
+
+**Ask `GET /map/{slug}/walk` for every way a player should take, and ask it with more than one `aim`.** Go from each spawn to each
+goal, up every stair and tower, and into every building. Name the storey with `x,z,y` at both ends.
+
+| `aim` | The route it finds | What it tells |
+|---|---|---|
+| `travel` | the shortest | how long the way is |
+| `reach` | the fewest placed blocks | whether the place is reached on foot at all |
+| `comfort` | the least along edges, up to 10 blocks longer than the shortest | whether there is a way with room on it |
+| `careful` | the shortest, with drops and sprint jumps charged as walking | whether it goes without a jump |
+
+**`reach` with 0 placed and `comfort` or `careful` with a block placed is a narrow place.** Players get through, but they squeeze past a
+corner or jump. Widen it. Read the list of places too: where two of them lie more than a block apart, the player jumps.
+
 ## The order of a run
 
 - `drive.py --dry`: what would change, edit by edit.

@@ -287,6 +287,7 @@ styles = {**{name: made.ALL[name] for name in made.ALL}, "acacia": TREES["acacia
           "rock": {"kind": "boulder", "form": "angular", "size": 2.4, "rock": cell(51, 2, CLAY, ORANGE)}}
 RIVER = (-85, -74, -54, -36, -20, -14)
 props = [
+    recipe("outpost", 82, 0, height={"at": 48}, mirrors=False),                         # where those who watch stand
     {"id": "river", "kind": "fluid", "fluid": "water", "shape": "basin", "level": WATER, "outline": {
         "type": "polygon", "vertices": [*(list(at(z, -6)) for z in RIVER), *(list(at(z, 6)) for z in reversed(RIVER))]}},
     *[{"id": name, "kind": "fluid", "fluid": "water", "shape": "pool", "level": 34, "depth": 1, "outline": {
@@ -343,7 +344,7 @@ intent = {
     "build": {"areas": [{"points": [[-44, -17], [44, -17], [44, 17], [-44, 17]]}]},
     "spawners": [{"id": f"hidden-gold-{n}", "at": {"x": x, "y": 41, "z": z}, "pad": "gold block", "delay": "45s", "maxEntities": 2,
                   "drops": [{"material": "golden apple", "amount": 1}]} for n, (x, z) in enumerate(((17.5, -152.5), (-17.5, 152.5)))],
-    "observer": {"point": {"x": 82, "y": 44, "z": 0}, "yaw": 90},
+    "observer": {"point": {"x": 82, "y": 48, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 82, "y": 49, "z": -3}, "facing": "south"}, {"point": {"x": 82, "y": 49, "z": 3}, "facing": "north"}]},
 }
 refinement = {
     "themes": THEMES, "mapTheme": "gorge", "biome": {"kind": "solid", "id": 35}, "modifiers": modifiers, "paint": paint,

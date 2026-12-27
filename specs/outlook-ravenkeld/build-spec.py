@@ -10,9 +10,11 @@ import math
 import os
 import sys
 
+sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+import made  # noqa: E402
 import showcase  # noqa: E402
 
 SPAWN, FRONT, SHORE, MOOR = 24, 16, 18, 26      # the top course of the four flats
@@ -156,6 +158,7 @@ paint = [
 
 TREES = showcase.trees()
 styles = {
+    **made.ALL,
     "farm": {"library": "spruce-roofed-white-clay-cottage", "kind": "house", "shell": {}},
     "spruce": TREES["tall-spruce-4"]["style"], "small-spruce": TREES["tiny-spruce-2"]["style"] if "tiny-spruce-2" in TREES else TREES["tall-spruce-4"]["style"],
     "rock": {"kind": "boulder", "form": "angular", "size": 2.6, "rock": cell(51, 2, GRANITE, solid(1, 2))},
@@ -163,6 +166,7 @@ styles = {
 HOUSES = {"farmhouse": ((15, -99), (25, -91), "west"), "byre": ((-26, -97), (-18, -86), "west"), "bothy": ((-24, -47), (-14, -40), "west"),
           "shieling": ((-16, -66), (-9, -58), "west")}
 props = [
+    {"id": "roost", "kind": "recipe", "style": "roost", "x": 84, "z": 0, "height": {"at": 44}, "mirrors": False},                # where those who watch stand
     {"id": "tarn-water", "kind": "fluid", "fluid": "water", "shape": "basin", "level": 17,
      "outline": {"type": "ellipse", "center_x": -49, "center_z": -87, "radius": 17, "radius_z": 15}},
     *[{"id": name, "kind": "house", "style": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
@@ -189,7 +193,7 @@ intent = {
                       "anchor": {"x": x, "y": y + 1, "z": z}, "height": {"over": 4}}
                      for side, x, z, y in (("West", -30, -62, SHORE), ("East", 31, -61, MOOR))],
     "build": {"areas": [{"points": [[-28, -24], [28, -24], [28, 24], [-28, 24]]}]},
-    "observer": {"point": {"x": 84, "y": 44, "z": 0}, "yaw": 90},
+    "observer": {"point": {"x": 84, "y": 44, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 84, "y": 45, "z": -3}, "facing": "south"}, {"point": {"x": 84, "y": 45, "z": 3}, "facing": "north"}]},
 }
 refinement = {
     "themes": THEMES, "mapTheme": "fell", "biome": {"kind": "solid", "id": 3}, "modifiers": modifiers, "paint": paint,

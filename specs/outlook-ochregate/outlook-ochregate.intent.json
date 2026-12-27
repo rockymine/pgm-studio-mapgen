@@ -172,9 +172,27 @@
  "observer": {
   "point": {
    "x": 82,
-   "y": 44,
+   "y": 48,
    "z": 0
   },
-  "yaw": 90
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 82,
+     "y": 49,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 82,
+     "y": 49,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
  }
 }
