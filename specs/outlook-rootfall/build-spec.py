@@ -149,6 +149,7 @@ paint = [
     {"id": "den-moss", "material": cell(17, 2, MOSSY, COARSE, MOSSY), "masks": [{"kind": "blocks", "of": "den", "side": "around", "within": 1}, {"kind": "noise", "seed": 12, "scale": 5, "from": .55}]},
     {"id": "shore", "material": cell(15, 3, GRAVEL, GRAVEL, CLAY), "masks": [{"kind": "blocks", "blocks": ["water"], "of": "stream", "side": "around", "within": 3}]},
     {"id": "shore-far", "material": GRAVEL, "masks": [{"kind": "blocks", "blocks": ["water"], "of": "stream", "side": "around", "within": 6}, {"kind": "height", "to": WATER + 4}, {"kind": "noise", "seed": 7, "scale": 5, "from": .5}, {"kind": "depth", "to": 1}]},
+    {"id": "blanket", "material": solid(35, 14), "outline": {"type": "rectangle", "min_x": 48, "max_x": 50, "min_z": 8, "max_z": 10}},   # by the tents
 ]
 
 
@@ -190,12 +191,22 @@ placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}]
 
 # ---------------------------------------------------------------- how it is played
 
+# x, y and z of the feet, and the way a player looks. PGM starts each player at the point farthest from every opponent.
+STARTS = [
+    (-50, 23, -44, -50), (-42, 22, -32, 20), (-22, 21, -52, 90), (-54, 21, -28, -110), (-46, 27, -12, -75), (-53, 26, 4, -90),
+    (-44, 11, 22, -80), (-26, 21, -8, -50), (-14, 21, -36, 60), (14, 29, -31, 15), (12, 35, -52, 5), (33, 32, -50, 0),
+    (50, 22, -51, 20), (53, 15, -38, 60), (12, 20, -43, -85), (12, 11, -10, 60), (38, 20, -11, 65), (55, 21, -3, 85),
+    (25, 21, 12, 130), (54, 23, 14, 105), (53, 22, 37, 125), (45, 24, 51, 110), (38, 21, 55, 120), (20, 21, 56, 165),
+    (4, 21, 39, -180), (-4, 21, 53, -170), (-21, 21, 46, -150), (-28, 21, 46, -140), (-48, 21, 50, -130), (-54, 21, 38, -120),
+    (-14, 15, 24, -140), (4, 21, 27, -90), (22, 21, 35, 150), (20, 21, -2, 70), (-30, 13, -6, -40), (42, 21, 36, 110),
+]
+
 intent = {
+    "meta": {"name": "Rootfall", "version": "1.0.0"},
     "symmetry": {"mode": "none", "centerX": 0, "centerZ": 0},
-    "teams": [{"id": "players", "name": "Players", "color": "red"}],                    # a stand-in: match.py writes the map without teams
     "maxPlayers": 32,
-    "spawns": [{"id": "camp-bed", "team": "players", "point": {"x": 49, "y": FLOOR + 1, "z": 9}, "yaw": 270}],   # its red pad is the blanket by the tents
-    "rage": True, "killPoints": 1, "timeLimit": {"duration": "8m", "result": "score"}, "respawn": {"auto": True, "delay": "1s"}, "killHeight": -4,
+    "starts": [{"point": {"x": x + .5, "y": y, "z": z + .5}, "yaw": yaw} for x, y, z, yaw in STARTS],
+    "rage": True, "killPoints": 1, "timeLimit": {"duration": "8m", "result": "score"}, "respawn": {"auto": True, "delay": "1s"}, "killHeight": -4, "fallDamage": False,
     "observer": {"point": {"x": -2, "y": 46, "z": 74}, "yaw": 180, "signHolders": [{"point": {"x": -2, "y": 47, "z": 78}, "facing": "north"}]},
 }
 refinement = {

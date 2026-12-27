@@ -1582,6 +1582,21 @@
      "to": 1
     }
    ]
+  },
+  {
+   "id": "blanket",
+   "material": {
+    "kind": "solid",
+    "id": 35,
+    "data": 14
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": 48,
+    "max_x": 50,
+    "min_z": 8,
+    "max_z": 10
+   }
   }
  ],
  "dressing": {
