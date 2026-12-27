@@ -1284,6 +1284,13 @@ Its report is `reports/outlook-interloper.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-interloper` | dtcm | Claude | two teams, half turned, two cores each. Each side is one long leaning asteroid with a landing craft, a drill and a dish on it, stepping rocks between them, and stations, rocks and a ringed planet drifting round. |
+## Coralline
+
+Its report is `reports/outlook-coralline.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-coralline` | ctw | Claude | two teams, half turned, one wool each. A sandy sea bed without water: clay corals, leaf weed and a wreck, a shell to wake in, a sunken shrine behind a wall, and fish, whales and jellyfish in the air. |
 
 ## Not yet written up
 
