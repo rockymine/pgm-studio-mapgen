@@ -11,14 +11,52 @@
    },
    "wall": {
     "kind": "banded",
-    "axis": "height",
+    "axis": "depth",
     "stack": {
      "ending": "hold",
      "bands": [
       {
        "material": {
         "kind": "cell",
-        "seed": 4,
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 12,
+          "data": 0
+         }
+        ]
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
         "cellSize": 5,
         "jitter": 1,
         "warp": 1,
@@ -27,21 +65,69 @@
          {
           "kind": "solid",
           "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
+          "data": 0
          },
          {
           "kind": "solid",
           "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
           "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
          }
         ]
        },
-       "thickness": 5
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         }
+        ]
+       },
+       "thickness": 1
       },
       {
        "material": {
@@ -65,24 +151,6 @@
          {
           "kind": "solid",
           "id": 168,
-          "data": 2
-         }
-        ]
-       },
-       "thickness": 4
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 6,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 24,
           "data": 0
          },
          {
@@ -94,6 +162,120 @@
           "kind": "solid",
           "id": 24,
           "data": 0
+         }
+        ]
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         }
+        ]
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         }
+        ]
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
          }
         ]
        },
@@ -104,14 +286,52 @@
    },
    "fill": {
     "kind": "banded",
-    "axis": "height",
+    "axis": "depth",
     "stack": {
      "ending": "hold",
      "bands": [
       {
        "material": {
         "kind": "cell",
-        "seed": 4,
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 12,
+          "data": 0
+         }
+        ]
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
         "cellSize": 5,
         "jitter": 1,
         "warp": 1,
@@ -120,21 +340,69 @@
          {
           "kind": "solid",
           "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
+          "data": 0
          },
          {
           "kind": "solid",
           "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
           "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
          }
         ]
        },
-       "thickness": 5
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 24,
+          "data": 0
+         }
+        ]
+       },
+       "thickness": 1
       },
       {
        "material": {
@@ -158,24 +426,6 @@
          {
           "kind": "solid",
           "id": 168,
-          "data": 2
-         }
-        ]
-       },
-       "thickness": 4
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 6,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 24,
           "data": 0
          },
          {
@@ -187,6 +437,120 @@
           "kind": "solid",
           "id": 24,
           "data": 0
+         }
+        ]
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         }
+        ]
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         }
+        ]
+       },
+       "thickness": 2
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 5,
+        "cellSize": 5,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 3,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 168,
+          "data": 2
+         },
+         {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
          }
         ]
        },

@@ -100,7 +100,15 @@ def bands(axis, *stack):
 
 SAND, SANDSTONE, SMOOTH, GRAVEL, CLAY = solid(12), solid(24), solid(24, 2), solid(13), solid(82)
 PRISM, BRICK, DARK, CYAN, BLUE = solid(168), solid(168, 1), solid(168, 2), solid(159, 9), solid(159, 3)
-ROCK = bands("height", (cell(4, 5, DARK, CYAN, DARK, rise=3), 5), (cell(5, 5, PRISM, CYAN, DARK, rise=3), 4), (cell(6, 5, SANDSTONE, PRISM, SANDSTONE, rise=3), 30))
+
+
+def beds(seed, size, *rows):
+    """Layers that follow the ground and run into each other: one pattern of cells goes through all of them, and each cell changes its block at a depth of its own."""
+    return bands("depth", *((cell(seed, size, *palette, rise=3), thick) for thick, *palette in rows))
+
+
+ROCK = beds(5, 5, (1, SANDSTONE, PRISM, SANDSTONE, SMOOTH, SAND), (1, PRISM, PRISM, SANDSTONE, SMOOTH, SANDSTONE), (1, PRISM, PRISM, SANDSTONE, PRISM, SANDSTONE), (1, PRISM, CYAN, PRISM, PRISM, SANDSTONE),
+            (2, DARK, CYAN, PRISM, PRISM, PRISM), (2, DARK, CYAN, DARK, PRISM, CYAN), (30, DARK, CYAN, DARK, DARK, CYAN))
 THEMES = {"bed": {"surface": {"material": SAND, "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}, "bedrock": {"value": 1}}}
 
 
