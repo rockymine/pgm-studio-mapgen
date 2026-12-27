@@ -1,0 +1,355 @@
+{
+ "symmetry": {
+  "mode": "rot_90",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  },
+  {
+   "id": "green",
+   "name": "Green",
+   "color": "green"
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow",
+   "color": "yellow"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 45,
+    "z": -74
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       -82
+      ],
+      [
+       9,
+       -82
+      ],
+      [
+       9,
+       -64
+      ],
+      [
+       -9,
+       -64
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        -80
+       ],
+       [
+        5,
+        -69
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ]
+  }
+ ],
+ "controlPoints": [
+  {
+   "id": "well",
+   "name": "Middle Well",
+   "layer": "ground",
+   "anchor": {
+    "x": -1,
+    "z": -1
+   },
+   "size": 8,
+   "points": 2,
+   "captureTime": "8s"
+  },
+  {
+   "id": "court-0",
+   "name": "North East Court",
+   "anchor": {
+    "x": 45,
+    "z": -47
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  },
+  {
+   "id": "court-1",
+   "name": "South East Court",
+   "anchor": {
+    "x": 45,
+    "z": 45
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  },
+  {
+   "id": "court-2",
+   "name": "South West Court",
+   "anchor": {
+    "x": -47,
+    "z": 45
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  },
+  {
+   "id": "court-3",
+   "name": "North West Court",
+   "anchor": {
+    "x": -47,
+    "z": -47
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  }
+ ],
+ "spawners": [
+  {
+   "id": "perch-emerald",
+   "at": {
+    "x": 0,
+    "y": 46,
+    "z": 0
+   },
+   "pad": "emerald block",
+   "delay": "6s",
+   "maxEntities": 6,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "court-emerald-0",
+   "at": {
+    "x": 55,
+    "y": 42,
+    "z": -55
+   },
+   "pad": "emerald block",
+   "delay": "20s",
+   "maxEntities": 3,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "court-emerald-1",
+   "at": {
+    "x": 55,
+    "y": 42,
+    "z": 55
+   },
+   "pad": "emerald block",
+   "delay": "20s",
+   "maxEntities": 3,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "court-emerald-2",
+   "at": {
+    "x": -55,
+    "y": 42,
+    "z": 55
+   },
+   "pad": "emerald block",
+   "delay": "20s",
+   "maxEntities": 3,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "court-emerald-3",
+   "at": {
+    "x": -55,
+    "y": 42,
+    "z": -55
+   },
+   "pad": "emerald block",
+   "delay": "20s",
+   "maxEntities": 3,
+   "drops": [
+    {
+     "material": "emerald",
+     "amount": 1
+    }
+   ]
+  }
+ ],
+ "shops": [
+  {
+   "id": "prism-shop",
+   "name": "Prism Trader",
+   "keeper": {
+    "name": "Prism Trader",
+    "mob": "Villager"
+   },
+   "categories": [
+    {
+     "id": "supplies",
+     "material": "golden apple",
+     "name": "Supplies",
+     "items": [
+      {
+       "material": "golden apple",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 2,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "arrow",
+       "amount": 16,
+       "payments": [
+        {
+         "price": 1,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "wood",
+       "amount": 32,
+       "payments": [
+        {
+         "price": 1,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "ender pearl",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 4,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron sword",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 5,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "bow",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 5,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "iron chestplate",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 8,
+         "currency": "emerald"
+        }
+       ]
+      },
+      {
+       "material": "diamond chestplate",
+       "amount": 1,
+       "payments": [
+        {
+         "price": 16,
+         "currency": "emerald"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "scoreLimit": 900,
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 80,
+   "z": 0
+  },
+  "yaw": 0,
+  "signHolders": [
+   {
+    "point": {
+     "x": 0,
+     "y": 81,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 0,
+     "y": 81,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
+ }
+}

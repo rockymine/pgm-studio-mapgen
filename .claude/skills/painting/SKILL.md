@@ -28,6 +28,9 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A landscape board is one theme, a modifier stack and a few patches.**
 - **A rim belongs on made edges** (a coast, a platform lip, a retaining wall's top), never on terraformed relief.
   A `rim` on ground the modifiers shaped draws contour lines; use it on square, flat things only.
+- **A checker marks one kind of place**, such as the team decks. Spread over every floor it reads as chance. An abstract floor is
+  cut into rectangles, each in square rings from its edge: a border, a line, a field.
+- **One way, one material.** A paved shape under a painted path shows scraps of its paving beside the path.
 - **A tunnel is one rock.** Its floor, walls and ceiling are the board's rock. See `caves`.
 - **Name three families first**: ground, built, accent. A building is never in the family of the ground under it.
 
@@ -56,7 +59,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **The `outline` says on which ground a rule lays**: a `rectangle`, a `polygon`, an `ellipse` or a `polyline` with a
   `radius`, or `{"of": id}` for that of a modifier or a place. Without one it lays on all ground whose shape states no
   material.
-- **A rule with an outline also paints walls and slabs that state their material.** To spare one, a mask `blocks` with
+- **A rule with an outline also paints walls and slabs that state their material**, with no finding. To spare all of them, a
+  `height` mask holds the rule to the course of the floor. To spare one, a mask `blocks` with
   `of` its id and `not`.
 - **The `masks` say which blocks of that ground it lays, and all of them have to hold.** A rule lays the top block unless a
   mask says where else: `{"kind": "depth", "to": 3}` lays the top three.
@@ -87,6 +91,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **Rules are laid after caves and water.** A rule without `depth` or a `side` lays the top block open to the sky: a river
   bed and the floor of an open shaft take it, ground under a deck or a cave's ceiling does not. With `depth` a rule goes
   down into the ground, and with a `side` it reaches a cave's floor, walls and roof.
+- **Ground under a deck is painted with two masks.** `"masks": [{"kind": "height", "from": 9, "to": 9}, {"kind": "blocks",
+  "blocks": ["air"], "side": "above"}]` lays course 9 under a deck as well as beside it. The `height` keeps the deck itself out.
 
 ## Paint a house
 
@@ -125,5 +131,6 @@ Look up a limit with `GET /rules?rule=<name>`.
 
 ## Watch for
 
-A theme on no ground raises nothing: read the census. A `teamTint` reads as ownership only on separate islands; on
-one landmass put it on a shape's own theme.
+A theme on no ground raises nothing: read the census. On one landmass a
+`teamTint` lays the first team's colour everywhere, on a shape's own theme too. Lay the coloured shapes on a layer that names a
+`thing`, and each copy wears its own team's colour.
