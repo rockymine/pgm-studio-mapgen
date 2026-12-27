@@ -44,6 +44,9 @@ description: Choose, place and space trees, copied from the library or built fro
 `prop off chest`, `prop off boulder`, `tree turns used`, `tree keeps its trunk`, `tree keeps its crown`,
 `prop off kept clear`, `prop over ground`, `prop cut off`.
 
+**The distances are placement lines.** `GET /api/examples`, group `placement`, lists what is asked of this kind,
+and a map states its own in the `placement` list of `dressing`.
+
 ## Watch for
 
 A decline means the tree is not in the world even at 200. A prop is judged at every image of its orbit.

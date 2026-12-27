@@ -36,3 +36,6 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 ## Watch for
 
 A boulder seats on its feet and is written only where it meets air. Read `prop cut off` for what was lost.
+
+**The distances are placement lines.** `GET /api/examples`, group `placement`, lists what is asked of this kind,
+and a map states its own in the `placement` list of `dressing`.
