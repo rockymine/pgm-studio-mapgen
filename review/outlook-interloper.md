@@ -20,7 +20,7 @@ the dark.
 - The enemy's core is 141 blocks away with 60 placed, the monument 148 with 37 placed. A slower way asks for 15 placed blocks.
 - It is a TNT map. The power house holds four chests of 1,728 TNT, one of redstone parts and one of stone, dispensers and water. The store of the
   research station holds three more of TNT and the same two others.
-- The monument is a block of emerald 3 by 3 and 6 high, a target for a cannon.
+- The monument is a block of emerald 5 by 5 and 9 high, 225 blocks for a cannon to take away.
 - A heart of bedrock runs through every rock, 8 to 13 blocks under the ground of the long one. No blast takes a rock away whole.
 - The station is open on three sides, and a ladder leads through its tower to the roof. It looks down on the core.
 - Players may build everywhere but round the spawns, on the rocks and between them.

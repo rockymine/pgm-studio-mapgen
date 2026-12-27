@@ -96,8 +96,8 @@
         <point id="observer-spawn">0,145,0</point>
         <rectangle id="blue-spawn" min="-3,-83" max="13,-67"/>
         <rectangle id="red-spawn" min="-13,67" max="3,83"/>
-        <cuboid id="monument-region" min="-37,38,50" max="-34,44,53"/>
-        <cuboid id="monument-2-region" min="34,38,-53" max="37,44,-50"/>
+        <cuboid id="monument-region" min="-38,38,49" max="-33,47,54"/>
+        <cuboid id="monument-2-region" min="33,38,-54" max="38,47,-49"/>
         <cuboid id="core-region" min="27,55,60" max="32,60,65"/>
         <cuboid id="core-2-region" min="-32,55,-65" max="-27,60,-60"/>
         <union id="spawns">

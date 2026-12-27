@@ -277,7 +277,7 @@ intent = {
     "spawns": [{"id": "spawn-red", "team": "red", "point": {"x": sx, "y": CABIN + 1, "z": sz}, "yaw": 180, "doors": [{"edge": "north"}],
                 "protection": [{"points": HOME}], "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 5, sz + 5]]}], "style": None}}],
     "cores": [{"owner": "red", "name": "Core", "anchor": {"x": CORE[0], "z": CORE[1]}, "lava": 3, "lavaHeight": 3, "height": {"over": 6}}],
-    "destroyables": [{"owner": "red", "name": "Monument", "style": "pillar-3", "size": {"width": 3, "height": 6, "depth": 3}, "materials": "emerald block", "anchor": {"x": MONUMENT[0], "z": MONUMENT[1]}, "height": {"over": 4}}],
+    "destroyables": [{"owner": "red", "name": "Monument", "style": "pillar-3", "size": {"width": 5, "height": 9, "depth": 5}, "materials": "emerald block", "anchor": {"x": MONUMENT[0], "z": MONUMENT[1]}, "height": {"over": 4}}],
     "build": {"maxHeight": 72, "areas": [{"points": [[-90, -116], [90, -116], [90, 116], [-90, 116]]}],          # over the rocks too: PGM reads ground with nothing at y 0 as void
               "holes": [{"points": HOME}]},
     "observer": {"point": {"x": 0, "y": 144, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 144, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 144, "z": 3}, "facing": "north"}]},

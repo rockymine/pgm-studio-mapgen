@@ -58,7 +58,7 @@ The hanging keel from `underside`, the rocket, the dish with its beam and satell
 | gap between a long rock and a stepping rock | about 12 | 10 to 20 | how long a crossing is exposed |
 | TNT a team | 12,096 in seven chests | 2,000 to 15,000 | how long the cannons last. The chests do not fill again |
 | depth of the bedrock heart | 8 blocks | 6 to 12 | how deep a blast digs into the long rock |
-| monument | emerald, 3 by 3 by 6 | stated by the author | how much a cannon has to take away. The studio asks for 4 at most |
+| monument | emerald, 5 by 5 by 9 | 3 by 3 by 6 was the first try, up to 7 by 7 by 12 | how much a cannon has to take away. The studio asks for 4 at most |
 | drifting rocks | 60 a side | 30 to 100 | how full the sky is, and how long a build takes |
 
 No PGM server has loaded the map yet.
