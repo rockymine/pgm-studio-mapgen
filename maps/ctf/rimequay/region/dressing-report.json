@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"DR-CUT","message":"object \u0027planks\u0027 has 20 of its 20 blocks inside something already standing, at least 50 percent, first stopped at (4, 14, 0), with 0 blocks in the world","subjects":["planks"],"name":"prop cut off","group":"pieces","stage":"populate"}]}

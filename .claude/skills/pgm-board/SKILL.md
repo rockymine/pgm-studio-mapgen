@@ -22,6 +22,7 @@ judgement; the API gives the contract.
 | `spawns-and-rooms`, `goals`, `walls-and-crossings` | how it is played |
 | `library`, `shops` | naming a stored style; selling things |
 | `composed-boards` | starting from a library board |
+| `build-pictures` | pictures of a build, step by step or one kind of piece alone |
 | `board-faults` | finding the cause of a finding, a refusal or a place that looks wrong |
 | `authoring-run` | what a run delivers |
 

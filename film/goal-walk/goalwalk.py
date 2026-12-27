@@ -42,7 +42,23 @@ GOAL_RULES = {"monument": ["OB40", "OB41", "OB42", "OB43"], "core": ["OB40", "OB
 
 
 def font(size, weight="Regular"):
-    return ImageFont.truetype(f"{FONT_DIR}/Inter-{weight}.otf", size)
+    """Inter, or the font Pillow brings where the machine has no Inter."""
+    try:
+        return ImageFont.truetype(f"{FONT_DIR}/Inter-{weight}.otf", size)
+    except OSError:
+        return ImageFont.load_default(size)
+
+
+def ffmpeg():
+    """The machine's ffmpeg, or the one of the package `imageio-ffmpeg`."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        raise SystemExit("no ffmpeg: install it, or `pip install imageio-ffmpeg`")
+    return imageio_ffmpeg.get_ffmpeg_exe()
 
 
 # ---------------------------------------------------------------- the studio
@@ -900,7 +916,7 @@ class Reel:
 
     def __init__(self, path):
         self.process = subprocess.Popen(
-            ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+            [ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
              "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
              "-pix_fmt", "yuv420p", "-movflags", "+faststart", path], stdin=subprocess.PIPE)
         self.frames = 0
