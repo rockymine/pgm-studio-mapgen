@@ -149,7 +149,7 @@ any of those means and how to fix it.
 answers the three numbers it is wrong or right by, then every reading a run used to ask for one at a time —
 the findings, the declines, pre-flight, coverage, the heightmap and the
 slopes, a transect each way through every thing on the board and a walk from every spawn to every goal,
-the census, the claims, the seats and the void scan — each beside the route that answers it alone. The run
+the census, where a tree, a boulder and a house may stand, and the void scan — each beside the route that answers it alone. The run
 prints the numbers and the short readings, and writes the whole report to `out/reports/<slug>.txt`.
 
 **One picture a board is kept, beside its documents.** `<base>.png` is the board seen from its long side

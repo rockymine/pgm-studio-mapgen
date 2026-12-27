@@ -127,8 +127,7 @@ asks for it alone, off the board as it stands now.
 | `transect <thing> along x` · `along z` | through every spawn, goal, house, fluid, boulder and thing, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the height difference from the station before, and what stands within two cells |
 | `route spawn-N to <goal>` | each spawn's walk to each goal: the storey stood on at every place, every step that left a walk, and what stands within two blocks — the read for a thing thrown in the players' way |
 | `themes` | cells and share per theme, the materials each spends, and which themes share a seam over how many cells |
-| `claims` | every cell as the digit of what claims it — a prop, a goal's clearance, a keep-out, or free — so a candidate site is looked up rather than tried |
-| `seats tree` · `seats boulder` · `seats house` | every cell that kind's footprint may seat its **minimum corner** on — a house at 9 × 7 — and the rules that refused the rest. Where `claims` reads the pass backwards, this reads it forwards |
+| `placement tree` · `placement boulder` · `placement house` | every column that kind may stand on: a dot where it may, else a letter for the first rule that refuses it, with how many columns each rule takes. The lowest corner of a footprint is the column |
 | `voids` | every roofed void, largest first, its bounds and whether anything can walk into it — `SEALED` is a space no player can enter |
 
 ### The picture a board keeps
@@ -268,18 +267,14 @@ coordinates.
 spawn doors and the goal rings `kept clear ground` keeps clear. After that every placement question is a loop pass,
 and the drive is the last step rather than the first.
 
-`--candidates` asks whether **this** prop stands at a position. The dressing preview's `claims` raster
-already answers where nothing stands and nothing is kept clear — one call, the whole board, the report's
-`claims` — but a free cell is not a legal seat: seven rules decide where a prop may stand (a fluid
-prop's bed, a door's lane, the spawn's margin, a goal's 21 blocks, a road's standoff, a house's claim, a
-structure's keep-out), and the last three read the prop's own footprint rather than the cell.
+`--candidates` asks whether **this** prop stands at a position. `POST …/sketch/placement?for=<id>` answers that for every
+column at once: it asks with the prop's own foot, height, turn and mirrored copies, and each letter names the rule.
+Try `--candidates` for the few places you pick from it: the named prop is duplicated at every position given, as
+`cand-1`, `cand-2`, …, and one pass answers which stand and which are declined, with the rule and the coordinates.
+Eight candidates cost one pass.
 
-**The report's `seats` are the raster that does apply the footprint**, per kind, so between the two there is
-usually nothing left to try: take a position off the seats mask and it seats. What `--candidates` is still
-for is a prop whose kind the mask does not cover, or a position the mask allows and a *specific* style's
-own footprint does not. The raster says where to try and this says whether the try lands: the named prop is duplicated at every position given,
-as `cand-1`, `cand-2`, …, and one pass answers which stand and which are declined, with the rule and the
-coordinates. Eight candidates cost one pass.
+A few rules that count over the whole thing are not asked by the question; it names them
+under the letters.
 
 `--profile` and `--column` post `sketch/columns`, the one heavy read here (it builds the board), and print the
 ground's surface along a line, or the whole column at a position as its runs with the layer that drew each.
