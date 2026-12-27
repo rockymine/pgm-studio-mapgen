@@ -53,6 +53,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 - **A paint rule is a material, an `outline` and `masks`.** The rules are `paint` in the layout document and in the
   refinement.
+- **A rule with a `biome` gives its columns that biome, with a material or without one.** It takes the form of the
+  map's `biome`, and the other columns keep the map's. A rule on a house or a hall takes none.
 - **The `outline` says on which ground a rule lays**: a `rectangle`, a `polygon`, an `ellipse` or a `polyline` with a
   `radius`, or `{"of": id}` for that of a modifier or a place. Without one it lays on all ground whose shape states no
   material.
