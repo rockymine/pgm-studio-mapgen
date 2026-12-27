@@ -44,8 +44,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
   is missing.
 - **A path keeps 3 blocks off a recipe.** Painted ground without the label `path` passes it without the recipe being
-  declined. `routeStandoff` stated on a recipe changes nothing: the
-  road's 3 blocks still hold.
+  declined.
 - A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
