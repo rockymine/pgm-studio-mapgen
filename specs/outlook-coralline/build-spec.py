@@ -196,7 +196,7 @@ def planted():
     return out
 
 
-props = FIXED + planted()
+props = [recipe("howdah", 0, 0, height={"at": 64}, mirrors=False), *FIXED, *planted()]                                        # those who watch stand in the howdah
 
 
 # ---------------------------------------------------------------- what swims
@@ -265,7 +265,7 @@ intent = {
                "house": {"wings": [{"corners": [[-37, 107], [-24, 120]]}], "style": None, "chests": [[1, 12], [12, 12]]}}],
     "structures": {"walls": [{"id": "wall-red", "points": [[-38, 91], [-22, 91]]}]},
     "build": {"maxHeight": 36, "areas": [box(-36, -16, 36, 16), box(6, 84, 24, 97), box(-22, 84, -6, 97)]},
-    "observer": {"point": {"x": 0, "y": 63, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 63, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 63, "z": 3}, "facing": "north"}]},
+    "observer": {"point": {"x": 0, "y": 64, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 65, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 65, "z": 3}, "facing": "north"}]},
 }
 refinement = {
     "themes": THEMES, "mapTheme": "bed", "biome": {"kind": "solid", "id": 21}, "modifiers": [], "paint": paint,

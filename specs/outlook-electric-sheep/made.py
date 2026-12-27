@@ -403,7 +403,44 @@ def paddock():
     return recipe("object", fence=out, trough=trough)
 
 
+def dream():
+    """The bed of those who watch, on a cloud: its blanket, y 0, wears both teams' colours, and a lamb sleeps beside the pillow."""
+    bank, bed, sleeper = {}, {}, {}
+    for a, c, reach, high in ((0, 0, 11.5, 1), (-9, 6, 6.5, .8), (9, -5, 7, .9), (8, 7, 6, .7), (-9, -7, 5.5, .8), (0, 10, 7, .9), (1, -11, 5.5, .7)):
+        for x in range(-18, 19):
+            for z in range(-18, 19):
+                for y in range(-7, 1):
+                    if ((x + .5 - a) / reach) ** 2 + ((z + .5 - c) / reach) ** 2 + ((y + 3) / (3.4 * high if y > -3 else 3.2 * high)) ** 2 <= 1:
+                        bank[x, y - 1, z] = WOOL if y > -3 else QUARTZ
+    for x in range(-6, 6):
+        for z in range(-10, 11):
+            edge = x in (-6, 5)
+            bed[x, -2, z] = DARK_OAK
+            bed[x, -1, z] = DARK_OAK if edge else WOOL
+            if edge or z == -10:
+                continue
+            if z > 5:
+                bed[x, 0, z] = WOOL
+                if 6 < z < 10 and x not in (-5, 4) and x not in (-1, 0):
+                    bed[x, 1, z] = QUARTZ if z == 9 else WOOL                           # two pillows
+            else:
+                patch = ((x + 5) // 2 + (z + 9) // 2) % 2
+                bed[x, 0, z] = (35, 4) if z > 3 else ((35, 14) if x < 0 else (35, 11)) if patch else ((35, 1) if x < 0 else (35, 3))
+    for x in range(-6, 6):
+        for y in range(-2, 6 if abs(x + .5) < 3 else 5 if abs(x + .5) < 5 else 6):
+            bed[x, y, 10] = SPRUCE if 0 < y < 4 and abs(x + .5) < 5 else DARK_OAK
+        bed[x, 0, -10] = DARK_OAK
+    for x in (-6, 5):
+        bed.update({(x, 1, -10): DARK_OAK, (x, 2, -10): (169, 0), (x, 6, 10): (169, 0)})
+    for x, y, z in ((8, 0, 6), (8, 0, 7), (8, 0, 8), (8, 0, 9), (9, 0, 6), (9, 0, 7), (9, 0, 8), (9, 0, 9), (10, 0, 6), (10, 0, 7), (10, 0, 8), (10, 0, 9),
+                    (8, 1, 7), (9, 1, 6), (9, 1, 7), (9, 1, 8), (9, 1, 9), (10, 1, 7), (10, 1, 8), (8, 1, 8), (9, 2, 7), (9, 2, 8)):
+        sleeper[x, y, z] = WOOL
+    sleeper.update({(8, 0, 5): FACE, (9, 0, 5): FACE, (10, 0, 5): FACE, (9, 0, 4): FACE, (9, 1, 5): FACE, (8, 1, 5): ORANGE, (10, 1, 5): ORANGE})
+    sleeper.update({(x, y, z): WOOL for x in (8, 9, 10) for z in range(4, 10) for y in (-1, -2)})
+    return recipe("object", bank=shell(bank), bed=bed, sleeper=sleeper)
+
+
 JUMP = ((-66, -22, 34), (-34, 5, 24), (0, 14, 0), (34, 5, -24), (66, -22, -34))          # how far along, how high and how steep each of a file of five hangs
-ALL = {"sheep": sheep(), "lamb": lamb(), "shorn-lamb": lamb(True), "barn": barn(), "workshop": workshop(), "windmill": windmill(), "shears": shears(), "pylon": pylon(), "bales": bales(), "paddock": paddock(), "moon": moon(),
+ALL = {"dream": dream(), "sheep": sheep(), "lamb": lamb(), "shorn-lamb": lamb(True), "barn": barn(), "workshop": workshop(), "windmill": windmill(), "shears": shears(), "pylon": pylon(), "bales": bales(), "paddock": paddock(), "moon": moon(),
        **{f"leaper-{side}-{n}": leaper(yaw, pitch) for side, yaw in (("a", 90), ("b", 0)) for n, (_, _, pitch) in enumerate(JUMP)}, "hurdle-a": hurdle(0), "hurdle-b": hurdle(90),
        **{f"cloud-{n}": cloud(n + 3, long) for n, long in enumerate((12, 17, 22, 28))}}

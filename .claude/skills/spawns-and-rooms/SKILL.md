@@ -62,6 +62,9 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - Draw the floor whole: the pad takes the place of the four blocks it lies on.
 - Take one of two ways. On an island players reach, lay only the pad and the holders on its ground. Otherwise build a
   structure of its own above or beside the map; out of reach it need not match its image.
+- **The observer's place belongs to the map.** It is the first thing a player sees, so give it the map's own rock, trees and theme,
+  and one thing that is only there. A bare pad on a hilltop or in the air is unfinished.
+- **Leave 5 blocks round the pad level and clear, and put what is tall at the back.** The view toward the map then stays open.
 - On ground players reach, `observer floats` reports it and the ground still matches its image. Over the board a stand
   needs two holders or more.
 - A door's `edge` is `north`, `south`, `west` or `east`.
