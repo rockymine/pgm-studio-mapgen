@@ -19,6 +19,10 @@ no order inside it. The board's order is the studio's own.
 
 **The last card names who directed the map and which model built it.** The head is the player's own skin, read from Mojang.
 
+**A small orange figure hammers in the corner while something is built, and jumps once an object stands.** `mascot.py` draws
+it from the block characters Claude Code shows at its start. `claude.png` is the logo on the first card, from the
+package `simple-icons`.
+
 ## Making one
 
 ```

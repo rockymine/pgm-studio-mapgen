@@ -30,6 +30,7 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "film", "goal-walk"))
 import goalwalk as walk  # noqa: E402
+import mascot  # noqa: E402
 
 walk.W, walk.H, walk.FPS = W, H, FPS = 1920, 1080, 24
 FOV = 55                                    # degrees across the picture
@@ -85,8 +86,28 @@ def words(image, title, line="", ink=DARK, soft=SOFT):
     return draw
 
 
+def claude(size):
+    return Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "claude.png")).resize((size, size), Image.LANCZOS)
+
+
+def on_title(layer, title, middle, frame, does):
+    """The mascot standing on the last letters of a title."""
+    draw, face = ImageDraw.Draw(layer), walk.font(150, "Black")
+    left, top, right, _ = draw.textbbox((W / 2, middle), title, font=face, anchor="mm")
+    mascot.sit(layer, frame, does, min(W - 40, right + (10 if does == "hammer" else 60)), top, 5)
+
+
+def first_card(image, title, lines, share, frame):
+    shown = card(image, title, lines, share)
+    layer = shown.copy()
+    logo = claude(190)
+    layer.paste(logo, ((W - 190) // 2, 170), logo)
+    on_title(layer, title, H / 2 - 70, frame, "hammer")
+    return Image.blend(shown, layer, share)
+
+
 def card(image, title, lines, share, dark=0.58):
-    """The words of a title or an end over a darkened picture; share is how far they have come in."""
+    """The words of a title over a darkened picture; share is how far they have come in."""
     shade = Image.blend(image, Image.new("RGB", image.size, (12, 16, 26)), dark * share)
     layer = shade.copy()
     draw = ImageDraw.Draw(layer)
@@ -162,11 +183,11 @@ def credits(video, folder, player, model):
     if player:
         skin = skin_of(player, folder)
         rows.append((head_of(skin, 210) if skin else None, "Directed by", player))
-    rows.append((mark(140), "Built by", model))
+    rows.append((claude(170), "Built by", model))
     return rows
 
 
-def last_card(image, end, rows, share):
+def last_card(image, end, rows, share, frame=0):
     shown = card(image, "", [], share, 0.74)
     layer = shown.copy()
     draw = ImageDraw.Draw(layer)
@@ -181,7 +202,11 @@ def last_card(image, end, rows, share):
         draw.text((x + 200, 640), did, font=small, fill=(190, 200, 218), anchor="lm")
         draw.text((x + 200, 700), who, font=large, fill=(255, 255, 255), anchor="lm")
         x += width + 140
-    draw.text((W / 2, 930), end.get("foot", "Made in pgm-studio"), font=walk.font(32, "Medium"), fill=(190, 200, 218), anchor="mm")
+    foot, sign, face = end.get("foot", "Claude by Anthropic   ·   Made in pgm-studio"), mark(56), walk.font(32, "Medium")
+    x = (W - draw.textlength(foot, font=face) - 76) / 2
+    layer.paste(sign, (round(x), 902), sign)
+    draw.text((x + 76, 930), foot, font=face, fill=(190, 200, 218), anchor="lm")
+    on_title(layer, end["title"], 300, frame, "cheer")
     return Image.blend(shown, layer, share)
 
 
@@ -240,6 +265,7 @@ def object_frames(emit, spec, style, work, draft):
         name = spec.get("parts", {}).get(part, "") if spec.get("order") == "parts" and laid < len(rows) else ""
         draw = words(picture, spec["title"], name or spec.get("line", ""), (255, 255, 255), (232, 238, 248))
         draw.text((W - 64, 60), f"{laid} / {len(rows)}", font=walk.font(44, "Bold"), fill=(255, 255, 255), anchor="ra")
+        mascot.sit(picture, n, "hammer" if laid < len(rows) else "cheer", W - 56, H - 48, 7)
         emit(picture)
 
 
@@ -362,6 +388,7 @@ def board_frames(emit, video, board):
                 share = 1 if k < chapters.index(chapter) else (n + (frame + 1) / max(1, frames)) / of if other is chapter else 0
                 if share:
                     draw.rectangle([x, H - 40, x + wide * share, H - 32], fill=(222, 140, 20))
+            mascot.sit(shown, emit.frames, "hammer", W - 56, H - 62, 7)
             emit(shown)
         before = now
 
@@ -517,7 +544,7 @@ def main():
     first = flown[0]()
     seconds = round(video["title"]["seconds"] * FPS)
     for n in range(seconds):
-        reel(card(first, video["title"]["title"], video["title"]["lines"], min(1.0, (n + 1) / 14)))
+        reel(first_card(first, video["title"]["title"], video["title"]["lines"], min(1.0, (n + 1) / 14), n))
     starts["objects"] = reel.frames / FPS
     for spec in video["objects"]:
         print("==", spec["recipe"], flush=True)
@@ -531,7 +558,7 @@ def main():
     rows = credits(video, out, stated("--by", video.get("by")), stated("--model", "Claude"))
     for n, picture in enumerate(ahead(flown)):
         left = count - n
-        reel(last_card(picture, video["end"], rows, min(1.0, (closing - left) / 20)) if left < closing else picture)
+        reel(last_card(picture, video["end"], rows, min(1.0, (closing - left) / 20), n) if left < closing else picture)
     reel.close()
     length, target = reel.frames / FPS, os.path.join(out, name + ".mp4")
     if music:
