@@ -104,7 +104,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **The parts under and over them** are `foundation`, `footing`, `floor`, `border`, `inlay`, `wayUp`, `roof` and `verge`,
   the edge of the roof. A porch has `canopy`, `canopyVerge`, `porchPost` and `rail`.
 - **Moss on the lowest courses of the walls** is `{"kind": "blocks", "of": "mill", "parts": ["wall"]}` with
-  `{"kind": "height", "to": 9}` and a mossy material, `to` set two courses over the floor.
+  `{"kind": "height", "to": 2}` and a mossy material, `to` counted from the floor of the house.
 - **A yard of gravel round a house** is `{"kind": "blocks", "of": "mill", "side": "around", "within": 3}` with
   `{"kind": "depth", "to": 1}`.
 - **Sand that leaves the yard out** states the yard's `around` mask with `"not": true`, plus `depth` 1.
