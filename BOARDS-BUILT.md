@@ -1277,6 +1277,7 @@ Its report is `reports/outlook-foursuns.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-foursuns` | tdm | Claude | four teams, quarter turned, about 170 by 170. A hollow step pyramid in a jungle city: kills and ball courts give gold nuggets, and one pit under the pyramid turns them into points. |
+
 ## Interloper
 
 Its report is `reports/outlook-interloper.md`.
@@ -1284,6 +1285,7 @@ Its report is `reports/outlook-interloper.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-interloper` | dtcm | Claude | two teams, half turned, two cores each. Each side is one long leaning asteroid with a landing craft, a drill and a dish on it, stepping rocks between them, and stations, rocks and a ringed planet drifting round. |
+
 ## Coralline
 
 Its report is `reports/outlook-coralline.md`.
