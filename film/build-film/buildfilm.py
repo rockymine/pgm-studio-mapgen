@@ -36,7 +36,7 @@ from written import WIDE as SIDE, Column, Written  # noqa: E402
 
 walk.W, walk.H, walk.FPS = W, H, FPS = 1920, 1080, 24
 FOV = 55                                    # degrees across the picture
-BENCH, BENCH_TOP = 26, 4                    # half the bench's side, and the course an object stands on
+BENCH, BENCH_TOP = 26, 4                    # half the bench's least side, and the course an object stands on
 MARGIN, FOOT = 30, 26                       # the edge and the foot line of a picture of the record
 PAPER, DARK, SOFT = (247, 247, 244), (38, 42, 50), (120, 122, 126)
 HOLD, LEAD, REVEAL = 36, 30, 3               # frames a text stays, a chapter waits, and lines a frame adds
@@ -225,11 +225,13 @@ def in_order(style, order):
 
 
 def bench(style, laid, lift=0):
+    """The laid blocks on a square of ground that reaches two blocks past the whole object, since one that hangs over the edge is declined."""
+    half = max(BENCH, *(abs(block[axis]) + 3 for part in style["parts"] for block in part["blocks"] for axis in (0, 2)))
     parts = {}
     for name, block in laid:
         parts.setdefault(name, []).append(block)
-    ground = {"id": "bench", "type": "rectangle", "operation": "add", "min_x": -BENCH, "max_x": BENCH,
-              "min_z": -BENCH, "max_z": BENCH, "floor": 0, "height": BENCH_TOP}
+    ground = {"id": "bench", "type": "rectangle", "operation": "add", "min_x": -half, "max_x": half,
+              "min_z": -half, "max_z": half, "floor": 0, "height": BENCH_TOP}
     sketch = {"layers": [{"id": "bench", "name": "Bench", "base_y": 0, "layout": {"shapes": [ground]}}]}
     if parts:
         made = dict(style, label="object", parts=[{"name": name, "blocks": blocks} for name, blocks in parts.items()])
@@ -252,6 +254,10 @@ def object_frames(emit, spec, style, work, draft):
     yaw, turn = spec.get("yaw", 110), spec.get("turn", 50)
     folder = os.path.join(work, "object-" + spec["recipe"])
     os.makedirs(folder, exist_ok=True)
+
+    status, said, _ = walk.drive._exchange("POST", "/preview?format=text", json.dumps(bench(style, rows, lift)).encode())
+    if status >= 300 or b"object:made" not in said.split(b"complaints")[0]:
+        raise SystemExit(f"{spec['recipe']} does not stand on its bench: {status} {said.decode()[:500]}")
 
     def job(n):
         n -= n % draft
