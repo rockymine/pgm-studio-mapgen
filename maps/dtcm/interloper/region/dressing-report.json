@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"DR-CUT","message":"object \u0027crystal-e\u0027 has 21 of its 42 blocks inside something already standing, at least 50 percent, first stopped at (7, 37, 2), with 21 blocks in the world","subjects":["crystal-e"],"name":"prop cut off","group":"pieces","stage":"populate"}]}
