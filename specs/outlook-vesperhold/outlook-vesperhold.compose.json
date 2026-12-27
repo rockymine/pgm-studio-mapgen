@@ -1,0 +1,357 @@
+{
+ "descriptor": {
+  "players": 16,
+  "teams": 2,
+  "symmetry": "rot_180",
+  "cell": 4,
+  "seed": 27,
+  "composerVersion": "line-ends-1",
+  "schema": 1
+ },
+ "shapes": [
+  {
+   "id": "frontline-9",
+   "operation": "add",
+   "vertices": [
+    [
+     -24,
+     16
+    ],
+    [
+     -12,
+     16
+    ],
+    [
+     -12,
+     24
+    ],
+    [
+     4,
+     24
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     -24,
+     40
+    ]
+   ],
+   "height": 9
+  },
+  {
+   "id": "hub-9",
+   "operation": "add",
+   "vertices": [
+    [
+     -24,
+     40
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     24,
+     88
+    ],
+    [
+     -24,
+     88
+    ]
+   ],
+   "height": 9
+  },
+  {
+   "id": "spawn-9",
+   "operation": "add",
+   "vertices": [
+    [
+     -20,
+     88
+    ],
+    [
+     -4,
+     88
+    ],
+    [
+     -4,
+     104
+    ],
+    [
+     -20,
+     104
+    ]
+   ],
+   "height": 9
+  },
+  {
+   "id": "wool-a-9",
+   "operation": "add",
+   "vertices": [
+    [
+     -48,
+     44
+    ],
+    [
+     -24,
+     44
+    ],
+    [
+     -24,
+     56
+    ],
+    [
+     -36,
+     56
+    ],
+    [
+     -36,
+     64
+    ],
+    [
+     -48,
+     64
+    ]
+   ],
+   "height": 9
+  },
+  {
+   "id": "wool-b-9",
+   "operation": "add",
+   "vertices": [
+    [
+     24,
+     56
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     48,
+     84
+    ],
+    [
+     36,
+     84
+    ],
+    [
+     36,
+     68
+    ],
+    [
+     24,
+     68
+    ]
+   ],
+   "height": 9
+  },
+  {
+   "id": "mid-stone-0-9",
+   "operation": "add",
+   "vertices": [
+    [
+     8,
+     -4
+    ],
+    [
+     20,
+     -4
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "height": 9
+  },
+  {
+   "id": "void-1-cut",
+   "operation": "subtract",
+   "vertices": [
+    [
+     -8,
+     56
+    ],
+    [
+     8,
+     56
+    ],
+    [
+     8,
+     72
+    ],
+    [
+     -8,
+     72
+    ]
+   ]
+  },
+  {
+   "id": "spawn-red",
+   "operation": "add",
+   "height": 9
+  },
+  {
+   "id": "spawn-red-building",
+   "operation": "add"
+  },
+  {
+   "id": "spawn-blue",
+   "operation": "add",
+   "height": 9
+  },
+  {
+   "id": "spawn-blue-building",
+   "operation": "add"
+  },
+  {
+   "id": "wool-red-red",
+   "operation": "add",
+   "height": 9
+  },
+  {
+   "id": "wool-red-red-building",
+   "operation": "add"
+  },
+  {
+   "id": "wool-red-orange",
+   "operation": "add",
+   "height": 9
+  },
+  {
+   "id": "wool-red-orange-building",
+   "operation": "add"
+  },
+  {
+   "id": "wool-blue-blue",
+   "operation": "add",
+   "height": 9
+  },
+  {
+   "id": "wool-blue-blue-building",
+   "operation": "add"
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "operation": "add",
+   "height": 9
+  },
+  {
+   "id": "wool-blue-light_blue-building",
+   "operation": "add"
+  }
+ ],
+ "walls": [
+  {
+   "points": [
+    [
+     -28,
+     44
+    ],
+    [
+     -28,
+     56
+    ]
+   ],
+   "topY": 11,
+   "id": "wall-1"
+  },
+  {
+   "points": [
+    [
+     28,
+     -44
+    ],
+    [
+     28,
+     -56
+    ]
+   ],
+   "topY": 11,
+   "id": "wall-2"
+  },
+  {
+   "points": [
+    [
+     32,
+     56
+    ],
+    [
+     32,
+     68
+    ]
+   ],
+   "topY": 11,
+   "id": "wall-3"
+  },
+  {
+   "points": [
+    [
+     -32,
+     -56
+    ],
+    [
+     -32,
+     -68
+    ]
+   ],
+   "topY": 11,
+   "id": "wall-4"
+  }
+ ],
+ "wools": [
+  {
+   "id": "wool-red-red",
+   "owner": "red",
+   "color": "red"
+  },
+  {
+   "id": "wool-red-orange",
+   "owner": "red",
+   "color": "orange"
+  },
+  {
+   "id": "wool-blue-blue",
+   "owner": "blue",
+   "color": "blue"
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "owner": "blue",
+   "color": "light_blue"
+  }
+ ],
+ "build": [
+  [
+   -24,
+   -16
+  ],
+  [
+   24,
+   -16
+  ],
+  [
+   24,
+   16
+  ],
+  [
+   -24,
+   16
+  ]
+ ]
+}
