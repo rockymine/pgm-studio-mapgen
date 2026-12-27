@@ -100,15 +100,23 @@
         <point id="blue-spawn-point">-0.5,27,107.5</point>
         <point id="red-spawn-point">0.5,27,-107.5</point>
         <point id="observer-spawn">82,45,0</point>
+        <point id="hidden-gold-1-drop">-17.5,41,152.5</point>
+        <point id="hidden-gold-0-drop">17.5,41,-152.5</point>
+        <cylinder id="hidden-gold-1-reach" base="-17.5,41,152.5" radius="5" height="3"/>
+        <cylinder id="hidden-gold-0-reach" base="17.5,41,-152.5" radius="5" height="3"/>
         <rectangle id="blue-spawn" min="-12,96" max="7,115"/>
         <rectangle id="red-spawn" min="-7,-115" max="12,-96"/>
-        <cuboid id="west-monument-region" min="-26,23,-45" max="-25,26,-44"/>
+        <cuboid id="west-monument-region" min="-47,39,-62" max="-46,42,-61"/>
         <cuboid id="east-monument-region" min="28,28,-45" max="29,31,-44"/>
-        <cuboid id="east-monument-2-region" min="25,23,44" max="26,26,45"/>
+        <cuboid id="east-monument-2-region" min="46,39,61" max="47,42,62"/>
         <cuboid id="west-monument-2-region" min="-29,28,44" max="-28,31,45"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
+        </union>
+        <union id="spawner-protection">
+            <cuboid id="hidden-gold-0-keep" min="15,39,-155" max="20,43,-150"/>
+            <cuboid id="hidden-gold-1-keep" min="-20,39,150" max="-15,43,155"/>
         </union>
         <union id="iron-cubes">
             <rectangle id="iron-cube-0" min="7,-102" max="10,-99"/>
@@ -119,9 +127,18 @@
         </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawner-protection" message="You may not build or break around a spawner!"/>
         <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
         <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
     </regions>
+    <spawners>
+        <spawner spawn-region="hidden-gold-0-drop" player-region="hidden-gold-0-reach" delay="45s" max-entities="2">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="hidden-gold-1-drop" player-region="hidden-gold-1-reach" delay="45s" max-entities="2">
+            <item material="golden apple"/>
+        </spawner>
+    </spawners>
     <renewables>
         <renewable region="iron-cubes" renew-filter="only-iron" replace-filter="only-air" avoid-players="2"/>
     </renewables>
@@ -177,5 +194,5 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>56</maxbuildheight>
+    <maxbuildheight>55</maxbuildheight>
 </map>

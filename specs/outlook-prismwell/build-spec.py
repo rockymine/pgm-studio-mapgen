@@ -37,19 +37,11 @@ ground = [
     slab("court", 34, 58, -58, -34, COURT),
     slab("porch", -14, 14, -58, -54, SPAWN - 1),
     slab("home", -16, 16, -86, -58, SPAWN),
-    # what a player stands behind, each in the middle of its rectangle of the floor
-    slab("spawn-wall", -8, 8, -60, -58, SPAWN + 3, 4, "dark"),
-    slab("baffle", -7, 7, -49, -47, WALK + 3, 4, "dark"),
-    slab("walk-block-a", -25, -23, -50, -46, WALK + 2, 3, "dark"), slab("walk-block-b", 23, 25, -50, -46, WALK + 2, 3, "dark"),
-    slab("plate-block", -17, -11, -27, -25, PLATE + 2, 3, "dark"),
     slab("court-wall-north", 34, 60, -60, -58, COURT + 3, 6, "dark"), slab("court-wall-east", 58, 60, -58, -34, COURT + 3, 6, "dark"),
-    *[slab(f"court-block-{n}", 46 + x, 48 + x, -46 + z, -44 + z, COURT + 2, 3, "dark") for n, (x, z) in enumerate(((-9, -9), (7, -9), (-9, 7), (7, 7)))],
 ]
-# let into the well: under each board a pier that keeps the height of the second ring, and blocks to hide behind
+# let into the well: under each board a pier that keeps the height of the second ring
 inset = [
     slab("pier", -3, 3, -19, -8, 38, 5, "pier"),
-    slab("ring-block-a", -11, -9, -15, -13, 39, 3, "dark"), slab("ring-block-b", 9, 11, -15, -13, 39, 3, "dark"),
-    slab("bottom-block", -7, -5, -7, -5, BOTTOM + 2, 3, "dark"),
     # square posts under the gallery, their outer face flush with it
     *[slab(f"post-{n}", x, x + 2, -20, -18, GALLERY - 1, GALLERY - 39, theme="way") for n, x in enumerate((-20, -7, 5))],
 ]
@@ -60,6 +52,34 @@ gallery = [
     slab("board", -2, 2, -16, -5, GALLERY, theme="way"),
     slab("perch", -3, 0, -3, 0, GALLERY, 2, "way"),                                    # hangs over the middle, two blocks from every board
 ]
+
+
+def corner(name, x, z, sx, sz, near, far, top):
+    """Two walls in an L that hold one corner of a square round (x, z): `near` and `far` say where an arm ends and where the walls stand."""
+    def across(middle, sign, a, b):
+        return tuple(sorted((middle + sign * a, middle + sign * b)))
+    yield (f"{name}-a", *across(x, sx, near, far), *across(z, sz, far - 1, far), top)
+    yield (f"{name}-b", *across(x, sx, far - 1, far), *across(z, sz, near, far - 1), top)
+
+
+# What a player stands behind: three high, the middle course grey glass between solid ends, to look through and not to shoot through.
+# Name, rectangle, top course of the floor. The first hold the four corners round a point, two blocks from it.
+COVERS = [
+    *[arm for n, (sx, sz) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))) for arm in corner(f"court-{n}", 46, -46, sx, sz, 2, 6, COURT)],
+    *corner("well", 0, 0, -1, -1, 3, 7, BOTTOM),
+    ("ring-a", -12, -8, -15, -14, 37), ("ring-b", 8, 12, -15, -14, 37),
+    ("spawn-wall", -8, 8, -60, -58, SPAWN), ("baffle", -7, 7, -49, -47, WALK), ("plate", -17, -11, -27, -25, PLATE),
+    ("walk-a", -25, -23, -51, -45, WALK), ("walk-b", 23, 25, -51, -45, WALK),
+]
+cover_foot, cover_glass, cover_top = [], [], []
+for name, x0, x1, z0, z1, floor in COVERS:
+    cover_foot.append(slab(f"{name}-foot", x0, x1, z0, z1, floor + 1, 1, "dark"))
+    cover_top.append(slab(f"{name}-top", x0, x1, z0, z1, floor + 3, 1, "dark"))
+    if x1 - x0 >= z1 - z0:
+        parts = (("end-a", x0, x0 + 1, z0, z1, "dark"), ("glass", x0 + 1, x1 - 1, z0, z1, "glass"), ("end-b", x1 - 1, x1, z0, z1, "dark"))
+    else:
+        parts = (("end-a", x0, x1, z0, z0 + 1, "dark"), ("glass", x0, x1, z0 + 1, z1 - 1, "glass"), ("end-b", x0, x1, z1 - 1, z1, "dark"))
+    cover_glass += [slab(f"{name}-{part}", *box, floor + 2, 1, theme) for part, *box, theme in parts]
 
 
 # the team's own colour: a frame let into its deck and four pylons, a thing so that every quarter wears its own
@@ -86,8 +106,9 @@ def layer(name, shapes, **rest):
         {"id": f"{name}-arm", "name": "One arm", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}
 
 
-layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("inset", inset), layer("hops", hops), layer("colours", colours, thing="colours"), layer("pylons", pylons, thing="pylons"), layer("panes", panes, thing="pylons")],
-          "things": [{"id": "colours", "kind": "object"}, {"id": "pylons", "kind": "object"}]}
+layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("inset", inset), layer("hops", hops), layer("colours", colours, thing="colours"), layer("pylons", pylons, thing="pylons"), layer("panes", panes, thing="pylons"),
+                     layer("cover-foot", cover_foot, thing="covers"), layer("cover-glass", cover_glass, thing="covers"), layer("cover-top", cover_top, thing="covers")],
+          "things": [{"id": "colours", "kind": "object"}, {"id": "pylons", "kind": "object"}, {"id": "covers", "kind": "object"}]}
 
 
 # ---------------------------------------------------------------- its colours
@@ -103,6 +124,7 @@ def bands(axis, *rows):
 QUARTZ, DIORITE, BLACK, GREY = solid(155), solid(1, 4), solid(159, 15), solid(159, 9)
 TINT = {"kind": "teamTint", "blockId": 159, "neutral": GREY}
 PANE = {"kind": "teamTint", "blockId": 160, "neutral": solid(160, 9)}
+GLASS = solid(95, 7)
 SUNSET = {39: solid(159, 1), 38: solid(172), 37: solid(159, 6), 36: solid(159, 2), 35: solid(159, 10), 34: BLACK}     # no team's colour
 UNDER = bands("depth", (QUARTZ, 2), (GREY, 1), (BLACK, 60))
 WAY = solid(168, 2)                                                                   # every way up, one block
@@ -111,6 +133,7 @@ THEMES = {
     "white": {"surface": {"material": QUARTZ, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}},
     "team": {"surface": {"material": TINT, "depth": 1}, "wall": TINT, "fill": TINT, "rim": {"enabled": False}},
     "pane": {part: {"material": PANE, "depth": 1} if part == "surface" else PANE for part in ("surface", "wall", "fill")} | {"rim": {"enabled": False}},
+    "glass": {"surface": {"material": GLASS, "depth": 1}, "wall": GLASS, "fill": GLASS, "rim": {"enabled": False}},
     "pier": {"surface": {"material": QUARTZ, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
     "hop": {"surface": {"material": WAY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
     "dark": {"surface": {"material": GREY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},

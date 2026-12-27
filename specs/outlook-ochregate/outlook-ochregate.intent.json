@@ -86,9 +86,9 @@
    "style": "pillar-3",
    "materials": "obsidian",
    "anchor": {
-    "x": -26,
-    "y": 19,
-    "z": -45
+    "x": -47,
+    "y": 35,
+    "z": -62
    },
    "height": {
     "over": 4
@@ -133,6 +133,42 @@
    }
   ]
  },
+ "spawners": [
+  {
+   "id": "hidden-gold-0",
+   "at": {
+    "x": 17.5,
+    "y": 41,
+    "z": -152.5
+   },
+   "pad": "gold block",
+   "delay": "45s",
+   "maxEntities": 2,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  },
+  {
+   "id": "hidden-gold-1",
+   "at": {
+    "x": -17.5,
+    "y": 41,
+    "z": 152.5
+   },
+   "pad": "gold block",
+   "delay": "45s",
+   "maxEntities": 2,
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  }
+ ],
  "observer": {
   "point": {
    "x": 82,

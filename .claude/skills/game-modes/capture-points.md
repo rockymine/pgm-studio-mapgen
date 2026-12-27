@@ -10,6 +10,8 @@ held point turns neutral before it turns to the other team.
 - **Keep the ground round a point about level with it.** A raised point gives its holder the height, and with no other
   way up the game is over. Raise or lower it about 2 blocks at most, with clear stairs.
 - **Make height do something**: a bridge to drop from onto the point, ways in from different sides.
+- **Cover for the holders stands close to the point**, about two blocks off its pad, as corners with gaps between them. Three high with
+  a course of glass in the middle, a player looks through it and is not shot through it.
 - **Put cover and barricades round it**, so attackers push from one to the next, maybe to a high place to drop from.
 - **Direct the rotation between points**, not across flat ground. A tunnel may lead from a lowered point to the next,
   and need not run straight.

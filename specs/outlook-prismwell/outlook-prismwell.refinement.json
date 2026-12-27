@@ -172,6 +172,29 @@
     "enabled": false
    }
   },
+  "glass": {
+   "surface": {
+    "material": {
+     "kind": "solid",
+     "id": 95,
+     "data": 7
+    },
+    "depth": 1
+   },
+   "wall": {
+    "kind": "solid",
+    "id": 95,
+    "data": 7
+   },
+   "fill": {
+    "kind": "solid",
+    "id": 95,
+    "data": 7
+   },
+   "rim": {
+    "enabled": false
+   }
+  },
   "pier": {
    "surface": {
     "material": {

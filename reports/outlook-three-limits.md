@@ -51,6 +51,7 @@ thrown away. Its folders are gone from the repository.
 | 10 | a `spawners` entry in the intent of a map with four sides | one spawner, so one court of four mints. The same entry in the refinement is copied to every side. Nothing says so | one spawner off the middle, `rot_90` |
 | 11 | a paint rule whose outline covers a block with a theme of its own | the rule paints the block's top, and no finding names the theme that lost it | a wall of `dark` on a floor with a `paint` rectangle |
 | 12 | 40 blocks of rock laid behind a spawn as scenery | `goal behind front` fails, since the share is counted over all the team's land, scenery included | any board with land behind its spawn |
+| 13 | a `shaft` with a `ladder` down into the middle of a `chamber` | the ladder ends where the rock ends, six blocks over the floor, and no finding names it. `walk` shows it by going round outside | a chamber 6 high with a shaft at its middle |
 
 ## Missing
 
@@ -87,6 +88,13 @@ thrown away. Its folders are gone from the repository.
   at each spawn takes them.
 - Under each board a level pier is let into the well. Pylons stand behind the spawns too, with glass panes between them and a wall in front.
 
+## What the third look changed
+
+- Ochregate's rope bridge is gone from the town and hangs between the two rocks beside the window. A goat path climbs to the window.
+- Behind the window a passage leads to a ladder up to the bridge, and another sinks to a hidden hall with old bones and a golden apple.
+- The west monument stands on the moor road before the farm, on a square of its own. The old square below stays empty.
+- Prismwell's cover stands round each point as four corners, two blocks from the pad. All cover is three high with a course of grey glass.
+
 ## What I got wrong
 
 - **Five things at once in one place on Ochregate**: a stair under a bridge, a ramp through a house, a tunnel under another. Ways were
@@ -100,6 +108,8 @@ thrown away. Its folders are gone from the repository.
 
 ## Open questions of play
 
-- On Ochregate the enemy walks 2.2 times as far to a monument as its owner, where at least 3 is asked. The town is close together on
+- On Ochregate the enemy walks 2.7 times as far to the west monument as its owner and 2.2 times to the east one, where at least 3 is asked. The town is close together on
   purpose, and nobody has played it.
+- The two monuments of a side lie 82 blocks of walk apart one way and 118 the other, where at most 65 is asked, since the west one
+  moved up to the farm.
 - On Prismwell the well is shot at from every side. Whether it can be held at all wants a match.

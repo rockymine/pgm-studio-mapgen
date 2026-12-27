@@ -17,8 +17,9 @@ three cubes, each inside the next, carry the observers.
 - Four boards run from the gallery toward the middle. Between them hangs a perch, a jump of two blocks from each. It mints an emerald
   every six seconds, a court one every twenty.
 - A shop at each spawn sells golden apples, arrows, wood, pearls and better arms for emeralds.
-- Under each board a level pier is let into the well, a way round over the rings. Twelve blocks in the well give cover.
-- Each court is walled on its two outer sides and has a block to stand behind at each corner of its rings.
+- Under each board a level pier is let into the well, a way round over the rings.
+- Each court is walled on its two outer sides. Four corners of cover stand round every point, two blocks from the pad, with gaps between.
+- All cover is three high, and its middle course is grey glass: to look through, not to shoot through.
 - The spawn deck has pylons on three sides with glass panes between them, and a wall in front.
 
 ## Techniques

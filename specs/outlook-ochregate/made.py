@@ -80,7 +80,7 @@ def covered_bridge(half=16, climb=5):
     return recipe("bridge", roof=roof, floor=floor, frame=frame)
 
 
-def rope_bridge(half=41, climb=4, sag=3):
+def rope_bridge(half=19, climb=3, sag=3):
     """A plank walk on ropes from moor to moor, hung between two gates."""
     walk, rope, gate = {}, {}, {}
     level = []
@@ -385,6 +385,70 @@ def spawn_house():
     return recipe("house", **{name: {(x, y - 1, z): block for (x, y, z), block in blocks.items()} for name, blocks in parts.items()})
 
 
+def camp():
+    """A tent of cloth over poles, open toward +z, with a dead fire and a log before it."""
+    tent, fire = {}, {}
+    for z in range(-2, 2):
+        for x, y in ((-2, 0), (2, 0), (-2, 1), (2, 1), (-1, 2), (1, 2), (-1, 1), (1, 1), (0, 3), (0, 2)):
+            if (abs(x), y) in ((1, 1), (0, 2)) and z != -2:
+                continue
+            tent[x, y, z] = (35, 12) if z % 2 else (35, 0)
+    tent[-1, 0, -2] = tent[0, 0, -2] = tent[1, 0, -2] = tent[0, 1, -2] = (35, 12)
+    tent[-1, 0, -1] = (171, 14)
+    for x, z in ((0, 4), (1, 4), (-1, 4), (0, 3), (0, 5)):
+        fire[x, 0, z] = (173, 0) if (x, z) == (0, 4) else (44, 3)
+    for x in (2, 3):
+        fire[x, 0, 3] = (17, 5)
+    return recipe("object", tent=tent, fire=fire)
+
+
+def bones():
+    """The ribs of something large, half in the ground."""
+    ribs = {(0, 0, z): (155, 2) for z in range(-5, 7)}
+    for z in range(-4, 5, 2):
+        wide, tall = (3, 4) if abs(z) < 3 else (2, 3)
+        for side in (-1, 1):
+            for x in range(1, wide + 1):
+                ribs[side * x, 0, z] = (155, 2)
+            for y in range(1, tall):
+                ribs[side * wide, y, z] = (155, 2)
+            ribs[side * (wide - 1), tall - 1, z] = (155, 2)
+    for x in (-1, 0, 1):
+        for y in (0, 1):
+            for z in (7, 8):
+                ribs[x, y, z] = (155, 0)
+    ribs[-1, 1, 8] = ribs[1, 1, 8] = (173, 0)
+    return recipe("object", ribs=ribs)
+
+
+def lookout():
+    """A roof on four posts with a rail, at the far end of the rope bridge."""
+    posts, roof = {}, {}
+    for x in (-2, 2):
+        for z in (-2, 2):
+            for y in range(4):
+                posts[x, y, z] = LOG
+    for x in range(-1, 2):
+        posts[x, 0, -2] = FENCE
+    for z in range(-1, 2):
+        posts[2, 0, z] = FENCE
+    for step in range(3):
+        for x in range(-3 + step, 4 - step):
+            for z in range(-3 + step, 4 - step):
+                edge = {-3 + step: EAST, 3 - step: WEST}.get(x)
+                edge = {-3 + step: SOUTH, 3 - step: NORTH}.get(z, edge)
+                if edge is not None and step < 3:
+                    roof[x, 4 + step, z] = (TRIM, edge) if step % 2 == 0 else (TILE, edge)
+    for x in range(-2, 3):
+        for z in range(-2, 3):
+            roof[x, 4, z] = PLANK
+            if max(abs(x), abs(z)) < 2:
+                roof[x, 5, z] = PLANK
+    roof[0, 7, 0] = SLAB
+    roof[0, 6, 0] = LAMP
+    return recipe("object", posts=posts, roof=roof)
+
+
 def goods(kind):
     """What stands beside a house: crates and barrels, a pile of wood, or hay and a trough."""
     if kind == "crates":
@@ -411,5 +475,5 @@ HOUSES = {"house-spawn": spawn_house(), "house-jetty": town_house(jetty=True, ga
           "house-low": town_house(tall=1, lower=COBBLE), "house-farm": town_house(w=4, tall=1, chimney=-1),
           "house-mill": town_house(gable=True, lower=COBBLE), "house-store": town_house(gable=True, lower=COBBLE, chimney=-1, upper=PLASTER)}
 ALL = {"stone-bridge": stone_bridge(), "covered-bridge": covered_bridge(), "rope-bridge": rope_bridge(), "windmill": windmill(),
-       "wheel": water_wheel(), "crane": crane(), "boat": boat(), "crates": goods("crates"), "wood": goods("wood"), "hay": goods("hay"), "fence": fence(3), "fence-short": fence(2), "fence-lamp": fence(2, True),
+       "wheel": water_wheel(), "crane": crane(), "boat": boat(), "camp": camp(), "bones": bones(), "lookout": lookout(), "crates": goods("crates"), "wood": goods("wood"), "hay": goods("hay"), "fence": fence(3), "fence-short": fence(2), "fence-lamp": fence(2, True),
        **HOUSES, "stall-red": stall(14), "stall-blue": stall(11), "waterfall": waterfall()}
