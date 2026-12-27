@@ -41,9 +41,11 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
   `coast` floods a sea at a `level`.
 - A lake is a hollow with water in it: a `crater` modifier and a `basin` over it.
 - A water lane: `waterLanes` in the intent.
-- **State a bridge as a recipe labelled `object`; its piers may stand in the water or lava.** State the course
+- **State a bridge as a recipe labelled `bridge`; its piers may stand in the water or lava.** State the course
   its `y` 0 lies on (`"height": {"at": y}`), so the deck meets the banks, and draw the piers down to the bed or deeper:
   blocks under the bed are left out.
+- **A road runs through a bridge as one line and a player walks on its top.** It may lie at road level or higher,
+  and `path walked along` names a step of more than one block.
 - **A recipe over a fluid with no stated course stands on the bed**, a deck without piers too. Give it piers as long as the
   fluid is deep, or state `{"at": y}`.
 - Trees, houses and chests stay out of a fluid.
