@@ -42,6 +42,9 @@
 - **Cliff strata go in `wall`.** A `height` stack leaves anything under its `from` to the part below.
 - **Strata follow the ground** with `follow` (100) and `reach` (1 to 64, unstated 16): each bed rises and falls with
   the land. State the same stack as `fill` and as the steepest slope band, so every cut face shows one set of beds.
+- **Long beds are broken by paint rules on the faces.** Masks: `blocks` `air` `beside`, and a `not` on grass, dirt and coarse dirt.
+  One rule lays the same beds a few courses off in a `cell` of about 14, another one colour in a `noise` of about 11. Patches of two
+  or three blocks read as static.
 - **A fill or wall pattern states a `rise`**, 2 or 3 courses, or it stripes vertically.
 - **Beds that follow count from the ground, not from y 0.** The first band then lies at the mean height of the ground, and all
   below it is stone. State `"ending": "cycle"`, and the beds repeat downwards.

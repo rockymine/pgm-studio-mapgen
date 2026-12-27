@@ -50,6 +50,11 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **Crates, barrels and wood may lean on a house.** A `placement` line `prop back from house` with empty `masks`, `for` their ids,
   lifts the distance. Then read `prop stands whole` in the report, which names every block the ground took from a prop.
 - **A diagonal beam is stairs**, with stairs head down under them, and reads finer than a run of logs.
+- **Bones and other thin curves are stairs and slabs**, turned block by block: upright stairs on the way out, stairs head down on
+  the way back in. Take the plain quartz block with them, since the grooves of a quartz pillar show. Such blocks may touch by an edge
+  alone, and the complaints `piece held` and `piece meets by face` then stay.
+- **A light is a torch, never glowstone.** Hang it on a post or stand it on a fence or a cobblestone wall. A cave takes redstone torches,
+  which are darker.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
 
 ## Look before a map holds it

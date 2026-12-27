@@ -16,7 +16,7 @@ street from the west terrace up to the east one. A rope bridge hangs high behind
 - The attackers cross a void of about 28 blocks over a build zone and meet either the river mouth or a terrace street.
 - Behind each spawn stands a wall of buttes with a window in it. A goat path climbs to it from the moor road.
 - Behind the window one passage leads to a ladder up to the rope bridge, and one down to a hidden hall with a golden apple. The hall
-  has a second way out, beside the spawn.
+  has a second way out, over a swamp beside the spawn.
 
 ## Techniques
 
@@ -27,7 +27,8 @@ street from the west terrace up to the east one. A rope bridge hangs high behind
 
 - `town_house` in `made.py` draws every house: two storeys with shutters, sills, a chimney and furniture, as a jetty, a balcony or a hall.
 - A level yard under each house keeps the ground out of it.
-- The beds of the rock follow the land at 60 %.
+- The beds of the rock follow the land at 60 %. Paint rules on the faces break them with slipped cells and pockets of one colour.
+- The skeleton in the hall is quartz stairs and slabs. The swamp is a `crater`, three `pool` fluids and mud laid by paint rules.
 
 ## What went wrong
 

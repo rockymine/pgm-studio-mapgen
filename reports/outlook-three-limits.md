@@ -52,6 +52,7 @@ thrown away. Its folders are gone from the repository.
 | 11 | a paint rule whose outline covers a block with a theme of its own | the rule paints the block's top, and no finding names the theme that lost it | a wall of `dark` on a floor with a `paint` rectangle |
 | 12 | 40 blocks of rock laid behind a spawn as scenery | `goal behind front` fails, since the share is counted over all the team's land, scenery included | any board with land behind its spawn |
 | 13 | a `shaft` with a `ladder` down into the middle of a `chamber` | the ladder ends where the rock ends, six blocks over the floor, and no finding names it. `walk` shows it by going round outside | a chamber 6 high with a shaft at its middle |
+| 14 | a swamp in one hollow of a savanna board | no word for it. A `biome` is `solid`, `cell` or `noise` over the whole map, and takes no `outline` and no masks as a paint rule does | swampland inside one ellipse |
 
 ## Missing
 
@@ -95,8 +96,18 @@ thrown away. Its folders are gone from the repository.
 - The west monument stands on the moor road before the farm, on a square of its own. The old square below stays empty.
 - Prismwell's cover stands round each point as four corners, two blocks from the pad. All cover is three high with a course of grey glass.
 
+## What the fourth look changed
+
+- The skeleton in the hidden hall is bent out of quartz stairs and slabs, and its blocks may touch by an edge alone.
+- No light is glowstone. Torches hang on posts and stand on fences and walls, and the cave has redstone torches on cobblestone walls.
+- Two sets of paint rules break the beds of the rock: large cells whose beds slipped, and pockets of orange with a red core.
+- A swamp lies where the hidden hall comes out. Mud, small pools and spruce leaves carry it, since the biome could not.
+- Every chimney is cobblestone, apart from the stone brick roofs.
+
 ## What I got wrong
 
+- The first pockets in the rock were cells of two blocks with dark brown among them, and read as noise. Eleven blocks and one colour read as rock.
+- The hollow of the swamp stated `flat` as a share. It is a number of blocks, so the hollow came out as a dent.
 - **Five things at once in one place on Ochregate**: a stair under a bridge, a ramp through a house, a tunnel under another. Ways were
   drawn one by one and never laid over each other before the first build.
 - **A ring of points in the wrong order** closed the mouth of the cave. The picture showed it, no finding did.

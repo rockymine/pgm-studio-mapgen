@@ -178,7 +178,7 @@ def prism():
     parts = {"outer": cube(11, (155, 0)), "middle": cube(7, (159, 1)), "inner": cube(4, (159, 2)),
              "stand": {**{(x, y, z): (155, 2) for x in (-1, 0) for y in range(2, 10) for z in (-1, 0)},
                        **{(x, 10, z): (155, 0) for x in range(-4, 4) for z in range(-4, 4)}},
-             "ties": {}, "core": {(x, y, z): (89, 0) for x in range(-2, 2) for y in range(-2, 2) for z in range(-2, 2)}}
+             "ties": {}, "core": {(x, y, z): (169, 0) for x in range(-2, 2) for y in range(-2, 2) for z in range(-2, 2)}}
     for half, last in ((11, 7), (7, 4), (4, 2)):                               # a tie from corner to corner holds each cube in the next
         for step in range(last - 1, half):
             for sx in (1, -1):

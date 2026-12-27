@@ -4,7 +4,8 @@ Each answers a recipe. x runs across the gorge, y 0 is the course a placement st
 import math
 
 STONE, WALL, PLANK, LOG, FENCE, SLATE, SLAB = (98, 0), (139, 0), (5, 5), (162, 1), (191, 0), (159, 9), (126, 5)
-WHITE, CREAM, WOOL, AIRY, LAMP = (159, 0), (24, 2), (35, 0), (171, 0), (89, 0)
+WHITE, CREAM, WOOL, AIRY = (159, 0), (24, 2), (35, 0), (171, 0)
+TORCH, EMBER = 50, 76                                                                   # a torch and a redstone torch: 5 stands, 1 to 4 hang
 CRATE = (25, 0)                                                                         # a note block reads as a crate
 PLASTER = (155, 0)                                                                      # a second, whiter plaster
 LYING_X, LYING_Z = (162, 5), (162, 9)
@@ -39,7 +40,9 @@ def stone_bridge(half=9, rise=3, wide=2):
             for z in (-wide - 1, wide + 1):
                 for y in range(min(h, near), h + 1):
                     deck[x, y, z] = STONE
-                rail[x, h + 1, z] = LAMP if x == 0 else WALL
+                rail[x, h + 1, z] = WALL
+                if x == 0:
+                    rail[x, h + 2, z] = (TORCH, 5)
     return recipe("bridge", deck=deck, rail=rail)
 
 
@@ -108,7 +111,8 @@ def rope_bridge(half=19, climb=3, sag=3):
             for y in range(1, 3):
                 gate[x, h + y, z] = FENCE
             gate[x, h, z] = PLANK
-        gate[x, h + 6, 0] = LAMP
+        for z in (-3, 3):
+            gate[x + (1 if x > 0 else -1), h + 4, z] = (TORCH, 1 if x > 0 else 2)
     return recipe("bridge", walk=walk, rope=rope, gate=gate)
 
 
@@ -350,15 +354,15 @@ def town_house(w=3, d=3, tall=2, gable=False, jetty=False, balcony=False, lower=
     if chimney:
         for y in range(top + 6):
             for z in (-2, -1) if y < top - 2 else (-2,):
-                roof[chimney * (w + 1), y, z] = (98, 0) if y % 5 else COBBLE
-        roof[chimney * (w + 1), top - 2, -1] = (TILE, NORTH)
+                roof[chimney * (w + 1), y, z] = COBBLE
+        roof[chimney * (w + 1), top - 2, -1] = (67, NORTH)
         roof[chimney * (w + 1), top + 6, -2] = WALL
         trim = {at: block for at, block in trim.items() if at[0] != chimney * (w + 1)}
-    # a ladder up, a lamp in each ceiling, a table and shelves
+    # a ladder up, a torch on a wall of each storey, a table and shelves
     for y in range(1, 4 * (tall - 1) + 1):
         inside[-w + 1, y, -d + 1] = (65, 3)
     for storey in range(tall):
-        inside[0, 4 * storey + 4, 0] = LAMP
+        inside[w - 1, 4 * storey + 3, -d + 1] = (TORCH, 2)
         for x in range(-w + 1, w):
             inside.setdefault((x, 4 * storey + 4, 0), PLANK)
     inside[w - 1, 1, -d + 1], inside[w - 2, 1, -d + 1] = (47, 0), (58, 0)
@@ -403,22 +407,75 @@ def camp():
 
 
 def bones():
-    """The ribs of something large, half in the ground."""
-    ribs = {(0, 0, z): (155, 2) for z in range(-5, 7)}
-    for z in range(-4, 5, 2):
-        wide, tall = (3, 4) if abs(z) < 3 else (2, 3)
+    """The skeleton of something large that lies along z, its skull at +z: a spine of blocks and slabs, ribs bent out of stairs."""
+    block, low, high = (155, 0), (44, 7), (44, 15)
+    away, under = {-1: (156, 0), 1: (156, 1)}, {-1: (156, 4), 1: (156, 5)}                # stairs that lean to the spine, upright and turned over
+    spine, ribs, skull, limbs = {}, {}, {}, {}
+    for z in range(-3, 4):
+        spine[0, 4, z] = block if z % 2 else high
+        if z % 2:
+            spine[0, 5, z] = low
+    for z, y, part in ((-4, 4, low), (-5, 3, high), (-6, 3, low), (4, 4, low), (5, 3, high), (6, 3, low)):
+        spine[0, y, z] = part
+    for z in (-7, -8, -9):
+        spine[0, z + 9, z] = (156, 2)
+    wide = ((1, 4, away), (2, 3, away), (3, 2, away), (3, 1, under), (2, 0, under))
+    small = ((1, 4, away), (2, 3, away), (2, 2, under), (1, 1, under))
+    for z, bend in ((-3, small), (-1, wide), (1, wide), (3, wide)):
         for side in (-1, 1):
-            for x in range(1, wide + 1):
-                ribs[side * x, 0, z] = (155, 2)
-            for y in range(1, tall):
-                ribs[side * wide, y, z] = (155, 2)
-            ribs[side * (wide - 1), tall - 1, z] = (155, 2)
-    for x in (-1, 0, 1):
-        for y in (0, 1):
-            for z in (7, 8):
-                ribs[x, y, z] = (155, 0)
-    ribs[-1, 1, 8] = ribs[1, 1, 8] = (173, 0)
-    return recipe("object", ribs=ribs)
+            for x, y, turned in bend[:3] if (z, side) == (-1, 1) else bend:                # one rib is broken off
+                ribs[side * x, y, z] = turned[side]
+    ribs[4, 0, -1], ribs[5, 0, -1] = low, (156, 0)
+    for side in (-1, 1):
+        limbs |= {(side, 3, -5): away[side], (side * 2, 2, -5): away[side], (side * 2, 1, -5): under[side], (side * 2, 0, -5): (156, 2), (side * 2, 0, -4): low,
+                  (side * 4, 0, 4): (156, 3), (side * 4, 0, 5): low, (side * 5, 0, 5): low}
+        skull |= {(side, 2, 7): block, (side, 1, 7): (156, 6), (side, 3, 7): (156, 2), (side, 3, 8): low, (side, 2, 9): (156, 3), (side, 1, 8): high, (side, 1, 9): high,
+                  (side, 1, 10): (156, 6), (side, 0, 8): low, (side, 0, 9): low, (side, 0, 10): low, (side * 2, 3, 7): under[-side], (side * 3, 4, 7): (156, 4 if side < 0 else 5)}
+    skull |= {(0, 2, 7): block, (0, 3, 7): (156, 2), (0, 3, 8): low, (0, 2, 8): block, (0, 2, 9): (156, 3), (0, 1, 9): high, (0, 1, 10): high, (0, 0, 10): low}
+    return recipe("object", spine=spine, ribs=ribs, limbs=limbs, skull=skull)
+
+
+def willow(tall=6, wide=4, seed=1):
+    """A swamp tree on roots, whose flat crown hangs down in strands. Spruce leaves keep their dark green in any biome."""
+    leaf, bark = (18, 5), (17, 1)
+    crown, trunk = {}, {}
+    chance = lambda x, z: ((x * 73 + z * 151 + seed * 37) ** 2 // 7) % 100
+    for x in range(-wide, wide + 1):
+        for z in range(-wide, wide + 1):
+            far = math.hypot(x, z)
+            if far > wide + .3 or far > wide - .8 and chance(x, z) < 30:
+                continue
+            crown[x, tall, z] = leaf
+            if far < wide - 1.6:
+                crown[x, tall + 1, z] = leaf
+            if far > wide - 1.3:
+                for y in range(1, 1 + chance(z, x) % 4):
+                    crown[x, tall - y, z] = leaf
+    for y in range(-1, tall + 1):
+        trunk[0, y, 0] = bark
+    for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        trunk[x, tall - 1, z] = (17, 5 if x else 9)
+        if (x, z) != (0, -1):
+            trunk[x, -1, z] = trunk[x, 0, z] = (17, 13)
+    return recipe("tree", trunk=trunk, crown=crown)
+
+
+def boardwalk(length=15):
+    """Old planks on posts over wet ground, some of them gone."""
+    walk, posts = {}, {}
+    for z in range(length):
+        for x in (-1, 0, 1):
+            if (x, z % 7) not in ((-1, 2), (1, 5), (1, 6)):
+                walk[x, 0, z] = SLAB if (x + z) % 5 else (126, 1)
+        if z % 4 == 1:
+            for y in (-2, -1, 0, 1):
+                posts[-1 if z % 8 == 1 else 1, y, z] = FENCE
+    return recipe("bridge", walk=walk, posts=posts)
+
+
+def ember():
+    """A redstone torch on a cobblestone wall, for the dark."""
+    return recipe("object", lamp={(0, 0, 0): WALL, (0, 1, 0): (EMBER, 5)})
 
 
 def lookout():
@@ -445,7 +502,7 @@ def lookout():
             if max(abs(x), abs(z)) < 2:
                 roof[x, 5, z] = PLANK
     roof[0, 7, 0] = SLAB
-    roof[0, 6, 0] = LAMP
+    posts[-1, 2, -2], posts[1, 2, 2] = (TORCH, 1), (TORCH, 2)
     return recipe("object", posts=posts, roof=roof)
 
 
@@ -465,8 +522,7 @@ def fence(length, lamp=False):
     blocks = {(x, 0, 0): FENCE for x in range(length)}
     blocks[0, 1, 0] = FENCE
     if lamp:
-        blocks[0, 2, 0] = LAMP
-        blocks[0, 3, 0] = SLAB
+        blocks[0, 2, 0] = (TORCH, 5)
     return recipe("object", fence=blocks)
 
 
@@ -475,5 +531,5 @@ HOUSES = {"house-spawn": spawn_house(), "house-jetty": town_house(jetty=True, ga
           "house-low": town_house(tall=1, lower=COBBLE), "house-farm": town_house(w=4, tall=1, chimney=-1),
           "house-mill": town_house(gable=True, lower=COBBLE), "house-store": town_house(gable=True, lower=COBBLE, chimney=-1, upper=PLASTER)}
 ALL = {"stone-bridge": stone_bridge(), "covered-bridge": covered_bridge(), "rope-bridge": rope_bridge(), "windmill": windmill(),
-       "wheel": water_wheel(), "crane": crane(), "boat": boat(), "camp": camp(), "bones": bones(), "lookout": lookout(), "crates": goods("crates"), "wood": goods("wood"), "hay": goods("hay"), "fence": fence(3), "fence-short": fence(2), "fence-lamp": fence(2, True),
+       "wheel": water_wheel(), "crane": crane(), "boat": boat(), "camp": camp(), "bones": bones(), "ember": ember(), "willow": willow(), "willow-low": willow(5, 3, 4), "boardwalk": boardwalk(), "lookout": lookout(), "crates": goods("crates"), "wood": goods("wood"), "hay": goods("hay"), "fence": fence(3), "fence-short": fence(2), "fence-lamp": fence(2, True),
        **HOUSES, "stall-red": stall(14), "stall-blue": stall(11), "waterfall": waterfall()}

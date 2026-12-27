@@ -157,6 +157,8 @@ def cave(name, radius, seed, *points):
         {"type": "polyline", "radius": radius, "rough": {"cell": 10, "share": .22, "seed": seed}, "vertices": [list(point) for point in points]}]}}
 
 
+# wet ground where the hidden hall comes out
+MIRE = {"type": "ellipse", "center_x": 36, "center_z": -112, "radius": 12, "radius_z": 9}
 modifiers = [*[butte(*rock) for rock in BUTTES],
     {"id": "hoodoo-a", "op": "spire", "top": 58, "taper": 1.6, "mask": {"areas": [{"type": "ellipse", "center_x": -8, "center_z": -128, "radius": 4, "radius_z": 4}]}},
     {"id": "hoodoo-b", "op": "spire", "top": 52, "taper": 1.6, "mask": {"areas": [{"type": "ellipse", "center_x": 14, "center_z": -133, "radius": 4, "radius_z": 3}]}},
@@ -168,11 +170,12 @@ modifiers = [*[butte(*rock) for rock in BUTTES],
     {"id": "crown-shaft", "op": "shaft", "floor": 54, "ladder": True, "mask": {"areas": [{"type": "ellipse", "center_x": -35, "center_z": -143, "radius": 1.5, "radius_z": 1.5}]}},
     cave("deep-way", 2.5, 12, (-40, -147, 54), (-46, -140, 49), (-39, -134, 44), (-30, -138, 39), (-18, -144, 38), (-4, -150, 39), (8, -150, 40)),
     {"id": "hidden-hall", "op": "chamber", "floor": 40, "height": 9, "cover": 4, "dress": False, "mask": {"areas": [
-        {"type": "ellipse", "center_x": 14, "center_z": -148, "radius": 10, "radius_z": 7, "rough": {"cell": 5, "share": .15, "seed": 3}}]}},
-    cave("hall-way", 2.5, 13, (22, -146, 40), (32, -140, 41), (36, -128, 40), (34, -116, 38)),
+        {"type": "ellipse", "center_x": 14, "center_z": -148, "radius": 12, "radius_z": 8, "rough": {"cell": 5, "share": .15, "seed": 3}}]}},
+    cave("hall-way", 2.5, 13, (22, -146, 40), (32, -140, 41), (36, -128, 40), (35, -119, 37)),
     {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 16, "octaves": 2, "rise": 3}], "mask": {"areas": [
     {"type": "polygon", "vertices": [[-72, -126], [-24, -126], [-47, -84], [-46, -40], [-46, -10], [-72, -10]]},
     {"type": "polygon", "vertices": [[72, -126], [24, -126], [46, -84], [47, -40], [46, -10], [72, -10]]}]}},
+    {"id": "mire", "op": "crater", "floor": 35, "flat": 6, "slope": 0.5, "mask": {"areas": [MIRE | {"radius": 10, "radius_z": 8}]}},
     {"id": "smugglers", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 5, "mouth": 3, "mask": {"areas": [
         {"type": "polyline", "radius": 2.5, "vertices": [[-10, -23, 10], [-20, -22, 10], [-42, -23, 13], [-52, -29, 20], [-60, -42, 30]]}]}}]
 
@@ -224,7 +227,17 @@ def along(first, last, *rows):
 GOALS = {"West": (*UPPER, MOOR_WEST), "East": (*at(-45, 27), EAST)}
 CROSSINGS = {"covered-bridge": (-52, WEST, 0), "stone-bridge": (-30, QUAY, 0)}     # z, course, aside
 FLAT = {"kind": "slope", "to": 24}
+# what breaks the beds on every bare face: blocks of rock that slipped, so their beds lie two courses off, and pockets of one colour
+FACE = [{"kind": "blocks", "blocks": ["air"], "side": "beside"}, {"kind": "blocks", "blocks": ["grass block", "dirt", "coarse dirt"], "not": True}]
+SLIPPED = ROCK | {"stack": {"bands": ROCK["stack"]["bands"][5:] + ROCK["stack"]["bands"][:5], "ending": "cycle"}}
+MUD = cell(61, 3, solid(3, 2), solid(3, 2), solid(3, 2), COARSE, BROWN)
 paint = [
+    {"id": "slipped", "material": SLIPPED, "masks": [*FACE, {"kind": "cell", "seed": 5, "cellSize": 14, "warp": 2, "rise": 9, "from": .75}]},
+    *[{"id": f"pocket-{name}", "material": material, "masks": [*FACE, {"kind": "noise", "seed": 23, "scale": 11, "octaves": 1, "rise": 6, "from": share}]}
+      for name, material, share in (("rim", ORANGE, .68), ("core", RED, .78))],
+    {"id": "mire-edge", "material": MUD, "outline": MIRE | {"radius": 14, "radius_z": 11}, "masks": [FLAT, {"kind": "noise", "seed": 9, "scale": 6, "from": .4}]},
+    {"id": "mire-mud", "material": MUD, "outline": MIRE | {"radius": 11, "radius_z": 8}},
+    {"id": "mire-bed", "material": cell(62, 2, solid(82), BROWN, COARSE), "outline": MIRE, "masks": [{"kind": "blocks", "blocks": ["water"], "side": "above"}]},
     {"id": "quays", "material": PAVING, "masks": [FLAT, {"kind": "height", "from": 9, "to": 11}], "outline": {
         "type": "polygon", "vertices": [*(list(at(z, -13.5)) for z in (-85, -74, -54, -36, -20, -13)),
                                         *(list(at(z, 13.5)) for z in (-13, -20, -36, -54, -74, -85))]}},
@@ -276,6 +289,9 @@ RIVER = (-85, -74, -54, -36, -20, -14)
 props = [
     {"id": "river", "kind": "fluid", "fluid": "water", "shape": "basin", "level": WATER, "outline": {
         "type": "polygon", "vertices": [*(list(at(z, -6)) for z in RIVER), *(list(at(z, 6)) for z in reversed(RIVER))]}},
+    *[{"id": name, "kind": "fluid", "fluid": "water", "shape": "pool", "level": 34, "depth": 1, "outline": {
+        "type": "ellipse", "center_x": x, "center_z": z, "radius": wide, "radius_z": deep, "rough": {"cell": 3, "share": .3, "seed": 8 + n}}}
+      for n, (name, x, z, wide, deep) in enumerate((("pool-west", 31.5, -111.5, 3, 4), ("pool-east", 40.5, -112.5, 3.5, 3), ("pool-mid", 36, -108.5, 2.5, 2)))],
     *[recipe(name, middle(z), z, height={"at": course}) for name, (z, course, _) in CROSSINGS.items()],
     *HOUSES,
     {"id": "town-hall", "kind": "recipe", "style": "house-spawn", "x": 0, "z": -108, "room": "spawn-red"},
@@ -287,19 +303,23 @@ props = [
     recipe("waterfall", 0, -83, height={"at": WATER + 1}),
 ]
 for n, (style, x, z) in enumerate((("acacia", -60, -80), ("wide-acacia", -59, -48), ("acacia", -56, -26), ("wide-acacia", 57, -84), ("acacia", 58, -34),
-                                   ("acacia", 38, -106), ("wide-acacia", -38, -106), ("acacia", 25, -114))):
+                                   ("acacia", 58, -100), ("wide-acacia", -38, -106))):
     props.append(recipe(f"acacia-{n}", x, z, style, turn=90 * (n % 4)))
 # on the plateaus: trees, a camp before the window, old bones, and a lookout at the end of the rope bridge
 for n, (style, x, z) in enumerate((("acacia", -47, -139), ("olive", -36, -127), ("acacia", 41, -139), ("olive", 29, -132), ("olive", 53, -129), ("olive", -52, -125),
                                    ("olive", 34, -151), ("olive", -37, -154))):
     props.append(recipe(f"high-{n}", x, z, style, turn=90 * (n % 4)))
 props += [recipe("rope-bridge", -11, -150, height={"at": 76}), recipe("camp", -27, -124, turn=90), recipe("bones", 12, -146, turn=90, height={"at": 41}),
-          *[recipe(f"cave-lamp-{n}", x, z, "fence-lamp", height={"at": y + 1}) for n, (x, z, y) in enumerate(((6, -152, 40), (21, -147, 40), (-35, -146, 54)))],
+          *[recipe(f"cave-lamp-{n}", x, z, "ember", height={"at": y + 1}) for n, (x, z, y) in enumerate(
+              ((5, -152, 40), (22, -148, 40), (24, -151, 40), (-37, -146, 54), (-22, -149, 55), (-8, -149, 39), (-31, -137, 39)))],
           recipe("hoard", 11, -153, "crates", height={"at": 41}), recipe("lookout", 14, -153)]
 for n, (z, away) in enumerate(((-68, 34), (-20, -35))):
     props.append(recipe(f"olive-{n}", *at(z, away), "olive", turn=90 * (n % 4)))
 for n, (x, z) in enumerate(((-57, -98), (50, -98), (-46, -101), (57, -70))):
     props.append({"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
+props += [recipe("willow-0", 29, -104, "willow"), recipe("willow-1", 46, -110, "willow", turn=90), recipe("willow-2", 41, -119, "willow-low", turn=180),
+          recipe("boardwalk", 35, -119, height={"at": 35}),
+          {"id": "mire-cover", "kind": "flora", "outline": MIRE, "spec": {"coverage": .3, "scale": 4, "fernShare": 0, "flowerShare": 0, "deadBushShare": .7, "mushroomShare": .8, "lilyShare": .3}}]
 props.append({"id": "grass", "kind": "flora", "outline": {"type": "polygon", "vertices": LAND},
               "spec": {"coverage": 0.16, "scale": 10, "fernShare": 0.02, "flowerShare": 0.05}})
 
