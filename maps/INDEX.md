@@ -288,6 +288,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtm/ochregate` | `outlook-ochregate` | `specs/outlook-ochregate` |
 | `dtm/steepleaf` | `opus56-steepleaf` | `specs/opus56-steepleaf` |
 | `ffa/gullhaven` | `freeform/lib/boards/gullhaven` | `freeform/lib/boards/gullhaven` |
+| `ffa/rootfall` | `outlook-rootfall` | `specs/outlook-rootfall` |
 | `kotf/riad` | `freeform/lib/boards/riad` | `freeform/lib/boards/riad` |
 | `koth/basaltmere` | `opus5-basaltmere` | `specs/opus5-basaltmere` |
 | `koth/brittlebush_koth` | `freeform/lib/boards/brittlebush-koth` | `freeform/lib/boards/brittlebush-koth` |
