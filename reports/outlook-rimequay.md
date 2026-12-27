@@ -26,7 +26,7 @@ The skills had been read in part before the count began.
 | planks on the middle of the board, stated once | a recipe that is its own half turn | the world is right, and the report calls it cut off with 20 of 20 blocks inside something: its own image |
 | a ladder in a `shaft` over a tunnel | the shaft on the tunnel's middle line | the ladder ends where the rock ends, three blocks over the floor, and no finding names it. Known from the caves of Ochregate |
 | snow kept off an open shaft | `keepClear` on a paint rule round it | snow lies over the mouth and its ladder. The label `path` keeps it off |
-| the walk up a ladder of a recipe | `GET …/walk` into the lighthouse and out of the hold | it counts the ladder's blocks as placed, 21 and 4. The ladder of a `shaft` is counted the same way, ten blocks |
+| the walk up a ladder of a recipe | `GET …/walk` into the lighthouse | the default walk is the shortest and builds its way up, 21 blocks. With `aim=reach` it climbs the ladder and places none |
 
 ## What I got wrong
 

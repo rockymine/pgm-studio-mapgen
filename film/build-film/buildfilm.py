@@ -224,7 +224,7 @@ def in_order(style, order):
     return [row[:2] for row in sorted(rows, key=lambda row: (row[2], row[1][1], row[1][2], row[1][0]))]
 
 
-def bench(style, laid):
+def bench(style, laid, lift=0):
     parts = {}
     for name, block in laid:
         parts.setdefault(name, []).append(block)
@@ -234,7 +234,7 @@ def bench(style, laid):
     if parts:
         made = dict(style, label="object", parts=[{"name": name, "blocks": blocks} for name, blocks in parts.items()])
         sketch["dressing"] = {"styles": {"made": made}, "props": [
-            {"id": "made", "kind": "recipe", "style": "made", "x": 0, "z": 0, "height": {"over": 0}}]}
+            {"id": "made", "kind": "recipe", "style": "made", "x": 0, "z": 0, "height": {"over": lift}}]}
     return sketch
 
 
@@ -242,7 +242,8 @@ def object_frames(emit, spec, style, work, draft):
     rows = in_order(style, spec.get("order", "courses"))
     low, high = ([edge(row[1][axis] for row in rows) for axis in range(3)] for edge in (min, max))
     middle = [(a + b + 1) / 2 for a, b in zip(low, high)]
-    middle[1] += BENCH_TOP
+    lift = max(0, -low[1])                  # what hangs below its own floor stands clear of the bench
+    middle[1] += BENCH_TOP + lift
     reach = math.dist(low, [b + 1 for b in high]) / 2
     upright = math.atan(math.tan(math.radians(FOV / 2)) * H / W)
     distance = reach / math.sin(upright) * spec.get("room", 0.95)
@@ -258,7 +259,7 @@ def object_frames(emit, spec, style, work, draft):
         query = camera(middle, distance, yaw + turn * n / count, spec.get("pitch", 20))
 
         def draw():
-            status, data, _ = walk.drive._exchange("POST", "/preview?" + query, json.dumps(bench(style, rows[:laid])).encode())
+            status, data, _ = walk.drive._exchange("POST", "/preview?" + query, json.dumps(bench(style, rows[:laid], lift)).encode())
             if status >= 300:
                 raise SystemExit(f"{spec['recipe']} with {laid} blocks: {status} {data[:500]}")
             return data
@@ -376,7 +377,9 @@ class Board:
         half = self.reached(self.words)[0] if self.box else everything
         rows = sorted(half + [row for row in everything if self.box and row[1] in ("ground", "fluids")], key=lambda row: row[0])
         shown = [row[2] for row in half if not (self.box and row[3].startswith(("observer", "outline")))]
-        self.aside = [run for row in everything if row[3].startswith("observer") and row[2] for run in row[2][2]]
+        ground = {(x, run["Z"]) for row in everything if row[1] == "ground" and row[2] for run in row[2][2] for x in range(run["MinX"], run["MaxX"] + 1)}
+        self.aside = [run for row in everything if row[3].startswith("observer") and row[2] for run in row[2][2]      # what floats beside the land
+                      if not any((x, run["Z"]) in ground for x in range(run["MinX"], run["MaxX"] + 1))]
         self.numbers, reach, self.cube = [row[0] for row in rows], [row[2] for row in rows], 1
         for cube in range(1, 9):
             left, right, top, bottom = self.framed(shown, cube)[-1]
@@ -451,9 +454,9 @@ class Board:
         middle = [float(self.symmetry.get("centerX") or 0), float(self.symmetry.get("centerZ") or 0)]
         reach = [max(self.high[axis] - at, at - self.low[axis]) + 4 for axis, at in ((0, middle[0]), (2, middle[1]))]
         across, yaw = (reach, 180) if reach[0] >= reach[1] else (reach[::-1], 270)
-        far = 900
-        fov = 2 * math.degrees(math.atan(max(across[0], across[1] * wide / (H - 280)) / (far - self.high[1])))
-        query = urllib.parse.urlencode({"eye": f"{middle[0]},{far},{middle[1]}", "yaw": yaw, "pitch": 90, "fov": f"{fov:.3f}",
+        fov = 30                                    # the narrowest the studio draws, so that walls stay upright
+        far = round(self.high[1] + max(across[0], across[1] * wide / (H - 280)) / math.tan(math.radians(fov / 2)))
+        query = urllib.parse.urlencode({"eye": f"{middle[0]},{far},{middle[1]}", "yaw": yaw, "pitch": 90, "fov": fov,
                                         "width": wide, "height": high})
         whole = cached(os.path.join(self.folder, "above.png"), lambda: walk.get(f"/map/{self.slug}/render/eye?{query}", raw=True))
         sky = np.abs(np.asarray(whole, np.int16) - np.asarray(whole.getpixel((1, 1)), np.int16)).sum(2) < 6

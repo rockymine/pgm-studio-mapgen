@@ -16,7 +16,8 @@ KEY, TEXT, NUMBER, MARKS = (232, 160, 128), (158, 206, 130), (138, 180, 255), (1
 TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"(?=:)|"(?:[^"\\]|\\.)*"?|-?\d[\d.eE+-]*|true|false|null|[^"\d-]+|-')
 ROWS = {"shape": "/layers", "snow": "/layers", "modifier": "/modifiers", "carve": "/modifiers", "caveDressing": "/modifiers",
         "paint": "/paint", "path": "/paint"}
-INTENT = {"spawnPoint": "spawns", "ironCube": "spawns", "flagPost": "flags", "destroyable": "destroyables", "core": "cores",
+INTENT = {"spawnPoint": "spawns", "ironCube": "spawns", "spawn": "spawns", "woolMonument": "spawns", "woolRoom": "wools", "woolSpawn": "wools",
+          "redstoneLine": "structures/redstoneLines wools", "wall": "structures/walls", "chest": "structures/chests", "flagPost": "flags", "destroyable": "destroyables", "core": "cores",
           "controlPoint": "controlPoints", "wool": "wools", "spawner": "spawners", "scoreBox": "scoreBoxes", "observer": "observer",
           "outline": "build"}
 
@@ -50,6 +51,20 @@ def printed(value, room=LETTERS, inside=0):
     return ["["] + [pad + line for line in lines] + ["]"]
 
 
+def place_of(entries, names, image):
+    """Which entry of a list a piece is: by its id, by the unit its stamp states, or by its number. None for no such entry."""
+    if not names:
+        return 0 if len(entries) == 1 else None
+    same = [n for n, entry in enumerate(entries) if isinstance(entry, dict) and entry.get("id") == names[0]]
+    stamps = [(n, entry.get("stamp") or {}) for n, entry in enumerate(entries) if isinstance(entry, dict)]
+    same = same or [n for n, stamp in stamps if stamp.get("unit") == names[0]]
+    if same:
+        wanted = int(image[1]) if image else 0
+        return next((n for n in same if (stamps[n][1].get("image") or 0) == wanted), same[0])
+    number = re.match(r"\d+", names[0])
+    return int(number[0]) if number and int(number[0]) < len(entries) else 0 if len(entries) == 1 else None
+
+
 class Written:
     """The entries of a stored map by the pieces of its record."""
 
@@ -71,22 +86,22 @@ class Written:
     def of(self, piece):
         """[(where it stands, the entry)], or nothing for a step the studio takes by itself."""
         kind, *names = re.split(r"[# ]", piece)[0].split(":")
-        if kind in ("chest", "marker") and names and names[0] in INTENT:
+        if kind in ("chest", "marker", "house") and len(names) > 1 and names[0] in INTENT:
             kind, *names = names
         themes = self.sketch.get("themes") or {}
         if kind == "biome":
             return [("biome", self.sketch.get("biome"))]
         if kind == "paint" and names and names[-1] in themes:
             return [("themes / " + names[-1], themes[names[-1]])]
-        if kind in INTENT and self.intent.get(INTENT[kind]):
-            held, where = self.intent[INTENT[kind]], INTENT[kind]
-            if isinstance(held, list):
-                number = re.match(r"\d+", names[0]) if names else None
-                named = [entry for entry in held if names and isinstance(entry, dict) and entry.get("id") == names[0]]
-                at = held.index(named[0]) if named else int(number[0]) if number else 0
-                held, where = held[min(at, len(held) - 1)], f"{where} / {at}"
-            return [("intent / " + where, {key: part for key, part in held.items() if part is not None}
-                     if isinstance(held, dict) else held)]
+        for where in INTENT.get(kind, "").split():
+            held = self.intent
+            for step in where.split("/"):
+                held = (held or {}).get(step)
+            at = place_of(held, names, re.search(r"#(\d+)", piece)) if isinstance(held, list) else None
+            if held and (at is not None or isinstance(held, dict)):
+                entry = held if at is None else held[at]
+                return [(" / ".join(["intent", *where.split("/")] + ([] if at is None else [str(at)])),
+                         {key: part for key, part in entry.items() if part is not None} if isinstance(entry, dict) else entry)]
         for name in reversed(names):
             found = self.entries.get(name)
             if found:
