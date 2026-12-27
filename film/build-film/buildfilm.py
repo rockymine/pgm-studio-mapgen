@@ -25,12 +25,13 @@ from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "film", "goal-walk"))
 import goalwalk as walk  # noqa: E402
 import mascot  # noqa: E402
+import score  # noqa: E402
 from written import WIDE as SIDE, Column, Written  # noqa: E402
 
 walk.W, walk.H, walk.FPS = W, H, FPS = 1920, 1080, 24
@@ -39,6 +40,7 @@ BENCH, BENCH_TOP = 26, 4                    # half the bench's side, and the cou
 MARGIN, FOOT = 30, 26                       # the edge and the foot line of a picture of the record
 PAPER, DARK, SOFT = (247, 247, 244), (38, 42, 50), (120, 122, 126)
 HOLD, LEAD, REVEAL = 36, 30, 3               # frames a text stays, a chapter waits, and lines a frame adds
+TURN = 150                                  # frames the second half takes to come
 GLOW, GLOW_FRAMES = np.array([255, 176, 32], np.float32), 5
 WORKERS = 3
 
@@ -286,10 +288,10 @@ def steps_of(slug, words=""):
     return [(int(row[1]), row[2].strip(), row[4].strip()) for row in map(ROW.match, text.splitlines()) if row]
 
 
-def answers_of(slug):
+def answers_of(slug, box=""):
     """What came of each step: its number, stage and piece, how many blocks, and which."""
     answers, number = {}, None
-    asked = [walk.get(f"/map/{slug}/record{words}", raw=True).decode() for words in ("", "?did=painted", "?did=laid")]
+    asked = [walk.get(f"/map/{slug}/record{words}{box}", raw=True).decode() for words in ("?format=text", "?did=painted", "?did=laid")]
     for text in "\n".join(asked).splitlines():
         row = ROW.match(text)
         if row:
@@ -318,12 +320,14 @@ def last_of(steps, until):
                 if (stage == until if staged else until in (unit(piece), piece.split(":")[0]))), default=None)
 
 
-def cuts(steps, chapter, after):
+def cuts(steps, chapter, after, among=None):
     """The steps of a chapter to draw: the last of each piece with its copies, thinned to `pictures`."""
     last = last_of(steps, chapter["until"])
     if last is None:
         raise SystemExit(f"no step of the record is of '{chapter['until']}'")
-    held = [step for step in steps if after < step[0] <= last]
+    held = [step for step in among or steps if after < step[0] <= last]
+    if not held:
+        raise SystemExit(f"the chapter until '{chapter['until']}' shows no step")
     ends = [step[0] for n, step in enumerate(held) if n + 1 == len(held) or unit(held[n + 1][2]) != unit(step[2])]
     want = chapter.get("pictures", len(ends))
     if len(ends) > want:
@@ -333,32 +337,80 @@ def cuts(steps, chapter, after):
     return ends, last
 
 
-class Board:
-    """The pictures of the record laid on one another. A picture is framed by the blocks it holds, so the ground's
-    own steps say where the frame of each lies."""
+def half_of(slug, steps, symmetry):
+    """The volume that holds the first of the copies a symmetric map is built in, and how many there are; None for one."""
+    copies = 4 if symmetry.get("mode") == "rot_90" else 2 if symmetry.get("mode") in ("rot_180", "mirror_x", "mirror_z") else 1
+    if copies == 1:
+        return None, 1
+    spread = [0, 0]
+    places = {}
+    for text in walk.get(f"/map/{slug}/record?did=laid", raw=True).decode().splitlines():
+        row = ROW.match(text)
+        spans = re.findall(r"(-?\d+)\.\.(-?\d+)", text[row.end():]) if row else []
+        if len(spans) == 3:
+            places[row[4].strip()] = [(int(a) + int(b)) / 2 for a, b in spans[1:]]
+    for piece, at in places.items():
+        other = places.get(piece.replace("#0", "#1")) if "#0" in piece else None
+        if other:
+            spread = [far + abs(a - b) for far, a, b in zip(spread, at, other)]
+    middle = [int(symmetry.get("centerX") or 0), int(symmetry.get("centerZ") or 0)]
+    cut = [copies == 4 or spread[0] > spread[1], copies == 4 or spread[0] <= spread[1]]
+    x, z = (at if there else 9999 for at, there in zip(middle, cut))
+    return (-9999, 0, -9999, x, 256, z), copies
 
-    def __init__(self, slug, work):
+
+class Board:
+    """The pictures of the record laid on one another. A symmetric map shows the half that lies farther from the camera,
+    and the pale ground the studio draws of the rest is cut away. A picture is framed by the blocks it holds."""
+
+    def __init__(self, slug, work, halved=True):
         self.slug, self.folder = slug, os.path.join(work, "board")
         os.makedirs(self.folder, exist_ok=True)
-        self.numbers = [row[0] for row in steps_of(slug, "?did=laid")]
-        laid = walk.get(f"/map/{slug}/record?did=laid&format=json")["steps"]
-        self.cube, reach = 1, []
-        self.low, self.high = [9**9] * 3, [-9**9] * 3
-        for step in laid:
-            runs = [run for part in step.get("laid") or [] for run in part["blocks"]]
-            reach.append((min(run["MinX"] - run["Z"] for run in runs), max(run["MaxX"] - run["Z"] for run in runs),
-                          runs) if runs else None)
-            for run in runs:
-                self.low = [min(a, b) for a, b in zip(self.low, (run["MinX"], run["floor"], run["Z"]))]
-                self.high = [max(a, b) for a, b in zip(self.high, (run["MaxX"], run["top"], run["Z"]))]
+        self.symmetry = walk.get(f"/map/{slug}/sketch").get("symmetry") or {}
+        self.box, self.copies = half_of(slug, steps_of(slug), self.symmetry) if halved else (None, 1)
+        self.words = "&box=" + ",".join(map(str, self.box)) if self.box else ""
+        everything, _ = self.reached("")
+        whole = [run for _, _, step, _ in everything if step for run in step[2]]
+        self.low = [min(run[key] for run in whole) for key in ("MinX", "floor", "Z")]
+        self.high = [max(run[key] for run in whole) for key in ("MaxX", "top", "Z")]
+        half = self.reached(self.words)[0] if self.box else everything
+        rows = sorted(half + [row for row in everything if self.box and row[1] in ("ground", "fluids")], key=lambda row: row[0])
+        shown = [row[2] for row in half if not (self.box and row[3].startswith(("observer", "outline")))]
+        self.aside = [run for row in everything if row[3].startswith("observer") and row[2] for run in row[2][2]]
+        self.numbers, reach, self.cube = [row[0] for row in rows], [row[2] for row in rows], 1
         for cube in range(1, 9):
-            left, right, top, bottom = self.framed(reach, cube)[-1]
-            if right - left <= W - 128 and bottom - top <= H - 220:
+            left, right, top, bottom = self.framed(shown, cube)[-1]
+            if (right - left) * 0.72 <= W - SIDE - 72 and (bottom - top) * 0.72 <= H - 230:
                 self.cube = cube
         self.edges = self.framed(reach, self.cube)
-        left, right, top, bottom = self.edges[-1]
-        self.at = ((W - (right - left)) // 2 - left, H - 96 - bottom)
-        self.share = min(1.0, (W - SIDE - 72) / (right - left), (H - 230) / (bottom - top))
+        self.seen = self.framed(shown, self.cube)[-1]
+        self.share = min(1.0, (W - SIDE - 72) / (self.seen[1] - self.seen[0]), (H - 230) / (self.seen[3] - self.seen[2]))
+        self.kept = self.outline(shown) if self.box else None
+
+    def reached(self, words):
+        """[(number, stage, (least and most x - z, the runs of blocks) or None, piece)] of the steps that lay blocks."""
+        steps = walk.get(f"/map/{self.slug}/record?did=laid&format=json{words}")["steps"]
+        rows = []
+        for (number, stage, piece), step in zip(steps_of(self.slug, "?did=laid" + words), steps):
+            runs = [run for part in step.get("laid") or [] for run in part["blocks"]]
+            rows.append((number, stage, (min(run["MinX"] - run["Z"] for run in runs), max(run["MaxX"] - run["Z"] for run in runs),
+                                         runs) if runs else None, piece))
+        return rows, len(steps)
+
+    def outline(self, reach):
+        """Where the blocks of the half stand on its picture, all steps together."""
+        left, _, top, _ = self.seen
+        mask = Image.new("L", (self.seen[1] - left, self.seen[3] - top))
+        draw, cube, down = ImageDraw.Draw(mask), self.cube, max(1, self.cube // 2)
+        for step in reach:
+            for run in step[2] if step else []:
+                a, b, z, low, high = run["MinX"], run["MaxX"] + 1, run["Z"], run["floor"] * cube, (run["top"] + 1) * cube
+                across = lambda x, z: (x - z) * cube - left
+                along = lambda x, z, y: (x + z) * down - y - top
+                draw.polygon([(across(a, z + 1), along(a, z + 1, low)), (across(a, z + 1), along(a, z + 1, high)),
+                              (across(a, z), along(a, z, high)), (across(b, z), along(b, z, high)),
+                              (across(b, z), along(b, z, low)), (across(b, z + 1), along(b, z + 1, low))], fill=255)
+        return mask.filter(ImageFilter.MaxFilter(3))
 
     @staticmethod
     def framed(reach, cube):
@@ -375,39 +427,130 @@ class Board:
         return edges
 
     def file(self, step):
-        query = urllib.parse.urlencode({"did": "stands", "to": step, "format": "png", "scale": self.cube})
-        return cached(os.path.join(self.folder, f"{step}-{self.cube}.png"), lambda: walk.get(f"/map/{self.slug}/record?{query}", raw=True))
+        name = f"{step}-{self.cube}{'-half' if self.box else ''}.png"
+        return cached(os.path.join(self.folder, name), lambda: walk.get(
+            f"/map/{self.slug}/record?did=stands&to={step}&format=png&scale={self.cube}{self.words}", raw=True))
 
     def picture(self, step):
+        """The board after a step, in the space beside the column."""
         drawn = self.file(step)
         left, right, _, bottom = self.edges[max(0, bisect_right(self.numbers, step) - 1)]
         top = bottom - (drawn.height - 2 * MARGIN - FOOT)
-        page = Image.new("RGB", (W, H), PAPER)
-        page.paste(drawn.crop((MARGIN, MARGIN, MARGIN + right - left, MARGIN + bottom - top)),
-                   (self.at[0] + left, self.at[1] + top))
-        half, up = (W - SIDE) / 2 / self.share, (H - 230) / self.share
+        page = Image.new("RGB", (self.seen[1] - self.seen[0], self.seen[3] - self.seen[2]), PAPER)
+        page.paste(drawn.crop((MARGIN, MARGIN, MARGIN + right - left, MARGIN + bottom - top)), (left - self.seen[0], top - self.seen[2]))
+        if self.kept:
+            page = Image.composite(page, Image.new("RGB", page.size, PAPER), self.kept)
+        page = page.resize((round(page.width * self.share), round(page.height * self.share)), Image.LANCZOS)
         beside = Image.new("RGB", (W, H), PAPER)
-        beside.paste(page.resize((W - SIDE, H - 230), Image.LANCZOS, (max(0, W / 2 - half), max(0, H - 96 - up),
-                     min(W, W / 2 + half), H - 96)) if half <= W / 2 and up <= H - 96 else self.shrunk(page), (SIDE, 134))
+        beside.paste(page, (SIDE + (W - SIDE - page.width) // 2, H - 96 - page.height))
         return beside
 
-    def shrunk(self, page):
-        """The page in the space beside the column, where it is wider or higher than the page itself."""
-        small = page.resize((round(W * self.share), round(H * self.share)), Image.LANCZOS)
-        held = Image.new("RGB", (W - SIDE, H - 230), PAPER)
-        held.paste(small, ((held.width - small.width) // 2, held.height - round((H - 96) * self.share)))
-        return held
+    def above(self):
+        """The finished map from straight above, its centre in the middle and its longer side across; and its half on it."""
+        wide, high = W - SIDE, H
+        middle = [float(self.symmetry.get("centerX") or 0), float(self.symmetry.get("centerZ") or 0)]
+        reach = [max(self.high[axis] - at, at - self.low[axis]) + 4 for axis, at in ((0, middle[0]), (2, middle[1]))]
+        across, yaw = (reach, 180) if reach[0] >= reach[1] else (reach[::-1], 270)
+        far = 900
+        fov = 2 * math.degrees(math.atan(max(across[0], across[1] * wide / (H - 280)) / (far - self.high[1])))
+        query = urllib.parse.urlencode({"eye": f"{middle[0]},{far},{middle[1]}", "yaw": yaw, "pitch": 90, "fov": f"{fov:.3f}",
+                                        "width": wide, "height": high})
+        whole = cached(os.path.join(self.folder, "above.png"), lambda: walk.get(f"/map/{self.slug}/render/eye?{query}", raw=True))
+        sky = np.abs(np.asarray(whole, np.int16) - np.asarray(whole.getpixel((1, 1)), np.int16)).sum(2) < 6
+        y, x = np.mgrid[0:high, 0:wide]
+        block = math.tan(math.radians(fov / 2)) * (far - self.high[1]) / (wide / 2)
+        x, z = (x - wide / 2, y - high / 2) if yaw == 180 else (high / 2 - y, x - wide / 2)
+        x, z = x * block, z * block
+        first = (x < 0 if self.box[3] < 9999 else True) & (z < 0 if self.box[5] < 9999 else True)
+        for run in self.aside:
+            near = (far - self.high[1]) / (far - run["top"])
+            first &= ~((x > (run["MinX"] - middle[0]) * near - 3) & (x < (run["MaxX"] - middle[0]) * near + 4)
+                       & (abs(z - (run["Z"] - middle[1]) * near) < 4))
+        cut = whole.convert("RGBA")
+        cut.putalpha(Image.fromarray(np.where(sky, 0, 255).astype(np.uint8)))
+        half = cut.copy()
+        half.putalpha(Image.fromarray(np.where(sky | ~first, 0, 255).astype(np.uint8)))
+        return cut, half, self.box[3] < 9999 if yaw == 180 else self.box[5] < 9999
+
+
+def turned(half, copy, share, mirrored, level):
+    """A copy of the half on its way: it lifts off, turns or folds over the middle, and lands."""
+    lift, t = math.sin(math.pi * share), eased(share)
+    wide, high = half.size
+    if mirrored:
+        flat = math.cos(math.pi * t) or 1e-3
+        flat = math.copysign(max(abs(flat), 0.02), flat)
+        a, e = (1 / flat, 1 / (1 + 0.1 * lift)) if level else (1 / (1 + 0.1 * lift), 1 / flat)
+        moved = half.transform(half.size, Image.AFFINE, (a, 0, wide / 2 * (1 - a), 0, e, high / 2 * (1 - e)), Image.BILINEAR)
+    else:
+        angle, grown = -math.radians(copy * t), 1 / (1 + 0.12 * lift)
+        c, d = math.cos(angle) * grown, math.sin(angle) * grown
+        moved = half.transform(half.size, Image.AFFINE, (c, d, wide / 2 - c * wide / 2 - d * high / 2,
+                                                         -d, c, high / 2 + d * wide / 2 - c * high / 2), Image.BILINEAR)
+    shadow = Image.new("RGBA", half.size, (30, 34, 44, 0))
+    shadow.putalpha(moved.getchannel("A").point(lambda v: round(v * 0.35 * lift)).filter(ImageFilter.GaussianBlur(9)))
+    return moved, shadow, round(26 * lift)
+
+
+def bars(draw, count, index, share):
+    """The line at the foot: one bar a chapter, filled as far as the film has come."""
+    wide = (W - SIDE - 112 - 8 * (count - 1)) / count
+    for k in range(count):
+        x = SIDE + 48 + k * (wide + 8)
+        draw.rectangle([x, H - 40, x + wide, H - 32], fill=(222, 222, 217))
+        filled = 1 if k < index else share if k == index else 0
+        if filled:
+            draw.rectangle([x, H - 40, x + wide * filled, H - 32], fill=(222, 140, 20))
+
+
+def turn_frames(emit, board, last, steps, chapters):
+    """The half becomes the map: seen from above, each copy lifts off it, turns and lands."""
+    cut, half, level = board.above()
+    mode, column = board.symmetry["mode"], Column(H)
+    mirrored = mode.startswith("mirror")
+    copies = sum(1 for _, _, piece in steps if re.search(r"#[1-9]", piece))
+    answer = [f"{'the mirrored' if mirrored else 'the turned'} copies: {copies} of {len(steps)} steps",
+              "Each one is built right after the piece it copies."]
+    ground = Image.new("RGBA", cut.size, (*PAPER, 255))
+    alone = Image.alpha_composite(ground, half)
+    moves = board.copies - 1
+    for n in range(TURN):
+        if n < 16:
+            page = Image.new("RGB", (W, H), PAPER)
+            page.paste(alone.convert("RGB"), (SIDE, 0))
+            page = Image.blend(last, page, (n + 1) / 16)
+        else:
+            share = min(1.0, max(0.0, (n - 34) / (TURN - 34 - 40)))
+            view = alone
+            for move in range(moves):
+                own = min(1.0, max(0.0, share * moves - move))
+                if own:
+                    moved, shadow, drop = turned(half, 360 / board.copies * (move + 1), own, mirrored, level)
+                    under = Image.new("RGBA", cut.size)
+                    under.paste(shadow, (drop, drop))
+                    view = Image.alpha_composite(Image.alpha_composite(view, under), moved)
+            if share == 1:
+                view = Image.blend(view, Image.alpha_composite(ground, cut), min(1.0, (n - (TURN - 40)) / 10))
+            page = Image.new("RGB", (W, H), PAPER)
+            page.paste(view.convert("RGB"), (SIDE, 0))
+        draw = words(page, "The other half" if board.copies == 2 else "The other three", "Nobody writes it. The studio "
+                     + ("mirrors it." if mirrored else "turns it."))
+        page.paste(column.entries([("symmetry", board.symmetry)], answer, n), (0, 0))
+        bars(draw, chapters + 1, chapters, (n + 1) / TURN)
+        mascot.sit(page, emit.frames, "hammer" if n < TURN - 40 else "cheer", W - 56, H - 62, 7)
+        emit(page)
 
 
 def board_frames(emit, video, board):
     steps = steps_of(video["slug"])
-    total, plan, after = steps[-1][0], [], 0
-    for chapter in video["board"]:
-        numbers, after = cuts(steps, chapter, after)
+    total, plan, after, chapters = steps[-1][0], [], 0, video["board"]
+    shown_steps = steps_of(video["slug"], board.words.replace("&", "?"))
+    for chapter in chapters:
+        numbers, after = cuts(steps, chapter, after, shown_steps)
         plan += [(chapter, number, n, len(numbers)) for n, number in enumerate(numbers)]
     print(f"   {len(plan)} pictures of {total} steps", flush=True)
     written = Written(walk.get(f"/map/{video['slug']}/sketch"), walk.get(f"/map/{video['slug']}/intent"))
-    answers, column, piece, since, typed, beside = answers_of(video["slug"]), Column(H), None, HOLD, 0, None
+    answers, column, piece, since, typed, beside = answers_of(video["slug"], board.words), Column(H), None, HOLD, 0, None
     whole = {step[0]: step[2] for step in steps}
     before = np.asarray(Image.new("RGB", (W, H), PAPER), np.float32)
     for (chapter, step, n, of), page in zip(plan, ahead([lambda s=row[1]: board.picture(s) for row in plan])):
@@ -429,17 +572,12 @@ def board_frames(emit, video, board):
             draw = words(shown, chapter["title"], chapter.get("line", ""))
             draw.text((W - 64, 60), video["step"].format(step=step, total=total), font=walk.font(34, "Bold"), fill=DARK, anchor="ra")
             shown.paste(beside, (0, 0))
-            chapters = video["board"]
-            wide = (W - SIDE - 112 - 8 * (len(chapters) - 1)) / len(chapters)
-            for k, other in enumerate(chapters):
-                x = SIDE + 48 + k * (wide + 8)
-                draw.rectangle([x, H - 40, x + wide, H - 32], fill=(222, 222, 217))
-                share = 1 if k < chapters.index(chapter) else (n + (frame + 1) / max(1, frames)) / of if other is chapter else 0
-                if share:
-                    draw.rectangle([x, H - 40, x + wide * share, H - 32], fill=(222, 140, 20))
+            bars(draw, len(chapters) + bool(board.box), chapters.index(chapter), (n + (frame + 1) / max(1, frames)) / of)
             mascot.sit(shown, emit.frames, "hammer", W - 56, H - 62, 7)
             emit(shown)
         before = now
+    if board.box:
+        turn_frames(emit, board, page, steps, len(chapters))
 
 
 # ---------------------------------------------------------------- the flight
@@ -469,8 +607,8 @@ CHAPTERS = [("shape", "The first shapes", "Every level is drawn as a flat piece"
 STANDING = {"house": ("The houses", ""), "chest": ("The chests", ""), "boulder": ("The rocks", ""), "tree": ("The trees", ""),
             "object": ("The things", "All that somebody made or left here"), "flora": ("Grass and flowers", ""),
             "cloud": ("The clouds", ""), "snow": ("The snow", "")}
-TRACKS = [{"file": "lobby_muzak.wav", "at": "title", "loop": 1, "volume": 0.6},
-          {"file": "machine.wav", "at": "board", "loop": 3, "volume": 0.5}, {"file": "hero.wav", "at": "flight", "volume": 0.85}]
+TRACKS = [{"file": "lobby_muzak.wav", "at": "title", "loop": -1, "volume": 0.6},
+          {"score": "workshop", "at": "board", "volume": 0.6}, {"file": "hero.wav", "at": "flight", "volume": 0.85}]
 
 
 def recipes_of(video):
@@ -488,7 +626,7 @@ def recipes_of(video):
 def video_of(slug, board):
     """The video file of a map nobody wrote one for."""
     title, steps, chapters, after = walk.get(f"/map/{slug}")["name"], steps_of(slug), [], 0
-    stages = list(CHAPTERS)
+    stages, among = list(CHAPTERS), steps_of(slug, board.words.replace("&", "?"))
     standing, seen = [step for step in steps if step[1] == "populate"], []
     for n, (number, _, piece) in enumerate(standing):
         kind, following = piece.split(":")[0], standing[n + 1][2].split(":")[0] if n + 1 < len(standing) else ""
@@ -503,7 +641,9 @@ def video_of(slug, board):
         if last is None or last <= after:
             continue
         chapter = {"until": until, "title": words_, "line": line, "pictures": 64 if until == "shape" else 44}
-        ends, after = cuts(steps, chapter, after)
+        if not any(after < step[0] <= last for step in among):
+            continue
+        ends, after = cuts(steps, chapter, after, among)
         chapters.append(dict(chapter, pictures=len(ends), seconds=round(min(11, max(2, len(ends) * 0.18)), 1),
                              glow=0.3 if until in ("paint", "fluids") else 0.75))
     recipes, used = recipes_of({"slug": slug}), Counter(
@@ -530,10 +670,12 @@ def video_of(slug, board):
 
 def tracks(video, folder):
     """The folder with the tracks of the video, made by the first film's generator where they are missing."""
-    wanted = [track["file"] for track in video.get("music", [])]
+    if not video.get("music"):
+        return None
+    sys.path.insert(0, os.path.join(ROOT, "film", "prompt-a-map", "audio", "gen"))
+    wanted = [track["file"] for track in video["music"] if "file" in track]
     missing = [file for file in wanted if not os.path.exists(os.path.join(folder, file))]
     if missing:
-        sys.path.insert(0, os.path.join(ROOT, "film", "prompt-a-map", "audio", "gen"))
         try:
             import music
             import synth
@@ -543,13 +685,32 @@ def tracks(video, folder):
         os.makedirs(folder, exist_ok=True)
         for file in missing:
             print("   making", file, flush=True)
-            sound = np.asarray(getattr(music, file[:-4])()[0])
-            with wave.open(os.path.join(folder, file), "wb") as out:
-                out.setnchannels(2)
-                out.setsampwidth(2)
-                out.setframerate(synth.SR)
-                out.writeframes((sound * 0.6 / np.abs(sound).max() * 32767).astype("<i2").tobytes())
-    return folder if wanted else None
+            kept(np.asarray(getattr(music, file[:-4])()[0]), os.path.join(folder, file), synth.SR)
+    return folder
+
+
+def kept(sound, path, rate):
+    with wave.open(path, "wb") as out:
+        out.setnchannels(2)
+        out.setsampwidth(2)
+        out.setframerate(rate)
+        out.writeframes((sound * 0.6 / np.abs(sound).max() * 32767).astype("<i2").tobytes())
+
+
+def composed(video, folder, begin, end):
+    """The piece made for the board: its beats on the blows of the mascot, its crashes on the chapters."""
+    sys.path.insert(0, os.path.join(ROOT, "film", "prompt-a-map", "audio", "gen"))
+    import synth
+    frames, chapters = 0, []
+    for chapter in video["board"]:
+        chapters.append(frames / FPS)
+        frames += round(chapter["seconds"] * FPS) + LEAD
+    if frames / FPS < end - begin - 1:
+        chapters.append(frames / FPS)
+    blow = (mascot.BLOW - round(begin * FPS)) % mascot.CYCLE / FPS
+    path = os.path.join(folder, "workshop.wav")
+    kept(score.workshop(synth, end - begin, blow, chapters), path, synth.SR)
+    return path
 
 
 def with_music(video, silent, target, folder, starts, length):
@@ -557,8 +718,11 @@ def with_music(video, silent, target, folder, starts, length):
     for n, track in enumerate(video["music"]):
         begin = starts[track["at"]]
         end = min([length] + [starts[other["at"]] for other in video["music"][n + 1:]]) + 1.0
-        inputs += ["-stream_loop", str(track.get("loop", 0)), "-i", os.path.join(folder, track["file"])]
-        chain.append(f"[{n + 1}:a]atrim=0:{end - begin:.2f},afade=t=in:d=0.6,afade=t=out:st={end - begin - 1.6:.2f}:d=1.6,"
+        path, out = os.path.join(folder, track.get("file", "")), 1.6
+        if "score" in track:
+            path, end, out = composed(video, os.path.dirname(silent), begin, end - 1.0), end - 1.0 + score.TAIL, 0.1
+        inputs += ["-stream_loop", str(track.get("loop", 0)), "-i", path]
+        chain.append(f"[{n + 1}:a]atrim=0:{end - begin:.2f},afade=t=in:d=0.6,afade=t=out:st={end - begin - out:.2f}:d={out},"
                      f"volume={track.get('volume', 0.7)},adelay={int(begin * 1000)}:all=1[a{n}]")
         names.append(f"[a{n}]")
     chain.append(f"{''.join(names)}amix=inputs={len(names)}:normalize=0,apad,atrim=0:{length:.2f}[a]")
@@ -577,7 +741,7 @@ def main():
     if asked.endswith(".json"):
         with open(asked, encoding="utf-8") as handle:
             video = json.load(handle)
-        board = Board(video["slug"], work)
+        board = Board(video["slug"], work, video.get("half", True))
     else:
         board = Board(asked, work)
         video = video_of(asked, board)

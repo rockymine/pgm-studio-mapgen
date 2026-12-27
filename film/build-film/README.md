@@ -21,6 +21,13 @@ no order inside it. The board's order is the studio's own.
 board it prints the entry of the stored map that the step was built from, and under it the step's line of the record. A
 text stays for a second and a half, so it names one step out of those that pass meanwhile. `written.py` finds the entry.
 
+**A symmetric map is shown as one half until the end.** Only one half is written, so the camera stands closer to it. Then the
+half is seen from above, a copy lifts off it, turns or folds over the middle and lands. In the record each copy is built
+right after its piece. `"half": false` shows the whole map from the start.
+
+**The music of the board is composed for its length.** `score.py` writes it at one beat a blow of the hammer, starts a chapter
+on a crash, and ends on the chord the flight begins with. The tracks round it come from the first film.
+
 **The last card names who directed the map and which model built it.** The head is the player's own skin, read from Mojang.
 
 **A small orange figure hammers in the corner while something is built, and jumps once an object stands.** `mascot.py` draws
@@ -53,6 +60,7 @@ textures, as `film/goal-walk/README.md` says. Use a studio of your own, since a 
 | key | what it is |
 |---|---|
 | `slug`, `by` | the map, and the player who directed it |
+| `half` | `false` shows both halves from the start |
 | `recipes` | a Python file whose `ALL` adds recipes the stored map has no prop of |
 | `title`, `end` | a card: `title`, `lines` and `seconds` |
 | `objects[]` | `recipe`, `title`, `line`, `seconds`; `yaw`, `turn` and `pitch` of the camera; `room` below 1 comes closer |
@@ -62,4 +70,4 @@ textures, as `film/goal-walk/README.md` says. Use a studio of your own, since a 
 | `board[].pictures` | how many steps to draw; absent draws each piece with its copies |
 | `step` | the words of the counter |
 | `flight` | `target`, `seconds`, `fov` and `points`, each `[share, distance, yaw, pitch]` |
-| `music[]` | `file`, and `at`: `title`, `objects`, `board` or `flight`; `loop` and `volume` |
+| `music[]` | `file`, or `score` for the composed piece; `at` as `title`, `objects`, `board` or `flight`; `loop` (-1 without end) and `volume` |
