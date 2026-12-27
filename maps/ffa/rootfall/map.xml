@@ -1,158 +1,119 @@
-<map proto="1.5.1">
+<map proto="1.5.0">
     <name>Rootfall</name>
-    <version>1.0</version>
-    <gamemode>rage</gamemode>
+    <version>1.0.0</version>
     <gamemode>ffa</gamemode>
-    <objective>Get the most kills!</objective>
+    <gamemode>rage</gamemode>
     <created>2026-12-27</created>
-    <phase>development</phase>
+    <objective>Get the most kills!</objective>
     <authors>
         <author>Claude</author>
     </authors>
-    <players max="32" colors="true"/>
-    <kits>
-        <kit id="spawn-kit">
-            <clear/>
-            <item slot="0" material="iron sword" unbreakable="true">
-                <enchantment level="1">sharpness</enchantment>
-            </item>
-            <item slot="1" material="bow" unbreakable="true">
-                <enchantment level="1">power</enchantment>
-            </item>
-            <item slot="28" material="arrow"/>
-            <helmet material="leather helmet" unbreakable="true" team-color="true">
-                <enchantment level="1">projectile_protection</enchantment>
-            </helmet>
-            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
-                <enchantment level="1">projectile_protection</enchantment>
-            </chestplate>
-            <leggings material="chainmail leggings" unbreakable="true">
-                <enchantment level="1">projectile_protection</enchantment>
-            </leggings>
-            <boots material="leather boots" unbreakable="true" team-color="true">
-                <enchantment level="1">projectile_protection</enchantment>
-            </boots>
-            <effect duration="5s" amplifier="100">damage resistance</effect>
-        </kit>
-    </kits>
-    <spawns>
-        <default yaw="180" region="observer-spawn"/>
-        <spawn kit="spawn-kit" spread="true">
-            <regions>
-                <region id="start-1-point" yaw="-50"/>
-                <region id="start-2-point" yaw="20"/>
-                <region id="start-3-point" yaw="90"/>
-                <region id="start-4-point" yaw="-110"/>
-                <region id="start-5-point" yaw="-75"/>
-                <region id="start-6-point" yaw="-90"/>
-                <region id="start-7-point" yaw="-80"/>
-                <region id="start-8-point" yaw="-50"/>
-                <region id="start-9-point" yaw="60"/>
-                <region id="start-10-point" yaw="15"/>
-                <region id="start-11-point" yaw="5"/>
-                <region id="start-12-point"/>
-                <region id="start-13-point" yaw="20"/>
-                <region id="start-14-point" yaw="60"/>
-                <region id="start-15-point" yaw="-85"/>
-                <region id="start-16-point" yaw="60"/>
-                <region id="start-17-point" yaw="65"/>
-                <region id="start-18-point" yaw="85"/>
-                <region id="start-19-point" yaw="130"/>
-                <region id="start-20-point" yaw="105"/>
-                <region id="start-21-point" yaw="125"/>
-                <region id="start-22-point" yaw="110"/>
-                <region id="start-23-point" yaw="120"/>
-                <region id="start-24-point" yaw="165"/>
-                <region id="start-25-point" yaw="-180"/>
-                <region id="start-26-point" yaw="-170"/>
-                <region id="start-27-point" yaw="-150"/>
-                <region id="start-28-point" yaw="-140"/>
-                <region id="start-29-point" yaw="-130"/>
-                <region id="start-30-point" yaw="-120"/>
-                <region id="start-31-point" yaw="-140"/>
-                <region id="start-32-point" yaw="-90"/>
-                <region id="start-33-point" yaw="150"/>
-                <region id="start-34-point" yaw="70"/>
-                <region id="start-35-point" yaw="-40"/>
-                <region id="start-36-point" yaw="110"/>
-            </regions>
-        </spawn>
-    </spawns>
-    <portals>
-        <portal y="@-64" sound="false" region="kill-height" observers="never"/>
-    </portals>
+    <players min="2" max="32" colors="true"/>
+    <rules>
+        <rule>Every hit kills. Fall damage is disabled!</rule>
+    </rules>
     <score>
         <kills>1</kills>
     </score>
     <time result="score">8m</time>
-    <respawn delay="1s" auto="true"/>
     <rage/>
+    <kits>
+        <kit id="rage-kit">
+            <clear/>
+            <item slot="0" material="stone sword" unbreakable="true">
+                <enchantment>sharpness</enchantment>
+            </item>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment>power</enchantment>
+                <enchantment>sharpness</enchantment>
+            </item>
+            <item slot="2" material="arrow" amount="2"/>
+            <helmet material="leather helmet" team-color="true" unbreakable="true" locked="true"/>
+            <chestplate material="leather chestplate" team-color="true" unbreakable="true" locked="true"/>
+            <leggings material="leather leggings" team-color="true" unbreakable="true" locked="true"/>
+            <boots material="leather boots" team-color="true" unbreakable="true" locked="true"/>
+            <game-mode>adventure</game-mode>
+            <effect duration="2s" amplifier="255">resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <spawn kit="rage-kit" spread="true">
+            <regions>
+                <point yaw="-50">-49.5,23,-43.5</point>
+                <point yaw="20">-41.5,22,-31.5</point>
+                <point yaw="90">-21.5,21,-51.5</point>
+                <point yaw="-110">-53.5,21,-27.5</point>
+                <point yaw="-75">-45.5,27,-11.5</point>
+                <point yaw="-90">-52.5,26,4.5</point>
+                <point yaw="-80">-43.5,11,22.5</point>
+                <point yaw="-50">-25.5,21,-7.5</point>
+                <point yaw="60">-13.5,21,-35.5</point>
+                <point yaw="15">14.5,29,-30.5</point>
+                <point yaw="5">12.5,35,-51.5</point>
+                <point yaw="0">33.5,32,-49.5</point>
+                <point yaw="20">50.5,22,-50.5</point>
+                <point yaw="60">53.5,15,-37.5</point>
+                <point yaw="-85">12.5,20,-42.5</point>
+                <point yaw="60">12.5,11,-9.5</point>
+                <point yaw="65">38.5,20,-10.5</point>
+                <point yaw="85">55.5,21,-2.5</point>
+                <point yaw="130">25.5,21,12.5</point>
+                <point yaw="105">54.5,23,14.5</point>
+                <point yaw="125">53.5,22,37.5</point>
+                <point yaw="110">45.5,24,51.5</point>
+                <point yaw="120">38.5,21,55.5</point>
+                <point yaw="165">20.5,21,56.5</point>
+                <point yaw="-180">4.5,21,39.5</point>
+                <point yaw="-170">-3.5,21,53.5</point>
+                <point yaw="-150">-20.5,21,46.5</point>
+                <point yaw="-140">-27.5,21,46.5</point>
+                <point yaw="-130">-47.5,21,50.5</point>
+                <point yaw="-120">-53.5,21,38.5</point>
+                <point yaw="-140">-13.5,15,24.5</point>
+                <point yaw="-90">4.5,21,27.5</point>
+                <point yaw="150">22.5,21,35.5</point>
+                <point yaw="70">20.5,21,-1.5</point>
+                <point yaw="-40">-29.5,13,-5.5</point>
+                <point yaw="110">42.5,21,36.5</point>
+            </regions>
+        </spawn>
+        <default yaw="180">
+            <region>
+                <point>-2,47,74</point>
+            </region>
+        </default>
+    </spawns>
     <regions>
-        <point id="observer-spawn">-2,47,74</point>
-        <point id="start-1-point">-49.5,23,-43.5</point>
-        <point id="start-2-point">-41.5,22,-31.5</point>
-        <point id="start-3-point">-21.5,21,-51.5</point>
-        <point id="start-4-point">-53.5,21,-27.5</point>
-        <point id="start-5-point">-45.5,27,-11.5</point>
-        <point id="start-6-point">-52.5,26,4.5</point>
-        <point id="start-7-point">-43.5,11,22.5</point>
-        <point id="start-8-point">-25.5,21,-7.5</point>
-        <point id="start-9-point">-13.5,21,-35.5</point>
-        <point id="start-10-point">14.5,29,-30.5</point>
-        <point id="start-11-point">12.5,35,-51.5</point>
-        <point id="start-12-point">33.5,32,-49.5</point>
-        <point id="start-13-point">50.5,22,-50.5</point>
-        <point id="start-14-point">53.5,15,-37.5</point>
-        <point id="start-15-point">12.5,20,-42.5</point>
-        <point id="start-16-point">12.5,11,-9.5</point>
-        <point id="start-17-point">38.5,20,-10.5</point>
-        <point id="start-18-point">55.5,21,-2.5</point>
-        <point id="start-19-point">25.5,21,12.5</point>
-        <point id="start-20-point">54.5,23,14.5</point>
-        <point id="start-21-point">53.5,22,37.5</point>
-        <point id="start-22-point">45.5,24,51.5</point>
-        <point id="start-23-point">38.5,21,55.5</point>
-        <point id="start-24-point">20.5,21,56.5</point>
-        <point id="start-25-point">4.5,21,39.5</point>
-        <point id="start-26-point">-3.5,21,53.5</point>
-        <point id="start-27-point">-20.5,21,46.5</point>
-        <point id="start-28-point">-27.5,21,46.5</point>
-        <point id="start-29-point">-47.5,21,50.5</point>
-        <point id="start-30-point">-53.5,21,38.5</point>
-        <point id="start-31-point">-13.5,15,24.5</point>
-        <point id="start-32-point">4.5,21,27.5</point>
-        <point id="start-33-point">22.5,21,35.5</point>
-        <point id="start-34-point">20.5,21,-1.5</point>
-        <point id="start-35-point">-29.5,13,-5.5</point>
-        <point id="start-36-point">42.5,21,36.5</point>
-        <below id="kill-height" y="-4"/>
-        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+        <below id="under-the-wood" y="0"/>
+        <apply block="never" message="You may not edit the map!"/>
     </regions>
-    <itemkeep>
-        <item>iron sword</item>
-        <item>bow</item>
-    </itemkeep>
+    <portals>
+        <portal y="@-64" sound="false" region="under-the-wood" observers="never"/>
+    </portals>
+    <kill-rewards>
+        <kill-reward>
+            <item material="arrow" amount="1"/>
+        </kill-reward>
+    </kill-rewards>
     <itemremove>
         <item>leather helmet</item>
         <item>leather chestplate</item>
-        <item>chainmail leggings</item>
+        <item>leather leggings</item>
         <item>leather boots</item>
+        <item>stone sword</item>
+        <item>bow</item>
         <item>arrow</item>
     </itemremove>
     <toolrepair>
-        <tool>iron sword</tool>
+        <tool>stone sword</tool>
         <tool>bow</tool>
     </toolrepair>
-    <kill-rewards>
-        <kill-reward>
-            <item material="arrow"/>
-        </kill-reward>
-    </kill-rewards>
     <hunger>
         <depletion>off</depletion>
     </hunger>
     <disabledamage>
         <damage>fall</damage>
     </disabledamage>
-    <maxbuildheight>41</maxbuildheight>
+    <timelock>on</timelock>
+    <respawn delay="1s" auto="true"/>
 </map>

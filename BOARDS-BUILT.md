@@ -1268,7 +1268,7 @@ Its report is `reports/outlook-rootfall.md`.
 
 | Board | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. Its points are the intent's `starts`, 8 of them closer than the 12 blocks `start apart from start` asks. |
+| `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. The `map.xml` is written by `match.py`, since the studio has no match without teams. |
 
 ## Four Suns
 
