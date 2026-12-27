@@ -133,6 +133,6 @@ Look up a limit with `GET /rules?rule=<name>`.
 
 ## Watch for
 
-A theme on no ground raises nothing: read the census. On one landmass a
-`teamTint` lays the first team's colour everywhere, on a shape's own theme too. Lay the coloured shapes on a layer that names a
-`thing`, and each copy wears its own team's colour.
+A theme on no ground raises nothing: read the census. **Ground two teams share takes the colour of the nearest spawn** under
+a `teamTint`, and a column as near to both stays neutral. A shape on a layer that names a `thing` wears the colour of the side
+that drew it.

@@ -12,7 +12,7 @@
 
 ## Rage
 
-**Every hit kills, and a natural setting wants this mode.** Natural ground is slow to move over and trees give the
+**The sword and the bow kill at once, and a natural setting wants this mode.** Natural ground is slow to move over and trees give the
 cover. A house is locked: nobody hides inside.
 
-State it with `rage: true` in the intent.
+State it with `rage: true` in the intent. A player starts each life with one arrow and earns one for each kill.
