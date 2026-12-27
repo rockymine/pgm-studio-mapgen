@@ -79,7 +79,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 `goal on a path`, `road cut by a building`.
 
 **What a tree or an object keeps from paving is a placement line.** `GET /api/examples`, group `placement`, lists it,
-and a map states its own in `dressing.placement`.
+and a map states its own in the `placement` list of `dressing`.
 
 ## Watch for
 

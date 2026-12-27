@@ -45,7 +45,7 @@ description: Choose, place and space trees, copied from the library or built fro
 `prop off kept clear`, `prop over ground`, `prop cut off`.
 
 **The distances are placement lines.** `GET /api/examples`, group `placement`, lists what is asked of this kind,
-and a map states its own in `dressing.placement`.
+and a map states its own in the `placement` list of `dressing`.
 
 ## Watch for
 
