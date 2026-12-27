@@ -73,6 +73,13 @@ lines, so ask for the part.
 | What did the caves take, as a picture? | `?format=png&piece=carve&did=removed` |
 | What was placed on the ground, as a picture? | `?format=png&piece=house,tree,boulder,fluid` |
 
+**The words also take the masks of a paint rule, and a call tells what they pick before anything is painted.**
+`masks` is the JSON list, `did=stands` counts what is there at the end or after `to`, and every row names its three most
+frequent blocks. A rule without a `depth` mask paints the top of the ground, so add one with `to` 1.
+
+`GET …/record?did=stands&format=png&masks=[{"kind":"slope","from":50},{"kind":"depth","to":1}]` draws the steep top
+blocks in their own colours on white ground. Escape the JSON in the address, or pass it with `curl -G --data-urlencode`.
+
 **The words combine, and `format=json` answers the same steps as data.** A picture draws the blocks of the answer as
 cubes with a legend. `tone=piece` colours each piece apart, `corner` turns the view, and `upside=true` shows floors.
 
