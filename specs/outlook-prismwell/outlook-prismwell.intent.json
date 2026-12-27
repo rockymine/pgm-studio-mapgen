@@ -1,0 +1,168 @@
+{
+ "symmetry": {
+  "mode": "rot_90",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  },
+  {
+   "id": "green",
+   "name": "Green",
+   "color": "green"
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow",
+   "color": "yellow"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "team": "red",
+   "point": {
+    "x": 0,
+    "y": 45,
+    "z": -74
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       -82
+      ],
+      [
+       9,
+       -82
+      ],
+      [
+       9,
+       -64
+      ],
+      [
+       -9,
+       -64
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -6,
+        -80
+       ],
+       [
+        5,
+        -69
+       ]
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ]
+  }
+ ],
+ "controlPoints": [
+  {
+   "id": "well",
+   "name": "Middle Well",
+   "anchor": {
+    "x": -1,
+    "z": -1
+   },
+   "size": 8,
+   "points": 2,
+   "captureTime": "8s"
+  },
+  {
+   "id": "court-0",
+   "name": "North East Court",
+   "anchor": {
+    "x": 46,
+    "z": -46
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  },
+  {
+   "id": "court-1",
+   "name": "South East Court",
+   "anchor": {
+    "x": 44,
+    "z": 46
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  },
+  {
+   "id": "court-2",
+   "name": "South West Court",
+   "anchor": {
+    "x": -48,
+    "z": 44
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  },
+  {
+   "id": "court-3",
+   "name": "North West Court",
+   "anchor": {
+    "x": -46,
+    "z": -48
+   },
+   "size": 6,
+   "points": 1,
+   "captureTime": "5s"
+  }
+ ],
+ "scoreLimit": 900,
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 80,
+   "z": 0
+  },
+  "yaw": 0,
+  "signHolders": [
+   {
+    "point": {
+     "x": 0,
+     "y": 81,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 0,
+     "y": 81,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
+ }
+}

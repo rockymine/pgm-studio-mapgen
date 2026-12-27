@@ -87,6 +87,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **Rules are laid after caves and water.** A rule without `depth` or a `side` lays the top block open to the sky: a river
   bed and the floor of an open shaft take it, ground under a deck or a cave's ceiling does not. With `depth` a rule goes
   down into the ground, and with a `side` it reaches a cave's floor, walls and roof.
+- **Ground under a deck is painted with two masks.** `"masks": [{"kind": "height", "from": 9, "to": 9}, {"kind": "blocks",
+  "blocks": ["air"], "side": "above"}]` lays course 9 under a deck as well as beside it. The `height` keeps the deck itself out.
 
 ## Paint a house
 
@@ -125,5 +127,6 @@ Look up a limit with `GET /rules?rule=<name>`.
 
 ## Watch for
 
-A theme on no ground raises nothing: read the census. A `teamTint` reads as ownership only on separate islands; on
-one landmass put it on a shape's own theme.
+A theme on no ground raises nothing: read the census. On one landmass a
+`teamTint` lays the first team's colour everywhere, on a shape's own theme too. Lay the coloured shapes on a layer that names a
+`thing`, and each copy wears its own team's colour.

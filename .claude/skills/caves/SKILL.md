@@ -33,7 +33,8 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - A goal or spawn inside a cave names its `layer`.
 
 **A hall in the side of a mountain reads well with a tunnel as its entrance.** A `tunnel` opens to the sky only where its
-roof is thinner than `cover`, so one that ends inside a hall keeps the mountain whole. State `mouth` to open its ends.
+roof is thinner than `cover`, so one that ends inside a hall keeps the mountain whole. State `mouth`, a number of blocks, to open
+that much of each end.
 
 **A `chamber` has a flat floor.** A more natural hall is a wide tunnel with the `boulder` brush, points at different
 heights. Wider also means higher, so keep it under about 9 wide where the roof is thin.

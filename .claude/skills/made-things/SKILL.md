@@ -52,7 +52,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 ## Look before a map holds it
 
 **`POST /preview` draws a design without a map.** The body is that of `PUT /map/{slug}/sketch`. It answers one picture
-of the four corners, above and below. A body without `layers` stands on flat grass. A recipe is named from
+of the four corners, above and below. A body without `layers` stands on flat grass, and
+a prop's `height` is left out there, so draw both banks of a bridge as layers. A recipe is named from
 `dressing.styles`.
 
 **A body with `layers` gets no ground, so draw a ground layer into it.** Without one the thing floats and `piece held`

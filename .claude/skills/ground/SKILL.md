@@ -57,7 +57,8 @@ from the modifiers and the paint.
   With none out there the ground falls to one block at the edge, and water runs off it. A low point past the outline makes a
   shore that falls on purpose.
 - **A mesh joins places, and modifiers go on top.** Flats and roads taken over from places keep their heights, and the mesh
-  follows when one is raised. Two rows of points about 4 blocks apart make a cliff. A `butte`, `crater` or `tunnel` works on
+  follows when one is raised. A way at a fixed height gives the mesh points along its sides, and the land then slopes from the way
+  to your next point: state points on the flat close beside it. Two rows of points about 4 blocks apart make a cliff. A `butte`, `crater` or `tunnel` works on
   a mesh as on any ground.
 - `relief_scope: "hold"` keeps a shape out of the modifiers; `height_mode` (`level`, `raise`, `sink`, `drape`) stands it
   at its own height. Never state both.

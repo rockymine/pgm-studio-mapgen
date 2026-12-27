@@ -1,0 +1,119 @@
+<map proto="1.5.1">
+    <name>Prismwell</name>
+    <version>1.0</version>
+    <gamemode>koth</gamemode>
+    <objective>Hold the hills!</objective>
+    <created>2026-12-27</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>Claude</author>
+    </authors>
+    <teams>
+        <team id="red-team" color="red" max="12">Red</team>
+        <team id="blue-team" color="blue" max="12">Blue</team>
+        <team id="green-team" color="green" max="12">Green</team>
+        <team id="yellow-team" color="yellow" max="12">Yellow</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" region="red-spawn-point"/>
+        <spawn team="blue-team" kit="spawn-kit" yaw="90" region="blue-spawn-point"/>
+        <spawn team="green-team" kit="spawn-kit" yaw="180" region="green-spawn-point"/>
+        <spawn team="yellow-team" kit="spawn-kit" yaw="270" region="yellow-spawn-point"/>
+    </spawns>
+    <king>
+        <hills>
+            <hill id="middle-well" name="Middle Well" capture-time="8s" incremental="true" time-multiplier="0" neutral-state="true" points="2" show-progress="true" required="false" capture-region="middle-well-capture" progress-display-region="middle-well-pad" owner-display-region="middle-well-marker"/>
+            <hill id="north-east-court" name="North East Court" capture-time="5s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="north-east-court-capture" progress-display-region="north-east-court-pad" owner-display-region="north-east-court-marker"/>
+            <hill id="south-east-court" name="South East Court" capture-time="5s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="south-east-court-capture" progress-display-region="south-east-court-pad" owner-display-region="south-east-court-marker"/>
+            <hill id="south-west-court" name="South West Court" capture-time="5s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="south-west-court-capture" progress-display-region="south-west-court-pad" owner-display-region="south-west-court-marker"/>
+            <hill id="north-west-court" name="North West Court" capture-time="5s" incremental="true" time-multiplier="0" neutral-state="true" points="1" show-progress="true" required="false" capture-region="north-west-court-capture" progress-display-region="north-west-court-pad" owner-display-region="north-west-court-marker"/>
+        </hills>
+    </king>
+    <score>
+        <limit>900</limit>
+    </score>
+    <regions>
+        <point id="yellow-spawn-point">-74,45,0</point>
+        <point id="green-spawn-point">0,45,74</point>
+        <point id="blue-spawn-point">74,45,0</point>
+        <point id="red-spawn-point">0,45,-74</point>
+        <point id="observer-spawn">0,81,0</point>
+        <rectangle id="yellow-spawn" min="-82,-9" max="-64,9"/>
+        <rectangle id="green-spawn" min="-9,64" max="9,82"/>
+        <rectangle id="blue-spawn" min="64,-9" max="82,9"/>
+        <rectangle id="red-spawn" min="-9,-82" max="9,-64"/>
+        <cuboid id="middle-well-capture" min="-4,34,-4" max="4,37,4"/>
+        <cuboid id="middle-well-pad" min="-4,34,-4" max="4,35,4"/>
+        <cuboid id="middle-well-marker" min="-2,68,-2" max="2,71,2"/>
+        <cuboid id="north-east-court-capture" min="44,41,-48" max="50,44,-42"/>
+        <cuboid id="north-east-court-pad" min="44,41,-48" max="50,42,-42"/>
+        <cuboid id="north-east-court-marker" min="45,68,-47" max="49,71,-43"/>
+        <cuboid id="south-east-court-capture" min="42,41,44" max="48,44,50"/>
+        <cuboid id="south-east-court-pad" min="42,41,44" max="48,42,50"/>
+        <cuboid id="south-east-court-marker" min="43,68,45" max="47,71,49"/>
+        <cuboid id="south-west-court-capture" min="-50,41,42" max="-44,44,48"/>
+        <cuboid id="south-west-court-pad" min="-50,41,42" max="-44,42,48"/>
+        <cuboid id="south-west-court-marker" min="-49,68,43" max="-45,71,47"/>
+        <cuboid id="north-west-court-capture" min="-48,41,-50" max="-42,44,-44"/>
+        <cuboid id="north-west-court-pad" min="-48,41,-50" max="-42,42,-44"/>
+        <cuboid id="north-west-court-marker" min="-47,68,-49" max="-43,71,-45"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+            <region id="green-spawn"/>
+            <region id="yellow-spawn"/>
+        </union>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="green-team" region="green-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="yellow-team" region="yellow-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>63</maxbuildheight>
+</map>
