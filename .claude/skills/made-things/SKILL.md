@@ -34,8 +34,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - `tools/sculpt/props.py` emits dome, spire, ring wall, tapered tower, arch, colonnade, ziggurat, bowl, drum tower
   and gatehouse as shapes. `tools/sculpt/solid.py` with `layers.py` compiles a voxel model into layers.
 - The layer count is the number of differently painted runs in the busiest column; height has no part in it.
-- A copied or hand-written block list is a style of kind `recipe` with a `label` (`object`, `tree`, `boulder` or
-  `house`) and `parts`, each a `name` and `blocks` rows. A prop of kind `recipe` places it: `style`, `x`, `z`, `turn`
+- A copied or hand-written block list is a style of kind `recipe` with a `label` (`object`, `tree`, `boulder`,
+  `house` or `bridge`, an object a road runs through) and `parts`, each a `name` and `blocks` rows. A prop of kind `recipe` places it: `style`, `x`, `z`, `turn`
   and a `height` of `{"over": n}` or `{"at": y}`. `room` makes one labelled `house` the building of a spawn or wool
   room (skill `spawns-and-rooms`).
 - A block row is `[x, y, z, id, data]`, with y 0 on the ground.
@@ -44,8 +44,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
   is missing.
 - **A path keeps 3 blocks off a recipe.** Painted ground without the label `path` passes it without the recipe being
-  declined. `routeStandoff` stated on a recipe changes nothing: the
-  road's 3 blocks still hold.
+  declined.
 - A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
 - A cloud: a `cloud` prop (`form`, `size`, `height`).
