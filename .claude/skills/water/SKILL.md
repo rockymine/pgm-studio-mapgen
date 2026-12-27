@@ -46,6 +46,8 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
   blocks under the bed are left out.
 - **A road runs through a bridge as one line and a player walks on its top.** It may lie at road level or higher,
   and `path walked along` names a step of more than one block.
+- **End the deck at the last column of the gap.** Blocks lying in the ground are left out, and the studio then
+  reports the bridge cut off from its feet or half inside something.
 - **A recipe over a fluid with no stated course stands on the bed**, a deck without piers too. Give it piers as long as the
   fluid is deep, or state `{"at": y}`.
 - Trees, houses and chests stay out of a fluid.
