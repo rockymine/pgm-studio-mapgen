@@ -205,6 +205,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/hollowmere` | `hollowmere` | — |
 | `dtcm/hollowstack` | `freeform/lib/boards/hollowstack` | `freeform/lib/boards/hollowstack` |
 | `dtcm/interchange` | `opus5-interchange` | `specs/archive/opus5-interchange` |
+| `dtcm/interloper` | `outlook-interloper` | `specs/outlook-interloper` |
 | `dtcm/ironhold` | `ironhold` | — |
 | `dtcm/karnbeck` | `opus55-karnbeck` | `specs/opus55-karnbeck` |
 | `dtcm/kelderfell` | `opus55-kelderfell` | `specs/opus55-kelderfell` |
