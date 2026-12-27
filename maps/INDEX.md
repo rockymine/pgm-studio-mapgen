@@ -31,6 +31,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/coldharbour` | `coldharbour` | `specs/archive/coldharbour` |
 | `ctw/coldharbour_v2` | `coldharbour_v2` | `specs/archive/coldharbour_v2` |
 | `ctw/coldstore` | `freeform/lib/boards/coldstore` | `freeform/lib/boards/coldstore` |
+| `ctw/coralline` | `outlook-coralline` | `specs/outlook-coralline` |
 | `ctw/crossdyke` | `opus5-crossdyke` | `specs/opus5-crossdyke` |
 | `ctw/crystalline_quarry` | `hk2_crystalline_quarry` | — |
 | `ctw/delverdale` | `delverdale` | `specs/delverdale` |
