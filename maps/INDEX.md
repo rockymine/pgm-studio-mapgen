@@ -109,6 +109,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/sedgefall` | `opus55-sedgefall` | `specs/opus55-sedgefall` |
 | `ctw/skelwith` | `opus5-skelwith` | `specs/opus5-skelwith` |
 | `ctw/skerry_wick` | `opus5-skerry-wick` | `specs/archive/opus5-skerry-wick` |
+| `ctw/slagfall` | `outlook-slagfall` | `specs/outlook-slagfall` |
 | `ctw/slatefold_minimal_rules` | `exp-slatefold-min` | `specs/exp-slatefold-min` |
 | `ctw/slatefold_pgmvox` | `freeform/lib/boards/exp-slatefold-pgmvox` | `freeform/lib/boards/exp-slatefold-pgmvox` |
 | `ctw/slatefold_studio` | `exp-slatefold-studio` | `specs/exp-slatefold-studio` |
