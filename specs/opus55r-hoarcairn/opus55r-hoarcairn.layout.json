@@ -1669,6 +1669,13 @@
      "of": "path",
      "side": "below",
      "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
     }
    ]
   }

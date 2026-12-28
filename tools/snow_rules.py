@@ -1,4 +1,4 @@
-"""The paint rules that lay snow: one layer of the stated depth, deeper beside a step."""
+"""The paint rules that lay snow: one layer of the stated depth, deeper beside a step, none under a deck."""
 
 
 def _rule(name, layers, masks, outline):
@@ -15,6 +15,7 @@ def snow_rules(layers=1, above=None, name="snow", outline=None, masks=()):
     if above is not None:
         here.append({"kind": "height", "from": above + 1})
     here.append({"kind": "blocks", "of": "path", "side": "below", "not": True})
+    here.append({"kind": "blocks", "of": "ground", "side": "above", "within": 16, "not": True})
     here.extend(masks)
     drifts = [_rule(f"{name}-{word}-steps", layers + more,
                     here + [{"kind": "blocks", "of": "ground", "side": "beside", "within": within}], outline)

@@ -907,6 +907,13 @@
     {
      "kind": "blocks",
      "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
      "side": "beside",
      "within": 1
     }
@@ -939,6 +946,13 @@
      "kind": "blocks",
      "of": "path",
      "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
      "not": true
     },
     {
@@ -981,6 +995,13 @@
     {
      "kind": "blocks",
      "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
      "side": "beside",
      "within": 3
     }
@@ -1013,6 +1034,13 @@
      "kind": "blocks",
      "of": "path",
      "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
      "not": true
     }
    ]
