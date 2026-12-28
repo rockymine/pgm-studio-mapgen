@@ -263,7 +263,7 @@ props = [
     recipe("landing", 0, 0, height={"at": 147}, mirrors=False),                         # where those who watch stand
     recipe("lander", *SPAWN, room="spawn-red", height={"at": CABIN + 1}), recipe("greenhouse", *GREENHOUSE, turn=90, height=top(GREENHOUSE)), recipe("drill", *DRILL, height=top(DRILL)), recipe("station", *STATION, height=top(STATION, 0)),
     recipe("beam", *STATION, height=top(STATION, 0)), recipe("satellite", *STATION, height=top(STATION, 0)), recipe("power", *POWER, height=top(POWER, 0)),
-    *[recipe(f"panels-{n}", x, z, "panels") for n, (x, z) in enumerate(PANELS)], recipe("rover", 8, 65, turn=0), recipe("crates-a", *on_rock(-22, -3), "crates"), recipe("crates-b", *on_rock(-32, 6), "crates", turn=90),
+    *[recipe(f"panels-{n}", x, z, "panels") for n, (x, z) in enumerate(PANELS)], recipe("rover", 8, 65, turn=0), recipe("crates-a", *on_rock(-22, -3), "crates"), recipe("crates-b", -33, 65, "crates", turn=90),
     *[{"id": f"ball-{n}", "kind": "boulder", "style": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, ((x, z), _, style) in enumerate(BOULDERS)],
     *[recipe(name, at[0], at[2], height={"at": at[1]}) for name, at, _ in HEAVENS[:6]], *chests, *belt(),
 ]
