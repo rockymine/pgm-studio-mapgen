@@ -1590,9 +1590,13 @@
       {
        "kind": "blocks",
        "parts": [
-        "window",
-        "door"
+        "window"
        ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 5
       }
      ],
      "material": {
@@ -1616,6 +1620,22 @@
       "kind": "solid",
       "id": 5,
       "data": 5
+     }
+    },
+    {
+     "id": "door",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 98,
+      "data": 0
      }
     }
    ]

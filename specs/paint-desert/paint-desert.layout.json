@@ -2789,6 +2789,34 @@
        "parts": [
         "door"
        ]
+      },
+      {
+       "kind": "blocks",
+       "groups": [
+        "stairs"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "door-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "door"
+       ]
+      },
+      {
+       "kind": "blocks",
+       "groups": [
+        "slabs"
+       ]
       }
      ],
      "material": {

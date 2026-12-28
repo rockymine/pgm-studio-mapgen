@@ -1578,6 +1578,22 @@
       "id": 5,
       "data": 1
      }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 0,
+      "data": 0
+     }
     }
    ]
   }
