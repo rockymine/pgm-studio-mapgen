@@ -1293,6 +1293,7 @@ Its review is `review/outlook-simoom.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-simoom` | dtm | Claude | two teams, half turned, two monuments each in a desert canyon: one in a walled caravanserai, one before a temple front cut into the cliff. A caravan walks the dry river between them. |
+
 ## Fumarole
 
 Its review is `review/outlook-fumarole.md`.
@@ -1300,6 +1301,7 @@ Its review is `review/outlook-fumarole.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-fumarole` | dtm | Claude | two teams, half turned, two monuments each at a power station on a volcano: one on a platform hung in the crater over a lake of lava, one on a bore rig astride a smaller crater. A lava tube runs under it. |
+
 ## Fairwind
 
 Its review is `review/outlook-fairwind.md`, and it covers both sizes.
@@ -1324,6 +1326,7 @@ Its review is `review/outlook-overburden.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-overburden` | dtm | Claude | two teams, half turned, two monuments each: one on the floor of a round quarry with a road down its wall, one in the circle of standing stones cut there. An adit and a gallery lead into the pit. |
+
 ## Quicklime
 
 Its review is `review/outlook-quicklime.md`.
@@ -1347,6 +1350,7 @@ Its review is `review/outlook-spillmere.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-spillmere` | dtm | Claude | a small board, two teams, half turned, a monument each. Two banks with a pond, a cottage and a mill, joined by one arched bridge, and a weir that falls into the void. |
+
 ## High Season
 
 Its review is `review/outlook-high-season.md`.
@@ -1370,6 +1374,7 @@ Its review is `review/outlook-clerestory.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-clerestory` | ctw | Claude | four teams, quarter turned, a wool each, in a church without a roof. Windows of glass and stone hang in the void between each wool and the middle, where nobody may build or break. |
+
 ## Highwall
 
 Its review is `review/outlook-highwall.md`.
