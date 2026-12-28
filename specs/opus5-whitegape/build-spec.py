@@ -476,7 +476,7 @@ styles = {key: SHOWCASE[name]["style"] for key, name in {
     "fir-small-1": "tiny-spruce-1", "fir-small-2": "tiny-spruce-2", "fir-small-3": "tiny-spruce-3",
     "fir-small-4": "tiny-spruce-4", "fir-small-5": "tiny-spruce-5",
     "oak-dense-1": "dense-oak-1", "oak-dense-4": "dense-oak-4"}.items()}
-styles["limestone"] = {"kind": "boulder", "form": "angular", "size": 6,
+styles["limestone"] = {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 6,
                        "rock": {"kind": "noise", "seed": 71, "scale": 3, "octaves": 3, "rise": 2,
                                 "stops": [STONE, COBBLE, ANDESITE, STONE]}}
 styles["clint"] = {"kind": "boulder", "form": "outcrop", "size": 7,

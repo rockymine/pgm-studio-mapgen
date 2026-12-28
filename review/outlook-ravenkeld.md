@@ -11,6 +11,8 @@
 | cavern | a way through the east crag, in at the foot of the cliff and out on the moor behind the monument |
 | stack | a rock in the strait, a stepping stone for both teams |
 
+Observers start on a floating crag of rose granite beside the strait. A raven 11 blocks long sits on its tooth of rock over a ring of old stones.
+
 ## How it plays
 
 - The west monument is reached over open ground. The east one is reached up the road, up the cliff, or through the cavern.

@@ -21,6 +21,11 @@ description: Choose, place and space trees, copied from the library or built fro
 
 - **A board takes one family of trees: copied or generated, never both.** Side by side they are told apart at once.
   A plant you build yourself, such as bamboo, may stand with either.
+- **You may also build a tree of your own**, as a list of blocks, where the map wants one no library has.
+- **The trunk and boughs of a standing tree are full bark**, which shows no rings at any end: `17:12` oak, `17:13` spruce, `17:14` birch,
+  `17:15` jungle, `162:12` acacia, `162:13` dark oak. Rings belong to a tree that was felled, at its cut.
+- **Its leaves take the data value that never decays**: `18:4` oak, `18:5` spruce, `18:6` birch, `18:7` jungle, `161:4` acacia,
+  `161:5` dark oak. With a lower value they are gone soon after the match starts, wherever no log is near.
 - A copied tree is a style of kind `recipe` labelled `tree`, with the parts `foot`, `trunk` and `crown`, or one pulled
   from the library (`GET /tree-styles`, `form` `copied`). A prop of kind `recipe` places it.
 - **A giant mushroom is such a tree**, its stem the `trunk` and its cap the `crown`. Labelled `object` it may stand deep in rock

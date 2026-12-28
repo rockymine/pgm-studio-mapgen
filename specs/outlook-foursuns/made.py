@@ -70,7 +70,7 @@ def quarter_turns(blocks):
 
 
 def pyramid():
-    """The pyramid, hollow. On each face a gate leads into the room, two short stairs climb to the first step and one wide stair to the temple."""
+    """The pyramid, hollow. On each face a gate leads into the room, two short stairs climb to a landing over it and one wide stair goes on to the temple."""
     body, band, face, hole = {}, {}, {}, set()
     for half, low, high in TIERS:
         for x in range(-half, half):
@@ -117,12 +117,16 @@ def pyramid():
         for x in range(-6, 6):
             for y in (11, 12, 13):
                 face[x, y, z] = LIME if y < 13 else SMOOTH
-    for x in (-6, 4):                                                                   # serpents' heads end the cheeks of the wide stair
-        for dx in (0, 1):
-            for y, z in ((5, 20), (5, 21), (6, 20), (7, 20), (7, 21), (8, 20)):
-                face[x + dx, y, z] = SEA
-            face[x + dx, 5, 21] = SEA_DARK
-        face[x if x < 0 else x + 1, 7, 20] = GOLD
+    for x in range(-5, 5):                                                              # a landing over the gate, where the short stairs meet the wide one
+        for z in (22, 23):
+            face[x, 4, z] = SMOOTH if z == 22 else GOLD if x in (-1, 0) else SEA
+    for x in (-5, -4, 3, 4):                                                            # serpents' heads carry it
+        for y in range(4):
+            face[x, y, 22] = LIME
+            face[x, y, 23] = SEA_DARK if y in (0, 2) else SEA
+        face[x, 1, 24] = SEA
+    for x in (-5, 4):
+        face[x, 2, 23] = GOLD
     for x in (7, 8):                                                                    # four pillars and four torches in the room
         for z in (7, 8):
             for y in range(6):

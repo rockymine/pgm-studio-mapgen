@@ -566,7 +566,7 @@ DRESSING = {
     "styles": {
         "birk":  {"kind": "tree", "species": "birch", "height": 7},
         "fir":   {"kind": "tree", "species": "spruce", "height": 9},
-        "erratic": {"kind": "boulder", "form": "angular", "size": 3,
+        "erratic": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 3,
                     "rock": {"kind": "cell", "seed": 61, "cellSize": 3, "jitter": 40,
                              "rise": 3, "palette": [STONE, ANDESITE]}},
         "erratic-round": {"kind": "boulder", "form": "round", "size": 2.5,

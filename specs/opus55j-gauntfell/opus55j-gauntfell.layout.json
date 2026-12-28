@@ -20824,7 +20824,10 @@
    },
    "crag": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "width": 1.2,
     "height": 1.0,

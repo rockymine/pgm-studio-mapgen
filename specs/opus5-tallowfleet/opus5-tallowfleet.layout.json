@@ -7652,7 +7652,10 @@
     "x": -26,
     "z": -52,
     "layer": "ground",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2,
     "seed": 21,
     "rock": {

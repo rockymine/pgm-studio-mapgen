@@ -9,6 +9,8 @@
 | two monuments | west and east of the road, 48 to 51 blocks from the spawn |
 | cottage and barn | a village round the pond, each with its way |
 
+Observers start on a small floating meadow beside the strait, with an oak, a pool, a bench and two old millstones.
+
 ## How it plays
 
 - The ground is one level with low hills at the sides. The leat is 5 wide and 2 deep, so it slows a player and stops nobody.

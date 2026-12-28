@@ -8,7 +8,7 @@ Two sandy reefs over the void, each about 110 blocks wide and 105 deep, with wal
 leaves grow in gardens on them, beside a broken ship, an anchor and an open clam.
 
 The sea is told by what swims in it. Clownfish, tangs, angelfish and a shoal of small yellow fish hang in the air over the reefs. Round them drift two
-whales, two mantas, sharks, red squids and jellyfish of glass. Observers stand on the back of a turtle over the middle.
+whales, two mantas, sharks, red squids and jellyfish of glass. Observers start in a howdah of temple stone on the back of a turtle over the middle.
 
 ## How it plays
 
@@ -29,3 +29,5 @@ whales, two mantas, sharks, red squids and jellyfish of glass. Observers stand o
 - Ragged coasts met the build zones with gaps one or two blocks wide. The coast is straight now where a zone starts.
 - The first gardens stood too close together, over the rim and in front of the door. Fifteen pieces were declined.
 - Shrine and shell had floors in their own colours and did not stand out from the ground.
+- The rock under the sand was banded by height, which drew a ruled line through every cliff. It is banded by depth now, in one pattern of cells that runs
+  through all layers, so the layers follow the dunes and grow into each other.

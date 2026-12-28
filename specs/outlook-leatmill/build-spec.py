@@ -10,9 +10,11 @@ import math
 import os
 import sys
 
+sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+import made  # noqa: E402
 import showcase  # noqa: E402
 
 GROUND = 14                             # feet stand at y 14 on the meadow
@@ -140,7 +142,7 @@ paint = [
     {"id": "bed", "material": CLAY, "masks": [{"kind": "blocks", "blocks": ["water"], "side": "above"}]},
 ]
 for side, at in MONUMENTS.items():
-    paint.append({"id": f"court-{side.lower()}", "material": FLAGS, "keepClear": True,
+    paint.append({"id": f"court-{side.lower()}", "material": FLAGS,
                   "outline": round_of((at[0] + .5, at[1] + .5), 5.5)})
     paint.append({"id": f"way-{side.lower()}", "label": "path", "material": EARTH, "outline": line([FORK, (at[0] + .5, at[1] + .5)], 1.5)})
 YARD = in_front(MILL, "south", 1.5)
@@ -193,11 +195,13 @@ def bridge():
 
 
 styles = {
+    **made.ALL,
     "bridge": bridge(),
     "house": {"library": "brick-roofed-spruce-house", "kind": "house", "shell": {}},
     "oak": TREES["oak-3"]["style"], "wide-oak": TREES["oak-1"]["style"], "gate": TREES["tiny-oak-2"]["style"],
 }
 props = [
+    {"id": "islet", "kind": "recipe", "style": "islet", "x": 62, "z": 0, "height": {"at": 30}, "mirrors": False},                # where those who watch stand
     {"id": "leat", "kind": "fluid", "fluid": "water", "shape": "channel", "depth": 2, "level": GROUND - 2, "outline": line(LEAT, 2)},
     {"id": "pond", "kind": "fluid", "fluid": "water", "shape": "pool", "depth": 3, "level": GROUND - 2, "shallows": 3, "outline": POND},
     {"id": "bridge", "kind": "recipe", "style": "bridge", "x": BRIDGE_X, "z": LEAT_Z, "height": {"at": GROUND - 1}},
@@ -231,11 +235,13 @@ intent = {
     "destroyables": [{"owner": "red", "name": f"{side} Monument", "style": "pillar-3", "materials": "obsidian",
                       "anchor": {"x": x, "y": GROUND, "z": z}, "height": {"over": 4}} for side, (x, z) in MONUMENTS.items()],
     "build": {"areas": [{"points": [[-28, -17], [28, -17], [28, 17], [-28, 17]]}]},
-    "observer": {"point": {"x": 62, "y": 30, "z": 0}, "yaw": 90},
+    "observer": {"point": {"x": 62, "y": 30, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 62, "y": 31, "z": -3}, "facing": "south"}, {"point": {"x": 62, "y": 31, "z": 3}, "facing": "north"}]},
 }
+placement = [{"id": "courts stay open", "for": ["tree", "boulder", "object", "chest"],
+              "masks": [{"kind": "blocks", "of": f"court-{side.lower()}", "not": True} for side in MONUMENTS]}]
 refinement = {
     "themes": {"meadow": MEADOW}, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1},
-    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "props": props},
+    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "props": props, "placement": placement},
     "roomStyles": {"spawn": {"library": "brick-roofed-spruce-house"}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }

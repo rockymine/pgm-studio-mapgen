@@ -10059,7 +10059,10 @@
     "layer": "ground",
     "x": 27,
     "z": -40,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "noise",

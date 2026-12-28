@@ -530,6 +530,57 @@ HOUSES = {"house-spawn": spawn_house(), "house-jetty": town_house(jetty=True, ga
           "house-balcony": town_house(w=4, balcony=True), "house-hall": town_house(w=4, d=3, gable=True, jetty=True, lower=COBBLE, chimney=-1),
           "house-low": town_house(tall=1, lower=COBBLE), "house-farm": town_house(w=4, tall=1, chimney=-1),
           "house-mill": town_house(gable=True, lower=COBBLE), "house-store": town_house(gable=True, lower=COBBLE, chimney=-1, upper=PLASTER)}
-ALL = {"stone-bridge": stone_bridge(), "covered-bridge": covered_bridge(), "rope-bridge": rope_bridge(), "windmill": windmill(),
+def isle(skin, deep, seed, rise):
+    """A floating rock under turf, 20 long and level for 5 blocks round 0, 0, the place of the pad. `skin` answers for a course, `rise` for how high the turf lies."""
+    ground, tops = {}, {}
+    for x in range(-9, 18):
+        for z in range(-13, 14):
+            turn = math.atan2(z, x - 3)
+            edge = math.hypot(x - 3, z) / (10 + .9 * math.sin(3 * turn + seed) + .6 * math.sin(5 * turn + 2 * seed))
+            if edge > 1:
+                continue
+            top = tops[x, z] = rise(x, z)
+            low = min(-3, -round(deep * (1 - edge ** 1.7) * (.85 + .15 * math.sin(x * .7 + seed) * math.cos(z * .6))))
+            for y in range(low, top + 1):
+                ground[x, y, z] = (2, 0) if y == top else (3, 0) if y > top - 3 else skin(x, y, z)
+    return ground, tops
+
+
+def crown(at, reach, high, leaf):
+    """A round head of leaves that never wither."""
+    a, b, c = at
+    return {(x, y, z): leaf for x in range(a - 5, a + 6) for y in range(b - 3, b + 5) for z in range(c - 5, c + 6)
+            if ((x - a) / reach) ** 2 + ((y - b) / high) ** 2 + ((z - c) / reach) ** 2 <= 1 - .25 * ((x * 7 + y * 5 + z * 11) % 4 == 0)}
+
+
+def outpost():
+    """The butte of those who watch: a camp under an acacia, a spyglass on its tripod and a pillar of rock at the back."""
+    beds = [172] * 4 + [1] * 3 + [4] + [172] * 3 + [0] + [1] * 2 + [172] * 3 + [14] + [1] * 3
+
+    def bed(_, y, __):
+        colour = beds[y % len(beds)]
+        return (172, 0) if colour == 172 else (159, colour)
+
+    ground, tops = isle(bed, 17, 2.1, lambda x, z: 1 if x > 8 + math.sin(z) else 0)
+    pillar, tree, camp_at, things = {}, {}, {}, {}
+    for y in range(0, 13):                                                              # the pillar: a waist, and a cap that is wider
+        reach = 2.9 - .16 * y if y < 8 else 2.6 if y < 11 else 1.7
+        for x in range(8, 16):
+            for z in range(-9, -1):
+                if math.hypot(x - 10.6, z + 4.4) <= reach:
+                    pillar[x, y, z] = bed(x, y, z)
+    for (x, y, z) in ((9, 1, 6), (9, 2, 6), (9, 3, 6), (8, 4, 6), (8, 5, 6), (7, 6, 6), (10, 4, 7), (11, 5, 7), (9, 4, 6), (10, 4, 6), (11, 4, 7), (8, 3, 6), (7, 5, 6)):
+        tree[x, y, z] = (162, 12)
+    leaves = {(a + x, y + up, c + z): (161, 4) for a, y, c, wide in ((7, 7, 6, 3.4), (11, 6, 7, 2.6)) for up in (0, 1) for x in range(-4, 5) for z in range(-4, 5)
+              if math.hypot(x, z) <= wide - 1.5 * up}
+    for part in camp()["parts"]:                                                        # turned to look at the pad
+        for x, y, z, *block in part["blocks"]:
+            camp_at[8 - z, y + 1 + tops.get((8 - z, x), 0), x] = tuple(block) if block != [17, 5] else (17, 9)
+    things.update({(-5, 1, 5): FENCE, (-5, 2, 5): FENCE, (-5, 3, 5): (159, 15), (-6, 3, 5): (159, 15), (-4, 3, 5): (41, 0),
+                   (3, 1, -7): CRATE, (4, 1, -7): CRATE, (4, 2, -7): (TORCH, 5), (4, 1, -6): (170, 0)})
+    return recipe("object", ground=ground, pillar=pillar, leaves=leaves, tree=tree, camp=camp_at, things=things)
+
+
+ALL = {"outpost": outpost(), "stone-bridge": stone_bridge(), "covered-bridge": covered_bridge(), "rope-bridge": rope_bridge(), "windmill": windmill(),
        "wheel": water_wheel(), "crane": crane(), "boat": boat(), "camp": camp(), "bones": bones(), "ember": ember(), "willow": willow(), "willow-low": willow(5, 3, 4), "boardwalk": boardwalk(), "lookout": lookout(), "crates": goods("crates"), "wood": goods("wood"), "hay": goods("hay"), "fence": fence(3), "fence-short": fence(2), "fence-lamp": fence(2, True),
        **HOUSES, "stall-red": stall(14), "stall-blue": stall(11), "waterfall": waterfall()}

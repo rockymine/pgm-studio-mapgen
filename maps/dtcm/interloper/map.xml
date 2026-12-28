@@ -1,8 +1,9 @@
 <map proto="1.5.1">
     <name>Interloper</name>
     <version>1.0</version>
+    <gamemode>dtm</gamemode>
     <gamemode>dtc</gamemode>
-    <objective>Leak the enemy's cores!</objective>
+    <objective>Destroy the enemy's monument and leak the enemy's core!</objective>
     <created>2026-12-27</created>
     <phase>development</phase>
     <include id="gapple-kill-reward"/>
@@ -58,11 +59,13 @@
         <mode id="mode-gold-block" after="15m" material="gold block"/>
         <mode id="mode-glass" after="20m" material="glass"/>
     </modes>
+    <destroyables>
+        <destroyable id="monument" name="Monument" owner="red-team" materials="emerald block" repairable="false" mode-changes="true" region="monument-region"/>
+        <destroyable id="monument-2" name="Monument" owner="blue-team" materials="emerald block" repairable="false" mode-changes="true" region="monument-2-region"/>
+    </destroyables>
     <cores>
-        <core id="west-core" name="West Core" team="red-team" mode-changes="true" region="west-core-region"/>
-        <core id="east-core" name="East Core" team="red-team" mode-changes="true" region="east-core-region"/>
-        <core id="east-core-2" name="East Core" team="blue-team" mode-changes="true" region="east-core-2-region"/>
-        <core id="west-core-2" name="West Core" team="blue-team" mode-changes="true" region="west-core-2-region"/>
+        <core id="core" name="Core" team="red-team" mode-changes="true" region="core-region"/>
+        <core id="core-2" name="Core" team="blue-team" mode-changes="true" region="core-2-region"/>
     </cores>
     <filters>
         <any id="block-break-void-filter">
@@ -88,24 +91,24 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">0,42,-65</point>
-        <point id="red-spawn-point">0,42,65</point>
-        <point id="observer-spawn">0,124,0</point>
-        <rectangle id="blue-spawn" min="-8,-73" max="8,-57"/>
-        <rectangle id="red-spawn" min="-8,57" max="8,73"/>
-        <cuboid id="west-core-region" min="-35,40,41" max="-30,45,46"/>
-        <cuboid id="east-core-region" min="30,52,49" max="35,57,54"/>
-        <cuboid id="east-core-2-region" min="30,40,-46" max="35,45,-41"/>
-        <cuboid id="west-core-2-region" min="-35,52,-54" max="-30,57,-49"/>
+        <point id="blue-spawn-point">5,43,-75</point>
+        <point id="red-spawn-point">-5,43,75</point>
+        <point id="observer-spawn">0,148,0</point>
+        <rectangle id="blue-spawn" min="-3,-83" max="13,-67"/>
+        <rectangle id="red-spawn" min="-13,67" max="3,83"/>
+        <cuboid id="monument-region" min="-38,38,49" max="-33,47,54"/>
+        <cuboid id="monument-2-region" min="33,38,-54" max="38,47,-49"/>
+        <cuboid id="core-region" min="27,55,60" max="32,60,65"/>
+        <cuboid id="core-2-region" min="-32,55,-65" max="-27,60,-60"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
         </union>
         <negative id="not-build-area">
             <complement id="buildable">
-                <rectangle id="build-area-1" min="-82,-84" max="82,84"/>
-                <rectangle id="build-hole-1" min="-8,57" max="8,73"/>
-                <rectangle id="build-hole-2" min="-8,-73" max="8,-57"/>
+                <rectangle id="build-area-1" min="-90,-116" max="90,116"/>
+                <rectangle id="build-hole-1" min="-13,67" max="3,83"/>
+                <rectangle id="build-hole-2" min="-3,-83" max="13,-67"/>
             </complement>
         </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
@@ -144,6 +147,7 @@
         <item>leather chestplate</item>
         <item>chainmail leggings</item>
         <item>leather boots</item>
+        <item>emerald block</item>
         <item>obsidian</item>
         <item>gold block</item>
         <item>glass</item>
@@ -165,7 +169,7 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>66</maxbuildheight>
+    <maxbuildheight>72</maxbuildheight>
     <timelock>on</timelock>
     <world>
         <timeset>18000</timeset>
