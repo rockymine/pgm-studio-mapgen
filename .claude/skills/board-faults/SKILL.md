@@ -68,6 +68,21 @@ A piece is written `kind:unit#image`:
 - "No suggestion" means the studio measured no change that settles it, not that there is none.
 - `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
 
+## Measure one thing without a rule
+
+**`GET …/measure` gives the number between two things that no rule asks about.** It takes `piece` as the record does,
+`measure` as `…/criteria?format=text` prints it in brackets, `against` and `within`. It answers one line for each copy.
+
+| Question | Call, after `GET …/measure` |
+|---|---|
+| How far is this house from a path? | `?piece=house:kiosk&measure=distance, flat line, least&against=path` |
+| Which tree stands near that one? | `?piece=tree:oak-1&measure=distance, flat line, least&against=tree&within=40` |
+| What took blocks from this house? | `?piece=house:kiosk&measure=extent, count, count, lost&against=shape,modifier,fix,carve,room,ground` |
+
+`against` is a kind, a use, a region or an id, several with a comma, after `own` or `enemy`. A distance looks 16 blocks
+unless `within` states up to 64. A refusal names the words that answer. Numbers of the whole map or of a region are
+under `…/criteria?met=1`, and what a piece is made of under `…/record`.
+
 ## Read the build record
 
 **`GET …/record` lists every step of the build in order, and its words cut the list to the question.** A line gives the
