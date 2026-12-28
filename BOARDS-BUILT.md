@@ -1339,6 +1339,13 @@ Its review is `review/outlook-spillmere.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-spillmere` | dtm | Claude | a small board, two teams, half turned, a monument each. Two banks with a pond, a cottage and a mill, joined by one arched bridge, and a weir that falls into the void. |
+## High Season
+
+Its review is `review/outlook-high-season.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-high-season` | dtm | Claude | two teams, mirrored, a monument each in the pool of a beach hotel. The two hotels share a lagoon with a beach bar, hanging bridges between rocks, villas on stilts and a reef under water. |
 
 ## Electric Sheep
 
