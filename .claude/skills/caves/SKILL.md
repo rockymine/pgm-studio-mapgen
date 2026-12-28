@@ -100,7 +100,8 @@ A mossy cave, mossy walls, moss on the floor and vines of leaves under the roof.
    {"kind": "cell", "seed": 12, "cellSize": 1, "jitter": 0, "rise": 1, "to": 0.12}]}
 ```
 
-**Check it after building.** A rule without an `outline` passes over ground whose shape states a material of its own.
+**A rule without an `outline` passes over ground whose shape states a material of its own.** Give it an outline to paint
+that ground too.
 
 ## A built underground
 
