@@ -2172,44 +2172,189 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-sandstone-house",
-   "wall": {
-    "stack": {
-     "bands": [
+   "style": {
+    "foundation": {
+     "depth": 1,
+     "footing": false
+    },
+    "storeys": [
+     {
+      "clear": 6,
+      "posts": true,
+      "bays": 0,
+      "head": false,
+      "windows": {
+       "form": "stairLattice",
+       "sill": 4,
+       "width": 2,
+       "height": 2,
+       "spacing": 3
+      },
+      "border": 0,
+      "inlay": 0
+     }
+    ],
+    "roof": {
+     "form": "gable",
+     "pitch": 1,
+     "laid": "stairs",
+     "overhang": 1,
+     "ridgeCap": false,
+     "ridgeSlab": true,
+     "hole": false,
+     "gableWindows": {
+      "form": "none",
+      "sill": 2,
+      "width": 2,
+      "height": 2,
+      "spacing": 3
+     }
+    },
+    "beams": 0,
+    "doorway": {
+     "door": "air",
+     "head": {
+      "form": "arched",
+      "fill": "upperSlab"
+     },
+     "width": null,
+     "height": 3
+    }
+   },
+   "paint": [
+    {
+     "id": "foundation",
+     "masks": [
       {
-       "material": {
-        "kind": "solid",
-        "id": 24,
-        "data": 2
-       },
-       "thickness": 1
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
       },
       {
-       "material": {
-        "kind": "solid",
-        "id": 172,
-        "data": 0
-       },
-       "thickness": 4
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 24,
-        "data": 2
-       },
-       "thickness": 1
+       "kind": "height",
+       "from": 0
       }
      ],
-     "ending": "hold"
+     "material": {
+      "kind": "solid",
+      "id": 24,
+      "data": 0
+     }
     },
-    "extent": 6
-   },
-   "post": {
-    "kind": "solid",
-    "id": 155,
-    "data": 0
-   }
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "banded",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 24,
+          "data": 2
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 172,
+          "data": 0
+         },
+         "thickness": 4
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 24,
+          "data": 2
+         },
+         "thickness": 1
+        }
+       ],
+       "ending": "hold"
+      },
+      "axis": "height",
+      "from": 1
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 155,
+      "data": 0
+     }
+    },
+    {
+     "id": "window",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "window",
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 2
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof",
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 121,
+      "data": 0
+     }
+    }
+   ]
   }
  },
  "dressing": {

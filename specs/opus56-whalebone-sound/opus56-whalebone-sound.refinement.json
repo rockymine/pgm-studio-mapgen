@@ -468,7 +468,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "black-clay-and-dark-oak-house"
+   "style": {
+    "library": "black-clay-and-dark-oak-house"
+   },
+   "paint": {
+    "library": "black-clay-and-dark-oak-house"
+   }
   }
  },
  "created": "2026-12-24",
@@ -1325,7 +1330,8 @@
      }
     ],
     "front": "south",
-    "style": "tarred"
+    "style": "tarred",
+    "paint": "tarred"
    },
    {
     "kind": "house",
@@ -1345,7 +1351,8 @@
      }
     ],
     "front": "south",
-    "style": "tarred"
+    "style": "tarred",
+    "paint": "tarred"
    },
    {
     "kind": "house",
@@ -1365,7 +1372,8 @@
      }
     ],
     "front": "north",
-    "style": "tarred"
+    "style": "tarred",
+    "paint": "tarred"
    },
    {
     "kind": "recipe",
@@ -13097,6 +13105,11 @@
      ],
      "rise": 2
     }
+   }
+  },
+  "paints": {
+   "tarred": {
+    "library": "black-clay-and-dark-oak-house"
    }
   }
  }

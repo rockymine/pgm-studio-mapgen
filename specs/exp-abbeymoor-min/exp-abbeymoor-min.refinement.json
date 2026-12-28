@@ -4721,7 +4721,12 @@
  ],
  "roomStyles": {
   "spawn": {
-   "library": "spruce-roofed-stone-longhouse"
+   "style": {
+    "library": "spruce-roofed-stone-longhouse"
+   },
+   "paint": {
+    "library": "spruce-roofed-stone-longhouse"
+   }
   }
  },
  "dressing": {
@@ -6427,7 +6432,8 @@
        "ridge": "alongZ"
       }
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "cott-2",
@@ -6452,7 +6458,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "cott-3",
@@ -6477,7 +6484,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "cott-4",
@@ -6502,7 +6510,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "cott-5",
@@ -6527,7 +6536,8 @@
        "ridge": "alongZ"
       }
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "cott-6",
@@ -6552,7 +6562,8 @@
        "ridge": "alongZ"
       }
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "orchard-w-0-0",
@@ -7332,7 +7343,12 @@
      "mushroomShare": 0.3
     }
    }
-  ]
+  ],
+  "paints": {
+   "cottage": {
+    "library": "spruce-roofed-white-clay-cottage"
+   }
+  }
  },
  "authors": [
   "Claude Sonnet 5.5"

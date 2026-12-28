@@ -98,17 +98,22 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Paint a house
 
-- **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to `foundation`, `floor`,
-  `wall`, `post`, `bay`, `beam`, `door`, `window`, `roof`, `gable` and those of the porch and the ladder.
+- **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to some of them.
+- **The parts of the walls** are `wall`, `head` (the course that closes a storey), `gable`, `post` at the corners, `bay`
+  between them, `beam`, `window`, `gableWindow` and `door`.
+- **The parts under and over them** are `foundation`, `footing`, `floor`, `border`, `inlay`, `wayUp`, `roof` and `verge`,
+  the edge of the roof. A porch has `canopy`, `canopyVerge`, `porchPost` and `rail`.
 - **Moss on the lowest courses of the walls** is `{"kind": "blocks", "of": "mill", "parts": ["wall"]}` with
-  `{"kind": "height", "to": 9}` and a mossy material, `to` set two courses over the floor.
+  `{"kind": "height", "to": 2}` and a mossy material, `to` counted from the floor of the house.
 - **A yard of gravel round a house** is `{"kind": "blocks", "of": "mill", "side": "around", "within": 3}` with
   `{"kind": "depth", "to": 1}`.
 - **Sand that leaves the yard out** states the yard's `around` mask with `"not": true`, plus `depth` 1.
 - **A rule on a house is laid after the houses**, and so is every rule below it, so write paths above it. It states no
-  `slope` and no `depth`, and only whole blocks, stairs and slabs take its material.
-- **A house style states its own paint** in `paint`, the same rules with `of` left out, and every house built from it
-  comes painted. A `height` there counts courses up from the floor, which is 0:
+  `slope` and no `depth`.
+- **A block of a house keeps its kind.** Stairs and slabs are cut from the material. A pane takes only a pane, a fence a
+  fence and a door a door, so windows and rails get a rule of their own. A log lies as the one it replaces.
+- **A house's own paint** is a list of the same rules with `of` left out: `paint` beside `style` on a house prop and in
+  `roomStyles`. Rules of the map lie over it. A `height` there counts courses up from the floor, which is 0:
   `"masks": [{"kind": "blocks", "parts": ["wall"]}, {"kind": "height", "from": 1, "to": 2}]` is the lowest two courses.
 
 ## Routes

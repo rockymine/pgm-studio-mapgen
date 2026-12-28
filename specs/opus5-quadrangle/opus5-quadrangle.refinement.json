@@ -4270,10 +4270,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "sb-blockhouse"
+   "style": {
+    "library": "sb-blockhouse"
+   },
+   "paint": {
+    "library": "sb-blockhouse"
+   }
   },
   "wool": {
-   "library": "showcase-cage"
+   "style": {
+    "library": "showcase-cage"
+   },
+   "paint": {
+    "library": "showcase-cage"
+   }
   }
  },
  "dressing": {

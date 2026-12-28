@@ -848,10 +848,206 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "andesite-gabled-house",
-   "foundation": {
-    "footing": null
-   }
+   "style": {
+    "foundation": {
+     "depth": 1,
+     "footing": false
+    },
+    "storeys": [
+     {
+      "clear": 5,
+      "posts": true,
+      "bays": 0,
+      "head": false,
+      "windows": {
+       "form": "stairLattice",
+       "sill": 2,
+       "width": 2,
+       "height": 2,
+       "spacing": 3
+      },
+      "border": 0,
+      "inlay": 0
+     },
+     {
+      "clear": 4,
+      "posts": true,
+      "bays": 0,
+      "head": false,
+      "windows": {
+       "form": "stairLattice",
+       "sill": 2,
+       "width": 2,
+       "height": 2,
+       "spacing": 3
+      },
+      "border": 0,
+      "inlay": 0
+     }
+    ],
+    "roof": {
+     "form": "gable",
+     "pitch": 1,
+     "laid": "blocks",
+     "overhang": 1,
+     "ridgeCap": false,
+     "ridgeSlab": false,
+     "hole": false,
+     "gableWindows": {
+      "form": "open",
+      "sill": 2,
+      "width": 1,
+      "height": 1,
+      "spacing": 3
+     }
+    },
+    "beams": 0,
+    "doorway": {
+     "door": "air",
+     "head": {
+      "form": "arched",
+      "fill": "upperSlab"
+     },
+     "width": null,
+     "height": 3
+    }
+   },
+   "paint": [
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "banded",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 4,
+          "data": 0
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         "thickness": 1
+        }
+       ],
+       "ending": "hold"
+      },
+      "axis": "height",
+      "from": 1
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post",
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 6
+     }
+    },
+    {
+     "id": "window",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "window"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
+    },
+    {
+     "id": "door",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    }
+   ]
   }
  },
  "dressing": {
@@ -867,17 +1063,69 @@
     "height": 10
    },
    "peat-store": {
-    "library": "andesite-gabled-house",
     "kind": "house",
     "shell": {
      "foundation": {
-      "footing": null
+      "footing": false,
+      "depth": 1
      },
-     "beams": {
-      "block": -1,
-      "data": 0,
-      "reach": 1,
-      "any": true
+     "beams": 0,
+     "storeys": [
+      {
+       "clear": 5,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "stairLattice",
+        "sill": 2,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      },
+      {
+       "clear": 4,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "stairLattice",
+        "sill": 2,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "blocks",
+      "overhang": 1,
+      "ridgeCap": false,
+      "ridgeSlab": false,
+      "hole": false,
+      "gableWindows": {
+       "form": "open",
+       "sill": 2,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "fill": "upperSlab"
+      },
+      "width": null,
+      "height": 3
      }
     }
    }
@@ -1001,7 +1249,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "peat-store"
    },
    {
     "id": "holt-1",
@@ -1211,7 +1460,145 @@
      "tallShare": 0.04
     }
    }
-  ]
+  ],
+  "paints": {
+   "peat-store": [
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "banded",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 4,
+          "data": 0
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         "thickness": 1
+        }
+       ],
+       "ending": "hold"
+      },
+      "axis": "height",
+      "from": 1
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post",
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 6
+     }
+    },
+    {
+     "id": "window",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "window"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
+    },
+    {
+     "id": "door",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    }
+   ]
+  }
  },
  "authors": [
   "Opus 5"

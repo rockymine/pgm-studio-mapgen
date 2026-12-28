@@ -909,7 +909,12 @@
  ],
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-terracotta-and-oak-house"
+   "style": {
+    "library": "brick-roofed-terracotta-and-oak-house"
+   },
+   "paint": {
+    "library": "brick-roofed-terracotta-and-oak-house"
+   }
   }
  },
  "dressing": {
@@ -9728,7 +9733,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "shed"
    },
    {
     "id": "glaze-store",
@@ -9748,7 +9754,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "store"
    },
    {
     "id": "to-core",
@@ -10024,7 +10031,15 @@
      "at": 40
     }
    }
-  ]
+  ],
+  "paints": {
+   "shed": {
+    "library": "log-roofed-clay-hut"
+   },
+   "store": {
+    "library": "brick-roofed-sandstone-house"
+   }
+  }
  },
  "authors": [
   "Sonnet 5.6"

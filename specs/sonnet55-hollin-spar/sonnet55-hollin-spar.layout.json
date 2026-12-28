@@ -1038,7 +1038,12 @@
  "roomStyles": {
   "spawn": null,
   "wool": {
-   "library": "spruce-mountain-chalet"
+   "style": {
+    "library": "spruce-mountain-chalet"
+   },
+   "paint": {
+    "library": "spruce-mountain-chalet"
+   }
   }
  },
  "dressing": {

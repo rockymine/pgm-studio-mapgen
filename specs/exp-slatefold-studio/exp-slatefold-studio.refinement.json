@@ -2779,10 +2779,20 @@
  },
  "roomStyles": {
   "wool": {
-   "library": "brick-townhouse"
+   "style": {
+    "library": "brick-townhouse"
+   },
+   "paint": {
+    "library": "brick-townhouse"
+   }
   },
   "spawn": {
-   "library": "spruce-roofed-stone-longhouse"
+   "style": {
+    "library": "spruce-roofed-stone-longhouse"
+   },
+   "paint": {
+    "library": "spruce-roofed-stone-longhouse"
+   }
   }
  },
  "dressing": {
@@ -5734,7 +5744,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "minehead"
    },
    {
     "id": "cot-1",
@@ -5757,7 +5768,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "cot-2",
@@ -5780,7 +5792,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "cottage-b"
    },
    {
     "id": "shed-1",
@@ -5803,7 +5816,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "barn"
    },
    {
     "id": "hall",
@@ -5826,7 +5840,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "barn"
    },
    {
     "id": "t3",
@@ -6038,6 +6053,26 @@
      "tallShare": 0.04
     }
    }
-  ]
+  ],
+  "paints": {
+   "cottage": {
+    "library": "dark-oak-roofed-stone-cottage"
+   },
+   "cottage-b": {
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "rubble": {
+    "library": "rubble-and-spruce-house"
+   },
+   "minehead": {
+    "library": "stone-timber-minehead"
+   },
+   "barn": {
+    "library": "stone-and-spruce-barn"
+   },
+   "longhouse": {
+    "library": "spruce-roofed-stone-longhouse"
+   }
+  }
  }
 }

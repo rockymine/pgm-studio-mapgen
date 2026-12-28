@@ -236,10 +236,20 @@
  "mapTheme": "meadow",
  "roomStyles": {
   "spawn": {
-   "library": "hay-roofed-stone-and-dark-oak-house"
+   "style": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   },
+   "paint": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   }
   },
   "wool": {
-   "library": "hay-roofed-stone-and-spruce-house"
+   "style": {
+    "library": "hay-roofed-stone-and-spruce-house"
+   },
+   "paint": {
+    "library": "hay-roofed-stone-and-spruce-house"
+   }
   }
  },
  "created": "2026-12-18",
