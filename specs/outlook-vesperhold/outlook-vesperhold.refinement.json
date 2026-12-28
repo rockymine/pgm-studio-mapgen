@@ -2114,6 +2114,97 @@
      ]
     ]
    }
+  },
+  {
+   "id": "blooms",
+   "material": {
+    "kind": "cell",
+    "seed": 3,
+    "cellSize": 1,
+    "jitter": 0,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 37,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 8
+     }
+    ]
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -49,
+    "max_x": 50,
+    "min_z": 16,
+    "max_z": 120
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "noise",
+     "scale": 9,
+     "from": 0.6
+    },
+    {
+     "kind": "cell",
+     "to": 0.12
+    }
+   ]
+  },
+  {
+   "id": "grass",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 1
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -49,
+    "max_x": 50,
+    "min_z": 16,
+    "max_z": 120
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "noise",
+     "scale": 9,
+     "from": 0.4
+    },
+    {
+     "kind": "cell",
+     "to": 0.25
+    }
+   ]
   }
  ],
  "dressing": {
@@ -40722,23 +40813,6 @@
      "at": 28
     },
     "mirrors": false
-   },
-   {
-    "id": "grass",
-    "kind": "flora",
-    "outline": {
-     "type": "rectangle",
-     "min_x": -49,
-     "max_x": 50,
-     "min_z": 16,
-     "max_z": 120
-    },
-    "spec": {
-     "coverage": 0.14,
-     "scale": 9,
-     "fernShare": 0,
-     "flowerShare": 0.12
-    }
    }
   ],
   "placement": [

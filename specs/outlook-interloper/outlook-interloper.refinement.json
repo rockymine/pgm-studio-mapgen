@@ -64553,8 +64553,8 @@
     "kind": "recipe",
     "style": "rover",
     "x": 8,
-    "z": 66,
-    "turn": 90
+    "z": 65,
+    "turn": 0
    },
    {
     "id": "crates-a",
@@ -64567,8 +64567,8 @@
     "id": "crates-b",
     "kind": "recipe",
     "style": "crates",
-    "x": 45,
-    "z": 62,
+    "x": -33,
+    "z": 65,
     "turn": 90
    },
    {

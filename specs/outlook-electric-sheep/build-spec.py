@@ -134,6 +134,9 @@ paint = [
     {"id": "stand-edge", "material": cell(9, 2, solid(159, 4), BLACK), "outline": {"type": "ellipse", "center_x": SHEEP[0], "center_z": SHEEP[1], "radius": 7}, "masks": []},
     {"id": "stand", "material": SMOOTH, "outline": {"type": "ellipse", "center_x": SHEEP[0], "center_z": SHEEP[1], "radius": 6}, "masks": []},
     {"id": "scar", "material": cell(31, 2, COARSE, DIRT, STONE), "outline": {"type": "ellipse", "center_x": 0, "center_z": 0, "radius": 11, "radius_z": 5}, "masks": [{"kind": "noise", "seed": 4, "scale": 4, "from": .4}]},
+    # plants: flowers in drifts and grass between them
+    *[{"id": name, "material": material, "outline": {"type": "rectangle", "min_x": -62, "max_x": 62, "min_z": -14, "max_z": 108}, "masks": [{"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "blocks": ["grass block"], "side": "below"}, {"kind": "noise", "scale": 9, "from": start}, {"kind": "cell", "to": share}]}
+      for name, material, start, share in (("blooms", {"kind": "cell", "seed": 3, "cellSize": 1, "jitter": 0, "palette": [solid(37), solid(38, 8), solid(38, 3)]}, .6, .15), ("grass", solid(31, 1), .4, .25))],
 ]
 
 
@@ -200,7 +203,7 @@ def clouds():
 MOON = (112, 128, 118)
 TREES = showcase.trees()
 OAKS = [("dense-oak-2", -50, 88), ("dense-oak-5", -30, 97), ("dense-oak-7", 7, 99), ("dense-oak-2", 48, 81), ("dense-oak-5", -53, 56), ("tiny-oak-3", 19, 63), ("tiny-oak-6", -28, 82), ("tiny-oak-3", 48, 45), ("tiny-oak-6", -47, 41), ("tiny-oak-3", 47, 14), ("tiny-oak-6", -43, 15)]
-LAMBS = [("lamb", 40, 62, 0), ("lamb", 46, 59, 90), ("shorn-lamb", 46, 65, 180), ("lamb", -30, 40, 90), ("lamb", 24, 43, 180), ("shorn-lamb", 24, 74, 90), ("lamb", -34, 88, 0), ("lamb", 12, 5, 0), ("lamb", -27, 66, 270)]
+LAMBS = [("lamb", 38, 61, 90), ("lamb", 40, 50, 0), ("shorn-lamb", 45, 60, 90), ("lamb", -34, 40, 90), ("lamb", 42, 40, 180), ("shorn-lamb", 24, 74, 90), ("lamb", -34, 88, 0), ("lamb", 12, 5, 0), ("lamb", -27, 66, 270)]
 props = [
     recipe("dream", 0, 0, height={"at": 114}, mirrors=False),                          # where those who watch stand
     recipe("barn", *SPAWN, room="spawn-red", height=flat(1)), recipe("sheep", *SHEEP, height={"at": GROUND + 1}), recipe("workshop", *WORKSHOP, height=flat(2, 0)), recipe("windmill", *WINDMILL, height=flat(3)),
@@ -210,7 +213,6 @@ props = [
     *[recipe(f"tree-{n}", x, z, style) for n, (style, x, z) in enumerate(OAKS)],
     *[{"id": f"rock-{n}", "kind": "boulder", "style": "boulder", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((24, 36), (-30, 47), (26, 53), (-35, 82)))],
     *chests, *FILES, recipe("moon", MOON[0], MOON[2], height={"at": MOON[1]}), *clouds(),
-    {"id": "meadow", "kind": "flora", "outline": {"type": "rectangle", "min_x": -62, "max_x": 62, "min_z": -14, "max_z": 108}, "spec": {"coverage": .2, "scale": 9, "fernShare": 0, "flowerShare": .3, "flowerScale": 7, "tallShare": .05, "mushroomShare": 0}},
 ]
 turned = {"kind": "recipe", "label": "object", "parts": [{"name": p["name"], "blocks": [[z, y, x, *block] for x, y, z, *block in p["blocks"]]} for p in made.ALL["cloud-2"]["parts"]]}
 styles = {**made.ALL, "cloud-2-turned": turned, **{name: TREES[name]["style"] for name, _, _ in OAKS},
