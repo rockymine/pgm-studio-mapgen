@@ -26,6 +26,10 @@ puts one keeper at every team's spawn.
 - **The currency is something that looks valuable**: diamond, iron ingot, emerald, gold ingot, gold nugget or nether
   star. Never a block.
 - **State what mints it.** No spawn kit carries it, so without a spawner nobody can buy.
+- **What a shop sells fits the map, the mode and the settings.** Where nobody can place blocks it sells none: wood
+  sold on a map without block placement buys nothing.
+- **Sold gear is better than what the map gives.** Where iron blocks stand on the map, players make iron armor and an
+  iron sword themselves, so sell a diamond one or nothing.
 - **A shop gives an edge in a fight**: better armor, a sword one step up (stone to iron, iron to diamond), arrows,
   golden apples.
 - One tab of about eight icons is the usual shop. Prices are small numbers.
