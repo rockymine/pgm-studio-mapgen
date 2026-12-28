@@ -59,7 +59,7 @@
        ],
        [
         7,
-        108
+        107
        ]
       ]
      }
@@ -87,7 +87,7 @@
    "style": "pillar-3",
    "materials": "obsidian",
    "anchor": {
-    "x": -27,
+    "x": -26,
     "y": 9,
     "z": 64
    },
@@ -101,7 +101,7 @@
    "style": "pillar-3",
    "materials": "obsidian",
    "anchor": {
-    "x": 28,
+    "x": 29,
     "y": 24,
     "z": 62
    },
