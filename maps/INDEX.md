@@ -182,6 +182,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/fellmoor_common` | `sonnet-fellmoor` | `specs/archive/sonnet-fellmoor` |
 | `dtcm/firnline` | `firnline` | `specs/archive/firnline` |
 | `dtcm/frostholm` | `freeform/lib/boards/frostholm` | `freeform/lib/boards/frostholm` |
+| `dtcm/fumarole` | `outlook-fumarole` | `specs/outlook-fumarole` |
 | `dtcm/gantry_quarter_works` | `sonnet-gantry` | `specs/archive/sonnet-gantry` |
 | `dtcm/gauntfell` | `opus55j-gauntfell` | `specs/opus55j-gauntfell` |
 | `dtcm/gc_hollowcrown` | `gc-hollowcrown` | `specs/gc-hollowcrown` |
@@ -201,6 +202,8 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/haiku_canonical_destroy` | `haiku-canonical-destroy-3` | `specs/archive/haiku-canonical-destroy-3` |
 | `dtcm/haiku_dtm_tower` | `haiku-dtm-tower` | `specs/archive/haiku-dtm-tower` |
 | `dtcm/halcyon_cays` | `sonnet55-halcyon-cays` | `specs/sonnet55-halcyon-cays` |
+| `dtcm/high_season` | `outlook-high-season` | `specs/outlook-high-season` |
+| `dtcm/highwall` | `outlook-highwall` | `specs/outlook-highwall` |
 | `dtcm/hoarstone` | `opus5-hoarstone` | `specs/archive/opus5-hoarstone` |
 | `dtcm/hollin_tarn` | `fable-hollin-tarn` | `specs/fable-hollin-tarn` |
 | `dtcm/hollow_crown` | `haiku-r5-hollow-crown` | `specs/archive/haiku-r5-hollow-crown` |
@@ -239,6 +242,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/pippin_coomb` | `sonnet55-pippin-coomb` | `specs/sonnet55-pippin-coomb` |
 | `dtcm/plinthwork` | `opus55j-plinthwork` | `specs/opus55j-plinthwork` |
 | `dtcm/potsherd` | `opus5-potsherd` | `specs/opus5-potsherd` |
+| `dtcm/quicklime` | `outlook-quicklime` | `specs/outlook-quicklime` |
 | `dtcm/quillon_barrow` | `quillon-barrow` | `specs/archive/quillon-barrow` |
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
 | `dtcm/quiverstone_mesa` | `opus5-quiverstone` | `specs/archive/opus5-quiverstone` |
