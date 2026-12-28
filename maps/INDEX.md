@@ -260,6 +260,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/sluicehead` | `opus5-sluicehead` | `specs/opus5-sluicehead` |
 | `dtcm/sonnet_cinderreach` | `sonnet-cinderreach` | `specs/archive/sonnet-cinderreach` |
 | `dtcm/sonnet_holdfast` | `sonnet-holdfast` | `specs/archive/sonnet-holdfast` |
+| `dtcm/spillmere` | `outlook-spillmere` | `specs/outlook-spillmere` |
 | `dtcm/spinebreak` | `spinebreak` | — |
 | `dtcm/stratum` | `freeform/lib/boards/stratum` | `freeform/lib/boards/stratum` |
 | `dtcm/sundergill` | `opus55j-sundergill` | `specs/opus55j-sundergill` |
