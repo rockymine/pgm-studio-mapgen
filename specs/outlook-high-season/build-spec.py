@@ -140,7 +140,7 @@ def road(name, radius, *points, material=None):
 
 mx, mz = MONUMENT
 sx, sz = SPAWN
-plant = lambda name, block, data, seed, share, **more: {"id": name, "material": solid(block, data), "masks": [AIR, {"kind": "blocks", "blocks": ["grass"], "side": "below"}, {"kind": "cell", "seed": seed, "cellSize": 1, "jitter": 0, "rise": 1, "to": share}], **more}
+plant = lambda name, block, data, seed, share, **more: {"id": name, "material": solid(block, data), "masks": [AIR, {"kind": "blocks", "blocks": ["grass block"], "side": "below"}, {"kind": "cell", "seed": seed, "cellSize": 1, "jitter": 0, "rise": 1, "to": share}], **more}
 paint = [
     {"id": "bed-stone", "material": cell(8, 3, STONE, ANDESITE), "masks": [WET, NOISE(9, .64, 4)]},
     {"id": "bed-pink", "material": cell(9, 2, solid(159, 6), solid(159, 2)), "masks": [WET, NOISE(7, .7, 9)]},
