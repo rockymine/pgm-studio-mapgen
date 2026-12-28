@@ -45,6 +45,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/flintwick` | `opus5-flintwick` | `specs/opus5-flintwick` |
 | `ctw/four_winds_compound` | `sonnet-compass` | `specs/archive/sonnet-compass` |
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
+| `ctw/gallowglass` | `outlook-gallowglass` | `specs/outlook-gallowglass` |
 | `ctw/gallowsholt` | `opus5-gallowsholt` | `specs/opus5-gallowsholt` |
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |

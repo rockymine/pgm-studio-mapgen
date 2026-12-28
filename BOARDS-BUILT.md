@@ -1254,6 +1254,14 @@ Its report is `reports/outlook-rimequay.md`.
 |---|---|---|---|
 | `outlook-rimequay` | ctf | Claude | a snowed-in harbour town, half turned, 112 by 232: two ships frozen in side by side as the way across, a quay and a town six blocks over it on each side, the flag in a warehouse with a fallen roof, open from the quay by two gates and from the town by a loft that drops in. A drain under the houses, a lighthouse on each mole. 155 props with their images, none declined. Walls of brick hold the levels. Complaints left: `ground joins without lip` and `flat joins land` on the walls and `snow shallow` on the hill |
 
+## Gallowglass
+
+Its review is `review/outlook-gallowglass.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-gallowglass` | ctw | Claude | two teams, half turned, two wools each below a white tower house: a weaving hall and a dye house at the back of two lanes, a green with a hole in front. |
+
 ## The abbey on a composed board
 
 Its report is `reports/outlook-vesperhold.md`.
