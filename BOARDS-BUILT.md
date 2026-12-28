@@ -1407,6 +1407,14 @@ The map of the check film. Its spec is the film's own script, on the branch `cla
 |---|---|---|---|
 | `cadenza` | ctf | Claude | two teams, half turned, one flag each, 30 by 50 blocks a side. A gorge with a river and two bridges between the sides, and every object on it a musical instrument. Complaints left: `object stands whole` on the bridge, grand piano, metronome, teal snare and music stand, each with its mirror copy |
 
+## Deux Rives
+
+Its report is `reports/outlook-deux-rives.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-deux-rives` | tdm | Claude | rage, two teams, half turned, 112 by 160. Two banks of the Seine with the Eiffel Tower astride it, and on each an Arc de Triomphe, Sacré-Coeur, the Moulin Rouge, the Louvre and four blocks of houses. 27 jump pads join the streets, the roofs and the decks of the tower; two Métro lines run under the river. 161 props, none declined. The jump pads and the three starting places of a team are written into the `map.xml` after the export. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
