@@ -8955,10 +8955,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "andesite-gabled-house"
+   "style": {
+    "library": "andesite-gabled-house"
+   },
+   "paint": {
+    "library": "andesite-gabled-house"
+   }
   },
   "wool": {
-   "library": "ow-cage"
+   "style": {
+    "library": "ow-cage"
+   },
+   "paint": {
+    "library": "ow-cage"
+   }
   }
  },
  "dressing": {
@@ -9199,9 +9209,7 @@
     "kind": "house",
     "seed": 51,
     "front": "north",
-    "style": {
-     "library": "talltimber-store"
-    },
+    "style": "building",
     "wings": [
      {
       "corners": [
@@ -9215,8 +9223,20 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building"
    }
-  ]
+  ],
+  "styles": {
+   "building": {
+    "library": "talltimber-store",
+    "kind": "house"
+   }
+  },
+  "paints": {
+   "building": {
+    "library": "talltimber-store"
+   }
+  }
  }
 }

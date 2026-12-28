@@ -6602,7 +6602,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "spruce-roofed-stone-longhouse"
+   "style": {
+    "library": "spruce-roofed-stone-longhouse"
+   },
+   "paint": {
+    "library": "spruce-roofed-stone-longhouse"
+   }
   }
  },
  "dressing": {
@@ -9967,7 +9972,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "longhouse"
    },
    {
     "id": "cot-1",
@@ -9990,7 +9996,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "cot-a"
    },
    {
     "id": "cot-2",
@@ -10013,7 +10020,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "cot-b"
    },
    {
     "id": "grange-barn",
@@ -10036,7 +10044,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "cot-b"
    },
    {
     "id": "grange-cot",
@@ -10059,7 +10068,8 @@
       ],
       "spec": {}
      }
-    ]
+    ],
+    "paint": "cot-a"
    },
    {
     "id": "forecourt",
@@ -10492,6 +10502,23 @@
      "tallShare": 0.03
     }
    }
-  ]
+  ],
+  "paints": {
+   "cot-a": {
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "cot-b": {
+    "library": "dark-oak-roofed-stone-cottage"
+   },
+   "farm": {
+    "library": "rubble-and-spruce-house"
+   },
+   "barn": {
+    "library": "stone-and-spruce-barn"
+   },
+   "longhouse": {
+    "library": "spruce-roofed-stone-longhouse"
+   }
+  }
  }
 }

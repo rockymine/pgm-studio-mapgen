@@ -812,7 +812,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "stone-timber-minehead"
+   "style": {
+    "library": "stone-timber-minehead"
+   },
+   "paint": {
+    "library": "stone-timber-minehead"
+   }
   }
  },
  "dressing": {

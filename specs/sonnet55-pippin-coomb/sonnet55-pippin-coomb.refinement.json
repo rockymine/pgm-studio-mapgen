@@ -8544,7 +8544,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "oak-and-spruce-timbered-house"
+   "style": {
+    "library": "oak-and-spruce-timbered-house"
+   },
+   "paint": {
+    "library": "oak-and-spruce-timbered-house"
+   }
   }
  },
  "dressing": {
@@ -9095,7 +9100,8 @@
      }
     ],
     "front": "east",
-    "style": "cottage"
+    "style": "cottage",
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -9119,7 +9125,8 @@
      }
     ],
     "front": "east",
-    "style": "cottage"
+    "style": "cottage",
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -9143,7 +9150,8 @@
      }
     ],
     "front": "south",
-    "style": "barn"
+    "style": "barn",
+    "paint": "barn"
    },
    {
     "kind": "fluid",
@@ -10104,6 +10112,14 @@
       }
      ]
     }
+   }
+  },
+  "paints": {
+   "cottage": {
+    "library": "brick-roofed-terracotta-and-oak-house"
+   },
+   "barn": {
+    "library": "hay-gambrel-barn"
    }
   }
  },

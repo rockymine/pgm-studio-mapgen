@@ -3728,10 +3728,20 @@
  ],
  "roomStyles": {
   "spawn": {
-   "library": "dark-oak-roofed-orange-clay-cottage"
+   "style": {
+    "library": "dark-oak-roofed-orange-clay-cottage"
+   },
+   "paint": {
+    "library": "dark-oak-roofed-orange-clay-cottage"
+   }
   },
   "wool": {
-   "library": "dark-oak-roofed-orange-clay-cottage"
+   "style": {
+    "library": "dark-oak-roofed-orange-clay-cottage"
+   },
+   "paint": {
+    "library": "dark-oak-roofed-orange-clay-cottage"
+   }
   }
  },
  "dressing": {
@@ -16025,94 +16035,69 @@
    },
    "hall": {
     "kind": "house",
-    "library": "dark-oak-roofed-orange-clay-cottage",
     "shell": {
      "storeys": [
       {
        "clear": 4,
-       "headroom": 4,
-       "post": {
-        "kind": "solid",
-        "id": 162,
-        "data": 1
-       },
-       "deck": {
-        "kind": "solid",
-        "id": 5,
-        "data": 5
-       },
        "windows": {
         "form": "pane",
-        "block": 102,
         "sill": 2,
         "width": 2,
         "height": 2,
         "spacing": 3
        },
-       "wall": {
-        "extent": 4,
-        "stack": {
-         "ending": "hold",
-         "bands": [
-          {
-           "material": {
-            "kind": "solid",
-            "id": 4,
-            "data": 0
-           },
-           "thickness": 1
-          },
-          {
-           "material": {
-            "kind": "solid",
-            "id": 159,
-            "data": 1
-           },
-           "thickness": 3
-          }
-         ]
-        }
-       }
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "border": 0,
+       "inlay": 0
       },
       {
        "clear": 4,
-       "headroom": 4,
-       "post": {
-        "kind": "solid",
-        "id": 162,
-        "data": 1
-       },
-       "deck": {
-        "kind": "solid",
-        "id": 5,
-        "data": 5
-       },
        "windows": {
         "form": "pane",
-        "block": 102,
         "sill": 2,
         "width": 2,
         "height": 2,
         "spacing": 3
        },
-       "wall": {
-        "extent": 4,
-        "stack": {
-         "ending": "hold",
-         "bands": [
-          {
-           "material": {
-            "kind": "solid",
-            "id": 159,
-            "data": 1
-           },
-           "thickness": 4
-          }
-         ]
-        }
-       }
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "border": 0,
+       "inlay": 0
       }
-     ]
+     ],
+     "foundation": {
+      "depth": 2,
+      "footing": false
+     },
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "stairs",
+      "overhang": 1,
+      "ridgeCap": true,
+      "ridgeSlab": true,
+      "hole": false,
+      "gableWindows": {
+       "form": "open",
+       "sill": 1,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "beams": 0,
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "fill": "upperSlab"
+      },
+      "width": null,
+      "height": 3
+     }
     }
    },
    "sarsen": {
@@ -19251,7 +19236,8 @@
      }
     ],
     "front": "south",
-    "seed": 110
+    "seed": 110,
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -19272,7 +19258,8 @@
      }
     ],
     "front": "south",
-    "seed": 111
+    "seed": 111,
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -19293,7 +19280,8 @@
      }
     ],
     "front": "south",
-    "seed": 112
+    "seed": 112,
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -19314,7 +19302,8 @@
      }
     ],
     "front": "west",
-    "seed": 113
+    "seed": 113,
+    "paint": "hall"
    },
    {
     "kind": "recipe",
@@ -19589,6 +19578,142 @@
     },
     "seed": 141
    }
-  ]
+  ],
+  "paints": {
+   "cottage": {
+    "library": "dark-oak-roofed-orange-clay-cottage"
+   },
+   "hall": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": -1
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    },
+    {
+     "id": "floor",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 5,
+       "to": 5
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 5
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 159,
+      "data": 1
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 1
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 162,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof",
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 5
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    }
+   ]
+  }
  }
 }

@@ -753,10 +753,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "cyan-roofed-white-clay-cottage"
+   "style": {
+    "library": "cyan-roofed-white-clay-cottage"
+   },
+   "paint": {
+    "library": "cyan-roofed-white-clay-cottage"
+   }
   },
   "wool": {
-   "library": "cyan-roofed-white-clay-cottage"
+   "style": {
+    "library": "cyan-roofed-white-clay-cottage"
+   },
+   "paint": {
+    "library": "cyan-roofed-white-clay-cottage"
+   }
   }
  },
  "dressing": {
@@ -12232,7 +12242,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "store"
    },
    {
     "id": "cottage",
@@ -12252,7 +12263,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "fuller",
@@ -12272,7 +12284,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "id": "vat-hall-a",
@@ -12450,7 +12463,15 @@
      "ripeness": 0.8
     }
    }
-  ]
+  ],
+  "paints": {
+   "cottage": {
+    "library": "cyan-roofed-white-clay-cottage"
+   },
+   "store": {
+    "library": "cyan-roofed-white-clay-house"
+   }
+  }
  },
  "authors": [
   "Opus 5.6"

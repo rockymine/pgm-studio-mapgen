@@ -2307,7 +2307,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "granite-hipped-house"
+   "style": {
+    "library": "granite-hipped-house"
+   },
+   "paint": {
+    "library": "granite-hipped-house"
+   }
   }
  }
 }

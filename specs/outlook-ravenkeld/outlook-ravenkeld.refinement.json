@@ -22282,9 +22282,56 @@
     ]
    },
    "farm": {
-    "library": "spruce-roofed-white-clay-cottage",
     "kind": "house",
-    "shell": {}
+    "shell": {
+     "foundation": {
+      "depth": 2,
+      "footing": false
+     },
+     "storeys": [
+      {
+       "clear": 4,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "pane",
+        "sill": 2,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "stairs",
+      "overhang": 1,
+      "ridgeCap": true,
+      "ridgeSlab": true,
+      "hole": false,
+      "gableWindows": {
+       "form": "open",
+       "sill": 1,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "beams": 0,
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "fill": "upperSlab"
+      },
+      "width": null,
+      "height": 3
+     }
+    }
    },
    "spruce": {
     "kind": "recipe",
@@ -24703,7 +24750,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "farm"
    },
    {
     "id": "byre",
@@ -24723,7 +24771,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "farm"
    },
    {
     "id": "bothy",
@@ -24743,7 +24792,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "farm"
    },
    {
     "id": "shieling",
@@ -24763,7 +24813,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "farm"
    },
    {
     "id": "spruce-0",
@@ -24992,11 +25043,128 @@
      "flowerShare": 0.08
     }
    }
-  ]
+  ],
+  "paints": {
+   "farm": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": -1
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 159,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 1
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 162,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge",
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 5
+     }
+    }
+   ]
+  }
  },
  "roomStyles": {
   "spawn": {
-   "library": "spruce-roofed-white-clay-cottage"
+   "style": {
+    "library": "spruce-roofed-white-clay-cottage"
+   },
+   "paint": {
+    "library": "spruce-roofed-white-clay-cottage"
+   }
   },
   "wool": null
  },

@@ -1257,10 +1257,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "talltimber-hall"
+   "style": {
+    "library": "talltimber-hall"
+   },
+   "paint": {
+    "library": "talltimber-hall"
+   }
   },
   "wool": {
-   "library": "talltimber-hall"
+   "style": {
+    "library": "talltimber-hall"
+   },
+   "paint": {
+    "library": "talltimber-hall"
+   }
   }
  },
  "dressing": {
@@ -1430,7 +1440,8 @@
      }
     ],
     "front": "east",
-    "style": "cabin"
+    "style": "cabin",
+    "paint": "cabin"
    },
    {
     "kind": "house",
@@ -1451,7 +1462,8 @@
      }
     ],
     "front": "west",
-    "style": "cabin"
+    "style": "cabin",
+    "paint": "cabin"
    },
    {
     "kind": "recipe",
@@ -7270,6 +7282,11 @@
       }
      ]
     }
+   }
+  },
+  "paints": {
+   "cabin": {
+    "library": "talltimber-cottage"
    }
   }
  },

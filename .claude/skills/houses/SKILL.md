@@ -79,7 +79,7 @@ A gap between the wings raises no complaint, so check that they touch.
 
 ## Routes
 
-`GET /house-styles` (and `/doors`), `GET /house-paints` (and `/parts`, every part a paint may name),
+`GET /house-styles` (and `/doors`), `GET /house-paints`,
 `POST /house-styles/preview` (a form, a paint or both, as columns),
 `POST /preview` (a house from every side),
 `POST /map/{slug}/sketch/placement?for=<style or id>` (where it may stand; a house style takes `width` and `depth`).

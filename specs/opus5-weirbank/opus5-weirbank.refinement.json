@@ -1173,7 +1173,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-stone-and-dark-oak-house"
+   "style": {
+    "library": "brick-roofed-stone-and-dark-oak-house"
+   },
+   "paint": {
+    "library": "brick-roofed-stone-and-dark-oak-house"
+   }
   }
  },
  "dressing": {
@@ -1276,12 +1281,8 @@
      }
     ],
     "front": "south",
-    "style": {
-     "library": "brick-roofed-stone-cottage",
-     "foundation": {
-      "footing": null
-     }
-    }
+    "style": "building",
+    "paint": "building"
    },
    {
     "id": "west-0",
@@ -1520,7 +1521,188 @@
      "rise": 2
     }
    }
-  ]
+  ],
+  "styles": {
+   "building": {
+    "kind": "house",
+    "shell": {
+     "foundation": {
+      "depth": 2,
+      "footing": false
+     },
+     "storeys": [
+      {
+       "clear": 5,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "none",
+        "sill": 3,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "stairs",
+      "overhang": 1,
+      "ridgeCap": true,
+      "ridgeSlab": true,
+      "hole": false,
+      "gableWindows": {
+       "form": "open",
+       "sill": 2,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "beams": 0,
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "fill": "upperSlab"
+      },
+      "width": null,
+      "height": 3
+     }
+    }
+   }
+  },
+  "paints": {
+   "building": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": -1
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 98,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 162,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 5
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    }
+   ]
+  }
  },
  "authors": [
   "Opus 5"

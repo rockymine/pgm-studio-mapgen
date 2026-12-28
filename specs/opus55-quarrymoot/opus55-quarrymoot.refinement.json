@@ -4286,7 +4286,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "andesite-gabled-house"
+   "style": {
+    "library": "andesite-gabled-house"
+   },
+   "paint": {
+    "library": "andesite-gabled-house"
+   }
   }
  },
  "dressing": {
@@ -4481,7 +4486,8 @@
      }
     ],
     "front": "east",
-    "style": "works"
+    "style": "works",
+    "paint": "works"
    },
    {
     "kind": "house",
@@ -4502,7 +4508,8 @@
      }
     ],
     "front": "west",
-    "style": "works"
+    "style": "works",
+    "paint": "works"
    },
    {
     "kind": "recipe",
@@ -7204,6 +7211,11 @@
    "works": {
     "library": "banded-stone-house",
     "kind": "house"
+   }
+  },
+  "paints": {
+   "works": {
+    "library": "banded-stone-house"
    }
   }
  },

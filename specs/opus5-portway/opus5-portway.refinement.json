@@ -9434,10 +9434,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "rk-spawn"
+   "style": {
+    "library": "rk-spawn"
+   },
+   "paint": {
+    "library": "rk-spawn"
+   }
   },
   "wool": {
-   "library": "desert-house"
+   "style": {
+    "library": "desert-house"
+   },
+   "paint": {
+    "library": "desert-house"
+   }
   }
  },
  "dressing": {
@@ -9586,9 +9596,7 @@
     "kind": "house",
     "seed": 51,
     "front": "north",
-    "style": {
-     "library": "talltimber-cottage"
-    },
+    "style": "building",
     "wings": [
      {
       "corners": [
@@ -9602,8 +9610,20 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building"
    }
-  ]
+  ],
+  "styles": {
+   "building": {
+    "library": "talltimber-cottage",
+    "kind": "house"
+   }
+  },
+  "paints": {
+   "building": {
+    "library": "talltimber-cottage"
+   }
+  }
  }
 }

@@ -3057,7 +3057,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-stone-and-spruce-house"
+   "style": {
+    "library": "brick-roofed-stone-and-spruce-house"
+   },
+   "paint": {
+    "library": "brick-roofed-stone-and-spruce-house"
+   }
   }
  },
  "dressing": {
@@ -3195,7 +3200,8 @@
      }
     ],
     "front": "east",
-    "style": "croft"
+    "style": "croft",
+    "paint": "croft"
    },
    {
     "id": "barn",
@@ -3216,7 +3222,8 @@
      }
     ],
     "front": "south",
-    "style": "croft-grey"
+    "style": "croft-grey",
+    "paint": "croft-grey"
    },
    {
     "id": "road-crag",
@@ -65348,40 +65355,218 @@
     "kind": "house"
    },
    "croft-grey": {
-    "library": "brick-roofed-stone-cottage",
     "kind": "house",
     "shell": {
      "foundation": {
-      "footing": {
-       "kind": "solid",
-       "id": 1,
-       "data": 5
+      "footing": true,
+      "depth": 2
+     },
+     "storeys": [
+      {
+       "clear": 5,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "none",
+        "sill": 3,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "stairs",
+      "overhang": 1,
+      "ridgeCap": true,
+      "ridgeSlab": true,
+      "hole": false,
+      "gableWindows": {
+       "form": "open",
+       "sill": 2,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
       }
      },
-     "wall": {
-      "stack": {
-       "bands": [
-        {
-         "material": {
-          "kind": "solid",
-          "id": 1,
-          "data": 5
-         },
-         "thickness": 2
-        },
-        {
-         "material": {
-          "kind": "solid",
-          "id": 1,
-          "data": 0
-         },
-         "thickness": 3
-        }
-       ]
-      }
+     "beams": 0,
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "arched",
+       "fill": "upperSlab"
+      },
+      "width": null,
+      "height": 3
      }
     }
    }
+  },
+  "paints": {
+   "croft": {
+    "library": "brick-roofed-stone-cottage"
+   },
+   "croft-grey": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": -1
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "footing",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "footing"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 162,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 5
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "door",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 98,
+      "data": 0
+     }
+    }
+   ]
   }
  },
  "authors": [

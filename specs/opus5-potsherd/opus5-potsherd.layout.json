@@ -5933,183 +5933,188 @@
  "mapTheme": "clay",
  "roomStyles": {
   "spawn": {
-   "foundation": {
-    "plate": {
-     "stack": {
-      "ending": "hold",
-      "bands": [
-       {
-        "material": {
-         "kind": "solid",
-         "id": 45,
-         "data": 0
-        },
-        "thickness": 1
-       }
-      ]
+   "style": {
+    "foundation": {
+     "depth": 1,
+     "footing": false
+    },
+    "storeys": [
+     {
+      "clear": 5,
+      "posts": true,
+      "bays": 0,
+      "head": false,
+      "windows": {
+       "form": "pane",
+       "sill": 3,
+       "width": 2,
+       "height": 2,
+       "spacing": 4
+      },
+      "border": 0,
+      "inlay": 0
+     }
+    ],
+    "roof": {
+     "form": "gable",
+     "pitch": 1,
+     "laid": "slabs",
+     "overhang": 1,
+     "ridgeCap": true,
+     "ridgeSlab": true,
+     "hole": false,
+     "gableWindows": {
+      "form": "pane",
+      "sill": 1,
+      "width": 1,
+      "height": 2,
+      "spacing": 3
+     }
+    },
+    "beams": 1,
+    "doorway": {
+     "door": "air",
+     "head": {
+      "form": "arched",
+      "fill": "upperSlab"
      },
-     "extent": 1
-    },
-    "surface": {
-     "field": null,
-     "border": null,
-     "borderWidth": 1,
-     "inlay": null,
-     "inlayInset": 2,
-     "isPlain": true
-    },
-    "footing": null
-   },
-   "roof": {
-    "form": "gable",
-    "pitch": 1,
-    "slab": 44,
-    "slabData": 4,
-    "overhang": 1,
-    "ridgeCap": true,
-    "hole": false,
-    "body": {
-     "kind": "solid",
-     "id": 45,
-     "data": 0
-    },
-    "verge": {
-     "kind": "laidLog",
-     "id": 17,
-     "data": 2
-    },
-    "gable": {
-     "kind": "solid",
-     "id": 5,
-     "data": 2
-    },
-    "gableWindows": {
-     "form": "pane",
-     "block": 102,
-     "hostBlock": -1,
-     "hostData": 0,
-     "data": 0,
-     "sill": 1,
-     "width": 1,
-     "height": 2,
-     "spacing": 3
+     "width": null,
+     "height": 3
     }
    },
-   "wall": {
-    "stack": {
-     "ending": "hold",
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 45,
-        "data": 0
-       },
-       "thickness": 4
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 5,
-        "data": 2
-       },
-       "thickness": 4
-      }
-     ]
-    },
-    "extent": 8
-   },
-   "post": {
-    "kind": "solid",
-    "id": 17,
-    "data": 2
-   },
-   "windows": {
-    "form": "pane",
-    "block": 102,
-    "hostBlock": -1,
-    "hostData": 0,
-    "data": 0,
-    "sill": 3,
-    "width": 2,
-    "height": 2,
-    "spacing": 4
-   },
-   "storeys": [
+   "paint": [
     {
-     "clear": 5,
-     "wall": {
-      "stack": {
-       "ending": "hold",
-       "bands": [
-        {
-         "material": {
-          "kind": "solid",
-          "id": 45,
-          "data": 0
-         },
-         "thickness": 2
-        },
-        {
-         "material": {
-          "kind": "solid",
-          "id": 5,
-          "data": 2
-         },
-         "thickness": 4
-        }
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
        ]
       },
-      "extent": 6
-     },
-     "post": {
+      {
+       "kind": "height",
+       "from": 0
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 2
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post",
+        "beam"
+       ]
+      }
+     ],
+     "material": {
       "kind": "solid",
       "id": 17,
       "data": 2
-     },
-     "windows": {
-      "form": "pane",
-      "block": 102,
-      "hostBlock": -1,
-      "hostData": 0,
-      "data": 0,
-      "sill": 3,
-      "width": 2,
-      "height": 2,
-      "spacing": 4
-     },
-     "surface": {
-      "field": null,
-      "border": null,
-      "borderWidth": 1,
-      "inlay": null,
-      "inlayInset": 2,
-      "isPlain": true
-     },
-     "deck": null,
-     "headroom": 5
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof",
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      },
+      {
+       "kind": "blocks",
+       "groups": [
+        "slabs"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "laidLog",
+      "id": 17,
+      "data": 2
+     }
     }
-   ],
-   "porch": null,
-   "front": null,
-   "beams": {
-    "block": 17,
-    "data": 2,
-    "reach": 1,
-    "any": false
-   },
-   "doorway": {
-    "door": "air",
-    "width": null,
-    "height": 3,
-    "head": {
-     "form": "arched",
-     "block": 108,
-     "fill": "upperSlab",
-     "fillBlock": 44,
-     "fillData": 4
-    }
-   }
+   ]
   }
  },
  "dressing": {
@@ -11437,126 +11442,50 @@
     "kind": "house",
     "shell": {
      "foundation": {
-      "plate": {
-       "stack": {
-        "ending": "hold",
-        "bands": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 45,
-           "data": 0
-          },
-          "thickness": 1
-         }
-        ]
-       },
-       "extent": 1
-      },
-      "surface": {
-       "field": null,
-       "border": null,
-       "borderWidth": 1,
-       "inlay": null,
-       "inlayInset": 2,
-       "isPlain": true
-      },
-      "footing": null
+      "footing": false,
+      "depth": 1
      },
      "roof": {
       "form": "hip",
       "pitch": 1,
-      "slab": 44,
-      "slabData": 4,
       "overhang": 2,
       "ridgeCap": false,
       "hole": false,
-      "body": {
-       "kind": "solid",
-       "id": 45,
-       "data": 0
-      },
-      "verge": {
-       "kind": "laidLog",
-       "id": 17,
-       "data": 2
-      },
-      "gable": {
-       "kind": "solid",
-       "id": 5,
-       "data": 2
-      },
       "gableWindows": {
        "form": "pane",
-       "block": 102,
-       "hostBlock": -1,
-       "hostData": 0,
-       "data": 0,
        "sill": 1,
        "width": 1,
        "height": 2,
        "spacing": 3
-      }
-     },
-     "wall": {
-      "stack": {
-       "ending": "hold",
-       "bands": [
-        {
-         "material": {
-          "kind": "solid",
-          "id": 45,
-          "data": 0
-         },
-         "thickness": 2
-        },
-        {
-         "material": {
-          "kind": "solid",
-          "id": 5,
-          "data": 2
-         },
-         "thickness": 3
-        }
-       ]
       },
-      "extent": 5
+      "laid": "slabs",
+      "ridgeSlab": true
      },
-     "post": {
-      "kind": "solid",
-      "id": 17,
-      "data": 2
-     },
-     "windows": {
-      "form": "pane",
-      "block": 102,
-      "hostBlock": -1,
-      "hostData": 0,
-      "data": 0,
-      "sill": 2,
-      "width": 3,
-      "height": 2,
-      "spacing": 2
-     },
-     "storeys": [],
-     "porch": null,
-     "front": null,
-     "beams": {
-      "block": 17,
-      "data": 2,
-      "reach": 1,
-      "any": false
-     },
+     "storeys": [
+      {
+       "clear": 5,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "pane",
+        "sill": 2,
+        "width": 3,
+        "height": 2,
+        "spacing": 2
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "beams": 1,
      "doorway": {
       "door": "air",
       "width": null,
       "height": 3,
       "head": {
        "form": "arched",
-       "block": 108,
-       "fill": "upperSlab",
-       "fillBlock": 44,
-       "fillData": 4
+       "fill": "upperSlab"
       }
      }
     }
@@ -12020,7 +11949,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "shed"
    },
    {
     "id": "shed-1",
@@ -12045,7 +11975,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "shed"
    },
    {
     "id": "shed-2",
@@ -12070,7 +12001,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "shed"
    },
    {
     "id": "shed-3",
@@ -12095,7 +12027,8 @@
        "ridge": "alongX"
       }
      }
-    ]
+    ],
+    "paint": "shed"
    },
    {
     "id": "rock-0",
@@ -12289,7 +12222,142 @@
      "tallShare": 0.03
     }
    }
-  ]
+  ],
+  "paints": {
+   "shed": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 0
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 2
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post",
+        "beam"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 17,
+      "data": 2
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof",
+        "door"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      },
+      {
+       "kind": "blocks",
+       "groups": [
+        "slabs"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "laidLog",
+      "id": 17,
+      "data": 2
+     }
+    }
+   ]
+  }
  },
  "biome": {
   "kind": "solid",
