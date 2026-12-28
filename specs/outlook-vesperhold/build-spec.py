@@ -122,6 +122,9 @@ paint = [
     road("press-way", 2, (12, 44), (17, 50), (18, 58), (22, 62), (34, 62), (42, 64), (42, 76)),
     road("church-way", 1.5, (18, 58), (19, 68), (19, 78)),
     road("refectory-way", 1, (13, 43), (19, 42), (26, 42)),
+    *[{"id": name, "material": material, "outline": area(-49, 49, 16, 119), "masks": [{"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "blocks": ["grass block"], "side": "below"},
+                                                                                     {"kind": "noise", "scale": 9, "from": start}, {"kind": "cell", "to": share}]}
+      for name, material, start, share in (("blooms", {"kind": "cell", "seed": 3, "cellSize": 1, "jitter": 0, "palette": [solid(37), solid(38, 8)]}, .6, .12), ("grass", solid(31, 1), .4, .25))],
 ]
 
 
@@ -148,7 +151,6 @@ props = [
         ("cypress", -23, 43)))],
     *[recipe(f"olive-{n}", x, z, style, turn=90 * n) for n, (style, x, z) in enumerate((("olive-wide", -25, 26), ("olive", 24, 24), ("olive-wide", -32, 107)))],
     recipe("eyrie", 66, 0, height={"at": 28}, mirrors=False),
-    {"id": "grass", "kind": "flora", "outline": area(-49, 49, 16, 119), "spec": {"coverage": .14, "scale": 9, "fernShare": 0, "flowerShare": .12}},
 ]
 CLOSE = [thing["id"] for thing in props if thing["kind"] == "recipe"]
 placement = [{"id": "prop back from house", "for": CLOSE, "masks": []},
@@ -184,7 +186,7 @@ intent = {
     "wools": [*WOOLS, turned(WOOLS[0], "wool-blue-blue", "blue", "blue"), turned(WOOLS[1], "wool-blue-light_blue", "blue", "light_blue")],
     "build": {"areas": [{"points": [[-27, -16], [27, -16], [27, 16], [-27, 16]]}], "water": True},
     "structures": {"walls": [{"points": [[-27, 44], [-27, 56]], "topY": COURT + 3}, {"points": [[32, 56], [32, 68]], "topY": LOW + 3}],
-                   "chests": [{"x": -26, "z": 47, "facing": "+x"}, {"x": -26, "z": 53, "facing": "+x"}, {"x": 30, "z": 60, "facing": "-x"}, {"x": 30, "z": 65, "facing": "-x"}]},
+                   "chests": [{"x": -26, "z": 47, "facing": "east"}, {"x": -26, "z": 53, "facing": "east"}, {"x": 30, "z": 60, "facing": "west"}, {"x": 30, "z": 65, "facing": "west"}]},
     "observer": {"point": {"x": 66, "y": 28, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 66, "y": 29, "z": -3}, "facing": "south"}, {"point": {"x": 66, "y": 29, "z": 3}, "facing": "north"}]},
     "gamemodes": ["ctw"],
 }
