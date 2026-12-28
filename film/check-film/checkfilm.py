@@ -1,8 +1,9 @@
 """A film of the checks of a studio, drawn over the map Cadenza: what a mask finds, and four mistakes with their complaints.
 
-    python film/check-film/checkfilm.py [--draft N] [--at SECOND ...] [--by PLAYER] [--model NAME] [--out DIR]
+    python film/check-film/checkfilm.py [--by PLAYER] [--model NAME] [--out DIR] [--draft N] [--at SECOND,SECOND]
 
-`cadenza.py` states the map and its mistakes; every variant is stored in a studio of your own. The blocks of a mask, of a piece and of a
+It stores the map and its variants in the studio, draws the film in three processes and joins them. `--at` saves single pictures instead.
+`cadenza.py` states the map and its mistakes. The blocks of a mask, of a piece and of a
 complaint come from the studio. This script draws them: clear faces, full edges, fainter where something stands before them."""
 import json
 import math
@@ -17,7 +18,7 @@ from functools import lru_cache
 from io import BytesIO
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from scipy.ndimage import maximum_filter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,12 +26,14 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "build-film")]
 import buildfilm as film  # noqa: E402
 import mascot  # noqa: E402
 from cadenza import source  # noqa: E402
+from written import code_font  # noqa: E402
 
 API = os.environ.get("PGM_STUDIO_API", "http://localhost:7895/api")
 W, H, FPS, C, SMALL = 1920, 1080, 24, 24, 8
+PARTS = 3                                                                                    # processes that draw, each about 2 GB
 PAPER = (244, 244, 240)
 RED, ORANGE, YELLOW, BLUE, GREEN, VIOLET = (226, 32, 48), (255, 122, 20), (247, 200, 24), (38, 120, 238), (24, 172, 84), (150, 60, 212)
-MONO = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 25)
+MONO = code_font(25)
 
 
 def ask(path, body=None):
@@ -487,7 +490,7 @@ def made(film_):
 
 def joined(reel, out, whole):
     """The parts as one film with its music."""
-    parts = sorted(name for name in os.listdir(out) if name.startswith("part-") and name.endswith(".mp4"))
+    parts = [f"part-{n}.mp4" for n in range(PARTS)]
     with open(os.path.join(out, "parts.txt"), "w") as rows:
         rows.writelines(f"file '{name}'\n" for name in parts)
     silent, target = os.path.join(out, "silent.mp4"), os.path.join(out, "cadenza-checks.mp4")
@@ -500,36 +503,42 @@ def joined(reel, out, whole):
     print(target, whole / FPS)
 
 
+def store_all():
+    """The map, the map with each mistake, the map without each moved piece, and the hill at every height."""
+    for fault in ("", "floating", "sunk", "blocked", "bump", "no-gramophone", "no-grand", "no-cello"):
+        store("cadenza" + ("-" + fault if fault else ""), *([fault] if fault else []))
+    for rise in range(1, 6):
+        store(f"cadenza-rise-{rise}", "bump", rise=rise)
+
+
 def main():
     stated = lambda word, other: sys.argv[sys.argv.index(word) + 1] if word in sys.argv else other
-    out = stated("--out", os.path.join(HERE, "..", "..", "out", "check-film"))
+    out, part = stated("--out", os.path.join(HERE, "..", "..", "out", "check-film")), stated("--part", None)
+    moments = {round(float(v) * FPS) for v in stated("--at", "").split(",")} if "--at" in sys.argv else None
     os.makedirs(out, exist_ok=True)
-    moments = {round(float(v) * FPS) for v in sys.argv[sys.argv.index("--at") + 1].split(",")} if "--at" in sys.argv else None
-    part = [int(v) for v in stated("--part", "0/1").split("/")]
+    film.walk.W, film.walk.H, film.walk.FPS = W, H, FPS
+    if not part:
+        store_all()
+        if moments is None:
+            jobs = [subprocess.Popen([sys.executable, os.path.abspath(__file__), *sys.argv[1:], "--part", f"{n}/{PARTS}"]) for n in range(PARTS)]
+            if any([job.wait() for job in jobs]):
+                raise SystemExit("a part of the film was not drawn")
     reel = Film(int(stated("--draft", 1)), moments)
     reel.out, reel.player, reel.model = out, stated("--by", ""), stated("--model", "Claude")
-    if "--store" in sys.argv:
-        for fault in ("", "floating", "sunk", "blocked", "bump", "no-gramophone", "no-grand", "no-cello"):
-            store("cadenza" + ("-" + fault if fault else ""), *([fault] if fault else []))
-        for rise in range(1, 6):
-            store(f"cadenza-rise-{rise}", "bump", rise=rise)
-        return
     made(reel)
     whole = reel.length()
     if moments is not None:
         for n, image in reel.frames():
             image.save(os.path.join(out, f"at-{n / FPS:05.1f}.png"))
         return
-    if "--join" in sys.argv:
+    if not part:
         return joined(reel, out, whole)
-    begin, end = whole * part[0] // part[1], whole * (part[0] + 1) // part[1]
-    reel.moments = range(begin, end)
-    film.walk.W, film.walk.H, film.walk.FPS = W, H, FPS
-    pipe = film.walk.Reel(os.path.join(out, f"part-{part[0]}.mp4"))
+    number, count = (int(v) for v in part.split("/"))
+    reel.moments = range(whole * number // count, whole * (number + 1) // count)
+    pipe = film.walk.Reel(os.path.join(out, f"part-{number}.mp4"))
     for _, image in reel.frames():
         pipe(image)
     pipe.close()
-    print("frames", begin, end, "of", whole)
 
 
 if __name__ == "__main__":
