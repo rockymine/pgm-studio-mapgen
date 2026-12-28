@@ -79,6 +79,7 @@ Copy one, then change its numbers.
 
 **Meadow**, four rules on `grass block`: tall grass `cell` to 0.05 with the goal mask; flowers with `noise` scale 9 from 0.7 and `cell` to 0.6;
 ferns `cell` to 0.1; grass `noise` scale 14 from 0.35 and `cell` to 0.6.
+All four carry the mask from under trees, so the ground beneath a crown stays bare. Leave it out for grass up to the trunks.
 
 **Dry steppe:** dead bushes on `sand` and `dirt`, `cell` to 0.04; grass on `grass block`, `noise` scale 10 from 0.55 and `cell` to 0.5.
 
