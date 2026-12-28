@@ -24,6 +24,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   Each names its `layer` where ground is stacked; unnamed takes the top.
 - A goal states `height`: `{"over": n}` for n blocks of air under it, or `{"at": y}` for the course of its lowest block. An unstated
   monument is `{"over": 4}`.
+- A wool, monument, core or control point states `markerHeight` the same way. Unstated, its marker hangs over the build ceiling.
 - A goal stated `at` lays no plate and no chest, and its height is not checked.
 - **A core is stated by its lava**: `lava` (its width, 2 to 5, unstated 3), `lavaHeight` (2 to 5, unstated 3), `height`
   (unstated `{"over": 6}`), `leak` (unstated 5) and `openTop`.
