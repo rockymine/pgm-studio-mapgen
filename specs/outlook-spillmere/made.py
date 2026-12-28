@@ -242,6 +242,7 @@ def weir(drop=14):
                     cheek[x, 1, side * z] = BRICK if z == 4 else (44, 5)
         for y in range(-drop, 0):
             cheek[0, y, side * 3] = BRICK
+    bank = {(x, y, side * z): (2, 0) if y == 0 else (3, 0) for side in (-1, 1) for z in (5, 6, 7) for x in (-2, -1) for y in (0, -1, -2)}
     for z in (-2, 0, 2):
         for x in (-5, -4):
             step[x, 0, z] = step[x, -1, z] = COBBLE
@@ -249,7 +250,7 @@ def weir(drop=14):
     for z in range(-2, 3):
         for y in range(-drop + 1, 1):
             water[1, y, z] = (9, 0)
-    return recipe("object", water=water, cheek=cheek, step=step)
+    return recipe("object", water=water, cheek=cheek, step=step, bank=bank)
 
 
 def lamp():

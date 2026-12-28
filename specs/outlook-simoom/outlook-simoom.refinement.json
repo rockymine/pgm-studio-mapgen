@@ -74195,14 +74195,6 @@
     "turn": 0
    },
    {
-    "id": "rock-9",
-    "kind": "boulder",
-    "style": "stone",
-    "x": 20,
-    "z": 41,
-    "turn": 90
-   },
-   {
     "kind": "fluid",
     "id": "pool",
     "shape": "basin",

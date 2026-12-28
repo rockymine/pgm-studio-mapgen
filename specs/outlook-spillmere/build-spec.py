@@ -173,7 +173,7 @@ styles = {**made.ALL, **{name: ochregate.ALL[name] for name in ("willow", "willo
           "rock": {"kind": "boulder", "form": "round", "rough": {"share": .22}, "size": 2, "rock": cell(51, 3, STONE, ANDESITE)},
           "stone": {"kind": "boulder", "form": "round", "rough": {"share": .22}, "size": 1.4, "rock": cell(52, 3, STONE, ANDESITE)}}
 BUILT = [recipe("cottage", -44, 60, "cottage-spawn", room="spawn-red"), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
-LIFE = [recipe("swan-0", -38, 31, "swan", turn=90, height={"at": LEVEL}), recipe("swan-1", -48, 32, "swan", turn=180, height={"at": LEVEL}), recipe("boat", -31, 42, turn=90, height={"at": LEVEL})]
+LIFE = [recipe("swan-0", -38, 31, "swan", turn=90, height={"at": LEVEL}), recipe("swan-1", -47, 32, "swan", turn=180, height={"at": LEVEL}), recipe("boat", -31, 42, turn=90, height={"at": LEVEL})]
 THINGS = [recipe("garden", -63, 47, height={"at": LEVEL + 1}), recipe("bench", -36, 50), recipe("wood", -36, 23), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
 TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-45, 21, 180))), *row("apple", ("apple", "apple-low"), ((-62, 59), (-55, -5, 90), (-68, 14, 180), (-33, -9)))]
 BUSHES = row("bush", ("bush-pink", "bush-green", "bush-blue", "bush-white"), ((-57, 62), (-70, 30), (-70, 44), (-28, 61), (-24, -8), (-46, -10), (-60, 4), (-22, 26), (-29, 48), (-47, 6), (-70, 22), (-35, 13), (-19, 7), (-58, 40)))
