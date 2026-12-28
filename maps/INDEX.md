@@ -182,6 +182,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/fellmoor_common` | `sonnet-fellmoor` | `specs/archive/sonnet-fellmoor` |
 | `dtcm/firnline` | `firnline` | `specs/archive/firnline` |
 | `dtcm/frostholm` | `freeform/lib/boards/frostholm` | `freeform/lib/boards/frostholm` |
+| `dtcm/fumarole` | `outlook-fumarole` | `specs/outlook-fumarole` |
 | `dtcm/gantry_quarter_works` | `sonnet-gantry` | `specs/archive/sonnet-gantry` |
 | `dtcm/gauntfell` | `opus55j-gauntfell` | `specs/opus55j-gauntfell` |
 | `dtcm/gc_hollowcrown` | `gc-hollowcrown` | `specs/gc-hollowcrown` |

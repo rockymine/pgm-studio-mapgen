@@ -1293,6 +1293,13 @@ Its review is `review/outlook-simoom.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-simoom` | dtm | Claude | two teams, half turned, two monuments each in a desert canyon: one in a walled caravanserai, one before a temple front cut into the cliff. A caravan walks the dry river between them. |
+## Fumarole
+
+Its review is `review/outlook-fumarole.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-fumarole` | dtm | Claude | two teams, half turned, two monuments each at a power station on a volcano: one on a platform hung in the crater over a lake of lava, one on a bore rig astride a smaller crater. A lava tube runs under it. |
 
 ## Four Suns
 
