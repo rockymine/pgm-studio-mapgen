@@ -25,7 +25,7 @@ Both draw the blocks in their own colours, with a legend of the blocks beside th
 `fluids` and `populate`, and a single `shape:<id>`, `modifier:<id>` or `carve:<id>`. A wrong name is answered with all the names.
 
 **`populate` sets everything that stands on the ground, so cut it by number.** It comes in this order: houses,
-chests, boulders, trees, objects, flora, clouds, snow, biome. Objects follow the order of `dressing.props`, so the large
+chests, boulders, trees, objects, clouds, flora, snow, biome. Objects follow the order of `dressing.props`, so the large
 ones make a picture of their own only where the spec states them first.
 
 **Find the numbers in the record as text.** The first column is the step. The last line of a kind is the number to ask for:
