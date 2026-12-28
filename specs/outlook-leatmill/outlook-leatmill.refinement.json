@@ -1,150 +1,170 @@
 {
  "themes": {
   "meadow": {
-   "surface": {
-    "material": {
-     "kind": "banded",
-     "axis": "slope",
-     "stack": {
-      "bands": [
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 5,
+      "cellSize": 4,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
        {
-        "material": {
-         "kind": "banded",
-         "axis": "depth",
-         "stack": {
-          "bands": [
-           {
-            "material": {
-             "kind": "solid",
-             "id": 2,
-             "data": 0
-            },
-            "thickness": 1
-           },
-           {
-            "material": {
-             "kind": "solid",
-             "id": 3,
-             "data": 0
-            },
-            "thickness": 2
-           }
-          ],
-          "ending": "hold"
-         }
-        },
-        "thickness": 34
+        "kind": "solid",
+        "id": 172,
+        "data": 0
        },
        {
-        "material": {
-         "kind": "cell",
-         "seed": 3,
-         "cellSize": 3,
-         "jitter": 1,
-         "warp": 1,
-         "rise": 2,
-         "palette": [
-          {
-           "kind": "solid",
-           "id": 3,
-           "data": 1
-          },
-          {
-           "kind": "solid",
-           "id": 3,
-           "data": 0
-          }
-         ]
-        },
-        "thickness": 12
+        "kind": "solid",
+        "id": 159,
+        "data": 1
        },
        {
-        "material": {
-         "kind": "cell",
-         "seed": 5,
-         "cellSize": 4,
-         "jitter": 1,
-         "warp": 1,
-         "rise": 2,
-         "palette": [
-          {
-           "kind": "solid",
-           "id": 172,
-           "data": 0
-          },
-          {
-           "kind": "solid",
-           "id": 159,
-           "data": 1
-          },
-          {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          }
-         ]
-        },
-        "thickness": 44
+        "kind": "solid",
+        "id": 159,
+        "data": 12
        }
-      ],
-      "ending": "hold"
+      ]
      }
     },
-    "depth": 3
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 5,
-    "cellSize": 4,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 172,
-      "data": 0
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 5,
+      "cellSize": 4,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 172,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 159,
+        "data": 1
+       },
+       {
+        "kind": "solid",
+        "id": 159,
+        "data": 12
+       }
+      ]
      },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 1
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "banded",
+      "axis": "slope",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "banded",
+          "axis": "depth",
+          "stack": {
+           "bands": [
+            {
+             "material": {
+              "kind": "solid",
+              "id": 2,
+              "data": 0
+             },
+             "thickness": 1
+            },
+            {
+             "material": {
+              "kind": "solid",
+              "id": 3,
+              "data": 0
+             },
+             "thickness": 2
+            }
+           ],
+           "ending": "hold"
+          }
+         },
+         "thickness": 34
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 3,
+          "cellSize": 3,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 2,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 3,
+            "data": 1
+           },
+           {
+            "kind": "solid",
+            "id": 3,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 12
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 4,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 2,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 172,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 1
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 12
+           }
+          ]
+         },
+         "thickness": 44
+        }
+       ],
+       "ending": "hold"
+      }
      },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 12
-     }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 5,
-    "cellSize": 4,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 172,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 1
-     },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 12
-     }
-    ]
-   },
-   "rim": {
-    "enabled": false
-   }
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 3
+      }
+     ]
+    }
+   ]
   }
  },
  "mapTheme": "meadow",

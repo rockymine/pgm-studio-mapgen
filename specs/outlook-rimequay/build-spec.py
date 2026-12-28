@@ -19,6 +19,7 @@ import showcase  # noqa: E402
 from sculpt.layers import compile_layers  # noqa: E402
 from cave_rules import cave_rules  # noqa: E402
 from snow_rules import snow_rules  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 ICE, QUAY, TOWN = 8, 12, 18                                                            # top courses
 FLAG, SPAWN = (4, -36), (-27, -80)
@@ -151,13 +152,12 @@ ROCK = cell(7, 5, STONE, ANDESITE, STONE, ANDESITE, COBBLE, rise=3)
 STREET = cell(8, 2, COBBLE, GRAVEL, ANDESITE)
 BRICKWORK = cell(12, 3, solid(45), solid(45), solid(45), solid(1, 1), rise=2)
 THEMES = {
-    "ice": {"surface": {"material": PACKED, "depth": 2}, "wall": PACKED, "fill": PACKED, "rim": {"enabled": False}},
-    "quay": {"surface": {"material": PAVING, "depth": 1}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1}},
-    "masonry": {"surface": {"material": solid(1, 6), "depth": 1}, "wall": BRICKWORK, "fill": BRICKWORK, "rim": {"enabled": False}},
-    "steps": {"surface": {"material": solid(1, 6), "depth": 1}, "wall": WALLING, "fill": WALLING, "rim": {"enabled": False}},
-    "town": {"surface": {"material": bands("depth", (SNOW, 1), (solid(3), 2)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1}},
-    "fell": {"surface": {"material": bands("slope", (bands("depth", (SNOW, 1), (solid(3), 2)), 42), (cell(3, 3, SNOW, ANDESITE, STONE), 10), (ROCK, 38)), "depth": 3},
-             "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}},
+    "ice": theme_rules(PACKED, PACKED, PACKED, 2),
+    "quay": theme_rules(ROCK, ROCK, PAVING, 1, rim=solid(1, 6)),
+    "masonry": theme_rules(BRICKWORK, BRICKWORK, solid(1, 6), 1),
+    "steps": theme_rules(WALLING, WALLING, solid(1, 6), 1),
+    "town": theme_rules(ROCK, ROCK, bands("depth", (SNOW, 1), (solid(3), 2)), 3, rim=solid(1, 6)),
+    "fell": theme_rules(ROCK, ROCK, bands("slope", (bands("depth", (SNOW, 1), (solid(3), 2)), 42), (cell(3, 3, SNOW, ANDESITE, STONE), 10), (ROCK, 38)), 3),
 }
 
 

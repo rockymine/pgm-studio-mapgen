@@ -16,6 +16,7 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
 import showcase  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 FRONT, FIRST, SECOND, COURT, HIGH, LOW = 9, 10, 11, 12, 13, 11                          # top courses
 SPAWN, SCRIPTORIUM, PRESS = (-19, 98), (-42, 65), (42, 81)                              # the middle of each building
@@ -82,8 +83,8 @@ DUST = cell(21, 2, GRAVEL, COARSE, GRAVEL)
 BOARDS = solid(5, 1)
 PAVING = {"kind": "checker", "size": 1, "even": POLISHED, "odd": SMOOTHED}
 THEMES = {
-    "abbey": {"surface": {"material": bands("slope", (TURF, 34), (cell(3, 3, COARSE, STONE), 8), (ROCK, 48)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}},
-    "terrace": {"surface": {"material": SOIL, "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}},
+    "abbey": theme_rules(ROCK, ROCK, bands("slope", (TURF, 34), (cell(3, 3, COARSE, STONE), 8), (ROCK, 48)), 3),
+    "terrace": theme_rules(ROCK, ROCK, SOIL, 3),
 }
 
 

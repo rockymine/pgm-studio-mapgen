@@ -7,8 +7,11 @@ a rectangle. The north arm is stated, red's, and the quarter turn lays the rest.
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+from theme_rules import theme_rules  # noqa: E402
 SLUG = os.path.basename(HERE)
 
 PLATE, COURT, WALK, SPAWN, GALLERY, BOTTOM = 40, 41, 42, 44, 45, 34      # top courses
@@ -129,16 +132,16 @@ SUNSET = {39: solid(159, 1), 38: solid(172), 37: solid(159, 6), 36: solid(159, 2
 UNDER = bands("depth", (QUARTZ, 2), (GREY, 1), (BLACK, 60))
 WAY = solid(168, 2)                                                                   # every way up, one block
 THEMES = {
-    "way": {"surface": {"material": WAY, "depth": 1}, "wall": WAY, "fill": WAY, "rim": {"enabled": False}},
-    "white": {"surface": {"material": QUARTZ, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}},
-    "team": {"surface": {"material": TINT, "depth": 1}, "wall": TINT, "fill": TINT, "rim": {"enabled": False}},
-    "pane": {part: {"material": PANE, "depth": 1} if part == "surface" else PANE for part in ("surface", "wall", "fill")} | {"rim": {"enabled": False}},
-    "glass": {"surface": {"material": GLASS, "depth": 1}, "wall": GLASS, "fill": GLASS, "rim": {"enabled": False}},
-    "pier": {"surface": {"material": QUARTZ, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
-    "hop": {"surface": {"material": WAY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
-    "dark": {"surface": {"material": GREY, "depth": 1}, "wall": BLACK, "fill": BLACK, "rim": {"enabled": False}},
+    "way": theme_rules(WAY, WAY, WAY, 1),
+    "white": theme_rules(UNDER, UNDER, QUARTZ, 1),
+    "team": theme_rules(TINT, TINT, TINT, 1),
+    "pane": theme_rules(PANE, PANE, PANE, 1),
+    "glass": theme_rules(GLASS, GLASS, GLASS, 1),
+    "pier": theme_rules(BLACK, BLACK, QUARTZ, 1),
+    "hop": theme_rules(BLACK, BLACK, WAY, 1),
+    "dark": theme_rules(BLACK, BLACK, GREY, 1),
 }
-THEMES |= {f"ring-{top}": {"surface": {"material": colour, "depth": 1}, "wall": UNDER, "fill": UNDER, "rim": {"enabled": False}}
+THEMES |= {f"ring-{top}": theme_rules(UNDER, UNDER, colour, 1)
            for top, colour in SUNSET.items()}
 
 

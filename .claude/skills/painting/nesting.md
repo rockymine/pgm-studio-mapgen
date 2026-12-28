@@ -32,14 +32,14 @@
 - **A hue jump is a boundary, never a noise**: red sand beside sand is two areas, never one field.
 - **On the flat, the edge is ragged or blended.** Never lay a strip of a third material between them.
 - **Rock showing through grass, sand or snow belongs to steep ground.** A shore is sand, then stone where it steepens.
-- **A theme keys on altitude with a `banded` material on the `height` axis** inside `surface`: sand low, turf above.
+- **A theme keys on altitude with a `banded` material on the `height` axis** inside the `surface` rule: sand low, turf above.
 
 ## Walls and faces
 
 - **Wall faces take `wallRun` (stripes around the perimeter) and `wallDiagonal` (stripes climbing at a slope)**;
   `wallFrame` inks edges and fills panels. `checker`, `logChecker` and `laidLog` also paint faces.
 - A retaining wall is the surface that wants them. A `teamTint` in one run shows who holds the terrace.
-- **Cliff strata go in `wall`.** A `height` stack leaves anything under its `from` to the part below.
+- **Cliff strata go in `wall`.** A `height` stack leaves anything under its `from` to the rule before it.
 - **Nature has no ruled line.** Where two grounds, two beds or two biomes meet, the edge wanders and the two reach into each other. A band
   cut level through a dune or a hill is the usual slip, so look at every cut face from the side.
 - **Strata follow the ground** with `follow` (100) and `reach` (1 to 64, unstated 16): each bed rises and falls with

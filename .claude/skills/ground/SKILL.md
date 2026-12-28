@@ -36,8 +36,9 @@ from the modifiers and the paint.
 ## Digging depth
 
 - Depth is the surface height over bedrock. Lower the ground's `height` to shorten it.
-- A theme's `bedrock` keeps the look and shortens the dig: `{"relative": true, "value": 12}` leaves 12 painted
-  blocks under each surface and fills the rest with bedrock. A theme is per shape, so an area is its own shape.
+- A last rule of bedrock in a theme keeps the look and shortens the dig: a `depth` mask `from` 13 leaves 12 painted blocks
+  under each surface. `{"kind": "blocks", "blocks": ["air"], "side": "below", "within": 16, "not": true}` keeps it off decks. A theme is per shape, so an
+  area is its own shape.
 - `bedrock where allowed` and `bedrock hidden` complain about bedrock laid this way. Leave them and name them in the
   run report.
 
