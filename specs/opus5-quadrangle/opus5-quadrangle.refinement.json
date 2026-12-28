@@ -4387,7 +4387,10 @@
     "kind": "boulder",
     "x": 50,
     "z": 22,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",

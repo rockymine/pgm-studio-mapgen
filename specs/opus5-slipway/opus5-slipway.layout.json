@@ -67779,7 +67779,10 @@
     "seed": 500,
     "x": -9,
     "z": 29,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 1.4,
     "rock": {
      "kind": "cell",
@@ -67812,7 +67815,10 @@
     "seed": 501,
     "x": -10,
     "z": 21,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 1.7,
     "rock": {
      "kind": "cell",
@@ -67845,7 +67851,10 @@
     "seed": 502,
     "x": -2,
     "z": 21,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2.0,
     "rock": {
      "kind": "cell",
@@ -67878,7 +67887,10 @@
     "seed": 503,
     "x": 27,
     "z": 28,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 1.4,
     "rock": {
      "kind": "cell",
@@ -67911,7 +67923,10 @@
     "seed": 504,
     "x": 28,
     "z": 20,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 1.7,
     "rock": {
      "kind": "cell",

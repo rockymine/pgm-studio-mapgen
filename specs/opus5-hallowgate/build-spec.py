@@ -441,9 +441,13 @@ def tree(pid, style, x, z):
     return {"id": pid, "kind": "recipe", "style": style, "x": x, "z": z, "layer": "ground"}
 
 
-def rock(pid, x, z, size, seed, form="angular"):
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
+def rock(pid, x, z, size, seed, form="rough"):
     return {"id": pid, "kind": "boulder", "x": x, "z": z, "layer": "ground",
-            "form": form, "size": size, "seed": seed,
+            **rock_form(form), "size": size, "seed": seed,
             "rock": cells([STONE, COBBLE, ANDESITE], 5, seed + 80, rise=4)}
 
 

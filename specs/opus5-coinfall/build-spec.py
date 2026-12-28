@@ -352,7 +352,7 @@ VAULT_STYLE["front"] = "west"
 
 # ── the dressing ────────────────────────────────────────────────────────────────────
 ERRATIC = {
-    "kind": "boulder", "form": "angular", "size": 4,
+    "kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 4,
     "rock": {"kind": "turbulence", "seed": 41, "scale": 3, "octaves": 3, "rise": 3,
              "stops": [DIORITE, ANDESITE, solid(GRAVEL)]},
 }

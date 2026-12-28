@@ -183,8 +183,12 @@ def house(pid, x0, z0, x1, z1, style, front, seed):
 def spruce(pid, x, z, h, seed):
     return {"id": pid, "kind": "tree", "seed": seed, "layer": "ground", "species": "spruce", "height": h, "x": x, "z": z}
 ERRATIC = {"kind": "noise", "seed": 51, "scale": 3, "octaves": 1, "stops": [STONE, COBBLE, ANDESITE], "rise": 2}
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 def boulder(pid, x, z, form, size, seed):
-    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}
+    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, **rock_form(form), "size": size, "rock": ERRATIC}
 ROAD = cell([GRAVEL, ANDESITE, COBBLE], 3, 21)
 FIRS = [(-38, -98, 13), (-30, -106, 12), (-24, -84, 10),
         (38, -98, 13), (36, -105, 10), (20, -101, 12), (44, -88, 11),
@@ -197,7 +201,7 @@ DRESSING = {"props": [
   house("office", -36, -80, -28, -73, OFFICE, "east", 11),
   house("store", 26, -104, 33, -98, STORE, "west", 12),
 ] + [spruce(f"fir-{n}", x, z, h, n + 1) for n, (x, z, h) in enumerate(FIRS)] + [
-  boulder("stone-1", -20, -46, "round", 3, 21), boulder("stone-2", 40, -62, "angular", 4, 22),
+  boulder("stone-1", -20, -46, "round", 3, 21), boulder("stone-2", 40, -62, "rough", 4, 22),
   boulder("stone-3", 14, -72, "round", 3, 23),
   {"id": "sward", "kind": "flora", "seed": 9, "points": [[-50, -110], [50, -110], [50, -20], [-50, -20]],
    "spec": {"coverage": 0.3, "scale": 12, "octaves": 3, "fernShare": 0.12, "flowerShare": 0.06, "flowerScale": 16, "tallShare": 0.04}},

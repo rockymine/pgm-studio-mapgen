@@ -99,7 +99,7 @@ dressing = {
     "styles": {
         "cottage": {"library": "dark-oak-roofed-stone-cottage", "kind": "house", "shell": {}},
         "foundry": {"library": "dark-oak-roofed-stone-brick-house", "kind": "house", "shell": {}},
-        "rock": {"kind": "boulder", "form": "angular", "size": 2.4,
+        "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.4,
                  "rock": cells(51, 2, solid(1), solid(1, 5), solid(4))},
         "grandfather": {"kind": "recipe", "label": "tree", "parts": TREES["dense-oak-3"]["style"]["parts"]},
         "oak": TREES["oak-3"]["style"], "oak-wide": TREES["oak-1"]["style"], "sapling": TREES["tiny-oak-2"]["style"],

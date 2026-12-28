@@ -183,7 +183,7 @@ def dressing():
         "birch-a": trees["birch-4"]["style"], "birch-b": trees["birch-7"]["style"],
         "cairn": {"kind": "boulder", "form": "cairn", "size": 3, "width": 1, "height": 1.2,
                   "rock": noise(61, 2, ANDESITE, STONE, STONE, COBBLE)},
-        "erratic": {"kind": "boulder", "form": "angular", "size": 4, "width": 0.9, "height": 0.8,
+        "erratic": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 4, "width": 0.9, "height": 0.8,
                     "rock": noise(62, 2, ANDESITE, STONE, STONE, COBBLE)},
     }
     props = [

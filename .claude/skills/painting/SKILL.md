@@ -85,7 +85,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `"side": "above"` in its place is the bed alone.
 - **A path on a cave's floor is an outline and a mask**: a `polyline` along the tunnel, and `blocks` `of` the cave with
   `"side": "above"`.
-- **`"label": "path"` makes the ground a path**, and `"keepClear": true` keeps trees and things off a plaza (skill `paths`).
+- **`"label": "path"` makes the ground a path**, and a placement line keeps trees and things off a plaza (skill `paths`).
 - `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
   worn path leaves it out.
 - **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:

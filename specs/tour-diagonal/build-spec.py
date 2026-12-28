@@ -89,17 +89,21 @@ def places():
     ]}
 
 
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 def dressing():
     styles = tree_styles(["birch-5", "oak-6", "tiny-oak-3"])
-    for form, seed in (("round", 1), ("angular", 2), ("outcrop", 3), ("cairn", 4)):
-        styles[f"{form}-rock"] = {"kind": "boulder", "form": form, "size": 2, "width": 1.1, "height": 1.0,
+    for form, seed in (("round", 1), ("rough", 2), ("outcrop", 3), ("cairn", 4)):
+        styles[f"{form}-rock"] = {"kind": "boulder", **rock_form(form), "size": 2, "width": 1.1, "height": 1.0,
                                   "rock": noise(100 + seed, 2, STONE, GRANITE, ANDESITE)}
     props = [
         {"id": "birch-1", "kind": "recipe", "seed": 801, "x": 66, "z": -46, "style": "birch-5"},
         {"id": "oak-1", "kind": "recipe", "seed": 802, "x": 20, "z": -60, "style": "oak-6"},
         {"id": "oak-2", "kind": "recipe", "seed": 803, "x": -40, "z": -66, "style": "tiny-oak-3"},
         {"id": "rock-round", "kind": "boulder", "seed": 804, "x": 0, "z": -50, "style": "round-rock"},
-        {"id": "rock-angular", "kind": "boulder", "seed": 805, "x": 40, "z": -30, "style": "angular-rock"},
+        {"id": "rock-rough", "kind": "boulder", "seed": 805, "x": 40, "z": -30, "style": "rough-rock"},
         {"id": "rock-outcrop", "kind": "boulder", "seed": 806, "x": 56, "z": 0, "style": "outcrop-rock"},
         {"id": "rock-cairn", "kind": "boulder", "seed": 807, "x": 24, "z": -46, "style": "cairn-rock"},
         {"id": "flag-path", "kind": "stroke", "seed": 808, "style": "stones", "points": [[56, -62], [48, -62]],

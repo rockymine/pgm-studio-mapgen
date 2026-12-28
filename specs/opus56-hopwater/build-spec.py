@@ -343,7 +343,7 @@ refinement = {
             "bridge": bridge(), "oast": oast(), "hop-row": hops(13),
             "oak": tinted("oak-6"), "broad-oak": tinted("oak-8"), "great-oak": tinted("oak-10"),
             "cottage": {"kind": "house", "shell": COTTAGE},
-            "rock": {"kind": "boulder", "form": "angular", "size": 2,
+            "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2,
                      "rock": cell([solid(1), solid(1, 5), solid(1), solid(4)], 2, 13, 2)}},
         "props": PROPS},
     "authors": ["Opus 5.6"], "created": "2026-12-24",

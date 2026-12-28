@@ -319,7 +319,7 @@ STYLES.update({
     "store": {"kind": "house", "library": "cyan-roofed-white-clay-house"},
     "vat-red": vat(14), "vat-yellow": vat(4), "vat-blue": vat(11),
     "rack-warm": drying_rack(14, 4), "rack-cool": drying_rack(11, 4),
-    "kopje": {"kind": "boulder", "form": "angular", "size": 2.6, "rock": cell(2, 7, STONE, ANDESITE, STONE, COBBLE, rise=2)},
+    "kopje": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.6, "rock": cell(2, 7, STONE, ANDESITE, STONE, COBBLE, rise=2)},
     "stone": {"kind": "boulder", "form": "round", "size": 2.2, "rock": cell(2, 7, STONE, ANDESITE, STONE, COBBLE, rise=2)},
 })
 
