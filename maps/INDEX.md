@@ -234,6 +234,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/pippin_coomb` | `sonnet55-pippin-coomb` | `specs/sonnet55-pippin-coomb` |
 | `dtcm/plinthwork` | `opus55j-plinthwork` | `specs/opus55j-plinthwork` |
 | `dtcm/potsherd` | `opus5-potsherd` | `specs/opus5-potsherd` |
+| `dtcm/quicklime` | `outlook-quicklime` | `specs/outlook-quicklime` |
 | `dtcm/quillon_barrow` | `quillon-barrow` | `specs/archive/quillon-barrow` |
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
 | `dtcm/quiverstone_mesa` | `opus5-quiverstone` | `specs/archive/opus5-quiverstone` |

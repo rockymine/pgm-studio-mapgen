@@ -1278,6 +1278,14 @@ Its report is `reports/outlook-foursuns.md`.
 |---|---|---|---|
 | `outlook-foursuns` | tdm | Claude | four teams, quarter turned, about 170 by 170. A hollow step pyramid in a jungle city: kills and ball courts give gold nuggets, and one pit under the pyramid turns them into points. |
 
+## Quicklime
+
+Its review is `review/outlook-quicklime.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-quicklime` | dtm | Claude | two teams, half turned, a monument each at a plaster works on white rock. A gorge of lava with a brick bridge cuts each side in two, bottle kilns stand beside it, and a hall of crystals lies under a mesa. |
+
 ## Interloper
 
 Its report is `reports/outlook-interloper.md`.
