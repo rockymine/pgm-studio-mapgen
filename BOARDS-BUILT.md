@@ -1399,6 +1399,14 @@ Its review is `review/outlook-last-chair.md`.
 |---|---|---|---|
 | `outlook-last-chair` | dtm | Claude | two teams, half turned, two monuments each in a snowed-in valley: a village round its church, a chair lift to a plateau, an ice cave under it and a frozen lake between the sides. |
 
+## Cadenza
+
+The map of the check film. Its spec is the film's own script, on the branch `claude/check-film` under `film/check-film/`, which is not on main.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `cadenza` | ctf | Claude | two teams, half turned, one flag each, 30 by 50 blocks a side. A gorge with a river and two bridges between the sides, and every object on it a musical instrument. Complaints left: `object stands whole` on the bridge, grand piano, metronome, teal snare and music stand, each with its mirror copy |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
