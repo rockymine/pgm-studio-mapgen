@@ -599,7 +599,7 @@ STYLES = {
 
 BOULDER_ROCK = turbulence(806, 3, [solid(COBBLE), solid(MOSSY_COBBLE),
                                    solid(STONE, ANDESITE_DATA)], rise=3)
-STYLES["erratic"] = {"kind": "boulder", "form": "angular", "size": 5,
+STYLES["erratic"] = {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 5,
                      "rock": BOULDER_ROCK}
 STYLES["shelf"] = {"kind": "boulder", "form": "outcrop", "size": 3,
                    "rock": BOULDER_ROCK}

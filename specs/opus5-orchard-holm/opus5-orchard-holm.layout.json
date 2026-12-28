@@ -1842,7 +1842,10 @@
     "id": "holm-rock-0",
     "x": -14,
     "z": 0,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2,
     "rock": {
      "kind": "solid",
@@ -1856,7 +1859,10 @@
     "id": "holm-rock-1",
     "x": 0,
     "z": -9,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2,
     "rock": {
      "kind": "solid",

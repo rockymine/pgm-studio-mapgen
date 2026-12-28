@@ -99,7 +99,7 @@
     <regions>
         <point id="blue-spawn-point">-0.5,27,107.5</point>
         <point id="red-spawn-point">0.5,27,-107.5</point>
-        <point id="observer-spawn">82,45,0</point>
+        <point id="observer-spawn">82,49,0</point>
         <point id="hidden-gold-1-drop">-17.5,41,152.5</point>
         <point id="hidden-gold-0-drop">17.5,41,-152.5</point>
         <cylinder id="hidden-gold-1-reach" base="-17.5,41,152.5" radius="5" height="3"/>

@@ -55,7 +55,7 @@ WELL += [[x, 0, z, 9, 0] for x in (1, 2) for z in (1, 2)]
 def dressing():
     styles = tree_styles(["birch-2", "birch-7", "birch-9", "tiny-oak-5"])
     styles["well"] = {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": WELL}], "builder": "Opus 5.5"}
-    styles["rise-rock"] = {"kind": "boulder", "form": "angular", "size": 3, "width": 1.2, "height": 1.0,
+    styles["rise-rock"] = {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 3, "width": 1.2, "height": 1.0,
                            "rock": ROCKS}
     props = [
         {"id": "birch-a", "kind": "recipe", "seed": 901, "x": -38, "z": -14, "style": "birch-2"},

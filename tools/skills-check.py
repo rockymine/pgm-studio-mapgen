@@ -3,7 +3,7 @@
 
     python3 tools/skills-check.py [--studio URL] [folder]
 
-The four lists are the studio's own: GET /openapi/v1.json, /rules and /examples. The studio is PGM_STUDIO_API
+The lists are the studio's own: GET /openapi/v1.json, /rules, /examples and /blocks. The studio is PGM_STUDIO_API
 where no --studio is given. The folder is .claude/skills where none is given. Exit 1 where a name is not there.
 
 What counts as a name, inside backticks:
@@ -12,6 +12,7 @@ What counts as a name, inside backticks:
   a rule       every token under a "Checks" heading, a phrase of several words anywhere, and `?rule=<name>`
   a field      a camelCase or snake_case word and a key of `key: value` or "key":
   a word       a lone word: a field, a part of a route, or a word of any sentence of the API
+  a block      its name in small letters, one word or several
   an example   `example `name``, and ?name= or ?group= of /examples
 A skill's own name is one too. In a code block the "key": words are read, as fields.
 """
@@ -39,7 +40,7 @@ def read(studio, path):
 
 
 class Studio:
-    def __init__(self, document, rules, examples):
+    def __init__(self, document, rules, examples, blocks):
         self.paths = [(verb, segments(path), {parameter.get("name", "") for parameter in operation.get("parameters", [])})
                       for path, verbs in document["paths"].items()
                       for verb, operation in verbs.items() if verb in VERBS]
@@ -51,6 +52,7 @@ class Studio:
         self.rules = {row[key].lower() for row in rules for key in ("name", "rule") if row.get(key)}
         self.examples = {row["name"] for row in examples}
         self.groups = {row["group"] for row in examples}
+        self.blocks = {row["name"].lower() for row in blocks}
 
     def routes(self, verb, path):
         """The parameters of every route the path may mean, one set each; none where the studio has no such route."""
@@ -152,7 +154,7 @@ def faults(studio, skills, text):
         elif re.search(r"\bexample\s+$", before, re.IGNORECASE):
             if token not in studio.examples:
                 yield line, "example", token
-        elif token in skills:
+        elif token in skills or token in studio.blocks:
             continue
         elif heading == "Checks":
             if token.lower() not in studio.rules and token not in studio.fields:
@@ -209,7 +211,7 @@ def main():
         sys.exit("no studio: give --studio or set PGM_STUDIO_API")
 
     studio = Studio(read(args.studio, "/openapi/v1.json"), read(args.studio, "/rules"),
-                    read(args.studio, "/examples"))
+                    read(args.studio, "/examples"), read(args.studio, "/blocks"))
     files = sorted(Path(args.folder).rglob("*.md"))
     if not files:
         sys.exit(f"no skill under {args.folder}")

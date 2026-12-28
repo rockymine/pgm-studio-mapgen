@@ -324,9 +324,13 @@ props_list = [
      "spec": {"coverage": 0.14, "scale": 16, "octaves": 3, "fernShare": 0.05,
               "flowerShare": 0.02, "flowerScale": 20, "tallShare": 0.02}},
 ]
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 # three rocks, each on ground `loop.py --candidates` answered for rather than on a guess
-for i, (bx, bz, form, size) in enumerate([(13, 55, "round", 2), (20, 52, "angular", 3)]):
-    props_list.append({"id": f"crag-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
+for i, (bx, bz, form, size) in enumerate([(13, 55, "round", 2), (20, 52, "rough", 3)]):
+    props_list.append({"id": f"crag-{i}", "kind": "boulder", "x": bx, "z": bz, **rock_form(form),
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(-11, 60, "oak", 7), (-14, 58, "oak", 6), (14, 62, "oak", 8)]):

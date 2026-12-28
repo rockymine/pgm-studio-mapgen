@@ -85,7 +85,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `"side": "above"` in its place is the bed alone.
 - **A path on a cave's floor is an outline and a mask**: a `polyline` along the tunnel, and `blocks` `of` the cave with
   `"side": "above"`.
-- **`"label": "path"` makes the ground a path**, and `"keepClear": true` keeps trees and things off a plaza (skill `paths`).
+- **`"label": "path"` makes the ground a path**, and a placement line keeps trees and things off a plaza (skill `paths`).
 - `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
   worn path leaves it out.
 - **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:
@@ -99,7 +99,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 ## Paint a house
 
 - **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to `foundation`, `floor`,
-  `wall`, `door`, `window`, `postAndBeam`, `roof`, `gable`, `porch` or `wayUp`.
+  `wall`, `post`, `bay`, `beam`, `door`, `window`, `roof`, `gable` and those of the porch and the ladder.
 - **Moss on the lowest courses of the walls** is `{"kind": "blocks", "of": "mill", "parts": ["wall"]}` with
   `{"kind": "height", "to": 9}` and a mossy material, `to` set two courses over the floor.
 - **A yard of gravel round a house** is `{"kind": "blocks", "of": "mill", "side": "around", "within": 3}` with

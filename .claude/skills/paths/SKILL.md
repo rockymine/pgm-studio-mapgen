@@ -48,7 +48,10 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **A line wanders by a bend**: `"bend": {"to-mill": {"wander": 3, "step": 14, "seed": 5}}` in the refinement, or
   `POST …/sketch/shapes/{id}/bend`. About 3 blocks over 14, or 2 on a tight lane.
 - **`label` makes it a path**: trees and objects keep 3 blocks off it, snow and plants stay off it, and the path checks judge it.
-  A rule without a label is a finish, and anything may stand on it. `"keepClear": true` keeps things off a plaza that is no path.
+  A rule without a label is a finish, and anything may stand on it.
+- **A placement line keeps things off a plaza that is no path**, naming the rule by its id with `not` and no `side`:
+  `{"id": "plaza stays open", "for": ["tree", "boulder", "object", "chest"], "masks": [{"kind": "blocks", "of": "plaza", "not": true}]}`
+  in `dressing.placement`.
 - **A path on a cave's floor or under a bridge** needs a mask, since a rule lays the top block:
   `{"kind": "blocks", "blocks": ["air"], "side": "above"}` lays every floor with air over it, and `height` beside it picks the storey.
 - **A mask spares what the line crosses**: `{"kind": "blocks", "of": "plaza", "not": true}`.

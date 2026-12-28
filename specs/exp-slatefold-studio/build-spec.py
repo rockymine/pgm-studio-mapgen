@@ -277,7 +277,7 @@ for i, (px, pz) in enumerate([(-42, -19), (40, -19)]):
 SPRUCE = TREES["tiny-spruce-3"]["style"]
 SPRUCE2 = TREES["tiny-spruce-1"]["style"]
 BIRCH = TREES["birch-9"]["style"]
-ROCKSTYLE = {"kind": "boulder", "form": "angular", "size": 4, "rock": cell(53, 4, [STONE, ANDESITE, COBBLE, STONE], 2, 3)}
+ROCKSTYLE = {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 4, "rock": cell(53, 4, [STONE, ANDESITE, COBBLE, STONE], 2, 3)}
 OUTCROP = {"kind": "boulder", "form": "outcrop", "size": 5, "rock": cell(54, 4, [STONE, ANDESITE, COBBLE, STONE], 2, 3)}
 
 styles = {

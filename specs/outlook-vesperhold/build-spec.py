@@ -132,7 +132,7 @@ def recipe(name, x, z, style=None, **rest):
 
 TREES = showcase.trees()
 styles = {**made.ALL, "olive": TREES["small-olive-1"]["style"], "olive-wide": TREES["small-olive-2"]["style"],
-          "rock": {"kind": "boulder", "form": "angular", "size": 2.2, "rock": cell(51, 2, DIORITE, STONE)}}
+          "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.2, "rock": cell(51, 2, DIORITE, STONE)}}
 HOUSES = [recipe("church", 19, 88, height={"at": COURT + 1}), recipe("refectory", 26, 48, height={"at": COURT + 1})]
 ROOMS = [{"id": name, "kind": "recipe", "style": style, "x": x, "z": z, "room": room} for name, style, (x, z), room in (
     ("gatehouse", "house-spawn", SPAWN, "spawn-red"), ("scriptorium", "scriptorium", SCRIPTORIUM, "wool-red-red"), ("press-house", "press-house", PRESS, "wool-red-orange"))]
