@@ -61,12 +61,12 @@ of `GET /api/examples` states them. They go first in `paint`, and `"of": "<modif
 
 | Rule | Lays | Where |
 |---|---|---|
-| `ore` | coal 3 to iron 2, 2 % | stone round the cave |
-| `floor` | gravel 2, andesite, clay, cobble | the block under the cave's air |
-| `mushrooms` | brown 3 to red 2, 1.5 % | air on the floor, rock within 16 above |
-| `stones` | a stone block, 4 % | air under the roof, floor more than 4 below |
-| `tips` | cobble wall | air under a stone |
-| `short-tips` | cobble wall, 2 % | air under the roof, floor more than 3 below |
+| ore | coal 3 to iron 2, 2 % | stone round the cave |
+| floor | gravel 2, andesite, clay, cobble | the block under the cave's air |
+| mushrooms | brown 3 to red 2, 1.5 % | air on the floor, rock within 16 above |
+| stones | a stone block, 4 % | air under the roof, floor more than 4 below |
+| tips | cobble wall | air under a stone |
+| short-tips | cobble wall, 2 % | air under the roof, floor more than 3 below |
 
 **A look of your own is the same rules with other blocks and masks.** A `blocks` mask `"of": "carve"` with `side` `above`
 is a floor, `below` a ceiling, `beside` a wall and `around` all three, and a `cell` mask's `to` is the share taken.
