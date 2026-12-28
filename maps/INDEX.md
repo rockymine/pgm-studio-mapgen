@@ -254,6 +254,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/scarrow_delph` | `opus5-scarrow-delph` | `specs/archive/opus5-scarrow-delph` |
 | `dtcm/scoriafell` | `opus5-scoriafell` | `specs/archive/opus5-scoriafell` |
 | `dtcm/siderite_bowl` | `opus5-siderite-bowl` | `specs/archive/opus5-siderite-bowl` |
+| `dtcm/simoom` | `outlook-simoom` | `specs/outlook-simoom` |
 | `dtcm/slakefell` | `opus5b-slakefell` | `specs/opus5b-slakefell` |
 | `dtcm/slakemoss` | `opus5-slakemoss` | `specs/opus5-slakemoss` |
 | `dtcm/slipway` | `opus5-slipway` | `specs/opus5-slipway` |

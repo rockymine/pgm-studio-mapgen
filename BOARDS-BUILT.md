@@ -1270,6 +1270,14 @@ Its report is `reports/outlook-rootfall.md`.
 |---|---|---|---|
 | `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. The `map.xml` is written by `match.py`, since the studio has no match without teams. |
 
+## Simoom
+
+Its review is `review/outlook-simoom.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-simoom` | dtm | Claude | two teams, half turned, two monuments each in a desert canyon: one in a walled caravanserai, one before a temple front cut into the cliff. A caravan walks the dry river between them. |
+
 ## Four Suns
 
 Its report is `reports/outlook-foursuns.md`.
