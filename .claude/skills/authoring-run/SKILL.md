@@ -40,3 +40,6 @@ description: What a board-building run delivers: folders, review, report and cla
 - **Before showing a map, look at what no check sees**: each cut face from the side, the inside of each building with its chests, the meeting
   point of stairs, and the background from a spawn. Then walk it (`pgm-board`, *Walk the map*).
 - Every open note on a board has a reply before it is done.
+
+**A map is done when every complaint about a thing is answered**: it is mended, or a placement line lets it be because the
+thing is meant to float, or the report names it with its reason.

@@ -18,6 +18,8 @@ import json
 import math
 import os
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -281,7 +283,7 @@ def layout():
                        {"id": "middle", "name": "Lowland", "mirrors": False, "shapeIds": [s["id"] for s in middle]}]}},
                    overhang(), monuments()],
         "things": [{"id": "spires", "kind": "shape", "name": "Black spires, gate arch and broken wall"}],
-        "themes": THEMES, "mapTheme": "scorch", "paint": [], "modifiers": modifiers(), "rooms": {},
+        "themes": THEMES, "mapTheme": "scorch", "paint": cave_rules(), "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": SPAWN_HOUSE, "wool": None},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 1},
     }

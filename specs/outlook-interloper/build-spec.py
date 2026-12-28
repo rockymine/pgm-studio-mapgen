@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path.insert(0, HERE)
 import made  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+from theme_rules import theme_rules  # noqa: E402
 
 MIDDLE, LONG, WIDE, LEAN = (0, 63), 78, 26, math.radians(13)                            # the long rock: its centre, its two reaches and the way it lies
 LEVEL, CLIMB = 44, 13                                                                   # the top course at its centre, and what an end adds or takes
@@ -163,8 +165,8 @@ layout = {"things": [{"id": "colours", "name": "Colours", "kind": "object"}], "l
 
 DEEP = cell(12, 7, UMBER, BROWN, UMBER, BROWN, rise=4)
 THEMES = {
-    "rust": {"surface": {"material": bands("slope", (cell(3, 11, DUST, DUST, RUST, DUST), 42), (cell(4, 8, BROWN, RUST), 14), (DEEP, 40)), "depth": 2}, "wall": DEEP, "fill": DEEP, "rim": {"enabled": False}},
-    "slate": {"surface": {"material": cell(6, 4, ANDESITE, STONE, SLATE), "depth": 2}, "wall": cell(7, 5, SLATE, ANDESITE, SLATE, rise=3), "fill": cell(7, 5, SLATE, ANDESITE, SLATE, rise=3), "rim": {"enabled": False}},
+    "rust": theme_rules(DEEP, DEEP, bands("slope", (cell(3, 11, DUST, DUST, RUST, DUST), 42), (cell(4, 8, BROWN, RUST), 14), (DEEP, 40)), 2),
+    "slate": theme_rules(cell(7, 5, SLATE, ANDESITE, SLATE, rise=3), cell(7, 5, SLATE, ANDESITE, SLATE, rise=3), cell(6, 4, ANDESITE, STONE, SLATE), 2),
 }
 
 

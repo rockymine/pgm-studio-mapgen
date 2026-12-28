@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import drive  # noqa: E402
+from snow_rules import snow_rules  # noqa: E402
 
 SLUG = "map-hybrid-r5"
 NAME = "Map Hybrid R5"
@@ -325,7 +326,7 @@ def main():
             "points": mesh_points()}
     shapes = [land] + ramp() + section()
     layout = {"setup": {"bbox": {"min_x": X0 - 10, "max_x": X1 + 11, "min_z": -Z1 - 11, "max_z": Z1 + 11}},
-              "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"],
+              "themes": FINISH["themes"], "mapTheme": FINISH["mapTheme"], "paint": snow_rules(1, above=35),
               "roomStyles": {"wool": WOOL_SHELL},
               "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
                   "shapes": shapes,

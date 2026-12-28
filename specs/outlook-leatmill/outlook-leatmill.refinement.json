@@ -1,150 +1,170 @@
 {
  "themes": {
   "meadow": {
-   "surface": {
-    "material": {
-     "kind": "banded",
-     "axis": "slope",
-     "stack": {
-      "bands": [
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 5,
+      "cellSize": 4,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
        {
-        "material": {
-         "kind": "banded",
-         "axis": "depth",
-         "stack": {
-          "bands": [
-           {
-            "material": {
-             "kind": "solid",
-             "id": 2,
-             "data": 0
-            },
-            "thickness": 1
-           },
-           {
-            "material": {
-             "kind": "solid",
-             "id": 3,
-             "data": 0
-            },
-            "thickness": 2
-           }
-          ],
-          "ending": "hold"
-         }
-        },
-        "thickness": 34
+        "kind": "solid",
+        "id": 172,
+        "data": 0
        },
        {
-        "material": {
-         "kind": "cell",
-         "seed": 3,
-         "cellSize": 3,
-         "jitter": 1,
-         "warp": 1,
-         "rise": 2,
-         "palette": [
-          {
-           "kind": "solid",
-           "id": 3,
-           "data": 1
-          },
-          {
-           "kind": "solid",
-           "id": 3,
-           "data": 0
-          }
-         ]
-        },
-        "thickness": 12
+        "kind": "solid",
+        "id": 159,
+        "data": 1
        },
        {
-        "material": {
-         "kind": "cell",
-         "seed": 5,
-         "cellSize": 4,
-         "jitter": 1,
-         "warp": 1,
-         "rise": 2,
-         "palette": [
-          {
-           "kind": "solid",
-           "id": 172,
-           "data": 0
-          },
-          {
-           "kind": "solid",
-           "id": 159,
-           "data": 1
-          },
-          {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          }
-         ]
-        },
-        "thickness": 44
+        "kind": "solid",
+        "id": 159,
+        "data": 12
        }
-      ],
-      "ending": "hold"
+      ]
      }
     },
-    "depth": 3
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 5,
-    "cellSize": 4,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 172,
-      "data": 0
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 5,
+      "cellSize": 4,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 172,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 159,
+        "data": 1
+       },
+       {
+        "kind": "solid",
+        "id": 159,
+        "data": 12
+       }
+      ]
      },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 1
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "banded",
+      "axis": "slope",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "banded",
+          "axis": "depth",
+          "stack": {
+           "bands": [
+            {
+             "material": {
+              "kind": "solid",
+              "id": 2,
+              "data": 0
+             },
+             "thickness": 1
+            },
+            {
+             "material": {
+              "kind": "solid",
+              "id": 3,
+              "data": 0
+             },
+             "thickness": 2
+            }
+           ],
+           "ending": "hold"
+          }
+         },
+         "thickness": 34
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 3,
+          "cellSize": 3,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 2,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 3,
+            "data": 1
+           },
+           {
+            "kind": "solid",
+            "id": 3,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 12
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 4,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 2,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 172,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 1
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 12
+           }
+          ]
+         },
+         "thickness": 44
+        }
+       ],
+       "ending": "hold"
+      }
      },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 12
-     }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 5,
-    "cellSize": 4,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 172,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 1
-     },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 12
-     }
-    ]
-   },
-   "rim": {
-    "enabled": false
-   }
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 3
+      }
+     ]
+    }
+   ]
   }
  },
  "mapTheme": "meadow",
@@ -17478,9 +17498,71 @@
     ]
    },
    "house": {
-    "library": "brick-roofed-spruce-house",
     "kind": "house",
-    "shell": {}
+    "shell": {
+     "foundation": {
+      "depth": 1,
+      "footing": false
+     },
+     "storeys": [
+      {
+       "clear": 5,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "pane",
+        "sill": 2,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      },
+      {
+       "clear": 4,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "pane",
+        "sill": 1,
+        "width": 1,
+        "height": 2,
+        "spacing": 4
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "stairs",
+      "overhang": 1,
+      "ridgeCap": true,
+      "ridgeSlab": true,
+      "hole": false,
+      "gableWindows": {
+       "form": "pane",
+       "sill": 1,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "beams": 1,
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "none",
+       "fill": "upperSlab"
+      },
+      "width": null,
+      "height": 3
+     }
+    }
    },
    "oak": {
     "kind": "recipe",
@@ -27828,7 +27910,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "house"
    },
    {
     "id": "cottage",
@@ -27848,7 +27931,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "house"
    },
    {
     "id": "barn",
@@ -27868,7 +27952,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "house"
    },
    {
     "id": "gate-0l",
@@ -28032,11 +28117,183 @@
      }
     ]
    }
-  ]
+  ],
+  "paints": {
+   "house": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 0
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "banded",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 18,
+          "cellSize": 3,
+          "jitter": 2,
+          "warp": 2,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 4,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           }
+          ],
+          "rise": 0
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 5,
+          "data": 1
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "laidLog",
+          "id": 17,
+          "data": 1
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 5,
+          "data": 1
+         },
+         "thickness": 3
+        },
+        {
+         "material": {
+          "kind": "laidLog",
+          "id": 17,
+          "data": 1
+         },
+         "thickness": 1
+        }
+       ],
+       "ending": "hold"
+      },
+      "axis": "height",
+      "from": 1
+     }
+    },
+    {
+     "id": "post",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "post",
+        "beam"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 17,
+      "data": 1
+     }
+    },
+    {
+     "id": "roof",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "roof",
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 45,
+      "data": 0
+     }
+    },
+    {
+     "id": "verge",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "laidLog",
+      "id": 17,
+      "data": 1
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    }
+   ]
+  }
  },
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-spruce-house"
+   "style": {
+    "library": "brick-roofed-spruce-house"
+   },
+   "paint": {
+    "library": "brick-roofed-spruce-house"
+   }
   },
   "wool": null
  },

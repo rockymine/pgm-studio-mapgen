@@ -1,603 +1,767 @@
 {
  "themes": {
   "ice": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 174,
-     "data": 0
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "solid",
+      "id": 174,
+      "data": 0
+     }
     },
-    "depth": 2
-   },
-   "wall": {
-    "kind": "solid",
-    "id": 174,
-    "data": 0
-   },
-   "fill": {
-    "kind": "solid",
-    "id": 174,
-    "data": 0
-   },
-   "rim": {
-    "enabled": false
-   }
-  },
-  "quay": {
-   "surface": {
-    "material": {
-     "kind": "cell",
-     "seed": 6,
-     "cellSize": 2,
-     "jitter": 1,
-     "warp": 1,
-     "rise": 2,
-     "palette": [
+    {
+     "id": "wall",
+     "material": {
+      "kind": "solid",
+      "id": 174,
+      "data": 0
+     },
+     "masks": [
       {
-       "kind": "solid",
-       "id": 98,
-       "data": 0
-      },
-      {
-       "kind": "solid",
-       "id": 1,
-       "data": 5
-      },
-      {
-       "kind": "solid",
-       "id": 98,
-       "data": 0
-      },
-      {
-       "kind": "solid",
-       "id": 1,
-       "data": 6
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
       }
      ]
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 7,
-    "cellSize": 5,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 3,
-    "palette": [
-     {
+    {
+     "id": "surface",
+     "material": {
       "kind": "solid",
-      "id": 1,
+      "id": 174,
       "data": 0
      },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 2
+      }
+     ]
+    }
+   ]
+  },
+  "quay": {
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 7,
+      "cellSize": 5,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 3,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       }
+      ]
      }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 7,
-    "cellSize": 5,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 3,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     }
-    ]
-   },
-   "rim": {
-    "material": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
     },
-    "depth": 1
-   }
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 7,
+      "cellSize": 5,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 3,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       }
+      ]
+     },
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "cell",
+      "seed": 6,
+      "cellSize": 2,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 6
+       }
+      ]
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      },
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside",
+       "within": 1.5,
+       "not": true
+      }
+     ]
+    },
+    {
+     "id": "rim",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 6
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      },
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside",
+       "within": 1.5
+      }
+     ]
+    }
+   ]
   },
   "masonry": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 12,
+      "cellSize": 3,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 45,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 45,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 45,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 1
+       }
+      ]
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 12,
-    "cellSize": 3,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 45,
-      "data": 0
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 12,
+      "cellSize": 3,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 45,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 45,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 45,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 1
+       }
+      ]
      },
-     {
-      "kind": "solid",
-      "id": 45,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 45,
-      "data": 0
-     },
-     {
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
       "kind": "solid",
       "id": 1,
-      "data": 1
-     }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 12,
-    "cellSize": 3,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 45,
-      "data": 0
+      "data": 6
      },
-     {
-      "kind": "solid",
-      "id": 45,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 45,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 1
-     }
-    ]
-   },
-   "rim": {
-    "enabled": false
-   }
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
+    }
+   ]
   },
   "steps": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 5,
+      "cellSize": 3,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 2
+       }
+      ]
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 5,
-    "cellSize": 3,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 0
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 5,
+      "cellSize": 3,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 2,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 98,
+        "data": 2
+       }
+      ]
      },
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 0
-     },
-     {
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
       "kind": "solid",
       "id": 1,
-      "data": 5
+      "data": 6
      },
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 2
-     }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 5,
-    "cellSize": 3,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 98,
-      "data": 2
-     }
-    ]
-   },
-   "rim": {
-    "enabled": false
-   }
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
+    }
+   ]
   },
   "town": {
-   "surface": {
-    "material": {
-     "kind": "banded",
-     "axis": "depth",
-     "stack": {
-      "bands": [
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 7,
+      "cellSize": 5,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 3,
+      "palette": [
        {
-        "material": {
-         "kind": "solid",
-         "id": 80,
-         "data": 0
-        },
-        "thickness": 1
+        "kind": "solid",
+        "id": 1,
+        "data": 0
        },
        {
-        "material": {
-         "kind": "solid",
-         "id": 3,
-         "data": 0
-        },
-        "thickness": 2
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
        }
-      ],
-      "ending": "hold"
+      ]
      }
     },
-    "depth": 3
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 7,
-    "cellSize": 5,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 3,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 7,
+      "cellSize": 5,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 3,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       }
+      ]
      },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 7,
-    "cellSize": 5,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 3,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     }
-    ]
-   },
-   "rim": {
-    "material": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
     },
-    "depth": 1
-   },
-   "snow": {
-    "depth": 2,
-    "reach": 4
-   }
+    {
+     "id": "surface",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 80,
+          "data": 0
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 3,
+          "data": 0
+         },
+         "thickness": 2
+        }
+       ],
+       "ending": "hold"
+      }
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 3
+      },
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside",
+       "within": 1.5,
+       "not": true
+      }
+     ]
+    },
+    {
+     "id": "rim",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 6
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      },
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside",
+       "within": 1.5
+      }
+     ]
+    }
+   ]
   },
   "fell": {
-   "surface": {
-    "material": {
-     "kind": "banded",
-     "axis": "slope",
-     "stack": {
-      "bands": [
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "cell",
+      "seed": 7,
+      "cellSize": 5,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 3,
+      "palette": [
        {
-        "material": {
-         "kind": "banded",
-         "axis": "depth",
-         "stack": {
-          "bands": [
-           {
-            "material": {
-             "kind": "solid",
-             "id": 80,
-             "data": 0
-            },
-            "thickness": 1
-           },
-           {
-            "material": {
-             "kind": "solid",
-             "id": 3,
-             "data": 0
-            },
-            "thickness": 2
-           }
-          ],
-          "ending": "hold"
-         }
-        },
-        "thickness": 42
+        "kind": "solid",
+        "id": 1,
+        "data": 0
        },
        {
-        "material": {
-         "kind": "cell",
-         "seed": 3,
-         "cellSize": 3,
-         "jitter": 1,
-         "warp": 1,
-         "rise": 2,
-         "palette": [
-          {
-           "kind": "solid",
-           "id": 80,
-           "data": 0
-          },
-          {
-           "kind": "solid",
-           "id": 1,
-           "data": 5
-          },
-          {
-           "kind": "solid",
-           "id": 1,
-           "data": 0
-          }
-         ]
-        },
-        "thickness": 10
+        "kind": "solid",
+        "id": 1,
+        "data": 5
        },
        {
-        "material": {
-         "kind": "cell",
-         "seed": 7,
-         "cellSize": 5,
-         "jitter": 1,
-         "warp": 1,
-         "rise": 3,
-         "palette": [
-          {
-           "kind": "solid",
-           "id": 1,
-           "data": 0
-          },
-          {
-           "kind": "solid",
-           "id": 1,
-           "data": 5
-          },
-          {
-           "kind": "solid",
-           "id": 1,
-           "data": 0
-          },
-          {
-           "kind": "solid",
-           "id": 1,
-           "data": 5
-          },
-          {
-           "kind": "solid",
-           "id": 4,
-           "data": 0
-          }
-         ]
-        },
-        "thickness": 38
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
        }
-      ],
-      "ending": "hold"
+      ]
      }
     },
-    "depth": 3
-   },
-   "wall": {
-    "kind": "cell",
-    "seed": 7,
-    "cellSize": 5,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 3,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
+    {
+     "id": "wall",
+     "material": {
+      "kind": "cell",
+      "seed": 7,
+      "cellSize": 5,
+      "jitter": 1,
+      "warp": 1,
+      "rise": 3,
+      "palette": [
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 0
+       },
+       {
+        "kind": "solid",
+        "id": 1,
+        "data": 5
+       },
+       {
+        "kind": "solid",
+        "id": 4,
+        "data": 0
+       }
+      ]
      },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "banded",
+      "axis": "slope",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "banded",
+          "axis": "depth",
+          "stack": {
+           "bands": [
+            {
+             "material": {
+              "kind": "solid",
+              "id": 80,
+              "data": 0
+             },
+             "thickness": 1
+            },
+            {
+             "material": {
+              "kind": "solid",
+              "id": 3,
+              "data": 0
+             },
+             "thickness": 2
+            }
+           ],
+           "ending": "hold"
+          }
+         },
+         "thickness": 42
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 3,
+          "cellSize": 3,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 2,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 80,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 10
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 7,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 1,
+            "data": 5
+           },
+           {
+            "kind": "solid",
+            "id": 4,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 38
+        }
+       ],
+       "ending": "hold"
+      }
      },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     }
-    ]
-   },
-   "fill": {
-    "kind": "cell",
-    "seed": 7,
-    "cellSize": 5,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 3,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 1,
-      "data": 5
-     },
-     {
-      "kind": "solid",
-      "id": 4,
-      "data": 0
-     }
-    ]
-   },
-   "rim": {
-    "enabled": false
-   },
-   "snow": {
-    "depth": 3,
-    "reach": 5
-   }
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 3
+      }
+     ]
+    }
+   ]
   }
  },
  "mapTheme": "town",
@@ -889,7 +1053,6 @@
    "op": "tunnel",
    "brush": "tube",
    "cover": 3,
-   "dress": false,
    "mask": {
     "areas": [
      {
@@ -940,6 +1103,287 @@
   }
  ],
  "paint": [
+  {
+   "id": "drain-shaft-ore",
+   "material": {
+    "kind": "cell",
+    "seed": 3,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "rise": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 16,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 16,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 16,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 15,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 15,
+      "data": 0
+     }
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "of": "drain-shaft",
+     "side": "around"
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "stone"
+     ]
+    },
+    {
+     "kind": "cell",
+     "seed": 4,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.02
+    }
+   ]
+  },
+  {
+   "id": "drain-shaft-floor",
+   "material": {
+    "kind": "cell",
+    "seed": 5,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "rise": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 13,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 13,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 82,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ],
+     "of": "drain-shaft",
+     "side": "above"
+    }
+   ]
+  },
+  {
+   "id": "drain-shaft-mushrooms",
+   "material": {
+    "kind": "cell",
+    "seed": 6,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "rise": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 39,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 39,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 39,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 40,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 40,
+      "data": 0
+     }
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "drain-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16
+    },
+    {
+     "kind": "cell",
+     "seed": 7,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.015
+    }
+   ]
+  },
+  {
+   "id": "drain-shaft-stones",
+   "material": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "drain-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below",
+     "within": 4,
+     "not": true
+    },
+    {
+     "kind": "cell",
+     "seed": 8,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.04
+    }
+   ]
+  },
+  {
+   "id": "drain-shaft-tips",
+   "material": {
+    "kind": "solid",
+    "id": 139,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "drain-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "drain-shaft-stones",
+     "side": "above"
+    }
+   ]
+  },
+  {
+   "id": "drain-shaft-short-tips",
+   "material": {
+    "kind": "solid",
+    "id": 139,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "drain-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below",
+     "within": 3,
+     "not": true
+    },
+    {
+     "kind": "cell",
+     "seed": 9,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.02
+    }
+   ]
+  },
   {
    "id": "drift-ice",
    "material": {
@@ -1626,6 +2070,574 @@
     "min_z": -46,
     "max_z": -44
    }
+  },
+  {
+   "id": "fell-snow-at-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 3
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 1
+    }
+   ],
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -52,
+      -86
+     ],
+     [
+      -20,
+      -89
+     ],
+     [
+      12,
+      -88
+     ],
+     [
+      52,
+      -85
+     ],
+     [
+      56,
+      -96
+     ],
+     [
+      51,
+      -107
+     ],
+     [
+      34,
+      -113
+     ],
+     [
+      10,
+      -116
+     ],
+     [
+      -14,
+      -114
+     ],
+     [
+      -36,
+      -112
+     ],
+     [
+      -50,
+      -106
+     ],
+     [
+      -57,
+      -96
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fell-snow-near-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 2
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 2
+    }
+   ],
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -52,
+      -86
+     ],
+     [
+      -20,
+      -89
+     ],
+     [
+      12,
+      -88
+     ],
+     [
+      52,
+      -85
+     ],
+     [
+      56,
+      -96
+     ],
+     [
+      51,
+      -107
+     ],
+     [
+      34,
+      -113
+     ],
+     [
+      10,
+      -116
+     ],
+     [
+      -14,
+      -114
+     ],
+     [
+      -36,
+      -112
+     ],
+     [
+      -50,
+      -106
+     ],
+     [
+      -57,
+      -96
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fell-snow-by-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 1
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 3
+    }
+   ],
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -52,
+      -86
+     ],
+     [
+      -20,
+      -89
+     ],
+     [
+      12,
+      -88
+     ],
+     [
+      52,
+      -85
+     ],
+     [
+      56,
+      -96
+     ],
+     [
+      51,
+      -107
+     ],
+     [
+      34,
+      -113
+     ],
+     [
+      10,
+      -116
+     ],
+     [
+      -14,
+      -114
+     ],
+     [
+      -36,
+      -112
+     ],
+     [
+      -50,
+      -106
+     ],
+     [
+      -57,
+      -96
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fell-snow",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    }
+   ],
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -52,
+      -86
+     ],
+     [
+      -20,
+      -89
+     ],
+     [
+      12,
+      -88
+     ],
+     [
+      52,
+      -85
+     ],
+     [
+      56,
+      -96
+     ],
+     [
+      51,
+      -107
+     ],
+     [
+      34,
+      -113
+     ],
+     [
+      10,
+      -116
+     ],
+     [
+      -14,
+      -114
+     ],
+     [
+      -36,
+      -112
+     ],
+     [
+      -50,
+      -106
+     ],
+     [
+      -57,
+      -96
+     ]
+    ]
+   }
+  },
+  {
+   "id": "town-snow-at-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 3
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "side": "below",
+     "blocks": [
+      "snow block",
+      "polished andesite"
+     ]
+    },
+    {
+     "kind": "height",
+     "from": 14
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 1
+    }
+   ]
+  },
+  {
+   "id": "town-snow-near-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 2
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "side": "below",
+     "blocks": [
+      "snow block",
+      "polished andesite"
+     ]
+    },
+    {
+     "kind": "height",
+     "from": 14
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 2
+    }
+   ]
+  },
+  {
+   "id": "town-snow-by-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 1
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "side": "below",
+     "blocks": [
+      "snow block",
+      "polished andesite"
+     ]
+    },
+    {
+     "kind": "height",
+     "from": 14
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 3
+    }
+   ]
+  },
+  {
+   "id": "town-snow",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "side": "below",
+     "blocks": [
+      "snow block",
+      "polished andesite"
+     ]
+    },
+    {
+     "kind": "height",
+     "from": 14
+    }
+   ]
   }
  ],
  "dressing": {

@@ -256,7 +256,8 @@
        "storeysHigh": 1
       }
      }
-    ]
+    ],
+    "paint": "rubble-and-spruce-house"
    },
    {
     "id": "house-2",
@@ -281,7 +282,8 @@
        "storeysHigh": 1
       }
      }
-    ]
+    ],
+    "paint": "stone-and-spruce-barn"
    },
    {
     "id": "house-3",
@@ -306,7 +308,8 @@
        "storeysHigh": 1
       }
      }
-    ]
+    ],
+    "paint": "spruce-roofed-stone-cottage"
    },
    {
     "id": "house-4",
@@ -331,7 +334,8 @@
        "storeysHigh": 1
       }
      }
-    ]
+    ],
+    "paint": "granite-hipped-house"
    },
    {
     "id": "cloud-1",
@@ -369,6 +373,20 @@
      "at": 92
     }
    }
-  ]
+  ],
+  "paints": {
+   "rubble-and-spruce-house": {
+    "library": "rubble-and-spruce-house"
+   },
+   "stone-and-spruce-barn": {
+    "library": "stone-and-spruce-barn"
+   },
+   "spruce-roofed-stone-cottage": {
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "granite-hipped-house": {
+    "library": "granite-hipped-house"
+   }
+  }
  }
 }

@@ -15,19 +15,19 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Rules of thumb
 
-- **Finish the ground by its angle first.** Give the theme's surface a `banded` material on the `slope` axis,
+- **Finish the ground by its angle first.** Give the theme's `surface` rule a `banded` material on the `slope` axis,
   where thickness is a span of degrees: grass over dirt, then dirt, then rock.
 - **A theme can also key on height.** A `banded` material on the `height` axis inside `surface` lays sand low and turf
   above, each band with its own slope bands inside.
 - **Read `GET …/incline` first**, then tune where the bands cut. Grass usually ends too early; try 30 degrees.
-- **Grass lies on dirt, never straight on stone.** At least one layer of dirt and at most three. Give the surface a depth of 3 and make its grass a `depth` stack of one grass over two dirt, or a
+- **Grass lies on dirt, never straight on stone.** At least one layer of dirt and at most three. Give the `surface` rule a `depth` of 3 and make its grass a `depth` stack of one grass over two dirt, or a
   cut edge shows rock straight under the turf.
 - **Two or three themes make a map.** A theme is a place (the moor, the works, the shore), never one per shape.
 - **Steps share one theme** that differs from what they join.
 - **A patch of different ground is a drawn shape with its own theme**, never noise over the whole board.
 - **A landscape board is one theme, a modifier stack and a few patches.**
 - **A rim belongs on made edges** (a coast, a platform lip, a retaining wall's top), never on terraformed relief.
-  A `rim` on ground the modifiers shaped draws contour lines; use it on square, flat things only.
+  A `rim` rule on ground the modifiers shaped draws contour lines; use it on square, flat things only.
 - **A checker marks one kind of place**, such as the team decks. Spread over every floor it reads as chance. An abstract floor is
   cut into rectangles, each in square rings from its edge: a border, a line, a field.
 - **One way, one material.** A paved shape under a painted path shows scraps of its paving beside the path.
@@ -39,18 +39,38 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A theme: `themes` and `mapTheme` in the refinement, or `PUT /map/{slug}/sketch/themes/{themeId}`.
 - A shape's theme: `themeById`, or the shape's own `theme`. The smallest themed shape at the tallest drawn height
   owns the paint of a cell, so a patch takes the ground's own `floor` and `height` and no `height_mode`.
-- **`surface` and `rim` take a part, `{"material": …, "depth": N}`; `fill` and `wall` take the material itself.**
-  The store refuses the wrong form and names the field, such as `themes.meadow.fill`. `POST /terrain/theme-preview`
-  names it too and stores nothing.
-- **The rim is on unless the theme says otherwise**, and it is stone, one course, wherever the ground falls away.
-  `{"enabled": false}` switches it off.
+- **A theme is a list of paint rules, `{"paint": […]}`, and nothing else** (next section). `tools/theme_rules.py` writes the
+  usual ones for a `build-spec.py`.
+- The store refuses a theme it cannot read and names the field, such as `themes.meadow.paint[0].material`.
+  `POST /terrain/theme-preview` names it too and stores nothing.
 - `biome` is an object such as `{"kind": "solid", "id": 35}`. A bare number is refused.
 - A material without a theme: `material` on the shape. `themes/census` does not list it on its own.
 - A `banded` material's `stack` is `{"bands": [{"material": …, "thickness": n}], "ending": "hold"}`; `ending` is `hold`,
   `handOver` or `cycle`, and a bare list of bands is refused.
 - `{"use": name}` stands for a material named in `refinement.materials`, and only the refinement reads it.
-- Parts: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
-- A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.
+
+## The rules of a theme
+
+**Four rules make most themes, a later one over an earlier one.** The ids are free words.
+
+```json
+{"paint": [
+  {"id": "fill", "material": {…}},
+  {"id": "wall", "material": {…}, "masks": [{"kind": "blocks", "blocks": ["air"], "side": "beside"}]},
+  {"id": "surface", "material": {…}, "masks": [{"kind": "depth", "to": 3},
+    {"kind": "blocks", "blocks": ["air"], "side": "beside", "within": 1.5, "not": true}]},
+  {"id": "rim", "material": {…}, "masks": [{"kind": "depth", "to": 1},
+    {"kind": "blocks", "blocks": ["air"], "side": "beside", "within": 1.5}]}]}
+```
+
+- **Without a rim, leave out both**: the rule `rim` and the mask `blocks` of `surface`.
+- **The edge is the void alone** with `"of": "void"` in place of `"blocks": ["air"]`: no rim on the steps of a hill.
+- **A shape's theme lies over the map's theme.** A block none of its rules takes keeps what the map's theme lays, so a
+  theme of its own look starts with a `fill` without masks.
+- **A thinner turf on steep ground is two `surface` rules**, each with a `slope` mask and a `depth` of its own.
+- `fill` fills a tall shape, so strata on a monolith go in `fill` too.
+- A map's rule paints what one rule of the themes laid with `{"kind": "blocks", "of": "ground", "parts": ["wall"]}`, by its id.
+- A theme's rules take no `outline`, `label`, `biome`, `patchFloor` or `parts`, and `of` only `void`.
 
 ## Paint rules
 
@@ -98,17 +118,22 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Paint a house
 
-- **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to `foundation`, `floor`,
-  `wall`, `post`, `bay`, `beam`, `door`, `window`, `roof`, `gable` and those of the porch and the ladder.
+- **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to some of them.
+- **The parts of the walls** are `wall`, `head` (the course that closes a storey), `gable`, `post` at the corners, `bay`
+  between them, `beam`, `window`, `gableWindow` and `door`.
+- **The parts under and over them** are `foundation`, `footing`, `floor`, `border`, `inlay`, `wayUp`, `roof` and `verge`,
+  the edge of the roof. A porch has `canopy`, `canopyVerge`, `porchPost` and `rail`.
 - **Moss on the lowest courses of the walls** is `{"kind": "blocks", "of": "mill", "parts": ["wall"]}` with
-  `{"kind": "height", "to": 9}` and a mossy material, `to` set two courses over the floor.
+  `{"kind": "height", "to": 2}` and a mossy material, `to` counted from the floor of the house.
 - **A yard of gravel round a house** is `{"kind": "blocks", "of": "mill", "side": "around", "within": 3}` with
   `{"kind": "depth", "to": 1}`.
 - **Sand that leaves the yard out** states the yard's `around` mask with `"not": true`, plus `depth` 1.
 - **A rule on a house is laid after the houses**, and so is every rule below it, so write paths above it. It states no
-  `slope` and no `depth`, and only whole blocks, stairs and slabs take its material.
-- **A house style states its own paint** in `paint`, the same rules with `of` left out, and every house built from it
-  comes painted. A `height` there counts courses up from the floor, which is 0:
+  `slope` and no `depth`.
+- **A block of a house keeps its kind.** Stairs and slabs are cut from the material. A pane takes only a pane, a fence a
+  fence and a door a door, so windows and rails get a rule of their own. A log lies as the one it replaces.
+- **A house's own paint** is a list of the same rules with `of` left out: `paint` beside `style` on a house prop and in
+  `roomStyles`. Rules of the map lie over it. A `height` there counts courses up from the floor, which is 0:
   `"masks": [{"kind": "blocks", "parts": ["wall"]}, {"kind": "height", "from": 1, "to": 2}]` is the lowest two courses.
 
 ## Routes

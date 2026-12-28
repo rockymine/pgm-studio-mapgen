@@ -95,9 +95,6 @@
     "kind": "solid",
     "id": 1,
     "data": 0
-   },
-   "snow": {
-    "above": 35
    }
   },
   "lining": {
@@ -159,94 +156,122 @@
  "mapTheme": "land",
  "roomStyles": {
   "wool": {
-   "wall": {
-    "extent": 6,
-    "stack": {
-     "ending": "hold",
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 7,
-        "data": 0
-       },
-       "thickness": 3
+   "style": {
+    "foundation": {
+     "depth": 1,
+     "footing": false
+    },
+    "storeys": [
+     {
+      "clear": 6,
+      "posts": false,
+      "bays": 0,
+      "head": false,
+      "windows": {
+       "form": "none",
+       "sill": 2,
+       "width": 2,
+       "height": 2,
+       "spacing": 3
       },
-      {
-       "material": {
-        "kind": "teamTint",
-        "blockId": 35,
-        "neutral": {
-         "kind": "solid",
-         "id": 7,
-         "data": 0
-        }
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 7,
-        "data": 0
-       },
-       "thickness": 2
-      }
-     ]
-    }
-   },
-   "foundation": {
-    "plate": {
-     "extent": 1,
-     "stack": {
-      "ending": "hold",
-      "bands": [
-       {
-        "material": {
-         "kind": "solid",
-         "id": 7,
-         "data": 0
-        },
-        "thickness": 1
-       }
-      ]
+      "border": 0,
+      "inlay": 0
+     }
+    ],
+    "roof": {
+     "form": "flat",
+     "pitch": 1,
+     "laid": "blocks",
+     "overhang": 0,
+     "ridgeCap": false,
+     "ridgeSlab": false,
+     "hole": false,
+     "gableWindows": {
+      "form": "none",
+      "sill": 2,
+      "width": 2,
+      "height": 2,
+      "spacing": 3
      }
     },
-    "footing": null
-   },
-   "roof": {
-    "form": "flat",
-    "overhang": 0,
-    "hole": false,
-    "body": {
-     "kind": "solid",
-     "id": 7,
-     "data": 0
-    },
-    "verge": {
-     "kind": "solid",
-     "id": 7,
-     "data": 0
+    "beams": 0,
+    "doorway": {
+     "door": "stainedGlassPane",
+     "head": {
+      "form": "none",
+      "fill": "upperSlab"
+     },
+     "width": null,
+     "height": 3
     }
    },
-   "post": null,
-   "head": null,
-   "windows": {
-    "form": "none"
-   },
-   "storeys": [],
-   "porch": null,
-   "front": null,
-   "beams": {
-    "block": -1,
-    "data": 0,
-    "reach": 1,
-    "any": false
-   },
-   "doorway": {
-    "door": "stainedGlassPane",
-    "height": 3
-   }
+   "paint": [
+    {
+     "id": "foundation",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "foundation",
+        "floor"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 0
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 7,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "roof",
+        "verge",
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 7,
+      "data": 0
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 4,
+       "to": 4
+      }
+     ],
+     "material": {
+      "kind": "teamTint",
+      "blockId": 35,
+      "neutral": {
+       "kind": "solid",
+       "id": 7,
+       "data": 0
+      }
+     }
+    }
+   ]
   }
  },
  "layers": [
@@ -2107,6 +2132,178 @@
      }
     ]
    }
+  }
+ ],
+ "paint": [
+  {
+   "id": "snow-at-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 3
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 36
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 1
+    }
+   ]
+  },
+  {
+   "id": "snow-near-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 2
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 36
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 2
+    }
+   ]
+  },
+  {
+   "id": "snow-by-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 1
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 36
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 3
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 36
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    }
+   ]
   }
  ]
 }

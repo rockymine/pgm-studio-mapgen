@@ -103,7 +103,7 @@ modifiers = [
     yard("scar-yard", "Before the scar room", (-76, 64, -60, 72), 26), yard("meadow-yard", "Before the meadow room", (68, 62, 76, 76), 20),
     yard("village-green", "Before the spawn", (-9, 68, 9, 78), 26), yard("store-yard", "Before the store", (0, 97, 16, 104), 26),
     kit.SketchModifierJson(id="hunters-way", name="The honey hunters' tunnel", op="tunnel", brush="tube", cover=4, mouth=1,
-                           weave=1, undulation=0, sag=0, level_mouths=True, dress=False,
+                           weave=1, undulation=0, sag=0, level_mouths=True,
                            mask=over(line([(-49, 34, 23), (-64, 38, 24), (-73, 50, 25)], 6))),
 ]
 

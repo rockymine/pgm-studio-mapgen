@@ -39,10 +39,24 @@ A piece is written `kind:unit#image`:
 - **A rule with nothing to judge on a board has not been passed.** `GET …/criteria` marks it `nothingToJudge` where the map
   holds nothing for it, as snow height without snow, or where the built map is never asked it, as a rule of a stated or composed layout. With `?met=1` a met rule gives the number read and its limit, or `None found` where
   nothing breaks it.
+- **A finding also names the step that brought it in**, as `[stage, step N]` in text and `stage`, `step` as JSON. The
+  number is the record's own, so `from=N-1&to=N` on `…/record` shows that step. A finding about the whole map has neither.
+- **The same reads take the record's words**: `piece`, `stage`, `from`, `to`, `box` and `masks`. `stage` takes ground,
+  game pieces, paint, caves, fluids or populate. `piece` names what a finding is about, not what brought it in. `/findings`
+  has no step, so it refuses `stage`, `from`, `to` and `masks`.
+
+| The question | Ask |
+|---|---|
+| What did the roads and water bring in? | `tools/drive.py --wrong <slug> stage=fluids` |
+| What did one step of the record bring in, say step 40? | `--wrong <slug> from=39 to=40` |
+| What did the placing bring in, in one corner? | `--wrong <slug> stage=populate box=-60,0,-60,0,80,0` |
+
 - `tools/drive.py --wrong <slug> at=x,z` gives what names a block in that column, and what is about a piece or a zone
   covering it. Add `verdict=refusal` to see first what stops the map.
 - `/findings` reads the flat drawing and builds nothing. Once the ground is made, take a walk's number from `/preflight`:
   what the drawing fails and the built map meets is not a fault.
+- **A thing that floats says how much air is under it**, and its first suggestion is the height at which it stands, as
+  `height` `{"at": 40}`. Take that before a move.
 - An empty answer clears a prop, a room or a goal. A modifier, a shape or a theme is named as the cause
   of a finding about another piece, so take it from `--wrong <slug> | grep 'modifier:hill'`.
 - **A finding names its cause where another piece has a part in it.** "`modifier:hill` dug beside 12 of 17" names the piece

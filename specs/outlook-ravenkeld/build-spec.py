@@ -16,6 +16,8 @@ SLUG = os.path.basename(HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import made  # noqa: E402
 import showcase  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 SPAWN, FRONT, SHORE, MOOR = 24, 16, 18, 26      # the top course of the four flats
 
@@ -142,10 +144,10 @@ GRASS, DIRT, COARSE, GRANITE, ROSE, SAND, GRAVEL = solid(2), solid(3), solid(3, 
 FACE, PALE = cell(5, 4, GRANITE, solid(1, 2), GRANITE, rise=3), cell(6, 3, ROSE, solid(159), solid(172))
 ROCK = bands("height", (FACE, 10), (PALE, 2), (FACE, 9), (PALE, 1), (FACE, 7), (PALE, 3), (FACE, 5), (PALE, 1), (FACE, 40))
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-THEMES = {"fell": {"surface": {"material": bands("slope", (TURF, 38), (cell(3, 3, COARSE, DIRT), 10), (ROCK, 42)), "depth": 3},
-                   "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}}}
+THEMES = {"fell": theme_rules(ROCK, ROCK, bands("slope", (TURF, 38), (cell(3, 3, COARSE, DIRT), 10), (ROCK, 42)), 3)}
 TRACK = cell(21, 2, GRAVEL, COARSE, DIRT)
 paint = [
+    *cave_rules(),
     {"id": "wet", "material": cell(8, 2, SAND, GRAVEL), "masks": [
         {"kind": "blocks", "blocks": ["air", "water"], "side": "above"},
         {"kind": "blocks", "blocks": ["water"], "of": "tarn-water", "side": "around", "within": 2}]},

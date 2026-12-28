@@ -12,6 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(HERE))
 from pilotc_common import *  # noqa: E402,F401,F403
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
+from snow_rules import snow_rules  # noqa: E402
 
 SLUG = os.path.basename(HERE)
 LOW = 24
@@ -34,14 +37,11 @@ layout = {
         "groups": [{"id": "west", "name": "Team island", "mirrors": True, "shapeIds": [s["id"] for s in WEST]}]}}],
 }
 
-# ── paint: two themes by depth, the keep's rock apart from the lowland's grass; snow on both ──────────────
-SNOW_LINE = {"above": 30, "depth": 4, "reach": 1}
+# ── paint: two themes by depth, the keep's rock apart from the lowland's grass; snow on both by paint ──────────────
 GRASS_SET = depth_stack(noise(21, 9, [COARSE, GRASS, GRASS, GRASS, PODZOL]), DIRT)
 ROCK_SET = depth_stack(cell(23, 3, [STONE, ANDESITE, COBBLE]), STONE)
 lowland = theme(fill=STONE, wall=cell(25, 3, [STONE, ANDESITE, GRANITE], rise=1), surface=GRASS_SET, rim=ANDESITE)
-lowland["snow"] = SNOW_LINE
 highland = theme(fill=STONE, wall=cell(27, 3, [STONE, ANDESITE, GRANITE], rise=1), surface=ROCK_SET, rim=COBBLE)
-highland["snow"] = SNOW_LINE
 
 # ── terraform ─────────────────────────────────────────────────────────────────────────────────────────────
 modifiers = [
@@ -94,7 +94,7 @@ refinement = {
     "themeById": {"keep": "highland", "climb": "highland"},
     "roomStyles": {"spawn": {"library": "stone-brick-roofed-sandstone-house"}},
     "biome": {"kind": "solid", "id": 30},
-    "modifiers": modifiers, "dressing": dressing,
+    "paint": cave_rules() + snow_rules(1, above=30), "modifiers": modifiers, "dressing": dressing,
 }
 
 BASE_INTENT = {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],

@@ -36,8 +36,9 @@ from the modifiers and the paint.
 ## Digging depth
 
 - Depth is the surface height over bedrock. Lower the ground's `height` to shorten it.
-- A theme's `bedrock` keeps the look and shortens the dig: `{"relative": true, "value": 12}` leaves 12 painted
-  blocks under each surface and fills the rest with bedrock. A theme is per shape, so an area is its own shape.
+- A last rule of bedrock in a theme keeps the look and shortens the dig: a `depth` mask `from` 13 leaves 12 painted blocks
+  under each surface. `{"kind": "blocks", "blocks": ["air"], "side": "below", "within": 16, "not": true}` keeps it off decks. A theme is per shape, so an
+  area is its own shape.
 - `bedrock where allowed` and `bedrock hidden` complain about bedrock laid this way. Leave them and name them in the
   run report.
 
@@ -96,8 +97,46 @@ from the modifiers and the paint.
 
 - **Made ground is `hold`, meeting the grown ground at a face.** Its edge is not a ruled line: cut re-entrants,
   each sized to the stair that fills it.
-- A stair is one polygon, `height_mode: "level"`, two anchors at the foot and two at the head, `skirt: 0`,
-  `keepClear: true` and a `material`. **Run at least twice the rise**, then prove it with a `transect`.
+**A flight is stated in one of three ways.** An object of stair blocks and slabs placed on the finished ground, shapes
+on a layer of their own made of full blocks or slabs, or a ramp with a paint rule that lays a stair block before every
+step. `GET /api/examples?group=look` holds one of each.
+
+- An object needs no shape in the layout, so it can be placed last, as a house is.
+- The ramp is one polygon, `height_mode: "level"`, two anchors at the foot and two at the head, `skirt: 0`, and a
+  `material`. Its rule asks the air cell over the ramp with a ramp block beside it:
+
+```json
+{"id": "stair-north", "material": {"kind": "solid", "id": 109, "data": 3},
+ "masks": [{"kind": "blocks", "blocks": ["air"]},
+           {"kind": "blocks", "of": "stair-north", "side": "below"},
+           {"kind": "blocks", "of": "stair-north", "side": "beside"}]}
+```
+
+**The painted ramp runs one block into the upper ground, as high as it there.** 6 up over 12 forward is a ramp of 13,
+and its last block lies in the upper ground at full height.
+
+**A ramp's run is a whole multiple of its rise.** 6 up over 12 gives treads of 2 blocks each. 6 up over 15 gives treads
+of 2 and 3, which reads as bumps.
+
+**Leave `keepClear` off a ramp that a rule paints**, because the mark keeps the rule out.
+
+**A flight may climb one block for each column.** A stair block is walked without a jump, and a full block is a step the
+player jumps. A long slope of whole blocks suits earth and roads.
+
+**Both ends of a flight stand on free ground.** Leave three blocks before the first step and past the last with nothing
+on them. Prove the flight with a `walk` from foot to head and back.
+
+**A placement line states the clear ground for your flight.** It keeps what you place three blocks off the flight, on
+every side. `of` takes the id of the flight's shape, or of the object's prop:
+
+```json
+"placement": [{"id": "clear of the flight", "for": ["object", "tree", "boulder", "chest", "house"],
+  "masks": [{"kind": "blocks", "of": "stair-north", "side": "across", "within": 3, "not": true}]}]
+```
+
+- The flight's prop comes before the props it keeps off in `dressing.props`. A prop placed ahead of it is not asked.
+- Where the flight is an object, `for` names your other styles and not its own.
+- A line asks placed things only. A wall of drawn ground or a score box at the foot is for the walk and your eye to find.
 
 ## Ideas for ways, rock and mountains
 

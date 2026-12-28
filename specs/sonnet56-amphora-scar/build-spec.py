@@ -77,7 +77,7 @@ modifiers = [
     {"id": "core-flat", "op": "level", "mask": ellipse(-20, -50, 13, 13), "level": GROUND - 1},
     {"id": "kiln-flat", "op": "level", "mask": ellipse(18, -62, 9, 8), "level": GROUND - 1},
     {"id": "mine", "op": "tunnel", "mask": {"areas": [{"kind": "line", "points": [[29, -80], [32, -56], [27, -33]], "width": 4}]},
-     "brush": "tube", "cover": 4, "floor": GROUND - 1, "height": 5, "level_mouths": True, "mouth": 3, "dress": False, "seed": 3},
+     "brush": "tube", "cover": 4, "floor": GROUND - 1, "height": 5, "level_mouths": True, "mouth": 3, "seed": 3},
 ]
 
 

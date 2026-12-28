@@ -16,6 +16,7 @@ SLUG = os.path.basename(HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import made  # noqa: E402
 import showcase  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 GROUND = 14                             # feet stand at y 14 on the meadow
 
@@ -130,8 +131,7 @@ def bands(axis, *rows):
 GRASS, DIRT, COARSE, SAND, GRAVEL, CLAY = solid(2), solid(3), solid(3, 1), solid(12), solid(13), solid(82)
 RUST = cell(5, 4, solid(172), solid(159, 1), solid(159, 12))
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-MEADOW = {"surface": {"material": bands("slope", (TURF, 34), (cell(3, 3, COARSE, DIRT), 12), (RUST, 44)), "depth": 3},
-          "wall": RUST, "fill": RUST, "rim": {"enabled": False}}
+MEADOW = theme_rules(RUST, RUST, bands("slope", (TURF, 34), (cell(3, 3, COARSE, DIRT), 12), (RUST, 44)), 3)
 EARTH, FLAGS = cell(21, 2, GRAVEL, COARSE, DIRT), cell(17, 2, solid(24), solid(24, 2), solid(12))
 
 HOUSES = {"mill": (MILL, "south"), "cottage": (COTTAGE, "east"), "barn": (BARN, "south")}

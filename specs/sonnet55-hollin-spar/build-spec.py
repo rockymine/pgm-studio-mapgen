@@ -14,6 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "specs", "terrain-lab"))
 import lab  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
+from snow_rules import snow_rules  # noqa: E402
 
 SLUG, NAME = "sonnet55-hollin-spar", "Hollin Spar"
 HOME_TOP, FWD_TOP = 10, 7          # where a player stands on each slab
@@ -28,7 +30,7 @@ def stack(*bands, ending="hold"):
             "bands": [{"material": m, "thickness": t} for m, t in bands]}}
 
 
-def theme(surface_bands, wall=1, fill=1, snow=None):
+def theme(surface_bands, wall=1, fill=1):
     """A theme whose surface is read inward from the landmass's edge: a rim of rock, a shoulder, then the field."""
     out = {"bedrock": {"relative": False, "value": 1}, "rimEdges": "drop", "wallEnabled": True,
            "wallOnTerrainFaces": True, "wall": solid(wall), "fill": solid(fill),
@@ -36,15 +38,13 @@ def theme(surface_bands, wall=1, fill=1, snow=None):
            "surface": {"enabled": True, "depth": 3, "material": {
                "kind": "banded", "axis": "inward", "stack": {"ending": "hold", "bands": [
                    {"material": m, "thickness": t} for m, t in surface_bands]}}}}
-    if snow: out["snow"] = snow
     return out
 
 
 THEMES = {
     "moss": theme([(solid(4), 2), (solid(13), 2), (stack((solid(2), 1), (solid(3), 2), ending="cycle"), 4)]),
     "slate": theme([(solid(1, 5), 2), (solid(4), 3), (stack((solid(1), 1), (solid(1, 5), 1), ending="cycle"), 4)]),
-    "rime": theme([(solid(1), 2), (solid(174), 1), (stack((solid(80), 1), (solid(3), 2), ending="cycle"), 4)],
-                  snow={"above": 6, "depth": 1, "reach": 40}),
+    "rime": theme([(solid(1), 2), (solid(174), 1), (stack((solid(80), 1), (solid(3), 2), ending="cycle"), 4)]),
     "ember": theme([(solid(172), 2), (solid(159, 1), 2), (stack((solid(172), 1), (solid(159, 12), 1), ending="cycle"), 4)]),
 }
 
@@ -156,7 +156,7 @@ def layout():
                         {"id": "half", "name": "Half", "mirrors": True, "shapeIds": [s["id"] for s in ground]}]}},
                    deck_layer()] + tree_layers(),
         "things": [{"id": "own-tree", "kind": "tree", "name": "Own tree"}],
-        "themes": THEMES, "mapTheme": "moss", "paint": [], "modifiers": modifiers(), "rooms": {},
+        "themes": THEMES, "mapTheme": "moss", "paint": cave_rules(), "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": None, "wool": {"library": "spruce-mountain-chalet"}},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 30},
     }

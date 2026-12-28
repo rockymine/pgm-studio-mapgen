@@ -3271,10 +3271,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "talltimber-hall-jungle"
+   "style": {
+    "library": "talltimber-hall-jungle"
+   },
+   "paint": {
+    "library": "talltimber-hall-jungle"
+   }
   },
   "wool": {
-   "library": "andesite-gabled-house"
+   "style": {
+    "library": "andesite-gabled-house"
+   },
+   "paint": {
+    "library": "andesite-gabled-house"
+   }
   }
  },
  "dressing": {
@@ -3851,7 +3861,8 @@
      }
     ],
     "front": "north",
-    "style": "cabin"
+    "style": "cabin",
+    "paint": "cabin"
    }
   ],
   "styles": {
@@ -23119,6 +23130,11 @@
    "cabin": {
     "library": "jungle-framed-cottage",
     "kind": "house"
+   }
+  },
+  "paints": {
+   "cabin": {
+    "library": "jungle-framed-cottage"
    }
   }
  },

@@ -437,10 +437,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-stone-and-dark-oak-house"
+   "style": {
+    "library": "brick-roofed-stone-and-dark-oak-house"
+   },
+   "paint": {
+    "library": "brick-roofed-stone-and-dark-oak-house"
+   }
   },
   "wool": {
-   "library": "showcase-cage"
+   "style": {
+    "library": "showcase-cage"
+   },
+   "paint": {
+    "library": "showcase-cage"
+   }
   }
  },
  "spawners": [
@@ -540,9 +550,7 @@
     "id": "longhouse",
     "seed": 41,
     "front": "east",
-    "style": {
-     "library": "brick-roofed-stone-and-spruce-house"
-    },
+    "style": "building",
     "wings": [
      {
       "corners": [
@@ -556,16 +564,15 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building"
    },
    {
     "kind": "house",
     "id": "byre",
     "seed": 42,
     "front": "east",
-    "style": {
-     "library": "brick-roofed-stone-cottage"
-    },
+    "style": "building-2",
     "wings": [
      {
       "corners": [
@@ -579,16 +586,15 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building-2"
    },
    {
     "kind": "house",
     "id": "wool-store",
     "seed": 43,
     "front": "west",
-    "style": {
-     "library": "hoar-store"
-    },
+    "style": "building-3",
     "wings": [
      {
       "corners": [
@@ -602,7 +608,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building-3"
    },
    {
     "kind": "tree",
@@ -729,6 +736,31 @@
     },
     "seed": 91
    }
-  ]
+  ],
+  "styles": {
+   "building": {
+    "library": "brick-roofed-stone-and-spruce-house",
+    "kind": "house"
+   },
+   "building-2": {
+    "library": "brick-roofed-stone-cottage",
+    "kind": "house"
+   },
+   "building-3": {
+    "library": "hoar-store",
+    "kind": "house"
+   }
+  },
+  "paints": {
+   "building": {
+    "library": "brick-roofed-stone-and-spruce-house"
+   },
+   "building-2": {
+    "library": "brick-roofed-stone-cottage"
+   },
+   "building-3": {
+    "library": "hoar-store"
+   }
+  }
  }
 }

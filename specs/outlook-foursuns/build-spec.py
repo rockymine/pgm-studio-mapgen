@@ -14,6 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE]
 import made  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 PLAZA, TERRACE, PIT = 15, 20, 11                                                        # top courses
 SPAWN, COURT, GLADE, CRAG = (0, 72), (-27, 54), (28, 50), (57, 47)
@@ -139,8 +142,8 @@ CLIFF = bands("height", (cell(4, 5, CLAY, CLAY, COARSE), 3), (LIME, 1), (CLAY, 2
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
 FACE = bands("height", (LIME, 4), (CUT, 1), (SEA, 1), ending="cycle")
 THEMES = {
-    "jungle": {"surface": {"material": bands("slope", (TURF, 42), (cell(3, 3, COARSE, DIRT, CLAY), 8), (CLIFF, 40)), "depth": 3}, "wall": CLIFF, "fill": CLIFF, "rim": {"enabled": False}},
-    "terrace": {"surface": {"material": SMOOTH, "depth": 1}, "wall": FACE, "fill": LIME, "rim": {"enabled": True, "material": RED, "depth": 1}},
+    "jungle": theme_rules(CLIFF, CLIFF, bands("slope", (TURF, 42), (cell(3, 3, COARSE, DIRT, CLAY), 8), (CLIFF, 40)), 3),
+    "terrace": theme_rules(LIME, FACE, SMOOTH, 1, rim=RED),
 }
 
 
@@ -163,6 +166,7 @@ INSIDE = [{"kind": "height", "from": PLAZA, "to": PLAZA}, {"kind": "blocks", "bl
 PAVING = cell(21, 3, SMOOTH, LIME, END, SMOOTH)
 TRAIL = cell(22, 2, SAND, COARSE, LIME)
 paint = [
+    *cave_rules(),
     {"id": "leaf-litter", "material": PODZOL, "masks": [{"kind": "blocks", "of": "land"}, GENTLE, {"kind": "noise", "seed": 5, "scale": 10, "from": .66}]},
     {"id": "plaza", "material": PAVING, "outline": rect(-40, -40, 40, 40), "masks": [GENTLE, LOW]},
     {"id": "plaza-green", "material": GRASS, "outline": rect(-40, -40, 40, 40), "masks": [GENTLE, LOW, {"kind": "noise", "seed": 8, "scale": 7, "from": .64}]},

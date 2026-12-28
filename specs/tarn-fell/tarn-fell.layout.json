@@ -2406,7 +2406,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "spruce-mountain-chalet"
+   "style": {
+    "library": "spruce-mountain-chalet"
+   },
+   "paint": {
+    "library": "spruce-mountain-chalet"
+   }
   }
  }
 }

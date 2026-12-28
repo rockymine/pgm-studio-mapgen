@@ -85,7 +85,7 @@ modifiers = [
     kit.SketchModifierJson(id="tarn", name="The dew pond", op="lake", depth=3, shore=4, mask=over(oval(-13, 41, 8.5, 6, 10)),
                            bed_material=kit.SolidMaterial(id=12, data=0)),
     kit.SketchModifierJson(id="run", name="The smugglers' run", op="tunnel", brush="tube", cover=4, mouth=1, weave=1, undulation=0,
-                           sag=0, level_mouths=True, dress=False,
+                           sag=0, level_mouths=True,
                            mask=over(line([(-45, 26, 13), (-56, 38, 15), (-60, 49, 18), (-56, 61, 21)], 6))),
 ]
 

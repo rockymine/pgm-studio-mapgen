@@ -3513,6 +3513,14 @@
       }
      ]
     }
+   },
+   "building": {
+    "library": "banded-stone-house",
+    "kind": "house"
+   },
+   "building-2": {
+    "library": "hw-minehouse",
+    "kind": "house"
    }
   },
   "props": [
@@ -3769,7 +3777,7 @@
     "id": "head-store",
     "kind": "house",
     "seed": 101,
-    "style": {"library": "banded-stone-house"},
+    "style": "building",
     "front": "north",
     "wings": [
      {
@@ -3784,13 +3792,14 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building"
    },
    {
     "id": "powder",
     "kind": "house",
     "seed": 102,
-    "style": {"library": "hw-minehouse"},
+    "style": "building-2",
     "front": "south",
     "wings": [
      {
@@ -3805,7 +3814,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building-2"
    },
    {
     "id": "birk-1",
@@ -3905,11 +3915,19 @@
     "x": -36,
     "z": 62
    }
-  ]
+  ],
+  "paints": {
+   "building": {
+    "library": "banded-stone-house"
+   },
+   "building-2": {
+    "library": "hw-minehouse"
+   }
+  }
  },
  "roomStyles": {
-  "spawn": {"library": "hw-minehouse"},
-  "wool": {"library": "hw-assay"}
+  "spawn": {"style": {"library": "hw-minehouse"}, "paint": {"library": "hw-minehouse"}},
+  "wool": {"style": {"library": "hw-assay"}, "paint": {"library": "hw-assay"}}
  },
  "biome": {
   "kind": "solid",

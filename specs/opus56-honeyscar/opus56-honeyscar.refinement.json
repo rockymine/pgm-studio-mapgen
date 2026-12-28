@@ -370,10 +370,20 @@
  },
  "roomStyles": {
   "wool": {
-   "library": "hay-roofed-stone-and-dark-oak-house"
+   "style": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   },
+   "paint": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   }
   },
   "spawn": {
-   "library": "hay-roofed-stone-and-dark-oak-house"
+   "style": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   },
+   "paint": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   }
   }
  },
  "created": "2026-12-24",
@@ -726,8 +736,7 @@
    "weave": 1,
    "undulation": 0,
    "level_mouths": true,
-   "brush": "tube",
-   "dress": false
+   "brush": "tube"
   }
  ],
  "dressing": {
@@ -1176,7 +1185,8 @@
      }
     ],
     "front": "north",
-    "style": "homestead"
+    "style": "homestead",
+    "paint": "homestead"
    },
    {
     "kind": "house",
@@ -1196,7 +1206,8 @@
      }
     ],
     "front": "east",
-    "style": "homestead"
+    "style": "homestead",
+    "paint": "homestead"
    },
    {
     "kind": "house",
@@ -1216,7 +1227,8 @@
      }
     ],
     "front": "east",
-    "style": "homestead"
+    "style": "homestead",
+    "paint": "homestead"
    },
    {
     "kind": "house",
@@ -1236,7 +1248,8 @@
      }
     ],
     "front": "north",
-    "style": "barn"
+    "style": "barn",
+    "paint": "barn"
    },
    {
     "kind": "recipe",
@@ -13512,6 +13525,14 @@
      ],
      "rise": 2
     }
+   }
+  },
+  "paints": {
+   "homestead": {
+    "library": "hay-roofed-stone-and-dark-oak-house"
+   },
+   "barn": {
+    "library": "hay-gambrel-barn"
    }
   }
  }

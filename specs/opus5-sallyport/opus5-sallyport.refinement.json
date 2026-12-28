@@ -4446,10 +4446,20 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "hb-spawn"
+   "style": {
+    "library": "hb-spawn"
+   },
+   "paint": {
+    "library": "hb-spawn"
+   }
   },
   "wool": {
-   "library": "ow-cage"
+   "style": {
+    "library": "ow-cage"
+   },
+   "paint": {
+    "library": "ow-cage"
+   }
   }
  },
  "dressing": {
@@ -4616,9 +4626,7 @@
     "kind": "house",
     "seed": 41,
     "front": "north",
-    "style": {
-     "library": "talltimber-store"
-    },
+    "style": "building",
     "wings": [
      {
       "corners": [
@@ -4632,16 +4640,15 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building"
    },
    {
     "id": "steading",
     "kind": "house",
     "seed": 42,
     "front": "south",
-    "style": {
-     "library": "talltimber-cottage"
-    },
+    "style": "building-2",
     "wings": [
      {
       "corners": [
@@ -4655,8 +4662,27 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "building-2"
    }
-  ]
+  ],
+  "styles": {
+   "building": {
+    "library": "talltimber-store",
+    "kind": "house"
+   },
+   "building-2": {
+    "library": "talltimber-cottage",
+    "kind": "house"
+   }
+  },
+  "paints": {
+   "building": {
+    "library": "talltimber-store"
+   },
+   "building-2": {
+    "library": "talltimber-cottage"
+   }
+  }
  }
 }

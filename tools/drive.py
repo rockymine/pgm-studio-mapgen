@@ -4,10 +4,10 @@ the way.
 
     tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--override]
                    [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
-    tools/drive.py --wrong <slug> [piece=<id>] [at=<x>,<z>] [verdict=<word>]
+    tools/drive.py --wrong <slug> [<word>=<value> ...]
 
 **`--wrong` asks what is wrong with a board the studio holds**, worst first, and stores nothing: about one piece, at one
-column, of one verdict, or all of it (`wrong`).
+column, of one verdict, brought in by one stage or step, or all of it (`wrong`).
 
 **A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
 the documents it writes are the ones driven, so a pass can never send the documents the previous pass left
@@ -98,13 +98,12 @@ What each key states:
   themes          the theme registry;  mapTheme  the map default (first key unless stated)
   biome           SketchLayout's own biome field: {"kind": "cell"|"noise"|"solid", ...}. The byte each
                   chunk carries, which tints grass, leaves and water. Absent is plains everywhere
-  roomStyles      {"wool": ..., "spawn": ...} -- the two members SketchRoomStyles carries, each a style
-                  or {"library": "<name>"}, a row of the studio's room library with any changes laid
-                  beside the name. It was "cage" until 2026-09-07. A key
+  roomStyles      {"wool": ..., "spawn": ...} -- the two members SketchRoomStyles carries, each
+                  {"style": <HouseStyle>, "paint": [rules]}; either is also {"library": "<name>"}. It was "cage" until 2026-09-07. A key
                   neither of those names is answered RQ3 by the whole-layout write below, and a
                   kind left unbound stands in the built-in bedrock box, which no rule complains of
-  dressing        {"styles": ..., "props": [...]};  a house prop's "style" names a library row the
-                  same way, and a copied tree is the recipe the studio's tree library answers.
+  dressing        {"styles": ..., "paints": ..., "props": [...]};  a house prop's "style" and "paint"
+                  name library rows the same way, and a copied tree is the recipe the studio's tree library answers.
                   A style in "styles" is a discriminated PropStyle: a house is
                   {"kind": "house", "shell": <HouseStyle>}, and a bare HouseStyle is refused DR-DOC
   shops           [{"id", "name", "keeper": {"name", "mob"}, "categories": [...]}] -> intent.shops. The
@@ -539,8 +538,9 @@ def index(slug, out):
 
 
 def wrong(slug, words):
-    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece=<id>`, `at=<x>,<z>`,
-    `verdict=<word>`. It names every criterion the map fails and what the build said."""
+    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece`, `stage`, `from`, `to`,
+    `box`, `masks`, `at` or `verdict`, each as `<word>=<value>`. It names every criterion the map fails and what the
+    build said."""
     asked = urllib.parse.urlencode(dict(word.split("=", 1) for word in words))
     _, answer = call("GET", f"/map/{slug}/preflight?{asked}")
     report(answer)

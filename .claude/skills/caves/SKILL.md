@@ -15,7 +15,7 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 ## State it
 
 - Modifiers: `tunnel`, `chamber`, `shaft`, in `modifiers[]`.
-- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `brush` (`boulder` or `tube`), `dress`. Shaft: `ladder`.
+- Tunnel: `cover` (roof kept or it opens to the sky), `mouth`, `brush` (`boulder` or `tube`). Shaft: `ladder`.
 - **A tunnel's points say how it goes up and down.** A point is `[x, z, y]`, `y` the floor there, and the floor runs straight
   between two points. An end without `y` stands on the ground there. Two points of one height make a level mouth, one lower
   point a dip, and a floor that rises and falls has a point every 6 to 10 blocks.
@@ -23,13 +23,14 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
   passage is as wide all along.
 - **A tunnel's line bends like any other**: `"bend": {"way": {"wander": 2, "step": 14, "seed": 5}}` in the refinement, or
   `POST …/sketch/shapes/{id}/bend`, by the modifier's id. Every floor `[x, z, y]` stays with its place.
-- Chamber: `floor`, `height`, `cover`, `dress`. Its outline takes `"rough": {"cell": 5, "share": 0.15, "seed": 3}`; without it the
+- Chamber: `floor`, `height`, `cover`. Its outline takes `"rough": {"cell": 5, "share": 0.15, "seed": 3}`; without it the
   wall is smooth. `cover` is how many blocks stay over the room, 3 when unstated. With 0 the room may open to the sky, and a
   rough edge can then leave single blocks loose.
+- **The `floor` of a chamber is its first open block.** A thing that stands on it states exactly that height, as
+  `"height": {"at": floor}`.
 - **A shaft into a chamber stands at the chamber's wall.** Its ladder needs rock behind it, so in the middle of a room it ends at
   the ceiling, and `ladder reached` says so. Ask `walk` from the floor to the top.
-- `dress` lays gravel and clay floors, stalactites and ore. State `dress: false` to keep one rock, above all in a clay
-  or sand hill.
+- **A carved cave is bare.** Paint rules dress it, and one hill of clay or sand is kept as it is by stating none.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
 - **Symmetry holds.** A cave on one side stands on every image.
 - A goal or spawn inside a cave names its `layer`.
@@ -55,6 +56,54 @@ heights. Wider also means higher, so keep it under about 9 wide where the roof i
 `upside=true` turns them over to show the floors. Without `format` the same words count them; `piece=carve:way` asks
 one carve.
 
+## Dress it
+
+**Six paint rules on `"of": "carve"` give gravel floors, mushrooms, hanging stone and ore.** The example `dressed-cave`
+of `GET /api/examples` states them. They go first in `paint`, and `"of": "<modifier id>"` keeps one to a single cave.
+
+| Rule | Lays | Where |
+|---|---|---|
+| ore | coal 3 to iron 2, 2 % | stone round the cave |
+| floor | gravel 2, andesite, clay, cobble | the block under the cave's air |
+| mushrooms | brown 3 to red 2, 1.5 % | air on the floor, rock within 16 above |
+| stones | a stone block, 4 % | air under the roof, floor more than 4 below |
+| tips | cobble wall | air under a stone |
+| short-tips | cobble wall, 2 % | air under the roof, floor more than 3 below |
+
+**A look of your own is the same rules with other blocks and masks.** A `blocks` mask `"of": "carve"` with `side` `above`
+is a floor, `below` a ceiling, `beside` a wall and `around` all three, and a `cell` mask's `to` is the share taken.
+
+A sandstone cave, sand underfoot and cut sandstone hanging:
+
+```json
+{"id": "sand-walls", "material": {"kind": "solid", "id": 24, "data": 0},
+ "masks": [{"kind": "blocks", "of": "carve", "side": "around"}]}
+{"id": "sand-floor", "material": {"kind": "solid", "id": 12, "data": 0},
+ "masks": [{"kind": "blocks", "of": "carve", "side": "above", "blocks": ["air"]}]}
+{"id": "sand-stalactites", "material": {"kind": "solid", "id": 24, "data": 2},
+ "masks": [{"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "of": "carve"},
+   {"kind": "blocks", "of": "ground", "side": "above"},
+   {"kind": "cell", "seed": 11, "cellSize": 1, "jitter": 0, "rise": 1, "to": 0.05}]}
+```
+
+A mossy cave, mossy walls, moss on the floor and vines of leaves under the roof. State the wall rule first:
+
+```json
+{"id": "moss-walls", "material": {"kind": "cell", "seed": 2, "cellSize": 3, "jitter": 1, "warp": 0, "rise": 1,
+   "palette": [{"kind": "solid", "id": 48, "data": 0}, {"kind": "solid", "id": 4, "data": 0}]},
+ "masks": [{"kind": "blocks", "of": "carve", "side": "around"}]}
+{"id": "moss-floor", "material": {"kind": "solid", "id": 2, "data": 0},
+ "masks": [{"kind": "blocks", "of": "carve", "side": "above", "blocks": ["air"]}]}
+{"id": "moss-leaves", "material": {"kind": "solid", "id": 18, "data": 4},
+ "masks": [{"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "of": "carve"},
+   {"kind": "blocks", "of": "ground", "side": "above"},
+   {"kind": "blocks", "of": "ground", "side": "below", "within": 3, "not": true},
+   {"kind": "cell", "seed": 12, "cellSize": 1, "jitter": 0, "rise": 1, "to": 0.12}]}
+```
+
+**A rule without an `outline` passes over ground whose shape states a material of its own.** Give it an outline to paint
+that ground too.
+
 ## A built underground
 
 **A polygon with `operation: enclose` is the floor of an underground hall**: the build derives the air, a void round it,
@@ -69,7 +118,7 @@ a modifier gives a natural cave.
 ## Carved or drawn
 
 **Only a drawn cave can be planted.** A `chamber` or `tunnel` is cut after the paint and has no layer, so it takes no
-theme, grass, flowers or trees. A drawn cave is a floor layer and a roof layer.
+theme, grass, flowers or trees, only paint rules on `carve`. A drawn cave is a floor layer and a roof layer.
 
 - On a drawn cave, `layer` goes on every cover, prop, goal and spawn. A prop on a storey without it sinks to the
   lowest one.
