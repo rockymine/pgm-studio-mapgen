@@ -130,6 +130,9 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
    props placed and declined; greatest difference on each route. A picture says whether a thing came out, a number whether it
    is right. Then reply on every note the drive answered, naming what changed and the number that moved.
 
+**A map is done when every complaint about a thing is answered**: it is mended, or a placement line lets it be because the
+thing is meant to float, or the report names it with its reason.
+
 ## Walk the map
 
 **Ask `GET /map/{slug}/walk` for every way a player should take, and ask it with more than one `aim`.** Go from each spawn to each
