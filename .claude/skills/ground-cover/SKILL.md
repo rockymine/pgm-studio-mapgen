@@ -105,7 +105,7 @@ All four carry the mask from under trees, so the ground beneath a crown stays ba
 `plant stands` counts the plants Minecraft would drop, which the build leaves out. Above a tenth it is a complaint: the rule names
 ground its plant does not grow on. A rule that lays nothing is reported by its id.
 
-**Plants keep off rooms, goals and `keepClear` ground by themselves.** A line in `dressing.placement` with `"for": ["flora"]` bares more. The verge line in
+**Plants keep off rooms, goals and `keepClear` ground by themselves.** A line in `placement` of the dressing whose `for` names `flora` bares more. The verge line in
 `GET /api/examples`, group `placement`, shows the shape for water.
 
 `snow carried`, `snow shallow`, `surface one course` (only plants, leaves and snow lie on grass).

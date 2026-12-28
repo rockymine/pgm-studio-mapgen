@@ -29,7 +29,7 @@ NOT_ROUTES = {"/api-docs", "/openapi/v1.json"}
 NOT_FIELDS = {"null", "true", "false", "serializerErrors"}
 # Programs a skill runs, and words of Minecraft that no list of the studio's states.
 NOT_WORDS = {"jq", "grep", "plates", "aqua", "light purple", "dark purple", "dark aqua", "dark green", "dark red",
-             "dark blue", "dark gray"}
+             "dark blue", "dark gray", "grass block", "red sand", "hardened clay"}
 VERBS = ("get", "post", "put", "patch", "delete")
 
 
