@@ -1294,6 +1294,14 @@ One board that asks what the studio does with a goal that is an object. Its repo
 |---|---|---|---|
 | `outlook-electric-sheep` | dtm | Claude | destroy the everything: two teams, half turned, each with a machine in the shape of a sheep, 72 blocks long, whose coat of 4,458 blocks of wool the enemy shears off. A ladder leads through its belly and engine room to its back. Floating pastures with a windmill, a workshop, a barn and lambs, giant shears in the middle, and files of sheep that leap over a fence in the sky all round. |
 
+## Highwall
+
+Its review is `review/outlook-highwall.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-highwall` | dtm | Claude | two teams, half turned, two monuments each on the flat floor of a granite quarry walled by table mountains. A railway bridge crosses the gorge between the sides, and a mine opens on it. |
+
 ## Coralline
 
 Its report is `reports/outlook-coralline.md`.
