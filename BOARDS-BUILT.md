@@ -1362,6 +1362,13 @@ Its review is `review/outlook-clerestory.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-clerestory` | ctw | Claude | four teams, quarter turned, a wool each, in a church without a roof. Windows of glass and stone hang in the void between each wool and the middle, where nobody may build or break. |
+## Highwall
+
+Its review is `review/outlook-highwall.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-highwall` | dtm | Claude | two teams, half turned, two monuments each on the flat floor of a granite quarry walled by table mountains. A railway bridge crosses the gorge between the sides, and a mine opens on it. |
 
 ## Coralline
 

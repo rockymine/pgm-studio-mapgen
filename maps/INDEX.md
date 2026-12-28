@@ -203,6 +203,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/haiku_dtm_tower` | `haiku-dtm-tower` | `specs/archive/haiku-dtm-tower` |
 | `dtcm/halcyon_cays` | `sonnet55-halcyon-cays` | `specs/sonnet55-halcyon-cays` |
 | `dtcm/high_season` | `outlook-high-season` | `specs/outlook-high-season` |
+| `dtcm/highwall` | `outlook-highwall` | `specs/outlook-highwall` |
 | `dtcm/hoarstone` | `opus5-hoarstone` | `specs/archive/opus5-hoarstone` |
 | `dtcm/hollin_tarn` | `fable-hollin-tarn` | `specs/fable-hollin-tarn` |
 | `dtcm/hollow_crown` | `haiku-r5-hollow-crown` | `specs/archive/haiku-r5-hollow-crown` |
