@@ -1300,6 +1300,14 @@ Its review is `review/outlook-fumarole.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-fumarole` | dtm | Claude | two teams, half turned, two monuments each at a power station on a volcano: one on a platform hung in the crater over a lake of lava, one on a bore rig astride a smaller crater. A lava tube runs under it. |
+## Fairwind
+
+Its review is `review/outlook-fairwind.md`, and it covers both sizes.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-fairwind` | dtm | Claude | two teams, half turned, two monuments each in a painted harbour town of 240 by 264. A brig with a way through her hold lies between the sides, one monument hangs from a crane over a hull on its slip, the other floats in a car park. |
+| `outlook-fairwind-mini` | dtm | Claude | the same plan at half its lengths and heights, for 12 players a team, with every ship, house and crane drawn again at the smaller size. |
 
 ## Four Suns
 
