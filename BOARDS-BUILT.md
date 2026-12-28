@@ -1350,6 +1350,14 @@ Its report is `reports/outlook-coralline.md`.
 |---|---|---|---|
 | `outlook-coralline` | ctw | Claude | two teams, half turned, one wool each. A sandy sea bed without water: clay corals, leaf weed and a wreck, a shell to wake in, a sunken shrine behind a wall, and fish, whales and jellyfish in the air. |
 
+## Last Chair
+
+Its review is `review/outlook-last-chair.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-last-chair` | dtm | Claude | two teams, half turned, two monuments each in a snowed-in valley: a village round its church, a chair lift to a plateau, an ice cave under it and a frozen lake between the sides. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
