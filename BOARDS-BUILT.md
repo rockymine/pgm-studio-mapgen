@@ -1270,6 +1270,15 @@ Its report is `reports/outlook-rootfall.md`.
 |---|---|---|---|
 | `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. The `map.xml` is written by `match.py`, since the studio has no match without teams. |
 
+## Fairwind
+
+Its review is `review/outlook-fairwind.md`, and it covers both sizes.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-fairwind` | dtm | Claude | two teams, half turned, two monuments each in a painted harbour town of 240 by 264. A brig with a way through her hold lies between the sides, one monument hangs from a crane over a hull on its slip, the other floats in a car park. |
+| `outlook-fairwind-mini` | dtm | Claude | the same plan at half its lengths and heights, for 12 players a team, with every ship, house and crane drawn again at the smaller size. |
+
 ## Four Suns
 
 Its report is `reports/outlook-foursuns.md`.
