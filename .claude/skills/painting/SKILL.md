@@ -99,7 +99,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 ## Paint a house
 
 - **A mask `blocks` `of` a house, with no `side`, paints its own blocks**, and `parts` keeps it to `foundation`, `floor`,
-  `wall`, `door`, `window`, `postAndBeam`, `roof`, `gable`, `porch` or `wayUp`.
+  `wall`, `post`, `bay`, `beam`, `door`, `window`, `roof`, `gable` and those of the porch and the ladder.
 - **Moss on the lowest courses of the walls** is `{"kind": "blocks", "of": "mill", "parts": ["wall"]}` with
   `{"kind": "height", "to": 9}` and a mossy material, `to` set two courses over the floor.
 - **A yard of gravel round a house** is `{"kind": "blocks", "of": "mill", "side": "around", "within": 3}` with
