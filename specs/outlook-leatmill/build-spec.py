@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import made  # noqa: E402
 import showcase  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
+from plant_rule import clear_of, drawn, plant  # noqa: E402
 
 GROUND = 14                             # feet stand at y 14 on the meadow
 
@@ -214,8 +215,6 @@ for number, pair in enumerate(along(ROAD, 20, 9, start=60)):
 for number, (x, z) in enumerate(((-33, -76), (34, -78), (37, -34), (-33, -28), (18, -84))):
     props.append({"id": f"oak-{number}", "kind": "recipe", "style": ("oak", "wide-oak")[number % 2], "x": x, "z": z, "turn": 90 * (number // 2)})
 ASKED.append("over the outline of another thing")
-props.append({"id": "grass", "kind": "flora", "outline": {"type": "polygon", "vertices": LAND},
-              "spec": {"coverage": 0.15, "scale": 9, "fernShare": 0.1, "flowerShare": 0.15}})
 
 
 # ---------------------------------------------------------------- how it is played
@@ -223,6 +222,15 @@ props.append({"id": "grass", "kind": "flora", "outline": {"type": "polygon", "ve
 layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
     "shapes": [{"id": "land", "type": "polygon", "operation": "add", "vertices": LAND, "floor": 0, "height": GROUND, "theme": "meadow"}],
     "groups": [{"id": "side", "name": "One side", "mirrors": True, "shapeIds": ["land"]}]}}]}
+
+FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
+MEADOW = {"type": "polygon", "vertices": LAND}
+OPEN = [drawn(17, .1476), clear_of("tree"), clear_of("house"), clear_of("path", "below", 1)]
+paint += [
+    plant("grass-flowers", FLOWERS, MEADOW, {"kind": "noise", "seed": 33, "scale": 18, "octaves": 2, "from": .94}, drawn(44, .7), *OPEN),
+    plant("grass-ferns", solid(31, 2), MEADOW, drawn(21, .1), *OPEN),
+    plant("grass-grass", solid(31, 1), MEADOW, *OPEN),
+]
 
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},

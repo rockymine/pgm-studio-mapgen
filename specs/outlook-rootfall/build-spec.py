@@ -17,6 +17,7 @@ import made  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 from cave_rules import cave_rules  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
+from plant_rule import AIR_ABOVE, clear_of, drawn, plant  # noqa: E402
 
 FLOOR, BED, WATER = 20, 8, 10                                                           # top courses: the wood, the ravine, its stream
 STUMP, NORTH_HOUSE, SOUTH_HOUSE, TOWER, CAMP = (-32, -27), (-36, 8), (-36, 46), (6, -46), (43, -2)
@@ -186,13 +187,26 @@ props = [
         (-18, 8, "rock"), (14, -22, "rock"), (30, -14, "rock-low"), (-1, 22, "rock"), (44, 46, "rock"), (8, -35, "rock-low"), (4, -54, "rock"), (-40, -6, "rock-low"), (-20, 50, "rock-low")))],
     *[recipe(f"lamp-{n}", x, z, "lamp", height={"at": y}) for n, (x, z, y) in enumerate(((9, -46, 20), (19, -39, 20), (0, -38, 20), (33, -39, 20), (-29, -9, 14), (-45, -11, 18), (-9, -9, 21), (13, 18, 21), (26, 26, 21)))],
     recipe("lookout", -2, 74, height={"at": 46}),
-    {"id": "ferns", "kind": "flora", "outline": {"type": "rectangle", "min_x": -60, "max_x": 60, "min_z": -60, "max_z": 60}, "spec": {"coverage": .3, "scale": 8, "fernShare": .55, "flowerShare": .05, "tallShare": .12, "mushroomShare": .05}},
 ]
 CLOSE = [thing["id"] for thing in props if thing["kind"] == "recipe"]
 placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}]
 
 
 # ---------------------------------------------------------------- how it is played
+
+FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
+FERNS = {"type": "rectangle", "min_x": -60, "max_x": 60, "min_z": -60, "max_z": 60}
+OPEN = [drawn(17, .2952), clear_of("tree"), clear_of("boulder")]
+TALL = [drawn(61, .12), *OPEN[:1], AIR_ABOVE, clear_of("goal", "across", 4), *OPEN[1:]]
+paint += [
+    plant("ferns-mushrooms", {"kind": "cell", "seed": 52, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(39), solid(39), solid(40)]},
+          FERNS, drawn(51, .05), *OPEN, on=("mycelium", "podzol")),
+    plant("ferns-large-ferns", solid(175, 3), FERNS, TALL[0], drawn(62, .55), *TALL[1:]),
+    plant("ferns-tall-grass", solid(175, 2), FERNS, *TALL),
+    plant("ferns-flowers", FLOWERS, FERNS, drawn(33, .00022), *OPEN),
+    plant("ferns-ferns", solid(31, 2), FERNS, drawn(21, .55), *OPEN),
+    plant("ferns-grass", solid(31, 1), FERNS, *OPEN),
+]
 
 intent = {
     "symmetry": {"mode": "none", "centerX": 0, "centerZ": 0},

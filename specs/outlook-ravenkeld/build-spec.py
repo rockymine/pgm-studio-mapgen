@@ -18,6 +18,7 @@ import made  # noqa: E402
 import showcase  # noqa: E402
 from cave_rules import cave_rules  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
+from plant_rule import clear_of, drawn, plant  # noqa: E402
 
 SPAWN, FRONT, SHORE, MOOR = 24, 16, 18, 26      # the top course of the four flats
 
@@ -117,11 +118,11 @@ modifiers = [
     butte("crag-east", 45, round_of(52, -82, 11, 14, 0, seed=11), talus=6),
     butte("crag-shoulder", 33, round_of(48, -98, 9, 6, 20, seed=13)),
     {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 18, "octaves": 2, "rise": 3}], "mask": {"areas": [{"type": "board"}]}},
-    {"id": "cavern", "op": "tunnel", "brush": "boulder", "cover": 3, "undulation": 1, "seed": 4, "mask": {"areas": [
+    {"id": "cavern", "op": "tunnel", "brush": "boulder", "cover": 3, "seed": 4, "mask": {"areas": [
         line(5, (53, -73, 18), (52, -80, 18), (49, -88, 19))]}},
-    {"id": "low-way", "op": "tunnel", "brush": "boulder", "cover": 2, "undulation": 0, "seed": 5, "mask": {"areas": [
+    {"id": "low-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 5, "mask": {"areas": [
         line(2.5, (45, -44, 17), (49, -56, 17), (53, -72, 18))]}},
-    {"id": "high-way", "op": "tunnel", "brush": "boulder", "cover": 2, "undulation": 0, "seed": 8, "mask": {"areas": [
+    {"id": "high-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 8, "mask": {"areas": [
         line(2.5, (50, -85, 18), (44, -86, 19), (38, -84, 22), (32, -81, 25))]}},
 ]
 
@@ -178,10 +179,17 @@ for n, (x, z) in enumerate(((-30, -86), (-46, -70), (-56, -62), (-30, -112), (30
     props.append({"id": f"spruce-{n}", "kind": "recipe", "style": "spruce", "x": x, "z": z, "turn": 90 * (n % 4)})
 for n, (x, z) in enumerate(((22, -44), (48, -42), (-32, -80), (-54, -72), (36, -34))):
     props.append({"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
-props.append({"id": "grass", "kind": "flora", "outline": {"type": "polygon", "vertices": LAND},
-              "spec": {"coverage": 0.14, "scale": 10, "fernShare": 0.4, "flowerShare": 0.08}})
 
 # ---------------------------------------------------------------- how it is played
+
+FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
+MEADOW = {"type": "polygon", "vertices": LAND}
+OPEN = [drawn(17, .13776), clear_of("tree"), clear_of("house"), clear_of("boulder"), clear_of("path", "below", 1)]
+paint += [
+    plant("grass-flowers", FLOWERS, MEADOW, drawn(33, .0009), *OPEN),
+    plant("grass-ferns", solid(31, 2), MEADOW, drawn(21, .4), *OPEN),
+    plant("grass-grass", solid(31, 1), MEADOW, *OPEN),
+]
 
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
