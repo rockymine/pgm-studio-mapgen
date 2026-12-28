@@ -16,6 +16,7 @@ SLUG = os.path.basename(HERE)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import made  # noqa: E402
 import showcase  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
 
 SPAWN, FRONT, SHORE, MOOR = 24, 16, 18, 26      # the top course of the four flats
 
@@ -146,6 +147,7 @@ THEMES = {"fell": {"surface": {"material": bands("slope", (TURF, 38), (cell(3, 3
                    "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}}}
 TRACK = cell(21, 2, GRAVEL, COARSE, DIRT)
 paint = [
+    *cave_rules(),
     {"id": "wet", "material": cell(8, 2, SAND, GRAVEL), "masks": [
         {"kind": "blocks", "blocks": ["air", "water"], "side": "above"},
         {"kind": "blocks", "blocks": ["water"], "of": "tarn-water", "side": "around", "within": 2}]},

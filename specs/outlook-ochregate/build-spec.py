@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
 import showcase  # noqa: E402
 
 import made  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
 
 QUAY, WEST, EAST, HEAD, MOOR_WEST, MOOR_EAST, WATER = 10, 18, 23, 26, 34, 38, 8      # top courses
 CENTRE = [(-120, 0), (-88, 0), (-80, -2), (-72, -4), (-64, -2), (-56, 2), (-48, 2), (-40, -2), (-32, -3), (-24, 0), (-16, 2), (-8, 2)]      # where the river runs
@@ -153,7 +154,7 @@ def butte(name, x, z, wide, deep, height):
 
 def cave(name, radius, seed, *points):
     """A natural passage through stated floors."""
-    return {"id": name, "op": "tunnel", "brush": "boulder", "cover": 2, "dress": False, "seed": seed, "mask": {"areas": [
+    return {"id": name, "op": "tunnel", "brush": "boulder", "cover": 2, "seed": seed, "mask": {"areas": [
         {"type": "polyline", "radius": radius, "rough": {"cell": 10, "share": .22, "seed": seed}, "vertices": [list(point) for point in points]}]}}
 
 
@@ -162,14 +163,14 @@ MIRE = {"type": "ellipse", "center_x": 36, "center_z": -112, "radius": 12, "radi
 modifiers = [*[butte(*rock) for rock in BUTTES],
     {"id": "hoodoo-a", "op": "spire", "top": 58, "taper": 1.6, "mask": {"areas": [{"type": "ellipse", "center_x": -8, "center_z": -128, "radius": 4, "radius_z": 4}]}},
     {"id": "hoodoo-b", "op": "spire", "top": 52, "taper": 1.6, "mask": {"areas": [{"type": "ellipse", "center_x": 14, "center_z": -133, "radius": 4, "radius_z": 3}]}},
-    {"id": "window", "op": "tunnel", "brush": "tube", "cover": 5, "dress": False, "mask": {"areas": [
+    {"id": "window", "op": "tunnel", "brush": "tube", "cover": 5, "mask": {"areas": [
         {"type": "polyline", "radius": 5, "vertices": [[-13, -128, 56], [-13, -147, 56], [-13, -166, 56]]}]}},
     # behind the window: a passage west to a room with a ladder to the crown, and one that sinks east under the rock to a hidden hall
     cave("crown-way", 2.5, 11, (-15, -148, 56), (-24, -148, 55), (-33, -148, 54)),
-    {"id": "crown-room", "op": "chamber", "floor": 54, "height": 6, "cover": 4, "dress": False, "mask": {"areas": [{"type": "ellipse", "center_x": -36, "center_z": -147, "radius": 6, "radius_z": 5}]}},
+    {"id": "crown-room", "op": "chamber", "floor": 54, "height": 6, "cover": 4, "mask": {"areas": [{"type": "ellipse", "center_x": -36, "center_z": -147, "radius": 6, "radius_z": 5}]}},
     {"id": "crown-shaft", "op": "shaft", "floor": 54, "ladder": True, "mask": {"areas": [{"type": "ellipse", "center_x": -35, "center_z": -143, "radius": 1.5, "radius_z": 1.5}]}},
     cave("deep-way", 2.5, 12, (-40, -147, 54), (-46, -140, 49), (-39, -134, 44), (-30, -138, 39), (-18, -144, 38), (-4, -150, 39), (8, -150, 40)),
-    {"id": "hidden-hall", "op": "chamber", "floor": 40, "height": 9, "cover": 4, "dress": False, "mask": {"areas": [
+    {"id": "hidden-hall", "op": "chamber", "floor": 40, "height": 9, "cover": 4, "mask": {"areas": [
         {"type": "ellipse", "center_x": 14, "center_z": -148, "radius": 12, "radius_z": 8, "rough": {"cell": 5, "share": .15, "seed": 3}}]}},
     cave("hall-way", 2.5, 13, (22, -146, 40), (32, -140, 41), (36, -128, 40), (35, -119, 37)),
     {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 16, "octaves": 2, "rise": 3}], "mask": {"areas": [
@@ -232,6 +233,7 @@ FACE = [{"kind": "blocks", "blocks": ["air"], "side": "beside"}, {"kind": "block
 SLIPPED = ROCK | {"stack": {"bands": ROCK["stack"]["bands"][5:] + ROCK["stack"]["bands"][:5], "ending": "cycle"}}
 MUD = cell(61, 3, solid(3, 2), solid(3, 2), solid(3, 2), COARSE, BROWN)
 paint = [
+    *cave_rules("crown-shaft", "smugglers"),
     {"id": "slipped", "material": SLIPPED, "masks": [*FACE, {"kind": "cell", "seed": 5, "cellSize": 14, "warp": 2, "rise": 9, "from": .75}]},
     *[{"id": f"pocket-{name}", "material": material, "masks": [*FACE, {"kind": "noise", "seed": 23, "scale": 11, "octaves": 1, "rise": 6, "from": share}]}
       for name, material, share in (("rim", ORANGE, .68), ("core", RED, .78))],

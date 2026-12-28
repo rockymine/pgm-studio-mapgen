@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE]
 import made  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 PLAZA, TERRACE, PIT = 15, 20, 11                                                        # top courses
 SPAWN, COURT, GLADE, CRAG = (0, 72), (-27, 54), (28, 50), (57, 47)
@@ -163,6 +165,7 @@ INSIDE = [{"kind": "height", "from": PLAZA, "to": PLAZA}, {"kind": "blocks", "bl
 PAVING = cell(21, 3, SMOOTH, LIME, END, SMOOTH)
 TRAIL = cell(22, 2, SAND, COARSE, LIME)
 paint = [
+    *cave_rules(),
     {"id": "leaf-litter", "material": PODZOL, "masks": [{"kind": "blocks", "of": "land"}, GENTLE, {"kind": "noise", "seed": 5, "scale": 10, "from": .66}]},
     {"id": "plaza", "material": PAVING, "outline": rect(-40, -40, 40, 40), "masks": [GENTLE, LOW]},
     {"id": "plaza-green", "material": GRASS, "outline": rect(-40, -40, 40, 40), "masks": [GENTLE, LOW, {"kind": "noise", "seed": 8, "scale": 7, "from": .64}]},

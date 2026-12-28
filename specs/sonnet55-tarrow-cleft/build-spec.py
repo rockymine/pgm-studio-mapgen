@@ -10,6 +10,9 @@ Writes sonnet55-tarrow-cleft.layout.json and .intent.json. Pilot map 1 of the 18
 """
 import json
 import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG, NAME = "sonnet55-tarrow-cleft", "Tarrow Cleft"
@@ -161,7 +164,7 @@ layout = {
         {"id": "bridge", "name": "Bridge", "base_y": 0,
          "layout": {"shapes": [bridge], "groups": [{"id": "plank", "name": "Plank bridge", "mirrors": False, "shapeIds": ["bridge-deck"]}]}},
     ],
-    "themes": THEMES, "mapTheme": "basin", "paint": [], "modifiers": MODIFIERS, "rooms": ROOMS,
+    "themes": THEMES, "mapTheme": "basin", "paint": cave_rules(), "modifiers": MODIFIERS, "rooms": ROOMS,
     "roomStyles": {"spawn": {"library": "stone-timber-minehead"}},
     "dressing": DRESSING,
 }

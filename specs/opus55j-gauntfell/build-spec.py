@@ -18,6 +18,8 @@ Drawn half: x < 0, red.
 import json
 import os
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -196,7 +198,7 @@ def layout(shapes, modifiers):
         "layers": [{"id": LAYER, "name": "Ground", "base_y": 0, "layout": {
             "shapes": shapes, "groups": [{"id": GROUP, "name": "Red side", "mirrors": True,
                                           "shapeIds": [s["id"] for s in shapes]}]}}],
-        "themes": THEMES, "mapTheme": "fell", "paint": [], "modifiers": modifiers, "rooms": {},
+        "themes": THEMES, "mapTheme": "fell", "paint": cave_rules(), "modifiers": modifiers, "rooms": {},
         "roomStyles": {"spawn": library_style("spruce-roofed-stone-cottage"), "wool": None},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 3},
     }

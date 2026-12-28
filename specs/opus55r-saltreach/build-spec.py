@@ -16,6 +16,8 @@ import math
 import os
 import random
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -230,7 +232,7 @@ def layout():
                        {"id": "middle", "name": "Dune island", "mirrors": False, "shapeIds": ["dune"]}]}},
                    ruins()],
         "things": [{"id": "ruins", "kind": "shape", "name": "Ruined arch and spire"}],
-        "themes": {"desert": DESERT}, "mapTheme": "desert", "paint": [], "modifiers": modifiers(), "rooms": {},
+        "themes": {"desert": DESERT}, "mapTheme": "desert", "paint": cave_rules(), "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": None, "wool": library_style("brick-roofed-terracotta-and-oak-house")},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 2},
     }

@@ -16,6 +16,8 @@ import json
 import os
 import sys
 import urllib.request
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -290,7 +292,7 @@ def layout(ground_shapes, extra_layers=()):
             "groups": [{"id": "red-side", "name": "Red side", "mirrors": True,
                         "shapeIds": [s["id"] for s in ground_shapes]}]}}] + extra_layers,
         "things": [{"id": thing, "kind": "object"} for thing in dict.fromkeys(l["thing"] for l in extra_layers)],
-        "themes": THEMES, "mapTheme": "upland", "paint": [], "modifiers": modifiers(), "rooms": {},
+        "themes": THEMES, "mapTheme": "upland", "paint": cave_rules(), "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": library_style("dark-oak-roofed-stone-brick-house"), "wool": None},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 4},
     }
