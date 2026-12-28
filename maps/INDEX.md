@@ -176,6 +176,8 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/dustwath` | `opus5-dustwath` | `specs/opus5-dustwath` |
 | `dtcm/elderwold` | `opus5-elderwold` | `specs/archive/opus5-elderwold` |
 | `dtcm/electric_sheep` | `outlook-electric-sheep` | `specs/outlook-electric-sheep` |
+| `dtcm/fairwind` | `outlook-fairwind` | `specs/outlook-fairwind` |
+| `dtcm/fairwind_mini` | `outlook-fairwind-mini` | `specs/outlook-fairwind-mini` |
 | `dtcm/fallowgate` | `opus5-fallowgate` | `specs/opus5-fallowgate` |
 | `dtcm/fallowmere` | `sonnet-fallowmere` | `specs/archive/sonnet-fallowmere` |
 | `dtcm/fellgrave_hollow` | `sonnet5-fellgrave-hollow` | `specs/archive/sonnet5-fellgrave-hollow` |

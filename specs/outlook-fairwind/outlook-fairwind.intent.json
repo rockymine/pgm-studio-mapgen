@@ -1,0 +1,137 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 28,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": -1.5,
+    "y": 27,
+    "z": 121.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -13,
+       112
+      ],
+      [
+       10,
+       112
+      ],
+      [
+       10,
+       130
+      ],
+      [
+       -13,
+       130
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -11,
+        115
+       ],
+       [
+        7,
+        127
+       ]
+      ]
+     }
+    ],
+    "style": null
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "owner": "red",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -24,
+    "z": 26
+   },
+   "height": {
+    "at": 19
+   },
+   "name": "West Monument"
+  },
+  {
+   "owner": "red",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 43,
+    "z": 46
+   },
+   "height": {
+    "over": 3
+   },
+   "name": "East Monument"
+  }
+ ],
+ "build": {
+  "maxHeight": 46,
+  "areas": []
+ },
+ "observer": {
+  "point": {
+   "x": 137,
+   "y": 66,
+   "z": 0
+  },
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 137,
+     "y": 67,
+     "z": -2
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 137,
+     "y": 67,
+     "z": 2
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "gamemodes": [
+  "dtm"
+ ]
+}
