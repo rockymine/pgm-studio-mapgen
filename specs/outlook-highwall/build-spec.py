@@ -39,9 +39,9 @@ TABLES = [(47, 24, 10, 11, 47), (39, 33, 7, 8, 36), (48, 42, 11, 10, 52), (40, 5
           (-14, 101, 8, 6, 36), (-28, 102, 12, 8, 47), (-36, 91, 8, 9, 38), (-46, 85, 11, 12, 52), (-40, 73, 7, 8, 43), (-49, 64, 9, 9, 35), (-48, 48, 11, 9, 50), (-39, 40, 6, 7, 37), (-48, 28, 11, 12, 45), (-41, 21, 7, 6, 33)]
 HALL = (0, 35)
 modifiers = [
-    *[{"id": f"table-{n}", "op": "butte", "top": top + 1, "cliff": 2, "talus": 2.5, "apron": .25, "jag": .1, "seed": n, "mask": {"areas": [oval(x, z, wide, deep, (n * 37) % 60 - 30, rough={"cell": 7, "share": .2, "seed": n})]}}
+    *[{"id": f"table-{n}", "op": "butte", "top": top + 1, "cliff": 2, "talus": 2.5, "apron": .25, "seed": n, "mask": {"areas": [oval(x, z, wide, deep, (n * 37) % 60 - 30, rough={"cell": 7, "share": .2, "seed": n})]}}
       for n, (x, z, wide, deep, top) in enumerate(TABLES)],
-    {"id": "stack", "op": "butte", "top": FLOOR + 11, "cliff": 1.5, "talus": 3, "apron": .3, "jag": .1, "seed": 41, "mask": {"areas": [oval(3, 62, 6, 4.5, 20, rough={"cell": 5, "share": .2, "seed": 5})]}},
+    {"id": "stack", "op": "butte", "top": FLOOR + 11, "cliff": 1.5, "talus": 3, "apron": .3, "seed": 41, "mask": {"areas": [oval(3, 62, 6, 4.5, 20, rough={"cell": 5, "share": .2, "seed": 5})]}},
     {"id": "gorge", "op": "canyon", "depth": FLOOR - BOTTOM, "bed": .55, "wall": 1.4, "ledges": 5, "mask": {"mirror": False, "areas": [
         {"type": "polyline", "radius": 14, "vertices": [[-66, 5], [-42, 4], [-22, -2], [0, 0], [22, 2], [42, -4], [66, -5]]}]}},
     {"id": "hall", "op": "chamber", "floor": MINE, "height": 7, "cover": 4, "mask": {"areas": [oval(*HALL, 11, 6.5, rough={"cell": 6, "share": .15, "seed": 3})]}},
