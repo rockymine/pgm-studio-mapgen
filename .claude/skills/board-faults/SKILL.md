@@ -41,8 +41,8 @@ A piece is written `kind:unit#image`:
   nothing breaks it.
 - **A finding also names the step that brought it in**, as `[stage, step N]` in text and `stage`, `step` as JSON. The
   number is the record's own, so `from=N-1&to=N` on `…/record` shows that step. A finding about the whole map has neither.
-- **The same reads take the record's words**: `piece`, `stage`, `from`, `to`, `box` and `masks`. `stage` takes `ground`,
-  `game pieces`, `paint`, `caves`, `fluids` or `populate`. `piece` names what a finding is about, not what brought it in.
+- **The same reads take the record's words**: `piece`, `stage`, `from`, `to`, `box` and `masks`. `stage` takes ground,
+  game pieces, paint, caves, fluids or populate. `piece` names what a finding is about, not what brought it in.
 
 | The question | Ask |
 |---|---|
