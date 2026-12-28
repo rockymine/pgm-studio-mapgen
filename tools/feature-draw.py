@@ -56,7 +56,7 @@ STAGES = [
                                 "a cave system"]),
     ("props", "trees", (1, 1), ["none", "template trees", "copied trees", "a forest of one kind",
                                 "two kinds mixed", "a tree of your own made from sketch shapes"]),
-    ("props", "boulders", (1, 1), ["none", "round", "angular", "outcrop", "cairn"]),
+    ("props", "boulders", (1, 1), ["none", "round", "outcrop", "cairn"]),
     ("props", "paths", (1, 1), ["none", "one tone", "three tones", "worn track", "stepping stones", "loose edge"]),
     ("props", "fluid", (1, 1), ["none", "water channel, straight", "water channel, rough", "water stream",
                                 "water pool", "water basin", "lava pool", "lava channel"]),
@@ -70,7 +70,7 @@ STAGES = [
 ENUM_WORDS = {
     "FluidShape": ["channel", "pool", "basin"],
     "Fluid": ["water", "lava"],
-    "BoulderForm": ["round", "angular", "outcrop", "cairn"],
+    "BoulderForm": ["round", "outcrop", "cairn"],
     "BandAxis": ["slope", "height", "depth", "inward"],
 }
 

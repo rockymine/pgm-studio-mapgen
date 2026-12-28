@@ -13060,7 +13060,10 @@
    },
    "slab": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 1.6,
     "width": 1,
     "height": 0.8,

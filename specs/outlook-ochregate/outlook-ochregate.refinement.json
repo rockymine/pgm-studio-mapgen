@@ -3078,7 +3078,6 @@
     "id": 3,
     "data": 1
    },
-   "keepClear": false,
    "masks": [
     {
      "kind": "slope",
@@ -3126,7 +3125,6 @@
      }
     ]
    },
-   "keepClear": false,
    "masks": [
     {
      "kind": "slope",
@@ -3174,7 +3172,6 @@
      }
     ]
    },
-   "keepClear": true,
    "masks": [
     {
      "kind": "slope",
@@ -3196,7 +3193,6 @@
     "id": 3,
     "data": 1
    },
-   "keepClear": false,
    "masks": [
     {
      "kind": "slope",
@@ -3244,7 +3240,6 @@
      }
     ]
    },
-   "keepClear": false,
    "masks": [
     {
      "kind": "slope",
@@ -3292,7 +3287,6 @@
      }
     ]
    },
-   "keepClear": true,
    "masks": [
     {
      "kind": "slope",
@@ -3314,7 +3308,6 @@
     "id": 3,
     "data": 1
    },
-   "keepClear": false,
    "masks": [
     {
      "kind": "slope",
@@ -3362,7 +3355,6 @@
      }
     ]
    },
-   "keepClear": false,
    "masks": [
     {
      "kind": "slope",
@@ -3410,7 +3402,6 @@
      }
     ]
    },
-   "keepClear": true,
    "masks": [
     {
      "kind": "slope",
@@ -82494,7 +82485,10 @@
    },
    "rock": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2.4,
     "rock": {
      "kind": "cell",
@@ -83608,6 +83602,32 @@
       "of": "path",
       "side": "across",
       "within": 0,
+      "not": true
+     }
+    ]
+   },
+   {
+    "id": "plazas stay open",
+    "for": [
+     "tree",
+     "boulder",
+     "object",
+     "chest"
+    ],
+    "masks": [
+     {
+      "kind": "blocks",
+      "of": "plaza-west",
+      "not": true
+     },
+     {
+      "kind": "blocks",
+      "of": "plaza-east",
+      "not": true
+     },
+     {
+      "kind": "blocks",
+      "of": "plaza-old",
       "not": true
      }
     ]

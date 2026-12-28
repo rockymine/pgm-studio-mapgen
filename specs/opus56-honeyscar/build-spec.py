@@ -154,7 +154,7 @@ styles = {
     "homestead": kit.library("hay-roofed-stone-and-dark-oak-house", kind="house"),
     "barn": kit.library("hay-gambrel-barn", kind="house"),
     "kopje-stone": kit.BoulderStyle(form="outcrop", size=2.6, width=1, height=1.1, rock=granite),
-    "kopje-stone-low": kit.BoulderStyle(form="angular", size=2, width=1, height=0.9, rock=granite),
+    "kopje-stone-low": kit.BoulderStyle(form="round", rough={"share": 0.5}, size=2, width=1, height=0.9, rock=granite),
 }
 path = kit.CellMaterial(cellSize=2, jitter=1, seed=9, palette=[DIRT, COARSE, block(5, 1)])
 

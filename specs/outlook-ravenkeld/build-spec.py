@@ -163,7 +163,7 @@ styles = {
     **made.ALL,
     "farm": {"library": "spruce-roofed-white-clay-cottage", "kind": "house", "shell": {}},
     "spruce": TREES["tall-spruce-4"]["style"], "small-spruce": TREES["tiny-spruce-2"]["style"] if "tiny-spruce-2" in TREES else TREES["tall-spruce-4"]["style"],
-    "rock": {"kind": "boulder", "form": "angular", "size": 2.6, "rock": cell(51, 2, GRANITE, solid(1, 2))},
+    "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.6, "rock": cell(51, 2, GRANITE, solid(1, 2))},
 }
 HOUSES = {"farmhouse": ((15, -99), (25, -91), "west"), "byre": ((-26, -97), (-18, -86), "west"), "bothy": ((-24, -47), (-14, -40), "west"),
           "shieling": ((-16, -66), (-9, -58), "west")}

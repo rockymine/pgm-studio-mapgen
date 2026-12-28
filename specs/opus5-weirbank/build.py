@@ -294,9 +294,13 @@ def template_tree(pid, x, z, species, height):
     return {"id": pid, "kind": "tree", "seed": abs(x * 31 + z * 17) % 9973, "layer": "ground",
             "species": species, "x": x, "z": z, "height": height}
 
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 def boulder(pid, x, z, form, size, rock):
     return {"id": pid, "kind": "boulder", "seed": abs(x * 11 + z * 5) % 9973, "layer": "ground",
-            "x": x, "z": z, "form": form, "size": size, "rock": rock}
+            "x": x, "z": z, **rock_form(form), "size": size, "rock": rock}
 
 def house(pid, x0, z0, x1, z1, style, front):
     return {"id": pid, "kind": "house", "seed": abs(x0 * 7 + z0 * 13) % 9973, "layer": "ground",
@@ -324,7 +328,7 @@ COPSE_NECK  = [(-36, -12, "spruce", 12), (-33, -9, "spruce", 10), (-20, 10, "spr
 # boulder takes no aspect, only `size`, and the proportions come with the form: at 6 it stands about
 # twelve courses on a base five across. Bigger reads taller but the base widens with it, and at 8 the
 # footprint overruns the neck's own lip.
-BOULDERS = [("err-brow",  -37, 51, "angular", 6, GNEISS),
+BOULDERS = [("err-brow",  -37, 51, "rough", 6, GNEISS),
             ("err-lane",  -53, 20, "round",   5, GNEISS),
             ("err-stone", -26, -8, "cairn",   6, GNEISS)]
 

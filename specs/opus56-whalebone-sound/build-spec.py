@@ -122,7 +122,7 @@ styles = {
     "pine-a": TREES["large-pine-1"]["style"], "pine-b": TREES["large-pine-2"]["style"], "pine-c": TREES["large-pine-3"]["style"],
     "tarred": kit.library(TARRED, kind="house"),
     "erratic": kit.BoulderStyle(form="round", size=2.1, width=1, height=1, rock=erratic),
-    "slab": kit.BoulderStyle(form="angular", size=1.6, width=1, height=0.8, rock=erratic),
+    "slab": kit.BoulderStyle(form="round", rough={"share": 0.5}, size=1.6, width=1, height=0.8, rock=erratic),
 }
 plank_road = kit.CellMaterial(cellSize=2, jitter=1, seed=9, palette=[DIRT, COARSE, block(5, 1)])
 

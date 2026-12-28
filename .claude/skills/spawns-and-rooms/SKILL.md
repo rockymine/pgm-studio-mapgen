@@ -7,6 +7,8 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 **A spawn is seated in the land at its back, not on a box hung behind it.**
 
+**A map where everybody plays alone states `starts` and no spawns.** See `game-modes`, the file for deathmatch.
+
 ## Both teams
 
 - **State one team in full, or every team in full.** A team that states none of a kind gets the image of every piece

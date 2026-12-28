@@ -296,10 +296,14 @@ props_list = [
      "spec": {"coverage": 0.18, "scale": 15, "octaves": 3, "fernShare": 0.06,
               "flowerShare": 0.05, "flowerScale": 20, "tallShare": 0.02}},
 ]
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 # two rocks and three thorns, every one of them on a cell `sketch/seats` and
 # `loop.py --candidates` answered for -- on a board this tightly claimed, a guess is a decline
-for i, (bx, bz, form, size) in enumerate([(50, 22, "angular", 3), (61, 31, "round", 2)]):
-    props_list.append({"id": f"crag-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
+for i, (bx, bz, form, size) in enumerate([(50, 22, "rough", 3), (61, 31, "round", 2)]):
+    props_list.append({"id": f"crag-{i}", "kind": "boulder", "x": bx, "z": bz, **rock_form(form),
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(47, 36, "oak", 8), (61, 46, "oak", 9), (30, 31, "oak", 7)]):

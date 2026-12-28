@@ -124,8 +124,12 @@ from showcase import trees as studio_trees
 SHOWCASE = studio_trees()
 def oak(pid, x, z, style, seed):
     return {"id": pid, "kind": "recipe", "seed": seed, "layer": "ground", "x": x, "z": z, "style": style}
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 def boulder(pid, x, z, form, size, seed):
-    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}
+    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, **rock_form(form), "size": size, "rock": ERRATIC}
 def track(pid, pts, seed):
     return {"id": pid, "kind": "stroke", "seed": seed, "style": "solid", "claimsGround": True, "radius": 1.5, "points": pts, "pave": TRACK}
 
@@ -135,7 +139,7 @@ DRESSING = {
     track("road", [[5, 58], [5, 48], [8, 42], [8, 33], [7, 28], [7, 12]], 5),
     track("cross", [[-13, 36], [0, 36], [14, 36]], 6),
     oak("oak-1", 13, 50, "oak-a", 1),
-    boulder("stone-1", -10, 20, "round", 3, 21), boulder("stone-2", 12, 24, "angular", 3, 22),
+    boulder("stone-1", -10, 20, "round", 3, 21), boulder("stone-2", 12, 24, "rough", 3, 22),
     {"id": "bracken", "kind": "flora", "seed": 9, "points": [[-45, 0], [45, 0], [45, 75], [-45, 75]],
      "spec": {"coverage": 0.4, "scale": 11, "octaves": 3, "fernShare": 0.4, "flowerShare": 0.05, "flowerScale": 16, "tallShare": 0.04}},
   ]}

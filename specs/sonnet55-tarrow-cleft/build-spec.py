@@ -123,7 +123,7 @@ DRESSING = {
     "styles": {
         "oak-9": {"kind": "tree", "species": "oak", "height": 9},
         "spruce-13": {"kind": "tree", "species": "spruce", "height": 13},
-        "angular-5": {"kind": "boulder", "form": "angular", "size": 5, "rock": patch(11, 3, solid(179), solid(24), solid(172))},
+        "angular-5": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 5, "rock": patch(11, 3, solid(179), solid(24), solid(172))},
         "watch-post": {"kind": "recipe", "label": "object", "parts": [{"name": "body", "blocks": [list(b) for b in WATCH]}], "builder": "Sonnet 5.5"},
     },
     "props": [

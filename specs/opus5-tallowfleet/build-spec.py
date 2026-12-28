@@ -387,7 +387,11 @@ def tree(pid, style, x, z):
     return {"id": pid, "kind": "recipe", "style": style, "x": x, "z": z, "layer": "ground"}
 
 
-def rock(pid, x, z, size, seed, form="angular"):
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
+def rock(pid, x, z, size, seed, form="rough"):
     """An erratic in a dark clay, because this board's ground is already the stone palette.
 
     Stone, cobblestone and andesite is the palette that reads as rock over sand, grass and
@@ -397,7 +401,7 @@ def rock(pid, x, z, size, seed, form="angular"):
     clay over one cobble accent is a mass carried here and left, which is what an erratic is.
     """
     return {"id": pid, "kind": "boulder", "x": x, "z": z, "layer": "ground",
-            "form": form, "size": size, "seed": seed,
+            **rock_form(form), "size": size, "seed": seed,
             "rock": cells([BLACK_CLAY, BROWN_CLAY, COBBLE], 5, seed + 90, rise=4)}
 
 
