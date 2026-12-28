@@ -1,0 +1,224 @@
+{
+ "layers": [
+  {
+   "id": "ground",
+   "name": "Ground",
+   "base_y": 0,
+   "layout": {
+    "shapes": [
+     {
+      "id": "court",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "garth",
+      "min_x": 45,
+      "max_x": 66,
+      "min_z": 45,
+      "max_z": 66,
+      "height": 13
+     },
+     {
+      "id": "garden-east",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "garth",
+      "min_x": 45,
+      "max_x": 63,
+      "min_z": 18,
+      "max_z": 45,
+      "height": 13
+     },
+     {
+      "id": "garden-south",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "garth",
+      "min_x": 18,
+      "max_x": 45,
+      "min_z": 45,
+      "max_z": 63,
+      "height": 13
+     },
+     {
+      "id": "step-east-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 32,
+      "max_x": 36,
+      "min_z": 20,
+      "max_z": 33,
+      "height": 15
+     },
+     {
+      "id": "step-east-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 36,
+      "max_x": 40,
+      "min_z": 20,
+      "max_z": 33,
+      "height": 14
+     },
+     {
+      "id": "step-east-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 40,
+      "max_x": 45,
+      "min_z": 20,
+      "max_z": 33,
+      "height": 13
+     },
+     {
+      "id": "step-south-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 20,
+      "max_x": 33,
+      "min_z": 32,
+      "max_z": 36,
+      "height": 15
+     },
+     {
+      "id": "step-south-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 20,
+      "max_x": 33,
+      "min_z": 36,
+      "max_z": 40,
+      "height": 14
+     },
+     {
+      "id": "step-south-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 20,
+      "max_x": 33,
+      "min_z": 40,
+      "max_z": 45,
+      "height": 13
+     },
+     {
+      "id": "choir",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 18,
+      "max_x": 32,
+      "min_z": 18,
+      "max_z": 32,
+      "height": 15
+     },
+     {
+      "id": "nave",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "garth",
+      "min_x": 30,
+      "max_x": 66,
+      "min_z": -8,
+      "max_z": 8,
+      "height": 13
+     },
+     {
+      "id": "apron-0",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 11,
+      "max_x": 13,
+      "min_z": -8,
+      "max_z": 8,
+      "height": 15
+     },
+     {
+      "id": "apron-1",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 13,
+      "max_x": 16,
+      "min_z": -8,
+      "max_z": 8,
+      "height": 14
+     },
+     {
+      "id": "apron-2",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": 16,
+      "max_x": 19,
+      "min_z": -8,
+      "max_z": 8,
+      "height": 13
+     },
+     {
+      "id": "crossing",
+      "type": "rectangle",
+      "operation": "add",
+      "floor": 0,
+      "theme": "tiled",
+      "min_x": -11,
+      "max_x": 11,
+      "min_z": -11,
+      "max_z": 11,
+      "height": 16
+     }
+    ],
+    "groups": [
+     {
+      "id": "quarter",
+      "name": "Quarter",
+      "mirrors": true,
+      "shapeIds": [
+       "court",
+       "garden-east",
+       "garden-south",
+       "step-east-0",
+       "step-east-1",
+       "step-east-2",
+       "step-south-0",
+       "step-south-1",
+       "step-south-2",
+       "choir",
+       "nave",
+       "apron-0",
+       "apron-1",
+       "apron-2"
+      ]
+     },
+     {
+      "id": "middle",
+      "name": "Middle",
+      "mirrors": false,
+      "shapeIds": [
+       "crossing"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

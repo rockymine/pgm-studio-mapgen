@@ -509,22 +509,22 @@
    {
     "x": -26,
     "z": 47,
-    "facing": "+x"
+    "facing": "east"
    },
    {
     "x": -26,
     "z": 53,
-    "facing": "+x"
+    "facing": "east"
    },
    {
     "x": 30,
     "z": 60,
-    "facing": "-x"
+    "facing": "west"
    },
    {
     "x": 30,
     "z": 65,
-    "facing": "-x"
+    "facing": "west"
    }
   ]
  },

@@ -1,0 +1,167 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 0.5,
+    "y": 14,
+    "z": 105.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       97
+      ],
+      [
+       15,
+       97
+      ],
+      [
+       15,
+       113
+      ],
+      [
+       -9,
+       113
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -8,
+        100
+       ],
+       [
+        8,
+        112
+       ]
+      ]
+     }
+    ],
+    "style": null
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": 12.5,
+     "y": 14,
+     "z": 106.5
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "Caravan Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -31,
+    "y": 14,
+    "z": 62
+   },
+   "height": {
+    "over": 2
+   }
+  },
+  {
+   "owner": "red",
+   "name": "Temple Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 29,
+    "y": 14,
+    "z": 58
+   },
+   "height": {
+    "over": 2
+   }
+  }
+ ],
+ "build": {
+  "maxHeight": 40,
+  "areas": [
+   {
+    "points": [
+     [
+      -38,
+      -17
+     ],
+     [
+      38,
+      -17
+     ],
+     [
+      38,
+      17
+     ],
+     [
+      -38,
+      17
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 74,
+   "y": 43,
+   "z": 0
+  },
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 70,
+     "y": 44,
+     "z": -2
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 70,
+     "y": 44,
+     "z": 2
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "gamemodes": [
+  "dtm"
+ ]
+}

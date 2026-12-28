@@ -1254,6 +1254,14 @@ Its report is `reports/outlook-rimequay.md`.
 |---|---|---|---|
 | `outlook-rimequay` | ctf | Claude | a snowed-in harbour town, half turned, 112 by 232: two ships frozen in side by side as the way across, a quay and a town six blocks over it on each side, the flag in a warehouse with a fallen roof, open from the quay by two gates and from the town by a loft that drops in. A drain under the houses, a lighthouse on each mole. 155 props with their images, none declined. Walls of brick hold the levels. Complaints left: `ground joins without lip` and `flat joins land` on the walls and `snow shallow` on the hill |
 
+## Gallowglass
+
+Its review is `review/outlook-gallowglass.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-gallowglass` | ctw | Claude | two teams, half turned, two wools each below a white tower house: a weaving hall and a dye house at the back of two lanes, a green with a hole in front. |
+
 ## The abbey on a composed board
 
 Its report is `reports/outlook-vesperhold.md`.
@@ -1261,6 +1269,14 @@ Its report is `reports/outlook-vesperhold.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-vesperhold` | ctw | Claude | an abbey on chalk over the sea, half turned, 100 by 240, on a board of the composer. The composer's hole is the shaft inside a cloister, its front line three terraces of vines, its two stones the piers of a fallen bridge. A wool each in the scriptorium and the press house, each with a wall across its lane. Church, refectory and rooms are furnished, and the grass is gold but for the green round the cloister. 87 props with their images, none declined. Complaints left: `front line share` and `piece on ground` from the composer, `wool spawn ratio` (1.24, at most 1.22) and `wool off crossing` (58, at least 59) |
+
+## Slagfall
+
+Its review is `review/outlook-slagfall.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-slagfall` | ctw | Claude | two teams, half turned, two wools each on the decks of an ironworks on stilts over deadly smoke, round a blast furnace and a ladle pit. |
 
 ## Rootfall
 
@@ -1270,6 +1286,31 @@ Its report is `reports/outlook-rootfall.md`.
 |---|---|---|---|
 | `outlook-rootfall` | ffa | Claude | rage, everybody against everybody, 120 by 120, no symmetry. A wood of giant spruces where one has fallen across a ravine: its hollow trunk is walked through, along its back and under. A stump with year rings, a rock with a den and a watchtower, two tree houses on a rope bridge, a loggers' camp and a hollow of giant mushrooms. 36 starting points, each walked to and from. 76 props, none declined. The `map.xml` is written by `match.py`, since the studio has no match without teams. |
 
+## Simoom
+
+Its review is `review/outlook-simoom.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-simoom` | dtm | Claude | two teams, half turned, two monuments each in a desert canyon: one in a walled caravanserai, one before a temple front cut into the cliff. A caravan walks the dry river between them. |
+
+## Fumarole
+
+Its review is `review/outlook-fumarole.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-fumarole` | dtm | Claude | two teams, half turned, two monuments each at a power station on a volcano: one on a platform hung in the crater over a lake of lava, one on a bore rig astride a smaller crater. A lava tube runs under it. |
+
+## Fairwind
+
+Its review is `review/outlook-fairwind.md`, and it covers both sizes.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-fairwind` | dtm | Claude | two teams, half turned, two monuments each in a painted harbour town of 240 by 264. A brig with a way through her hold lies between the sides, one monument hangs from a crane over a hull on its slip, the other floats in a car park. |
+| `outlook-fairwind-mini` | dtm | Claude | the same plan at half its lengths and heights, for 12 players a team, with every ship, house and crane drawn again at the smaller size. |
+
 ## Four Suns
 
 Its report is `reports/outlook-foursuns.md`.
@@ -1277,6 +1318,22 @@ Its report is `reports/outlook-foursuns.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-foursuns` | tdm | Claude | four teams, quarter turned, about 170 by 170. A hollow step pyramid in a jungle city: kills and ball courts give gold nuggets, and one pit under the pyramid turns them into points. |
+
+## Overburden
+
+Its review is `review/outlook-overburden.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-overburden` | dtm | Claude | two teams, half turned, two monuments each: one on the floor of a round quarry with a road down its wall, one in the circle of standing stones cut there. An adit and a gallery lead into the pit. |
+
+## Quicklime
+
+Its review is `review/outlook-quicklime.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-quicklime` | dtm | Claude | two teams, half turned, a monument each at a plaster works on white rock. A gorge of lava with a brick bridge cuts each side in two, bottle kilns stand beside it, and a hall of crystals lies under a mesa. |
 
 ## Interloper
 
@@ -1286,6 +1343,22 @@ Its report is `reports/outlook-interloper.md`.
 |---|---|---|---|
 | `outlook-interloper` | dtcm | Claude | a TNT map: two teams, half turned, a core and an emerald monument each, and chests of TNT and redstone for cannons. Each side is one long leaning asteroid with a heart of bedrock and a research station on its high end, whose dish sends a beam to a satellite. Stepping rocks lie between them, and a belt of smooth rocks, planets and a rocket all round. |
 
+## Spillmere
+
+Its review is `review/outlook-spillmere.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-spillmere` | dtm | Claude | a small board, two teams, half turned, a monument each. Two banks with a pond, a cottage and a mill, joined by one arched bridge, and a weir that falls into the void. |
+
+## High Season
+
+Its review is `review/outlook-high-season.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-high-season` | dtm | Claude | two teams, mirrored, a monument each in the pool of a beach hotel. The two hotels share a lagoon with a beach bar, hanging bridges between rocks, villas on stilts and a reef under water. |
+
 ## Electric Sheep
 
 One board that asks what the studio does with a goal that is an object. Its report is `reports/outlook-electric-sheep.md`.
@@ -1294,6 +1367,22 @@ One board that asks what the studio does with a goal that is an object. Its repo
 |---|---|---|---|
 | `outlook-electric-sheep` | dtm | Claude | destroy the everything: two teams, half turned, each with a machine in the shape of a sheep, 72 blocks long, whose coat of 4,458 blocks of wool the enemy shears off. A ladder leads through its belly and engine room to its back. Floating pastures with a windmill, a workshop, a barn and lambs, giant shears in the middle, and files of sheep that leap over a fence in the sky all round. |
 
+## Clerestory
+
+Its review is `review/outlook-clerestory.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-clerestory` | ctw | Claude | four teams, quarter turned, a wool each, in a church without a roof. Windows of glass and stone hang in the void between each wool and the middle, where nobody may build or break. |
+
+## Highwall
+
+Its review is `review/outlook-highwall.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-highwall` | dtm | Claude | two teams, half turned, two monuments each on the flat floor of a granite quarry walled by table mountains. A railway bridge crosses the gorge between the sides, and a mine opens on it. |
+
 ## Coralline
 
 Its report is `reports/outlook-coralline.md`.
@@ -1301,6 +1390,14 @@ Its report is `reports/outlook-coralline.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-coralline` | ctw | Claude | two teams, half turned, one wool each. A sandy sea bed without water: clay corals, leaf weed and a wreck, a shell to wake in, a sunken shrine behind a wall, and fish, whales and jellyfish in the air. |
+
+## Last Chair
+
+Its review is `review/outlook-last-chair.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-last-chair` | dtm | Claude | two teams, half turned, two monuments each in a snowed-in valley: a village round its church, a chair lift to a plateau, an ice cave under it and a frozen lake between the sides. |
 
 ## Not yet written up
 

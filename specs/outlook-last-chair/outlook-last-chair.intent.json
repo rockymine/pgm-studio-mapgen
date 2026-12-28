@@ -1,0 +1,142 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 0.5,
+    "y": 29,
+    "z": 108.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -14,
+       92
+      ],
+      [
+       15,
+       92
+      ],
+      [
+       15,
+       116
+      ],
+      [
+       -14,
+       116
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -12,
+        100
+       ],
+       [
+        12,
+        113
+       ]
+      ]
+     }
+    ],
+    "style": null
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": 7.5,
+     "y": 29,
+     "z": 95.5
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "Church Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 12,
+    "y": 20,
+    "z": 65
+   },
+   "height": {
+    "over": 3
+   }
+  },
+  {
+   "owner": "red",
+   "name": "Summit Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -27,
+    "y": 26,
+    "z": 57
+   },
+   "height": {
+    "over": 3
+   }
+  }
+ ],
+ "observer": {
+  "point": {
+   "x": 76,
+   "y": 44,
+   "z": 0
+  },
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 76,
+     "y": 45,
+     "z": -3
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 76,
+     "y": 45,
+     "z": 3
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "gamemodes": [
+  "dtm"
+ ]
+}

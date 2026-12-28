@@ -27,6 +27,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/clasp` | `opus55-clasp` | `specs/opus55-clasp` |
 | `ctw/clayclay_redux` | `clayclay_redux` | `specs/archive/clayclay_redux` |
 | `ctw/claywork` | `freeform/lib/boards/claywork` | `freeform/lib/boards/claywork` |
+| `ctw/clerestory` | `outlook-clerestory` | `specs/outlook-clerestory` |
 | `ctw/coinfall` | `opus5-coinfall` | `specs/opus5-coinfall` |
 | `ctw/coldharbour` | `coldharbour` | `specs/archive/coldharbour` |
 | `ctw/coldharbour_v2` | `coldharbour_v2` | `specs/archive/coldharbour_v2` |
@@ -44,6 +45,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/flintwick` | `opus5-flintwick` | `specs/opus5-flintwick` |
 | `ctw/four_winds_compound` | `sonnet-compass` | `specs/archive/sonnet-compass` |
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
+| `ctw/gallowglass` | `outlook-gallowglass` | `specs/outlook-gallowglass` |
 | `ctw/gallowsholt` | `opus5-gallowsholt` | `specs/opus5-gallowsholt` |
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
@@ -109,6 +111,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/sedgefall` | `opus55-sedgefall` | `specs/opus55-sedgefall` |
 | `ctw/skelwith` | `opus5-skelwith` | `specs/opus5-skelwith` |
 | `ctw/skerry_wick` | `opus5-skerry-wick` | `specs/archive/opus5-skerry-wick` |
+| `ctw/slagfall` | `outlook-slagfall` | `specs/outlook-slagfall` |
 | `ctw/slatefold_minimal_rules` | `exp-slatefold-min` | `specs/exp-slatefold-min` |
 | `ctw/slatefold_pgmvox` | `freeform/lib/boards/exp-slatefold-pgmvox` | `freeform/lib/boards/exp-slatefold-pgmvox` |
 | `ctw/slatefold_studio` | `exp-slatefold-studio` | `specs/exp-slatefold-studio` |
@@ -173,12 +176,15 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/dustwath` | `opus5-dustwath` | `specs/opus5-dustwath` |
 | `dtcm/elderwold` | `opus5-elderwold` | `specs/archive/opus5-elderwold` |
 | `dtcm/electric_sheep` | `outlook-electric-sheep` | `specs/outlook-electric-sheep` |
+| `dtcm/fairwind_mini` | `outlook-fairwind-mini` | `specs/outlook-fairwind-mini` |
+| `dtcm/fairwind` | `outlook-fairwind` | `specs/outlook-fairwind` |
 | `dtcm/fallowgate` | `opus5-fallowgate` | `specs/opus5-fallowgate` |
 | `dtcm/fallowmere` | `sonnet-fallowmere` | `specs/archive/sonnet-fallowmere` |
 | `dtcm/fellgrave_hollow` | `sonnet5-fellgrave-hollow` | `specs/archive/sonnet5-fellgrave-hollow` |
 | `dtcm/fellmoor_common` | `sonnet-fellmoor` | `specs/archive/sonnet-fellmoor` |
 | `dtcm/firnline` | `firnline` | `specs/archive/firnline` |
 | `dtcm/frostholm` | `freeform/lib/boards/frostholm` | `freeform/lib/boards/frostholm` |
+| `dtcm/fumarole` | `outlook-fumarole` | `specs/outlook-fumarole` |
 | `dtcm/gantry_quarter_works` | `sonnet-gantry` | `specs/archive/sonnet-gantry` |
 | `dtcm/gauntfell` | `opus55j-gauntfell` | `specs/opus55j-gauntfell` |
 | `dtcm/gc_hollowcrown` | `gc-hollowcrown` | `specs/gc-hollowcrown` |
@@ -198,6 +204,8 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/haiku_canonical_destroy` | `haiku-canonical-destroy-3` | `specs/archive/haiku-canonical-destroy-3` |
 | `dtcm/haiku_dtm_tower` | `haiku-dtm-tower` | `specs/archive/haiku-dtm-tower` |
 | `dtcm/halcyon_cays` | `sonnet55-halcyon-cays` | `specs/sonnet55-halcyon-cays` |
+| `dtcm/high_season` | `outlook-high-season` | `specs/outlook-high-season` |
+| `dtcm/highwall` | `outlook-highwall` | `specs/outlook-highwall` |
 | `dtcm/hoarstone` | `opus5-hoarstone` | `specs/archive/opus5-hoarstone` |
 | `dtcm/hollin_tarn` | `fable-hollin-tarn` | `specs/fable-hollin-tarn` |
 | `dtcm/hollow_crown` | `haiku-r5-hollow-crown` | `specs/archive/haiku-r5-hollow-crown` |
@@ -216,6 +224,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/kettlemoor` | `opus55d-kettlemoor` | `specs/opus55d-kettlemoor` |
 | `dtcm/kilnbrow` | `opus5-kilnbrow` | `specs/opus5-kilnbrow` |
 | `dtcm/kilnholt_cut` | `sonnet5-kilnholt-cut` | `specs/archive/sonnet5-kilnholt-cut` |
+| `dtcm/last_chair` | `outlook-last-chair` | `specs/outlook-last-chair` |
 | `dtcm/leatmill` | `outlook-leatmill` | `specs/outlook-leatmill` |
 | `dtcm/lianwold` | `opus55j-lianwold` | `specs/opus55j-lianwold` |
 | `dtcm/liminal_dtm_ii` | `opus5-liminal-dtm-ii` | `specs/archive/opus5-liminal-dtm-ii` |
@@ -230,10 +239,12 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/mourncrag` | `mourncrag` | — |
 | `dtcm/obsidian_keep` | `hk2_obsidian_keep` | — |
 | `dtcm/ochre_ladder` | `haiku-ladder` | `specs/archive/haiku-ladder` |
+| `dtcm/overburden` | `outlook-overburden` | `specs/outlook-overburden` |
 | `dtcm/peatgarth` | `opus5-peatgarth` | `specs/opus5-peatgarth` |
 | `dtcm/pippin_coomb` | `sonnet55-pippin-coomb` | `specs/sonnet55-pippin-coomb` |
 | `dtcm/plinthwork` | `opus55j-plinthwork` | `specs/opus55j-plinthwork` |
 | `dtcm/potsherd` | `opus5-potsherd` | `specs/opus5-potsherd` |
+| `dtcm/quicklime` | `outlook-quicklime` | `specs/outlook-quicklime` |
 | `dtcm/quillon_barrow` | `quillon-barrow` | `specs/archive/quillon-barrow` |
 | `dtcm/quillon_foundry` | `quillon-foundry` | `specs/archive/quillon-foundry` |
 | `dtcm/quiverstone_mesa` | `opus5-quiverstone` | `specs/archive/opus5-quiverstone` |
@@ -254,12 +265,14 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/scarrow_delph` | `opus5-scarrow-delph` | `specs/archive/opus5-scarrow-delph` |
 | `dtcm/scoriafell` | `opus5-scoriafell` | `specs/archive/opus5-scoriafell` |
 | `dtcm/siderite_bowl` | `opus5-siderite-bowl` | `specs/archive/opus5-siderite-bowl` |
+| `dtcm/simoom` | `outlook-simoom` | `specs/outlook-simoom` |
 | `dtcm/slakefell` | `opus5b-slakefell` | `specs/opus5b-slakefell` |
 | `dtcm/slakemoss` | `opus5-slakemoss` | `specs/opus5-slakemoss` |
 | `dtcm/slipway` | `opus5-slipway` | `specs/opus5-slipway` |
 | `dtcm/sluicehead` | `opus5-sluicehead` | `specs/opus5-sluicehead` |
 | `dtcm/sonnet_cinderreach` | `sonnet-cinderreach` | `specs/archive/sonnet-cinderreach` |
 | `dtcm/sonnet_holdfast` | `sonnet-holdfast` | `specs/archive/sonnet-holdfast` |
+| `dtcm/spillmere` | `outlook-spillmere` | `specs/outlook-spillmere` |
 | `dtcm/spinebreak` | `spinebreak` | — |
 | `dtcm/stratum` | `freeform/lib/boards/stratum` | `freeform/lib/boards/stratum` |
 | `dtcm/sundergill` | `opus55j-sundergill` | `specs/opus55j-sundergill` |
