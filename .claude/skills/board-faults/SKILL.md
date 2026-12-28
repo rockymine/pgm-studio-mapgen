@@ -79,9 +79,11 @@ A piece is written `kind:unit#image`:
 | Which tree stands near that one? | `?piece=tree:oak-1&measure=distance, flat line, least&against=tree&within=40` |
 | What took blocks from this house? | `?piece=house:kiosk&measure=extent, count, count, lost&against=shape,modifier,fix,carve,room,ground` |
 
-`against` is a kind, a use, a region or an id, several with a comma, after `own` or `enemy`. A distance looks 16 blocks
-unless `within` states up to 64. A refusal names the words that answer. Numbers of the whole map or of a region are
-under `…/criteria?met=1`, and what a piece is made of under `…/record`.
+`against` is a kind, a use, a region or an id, several with a comma. Only `distance, fewest blocks walk, least` and
+`extent, across, ratio, neck` take `own` or `enemy`, and both need one.
+
+A distance looks 16 blocks unless `within` states
+up to 64. A refusal names the words that answer. Numbers of the whole map or of a region are under `…/criteria?met=1`, and what a piece is made of under `…/record`.
 
 ## Read the build record
 
