@@ -16,10 +16,11 @@ STUDIO = CHECK.Studio(
                "/api/map/{slug}": {"get": {}}},
      "components": {"schemas": {"Hill": {"properties": {"topRadius": {}}, "description": "A round hill."}}}},
     [{"name": "prop off goal", "rule": "PR1"}],
-    [{"name": "small-hill", "group": "sketch"}])
+    [{"name": "small-hill", "group": "sketch"}],
+    [{"name": "Red Sand"}, {"name": "Podzol"}])
 
 LIVE = """
-`GET /map/{slug}/render?side=1` `…/render` `side=2` `prop off goal` `topRadius` `hill` `render`
+`GET /map/{slug}/render?side=1` `…/render` `side=2` `prop off goal` `topRadius` `hill` `render` `red sand` `podzol`
 The example `small-hill`.
 
 ```json
