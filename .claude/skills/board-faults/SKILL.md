@@ -42,12 +42,12 @@ A piece is written `kind:unit#image`:
 - **A finding also names the step that brought it in**, as `[stage, step N]` in text and `stage`, `step` as JSON. The
   number is the record's own, so `from=N-1&to=N` on `…/record` shows that step. A finding about the whole map has neither.
 - **The same reads take the record's words**: `piece`, `stage`, `from`, `to`, `box` and `masks`. `stage` takes `ground`,
-  `game pieces`, `paint`, `caves`, `fluids` or `populate`.
+  `game pieces`, `paint`, `caves`, `fluids` or `populate`. `piece` names what a finding is about, not what brought it in.
 
 | The question | Ask |
 |---|---|
 | What did the caves bring in? | `tools/drive.py --wrong <slug> stage=caves` |
-| What did one hill bring in? | `--wrong <slug> piece=modifier:hill` |
+| What did one step of the record bring in, say step 40? | `--wrong <slug> from=39 to=40` |
 | What did the placing bring in, in one corner? | `--wrong <slug> stage=populate box=-60,0,-60,0,80,0` |
 
 - `tools/drive.py --wrong <slug> at=x,z` gives what names a block in that column, and what is about a piece or a zone
