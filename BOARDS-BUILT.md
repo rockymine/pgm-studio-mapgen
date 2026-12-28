@@ -1286,6 +1286,14 @@ Its report is `reports/outlook-foursuns.md`.
 |---|---|---|---|
 | `outlook-foursuns` | tdm | Claude | four teams, quarter turned, about 170 by 170. A hollow step pyramid in a jungle city: kills and ball courts give gold nuggets, and one pit under the pyramid turns them into points. |
 
+## Overburden
+
+Its review is `review/outlook-overburden.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-overburden` | dtm | Claude | two teams, half turned, two monuments each: one on the floor of a round quarry with a road down its wall, one in the circle of standing stones cut there. An adit and a gallery lead into the pit. |
+
 ## Interloper
 
 Its report is `reports/outlook-interloper.md`.
