@@ -64513,8 +64513,8 @@
     "kind": "recipe",
     "style": "rover",
     "x": 8,
-    "z": 66,
-    "turn": 90
+    "z": 65,
+    "turn": 0
    },
    {
     "id": "crates-a",

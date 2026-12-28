@@ -599,6 +599,102 @@
      "from": 0.4
     }
    ]
+  },
+  {
+   "id": "blooms",
+   "material": {
+    "kind": "cell",
+    "seed": 3,
+    "cellSize": 1,
+    "jitter": 0,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 37,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 8
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 3
+     }
+    ]
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -62,
+    "max_x": 62,
+    "min_z": -14,
+    "max_z": 108
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "noise",
+     "scale": 9,
+     "from": 0.6
+    },
+    {
+     "kind": "cell",
+     "to": 0.15
+    }
+   ]
+  },
+  {
+   "id": "grass",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 1
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -62,
+    "max_x": 62,
+    "min_z": -14,
+    "max_z": 108
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "noise",
+     "scale": 9,
+     "from": 0.4
+    },
+    {
+     "kind": "cell",
+     "to": 0.25
+    }
+   ]
   }
  ],
  "dressing": {
@@ -47091,31 +47187,31 @@
     "id": "flock-0",
     "kind": "recipe",
     "style": "lamb",
-    "x": 40,
-    "z": 62,
-    "turn": 0
+    "x": 38,
+    "z": 61,
+    "turn": 90
    },
    {
     "id": "flock-1",
     "kind": "recipe",
     "style": "lamb",
-    "x": 46,
-    "z": 59,
-    "turn": 90
+    "x": 40,
+    "z": 50,
+    "turn": 0
    },
    {
     "id": "flock-2",
     "kind": "recipe",
     "style": "shorn-lamb",
-    "x": 46,
-    "z": 65,
-    "turn": 180
+    "x": 45,
+    "z": 60,
+    "turn": 90
    },
    {
     "id": "flock-3",
     "kind": "recipe",
     "style": "lamb",
-    "x": -30,
+    "x": -34,
     "z": 40,
     "turn": 90
    },
@@ -47123,8 +47219,8 @@
     "id": "flock-4",
     "kind": "recipe",
     "style": "lamb",
-    "x": 24,
-    "z": 43,
+    "x": 32,
+    "z": 37,
     "turn": 180
    },
    {
@@ -48065,26 +48161,6 @@
     "turn": 0,
     "height": {
      "at": 20
-    }
-   },
-   {
-    "id": "meadow",
-    "kind": "flora",
-    "outline": {
-     "type": "rectangle",
-     "min_x": -62,
-     "max_x": 62,
-     "min_z": -14,
-     "max_z": 108
-    },
-    "spec": {
-     "coverage": 0.2,
-     "scale": 9,
-     "fernShare": 0,
-     "flowerShare": 0.3,
-     "flowerScale": 7,
-     "tallShare": 0.05,
-     "mushroomShare": 0
     }
    }
   ],

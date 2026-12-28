@@ -39,7 +39,8 @@ the columns as void. It is off unless a map states it.
   sooner, a player sprint jumps from in front of the wall to the wider ground behind it. No check reads this.
 - A wall carries two chests on the approach side.
 - A wall and its chests stated on one side stand on every side. A chest within a block of the image is taken as it.
-- A chest's `facing` is `-z`, `+z`, `-x` or `+x`, not a compass word.
+- **A chest's `facing` is `north`, `south`, `west` or `east`, and it looks away from the wall**, so its lid opens against the wall. The studio
+  turns any other word to south and says nothing. A wall along x with the approach on its north side takes `north`.
 
 ## Hiding an enclosure's bedrock
 

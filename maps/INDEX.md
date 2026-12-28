@@ -44,6 +44,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/flintwick` | `opus5-flintwick` | `specs/opus5-flintwick` |
 | `ctw/four_winds_compound` | `sonnet-compass` | `specs/archive/sonnet-compass` |
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
+| `ctw/gallowglass` | `outlook-gallowglass` | `specs/outlook-gallowglass` |
 | `ctw/gallowsholt` | `opus5-gallowsholt` | `specs/opus5-gallowsholt` |
 | `ctw/garsdale` | `opus5-garsdale` | `specs/opus5-garsdale` |
 | `ctw/gc_haiku_ctw_rush` | `gc-haiku-rush` | `specs/gc-haiku-rush` |
@@ -109,6 +110,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/sedgefall` | `opus55-sedgefall` | `specs/opus55-sedgefall` |
 | `ctw/skelwith` | `opus5-skelwith` | `specs/opus5-skelwith` |
 | `ctw/skerry_wick` | `opus5-skerry-wick` | `specs/archive/opus5-skerry-wick` |
+| `ctw/slagfall` | `outlook-slagfall` | `specs/outlook-slagfall` |
 | `ctw/slatefold_minimal_rules` | `exp-slatefold-min` | `specs/exp-slatefold-min` |
 | `ctw/slatefold_pgmvox` | `freeform/lib/boards/exp-slatefold-pgmvox` | `freeform/lib/boards/exp-slatefold-pgmvox` |
 | `ctw/slatefold_studio` | `exp-slatefold-studio` | `specs/exp-slatefold-studio` |
@@ -216,6 +218,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/kettlemoor` | `opus55d-kettlemoor` | `specs/opus55d-kettlemoor` |
 | `dtcm/kilnbrow` | `opus5-kilnbrow` | `specs/opus5-kilnbrow` |
 | `dtcm/kilnholt_cut` | `sonnet5-kilnholt-cut` | `specs/archive/sonnet5-kilnholt-cut` |
+| `dtcm/last_chair` | `outlook-last-chair` | `specs/outlook-last-chair` |
 | `dtcm/leatmill` | `outlook-leatmill` | `specs/outlook-leatmill` |
 | `dtcm/lianwold` | `opus55j-lianwold` | `specs/opus55j-lianwold` |
 | `dtcm/liminal_dtm_ii` | `opus5-liminal-dtm-ii` | `specs/archive/opus5-liminal-dtm-ii` |
@@ -254,6 +257,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/scarrow_delph` | `opus5-scarrow-delph` | `specs/archive/opus5-scarrow-delph` |
 | `dtcm/scoriafell` | `opus5-scoriafell` | `specs/archive/opus5-scoriafell` |
 | `dtcm/siderite_bowl` | `opus5-siderite-bowl` | `specs/archive/opus5-siderite-bowl` |
+| `dtcm/simoom` | `outlook-simoom` | `specs/outlook-simoom` |
 | `dtcm/slakefell` | `opus5b-slakefell` | `specs/opus5b-slakefell` |
 | `dtcm/slakemoss` | `opus5-slakemoss` | `specs/opus5-slakemoss` |
 | `dtcm/slipway` | `opus5-slipway` | `specs/opus5-slipway` |

@@ -1,0 +1,529 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "killHeight": 20,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 26.5,
+    "y": 43,
+    "z": 88.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       13,
+       81
+      ],
+      [
+       38,
+       81
+      ],
+      [
+       38,
+       95
+      ],
+      [
+       13,
+       95
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        19,
+        84
+       ],
+       [
+        33,
+        94
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "monuments": [
+     [
+      2,
+      8
+     ],
+     [
+      12,
+      8
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": 14.5,
+     "y": 43,
+     "z": 84.5
+    }
+   ]
+  },
+  {
+   "id": "spawn-blue",
+   "team": "blue",
+   "point": {
+    "x": -26.5,
+    "y": 43,
+    "z": -88.5
+   },
+   "yaw": 0,
+   "protection": [
+    {
+     "points": [
+      [
+       -13,
+       -81
+      ],
+      [
+       -38,
+       -81
+      ],
+      [
+       -38,
+       -95
+      ],
+      [
+       -13,
+       -95
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -34,
+        -95
+       ],
+       [
+        -20,
+        -85
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "monuments": [
+     [
+      12,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "iron": [
+    {
+     "x": -14.5,
+     "y": 43,
+     "z": -84.5
+    }
+   ]
+  }
+ ],
+ "wools": [
+  {
+   "id": "wool-red-red",
+   "owner": "red",
+   "color": "red",
+   "protection": [
+    {
+     "points": [
+      [
+       -39,
+       94
+      ],
+      [
+       -26,
+       94
+      ],
+      [
+       -26,
+       107
+      ],
+      [
+       -39,
+       107
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -32.5,
+    "y": 39,
+    "z": 101.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -38,
+        95
+       ],
+       [
+        -28,
+        105
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      2,
+      9
+     ],
+     [
+      8,
+      9
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ]
+  },
+  {
+   "id": "wool-red-orange",
+   "owner": "red",
+   "color": "orange",
+   "protection": [
+    {
+     "points": [
+      [
+       74,
+       43
+      ],
+      [
+       87,
+       43
+      ],
+      [
+       87,
+       56
+      ],
+      [
+       74,
+       56
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 81.5,
+    "y": 39,
+    "z": 49.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        75,
+        44
+       ],
+       [
+        85,
+        54
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      8
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "west"
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-blue",
+   "owner": "blue",
+   "color": "blue",
+   "protection": [
+    {
+     "points": [
+      [
+       39,
+       -94
+      ],
+      [
+       26,
+       -94
+      ],
+      [
+       26,
+       -107
+      ],
+      [
+       39,
+       -107
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 32.5,
+    "y": 39,
+    "z": -101.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        27,
+        -106
+       ],
+       [
+        37,
+        -96
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      8,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-light_blue",
+   "owner": "blue",
+   "color": "light_blue",
+   "protection": [
+    {
+     "points": [
+      [
+       -74,
+       -43
+      ],
+      [
+       -87,
+       -43
+      ],
+      [
+       -87,
+       -56
+      ],
+      [
+       -74,
+       -56
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -81.5,
+    "y": 39,
+    "z": -49.5
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -86,
+        -55
+       ],
+       [
+        -76,
+        -45
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ]
+  }
+ ],
+ "build": {
+  "maxHeight": 64,
+  "areas": [
+   {
+    "points": [
+     [
+      -28,
+      -17
+     ],
+     [
+      28,
+      -17
+     ],
+     [
+      28,
+      17
+     ],
+     [
+      -28,
+      17
+     ]
+    ]
+   }
+  ]
+ },
+ "structures": {
+  "walls": [
+   {
+    "points": [
+     [
+      -40,
+      82
+     ],
+     [
+      -25,
+      82
+     ]
+    ],
+    "topY": 41
+   },
+   {
+    "points": [
+     [
+      62,
+      42
+     ],
+     [
+      62,
+      57
+     ]
+    ],
+    "topY": 41
+   }
+  ],
+  "chests": [
+   {
+    "x": -37,
+    "z": 80,
+    "facing": "north"
+   },
+   {
+    "x": -29,
+    "z": 80,
+    "facing": "north"
+   },
+   {
+    "x": 60,
+    "z": 45,
+    "facing": "west"
+   },
+   {
+    "x": 60,
+    "z": 53,
+    "facing": "west"
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 62,
+   "y": 55,
+   "z": 0
+  },
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 60,
+     "y": 56,
+     "z": -4
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 60,
+     "y": 56,
+     "z": 4
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "gamemodes": [
+  "ctw"
+ ]
+}

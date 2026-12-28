@@ -259,6 +259,11 @@ paint = [
     road("east-moor", 2.5, (13, -93), (20, -93), (43, -80), (47, -73), (47, -60), (47, -44), (47, -28), (40, -16)),
     road("west-street", 2, (0, -102), (0, -92), (-12, -92), *along(-86, -13, (-86, -24), (-60, -24), (-50, -21), (-34, -22), (-13, -22))),
     road("east-street", 2, (0, -92), (12, -92), *along(-90, -13, (-90, 24), (-60, 24), (-50, 20), (-13, 20))),
+    # plants: dead bushes in the mire, dry grass over the land
+    *[{"id": name, "material": material, "outline": MIRE, "masks": [{"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "blocks": ["dirt", "coarse dirt", "clay"], "side": "below"}, {"kind": "noise", "scale": 4, "from": start}, {"kind": "cell", "to": share}]}
+      for name, material, start, share in (("mire-scrub", solid(32), .5, .2),)],
+    *[{"id": name, "material": material, "outline": {"type": "polygon", "vertices": LAND}, "masks": [{"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "blocks": ["grass block"], "side": "below"}, {"kind": "noise", "scale": 10, "from": start}, {"kind": "cell", "to": share}]}
+      for name, material, start, share in (("grass", solid(31, 1), .45, .3),)],
 ]
 
 # ---------------------------------------------------------------- what stands on it
@@ -310,19 +315,16 @@ for n, (style, x, z) in enumerate((("acacia", -60, -80), ("wide-acacia", -59, -4
 for n, (style, x, z) in enumerate((("acacia", -47, -139), ("olive", -36, -127), ("acacia", 41, -139), ("olive", 29, -132), ("olive", 53, -129), ("olive", -52, -125),
                                    ("olive", 34, -151), ("olive", -37, -154))):
     props.append(recipe(f"high-{n}", x, z, style, turn=90 * (n % 4)))
-props += [recipe("rope-bridge", -11, -150, height={"at": 76}), recipe("camp", -27, -124, turn=90), recipe("bones", 12, -146, turn=90, height={"at": 41}),
-          *[recipe(f"cave-lamp-{n}", x, z, "ember", height={"at": y + 1}) for n, (x, z, y) in enumerate(
+props += [recipe("rope-bridge", -11, -150, height={"at": 76}), recipe("camp", -27, -124, turn=90), recipe("bones", 12, -146, turn=90, height={"at": 40}),
+          *[recipe(f"cave-lamp-{n}", x, z, "ember", height={"at": y}) for n, (x, z, y) in enumerate(
               ((5, -152, 40), (22, -148, 40), (24, -151, 40), (-37, -146, 54), (-22, -149, 55), (-8, -149, 39), (-31, -137, 39)))],
-          recipe("hoard", 11, -153, "crates", height={"at": 41}), recipe("lookout", 14, -153)]
+          recipe("hoard", 11, -153, "crates", height={"at": 40}), recipe("lookout", 14, -153)]
 for n, (z, away) in enumerate(((-68, 34), (-20, -35))):
     props.append(recipe(f"olive-{n}", *at(z, away), "olive", turn=90 * (n % 4)))
 for n, (x, z) in enumerate(((-57, -98), (50, -98), (-46, -101), (57, -70))):
     props.append({"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
 props += [recipe("willow-0", 29, -104, "willow"), recipe("willow-1", 46, -110, "willow", turn=90), recipe("willow-2", 41, -119, "willow-low", turn=180),
-          recipe("boardwalk", 35, -119, height={"at": 35}),
-          {"id": "mire-cover", "kind": "flora", "outline": MIRE, "spec": {"coverage": .3, "scale": 4, "fernShare": 0, "flowerShare": 0, "deadBushShare": .7, "mushroomShare": .8, "lilyShare": .3}}]
-props.append({"id": "grass", "kind": "flora", "outline": {"type": "polygon", "vertices": LAND},
-              "spec": {"coverage": 0.16, "scale": 10, "fernShare": 0.02, "flowerShare": 0.05}})
+          recipe("boardwalk", 35, -119, height={"at": 35})]
 
 # goods lean on the houses, fences stand on the edge of a way, a stall is served from it
 CLOSE = [thing["id"] for thing in (*HOUSES, *GOODS, *FENCES)] + ["crane", "stall-red", "stall-3", "stall-blue"]
