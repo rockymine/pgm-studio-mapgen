@@ -821,6 +821,422 @@
     ],
     "radius": 2.5
    }
+  },
+  {
+   "id": "grass-flowers",
+   "material": {
+    "kind": "cell",
+    "seed": 88,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 37,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 1
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 8
+     }
+    ]
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -30,
+      -88
+     ],
+     [
+      -16,
+      -95
+     ],
+     [
+      4,
+      -97
+     ],
+     [
+      20,
+      -94
+     ],
+     [
+      35,
+      -84
+     ],
+     [
+      42,
+      -70
+     ],
+     [
+      43,
+      -54
+     ],
+     [
+      47,
+      -38
+     ],
+     [
+      38,
+      -22
+     ],
+     [
+      22,
+      -15
+     ],
+     [
+      6,
+      -13
+     ],
+     [
+      -8,
+      -16
+     ],
+     [
+      -24,
+      -14
+     ],
+     [
+      -39,
+      -23
+     ],
+     [
+      -45,
+      -40
+     ],
+     [
+      -43,
+      -56
+     ],
+     [
+      -41,
+      -74
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "noise",
+     "seed": 33,
+     "scale": 18,
+     "octaves": 2,
+     "from": 0.94
+    },
+    {
+     "kind": "cell",
+     "seed": 44,
+     "to": 0.7
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.1476
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "house",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "grass-ferns",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 2
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -30,
+      -88
+     ],
+     [
+      -16,
+      -95
+     ],
+     [
+      4,
+      -97
+     ],
+     [
+      20,
+      -94
+     ],
+     [
+      35,
+      -84
+     ],
+     [
+      42,
+      -70
+     ],
+     [
+      43,
+      -54
+     ],
+     [
+      47,
+      -38
+     ],
+     [
+      38,
+      -22
+     ],
+     [
+      22,
+      -15
+     ],
+     [
+      6,
+      -13
+     ],
+     [
+      -8,
+      -16
+     ],
+     [
+      -24,
+      -14
+     ],
+     [
+      -39,
+      -23
+     ],
+     [
+      -45,
+      -40
+     ],
+     [
+      -43,
+      -56
+     ],
+     [
+      -41,
+      -74
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 21,
+     "to": 0.1
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.1476
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "house",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "grass-grass",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 1
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -30,
+      -88
+     ],
+     [
+      -16,
+      -95
+     ],
+     [
+      4,
+      -97
+     ],
+     [
+      20,
+      -94
+     ],
+     [
+      35,
+      -84
+     ],
+     [
+      42,
+      -70
+     ],
+     [
+      43,
+      -54
+     ],
+     [
+      47,
+      -38
+     ],
+     [
+      38,
+      -22
+     ],
+     [
+      22,
+      -15
+     ],
+     [
+      6,
+      -13
+     ],
+     [
+      -8,
+      -16
+     ],
+     [
+      -24,
+      -14
+     ],
+     [
+      -39,
+      -23
+     ],
+     [
+      -45,
+      -40
+     ],
+     [
+      -43,
+      -56
+     ],
+     [
+      -41,
+      -74
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.1476
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "house",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
   }
  ],
  "dressing": {
@@ -28010,89 +28426,6 @@
     "x": 18,
     "z": -84,
     "turn": 180
-   },
-   {
-    "id": "grass",
-    "kind": "flora",
-    "outline": {
-     "type": "polygon",
-     "vertices": [
-      [
-       -30,
-       -88
-      ],
-      [
-       -16,
-       -95
-      ],
-      [
-       4,
-       -97
-      ],
-      [
-       20,
-       -94
-      ],
-      [
-       35,
-       -84
-      ],
-      [
-       42,
-       -70
-      ],
-      [
-       43,
-       -54
-      ],
-      [
-       47,
-       -38
-      ],
-      [
-       38,
-       -22
-      ],
-      [
-       22,
-       -15
-      ],
-      [
-       6,
-       -13
-      ],
-      [
-       -8,
-       -16
-      ],
-      [
-       -24,
-       -14
-      ],
-      [
-       -39,
-       -23
-      ],
-      [
-       -45,
-       -40
-      ],
-      [
-       -43,
-       -56
-      ],
-      [
-       -41,
-       -74
-      ]
-     ]
-    },
-    "spec": {
-     "coverage": 0.15,
-     "scale": 9,
-     "fernShare": 0.1,
-     "flowerShare": 0.15
-    }
    }
   ],
   "placement": [

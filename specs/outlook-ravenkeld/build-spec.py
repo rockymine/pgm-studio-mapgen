@@ -18,6 +18,7 @@ import made  # noqa: E402
 import showcase  # noqa: E402
 from cave_rules import cave_rules  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
+from plant_rule import clear_of, drawn, plant  # noqa: E402
 
 SPAWN, FRONT, SHORE, MOOR = 24, 16, 18, 26      # the top course of the four flats
 
@@ -117,11 +118,11 @@ modifiers = [
     butte("crag-east", 45, round_of(52, -82, 11, 14, 0, seed=11), talus=6),
     butte("crag-shoulder", 33, round_of(48, -98, 9, 6, 20, seed=13)),
     {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 18, "octaves": 2, "rise": 3}], "mask": {"areas": [{"type": "board"}]}},
-    {"id": "cavern", "op": "tunnel", "brush": "boulder", "cover": 3, "undulation": 1, "seed": 4, "mask": {"areas": [
+    {"id": "cavern", "op": "tunnel", "brush": "boulder", "cover": 3, "seed": 4, "mask": {"areas": [
         line(5, (53, -73, 18), (52, -80, 18), (49, -88, 19))]}},
-    {"id": "low-way", "op": "tunnel", "brush": "boulder", "cover": 2, "undulation": 0, "seed": 5, "mask": {"areas": [
+    {"id": "low-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 5, "mask": {"areas": [
         line(2.5, (45, -44, 17), (49, -56, 17), (53, -72, 18))]}},
-    {"id": "high-way", "op": "tunnel", "brush": "boulder", "cover": 2, "undulation": 0, "seed": 8, "mask": {"areas": [
+    {"id": "high-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 8, "mask": {"areas": [
         line(2.5, (50, -85, 18), (44, -86, 19), (38, -84, 22), (32, -81, 25))]}},
 ]
 
@@ -171,17 +172,24 @@ props = [
     {"id": "roost", "kind": "recipe", "style": "roost", "x": 84, "z": 0, "height": {"at": 44}, "mirrors": False},                # where those who watch stand
     {"id": "tarn-water", "kind": "fluid", "fluid": "water", "shape": "basin", "level": 17,
      "outline": {"type": "ellipse", "center_x": -49, "center_z": -87, "radius": 17, "radius_z": 15}},
-    *[{"id": name, "kind": "house", "style": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
+    *[{"id": name, "kind": "house", "style": "farm", "paint": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
       for name, (a, b, front) in HOUSES.items()],
 ]
 for n, (x, z) in enumerate(((-30, -86), (-46, -70), (-56, -62), (-30, -112), (30, -108), (24, -118), (40, -40), (-44, -46), (-36, -36), (42, -116), (-16, -122))):
     props.append({"id": f"spruce-{n}", "kind": "recipe", "style": "spruce", "x": x, "z": z, "turn": 90 * (n % 4)})
 for n, (x, z) in enumerate(((22, -44), (48, -42), (-32, -80), (-54, -72), (36, -34))):
     props.append({"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
-props.append({"id": "grass", "kind": "flora", "outline": {"type": "polygon", "vertices": LAND},
-              "spec": {"coverage": 0.14, "scale": 10, "fernShare": 0.4, "flowerShare": 0.08}})
 
 # ---------------------------------------------------------------- how it is played
+
+FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
+COVER = {"type": "polygon", "vertices": LAND}
+OPEN = [drawn(17, .13776), clear_of("tree"), clear_of("house"), clear_of("boulder"), clear_of("path", "below", 1)]
+paint += [
+    plant("grass-flowers", FLOWERS, COVER, drawn(33, .0009), *OPEN),
+    plant("grass-ferns", solid(31, 2), COVER, drawn(21, .4), *OPEN),
+    plant("grass-grass", solid(31, 1), COVER, *OPEN),
+]
 
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
@@ -199,8 +207,8 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "fell", "biome": {"kind": "solid", "id": 3}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props},
-    "roomStyles": {"spawn": {"library": "spruce-roofed-white-clay-cottage"}, "wool": None},
+    "dressing": {"styles": styles, "paints": {"farm": {"library": "spruce-roofed-white-clay-cottage"}}, "props": props},
+    "roomStyles": {"spawn": {"style": {"library": "spruce-roofed-white-clay-cottage"}, "paint": {"library": "spruce-roofed-white-clay-cottage"}}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement), ("places", places), ("takeover", takeover)):

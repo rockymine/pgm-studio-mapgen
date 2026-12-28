@@ -17,6 +17,7 @@ import made  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 from cave_rules import cave_rules  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
+from plant_rule import AIR_ABOVE, clear_of, drawn, plant  # noqa: E402
 
 PLAZA, TERRACE, PIT = 15, 20, 11                                                        # top courses
 SPAWN, COURT, GLADE, CRAG = (0, 72), (-27, 54), (28, 50), (57, 47)
@@ -209,7 +210,6 @@ props = [
     recipe("stall-red", -13, 35, turn=180), recipe("stall-orange", 13, 35, turn=180),
     *many("giant-a", (-47, 38), (31, 77)), *many("giant-b", (46, 62), (-40, 76)), *many("giant-c", (58, 74)),
     *many("palm-a", (42, 38)), *many("palm-b", (-62, 71),), *many("palm-c", (17, 57), (-19, 74)),
-    {"id": "undergrowth", "kind": "flora", "outline": rect(-86, -86, 86, 86), "spec": {"coverage": .22, "scale": 8, "fernShare": .45, "flowerShare": .12, "tallShare": .1, "mushroomShare": 0}},
 ]
 placement = [{"id": line_, "for": [thing["id"] for thing in props if thing["kind"] == "recipe"], "masks": []} for line_ in ("prop back from house", "prop back from road", "prop off drawn object")]
 
@@ -235,6 +235,18 @@ SPAWNERS = [
     *everywhere("crag-apple", 57, 32, 53, pad="gold block", delay="45s", maxEntities=1, drops=[{"material": "golden apple", "amount": 1}]),
 ]
 TEAMS = [("red", "Red"), ("blue", "Blue"), ("green", "Green"), ("yellow", "Yellow")]
+FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
+UNDERGROWTH = rect(-86, -86, 86, 86)
+OPEN = [drawn(17, .21648), clear_of("tree"), clear_of("path", "below", 1)]
+TALL = [drawn(61, .1), *OPEN[:1], AIR_ABOVE, clear_of("goal", "across", 4), *OPEN[1:]]
+paint += [
+    plant("undergrowth-large-ferns", solid(175, 3), UNDERGROWTH, TALL[0], drawn(62, .45), *TALL[1:]),
+    plant("undergrowth-tall-grass", solid(175, 2), UNDERGROWTH, *TALL),
+    plant("undergrowth-flowers", FLOWERS, UNDERGROWTH, drawn(33, .00302), *OPEN),
+    plant("undergrowth-ferns", solid(31, 2), UNDERGROWTH, drawn(21, .45), *OPEN),
+    plant("undergrowth-grass", solid(31, 1), UNDERGROWTH, *OPEN),
+]
+
 intent = {
     "symmetry": {"mode": "rot_90", "centerX": 0, "centerZ": 0},
     "teams": [{"id": name, "name": label, "color": name} for name, label in TEAMS], "maxPlayers": 10,

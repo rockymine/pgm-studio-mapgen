@@ -1641,6 +1641,343 @@
      ]
     ]
    }
+  },
+  {
+   "id": "undergrowth-large-ferns",
+   "material": {
+    "kind": "solid",
+    "id": 175,
+    "data": 3
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -86,
+    "min_z": -86,
+    "max_x": 86,
+    "max_z": 86
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 61,
+     "to": 0.1
+    },
+    {
+     "kind": "cell",
+     "seed": 62,
+     "to": 0.45
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.21648
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ],
+     "side": "above"
+    },
+    {
+     "kind": "blocks",
+     "of": "goal",
+     "side": "across",
+     "within": 4,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "undergrowth-tall-grass",
+   "material": {
+    "kind": "solid",
+    "id": 175,
+    "data": 2
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -86,
+    "min_z": -86,
+    "max_x": 86,
+    "max_z": 86
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 61,
+     "to": 0.1
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.21648
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ],
+     "side": "above"
+    },
+    {
+     "kind": "blocks",
+     "of": "goal",
+     "side": "across",
+     "within": 4,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "undergrowth-flowers",
+   "material": {
+    "kind": "cell",
+    "seed": 88,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 37,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 1
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 8
+     }
+    ]
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -86,
+    "min_z": -86,
+    "max_x": 86,
+    "max_z": 86
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 33,
+     "to": 0.00302
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.21648
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "undergrowth-ferns",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 2
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -86,
+    "min_z": -86,
+    "max_x": 86,
+    "max_z": 86
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 21,
+     "to": 0.45
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.21648
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "undergrowth-grass",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 1
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -86,
+    "min_z": -86,
+    "max_x": 86,
+    "max_z": 86
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.21648
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
   }
  ],
  "dressing": {
@@ -135701,25 +136038,6 @@
     "x": -19,
     "z": 74,
     "turn": 90
-   },
-   {
-    "id": "undergrowth",
-    "kind": "flora",
-    "outline": {
-     "type": "rectangle",
-     "min_x": -86,
-     "min_z": -86,
-     "max_x": 86,
-     "max_z": 86
-    },
-    "spec": {
-     "coverage": 0.22,
-     "scale": 8,
-     "fernShare": 0.45,
-     "flowerShare": 0.12,
-     "tallShare": 0.1,
-     "mushroomShare": 0
-    }
    }
   ],
   "placement": [

@@ -1049,7 +1049,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 3,
-   "undulation": 1,
    "seed": 4,
    "mask": {
     "areas": [
@@ -1082,7 +1081,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "undulation": 0,
    "seed": 5,
    "mask": {
     "areas": [
@@ -1115,7 +1113,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "undulation": 0,
    "seed": 8,
    "mask": {
     "areas": [
@@ -1682,6 +1679,484 @@
    "outline": {
     "of": "moor-road"
    }
+  },
+  {
+   "id": "grass-flowers",
+   "material": {
+    "kind": "cell",
+    "seed": 88,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 37,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 1
+     },
+     {
+      "kind": "solid",
+      "id": 38,
+      "data": 8
+     }
+    ]
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -42,
+      -129
+     ],
+     [
+      -22,
+      -134
+     ],
+     [
+      0,
+      -136
+     ],
+     [
+      20,
+      -134
+     ],
+     [
+      40,
+      -128
+     ],
+     [
+      54,
+      -112
+     ],
+     [
+      64,
+      -98
+     ],
+     [
+      64,
+      -78
+     ],
+     [
+      67,
+      -58
+     ],
+     [
+      58,
+      -48
+     ],
+     [
+      54,
+      -39
+     ],
+     [
+      38,
+      -28
+     ],
+     [
+      20,
+      -20
+     ],
+     [
+      2,
+      -18
+     ],
+     [
+      -18,
+      -20
+     ],
+     [
+      -36,
+      -27
+     ],
+     [
+      -54,
+      -38
+     ],
+     [
+      -64,
+      -56
+     ],
+     [
+      -63,
+      -76
+     ],
+     [
+      -66,
+      -96
+     ],
+     [
+      -56,
+      -114
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 33,
+     "to": 0.0009
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.13776
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "house",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "boulder",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "grass-ferns",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 2
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -42,
+      -129
+     ],
+     [
+      -22,
+      -134
+     ],
+     [
+      0,
+      -136
+     ],
+     [
+      20,
+      -134
+     ],
+     [
+      40,
+      -128
+     ],
+     [
+      54,
+      -112
+     ],
+     [
+      64,
+      -98
+     ],
+     [
+      64,
+      -78
+     ],
+     [
+      67,
+      -58
+     ],
+     [
+      58,
+      -48
+     ],
+     [
+      54,
+      -39
+     ],
+     [
+      38,
+      -28
+     ],
+     [
+      20,
+      -20
+     ],
+     [
+      2,
+      -18
+     ],
+     [
+      -18,
+      -20
+     ],
+     [
+      -36,
+      -27
+     ],
+     [
+      -54,
+      -38
+     ],
+     [
+      -64,
+      -56
+     ],
+     [
+      -63,
+      -76
+     ],
+     [
+      -66,
+      -96
+     ],
+     [
+      -56,
+      -114
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 21,
+     "to": 0.4
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.13776
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "house",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "boulder",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
+  },
+  {
+   "id": "grass-grass",
+   "material": {
+    "kind": "solid",
+    "id": 31,
+    "data": 1
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -42,
+      -129
+     ],
+     [
+      -22,
+      -134
+     ],
+     [
+      0,
+      -136
+     ],
+     [
+      20,
+      -134
+     ],
+     [
+      40,
+      -128
+     ],
+     [
+      54,
+      -112
+     ],
+     [
+      64,
+      -98
+     ],
+     [
+      64,
+      -78
+     ],
+     [
+      67,
+      -58
+     ],
+     [
+      58,
+      -48
+     ],
+     [
+      54,
+      -39
+     ],
+     [
+      38,
+      -28
+     ],
+     [
+      20,
+      -20
+     ],
+     [
+      2,
+      -18
+     ],
+     [
+      -18,
+      -20
+     ],
+     [
+      -36,
+      -27
+     ],
+     [
+      -54,
+      -38
+     ],
+     [
+      -64,
+      -56
+     ],
+     [
+      -63,
+      -76
+     ],
+     [
+      -66,
+      -96
+     ],
+     [
+      -56,
+      -114
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "dirt",
+      "coarse dirt",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 17,
+     "to": 0.13776
+    },
+    {
+     "kind": "blocks",
+     "of": "tree",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "house",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "boulder",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "within": 1,
+     "not": true
+    }
+   ]
   }
  ],
  "dressing": {
@@ -25247,105 +25722,6 @@
     "x": 36,
     "z": -34,
     "turn": 0
-   },
-   {
-    "id": "grass",
-    "kind": "flora",
-    "outline": {
-     "type": "polygon",
-     "vertices": [
-      [
-       -42,
-       -129
-      ],
-      [
-       -22,
-       -134
-      ],
-      [
-       0,
-       -136
-      ],
-      [
-       20,
-       -134
-      ],
-      [
-       40,
-       -128
-      ],
-      [
-       54,
-       -112
-      ],
-      [
-       64,
-       -98
-      ],
-      [
-       64,
-       -78
-      ],
-      [
-       67,
-       -58
-      ],
-      [
-       58,
-       -48
-      ],
-      [
-       54,
-       -39
-      ],
-      [
-       38,
-       -28
-      ],
-      [
-       20,
-       -20
-      ],
-      [
-       2,
-       -18
-      ],
-      [
-       -18,
-       -20
-      ],
-      [
-       -36,
-       -27
-      ],
-      [
-       -54,
-       -38
-      ],
-      [
-       -64,
-       -56
-      ],
-      [
-       -63,
-       -76
-      ],
-      [
-       -66,
-       -96
-      ],
-      [
-       -56,
-       -114
-      ]
-     ]
-    },
-    "spec": {
-     "coverage": 0.14,
-     "scale": 10,
-     "fernShare": 0.4,
-     "flowerShare": 0.08
-    }
    }
   ],
   "paints": {
