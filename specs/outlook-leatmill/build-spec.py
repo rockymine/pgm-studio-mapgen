@@ -206,7 +206,7 @@ props = [
     {"id": "leat", "kind": "fluid", "fluid": "water", "shape": "channel", "depth": 2, "level": GROUND - 2, "outline": line(LEAT, 2)},
     {"id": "pond", "kind": "fluid", "fluid": "water", "shape": "pool", "depth": 3, "level": GROUND - 2, "shallows": 3, "outline": POND},
     {"id": "bridge", "kind": "recipe", "style": "bridge", "x": BRIDGE_X, "z": LEAT_Z, "height": {"at": GROUND - 1}},
-    *[{"id": name, "kind": "house", "style": "house", "front": front, "wings": [{"corners": [list(c) for c in house]}]}
+    *[{"id": name, "kind": "house", "style": "house", "paint": "house", "front": front, "wings": [{"corners": [list(c) for c in house]}]}
       for name, (house, front) in HOUSES.items()],
 ]
 for number, pair in enumerate(along(ROAD, 20, 9, start=60)):
@@ -224,12 +224,12 @@ layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
     "groups": [{"id": "side", "name": "One side", "mirrors": True, "shapeIds": ["land"]}]}}]}
 
 FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
-MEADOW = {"type": "polygon", "vertices": LAND}
+COVER = {"type": "polygon", "vertices": LAND}
 OPEN = [drawn(17, .1476), clear_of("tree"), clear_of("house"), clear_of("path", "below", 1)]
 paint += [
-    plant("grass-flowers", FLOWERS, MEADOW, {"kind": "noise", "seed": 33, "scale": 18, "octaves": 2, "from": .94}, drawn(44, .7), *OPEN),
-    plant("grass-ferns", solid(31, 2), MEADOW, drawn(21, .1), *OPEN),
-    plant("grass-grass", solid(31, 1), MEADOW, *OPEN),
+    plant("grass-flowers", FLOWERS, COVER, {"kind": "noise", "seed": 33, "scale": 18, "octaves": 2, "from": .94}, drawn(44, .7), *OPEN),
+    plant("grass-ferns", solid(31, 2), COVER, drawn(21, .1), *OPEN),
+    plant("grass-grass", solid(31, 1), COVER, *OPEN),
 ]
 
 intent = {
@@ -249,8 +249,8 @@ placement = [{"id": "courts stay open", "for": ["tree", "boulder", "object", "ch
               "masks": [{"kind": "blocks", "of": f"court-{side.lower()}", "not": True} for side in MONUMENTS]}]
 refinement = {
     "themes": {"meadow": MEADOW}, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1},
-    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "props": props, "placement": placement},
-    "roomStyles": {"spawn": {"library": "brick-roofed-spruce-house"}, "wool": None},
+    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "paints": {"house": {"library": "brick-roofed-spruce-house"}}, "props": props, "placement": placement},
+    "roomStyles": {"spawn": {"style": {"library": "brick-roofed-spruce-house"}, "paint": {"library": "brick-roofed-spruce-house"}}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

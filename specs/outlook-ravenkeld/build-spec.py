@@ -172,7 +172,7 @@ props = [
     {"id": "roost", "kind": "recipe", "style": "roost", "x": 84, "z": 0, "height": {"at": 44}, "mirrors": False},                # where those who watch stand
     {"id": "tarn-water", "kind": "fluid", "fluid": "water", "shape": "basin", "level": 17,
      "outline": {"type": "ellipse", "center_x": -49, "center_z": -87, "radius": 17, "radius_z": 15}},
-    *[{"id": name, "kind": "house", "style": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
+    *[{"id": name, "kind": "house", "style": "farm", "paint": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
       for name, (a, b, front) in HOUSES.items()],
 ]
 for n, (x, z) in enumerate(((-30, -86), (-46, -70), (-56, -62), (-30, -112), (30, -108), (24, -118), (40, -40), (-44, -46), (-36, -36), (42, -116), (-16, -122))):
@@ -183,12 +183,12 @@ for n, (x, z) in enumerate(((22, -44), (48, -42), (-32, -80), (-54, -72), (36, -
 # ---------------------------------------------------------------- how it is played
 
 FLOWERS = {"kind": "cell", "seed": 88, "cellSize": 1, "jitter": 0, "warp": 0, "palette": [solid(38), solid(37), solid(38, 1), solid(38, 8)]}
-MEADOW = {"type": "polygon", "vertices": LAND}
+COVER = {"type": "polygon", "vertices": LAND}
 OPEN = [drawn(17, .13776), clear_of("tree"), clear_of("house"), clear_of("boulder"), clear_of("path", "below", 1)]
 paint += [
-    plant("grass-flowers", FLOWERS, MEADOW, drawn(33, .0009), *OPEN),
-    plant("grass-ferns", solid(31, 2), MEADOW, drawn(21, .4), *OPEN),
-    plant("grass-grass", solid(31, 1), MEADOW, *OPEN),
+    plant("grass-flowers", FLOWERS, COVER, drawn(33, .0009), *OPEN),
+    plant("grass-ferns", solid(31, 2), COVER, drawn(21, .4), *OPEN),
+    plant("grass-grass", solid(31, 1), COVER, *OPEN),
 ]
 
 intent = {
@@ -207,8 +207,8 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "fell", "biome": {"kind": "solid", "id": 3}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props},
-    "roomStyles": {"spawn": {"library": "spruce-roofed-white-clay-cottage"}, "wool": None},
+    "dressing": {"styles": styles, "paints": {"farm": {"library": "spruce-roofed-white-clay-cottage"}}, "props": props},
+    "roomStyles": {"spawn": {"style": {"library": "spruce-roofed-white-clay-cottage"}, "paint": {"library": "spruce-roofed-white-clay-cottage"}}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement), ("places", places), ("takeover", takeover)):
