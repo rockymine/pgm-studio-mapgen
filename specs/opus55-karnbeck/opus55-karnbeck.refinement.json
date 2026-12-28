@@ -2736,7 +2736,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "brick-roofed-stone-and-spruce-house"
+   "style": {
+    "library": "brick-roofed-stone-and-spruce-house"
+   },
+   "paint": {
+    "library": "brick-roofed-stone-and-spruce-house"
+   }
   }
  },
  "dressing": {
@@ -3154,7 +3159,8 @@
      }
     ],
     "front": "west",
-    "style": "timbered"
+    "style": "timbered",
+    "paint": "timbered"
    },
    {
     "kind": "house",
@@ -3175,7 +3181,8 @@
      }
     ],
     "front": "east",
-    "style": "timbered"
+    "style": "timbered",
+    "paint": "timbered"
    },
    {
     "kind": "house",
@@ -3199,7 +3206,8 @@
      }
     ],
     "front": "east",
-    "style": "timbered"
+    "style": "timbered",
+    "paint": "timbered"
    },
    {
     "kind": "house",
@@ -3220,7 +3228,8 @@
      }
     ],
     "front": "north",
-    "style": "timbered"
+    "style": "timbered",
+    "paint": "timbered"
    },
    {
     "kind": "recipe",
@@ -18543,53 +18552,7 @@
    },
    "timbered": {
     "library": "talltimber-cottage",
-    "kind": "house",
-    "shell": {
-     "wall": {
-      "stack": {
-       "bands": [
-        {
-         "material": {
-          "kind": "laidLog",
-          "id": 162,
-          "data": 1
-         },
-         "thickness": 1
-        },
-        {
-         "material": {
-          "kind": "solid",
-          "id": 159,
-          "data": 0
-         },
-         "thickness": 4
-        }
-       ]
-      }
-     },
-     "post": {
-      "kind": "solid",
-      "id": 162,
-      "data": 1
-     },
-     "roof": {
-      "body": {
-       "kind": "solid",
-       "id": 45,
-       "data": 0
-      },
-      "verge": {
-       "kind": "solid",
-       "id": 5,
-       "data": 5
-      },
-      "gable": {
-       "kind": "solid",
-       "id": 159,
-       "data": 0
-      }
-     }
-    }
+    "kind": "house"
    },
    "rock": {
     "kind": "boulder",
@@ -18617,6 +18580,11 @@
       }
      ]
     }
+   }
+  },
+  "paints": {
+   "timbered": {
+    "library": "talltimber-cottage"
    }
   }
  },

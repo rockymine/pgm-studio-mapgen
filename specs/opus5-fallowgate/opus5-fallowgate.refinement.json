@@ -588,7 +588,12 @@
  ],
  "roomStyles": {
   "spawn": {
-   "library": "hw-minehouse"
+   "style": {
+    "library": "hw-minehouse"
+   },
+   "paint": {
+    "library": "hw-minehouse"
+   }
   }
  },
  "dressing": {

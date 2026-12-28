@@ -1723,7 +1723,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "andesite-gabled-house"
+   "style": {
+    "library": "andesite-gabled-house"
+   },
+   "paint": {
+    "library": "andesite-gabled-house"
+   }
   }
  },
  "dressing": {
@@ -2108,7 +2113,8 @@
      }
     ],
     "front": "north",
-    "style": "stilt"
+    "style": "stilt",
+    "paint": "stilt"
    },
    {
     "kind": "house",
@@ -2132,7 +2138,8 @@
      }
     ],
     "front": "north",
-    "style": "stilt"
+    "style": "stilt",
+    "paint": "stilt"
    },
    {
     "kind": "house",
@@ -2156,7 +2163,8 @@
      }
     ],
     "front": "south",
-    "style": "stilt"
+    "style": "stilt",
+    "paint": "stilt"
    },
    {
     "kind": "house",
@@ -2177,7 +2185,8 @@
      }
     ],
     "front": "south",
-    "style": "stilt"
+    "style": "stilt",
+    "paint": "stilt"
    },
    {
     "kind": "house",
@@ -2198,7 +2207,8 @@
      }
     ],
     "front": "east",
-    "style": "stilt"
+    "style": "stilt",
+    "paint": "stilt"
    },
    {
     "kind": "recipe",
@@ -14127,35 +14137,73 @@
     ]
    },
    "stilt": {
-    "library": "oak-stilt-house",
     "kind": "house",
     "shell": {
      "foundation": {
-      "plate": {
-       "stack": {
-        "bands": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 0,
-           "data": 0
-          },
-          "thickness": 1
-         }
-        ],
-        "ending": "repeat"
+      "footing": false,
+      "depth": 0
+     },
+     "storeys": [
+      {
+       "clear": 5,
+       "open": {
+        "from": 1,
+        "to": 5
        },
-       "extent": 1
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "none",
+        "sill": 2,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
       },
-      "surface": {
-       "field": null,
-       "border": null,
-       "borderWidth": 1,
-       "inlay": null,
-       "inlayInset": 2,
-       "isPlain": true
+      {
+       "clear": 4,
+       "posts": true,
+       "bays": 0,
+       "head": false,
+       "windows": {
+        "form": "stairLattice",
+        "sill": 2,
+        "width": 2,
+        "height": 2,
+        "spacing": 3
+       },
+       "border": 0,
+       "inlay": 0
+      }
+     ],
+     "roof": {
+      "form": "gable",
+      "pitch": 1,
+      "laid": "stairs",
+      "overhang": 1,
+      "ridgeCap": false,
+      "ridgeSlab": true,
+      "hole": false,
+      "gableWindows": {
+       "form": "open",
+       "sill": 2,
+       "width": 1,
+       "height": 1,
+       "spacing": 3
+      }
+     },
+     "beams": 1,
+     "doorway": {
+      "door": "air",
+      "head": {
+       "form": "none",
+       "fill": "upperSlab"
       },
-      "footing": null
+      "width": null,
+      "height": 3
      }
     }
    },
@@ -14186,6 +14234,65 @@
      ]
     }
    }
+  },
+  "paints": {
+   "stilt": [
+    {
+     "id": "wall",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall",
+        "window",
+        "verge"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 1
+     }
+    },
+    {
+     "id": "wall-2",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "wall"
+       ]
+      },
+      {
+       "kind": "height",
+       "from": 6,
+       "to": 6
+      }
+     ],
+     "material": {
+      "kind": "laidLog",
+      "id": 17,
+      "data": 0
+     }
+    },
+    {
+     "id": "gable",
+     "masks": [
+      {
+       "kind": "blocks",
+       "parts": [
+        "gable"
+       ]
+      }
+     ],
+     "material": {
+      "kind": "solid",
+      "id": 98,
+      "data": 0
+     }
+    }
+   ]
   }
  },
  "created": "2026-09-28",

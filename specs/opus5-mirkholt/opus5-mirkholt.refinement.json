@@ -1045,21 +1045,19 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "hb-spawn",
-   "foundation": {
-    "footing": null
+   "style": {
+    "library": "hb-spawn"
    },
-   "beams": {
-    "block": -1
+   "paint": {
+    "library": "hb-spawn"
    }
   },
   "wool": {
-   "library": "hb-cage",
-   "foundation": {
-    "footing": null
+   "style": {
+    "library": "hb-cage"
    },
-   "beams": {
-    "block": -1
+   "paint": {
+    "library": "hb-cage"
    }
   }
  },
@@ -20968,12 +20966,7 @@
    },
    "hut": {
     "library": "talltimber-cottage",
-    "kind": "house",
-    "shell": {
-     "foundation": {
-      "footing": null
-     }
-    }
+    "kind": "house"
    }
   },
   "props": [
@@ -21114,7 +21107,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "hut"
    },
    {
     "id": "stone-0",
@@ -21412,7 +21406,12 @@
      "tallShare": 0.05
     }
    }
-  ]
+  ],
+  "paints": {
+   "hut": {
+    "library": "talltimber-cottage"
+   }
+  }
  },
  "authors": [
   "Opus 5"

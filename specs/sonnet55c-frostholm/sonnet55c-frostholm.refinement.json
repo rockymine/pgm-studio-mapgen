@@ -225,7 +225,12 @@
  },
  "roomStyles": {
   "spawn": {
-   "library": "stone-brick-roofed-sandstone-house"
+   "style": {
+    "library": "stone-brick-roofed-sandstone-house"
+   },
+   "paint": {
+    "library": "stone-brick-roofed-sandstone-house"
+   }
   }
  },
  "biome": {
@@ -543,7 +548,8 @@
      }
     ],
     "front": "east",
-    "style": "cottage"
+    "style": "cottage",
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -564,7 +570,8 @@
      }
     ],
     "front": "south",
-    "style": "chalet"
+    "style": "chalet",
+    "paint": "chalet"
    },
    {
     "kind": "house",
@@ -585,7 +592,8 @@
      }
     ],
     "front": "east",
-    "style": "cottage"
+    "style": "cottage",
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -606,7 +614,8 @@
      }
     ],
     "front": "north",
-    "style": "barn"
+    "style": "barn",
+    "paint": "barn"
    },
    {
     "kind": "tree",
@@ -640,7 +649,18 @@
     "style": "spruce",
     "seed": 4
    }
-  ]
+  ],
+  "paints": {
+   "barn": {
+    "library": "stone-and-spruce-barn"
+   },
+   "cottage": {
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "chalet": {
+    "library": "spruce-mountain-chalet"
+   }
+  }
  },
  "paint": [
   {

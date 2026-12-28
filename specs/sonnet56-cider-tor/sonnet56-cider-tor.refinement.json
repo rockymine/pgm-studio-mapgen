@@ -243,7 +243,12 @@
  ],
  "roomStyles": {
   "spawn": {
-   "library": "spruce-roofed-stone-cottage"
+   "style": {
+    "library": "spruce-roofed-stone-cottage"
+   },
+   "paint": {
+    "library": "spruce-roofed-stone-cottage"
+   }
   }
  },
  "dressing": {
@@ -1026,7 +1031,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "barn"
    },
    {
     "kind": "house",
@@ -1046,7 +1052,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "cottage"
    },
    {
     "kind": "house",
@@ -1066,7 +1073,8 @@
        ]
       ]
      }
-    ]
+    ],
+    "paint": "thatch"
    },
    {
     "kind": "recipe",
@@ -1201,7 +1209,18 @@
      "at": 46
     }
    }
-  ]
+  ],
+  "paints": {
+   "barn": {
+    "library": "stone-and-spruce-barn"
+   },
+   "cottage": {
+    "library": "dark-oak-roofed-rubble-cottage"
+   },
+   "thatch": {
+    "library": "hay-roofed-stone-and-spruce-house"
+   }
+  }
  },
  "authors": [
   "Sonnet 5.6"
