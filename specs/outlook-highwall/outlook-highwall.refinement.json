@@ -1254,7 +1254,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 0,
    "mask": {
     "areas": [
@@ -1281,7 +1280,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 1,
    "mask": {
     "areas": [
@@ -1308,7 +1306,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 2,
    "mask": {
     "areas": [
@@ -1335,7 +1332,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 3,
    "mask": {
     "areas": [
@@ -1362,7 +1358,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 4,
    "mask": {
     "areas": [
@@ -1389,7 +1384,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 5,
    "mask": {
     "areas": [
@@ -1416,7 +1410,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 6,
    "mask": {
     "areas": [
@@ -1443,7 +1436,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 7,
    "mask": {
     "areas": [
@@ -1470,7 +1462,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 8,
    "mask": {
     "areas": [
@@ -1497,7 +1488,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 9,
    "mask": {
     "areas": [
@@ -1524,7 +1514,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 10,
    "mask": {
     "areas": [
@@ -1551,7 +1540,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 11,
    "mask": {
     "areas": [
@@ -1578,7 +1566,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 12,
    "mask": {
     "areas": [
@@ -1605,7 +1592,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 13,
    "mask": {
     "areas": [
@@ -1632,7 +1618,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 14,
    "mask": {
     "areas": [
@@ -1659,7 +1644,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 15,
    "mask": {
     "areas": [
@@ -1686,7 +1670,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 16,
    "mask": {
     "areas": [
@@ -1713,7 +1696,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 17,
    "mask": {
     "areas": [
@@ -1740,7 +1722,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 18,
    "mask": {
     "areas": [
@@ -1767,7 +1748,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 19,
    "mask": {
     "areas": [
@@ -1794,7 +1774,6 @@
    "cliff": 2,
    "talus": 2.5,
    "apron": 0.25,
-   "jag": 0.1,
    "seed": 20,
    "mask": {
     "areas": [
@@ -1821,7 +1800,6 @@
    "cliff": 1.5,
    "talus": 3,
    "apron": 0.3,
-   "jag": 0.1,
    "seed": 41,
    "mask": {
     "areas": [
