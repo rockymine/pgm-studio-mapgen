@@ -1270,6 +1270,14 @@ Its report is `reports/outlook-vesperhold.md`.
 |---|---|---|---|
 | `outlook-vesperhold` | ctw | Claude | an abbey on chalk over the sea, half turned, 100 by 240, on a board of the composer. The composer's hole is the shaft inside a cloister, its front line three terraces of vines, its two stones the piers of a fallen bridge. A wool each in the scriptorium and the press house, each with a wall across its lane. Church, refectory and rooms are furnished, and the grass is gold but for the green round the cloister. 87 props with their images, none declined. Complaints left: `front line share` and `piece on ground` from the composer, `wool spawn ratio` (1.24, at most 1.22) and `wool off crossing` (58, at least 59) |
 
+## Slagfall
+
+Its review is `review/outlook-slagfall.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-slagfall` | ctw | Claude | two teams, half turned, two wools each on the decks of an ironworks on stilts over deadly smoke, round a blast furnace and a ladle pit. |
+
 ## Rootfall
 
 Its report is `reports/outlook-rootfall.md`.
