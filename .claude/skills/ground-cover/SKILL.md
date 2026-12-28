@@ -14,7 +14,7 @@ layout. The rules are laid last, in the order of the list, after houses and tree
 - **Keep tall plants few and away from goals.** Two blocks of grass hide a player.
 - **Say on which ground each plant grows.** That mask keeps grass off paths, sand and roofs by itself.
 - **Snow is paint rules too.** The example `snow` of `GET /api/examples` lays it from a height up, deeper beside a step
-  and on roofs. State it after the plants, and give the map a cold biome with it.
+  and on roofs, and none under a deck. State it after the plants, and give the map a cold biome with it.
 
 ## State it
 
