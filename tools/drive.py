@@ -4,10 +4,10 @@ the way.
 
     tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--override]
                    [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
-    tools/drive.py --wrong <slug> [piece=<id>] [at=<x>,<z>] [verdict=<word>]
+    tools/drive.py --wrong <slug> [<word>=<value> ...]
 
 **`--wrong` asks what is wrong with a board the studio holds**, worst first, and stores nothing: about one piece, at one
-column, of one verdict, or all of it (`wrong`).
+column, of one verdict, brought in by one stage or step, or all of it (`wrong`).
 
 **A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
 the documents it writes are the ones driven, so a pass can never send the documents the previous pass left
@@ -538,8 +538,9 @@ def index(slug, out):
 
 
 def wrong(slug, words):
-    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece=<id>`, `at=<x>,<z>`,
-    `verdict=<word>`. It names every criterion the map fails and what the build said."""
+    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece`, `stage`, `from`, `to`,
+    `box`, `masks`, `at` or `verdict`, each as `<word>=<value>`. It names every criterion the map fails and what the
+    build said."""
     asked = urllib.parse.urlencode(dict(word.split("=", 1) for word in words))
     _, answer = call("GET", f"/map/{slug}/preflight?{asked}")
     report(answer)

@@ -26,6 +26,8 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 - Chamber: `floor`, `height`, `cover`. Its outline takes `"rough": {"cell": 5, "share": 0.15, "seed": 3}`; without it the
   wall is smooth. `cover` is how many blocks stay over the room, 3 when unstated. With 0 the room may open to the sky, and a
   rough edge can then leave single blocks loose.
+- **The `floor` of a chamber is its first open block.** A thing that stands on it states exactly that height, as
+  `"height": {"at": floor}`.
 - **A shaft into a chamber stands at the chamber's wall.** Its ladder needs rock behind it, so in the middle of a room it ends at
   the ceiling, and `ladder reached` says so. Ask `walk` from the floor to the top.
 - **A carved cave is bare.** Paint rules dress it, and one hill of clay or sand is kept as it is by stating none.
