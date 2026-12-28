@@ -1302,6 +1302,14 @@ Its report is `reports/outlook-interloper.md`.
 |---|---|---|---|
 | `outlook-interloper` | dtcm | Claude | a TNT map: two teams, half turned, a core and an emerald monument each, and chests of TNT and redstone for cannons. Each side is one long leaning asteroid with a heart of bedrock and a research station on its high end, whose dish sends a beam to a satellite. Stepping rocks lie between them, and a belt of smooth rocks, planets and a rocket all round. |
 
+## Spillmere
+
+Its review is `review/outlook-spillmere.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-spillmere` | dtm | Claude | a small board, two teams, half turned, a monument each. Two banks with a pond, a cottage and a mill, joined by one arched bridge, and a weir that falls into the void. |
+
 ## Electric Sheep
 
 One board that asks what the studio does with a goal that is an object. Its report is `reports/outlook-electric-sheep.md`.
