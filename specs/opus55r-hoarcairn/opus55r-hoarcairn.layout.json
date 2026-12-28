@@ -1149,11 +1149,6 @@
       ]
      }
     }
-   },
-   "snow": {
-    "above": 27,
-    "depth": 1,
-    "reach": 0
    }
   },
   "tarn": {
@@ -1643,6 +1638,37 @@
      "jitter": 0,
      "rise": 1,
      "to": 0.02
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 28
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
     }
    ]
   }

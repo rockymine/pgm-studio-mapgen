@@ -49,7 +49,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A `banded` material's `stack` is `{"bands": [{"material": …, "thickness": n}], "ending": "hold"}`; `ending` is `hold`,
   `handOver` or `cycle`, and a bare list of bands is refused.
 - `{"use": name}` stands for a material named in `refinement.materials`, and only the refinement reads it.
-- Parts: `surface`, `wall`, `fill`, `rim`, `bedrock`, and `snow`. The wall is the column's body at an edge.
+- Parts: `surface`, `wall`, `fill`, `rim` and `bedrock`. The wall is the column's body at an edge.
 - A theme's `surface.depth` is a thickness, and `fill` fills a tall shape. Strata on a monolith go in `fill` too.
 
 ## Paint rules

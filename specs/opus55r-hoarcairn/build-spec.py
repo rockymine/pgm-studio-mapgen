@@ -17,6 +17,7 @@ import random
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 from cave_rules import cave_rules  # noqa: E402
+from snow_rules import snow_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools"))
@@ -61,7 +62,6 @@ FELL_THEME = {
     "wall": ROCK, "fill": cell(13, 3, STONE, STONE, ANDESITE),
     "rim": {"enabled": False, "depth": 1, "material": STONE},
     "surface": {"enabled": True, "depth": 3, "material": banded("inward", [(ROCKFACE, 2), (FELL_SLOPE, 200)])},
-    "snow": {"above": 27, "depth": 1, "reach": 0},
 }
 # the tarn island: a shingle shore and packed snow over ice in its middle
 TARN_THEME = {
@@ -301,7 +301,7 @@ def layout():
         "setup": {"bbox": {"min_x": -110, "max_x": 110, "min_z": -66, "max_z": 66}},
         "layers": layers,
         "things": [{"id": "pine-a", "kind": "tree", "name": "Frost pine"}, {"id": "pine-b", "kind": "tree", "name": "Frost pine"}],
-        "themes": {"fell": FELL_THEME, "tarn": TARN_THEME}, "mapTheme": "fell", "paint": cave_rules(),
+        "themes": {"fell": FELL_THEME, "tarn": TARN_THEME}, "mapTheme": "fell", "paint": cave_rules() + snow_rules(1, above=27)[-1:],
         "modifiers": modifiers(),
         "rooms": {"spawn-red": {"floor": 0, "height": TERRACE + 1, "height_authored": True, "relief_scope": "hold"},
                   "spawn-blue": {"floor": 0, "height": TERRACE + 1, "height_authored": True, "relief_scope": "hold"}},

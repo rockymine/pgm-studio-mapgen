@@ -18,8 +18,7 @@
     "depth": 1, "enabled": true},
    "wallEnabled": true,
    "wall": {"kind": "solid", "id": 1, "data": 0},
-   "fill": {"kind": "solid", "id": 1, "data": 0},
-   "snow": {"above": 35}
+   "fill": {"kind": "solid", "id": 1, "data": 0}
   },
   "lining": {
    "rimEdges": "void",

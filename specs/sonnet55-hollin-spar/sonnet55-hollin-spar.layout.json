@@ -784,11 +784,6 @@
       ]
      }
     }
-   },
-   "snow": {
-    "above": 6,
-    "depth": 1,
-    "reach": 40
    }
   },
   "ember": {

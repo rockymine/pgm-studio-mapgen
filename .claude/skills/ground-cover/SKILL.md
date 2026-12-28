@@ -13,7 +13,8 @@ layout. The rules are laid last, in the order of the list, after houses and tree
 - **One rule for each plant, the rarest first.** A place an earlier rule took is full, so grass comes last and fills the rest.
 - **Keep tall plants few and away from goals.** Two blocks of grass hide a player.
 - **Say on which ground each plant grows.** That mask keeps grass off paths, sand and roofs by itself.
-- **Snow is stated by the theme:** its `snow` with `above`, `depth`, `reach`. It lies on the ground only, and a cold biome goes with it.
+- **Snow is paint rules too.** The example `snow` of `GET /api/examples` lays it from a height up, deeper beside a step
+  and on roofs. State it after the plants, and give the map a cold biome with it.
 
 ## State it
 
@@ -108,7 +109,7 @@ ground its plant does not grow on. A rule that lays nothing is reported by its i
 **Plants keep off rooms, goals and `keepClear` ground by themselves.** A line in `placement` of the dressing whose `for` names `flora` bares more. The verge line in
 `GET /api/examples`, group `placement`, shows the shape for water.
 
-`snow carried`, `snow shallow`, `surface one course` (only plants, leaves and snow lie on grass).
+`snow shallow`, `surface one course` (only plants, leaves and snow lie on grass).
 
 ## Routes
 

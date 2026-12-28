@@ -18,18 +18,18 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tour-suite"))
 from tour import *  # noqa: E402,F401,F403
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from snow_rules import snow_rules  # noqa: E402
 
 SLUG, NAME = "tour-crossing", "Tour Crossing"
 TOP, CORNER_TOP, CENTRE_TOP = 14, 15, 12
 
 FROST = noise(71, 3, cell(72, 2, SNOW, solid(78)), GRASS, solid(3, 2), GRASS)
 ICE_ROCK = noise(73, 2, STONE, DIORITE, solid(174), STONE)
-SNOWFIELD = theme(slope_finish(FROST, COARSE, ICE_ROCK), ICE_ROCK, rim_edges="void",
-                  snow={"above": 12, "depth": 3, "reach": 2}, patch_floor=6)
+SNOWFIELD = theme(slope_finish(FROST, COARSE, ICE_ROCK), ICE_ROCK, rim_edges="void", patch_floor=6)
 CENTRE = theme({"kind": "checker", "size": 3, "even": QUARTZ, "odd": SMOOTH_STONE}, solid(155, 2), rim_edges="void",
                surface_depth=1)
-SKY = theme(slope_finish(GRASS, COARSE, ICE_ROCK, cut=(25, 15, 50)), ICE_ROCK, rim_edges="void",
-            snow={"depth": 1})
+SKY = theme(slope_finish(GRASS, COARSE, ICE_ROCK, cut=(25, 15, 50)), ICE_ROCK, rim_edges="void")
 THEMES = {"snowfield": SNOWFIELD, "centre": CENTRE, "sky": SKY}
 
 
@@ -120,7 +120,8 @@ def layout():
                 "groups": [{"id": "north", "name": "North team", "mirrors": True, "shapeIds": [s["id"] for s in ground]},
                            {"id": "middle", "name": "Centre", "mirrors": False, "shapeIds": ["centre-island"]}]}},
             corner_layer(), *obelisk_layer(), beacon_layer()],
-        "themes": THEMES, "mapTheme": "snowfield", "paint": [], "rooms": {},
+        "themes": THEMES, "mapTheme": "snowfield", "rooms": {},
+        "paint": snow_rules(1, above=12),
         "modifiers": [
             {"id": "north-roll", "op": "noise", "seed": 12, "mask": {"mirror": True, "areas": [
                 poly([(-22, -80), (22, -80), (22, -44), (-22, -44)])]},
