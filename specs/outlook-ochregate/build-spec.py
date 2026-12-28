@@ -346,7 +346,7 @@ intent = {
                   "drops": [{"material": "golden apple", "amount": 1}]} for n, (x, z) in enumerate(((17.5, -152.5), (-17.5, 152.5)))],
     "observer": {"point": {"x": 82, "y": 48, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 82, "y": 49, "z": -3}, "facing": "south"}, {"point": {"x": 82, "y": 49, "z": 3}, "facing": "north"}]},
 }
-placement.append({"id": "plazas stay open", "for": ["tree", "boulder", "object", "chest", "flora"],
+placement.append({"id": "plazas stay open", "for": ["tree", "boulder", "object", "chest"],
                   "masks": [{"kind": "blocks", "of": f"plaza-{side}", "not": True} for side in ("west", "east", "old")]})
 refinement = {
     "themes": THEMES, "mapTheme": "gorge", "biome": {"kind": "solid", "id": 35}, "modifiers": modifiers, "paint": paint,

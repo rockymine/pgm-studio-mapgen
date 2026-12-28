@@ -237,7 +237,7 @@ intent = {
     "build": {"areas": [{"points": [[-28, -17], [28, -17], [28, 17], [-28, 17]]}]},
     "observer": {"point": {"x": 62, "y": 30, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 62, "y": 31, "z": -3}, "facing": "south"}, {"point": {"x": 62, "y": 31, "z": 3}, "facing": "north"}]},
 }
-placement = [{"id": "courts stay open", "for": ["tree", "boulder", "object", "chest", "flora"],
+placement = [{"id": "courts stay open", "for": ["tree", "boulder", "object", "chest"],
               "masks": [{"kind": "blocks", "of": f"court-{side.lower()}", "not": True} for side in MONUMENTS]}]
 refinement = {
     "themes": {"meadow": MEADOW}, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1},
