@@ -17,6 +17,7 @@ import showcase  # noqa: E402
 
 import made  # noqa: E402
 from cave_rules import cave_rules  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 QUAY, WEST, EAST, HEAD, MOOR_WEST, MOOR_EAST, WATER = 10, 18, 23, 26, 34, 38, 8      # top courses
 CENTRE = [(-120, 0), (-88, 0), (-80, -2), (-72, -4), (-64, -2), (-56, 2), (-48, 2), (-40, -2), (-32, -3), (-24, 0), (-16, 2), (-8, 2)]      # where the river runs
@@ -206,9 +207,8 @@ SAND = cell(17, 3, solid(24, 2), solid(24, 2), solid(24), rise=1)               
 PAVING = cell(18, 3, solid(98), solid(98), solid(98), solid(98, 2), rise=1)            # the quays, as the bridge over them
 WAY = cell(21, 3, COARSE, COARSE, DIRT)
 THEMES = {
-    "gorge": {"surface": {"material": bands("slope", (TURF, 34), (cell(3, 3, COARSE, DIRT), 8), (ROCK, 48)), "depth": 3},
-              "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}},
-    "way": {"surface": {"material": WAY, "depth": 1}, "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}},
+    "gorge": theme_rules(ROCK, ROCK, bands("slope", (TURF, 34), (cell(3, 3, COARSE, DIRT), 8), (ROCK, 48)), 3),
+    "way": theme_rules(ROCK, ROCK, WAY, 1),
 }
 
 

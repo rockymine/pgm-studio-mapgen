@@ -16,6 +16,7 @@ sys.path[:0] = [HERE]
 import made  # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 from cave_rules import cave_rules  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 PLAZA, TERRACE, PIT = 15, 20, 11                                                        # top courses
 SPAWN, COURT, GLADE, CRAG = (0, 72), (-27, 54), (28, 50), (57, 47)
@@ -141,8 +142,8 @@ CLIFF = bands("height", (cell(4, 5, CLAY, CLAY, COARSE), 3), (LIME, 1), (CLAY, 2
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
 FACE = bands("height", (LIME, 4), (CUT, 1), (SEA, 1), ending="cycle")
 THEMES = {
-    "jungle": {"surface": {"material": bands("slope", (TURF, 42), (cell(3, 3, COARSE, DIRT, CLAY), 8), (CLIFF, 40)), "depth": 3}, "wall": CLIFF, "fill": CLIFF, "rim": {"enabled": False}},
-    "terrace": {"surface": {"material": SMOOTH, "depth": 1}, "wall": FACE, "fill": LIME, "rim": {"enabled": True, "material": RED, "depth": 1}},
+    "jungle": theme_rules(CLIFF, CLIFF, bands("slope", (TURF, 42), (cell(3, 3, COARSE, DIRT, CLAY), 8), (CLIFF, 40)), 3),
+    "terrace": theme_rules(LIME, FACE, SMOOTH, 1, rim=RED),
 }
 
 

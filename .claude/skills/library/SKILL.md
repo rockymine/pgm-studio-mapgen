@@ -18,14 +18,14 @@ row never rebuilds a stored board.
 | trees and boulders | `GET /tree-styles`, `GET /boulder-styles` |
 | biomes, chests | `GET /biome-patterns`, `GET /loadouts` |
 
-`GET /themes/{id}/json` answers the document as a string in `themeJson`. `GET /house-styles/{id}` and
-`GET /house-paints/{id}` answer theirs in `style` and `paint`.
+`GET /themes/{id}` and `GET /house-paints/{id}` answer a list of paint rules in `paint`, `GET /house-styles/{id}` a form in
+`style`.
 Seeded rows cannot be edited.
 
 ## Use a row
 
-- **Fields beside the name are laid over the copy**: `{"library": "dunes", "rimEdges": "boundary"}`. A name inside those
-  fields is looked up too.
+- **Fields beside the name are laid over the copy**: `{"library": "river-boulder", "size": 5}`. A name inside those
+  fields is looked up too. A theme and a paint are a list and taken whole: to change one rule, copy the list.
 - **A house names two rows**: `"style": {"library": "oak-cottage"}, "paint": {"library": "clay-cottage"}`. Any paint goes
   on any form. A form takes its own fields beside the name, a paint is a list and is taken whole. The
   `{"kind": "house", "shell": …}` wrapper with a name is refused.
@@ -34,7 +34,7 @@ Seeded rows cannot be edited.
 
 ## Add a row
 
-`POST /styles` for a pattern, `POST /themes` to bind them, or `POST /themes/import` with a whole theme document. A
+`POST /styles` for a pattern, `POST /themes` with a `name` and the `paint` list. A
 house is `POST /house-styles` for its form and `POST /house-paints` for its paint. Preview with
 `POST /terrain/material-preview`, `/terrain/theme-preview` or `/preview`, which draws a recipe without a map. Routes and fields are
 in the schema, under `Library`.
