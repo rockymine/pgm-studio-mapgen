@@ -49,8 +49,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   and a `height` of `{"over": n}` or `{"at": y}`. `room` makes one labelled `house` the building of a spawn or wool
   room (skill `spawns-and-rooms`).
 - A block row is `[x, y, z, id, data]`, with y 0 on the ground.
-- **A recipe never replaces ground.** Blocks in a course the ground fills are dropped with no finding, so a floor in the
-  ground's top course is a layer.
+- **A recipe never replaces ground.** Blocks in a course the ground fills are dropped, so a floor in the ground's top
+  course is a layer. For an object, `object stands whole` names them.
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
   is missing.
 - **A path keeps 3 blocks off a recipe.** Painted ground without the label `path` passes it without the recipe being
@@ -58,7 +58,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - A shape may also be a solid: `type` `box`, `cylinder` or `sphere`, with `floor`, `height`, `turn`, `tilt` and `sunk`.
   Modifiers leave it alone unless it states `relief_scope: "follow"`.
 - **Crates, barrels and wood may lean on a house.** A `placement` line `prop back from house` with empty `masks`, `for` their ids,
-  lifts the distance. Then read `prop stands whole` in the report, which names every block the ground took from a prop.
+  lifts the distance. Then read `object stands whole` in the report, which says who holds every block a recipe object lost.
 - **A diagonal beam is stairs**, with stairs head down under them, and reads finer than a run of logs.
 - **Bones and other thin curves are stairs and slabs**, turned block by block: upright stairs on the way out, stairs head down on
   the way back in. Take the plain quartz block with them, since the grooves of a quartz pillar show. Such blocks may touch by an edge
