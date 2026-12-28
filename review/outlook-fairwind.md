@@ -19,7 +19,7 @@ headland, a windmill, a barn and two fields of tulips. Observers stand in the ba
 | Players a team | 28 | 12 |
 | Harbour water, quay, spawn | y 12, 14, 26 | y 6, 7, 13 |
 | Own walks, west and east | 106 and 93 | 54 and 47 |
-| Enemy walks, west and east | 178 and 187 | 78 and 94 |
+| Enemy walks, west and east | 178 and 187 | 79 and 94 |
 | Build ceiling | y 46 | y 30 |
 | Brig | 14 wide, with a hold | 8 wide, deck only |
 | House | 9 wide, up to two storeys of 4 | 5 wide, up to two storeys of 3 |
@@ -46,6 +46,8 @@ takes 30.
 
 - The plants grew nowhere at first. The mask named `grass`, which is the plant, and the ground is `grass block`.
 - The first observer stood on top of the balloon. Stated `signHolders` put it into the basket.
-- On the mini the ten blocks round a goal weigh double. Six houses, a store, two roads and one field moved by a few blocks, and some goods are left out.
-- `goal near own spawn` and `own goals apart` complain on the full map. The author's places for spawns and monuments are kept, and Slipway had the same
-  walks.
+- On the mini the ten blocks round a goal weigh double. Its houses also stand closer than half of the full map's gaps
+  allow, since a roof keeps its overhang. Nine houses, a store, two roads and a field moved by a few blocks. One house, one shed and some goods are left out.
+- `goal near own spawn` and `own goals apart` complain on the full map. The author's places for spawns and monuments are kept, and Slipway had nearly the
+  same walks.
+- 13.7 percent of the full map's ground lies on no way, over the 12 a complaint asks for. It is the headlands with their balloons and meadows.

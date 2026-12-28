@@ -8,7 +8,7 @@ Slipway once more at its present size, and then a mini with the same layout at h
 
 ## What the run cost
 
-About 8 minutes and 64,000 output tokens up to the last build of both maps.
+About 15 minutes and 73,000 output tokens up to the last build of both maps.
 
 The model is Opus 5.6. The figures come from the session's log and are approximate. They cover both maps, which share one plan, and a first version without
 feedback.

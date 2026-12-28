@@ -181665,8 +181665,8 @@
     "id": "shed-red",
     "kind": "recipe",
     "style": "shed-red",
-    "x": -104,
-    "z": 17,
+    "x": -105,
+    "z": 15,
     "turn": 0
    },
    {
@@ -181674,15 +181674,15 @@
     "kind": "recipe",
     "style": "shed-ochre",
     "x": -95,
-    "z": 24,
+    "z": 25,
     "turn": 0
    },
    {
     "id": "shed-green",
     "kind": "recipe",
     "style": "shed-green",
-    "x": -85,
-    "z": 28,
+    "x": -83,
+    "z": 31,
     "turn": 0
    },
    {
@@ -182272,52 +182272,44 @@
     "id": "tree-6",
     "kind": "recipe",
     "style": "oak",
-    "x": -110,
-    "z": 11,
-    "turn": 270
-   },
-   {
-    "id": "tree-7",
-    "kind": "recipe",
-    "style": "birch",
     "x": -19,
     "z": 107,
     "turn": 0
    },
    {
-    "id": "tree-8",
+    "id": "tree-7",
     "kind": "recipe",
-    "style": "oak-low",
+    "style": "birch",
     "x": -92,
     "z": 41,
     "turn": 270
    },
    {
-    "id": "tree-9",
+    "id": "tree-8",
     "kind": "recipe",
-    "style": "oak-high",
+    "style": "oak-low",
     "x": 105,
     "z": 3,
     "turn": 90
    },
    {
-    "id": "tree-10",
+    "id": "tree-9",
     "kind": "recipe",
-    "style": "birch",
+    "style": "oak-high",
     "x": 88,
     "z": 62,
     "turn": 0
    },
    {
-    "id": "tree-11",
+    "id": "tree-10",
     "kind": "recipe",
-    "style": "oak",
+    "style": "birch",
     "x": 33,
     "z": 100,
     "turn": 0
    },
    {
-    "id": "tree-12",
+    "id": "tree-11",
     "kind": "recipe",
     "style": "oak",
     "x": -14,
@@ -182325,47 +182317,47 @@
     "turn": 270
    },
    {
+    "id": "tree-12",
+    "kind": "recipe",
+    "style": "oak",
+    "x": 11,
+    "z": 107,
+    "turn": 180
+   },
+   {
     "id": "tree-13",
     "kind": "recipe",
     "style": "birch",
-    "x": 11,
-    "z": 107,
+    "x": 19,
+    "z": 103,
     "turn": 180
    },
    {
     "id": "tree-14",
     "kind": "recipe",
     "style": "oak-low",
-    "x": -80,
-    "z": 35,
-    "turn": 0
-   },
-   {
-    "id": "tree-15",
-    "kind": "recipe",
-    "style": "oak-high",
     "x": 79,
     "z": 82,
     "turn": 90
    },
    {
-    "id": "tree-16",
+    "id": "tree-15",
     "kind": "recipe",
-    "style": "birch",
+    "style": "oak-high",
     "x": 3,
     "z": 74,
     "turn": 180
    },
    {
-    "id": "tree-17",
+    "id": "tree-16",
     "kind": "recipe",
-    "style": "oak",
-    "x": 18,
-    "z": 103,
-    "turn": 90
+    "style": "birch",
+    "x": 15,
+    "z": 90,
+    "turn": 180
    },
    {
-    "id": "tree-18",
+    "id": "tree-17",
     "kind": "recipe",
     "style": "oak",
     "x": -39,
@@ -182373,12 +182365,20 @@
     "turn": 180
    },
    {
-    "id": "tree-19",
+    "id": "tree-18",
     "kind": "recipe",
-    "style": "birch",
+    "style": "oak",
     "x": -18,
     "z": 77,
     "turn": 270
+   },
+   {
+    "id": "tree-19",
+    "kind": "recipe",
+    "style": "birch",
+    "x": -103,
+    "z": 23,
+    "turn": 90
    },
    {
     "id": "tree-20",
@@ -182416,48 +182416,24 @@
     "id": "tree-24",
     "kind": "recipe",
     "style": "oak",
-    "x": 13,
-    "z": 93,
-    "turn": 0
+    "x": -67,
+    "z": 4,
+    "turn": 90
    },
    {
     "id": "tree-25",
     "kind": "recipe",
     "style": "birch",
-    "x": 50,
-    "z": 105,
-    "turn": 0
+    "x": -108,
+    "z": 7,
+    "turn": 90
    },
    {
     "id": "tree-26",
     "kind": "recipe",
     "style": "oak-low",
-    "x": -4,
-    "z": 67,
-    "turn": 90
-   },
-   {
-    "id": "tree-27",
-    "kind": "recipe",
-    "style": "oak-high",
-    "x": -58,
-    "z": 99,
-    "turn": 0
-   },
-   {
-    "id": "tree-28",
-    "kind": "recipe",
-    "style": "birch",
-    "x": -69,
-    "z": 6,
-    "turn": 0
-   },
-   {
-    "id": "tree-29",
-    "kind": "recipe",
-    "style": "oak",
-    "x": -108,
-    "z": 25,
+    "x": 23,
+    "z": 76,
     "turn": 0
    },
    {
@@ -182601,9 +182577,6 @@
      "tree-24",
      "tree-25",
      "tree-26",
-     "tree-27",
-     "tree-28",
-     "tree-29",
      "balloon"
     ],
     "masks": []
@@ -182722,9 +182695,6 @@
      "tree-24",
      "tree-25",
      "tree-26",
-     "tree-27",
-     "tree-28",
-     "tree-29",
      "balloon"
     ],
     "masks": []
@@ -182843,9 +182813,6 @@
      "tree-24",
      "tree-25",
      "tree-26",
-     "tree-27",
-     "tree-28",
-     "tree-29",
      "balloon"
     ],
     "masks": []
