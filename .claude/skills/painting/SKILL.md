@@ -112,8 +112,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `slope` and no `depth`.
 - **A block of a house keeps its kind.** Stairs and slabs are cut from the material. A pane takes only a pane, a fence a
   fence and a door a door, so windows and rails get a rule of their own. A log lies as the one it replaces.
-- **A house style states its own paint** in `paint`, the same rules with `of` left out, and every house built from it
-  comes painted. A `height` there counts courses up from the floor, which is 0:
+- **A house's own paint** is a list of the same rules with `of` left out: `paint` beside `style` on a house prop and in
+  `roomStyles`. Rules of the map lie over it. A `height` there counts courses up from the floor, which is 0:
   `"masks": [{"kind": "blocks", "parts": ["wall"]}, {"kind": "height", "from": 1, "to": 2}]` is the lowest two courses.
 
 ## Routes

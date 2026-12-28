@@ -5,19 +5,21 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 
 # Houses
 
-**Start from a shipped style and fork it.** Look at it in section before building a world.
+**A house is a form and a paint.** The form states the parts and their sizes and builds them in oak. The paint is a list of
+paint rules that gives the parts their blocks. Start from a shipped form and a shipped paint, and look at the house in
+section before building a world.
 
 ## Decide
 
 - **Each house has a reason and a kind.** Fewer, each placed for a reason.
-- **A row differs in height and footprint only**: one style, one of them a storey taller. Variety is shape (hall
+- **A row differs in height and footprint only**: one form, one of them a storey taller. Variety is shape (hall
   against wing), not five styles.
 - **A house is never in the ground's tone family**, and never inside a hill.
 - **Every house of a map is in one theme.** One house of another theme strikes the eye at once.
 - **Houses fit the setting.** A board with its own theme, such as a clock works, builds its own houses in that theme and
   leaves the stock ones out.
-- **The spawn and wool room buildings take the theme too.** State a style of its own in `roomStyles` for `spawn` and
-  for `wool`.
+- **The spawn and wool room buildings take the theme too.** State a form and a paint of their own in `roomStyles` for
+  `spawn` and for `wool`.
 - **A spawn or a wool room can have a building of your own.** Draw it as a block recipe labelled `house` and place it with
   `room`. Skill `spawns-and-rooms`, "An object as the room's house".
 - **Vary which way houses run.** A ridge follows the longer side, and a square one runs along x. State some footprints
@@ -33,22 +35,27 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 
 ## State it
 
-- A `house` prop: `wings` (one or more; see below), `front` (the side with the door: `north`, `south`, `west`, `east`), `style`. A style in `dressing.styles` is `{"kind": "house", "shell": …}`;
-  `roomStyles` takes a bare style.
-- A fork repaints `storeys[*].wall` as well as `wall`. A stilt house's storey 0 wall is its stilts.
+- A `house` prop: `wings` (one or more; see below), `front` (the side with the door: `north`, `south`, `west`, `east`), `style`
+  and `paint`. Both are a key or a library name. The form stands in `dressing.styles` as `{"kind": "house", "shell": …}`, the
+  paint in `dressing.paints` as a bare list of rules.
+- `roomStyles` takes `{"wool": {"style": …, "paint": […]}}`.
+- **A house without a paint is plain oak.** `storeys` lists the rooms from the ground up, one at least.
+- **A paint names parts and heights, not storeys.** `parts: ["wall"]` is every wall, and a `height` mask keeps it to some
+  courses, counted from the floor of the house. The courses of a stilt storey are its stilts.
+- **The same form in several paints makes a street.** Several houses name one `style` and a `paint` each.
 - **A house needs no level ground made for it.** Its floor is the lowest ground under its walls, and it digs out what stands
   higher. Over 3 blocks of digging is a complaint (`site dug`), so run a house along the slope, not up it.
 - **The door goes on the downhill side.** A door facing uphill opens into the bank, and `house entered` complains.
 - Wing corners are inclusive; a roughly square hall ties its ridge `AlongX`. A wing is capped at 192 blocks.
 - A shell's wall is `clear + 1` courses. A straddle over a pit wall may carve it away: check the footprint.
 
-- **A wall, a roof or a yard is painted by a paint rule** that names the house, after the style (skill `painting`,
+- **A rule of the map can name the house too** and lies over its paint. A yard round it is such a rule (skill `painting`,
   *Paint a house*).
 
 ## A second wing
 
 ```json
-{"kind": "house", "id": "hall", "x": 0, "z": 0, "front": "south", "style": "cottage",
+{"kind": "house", "id": "hall", "x": 0, "z": 0, "front": "south", "style": "cottage", "paint": "clay",
  "wings": [{"corners": [[0, 0], [11, 6]]},
            {"corners": [[7, 7], [11, 12]]}]}
 ```
@@ -56,8 +63,8 @@ description: Build houses and halls: styles, wings, storeys, roofs, material rul
 A hall 12 by 7 with a side wing 5 by 6, an L. The second wing starts on the row after the first one ends, and its
 whole side lies against it.
 
-`POST /preview` with the prop in `dressing.props`, and the recipes it names in
-`dressing.styles`, draws it from every side. With `?format=text` it lists the complaints: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
+`POST /preview` with the prop in `dressing.props`, and what it names in
+`dressing.styles` and `dressing.paints`, draws it from every side. With `?format=text` it lists the complaints: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
 A gap between the wings raises no complaint, so check that they touch.
 
 ## Material rulings
@@ -68,11 +75,12 @@ A gap between the wings raises no complaint, so check that they touch.
 - The gable is never the overhang's block (spruce planks under a dark oak overhang works).
 - No checker in the posts' own log.
 - No birch log in a building (nothing checks this). No grass, podzol, mycelium or farmland walls. No snow or ice.
-- A storey over stilts names its floor. A library style is named for what it is (`GET /room-styles/name-words`).
+- A storey over stilts names its floor. A library form is named for what it is (`GET /house-styles/name-words`).
 
 ## Routes
 
-`GET /room-styles` (and `/block-kinds`, `/doors`), `GET /roof-styles`, `/storey-styles`, `/porch-styles`,
+`GET /house-styles` (and `/doors`), `GET /house-paints` (and `/parts`, every part a paint may name),
+`POST /house-styles/preview` (a form, a paint or both, as columns),
 `POST /preview` (a house from every side),
 `POST /map/{slug}/sketch/placement?for=<style or id>` (where it may stand; a house style takes `width` and `depth`).
 

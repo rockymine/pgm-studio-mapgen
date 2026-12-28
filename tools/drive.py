@@ -98,13 +98,12 @@ What each key states:
   themes          the theme registry;  mapTheme  the map default (first key unless stated)
   biome           SketchLayout's own biome field: {"kind": "cell"|"noise"|"solid", ...}. The byte each
                   chunk carries, which tints grass, leaves and water. Absent is plains everywhere
-  roomStyles      {"wool": ..., "spawn": ...} -- the two members SketchRoomStyles carries, each a style
-                  or {"library": "<name>"}, a row of the studio's room library with any changes laid
-                  beside the name. It was "cage" until 2026-09-07. A key
+  roomStyles      {"wool": ..., "spawn": ...} -- the two members SketchRoomStyles carries, each
+                  {"style": <HouseStyle>, "paint": [rules]}; either is also {"library": "<name>"}. It was "cage" until 2026-09-07. A key
                   neither of those names is answered RQ3 by the whole-layout write below, and a
                   kind left unbound stands in the built-in bedrock box, which no rule complains of
-  dressing        {"styles": ..., "props": [...]};  a house prop's "style" names a library row the
-                  same way, and a copied tree is the recipe the studio's tree library answers.
+  dressing        {"styles": ..., "paints": ..., "props": [...]};  a house prop's "style" and "paint"
+                  name library rows the same way, and a copied tree is the recipe the studio's tree library answers.
                   A style in "styles" is a discriminated PropStyle: a house is
                   {"kind": "house", "shell": <HouseStyle>}, and a bare HouseStyle is refused DR-DOC
   shops           [{"id", "name", "keeper": {"name", "mob"}, "categories": [...]}] -> intent.shops. The
