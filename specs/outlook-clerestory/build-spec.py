@@ -150,7 +150,7 @@ intent = {
     "teams": [{"id": name, "name": label, "color": name} for name, label in TEAMS], "maxPlayers": 8,
     "spawns": [{"id": "spawn-red", "team": "red", "point": {"x": 56.5, "y": GROUND + 1, "z": 56.5}, "yaw": 135, "protection": region(45, 45, 65, 65), "house": {"wings": [{"corners": [[50, 50], [62, 62]]}], "style": None, "monuments": [[10, 3], [10, 10], [3, 10]]},
                 "doors": [{"edge": "north"}, {"edge": "west"}], "iron": [{"x": 46.5, "y": GROUND + 1, "z": 62.5}]}],
-    "wools": [{"id": "wool-red", "owner": "red", "color": "red", "spawn": {"x": 25.5, "y": CHOIR + 1, "z": 25.5}, "protection": region(18, 18, 32, 32), "house": {"wings": [{"corners": [[20, 20], [30, 30]]}], "style": None}, "doors": [{"edge": "south"}, {"edge": "east"}]}],
+    "wools": [{"id": "wool-red", "owner": "red", "color": "red", "spawn": {"x": 25.5, "y": CHOIR + 1, "z": 25.5}, "protection": region(18, 18, 32, 32), "house": {"wings": [{"corners": [[20, 20], [30, 30]]}], "style": None, "chests": [[3, 1], [9, 1], [1, 3], [1, 9]]}, "doors": [{"edge": "south"}, {"edge": "east"}]}],
     "build": {"maxHeight": CEILING, "areas": [*zone(45, -18, 63, 18), *zone(18, -8, 31, 8)]},
     "observer": {"point": {"x": 0, "y": 47, "z": 0}, "yaw": 135, "signHolders": [{"point": {"x": 0, "y": 48, "z": -5}, "facing": "south"}, {"point": {"x": 0, "y": 48, "z": 5}, "facing": "north"}]},
     "gamemodes": ["ctw"],
