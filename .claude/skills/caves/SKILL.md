@@ -56,9 +56,8 @@ one carve.
 
 ## Dress it
 
-**Six paint rules on `"of": "carve"` give gravel floors, mushrooms, hanging stone and ore.** They go first in `paint`, and
-`"of": "<modifier id>"` keeps one to a single cave. A `build-spec.py` takes them from `tools/cave_rules.py`:
-`[*cave_rules(), *paint]`, or `cave_rules("hall", "way")` for some.
+**Six paint rules on `"of": "carve"` give gravel floors, mushrooms, hanging stone and ore.** The example `dressed-cave`
+of `GET /api/examples` states them. They go first in `paint`, and `"of": "<modifier id>"` keeps one to a single cave.
 
 | Rule | Lays | Where |
 |---|---|---|
