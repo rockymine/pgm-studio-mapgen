@@ -11840,7 +11840,10 @@
    },
    "kopje": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2.6,
     "rock": {
      "kind": "cell",

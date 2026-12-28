@@ -121,8 +121,12 @@ SHOWCASE = studio_trees()
 def tree(pid, x, z, style, seed):
     return {"id": pid, "kind": "recipe", "seed": seed, "layer": "ground", "x": x, "z": z, "style": style}
 ERRATIC = {"kind": "noise", "seed": 51, "scale": 3, "octaves": 1, "stops": [STONE, COBBLE, ANDESITE], "rise": 2}
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 def boulder(pid, x, z, form, size, seed):
-    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}
+    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, **rock_form(form), "size": size, "rock": ERRATIC}
 def house(pid, x0, z0, x1, z1, style, front, seed):
     return {"id": pid, "kind": "house", "seed": seed, "layer": "ground", "wings": [{"corners": [[x0, z0], [x1, z1]]}], "front": front, "style": style}
 TRACK = cell([GRAVEL, ANDESITE, COBBLE], 3, 21)
@@ -142,7 +146,7 @@ DRESSING = {
      "points": [[-18, -15], [-15, -15], [-13, -15]], "pave": TRACK},
     house("hut", -12, -17, -6, -12, HUT, "west", 11),
   ] + [tree(pid, x, z, st, n + 1) for n, (pid, x, z, st) in enumerate(FIRS)] + [
-    boulder("stone-1", -26, -34, "round", 3, 21), boulder("stone-2", 22, -65, "angular", 4, 22),
+    boulder("stone-1", -26, -34, "round", 3, 21), boulder("stone-2", 22, -65, "rough", 4, 22),
     boulder("stone-3", 12, -20, "round", 3, 23),
     {"id": "sward", "kind": "flora", "seed": 9, "points": [[-50, -95], [50, -95], [50, -10], [-50, -10]],
      "spec": {"coverage": 0.15, "scale": 12, "octaves": 3, "fernShare": 0.2, "flowerShare": 0.0, "flowerScale": 16, "tallShare": 0.0}},

@@ -319,9 +319,13 @@ props_list = [
      "spec": {"coverage": 0.2, "scale": 15, "octaves": 3, "fernShare": 0.3,
               "flowerShare": 0.02, "flowerScale": 18, "tallShare": 0.03}},
 ]
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 # two clints, each on a cell `loop.py --candidates` answered for rather than on a guess
-for i, (bx, bz, form, size) in enumerate([(22, 58, "round", 2), (-10, 58, "angular", 3)]):
-    props_list.append({"id": f"clint-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
+for i, (bx, bz, form, size) in enumerate([(22, 58, "round", 2), (-10, 58, "rough", 3)]):
+    props_list.append({"id": f"clint-{i}", "kind": "boulder", "x": bx, "z": bz, **rock_form(form),
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 90 + i})
 for i, (tx, tz, sp, h) in enumerate([(-3, 58, "spruce", 8), (32, 60, "spruce", 11)]):

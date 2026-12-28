@@ -163,8 +163,8 @@ def many(style, *places):
 
 
 GROUND = {"at": FLOOR + 1}
-styles = {**made.ALL, "rock": {"kind": "boulder", "form": "angular", "size": 2.4, "rock": cell(51, 2, STONE, COBBLE, ANDESITE)},
-          "rock-low": {"kind": "boulder", "form": "angular", "size": 1.6, "rock": cell(52, 2, STONE, COBBLE, ANDESITE)}}
+styles = {**made.ALL, "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.4, "rock": cell(51, 2, STONE, COBBLE, ANDESITE)},
+          "rock-low": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 1.6, "rock": cell(52, 2, STONE, COBBLE, ANDESITE)}}
 props = [
     {"id": "stream", "kind": "fluid", "fluid": "water", "shape": "basin", "level": WATER, "outline": {"type": "polygon", "vertices": [[x, z - 10] for x, z in RAVINE[1:-1]] + [[x, z + 10] for x, z in RAVINE[-2:0:-1]]}},
     recipe("giant", *made.MIDDLE, height={"at": made.FOOT}), recipe("stump", *STUMP, height=GROUND),

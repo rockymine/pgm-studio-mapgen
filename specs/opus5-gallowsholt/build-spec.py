@@ -480,7 +480,7 @@ finish = {
                                 # an erratic is rock a glacier carried from somewhere else, so it
                                 # is NOT the ground's own family: pink granite on a grey limestone
                                 # moor, two blocks and no more
-                                clint={"kind": "boulder", "form": "angular", "size": 3,
+                                clint={"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 3,
                                        "rock": cell_(29, 3, [GRANITE, DIORITE])}),
                  "props": props},
 }

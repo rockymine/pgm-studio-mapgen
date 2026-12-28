@@ -109547,7 +109547,10 @@
    },
    "erratic": {
     "kind": "boulder",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 6,
     "rock": {
      "kind": "noise",

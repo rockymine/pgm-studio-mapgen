@@ -136,8 +136,12 @@ SHOWCASE = studio_trees()
 def tree(pid, x, z, style, seed):
     return {"id": pid, "kind": "recipe", "seed": seed, "layer": "ground", "x": x, "z": z, "style": style}
 ERRATIC = {"kind": "noise", "seed": 51, "scale": 3, "octaves": 1, "stops": [STONE, COBBLE, ANDESITE], "rise": 2}
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 def boulder(pid, x, z, form, size, seed):
-    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, "form": form, "size": size, "rock": ERRATIC}
+    return {"id": pid, "kind": "boulder", "seed": seed, "layer": "ground", "x": x, "z": z, **rock_form(form), "size": size, "rock": ERRATIC}
 def house(pid, x0, z0, x1, z1, style, front, seed):
     return {"id": pid, "kind": "house", "seed": seed, "layer": "ground", "wings": [{"corners": [[x0, z0], [x1, z1]]}], "front": front, "style": style}
 ROAD = cell([GRAVEL, ANDESITE, COBBLE], 3, 21)
@@ -162,7 +166,7 @@ DRESSING = {
      "wings": [{"corners": [[6, -43], [13, -35]], "spec": {"ridge": "AlongZ"}},
                {"corners": [[14, -41], [18, -37]], "spec": {"storeysHigh": 1}}]},
     tree("oak-1", -42, -56, "oak-a", 1), tree("oak-2", 20, -76, "oak-b", 2), tree("oak-3", -4, -72, "oak-b", 3),
-    boulder("stone-1", 44, -28, "round", 4, 21), boulder("stone-2", 27, -40, "angular", 3, 22),
+    boulder("stone-1", 44, -28, "round", 4, 21), boulder("stone-2", 27, -40, "rough", 3, 22),
     {"id": "sward", "kind": "flora", "seed": 9, "points": [[-50, -75], [50, -75], [50, -10], [-50, -10]],
      "spec": {"coverage": 0.45, "scale": 12, "octaves": 3, "fernShare": 0.25, "flowerShare": 0.08, "flowerScale": 16, "tallShare": 0.04}},
   ]}

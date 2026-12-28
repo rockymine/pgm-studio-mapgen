@@ -7641,7 +7641,10 @@
     "seed": 240,
     "x": -25,
     "z": 35,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",
@@ -7669,7 +7672,10 @@
     "seed": 244,
     "x": -30,
     "z": 63,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",
@@ -7697,7 +7703,10 @@
     "seed": 248,
     "x": -28,
     "z": 119,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",
@@ -7711,7 +7720,10 @@
     "seed": 252,
     "x": 24,
     "z": 43,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",

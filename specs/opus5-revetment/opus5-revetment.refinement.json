@@ -9126,7 +9126,10 @@
     "kind": "boulder",
     "x": -16,
     "z": 19,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2,
     "rock": {
      "kind": "solid",
@@ -9140,7 +9143,10 @@
     "kind": "boulder",
     "x": -3,
     "z": 21,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "rock": {
      "kind": "solid",
@@ -9168,7 +9174,10 @@
     "kind": "boulder",
     "x": 14,
     "z": 20,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 2,
     "rock": {
      "kind": "solid",

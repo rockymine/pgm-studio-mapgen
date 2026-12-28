@@ -373,10 +373,14 @@ props_list = [
      "spec": {"coverage": 0.22, "scale": 14, "octaves": 3, "fernShare": 0.14,
               "flowerShare": 0.05, "flowerScale": 18, "tallShare": 0.03}},
 ]
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
+
 # rock fallen off the face, at the foot of the wall and nowhere else -- stone, cobble, andesite
-for i, (bx, bz, form, size) in enumerate([(-16, 19, "angular", 2), (-3, 21, "angular", 3),
-                                          (9, 31, "round", 2), (14, 20, "angular", 2)]):
-    props_list.append({"id": f"spall-{i}", "kind": "boulder", "x": bx, "z": bz, "form": form,
+for i, (bx, bz, form, size) in enumerate([(-16, 19, "rough", 2), (-3, 21, "rough", 3),
+                                          (9, 31, "round", 2), (14, 20, "rough", 2)]):
+    props_list.append({"id": f"spall-{i}", "kind": "boulder", "x": bx, "z": bz, **rock_form(form),
                        "size": size, "rock": ANDESITE if i % 2 else STONE,
                        "seed": 80 + i})
 # thorns, and only where nobody walks: the dead ground under the west wall, the lee of the

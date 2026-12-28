@@ -5496,7 +5496,10 @@
     "x": 3,
     "z": -77,
     "layer": "ground",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 3,
     "seed": 21,
     "rock": {
@@ -5566,7 +5569,10 @@
     "x": 30,
     "z": -27,
     "layer": "ground",
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 4,
     "seed": 23,
     "rock": {

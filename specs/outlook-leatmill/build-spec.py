@@ -142,7 +142,7 @@ paint = [
     {"id": "bed", "material": CLAY, "masks": [{"kind": "blocks", "blocks": ["water"], "side": "above"}]},
 ]
 for side, at in MONUMENTS.items():
-    paint.append({"id": f"court-{side.lower()}", "material": FLAGS, "keepClear": True,
+    paint.append({"id": f"court-{side.lower()}", "material": FLAGS,
                   "outline": round_of((at[0] + .5, at[1] + .5), 5.5)})
     paint.append({"id": f"way-{side.lower()}", "label": "path", "material": EARTH, "outline": line([FORK, (at[0] + .5, at[1] + .5)], 1.5)})
 YARD = in_front(MILL, "south", 1.5)
@@ -237,9 +237,11 @@ intent = {
     "build": {"areas": [{"points": [[-28, -17], [28, -17], [28, 17], [-28, 17]]}]},
     "observer": {"point": {"x": 62, "y": 30, "z": 0}, "yaw": 90, "signHolders": [{"point": {"x": 62, "y": 31, "z": -3}, "facing": "south"}, {"point": {"x": 62, "y": 31, "z": 3}, "facing": "north"}]},
 }
+placement = [{"id": "courts stay open", "for": ["tree", "boulder", "object", "chest"],
+              "masks": [{"kind": "blocks", "of": f"court-{side.lower()}", "not": True} for side in MONUMENTS]}]
 refinement = {
     "themes": {"meadow": MEADOW}, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1},
-    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "props": props},
+    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "props": props, "placement": placement},
     "roomStyles": {"spawn": {"library": "brick-roofed-spruce-house"}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }

@@ -330,8 +330,8 @@ styles = {"willow": kit.TreeStyle(species="willow", height=11),
 # the mid stone in place of four
 ROCK_MIX = kit.CellMaterial(cellSize=2, seed=33, palette=[solid(1, 5), solid(4), solid(1, 5), solid(4), solid(1, 6)])
 styles["rock-small"] = kit.BoulderStyle(form="round", size=1.6, rock=ROCK_MIX)
-styles["rock-medium"] = kit.BoulderStyle(form="angular", size=2.4, rock=ROCK_MIX)
-styles["rock-large"] = kit.BoulderStyle(form="angular", size=3.0, rock=ROCK_MIX)
+styles["rock-medium"] = kit.BoulderStyle(form="round", rough={"share": 0.5}, size=2.4, rock=ROCK_MIX)
+styles["rock-large"] = kit.BoulderStyle(form="round", rough={"share": 0.5}, size=3.0, rock=ROCK_MIX)
 
 
 def path(pid, seed, points, radius=1.5, wander=2):

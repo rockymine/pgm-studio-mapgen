@@ -312,10 +312,10 @@ FIRI = [(-52,-67,14), (-35,-67,12), (-65,-43,16), (-32,-36,13)]
 GNEISS  = noise(STONE, COBBLE, 3, 51)     # stone mottled with cobble, in the rock's own frame
 GRIT    = noise(STONE, GRAVEL, 2, 52)     # stone shot through with gravel
 BOULDERS = [("erratic-round",  -10,  80, "round",   5, GNEISS),
-            ("erratic-broken", -77,  84, "angular", 7, GNEISS),
+            ("erratic-broken", -77,  84, "rough", 7, GNEISS),
             ("erratic-shelf",  -56,  93, "outcrop", 8, GRIT),
             ("erratic-cairn",   -6, 115, "cairn",   4, GNEISS),
-            ("erratic-crag",   -75,  17, "angular", 6, GRIT),
+            ("erratic-crag",   -75,  17, "rough", 6, GRIT),
             ("erratic-cobble",-118,  23, "round",   4, GRIT),
             ("erratic-ledge",  -35, -54, "outcrop", 7, GNEISS),
             ("erratic-stack",  -66, -54, "cairn",   4, GRIT)]
@@ -323,6 +323,10 @@ BOULDERS = [("erratic-round",  -10,  80, "round",   5, GNEISS),
 def house(pid, x0, z0, x1, z1, style, front):
     return {"id":pid,"kind":"house","seed":abs(x0*7+z0*13)%9973,"layer":"ground",
             "wings":[{"corners":[[x0,z0],[x1,z1]]}],"front":front,"style":style}
+
+def rock_form(form):
+    return {"form": "round", "rough": {"share": 0.5}} if form == "rough" else {"form": form}
+
 
 layout["dressing"] = {"props": [
  {"id":"race-water","kind":"fluid","seed":7,"layer":"ground","shape":"pool","points":S0,
@@ -340,7 +344,7 @@ layout["dressing"] = {"props": [
 ] + [oak(f"oak-{n}", x, z, h) for n, (x, z, h) in enumerate(OAKS)]
   + [fir(f"fir-{n}", x, z, h) for n, (x, z, h) in enumerate(FIRW + FIRI)]
   + [{"id":pid,"kind":"boulder","seed":abs(x*11+z*5)%9973,"layer":"ground",
-      "x":x,"z":z,"form":form,"size":size,"rock":rock}
+      "x":x,"z":z,**rock_form(form),"size":size,"rock":rock}
      for pid, x, z, form, size, rock in BOULDERS]}
 
 # A drawn spec carries no finish -- the driver reads one as a compile recipe and would run the compile

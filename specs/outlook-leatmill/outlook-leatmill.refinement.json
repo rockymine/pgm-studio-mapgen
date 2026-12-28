@@ -440,7 +440,6 @@
      }
     ]
    },
-   "keepClear": true,
    "outline": {
     "type": "ellipse",
     "center_x": -18.5,
@@ -518,7 +517,6 @@
      }
     ]
    },
-   "keepClear": true,
    "outline": {
     "type": "ellipse",
     "center_x": 17.5,
@@ -28075,6 +28073,29 @@
      "fernShare": 0.1,
      "flowerShare": 0.15
     }
+   }
+  ],
+  "placement": [
+   {
+    "id": "courts stay open",
+    "for": [
+     "tree",
+     "boulder",
+     "object",
+     "chest"
+    ],
+    "masks": [
+     {
+      "kind": "blocks",
+      "of": "court-west",
+      "not": true
+     },
+     {
+      "kind": "blocks",
+      "of": "court-east",
+      "not": true
+     }
+    ]
    }
   ],
   "paints": {

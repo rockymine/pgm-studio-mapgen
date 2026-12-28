@@ -7692,7 +7692,10 @@
     "layer": "ground",
     "x": -77,
     "z": 84,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 7,
     "rock": {
      "kind": "noise",
@@ -7779,7 +7782,10 @@
     "layer": "ground",
     "x": -75,
     "z": 17,
-    "form": "angular",
+    "form": "round",
+    "rough": {
+     "share": 0.5
+    },
     "size": 6,
     "rock": {
      "kind": "noise",
