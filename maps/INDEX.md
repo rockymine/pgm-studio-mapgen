@@ -358,6 +358,8 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `mixed/saltreach` | `opus55r-saltreach` | `specs/opus55r-saltreach` |
 | `mixed/sandreach` | `freeform/lib/boards/sandreach` | `freeform/lib/boards/sandreach` |
 | `mixed/tallowfleet` | `opus5-tallowfleet` | `specs/opus5-tallowfleet` |
+| `other/acapulco_study` | `study-acapulco` | `specs/study-acapulco` |
+| `other/annealing_iv_study` | `study-annealing-iv` | `specs/study-annealing-iv` |
 | `other/bridges` | `freeform/lib/examples/bridges` | `freeform/lib/examples/bridges` |
 | `other/brittle_study` | `freeform/lib/boards/brittle-study` | `freeform/lib/boards/brittle-study` |
 | `other/copperline` | `freeform/lib/boards/copperline` | `freeform/lib/boards/copperline` |
@@ -377,6 +379,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/lab_open_meshes` | `lab-open-meshes` | `specs/lab-open-meshes` |
 | `other/lab_rivers` | `lab-rivers` | `specs/lab-rivers` |
 | `other/lab_roads` | `lab-roads` | `specs/lab-roads` |
+| `other/mythical_marsh_study` | `study-mythical-marsh` | `specs/study-mythical-marsh` |
 | `other/observer_showcase` | `freeform/lib/boards/observer-showcase` | `freeform/lib/boards/observer-showcase` |
 | `other/parts` | `freeform/lib/examples/parts` | `freeform/lib/examples/parts` |
 | `other/scarrow_butte_stages` | `scarrow-butte` | `specs/scarrow-butte` |

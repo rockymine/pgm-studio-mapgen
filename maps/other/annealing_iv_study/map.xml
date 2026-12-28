@@ -1,0 +1,352 @@
+<map proto="1.5.1">
+    <name>Annealing IV Study</name>
+    <version>1.0</version>
+    <gamemode>ctw</gamemode>
+    <objective>Capture the wool!</objective>
+    <created>2026-12-28</created>
+    <phase>development</phase>
+    <include id="gapple-kill-reward"/>
+    <authors>
+        <author>rockymine</author>
+        <author>Ruediger_LP</author>
+        <author>DerStiv</author>
+    </authors>
+    <teams>
+        <team id="blue-team" color="blue" max="72">Blue</team>
+        <team id="yellow-team" color="yellow" max="72">Yellow</team>
+        <team id="red-team" color="red" max="72">Red</team>
+        <team id="green-team" color="green" max="72">Green</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true"/>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">infinity</enchantment>
+            </item>
+            <item slot="2" material="iron pickaxe" unbreakable="true">
+                <enchantment level="1">efficiency</enchantment>
+            </item>
+            <item slot="3" material="iron axe" unbreakable="true">
+                <enchantment level="1">efficiency</enchantment>
+            </item>
+            <item slot="4" material="wood" amount="64"/>
+            <item slot="5" material="stained clay" amount="32" team-color="true"/>
+            <item slot="7" material="water bucket"/>
+            <item slot="8" material="golden apple"/>
+            <item slot="28" material="arrow"/>
+            <item slot="29" material="shears" unbreakable="true"/>
+            <item slot="30" material="iron spade" unbreakable="true"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default yaw="19" region="observer-spawn"/>
+        <spawn team="blue-team" kit="spawn-kit" region="blue-spawn-point"/>
+        <spawn team="yellow-team" kit="spawn-kit" yaw="90" region="yellow-spawn-point"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="180" region="red-spawn-point"/>
+        <spawn team="green-team" kit="spawn-kit" yaw="270" region="green-spawn-point"/>
+    </spawns>
+    <wools>
+        <wool team="yellow-team" color="light_blue" location="28,11,-107" monument="light_blue-yellow-monument"/>
+        <wool team="red-team" color="light_blue" location="28,11,-107" monument="light_blue-red-monument"/>
+        <wool team="green-team" color="light_blue" location="28,11,-107" monument="light_blue-green-monument"/>
+        <wool team="blue-team" color="yellow" location="106,11,28" monument="yellow-blue-monument"/>
+        <wool team="red-team" color="yellow" location="106,11,28" monument="yellow-red-monument"/>
+        <wool team="green-team" color="yellow" location="106,11,28" monument="yellow-green-monument"/>
+        <wool team="blue-team" color="red" location="-29,11,106" monument="red-blue-monument"/>
+        <wool team="yellow-team" color="red" location="-29,11,106" monument="red-yellow-monument"/>
+        <wool team="green-team" color="red" location="-29,11,106" monument="red-green-monument"/>
+        <wool team="blue-team" color="green" location="-107,11,-29" monument="green-blue-monument"/>
+        <wool team="yellow-team" color="green" location="-107,11,-29" monument="green-yellow-monument"/>
+        <wool team="red-team" color="green" location="-107,11,-29" monument="green-red-monument"/>
+    </wools>
+    <filters>
+        <all id="reds-woolrooms-filter">
+            <filter id="not-red"/>
+            <filter id="woolrooms-filter"/>
+        </all>
+        <not id="not-red">
+            <filter id="red-team"/>
+        </not>
+        <all id="yellows-woolrooms-filter">
+            <filter id="not-yellow"/>
+            <filter id="woolrooms-filter"/>
+        </all>
+        <not id="not-yellow">
+            <filter id="yellow-team"/>
+        </not>
+        <all id="blues-woolrooms-filter">
+            <filter id="not-blue"/>
+            <filter id="woolrooms-filter"/>
+        </all>
+        <not id="not-blue">
+            <filter id="blue-team"/>
+        </not>
+        <material id="chest-filter">chest</material>
+        <any id="woolrooms-filter">
+            <material>web</material>
+            <material>stained glass</material>
+            <material>stained glass pane</material>
+            <material>wood</material>
+            <material>stained clay</material>
+            <all>
+                <cause>player</cause>
+                <any>
+                    <material>water</material>
+                    <material>stationary water</material>
+                </any>
+            </all>
+        </any>
+        <all id="greens-woolrooms-filter">
+            <filter id="not-green"/>
+            <filter id="woolrooms-filter"/>
+        </all>
+        <not id="not-green">
+            <filter id="green-team"/>
+        </not>
+        <any id="block-break-void-filter">
+            <all>
+                <any>
+                    <material>log</material>
+                    <material>log 2</material>
+                    <material>leaves</material>
+                    <material>leaves 2</material>
+                    <material>long grass</material>
+                    <material>yellow flower</material>
+                    <material>red rose</material>
+                    <material>double plant</material>
+                    <material>water lily</material>
+                    <material>vine</material>
+                </any>
+                <void/>
+            </all>
+            <filter id="block-place-void-filter"/>
+        </any>
+        <not id="block-place-void-filter">
+            <void/>
+        </not>
+    </filters>
+    <regions>
+        <point id="green-spawn-point">-85.5,12,24.5</point>
+        <point id="red-spawn-point">24.5,12,85.5</point>
+        <point id="yellow-spawn-point">85.5,12,-24.5</point>
+        <point id="blue-spawn-point">-24.5,12,-85.5</point>
+        <point id="green-wool-spawn">-106.5,11,-28.5</point>
+        <point id="red-wool-spawn">-28.5,11,106.5</point>
+        <point id="light_blue-wool-spawn">28.5,11,-106.5</point>
+        <point id="yellow-wool-spawn">106.5,11,28.5</point>
+        <point id="observer-spawn">-8,39,-103</point>
+        <block id="yellow-green-monument">-90,13,23</block>
+        <block id="green-red-monument">25,13,90</block>
+        <block id="green-yellow-monument">89,13,-24</block>
+        <block id="green-blue-monument">-22,13,-89</block>
+        <block id="yellow-red-monument">21,13,88</block>
+        <block id="yellow-blue-monument">-26,13,-91</block>
+        <block id="red-green-monument">-89,13,21</block>
+        <block id="red-yellow-monument">90,13,-26</block>
+        <block id="red-blue-monument">-24,13,-90</block>
+        <block id="light_blue-green-monument">-91,13,25</block>
+        <block id="light_blue-red-monument">23,13,89</block>
+        <block id="light_blue-yellow-monument">88,13,-22</block>
+        <rectangle id="green-spawn" min="-100,10" max="-80,38"/>
+        <rectangle id="red-spawn" min="10,80" max="38,100"/>
+        <rectangle id="yellow-spawn" min="80,-38" max="100,-10"/>
+        <rectangle id="blue-spawn" min="-38,-100" max="-10,-80"/>
+        <union id="woolrooms">
+            <region id="light_blue-wool"/>
+            <region id="yellow-wool"/>
+            <region id="red-wool"/>
+            <region id="green-wool"/>
+        </union>
+        <union id="green-wool">
+            <intersect>
+                <rectangle min="-115,-21" max="-99,-12"/>
+                <half origin="-111.97222222222223,0,-21" normal="-9,0,13"/>
+            </intersect>
+            <intersect>
+                <rectangle min="-112,-41" max="-99,-12"/>
+                <half origin="-99.02777777777777,0,-12" normal="9,0,-13"/>
+                <half origin="-111.9875,0,-41" normal="-20,0,13"/>
+            </intersect>
+            <intersect>
+                <rectangle min="-112,-41" max="-94,-21"/>
+                <half origin="-99.0125,0,-21" normal="20,0,-13"/>
+            </intersect>
+        </union>
+        <union id="yellow-wool">
+            <intersect>
+                <rectangle min="99,12" max="115,21"/>
+                <half origin="111.97222222222223,0,21" normal="9,0,-13"/>
+            </intersect>
+            <intersect>
+                <rectangle min="99,12" max="112,41"/>
+                <half origin="99.02777777777777,0,12" normal="-9,0,13"/>
+                <half origin="111.9875,0,41" normal="20,0,-13"/>
+            </intersect>
+            <intersect>
+                <rectangle min="94,21" max="112,41"/>
+                <half origin="99.0125,0,21" normal="-20,0,13"/>
+            </intersect>
+        </union>
+        <union id="red-wool">
+            <intersect>
+                <rectangle min="-21,99" max="-12,115"/>
+                <half origin="-21.01923076923077,0,112" normal="13,0,9"/>
+            </intersect>
+            <intersect>
+                <rectangle min="-41,99" max="-12,112"/>
+                <half origin="-11.98076923076923,0,99" normal="-13,0,-9"/>
+                <half origin="-41.01923076923077,0,112" normal="13,0,20"/>
+            </intersect>
+            <intersect>
+                <rectangle min="-41,94" max="-21,112"/>
+                <half origin="-20.98076923076923,0,99" normal="-13,0,-20"/>
+            </intersect>
+        </union>
+        <union id="light_blue-wool">
+            <intersect>
+                <rectangle min="12,-115" max="21,-99"/>
+                <half origin="21.01923076923077,0,-112" normal="-13,0,-9"/>
+            </intersect>
+            <intersect>
+                <rectangle min="12,-112" max="41,-99"/>
+                <half origin="11.98076923076923,0,-99" normal="13,0,9"/>
+                <half origin="41.01923076923077,0,-112" normal="-13,0,-20"/>
+            </intersect>
+            <intersect>
+                <rectangle min="21,-112" max="41,-94"/>
+                <half origin="20.98076923076923,0,-99" normal="13,0,20"/>
+            </intersect>
+        </union>
+        <negative id="not-build-area">
+            <complement id="buildable">
+                <union id="build-area">
+                    <rectangle id="build-area-1" min="-54,-54" max="54,54"/>
+                    <rectangle id="build-area-2" min="12,-67" max="22,-54"/>
+                    <rectangle id="build-area-3" min="54,12" max="67,22"/>
+                    <rectangle id="build-area-4" min="-22,54" max="-12,67"/>
+                    <rectangle id="build-area-5" min="-67,-22" max="-54,-12"/>
+                </union>
+                <rectangle id="build-hole-1" min="-4,-4" max="5,5"/>
+                <rectangle id="build-hole-2" min="-5,-4" max="4,5"/>
+                <rectangle id="build-hole-3" min="-5,-5" max="4,4"/>
+                <rectangle id="build-hole-4" min="-4,-5" max="5,4"/>
+            </complement>
+        </negative>
+        <complement id="spawns">
+            <union id="spawn-areas">
+                <region id="blue-spawn"/>
+                <region id="yellow-spawn"/>
+                <region id="red-spawn"/>
+                <region id="green-spawn"/>
+            </union>
+            <region id="light_blue-yellow-monument"/>
+            <region id="light_blue-red-monument"/>
+            <region id="light_blue-green-monument"/>
+            <region id="yellow-blue-monument"/>
+            <region id="yellow-red-monument"/>
+            <region id="yellow-green-monument"/>
+            <region id="red-blue-monument"/>
+            <region id="red-yellow-monument"/>
+            <region id="red-green-monument"/>
+            <region id="green-blue-monument"/>
+            <region id="green-yellow-monument"/>
+            <region id="green-red-monument"/>
+        </complement>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="yellow-team" region="yellow-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="green-team" region="green-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply enter="not-blue" region="light_blue-wool" message="You may not enter your own wool room!"/>
+        <apply block="blues-woolrooms-filter" region="light_blue-wool" message="You may not edit the wool room!"/>
+        <apply use="deny(all(blue-team,chest-filter))" region="light_blue-wool"/>
+        <apply enter="not-yellow" region="yellow-wool" message="You may not enter your own wool room!"/>
+        <apply block="yellows-woolrooms-filter" region="yellow-wool" message="You may not edit the wool room!"/>
+        <apply use="deny(all(yellow-team,chest-filter))" region="yellow-wool"/>
+        <apply enter="not-red" region="red-wool" message="You may not enter your own wool room!"/>
+        <apply block="reds-woolrooms-filter" region="red-wool" message="You may not edit the wool room!"/>
+        <apply use="deny(all(red-team,chest-filter))" region="red-wool"/>
+        <apply enter="not-green" region="green-wool" message="You may not enter your own wool room!"/>
+        <apply block="greens-woolrooms-filter" region="green-wool" message="You may not edit the wool room!"/>
+        <apply use="deny(all(green-team,chest-filter))" region="green-wool"/>
+        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
+    </regions>
+    <spawners>
+        <spawner spawn-region="light_blue-wool-spawn" player-region="light_blue-wool" delay="1.5s">
+            <item material="wool" damage="3"/>
+        </spawner>
+        <spawner spawn-region="yellow-wool-spawn" player-region="yellow-wool" delay="1.5s">
+            <item material="wool" damage="4"/>
+        </spawner>
+        <spawner spawn-region="red-wool-spawn" player-region="red-wool" delay="1.5s">
+            <item material="wool" damage="14"/>
+        </spawner>
+        <spawner spawn-region="green-wool-spawn" player-region="green-wool" delay="1.5s">
+            <item material="wool" damage="13"/>
+        </spawner>
+    </spawners>
+    <block-drops>
+        <rule>
+            <filter>
+                <any>
+                    <material>wood</material>
+                    <material>stained clay</material>
+                </any>
+            </filter>
+            <drops>
+                <item material="wood" chance="0"/>
+            </drops>
+        </rule>
+    </block-drops>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+        <item>iron pickaxe</item>
+        <item>iron axe</item>
+        <item>water bucket</item>
+        <item>golden apple</item>
+        <item>arrow</item>
+        <item>shears</item>
+        <item>iron spade</item>
+        <item>wood</item>
+        <item>stained clay</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+        <tool>iron pickaxe</tool>
+        <tool>iron axe</tool>
+        <tool>shears</tool>
+        <tool>iron spade</tool>
+    </toolrepair>
+    <kill-rewards>
+        <kill-reward>
+            <item material="wood" amount="16"/>
+            <item material="stained clay" amount="8" team-color="true"/>
+        </kill-reward>
+    </kill-rewards>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <maxbuildheight>24</maxbuildheight>
+</map>

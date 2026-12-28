@@ -1407,6 +1407,17 @@ The map of the check film. Its spec is the film's own script, on the branch `cla
 |---|---|---|---|
 | `cadenza` | ctf | Claude | two teams, half turned, one flag each, 30 by 50 blocks a side. A gorge with a river and two bridges between the sides, and every object on it a musical instrument. Complaints left: `object stands whole` on the bridge, grand piano, metronome, teal snare and music stand, each with its mirror copy |
 
+## Three studies of finished maps
+
+**Three maps by other hands, taken apart and stated again to learn from them.** They are adaptations under CC BY-SA 4.0 and not new
+versions. Their report is `reports/outlook-studies.md`, and the authors and measurements are in `review/three-studies.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `study-acapulco` | ctw | Opus 5.6 | **Acapulco by Kazoha and Shuliett: white towers and tall palms on quiet ground.** 97.0 % of the blocks stand in both worlds. |
+| `study-annealing-iv` | ctw | Opus 5.6 | **Annealing IV by rockymine, Ruediger_LP and DerStiv: four teams, giant squirrels and towers, rock in patches under a net of cyan clay.** 93.1 % stand in both. One chest is declined. |
+| `study-mythical-marsh` | ctw, dtm | Opus 5.6 | **Mythical Marsh by rockymine, Ruediger_LP and their contributors: a natural marsh with caves, giant mushrooms and ponds on one mesh.** 93.9 % stand in both. |
+
 ## Not yet written up
 
 A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
