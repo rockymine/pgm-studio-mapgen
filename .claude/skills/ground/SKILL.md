@@ -112,6 +112,9 @@ step. `GET /api/examples?group=look` holds one of each.
            {"kind": "blocks", "of": "stair-north", "side": "beside"}]}
 ```
 
+**The painted ramp runs one block into the upper ground, as high as it there.** 6 up over 12 forward is a ramp of 13,
+and its last block lies in the upper ground at full height.
+
 **A ramp's run is a whole multiple of its rise.** 6 up over 12 gives treads of 2 blocks each. 6 up over 15 gives treads
 of 2 and 3, which reads as bumps.
 
