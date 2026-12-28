@@ -1316,6 +1316,13 @@ Its review is `review/outlook-overburden.md`.
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `outlook-overburden` | dtm | Claude | two teams, half turned, two monuments each: one on the floor of a round quarry with a road down its wall, one in the circle of standing stones cut there. An adit and a gallery lead into the pit. |
+## Quicklime
+
+Its review is `review/outlook-quicklime.md`.
+
+| Board | Mode | Model | What it is |
+|---|---|---|---|
+| `outlook-quicklime` | dtm | Claude | two teams, half turned, a monument each at a plaster works on white rock. A gorge of lava with a brick bridge cuts each side in two, bottle kilns stand beside it, and a hall of crystals lies under a mesa. |
 
 ## Interloper
 
