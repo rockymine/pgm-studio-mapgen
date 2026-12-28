@@ -52,7 +52,7 @@ from the modifiers and the paint.
 - **The taller add wins a column**, whatever the order. A cut needs `subtract` or an
   override add. A wall across a ramp is drawn in halves.
 - `points` on a `polygon` lays it as a mesh through `[x, z, height]` points, the height a thickness over
-  `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`.
+  `floor`. One mesh can be the whole ground, cliff included. The shape then states no `height_mode`. Two meshes side by side meet.
 - **State mesh points past the outline too, all the way round**, about 3 blocks out and at the height the coast should have.
   With none out there the ground falls to one block at the edge, and water runs off it. A low point past the outline makes a
   shore that falls on purpose.
@@ -172,6 +172,7 @@ it can hold lava, or smaller buttes as platforms, which gives two levels of play
 
 A layer stating `underside` hangs rock under itself: `edge` blocks thick at the rim (unstated 4), `taper` more for each
 block inward, `undulation` blocks of noise, and `sheer` shape ids whose sides drop steeply.
+A mesh on such a layer is as thick as the underside states, whatever its heights.
 
 ## Routes
 
