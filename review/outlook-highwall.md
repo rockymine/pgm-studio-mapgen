@@ -27,5 +27,6 @@ surveyor's tent.
 
 ## What went wrong
 
+- The first version had no plants. Its masks named `grass`, which is the plant, and the ground is `grass block`.
 - The `boulder` brush left steps of three and six blocks in the adit. The `tube` brush and more points made it walkable.
 - The first crusher stood too near a monument. Its belt is shorter now, and it stands by the spawn.

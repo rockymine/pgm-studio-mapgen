@@ -27,6 +27,7 @@ A reef closes the lagoon. Coral, weed, sponges, boulders and a wreck lie on its 
 
 ## What went wrong
 
+- The first version had no plants. Its masks named `grass`, which is the plant, and the ground is `grass block`.
 - The first search was so strict that five corals found a place. It finds 22 on each side now.
 - Mesh points gave walks one block under the water. Rectangles of their own settled it.
 - The porch had posts in the way kept free before the door, and the whole hotel was declined.

@@ -95,7 +95,7 @@ def pad(name, x, z, r):
 
 sx, sz = SPAWN
 CAVES = ("adit", "gallery-west", "gallery-east", "hall", "shaft")
-plant = lambda name, block, data, seed, share: {"id": name, "material": solid(block, data), "masks": [AIR, {"kind": "blocks", "blocks": ["grass"], "side": "below"}, {"kind": "cell", "seed": seed, "cellSize": 1, "jitter": 0, "rise": 1, "to": share}]}
+plant = lambda name, block, data, seed, share: {"id": name, "material": solid(block, data), "masks": [AIR, {"kind": "blocks", "blocks": ["grass block"], "side": "below"}, {"kind": "cell", "seed": seed, "cellSize": 1, "jitter": 0, "rise": 1, "to": share}]}
 paint = [
     {"id": "scrape", "material": COARSE, "masks": [LEVEL, {"kind": "noise", "seed": 5, "scale": 12, "from": .64}]},
     {"id": "sprout", "material": GRASS, "masks": [LEVEL, {"kind": "noise", "seed": 15, "scale": 8, "from": .76}]},
