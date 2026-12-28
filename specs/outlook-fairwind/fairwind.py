@@ -49,11 +49,11 @@ def bands(axis, *rows, ending="hold"):
 HOUSES = [("red-tall", -68, 50, 0), ("ochre", -56, 50, 0), ("slate", -44, 50, 0), ("white", -8, 50, 0), ("green", 5, 50, 0),
           ("green", -62, 71, 0), ("ochre-tall", -49, 70, 0), ("red", -37, 70, 0), ("red-tall", 14, 71, 0),
           ("slate", 33, 73, 0), ("ochre", 54, 72, 0), ("white", 67, 70, 0), ("red", 79, 68, 0), ("ochre-tall", 24, 94, 0)]
-# where a house of the mini moves so that it keeps the ten blocks round a goal, by its number in the list
-MINI_HOUSES = {0: (-76, 50), 1: (-64, 50), 2: (-52, 50), 3: (2, 50), 4: (16, 50), 10: (54, 77)}
+# where a house of the mini moves, by its number in the list, so that it keeps the ten blocks round a goal and its roof stays off the next; None leaves it out
+MINI_HOUSES = {0: None, 1: (-68, 50), 2: (-52, 50), 3: (0, 50), 4: (16, 50), 5: (-70, 71), 6: (-53, 70), 10: (52, 77), 11: (68, 70), 12: (84, 68)}
 MINI_ROADS = {"mill": (1.8, (3, 87), (20, 89), (45, 89), (56, 88), (61, 88)), "barn": (1.8, (-2, 80), (-16, 83), (-30, 82), (-46, 85))}
 STORES = [("store-red", 16, 30, 0), ("store-slate", 94, 34, 0), ("barn", -30, 92, 0)]
-SHEDS = [("shed-red", -104, 17, 0), ("shed-ochre", -95, 24, 0), ("shed-green", -85, 28, 0)]
+SHEDS = [("shed-red", -105, 15, 0), ("shed-ochre", -95, 25, 0), ("shed-green", -83, 31, 0)]
 MILL, BALLOON = (66, 93), (-90, 7)
 FIELDS = [(38, 84, 53, 101), (-70, 80, -50, 95)]
 ROADS = {"main": (2.6, (-2, 113), (-1, 104), (5, 93), (2, 82), (-8, 72), (-20, 62), (-24, 52), (-24, 40)), "street-west": (2.2, (-80, 41), (-60, 42), (-40, 42), (-24, 43)), "street-back": (2, (-72, 60), (-54, 60), (-36, 60), (-20, 60)),
@@ -102,9 +102,11 @@ class Plan:
         self.pads = []
         self.fields, self.roads = (MINI_FIELDS, ROADS | MINI_ROADS) if self.mini else (FIELDS, ROADS)
         self.stores = [("store-red", 16, 26, 0), *STORES[1:]] if self.mini else STORES
-        self.houses = [(name, *(MINI_HOUSES.get(i, (x, z)) if self.mini else (x, z)), turn) for i, (name, x, z, turn) in enumerate(HOUSES)]
+        moved = MINI_HOUSES if self.mini else {}
+        self.houses = [(name, *moved.get(i, (x, z)), turn) for i, (name, x, z, turn) in enumerate(HOUSES) if moved.get(i, 0) is not None]
+        self.sheds = SHEDS[::2] if self.mini else SHEDS
         spread = 2 if self.mini else 3
-        for name, x, z, _ in (*self.houses, *self.stores, *SHEDS):
+        for name, x, z, _ in (*self.houses, *self.stores, *self.sheds):
             rows = [row for part in self.kit[name]["parts"] for row in part["blocks"]]
             self.pad(x, z, max(row[0] for row in rows) / scale, max(row[2] for row in rows) / scale, spread)
         self.pad(*SPAWN, 12, 9, 5, 26)
@@ -263,7 +265,7 @@ def props_of(plan):
     put = lambda name, x, z, style=None, **rest: {"id": name, "kind": "recipe", "style": style or name, "x": n(x), "z": n(z), **rest}
     row = lambda name, style, places: [put(f"{name}-{i}", x, z, style if isinstance(style, str) else style[i % len(style)], turn=(turn or [0])[0]) for i, (x, z, *turn) in enumerate(places)]
     first, pitch = bays(plan)
-    built = [put("hall", *SPAWN, room="spawn-red"), *[put(f"house-{i}", x, z, name, turn=turn) for i, (name, x, z, turn) in enumerate(plan.houses)], *[put(name, x, z, name, turn=turn) for name, x, z, turn in (*plan.stores, *SHEDS)], put("mill", *MILL)]
+    built = [put("hall", *SPAWN, room="spawn-red"), *[put(f"house-{i}", x, z, name, turn=turn) for i, (name, x, z, turn) in enumerate(plan.houses)], *[put(name, x, z, name, turn=turn) for name, x, z, turn in (*plan.stores, *plan.sheds)], put("mill", *MILL)]
     afloat = [put("brig", 0, 0, height={"at": sea}, mirrors=False), {**put("jetty", 0, 0, height={"at": quay}), "z": n(16) - 1}, put("smack", 36, 11, turn=90, height={"at": sea}), put("smack-red", -48 if mini else -42, 10, turn=0 if mini else 90, height={"at": sea}),
               put("dinghy", 22, 11, height={"at": sea}), put("buoy-0", 49, 4, "buoy", height={"at": sea}), put("buoy-1", -39, 1, "buoy", height={"at": sea})]
     cars = [{**put(f"car-{r}{i}", 0, z, f"car-{(r * 3 + i) % 4}", turn=turn), "x": first + pitch * i + (3 if not mini else 2)} for r, (z, turn) in enumerate(((31, 0), (46, 180))) for i in range(3)]
@@ -278,7 +280,7 @@ def props_of(plan):
         goods, street = [prop for prop in goods if free(prop)], [prop for prop in street if free(prop)]
     out = [*built, *afloat, put("balloon", *BALLOON), *cars, *goods, *street, *field]
     # trees, tried at random places of the meadow, off the ways and off all that stands
-    dice, held = random.Random(5), [(x, z, 9.5) for _, x, z, _ in plan.houses] + [(x, z, 13) for _, x, z, _ in plan.stores] + [(x, z, 8) for _, x, z, _ in SHEDS] + [(*MILL, 15), (*BALLOON, 18), (*SPAWN, 19), (-2, 104, 11), (-2, 93, 10), (-2, 84, 7)]
+    dice, held = random.Random(5), [(x, z, 9.5) for _, x, z, _ in plan.houses] + [(x, z, 13) for _, x, z, _ in plan.stores] + [(x, z, 8) for _, x, z, _ in plan.sheds] + [(*MILL, 15), (*BALLOON, 18), (*SPAWN, 19), (-2, 104, 11), (-2, 93, 10), (-2, 84, 7)]
     if mini:
         held = [(x, z, r * 1.5) for x, z, r in held]
     held += [(prop["x"] / plan.k, prop["z"] / plan.k, 5) for prop in (*goods, *street, *field)]
@@ -293,7 +295,8 @@ def props_of(plan):
         if any(x0 - 4 < x < x1 + 4 and z0 - 4 < z < z1 + 4 for x0, z0, x1, z1 in plan.fields) or z < 8 and abs(x) < 66:
             continue
         trees.append(put(f"tree-{len(trees)}", x, z, kinds[len(trees) % 6], turn=dice.choice((0, 90, 180, 270))))
-        held.append((x, z, dice.choice((7, 7.5, 9, 12)) * (1.8 if mini else 1)))
+        reach = dice.choice((8, 8.5, 9, 12)) * (1.8 if mini else 1)
+        held += [(x, z, reach), (-x - 1, -z - 1, reach)]
         if len(trees) == 46:
             break
     waters = [{"kind": "fluid", "id": "harbour", "shape": "basin", "level": sea, "fluid": "water", "outline": {"type": "rectangle", "min_x": -n(62), "max_x": n(62), "min_z": 0, "max_z": n(27)}}]
