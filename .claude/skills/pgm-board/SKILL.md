@@ -60,7 +60,7 @@ needs `color` stated on its wools.
 ## Read what an answer says
 
 - A `refusal` stopped the work; a `decline` left one piece out of the world; a `complaint` lost nothing.
-- Every 2xx carries `warnings` (and a `Pgm-Warnings` header). `field not read` names fields that were ignored.
+- Every 2xx carries `warnings` (and a `Pgm-Warnings` header). `field not read` names fields with no effect; a field the document lacks is refused 400.
 - A theme or house style is a snapshot: a misspelled field inside is dropped in silence.
 
 ## Which read answers which question
@@ -129,6 +129,9 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
 3. **After every drive, before a picture**, say the report's three numbers: ground walked, climbing 1 block and climbing 2 or more;
    props placed and declined; greatest difference on each route. A picture says whether a thing came out, a number whether it
    is right. Then reply on every note the drive answered, naming what changed and the number that moved.
+
+**A map is done when every complaint about a thing is answered**: it is mended, or a placement line lets it be because the
+thing is meant to float, or the report names it with its reason.
 
 ## Walk the map
 

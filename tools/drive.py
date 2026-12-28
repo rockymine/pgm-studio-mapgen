@@ -4,10 +4,10 @@ the way.
 
     tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--override]
                    [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
-    tools/drive.py --wrong <slug> [piece=<id>] [at=<x>,<z>] [verdict=<word>]
+    tools/drive.py --wrong <slug> [<word>=<value> ...]
 
 **`--wrong` asks what is wrong with a board the studio holds**, worst first, and stores nothing: about one piece, at one
-column, of one verdict, or all of it (`wrong`).
+column, of one verdict, brought in by one stage or step, or all of it (`wrong`).
 
 **A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
 the documents it writes are the ones driven, so a pass can never send the documents the previous pass left
@@ -100,7 +100,7 @@ What each key states:
                   chunk carries, which tints grass, leaves and water. Absent is plains everywhere
   roomStyles      {"wool": ..., "spawn": ...} -- the two members SketchRoomStyles carries, each
                   {"style": <HouseStyle>, "paint": [rules]}; either is also {"library": "<name>"}. It was "cage" until 2026-09-07. A key
-                  neither of those names is answered RQ3 by the whole-layout write below, and a
+                  neither of those names is refused RQ1 by the whole-layout write below, and a
                   kind left unbound stands in the built-in bedrock box, which no rule complains of
   dressing        {"styles": ..., "paints": ..., "props": [...]};  a house prop's "style" and "paint"
                   name library rows the same way, and a copied tree is the recipe the studio's tree library answers.
@@ -141,7 +141,7 @@ came back. Every finding the pipeline raises is printed with its rule id and the
 about — a refusal's `findings`, and, on every 2xx, the
 `warnings` a success carries. That last one is the half a driver reading only the status code throws
 away: a decline says one piece of the posted document is not in the world, `RQ3` names a field that
-went unread, and `SK3`/`SK4` name a shape that drew no ground. `GET /api/rules?rule=<id>` answers what
+has no effect where it stands, and `SK3`/`SK4` name a shape that drew no ground. `GET /api/rules?rule=<id>` answers what
 any of those means and how to fix it.
 
 **What was built is read back in one request.** `GET /map/{slug}/report` builds the stored board once and
@@ -243,7 +243,7 @@ def call(method, path, body=None, raw=False, fatal=True):
 
     A 2xx is printed with its `warnings` too, here rather than at the call sites, because a success is
     not a promise that everything posted survived: a decline says one piece of the document is not in
-    the world, and `RQ3` names a field that went unread. The `Pgm-Warnings` header carries the same
+    the world, and `RQ3` names a field that has no effect where it stands. The `Pgm-Warnings` header carries the same
     count and rule ids, so the status line says how much there is before the body is parsed."""
     data = None if body is None else json.dumps(body).encode()
     status, payload, carried = _exchange(method, path, data)
@@ -538,8 +538,9 @@ def index(slug, out):
 
 
 def wrong(slug, words):
-    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece=<id>`, `at=<x>,<z>`,
-    `verdict=<word>`. It names every criterion the map fails and what the build said."""
+    """What the pre-flight says of the stored map, worst first, narrowed by `words`: `piece`, `stage`, `from`, `to`,
+    `box`, `masks`, `at` or `verdict`, each as `<word>=<value>`. It names every criterion the map fails and what the
+    build said."""
     asked = urllib.parse.urlencode(dict(word.split("=", 1) for word in words))
     _, answer = call("GET", f"/map/{slug}/preflight?{asked}")
     report(answer)
