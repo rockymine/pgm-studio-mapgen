@@ -15,6 +15,7 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
 import showcase  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 GROUND = 44                                                                             # the top course of the level land
 SHEEP, SPAWN, WORKSHOP, WINDMILL, PADDOCK, BATTERY = (-4, 50), (-14, 91), (34, 87), (-43, 72), (43, 62), (10, 76)
@@ -114,7 +115,7 @@ layout = {"things": [{"id": "blanket", "name": "Blanket", "kind": "object"}, {"i
 
 CLIFF = cell(4, 7, STONE, ANDESITE, STONE, DIORITE, rise=3)
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-THEMES = {"pasture": {"surface": {"material": bands("slope", (TURF, 42), (cell(3, 3, COARSE, DIRT), 10), (CLIFF, 40)), "depth": 3}, "wall": CLIFF, "fill": CLIFF, "rim": {"enabled": False}}}
+THEMES = {"pasture": theme_rules(CLIFF, CLIFF, bands("slope", (TURF, 42), (cell(3, 3, COARSE, DIRT), 10), (CLIFF, 40)), 3)}
 
 
 def line(radius, *points, share=.25, seed=2):

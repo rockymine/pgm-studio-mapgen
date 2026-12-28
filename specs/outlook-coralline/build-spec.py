@@ -16,6 +16,8 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "sculpt")]
 import layers as sculpt  # noqa: E402
 import made  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+from theme_rules import theme_rules  # noqa: E402
 
 TOP = 14                                                                                # the top course where a player stands level
 SPAWN, WOOL = (42, 76), (-30, 114)
@@ -109,7 +111,7 @@ def beds(seed, size, *rows):
 
 ROCK = beds(5, 5, (1, SANDSTONE, PRISM, SANDSTONE, SMOOTH, SAND), (1, PRISM, PRISM, SANDSTONE, SMOOTH, SANDSTONE), (1, PRISM, PRISM, SANDSTONE, PRISM, SANDSTONE), (1, PRISM, CYAN, PRISM, PRISM, SANDSTONE),
             (2, DARK, CYAN, PRISM, PRISM, PRISM), (2, DARK, CYAN, DARK, PRISM, CYAN), (30, DARK, CYAN, DARK, DARK, CYAN))
-THEMES = {"bed": {"surface": {"material": SAND, "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}, "bedrock": {"value": 1}}}
+THEMES = {"bed": theme_rules(ROCK, ROCK, SAND, 3)}
 
 
 def round_(x, z, wide, deep=None):

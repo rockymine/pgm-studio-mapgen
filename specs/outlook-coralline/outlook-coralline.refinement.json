@@ -1,570 +1,587 @@
 {
  "themes": {
   "bed": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 12,
-     "data": 0
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "ending": "hold",
+       "bands": [
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 12,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           }
+          ]
+         },
+         "thickness": 30
+        }
+       ]
+      }
+     }
     },
-    "depth": 3
-   },
-   "wall": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "ending": "hold",
-     "bands": [
+    {
+     "id": "wall",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "ending": "hold",
+       "bands": [
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 12,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 24,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 0
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "cell",
+          "seed": 5,
+          "cellSize": 5,
+          "jitter": 1,
+          "warp": 1,
+          "rise": 3,
+          "palette": [
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 168,
+            "data": 2
+           },
+           {
+            "kind": "solid",
+            "id": 159,
+            "data": 9
+           }
+          ]
+         },
+         "thickness": 30
+        }
+       ]
+      }
+     },
+     "masks": [
       {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 12,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "solid",
+      "id": 12,
+      "data": 0
+     },
+     "masks": [
       {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         }
-        ]
-       },
-       "thickness": 30
+       "kind": "depth",
+       "to": 3
       }
      ]
     }
-   },
-   "fill": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "ending": "hold",
-     "bands": [
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 12,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 24,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 0
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "cell",
-        "seed": 5,
-        "cellSize": 5,
-        "jitter": 1,
-        "warp": 1,
-        "rise": 3,
-        "palette": [
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 168,
-          "data": 2
-         },
-         {
-          "kind": "solid",
-          "id": 159,
-          "data": 9
-         }
-        ]
-       },
-       "thickness": 30
-      }
-     ]
-    }
-   },
-   "rim": {
-    "enabled": false
-   },
-   "bedrock": {
-    "value": 1
-   }
+   ]
   }
  },
  "mapTheme": "bed",
