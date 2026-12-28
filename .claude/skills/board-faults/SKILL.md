@@ -55,9 +55,9 @@ A piece is written `kind:unit#image`:
   covering it. Add `verdict=refusal` to see first what stops the map.
 - `/findings` reads the flat drawing and builds nothing. Once the ground is made, take a walk's number from `/preflight`:
   what the drawing fails and the built map meets is not a fault.
-- **A thing that floats says how much air is under it**, and its first suggestion is the height at which it stands, as
+- **A piece that floats says how much air is under it**, and its first suggestion is the height at which it stands, as
   `height` `{"at": 40}`. Take that before a move.
-- An empty answer clears a prop, a room or a goal. A modifier, a shape or a theme is named as the cause
+- An empty answer clears a piece, a room or a goal. A modifier, a shape or a theme is named as the cause
   of a finding about another piece, so take it from `--wrong <slug> | grep 'modifier:hill'`.
 - **A finding names its cause where another piece has a part in it.** "`modifier:hill` dug beside 12 of 17" names the piece
   to change. For a walk or a distance the cause is the position of both ends.
@@ -68,9 +68,9 @@ A piece is written `kind:unit#image`:
 - "No suggestion" means the studio measured no change that settles it, not that there is none.
 - `GET /rules?rule=<name>` says what the rule measures (`criterion`) and what mends it (`fix`).
 
-## Measure one thing without a rule
+## Measure one piece without a rule
 
-**`GET …/measure` gives the number between two things that no rule asks about.** It takes `piece` as the record does,
+**`GET …/measure` gives the number between two pieces that no rule asks about.** It takes `piece` as the record does,
 `measure` as `…/criteria?format=text` prints it in brackets, `against` and `within`. It answers one line for each copy.
 
 | Question | Call, after `GET …/measure` |

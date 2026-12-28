@@ -160,7 +160,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def many(style, *places):
@@ -183,13 +183,13 @@ props = [
     *many("spruce", (-19, -37), (-44, 3), (-22, 40), (-28, 54), (16, 43), (-14, 35)),
     *many("spruce-low", (-12, -20), (-22, -46), (-5, 36), (36, 50), (53, -8), (-27, -1), (12, 54), (-53, -25), (40, 18), (-36, 55), (28, -6), (-54, -4), (50, -46), (-49, 44)),
     *many("red-high", (0, 44), (-44, -34)), *many("red-low", (8, 54), (-20, -30), (-6, 46)), *many("brown-high", (10, 45), (-38, -44)), *many("brown-low", (3, 52), (13, 50), (-30, -12), (-44, -20)),
-    *[{"id": f"rock-{n}", "kind": "boulder", "x": x, "z": z, "turn": 90 * (n % 4), "style": style} for n, (x, z, style) in enumerate((
+    *[{"id": f"rock-{n}", "kind": "boulder", "x": x, "z": z, "turn": 90 * (n % 4), "recipe": style} for n, (x, z, style) in enumerate((
         (-18, 8, "rock"), (14, -22, "rock"), (30, -14, "rock-low"), (-1, 22, "rock"), (44, 46, "rock"), (8, -35, "rock-low"), (4, -54, "rock"), (-40, -6, "rock-low"), (-20, 50, "rock-low")))],
     *[recipe(f"lamp-{n}", x, z, "lamp", height={"at": y}) for n, (x, z, y) in enumerate(((9, -46, 20), (19, -39, 20), (0, -38, 20), (33, -39, 20), (-29, -9, 14), (-45, -11, 18), (-9, -9, 21), (13, 18, 21), (26, 26, 21)))],
     recipe("lookout", -2, 74, height={"at": 46}),
 ]
-CLOSE = [thing["id"] for thing in props if thing["kind"] == "recipe"]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}]
+CLOSE = [thing["id"] for thing in props if thing["kind"] is None]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -218,7 +218,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "wood", "biome": {"kind": "solid", "id": 4}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

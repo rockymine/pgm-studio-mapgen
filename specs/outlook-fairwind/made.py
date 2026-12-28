@@ -14,6 +14,22 @@ SHELF, BENCH, HAY = (47, 0), (58, 0), (170, 0)
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 
 
+class Recipe(dict):
+    """A recipe of blocks, and the kind of the piece built from it."""
+
+    def __init__(self, piece, parts):
+        super().__init__(kind="blocks", parts=parts)
+        self.piece = piece
+
+
+def kinds(pieces, recipes):
+    """Each piece built of blocks, given the kind of its recipe; a copied tree is a tree."""
+    for piece in pieces:
+        if piece["kind"] is None:
+            piece["kind"] = getattr(recipes[piece["recipe"]], "piece", "tree")
+    return pieces
+
+
 def recipe(label, **parts):
     """A recipe whose later parts win a place an earlier one also states. A block None leaves the place empty."""
     seen, rows = set(), []
@@ -21,7 +37,7 @@ def recipe(label, **parts):
         kept = {place: block for place, block in blocks.items() if place not in seen}
         seen |= set(kept)
         rows.append({"name": name, "blocks": [[x, y, z, *block] for (x, y, z), block in sorted(kept.items(), key=lambda row: row[0]) if block]})
-    return {"kind": "recipe", "label": label, "parts": [part for part in reversed(rows) if part["blocks"]]}
+    return Recipe(label, [part for part in reversed(rows) if part["blocks"]])
 
 
 def box(x0, x1, y0, y1, z0, z1, block):

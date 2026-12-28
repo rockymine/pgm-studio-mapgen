@@ -17,6 +17,22 @@ SLUG = os.path.basename(HERE)
 PLATE, COURT, WALK, SPAWN, GALLERY, BOTTOM = 40, 41, 42, 44, 45, 34      # top courses
 
 
+class Recipe(dict):
+    """A recipe of blocks, and the kind of the piece built from it."""
+
+    def __init__(self, piece, parts):
+        super().__init__(kind="blocks", parts=parts)
+        self.piece = piece
+
+
+def kinds(pieces, recipes):
+    """Each piece built of blocks, given the kind of its recipe."""
+    for piece in pieces:
+        if piece["kind"] is None:
+            piece["kind"] = recipes[piece["recipe"]].piece
+    return pieces
+
+
 def slab(name, x0, x1, z0, z1, top, thick=1, theme="white", **rest):
     """A rectangle of blocks from x0 to before x1, `thick` courses down from `top`."""
     return {"id": name, "type": "rectangle", "operation": "add", "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1,
@@ -109,9 +125,9 @@ def layer(name, shapes, **rest):
         {"id": f"{name}-arm", "name": "One arm", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}
 
 
-layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("inset", inset), layer("hops", hops), layer("colours", colours, thing="colours"), layer("pylons", pylons, thing="pylons"), layer("panes", panes, thing="pylons"),
-                     layer("cover-foot", cover_foot, thing="covers"), layer("cover-glass", cover_glass, thing="covers"), layer("cover-top", cover_top, thing="covers")],
-          "things": [{"id": "colours", "kind": "object"}, {"id": "pylons", "kind": "object"}, {"id": "covers", "kind": "object"}]}
+layout = {"layers": [layer("ground", ground, underside={"edge": 2, "taper": 1, "undulation": 0, "seed": 1}), layer("gallery", gallery), layer("inset", inset), layer("hops", hops), layer("colours", colours, piece="colours"), layer("pylons", pylons, piece="pylons"), layer("panes", panes, piece="pylons"),
+                     layer("cover-foot", cover_foot, piece="covers"), layer("cover-glass", cover_glass, piece="covers"), layer("cover-top", cover_top, piece="covers")],
+          "pieces": [{"id": "colours", "kind": "object"}, {"id": "pylons", "kind": "object"}, {"id": "covers", "kind": "object"}]}
 
 
 # ---------------------------------------------------------------- its colours
@@ -195,13 +211,13 @@ def prism():
         blocks = {at: block for at, block in parts[name].items() if at not in seen}
         seen |= set(blocks)
         rows.append({"name": name, "blocks": [[*at, *block] for at, block in sorted(blocks.items())]})
-    return {"kind": "recipe", "label": "object", "parts": rows}
+    return Recipe("object", rows)
 
 
-LADDER = {"kind": "recipe", "label": "object", "parts": [{"name": "rungs", "blocks": [[x, y, 0, 65, 2] for x in (0, 1) for y in range(6)]}]}
+LADDER = Recipe("object", [{"name": "rungs", "blocks": [[x, y, 0, 65, 2] for x in (0, 1) for y in range(6)]}])
 styles = {"prism": prism(), "ladder": LADDER}
-props = [{"id": "prism", "kind": "recipe", "style": "prism", "x": 0, "z": 0, "height": {"at": 70}, "mirrors": False},
-         *[{"id": f"ladder-{n}", "kind": "recipe", "style": "ladder", "x": x, "z": -21, "height": {"at": 40}} for n, x in enumerate((-20, -7))]]
+props = [{"id": "prism", "kind": None, "recipe": "prism", "x": 0, "z": 0, "height": {"at": 70}, "mirrors": False},
+         *[{"id": f"ladder-{n}", "kind": None, "recipe": "ladder", "x": x, "z": -21, "height": {"at": 40}} for n, x in enumerate((-20, -7))]]
 
 # ---------------------------------------------------------------- how it is played
 GOODS = (("golden apple", 1, 2), ("arrow", 16, 1), ("wood", 32, 1), ("ender pearl", 1, 4), ("iron sword", 1, 5), ("bow", 1, 5), ("iron chestplate", 1, 8),
@@ -233,7 +249,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "white", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,
-    "dressing": {"styles": styles, "props": props}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": kinds(props, styles)}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

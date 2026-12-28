@@ -104,7 +104,7 @@ layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
 def built(name, recipe, x0, y0, z0):
     """A recipe as the layers of one drawn thing: no prop may stand so near a flag, a drawn room may."""
     cells = {(x + x0, y + y0, z + z0): (block, data) for part in recipe["parts"] for x, y, z, block, data in part["blocks"]}
-    layers = compile_layers(cells, prefix=f"{name}-", layer_prefix=f"{name}-run-", thing=name, group_name=name)
+    layers = compile_layers(cells, prefix=f"{name}-", layer_prefix=f"{name}-run-", piece=name, group_name=name)
     for shape in (shape for layer in layers for shape in layer["layout"]["shapes"]):
         block, data = shape.pop("theme")
         shape["material"] = {"kind": "solid", "id": block, "data": data}
@@ -113,7 +113,7 @@ def built(name, recipe, x0, y0, z0):
 
 layout["layers"] += built("warehouse", made.ALL["warehouse"], FLAG[0], QUAY + 1, FLAG[1] - 1)
 layout["layers"] += built("floe", made.ALL["floe"], 74, 33, 0)                          # where those who watch stand
-layout["things"] = [{"id": "warehouse", "kind": "object"}, {"id": "floe", "kind": "object"}]
+layout["pieces"] = [{"id": "warehouse", "kind": "object"}, {"id": "floe", "kind": "object"}]
 
 for shape in shapes:
     if shape["id"] == "harbour":
@@ -199,7 +199,7 @@ paint = [
 
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 HOUSES = [recipe(f"house-{n}", x, z, f"house-{style}", turn=turn) for n, (style, x, z, turn) in enumerate((
@@ -225,7 +225,7 @@ props = [
     recipe("canal-bridge", 21, -24, "footbridge", height={"at": QUAY}),
     recipe("crane", -24, -26, height={"at": QUAY + 1}),
     recipe("church", 4, -77),
-    {"id": "town-hall", "kind": "recipe", "style": "house-spawn", "x": SPAWN[0], "z": SPAWN[1], "room": "spawn-red"},
+    {"id": "town-hall", "kind": None, "recipe": "house-spawn", "x": SPAWN[0], "z": SPAWN[1], "room": "spawn-red"},
     *[recipe(f"drain-light-{n}", x, z, "light", height={"at": ICE + 1}) for n, (x, z) in enumerate(((22, -48), (22, -56)))],
     recipe("racks", -46, -31, height={"at": QUAY + 1}), recipe("racks-2", -46, -27, "racks", height={"at": QUAY + 1}),
     recipe("boat-0", -23, -10, "boat", turn=90, height={"at": ICE + 1}), recipe("boat-1", 44, 2, "boat", height={"at": ICE + 1}),
@@ -236,8 +236,8 @@ props = [
 ]
 # the harbour is close: goods lean on walls, the warehouse is the flag's own room, lamps stand on the edge of a street
 CLOSE = [thing["id"] for thing in (*HOUSES, *GOODS, *LAMPS)] + ["hut", "crane", "church", "lighthouse", "canal-bridge", "town-hall"]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []},
-             {"id": "prop back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []},
+             {"id": "piece back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 
 # ---------------------------------------------------------------- how it is played
 
@@ -255,7 +255,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "town", "biome": {"kind": "solid", "id": 12}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-27",
 }

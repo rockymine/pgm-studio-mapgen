@@ -28,7 +28,7 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
   with `ends` `square`, `round` or `tapered`. A `pool` and a `basin` take a `rectangle`, a `polygon` or an
   `ellipse`, with the fields a shape has, so a round pond is
   `"outline": {"type": "ellipse", "center_x": 6, "center_z": 5, "radius": 7}`.
-- A `fluid` prop: `fluid`, `shape`, `outline`, `depth`, `level`, and for a `pool` `shallows`: blocks from the shore to full depth.
+- A `fluid` piece: `fluid`, `shape`, `outline`, `depth`, `level`, and for a `pool` `shallows`: blocks from the shore to full depth.
 - **A shore is straight unless its outline states `rough`.** `"rough": {"cell": 5, "share": 0.25, "seed": 3}` is a natural
   bank: `cell` is the width of a bump in blocks, `share` how far the shore moves, counted from the middle.
 - A brook is narrow and shallow with wide bumps: radius 2 to 3, `depth` 2, `"cell": 8, "share": 0.4`. A canal or
@@ -51,7 +51,7 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - **A recipe over a fluid with no stated course stands on the bed**, a deck without piers too. Give it piers as long as the
   fluid is deep, or state `{"at": y}`.
 - Trees, houses and chests stay out of a fluid.
-- A bridge may also be drawn as layers of one thing (`made-things`), but no road ends at such a bridge, and a `fluid` prop
+- A bridge may also be drawn as layers of one piece (`objects`), but no road ends at such a bridge, and a `fluid` piece
   digs through its piers. The modifier `river` leaves them whole.
 - Read the height of both banks with `GET …/column` first. Where the banks differ, step the deck or level the lower bank.
 - Look at both ends in `GET …/render/isometric` after the build, and correct a deck that stops short of the bank or
@@ -81,11 +81,11 @@ Two rules in the layout's `paint` list, the shore first, because the later one s
 
 ## Routes
 
-`POST /map/{slug}/sketch/props`, `GET …/column`, `GET …/section`.
+`POST /map/{slug}/sketch/pieces`, `GET …/column`, `GET …/section`.
 
 ## Checks
 
-`fluid held`, `fluid not alone`, `fluid over kept clear ground`, `held lava`, `water lane over ground`, `prop off fluid`.
+`fluid held`, `fluid not alone`, `fluid over kept clear ground`, `held lava`, `water lane over ground`, `piece off fluid`.
 
 ## Watch for
 

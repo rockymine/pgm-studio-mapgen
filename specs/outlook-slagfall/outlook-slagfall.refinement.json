@@ -2159,10 +2159,9 @@
   }
  ],
  "dressing": {
-  "styles": {
+  "recipes": {
    "furnace": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "body",
@@ -13033,8 +13032,7 @@
     ]
    },
    "stove": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "shell",
@@ -15947,8 +15945,7 @@
     ]
    },
    "chimney": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "shell",
@@ -19430,8 +19427,7 @@
     ]
    },
    "rolling-mill": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -23204,8 +23200,7 @@
     ]
    },
    "power-house": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -26892,8 +26887,7 @@
     ]
    },
    "office": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "inside",
@@ -34115,8 +34109,7 @@
     ]
    },
    "crane": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "mast",
@@ -37044,8 +37037,7 @@
     ]
    },
    "locomotive": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "body",
@@ -37875,8 +37867,7 @@
     ]
    },
    "wagon": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "tub",
@@ -38227,8 +38218,7 @@
     ]
    },
    "wagon-coal": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "tub",
@@ -38579,8 +38569,7 @@
     ]
    },
    "wagon-hot": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "tub",
@@ -38847,8 +38836,7 @@
     ]
    },
    "moulds": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "bed",
@@ -39178,8 +39166,7 @@
     ]
    },
    "pigs": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stack",
@@ -39273,8 +39260,7 @@
     ]
    },
    "heap-coal": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "pile",
@@ -39620,8 +39606,7 @@
     ]
    },
    "heap-ore": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "pile",
@@ -39967,8 +39952,7 @@
     ]
    },
    "pipes": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "run",
@@ -40196,8 +40180,7 @@
     ]
    },
    "pipes-short": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "run",
@@ -40348,8 +40331,7 @@
     ]
    },
    "barrels": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "drum",
@@ -40408,8 +40390,7 @@
     ]
    },
    "lamp": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "post",
@@ -40461,8 +40442,7 @@
     ]
    },
    "airship": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "gondola",
@@ -50934,19 +50914,19 @@
     ]
    }
   },
-  "props": [
+  "pieces": [
    {
     "id": "office",
-    "kind": "recipe",
-    "style": "office",
+    "kind": "house",
+    "recipe": "office",
     "x": 26,
     "z": 89,
     "room": "spawn-red"
    },
    {
     "id": "mill",
-    "kind": "recipe",
-    "style": "rolling-mill",
+    "kind": "house",
+    "recipe": "rolling-mill",
     "x": -33,
     "z": 100,
     "room": "wool-red-red",
@@ -50954,8 +50934,8 @@
    },
    {
     "id": "power",
-    "kind": "recipe",
-    "style": "power-house",
+    "kind": "house",
+    "recipe": "power-house",
     "x": 80,
     "z": 49,
     "room": "wool-red-orange",
@@ -50963,279 +50943,279 @@
    },
    {
     "id": "furnace",
-    "kind": "recipe",
-    "style": "furnace",
+    "kind": "object",
+    "recipe": "furnace",
     "x": -5,
     "z": 69
    },
    {
     "id": "stove-1",
-    "kind": "recipe",
-    "style": "stove",
+    "kind": "object",
+    "recipe": "stove",
     "x": -16,
     "z": 63
    },
    {
     "id": "stove-2",
-    "kind": "recipe",
-    "style": "stove",
+    "kind": "object",
+    "recipe": "stove",
     "x": -16,
     "z": 71
    },
    {
     "id": "moulds",
-    "kind": "recipe",
-    "style": "moulds",
+    "kind": "object",
+    "recipe": "moulds",
     "x": -13,
     "z": 76
    },
    {
     "id": "chimney",
-    "kind": "recipe",
-    "style": "chimney",
+    "kind": "object",
+    "recipe": "chimney",
     "x": 46,
     "z": 87
    },
    {
     "id": "chimney-2",
-    "kind": "recipe",
-    "style": "chimney",
+    "kind": "object",
+    "recipe": "chimney",
     "x": 46,
     "z": 95
    },
    {
     "id": "loco",
-    "kind": "recipe",
-    "style": "locomotive",
+    "kind": "object",
+    "recipe": "locomotive",
     "x": -26,
     "z": 30,
     "turn": 90
    },
    {
     "id": "wagon-1",
-    "kind": "recipe",
-    "style": "wagon",
+    "kind": "object",
+    "recipe": "wagon",
     "x": -9,
     "z": 30,
     "turn": 90
    },
    {
     "id": "wagon-hot",
-    "kind": "recipe",
-    "style": "wagon-hot",
+    "kind": "object",
+    "recipe": "wagon-hot",
     "x": 5,
     "z": 30,
     "turn": 90
    },
    {
     "id": "wagon-coal",
-    "kind": "recipe",
-    "style": "wagon-coal",
+    "kind": "object",
+    "recipe": "wagon-coal",
     "x": 28,
     "z": 30,
     "turn": 90
    },
    {
     "id": "pipes-1",
-    "kind": "recipe",
-    "style": "pipes",
+    "kind": "object",
+    "recipe": "pipes",
     "x": -10,
     "z": 24
    },
    {
     "id": "pipes-2",
-    "kind": "recipe",
-    "style": "pipes-short",
+    "kind": "object",
+    "recipe": "pipes-short",
     "x": 40,
     "z": 44
    },
    {
     "id": "pipes-3",
-    "kind": "recipe",
-    "style": "pipes-short",
+    "kind": "object",
+    "recipe": "pipes-short",
     "x": 44,
     "z": 55
    },
    {
     "id": "ore",
-    "kind": "recipe",
-    "style": "heap-ore",
+    "kind": "object",
+    "recipe": "heap-ore",
     "x": -36,
     "z": 45
    },
    {
     "id": "coal",
-    "kind": "recipe",
-    "style": "heap-coal",
+    "kind": "object",
+    "recipe": "heap-coal",
     "x": 28,
     "z": 41
    },
    {
     "id": "pigs-1",
-    "kind": "recipe",
-    "style": "pigs",
+    "kind": "object",
+    "recipe": "pigs",
     "x": -38,
     "z": 66
    },
    {
     "id": "pigs-2",
-    "kind": "recipe",
-    "style": "pigs",
+    "kind": "object",
+    "recipe": "pigs",
     "x": -29,
     "z": 74
    },
    {
     "id": "pigs-3",
-    "kind": "recipe",
-    "style": "pigs",
+    "kind": "object",
+    "recipe": "pigs",
     "x": 3,
     "z": 21
    },
    {
     "id": "barrels-1",
-    "kind": "recipe",
-    "style": "barrels",
+    "kind": "object",
+    "recipe": "barrels",
     "x": -29,
     "z": 62
    },
    {
     "id": "barrels-2",
-    "kind": "recipe",
-    "style": "barrels",
+    "kind": "object",
+    "recipe": "barrels",
     "x": 54,
     "z": 54
    },
    {
     "id": "barrels-3",
-    "kind": "recipe",
-    "style": "barrels",
+    "kind": "object",
+    "recipe": "barrels",
     "x": 36,
     "z": 75
    },
    {
     "id": "barrels-4",
-    "kind": "recipe",
-    "style": "barrels",
+    "kind": "object",
+    "recipe": "barrels",
     "x": -8,
     "z": 55
    },
    {
     "id": "pigs-4",
-    "kind": "recipe",
-    "style": "pigs",
+    "kind": "object",
+    "recipe": "pigs",
     "x": 54,
     "z": 43
    },
    {
     "id": "crane",
-    "kind": "recipe",
-    "style": "crane",
+    "kind": "object",
+    "recipe": "crane",
     "x": 0,
     "z": 0,
     "mirrors": false
    },
    {
     "id": "lamp-0",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -33,
     "z": 20
    },
    {
     "id": "lamp-1",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 26,
     "z": 20
    },
    {
     "id": "lamp-2",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -24,
     "z": 44
    },
    {
     "id": "lamp-3",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 13,
     "z": 44
    },
    {
     "id": "lamp-4",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -38,
     "z": 57
    },
    {
     "id": "lamp-5",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 31,
     "z": 54
    },
    {
     "id": "lamp-6",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -38,
     "z": 73
    },
    {
     "id": "lamp-7",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -39,
     "z": 89
    },
    {
     "id": "lamp-8",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 53,
     "z": 44
    },
    {
     "id": "lamp-9",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 70,
     "z": 43
    },
    {
     "id": "lamp-10",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 15,
     "z": 76
    },
    {
     "id": "lamp-11",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 40,
     "z": 80
    },
    {
     "id": "lamp-12",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -18,
     "z": 57
    },
    {
     "id": "lamp-13",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": 0,
     "z": 78
    },
    {
     "id": "airship",
-    "kind": "recipe",
-    "style": "airship",
+    "kind": "object",
+    "recipe": "airship",
     "x": 62,
     "z": 0,
     "height": {
@@ -51246,7 +51226,7 @@
   ],
   "placement": [
    {
-    "id": "prop back from house",
+    "id": "piece back from house",
     "for": [
      "furnace",
      "stove-1",
@@ -51290,7 +51270,7 @@
     "masks": []
    },
    {
-    "id": "prop off object",
+    "id": "piece off object",
     "for": [
      "furnace",
      "stove-1",
@@ -51334,7 +51314,7 @@
     "masks": []
    },
    {
-    "id": "prop back from road",
+    "id": "piece back from road",
     "for": [
      "furnace",
      "stove-1",

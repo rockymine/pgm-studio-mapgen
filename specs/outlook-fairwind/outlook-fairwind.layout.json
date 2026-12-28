@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "slip",
    "kind": "object"
@@ -50530,7 +50530,7 @@
    "id": "slip0",
    "name": "slip run 0",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -52205,7 +52205,7 @@
    "id": "slip1",
    "name": "slip run 1",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -53646,7 +53646,7 @@
    "id": "slip2",
    "name": "slip run 2",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -54655,7 +54655,7 @@
    "id": "slip3",
    "name": "slip run 3",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -55034,7 +55034,7 @@
    "id": "slip4",
    "name": "slip run 4",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -55161,7 +55161,7 @@
    "id": "slip5",
    "name": "slip run 5",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -55198,7 +55198,7 @@
    "id": "slip6",
    "name": "slip run 6",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {

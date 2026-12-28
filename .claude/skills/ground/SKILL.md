@@ -127,17 +127,17 @@ player jumps. A long slope of whole blocks suits earth and roads.
 on them. Prove the flight with a `walk` from foot to head and back.
 
 **A placement line states the clear ground for your flight.** It keeps what you place three blocks off the flight, on
-every side. `of` takes the id of the flight's shape, or of the object's prop:
+every side. `of` takes the id of the flight's shape, or of the object's piece:
 
 ```json
 "placement": [{"id": "clear of the flight", "for": ["object", "tree", "boulder", "chest", "house"],
   "masks": [{"kind": "blocks", "of": "stair-north", "side": "across", "within": 3, "not": true}]}]
 ```
 
-- The flight's prop comes before the props it keeps off in `dressing.props`. A prop placed ahead of it is placed all
+- The flight's piece comes before the pieces it keeps off in `dressing.pieces`. A piece placed ahead of it is placed all
   the same, and the finished map complains of it.
 - Where the flight is an object, `for` names your other styles and not its own.
-- A line asks placed things only. A wall of drawn ground or a score box at the foot is for the walk and your eye to find.
+- A line asks placed pieces only. A wall of drawn ground or a score box at the foot is for the walk and your eye to find.
 
 ## Ideas for ways, rock and mountains
 
@@ -181,7 +181,7 @@ middle, 0 to 0.5. Without `rough` the edge is as smooth as it is drawn.
 two valleys.
 
 **A canyon looks better with a lightly worn rim.** Cut one about 3 deep and a little wider first, then the deep one along
-the same line, with broad noise. To hold water, flood it to one height with a fluid prop of shape `basin` drawn loosely
+the same line, with broad noise. To hold water, flood it to one height with a fluid piece of shape `basin` drawn loosely
 round it, rather than a row of puddles. Keep the ends of a flooded canyon closed with ground, because water at the void
 passes the checks and runs off once a block beside it changes. The bed keeps the ground, its grass
 aside, until a paint rule colours it (`water`).
@@ -195,7 +195,7 @@ aside, until a paint rule colours it (`water`).
  "outline": {"type": "rectangle", "min_x": 0, "min_z": 0, "max_x": 70, "max_z": 60}}
 ```
 
-The first two are `modifiers`, the third a prop in `dressing.props`.
+The first two are `modifiers`, the third a piece in `dressing.pieces`.
 
 A canyon or a flooded basin can part two halves or two land masses where a map would use void. It can cut a lane to a
 wool in place of a bedrock wall, so that players bridge it; it suits capture the wool less than other modes. Made wide,

@@ -13,7 +13,7 @@ maps/<mode>/<name>/map.png                   the picture a server lists the map 
 maps/INDEX.md                         which board builds each world, and where its spec or scripts are
 specs/<slug>/                         the documents that were authored — build-spec.py, plan, refinement, layout, intent
 specs/<slug>/<slug>.png               the board from its long side, the one picture a board keeps
-specs/<slug>/provenance.json          what each pass placed, and which prop placed it
+specs/<slug>/provenance.json          what each pass placed, and which piece placed it
 review/<slug>.md                      the measured record for that map
 reports/<model>-runN.md               one agent run: what it could not say, what it got wrong, what worked
 corpus/                               hand-built worlds nothing can re-derive — the tree corpus
@@ -59,7 +59,7 @@ and a range behind every one of them.
 ## Authoring a map here
 
 **One skill per feature lives under `.claude/skills/`, and the API describes the rest.** `pgm-board` is the one to
-load first; it lists the others. Sculpting with layers is in `made-things`, and `maps/dtcm/automaton` is a played
+load first; it lists the others. Sculpting with layers is in `objects`, and `maps/dtcm/automaton` is a played
 board furnished with sculptures.
 
 [REVAMP-BRIEF.md](REVAMP-BRIEF.md) is the loop after a person has finished a board in game: the two worlds read
@@ -127,7 +127,7 @@ plan cannot:
 
 - **`render/debug?tone=family`** reads the provenance record and draws what the build *recorded* itself
   placing. The record's owners list is a literal census of the decoration — every count reads `units × orbit order`, so
-  a prop that landed nothing has no row at all:
+  a piece that landed nothing has no row at all:
 
   ```python
   import json; from collections import Counter

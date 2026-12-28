@@ -33,7 +33,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
   house, else `iron does not fit`. The default house, one block inside the region, leaves none: state a smaller house or
   widen the region.
 - **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room.
-  Props also keep 3 blocks from a spawn's and a wool's ground.
+  Pieces also keep 3 blocks from a spawn's and a wool's ground.
 
 ## Wool rooms
 
@@ -62,7 +62,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
   and the pad lies at exactly `point.y` unless `height` is stated. An empty list lays the pad alone.
 - A holder's `point` is the corner between its two blocks and its two signs, `y` one over the floor. Behind a pad at
   0, 28, 0 the default is `{"point": {"x": 0, "y": 29, "z": -2}, "facing": "south"}`.
-- The floor is yours: an object as a `recipe` at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
+- The floor is yours: an object of blocks at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
   on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once.
 - Draw the floor whole: the pad takes the place of the four blocks it lies on.
 - Take one of two ways. On an island players reach, lay only the pad and the holders on its ground. Otherwise build a
@@ -83,10 +83,10 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 ## An object as the room's house
 
 ```json
-{"kind": "recipe", "id": "dovecote", "x": -38, "z": 82, "style": "dovecote-blocks", "room": "wool-red-red"}
+{"kind": "house", "id": "dovecote", "x": -38, "z": 82, "recipe": "dovecote-blocks", "room": "wool-red-red"}
 ```
 
-This is a prop of `dressing.props`, and its style is a recipe labelled `house` (skill `made-things`). `room` is the id of the spawn or
+This is a piece of `dressing.pieces` of kind `house`, built of a recipe of blocks (skill `objects`). `room` is the id of the spawn or
 wool, as `GET …/intent/pieces` lists it. Each image of the object stands for the image of the room.
 An object that stands on one side alone states `mirrors: false`.
 
@@ -99,7 +99,7 @@ An object that stands on one side alone states `mirrors: false`.
   lowest blocks to the chests.
 - **State `house.chests` on free cells inside**, each `[dx, dz]` from the wing's lowest corner: `[[3, 1], [9, 1], [1, 3], [1, 9]]`. An own rectangle
   larger than the inside always needs it. Monument seats are the same: `house.monuments`, or `monuments[].location`.
-- **The loss is reported and judged by nothing.** `prop stands whole` says how many blocks are missing and that `house:woolRoom:…` laid
+- **The loss is reported and judged by nothing.** `piece stands whole` says how many blocks are missing and that `house:woolRoom:…` laid
   them. Ask `GET …/preflight?verdict=report` after each build. `GET …/findings` leaves it out, and the drive only counts it.
 - **State the room's door and leave the object open there.** More openings on other sides are fine and draw no complaint. A spawn that faces
   away from its only way out does, and an object with no way in refuses the export.

@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "slip",
    "kind": "object"
@@ -44830,7 +44830,7 @@
    "id": "slip0",
    "name": "slip run 0",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -45587,7 +45587,7 @@
    "id": "slip1",
    "name": "slip run 1",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -46038,7 +46038,7 @@
    "id": "slip2",
    "name": "slip run 2",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {
@@ -46417,7 +46417,7 @@
    "id": "slip3",
    "name": "slip run 3",
    "base_y": 0,
-   "thing": "slip",
+   "piece": "slip",
    "layout": {
     "shapes": [
      {

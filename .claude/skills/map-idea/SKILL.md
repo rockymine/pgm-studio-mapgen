@@ -43,11 +43,11 @@ own. One square platform per side makes boards look alike.
 {"id": "track", "name": "Hill track", "kind": "road", "outline": {"type": "polyline", "vertices": [[0, 0, 12], [20, 5, 14]], "radius": 2}}
 ```
 
-- **Use the places as the markers for scenery.** A search for free ground answers where a prop may stand, and
-  props planted on its answers look random. Spawns and wool rooms become places only when you add one that `holds` them.
+- **Use the places as the markers for scenery.** A search for free ground answers where a piece may stand, and
+  pieces planted on its answers look random. Spawns and wool rooms become places only when you add one that `holds` them.
 - **Read the places from above**, over a top-down, before the terraform goes on.
 - **Paint the paths between them** once the ground stands. See `paths`.
-- **Plan each place's look** with its position: ground, props, buildings, paint.
+- **Plan each place's look** with its position: ground, pieces, buildings, paint.
 
 ## Make things read as one place
 
@@ -63,7 +63,7 @@ These are the ideas of Gestalt psychology, used on a map.
 
 ## Nothing stands alone
 
-**Every thing has a tie to something else on the map.** Before placing one, answer what it stands on, who uses it, and what it
+**Every piece has a tie to something else on the map.** Before placing one, answer what it stands on, who uses it, and what it
 acts on. A mill has a stream and a path for its sacks, a crane a quay and a load, a mast the hut of whoever tends it. Take the
 question to your own theme: these three are examples, not parts to build.
 
@@ -83,7 +83,7 @@ there is one. It goes round the map and carries the theme on.
 - **A village is a kind of village** (hamlet, mining village, market town), with the buildings that one has.
 - **A building is what it is called.** A house named `store` tells a player nothing.
 
-No number says whether a thing serves a purpose, so only the plan of places can.
+No number says whether a piece serves a purpose, so only the plan of places can.
 
 ## The name
 

@@ -20,7 +20,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 
 ## State it
 
-- A `boulder` prop: `x`, `z`, `turn`, `height`, `style`.
+- A `boulder` piece: `x`, `z`, `turn`, `height`, `recipe`.
 - A style: `form`, `size`, `width`, `height`, `rough`, `rock`.
 - `rough` says how far the rock's corners move, as a share of its size from 0 to 0.5: `"rough": {"share": 0}` is a smooth
   ball, `"rough": {"share": 0.25}` a round rock as it comes without the field.
@@ -34,11 +34,11 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 ## Checks
 
 `boulder stands out`, `boulder off steep ground` (60 degrees at every column under it, a placement line a map may replace),
-`road keeps its width`, `prop off goal`, `prop cut off`, `prop keeps its blocks`.
+`road keeps its width`, `piece off goal`, `piece cut off`, `piece keeps its blocks`.
 
 ## Watch for
 
-A boulder seats on its feet and is written only where it meets air. Read `prop cut off` for what was lost.
+A boulder seats on its feet and is written only where it meets air. Read `piece cut off` for what was lost.
 
 **The distances are placement lines.** `GET /api/examples`, group `placement`, lists what is asked of this kind,
 and a map states its own in the `placement` list of `dressing`.

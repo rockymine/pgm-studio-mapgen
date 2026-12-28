@@ -26,15 +26,15 @@ description: Choose, place and space trees, copied from the library or built fro
   `17:15` jungle, `162:12` acacia, `162:13` dark oak. Rings belong to a tree that was felled, at its cut.
 - **Its leaves take the data value that never decays**: `18:4` oak, `18:5` spruce, `18:6` birch, `18:7` jungle, `161:4` acacia,
   `161:5` dark oak. With a lower value they are gone soon after the match starts, wherever no log is near.
-- **One paint rule thins every crown**, and no tree style is changed for it. Its material is air (`id` 0), and the example
-  `paint-on-things` holds its `masks`: the crown of `tree`, the six kinds of leaves, air `around` within 1, and a `cell`
+- **One paint rule thins every crown**, and no tree recipe is changed for it. Its material is air (`id` 0), and the example
+  `paint-on-pieces` holds its `masks`: the crown of `tree`, the six kinds of leaves, air `around` within 1, and a `cell`
   noise for the share.
-- A copied tree is a style of kind `recipe` labelled `tree`, with the parts `foot`, `trunk` and `crown`, or one pulled
-  from the library (`GET /tree-styles`, `form` `copied`). A prop of kind `recipe` places it.
-- **A giant mushroom is such a tree**, its stem the `trunk` and its cap the `crown`. Labelled `object` it may stand deep in rock
+- A copied tree is a recipe of kind `blocks`, with the parts `foot`, `trunk` and `crown`, or one pulled from the
+  library (`GET /tree-styles`, `form` `copied`). A piece of kind `tree` places it.
+- **A giant mushroom is such a tree**, its stem the `trunk` and its cap the `crown`. Placed as an `object` it may stand deep in rock
   with no finding, since `tree keeps its trunk` and `tree keeps its crown` read trees alone.
-- A generated tree is a `tree` prop (`x`, `z`, `turn`, `height`, `style`) with a style of kind `tree`.
-  The library's `template` rows are its species. A tree style stating a `body` is refused.
+- A generated tree is a `tree` piece (`x`, `z`, `turn`, `height`, `recipe`) with a recipe of kind `tree`.
+  The library's `template` rows are its species. A tree recipe stating a `body` is refused.
 - Birch and spruce leaves do not take the biome's colour: `colour.md` of `painting` lists which leaves do, with a script
   that changes them in a copied tree.
 - A tree's name says its species, not its log: a pine may be built of dark oak under spruce leaves.
@@ -45,18 +45,18 @@ description: Choose, place and space trees, copied from the library or built fro
 ## Routes
 
 `GET /tree-styles`, `GET /terrain/species`, `POST /preview` (a draft, without a map), `POST /map/{slug}/sketch/placement?for=<style or id>` (where it may stand),
-`POST /map/{slug}/sketch/props`, `POST /map/{slug}/sketch/dressing` (what would be placed).
+`POST /map/{slug}/sketch/pieces`, `POST /map/{slug}/sketch/dressing` (what would be placed).
 
 ## Checks
 
-`trees apart`, `tree on soil`, `tree off object`, `prop back from road`, `prop back from house`, `prop off goal`,
-`prop keeps clear`, `prop off door approach`, `prop off fluid`,
-`prop off chest`, `prop off boulder`, `tree turns used`, `tree keeps its trunk`, `tree keeps its crown`,
-`prop off kept clear`, `prop over ground`, `prop cut off`.
+`trees apart`, `tree on soil`, `tree off object`, `piece back from road`, `piece back from house`, `piece off goal`,
+`piece keeps clear`, `piece off door approach`, `piece off fluid`,
+`piece off chest`, `piece off boulder`, `tree turns used`, `tree keeps its trunk`, `tree keeps its crown`,
+`piece off kept clear`, `piece over ground`, `piece cut off`.
 
 **The distances are placement lines.** `GET /api/examples`, group `placement`, lists what is asked of this kind,
 and a map states its own in the `placement` list of `dressing`.
 
 ## Watch for
 
-A decline means the tree is not in the world even at 200. A prop is judged at every image of its orbit.
+A decline means the tree is not in the world even at 200. A piece is judged at every image of its orbit.

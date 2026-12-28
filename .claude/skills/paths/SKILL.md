@@ -26,7 +26,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 - **A road to a room without a building ends at the edge of its protection.** It may also run on to the pad.
 - **A road ends at an object by reaching the blocks of its `door` part.** The part stands on the ground, since a recipe
   replaces no ground: paving stated as the door is dropped.
-- A path also stays 3 blocks from the object's lowest course (`prop back from road`). Let the `door` part reach that far
+- A path also stays 3 blocks from the object's lowest course (`piece back from road`). Let the `door` part reach that far
   past the foot, or paint the last blocks with a rule that has no `label`.
 - **A road does not cross water.** Its colour lies on the bed, and the complaint `road stays dry` names the channel or
   pool in its way. Lead the road round a pond, or state a bridge over a river as a recipe labelled
@@ -78,7 +78,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 ## Checks
 
 `path level across`, `path walked along`, `road keeps its width` (two thirds of the stated width stay free beside a boulder, house or object), `path outside buildings`,
-`road ends at place`, `prop back from road` (a tree or an object keeps 3 blocks off paving), `stroke laps itself`,
+`road ends at place`, `piece back from road` (a tree or an object keeps 3 blocks off paving), `stroke laps itself`,
 `goal on a path`, `road cut by a building`.
 
 **What a tree or an object keeps from paving is a placement line.** `GET /api/examples`, group `placement`, lists it,

@@ -1,20 +1,20 @@
 """Two worlds of one board read against each other, keyed by the first world's provenance.
 
     python3 tools/world-diff.py <original-region> <edited-region>
-                                [--provenance specs/<slug>/provenance.json] [--things 60] [--min-thing 6]
+                                [--provenance specs/<slug>/provenance.json] [--bodies 60] [--min-body 6]
                                 [--json <out.json>]
 
 The first world is the studio's build of the board and the second is the same board after a person edited
 it in game. The read answers, in order: how many columns kept their surface height, which is the number
 that decides whether everything else can be read as substitution rather than drift; what each block became
-on the unmoved columns, by the kind of thing that laid it and by its depth under the surface; every
-thing one world has and the other does not, clustered into 26-connected bodies of `--min-thing` blocks or
+on the unmoved columns, by the kind of piece that laid it and by its depth under the surface; every
+body one world has and the other does not, clustered into 26-connected bodies of `--min-body` blocks or
 more and listed with a bounding box; and four targeted reads that turn out to be asked of every revamp —
 the bed under the water, the plants and what they stand on, the biomes, and how much of each material
 shows on a face to air.
 
 `--provenance` is the sidecar the driver writes beside a spec; without it every column is one class and the
-substitution table loses its kind axis. With `--json` the things and the tables are written out for a
+substitution table loses its kind axis. With `--json` the bodies and the tables are written out for a
 lift or a review to read. The same read with the edited world replaced by a fresh rebuild of the original
 is the determinism control: the drift it reports is what a rebuild moves, and the diff against the hand
 work is only trustworthy where that drift is not.
@@ -47,13 +47,13 @@ def surface(column):
 
 
 def kind_class(owner):
-    """What a claim is, by its owner's kind as the studio's ThingKinds names it."""
+    """What a claim is, by its owner's kind as the studio's PieceKinds names it."""
     kind = owner.get("kind", owner.get("Kind")) if isinstance(owner, dict) else owner.split(":")[0] if owner else None
     if kind is None or kind in GROUND:
         return "ground"
     if kind in GROWN:
-        return "prop"
-    return "object" if kind in ("object", "schematic") else "structure"
+        return "placed"
+    return "object" if kind in ("object", "bridge") else "structure"
 
 
 def claims(provenance_path):
@@ -111,8 +111,8 @@ def main():
     original = World(sys.argv[1])
     edited = World(sys.argv[2])
     provenance = option("--provenance")
-    things_shown = int(option("--things", 60))
-    min_thing = int(option("--min-thing", 6))
+    bodies_shown = int(option("--bodies", 60))
+    min_body = int(option("--min-body", 6))
     json_out = option("--json")
     result = {}
 
@@ -168,7 +168,7 @@ def main():
             substitution[(which, zone(top - y))][(blocks_a.get(y, (0, 0)), blocks_b.get(y, (0, 0)))] += 1
     print("\n== what each block became on the unmoved columns, by kind and depth under the surface")
     table = {}
-    for which in ["ground", "prop", "structure", "object", "unclaimed", "all"]:
+    for which in ["ground", "placed", "structure", "object", "unclaimed", "all"]:
         for depth in ZONES:
             counter = substitution.get((which, depth))
             if not counter:
@@ -188,24 +188,24 @@ def main():
             table[f"{which}/{depth}"] = rows
     result["substitution"] = table
 
-    # ── 4. things: blocks only one world has, clustered ────────────────────────────────────────────────
+    # ── 4. bodies: blocks only one world has, clustered ────────────────────────────────────────────────
     voxels_a, voxels_b = original.voxels(), edited.voxels()
     only_b = {p: v for p, v in voxels_b.items() if p not in voxels_a}
     only_a = {p: v for p, v in voxels_a.items() if p not in voxels_b}
     print(f"\n== blocks only the edited world has: {len(only_b)}; only the original has: {len(only_a)}")
-    result["things"] = {}
+    result["bodies"] = {}
     for label, key, voxels in (("ADDED", "added", only_b), ("REMOVED", "removed", only_a)):
-        bodies = components(voxels, min_thing)
-        print(f"\n  {label}: {len(bodies)} things of {min_thing}+ blocks; the {min(things_shown, len(bodies))} largest")
+        bodies = components(voxels, min_body)
+        print(f"\n  {label}: {len(bodies)} bodies of {min_body}+ blocks; the {min(bodies_shown, len(bodies))} largest")
         listed = []
         for shown, cells in enumerate(bodies[:200]):
             box = bbox(cells)
             counted = Counter(voxels[p] for p in cells)
-            if shown < things_shown:
+            if shown < bodies_shown:
                 print(f"  {len(cells):6}  x{box[0]}..{box[3]} y{box[1]}..{box[4]} z{box[2]}..{box[5]}"
                       f"  [{box[3] - box[0] + 1}x{box[4] - box[1] + 1}x{box[5] - box[2] + 1}]  {census(counted, 6)}")
             listed.append({"blocks": len(cells), "box": box, "census": {name(b): n for b, n in counted.most_common(6)}})
-        result["things"][key] = listed
+        result["bodies"][key] = listed
 
     # ── 5. the bed under the water ─────────────────────────────────────────────────────────────────────
     bed_a, bed_b = Counter(), [Counter(), Counter(), Counter()]

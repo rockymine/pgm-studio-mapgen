@@ -106,10 +106,10 @@ colours = [box("band-back", sx - 5, sz + 6, sx + 5, sz + 7, GROUND + 5, 2, TEAM_
 
 
 def things(name, shapes):
-    return {"id": name, "name": name.capitalize(), "base_y": 0, "thing": name, "layout": {"shapes": shapes, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}
+    return {"id": name, "name": name.capitalize(), "base_y": 0, "piece": name, "layout": {"shapes": shapes, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}
 
 
-layout = {"things": [{"id": "blanket", "name": "Blanket", "kind": "object"}, {"id": "colours", "name": "Colours", "kind": "object"}], "layers": [
+layout = {"pieces": [{"id": "blanket", "name": "Blanket", "kind": "object"}, {"id": "colours", "name": "Colours", "kind": "object"}], "layers": [
     {"id": "land", "name": "Land", "base_y": 0, "underside": {"edge": 4, "taper": .55, "undulation": 2, "seed": 5}, "layout": {"shapes": rocks, "groups": [{"id": "land-all", "name": "All", "mirrors": True, "shapeIds": [s["id"] for s in rocks]}]}},
     things("blanket", blanket()), things("colours", colours)]}
 
@@ -143,7 +143,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def flat(n, over=1):
@@ -211,15 +211,15 @@ props = [
     *[recipe(f"pylon-{n}", x, z, "pylon") for n, (x, z) in enumerate(((-32, 71), (-23, 73)))], *[recipe(f"bales-{n}", x, z, "bales", turn=turn) for n, (x, z, turn) in enumerate(((-3, 95, 0), (17, 97, 90), (-26, 90, 90), (24, 66, 0)))],
     *[recipe(f"flock-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate(LAMBS)],
     *[recipe(f"tree-{n}", x, z, style) for n, (style, x, z) in enumerate(OAKS)],
-    *[{"id": f"rock-{n}", "kind": "boulder", "style": "boulder", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((24, 36), (-30, 47), (26, 53), (-35, 82)))],
+    *[{"id": f"rock-{n}", "kind": "boulder", "recipe": "boulder", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((24, 36), (-30, 47), (26, 53), (-35, 82)))],
     *chests, *FILES, recipe("moon", MOON[0], MOON[2], height={"at": MOON[1]}), *clouds(),
 ]
-turned = {"kind": "recipe", "label": "object", "parts": [{"name": p["name"], "blocks": [[z, y, x, *block] for x, y, z, *block in p["blocks"]]} for p in made.ALL["cloud-2"]["parts"]]}
+turned = made.Recipe("object", [{"name": p["name"], "blocks": [[z, y, x, *block] for x, y, z, *block in p["blocks"]]} for p in made.ALL["cloud-2"]["parts"]])
 styles = {**made.ALL, "cloud-2-turned": turned, **{name: TREES[name]["style"] for name, _, _ in OAKS},
           "boulder": {"kind": "boulder", "form": "round", "size": 3, "width": .7, "height": .7, "rough": {"share": .05}, "rock": cell(51, 3, STONE, ANDESITE, STONE)}}
-own = [p["id"] for p in props if p["kind"] in ("recipe", "chest")]
-placement = [{"id": "prop off drawn object", "for": own, "masks": []}, {"id": "prop off object", "for": ["sheep", *(c["id"] for c in chests), *(f"flock-{n}" for n in range(3)), "paddock"], "masks": []},
-             {"id": "prop off chest", "for": ["sheep", "workshop"], "masks": []}, {"id": "prop back from road", "for": ["sheep", "workshop", "paddock"], "masks": []}]
+own = [p["id"] for p in props if p["kind"] is None or p["kind"] == "chest"]
+placement = [{"id": "piece off drawn object", "for": own, "masks": []}, {"id": "piece off object", "for": ["sheep", *(c["id"] for c in chests), *(f"flock-{n}" for n in range(3)), "paddock"], "masks": []},
+             {"id": "piece off chest", "for": ["sheep", "workshop"], "masks": []}, {"id": "piece back from road", "for": ["sheep", "workshop", "paddock"], "masks": []}]
 HOME = [[sx - 8, sz - 9], [sx + 8, sz - 9], [sx + 8, sz + 8], [sx - 8, sz + 8]]
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
@@ -234,7 +234,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "pasture", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-27",
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:

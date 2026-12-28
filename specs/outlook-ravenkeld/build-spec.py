@@ -169,16 +169,16 @@ styles = {
 HOUSES = {"farmhouse": ((15, -99), (25, -91), "west"), "byre": ((-26, -97), (-18, -86), "west"), "bothy": ((-24, -47), (-14, -40), "west"),
           "shieling": ((-16, -66), (-9, -58), "west")}
 props = [
-    {"id": "roost", "kind": "recipe", "style": "roost", "x": 84, "z": 0, "height": {"at": 44}, "mirrors": False},                # where those who watch stand
+    {"id": "roost", "kind": None, "recipe": "roost", "x": 84, "z": 0, "height": {"at": 44}, "mirrors": False},                # where those who watch stand
     {"id": "tarn-water", "kind": "fluid", "fluid": "water", "shape": "basin", "level": 17,
      "outline": {"type": "ellipse", "center_x": -49, "center_z": -87, "radius": 17, "radius_z": 15}},
-    *[{"id": name, "kind": "house", "style": "farm", "paint": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
+    *[{"id": name, "kind": "house", "recipe": "farm", "paint": "farm", "front": front, "wings": [{"corners": [list(a), list(b)]}]}
       for name, (a, b, front) in HOUSES.items()],
 ]
 for n, (x, z) in enumerate(((-30, -86), (-46, -70), (-56, -62), (-30, -112), (30, -108), (24, -118), (40, -40), (-44, -46), (-36, -36), (42, -116), (-16, -122))):
-    props.append({"id": f"spruce-{n}", "kind": "recipe", "style": "spruce", "x": x, "z": z, "turn": 90 * (n % 4)})
+    props.append({"id": f"spruce-{n}", "kind": None, "recipe": "spruce", "x": x, "z": z, "turn": 90 * (n % 4)})
 for n, (x, z) in enumerate(((22, -44), (48, -42), (-32, -80), (-54, -72), (36, -34))):
-    props.append({"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
+    props.append({"id": f"rock-{n}", "kind": "boulder", "recipe": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
 
 # ---------------------------------------------------------------- how it is played
 
@@ -207,7 +207,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "fell", "biome": {"kind": "solid", "id": 3}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "paints": {"farm": {"library": "spruce-roofed-white-clay-cottage"}}, "props": props},
+    "dressing": {"recipes": styles, "paints": {"farm": {"library": "spruce-roofed-white-clay-cottage"}}, "pieces": made.kinds(props, styles)},
     "roomStyles": {"spawn": {"style": {"library": "spruce-roofed-white-clay-cottage"}, "paint": {"library": "spruce-roofed-white-clay-cottage"}}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }

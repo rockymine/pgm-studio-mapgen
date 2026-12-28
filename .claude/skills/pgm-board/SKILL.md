@@ -17,10 +17,10 @@ judgement; the API gives the contract.
 |---|---|
 | `map-idea` | what the board is, places, how things read together |
 | `ground`, `painting`, `paths`, `water`, `ground-cover` | the land and its surface |
-| `trees`, `boulders`, `houses`, `made-things`, `caves` | what stands on it and under it |
+| `trees`, `boulders`, `houses`, `objects`, `caves` | what stands on it and under it |
 | `game-modes` | how each mode is played and what it asks of the ground |
 | `spawns-and-rooms`, `goals`, `walls-and-crossings` | how it is played |
-| `library`, `shops` | naming a stored style; selling things |
+| `library`, `shops` | naming a stored recipe or style; selling things |
 | `composed-boards` | starting from a library board |
 | `build-pictures` | pictures of a build, step by step or one kind of piece alone |
 | `board-faults` | finding the cause of a finding, a refusal or a place that looks wrong |
@@ -75,24 +75,24 @@ Reach for a row before writing anything that computes an answer.
 | Does this climb? Is that step walkable? | `GET …/transect?points=x,z;x,z&beside=2&format=text`, or the report's `slopes` | eyeballing a heightmap shade |
 | Does this **flight** actually walk? | the same transect across the crossing: up, down, greatest difference, walked end to end | `flight arrives` alone, which reads only the two ends of a drawn shape that climbs |
 | Is the shape I authored in the world at all? | `GET …/column?at=x,z` at a cell it should own | the store's 200 and pre-flight's OPEN, neither of which looks |
-| Did that structure land on **every** team's ground? | `GET …/column?at=x,z` at the exact image, the reflection of block `z` is **`−z−1`**, and a thing's layer is built once unless its group says `mirrors` | pre-flight, whose mirror check reads spawns, wool rooms and build zones and never a thing's geometry |
+| Did that structure land on **every** team's ground? | `GET …/column?at=x,z` at the exact image, the reflection of block `z` is **`−z−1`**, and a piece's layer is built once unless its group says `mirrors` | pre-flight, whose mirror check reads spawns, wool rooms and build zones and never a thing's geometry |
 | Where does the ground change height, over the whole board? | the report's `slopes` (`slopes?format=text`), `. walk · : climb 1 block · # climb 2 or more`, `H` over a house or hall and `~` over water or lava, plus the climb runs |, |
 | How high is the ground along this line? | `tools/loop.py --profile x=<x>,z=<a>..<b>,step=1` | your own arithmetic over the anchors |
 | How **steep** is the ground, and where? | `GET …/incline`, the glyph is the tens of degrees, and under the grid, how much ground stands in each ten | the report's `slopes`, which answers a *step* (can it be walked) and not an *angle* (how should it be finished) |
 | Is there anywhere to **stand**? | the first ten-degree row of `GET …/incline`, how much ground stands under ten degrees | the walk tier, which answers one place and no ledge for a board that is one long ramp |
 | What does a column hold, layer by layer? | `tools/loop.py --column x,z` | reading a world file yourself |
-| **Where may a prop stand at all?** | `POST …/sketch/placement?for=<kind\|style\|id>&format=text`, **the layout goes in the body**, so a draft can be asked. A dot is a free column, a letter is the first rule that refuses it, and each letter says whether the build declines or only complains. A kind wins over a style or id of the same word; `width` and `depth` are read for a kind or a house style, `rise` for a kind | placing one by eye. placing from this map is what gets declines to zero |
-| May *this* prop stand *here*? | the same question with the prop's id as `for`, which asks with its own foot, turn and copies; then `tools/loop.py --candidates <propId> x,z …` for a few places in one pass | placing it and reading the decline |
+| **Where may a piece stand at all?** | `POST …/sketch/placement?for=<kind\|style\|id>&format=text`, **the layout goes in the body**, so a draft can be asked. A dot is a free column, a letter is the first rule that refuses it, and each letter says whether the build declines or only complains. A kind wins over a style or id of the same word; `width` and `depth` are read for a kind or a house style, `rise` for a kind | placing one by eye. placing from this map is what gets declines to zero |
+| May *this* piece stand *here*? | the same question with the piece's id as `for`, which asks with its own foot, turn and copies; then `tools/loop.py --candidates <pieceId> x,z …` for a few places in one pass | placing it and reading the decline |
 | What did the route actually cost? | `GET …/walk?from=&to=&aim=&format=text`, or the report's `route spawn-N to <goal>` | assuming the shortest line is the route |
 | …and on a **stacked** board? | the same read, with **`from=x,z,y`**, the `y` picks which storey of the column is meant | `x,z` alone, which walks to the column *under* an elevated goal and calls it walked end to end |
 | Is a lower storey still made of what I painted it? | `GET …/column?at=x,z` | the isometric, the census, or the 200, none of the three sees it |
 | Is the board joined up, per team? | `GET …/preflight` | the export, at 409, after a whole world is built |
 | Is any ground unused, is it ground anybody **goes** to? | `GET …/coverage` (after), reached / decorated / dead, with the five largest dead patches and their coordinates | nothing, no gate asks this, and `preflight` asks only whether ground can be *reached* |
 | What is the board made of, and which themes share a seam? | the report's `themes` (`themes/census?format=text`) | counting your own theme dict |
-| Does the finish **look** right where a player stands, do two blocks merge into one ground or into static? | `GET …/render/eye?look=x,z`, the board from a player's eye in the game's own block textures, framed on a thing the document places (a spawn, a goal, a boulder, a house); `from=x,z` stands the eye by hand; `?format=text` names the camera and what fills the frame | `render/debug`, a theme preview or the isometric, which all draw a block as one colour, two noisy blocks of one colour are calm grey there and static in the game |
+| Does the finish **look** right where a player stands, do two blocks merge into one ground or into static? | `GET …/render/eye?look=x,z`, the board from a player's eye in the game's own block textures, framed on a piece the document places (a spawn, a goal, a boulder, a house); `from=x,z` stands the eye by hand; `?format=text` names the camera and what fills the frame | `render/debug`, a theme preview or the isometric, which all draw a block as one colour, two noisy blocks of one colour are calm grey there and static in the game |
 | Do the pieces stand in the right relation, before the modifiers? | `GET …/findings` after a first store with no modifiers, the walks to every wool (`everything reached`, `spawn off wool way`), the front lines, the strait and the seams, all asked of the drawn ground | a render of a built world |
 | Is this section of the world what I think? | `GET …/section?axis=&at=&from=&to=`, **`axis` names the direction the cut runs, so `at` is the other coordinate** | a picture of the cut, `render/debug?cut=`, where a height is counted off a ruler |
-| Where exactly is the thing a rule or a note talks about? | `GET …/render/debug?box=x0,z0,x1,z1`, heights as numbers, spawns, goals and rule regions outlined; add `distance`, `from` and `to`, `artefacts=lip`, `tone=angle`, `highlight`; `format=text` for the numbers | a board-wide picture with the place somewhere in it |
+| Where exactly is the piece a rule or a note talks about? | `GET …/render/debug?box=x0,z0,x1,z1`, heights as numbers, spawns, goals and rule regions outlined; add `distance`, `from` and `to`, `artefacts=lip`, `tone=angle`, `highlight`; `format=text` for the numbers | a board-wide picture with the place somewhere in it |
 | What does this word mean? | `GET /api/glossary?term=<word>` | guessing from the code's name for it |
 | What does this refusal mean? | `GET /api/rules?rule=<name>` | inferring from the sentence |
 | Is there a **number** for this, and what is the limit? | `GET /api/rules?format=text`, every criterion with its limit | reading the rule prose, which states the mechanism and not the limit |
@@ -104,7 +104,7 @@ Reach for a row before writing anything that computes an answer.
 fluid is looked through to its bed, so a lava basin reads as a basin, and ground a later piece cut away reads lower.
 `incline` and `artefacts` keep the drawn ground, so judge the shape you drew there.
 
-**A thing that fills the ground's place keeps the drawn course in those reads, with no mark.** A wall, a house or a
+**A piece that fills the ground's place keeps the drawn course in those reads, with no mark.** A wall, a house or a
 boulder sunk into a slope does not read as a pit. `column` names the blocks there, and `section` prints them as the
 piece that laid them.
 
@@ -127,11 +127,11 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
    and modifiers will change them. Where a walk is a little outside its limit, build the ground first and ask
    `GET …/preflight`, which drops what the built map meets. Move a goal now only where the walk is far outside.
 3. **After every drive, before a picture**, say the report's three numbers: ground walked, climbing 1 block and climbing 2 or more;
-   props placed and declined; greatest difference on each route. A picture says whether a thing came out, a number whether it
+   pieces placed and declined; greatest difference on each route. A picture says whether a piece came out, a number whether it
    is right. Then reply on every note the drive answered, naming what changed and the number that moved.
 
-**A map is done when every complaint about a thing is answered**: it is mended, or a placement line lets it be because the
-thing is meant to float, or the report names it with its reason.
+**A map is done when every complaint about a piece is answered**: it is mended, or a placement line lets it be because the
+piece is meant to float, or the report names it with its reason.
 
 ## Walk the map
 

@@ -160,7 +160,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def row(name, style, places, **rest):
@@ -200,7 +200,7 @@ water = lambda name, outline, level: {"kind": "fluid", "id": name, "shape": "bas
 props = [*HOTEL, *BRIDGES, *BEACH_THINGS, *GREEN, *BOATS, *WRECK, *REEF, water("lagoon", {"type": "rectangle", "min_x": -56, "max_x": 56, "min_z": 0, "max_z": 41}, SEA), water("pool-water", oval(mx, mz, 10.5), LIDO),
          recipe("lighthouse", 72, 0, height={"at": 26}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*HOTEL[1:], *BRIDGES, *BEACH_THINGS, *GREEN, *BOATS, *WRECK, *REEF)]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
 boulder = lambda r: made.brain(r, made.STONE, made.ANDESITE)
 styles = {**made.ALL, "rock": boulder(3.2), "rock-small": boulder(2.1), "rope-head": made.rope_bridge(7, -18, 2), "rope-mid": made.rope_bridge(-4, -7, 1)}
 
@@ -220,7 +220,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "coast", "biome": {"kind": "solid", "id": 16}, "modifiers": [], "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

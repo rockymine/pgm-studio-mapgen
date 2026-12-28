@@ -25,7 +25,7 @@ Both draw the blocks in their own colours, with a legend of the blocks beside th
 `fluids` and `populate`, and a single `shape:<id>`, `modifier:<id>` or `carve:<id>`. A wrong name is answered with all the names.
 
 **`populate` sets everything that stands on the ground, so cut it by number.** It comes in this order: houses,
-chests, boulders, trees, objects, clouds, flora, snow, biome. Objects follow the order of `dressing.props`, so the large
+chests, boulders, trees, objects, clouds, flora, snow, biome. Objects follow the order of `dressing.pieces`, so the large
 ones make a picture of their own only where the spec states them first.
 
 **Find the numbers in the record as text.** The first column is the step. The last line of a kind is the number to ask for:
@@ -34,7 +34,7 @@ ones make a picture of their own only where the spec states them first.
 curl -s "$PGM_STUDIO_API/map/<slug>/record?from=fluids" | grep -E "^ *[0-9]+ +populate" | cut -c1-70
 ```
 
-**Read the numbers again after each store.** One prop more moves every number after it.
+**Read the numbers again after each store.** One piece more moves every number after it.
 
 | Picture | `to` |
 |---|---|
@@ -71,7 +71,7 @@ curl -s "$PGM_STUDIO_API/map/<slug>/record?from=fluids" | grep -E "^ *[0-9]+ +po
 ## Say with the pictures
 
 - This is the order in which the studio builds. The author's order was another one, and a change after feedback shows in the first steps.
-- What is drawn as ground or as a layer of a thing stands from the first picture on.
+- What is drawn as ground or as a layer of a piece stands from the first picture on.
 
 ## A film of it
 

@@ -1176,10 +1176,9 @@
   }
  ],
  "dressing": {
-  "styles": {
+  "recipes": {
    "howdah": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "floor",
@@ -3502,8 +3501,7 @@
     ]
    },
    "staghorn-pink": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -3756,8 +3754,7 @@
     ]
    },
    "staghorn-orange": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -4150,8 +4147,7 @@
     ]
    },
    "staghorn-purple": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -4544,8 +4540,7 @@
     ]
    },
    "staghorn-red": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -4735,8 +4730,7 @@
     ]
    },
    "brain-yellow": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "coral",
@@ -5558,8 +5552,7 @@
     ]
    },
    "brain-pink": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "coral",
@@ -6017,8 +6010,7 @@
     ]
    },
    "brain-lime": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "coral",
@@ -6301,8 +6293,7 @@
     ]
    },
    "table-magenta": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -7213,8 +7204,7 @@
     ]
    },
    "table-orange": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -7796,8 +7786,7 @@
     ]
    },
    "table-blue": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stalk",
@@ -8575,8 +8564,7 @@
     ]
    },
    "tubes-purple": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "pipes",
@@ -9396,8 +9384,7 @@
     ]
    },
    "tubes-yellow": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "pipes",
@@ -10049,8 +10036,7 @@
     ]
    },
    "tubes-blue": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "pipes",
@@ -10870,8 +10856,7 @@
     ]
    },
    "fan-magenta": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "fan",
@@ -11322,8 +11307,7 @@
     ]
    },
    "fan-red": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "fan",
@@ -11627,8 +11611,7 @@
     ]
    },
    "weed-tall": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "weed",
@@ -12380,8 +12363,7 @@
     ]
    },
    "weed-mid": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "weed",
@@ -12741,8 +12723,7 @@
     ]
    },
    "weed-low": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "weed",
@@ -12857,8 +12838,7 @@
     ]
    },
    "sponge": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "sponge",
@@ -13043,8 +13023,7 @@
     ]
    },
    "clam": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "low",
@@ -14063,8 +14042,7 @@
     ]
    },
    "anchor": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "anchor",
@@ -14471,8 +14449,7 @@
     ]
    },
    "wreck": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "deck",
@@ -19017,8 +18994,7 @@
     ]
    },
    "shell": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "ribs",
@@ -21922,8 +21898,7 @@
     ]
    },
    "shrine": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "walls",
@@ -25530,8 +25505,7 @@
     ]
    },
    "arch": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "rock",
@@ -28402,11 +28376,11 @@
     ]
    }
   },
-  "props": [
+  "pieces": [
    {
     "id": "howdah",
-    "kind": "recipe",
-    "style": "howdah",
+    "kind": "object",
+    "recipe": "howdah",
     "x": 0,
     "z": 0,
     "height": {
@@ -28416,8 +28390,8 @@
    },
    {
     "id": "shell",
-    "kind": "recipe",
-    "style": "shell",
+    "kind": "house",
+    "recipe": "shell",
     "x": 42,
     "z": 76,
     "room": "spawn-red",
@@ -28427,8 +28401,8 @@
    },
    {
     "id": "shrine",
-    "kind": "recipe",
-    "style": "shrine",
+    "kind": "house",
+    "recipe": "shrine",
     "x": -30,
     "z": 114,
     "room": "wool-red-red",
@@ -28438,270 +28412,270 @@
    },
    {
     "id": "wreck",
-    "kind": "recipe",
-    "style": "wreck",
+    "kind": "object",
+    "recipe": "wreck",
     "x": -31,
     "z": 39
    },
    {
     "id": "anchor",
-    "kind": "recipe",
-    "style": "anchor",
+    "kind": "object",
+    "recipe": "anchor",
     "x": 38,
     "z": 37,
     "turn": 90
    },
    {
     "id": "arch",
-    "kind": "recipe",
-    "style": "arch",
+    "kind": "object",
+    "recipe": "arch",
     "x": 0,
     "z": 0
    },
    {
     "id": "table-magenta-0",
-    "kind": "recipe",
-    "style": "table-magenta",
+    "kind": "object",
+    "recipe": "table-magenta",
     "x": -37,
     "z": 26,
     "turn": 180
    },
    {
     "id": "weed-tall-0",
-    "kind": "recipe",
-    "style": "weed-tall",
+    "kind": "object",
+    "recipe": "weed-tall",
     "x": -42,
     "z": 32,
     "turn": 270
    },
    {
     "id": "staghorn-orange-1",
-    "kind": "recipe",
-    "style": "staghorn-orange",
+    "kind": "object",
+    "recipe": "staghorn-orange",
     "x": 41,
     "z": 27,
     "turn": 90
    },
    {
     "id": "weed-mid-1",
-    "kind": "recipe",
-    "style": "weed-mid",
+    "kind": "object",
+    "recipe": "weed-mid",
     "x": 36,
     "z": 22,
     "turn": 270
    },
    {
     "id": "brain-pink-1",
-    "kind": "recipe",
-    "style": "brain-pink",
+    "kind": "object",
+    "recipe": "brain-pink",
     "x": 35,
     "z": 28,
     "turn": 90
    },
    {
     "id": "table-orange-2",
-    "kind": "recipe",
-    "style": "table-orange",
+    "kind": "object",
+    "recipe": "table-orange",
     "x": -41,
     "z": 60,
     "turn": 180
    },
    {
     "id": "weed-tall-2",
-    "kind": "recipe",
-    "style": "weed-tall",
+    "kind": "object",
+    "recipe": "weed-tall",
     "x": -38,
     "z": 53,
     "turn": 180
    },
    {
     "id": "tubes-blue-2",
-    "kind": "recipe",
-    "style": "tubes-blue",
+    "kind": "object",
+    "recipe": "tubes-blue",
     "x": -34,
     "z": 60,
     "turn": 180
    },
    {
     "id": "staghorn-purple-2",
-    "kind": "recipe",
-    "style": "staghorn-purple",
+    "kind": "object",
+    "recipe": "staghorn-purple",
     "x": -38,
     "z": 67,
     "turn": 0
    },
    {
     "id": "table-blue-3",
-    "kind": "recipe",
-    "style": "table-blue",
+    "kind": "object",
+    "recipe": "table-blue",
     "x": 53,
     "z": 59,
     "turn": 90
    },
    {
     "id": "brain-yellow-4",
-    "kind": "recipe",
-    "style": "brain-yellow",
+    "kind": "object",
+    "recipe": "brain-yellow",
     "x": -3,
     "z": 25,
     "turn": 0
    },
    {
     "id": "fan-red-4",
-    "kind": "recipe",
-    "style": "fan-red",
+    "kind": "object",
+    "recipe": "fan-red",
     "x": -10,
     "z": 22,
     "turn": 270
    },
    {
     "id": "weed-low-4",
-    "kind": "recipe",
-    "style": "weed-low",
+    "kind": "object",
+    "recipe": "weed-low",
     "x": 3,
     "z": 26,
     "turn": 90
    },
    {
     "id": "staghorn-red-4",
-    "kind": "recipe",
-    "style": "staghorn-red",
+    "kind": "object",
+    "recipe": "staghorn-red",
     "x": 2,
     "z": 20,
     "turn": 180
    },
    {
     "id": "tubes-yellow-4",
-    "kind": "recipe",
-    "style": "tubes-yellow",
+    "kind": "object",
+    "recipe": "tubes-yellow",
     "x": -4,
     "z": 19,
     "turn": 270
    },
    {
     "id": "staghorn-purple-5",
-    "kind": "recipe",
-    "style": "staghorn-purple",
+    "kind": "object",
+    "recipe": "staghorn-purple",
     "x": -1,
     "z": 61,
     "turn": 180
    },
    {
     "id": "brain-pink-5",
-    "kind": "recipe",
-    "style": "brain-pink",
+    "kind": "object",
+    "recipe": "brain-pink",
     "x": 5,
     "z": 62,
     "turn": 90
    },
    {
     "id": "weed-low-5",
-    "kind": "recipe",
-    "style": "weed-low",
+    "kind": "object",
+    "recipe": "weed-low",
     "x": 1,
     "z": 70,
     "turn": 0
    },
    {
     "id": "tubes-blue-5",
-    "kind": "recipe",
-    "style": "tubes-blue",
+    "kind": "object",
+    "recipe": "tubes-blue",
     "x": -7,
     "z": 62,
     "turn": 270
    },
    {
     "id": "weed-tall-6",
-    "kind": "recipe",
-    "style": "weed-tall",
+    "kind": "object",
+    "recipe": "weed-tall",
     "x": 56,
     "z": 67,
     "turn": 180
    },
    {
     "id": "weed-mid-7",
-    "kind": "recipe",
-    "style": "weed-mid",
+    "kind": "object",
+    "recipe": "weed-mid",
     "x": 56,
     "z": 79,
     "turn": 180
    },
    {
     "id": "staghorn-red-8",
-    "kind": "recipe",
-    "style": "staghorn-red",
+    "kind": "object",
+    "recipe": "staghorn-red",
     "x": 30,
     "z": 85,
     "turn": 180
    },
    {
     "id": "weed-mid-9",
-    "kind": "recipe",
-    "style": "weed-mid",
+    "kind": "object",
+    "recipe": "weed-mid",
     "x": 44,
     "z": 90,
     "turn": 0
    },
    {
     "id": "staghorn-orange-10",
-    "kind": "recipe",
-    "style": "staghorn-orange",
+    "kind": "object",
+    "recipe": "staghorn-orange",
     "x": -22,
     "z": 62,
     "turn": 270
    },
    {
     "id": "sponge-10",
-    "kind": "recipe",
-    "style": "sponge",
+    "kind": "object",
+    "recipe": "sponge",
     "x": -27,
     "z": 65,
     "turn": 270
    },
    {
     "id": "weed-low-10",
-    "kind": "recipe",
-    "style": "weed-low",
+    "kind": "object",
+    "recipe": "weed-low",
     "x": -16,
     "z": 62,
     "turn": 0
    },
    {
     "id": "clam-11",
-    "kind": "recipe",
-    "style": "clam",
+    "kind": "object",
+    "recipe": "clam",
     "x": 23,
     "z": 60,
     "turn": 270
    },
    {
     "id": "weed-tall-12",
-    "kind": "recipe",
-    "style": "weed-tall",
+    "kind": "object",
+    "recipe": "weed-tall",
     "x": -36,
     "z": 75,
     "turn": 270
    },
    {
     "id": "staghorn-pink-13",
-    "kind": "recipe",
-    "style": "staghorn-pink",
+    "kind": "object",
+    "recipe": "staghorn-pink",
     "x": 33,
     "z": -2,
     "turn": 270
    },
    {
     "id": "weed-mid-14",
-    "kind": "recipe",
-    "style": "weed-mid",
+    "kind": "object",
+    "recipe": "weed-mid",
     "x": 0,
     "z": 90,
     "turn": 90
    },
    {
     "id": "table-blue-15",
-    "kind": "recipe",
-    "style": "table-blue",
+    "kind": "object",
+    "recipe": "table-blue",
     "x": 16,
     "z": 22,
     "turn": 270
@@ -28709,7 +28683,7 @@
   ],
   "placement": [
    {
-    "id": "prop off drawn object",
+    "id": "piece off drawn object",
     "for": [
      "howdah",
      "shell",
@@ -28752,7 +28726,7 @@
     "masks": []
    },
    {
-    "id": "prop off object",
+    "id": "piece off object",
     "for": [
      "howdah",
      "shell",

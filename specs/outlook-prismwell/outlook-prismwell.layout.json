@@ -446,7 +446,7 @@
    "id": "colours",
    "name": "Colours",
    "base_y": 0,
-   "thing": "colours",
+   "piece": "colours",
    "layout": {
     "shapes": [
      {
@@ -829,7 +829,7 @@
    "id": "pylons",
    "name": "Pylons",
    "base_y": 0,
-   "thing": "pylons",
+   "piece": "pylons",
    "layout": {
     "shapes": [
      {
@@ -1004,7 +1004,7 @@
    "id": "panes",
    "name": "Panes",
    "base_y": 0,
-   "thing": "pylons",
+   "piece": "pylons",
    "layout": {
     "shapes": [
      {
@@ -1166,7 +1166,7 @@
    "id": "cover-foot",
    "name": "Cover-foot",
    "base_y": 0,
-   "thing": "covers",
+   "piece": "covers",
    "layout": {
     "shapes": [
      {
@@ -1406,7 +1406,7 @@
    "id": "cover-glass",
    "name": "Cover-glass",
    "base_y": 0,
-   "thing": "covers",
+   "piece": "covers",
    "layout": {
     "shapes": [
      {
@@ -2088,7 +2088,7 @@
    "id": "cover-top",
    "name": "Cover-top",
    "base_y": 0,
-   "thing": "covers",
+   "piece": "covers",
    "layout": {
     "shapes": [
      {
@@ -2325,7 +2325,7 @@
    }
   }
  ],
- "things": [
+ "pieces": [
   {
    "id": "colours",
    "kind": "object"

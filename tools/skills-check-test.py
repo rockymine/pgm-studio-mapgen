@@ -15,12 +15,12 @@ STUDIO = CHECK.Studio(
     {"paths": {"/api/map/{slug}/render": {"get": {"parameters": [{"name": "slug"}, {"name": "side"}]}},
                "/api/map/{slug}": {"get": {}}},
      "components": {"schemas": {"Hill": {"properties": {"topRadius": {}}, "description": "A round hill."}}}},
-    [{"name": "prop off goal", "rule": "PR1"}],
+    [{"name": "piece off goal", "rule": "PR1"}],
     [{"name": "small-hill", "group": "sketch"}],
     [{"name": "Red Sand"}, {"name": "Podzol"}])
 
 LIVE = """
-`GET /map/{slug}/render?side=1` `…/render` `side=2` `prop off goal` `topRadius` `hill` `render` `red sand` `podzol`
+`GET /map/{slug}/render?side=1` `…/render` `side=2` `piece off goal` `topRadius` `hill` `render` `red sand` `podzol`
 The example `small-hill`.
 
 ```json
@@ -29,7 +29,7 @@ The example `small-hill`.
 
 ## Checks
 
-- `prop off goal`
+- `piece off goal`
 """
 
 DEAD = {

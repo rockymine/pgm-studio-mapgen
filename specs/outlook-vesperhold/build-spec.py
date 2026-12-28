@@ -131,14 +131,14 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 TREES = showcase.trees()
 styles = {**made.ALL, "olive": TREES["small-olive-1"]["style"], "olive-wide": TREES["small-olive-2"]["style"],
           "rock": {"kind": "boulder", "form": "round", "rough": {"share": 0.5}, "size": 2.2, "rock": cell(51, 2, DIORITE, STONE)}}
 HOUSES = [recipe("church", 19, 88, height={"at": COURT + 1}), recipe("refectory", 26, 48, height={"at": COURT + 1})]
-ROOMS = [{"id": name, "kind": "recipe", "style": style, "x": x, "z": z, "room": room} for name, style, (x, z), room in (
+ROOMS = [{"id": name, "kind": None, "recipe": style, "x": x, "z": z, "room": room} for name, style, (x, z), room in (
     ("gatehouse", "house-spawn", SPAWN, "spawn-red"), ("scriptorium", "scriptorium", SCRIPTORIUM, "wool-red-red"), ("press-house", "press-house", PRESS, "wool-red-orange"))]
 GOODS = [recipe(f"goods-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate((
 ("barrels", 40, 57, 0), ("barrels", 47, 64, 90), ("barrels", 21, 47, 0), ("bed-lavender", -8, 82, 0), ("bed-daisy", 1, 83, 0), ("bed-lavender", -22, 60, 90), ("bed-daisy", -22, 68, 90)))]
@@ -152,9 +152,9 @@ props = [
     *[recipe(f"olive-{n}", x, z, style, turn=90 * n) for n, (style, x, z) in enumerate((("olive-wide", -25, 26), ("olive", 24, 24), ("olive-wide", -32, 107)))],
     recipe("eyrie", 66, 0, height={"at": 28}, mirrors=False),
 ]
-CLOSE = [thing["id"] for thing in props if thing["kind"] == "recipe"]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []},
-             {"id": "prop back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
+CLOSE = [thing["id"] for thing in props if thing["kind"] is None]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []},
+             {"id": "piece back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -192,7 +192,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "abbey", "biome": SUNNY, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-27",
 }

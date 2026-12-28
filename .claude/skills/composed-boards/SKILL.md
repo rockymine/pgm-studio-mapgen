@@ -28,8 +28,8 @@ the wool approaches, so read them before adding one.
    stays flat.
 3. Check every gap a move opens: at least 16 blocks by a goal or spawn.
 4. Keep wool rooms with two faces on void, and no ground past a wall's ends.
-5. Add the middle and the defender's bridge (`walls-and-crossings`), the storeys and landmarks (`made-things`),
+5. Add the middle and the defender's bridge (`walls-and-crossings`), the storeys and landmarks (`objects`),
    then terraform part of it and hold the rest flat (`ground`).
 6. Paint last (`painting`). Painting a composed board and stopping makes boards that look alike.
 
-Props: store the intent first, then ask `sketch/placement` where each may stand.
+Pieces: store the intent first, then ask `sketch/placement` where each may stand.

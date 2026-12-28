@@ -8,9 +8,9 @@ def drawn(seed, to):
     return {"kind": "cell", "seed": seed, "to": to}
 
 
-def clear_of(thing, side="above", within=16):
+def clear_of(piece, side="above", within=16):
     """Away from every piece of a kind, or from the path."""
-    return {"kind": "blocks", "of": thing, "side": side, "within": within, "not": True}
+    return {"kind": "blocks", "of": piece, "side": side, "within": within, "not": True}
 
 
 AIR_ABOVE = {"kind": "blocks", "blocks": ["air"], "side": "above"}
