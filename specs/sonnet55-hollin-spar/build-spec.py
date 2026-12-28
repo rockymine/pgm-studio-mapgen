@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "specs", "terrain-lab"))
 import lab  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
 
 SLUG, NAME = "sonnet55-hollin-spar", "Hollin Spar"
 HOME_TOP, FWD_TOP = 10, 7          # where a player stands on each slab
@@ -156,7 +157,7 @@ def layout():
                         {"id": "half", "name": "Half", "mirrors": True, "shapeIds": [s["id"] for s in ground]}]}},
                    deck_layer()] + tree_layers(),
         "things": [{"id": "own-tree", "kind": "tree", "name": "Own tree"}],
-        "themes": THEMES, "mapTheme": "moss", "paint": [], "modifiers": modifiers(), "rooms": {},
+        "themes": THEMES, "mapTheme": "moss", "paint": cave_rules(), "modifiers": modifiers(), "rooms": {},
         "roomStyles": {"spawn": None, "wool": {"library": "spruce-mountain-chalet"}},
         "dressing": dressing(), "biome": {"kind": "solid", "id": 30},
     }

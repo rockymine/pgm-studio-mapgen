@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import drive  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
 
 SPEC = importlib.util.spec_from_file_location("hybrid_r5", os.path.join(ROOT, "specs", "map-hybrid-r5", "build-spec.py"))
 LAND = importlib.util.module_from_spec(SPEC)
@@ -254,7 +255,7 @@ def main():
                               "shapeIds": [shape["id"] for shape in shapes]}]}},
                   {"id": "rock", "name": "Rock over the boxes", "base_y": 0, "layout": {
                       "shapes": room_cover() + hall_walls(), "groups": []}}],
-              "modifiers": [{"id": "pond", "op": "lake", "level": LAND.POND["water"] + 1,
+              "paint": cave_rules(), "modifiers": [{"id": "pond", "op": "lake", "level": LAND.POND["water"] + 1,
                              "depth": LAND.POND["water"] - LAND.POND["bed"], "shore": 3,
                              "mask": {"areas": [{"kind": "ellipse", "at": at(*LAND.POND["at"]),
                                                  "rx": LAND.POND["radius"], "rz": LAND.POND["radius"]}]}},

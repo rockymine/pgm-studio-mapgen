@@ -736,8 +736,7 @@
    "weave": 1,
    "undulation": 0,
    "level_mouths": true,
-   "brush": "tube",
-   "dress": false
+   "brush": "tube"
   }
  ],
  "dressing": {

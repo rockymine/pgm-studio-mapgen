@@ -454,7 +454,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "dress": false,
    "seed": 5,
    "mask": {
     "areas": [
@@ -492,7 +491,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "dress": false,
    "seed": 6,
    "mouth": 3,
    "mask": {
@@ -531,7 +529,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "dress": false,
    "seed": 7,
    "mouth": 3,
    "mask": {
@@ -575,7 +572,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "dress": false,
    "seed": 8,
    "mouth": 3,
    "mask": {
@@ -631,7 +627,6 @@
    "op": "tunnel",
    "brush": "boulder",
    "cover": 2,
-   "dress": false,
    "seed": 9,
    "mouth": 3,
    "mask": {
@@ -677,6 +672,287 @@
   }
  ],
  "paint": [
+  {
+   "id": "den-shaft-ore",
+   "material": {
+    "kind": "cell",
+    "seed": 3,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "rise": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 16,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 16,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 16,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 15,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 15,
+      "data": 0
+     }
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "of": "den-shaft",
+     "side": "around"
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "stone"
+     ]
+    },
+    {
+     "kind": "cell",
+     "seed": 4,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.02
+    }
+   ]
+  },
+  {
+   "id": "den-shaft-floor",
+   "material": {
+    "kind": "cell",
+    "seed": 5,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "rise": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 13,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 13,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 1,
+      "data": 5
+     },
+     {
+      "kind": "solid",
+      "id": 82,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 4,
+      "data": 0
+     }
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ],
+     "of": "den-shaft",
+     "side": "above"
+    }
+   ]
+  },
+  {
+   "id": "den-shaft-mushrooms",
+   "material": {
+    "kind": "cell",
+    "seed": 6,
+    "cellSize": 1,
+    "jitter": 0,
+    "warp": 0,
+    "rise": 1,
+    "palette": [
+     {
+      "kind": "solid",
+      "id": 39,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 39,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 39,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 40,
+      "data": 0
+     },
+     {
+      "kind": "solid",
+      "id": 40,
+      "data": 0
+     }
+    ]
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "den-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16
+    },
+    {
+     "kind": "cell",
+     "seed": 7,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.015
+    }
+   ]
+  },
+  {
+   "id": "den-shaft-stones",
+   "material": {
+    "kind": "solid",
+    "id": 1,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "den-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below",
+     "within": 4,
+     "not": true
+    },
+    {
+     "kind": "cell",
+     "seed": 8,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.04
+    }
+   ]
+  },
+  {
+   "id": "den-shaft-tips",
+   "material": {
+    "kind": "solid",
+    "id": 139,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "den-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "den-shaft-stones",
+     "side": "above"
+    }
+   ]
+  },
+  {
+   "id": "den-shaft-short-tips",
+   "material": {
+    "kind": "solid",
+    "id": 139,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "den-shaft"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above"
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below",
+     "within": 3,
+     "not": true
+    },
+    {
+     "kind": "cell",
+     "seed": 9,
+     "cellSize": 1,
+     "jitter": 0,
+     "rise": 1,
+     "to": 0.02
+    }
+   ]
+  },
   {
    "id": "needles",
    "material": {

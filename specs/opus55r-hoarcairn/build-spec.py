@@ -15,6 +15,8 @@ import math
 import os
 import random
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools"))
@@ -299,7 +301,7 @@ def layout():
         "setup": {"bbox": {"min_x": -110, "max_x": 110, "min_z": -66, "max_z": 66}},
         "layers": layers,
         "things": [{"id": "pine-a", "kind": "tree", "name": "Frost pine"}, {"id": "pine-b", "kind": "tree", "name": "Frost pine"}],
-        "themes": {"fell": FELL_THEME, "tarn": TARN_THEME}, "mapTheme": "fell", "paint": [],
+        "themes": {"fell": FELL_THEME, "tarn": TARN_THEME}, "mapTheme": "fell", "paint": cave_rules(),
         "modifiers": modifiers(),
         "rooms": {"spawn-red": {"floor": 0, "height": TERRACE + 1, "height_authored": True, "relief_scope": "hold"},
                   "spawn-blue": {"floor": 0, "height": TERRACE + 1, "height_authored": True, "relief_scope": "hold"}},

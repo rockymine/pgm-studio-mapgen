@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE]
 import made  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 FLOOR, BED, WATER = 20, 8, 10                                                           # top courses: the wood, the ravine, its stream
 STUMP, NORTH_HOUSE, SOUTH_HOUSE, TOWER, CAMP = (-32, -27), (-36, 8), (-36, 46), (6, -46), (43, -2)
@@ -86,7 +88,7 @@ layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
 
 
 def way(name, radius, *points, seed=1, **rest):
-    return {"id": name, "op": "tunnel", "brush": "boulder", "cover": 2, "dress": False, "seed": seed, **rest,
+    return {"id": name, "op": "tunnel", "brush": "boulder", "cover": 2, "seed": seed, **rest,
             "mask": {"areas": [{"type": "polyline", "radius": radius, "rough": {"cell": 9, "share": .22, "seed": seed}, "vertices": [list(at) for at in points]}]}}
 
 
@@ -134,6 +136,7 @@ def round_(x, z, wide, deep):
 GENTLE = {"kind": "slope", "to": 36}
 TRAIL = cell(21, 2, COARSE, GRAVEL, COARSE)
 paint = [
+    *cave_rules("den-shaft"),
     {"id": "needles", "material": PODZOL, "masks": [GENTLE, {"kind": "noise", "seed": 4, "scale": 11, "from": .58}]},
     {"id": "rotten-ground", "material": cell(8, 2, PODZOL, COARSE, PODZOL), "outline": line(10, (-18, -14), (36, 38)), "masks": [GENTLE, {"kind": "noise", "seed": 9, "scale": 5, "from": .35}]},
     {"id": "hollow", "material": cell(12, 3, solid(110), PODZOL, solid(110)), "outline": round_(4, 47, 12, 10), "masks": [GENTLE]},

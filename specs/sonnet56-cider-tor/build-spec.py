@@ -131,7 +131,7 @@ modifiers = [
      "mask": {"areas": [{"kind": "line", "points": [[-34, -30], [-16, -28]], "width": 13}]}},
     {"id": "yard", "op": "level", "inner": 0.8, "outer": 1.4,
      "mask": {"areas": [{"kind": "ellipse", "at": [0, -68], "rx": 24, "rz": 14}]}},
-    {"id": "cellar", "op": "tunnel", "cover": 3, "brush": "tube", "mouth": 2, "dress": False,
+    {"id": "cellar", "op": "tunnel", "cover": 3, "brush": "tube", "mouth": 2,
      "mask": {"areas": [{"kind": "line", "points": [[-26, -44], [-26, -12]], "width": 4}]}},
     {"id": "rough", "op": "noise", "rise": 1, "off": True,
      "mask": {"areas": [{"kind": "ellipse", "at": [0, -30], "rx": 60, "rz": 30}]}},

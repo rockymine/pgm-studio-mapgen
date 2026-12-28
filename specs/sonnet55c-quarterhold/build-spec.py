@@ -11,6 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(HERE))
 from pilotc_common import *  # noqa: E402,F401,F403
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 SLUG = os.path.basename(HERE)
 Y = 12
@@ -127,7 +129,7 @@ refinement = {
     "created": "2026-12-18", "authors": ["Sonnet 5.5"],
     "themes": {"moor": moor}, "mapTheme": "moor",
     "roomStyles": {"spawn": spawn_house, "wool": wool_hall},
-    "modifiers": modifiers, "dressing": dressing,
+    "paint": cave_rules(), "modifiers": modifiers, "dressing": dressing,
 }
 
 BASE_INTENT = {"teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"},

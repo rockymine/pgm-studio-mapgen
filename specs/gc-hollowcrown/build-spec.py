@@ -18,6 +18,9 @@ starts in Crownhold's court.
 import json
 import math
 import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+from cave_rules import cave_rules  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
@@ -169,7 +172,7 @@ def intent():
 
 
 def main():
-    board = {"layers": [deep_layer(), ground_layer(), works_layer()], "modifiers": modifiers()}
+    board = {"layers": [deep_layer(), ground_layer(), works_layer()], "paint": cave_rules(), "modifiers": modifiers()}
     for kind, content in (("layout", board), ("intent", intent())):
         with open(os.path.join(HERE, f"{SLUG}.{kind}.json"), "w") as handle:
             json.dump(content, handle, indent=1)

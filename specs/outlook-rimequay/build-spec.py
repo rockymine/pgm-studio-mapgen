@@ -17,6 +17,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
 import showcase  # noqa: E402
 from sculpt.layers import compile_layers  # noqa: E402
+from cave_rules import cave_rules  # noqa: E402
 
 ICE, QUAY, TOWN = 8, 12, 18                                                            # top courses
 FLAG, SPAWN = (4, -36), (-27, -80)
@@ -121,7 +122,7 @@ modifiers = [
     {"id": "crags", "op": "noise", "seed": 9, "sizes": [{"cell": 13, "octaves": 2, "rise": 5}], "mask": {"areas": [
         {"type": "polygon", "vertices": [[-48, -97], [48, -97], [44, -106], [10, -112], [-34, -108]]}]}},
     # the old drain: out of the canal, under the houses, up a ladder into the yard behind them
-    {"id": "drain", "op": "tunnel", "brush": "tube", "cover": 3, "dress": False, "mask": {"areas": [
+    {"id": "drain", "op": "tunnel", "brush": "tube", "cover": 3, "mask": {"areas": [
         {"type": "polyline", "radius": 2, "vertices": [[21, -40, ICE + 1], [21, -50, ICE + 1], [21, -56, ICE + 1], [16, -57, ICE + 1]]}]}},
     {"id": "drain-shaft", "op": "shaft", "floor": ICE + 1, "ladder": True, "mask": {"areas": [{"type": "ellipse", "center_x": 16, "center_z": -54, "radius": 1.5, "radius_z": 1.5}]}},
 ]
@@ -174,6 +175,7 @@ def road(name, radius, *points):
 
 
 paint = [
+    *cave_rules("drain-shaft"),
     {"id": "drift-ice", "material": SNOW, "outline": area(-57, 57, -45, 20), "masks": [{"kind": "height", "from": ICE, "to": ICE}, {"kind": "noise", "seed": 14, "scale": 9, "from": .5}]},
     {"id": "clear-ice", "material": solid(174), "outline": area(-57, 57, -45, 20), "masks": [{"kind": "height", "from": ICE, "to": ICE}, {"kind": "voronoi", "seed": 3, "cellSize": 11, "to": .8}]},
     *[{"id": f"drift-snow-{n}", "material": SNOW, "outline": {"type": "ellipse", "center_x": x, "center_z": z, "radius": wide + 1, "radius_z": deep + 1},
