@@ -134,7 +134,8 @@ every side. `of` takes the id of the flight's shape, or of the object's prop:
   "masks": [{"kind": "blocks", "of": "stair-north", "side": "across", "within": 3, "not": true}]}]
 ```
 
-- The flight's prop comes before the props it keeps off in `dressing.props`. A prop placed ahead of it is not asked.
+- The flight's prop comes before the props it keeps off in `dressing.props`. A prop placed ahead of it is placed all
+  the same, and the finished map complains of it.
 - Where the flight is an object, `for` names your other styles and not its own.
 - A line asks placed things only. A wall of drawn ground or a score box at the foot is for the walk and your eye to find.
 
