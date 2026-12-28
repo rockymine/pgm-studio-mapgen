@@ -1,0 +1,24 @@
+# Gallowglass (`outlook-gallowglass`)
+
+A new design on the idea of Revetment. World in `maps/ctw/gallowglass`.
+
+## What it is
+
+Two teams, two wools each, below a white tower house.
+
+A green lies in front with a hole in its middle. Two lanes leave it at the sides and run back to a weaving hall and a dye house, and the castle
+with the spawn stands between them. Thatched crofts stand on the green. Water flows in the gap between the sides.
+
+## How it plays
+
+- The weavers are 79 blocks from the spawn and the dyers 76. The enemy walks 209 and 213.
+- A wall with two chests stands across each lane.
+
+## Techniques
+
+- Every tower belongs to the castle.
+- The rooms are recipes, furnished for their trade.
+
+## What went wrong
+
+- A chest of the dye house stood in its oven and took two blocks. `prop stands whole` named it.

@@ -94,8 +94,13 @@ An object that stands on one side alone states `mirrors: false`.
   A room that still builds one refuses the decoration.
 - **State the object's own rectangle as the wing.** The way kept free before the door starts at that rectangle, and the chests and monument
   seats take its corners.
-- **Chests and monuments keep their blocks.** They cut into a wall that is not square. State `house.chests` and `house.monuments`
-  on free cells inside, or `monuments[].location`.
+- **Without `house.chests` the chests stand in the four inside corners of the first wing.** The room reckons them from that rectangle, one
+  block in from each side, and does not read what your object has there. A wall set back, a pillar or a bookcase in a corner loses its two
+  lowest blocks to the chests.
+- **State `house.chests` on free cells inside**, each `[dx, dz]` from the wing's lowest corner: `[[3, 1], [9, 1], [1, 3], [1, 9]]`. An own rectangle
+  larger than the inside always needs it. Monument seats are the same: `house.monuments`, or `monuments[].location`.
+- **The loss is reported and judged by nothing.** `prop stands whole` says how many blocks are missing and that `house:woolRoom:…` laid
+  them. Ask `GET …/preflight?verdict=report` after each build. `GET …/findings` leaves it out, and the drive only counts it.
 - **State the room's door and leave the object open there.** More openings on other sides are fine and draw no complaint. A spawn that faces
   away from its only way out does, and an object with no way in refuses the export.
 - **Bring no floor.** A recipe replaces no ground, so the ground stays the floor and the pad lies in it.

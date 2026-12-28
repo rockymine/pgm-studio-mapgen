@@ -1,0 +1,153 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 12,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": -43.5,
+    "y": 18,
+    "z": 60.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -52,
+       54
+      ],
+      [
+       -32,
+       54
+      ],
+      [
+       -32,
+       66
+      ],
+      [
+       -52,
+       66
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -50,
+        56
+       ],
+       [
+        -38,
+        64
+       ]
+      ]
+     }
+    ],
+    "style": null
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": -34.5,
+     "y": 18,
+     "z": 60.5
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -58,
+    "y": 16,
+    "z": 23
+   },
+   "height": {
+    "over": 2
+   }
+  }
+ ],
+ "build": {
+  "maxHeight": 40,
+  "areas": [
+   {
+    "points": [
+     [
+      -18,
+      -18
+     ],
+     [
+      18,
+      -18
+     ],
+     [
+      18,
+      18
+     ],
+     [
+      -18,
+      18
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 0,
+   "y": 33,
+   "z": 62
+  },
+  "yaw": 135,
+  "signHolders": [
+   {
+    "point": {
+     "x": -4,
+     "y": 34,
+     "z": 60
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": -4,
+     "y": 34,
+     "z": 64
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "gamemodes": [
+  "dtm"
+ ]
+}
