@@ -58,14 +58,12 @@ def slope_finish(meadow, shoulder, rock, cut=(30, 15, 45)):
         {"material": rock, "thickness": cut[2]}]}}
 
 
-def theme(surface, wall, fill=None, rim_edges="drop", snow=None, rim=None, patch_floor=None, surface_depth=3):
+def theme(surface, wall, fill=None, rim_edges="drop", rim=None, patch_floor=None, surface_depth=3):
     body = {"bedrock": {"relative": False, "value": 1}, "rimEdges": rim_edges, "wallEnabled": True,
             "wallOnTerrainFaces": True, "wall": wall,
             "fill": fill or depth((DIRT, 2), (noise(34, 3, STONE, ANDESITE, STONE), 1)),
             "rim": rim or {"enabled": False, "depth": 1, "material": STONE},
             "surface": {"enabled": True, "depth": surface_depth, "material": surface}}
-    if snow is not None:
-        body["snow"] = snow
     if patch_floor is not None:
         body["patchFloor"] = patch_floor
     return body

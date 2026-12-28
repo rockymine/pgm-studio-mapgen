@@ -18,6 +18,7 @@ import made  # noqa: E402
 import showcase  # noqa: E402
 from sculpt.layers import compile_layers  # noqa: E402
 from cave_rules import cave_rules  # noqa: E402
+from snow_rules import snow_rules  # noqa: E402
 
 ICE, QUAY, TOWN = 8, 12, 18                                                            # top courses
 FLAG, SPAWN = (4, -36), (-27, -80)
@@ -149,16 +150,14 @@ PAVING = cell(6, 2, BRICK, ANDESITE, BRICK, solid(1, 6))
 ROCK = cell(7, 5, STONE, ANDESITE, STONE, ANDESITE, COBBLE, rise=3)
 STREET = cell(8, 2, COBBLE, GRAVEL, ANDESITE)
 BRICKWORK = cell(12, 3, solid(45), solid(45), solid(45), solid(1, 1), rise=2)
-FALLEN = {"depth": 2, "reach": 4}
 THEMES = {
     "ice": {"surface": {"material": PACKED, "depth": 2}, "wall": PACKED, "fill": PACKED, "rim": {"enabled": False}},
     "quay": {"surface": {"material": PAVING, "depth": 1}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1}},
     "masonry": {"surface": {"material": solid(1, 6), "depth": 1}, "wall": BRICKWORK, "fill": BRICKWORK, "rim": {"enabled": False}},
     "steps": {"surface": {"material": solid(1, 6), "depth": 1}, "wall": WALLING, "fill": WALLING, "rim": {"enabled": False}},
-    "town": {"surface": {"material": bands("depth", (SNOW, 1), (solid(3), 2)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1},
-             "snow": FALLEN},
+    "town": {"surface": {"material": bands("depth", (SNOW, 1), (solid(3), 2)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": {"material": solid(1, 6), "depth": 1}},
     "fell": {"surface": {"material": bands("slope", (bands("depth", (SNOW, 1), (solid(3), 2)), 42), (cell(3, 3, SNOW, ANDESITE, STONE), 10), (ROCK, 38)), "depth": 3},
-             "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}, "snow": {"depth": 3, "reach": 5}},
+             "wall": ROCK, "fill": ROCK, "rim": {"enabled": False}},
 }
 
 
@@ -191,6 +190,9 @@ paint = [
       for n, (x0, x1, z, course) in enumerate(((-52, -51, EDGE, QUAY), (51, 52, EDGE, QUAY), (-52, -51, -19, ICE), (51, 52, -19, ICE)))],
     {"id": "drain-hatch", "label": "path", "material": DARK, "outline": area(14, 17, -56, -53)},
     {"id": "threshold", "material": PLANK, "outline": area(2, 6, -46, -45)},
+    *snow_rules(1, name="fell-snow", outline={"type": "polygon", "vertices": [list(at) for at in FELL]}),
+    *snow_rules(1, name="town-snow", masks=[{"kind": "blocks", "side": "below", "blocks": ["snow block", "polished andesite"]},
+                                               {"kind": "height", "from": 14}]),
 ]
 
 # ---------------------------------------------------------------- what stands on it

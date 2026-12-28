@@ -593,11 +593,6 @@
      }
     }
    },
-   "snow": {
-    "above": 12,
-    "depth": 3,
-    "reach": 2
-   },
    "patchFloor": 6
   },
   "centre": {
@@ -875,14 +870,182 @@
       ]
      }
     }
-   },
-   "snow": {
-    "depth": 1
    }
   }
  },
  "mapTheme": "snowfield",
- "paint": [],
+ "paint": [
+  {
+   "id": "snow-at-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 3
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 13
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 1
+    }
+   ]
+  },
+  {
+   "id": "snow-near-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 2
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 13
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 2
+    }
+   ]
+  },
+  {
+   "id": "snow-by-steps",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 1
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 13
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "beside",
+     "within": 3
+    }
+   ]
+  },
+  {
+   "id": "snow",
+   "material": {
+    "kind": "solid",
+    "id": 78,
+    "data": 0
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "below"
+    },
+    {
+     "kind": "height",
+     "from": 13
+    },
+    {
+     "kind": "blocks",
+     "of": "path",
+     "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "ground",
+     "side": "above",
+     "within": 16,
+     "not": true
+    }
+   ]
+  }
+ ],
  "rooms": {},
  "modifiers": [
   {
