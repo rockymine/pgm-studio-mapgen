@@ -13,8 +13,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 GROUND, CHOIR, MIDDLE = 12, 14, 15                                                         # top courses: gardens and naves, the wool, the crossing
 CEILING = 34
@@ -61,10 +62,9 @@ def bands(axis, *rows, ending="hold", **rest):
 STONE, ANDESITE, GRASS, DIRT, BRICK, CARVED = solid(1), solid(1, 5), solid(2), solid(3), solid(98), solid(98, 3)
 CLAY, BROWN, CREAM, COBBLE = solid(172), solid(159, 12), solid(159, 0), solid(4)
 FOOT = bands("height", (STONE, 5), (COBBLE, 1), (ANDESITE, 4), (COBBLE, 1), (STONE, 40))
-OFF = {"enabled": False}
 THEMES = {
-    "garth": {"surface": {"material": bands("depth", (GRASS, 1), (DIRT, 2)), "depth": 3}, "wall": FOOT, "fill": FOOT, "rim": OFF},
-    "tiled": {"surface": {"material": CLAY, "depth": 1}, "wall": FOOT, "fill": FOOT, "rim": OFF},
+    "garth": theme_rules(FOOT, FOOT, bands("depth", (GRASS, 1), (DIRT, 2)), 3),
+    "tiled": theme_rules(FOOT, FOOT, CLAY, 1),
 }
 TILE = {"kind": "checker", "size": 1, "even": CLAY, "odd": BROWN}
 

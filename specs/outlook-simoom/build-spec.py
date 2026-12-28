@@ -14,8 +14,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 BED, LEVEL, RIM, FRONT = 8, 13, 27, 9                                                    # top courses: the river bed, the one level all stands on, the rim, the front
 CENTRE = [(-8, 0), (18, -1), (28, 3), (38, 4), (50, 1), (62, 4), (77, 5)]                                   # where the river runs, from its spring to the void
@@ -118,9 +119,9 @@ modifiers = [
     {"id": "dunes", "op": "noise", "seed": 31, "sizes": [{"cell": 14, "octaves": 2, "rise": 2}], "mask": {"areas": [oval(-24, 26, 18, 7), oval(24, 26, 14, 7)]}},
     {"id": "crags", "op": "noise", "seed": 12, "sizes": [{"cell": 10, "octaves": 3, "rise": 4}], "mask": {"areas": [oval(-57, 62, 4, 36), oval(50, 62, 7, 32), oval(0, 129, 30, 5)]}},
     *[{"id": f"needle-{n}", "op": "spire", "top": rise, "taper": 1.3, "mask": {"areas": [oval(x, z, r, r, rough={"cell": 5, "share": .3, "seed": n + 3})]}} for n, (x, z, r, rise) in enumerate(((-48, 28, 6, 34), (45, 30, 6, 31)))],
-    {"id": "inner-way", "op": "tunnel", "brush": "boulder", "cover": 3, "dress": False, "seed": 6, "mouth": 3, "mask": {"areas": [
+    {"id": "inner-way", "op": "tunnel", "brush": "boulder", "cover": 3, "seed": 6, "mouth": 3, "mask": {"areas": [
         {"type": "polyline", "radius": 2.6, "rough": {"cell": 9, "share": .2, "seed": 6}, "vertices": [[41, 58, 14], [47, 57, 14], [48, 48, 14], [46, 40, 13], [38, 33, 12]]}]}},
-    {"id": "tomb", "op": "chamber", "floor": 14, "height": 7, "cover": 3, "dress": False, "mask": {"areas": [oval(47, 57, 5, 7, rough={"cell": 5, "share": .15, "seed": 2})]}},
+    {"id": "tomb", "op": "chamber", "floor": 14, "height": 7, "cover": 3, "mask": {"areas": [oval(47, 57, 5, 7, rough={"cell": 5, "share": .15, "seed": 2})]}},
 ]
 
 
@@ -142,11 +143,10 @@ SAND, STONE, CUT, RED_SAND, RED, RED_CUT = solid(12), solid(24), solid(24, 2), s
 CLAY, ORANGE, GRASS, DIRT, COARSE, GRAVEL = solid(172), solid(159, 1), solid(2), solid(3), solid(3, 1), solid(13)
 STRATA = bands("height", (RED, 3), (cell(3, 6, RED, ORANGE), 2), (STONE, 1), (RED_CUT, 3), (CLAY, 2), (RED, 2), (CUT, 1), (ORANGE, 2), ending="cycle", follow=70, reach=18)
 DUNE = bands("depth", (SAND, 2), (STONE, 2))
-OFF = {"enabled": False}
 THEMES = {
-    "desert": {"surface": {"material": bands("slope", (DUNE, 33), (STRATA, 57)), "depth": 3}, "wall": STRATA, "fill": STRATA, "rim": OFF},
-    "court": {"surface": {"material": cell(5, 3, CUT, CUT, STONE), "depth": 1}, "wall": CUT, "fill": STONE, "rim": OFF},
-    "cut": {"surface": {"material": CUT, "depth": 1}, "wall": CUT, "fill": STONE, "rim": OFF},
+    "desert": theme_rules(STRATA, STRATA, bands("slope", (DUNE, 33), (STRATA, 57)), 3),
+    "court": theme_rules(STONE, CUT, cell(5, 3, CUT, CUT, STONE), 1),
+    "cut": theme_rules(STONE, CUT, CUT, 1),
 }
 
 

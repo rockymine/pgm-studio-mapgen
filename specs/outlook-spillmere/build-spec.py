@@ -13,8 +13,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 LEVEL, BED, BACK, LAWN = 14, 9, 17, 15                                                      # top courses
 GOAL, POND, SPILL = (-58, 23), (-41, 38), 39                                              # the monument, the middle of the water, the z of the weir
@@ -118,8 +119,7 @@ def bands(axis, *rows, ending="hold", **rest):
 STONE, ANDESITE, GRASS, DIRT, COARSE, GRAVEL, SAND, COBBLE = solid(1), solid(1, 5), solid(2), solid(3), solid(3, 1), solid(13), solid(12), solid(4)
 ROCK = bands("height", (STONE, 4), (ANDESITE, 1), (STONE, 3), (cell(4, 3, DIRT, COARSE), 40))
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-OFF = {"enabled": False}
-THEMES = {"meadow": {"surface": {"material": bands("slope", (TURF, 44), (ROCK, 46)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": OFF}}
+THEMES = {"meadow": theme_rules(ROCK, ROCK, bands("slope", (TURF, 44), (ROCK, 46)), 3)}
 
 
 def line(radius, *points, **rest):

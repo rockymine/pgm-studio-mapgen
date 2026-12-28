@@ -1,379 +1,479 @@
 {
  "themes": {
   "stone": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 159,
-     "data": 9
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 98,
-        "data": 0
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "wallRun",
-        "runs": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          },
-          "length": 3
+    {
+     "id": "wall",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
          },
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 9
-          },
-          "length": 1
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 2
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "wallRun",
+          "runs": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 12
+            },
+            "length": 3
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 9
+            },
+            "length": 1
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 2
+        }
+       ],
+       "ending": "hold"
       }
-     ],
-     "ending": "hold"
+     },
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "solid",
+      "id": 159,
+      "data": 9
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
     }
-   },
-   "fill": {
-    "kind": "solid",
-    "id": 1,
-    "data": 0
-   },
-   "rim": {
-    "enabled": false
-   }
+   ]
   },
   "timber": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 5,
-     "data": 5
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 98,
-        "data": 0
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "wallRun",
-        "runs": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          },
-          "length": 3
+    {
+     "id": "wall",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
          },
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 9
-          },
-          "length": 1
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 2
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "wallRun",
+          "runs": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 12
+            },
+            "length": 3
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 9
+            },
+            "length": 1
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 2
+        }
+       ],
+       "ending": "hold"
       }
-     ],
-     "ending": "hold"
+     },
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "solid",
+      "id": 5,
+      "data": 5
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
     }
-   },
-   "fill": {
-    "kind": "solid",
-    "id": 1,
-    "data": 0
-   },
-   "rim": {
-    "enabled": false
-   }
+   ]
   },
   "grate": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 159,
-     "data": 9
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 98,
-        "data": 0
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "wallRun",
-        "runs": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          },
-          "length": 3
+    {
+     "id": "wall",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
          },
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 9
-          },
-          "length": 1
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 2
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "wallRun",
+          "runs": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 12
+            },
+            "length": 3
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 9
+            },
+            "length": 1
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 2
+        }
+       ],
+       "ending": "hold"
       }
-     ],
-     "ending": "hold"
+     },
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "solid",
+      "id": 159,
+      "data": 9
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
     }
-   },
-   "fill": {
-    "kind": "solid",
-    "id": 1,
-    "data": 0
-   },
-   "rim": {
-    "enabled": false
-   }
+   ]
   },
   "casting": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 159,
-     "data": 9
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 98,
-        "data": 0
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "wallRun",
-        "runs": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          },
-          "length": 3
+    {
+     "id": "wall",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
          },
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 9
-          },
-          "length": 1
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 2
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "wallRun",
+          "runs": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 12
+            },
+            "length": 3
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 9
+            },
+            "length": 1
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 2
+        }
+       ],
+       "ending": "hold"
       }
-     ],
-     "ending": "hold"
+     },
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "solid",
+      "id": 159,
+      "data": 9
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
     }
-   },
-   "fill": {
-    "kind": "solid",
-    "id": 1,
-    "data": 0
-   },
-   "rim": {
-    "enabled": false
-   }
+   ]
   },
   "brick": {
-   "surface": {
-    "material": {
-     "kind": "solid",
-     "id": 159,
-     "data": 9
+   "paint": [
+    {
+     "id": "fill",
+     "material": {
+      "kind": "solid",
+      "id": 1,
+      "data": 0
+     }
     },
-    "depth": 1
-   },
-   "wall": {
-    "kind": "banded",
-    "axis": "depth",
-    "stack": {
-     "bands": [
-      {
-       "material": {
-        "kind": "solid",
-        "id": 98,
-        "data": 0
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 1
-      },
-      {
-       "material": {
-        "kind": "wallRun",
-        "runs": [
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 12
-          },
-          "length": 3
+    {
+     "id": "wall",
+     "material": {
+      "kind": "banded",
+      "axis": "depth",
+      "stack": {
+       "bands": [
+        {
+         "material": {
+          "kind": "solid",
+          "id": 98,
+          "data": 0
          },
-         {
-          "material": {
-           "kind": "solid",
-           "id": 159,
-           "data": 9
-          },
-          "length": 1
-         }
-        ]
-       },
-       "thickness": 2
-      },
-      {
-       "material": {
-        "kind": "solid",
-        "id": 159,
-        "data": 9
-       },
-       "thickness": 2
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 1
+        },
+        {
+         "material": {
+          "kind": "wallRun",
+          "runs": [
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 12
+            },
+            "length": 3
+           },
+           {
+            "material": {
+             "kind": "solid",
+             "id": 159,
+             "data": 9
+            },
+            "length": 1
+           }
+          ]
+         },
+         "thickness": 2
+        },
+        {
+         "material": {
+          "kind": "solid",
+          "id": 159,
+          "data": 9
+         },
+         "thickness": 2
+        }
+       ],
+       "ending": "hold"
       }
-     ],
-     "ending": "hold"
+     },
+     "masks": [
+      {
+       "kind": "blocks",
+       "blocks": [
+        "air"
+       ],
+       "side": "beside"
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "material": {
+      "kind": "solid",
+      "id": 159,
+      "data": 9
+     },
+     "masks": [
+      {
+       "kind": "depth",
+       "to": 1
+      }
+     ]
     }
-   },
-   "fill": {
-    "kind": "solid",
-    "id": 1,
-    "data": 0
-   },
-   "rim": {
-    "enabled": false
-   }
+   ]
   }
  },
  "mapTheme": "stone",

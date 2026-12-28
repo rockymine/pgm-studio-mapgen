@@ -12,8 +12,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 QUAY, YARD, OFFICE_DECK, THICK = 37, 38, 42, 6                                           # top courses, and how thick a deck is
 SMOG, DEATH, CEILING = 14, 20, 64
@@ -113,9 +114,8 @@ SPRUCE, DARK, AMBER, GLOW = solid(5, 1), solid(5, 5), solid(159, 4), solid(159, 
 TEAM = {"kind": "teamTint", "blockId": 159, "neutral": solid(159, 8)}
 GIRDER = {"kind": "wallRun", "runs": [{"material": RUST, "length": 3}, {"material": PLATE, "length": 1}]}
 EDGE = bands("depth", (SETT, 1), (PLATE, 1), (GIRDER, 2), (PLATE, 2))
-OFF = {"enabled": False}
 FLOORS = {"stone": PLATE, "timber": DARK, "grate": PLATE, "casting": PLATE, "brick": PLATE}      # the frames; the fields between them are drawn below
-THEMES = {name: {"surface": {"material": floor, "depth": 1}, "wall": EDGE, "fill": STONE, "rim": OFF} for name, floor in FLOORS.items()}
+THEMES = {name: theme_rules(STONE, EDGE, floor, 1) for name, floor in FLOORS.items()}
 
 
 def area(x0, x1, z0, z1):
@@ -203,7 +203,7 @@ def room(at, colour, box, facing, stand):
     x, z = at
     x0, x1, z0, z1 = box
     return {"id": f"wool-red-{colour}", "owner": "red", "color": colour, "protection": [{"points": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]}],
-            "spawn": {"x": x + stand[0] + .5, "y": YARD + 1, "z": z + stand[1] + .5}, "house": {"wings": [{"corners": [[x - 5, z - 5], [x + 5, z + 5]]}], "style": None, "chests": [[2, 9], [8, 9]] if facing == "north" else [[9, 2], [9, 8]]},
+            "spawn": {"x": x + stand[0] + .5, "y": YARD + 1, "z": z + stand[1] + .5}, "house": {"wings": [{"corners": [[x - 5, z - 5], [x + 5, z + 5]]}], "style": None, "chests": [[2, 9], [8, 9]] if facing == "north" else [[9, 3], [9, 7]]},
             "doors": [{"edge": facing}]}
 
 

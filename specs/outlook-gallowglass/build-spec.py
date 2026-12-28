@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 import showcase  # noqa: E402
 
 FRONT, LOW, GREEN, YARD = 9, 10, 11, 15                                                  # top courses
@@ -90,11 +91,10 @@ WARP = runs((TEAM, 4), (INK, 2), (TEAM, 1), (INK, 2))
 DARK_WARP = runs((INK, 4), (COAL, 2), (INK, 1), (COAL, 2))
 LINE = runs((WHITE, 1), (TEAM, 3), (WHITE, 1), (INK, 4))
 TARTAN = bands("height", (WARP, 3), (DARK_WARP, 2), (LINE, 1), (DARK_WARP, 2), ending="cycle")
-OFF = {"enabled": False}
 THEMES = {
-    "heath": {"surface": {"material": TURF, "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": OFF},
-    "tartan": {"surface": {"material": TURF, "depth": 1}, "wall": TARTAN, "fill": STONE, "rim": OFF},
-    "castle": {"surface": {"material": YARD_FLOOR, "depth": 1}, "wall": MASONRY, "fill": STONE, "rim": OFF},
+    "heath": theme_rules(ROCK, ROCK, TURF, 3),
+    "tartan": theme_rules(STONE, TARTAN, TURF, 1),
+    "castle": theme_rules(STONE, MASONRY, YARD_FLOOR, 1),
 }
 
 
@@ -184,7 +184,7 @@ def room(at, colour, x0, x1, z0, z1):
     """A wool room whose building is an object, its door to the north."""
     x, z = at
     return {"id": f"wool-red-{colour}", "owner": "red", "color": colour, "protection": [{"points": [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]}],
-            "spawn": {"x": x + .5, "y": GREEN + 1, "z": z + 1.5}, "house": {"wings": [{"corners": [[x - 5, z - 5], [x + 5, z + 5]]}], "style": None, "chests": [[2, 1], [8, 1], [1, 9], [9, 9]]}, "doors": [{"edge": "north"}]}
+            "spawn": {"x": x + .5, "y": GREEN + 1, "z": z + 1.5}, "house": {"wings": [{"corners": [[x - 5, z - 5], [x + 5, z + 5]]}], "style": None, "chests": [[2, 1], [8, 1], [1, 9], [9, 9] if colour == "red" else [7, 9]]}, "doors": [{"edge": "north"}]}
 
 
 def turned(piece, name, owner, colour=None):

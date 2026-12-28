@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 import showcase  # noqa: E402
 
 ICE, SHORE, VILLAGE, PLATEAU, SHELF, LODGE = 10, 12, 19, 25, 31, 28                         # top courses
@@ -141,9 +142,9 @@ PEAKS = [("back-west", -36, 126, 20, 14, 15), ("back-east", 30, 126, 20, 13, 18)
 CAVE = [(-29, 29, 13), (-29, 38, 13), (-25, 45, 14), (-17, 47, 14), (-6, 45, 16)]
 modifiers = [*[{"id": f"peak-{name}", "op": "mound", "rise": rise, "power": 1.4, "mask": {"areas": [oval(x, z, r, deep)]}} for name, x, z, r, deep, rise in PEAKS],
              {"id": "crags", "op": "noise", "seed": 77, "sizes": [{"cell": 9, "octaves": 3, "rise": 5}], "mask": {"areas": [oval(x, z, r, deep) for _, x, z, r, deep, _ in PEAKS]}},
-             {"id": "ice-cave", "op": "tunnel", "brush": "boulder", "cover": 2, "dress": False, "seed": 4, "mouth": 3, "mask": {"areas": [
+             {"id": "ice-cave", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 4, "mouth": 3, "mask": {"areas": [
                  {"type": "polyline", "radius": 2.8, "rough": {"cell": 10, "share": .2, "seed": 4}, "vertices": [list(at) for at in CAVE]}]}},
-             {"id": "ice-hall", "op": "chamber", "floor": 14, "height": 7, "cover": 3, "dress": False, "mask": {"areas": [oval(-25, 47, 8, 6, rough={"cell": 5, "share": .15, "seed": 3})]}}]
+             {"id": "ice-hall", "op": "chamber", "floor": 14, "height": 7, "cover": 3, "mask": {"areas": [oval(-25, 47, 8, 6, rough={"cell": 5, "share": .15, "seed": 3})]}}]
 
 
 # ---------------------------------------------------------------- paint
@@ -164,11 +165,10 @@ SNOW, DIRT, COARSE, PODZOL, GRASS, GRAVEL = solid(80), solid(3), solid(3, 1), so
 STONE, ANDESITE, COBBLE, SLATE, PACKED, BLUE = solid(1), solid(1, 5), solid(4), solid(159, 9), solid(174), solid(159, 3)
 ROCK = bands("height", (cell(7, 5, STONE, STONE, ANDESITE), 5), (cell(8, 4, SLATE, ANDESITE), 2), (cell(9, 5, ANDESITE, STONE), 4), (SLATE, 1), ending="cycle", follow=60, reach=20)
 FIELD = bands("depth", (SNOW, 1), (DIRT, 2))
-OFF = {"enabled": False}
 FLAGS = cell(12, 2, STONE, COBBLE, ANDESITE, GRAVEL)
 THEMES = {
-    "snow": {"surface": {"material": bands("slope", (FIELD, 48), (cell(3, 3, SNOW, ANDESITE, STONE), 7), (ROCK, 35)), "depth": 3}, "wall": ROCK, "fill": ROCK, "rim": OFF},
-    "way": {"surface": {"material": FLAGS, "depth": 1}, "wall": ROCK, "fill": ROCK, "rim": OFF},
+    "snow": theme_rules(ROCK, ROCK, bands("slope", (FIELD, 48), (cell(3, 3, SNOW, ANDESITE, STONE), 7), (ROCK, 35)), 3),
+    "way": theme_rules(ROCK, ROCK, FLAGS, 1),
 }
 
 

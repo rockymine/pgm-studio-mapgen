@@ -13,8 +13,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
+from theme_rules import theme_rules  # noqa: E402
 
 LEVEL, FRONT, FLOOR, MIDDLE, KNOLL, RIDGE = 20, 15, 8, 14, 23, 28                           # top courses
 PIT, CIRCLE = (-26, 64), (29, 62)                                                         # the two monuments
@@ -119,8 +120,8 @@ def way(radius, *points, seed=1):
 
 modifiers = [
     {"id": "tussocks", "op": "noise", "seed": 9, "sizes": [{"cell": 12, "octaves": 2, "rise": 3}], "mask": {"areas": [oval(0, 119, 40, 6), oval(-48, 98, 7, 14), oval(52, 88, 6, 14)]}},
-    {"id": "adit", "op": "tunnel", "brush": "boulder", "cover": 1, "dress": False, "seed": 4, "mouth": 3, "mask": {"areas": [way(2.1, (-30, 30, 16), (-31, 39, 11), (-29, 46, 9), (-27, 54, 8), (-26, 61, 8))]}},
-    {"id": "gallery", "op": "tunnel", "brush": "boulder", "cover": 2, "dress": False, "seed": 5, "mouth": 3, "mask": {"areas": [way(2.2, (-17, 68, 8), (-8, 71, 9), (2, 66, 10), (6, 54, 12), (9, 45, 15), (11, 38, 18), seed=2)]}},
+    {"id": "adit", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 4, "mouth": 3, "mask": {"areas": [way(2.1, (-30, 30, 16), (-31, 39, 11), (-29, 46, 9), (-27, 54, 8), (-26, 61, 8))]}},
+    {"id": "gallery", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 5, "mouth": 3, "mask": {"areas": [way(2.2, (-17, 68, 8), (-8, 71, 9), (2, 66, 10), (6, 54, 12), (9, 45, 15), (11, 38, 18), seed=2)]}},
     {"id": "winding-shaft", "op": "shaft", "floor": 10, "ladder": True, "mask": {"areas": [{"type": "rectangle", "min_x": 2, "max_x": 5, "min_z": 67, "max_z": 70}]}},
 ]
 
@@ -144,8 +145,7 @@ GRAVEL, COBBLE, CLAY, BROWN = solid(13), solid(4), solid(172), solid(159, 12)
 # from the top: the brown earth that has to come off, then the good stone in beds
 STRATA = bands("height", (STONE, 9), (DIORITE, 2), (ANDESITE, 2), (DIORITE, 1), (STONE, 2), (DIORITE, 1), (cell(6, 4, BROWN, COARSE), 40))
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-OFF = {"enabled": False}
-THEMES = {"moor": {"surface": {"material": bands("slope", (TURF, 38), (STRATA, 52)), "depth": 3}, "wall": STRATA, "fill": STRATA, "rim": OFF}}
+THEMES = {"moor": theme_rules(STRATA, STRATA, bands("slope", (TURF, 38), (STRATA, 52)), 3)}
 
 
 def line(radius, *points, **rest):
@@ -211,7 +211,7 @@ RING += [recipe(f"single-{n}", CIRCLE[0] + round(13.6 * math.cos(math.tau * k / 
 # rows of stones on the front, as cover on the way in
 ROWS = row("row", ("menhir", "menhir-low", "menhir-tall"), ((-40, 28), (-20, 28), (-4, 28), (4, 25), (28, 27), (39, 36), (-41, 40), (-18, 38), (2, 38), (17, 37), (-14, 44)))
 WORKS = [recipe("derrick", -27, 86, turn=270, height=AT), recipe("headframe", 3, 68, height=AT), recipe("shed", -22, 95, height=AT), recipe("tram", -45, 89, height=AT), recipe("powder-house", -43, 98, height=AT),
-         recipe("haul", 13, 85, height=AT), recipe("raising", 30, 33, turn=0), *row("blocks", ("cut-blocks", "cut-blocks-high"), ((-41, 94), (-14, 90), (-40, 45), (-50, 74, 90)), height=AT), recipe("portal-adit", -31, 40, "portal", height={"at": 11}), recipe("portal-gallery", 9, 44, "portal", height={"at": 16}), *row("powder", "powder", ((-12, 83), (-33, 93)), height=AT)]
+         recipe("haul", 13, 85, height=AT), recipe("raising", 30, 33, turn=0), *row("blocks", ("cut-blocks", "cut-blocks-high"), ((-41, 94), (-14, 82), (-40, 45), (-50, 74, 90)), height=AT), recipe("portal-adit", -31, 40, "portal", height={"at": 11}), recipe("portal-gallery", 9, 44, "portal", height={"at": 16}), *row("powder", "powder", ((-12, 83), (-33, 93)), height=AT)]
 HOMES = [recipe("lodge", 0, 102, room="spawn-red"), recipe("croft-0", 24, 98, "croft", height=AT), recipe("croft-1", 37, 93, "croft", turn=90, height=AT), recipe("croft-2", -34, 103, "croft", turn=0, height=AT)]
 LAMPS = row("lamp", "lamp", ((-8, 80), (7, 74), (30, 92), (-7, 58), (-23, 44), (18, 82), (-28, 90)))
 TREES = row("thorn", ("thorn", "thorn-tall"), ((-14, 110), (20, 113), (33, 106), (45, 101), (-44, 105), (49, 82), (-22, 109, 90)))

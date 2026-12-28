@@ -203,7 +203,7 @@ def clouds():
 MOON = (112, 128, 118)
 TREES = showcase.trees()
 OAKS = [("dense-oak-2", -50, 88), ("dense-oak-5", -30, 97), ("dense-oak-7", 7, 99), ("dense-oak-2", 48, 81), ("dense-oak-5", -53, 56), ("tiny-oak-3", 19, 63), ("tiny-oak-6", -28, 82), ("tiny-oak-3", 48, 45), ("tiny-oak-6", -47, 41), ("tiny-oak-3", 47, 14), ("tiny-oak-6", -43, 15)]
-LAMBS = [("lamb", 38, 61, 90), ("lamb", 40, 50, 0), ("shorn-lamb", 45, 60, 90), ("lamb", -34, 40, 90), ("lamb", 32, 37, 180), ("shorn-lamb", 24, 74, 90), ("lamb", -34, 88, 0), ("lamb", 12, 5, 0), ("lamb", -27, 66, 270)]
+LAMBS = [("lamb", 38, 61, 90), ("lamb", 40, 50, 0), ("shorn-lamb", 45, 60, 90), ("lamb", -34, 40, 90), ("lamb", 42, 40, 180), ("shorn-lamb", 24, 74, 90), ("lamb", -34, 88, 0), ("lamb", 12, 5, 0), ("lamb", -27, 66, 270)]
 props = [
     recipe("dream", 0, 0, height={"at": 114}, mirrors=False),                          # where those who watch stand
     recipe("barn", *SPAWN, room="spawn-red", height=flat(1)), recipe("sheep", *SHEEP, height={"at": GROUND + 1}), recipe("workshop", *WORKSHOP, height=flat(2, 0)), recipe("windmill", *WINDMILL, height=flat(3)),
