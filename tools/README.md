@@ -82,7 +82,7 @@ its rule id and the JSON path it is about**.
 
 **Every call prints its own complaints, in `call` rather than at the call sites.** A 2xx is not a promise
 that everything posted survived: a `decline` says one piece of the document is not in the world, `field not read` names
-a posted field that went unread, and `names nothing` and `shape draws nothing` name a shape that drew no ground.
+a posted field that has no effect where it stands, and `names nothing` and `shape draws nothing` name a shape that drew no ground.
 
 **The status line carries the `Pgm-Warnings` header after the code** — `200   ! 6 RQ3 SK3 SK4` (rules by id, or by name where one has none) — wherever
 the complaint channel collected anything. The body's own `warnings` array is read either way, because an
@@ -346,7 +346,7 @@ an annulus as one polygon) and write the thing wanted; do not stamp a drum tower
 |---|---|
 | `sculpt/props.py` | one board's worth of parametric building forms — `ring_wall`, `dome`, `spire`, `ziggurat`, `arch`, `colonnade`, `tapered_tower`, `bowl`, `crenellated_wall`, `drum_tower`, `gatehouse` — emitted as sketch shapes so they stay draggable. **Examples, not primitives** |
 | `sculpt/solid.py` | the modelling kit: a solid is a membership test plus its own box. Boxes, ellipsoids, cylinders (upright and laid down), frusta, tori, capsules, half-spaces; plans and side profiles extruded along any axis; revolves about the vertical (`revolve`) **and about the north-south axis** (`revolve_z`, which is what a fuselage or a nacelle is); `tube`, a radius swept along a 3-D polyline, and `sheet`, a plan outline lifted onto a surface — the two a creature needs and nothing else does; union / intersect / difference / shell; translate, mirror, rotate |
-| `sculpt/layers.py` | **the converter, and the general answer**: a `{(x, y, z): material}` model into layers by **run index** — per column, maximal runs of one material, and the *n*-th run of every column onto layer *n*. The layer count is therefore measured rather than chosen, nothing contests anything, so `stacked in one layer` and `layers overlap` stay silent, and every layer it writes states `kind: "made"` with a `part_of`, optionally `seat: "ground"` |
+| `sculpt/layers.py` | **the converter, and the general answer**: a `{(x, y, z): material}` model into layers by **run index** — per column, maximal runs of one material, and the *n*-th run of every column onto layer *n*. The layer count is therefore measured rather than chosen, nothing contests anything, so `stacked in one layer` and `layers overlap` stay silent, and every layer it writes names its `thing`, optionally `seat: "ground"` |
 | `render/png.py` | a PNG writer, a scanline polygon fill and a 5×7 face, in the standard library alone |
 | `render/iso.py` | isometric, orthographic elevation and one-panel-per-layer renders of a `{(x, y, z): material}` model or a `sketch/columns` payload — for a sculpture's gallery and the draft preview below. A stored board's isometric, x-ray and void scan are the studio's own (`render/isometric`, `render/xray`) |
 | `render/preview.py` | the same isometric taken straight off a model's voxels, for correcting a proportion without a build |

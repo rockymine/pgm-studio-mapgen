@@ -60,7 +60,7 @@ needs `color` stated on its wools.
 ## Read what an answer says
 
 - A `refusal` stopped the work; a `decline` left one piece out of the world; a `complaint` lost nothing.
-- Every 2xx carries `warnings` (and a `Pgm-Warnings` header). `field not read` names fields that were ignored.
+- Every 2xx carries `warnings` (and a `Pgm-Warnings` header). `field not read` names fields with no effect; a field the document lacks is refused 400.
 - A theme or house style is a snapshot: a misspelled field inside is dropped in silence.
 
 ## Which read answers which question
