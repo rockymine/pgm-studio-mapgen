@@ -2605,7 +2605,7 @@
     {
      "kind": "blocks",
      "blocks": [
-      "grass"
+      "grass block"
      ],
      "side": "below"
     },
@@ -2636,7 +2636,7 @@
     {
      "kind": "blocks",
      "blocks": [
-      "grass"
+      "grass block"
      ],
      "side": "below"
     },
@@ -2667,7 +2667,7 @@
     {
      "kind": "blocks",
      "blocks": [
-      "grass"
+      "grass block"
      ],
      "side": "below"
     },
@@ -2698,7 +2698,7 @@
     {
      "kind": "blocks",
      "blocks": [
-      "grass"
+      "grass block"
      ],
      "side": "below"
     },
