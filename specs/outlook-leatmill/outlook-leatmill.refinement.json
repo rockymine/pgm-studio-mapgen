@@ -28018,9 +28018,7 @@
      "boulder",
      "object",
      "chest",
-     "house",
-     "flora",
-     "fluid"
+     "flora"
     ],
     "masks": [
      {
