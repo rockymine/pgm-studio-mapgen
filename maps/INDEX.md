@@ -15,6 +15,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `arcade/pillar_dash` | `freeform/lib/boards/pillardash` | `freeform/lib/boards/pillardash` |
 | `arcade/strata_run` | `freeform/lib/boards/stratarun` | `freeform/lib/boards/stratarun` |
 | `blitz/spark` | `freeform/lib/boards/spark` | `freeform/lib/boards/spark` |
+| `ctf/cadenza` | `cadenza` | — |
 | `ctf/hoarcairn` | `opus55r-hoarcairn` | `specs/opus55r-hoarcairn` |
 | `ctf/hypocaust` | `opus56-hypocaust` | `specs/opus56-hypocaust` |
 | `ctf/olive_ford` | `sonnet56-olive-ford` | `specs/sonnet56-olive-ford` |
