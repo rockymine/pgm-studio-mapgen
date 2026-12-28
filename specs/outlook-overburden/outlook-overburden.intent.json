@@ -1,0 +1,167 @@
+{
+ "symmetry": {
+  "mode": "rot_180",
+  "centerX": 0,
+  "centerZ": 0
+ },
+ "teams": [
+  {
+   "id": "red",
+   "name": "Red",
+   "color": "red"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "color": "blue"
+  }
+ ],
+ "maxPlayers": 24,
+ "spawns": [
+  {
+   "id": "spawn-red",
+   "team": "red",
+   "point": {
+    "x": 0.5,
+    "y": 21,
+    "z": 102.5
+   },
+   "yaw": 180,
+   "protection": [
+    {
+     "points": [
+      [
+       -10,
+       93
+      ],
+      [
+       16,
+       93
+      ],
+      [
+       16,
+       110
+      ],
+      [
+       -10,
+       110
+      ]
+     ]
+    }
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -7,
+        97
+       ],
+       [
+        7,
+        108
+       ]
+      ]
+     }
+    ],
+    "style": null
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "iron": [
+    {
+     "x": 12.5,
+     "y": 21,
+     "z": 102.5
+    }
+   ]
+  }
+ ],
+ "destroyables": [
+  {
+   "owner": "red",
+   "name": "Quarry Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": -27,
+    "y": 9,
+    "z": 64
+   },
+   "height": {
+    "over": 2
+   }
+  },
+  {
+   "owner": "red",
+   "name": "Circle Monument",
+   "style": "pillar-3",
+   "materials": "obsidian",
+   "anchor": {
+    "x": 28,
+    "y": 24,
+    "z": 62
+   },
+   "height": {
+    "over": 2
+   }
+  }
+ ],
+ "build": {
+  "maxHeight": 44,
+  "areas": [
+   {
+    "points": [
+     [
+      -38,
+      -21
+     ],
+     [
+      38,
+      -21
+     ],
+     [
+      38,
+      21
+     ],
+     [
+      -38,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "observer": {
+  "point": {
+   "x": 74,
+   "y": 43,
+   "z": 0
+  },
+  "yaw": 90,
+  "signHolders": [
+   {
+    "point": {
+     "x": 70,
+     "y": 44,
+     "z": -2
+    },
+    "facing": "south"
+   },
+   {
+    "point": {
+     "x": 70,
+     "y": 44,
+     "z": 2
+    },
+    "facing": "north"
+   }
+  ]
+ },
+ "gamemodes": [
+  "dtm"
+ ]
+}

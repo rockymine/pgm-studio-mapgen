@@ -158,7 +158,16 @@ def box(x0, x1, z0, z1):
     return {"type": "rectangle", "min_x": x0, "max_x": x1 + 1, "min_z": z0, "max_z": z1 + 1}
 
 
-def road(name, radius, *points, material=cell(21, 3, STONE, STONE, CUT)):
+# a sandstone stair laid head down shows its rough underside, so it paves a path where no side of it stands open
+ROUGH = cell(27, 2, *[solid(128, data) for data in (4, 5, 6, 7, 4, 5)], solid(121))
+CLOSED = {"kind": "blocks", "blocks": ["air"], "side": "beside", "not": True}
+
+
+def paved(name, radius, *points):
+    return [road(name, radius, *points), {"id": f"{name}-paving", "material": ROUGH, "outline": line(radius - .3, *points, rough={"cell": 7, "share": .2, "seed": len(name)}), "masks": [CLOSED]}]
+
+
+def road(name, radius, *points, material=SAND):
     return {"id": name, "label": "path", "material": material, "outline": line(radius, *points, rough={"cell": 7, "share": .2, "seed": len(name)})}
 
 
@@ -185,15 +194,16 @@ paint = [
     {"id": "square-field", "material": {"kind": "checker", "size": 1, "even": CUT, "odd": STONE}, "outline": box(17, 39, 46, 70)},
     *[{"id": f"square-frame-{n}", "material": RED_CUT, "outline": box(*at)} for n, at in enumerate(((17, 39, 46, 46), (17, 39, 70, 70), (17, 17, 46, 70), (39, 39, 46, 70)))],
     *[{"id": f"square-round-{n}", "material": material, "outline": oval(TEMPLE[0] + .5, TEMPLE[1] + .5, r, r)} for n, (r, material) in enumerate(((5.6, RED_CUT), (4.6, CUT), (2.6, solid(168, 1)), (1.6, CUT)))],
-    road("west-road", 1.8, (0, 97), (-10, 93), (-24, 91), (-31, 84), (-31, 79)), road("east-road", 1.8, (0, 97), (12, 94), (26, 88), (28, 78), (28, 71)),
-    road("west-front", 1.8, (-31, 43), (-30, 34), (-24, 26), (-22, 18)), road("east-front", 1.8, (29, 45), (28, 34), (22, 26), (22, 18)),
+    *paved("west-road", 2.3, (0, 97), (-10, 93), (-24, 91), (-31, 84), (-31, 79)), *paved("east-road", 2.3, (0, 97), (12, 94), (26, 88), (28, 78), (28, 71)),
+    *paved("west-front", 2.3, (-31, 43), (-30, 34), (-24, 26), (-22, 18)), *paved("east-front", 2.3, (29, 45), (28, 34), (22, 26), (22, 18)),
     *[{"id": f"{name}-floor", "material": cell(9, 3, SAND, STONE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": name, "side": "above"}]} for name in ("inner-way", "tomb")],
     *[{"id": f"cloth-{name}", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]}
       for name in ("inn", "pavilion", *(f"camel-{n}" for n in range(5)))],
+    {"id": "pale", "material": solid(121), "masks": [{"kind": "blocks", "blocks": ["sand"]}, {"kind": "height", "to": 13}, CLOSED, NOISE(4, .8)]},
     {"id": "reeds", "material": solid(31, 1), "masks": [*ON("grass block"), SHARE(.42)]},
     {"id": "blooms", "material": FLOWERS, "masks": [*ON("grass block"), NOISE(5, .6), SHARE(.3)]},
     {"id": "lilies", "material": solid(111), "masks": [*ON("water"), NOISE(4, .6), SHARE(.4)]},
-    {"id": "scrub", "material": solid(32), "masks": [*ON("sand", "red sand", "coarse dirt"), NOISE(9, .62), SHARE(.05)]},
+    {"id": "scrub", "material": solid(32), "masks": [*ON("sand", "red sand", "coarse dirt"), NOISE(9, .45), SHARE(.09)]},
 ]
 
 
@@ -207,6 +217,7 @@ spec = importlib.util.spec_from_file_location("foursuns", os.path.join(HERE, "..
 foursuns = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(foursuns)
 styles = {**made.ALL, **{name: foursuns.ALL[name] for name in ("palm-a", "palm-b", "palm-c", "stall-red", "stall-orange")},
+          "stone": {"kind": "boulder", "form": "round", "rough": {"share": .3}, "size": 1.6, "rock": cell(52, 3, solid(179), solid(24), solid(172))},
           "rock": {"kind": "boulder", "form": "round", "rough": {"share": .3}, "size": 2.4, "rock": cell(51, 3, solid(179), solid(24), solid(172))}}
 BUILT = [recipe("inn", *CARAVAN, "caravanserai", height={"at": LEVEL + 1}), recipe("temple", 41, TEMPLE[1], "temple-front", turn=270, height={"at": LEVEL + 1}), recipe("pavilion", 0, 106, room="spawn-red"),
          recipe("bow", 3, 34, "natural-arch", height={"at": 11}), *[recipe(name, x, z, style, turn=turn, height={"at": LEVEL + 1}) for name, style, x, z, turn in HOUSES],
@@ -217,11 +228,14 @@ CAMP = [recipe(f"tent-{n}", x, z, "tent", turn=turn) for n, (x, z, turn) in enum
 MARKET = [recipe(f"stall-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate((("stall-red", 22, 80, 90), ("stall-orange", 21, 90, 90), ("stall-orange", -20, 39, 0), ("rugs", -45, 38, 0)))]
 JARS = [recipe(f"jars-{n}", x, z, "jars") for n, (x, z) in enumerate(((25, 84), (-31, 90), (-41, 40), (20, 97)))]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((-37, 41), (-25, 41), (25, 74), (25, 94), (-14, 86), (17, 43), (17, 73)))]
-PALMS = [recipe(f"palm-{n}", x, z, ("palm-a", "palm-b", "palm-c")[n % 3], turn=90 * (n % 4)) for n, (x, z) in enumerate(((-6, 73), (15, 82), (13, 71), (-10, 85), (11, 90), (18, 76), (-15, 100), (18, 102)))]
-ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((-34, 22), (30, 24), (-6, -3)))]
-props = [*BUILT, *CAMELS, *CAMP, *MARKET, *JARS, *LAMPS, *PALMS, *ROCKS, {"kind": "fluid", "id": "pool", "shape": "basin", "level": 8, "fluid": "water", "outline": oval(4, 77, 9, 7)},
+PALMS = [recipe(f"palm-{n}", x, z, ("palm-a", "palm-b", "palm-c")[n % 3], turn=90 * (n % 4)) for n, (x, z) in enumerate(((-6, 73), (15, 82), (13, 71), (-10, 85), (9, 88), (18, 76), (-15, 100), (18, 102)))]
+ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "style": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -36, 22), ("rock", 30, 21), ("rock", -6, -3), ("stone", -41, 27), ("stone", 34, 29),
+    ("stone", 12, 23), ("stone", -20, 31), ("rock", -44, 97), ("stone", 30, 107)))]
+CACTI = [recipe(f"cactus-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate((("saguaro-tall", -45, 33, 0), ("barrel", -39, 34, 0), ("saguaro", 34, 36, 0), ("pear", 27, 35, 0), ("saguaro-young", -17, 22, 90), ("saguaro", 16, 28, 90),
+    ("barrel", 25, 23, 90), ("saguaro", -44, 84, 90), ("pear", -41, 92, 90), ("saguaro-tall", 27, 105, 90), ("barrel", 22, 109, 0), ("saguaro-young", -22, 110, 0), ("saguaro-young", 34, 73, 0), ("pear", -10, 25, 0), ("barrel", -2, 1, 0)))]
+props = [*BUILT, *CAMELS, *CAMP, *MARKET, *JARS, *LAMPS, *PALMS, *CACTI, *ROCKS, {"kind": "fluid", "id": "pool", "shape": "basin", "level": 8, "fluid": "water", "outline": oval(4, 77, 9, 7)},
          recipe("carpet", 74, 0, height={"at": 42}, mirrors=False)]
-CLOSE = [thing["id"] for thing in (*BUILT, *CAMELS, *CAMP, *MARKET, *JARS, *LAMPS) if thing["id"] != "pavilion"]
+CLOSE = [thing["id"] for thing in (*BUILT, *CAMELS, *CAMP, *MARKET, *JARS, *LAMPS, *CACTI) if thing["id"] != "pavilion"]
 placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}, {"id": "prop off object", "for": CLOSE, "masks": []}, {"id": "prop back from road", "for": CLOSE, "masks": []}]
 
 

@@ -233,6 +233,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/mourncrag` | `mourncrag` | — |
 | `dtcm/obsidian_keep` | `hk2_obsidian_keep` | — |
 | `dtcm/ochre_ladder` | `haiku-ladder` | `specs/archive/haiku-ladder` |
+| `dtcm/overburden` | `outlook-overburden` | `specs/outlook-overburden` |
 | `dtcm/peatgarth` | `opus5-peatgarth` | `specs/opus5-peatgarth` |
 | `dtcm/pippin_coomb` | `sonnet55-pippin-coomb` | `specs/sonnet55-pippin-coomb` |
 | `dtcm/plinthwork` | `opus55j-plinthwork` | `specs/opus55j-plinthwork` |

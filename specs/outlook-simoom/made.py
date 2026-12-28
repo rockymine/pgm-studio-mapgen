@@ -302,9 +302,10 @@ def camel(lying=False, load=False):
                 pack[2 * x, y0 + 2, z] = HAY if z == 3 else OAK
     for y, z in ((1, 0), (1, -1), (2, -1), (2, -2), (3, -2), (4, -2), (5, -2)):
         coat[0, y0 + y, z] = (5, 3)
-    coat[0, y0 + 5, -3] = coat[0, y0 + 5, -4] = (5, 3)
-    dark[0, y0 + 6, -2] = (126, 3)
-    dark[0, y0 + 4, -4] = (159, 12)
+    coat[0, y0 + 5, -3] = (5, 3)                                                            # the head: a stair that slopes down to the muzzle, a slab for the crown, a button for each eye
+    coat[0, y0 + 5, -4] = (136, SOUTH)
+    coat[0, y0 + 6, -2] = (126, 3)
+    dark[1, y0 + 5, -3], dark[-1, y0 + 5, -3] = (77, 1), (77, 2)
     dark[0, y0 + 1, 7] = (5, 3)
     dark[0, y0, 7] = (159, 12)
     if not lying:
@@ -404,6 +405,34 @@ def lamp():
     return recipe("object", post={(0, 0, 0): SAND_CUT, (0, 1, 0): (188, 0), (0, 2, 0): (188, 0), (0, 3, 0): (TORCH, 5)})
 
 
+GREEN, BLOOM = (159, 13), (171, 6)
+
+
+def saguaro(tall=8, arms=((1, 3, 3), (-1, 4, 2)), along="x"):
+    """A tall cactus with bent arms: each arm is a side, the height it leaves the trunk at and how far it climbs."""
+    stem = {(0, y, 0): GREEN for y in range(tall)}
+    flower = {(0, tall, 0): BLOOM}
+    for side, start, climb in arms:
+        for out, up in ((1, 0), (2, 0), *((2, k) for k in range(1, climb + 1))):
+            stem[(side * out, start + up, 0) if along == "x" else (0, start + up, side * out)] = GREEN
+        flower[(side * 2, start + climb + 1, 0) if along == "x" else (0, start + climb + 1, side * 2)] = BLOOM
+    return recipe("object", stem=stem, flower=flower)
+
+
+def barrel():
+    """Three round cacti in a cluster, the largest three wide."""
+    GREEN = (159, 5)
+    stem = {(x, y, z): GREEN for x in (-1, 0, 1) for z in (-1, 0, 1) for y in range(3) if not (x and z) or y == 1} | {(3, 0, 0): GREEN, (3, 1, 0): GREEN, (2, 0, 2): GREEN}
+    return recipe("object", stem=stem, flower={(0, 3, 0): (171, 4), (3, 2, 0): (171, 4), (2, 1, 2): (171, 4)})
+
+
+def pear():
+    """A cactus of flat round pads, one grown out of another."""
+    pads = ("..xx......", ".xxxx..xx.", ".xxxx.xxxx", "..xx..xxxx", "...xxxxxx.", "...xxxx...", "...xxxx...", "....xx....")
+    stem = {(x - 5, len(pads) - 1 - row, 0): (159, 5) for row, line in enumerate(pads) for x, mark in enumerate(line) if mark == "x"}
+    return recipe("object", stem=stem, flower={(-3, 8, 0): (171, 14), (-4, 7, 0): (171, 14), (2, 7, 0): (171, 14), (4, 6, 0): (171, 14)})
+
+
 def bones():
     """The ribs of something large that died in the sand."""
     bone = {(0, 0, z): PLASTER for z in range(11)} | {(0, 1, 0): PLASTER, (0, 1, -1): PLASTER, (0, 0, -1): PLASTER, (-1, 0, -1): PLASTER, (1, 0, -1): PLASTER, (0, 0, -2): PLASTER}
@@ -441,4 +470,4 @@ def carpet():
 
 ALL = {"caravanserai": caravanserai(), "temple-front": temple_front(), "pavilion": pavilion(), "colonnade": colonnade(), "colonnade-broken": colonnade(True), "camel": camel(), "camel-loaded": camel(load=True), "camel-lying": camel(True), "tent": tent(),
        "cube-house": cube_house(), "cube-long": cube_house(4, 3, 5, False), "cube-tall": cube_house(3, 3, 8), "natural-arch": natural_arch(), "well": well(), "jars": jars(), "rugs": rugs(), "lamp": lamp(),
-       "bones": bones(), "carpet": carpet()}
+       "bones": bones(), "saguaro": saguaro(), "saguaro-tall": saguaro(10, ((1, 5, 3), (-1, 3, 4)), "z"), "saguaro-young": saguaro(5, ((1, 2, 1),)), "barrel": barrel(), "pear": pear(), "carpet": carpet()}
