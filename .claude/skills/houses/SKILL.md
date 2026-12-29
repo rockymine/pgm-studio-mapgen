@@ -89,4 +89,8 @@ A gap between the wings raises no complaint, so check that they touch.
 `house with a footing`, `unknown roof form`, `beams without timber`, `beams without posts`, `log at the foot`,
 `gable as verge`, `checker in post wood`, `wall of a surfacing block`, `house of snow or ice`,
 `storey without a floor`, `house name in the library`, `house entered`, `house floor hidden`, `house stands out`,
-`house on gentle ground`, `house off goal`, `site not level`, `way past wide`.
+`house on gentle ground`, `piece off goal`, `piece off goal marker`, `site not level`, `way past wide`.
+
+**A house that belongs beside a goal lifts the rule for it.** A later line in `dressing.placement` with that rule's id,
+`for` the house and no masks exempts it, and the criteria read lists what was let through, with the distance. The same
+holds for `piece keeps clear`, `piece off door approach` and `piece off kept clear`.
