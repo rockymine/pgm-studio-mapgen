@@ -17,7 +17,7 @@ TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"(?=:)|"(?:[^"\\]|\\.)*"?|-?\d[\d.eE+-]*|tr
 ROWS = {"shape": "/layers", "snow": "/layers", "modifier": "/modifiers", "carve": "/modifiers", "caveDressing": "/modifiers",
         "paint": "/paint", "path": "/paint"}
 INTENT = {"spawnPoint": "spawns", "ironCube": "spawns", "spawn": "spawns", "woolMonument": "spawns", "woolRoom": "wools", "woolSpawn": "wools",
-          "redstoneLine": "structures/redstoneLines wools", "wall": "structures/walls", "chest": "structures/chests", "flagPost": "flags", "destroyable": "destroyables", "core": "cores",
+          "redstoneLine": "redstoneLines wools", "wall": "walls", "chest": "chests", "flagPost": "flags", "destroyable": "destroyables", "core": "cores",
           "controlPoint": "controlPoints", "wool": "wools", "spawner": "spawners", "scoreBox": "scoreBoxes", "observer": "observer",
           "outline": "build"}
 
