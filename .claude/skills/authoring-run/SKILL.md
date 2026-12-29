@@ -36,6 +36,7 @@ description: What a board-building run delivers: folders, review, report and cla
 
 - Add no capability in `tools/`, and write nothing that reads the built world: those reads exist.
 - Author `SketchLayout` and `MapIntent` as they are. A `plan` is not an input.
+- The author of a map is its model with its version, such as "Opus 5.6", never "Claude" alone: `drive.py` stops before it stores a map that says so.
 - Look at every stage before the next uses it: arrangement, ground, paint, decoration.
 - **Before showing a map, look at what no check sees**: each cut face from the side, the inside of each building with its chests, the meeting
   point of stairs, and the background from a spawn. Then walk it (`pgm-board`, *Walk the map*).

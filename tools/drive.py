@@ -364,6 +364,13 @@ PRINTED = ("findings", "preflight", "coverage")
 PICTURE = (1280, 720)
 
 
+def bare_claude(refinement, intent):
+    """The authors a run would state that are the bare name "Claude", the model's name without its version."""
+    stated_authors = list((refinement or {}).get("authors") or []) + list(((intent or {}).get("meta") or {}).get("authors") or [])
+    names = [author.get("name") if isinstance(author, dict) else author for author in stated_authors]
+    return [name for name in names if isinstance(name, str) and name.strip() == "Claude"]
+
+
 def holds(layout, refinement):
     """Whether the layout holds what the refinement states already, as one does that a run saved the stored result
     back into: every theme the refinement registers is in it. A refinement that registers none is not held."""
@@ -567,6 +574,9 @@ def main():
 
     build_spec(specdir)
     plan, layout_in, intent_in, refinement, places, takeover = stated(specdir)
+    if bare_claude(refinement, intent_in):
+        raise SystemExit(f"{specdir}: the author is \"Claude\" alone; name the model with its version, such as \"Opus 5.6\", "
+                         f"before the map is stored")
 
     # ── the map, from its source ─────────────────────────────────────────────────────────────
     # One call applies the refinement, stores the documents as one change, rasterizes the drawing, projects

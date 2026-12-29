@@ -251,7 +251,7 @@ refinement = {
     "themes": {"meadow": MEADOW}, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1},
     "modifiers": modifiers, "paint": paint, "dressing": {"recipes": styles, "paints": {"house": {"library": "brick-roofed-spruce-house"}}, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": {"style": {"library": "brick-roofed-spruce-house"}, "paint": {"library": "brick-roofed-spruce-house"}}, "wool": None},
-    "authors": ["Claude"], "created": "2026-12-26",
+    "authors": ["Opus 5.6"], "created": "2026-12-26",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:

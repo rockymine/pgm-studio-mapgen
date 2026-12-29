@@ -149,7 +149,7 @@ intent = {
 refinement = {
     "themes": THEMES, "mapTheme": "street", "biome": {"kind": "solid", "id": 4}, "paint": paint,
     "dressing": {"recipes": recipes, "pieces": pieces, "placement": placement},
-    "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-28",
+    "roomStyles": {"spawn": None}, "authors": ["Opus 5.6"], "created": "2026-12-28",
 }
 if __name__ == "__main__":
     for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
