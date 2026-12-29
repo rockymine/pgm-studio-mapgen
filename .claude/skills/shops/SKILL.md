@@ -17,7 +17,7 @@ puts one keeper at every team's spawn.
     {"material": "stained clay", "amount": 16, "teamColor": true,
      "payments": [{"price": 1, "currency": "gold nugget"}]}]}]}],
 "spawners": [{
-  "id": "mid-gold", "at": {"x": 0.5, "y": 12, "z": 0.5}, "pad": "gold block",
+  "id": "mid-gold", "x": 0.5, "z": 0.5, "pad": "gold block",
   "delay": "10s", "maxEntities": 5, "drops": [{"material": "gold nugget", "amount": 1}]}]
 ```
 
@@ -58,9 +58,13 @@ include defines. A kill cannot drop currency: there are no kill rewards. Name wh
 
 - A shop needs a tab and a tab needs an item; an empty one is left out. A tab holds at most 28.
 - `payments` are all taken together, each in a different currency. None means free.
-- A keeper may state `at` or `region` and `yaw` to stand in one place. A place needs a region id the map holds.
+- A keeper stands in one place where it states `x` and `z`, or a `region` id the map holds. `turn` is where it looks,
+  in degrees clockwise with 0 south.
+- A keeper lays no block and holds the two blocks its body fills, so nothing is built into it.
 - `action` names an action or kit that only an include can define; leave it out to hand over the item.
-- A spawner's `at.y` is written as stated: read it off `GET …/column`. `reach` (unstated 5) is how near a player must
+- A spawner and a keeper stand on the ground without `height`: the pad is the top block and the item lands above it.
+  `"height": {"at": 12}` states the course, `{"over": 2}` a rise over the ground.
+- `reach` (unstated 5) is how near a player must
   stand, `protect` (unstated 6) the side of the square nobody may dig.
 - **The fold copies a spawner**, stated in the intent or in the refinement. State one side's, then count `<spawner` in the
   `map.xml`.

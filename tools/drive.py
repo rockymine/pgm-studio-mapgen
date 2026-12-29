@@ -108,7 +108,7 @@ What each key states:
                   {"kind": "house", "shell": <HouseStyle>}, and a bare HouseStyle is refused DR-DOC
   shops           [{"id", "name", "keeper": {"name", "mob"}, "categories": [...]}] -> intent.shops. The
                   menu only: where the keepers stand is the studio's, one per shop at every team's spawn
-  spawners        [{"id", "at": {x,y,z}, "pad", "reach", "protect", "delay", "maxEntities", "drops"}]
+  spawners        [{"id", "x", "z", "height"?, "pad", "reach", "protect", "delay", "maxEntities", "drops"}]
                   -> intent.spawners. The generators that mint what a board is played for beyond its kit.
                   `at` names a square of ground, not a point: the block it is the centre of where it is a
                   block centre, the four it corners where it is a whole number -- so a 2x2 pad on a board's
