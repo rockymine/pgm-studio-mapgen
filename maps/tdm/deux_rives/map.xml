@@ -1,0 +1,195 @@
+<map proto="1.5.1">
+    <name>Deux Rives</name>
+    <version>1.0</version>
+    <gamemode>tdm</gamemode>
+    <gamemode>rage</gamemode>
+    <objective>Get the most kills!</objective>
+    <created>2026-12-28</created>
+    <phase>development</phase>
+    <authors>
+        <author>Claude</author>
+    </authors>
+    <teams>
+        <team id="red-team" color="red" max="16">Rive Droite</team>
+        <team id="blue-team" color="blue" max="16">Rive Gauche</team>
+    </teams>
+    <kits>
+        <kit id="spawn-kit">
+            <clear/>
+            <item slot="0" material="iron sword" unbreakable="true">
+                <enchantment level="1">sharpness</enchantment>
+            </item>
+            <item slot="1" material="bow" unbreakable="true">
+                <enchantment level="1">power</enchantment>
+            </item>
+            <item slot="28" material="arrow"/>
+            <helmet material="leather helmet" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </helmet>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </chestplate>
+            <leggings material="chainmail leggings" unbreakable="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </leggings>
+            <boots material="leather boots" unbreakable="true" team-color="true">
+                <enchantment level="1">projectile_protection</enchantment>
+            </boots>
+            <effect duration="5s" amplifier="100">damage resistance</effect>
+        </kit>
+    </kits>
+    <spawns>
+        <default yaw="270" region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" spread="true">
+            <regions>
+                <point yaw="0">0,17,-70</point>
+                <point yaw="-35">-46.5,25,-57.5</point>
+                <point yaw="30">41.5,17,-57.5</point>
+        <!-- jump pads -->
+        <cuboid id="pad-red-spawn-west" min="-9,17,-76" max="-6,18,-73"/>
+        <cuboid id="pad-blue-spawn-west" min="6,17,73" max="9,18,76"/>
+        <cuboid id="pad-red-spawn-east" min="6,17,-76" max="9,18,-73"/>
+        <cuboid id="pad-blue-spawn-east" min="-9,17,73" max="-6,18,76"/>
+        <cuboid id="pad-red-avenue" min="-1,17,-35" max="2,18,-32"/>
+        <cuboid id="pad-blue-avenue" min="-2,17,32" max="1,18,35"/>
+        <cuboid id="pad-red-arc-west" min="-9,38,-56" max="-6,39,-53"/>
+        <cuboid id="pad-blue-arc-west" min="6,38,53" max="9,39,56"/>
+        <cuboid id="pad-red-arc-east" min="6,38,-56" max="9,39,-53"/>
+        <cuboid id="pad-blue-arc-east" min="-9,38,53" max="-6,39,56"/>
+        <cuboid id="pad-red-street-west" min="-36,17,-18" max="-33,18,-15"/>
+        <cuboid id="pad-blue-street-west" min="33,17,15" max="36,18,18"/>
+        <cuboid id="pad-red-street-east" min="32,17,-18" max="35,18,-15"/>
+        <cuboid id="pad-blue-street-east" min="-35,17,15" max="-32,18,18"/>
+        <cuboid id="pad-red-hill" min="-39,25,-60" max="-36,26,-57"/>
+        <cuboid id="pad-blue-hill" min="36,25,57" max="39,26,60"/>
+        <cuboid id="pad-red-roof-west" min="-16,42,-35" max="-13,43,-32"/>
+        <cuboid id="pad-blue-roof-west" min="13,42,32" max="16,43,35"/>
+        <cuboid id="pad-red-roof-east" min="13,38,-35" max="16,39,-32"/>
+        <cuboid id="pad-blue-roof-east" min="-16,38,32" max="-13,39,35"/>
+        <cuboid id="pad-red-court" min="34,17,-37" max="37,18,-34"/>
+        <cuboid id="pad-blue-court" min="-37,17,34" max="-34,18,37"/>
+        <cuboid id="pad-red-quay-east" min="31,13,-12" max="34,14,-9"/>
+        <cuboid id="pad-blue-quay-east" min="-34,13,9" max="-31,14,12"/>
+        <cuboid id="pad-red-quay-west" min="-51,13,-12" max="-48,14,-9"/>
+        <cuboid id="pad-blue-quay-west" min="48,13,9" max="51,14,12"/>
+        <cuboid id="pad-lift" min="-1,17,-1" max="1,18,1"/>
+        <apply velocity="0.79,2.5,2.26" region="pad-red-spawn-west"/>
+        <apply velocity="-0.79,2.5,-2.26" region="pad-blue-spawn-west"/>
+        <apply velocity="-0.79,2.5,2.26" region="pad-red-spawn-east"/>
+        <apply velocity="0.79,2.5,-2.26" region="pad-blue-spawn-east"/>
+        <apply velocity="0,2.4,3.04" region="pad-red-avenue"/>
+        <apply velocity="-0,2.4,-3.04" region="pad-blue-avenue"/>
+        <apply velocity="-1.66,2,2.08" region="pad-red-arc-west"/>
+        <apply velocity="1.66,2,-2.08" region="pad-blue-arc-west"/>
+        <apply velocity="1.56,2.1,1.95" region="pad-red-arc-east"/>
+        <apply velocity="-1.56,2.1,-1.95" region="pad-blue-arc-east"/>
+        <apply velocity="1.7,3.1,-2.26" region="pad-red-street-west"/>
+        <apply velocity="-1.7,3.1,2.26" region="pad-blue-street-west"/>
+        <apply velocity="-1.95,2.9,-2.47" region="pad-red-street-east"/>
+        <apply velocity="1.95,2.9,2.47" region="pad-blue-street-east"/>
+        <apply velocity="1.7,2.6,-0.79" region="pad-red-hill"/>
+        <apply velocity="-1.7,2.6,0.79" region="pad-blue-hill"/>
+        <apply velocity="2.02,0.8,3.89" region="pad-red-roof-west"/>
+        <apply velocity="-2.02,0.8,-3.89" region="pad-blue-roof-west"/>
+        <apply velocity="-1.91,0.8,3.68" region="pad-red-roof-east"/>
+        <apply velocity="1.91,0.8,-3.68" region="pad-blue-roof-east"/>
+        <apply velocity="2.22,1.9,-1.39" region="pad-red-court"/>
+        <apply velocity="-2.22,1.9,1.39" region="pad-blue-court"/>
+        <apply velocity="0,0.8,3.24" region="pad-red-quay-east"/>
+        <apply velocity="-0,0.8,-3.24" region="pad-blue-quay-east"/>
+        <apply velocity="0,0.9,3.24" region="pad-red-quay-west"/>
+        <apply velocity="-0,0.9,-3.24" region="pad-blue-quay-west"/>
+        <apply velocity="0,3.6,0" region="pad-lift"/>
+        <!-- end of the jump pads -->
+            </regions>
+        </spawn>
+        <spawn team="blue-team" kit="spawn-kit" spread="true">
+            <regions>
+                <point yaw="180">0,17,70</point>
+                <point yaw="145">46.5,25,57.5</point>
+                <point yaw="210">-41.5,17,57.5</point>
+            </regions>
+        </spawn>
+    </spawns>
+    <portals>
+        <portal y="@-64" sound="false" region="kill-height" observers="never"/>
+    </portals>
+    <score>
+        <kills>1</kills>
+    </score>
+    <time result="score">8m</time>
+    <respawn delay="2s"/>
+    <rage/>
+    <regions>
+        <point id="blue-spawn-point">0,17,70</point>
+        <point id="red-spawn-point">0,17,-70</point>
+        <point id="observer-spawn">-84,46,0</point>
+        <point id="arrows-2-drop">28.5,4,13.5</point>
+        <point id="apple-2-drop">-5.5,56,4.5</point>
+        <point id="arrows-drop">-28.5,4,-13.5</point>
+        <point id="apple-drop">5.5,56,-4.5</point>
+        <cylinder id="arrows-2-reach" base="28.5,4,13.5" radius="5" height="3"/>
+        <cylinder id="apple-2-reach" base="-5.5,56,4.5" radius="5" height="3"/>
+        <cylinder id="arrows-reach" base="-28.5,4,-13.5" radius="5" height="3"/>
+        <cylinder id="apple-reach" base="5.5,56,-4.5" radius="5" height="3"/>
+        <rectangle id="blue-spawn" min="-10,61" max="10,80"/>
+        <rectangle id="red-spawn" min="-10,-80" max="10,-61"/>
+        <union id="spawns">
+            <region id="red-spawn"/>
+            <region id="blue-spawn"/>
+        </union>
+        <union id="spawner-protection">
+            <cuboid id="apple-keep" min="3,54,-7" max="8,58,-2"/>
+            <cuboid id="arrows-keep" min="-31,2,-16" max="-26,6,-11"/>
+            <cuboid id="apple-2-keep" min="-8,54,2" max="-3,58,7"/>
+            <cuboid id="arrows-2-keep" min="26,2,11" max="31,6,16"/>
+        </union>
+        <below id="kill-height" y="-4"/>
+        <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block="never" region="spawner-protection" message="You may not build or break around a spawner!"/>
+        <apply block-place="never" block-break="never" region="everywhere" message="You may not edit this map!"/>
+    </regions>
+    <spawners>
+        <spawner spawn-region="apple-drop" player-region="apple-reach" delay="30s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="arrows-drop" player-region="arrows-reach" delay="10s" max-entities="2">
+            <item material="arrow"/>
+        </spawner>
+        <spawner spawn-region="apple-2-drop" player-region="apple-2-reach" delay="30s" max-entities="1">
+            <item material="golden apple"/>
+        </spawner>
+        <spawner spawn-region="arrows-2-drop" player-region="arrows-2-reach" delay="10s" max-entities="2">
+            <item material="arrow"/>
+        </spawner>
+    </spawners>
+    <itemkeep>
+        <item>iron sword</item>
+        <item>bow</item>
+    </itemkeep>
+    <itemremove>
+        <item>leather helmet</item>
+        <item>leather chestplate</item>
+        <item>chainmail leggings</item>
+        <item>leather boots</item>
+        <item>arrow</item>
+    </itemremove>
+    <toolrepair>
+        <tool>iron sword</tool>
+        <tool>bow</tool>
+    </toolrepair>
+    <kill-rewards>
+        <kill-reward>
+            <item material="arrow"/>
+        </kill-reward>
+    </kill-rewards>
+    <hunger>
+        <depletion>off</depletion>
+    </hunger>
+    <disabledamage>
+        <damage>fall</damage>
+    </disabledamage>
+    <maxbuildheight>37</maxbuildheight>
+</map>

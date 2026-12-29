@@ -391,6 +391,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `other/vale` | `freeform/lib/examples/vale` | `freeform/lib/examples/vale` |
 | `other/wend_water_stages` | `wend-water` | `specs/wend-water` |
 | `tdm/cochineal` | `opus56-cochineal` | `specs/opus56-cochineal` |
+| `tdm/deux_rives` | `outlook-deux-rives` | `specs/outlook-deux-rives` |
 | `tdm/foursuns` | `outlook-foursuns` | `specs/outlook-foursuns` |
 | `tdm/overgrowth` | `freeform/lib/boards/overgrowth` | `freeform/lib/boards/overgrowth` |
 | `tdm/penstock` | `freeform/lib/boards/penstock` | `freeform/lib/boards/penstock` |
