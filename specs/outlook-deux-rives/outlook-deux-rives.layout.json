@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "arc",
    "kind": "object"
@@ -1384,7 +1384,7 @@
    "id": "arc-0",
    "name": "arc run 0",
    "base_y": 0,
-   "thing": "arc",
+   "piece": "arc",
    "layout": {
     "shapes": [
      {
@@ -2897,7 +2897,7 @@
    "id": "arc-1",
    "name": "arc run 1",
    "base_y": 0,
-   "thing": "arc",
+   "piece": "arc",
    "layout": {
     "shapes": [
      {
@@ -4320,7 +4320,7 @@
    "id": "arc-2",
    "name": "arc run 2",
    "base_y": 0,
-   "thing": "arc",
+   "piece": "arc",
    "layout": {
     "shapes": [
      {
@@ -5365,7 +5365,7 @@
    "id": "arc-3",
    "name": "arc run 3",
    "base_y": 0,
-   "thing": "arc",
+   "piece": "arc",
    "layout": {
     "shapes": [
      {
@@ -5816,7 +5816,7 @@
    "id": "arc-4",
    "name": "arc run 4",
    "base_y": 0,
-   "thing": "arc",
+   "piece": "arc",
    "layout": {
     "shapes": [
      {

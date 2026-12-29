@@ -111,7 +111,7 @@ paint = [
 
 # ---------------------------------------------------------------- how it is played
 
-props = [{"id": "seine", "kind": "fluid", "fluid": "water", "shape": "basin", "level": WATER, "outline": rect(-56, -9, 55, 8)}]
+pieces = [{"id": "seine", "kind": "fluid", "fluid": "water", "shape": "basin", "level": WATER, "outline": rect(-56, -9, 55, 8)}]
 CITY = made.city()
 standing = [
     made.placed("tower", made.tower(), mirrors=False), made.placed("sacre-coeur", made.sacre_coeur()),
@@ -124,19 +124,19 @@ standing = [
     *[made.placed(f"metro-stair-{side}", made.metro_stair(side == "west")) for side in ("west", "east")],
     made.placed("balloon", made.balloon(), mirrors=False),
 ]
-styles = {name: style for name, style, _ in standing}
-props += [prop for _, _, prop in standing]
-things, placed = made.furniture()
-styles |= things
-props += placed
-CLOSE = [prop["id"] for prop in props if prop["kind"] == "recipe"]
-placement = [{"id": line, "for": CLOSE, "masks": []} for line in ("prop back from house", "prop off object", "prop back from road", "prop off drawn object")]
+recipes = {name: recipe for name, recipe, _ in standing}
+pieces += [piece for _, _, piece in standing]
+street_recipes, street_pieces = made.furniture()
+recipes |= street_recipes
+pieces += street_pieces
+CLOSE = [piece["id"] for piece in pieces if "recipe" in piece]
+placement = [{"id": line, "for": CLOSE, "masks": []} for line in ("piece back from house", "piece off object", "piece back from road", "piece off drawn object")]
 
 SPAWNERS = [
     {"id": "apple", "at": {"x": 5.5, "y": 56, "z": -4.5}, "pad": "gold block", "delay": "30s", "maxEntities": 1, "drops": [{"material": "golden apple", "amount": 1}]},
     {"id": "arrows", "at": {"x": -28.5, "y": 4, "z": -13.5}, "pad": "iron block", "delay": "10s", "maxEntities": 2, "drops": [{"material": "arrow", "amount": 1}]},
 ]
-layout = {"things": [{"id": "arc", "kind": "object"}], "layers": ground.layers() + made.layered("arc", made.arc())}
+layout = {"pieces": [{"id": "arc", "kind": "object"}], "layers": ground.layers() + made.layered("arc", made.arc())}
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Rive Droite", "color": "red"}, {"id": "blue", "name": "Rive Gauche", "color": "blue"}],
@@ -148,7 +148,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "street", "biome": {"kind": "solid", "id": 4}, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": recipes, "pieces": pieces, "placement": placement},
     "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-28",
 }
 if __name__ == "__main__":
