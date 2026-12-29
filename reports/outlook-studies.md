@@ -26,12 +26,13 @@ The figures cover taking the map apart, building it and writing down what was le
 | armour stands | Mythical Marsh | left out. The original has ten |
 | water that runs over an edge | Mythical Marsh | the pools hold still water |
 | biomes in cells with a net | Mythical Marsh | biomes take a noise or square cells |
-| a named material inside another named one | Mythical Marsh | written out in full several times |
 
 ## What went wrong
 
 - A `cell` mask with its default sizes filled whole walls at once. It needs `cellSize` 1 and `rise` 1.
 - Leaves on a statue by chance alone covered it evenly, the face included. Patches of a noise read as growth.
+- One pattern was written inside the material of another, so the same noise stood in the rock of Mythical Marsh five times. A second rule with
+  a mask says it, and no named material inside another is needed.
 
 ## Open questions of play
 

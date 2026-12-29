@@ -1415,7 +1415,7 @@ versions. Their report is `reports/outlook-studies.md`, and the authors and meas
 | Board | Mode | Model | What it is |
 |---|---|---|---|
 | `study-acapulco` | ctw | Opus 5.6 | **Acapulco by Kazoha and Shuliett: white towers and tall palms on quiet ground.** 97.0 % of the blocks stand in both worlds. |
-| `study-annealing-iv` | ctw | Opus 5.6 | **Annealing IV by rockymine, Ruediger_LP and DerStiv: four teams, giant squirrels and towers, rock in patches under a net of cyan clay.** 93.1 % stand in both. One chest is declined. |
+| `study-annealing-iv` | ctw | Opus 5.6 | **Annealing IV by rockymine, Ruediger_LP and DerStiv: four teams, giant squirrels and towers, rock in patches under a net of cyan clay.** 93.4 % stand in both. One chest is declined. |
 | `study-mythical-marsh` | ctw, dtm | Opus 5.6 | **Mythical Marsh by rockymine, Ruediger_LP and their contributors: a natural marsh with caves, giant mushrooms and ponds on one mesh.** 93.9 % stand in both. |
 
 ## Not yet written up

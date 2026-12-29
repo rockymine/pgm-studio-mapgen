@@ -16,12 +16,29 @@ carry the same licence: the worlds under `maps/other/` and the documents under `
 
 | Study | Blocks standing in both | Same block there |
 |---|---|---|
-| `study-acapulco` | 97.0 % | 71.4 % |
-| `study-annealing-iv` | 93.1 % | 59.6 % |
-| `study-mythical-marsh` | 93.9 % | 46.8 % |
+| `study-acapulco` | 97.0 % | 70.0 % |
+| `study-annealing-iv` | 93.4 % | 60.0 % |
+| `study-mythical-marsh` | 93.9 % | 47.6 % |
 
 The first number is the overlap of the two worlds, the second counts block ids alone. A pattern of noise puts the same blocks elsewhere,
 so ground and rock never match block for block.
+
+## The paint, written short
+
+The paint was stated again in fewer rules on 29 December. The second column of the table above was measured on both versions and moved by
+1.4 points at most.
+
+| Study | Rules before | Rules now | Characters of paint, themes and materials before | Now |
+|---|---|---|---|---|
+| `study-acapulco` | 164 | 103 | 47,530 | 29,649 |
+| `study-annealing-iv` | 22 | 17 | 12,408 | 7,438 |
+| `study-mythical-marsh` | 62 | 48 | 46,741 | 12,550 |
+
+- **One pattern over another is a second rule with a mask.** The rock of all three maps is a noise and a `voronoi` rule over it.
+- **A material used twice has a name** under `materials`.
+- **The rim of every meadow is one rule** that looks for grass or mycelium beside it.
+- **One side of a podium is one stack of bands**, in place of a rule for each course.
+- **A floor pattern is laid from the large square to the small one**, so later rules cover the middle of earlier ones.
 
 ## What is stated and what is copied
 
@@ -33,8 +50,8 @@ so ground and rock never match block for block.
 
 ## Techniques worth taking
 
-- **Rock is patches with a net over them.** A `voronoi` cell lays one noise in its middle and another along its seams.
-- **Thin winding veins** are a `noise` mask from 0.46 to 0.54, and a second noise breaks them.
+- **Rock is patches with a net over them.** A noise lies everywhere, and a second rule with a `voronoi` mask lays the seams.
+- **Thin winding veins** are a `noise` mask from 0.45 to 0.55.
 - **A steep edge** takes three rules on the angle of the ground.
 - **A few models, much too large, on quiet ground** carry the mood in all three maps.
 - **Bridges** live from stairs and slabs.
