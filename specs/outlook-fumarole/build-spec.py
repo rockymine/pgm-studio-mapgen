@@ -294,7 +294,7 @@ intent = {
 refinement = {
     "themes": THEMES, "mapTheme": "ash", "biome": {"kind": "solid", "id": 2}, "modifiers": modifiers, "paint": paint,
     "dressing": {"recipes": made.ALL, "pieces": made.kinds(props, made.ALL), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
-    "authors": ["Claude"], "created": "2026-12-28",
+    "authors": ["Opus 5.6"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:

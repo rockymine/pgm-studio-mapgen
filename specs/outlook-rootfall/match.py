@@ -25,7 +25,7 @@ XML = """<map proto="1.5.0">
     <created>2026-12-27</created>
     <objective>Get the most kills!</objective>
     <authors>
-        <author>Claude</author>
+        <author>Opus 5.6</author>
     </authors>
     <players min="2" max="32" colors="true"/>
     <rules>

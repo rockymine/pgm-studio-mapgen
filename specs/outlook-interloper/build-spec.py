@@ -287,7 +287,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "rust", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,
-    "dressing": {"recipes": {**made.ALL, **BALLS}, "pieces": made.kinds(props, {**made.ALL, **BALLS}), "placement": placement}, "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-27",
+    "dressing": {"recipes": {**made.ALL, **BALLS}, "pieces": made.kinds(props, {**made.ALL, **BALLS}), "placement": placement}, "roomStyles": {"spawn": None}, "authors": ["Opus 5.6"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:

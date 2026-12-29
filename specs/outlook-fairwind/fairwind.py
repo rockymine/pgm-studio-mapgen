@@ -341,7 +341,7 @@ def build(here, scale):
     refinement = {
         "themes": themes(plan), "mapTheme": "coast", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint_rules(plan),
         "dressing": {"recipes": {prop["recipe"]: plan.kit[prop["recipe"]] for prop in props if prop.get("recipe") in plan.kit}, "pieces": made.kinds(props, plan.kit), "placement": [{"id": kind, "for": close, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]},
-        "roomStyles": {"spawn": None, "wool": None}, "authors": ["Claude"], "created": "2026-12-28",
+        "roomStyles": {"spawn": None, "wool": None}, "authors": ["Opus 5.6"], "created": "2026-12-28",
     }
     for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
         with open(os.path.join(here, f"{slug}.{name}.json"), "w") as out:

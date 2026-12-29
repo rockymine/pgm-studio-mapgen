@@ -209,7 +209,7 @@ refinement = {
     "themes": THEMES, "mapTheme": "fell", "biome": {"kind": "solid", "id": 3}, "modifiers": modifiers, "paint": paint,
     "dressing": {"recipes": styles, "paints": {"farm": {"library": "spruce-roofed-white-clay-cottage"}}, "pieces": made.kinds(props, styles)},
     "roomStyles": {"spawn": {"style": {"library": "spruce-roofed-white-clay-cottage"}, "paint": {"library": "spruce-roofed-white-clay-cottage"}}, "wool": None},
-    "authors": ["Claude"], "created": "2026-12-26",
+    "authors": ["Opus 5.6"], "created": "2026-12-26",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement), ("places", places), ("takeover", takeover)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:
