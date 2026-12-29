@@ -35,7 +35,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **Name three families first**: ground, built, accent. A building is never in the family of the ground under it.
 - **Lay a pattern over a material as a second paint rule with its own mask**, never nested inside the material. A material used
   twice gets a name, and a material keeps few stops.
-- **A veined rock in short form** is a rock material and a `vein` rule with two masks: `docs/examples/look/veined-rock.json` in pgm-studio.
+- **A veined rock in short form** is a rock material and a vein rule with two masks: `docs/examples/look/veined-rock.json` in pgm-studio.
 
 ## State it
 
