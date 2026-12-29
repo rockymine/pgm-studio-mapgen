@@ -1,4 +1,4 @@
-"""What stands in Deux Rives, as blocks in world places of the north bank. `placed` turns a model into a recipe and its prop."""
+"""What stands in Deux Rives, as blocks in world places of the north bank. `placed` turns a model into a recipe and its piece."""
 import math
 
 from ground import BED, QUAY, STREET, WATER
@@ -37,14 +37,14 @@ class Model(dict):
 def placed(name, model, mirrors=True, label="object"):
     x0, y0, z0 = (min(cell[i] for cell in model) for i in range(3))
     rows = [[x - x0, y - y0, z - z0, *block] for (x, y, z), block in sorted(model.items())]
-    style = {"kind": "recipe", "label": label, "parts": [{"name": name, "blocks": rows}]}
-    prop = {"kind": "recipe", "id": name, "style": name, "x": x0, "z": z0, "height": {"at": y0}}
-    return name, style, prop if mirrors else prop | {"mirrors": False}
+    recipe = {"kind": "blocks", "parts": [{"name": name, "blocks": rows}]}
+    piece = {"kind": label, "id": name, "recipe": name, "x": x0, "z": z0, "height": {"at": y0}}
+    return name, recipe, piece if mirrors else piece | {"mirrors": False}
 
 
 def layered(name, model):
-    """A model as layers of the sketch, for ground where the studio seats no prop. Each shape states its block."""
-    layers = compile_layers(model, f"{name}-", f"{name}-", thing=name, group_name=name)
+    """A model as layers of the sketch, for ground where the studio seats no piece. Each shape states its block."""
+    layers = compile_layers(model, f"{name}-", f"{name}-", piece=name, group_name=name)
     for layer in layers:
         for shape in layer["layout"]["shapes"]:
             block, data = shape.pop("theme")
@@ -705,14 +705,15 @@ def street():
 
 
 def furniture():
-    """The styles of the things in the streets and a prop for each place."""
-    styles, props = {}, []
+    """The recipes of what stands in the streets and a piece for each place."""
+    recipes, pieces = {}, []
     for name, model in THINGS.items():
         x0, y0, z0 = (min(cell[i] for cell in model) for i in range(3))
         rows = [[x - x0, y - y0, z - z0, *block] for (x, y, z), block in sorted(model.items())]
-        styles[name] = {"kind": "recipe", "label": "tree" if name.startswith("tree") else "object", "parts": [{"name": name, "blocks": rows}]}
-        props += [{"kind": "recipe", "id": f"{name}-{n}", "style": name, "x": x + x0, "z": z + z0, "height": {"at": y + y0}} for n, (thing, x, y, z) in enumerate(PLACES) if thing == name]
-    return styles, props
+        recipes[name] = {"kind": "blocks", "parts": [{"name": name, "blocks": rows}]}
+        kind = "tree" if name.startswith("tree") else "object"
+        pieces += [{"kind": kind, "id": f"{name}-{n}", "recipe": name, "x": x + x0, "z": z + z0, "height": {"at": y + y0}} for n, (placed_name, x, y, z) in enumerate(PLACES) if placed_name == name]
+    return recipes, pieces
 
 
 def pad(m, x, y, z):
