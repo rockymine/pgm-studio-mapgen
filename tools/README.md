@@ -353,3 +353,8 @@ an annulus as one polygon) and write what is wanted; do not stamp a drum tower b
 
 The studio's own 3-D preview is WebGL in the browser, so there is no way to take a picture from it; these
 draw a model before it is a board, and the studio draws a stored board in the round itself.
+
+## `overview.py`: the page "Map-Übersicht"
+
+`python3 tools/overview.py <index.html> <out> [mode/name ...]` writes the published page's data anew from `maps/`,
+`maps/SENTENCES.tsv` and each `map.png`. The `authoring-run` skill says when to run it and where the page is.
