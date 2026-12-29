@@ -18,7 +18,16 @@ description: What a board-building run delivers: folders, review, report and cla
 - `review/<slug>.md`: what the board is, how it plays, the techniques used and what went wrong.
 - A row in `BOARDS-BUILT.md` saying what the board turned out to be. `tools/boards-check.py` fails without it.
 - `reports/<model>-<run>.md`, one per run.
+- A German sentence in `maps/SENTENCES.tsv` (`mode/name`, a tab, the sentence) that lets the author recognise the map.
 - Each map gets a new name (`map-idea`, *The name*); the folder is `<run-prefix>-<something>`.
+
+## The overview page
+
+**A map that reaches main goes onto the page "Map-Übersicht"**, https://claude.ai/artifact/YWftDqNPG6yqikgMxfoffT.
+Save the page's `index.html`, run `python3 tools/overview.py <index.html> <out>`, and publish the files it names to
+that same page. It also adds every map an earlier run left out.
+
+A rebuilt map's picture is refreshed by naming it as `mode/name`. A session that cannot reach the page says so to the author.
 
 ## The report
 
