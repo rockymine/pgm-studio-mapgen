@@ -58,7 +58,7 @@ The paint was stated again in fewer rules on 29 December. The second column of t
 
 ## What is left
 
-- 106, 120 and 135 props stand. One is declined: the chest `path-mine` of `study-annealing-iv` at (-29, -77), which stands on a path.
+- 106, 100 and 135 props stand. One is declined: the chest `path-mine` of `study-annealing-iv` at (-29, -77), which stands on a path.
 - The reports keep many complaints. The originals were not drawn to the studio's limits, and the studies keep the originals' places.
 
 ## What the studio could not state
