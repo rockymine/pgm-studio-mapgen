@@ -210,7 +210,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 spec = importlib.util.spec_from_file_location("foursuns", os.path.join(HERE, "..", "outlook-foursuns", "made.py"))
@@ -229,14 +229,14 @@ MARKET = [recipe(f"stall-{n}", x, z, style, turn=turn) for n, (style, x, z, turn
 JARS = [recipe(f"jars-{n}", x, z, "jars") for n, (x, z) in enumerate(((25, 84), (-31, 90), (-41, 40), (20, 97)))]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((-37, 41), (-25, 41), (25, 74), (25, 94), (-14, 86), (17, 43), (17, 73)))]
 PALMS = [recipe(f"palm-{n}", x, z, ("palm-a", "palm-b", "palm-c")[n % 3], turn=90 * (n % 4)) for n, (x, z) in enumerate(((-6, 73), (15, 82), (13, 71), (-10, 85), (9, 88), (18, 76), (-15, 100), (18, 102)))]
-ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "style": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -36, 22), ("rock", 30, 21), ("rock", -6, -3), ("stone", -41, 27), ("stone", 34, 29),
+ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -36, 22), ("rock", 30, 21), ("rock", -6, -3), ("stone", -41, 27), ("stone", 34, 29),
     ("stone", 12, 23), ("stone", -20, 31), ("rock", -44, 97), ("stone", 30, 107)))]
 CACTI = [recipe(f"cactus-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate((("saguaro-tall", -45, 33, 0), ("barrel", -39, 34, 0), ("saguaro", 34, 36, 0), ("pear", 27, 35, 0), ("saguaro-young", -17, 22, 90), ("saguaro", 16, 28, 90),
     ("barrel", 25, 23, 90), ("saguaro", -44, 84, 90), ("pear", -41, 92, 90), ("saguaro-tall", 27, 105, 90), ("barrel", 22, 109, 0), ("saguaro-young", -22, 110, 0), ("saguaro-young", 34, 73, 0), ("pear", -10, 25, 0), ("barrel", -2, 1, 0)))]
 props = [*BUILT, *CAMELS, *CAMP, *MARKET, *JARS, *LAMPS, *PALMS, *CACTI, *ROCKS, {"kind": "fluid", "id": "pool", "shape": "basin", "level": 8, "fluid": "water", "outline": oval(4, 77, 9, 7)},
          recipe("carpet", 74, 0, height={"at": 42}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*BUILT, *CAMELS, *CAMP, *MARKET, *JARS, *LAMPS, *CACTI) if thing["id"] != "pavilion"]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}, {"id": "prop off object", "for": CLOSE, "masks": []}, {"id": "prop back from road", "for": CLOSE, "masks": []}]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}, {"id": "piece off object", "for": CLOSE, "masks": []}, {"id": "piece back from road", "for": CLOSE, "masks": []}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -255,7 +255,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "desert", "biome": {"kind": "solid", "id": 23}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

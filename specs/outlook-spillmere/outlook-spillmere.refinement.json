@@ -872,10 +872,9 @@
   }
  ],
  "dressing": {
-  "styles": {
+  "recipes": {
    "cottage": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -3965,8 +3964,7 @@
     ]
    },
    "cottage-spawn": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -7180,8 +7178,7 @@
     ]
    },
    "mill": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -9947,8 +9944,7 @@
     ]
    },
    "bridge": {
-    "kind": "recipe",
-    "label": "bridge",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stone",
@@ -14257,8 +14253,7 @@
     ]
    },
    "swan": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "body",
@@ -14495,8 +14490,7 @@
     ]
    },
    "frog": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "body",
@@ -16861,8 +16855,7 @@
     ]
    },
    "lily": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "root",
@@ -22371,8 +22364,7 @@
     ]
    },
    "bush-pink": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "leaf",
@@ -22555,8 +22547,7 @@
     ]
    },
    "bush-blue": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "leaf",
@@ -22991,8 +22982,7 @@
     ]
    },
    "bush-white": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "leaf",
@@ -23140,8 +23130,7 @@
     ]
    },
    "bush-green": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "leaf",
@@ -23450,8 +23439,7 @@
     ]
    },
    "apple": {
-    "kind": "recipe",
-    "label": "tree",
+    "kind": "blocks",
     "parts": [
      {
       "name": "crown",
@@ -24710,8 +24698,7 @@
     ]
    },
    "apple-low": {
-    "kind": "recipe",
-    "label": "tree",
+    "kind": "blocks",
     "parts": [
      {
       "name": "crown",
@@ -25900,8 +25887,7 @@
     ]
    },
    "garden": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "ring",
@@ -26194,8 +26180,7 @@
     ]
    },
    "jetty": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "plank",
@@ -26362,8 +26347,7 @@
     ]
    },
    "boat": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "hull",
@@ -26595,8 +26579,7 @@
     ]
    },
    "weir": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "water",
@@ -28175,8 +28158,7 @@
     ]
    },
    "lamp": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "post",
@@ -28219,8 +28201,7 @@
     ]
    },
    "bench": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "seat",
@@ -28251,8 +28232,7 @@
     ]
    },
    "wood": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "log",
@@ -28332,8 +28312,7 @@
     ]
    },
    "willow": {
-    "kind": "recipe",
-    "label": "tree",
+    "kind": "blocks",
     "parts": [
      {
       "name": "trunk",
@@ -29272,8 +29251,7 @@
     ]
    },
    "willow-low": {
-    "kind": "recipe",
-    "label": "tree",
+    "kind": "blocks",
     "parts": [
      {
       "name": "trunk",
@@ -29792,19 +29770,19 @@
     }
    }
   },
-  "props": [
+  "pieces": [
    {
     "id": "cottage",
-    "kind": "recipe",
-    "style": "cottage-spawn",
+    "kind": "house",
+    "recipe": "cottage-spawn",
     "x": -44,
     "z": 60,
     "room": "spawn-red"
    },
    {
     "id": "bridge",
-    "kind": "recipe",
-    "style": "bridge",
+    "kind": "bridge",
+    "recipe": "bridge",
     "x": 0,
     "z": 0,
     "height": {
@@ -29813,8 +29791,8 @@
    },
    {
     "id": "mill",
-    "kind": "recipe",
-    "style": "mill",
+    "kind": "house",
+    "recipe": "mill",
     "x": -31,
     "z": 29,
     "turn": 90,
@@ -29824,8 +29802,8 @@
    },
    {
     "id": "weir",
-    "kind": "recipe",
-    "style": "weir",
+    "kind": "object",
+    "recipe": "weir",
     "x": -19,
     "z": 39,
     "height": {
@@ -29834,8 +29812,8 @@
    },
    {
     "id": "swan-0",
-    "kind": "recipe",
-    "style": "swan",
+    "kind": "object",
+    "recipe": "swan",
     "x": -38,
     "z": 31,
     "turn": 90,
@@ -29845,8 +29823,8 @@
    },
    {
     "id": "swan-1",
-    "kind": "recipe",
-    "style": "swan",
+    "kind": "object",
+    "recipe": "swan",
     "x": -47,
     "z": 32,
     "turn": 180,
@@ -29856,8 +29834,8 @@
    },
    {
     "id": "boat",
-    "kind": "recipe",
-    "style": "boat",
+    "kind": "object",
+    "recipe": "boat",
     "x": -31,
     "z": 42,
     "turn": 90,
@@ -29867,8 +29845,8 @@
    },
    {
     "id": "garden",
-    "kind": "recipe",
-    "style": "garden",
+    "kind": "object",
+    "recipe": "garden",
     "x": -63,
     "z": 47,
     "height": {
@@ -29877,214 +29855,214 @@
    },
    {
     "id": "bench",
-    "kind": "recipe",
-    "style": "bench",
+    "kind": "object",
+    "recipe": "bench",
     "x": -36,
     "z": 50
    },
    {
     "id": "wood",
-    "kind": "recipe",
-    "style": "wood",
+    "kind": "object",
+    "recipe": "wood",
     "x": -36,
     "z": 23
    },
    {
     "id": "lamp-0",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -54,
     "z": 50,
     "turn": 0
    },
    {
     "id": "lamp-1",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -24,
     "z": 5,
     "turn": 0
    },
    {
     "id": "lamp-2",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -29,
     "z": 18,
     "turn": 0
    },
    {
     "id": "lamp-3",
-    "kind": "recipe",
-    "style": "lamp",
+    "kind": "object",
+    "recipe": "lamp",
     "x": -65,
     "z": 36,
     "turn": 0
    },
    {
     "id": "willow-0",
-    "kind": "recipe",
-    "style": "willow",
+    "kind": "tree",
+    "recipe": "willow",
     "x": -54,
     "z": 45,
     "turn": 90
    },
    {
     "id": "willow-1",
-    "kind": "recipe",
-    "style": "willow-low",
+    "kind": "tree",
+    "recipe": "willow-low",
     "x": -26,
     "z": 58,
     "turn": 0
    },
    {
     "id": "willow-2",
-    "kind": "recipe",
-    "style": "willow",
+    "kind": "tree",
+    "recipe": "willow",
     "x": -45,
     "z": 21,
     "turn": 180
    },
    {
     "id": "apple-0",
-    "kind": "recipe",
-    "style": "apple",
+    "kind": "tree",
+    "recipe": "apple",
     "x": -62,
     "z": 59,
     "turn": 0
    },
    {
     "id": "apple-1",
-    "kind": "recipe",
-    "style": "apple-low",
+    "kind": "tree",
+    "recipe": "apple-low",
     "x": -55,
     "z": -5,
     "turn": 90
    },
    {
     "id": "apple-2",
-    "kind": "recipe",
-    "style": "apple",
+    "kind": "tree",
+    "recipe": "apple",
     "x": -68,
     "z": 14,
     "turn": 180
    },
    {
     "id": "apple-3",
-    "kind": "recipe",
-    "style": "apple-low",
+    "kind": "tree",
+    "recipe": "apple-low",
     "x": -33,
     "z": -9,
     "turn": 0
    },
    {
     "id": "bush-0",
-    "kind": "recipe",
-    "style": "bush-pink",
+    "kind": "object",
+    "recipe": "bush-pink",
     "x": -57,
     "z": 62,
     "turn": 0
    },
    {
     "id": "bush-1",
-    "kind": "recipe",
-    "style": "bush-green",
+    "kind": "object",
+    "recipe": "bush-green",
     "x": -70,
     "z": 30,
     "turn": 0
    },
    {
     "id": "bush-2",
-    "kind": "recipe",
-    "style": "bush-blue",
+    "kind": "object",
+    "recipe": "bush-blue",
     "x": -70,
     "z": 44,
     "turn": 0
    },
    {
     "id": "bush-3",
-    "kind": "recipe",
-    "style": "bush-white",
+    "kind": "object",
+    "recipe": "bush-white",
     "x": -28,
     "z": 61,
     "turn": 0
    },
    {
     "id": "bush-4",
-    "kind": "recipe",
-    "style": "bush-pink",
+    "kind": "object",
+    "recipe": "bush-pink",
     "x": -24,
     "z": -8,
     "turn": 0
    },
    {
     "id": "bush-5",
-    "kind": "recipe",
-    "style": "bush-green",
+    "kind": "object",
+    "recipe": "bush-green",
     "x": -46,
     "z": -10,
     "turn": 0
    },
    {
     "id": "bush-6",
-    "kind": "recipe",
-    "style": "bush-blue",
+    "kind": "object",
+    "recipe": "bush-blue",
     "x": -60,
     "z": 4,
     "turn": 0
    },
    {
     "id": "bush-7",
-    "kind": "recipe",
-    "style": "bush-white",
+    "kind": "object",
+    "recipe": "bush-white",
     "x": -22,
     "z": 26,
     "turn": 0
    },
    {
     "id": "bush-8",
-    "kind": "recipe",
-    "style": "bush-pink",
+    "kind": "object",
+    "recipe": "bush-pink",
     "x": -29,
     "z": 48,
     "turn": 0
    },
    {
     "id": "bush-9",
-    "kind": "recipe",
-    "style": "bush-green",
+    "kind": "object",
+    "recipe": "bush-green",
     "x": -47,
     "z": 6,
     "turn": 0
    },
    {
     "id": "bush-10",
-    "kind": "recipe",
-    "style": "bush-blue",
+    "kind": "object",
+    "recipe": "bush-blue",
     "x": -70,
     "z": 22,
     "turn": 0
    },
    {
     "id": "bush-11",
-    "kind": "recipe",
-    "style": "bush-white",
+    "kind": "object",
+    "recipe": "bush-white",
     "x": -35,
     "z": 13,
     "turn": 0
    },
    {
     "id": "bush-12",
-    "kind": "recipe",
-    "style": "bush-pink",
+    "kind": "object",
+    "recipe": "bush-pink",
     "x": -19,
     "z": 7,
     "turn": 0
    },
    {
     "id": "bush-13",
-    "kind": "recipe",
-    "style": "bush-green",
+    "kind": "object",
+    "recipe": "bush-green",
     "x": -58,
     "z": 40,
     "turn": 0
@@ -30092,7 +30070,7 @@
    {
     "id": "rock-0",
     "kind": "boulder",
-    "style": "rock",
+    "recipe": "rock",
     "x": -46,
     "z": 0,
     "turn": 0
@@ -30100,7 +30078,7 @@
    {
     "id": "rock-1",
     "kind": "boulder",
-    "style": "stone",
+    "recipe": "stone",
     "x": -40,
     "z": 3,
     "turn": 90
@@ -30108,7 +30086,7 @@
    {
     "id": "rock-2",
     "kind": "boulder",
-    "style": "rock",
+    "recipe": "rock",
     "x": -70,
     "z": 38,
     "turn": 180
@@ -30116,7 +30094,7 @@
    {
     "id": "rock-3",
     "kind": "boulder",
-    "style": "stone",
+    "recipe": "stone",
     "x": -53,
     "z": 11,
     "turn": 270
@@ -30124,7 +30102,7 @@
    {
     "id": "rock-4",
     "kind": "boulder",
-    "style": "rock",
+    "recipe": "rock",
     "x": -38,
     "z": 18,
     "turn": 0
@@ -30145,8 +30123,8 @@
    },
    {
     "id": "lily",
-    "kind": "recipe",
-    "style": "lily",
+    "kind": "object",
+    "recipe": "lily",
     "x": 0,
     "z": 62,
     "turn": 0,
@@ -30158,7 +30136,7 @@
   ],
   "placement": [
    {
-    "id": "prop back from house",
+    "id": "piece back from house",
     "for": [
      "bridge",
      "mill",
@@ -30191,7 +30169,7 @@
     "masks": []
    },
    {
-    "id": "prop off object",
+    "id": "piece off object",
     "for": [
      "bridge",
      "mill",
@@ -30224,7 +30202,7 @@
     "masks": []
    },
    {
-    "id": "prop back from road",
+    "id": "piece back from road",
     "for": [
      "bridge",
      "mill",
@@ -30257,7 +30235,7 @@
     "masks": []
    },
    {
-    "id": "prop off fluid",
+    "id": "piece off fluid",
     "for": [
      "bridge",
      "mill",

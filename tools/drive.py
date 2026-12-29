@@ -35,7 +35,7 @@ is stated over and stores the result as one change. Nothing here applies a key.
 
 **Every key below is the batched form of one studio route, and the route is what the key means.** The
 studio addresses each part of a stored layout on its own — a layer, a group, a shape, a theme, a
-prop, a room shell, the biome — and a spec-driven build states the whole document in one call instead,
+piece, a room shell, the biome — and a spec-driven build states the whole document in one call instead,
 because the layout is derived from this file on every run and there is nothing incremental to edit. So the
 refinement is a translation, not a second language: where a key and its route disagree about what a word
 means, the route is right and this file is wrong. Each row names its route.
@@ -54,7 +54,7 @@ means, the route is right and this file is wrong. Each row names its route.
   themes              PUT    /map/{slug}/sketch/themes/{themeId}
   mapTheme            PUT    /map/{slug}/sketch/map-theme
   roomStyles          PUT    /map/{slug}/sketch/room-styles/{part}
-  dressing            POST   /map/{slug}/sketch/props
+  dressing            POST   /map/{slug}/sketch/pieces
   biome               PUT    /map/{slug}/sketch/biome
   authors · created   PUT    /map/{slug}/intent
 
@@ -88,11 +88,11 @@ What each key states:
   addShapes       [SketchShape + layer? + group?, ...]  authored shapes, each onto the layer and group it
                   names -- the studio's POST /map/{slug}/sketch/layers/{layerId}/shapes?group={id}. A shape
                   naming neither takes the compiled ground's first group
-  addLayers       [{id, name, base_y, shapes, groups, below?, thing?, seat?}]  stacked slabs;
+  addLayers       [{id, name, base_y, shapes, groups, below?, piece?, seat?}]  stacked slabs;
                   `below` puts one under the compiled ground, which is also the layer a shape
-                  naming none joins. `thing` names the thing a layer is a slice of, which takes it out of the
-                  stacking rules; `seat: "ground"` settles a thing's layers onto the terrain together
-  things          [{id, kind: structure|prop|object, name?}]  the things the layers name, stated once
+                  naming none joins. `piece` names the piece a layer is a slice of, which takes it out of the
+                  stacking rules; `seat: "ground"` settles a piece's layers onto the terrain together
+  pieces          [{id, kind, name?}]  the made pieces the layers name, stated once; `kind` is a piece kind such as object
   modifiers       [{id, op: mound|crater|level|noise, mask, ...}, ...]  the terraform stack, run in list order over
                   the built ground
   themes          the theme registry;  mapTheme  the map default (first key unless stated)
@@ -102,9 +102,9 @@ What each key states:
                   {"style": <HouseStyle>, "paint": [rules]}; either is also {"library": "<name>"}. It was "cage" until 2026-09-07. A key
                   neither of those names is refused RQ1 by the whole-layout write below, and a
                   kind left unbound stands in the built-in bedrock box, which no rule complains of
-  dressing        {"styles": ..., "paints": ..., "props": [...]};  a house prop's "style" and "paint"
+  dressing        {"recipes": ..., "paints": ..., "pieces": [...]};  a house piece's "recipe" and "paint"
                   name library rows the same way, and a copied tree is the recipe the studio's tree library answers.
-                  A style in "styles" is a discriminated PropStyle: a house is
+                  A recipe in "recipes" is a discriminated PieceRecipe: a house is
                   {"kind": "house", "shell": <HouseStyle>}, and a bare HouseStyle is refused DR-DOC
   shops           [{"id", "name", "keeper": {"name", "mob"}, "categories": [...]}] -> intent.shops. The
                   menu only: where the keepers stand is the studio's, one per shop at every team's spawn
@@ -147,7 +147,7 @@ any of those means and how to fix it.
 **What was built is read back in one request.** `GET /map/{slug}/report` builds the stored board once and
 answers the three numbers it is wrong or right by, then every reading a run used to ask for one at a time —
 the findings, the declines, pre-flight, coverage, the heightmap and the
-slopes, a transect each way through every thing on the board and a walk from every spawn to every goal,
+slopes, a transect each way through every piece on the board and a walk from every spawn to every goal,
 the census, where a tree, a boulder and a house may stand, and the void scan — each beside the route that answers it alone. The run
 prints the numbers and the short readings, and writes the whole report to `out/reports/<slug>.txt`.
 
@@ -628,7 +628,7 @@ def main():
                 shutil.move(os.path.join(wrapper, entry), os.path.join(out, entry))
             os.rmdir(wrapper)
         print(f"    world -> {out}")
-        # The provenance sidecar is a read-back aid — which thing claimed which column — so it travels with
+        # The provenance sidecar is a read-back aid — which piece claimed which column — so it travels with
         # the documents rather than with the world a server is handed.
         recorded = os.path.join(out, "region", "provenance.json")
         if os.path.exists(recorded) and overriding:

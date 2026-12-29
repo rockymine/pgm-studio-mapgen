@@ -69,19 +69,18 @@ def rectangles(cells):
     return out
 
 
-def things_of(layers, kind="object"):
-    """The `things` entries the layers name, each once, in the order first named: what a layout or a refinement
-    states beside the layers. A kind is `structure`, `prop` or `object`; a model cut from a world is an
-    object, a fixed body placed by id."""
+def pieces_of(layers, kind="object"):
+    """The `pieces` entries the layers name, each once, in the order first named: what a layout or a refinement
+    states beside the layers. A model cut from a world is an object, and so is a fixed body placed by id."""
     seen = []
     for layer in layers:
-        if layer.get("thing") and layer["thing"] not in seen:
-            seen.append(layer["thing"])
-    return [{"id": thing, "kind": kind} for thing in seen]
+        if layer.get("piece") and layer["piece"] not in seen:
+            seen.append(layer["piece"])
+    return [{"id": piece, "kind": kind} for piece in seen]
 
 
 def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_name=None,
-                   thing=None, seat=None):
+                   piece=None, seat=None):
     """A `{(x, y, z): material}` model as the `layers` array of a sketch layout.
 
     Every layer sits at `base_y` 0 and every shape states its own `floor`, which is what lets one layer hold
@@ -90,16 +89,16 @@ def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_nam
     once — a group's `mirrors` flag is the only thing that decides whether the fan copies it, and it is true
     unless stated, so a sculpture one team owns is built for every team.
 
-    Every layer names the thing it is a slice of with `thing`, which is what keeps the stacking rules off it:
+    Every layer names the piece it is a slice of with `piece`, which is what keeps the stacking rules off it:
     `SK10` reads two layers whose spans meet as a lost gap and `SK11` reads an overhang as standable ground
-    nothing reaches, and neither is true of a sculpture. Every layer names `thing`, or its own id where none is
-    given, so the studio seats the thing as a unit; the layout states the thing itself in `things` (`things_of`); `seat="ground"` takes its floors from the lowest
-    solid column under its own footprint, which is what a thing standing on terrain wants and a thing flying
+    nothing reaches, and neither is true of a sculpture. Every layer names `piece`, or its own id where none is
+    given, so the studio seats the piece as a unit; the layout states the piece itself in `pieces` (`pieces_of`); `seat="ground"` takes its floors from the lowest
+    solid column under its own footprint, which is what a piece standing on terrain wants and a piece flying
     over it does not.
 
-    **A shape marks itself kept clear only when the thing it belongs to stands on the ground.** That flag
+    **A shape marks itself kept clear only when the piece it belongs to stands on the ground.** That flag
     says the cells under it are not terrain to dress, which is true of a crane's legs and false of a balloon
-    flying thirty blocks up: a floating thing's footprint is ground an author decorates, not ground it
+    flying thirty blocks up: a floating piece's footprint is ground an author decorates, not ground it
     occupies. So `seat` decides it — the same field that says whether the model settles onto terrain."""
     stands = seat is not None
     columns = defaultdict(dict)
@@ -138,7 +137,7 @@ def compile_layers(voxels, prefix="s", layer_prefix="L", mirrors=True, group_nam
             "id": layer_id,
             "name": f"{group_name or layer_prefix} run {index}",
             "base_y": 0,
-            "thing": thing or layer_id,
+            "piece": piece or layer_id,
             **({"seat": seat} if seat else {}),
             "layout": {
                 "shapes": shapes,

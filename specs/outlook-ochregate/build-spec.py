@@ -272,7 +272,7 @@ paint = [
 
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": round(x), "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": round(x), "z": z, **rest}
 
 
 def beside(name, style, z, away, **rest):
@@ -302,7 +302,7 @@ props = [
       for n, (name, x, z, wide, deep) in enumerate((("pool-west", 31.5, -111.5, 3, 4), ("pool-east", 40.5, -112.5, 3.5, 3), ("pool-mid", 36, -108.5, 2.5, 2)))],
     *[recipe(name, middle(z), z, height={"at": course}) for name, (z, course, _) in CROSSINGS.items()],
     *HOUSES,
-    {"id": "town-hall", "kind": "recipe", "style": "house-spawn", "x": 0, "z": -108, "room": "spawn-red"},
+    {"id": "town-hall", "kind": None, "recipe": "house-spawn", "x": 0, "z": -108, "room": "spawn-red"},
     recipe("windmill", 59, -53),
     recipe("wheel", middle(-75), -75, height={"at": WATER - 2}),
     recipe("crane", *at(-44, -5.5)), recipe("boat", *at(-40, 1), height={"at": WATER}), recipe("boat-2", *at(-62, -1), style="boat", height={"at": WATER}),
@@ -324,14 +324,14 @@ props += [recipe("rope-bridge", -11, -150, height={"at": 76}), recipe("camp", -2
 for n, (z, away) in enumerate(((-68, 34), (-20, -35))):
     props.append(recipe(f"olive-{n}", *at(z, away), "olive", turn=90 * (n % 4)))
 for n, (x, z) in enumerate(((-57, -98), (50, -98), (-46, -101), (57, -70))):
-    props.append({"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
+    props.append({"id": f"rock-{n}", "kind": "boulder", "recipe": "rock", "x": x, "z": z, "turn": 90 * (n % 4)})
 props += [recipe("willow-0", 29, -104, "willow"), recipe("willow-1", 46, -110, "willow", turn=90), recipe("willow-2", 41, -119, "willow-low", turn=180),
           recipe("boardwalk", 35, -119, height={"at": 35})]
 
 # goods lean on the houses, fences stand on the edge of a way, a stall is served from it
 CLOSE = [thing["id"] for thing in (*HOUSES, *GOODS, *FENCES)] + ["crane", "stall-red", "stall-3", "stall-blue"]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []},
-             {"id": "prop back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []},
+             {"id": "piece back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 
 # ---------------------------------------------------------------- how it is played
 
@@ -354,7 +354,7 @@ placement.append({"id": "plazas stay open", "for": ["tree", "boulder", "object",
                   "masks": [{"kind": "blocks", "of": f"plaza-{side}", "not": True} for side in ("west", "east", "old")]})
 refinement = {
     "themes": THEMES, "mapTheme": "gorge", "biome": {"kind": "solid", "id": 35}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-27",
 }

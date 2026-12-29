@@ -194,7 +194,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def row(name, style, places, **rest):
@@ -216,12 +216,12 @@ HOMES = [recipe("lodge", 0, 102, room="spawn-red"), recipe("croft-0", 24, 98, "c
 LAMPS = row("lamp", "lamp", ((-8, 80), (7, 74), (30, 92), (-7, 58), (-23, 44), (18, 82), (-28, 90)))
 TREES = row("thorn", ("thorn", "thorn-tall"), ((-14, 110), (20, 113), (33, 106), (45, 101), (-44, 105), (49, 82), (-22, 109, 90)))
 BUSHES = row("gorse", ("gorse", "gorse-wide", "gorse-low"), ((-46, 36), (-12, 30), (10, 21), (36, 24), (44, 44), (20, 105), (31, 102), (-15, 102), (-49, 84), (12, 44), (-26, 40), (46, 88), (28, 111), (-16, 114), (-34, 22), (21, 92), (47, 77), (-10, 50)))
-ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "style": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -48, 52), ("stone", 34, 40), ("stone", -24, 22), ("stone", 44, 84), ("stone", 8, 48), ("stone", -24, 104)))]
+ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -48, 52), ("stone", 34, 40), ("stone", -24, 22), ("stone", 44, 84), ("stone", 8, 48), ("stone", -24, 104)))]
 ISLE = [recipe("dolmen", 13, -1)]
 POND = oval(0, 0, 7, 5)
 props = [*HOMES, *WORKS, *RING, *ROWS, *ISLE, *LAMPS, *ROCKS, *TREES, *BUSHES, {"kind": "fluid", "id": "pond", "shape": "basin", "level": MIDDLE, "fluid": "water", "outline": POND}, recipe("capstone", 74, 0, height={"at": 42}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*HOMES, *WORKS, *RING, *ROWS, *ISLE, *LAMPS, *BUSHES) if thing["id"] != "lodge"]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -240,7 +240,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "moor", "biome": {"kind": "solid", "id": 1}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

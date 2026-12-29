@@ -46,8 +46,8 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - State `build.maxHeight` to set the height players build to; unstated, it is 20 blocks over the mean ground. `ceiling near ground` complains under 20 or over 30.
 - **A goal over the build height needs ground or a stair to it.** No block is placed there, so `everything reached`
   finds no way up through open air.
-- The protected square around a goal is 10 blocks each way (with every orbit image): a prop there is declined.
-- A control point keeps props 10 blocks from its anchor (`prop off goal marker`).
+- The protected square around a goal is 10 blocks each way (with every orbit image): a piece there is declined.
+- A control point keeps pieces 10 blocks from its anchor (`piece off goal marker`).
 - `GET /objectives/vocabulary` lists designs, dyes and options.
 
 ## Control points
@@ -71,4 +71,4 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 `goal on a path`, `goal centred`, `goal near open sky`, `goal seen around`, `goal found early`, `goal stands low`,
 `goal under no roof`, `goal outside spawns` and `goal outside wool rooms` (refuse), `goal beside land`,
 `goal clear of edge`, `goal over land beside`, `goal raised as stated`, `wool monument over ground` (refuses), `monument over plate`, `monument on solid ground`, `monument left to break`, `core lava across`,
-`prop off goal`, `everything reached`, `spawn off wool way`, `nothing ends the match`.
+`piece off goal`, `everything reached`, `spawn off wool way`, `nothing ends the match`.

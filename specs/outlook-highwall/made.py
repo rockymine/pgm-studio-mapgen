@@ -13,6 +13,22 @@ BRICK_STAIR, SPRUCE_STAIR, QUARTZ_STAIR = 109, 134, 156
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 
 
+class Recipe(dict):
+    """A recipe of blocks, and the kind of the piece built from it."""
+
+    def __init__(self, piece, parts):
+        super().__init__(kind="blocks", parts=parts)
+        self.piece = piece
+
+
+def kinds(pieces, recipes):
+    """Each piece built of blocks, given the kind of its recipe; a copied tree is a tree."""
+    for piece in pieces:
+        if piece["kind"] is None:
+            piece["kind"] = getattr(recipes[piece["recipe"]], "piece", "tree")
+    return pieces
+
+
 def recipe(label, **parts):
     """A recipe whose later parts win a place an earlier one also states."""
     seen, rows = set(), []
@@ -20,7 +36,7 @@ def recipe(label, **parts):
         kept = {place: block for place, block in blocks.items() if place not in seen}
         seen |= set(kept)
         rows.append({"name": name, "blocks": [[x, y, z, *block] for (x, y, z), block in sorted(kept.items())]})
-    return {"kind": "recipe", "label": label, "parts": [part for part in reversed(rows) if part["blocks"]]}
+    return Recipe(label, [part for part in reversed(rows) if part["blocks"]])
 
 def rope_bridge(dx, dz, sag=2):
     """A hanging bridge from 0, 0 to dx, dz, two or three wide, planks with ropes at the sides; y 0 is its deck at both ends."""

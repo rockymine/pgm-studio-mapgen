@@ -113,7 +113,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def row(name, style, places, **rest):
@@ -129,7 +129,7 @@ UNDER = [*row("frame", "mine-frame", ((-14, 13), (-14, 19), (19, 14), (18, 20)),
 PINES = row("pine", ("pine", "pine-low", "pine-tall"), ((47, 24), (49, 44), (45, 88), (26, 101), (-1, 103), (-26, 102), (-46, 88), (-49, 49), (-48, 30), (49, 64), (45, 79), (45, 37), (-35, 101), (-46, 80), (34, 101)))
 props = [*CROSSINGS, *WORKS, *MACHINES, *SMALL, *UNDER, *PINES, recipe("perch", 74, 0, height={"at": 44}, mirrors=False)]
 CLOSE = [thing["id"] for thing in props if thing["id"] not in ("works", "perch")]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
 styles = {**made.ALL, "hanging": made.rope_bridge(-4, -17, 1)}
 
 
@@ -148,7 +148,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "granite", "biome": {"kind": "solid", "id": 1}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "keel",
    "name": "Keel",
@@ -328,7 +328,7 @@
    "id": "keel",
    "name": "Keel",
    "base_y": 0,
-   "thing": "keel",
+   "piece": "keel",
    "layout": {
     "shapes": [
      {
@@ -687,7 +687,7 @@
    "id": "legs",
    "name": "Legs",
    "base_y": 0,
-   "thing": "legs",
+   "piece": "legs",
    "layout": {
     "shapes": [
      {
@@ -1522,7 +1522,7 @@
    "id": "girders",
    "name": "Girders",
    "base_y": 0,
-   "thing": "girders",
+   "piece": "girders",
    "layout": {
     "shapes": [
      {
@@ -2323,7 +2323,7 @@
    "id": "beams",
    "name": "Beams",
    "base_y": 0,
-   "thing": "beams",
+   "piece": "beams",
    "layout": {
     "shapes": [
      {
@@ -3124,7 +3124,7 @@
    "id": "stairs",
    "name": "Stairs",
    "base_y": 0,
-   "thing": "stairs",
+   "piece": "stairs",
    "layout": {
     "shapes": [
      {
@@ -3279,7 +3279,7 @@
    "id": "smoke",
    "name": "Smoke",
    "base_y": 0,
-   "thing": "smoke",
+   "piece": "smoke",
    "layout": {
     "shapes": [
      {

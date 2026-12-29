@@ -86,7 +86,7 @@ terrace = {"id": "terrace", "type": "rectangle", "operation": "add", "min_x": -1
 
 
 def layer(name, thing, shapes, mirrors=False):
-    return {"id": name, "name": name.replace("-", " ").capitalize(), "base_y": 0, **({"thing": thing} if thing else {}),
+    return {"id": name, "name": name.replace("-", " ").capitalize(), "base_y": 0, **({"piece": thing} if thing else {}),
             "layout": {"shapes": shapes, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": mirrors, "shapeIds": [shape["id"] for shape in shapes]}]}}
 
 
@@ -126,7 +126,7 @@ def sun_stone():
 SUN = 59
 TINT = {"kind": "teamTint", "blockId": 159, "neutral": YELLOW}
 treads, bodies = front_stairs()
-layout = {"things": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in ("sun", "stairs", "colours")], "layers": [
+layout = {"pieces": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in ("sun", "stairs", "colours")], "layers": [
     layer("ground", None, [land, terrace], True), layer("sun", "sun", sun_stone()), layer("stair-bodies", "stairs", bodies), layer("stair-treads", "stairs", treads),
     layer("colours", "colours", [                                                       # the cornice of a team's shrine and the floor before its door
         slab("cornice-north", -7, 66, 7, 67, TERRACE + 6, 1, TINT), slab("cornice-south", -7, 79, 7, 80, TERRACE + 6, 1, TINT),
@@ -193,7 +193,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def many(style, *places):
@@ -211,7 +211,7 @@ props = [
     *many("giant-a", (-47, 38), (31, 77)), *many("giant-b", (46, 62), (-40, 76)), *many("giant-c", (58, 74)),
     *many("palm-a", (42, 38)), *many("palm-b", (-62, 71),), *many("palm-c", (17, 57), (-19, 74)),
 ]
-placement = [{"id": line_, "for": [thing["id"] for thing in props if thing["kind"] == "recipe"], "masks": []} for line_ in ("prop back from house", "prop back from road", "prop off drawn object")]
+placement = [{"id": line_, "for": [thing["id"] for thing in props if thing["kind"] is None], "masks": []} for line_ in ("piece back from house", "piece back from road", "piece off drawn object")]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -257,7 +257,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "jungle", "biome": {"kind": "solid", "id": 21}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": None}, "authors": ["Claude"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

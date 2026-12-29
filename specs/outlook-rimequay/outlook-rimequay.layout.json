@@ -2138,7 +2138,7 @@
    "id": "warehouse-run-0",
    "name": "warehouse run 0",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -4371,7 +4371,7 @@
    "id": "warehouse-run-1",
    "name": "warehouse run 1",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -6802,7 +6802,7 @@
    "id": "warehouse-run-2",
    "name": "warehouse run 2",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -8243,7 +8243,7 @@
    "id": "warehouse-run-3",
    "name": "warehouse run 3",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -9036,7 +9036,7 @@
    "id": "warehouse-run-4",
    "name": "warehouse run 4",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -9811,7 +9811,7 @@
    "id": "warehouse-run-5",
    "name": "warehouse run 5",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -10442,7 +10442,7 @@
    "id": "warehouse-run-6",
    "name": "warehouse run 6",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -10821,7 +10821,7 @@
    "id": "warehouse-run-7",
    "name": "warehouse run 7",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -11218,7 +11218,7 @@
    "id": "warehouse-run-8",
    "name": "warehouse run 8",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -11525,7 +11525,7 @@
    "id": "warehouse-run-9",
    "name": "warehouse run 9",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -11760,7 +11760,7 @@
    "id": "warehouse-run-10",
    "name": "warehouse run 10",
    "base_y": 0,
-   "thing": "warehouse",
+   "piece": "warehouse",
    "layout": {
     "shapes": [
      {
@@ -11815,7 +11815,7 @@
    "id": "floe-run-0",
    "name": "floe run 0",
    "base_y": 0,
-   "thing": "floe",
+   "piece": "floe",
    "layout": {
     "shapes": [
      {
@@ -12626,7 +12626,7 @@
    "id": "floe-run-1",
    "name": "floe run 1",
    "base_y": 0,
-   "thing": "floe",
+   "piece": "floe",
    "layout": {
     "shapes": [
      {
@@ -12732,7 +12732,7 @@
    }
   }
  ],
- "things": [
+ "pieces": [
   {
    "id": "warehouse",
    "kind": "object"

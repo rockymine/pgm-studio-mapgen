@@ -61,11 +61,11 @@ The block name `grass` is the plant. The ground is `grass block`. `data` is 0 wh
 {"kind": "solid", "id": 37}]}` picks one for each block. An entry named twice comes twice as often. `cellSize` is the size of a patch in blocks: 1 mixes block by block, 8 gives
 fields of one kind, and `jitter` 80 bends their edges.
 
-**A mask names a thing with `of`:** a kind (`tree`, `house`, `room`, `goal`, `path`, `fluid`, `boulder`, `object`), the `id` of one placed piece, or the `id` of an earlier rule.
-`side` says where that thing is from the plant: `below`, `above`, `beside` at the same height, or `across` at any height.
+**A mask names a piece with `of`:** a kind (`tree`, `house`, `room`, `goal`, `path`, `fluid`, `boulder`, `object`), the `id` of one placed piece, or the `id` of an earlier rule.
+`side` says where that piece is from the plant: `below`, `above`, `beside` at the same height, or `across` at any height.
 `within` is the distance in blocks, 1 where it is left out.
 
-**To keep plants away from a thing, add `not`:**
+**To keep plants away from a piece, add `not`:**
 
 - from a goal: `{"kind": "blocks", "of": "goal", "side": "across", "within": 4, "not": true}`
 - from one tree's trunk: `{"kind": "blocks", "of": "lone-oak", "parts": ["trunk"], "side": "beside", "within": 3, "not": true}`

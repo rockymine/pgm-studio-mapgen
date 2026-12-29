@@ -85,11 +85,11 @@ stairs += [block(f"side-step-{n}", x, x, 74, 80, YARD + 1 + n, 1, CLIMB(0)) for 
 
 
 def things(name, held, mirrors=True):
-    return {"id": name, "name": name.capitalize(), "base_y": 0, "thing": name, "layout": {"shapes": held, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": mirrors, "shapeIds": [s["id"] for s in held]}]}}
+    return {"id": name, "name": name.capitalize(), "base_y": 0, "piece": name, "layout": {"shapes": held, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": mirrors, "shapeIds": [s["id"] for s in held]}]}}
 
 
 MADE = {"keel": keel, "legs": legs, "girders": girders, "beams": high_girders, "stairs": stairs, "smoke": smoke}
-layout = {"things": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in MADE], "layers": [
+layout = {"pieces": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in MADE], "layers": [
     {"id": "ground", "name": "Decks", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "works", "name": "Works", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}},
     *[things(name, held) for name, held in MADE.items()]]}
 
@@ -179,7 +179,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on them
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 PLAY = [recipe("office", *OFFICE, room="spawn-red"), recipe("mill", *MILL, "rolling-mill", room="wool-red-red", turn=0), recipe("power", *POWER, "power-house", room="wool-red-orange", turn=270)]
@@ -194,7 +194,7 @@ YARDS = [
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((-33, 20), (26, 20), (-24, 44), (13, 44), (-38, 57), (31, 54), (-38, 73), (-39, 89), (53, 44), (70, 43), (15, 76), (40, 80), (-18, 57), (0, 78)))]
 props = [*PLAY, *YARDS, *LAMPS, recipe("airship", 62, 0, height={"at": 54}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*YARDS, *LAMPS)]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}, {"id": "prop off object", "for": CLOSE, "masks": []}, {"id": "prop back from road", "for": CLOSE, "masks": []}]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}, {"id": "piece off object", "for": CLOSE, "masks": []}, {"id": "piece back from road", "for": CLOSE, "masks": []}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -242,7 +242,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "stone", "biome": {"kind": "solid", "id": 4}, "paint": paint,
-    "dressing": {"styles": made.ALL, "props": props, "placement": placement},
+    "dressing": {"recipes": made.ALL, "pieces": made.kinds(props, made.ALL), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }

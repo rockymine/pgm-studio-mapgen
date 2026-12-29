@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "..", "..", "tools")]
 import made  # noqa: E402
-from sculpt.layers import compile_layers, things_of  # noqa: E402
+from sculpt.layers import compile_layers, pieces_of  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
 
 SEA, QUAY = 12, 14                                                                          # top courses of the full map; the mini has half
@@ -179,7 +179,7 @@ def slip_layers(plan):
             outer = x in (ax - 3, ax + 3, ax + 7) if not plan.mini else x in (ax - 1, ax + 1, ax + 4)
             if outer:
                 blocks |= {(x, down, z): (17, 0) for down in range(low + 1, y) if (x, down, z) not in blocks}
-    layers = compile_layers(blocks, "slip", "slip", thing="slip")
+    layers = compile_layers(blocks, "slip", "slip", piece="slip")
     for layer in layers:
         for shape in layer["layout"]["shapes"]:
             shape["material"] = dict(zip(("kind", "id", "data"), ("solid", *shape.pop("theme"))))
@@ -262,7 +262,7 @@ def bays(plan):
 def props_of(plan):
     mini = plan.mini
     n, quay, sea = plan.n, plan.n(QUAY), plan.n(SEA)
-    put = lambda name, x, z, style=None, **rest: {"id": name, "kind": "recipe", "style": style or name, "x": n(x), "z": n(z), **rest}
+    put = lambda name, x, z, style=None, **rest: {"id": name, "kind": None, "recipe": style or name, "x": n(x), "z": n(z), **rest}
     row = lambda name, style, places: [put(f"{name}-{i}", x, z, style if isinstance(style, str) else style[i % len(style)], turn=(turn or [0])[0]) for i, (x, z, *turn) in enumerate(places)]
     first, pitch = bays(plan)
     built = [put("hall", *SPAWN, room="spawn-red"), *[put(f"house-{i}", x, z, name, turn=turn) for i, (name, x, z, turn) in enumerate(plan.houses)], *[put(name, x, z, name, turn=turn) for name, x, z, turn in (*plan.stores, *plan.sheds)], put("mill", *MILL)]
@@ -321,7 +321,7 @@ def build(here, scale):
     slug, plan = os.path.basename(here), Plan(scale)
     mini, n = plan.mini, plan.n
     shapes, slip = ground_shapes(plan), slip_layers(plan)
-    layout = {"things": things_of(slip), "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}, *slip]}
+    layout = {"pieces": pieces_of(slip), "layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}, *slip]}
     props, close = props_of(plan)
     sx, sz = n(SPAWN[0]), n(SPAWN[1])
     a, b, r = (9, 6, 11) if not mini else (5, 3, 6)
@@ -340,7 +340,7 @@ def build(here, scale):
     }
     refinement = {
         "themes": themes(plan), "mapTheme": "coast", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint_rules(plan),
-        "dressing": {"styles": {prop["style"]: plan.kit[prop["style"]] for prop in props if prop["kind"] == "recipe"}, "props": props, "placement": [{"id": kind, "for": close, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]},
+        "dressing": {"recipes": {prop["recipe"]: plan.kit[prop["recipe"]] for prop in props if prop.get("recipe") in plan.kit}, "pieces": made.kinds(props, plan.kit), "placement": [{"id": kind, "for": close, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]},
         "roomStyles": {"spawn": None, "wool": None}, "authors": ["Claude"], "created": "2026-12-28",
     }
     for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

@@ -6,7 +6,7 @@ description: Use the studio's library over the API: themes, patterns, house and 
 # The library
 
 **A source names a library row, and the studio copies it in when the source is applied.** Write `{"library": "dunes"}`
-where the refinement states a material, theme, house form, house paint, prop style, biome or chest loadout. A later edit of the
+where the refinement states a material, theme, house form, house paint, recipe, biome or chest loadout. A later edit of the
 row never rebuilds a stored board.
 
 ## Look first
@@ -26,7 +26,8 @@ Seeded rows cannot be edited.
 
 - **Fields beside the name are laid over the copy**: `{"library": "river-boulder", "size": 5}`. A name inside those
   fields is looked up too. A theme and a paint are a list and taken whole: to change one rule, copy the list.
-- **A house names two rows**: `"style": {"library": "oak-cottage"}, "paint": {"library": "clay-cottage"}`. Any paint goes
+- **A house names two rows**: a house piece `"recipe": {"library": "oak-cottage"}, "paint": {"library": "clay-cottage"}`,
+  a room of `roomStyles` the same with `style` for `recipe`. Any paint goes
   on any form. A form takes its own fields beside the name, a paint is a list and is taken whole. The
   `{"kind": "house", "shell": …}` wrapper with a name is refused.
 - A name that does not exist is refused with the nearest names.

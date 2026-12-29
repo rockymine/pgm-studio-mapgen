@@ -48,7 +48,7 @@ def tinted(style):
     return tree
 
 
-styles["baobab"] = tinted(TREES["baobab-1"]["style"])
+recipes["baobab"] = tinted(TREES["baobab-1"]["style"])
 ```
 
 Look at the result with `render/eye`.

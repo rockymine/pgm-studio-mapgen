@@ -1926,10 +1926,9 @@
   }
  ],
  "dressing": {
-  "styles": {
+  "recipes": {
    "window": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stone",
@@ -14017,8 +14016,7 @@
     ]
    },
    "rose": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "pane",
@@ -16378,8 +16376,7 @@
     ]
    },
    "chapel-spawn": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -21809,8 +21806,7 @@
     ]
    },
    "chapel-wool": {
-    "kind": "recipe",
-    "label": "house",
+    "kind": "blocks",
     "parts": [
      {
       "name": "wall",
@@ -26036,8 +26032,7 @@
     ]
    },
    "crossing": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stone",
@@ -31769,8 +31764,7 @@
     ]
    },
    "cypress": {
-    "kind": "recipe",
-    "label": "tree",
+    "kind": "blocks",
     "parts": [
      {
       "name": "crown",
@@ -32177,8 +32171,7 @@
     ]
    },
    "cypress-low": {
-    "kind": "recipe",
-    "label": "tree",
+    "kind": "blocks",
     "parts": [
      {
       "name": "crown",
@@ -32494,8 +32487,7 @@
     ]
    },
    "roses": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "kerb",
@@ -32697,8 +32689,7 @@
     ]
    },
    "tomb": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "base",
@@ -32937,8 +32928,7 @@
     ]
    },
    "screen": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stone",
@@ -33081,8 +33071,7 @@
     ]
    },
    "tread-nave": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "stair",
@@ -33204,8 +33193,7 @@
     ]
    },
    "candle": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "post",
@@ -33255,8 +33243,7 @@
     ]
    },
    "font": {
-    "kind": "recipe",
-    "label": "object",
+    "kind": "blocks",
     "parts": [
      {
       "name": "rim",
@@ -33437,27 +33424,27 @@
     ]
    }
   },
-  "props": [
+  "pieces": [
    {
     "id": "chapel",
-    "kind": "recipe",
-    "style": "chapel-spawn",
+    "kind": "house",
+    "recipe": "chapel-spawn",
     "x": 56,
     "z": 56,
     "room": "spawn-red"
    },
    {
     "id": "choir-chapel",
-    "kind": "recipe",
-    "style": "chapel-wool",
+    "kind": "house",
+    "recipe": "chapel-wool",
     "x": 25,
     "z": 25,
     "room": "wool-red"
    },
    {
     "id": "window",
-    "kind": "recipe",
-    "style": "window",
+    "kind": "object",
+    "recipe": "window",
     "x": 14,
     "z": 14,
     "height": {
@@ -33466,8 +33453,8 @@
    },
    {
     "id": "vault",
-    "kind": "recipe",
-    "style": "crossing",
+    "kind": "object",
+    "recipe": "crossing",
     "x": 0,
     "z": 0,
     "height": {
@@ -33477,88 +33464,88 @@
    },
    {
     "id": "tree-0",
-    "kind": "recipe",
-    "style": "cypress",
+    "kind": "tree",
+    "recipe": "cypress",
     "x": 60,
     "z": 21,
     "turn": 0
    },
    {
     "id": "tree-1",
-    "kind": "recipe",
-    "style": "cypress-low",
+    "kind": "tree",
+    "recipe": "cypress-low",
     "x": 47,
     "z": 39,
     "turn": 0
    },
    {
     "id": "tree-2",
-    "kind": "recipe",
-    "style": "cypress",
+    "kind": "tree",
+    "recipe": "cypress",
     "x": 21,
     "z": 60,
     "turn": 0
    },
    {
     "id": "tree-3",
-    "kind": "recipe",
-    "style": "cypress-low",
+    "kind": "tree",
+    "recipe": "cypress-low",
     "x": 39,
     "z": 47,
     "turn": 0
    },
    {
     "id": "tree-4",
-    "kind": "recipe",
-    "style": "cypress",
+    "kind": "tree",
+    "recipe": "cypress",
     "x": 47,
     "z": 21,
     "turn": 90
    },
    {
     "id": "tree-5",
-    "kind": "recipe",
-    "style": "cypress-low",
+    "kind": "tree",
+    "recipe": "cypress-low",
     "x": 21,
     "z": 47,
     "turn": 90
    },
    {
     "id": "tree-6",
-    "kind": "recipe",
-    "style": "cypress",
+    "kind": "tree",
+    "recipe": "cypress",
     "x": 63,
     "z": 6,
     "turn": 180
    },
    {
     "id": "tree-7",
-    "kind": "recipe",
-    "style": "cypress-low",
+    "kind": "tree",
+    "recipe": "cypress-low",
     "x": 63,
     "z": -7,
     "turn": 180
    },
    {
     "id": "roses-0",
-    "kind": "recipe",
-    "style": "roses",
+    "kind": "object",
+    "recipe": "roses",
     "x": 48,
     "z": 24,
     "turn": 90
    },
    {
     "id": "roses-1",
-    "kind": "recipe",
-    "style": "roses",
+    "kind": "object",
+    "recipe": "roses",
     "x": 24,
     "z": 48,
     "turn": 0
    },
    {
     "id": "apron-0",
-    "kind": "recipe",
-    "style": "tread-nave",
+    "kind": "object",
+    "recipe": "tread-nave",
     "x": 11,
     "z": -8,
     "height": {
@@ -33567,8 +33554,8 @@
    },
    {
     "id": "apron-1",
-    "kind": "recipe",
-    "style": "tread-nave",
+    "kind": "object",
+    "recipe": "tread-nave",
     "x": 13,
     "z": -8,
     "height": {
@@ -33577,8 +33564,8 @@
    },
    {
     "id": "apron-2",
-    "kind": "recipe",
-    "style": "tread-nave",
+    "kind": "object",
+    "recipe": "tread-nave",
     "x": 16,
     "z": -8,
     "height": {
@@ -33587,100 +33574,100 @@
    },
    {
     "id": "tomb-0",
-    "kind": "recipe",
-    "style": "tomb",
+    "kind": "object",
+    "recipe": "tomb",
     "x": 33,
     "z": 5
    },
    {
     "id": "tomb-1",
-    "kind": "recipe",
-    "style": "tomb",
+    "kind": "object",
+    "recipe": "tomb",
     "x": 49,
     "z": -7
    },
    {
     "id": "screen-0",
-    "kind": "recipe",
-    "style": "screen",
+    "kind": "object",
+    "recipe": "screen",
     "x": 48,
     "z": 6
    },
    {
     "id": "screen-1",
-    "kind": "recipe",
-    "style": "screen",
+    "kind": "object",
+    "recipe": "screen",
     "x": 34,
     "z": -6
    },
    {
     "id": "candle-0",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 50,
     "z": 19,
     "turn": 0
    },
    {
     "id": "candle-1",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 57,
     "z": 19,
     "turn": 0
    },
    {
     "id": "candle-2",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 19,
     "z": 50,
     "turn": 0
    },
    {
     "id": "candle-3",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 19,
     "z": 57,
     "turn": 0
    },
    {
     "id": "candle-4",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 45,
     "z": 6,
     "turn": 0
    },
    {
     "id": "candle-5",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 45,
     "z": -7,
     "turn": 0
    },
    {
     "id": "candle-6",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 31,
     "z": 6,
     "turn": 0
    },
    {
     "id": "candle-7",
-    "kind": "recipe",
-    "style": "candle",
+    "kind": "object",
+    "recipe": "candle",
     "x": 31,
     "z": -7,
     "turn": 0
    },
    {
     "id": "rose",
-    "kind": "recipe",
-    "style": "rose",
+    "kind": "object",
+    "recipe": "rose",
     "x": 0,
     "z": 0,
     "height": {
@@ -33691,7 +33678,7 @@
   ],
   "placement": [
    {
-    "id": "prop back from house",
+    "id": "piece back from house",
     "for": [
      "window",
      "vault",
@@ -33724,7 +33711,7 @@
     "masks": []
    },
    {
-    "id": "prop off object",
+    "id": "piece off object",
     "for": [
      "window",
      "vault",
@@ -33757,7 +33744,7 @@
     "masks": []
    },
    {
-    "id": "prop back from road",
+    "id": "piece back from road",
     "for": [
      "window",
      "vault",

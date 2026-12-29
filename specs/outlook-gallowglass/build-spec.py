@@ -156,7 +156,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 TREES = showcase.trees()
@@ -173,9 +173,9 @@ GREENS = [recipe("croft-west", -26, 38, "croft-long"), recipe("croft-east", 27, 
 WOODS = [recipe(f"tree-{n}", x, z, style, turn=90 * (n % 4)) for n, (style, x, z) in enumerate((
     ("tall-spruce-1", -46, 42), ("tall-spruce-3", 46, 43), ("birch-1", -29, 20), ("birch-1", 11, 27)))]
 props = [*CASTLE, *ROOMS, *GREENS, *WOODS, recipe("broch", 74, 0, height={"at": 26}, mirrors=False)]
-CLOSE = [thing["id"] for thing in props if thing["kind"] == "recipe"]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []},
-             {"id": "prop back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
+CLOSE = [thing["id"] for thing in props if thing["kind"] is None]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []},
+             {"id": "piece back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -219,7 +219,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "heath", "biome": {"kind": "solid", "id": 3}, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }

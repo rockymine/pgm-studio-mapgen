@@ -61,7 +61,7 @@ another height than in the world.
 | `modifiers` | the terraform stack, passed onto the layout's top-level `modifiers[]`: `[{"id": "west-hill", "op": "mound", "mask": {"areas": [{"type": "ellipse", "center_x": -40, "center_z": 8, "radius": 14, "radius_z": 10}]}, "rise": 9}]`. `op` is `mound` (Hill), `crater` (Hollow), `level` or `noise` (Roughness); the list runs in order over the built ground |
 | `themes` · `mapTheme` | the theme registry and the map default (the first key unless stated) |
 | `roomStyles` | `{"wool": …, "spawn": …}` — the two members `SketchRoomStyles` carries, each `{"style": …, "paint": …}`, a house form and its paint, and each of the two is stated or is `{"library": "<name>"}`, a row of the studio's library. A key neither of those names is answered `field not read` (`refinement.roomStyles.cage`) and the room stamps the built-in bedrock box. It was `cage` until 2026-09-07, so a spec document older than that states the old word and re-driving it stamps the box |
-| `dressing` | `{"styles": …, "paints": …, "props": [...]}`; a house prop's `style` and `paint` name library rows the same way, and a house in `styles` names one as `{"library": "<name>", "kind": "house", "shell": {…changes…}}`. A copied tree in `styles` is the recipe the studio's tree library answers for the showcase tree it is (`showcase.py`). A style in `styles` is a `PropStyle` and is discriminated — a tree is `{"kind": "tree", …}`, a **house is `{"kind": "house", "shell": <HouseStyle>}`**. A bare `HouseStyle` here is a 500 rather than a 400, because the parse throws before any gate reads it |
+| `dressing` | `{"recipes": …, "paints": …, "pieces": [...]}`; a house piece's `recipe` and `paint` name library rows the same way, and a house in `recipes` names one as `{"library": "<name>", "kind": "house", "shell": {…changes…}}`. A copied tree in `styles` is the recipe the studio's tree library answers for the showcase tree it is (`showcase.py`). A style in `styles` is a `PropStyle` and is discriminated — a tree is `{"kind": "tree", …}`, a **house is `{"kind": "house", "shell": <HouseStyle>}`**. A bare `HouseStyle` here is a 500 rather than a 400, because the parse throws before any gate reads it |
 | `authors` | `["Opus 5"]`, or `[{"name": …, "uuid": …, "role": …, "contribution": …}]`. PGM takes a person as an **account or a pseudonym**: a bare name writes `<author>Opus 5</author>`, a uuid writes `<author uuid="…"/>` with the name as a sibling comment, and a pseudonym may still carry a `contribution`. It also rides onto `intent.meta.authors`, because the observer platform's authors board reads that and a compiled intent leaves it empty — the map row's credit never reaches it |
 | `created` | `"2026-08-25"` — when the map was made, onto `intent.meta.created` and out as `<created>`. The studio derives every other identity field and cannot derive this one, so a refinement that states none builds a map with no date and the driver says so |
 | `controlPoints` · `scoreLimit` | a capture board's hills, onto `intent.controlPoints`, and the score the match ends at. Each point is `{name, anchor: {x, y, z}, size?, points?, captureTime?}` with the anchor in **blocks** — the pad is centred on it and cut into whatever ground the build solves there. **Each point is stated once and the layout's symmetry fans it**: a point at the centre stays one, and a point stated off it gains its images. `scoreLimit` defaults to 750 on a board whose points pay, which is the corpus's own answer |
@@ -109,7 +109,7 @@ short readings above, and writes the whole report to `out/reports/<slug>.txt`, w
 studio draws it again from any change.
 
 **The report opens on the three numbers a board is wrong or right by.** How much of the ground steps further
-than a player walks, how many props the document names and the world does not hold, and the greatest height difference on
+than a player walks, how many pieces the document names and the world does not hold, and the greatest height difference on
 any route from a spawn to a goal, with the route it is on. Each is the number its reading carries.
 
 **A reading is read on its own by its name or its route.** Every one opens with `== <name>   (<route>)`, so
@@ -124,7 +124,7 @@ asks for it alone, off the board as it stands now.
 | `slopes` | where the ground changes height: `.` walk, `:` climb 1 block, `#` climb 2 or more, and the `#` runs named as climb runs, largest first. A cliff reads as a line of `#`, a ramp as a band of `.` through it |
 | `reach` | the standing ground a player reaches on foot, with blocks (and how few) or not at all, and why |
 | `section along x at z N` · `section along z at x N` | the two cuts through the middle of the board as characters — `#` ground, `L` a storey over it, `~` liquid, `I`/`T` a tree, `H` a house, `M` a schematic, `S`/`!`/`W` a spawn, a goal, a wool — with a y axis and a ruler |
-| `transect <thing> along x` · `along z` | through every spawn, goal, house, fluid, boulder and thing, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the height difference from the station before, and what stands within two cells |
+| `transect <piece> along x` · `along z` | through every spawn, goal, house, fluid, boulder and other piece, with eight blocks of overshoot each side: at every station the ground, the storey stood on, the fluid line, the top and the height difference from the station before, and what stands within two cells |
 | `route spawn-N to <goal>` | each spawn's walk to each goal: the storey stood on at every place, every step that left a walk, and what stands within two blocks — the read for a thing thrown in the players' way |
 | `themes` | cells and share per theme, the materials each spends, and which themes share a seam over how many cells |
 | `placement tree` · `placement boulder` · `placement house` | every column that kind may stand on: a dot where it may, else a letter for the first rule that refuses it, with how many columns each rule takes. The lowest corner of a footprint is the column |
@@ -230,7 +230,7 @@ until the studio has deployed it.
 `python3 tools/feature-draw.py --count N [--seed S]` prints one brief per map. Each brief names, for every stage
 of the build record in build order, what that map uses: mode, teams and symmetry, size,
 land masses, shape style, height spread, standing shapes, places and their heights, one to four modifiers,
-rooms, enclosure, layers, structures, paint, carve, props, one to three extras and snow. Every
+rooms, enclosure, layers, structures, paint, carve, pieces, one to three extras and snow. Every
 option of a stage is dealt once across the wave before any is dealt twice. No option says where on the map it
 goes; the agent works that out.
 
@@ -249,7 +249,7 @@ its words.
 
 ```bash
 python3 tools/loop.py specs/<slug> [--slug <slug>] [--no-dressing]
-                      [--candidates <propId> x,z [x,z ...]]
+                      [--candidates <pieceId> x,z [x,z ...]]
                       [--profile x=<x>[,z=<z0>..<z1>[,step=<n>]]] [--profile z=<z>[,x=<x0>..<x1>]]
                       [--column x,z [x,z ...]]
 ```
@@ -260,20 +260,20 @@ This reads the spec exactly as `drive.py` does — the layout, with its refineme
 run of the source — and posts the result to `sketch/dressing`
 without storing anything.
 
-**What it answers.** The dressing preview gives what every prop did, printing each decline with its rule and
+**What it answers.** The dressing preview gives what every piece did, printing each decline with its rule and
 coordinates.
 
 **The map has to have been driven once**, because the dressing preview reads the stored intent for the
 spawn doors and the goal rings `kept clear ground` keeps clear. After that every placement question is a loop pass,
 and the drive is the last step rather than the first.
 
-`--candidates` asks whether **this** prop stands at a position. `POST …/sketch/placement?for=<id>` answers that for every
-column at once: it asks with the prop's own foot, height, turn and mirrored copies, and each letter names the rule.
-Try `--candidates` for the few places you pick from it: the named prop is duplicated at every position given, as
+`--candidates` asks whether **this** piece stands at a position. `POST …/sketch/placement?for=<id>` answers that for every
+column at once: it asks with the piece's own foot, height, turn and mirrored copies, and each letter names the rule.
+Try `--candidates` for the few places you pick from it: the named piece is duplicated at every position given, as
 `cand-1`, `cand-2`, …, and one pass answers which stand and which are declined, with the rule and the coordinates.
 Eight candidates cost one pass.
 
-A few rules that count over the whole thing are not asked by the question; it names them
+A few rules that count over the whole piece are not asked by the question; it names them
 under the letters.
 
 `--profile` and `--column` post `sketch/columns`, the one heavy read here (it builds the board), and print the
@@ -292,7 +292,7 @@ they were written to produce.
 |---|---|
 | `anvil.py` | the reader the other four import — `World(regionDir)` with `get`, `blocks`, `columns`, `voxels`, `bounds`, `biome` — and, run on its own, a census of a world. Numeric ids, 1.8 Anvil, nothing installed |
 | `world-diff.py` | two worlds of one board against each other, keyed by the first's `provenance.json`: how many columns kept their surface, what each block became by pass and depth, every added and removed thing with its box, the bed under the water, the plants, the biomes, and how much of each material shows on a face. `--json` writes it all for a lift or a review |
-| `lift.py` | a box cut out of a world into `models/<name>.json`, rows of `[x, y, z, id, data]`, which a spec's `build.py` turns into a thing through `sculpt/layers.py`. `--against` keeps only what the other world lacks, `--ground-below` drops the terrain a footing stands in, `--cost` prints what it costs in layers and shapes, `--plan` prints the box as a plan of top blocks |
+| `lift.py` | a box cut out of a world into `models/<name>.json`, rows of `[x, y, z, id, data]`, which a spec's `build.py` turns into a piece through `sculpt/layers.py`. `--against` keeps only what the other world lacks, `--ground-below` drops the terrain a footing stands in, `--cost` prints what it costs in layers and shapes, `--plan` prints the box as a plan of top blocks |
 | `trees.py` | `catalogue` every tree standing in a world; `match` planted trees back to their originals on leaf shape under the eight symmetries of the square; `verify` that a built world planted showcase trees block for block, against the studio's tree library, and every leaf no-decay |
 | `showcase.py` | the showcase's copied trees by name, asked of the studio being driven: `showcase.trees()["tall-spruce-4"]["style"]` is the recipe and `["foot"]` where it stands in `corpus/tree-showcase`. The studio's seed folder holds the one cut and refuses an edit to a seeded row, so this repository keeps no copy |
 | `probe.py` | whether the ground varies down a column or each column is one material — the run lengths of one stone through the body, the earth's uniformity, a face as characters, and the floating columns bucketed by what stands at their top |
@@ -326,12 +326,12 @@ about a minute. They take a world's `region/` directory, which is what `maps/<mo
 
 ## `sculpt/` and `render/` — structures built out of the layer system
 
-`sculpt/` writes sketch documents that hold things which are not terrain, and `render/` takes their picture.
+`sculpt/` writes sketch documents that hold pieces which are not terrain, and `render/` takes their picture.
 The account of what they are for and what they found is
-the `made-things` skill.
+the `objects` skill.
 
 **Two of these files are the method and the rest are boards that were built once.** `solid.py` and
-`layers.py` are what any made thing goes through, whatever it is: a vocabulary of solids, and the compiler
+`layers.py` are what any made piece goes through, whatever it is: a vocabulary of solids, and the compiler
 that turns a model into layers by run index. They are reused by `specs/*/build.py`,
 and they are the half worth reaching for.
 
@@ -339,7 +339,7 @@ and they are the half worth reaching for.
 "what can the sketch's own shapes say", and what it says is a dozen building-shaped forms — a roundhouse, a
 gatehouse, a colonnade — which are the shapes that exercise happened to reach for rather than a vocabulary
 anything should be built out of. Read it for the moves inside it (a merlon stated from the wall's own floor,
-an annulus as one polygon) and write the thing wanted; do not stamp a drum tower because there is a
+an annulus as one polygon) and write what is wanted; do not stamp a drum tower because there is a
 `drum_tower`.
 
 | File | Is |

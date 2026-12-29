@@ -1,19 +1,19 @@
 """The fast loop: a spec through the previews, in seconds, without a drive.
 
     python3 tools/loop.py specs/<slug> [--slug <slug>] [--no-dressing]
-                          [--candidates <propId> x,z [x,z ...]]
+                          [--candidates <pieceId> x,z [x,z ...]]
                           [--profile x=<x>[,z=<z0>..<z1>[,<step>]]] [--profile z=<z>[,x=<x0>..<x1>[,<step>]]]
                           [--column x,z [x,z ...]]
 
 A drive stores, exports and pictures the board; a placement question is answered by a preview that takes
 two seconds and stores nothing. This reads the spec the way `drive.py` does — a layout and an intent, with the
 refinement the studio applies in a dry run of `PUT /map/{slug}/source` that stores nothing —
-and posts the result to `sketch/dressing` (what every prop did, and every decline with its rule and coordinates). Nothing is
+and posts the result to `sketch/dressing` (what every piece did, and every decline with its rule and coordinates). Nothing is
 stored. The map has to have been driven once before, because the dressing preview reads the stored intent
 for the spawn doors and the goal rings `DR-KEEP` keeps clear.
 
-`--candidates` asks whether **this** prop stands at a position. `sketch/placement?for=<propId>` marks every column the
-prop may stand on, with its own foot and turn; name the places picked from it here: the prop is duplicated at every
+`--candidates` asks whether **this** piece stands at a position. `sketch/placement?for=<pieceId>` marks every column the
+piece may stand on, with its own foot and turn; name the places picked from it here: the piece is duplicated at every
 position given, as `cand-1`, `cand-2`, …, and one dressing pass says which stand and which are declined,
 with the rule and the coordinates. Eight candidates cost one pass. `--profile` and `--column` post `sketch/columns`, which
 builds the board and is the one heavy read here, and print the ground's surface along a line or the whole
@@ -101,25 +101,25 @@ def main():
 
     candidates = values_after("--candidates")
     if candidates:
-        prop_id, positions = candidates[0], candidates[1:]
-        props = layout.setdefault("dressing", {}).setdefault("props", [])
-        original = next((p for p in props if p["id"] == prop_id), None)
+        piece_id, positions = candidates[0], candidates[1:]
+        pieces = layout.setdefault("dressing", {}).setdefault("pieces", [])
+        original = next((p for p in pieces if p["id"] == piece_id), None)
         if original is None:
-            raise SystemExit(f"--candidates: no prop '{prop_id}' in the dressing")
-        props[:] = [p for p in props if p["id"] != prop_id]
+            raise SystemExit(f"--candidates: no piece '{piece_id}' in the dressing")
+        pieces[:] = [p for p in pieces if p["id"] != piece_id]
         for n, position in enumerate(positions, 1):
             x, z = (int(v) for v in position.split(","))
             candidate = dict(original)
             candidate.update({"id": f"cand-{n}", "x": x, "z": z})
-            props.append(candidate)
-        print(f"== candidates for '{prop_id}': {len(positions)} positions in one pass")
+            pieces.append(candidate)
+        print(f"== candidates for '{piece_id}': {len(positions)} positions in one pass")
 
     if "--no-dressing" not in sys.argv or candidates:
         print("== dressing")
         _, dressed = drive.call("POST", f"/map/{slug}/sketch/dressing", layout, fatal=False)
-        # `drive.call` has printed each of them; a decline is one prop that is not in the world.
+        # `drive.call` has printed each of them; a decline is one piece that is not in the world.
         declined = [found for found in dressed.get("warnings") or [] if found.get("severity") == "decline"]
-        placed = {p.get("id") for p in dressed.get("props") or []}
+        placed = {p.get("id") for p in dressed.get("pieces") or []}
         print(f"   placed {len(placed)}, declined {len(declined)}")
         if candidates:
             standing = [pos for n, pos in enumerate(candidates[1:], 1) if f"cand-{n}" in placed]

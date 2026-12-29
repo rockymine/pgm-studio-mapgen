@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "fish",
    "name": "Fish",
@@ -20326,7 +20326,7 @@
    "id": "fish-0",
    "name": "fish- run 0",
    "base_y": 0,
-   "thing": "fish",
+   "piece": "fish",
    "layout": {
     "shapes": [
      {
@@ -25462,7 +25462,7 @@
    "id": "fish-1",
    "name": "fish- run 1",
    "base_y": 0,
-   "thing": "fish",
+   "piece": "fish",
    "layout": {
     "shapes": [
      {
@@ -27351,7 +27351,7 @@
    "id": "fish-2",
    "name": "fish- run 2",
    "base_y": 0,
-   "thing": "fish",
+   "piece": "fish",
    "layout": {
     "shapes": [
      {
@@ -28390,7 +28390,7 @@
    "id": "fish-3",
    "name": "fish- run 3",
    "base_y": 0,
-   "thing": "fish",
+   "piece": "fish",
    "layout": {
     "shapes": [
      {
@@ -28613,7 +28613,7 @@
    "id": "fish-4",
    "name": "fish- run 4",
    "base_y": 0,
-   "thing": "fish",
+   "piece": "fish",
    "layout": {
     "shapes": [
      {
@@ -28700,7 +28700,7 @@
    "id": "whale-0",
    "name": "whale- run 0",
    "base_y": 0,
-   "thing": "whale",
+   "piece": "whale",
    "layout": {
     "shapes": [
      {
@@ -33547,7 +33547,7 @@
    "id": "whale-1",
    "name": "whale- run 1",
    "base_y": 0,
-   "thing": "whale",
+   "piece": "whale",
    "layout": {
     "shapes": [
      {
@@ -35351,7 +35351,7 @@
    "id": "whale-2",
    "name": "whale- run 2",
    "base_y": 0,
-   "thing": "whale",
+   "piece": "whale",
    "layout": {
     "shapes": [
      {
@@ -36951,7 +36951,7 @@
    "id": "whale-3",
    "name": "whale- run 3",
    "base_y": 0,
-   "thing": "whale",
+   "piece": "whale",
    "layout": {
     "shapes": [
      {
@@ -37021,7 +37021,7 @@
    "id": "manta-0",
    "name": "manta- run 0",
    "base_y": 0,
-   "thing": "manta",
+   "piece": "manta",
    "layout": {
     "shapes": [
      {
@@ -38434,7 +38434,7 @@
    "id": "manta-1",
    "name": "manta- run 1",
    "base_y": 0,
-   "thing": "manta",
+   "piece": "manta",
    "layout": {
     "shapes": [
      {
@@ -39133,7 +39133,7 @@
    "id": "shark-0",
    "name": "shark- run 0",
    "base_y": 0,
-   "thing": "shark",
+   "piece": "shark",
    "layout": {
     "shapes": [
      {
@@ -39934,7 +39934,7 @@
    "id": "shark-1",
    "name": "shark- run 1",
    "base_y": 0,
-   "thing": "shark",
+   "piece": "shark",
    "layout": {
     "shapes": [
      {
@@ -40531,7 +40531,7 @@
    "id": "shark-2",
    "name": "shark- run 2",
    "base_y": 0,
-   "thing": "shark",
+   "piece": "shark",
    "layout": {
     "shapes": [
      {
@@ -40635,7 +40635,7 @@
    "id": "squid-0",
    "name": "squid- run 0",
    "base_y": 0,
-   "thing": "squid",
+   "piece": "squid",
    "layout": {
     "shapes": [
      {
@@ -44309,7 +44309,7 @@
    "id": "squid-1",
    "name": "squid- run 1",
    "base_y": 0,
-   "thing": "squid",
+   "piece": "squid",
    "layout": {
     "shapes": [
      {
@@ -45909,7 +45909,7 @@
    "id": "squid-2",
    "name": "squid- run 2",
    "base_y": 0,
-   "thing": "squid",
+   "piece": "squid",
    "layout": {
     "shapes": [
      {
@@ -46642,7 +46642,7 @@
    "id": "squid-3",
    "name": "squid- run 3",
    "base_y": 0,
-   "thing": "squid",
+   "piece": "squid",
    "layout": {
     "shapes": [
      {
@@ -46695,7 +46695,7 @@
    "id": "jelly-0",
    "name": "jelly- run 0",
    "base_y": 0,
-   "thing": "jelly",
+   "piece": "jelly",
    "layout": {
     "shapes": [
      {
@@ -52630,7 +52630,7 @@
    "id": "jelly-1",
    "name": "jelly- run 1",
    "base_y": 0,
-   "thing": "jelly",
+   "piece": "jelly",
    "layout": {
     "shapes": [
      {
@@ -54672,7 +54672,7 @@
    "id": "jelly-2",
    "name": "jelly- run 2",
    "base_y": 0,
-   "thing": "jelly",
+   "piece": "jelly",
    "layout": {
     "shapes": [
      {
@@ -55303,7 +55303,7 @@
    "id": "jelly-3",
    "name": "jelly- run 3",
    "base_y": 0,
-   "thing": "jelly",
+   "piece": "jelly",
    "layout": {
     "shapes": [
      {
@@ -55441,7 +55441,7 @@
    "id": "jelly-4",
    "name": "jelly- run 4",
    "base_y": 0,
-   "thing": "jelly",
+   "piece": "jelly",
    "layout": {
     "shapes": [
      {
@@ -55477,7 +55477,7 @@
    "id": "turtle-0",
    "name": "turtle- run 0",
    "base_y": 0,
-   "thing": "turtle",
+   "piece": "turtle",
    "layout": {
     "shapes": [
      {
@@ -56567,7 +56567,7 @@
    "id": "turtle-1",
    "name": "turtle- run 1",
    "base_y": 0,
-   "thing": "turtle",
+   "piece": "turtle",
    "layout": {
     "shapes": [
      {

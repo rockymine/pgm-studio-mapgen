@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "sun",
    "name": "Sun",
@@ -26991,7 +26991,7 @@
    "id": "sun",
    "name": "Sun",
    "base_y": 0,
-   "thing": "sun",
+   "piece": "sun",
    "layout": {
     "shapes": [
      {
@@ -27375,7 +27375,7 @@
    "id": "stair-bodies",
    "name": "Stair bodies",
    "base_y": 0,
-   "thing": "stairs",
+   "piece": "stairs",
    "layout": {
     "shapes": [
      {
@@ -28346,7 +28346,7 @@
    "id": "stair-treads",
    "name": "Stair treads",
    "base_y": 0,
-   "thing": "stairs",
+   "piece": "stairs",
    "layout": {
     "shapes": [
      {
@@ -28705,7 +28705,7 @@
    "id": "colours",
    "name": "Colours",
    "base_y": 0,
-   "thing": "colours",
+   "piece": "colours",
    "layout": {
     "shapes": [
      {

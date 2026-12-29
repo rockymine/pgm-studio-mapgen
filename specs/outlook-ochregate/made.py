@@ -11,6 +11,22 @@ PLASTER = (155, 0)                                                              
 LYING_X, LYING_Z = (162, 5), (162, 9)
 
 
+class Recipe(dict):
+    """A recipe of blocks, and the kind of the piece built from it."""
+
+    def __init__(self, piece, parts):
+        super().__init__(kind="blocks", parts=parts)
+        self.piece = piece
+
+
+def kinds(pieces, recipes):
+    """Each piece built of blocks, given the kind of its recipe; a copied tree is a tree."""
+    for piece in pieces:
+        if piece["kind"] is None:
+            piece["kind"] = getattr(recipes[piece["recipe"]], "piece", "tree")
+    return pieces
+
+
 def recipe(label, **parts):
     """A recipe whose later parts win a place an earlier one also states."""
     seen, rows = set(), []
@@ -21,7 +37,7 @@ def recipe(label, **parts):
                 kept[x, y, z] = block
         seen |= set(kept)
         rows.append({"name": name, "blocks": [[x, y, z, *block] for (x, y, z), block in sorted(kept.items())]})
-    return {"kind": "recipe", "label": label, "parts": [part for part in reversed(rows) if part["blocks"]]}
+    return Recipe(label, [part for part in reversed(rows) if part["blocks"]])
 
 
 def stone_bridge(half=9, rise=3, wide=2):

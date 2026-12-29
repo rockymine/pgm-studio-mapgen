@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
 import made  # noqa: E402
-from sculpt.layers import compile_layers, things_of  # noqa: E402
+from sculpt.layers import compile_layers, pieces_of  # noqa: E402
 from theme_rules import theme_rules  # noqa: E402
 
 LEVEL, FRONT, MIDDLE = 20, 17, 15                                                         # top courses
@@ -145,7 +145,7 @@ shapes = [{"id": "land", "type": "polygon", "operation": "add", "floor": 0, "the
 def standing(name, at, course):
     """A recipe of `made` as layers of one thing, which may stand at a goal."""
     blocks = {(x + at[0], y + course, z + at[1]): (ident, data) for part in made.ALL[name]["parts"] for x, y, z, ident, data in part["blocks"]}
-    layers = compile_layers(blocks, name, name, thing=name)
+    layers = compile_layers(blocks, name, name, piece=name)
     for layer in layers:
         for shape in layer["layout"]["shapes"]:
             shape["material"] = dict(zip(("kind", "id", "data"), ("solid", *shape.pop("theme"))))
@@ -153,7 +153,7 @@ def standing(name, at, course):
 
 
 built = standing("platform", PEAK, LEDGE) + standing("rig", BORE, BORE_DECK)
-layout = {"things": things_of(built), "layers": [
+layout = {"pieces": pieces_of(built), "layers": [
     {"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}, *built]}
 
 
@@ -251,7 +251,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def row(name, style, places, **rest):
@@ -273,7 +273,7 @@ CAVES = [recipe("cave-vent", 24, 78, "vent-stub", height={"at": 9}), *[recipe(f"
 LAVAS = [lava("lake", LAKE, oval(px, pz, 12)), lava("well", WELL, oval(*BORE, 9)), *[lava(f"spout-lava-{n}", (LEVEL if b > 40 else round(flat_ground(a, b))) + 1, oval(a, b, r + 1)) for n, (a, b, r) in enumerate(SPOUTS)]]
 props = [*PLANT, *WILD, *MID, *CAVES, *LAVAS, recipe("lookout", 80, 0, height={"at": 40}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*PLANT, *WILD, *MID, *CAVES) if thing["id"] != "control"]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -293,7 +293,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "ash", "biome": {"kind": "solid", "id": 2}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": made.ALL, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": made.ALL, "pieces": made.kinds(props, made.ALL), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

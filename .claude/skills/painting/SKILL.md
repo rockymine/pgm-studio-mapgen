@@ -27,7 +27,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A patch of different ground is a drawn shape with its own theme**, never noise over the whole board.
 - **A landscape board is one theme, a modifier stack and a few patches.**
 - **A rim belongs on made edges** (a coast, a platform lip, a retaining wall's top), never on terraformed relief.
-  A `rim` rule on ground the modifiers shaped draws contour lines; use it on square, flat things only.
+  A `rim` rule on ground the modifiers shaped draws contour lines; use it on square, flat pieces only.
 - **A checker marks one kind of place**, such as the team decks. Spread over every floor it reads as chance. An abstract floor is
   cut into rectangles, each in square rings from its edge: a border, a line, a field.
 - **One way, one material.** A paved shape under a painted path shows scraps of its paving beside the path.
@@ -105,7 +105,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `"side": "above"` in its place is the bed alone.
 - **A path on a cave's floor is an outline and a mask**: a `polyline` along the tunnel, and `blocks` `of` the cave with
   `"side": "above"`.
-- **`"label": "path"` makes the ground a path**, and a placement line keeps trees and things off a plaza (skill `paths`).
+- **`"label": "path"` makes the ground a path**, and a placement line keeps trees and other pieces off a plaza (skill `paths`).
 - `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
   worn path leaves it out.
 - **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:
@@ -132,7 +132,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   `slope` and no `depth`.
 - **A block of a house keeps its kind.** Stairs and slabs are cut from the material. A pane takes only a pane, a fence a
   fence and a door a door, so windows and rails get a rule of their own. A log lies as the one it replaces.
-- **A house's own paint** is a list of the same rules with `of` left out: `paint` beside `style` on a house prop and in
+- **A house's own paint** is a list of the same rules with `of` left out: `paint` beside `recipe` on a house piece and in
   `roomStyles`. Rules of the map lie over it. A `height` there counts courses up from the floor, which is 0:
   `"masks": [{"kind": "blocks", "parts": ["wall"]}, {"kind": "height", "from": 1, "to": 2}]` is the lowest two courses.
 
@@ -159,5 +159,5 @@ Look up a limit with `GET /rules?rule=<name>`.
 ## Watch for
 
 A theme on no ground raises nothing: read the census. **Ground two teams share takes the colour of the nearest spawn** under
-a `teamTint`, and a column as near to both stays neutral. A shape on a layer that names a `thing` wears the colour of the side
+a `teamTint`, and a column as near to both stays neutral. A shape on a layer that names a `piece` wears the colour of the side
 that drew it.

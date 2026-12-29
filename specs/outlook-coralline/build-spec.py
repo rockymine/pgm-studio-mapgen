@@ -137,7 +137,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 REACH = {"staghorn": 4, "brain": 4, "table": 5, "tubes": 3, "fan": 5, "weed": 4, "sponge": 3, "clam": 5}
@@ -236,7 +236,7 @@ KINDS = {f"w-{name}": solid(35, data) for name, data in DYE.items()} | {
 
 def flying(name, voxels, mirrors=True):
     """A model of blocks as layers of one drawn object, each shape in the material its block names."""
-    out = sculpt.compile_layers(voxels, prefix=f"{name}-", layer_prefix=f"{name}-", mirrors=mirrors, thing=name)
+    out = sculpt.compile_layers(voxels, prefix=f"{name}-", layer_prefix=f"{name}-", mirrors=mirrors, piece=name)
     for held in out:
         for shape in held["layout"]["shapes"]:
             shape["material"] = KINDS[shape.pop("theme")]
@@ -248,7 +248,7 @@ swimmers = []
 for name, models in SWIM.items():
     swimmers += flying(name, {at: block for model in models for at, block in model.items()})
 swimmers += flying("turtle", made.posed(made.turtle, (0, 58, 0), 0, 17), False)
-layout = {"things": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in (*SWIM, "turtle")], "layers": [
+layout = {"pieces": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in (*SWIM, "turtle")], "layers": [
     {"id": "bed", "name": "Bed", "base_y": 0, "layout": {"shapes": bed, "groups": [{"id": "bed-all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in bed]}]}}, *swimmers]}
 
 
@@ -271,7 +271,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "bed", "biome": {"kind": "solid", "id": 21}, "modifiers": [], "paint": paint,
-    "dressing": {"styles": dict(made.ALL), "props": props, "placement": [{"id": rule, "for": [prop["id"] for prop in props], "masks": []} for rule in ("prop off drawn object", "prop off object")]}, "roomStyles": {"spawn": None, "wool": None}, "authors": ["Claude"], "created": "2026-12-27",
+    "dressing": {"recipes": dict(made.ALL), "pieces": made.kinds(props, dict(made.ALL)), "placement": [{"id": rule, "for": [prop["id"] for prop in props], "masks": []} for rule in ("piece off drawn object", "piece off object")]}, "roomStyles": {"spawn": None, "wool": None}, "authors": ["Claude"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:

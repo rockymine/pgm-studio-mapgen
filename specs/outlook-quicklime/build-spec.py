@@ -171,7 +171,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def row(name, style, places, **rest):
@@ -192,7 +192,7 @@ MID = [recipe("mid-crystal", -2, 5, "crystal-low"), recipe("far-crystal", -2, 35
 props = [*BRIDGE, *STEPS, *WORKS, *CRYSTALS, *MID, {"kind": "fluid", "id": "fire", "shape": "basin", "level": FIRE, "fluid": "lava", "outline": {"type": "rectangle", "min_x": -60, "max_x": -32, "min_z": -38, "max_z": 40}},
          recipe("drift", 0, 78, height={"at": 40}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*STEPS, *WORKS, *CRYSTALS, *MID) if thing["id"] != "burners"]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
 styles = {**made.ALL, "stone": made.recipe("object", rock={(x, y, z): made.SOOT if (x + z + y) % 3 else made.COAL for x in (0, 1) for z in (0, 1) for y in range(5)})}
 
 
@@ -211,7 +211,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "gypsum", "biome": {"kind": "solid", "id": 2}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

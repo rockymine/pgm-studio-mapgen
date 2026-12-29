@@ -41,5 +41,5 @@ description: What a board-building run delivers: folders, review, report and cla
   point of stairs, and the background from a spawn. Then walk it (`pgm-board`, *Walk the map*).
 - Every open note on a board has a reply before it is done.
 
-**A map is done when every complaint about a thing is answered**: it is mended, or a placement line lets it be because the
-thing is meant to float, or the report names it with its reason.
+**A map is done when every complaint about a piece is answered**: it is mended, or a placement line lets it be because the
+piece is meant to float, or the report names it with its reason.

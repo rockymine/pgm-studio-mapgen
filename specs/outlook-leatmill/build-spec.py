@@ -192,7 +192,7 @@ def bridge():
         for x in (-3, 3):
             body += [[x, y, z, *BRICK] for y in range(0 if abs(z) < 3 else 1, up + 1)]
             body.append([x, up + 1, z, *(POST if z in (-3, 0, 3) else RAIL)])
-    return {"kind": "recipe", "label": "object", "parts": [{"name": "door", "blocks": ends}, {"name": "deck", "blocks": body}]}
+    return made.Recipe("object", [{"name": "door", "blocks": ends}, {"name": "deck", "blocks": body}])
 
 
 styles = {
@@ -202,18 +202,18 @@ styles = {
     "oak": TREES["oak-3"]["style"], "wide-oak": TREES["oak-1"]["style"], "gate": TREES["tiny-oak-2"]["style"],
 }
 props = [
-    {"id": "islet", "kind": "recipe", "style": "islet", "x": 62, "z": 0, "height": {"at": 30}, "mirrors": False},                # where those who watch stand
+    {"id": "islet", "kind": None, "recipe": "islet", "x": 62, "z": 0, "height": {"at": 30}, "mirrors": False},                # where those who watch stand
     {"id": "leat", "kind": "fluid", "fluid": "water", "shape": "channel", "depth": 2, "level": GROUND - 2, "outline": line(LEAT, 2)},
     {"id": "pond", "kind": "fluid", "fluid": "water", "shape": "pool", "depth": 3, "level": GROUND - 2, "shallows": 3, "outline": POND},
-    {"id": "bridge", "kind": "recipe", "style": "bridge", "x": BRIDGE_X, "z": LEAT_Z, "height": {"at": GROUND - 1}},
-    *[{"id": name, "kind": "house", "style": "house", "paint": "house", "front": front, "wings": [{"corners": [list(c) for c in house]}]}
+    {"id": "bridge", "kind": None, "recipe": "bridge", "x": BRIDGE_X, "z": LEAT_Z, "height": {"at": GROUND - 1}},
+    *[{"id": name, "kind": "house", "recipe": "house", "paint": "house", "front": front, "wings": [{"corners": [list(c) for c in house]}]}
       for name, (house, front) in HOUSES.items()],
 ]
 for number, pair in enumerate(along(ROAD, 20, 9, start=60)):
     for side, (x, z) in zip("lr", pair):
-        props.append({"id": f"gate-{number}{side}", "kind": "recipe", "style": "gate", "x": round(x), "z": round(z), "turn": 0 if side == "l" else 90})
+        props.append({"id": f"gate-{number}{side}", "kind": None, "recipe": "gate", "x": round(x), "z": round(z), "turn": 0 if side == "l" else 90})
 for number, (x, z) in enumerate(((-33, -76), (34, -78), (37, -34), (-33, -28), (18, -84))):
-    props.append({"id": f"oak-{number}", "kind": "recipe", "style": ("oak", "wide-oak")[number % 2], "x": x, "z": z, "turn": 90 * (number // 2)})
+    props.append({"id": f"oak-{number}", "kind": None, "recipe": ("oak", "wide-oak")[number % 2], "x": x, "z": z, "turn": 90 * (number // 2)})
 ASKED.append("over the outline of another thing")
 
 
@@ -249,7 +249,7 @@ placement = [{"id": "courts stay open", "for": ["tree", "boulder", "object", "ch
               "masks": [{"kind": "blocks", "of": f"court-{side.lower()}", "not": True} for side in MONUMENTS]}]
 refinement = {
     "themes": {"meadow": MEADOW}, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1},
-    "modifiers": modifiers, "paint": paint, "dressing": {"styles": styles, "paints": {"house": {"library": "brick-roofed-spruce-house"}}, "props": props, "placement": placement},
+    "modifiers": modifiers, "paint": paint, "dressing": {"recipes": styles, "paints": {"house": {"library": "brick-roofed-spruce-house"}}, "pieces": made.kinds(props, styles), "placement": placement},
     "roomStyles": {"spawn": {"style": {"library": "brick-roofed-spruce-house"}, "paint": {"library": "brick-roofed-spruce-house"}}, "wool": None},
     "authors": ["Claude"], "created": "2026-12-26",
 }

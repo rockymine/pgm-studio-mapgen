@@ -35,14 +35,14 @@ section before building a world.
 
 ## State it
 
-- A `house` prop: `wings` (one or more; see below), `front` (the side with the door: `north`, `south`, `west`, `east`), `style`
-  and `paint`. Both are a key or a library name. The form stands in `dressing.styles` as `{"kind": "house", "shell": …}`, the
+- A `house` piece: `wings` (one or more; see below), `front` (the side with the door: `north`, `south`, `west`, `east`), `recipe`
+  and `paint`. Both are a key or a library name. The form stands in `dressing.recipes` as `{"kind": "house", "shell": …}`, the
   paint in `dressing.paints` as a bare list of rules.
 - `roomStyles` takes `{"wool": {"style": …, "paint": […]}}`.
 - **A house without a paint is plain oak.** `storeys` lists the rooms from the ground up, one at least.
 - **A paint names parts and heights, not storeys.** `parts: ["wall"]` is every wall, and a `height` mask keeps it to some
   courses, counted from the floor of the house. The courses of a stilt storey are its stilts.
-- **The same form in several paints makes a street.** Several houses name one `style` and a `paint` each.
+- **The same form in several paints makes a street.** Several houses name one `recipe` and a `paint` each.
 - **A house needs no level ground made for it.** Its floor is the lowest ground under its walls, and it digs out what stands
   higher. Over 3 blocks of digging is a complaint (`site dug`), so run a house along the slope, not up it.
 - **The door goes on the downhill side.** A door facing uphill opens into the bank, and `house entered` complains.
@@ -55,7 +55,7 @@ section before building a world.
 ## A second wing
 
 ```json
-{"kind": "house", "id": "hall", "x": 0, "z": 0, "front": "south", "style": "cottage", "paint": "clay",
+{"kind": "house", "id": "hall", "x": 0, "z": 0, "front": "south", "recipe": "cottage", "paint": "clay",
  "wings": [{"corners": [[0, 0], [11, 6]]},
            {"corners": [[7, 7], [11, 12]]}]}
 ```
@@ -63,8 +63,8 @@ section before building a world.
 A hall 12 by 7 with a side wing 5 by 6, an L. The second wing starts on the row after the first one ends, and its
 whole side lies against it.
 
-`POST /preview` with the prop in `dressing.props`, and what it names in
-`dressing.styles` and `dressing.paints`, draws it from every side. With `?format=text` it lists the complaints: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
+`POST /preview` with the piece in `dressing.pieces`, and what it names in
+`dressing.recipes` and `dressing.paints`, draws it from every side. With `?format=text` it lists the complaints: `wings share no block` for an overlap, `wings share a whole side` for a side that hangs past.
 A gap between the wings raises no complaint, so check that they touch.
 
 ## Material rulings

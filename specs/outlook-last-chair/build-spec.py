@@ -225,7 +225,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 HOUSES = [recipe(name, x, z, style, turn=turn, height={"at": course + 1}) for name, style, x, z, turn, course, _, _ in SEATS]
@@ -258,11 +258,11 @@ def woods():
 
 
 FOREST = [recipe(f"tree-{n}", x, z, kind, turn=90 * (n % 4)) for n, (x, z, kind) in enumerate(woods()) if n not in (8, 21, 23)]
-ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "style": "rock", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((-37, 6), (35, 10), (13, -4), (-22, 8), (6, 33), (9, 50)))]
+ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": "rock", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((-37, 6), (35, 10), (13, -4), (-22, 8), (6, 33), (9, 50)))]
 props = [*WORKS, *HOUSES, recipe("hotel", 0, 108, room="spawn-red"), *LAKE_THINGS, *GOODS, *LAMPS, *DEEP, *FOREST, *ROCKS, recipe("refuge", 80, 0, height={"at": 44}, mirrors=False)]
 CLOSE = [thing["id"] for thing in (*HOUSES, *GOODS, *LAMPS, *WORKS, *LAKE_THINGS[1:], *DEEP)]
-placement = [{"id": "prop back from house", "for": CLOSE, "masks": []}, {"id": "prop off object", "for": CLOSE, "masks": []},
-             {"id": "prop back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
+placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}, {"id": "piece off object", "for": CLOSE, "masks": []},
+             {"id": "piece back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -279,7 +279,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "snow", "biome": {"kind": "solid", "id": 5}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

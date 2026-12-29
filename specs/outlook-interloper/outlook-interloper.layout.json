@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "colours",
    "name": "Colours",
@@ -12201,7 +12201,7 @@
    "id": "colours",
    "name": "Colours",
    "base_y": 0,
-   "thing": "colours",
+   "piece": "colours",
    "layout": {
     "shapes": [
      {

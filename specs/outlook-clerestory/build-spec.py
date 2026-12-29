@@ -110,7 +110,7 @@ paint = [
 # ---------------------------------------------------------------- what stands on it
 
 def recipe(name, x, z, style=None, **rest):
-    return {"id": name, "kind": "recipe", "style": style or name, "x": x, "z": z, **rest}
+    return {"id": name, "kind": None, "recipe": style or name, "x": x, "z": z, **rest}
 
 
 def row(name, style, places, **rest):
@@ -127,7 +127,7 @@ NAVE = [recipe("tomb-0", 33, 5, "tomb"), recipe("tomb-1", 49, -7, "tomb"), recip
 LAMPS = row("candle", "candle", ((50, 19), (57, 19), (19, 50), (19, 57), (45, 6), (45, -7), (31, 6), (31, -7)))
 props = [*BUILT, *GARDEN, *NAVE, *LAMPS, recipe("rose", 0, 0, height={"at": 46}, mirrors=False)]
 CLOSE = [thing["id"] for thing in props if thing["id"] not in ("chapel", "choir-chapel", "rose")]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("prop back from house", "prop off object", "prop back from road")]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -157,7 +157,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "garth", "biome": {"kind": "solid", "id": 1}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"styles": styles, "props": props, "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Claude"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

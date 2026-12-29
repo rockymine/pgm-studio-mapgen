@@ -1,5 +1,5 @@
 {
- "things": [
+ "pieces": [
   {
    "id": "platform",
    "kind": "object"
@@ -5464,7 +5464,7 @@
    "id": "platform0",
    "name": "platform run 0",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -7049,7 +7049,7 @@
    "id": "platform1",
    "name": "platform run 1",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -7806,7 +7806,7 @@
    "id": "platform2",
    "name": "platform run 2",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8005,7 +8005,7 @@
    "id": "platform3",
    "name": "platform run 3",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8168,7 +8168,7 @@
    "id": "platform4",
    "name": "platform run 4",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8259,7 +8259,7 @@
    "id": "platform5",
    "name": "platform run 5",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8350,7 +8350,7 @@
    "id": "platform6",
    "name": "platform run 6",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8441,7 +8441,7 @@
    "id": "platform7",
    "name": "platform run 7",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8532,7 +8532,7 @@
    "id": "platform8",
    "name": "platform run 8",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8623,7 +8623,7 @@
    "id": "platform9",
    "name": "platform run 9",
    "base_y": 0,
-   "thing": "platform",
+   "piece": "platform",
    "layout": {
     "shapes": [
      {
@@ -8714,7 +8714,7 @@
    "id": "rig0",
    "name": "rig run 0",
    "base_y": 0,
-   "thing": "rig",
+   "piece": "rig",
    "layout": {
     "shapes": [
      {
@@ -9219,7 +9219,7 @@
    "id": "rig1",
    "name": "rig run 1",
    "base_y": 0,
-   "thing": "rig",
+   "piece": "rig",
    "layout": {
     "shapes": [
      {
@@ -9724,7 +9724,7 @@
    "id": "rig2",
    "name": "rig run 2",
    "base_y": 0,
-   "thing": "rig",
+   "piece": "rig",
    "layout": {
     "shapes": [
      {
@@ -10193,7 +10193,7 @@
    "id": "rig3",
    "name": "rig run 3",
    "base_y": 0,
-   "thing": "rig",
+   "piece": "rig",
    "layout": {
     "shapes": [
      {
@@ -10284,7 +10284,7 @@
    "id": "rig4",
    "name": "rig run 4",
    "base_y": 0,
-   "thing": "rig",
+   "piece": "rig",
    "layout": {
     "shapes": [
      {
@@ -10375,7 +10375,7 @@
    "id": "rig5",
    "name": "rig run 5",
    "base_y": 0,
-   "thing": "rig",
+   "piece": "rig",
    "layout": {
     "shapes": [
      {

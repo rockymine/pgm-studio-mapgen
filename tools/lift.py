@@ -1,4 +1,4 @@
-"""Cut a box out of a world into a voxel model a spec can carry as a made thing.
+"""Cut a box out of a world into a voxel model a spec can carry as a made piece.
 
     python3 tools/lift.py <region> <name> --box x0 y0 z0 x1 y1 z1 --out specs/<slug>/models
                           [--against <region>] [--ground-below <y>] [--drop 8,9,18] [--keep-trees]
@@ -11,7 +11,7 @@ both around it. `--against` keeps only the blocks the other world does not have 
 what the person added — which is how a statue is cut out of the island it stands on. `--ground-below`
 drops the terrain body at and under a height, for a build whose footing sits in ground the other world
 also has. `--cost` compiles the model with the run-index compiler and prints what it costs in layers and
-shapes, which is the number that decides whether the thing is worth carrying. `--plan` prints the box as
+shapes, which is the number that decides whether the piece is worth carrying. `--plan` prints the box as
 a plan of top blocks, one character per column, for both worlds, so a build can be read before it is cut.
 """
 import json
@@ -109,9 +109,9 @@ def main():
         sys.path.insert(0, os.path.join(HERE, "sculpt"))
         from layers import compile_layers, stats  # noqa: E402
         voxels = {p: f"m-{i}-{d}" for p, (i, d) in body.items()}
-        layers = compile_layers(voxels, prefix=model_name + "-", layer_prefix=model_name + "-L", thing=model_name)
+        layers = compile_layers(voxels, prefix=model_name + "-", layer_prefix=model_name + "-L", piece=model_name)
         cost = stats(voxels, layers)
-        print(f"  as a thing: {cost['blocks']} blocks, {cost['layers']} layers, {cost['shapes']} shapes,"
+        print(f"  as a piece: {cost['blocks']} blocks, {cost['layers']} layers, {cost['shapes']} shapes,"
               f" {cost['materials']} materials")
 
 

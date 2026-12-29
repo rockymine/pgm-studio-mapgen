@@ -54,13 +54,13 @@ STAGES = [
     ("carve", "carve", (1, 1), ["none", "none", "a tunnel network (2 to 4 tunnels that join)",
                                 "a chamber with tunnels leading in", "a shaft dropping into a chamber",
                                 "a cave system"]),
-    ("props", "trees", (1, 1), ["none", "template trees", "copied trees", "a forest of one kind",
+    ("pieces", "trees", (1, 1), ["none", "template trees", "copied trees", "a forest of one kind",
                                 "two kinds mixed", "a tree of your own made from sketch shapes"]),
-    ("props", "boulders", (1, 1), ["none", "round", "outcrop", "cairn"]),
-    ("props", "paths", (1, 1), ["none", "one tone", "three tones", "worn track", "stepping stones", "loose edge"]),
-    ("props", "fluid", (1, 1), ["none", "water channel, straight", "water channel, rough", "water stream",
+    ("pieces", "boulders", (1, 1), ["none", "round", "outcrop", "cairn"]),
+    ("pieces", "paths", (1, 1), ["none", "one tone", "three tones", "worn track", "stepping stones", "loose edge"]),
+    ("pieces", "fluid", (1, 1), ["none", "water channel, straight", "water channel, rough", "water stream",
                                 "water pool", "water basin", "lava pool", "lava channel"]),
-    ("props", "extras, made to fit this map", (1, 3), [
+    ("pieces", "extras, made to fit this map", (1, 3), [
         "shapes stuck into the terrain (spires, ruins, arches)", "a village of several houses",
         "an object built for this map", "clouds", "chests", "a bridge over a gap or river"]),
     ("snow", "snow", (1, 1), ["none", "none", "none", "snow"]),
