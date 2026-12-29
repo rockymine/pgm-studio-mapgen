@@ -19,8 +19,8 @@ State it with `rage: true` in the intent. A player starts each life with one arr
 
 ## Free for all
 
-**Everybody against everybody is stated with `starts` in the intent, in place of `teams` and `spawns`.** Each is a
-`point` and a `yaw`, and the symmetry copies it. State `maxPlayers` and how the match is scored, such as
+**Everybody against everybody is stated with `starts` in the intent, in place of `teams` and `spawns`.** Each is
+`x`, `z` and a `turn` with 0 south, and the symmetry copies it. State `maxPlayers` and how the match is scored, such as
 `killPoints` and `timeLimit`. A goal that belongs to a team is refused; control points stay.
 
 **Spread the starts over the whole map, at least 12 blocks apart in a straight line.** The studio also complains of
