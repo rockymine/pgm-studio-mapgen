@@ -85,17 +85,22 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - An iron cube stands outside the shell, in the ring; on a spawn it is 3 cubed and regrows, alone it is 4 cubed and
   mined once. An iron cube beside a spawn takes space from the hall.
 
-## An own marker, spawn pad or observer floor
+## An own marker, pad or observer floor
 
 ```json
 {"kind": "object", "id": "mat", "recipe": "mat-blocks", "for": "spawn point"}
 ```
 
-**An object states `for`: `"goal marker"`, `"spawn point"` or `"observer"`.** Its recipe is laid where the standard piece stands, on every
-team's copy, and it states no `x`, `z`, `height`, `turn` or `mirrors`. One piece stands for each word.
+**An object states `for`: `"goal marker"`, `"spawn point"`, `"wool spawn"` or `"observer"`.** Its recipe is laid where the standard piece
+stands, on every team's copy, and it states no `x`, `z`, `height`, `turn` or `mirrors`. One piece stands for each word.
 `GET /api/library/standard-pieces` answers the standard forms to copy, with their paint.
 
-- **The point is block 0, 0, 0.** A spawn point and an observer floor need a full block there and air at 1 and 2 above it.
+**One recipe can stand for all three pads.** Give three pieces the same `recipe`, with `for` `spawn point`, `wool spawn` and `observer`. A
+`for` that names no spawn, wool or standard piece is refused when the piece is written.
+
+- **The point is block 0, 0, 0.** A spawn pad, a wool pad and an observer floor need a full block there and air at 1 and 2 above it. A player spawns
+  on top of it, and the wool's `location` is that block.
+- **A wool pad needs a full block under every chest** that stands on it.
 - **Colour comes from the piece's `paint`,** a key of `paints`, with a `teamTint` material. Its rules state `masks`, never `of` or `depth`.
 - **A spawn recipe's courses above 0 lay only into air,** so walls and chests that stand there stay.
 - **An observer floor keeps the signs.** Stone lies only under a sign holder the recipe leaves bare, and a block under a holder is lost,
