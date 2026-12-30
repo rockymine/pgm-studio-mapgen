@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from spec_helpers import between, inside, kinds, line, piece, recipe  # noqa: E402
+from spec_helpers import between, inside, kinds, line, oval, piece, recipe  # noqa: E402
 
 STONE, WOOD = (1, 0), (5, 0)
 
@@ -28,6 +28,10 @@ class Helpers(unittest.TestCase):
 
     def test_a_line_runs_through_block_centres(self):
         self.assertEqual([[0.5, 0.5], [4.5, -2.5]], line(2, (0, 0), (4, -3))["vertices"])
+
+    def test_an_oval_and_a_line_on_one_block_share_their_middle(self):
+        ring = oval(4, -3, 5)
+        self.assertEqual(line(2, (4, -3), (9, 9))["vertices"][0], [ring["center_x"], ring["center_z"]])
 
     def test_between_is_level_past_both_ends(self):
         rows = [(0, 10), (10, 20)]

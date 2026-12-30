@@ -76,8 +76,8 @@ def road(name, material, outline, **rest):
 
 
 def oval(x, z, r, deep=None, turn=0, **rest):
-    """The studio's `ellipse` about x, z, reaching `r` along x and `deep` along z before `turn`."""
-    return {"type": "ellipse", "center_x": x, "center_z": z, "radius": r, "radius_z": deep or r, "turn": turn, **rest}
+    """The studio's `ellipse` about the middle of the block x, z, reaching `r` along x and `deep` along z before `turn`."""
+    return {"type": "ellipse", "center_x": x + .5, "center_z": z + .5, "radius": r, "radius_z": deep or r, "turn": turn, **rest}
 
 
 # ── heights ───────────────────────────────────────────────────────────────────────────────────────────────

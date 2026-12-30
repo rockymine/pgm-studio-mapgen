@@ -33,8 +33,8 @@ judgement; the API gives the contract.
   refused `401`.
 - `tools/drive.py` stores a `specs/<slug>/` through `PUT /map/{slug}/source` and reads it back; `tools/README.md`.
 - **`tools/spec_helpers.py` holds the short forms a `build-spec.py` and its `made.py` share**: materials (`solid`, `cell`,
-  `bands`), pieces built of blocks (`recipe`, `piece`, `kinds`, `fill`), outlines (`line`, `road` and ovals) and heights
-  (`between`, `inside`). Import them; a map writes only what is its own.
+  `bands`), pieces built of blocks (`recipe`, `piece`, `kinds`, `fill`), outlines (`line`, `road` and ovals), heights
+  (`between`) and whether a place lies in an outline (`inside`). Import them; a map writes only what is its own.
 - `from studio_kit import kit` is an optional check of field names: `kit.SolidMaterial(id=1)` stops the script on an unknown
   field or a wrong word before anything is sent, and `kit.find("mesh")` searches what the studio says about a word.
 - Read `GET /glossary` once at the start. Look a rule up when a finding cites it.

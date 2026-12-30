@@ -327,7 +327,7 @@ about a minute. They take a world's `region/` directory, which is what `maps/<mo
 ## `spec_helpers.py` — the short forms a spec's scripts share
 
 `solid`, `cell` and `bands` write materials. `recipe`, `piece`, `kinds` and `fill` write pieces built of blocks. `line`,
-`road` and `oval` write the studio's `polyline` and `ellipse`, and `between` and `inside` answer heights.
+`road` and `oval` write the studio's `polyline` and `ellipse`, `between` answers a height, and `inside` whether a place lies inside an outline.
 
 A `build-spec.py` or a `made.py` imports them with `tools/` on its path. Older specs keep their own copies.
 `python3 tools/spec-helpers-test.py` holds what they write.
