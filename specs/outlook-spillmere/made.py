@@ -4,7 +4,10 @@ Each answers a recipe. The front looks toward -z and y 0 stands on the ground. B
 in the team's colour by a rule of the spec."""
 import math
 
+from tree_families import family
+
 PLASTER, COBBLE, MOSSY, BRICK, WALL = (155, 0), (4, 0), (48, 0), (98, 0), (139, 0)
+FENCE_DARK = (191, 0)
 UP, LYING_X, LYING_Z, BARK, OAK = (162, 1), (162, 5), (162, 9), (17, 12), (5, 0)
 FENCE, CLOTH, LEAF, TORCH, WHITE = (85, 0), (35, 0), (18, 4), 50, (35, 0)
 TILE, BROOK, WOOD = 108, 109, 53                                                            # brick, stone brick and oak stairs
@@ -42,6 +45,21 @@ def fill(x0, x1, y0, y1, z0, z1, block):
 
 
 # ---------------------------------------------------------------- houses
+
+def smoke_over(x, y, z):
+    """Smoke that leaves a chimney at a place, widens as it climbs and drifts toward -x and -z."""
+    web, pale, grey = (30, 0), (35, 0), (35, 8)
+    cells = {(x, y + k, z): web for k in range(2)}
+    for dx, dy, dz, wide in ((0, 2, 0, .8), (-1, 3, 0, 1.1), (-2, 5, -1, 1.5), (-4, 6, -2, 1.9)):
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                for c in range(-2, 3):
+                    far = math.dist((a, 1.3 * b, c), (0, 0, 0))
+                    at = (x + dx + a, y + dy + b, z + dz + c)
+                    if far <= wide and at[1] > y + 1:
+                        cells[at] = web if far > wide - .5 and (at[0] + at[1] + at[2]) % 2 else grey if b < 0 else pale
+    return cells
+
 
 def cottage(w=5, d=4, gate=False, wheel=False):
     """A cottage 2w + 1 by 2d + 1 under a steep roof of brick: white walls in dark timber, a porch, boxes of flowers and a round window.
@@ -92,6 +110,7 @@ def cottage(w=5, d=4, gate=False, wheel=False):
     for y in range(12):
         chimney[w - 1, y, d - 1] = COBBLE
     chimney[w - 1, 12, d - 1] = WALL
+    smoke = smoke_over(w - 1, 13, d - 1)
     inside |= {(x, 0, z): (171, 12) for x in range(-w + 2, w - 1) for z in range(-1, 2)} if not gate else {}
     inside |= {(-w + 1, 0, d - 1): (47, 0), (-w + 1, 1, d - 1): (47, 0), (-w + 1, 0, d - 2): (58, 0), (w - 1, 0, 0): (WOOD, EAST), (w - 1, 0, d - 2): (61, 4), (w - 2, 0, d - 1): (118, 3),
                (-1, 3, d - 1): (TORCH, 4), (1, 3, d - 1): (TORCH, 4)}
@@ -106,7 +125,7 @@ def cottage(w=5, d=4, gate=False, wheel=False):
                     turning[w + 2, y + 2, z] = LYING_Z if y == 0 and z else UP
         turning[w + 1, 2, 0] = turning[w + 2, 2, 0] = turning[w + 3, 2, 0] = LYING_X
         roof = {place: block for place, block in roof.items() if place[0] <= w + 1}
-    return recipe("house", wall=wall, glass=glass, roof=roof, post=post, porch=porch, bloom=bloom, inside=inside, cloth=cloth, chimney=chimney, wheel=turning)
+    return recipe("house", wall=wall, glass=glass, roof=roof, post=post, porch=porch, bloom=bloom, inside=inside, cloth=cloth, chimney=chimney, wheel=turning, smoke=smoke)
 
 
 # ---------------------------------------------------------------- the bridge
@@ -250,8 +269,8 @@ def holding(built, contents):
 
 # ---------------------------------------------------------------- what grows
 
-def bush(r=1.7, tint=6, seed=0):
-    """A low round bush in bloom."""
+def bush(r=1.7, seed=0):
+    """A low round bush with white daisies on it."""
     leaf, bloom = {}, {}
     for x in range(-3, 4):
         for z in range(-3, 4):
@@ -260,36 +279,35 @@ def bush(r=1.7, tint=6, seed=0):
                     leaf[x, y, z] = LEAF
     for x, z in sorted({(x, z) for x, _, z in leaf}):
         top = max(y for a, y, c in leaf if (a, c) == (x, z))
-        if (x * 7 + z * 11 + seed) % 5 < 3:
-            bloom[x, top + 1, z] = (171, tint if (x + z) % 3 else 0)
+        if (x * 7 + z * 11 + seed) % 5 < 2:
+            bloom[x, top + 1, z] = (38, 8)
     return recipe("object", leaf=leaf, bloom=bloom)
 
 
 APPLE_HEAD = "35e2e0959712dcd3357cc3cea85f99b3fd8097855c754b9b171f963514225d"               # head 401, "Apple", of headdb.net
 
 
-def apple_tree(seed=0):
-    """A round apple tree: a trunk that forks into four boughs, a crown open round the wood, and apples, heads that hang on the outer leaves."""
-    trunk = {(0, y, 0): BARK for y in range(-1, 7)}
-    for k, (a, b) in enumerate(((1, 0), (0, 1), (-1, 0), (0, -1))):
-        low = 3 + (k + seed) % 2
-        trunk |= {(a, low, b): BARK, (2 * a, low + 1, 2 * b): BARK, (a, low + 1, b): BARK, (2 * a, low + 2, 2 * b): BARK}
-    crown, fruit, contents = {}, {}, []
-    for x in range(-4, 5):
-        for y in range(3, 10):
-            for z in range(-4, 5):
-                bump = .35 * math.sin(x * 1.7 + seed) + .35 * math.cos(z * 1.9 + y + seed)
-                far = (x / 3.7) ** 2 + ((y - 6.2) / 2.9) ** 2 + (z / 3.7) ** 2
-                if .3 < far <= 1 + bump * .35 and (x, y, z) not in trunk:
-                    crown[x, y, z] = LEAF
-    for x, y, z in sorted(crown, key=lambda at: ((at[0] * 7 + at[1] * 5 + at[2] * 11 + seed) % 31, at)):
+def grown(name, h, seed):
+    """A tree of the fifteen families."""
+    return Recipe("tree", family(name, h, seed)["parts"])
+
+
+def apple_tree(h, seed):
+    """An oak of the families with apples, heads that hang on its outer leaves."""
+    tree = grown("oak", h, seed)
+    taken = {tuple(row[:3]) for part in tree["parts"] for row in part["blocks"]}
+    leaf = {tuple(row[:3]) for part in tree["parts"] for row in part["blocks"] if row[3] == 18}
+    fruit, contents = {}, []
+    for x, y, z in sorted(leaf, key=lambda at: ((at[0] * 7 + at[1] * 5 + at[2] * 11 + seed) % 31, at)):
         for data, (a, b) in ((2, (0, -1)), (3, (0, 1)), (4, (-1, 0)), (5, (1, 0))):
             at = (x + a, y, z + b)
-            if y < 8 and a * x + b * z > 0 and at not in crown and all(math.dist(at, other) > 2.3 for other in fruit):
+            open_side = all((x + a * k, y, z + b * k) not in taken for k in (1, 2, 3))
+            if y >= 3 and open_side and all(math.dist(at, other) > 2.6 for other in fruit):
                 fruit[at] = (144, data)
-                contents.append(("fruit", {"at": list(at), "head": APPLE_HEAD}))
+                contents.append({"at": list(at), "head": APPLE_HEAD})
                 break
-    return holding(recipe("tree", crown=crown, trunk=trunk, fruit=fruit), contents)
+    tree["parts"].append({"name": "fruit", "blocks": [[*at, *block] for at, block in sorted(fruit.items())], "contents": contents})
+    return tree
 
 
 def garden():
@@ -314,9 +332,53 @@ def lilies(*places):
 
 
 def boat():
-    """An open rowing boat along z."""
-    hull = {(x, 0, z): (WOOD, EAST + 4 if x < 0 else WEST + 4) for x in (-2, 2) for z in range(5)} | {(x, 0, z): (WOOD, SOUTH + 4 if z < 0 else NORTH + 4) for x in (-1, 0, 1) for z in (-1, 5)}
-    return recipe("object", hull=hull, bench={(x, 0, z): (126, 8) if z in (1, 3) else (126, 0) for x in (-1, 0, 1) for z in range(5)})
+    """A sailing boat along z, its bow toward -z: one course in the water and one over it, with iron for cargo.
+
+    The part `cloth` is the band of the sail that takes the team's colour."""
+    plank = (5, 1)
+    keel = {(x, 0, z): plank for x in (-1, 0, 1) for z in range(6)} | {(0, 0, -1): plank}
+    hull = {(x, 1, z): (134, EAST + 4 if x < 0 else WEST + 4) for x in (-2, 2) for z in range(6)}
+    hull |= {(x, 1, -1): plank for x in (-1, 1)} | {(x, 1, 6): (134, NORTH + 4) for x in (-1, 0, 1)} | {(0, 1, -2): (134, SOUTH + 4)}
+    mast = {(0, y, 1): FENCE_DARK for y in range(1, 10)} | {(0, 3, z): FENCE_DARK for z in range(2, 7)}
+    sail, cloth = {}, {}
+    for y in range(4, 10):
+        for z in range(2, 11 - y):
+            (cloth if y == 5 else sail)[0, y, z] = WHITE
+    cargo = {(x, 1, 5): (42, 0) for x in (-1, 0, 1)} | {(0, 1, 4): (42, 0)}
+    return recipe("object", keel=keel, hull=hull, mast=mast, sail=sail, cloth=cloth, cargo=cargo)
+
+
+def hoard():
+    """Iron stacked in a cave, with a light beside it."""
+    return recipe("object", iron={(x, 0, z): (42, 0) for x in (0, 1) for z in (0, 1)} | {(0, 1, 1): (42, 0)}, light={(-1, 0, 1): (76, 5)})
+
+
+def dragonfly():
+    """A dragonfly in the air, that hangs over a monument in place of the block of wool. It looks toward -z.
+
+    Its body is white wool, which a paint rule gives the team's colour."""
+    body, dark, wing, eye = {}, {}, {}, {}
+    for z in range(-4, 9):
+        lift = max(0, z - 3) // 3                                                           # the tail climbs a little
+        wide = 1 if -3 <= z <= 0 else 0
+        for x in range(-wide, wide + 1):
+            for y in range(wide + 1):
+                if not (x and y):
+                    (dark if z > 0 and z % 3 == 0 else body)[x, y + lift, z] = (173, 0) if z > 0 and z % 3 == 0 else CLOTH
+        if z in (6,):
+            body[0, lift - 1, z] = CLOTH
+    for side in (-1, 1):
+        eye |= {(side, y, z): (173, 0) for y in (0, 1) for z in (-5, -4)}
+        for k in range(1, 10):                                                              # a white edge in front, glass behind it
+            for front, lean in ((-3, -.35), (1, .3)):
+                z, y = front + round(lean * k), 1 + (k > 4)
+                wing[side * k, y, z] = (155, 0)
+                if k == 4:
+                    wing[side * k, 2, z] = (155, 0)
+                for back in range(1, 3 if k < 8 else 2):
+                    wing[side * k, y, z + back] = (95, 0)
+    body |= {(0, y, -4): CLOTH for y in (0, 1)} | {(0, 0, -5): CLOTH}
+    return recipe("object", wing=wing, body=body, dark=dark, eye=eye)
 
 
 def weir(drop=14):
@@ -335,10 +397,11 @@ def weir(drop=14):
         for x in (-5, -4):
             step[x, 0, z] = step[x, -1, z] = COBBLE
             step[x, 1, z] = (44, 3)
+    lip = {(0, y, z): BRICK if y > -4 else (1, 0) for z in range(-2, 3) for y in range(-drop, 0)}  # the sill the water runs over, down to the floor of the world
     for z in range(-2, 3):
-        for y in range(-drop + 1, 1):
-            water[1, y, z] = (9, 0)
-    return recipe("object", water=water, cheek=cheek, step=step, bank=bank)
+        water[0, 0, z], water[1, 0, z] = (9, 0), (9, 1)
+        water |= {(1, y, z): (9, 8) for y in range(-drop + 1, 0)}
+    return recipe("object", water=water, lip=lip, cheek=cheek, step=step, bank=bank)
 
 
 def lamp():
@@ -354,5 +417,5 @@ def wood():
     return recipe("object", log={(x, y, 0): (17, 8) for x in range(4) for y in range(2) if x < 4 - y} | {(x, 0, 1): (17, 8) for x in range(1, 4)})
 
 
-ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3, wheel=True), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush-pink": bush(1.9, 6), "bush-blue": bush(2.3, 3, 1),
-       "bush-white": bush(1.6, 4, 2), "bush-green": bush(2, 13, 3), "apple": apple_tree(), "apple-low": apple_tree(3), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}
+ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3, wheel=True), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
+       "bush-low": bush(1.6, 2), "bush-round": bush(2, 3), "apple": apple_tree(12, 2), "apple-low": apple_tree(11, 5), "willow": grown("willow", 10, 3), "willow-low": grown("willow", 8, 1), "hoard": hoard(), "dragonfly": dragonfly(), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}

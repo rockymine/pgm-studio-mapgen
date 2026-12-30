@@ -22,15 +22,19 @@ cut to both banks and the bridge.
 ## Techniques
 
 - The weir is one recipe: two cheeks, stones, the falling water and the earth that closes the pond beside it.
-- The willows are those of Ochregate.
+- Willows and oaks come from the fifteen tree families; the oaks carry apples.
+- A dragonfly with a body in the team's colour hangs over each monument in place of the block of wool.
 - Frog, flower and leaf are drawn along the diagonal from round bodies, so they face both banks at once.
 - The apples are heads on the outer leaves.
+- Iron lies as cargo in the sailing boat and in a cave under the back of the bank. It does not grow back, and none stands at the spawn.
 
 ## What went wrong
 
 - The basin reached past the cheeks of the weir to the edge, where water would run off. Earth in the recipe closes it.
 - Swans stood in the way kept free before the door.
 - The observers stood 50 blocks off the middle line, beside one bank.
+- The water of the weir hung one block off the edge. It now runs over a stone sill and falls from it.
+- The boat lay level with the water, and the houses had no floor.
 - The garden lay half in the slope behind the pond.
 
 ## Rules lifted or left
