@@ -41,4 +41,10 @@ The land is ash, basalt and cold lava with burnt trees. In the middle lies an is
 
 Lifted for single pieces, in `placement`: `tree on soil` for the burnt trees on ash, `piece off goal` for the platform, the rig and its main, `piece off door approach` for the great stair, `piece meets by face` for the bowl and the dome.
 
+## The kit
+
+`match.py` writes it into the exported `map.xml`, since the studio has one kit for all maps. The pickaxe is stone with Efficiency I, and there is no axe, spade or shears. The helmet is iron, the leggings chain, the rest leather in the team colour.
+
+By the 1.8 formula one emerald block takes 4.2 seconds with it, a whole monument about 85 for one player. An iron pickaxe would need 0.95 and about 23.
+
 It was not played on a Minecraft server.
