@@ -240,6 +240,249 @@ def cooling():
     return recipe("object", shell=shell, steam=steam)
 
 
+
+# ---------------------------------------------------------------- round things out of stairs and slabs
+
+QUARTZ, ACACIA, BRICKS, ROCK = ((155, 0), 156, (44, 7)), ((5, 4), 163, (126, 4)), ((98, 0), 109, (44, 5)), ((4, 0), 67, (44, 3))   # full block, stairs, slab
+OCTANTS = [(a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)]
+
+
+def fits(family):
+    """Every form a family of blocks has, with the eighths of the cell it fills."""
+    full, stair, (slab, data) = family
+    up = {0: lambda a, c: a, 1: lambda a, c: not a, 2: lambda a, c: c, 3: lambda a, c: not c}
+    forms = [(frozenset(OCTANTS), full), (frozenset(o for o in OCTANTS if not o[1]), (slab, data)), (frozenset(o for o in OCTANTS if o[1]), (slab, data + 8))]
+    for turn, high in up.items():
+        forms += [(frozenset(o for o in OCTANTS if not o[1] or high(o[0], o[2])), (stair, turn)), (frozenset(o for o in OCTANTS if o[1] or high(o[0], o[2])), (stair, turn + 4))]
+    return forms
+
+
+def smooth(into, solid, low, high, family):
+    """A solid as the nearest full blocks, stairs and slabs. `solid` answers for a point; block 0 runs from 0 to 1."""
+    forms = fits(family)
+    for x in range(low[0], high[0] + 1):
+        for y in range(low[1], high[1] + 1):
+            for z in range(low[2], high[2] + 1):
+                held = frozenset(o for o in OCTANTS if solid(x + .25 + o[0] / 2, y + .25 + o[1] / 2, z + .25 + o[2] / 2))
+                if len(held) > 2:
+                    into[x, y, z] = min(forms, key=lambda form: (len(form[0] ^ held), -len(form[0])))[1]
+
+
+def tube(into, points, family=QUARTZ, r=1.0, flange=None, every=6):
+    """A round pipe two blocks thick along corners given at block edges; a flange is a square collar at even steps."""
+    def solid(x, y, z):
+        for (ax, ay, az), (bx, by, bz) in zip(points, points[1:]):
+            if min(ax, bx) - r <= x <= max(ax, bx) + r and min(ay, by) - r <= y <= max(ay, by) + r and min(az, bz) - r <= z <= max(az, bz) + r:
+                off = [abs(v - c) for v, c, along in ((x, ax, ax != bx), (y, ay, ay != by), (z, az, az != bz)) if not along]
+                past = max([0.] + [max(min(a, b) - v, v - max(a, b)) for v, a, b in ((x, ax, bx), (y, ay, by), (z, az, bz)) if a != b])
+                if math.hypot(*off) <= r + .02 and (past <= 0 or math.hypot(past, *off) <= r + .02 or past <= r * .5):
+                    return True
+        return False
+    low = [math.floor(min(p[i] for p in points) - r) for i in range(3)]
+    high = [math.ceil(max(p[i] for p in points) + r) for i in range(3)]
+    smooth(into, solid, low, high, family)
+    if flange:
+        for (ax, ay, az), (bx, by, bz) in zip(points, points[1:]):
+            axis = 0 if ax != bx else 1 if ay != by else 2
+            a, b = sorted(((ax, ay, az)[axis], (bx, by, bz)[axis]))
+            for at in range(int(a) + 2, int(b) - 2, every):
+                for i in (-1, 0):
+                    for j in (-1, 0):
+                        spot = [ax + i, ay + i, az + i]
+                        spot = [int(ax) + i, int(ay) + j, at] if axis == 2 else [at, int(ay) + i, int(az) + j] if axis == 0 else [int(ax) + i, at, int(az) + j]
+                        into[tuple(spot)] = flange
+
+
+def trestle(into, x, z, foot, top, along):
+    """Two posts and a beam under a pipe that runs along x or z; `top` is the course under the pipe."""
+    for side in (-2, 1):
+        a, b = (x, z + side) if along == "x" else (x + side, z)
+        for y in range(foot, top):
+            into[a, y, b] = (139, 0)
+    for n in range(-2, 2):
+        into[(x, top, z + n) if along == "x" else (x + n, top, z)] = STEEL
+
+
+def sunk(blocks):
+    """Blocks told by their course in the map, for a piece that stands at course 1."""
+    return {(x, y - 1, z): block for (x, y, z), block in blocks.items()}
+
+
+def main_west(foot):
+    """The steam main from the lake: up beside the platform, over the ledge, out through the gap and along the plant to the first drum. Its places
+    are those of the map; `foot` gives the course a post stands on."""
+    pipe_, bent = {}, {}
+    tube(pipe_, [(-11, 8, 64), (-11, 28, 64), (-11, 28, 89), (26, 28, 89)], QUARTZ, flange=ORANGE, every=8)
+    for z in (76, 84):
+        trestle(bent, -11, z, foot(-11, z) + 1, 26, "z")
+    for x in (-4, 4, 12, 20):
+        trestle(bent, x, 89, foot(x, 89) + 1, 26, "x")
+    return recipe("bridge", bent=sunk(bent), pipe=sunk(pipe_))
+
+
+def main_east(foot):
+    """The steam main from the bore: down the middle of the rig, south at the height of its first frame and over to the second drum."""
+    pipe_, bent = {}, {}
+    tube(pipe_, [(32, 38, 67), (32, 28, 67), (32, 28, 80), (36, 28, 80), (36, 28, 87)], QUARTZ, flange=ORANGE, every=8)
+    trestle(bent, 32, 77, foot(32, 77) + 1, 26, "z")
+    trestle(bent, 36, 84, foot(36, 84) + 1, 26, "z")
+    return recipe("bridge", bent=sunk(bent), pipe=sunk(pipe_))
+
+
+def links():
+    """The pipes of the plate itself: from each drum into the hall, and from the hall to each cooling tower. y 0 is the plate's air."""
+    pipe_ = {}
+    for x in (28, 36):
+        tube(pipe_, [(x, 6, 91), (x, 6, 93)], QUARTZ)
+    for z in (97, 108):
+        tube(pipe_, [(40, 5, z), (43, 5, z)], QUARTZ)
+    return recipe("bridge", pipe=pipe_)
+
+
+def separator():
+    """A drum that parts steam from water: 4 wide, 8 high on a skirt, a round head, a ladder. Its middle is the edge of block 0."""
+    drum, skirt, fit = {}, {}, {}
+    def body(x, y, z):
+        flat = math.hypot(x, z)
+        return flat <= 2.05 and y <= 7 or math.hypot(flat, (y - 7) * 1.1) <= 2.05 and y >= 7
+    smooth(drum, body, (-3, 1, -3), (2, 9, 2), QUARTZ)
+    for x in range(-2, 2):
+        for z in range(-2, 2):
+            skirt[x, 0, z] = (98, 0)
+            if (x, 6, z) in drum and (x, 2, z) in drum:
+                drum[x, 2, z] = drum[x, 6, z] = ORANGE
+    return recipe("object", drum=drum, skirt=skirt, fit=fit)
+
+
+def turbine_hall():
+    """The turbine hall, 16 by 18 with its middle on an edge: brick foot, white panels, a round roof with ribs, a gate to the south and a door to the
+    west. Two mains enter the north gable at x -4 and 4, five courses up, and drop into a turbine each."""
+    wall, post, glass, roof, rib, inside, floor = {}, {}, {}, {}, {}, {}, {}
+    low, high, a, b, eaves = -8, 7, -9, 8, 7
+    arch = lambda x, y, r: math.hypot(x / r, max(0, y - eaves) / (r * .72)) <= 1
+    for z in range(a, b + 1):
+        ribbed = (z - a) in (0, 5, 6, 11, 12, 17)
+        smooth(rib if ribbed else roof, lambda x, y, _: y >= eaves and arch(x, y, 8.6) and not arch(x, y, 7.4), (-10, eaves, z), (9, 14, z), QUARTZ if ribbed else ACACIA)
+        for x in range(low, high + 1):
+            if x in (low, high) or z in (a, b):
+                for y in range(eaves):
+                    wall[x, y, z] = (98, 0) if y == 0 else WHITE
+                if z in (a, b):
+                    for y in range(eaves, 14):
+                        if arch(x + .5, y + .5, 7.7) and (x, y, z) not in rib:
+                            wall[x, y, z] = WHITE
+            else:
+                floor[x, -1, z] = (43, 8)
+    for x in (low, high):
+        for z in (-9, -4, -3, 2, 3, 8):
+            post |= {(x, y, z): STEEL for y in range(eaves)}
+        for z in (-8, -7, -6, -5, -2, -1, 0, 1, 4, 5, 6, 7):
+            glass |= {(x, y, z): (95, 9) for y in (3, 4, 5)}
+    for z in (a, b):
+        glass |= {(x, y, z): (95, 9) for y in (9, 10) for x in range(-3, 3)}
+    for x in range(-2, 2):
+        for y in range(4):
+            wall.pop((x, y, b))
+        post[x, 4, b] = STEEL
+    post |= {(x, y, b): STEEL for x in (-3, 2) for y in range(5)}
+    for z in (-1, 0):
+        for y in range(3):
+            wall.pop((low, y, z))
+            glass.pop((low, y, z), None)
+        glass.pop((low, 4, z), None), glass.pop((low, 5, z), None)
+    for middle in (-4, 4):
+        tube(inside, [(middle, 6, -9), (middle, 6, -6), (middle, 3, -6)], QUARTZ)
+        smooth(inside, lambda x, y, z: math.hypot(x - middle, y - 1.6) <= (2.05 if z < 0 else 1.7) and -7 <= z <= 6 and not 0 <= z < 1, (middle - 2, 0, -7), (middle + 1, 3, 5), BRICKS)
+        for y in (1, 2):
+            inside[middle - 1, y, 0] = inside[middle, y, 0] = COPPER
+        for z in (-4, -1, 3):
+            for x in range(middle - 2, middle + 2):
+                inside[x, 0, z] = (98, 0)
+    return recipe("object", floor=floor, wall=wall, roof=roof, rib=rib, post=post, glass=glass, inside=inside)
+
+
+def tower():
+    """A cooling tower with its middle on an edge: waisted, on open legs, steam drifting out of its mouth."""
+    shell, legs, steam = {}, {}, {}
+    def layer(y, r, thick, into, block, dx=0):
+        for x in range(-8, 8):
+            for z in range(-8, 8):
+                if r - thick < math.hypot(x + .5 - dx, z + .5) <= r:
+                    into[x, y, z] = block
+    reach = lambda y: 3.9 + 1.5 * ((y - 11) / 11) ** 2
+    for y in range(17):
+        layer(y, reach(y), 1.3, shell if y > 2 else legs, ORANGE if y in (13, 14) else STEEL if y < 4 else WHITE)
+    legs = {at: block for at, block in legs.items() if at[1] == 0 or (at[0] + at[2]) % 3 == 0}
+    for y, r, dx in ((14, 2.7, 0), (15, 2.7, 0), (16, 2.7, 0), (17, 3.2, 0), (18, 3.6, 1), (19, 3, 1), (20, 2.2, 2)):
+        layer(y, r, 9, steam, STEAM, dx)
+    return recipe("object", shell=shell, legs=legs, steam=steam)
+
+
+def transformer():
+    """A transformer, 4 by 3: a tank with cooling fins, three insulators and a conservator."""
+    tank = {(x, y, z): (43, 0) for x in range(4) for y in (1, 2) for z in (0, 1, 2)} | {(x, 0, z): (98, 0) for x in range(4) for z in (0, 1, 2)}
+    fins = {(x, y, z): BARS for x in range(4) for y in (1, 2) for z in (-1, 3)} | {(x, 0, z): (44, 0) for x in range(4) for z in (-1, 3)}
+    top = {(x, 3, 1): (139, 0) for x in (0, 1, 2)} | {(x, 4, 1): (44, 7) for x in (0, 1, 2)} | {(3, 3, z): ORANGE for z in (0, 1, 2)}
+    return recipe("object", tank=tank, fins=fins, top=top)
+
+
+def gantry():
+    """The bar over the transformers, 15 long along z, and the lines from the turbine hall to it and on to the control hall. x 0 is the bar."""
+    post, line = {}, {}
+    for z in (-8, 0, 8):
+        post |= {(0, y, z): STEEL if y < 7 else ORANGE for y in range(8)}
+    post |= {(0, 7, z): ORANGE if z % 8 == 0 else STEEL for z in range(-8, 9)}
+    for z in (-6, 5):
+        line |= {(x, 6, z): BARS for x in range(-6, 5)}
+        line |= {(0, 6, z): (155, 2)}
+    return recipe("object", post=post, line=line)
+
+
+def crane():
+    """A yard crane over what is stored: two legs on each side, a beam with a trolley and its hook."""
+    leg, beam, hook = {}, {}, {}
+    for x in (-5, 5):
+        for z in (-1, 1):
+            leg |= {(x, y, z): ORANGE if y % 3 else STEEL for y in range(7)}
+        leg |= {(x, y, 0): STEEL for y in (3, 6)}
+        leg |= {(x, 0, z): (44, 0) for z in (-2, 2)}
+    beam |= {(x, 7, z): ORANGE if x % 3 else STEEL for x in range(-6, 7) for z in (-1, 1)} | {(x, 7, 0): STEEL for x in (-6, -5, 5, 6)}
+    hook |= {(x, 8, z): (43, 0) for x in (-1, 0, 1) for z in (-1, 0, 1)} | {(0, 7, 0): (43, 0), (0, 6, 0): FENCE, (0, 5, 0): FENCE, (0, 4, 0): (145, 0)}
+    return recipe("object", leg=leg, beam=beam, hook=hook)
+
+
+def dish():
+    """A great bowl that listens to the sky, 11 across, on a drum with a cabin door; a tripod holds its horn."""
+    bowl, foot, horn = {}, {}, {}
+    def shell(x, y, z):
+        far = math.hypot(x - .5, z - .5)
+        rise = 5 + far * far / 9.5
+        return far <= 5.6 and rise <= y <= rise + 1.05
+    smooth(bowl, shell, (-6, 4, -6), (6, 9, 6), QUARTZ)
+    ring(foot, 0, 0, 0, 2.3, (98, 0), 9)
+    for y in (1, 2, 3):
+        ring(foot, 0, y, 0, 2.1, WHITE if y != 2 else ORANGE, 9)
+    foot |= {(0, 4, 0): STEEL} | {(x, 4, z): (109, side) for x, z, side in ((-1, 0, 4), (1, 0, 5), (0, -1, 6), (0, 1, 7))}
+    horn |= {(0, y, 0): (139, 0) for y in (6, 7, 8)} | {(0, 9, 0): ORANGE, (0, 10, 0): FENCE}
+    return recipe("object", bowl=bowl, foot=foot, horn=horn)
+
+
+def observatory():
+    """A round house of white panels under a dome of 9 with an open slit, a telescope in it, the door to the south-east side."""
+    shell, eye, inside = {}, {}, {}
+    for y in range(4):
+        ring(shell, 0, y, 0, 4.2, (98, 0) if y == 0 else ORANGE if y == 3 else WHITE, 1.1)
+    smooth(shell, lambda x, y, z: y >= 4 and 3.6 < math.dist((x, y, z), (.5, 4, .5)) <= 4.75, (-5, 4, -5), (5, 9, 5), QUARTZ)
+    for at in [at for at in shell if at[0] == 0 and at[1] > 4 and at[2] < 1]:
+        shell.pop(at)
+        eye[at] = GLASS
+    for y in range(3):
+        for z in (-1, 0, 1):
+            shell.pop((4, y, z), None)
+    inside |= {(0, 0, 0): STEEL, (0, 1, 0): STEEL, (0, 2, 0): (43, 0), (0, 3, -1): (43, 0), (0, 4, -2): (155, 0)}
+    return recipe("object", shell=shell, eye=eye, inside=inside)
+
+
 def pipeline(long=9, turn=False):
     """A steam main on saddles, with a valve in the middle; one kind drops to the ground at its end."""
     main, foot = {}, {}
@@ -406,6 +649,6 @@ def ember():
     return recipe("object", rock={(0, 0, 0): DARK, (1, 0, 0): BLACK, (0, 0, 1): RED}, light={(0, 1, 0): (76, 5)})
 
 
-ALL = {"ember": ember(), "vent-stub": vent(3, 1.6), "platform": platform(), "rig": rig(), "control-hall": control_hall(), "turbine-house": turbine_house(), "dome": dome(), "cooling": cooling(), "pipeline": pipeline(), "pipeline-end": pipeline(9, True),
+ALL = {"separator": separator(), "turbine-hall": turbine_hall(), "tower": tower(), "transformer": transformer(), "gantry": gantry(), "crane": crane(), "dish": dish(), "observatory": observatory(), "ember": ember(), "vent-stub": vent(3, 1.6), "platform": platform(), "rig": rig(), "control-hall": control_hall(), "turbine-house": turbine_house(), "dome": dome(), "cooling": cooling(), "pipeline": pipeline(), "pipeline-end": pipeline(9, True),
        "vent": vent(), "vent-small": vent(3, 2), "columns": columns(), "columns-low": columns(2, 3), "columns-high": columns(1, 6), "snag": snag(), "snag-tall": snag(9, 1), "snag-low": snag(5, 2), "fallen": fallen(),
        "crawler": crawler(), "crates": crates(), "crates-b": crates(1), "cores": cores(), "mast": mast(), "lamp": lamp(), "clot": hot_heart(), "clot-small": hot_heart(1.8), "lookout": lookout()}
