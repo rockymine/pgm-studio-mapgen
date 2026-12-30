@@ -56,7 +56,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - The observer takes `x`, `z`, `height` and `turn`. Stating nothing more lays a stone platform with the signs, which
   `observer decorated` reports.
 - `height` is `{"over": n}` over the ground or `{"at": y}`; unstated, the thing stands on the ground. A stated height
-  is never lifted, and over the void it takes `at`.
+  is never lifted, and over the void it takes `at`. A spawn states no `height`, its pad sets it.
 - Put the observer on the middle line between the teams, out to the side of the map, on it or above its middle, and
   never just behind one team's spawn. `observer between teams` reports a place more than two blocks off that line.
 - To build the observer spawn, state `observer.signHolders`: a list of `{x, z, height, turn}`. The platform is gone
