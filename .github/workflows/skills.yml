@@ -3,7 +3,7 @@ name: skills
 # Every route, field, rule and example a skill names exists in the deployed studio.
 on:
   pull_request:
-    paths: ['.claude/skills/**', 'tools/skills-check*.py', 'tools/tree*.py', '.github/workflows/skills.yml']
+    paths: ['.claude/skills/**', 'tools/skills-check*.py', 'tools/tree*.py', 'tools/spec*.py', '.github/workflows/skills.yml']
 
 permissions:
   contents: read
@@ -16,4 +16,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/skills-check-test.py
       - run: python3 tools/tree-families-test.py
+      - run: python3 tools/spec-helpers-test.py
       - run: python3 tools/skills-check.py --studio https://pgmstudio.de/api
