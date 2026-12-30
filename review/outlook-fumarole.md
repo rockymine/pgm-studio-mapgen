@@ -4,7 +4,7 @@ A steam plant on a volcano, built on the idea of Cinderhowe. World in `maps/dtcm
 
 ## What it is
 
-Two teams, two monuments each. The monuments are the two wells a power station draws its steam from.
+Two teams, two monuments each. The monuments are the two wells a power station draws its steam from. Each is a cube of emerald, three blocks each way without its eight corners, so 19 blocks to break.
 
 - **West well:** a platform in the crater, 14 blocks over a lake of lava. A bridge five blocks wide joins it to a ledge in the south, a broken one to the north.
 - **East well:** the deck of a bore rig astride a smaller crater.
@@ -23,7 +23,7 @@ The land is ash, basalt and cold lava with burnt trees. In the middle lies an is
 
 ## How it plays
 
-- The walk from the spawn to the west monument is 53 blocks and needs no placed block.
+- The walk from the spawn to the west monument is 57 blocks and needs no placed block.
 - The walk from the spawn onto the deck of the east monument is 60 blocks and needs none either.
 - A player who falls off the platform dies in the lava.
 - A lava tube leads from the front into a cave hall with a pool of lava. Its back exit comes out east of the plant, since the plant stands where it used to end.
@@ -31,7 +31,7 @@ The land is ash, basalt and cold lava with burnt trees. In the middle lies an is
 ## Complaints that stay
 
 - `layers overlap`: the terrace stands in the land, so that no gap shows under it.
-- `monument not too large`: the five blocks count the foot and the cap. The emerald is three tall.
+- `monument not too large`: the five blocks count the foot and the cap. The emerald is three each way.
 - `goal under no roof`: the east monument stands inside the rig.
 - `goal on a path`: a bridge and a deck lead to the goals, not a painted path.
 - `own goals apart`: 66 and 67 blocks, at most 65. Each monument is at its own crater.

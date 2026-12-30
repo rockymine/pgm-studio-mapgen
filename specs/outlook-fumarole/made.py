@@ -215,10 +215,10 @@ def spawn_pad():
 
 
 def wellhead():
-    """The monument: a cross of emerald like the wheel of a valve, on a foot of brick under a cap the main leaves from."""
+    """The monument: a cube of emerald, three each way without its eight corners, on a foot of brick under a cap the main leaves from."""
     sides = ((1, 0, 0), (-1, 0, 1), (0, 1, 2), (0, -1, 3))
     foot = {(0, 0, 0): (98, 0)} | {(x, 0, z): (109, turn) for x, z, turn in ((1, 0, 1), (-1, 0, 0), (0, 1, 3), (0, -1, 2))}
-    body = {(0, y, 0): (133, 0) for y in (1, 2, 3)} | {(x, 2, z): (133, 0) for x, z, _ in sides}
+    body = {(x, y, z): (133, 0) for x in (-1, 0, 1) for y in (1, 2, 3) for z in (-1, 0, 1) if abs(x) + abs(y - 2) + abs(z) < 3}
     cap = {(0, 4, 0): (155, 0)} | {(x, 4, z): (44, 7) for x, z, _ in sides}
     return recipe("object", foot=foot, body=body, cap=cap)
 
