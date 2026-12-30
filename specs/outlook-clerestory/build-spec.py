@@ -326,6 +326,7 @@ intent = {
     "build": {"maxHeight": CEILING, "areas": [*zone(EDGE, -NEAR, END, NEAR), *zone(18, -8, 31, 8)]},
     "observer": {"x": 0, "z": 0, "height": {"at": 47}, "turn": 135, "signHolders": [{"x": 0, "z": -6, "turn": 180, "height": {"at": 48}}, {"x": 0, "z": 6, "turn": 0, "height": {"at": 48}}]},
     "gamemodes": ["ctw"], "meta": {"name": "Clerestory"},
+    "spawners": [{"id": "apple", "x": 0, "z": 0, "delay": "10s", "drops": [{"material": "golden apple", "amount": 1}]}],   # over the eye of the crossing floor
 }
 refinement = {
     "themes": THEMES, "mapTheme": "garth", "biome": {"kind": "solid", "id": 1}, "modifiers": modifiers, "paint": paint,

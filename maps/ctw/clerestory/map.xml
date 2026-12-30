@@ -154,6 +154,8 @@
         <point id="yellow-wool-spawn">-31,15,-31</point>
         <point id="green-wool-spawn">31,15,-31</point>
         <point id="observer-spawn">0,48,0</point>
+        <point id="apple-drop">0,16,0</point>
+        <cylinder id="apple-reach" base="0,16,0" radius="5" height="3"/>
         <block id="blue-green-monument">58,14,-59</block>
         <block id="blue-yellow-monument">-59,14,-59</block>
         <block id="blue-red-monument">57,14,60</block>
@@ -174,6 +176,7 @@
         <rectangle id="red-wool" min="24,24" max="39,39"/>
         <rectangle id="yellow-wool" min="-39,-39" max="-24,-24"/>
         <rectangle id="green-wool" min="24,-39" max="39,-24"/>
+        <cuboid id="apple-keep" min="-2,14,-2" max="3,18,3"/>
         <union id="woolrooms">
             <region id="red-wool"/>
             <region id="blue-wool"/>
@@ -235,6 +238,7 @@
         <apply enter="not-green" region="green-wool" message="You may not enter your own wool room!"/>
         <apply block="greens-woolrooms-filter" region="green-wool" message="You may not edit the wool room!"/>
         <apply use="deny(all(green-team,chest-filter))" region="green-wool"/>
+        <apply block="never" region="apple-keep" message="You may not build or break around a spawner!"/>
         <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
     </regions>
     <spawners>
@@ -249,6 +253,9 @@
         </spawner>
         <spawner spawn-region="green-wool-spawn" player-region="green-wool" delay="1.5s">
             <item material="wool" damage="13"/>
+        </spawner>
+        <spawner spawn-region="apple-drop" player-region="apple-reach" delay="10s" max-entities="5">
+            <item material="golden apple"/>
         </spawner>
     </spawners>
     <renewables>

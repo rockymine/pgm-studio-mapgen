@@ -33,6 +33,7 @@ round floor over the crossing, with a head on a pillar for PGM Studio and one fo
 - A flight's steps are cut into the ground on the crossing as on the way to a wool, so both end flush in the frame's stone.
 - A chapel has the same buttress at both ends of every side. Cobwebs fill the doors of a wool chapel.
 - The floor of the crossing is squares only.
+- A spawner at the middle of the crossing drops a golden apple every ten seconds, with at most five lying.
 - The cypresses stand in pots, a ring of stone in place of their roots.
 - Each window is its own recipe with its colour stated, since a piece in the void takes no team tint.
 - The chests of a wool room are pieces of their own with a `turn`, so that those on one wall mirror those on the other.

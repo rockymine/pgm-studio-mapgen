@@ -362,5 +362,19 @@
  ],
  "meta": {
   "name": "Clerestory"
- }
+ },
+ "spawners": [
+  {
+   "id": "apple",
+   "x": 0,
+   "z": 0,
+   "delay": "10s",
+   "drops": [
+    {
+     "material": "golden apple",
+     "amount": 1
+    }
+   ]
+  }
+ ]
 }
