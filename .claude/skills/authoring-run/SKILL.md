@@ -5,51 +5,46 @@ description: What a map-building run delivers: folders, review, report and claim
 
 # A run
 
-## Before
+## Definition
 
-- Announce what you set out to build, at the top of your report.
-- Which studio the chat drives is the author's call (`CLAUDE.md`).
+**A run ends with a map in the repository, a spec that builds it, a review and a report.** It delivers on the branch the session was given.
 
-## Deliver, on the branch the session was given
+## Usage
 
-- `maps/<mode>/<name>/`: `region/`, `level.dat`, `map.xml`, `map.png` only, as a server takes it. `tools/drive.py`
-  writes it and the row in `maps/INDEX.md`.
-- `specs/<slug>/`: `build-spec.py`, the layout, intent and refinement it writes, the picture and `provenance.json`.
-- `review/<slug>.md`: what the map is, how it plays, the techniques used and what went wrong.
-- A row in `MAPS-BUILT.md` saying what the map turned out to be. `tools/check/maps-check.py` fails without it.
-- `reports/<model>-<run>.md`, one per run.
-- A German sentence in `maps/SENTENCES.tsv` (`mode/name`, a tab, the sentence) that lets the author recognise the map.
-- Each map gets a new name (`map-idea`, *The name*); the folder is `<run-prefix>-<something>`.
+**Before the run.** State what you set out to build, at the top of your report. The author decides which studio the chat drives (`CLAUDE.md`).
 
-## The overview page
+**Deliver.**
 
-**A map that reaches main goes onto the page "Map-Übersicht"**, https://claude.ai/artifact/YWftDqNPG6yqikgMxfoffT.
-Save the page's `index.html`, run `python3 tools/check/overview.py <index.html> <out>`, and publish the files it names to
-that same page. It also adds every map an earlier run left out.
+1. `maps/<mode>/<name>/`: `region/`, `level.dat`, `map.xml` and `map.png` only, as a server takes it. `tools/drive.py` writes it and the row in `maps/INDEX.md`.
+2. `specs/<slug>/`: `build-spec.py`, the layout, intent and refinement it writes, the picture and `provenance.json`.
+3. `review/<slug>.md`: what the map is, how it plays, the techniques used and what went wrong.
+4. A row in `MAPS-BUILT.md` saying what the map turned out to be. `tools/check/maps-check.py` fails without it.
+5. `reports/<model>-<run>.md`, one per run.
+6. A German sentence in `maps/SENTENCES.tsv` (`mode/name`, a tab, the sentence) from which the author recognises the map.
 
-A rebuilt map's picture is refreshed by naming it as `mode/name`. A session that cannot reach the page says so to the author.
+Each map gets a new name (`map-idea`), and its folder is `<run-prefix>-<something>`.
 
-## The report
+**Put a map that reaches main onto the overview page** "Map-Übersicht", https://claude.ai/artifact/YWftDqNPG6yqikgMxfoffT. Save the page's `index.html`, run `python3 tools/check/overview.py <index.html> <out>` and publish the files it names to that page. It also adds every map an earlier run left out.
+
+Name a rebuilt map as `mode/name` to refresh its picture. A session that cannot reach the page says so to the author.
+
+**Write the report.**
 
 - What you set out to build.
-- **What the run cost, per map**: the model, the minutes from the first store to the last export, and the output tokens,
-  with the first version and the feedback rounds apart. Take them from the session's log, and write "not known" for a
-  figure the log does not hold.
-- What you could not say: wanted, tried, the route or field looked for, and whether it is missing, unreachable or
-  mistaken. Search by the name, by what it would do and in `GET /rules` before writing missing.
+- What the run cost, per map: the model, the minutes from the first store to the last export and the output tokens, with the first version and the feedback rounds apart. Take them from the session's log, and write "not known" for a figure the log does not hold.
+- What you could not say: wanted, tried, the route or field looked for, and whether it is missing, unreachable or mistaken. Search by name, by what it would do and in `GET /rules` before you write "missing".
 - What you got wrong and why it looked right, and what worked first time.
 - Open questions of play you decided.
 - Geometric findings with coordinates, as a table.
 
-## Rules
+## Surroundings
 
-- Add no capability in `tools/`, and write nothing that reads the built world: those reads exist.
-- Author `SketchLayout` and `MapIntent` as they are. A `plan` is not an input.
-- The author of a map is its model with its version, such as "Opus 5.6", never "Claude" alone: `drive.py` stops before it stores a map that says so.
-- Look at every stage before the next uses it: arrangement, ground, paint, decoration.
-- **Before showing a map, look at what no check sees**: each cut face from the side, the inside of each building with its chests, the meeting
-  point of stairs, and the background from a spawn. Then walk it (`pgm-map`, *Walk the map*).
-- Every open note on a map has a reply before it is done.
+**The author of a map is its model with its version**, such as "Opus 5.6", never "Claude" alone; `drive.py` stops before it stores such a map. Add no capability in `tools/`, and write nothing that reads the built world. Author `SketchLayout` and `MapIntent` as they are; a `plan` is not an input.
 
-**A map is done when every complaint about a piece is answered**: it is mended, or a placement line lets it be because the
-piece is meant to float, or the report names it with its reason.
+## Check and adjust
+
+**Look at every stage before the next one uses it.** Arrangement, ground, paint, decoration (`pgm-map`).
+
+**Before you show a map, look at what no check sees:** each cut face from the side, the inside of each building with its chests, where stairs meet, and the background from a spawn. Then walk it (`map-faults`, page `reads.md`).
+
+A map is done when every complaint about a piece is mended, lifted for that piece with a placement line, or named in the report with its reason, and every open note has a reply.
