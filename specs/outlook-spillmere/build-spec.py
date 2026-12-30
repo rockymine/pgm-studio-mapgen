@@ -97,12 +97,12 @@ def oval(x, z, r, deep, turn=0, **rest):
     return {"type": "ellipse", "center_x": x, "center_z": z, "radius": r, "radius_z": deep, "turn": turn, **rest}
 
 
-CAVE = [[-65, 46], [-63, 52, 11], [-60, 57, 8], [-54, 59, 8]]
+CAVE = [[-65, 46], [-63, 52, 9], [-60, 57, 5.5], [-54, 59, 5]]
 modifiers = [
     {"id": "tussocks", "op": "noise", "seed": 5, "sizes": [{"cell": 11, "octaves": 2, "rise": 2}], "mask": {"areas": [oval(-66, 48, 5, 10, 12), oval(-42, 66, 20, 4), oval(-42, -11, 14, 4), oval(-68, 10, 5, 6)]}},
     # a cave under the back of the bank, from the meadow in the west down to a room beside the cottage
     {"id": "cave-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 4, "mask": {"areas": [{"type": "polyline", "radius": 1.6, "vertices": CAVE[:3], "rough": {"cell": 9, "share": .15, "seed": 6}}]}},
-    {"id": "cave-room", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 7, "mask": {"areas": [{"type": "polyline", "radius": 3, "vertices": CAVE[2:], "rough": {"cell": 9, "share": .2, "seed": 8}}]}},
+    {"id": "cave-room", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 7, "mask": {"areas": [{"type": "polyline", "radius": 2.6, "vertices": CAVE[2:], "rough": {"cell": 9, "share": .2, "seed": 8}}]}},
 ]
 
 
@@ -187,7 +187,7 @@ styles = {**made.ALL, "lilies": made.lilies(*((x - POND[0], z - POND[1]) for x, 
           "stone": {"kind": "boulder", "form": "round", "rough": {"share": .1}, "size": 1.7, "rock": cell(52, 3, STONE, ANDESITE)}}
 BUILT = [recipe("cottage", -44, 60, "cottage-spawn", **{"for": "spawn-red"}), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
 LIFE = [recipe("swan-0", -39, 32, "swan", turn=180, height={"at": LEVEL}), recipe("swan-1", -50, 36, "swan", turn=0, height={"at": LEVEL}), recipe("boat", -35, 40, height={"at": LEVEL}), recipe("jetty", -41, 50, height={"at": LEVEL + 1}), recipe("lilies", *POND, height={"at": LEVEL + 1})]
-THINGS = [recipe("garden", -58, 2, height={"at": LEVEL + 1}), recipe("bench", -35, 50), recipe("wood", -36, 23), recipe("hoard", -55, 59, height={"at": 8}), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
+THINGS = [recipe("garden", -58, 2, height={"at": LEVEL + 1}), recipe("bench", -35, 50), recipe("wood", -36, 23), recipe("hoard", -55, 59, height={"at": 5}), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
 TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-45, 22, 180))), *row("apple", ("apple", "apple-low"), ((-55, -5, 90), (-68, 13, 180), (-33, -9)))]
 BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-70, 30), (-32, 62), (-24, -8), (-38, -4), (-49, -6), (-29, 48), (-47, 6), (-70, 22), (-35, 13), (-19, 7), (-58, 40)))
 ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -46, 0), ("stone", -40, 3), ("rock", -70, 38), ("stone", -53, 11), ("rock", -38, 18)))]
