@@ -10,7 +10,7 @@ Recipes stand in `dressing.recipes`, each under a name. `kind` is `house`, `tree
 
 A `blocks` recipe holds `parts`, a list of `{"name", "blocks", "contents"}`. Each row of `blocks` is `[x, y, z, id, data]` in the recipe's frame; y 0 stands on the ground, and the recipe faces north.
 
-`label` is `house`, `tree`, `boulder`, `object` (default) or `bridge`, and the piece states it as its `kind`. A recipe replaces no ground. `contents` lists what a block holds: `at` is `[x, y, z]` of a block of the part, followed by `lines` of a sign, `items` of a chest, `head`, or `color` and `patterns` of a banner.
+A piece that places a `blocks` recipe states `kind` as `house`, `tree`, `boulder`, `object` or `bridge`. A recipe replaces no ground. `contents` lists what a block holds: `at` is `[x, y, z]` of a block of the part, followed by `lines` of a sign, `items` of a chest, `head`, or `color` and `patterns` of a banner.
 
 | piece field | effect |
 |---|---|
@@ -19,11 +19,11 @@ A `blocks` recipe holds `parts`, a list of `{"name", "blocks", "contents"}`. Eac
 | `recipe` | the name of a recipe in `dressing.recipes` |
 | `x`, `z` | the position of a `tree`, `boulder`, `object`, `bridge`, `chest` or `cloud` |
 | `turn` | 0, 90, 180 or 270 degrees; default 0 |
-| `height` | `{"over": n}` blocks over the ground or `{"at": y}`; default on the ground. A grown tree or boulder takes no height |
+| `height` | `{"over": n}` blocks over the ground or `{"at": y}`; default on the ground. A grown tree, a boulder and a chest take none |
 | `seed` | selects the variant of the piece |
 | `layer` | the sketch layer the piece stands on |
 
-A `house` states `wings` and `front`. A `fluid` states `outline`, `shape`, `depth` and `level`.
+A `house` states `wings` and `front`; with `wings` it takes no `x`, `z`, `turn` or `height`. A `fluid` states `outline`, `shape`, `depth` and `level`.
 
 ## Usage
 

@@ -6,7 +6,7 @@ A modifier changes the height of the ground, or carves a space into it, inside a
 
 ## Fields
 
-Every modifier has these fields. A mask area uses the outline types `rectangle`, `polygon`, `ellipse`, `polyline` and `board`.
+Every modifier has these fields. A mask area uses the outline types `rectangle`, `polygon`, `ellipse`, `polyline` and `map`.
 
 | field | effect | default |
 |---|---|---|
@@ -73,12 +73,12 @@ Example: a yard for two houses next to a spawn.
 
 **Keep a shape unmoved.** Add `masks` with its id and `not`.
 
-**Make the ground uneven.** Place a `noise` with a `board` area last.
+**Make the ground uneven.** Place a `noise` with a `map` area last.
 
 Example: small irregularities on a meadow.
 
 ```json modifier
-{"id": "rough", "op": "noise", "mask": {"areas": [{"type": "board"}]},
+{"id": "rough", "op": "noise", "mask": {"areas": [{"type": "map"}]},
  "sizes": [{"cell": 12, "octaves": 2, "rise": 1}], "seed": 7}
 ```
 

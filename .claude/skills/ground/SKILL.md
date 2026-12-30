@@ -71,7 +71,7 @@ from the modifiers and the paint.
   `ridge`, `butte`, `scarp`, `canyon`, `road`, `coast` and more; `GET /api/openapi/v1.json` has their numbers.
   `off: true` disables one and keeps its numbers. Masks are mirrored unless `mask.mirror` is false.
 - An area of a mask is a `rectangle`, `polygon`, `ellipse` or `polyline` with the fields a shape has, or
-  `{"type": "board"}` for the whole map. A `polyline`'s `radius` is half the width of a road, a river or a tunnel.
+  `{"type": "map"}` for the whole map. A `polyline`'s `radius` is half the width of a road, a river or a tunnel.
 - **Each op reads its own numbers, and another's comes back as `field not read`.** A `crater` reads `floor`, `flat`, `slope` and
   `melt`, a `canyon` `depth`, `bed`, `wall` and `ledges`, a `level` `top`, `inner` and `outer`, a `mound` `rise` and
   `power`, a `ridge` its `rise`.
