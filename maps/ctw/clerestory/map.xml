@@ -8,6 +8,7 @@
     <include id="gapple-kill-reward"/>
     <authors>
         <author>Opus 5.6</author>
+        <author>Sonnet 5.6</author>
     </authors>
     <teams>
         <team id="red-team" color="red" max="8">Red</team>
@@ -58,18 +59,18 @@
         <spawn team="green-team" kit="spawn-kit" yaw="45" region="green-spawn-point"/>
     </spawns>
     <wools>
-        <wool team="blue-team" color="red" location="25,14,25" monument="red-blue-monument"/>
-        <wool team="yellow-team" color="red" location="25,14,25" monument="red-yellow-monument"/>
-        <wool team="green-team" color="red" location="25,14,25" monument="red-green-monument"/>
-        <wool team="red-team" color="blue" location="-26,14,25" monument="blue-red-monument"/>
-        <wool team="yellow-team" color="blue" location="-26,14,25" monument="blue-yellow-monument"/>
-        <wool team="green-team" color="blue" location="-26,14,25" monument="blue-green-monument"/>
-        <wool team="red-team" color="yellow" location="-26,14,-26" monument="yellow-red-monument"/>
-        <wool team="blue-team" color="yellow" location="-26,14,-26" monument="yellow-blue-monument"/>
-        <wool team="green-team" color="yellow" location="-26,14,-26" monument="yellow-green-monument"/>
-        <wool team="red-team" color="green" location="25,14,-26" monument="green-red-monument"/>
-        <wool team="blue-team" color="green" location="25,14,-26" monument="green-blue-monument"/>
-        <wool team="yellow-team" color="green" location="25,14,-26" monument="green-yellow-monument"/>
+        <wool team="blue-team" color="red" location="31,15,31" monument="red-blue-monument"/>
+        <wool team="yellow-team" color="red" location="31,15,31" monument="red-yellow-monument"/>
+        <wool team="green-team" color="red" location="31,15,31" monument="red-green-monument"/>
+        <wool team="red-team" color="blue" location="-31,15,31" monument="blue-red-monument"/>
+        <wool team="yellow-team" color="blue" location="-31,15,31" monument="blue-yellow-monument"/>
+        <wool team="green-team" color="blue" location="-31,15,31" monument="blue-green-monument"/>
+        <wool team="red-team" color="yellow" location="-31,15,-31" monument="yellow-red-monument"/>
+        <wool team="blue-team" color="yellow" location="-31,15,-31" monument="yellow-blue-monument"/>
+        <wool team="green-team" color="yellow" location="-31,15,-31" monument="yellow-green-monument"/>
+        <wool team="red-team" color="green" location="31,15,-31" monument="green-red-monument"/>
+        <wool team="blue-team" color="green" location="31,15,-31" monument="green-blue-monument"/>
+        <wool team="yellow-team" color="green" location="31,15,-31" monument="green-yellow-monument"/>
     </wools>
     <filters>
         <all id="yellows-woolrooms-filter">
@@ -144,35 +145,38 @@
         </all>
     </filters>
     <regions>
-        <point id="green-spawn-point">56.5,13,-56.5</point>
-        <point id="yellow-spawn-point">-56.5,13,-56.5</point>
-        <point id="blue-spawn-point">-56.5,13,56.5</point>
-        <point id="red-spawn-point">56.5,13,56.5</point>
-        <point id="red-wool-spawn">25.5,14,25.5</point>
-        <point id="blue-wool-spawn">-25.5,14,25.5</point>
-        <point id="yellow-wool-spawn">-25.5,14,-25.5</point>
-        <point id="green-wool-spawn">25.5,14,-25.5</point>
+        <point id="green-spawn-point">61.5,13,-61.5</point>
+        <point id="yellow-spawn-point">-61.5,13,-61.5</point>
+        <point id="blue-spawn-point">-61.5,13,61.5</point>
+        <point id="red-spawn-point">61.5,13,61.5</point>
+        <point id="red-wool-spawn">31,15,31</point>
+        <point id="blue-wool-spawn">-31,15,31</point>
+        <point id="yellow-wool-spawn">-31,15,-31</point>
+        <point id="green-wool-spawn">31,15,-31</point>
         <point id="observer-spawn">0,48,0</point>
-        <block id="blue-green-monument">60,14,-61</block>
-        <block id="blue-yellow-monument">-61,14,-61</block>
-        <block id="blue-red-monument">60,14,53</block>
-        <block id="red-green-monument">53,14,-61</block>
-        <block id="red-yellow-monument">-61,14,-54</block>
-        <block id="red-blue-monument">-54,14,60</block>
-        <block id="yellow-red-monument">60,14,60</block>
-        <block id="yellow-blue-monument">-61,14,60</block>
-        <block id="yellow-green-monument">60,14,-54</block>
-        <block id="green-red-monument">53,14,60</block>
-        <block id="green-blue-monument">-61,14,53</block>
-        <block id="green-yellow-monument">-54,14,-61</block>
-        <rectangle id="green-spawn" min="45,-65" max="65,-45"/>
-        <rectangle id="yellow-spawn" min="-65,-65" max="-45,-45"/>
-        <rectangle id="blue-spawn" min="-65,45" max="-45,65"/>
-        <rectangle id="red-spawn" min="45,45" max="65,65"/>
-        <rectangle id="blue-wool" min="-32,18" max="-18,32"/>
-        <rectangle id="red-wool" min="18,18" max="32,32"/>
-        <rectangle id="yellow-wool" min="-32,-32" max="-18,-18"/>
-        <rectangle id="green-wool" min="18,-32" max="32,-18"/>
+        <point id="apple-drop">0,16,0</point>
+        <cylinder id="apple-reach" base="0,16,0" radius="5" height="3"/>
+        <block id="blue-green-monument">58,14,-59</block>
+        <block id="blue-yellow-monument">-59,14,-59</block>
+        <block id="blue-red-monument">57,14,60</block>
+        <block id="red-green-monument">60,14,-58</block>
+        <block id="red-yellow-monument">-58,14,-61</block>
+        <block id="red-blue-monument">-61,14,57</block>
+        <block id="yellow-red-monument">58,14,58</block>
+        <block id="yellow-blue-monument">-59,14,58</block>
+        <block id="yellow-green-monument">57,14,-61</block>
+        <block id="green-red-monument">60,14,57</block>
+        <block id="green-blue-monument">-58,14,60</block>
+        <block id="green-yellow-monument">-61,14,-58</block>
+        <rectangle id="green-spawn" min="51,-71" max="71,-51"/>
+        <rectangle id="yellow-spawn" min="-71,-71" max="-51,-51"/>
+        <rectangle id="blue-spawn" min="-71,51" max="-51,71"/>
+        <rectangle id="red-spawn" min="51,51" max="71,71"/>
+        <rectangle id="blue-wool" min="-39,24" max="-24,39"/>
+        <rectangle id="red-wool" min="24,24" max="39,39"/>
+        <rectangle id="yellow-wool" min="-39,-39" max="-24,-24"/>
+        <rectangle id="green-wool" min="24,-39" max="39,-24"/>
+        <cuboid id="apple-keep" min="-2,14,-2" max="3,18,3"/>
         <union id="woolrooms">
             <region id="red-wool"/>
             <region id="blue-wool"/>
@@ -180,17 +184,17 @@
             <region id="green-wool"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="45,61" max="48,64"/>
-            <rectangle id="iron-cube-1" min="-64,45" max="-61,48"/>
-            <rectangle id="iron-cube-2" min="-48,-64" max="-45,-61"/>
-            <rectangle id="iron-cube-3" min="61,-48" max="64,-45"/>
+            <rectangle id="iron-cube-0" min="51,51" max="54,54"/>
+            <rectangle id="iron-cube-1" min="-54,51" max="-51,54"/>
+            <rectangle id="iron-cube-2" min="-54,-54" max="-51,-51"/>
+            <rectangle id="iron-cube-3" min="51,-54" max="54,-51"/>
         </union>
         <negative id="not-build-area">
             <union id="build-area">
-                <rectangle id="build-area-1" min="45,-18" max="63,18"/>
-                <rectangle id="build-area-2" min="-18,45" max="18,63"/>
-                <rectangle id="build-area-3" min="-63,-18" max="-45,18"/>
-                <rectangle id="build-area-4" min="-18,-63" max="18,-45"/>
+                <rectangle id="build-area-1" min="51,-24" max="74,24"/>
+                <rectangle id="build-area-2" min="-24,51" max="24,74"/>
+                <rectangle id="build-area-3" min="-74,-24" max="-51,24"/>
+                <rectangle id="build-area-4" min="-24,-74" max="24,-51"/>
                 <rectangle id="build-area-5" min="18,-8" max="31,8"/>
                 <rectangle id="build-area-6" min="-8,18" max="8,31"/>
                 <rectangle id="build-area-7" min="-31,-8" max="-18,8"/>
@@ -221,6 +225,7 @@
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="yellow-team" region="yellow-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="green-team" region="green-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
         <apply enter="not-red" region="red-wool" message="You may not enter your own wool room!"/>
         <apply block="reds-woolrooms-filter" region="red-wool" message="You may not edit the wool room!"/>
         <apply use="deny(all(red-team,chest-filter))" region="red-wool"/>
@@ -233,7 +238,7 @@
         <apply enter="not-green" region="green-wool" message="You may not enter your own wool room!"/>
         <apply block="greens-woolrooms-filter" region="green-wool" message="You may not edit the wool room!"/>
         <apply use="deny(all(green-team,chest-filter))" region="green-wool"/>
-        <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
+        <apply block="never" region="apple-keep" message="You may not build or break around a spawner!"/>
         <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
     </regions>
     <spawners>
@@ -248,6 +253,9 @@
         </spawner>
         <spawner spawn-region="green-wool-spawn" player-region="green-wool" delay="1.5s">
             <item material="wool" damage="13"/>
+        </spawner>
+        <spawner spawn-region="apple-drop" player-region="apple-reach" delay="10s" max-entities="5">
+            <item material="golden apple"/>
         </spawner>
     </spawners>
     <renewables>

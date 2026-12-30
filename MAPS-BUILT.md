@@ -1373,7 +1373,7 @@ Its review is `review/outlook-clerestory.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-clerestory` | ctw | Claude | four teams, quarter turned, a wool each, in a church without a roof. Windows of glass and stone hang in the void between each wool and the middle, where nobody may build or break. |
+| `outlook-clerestory` | ctw | Opus 5.6, Sonnet 5.6 | four teams, quarter turned, a wool each, in a church without a roof. Windows of glass and stone hang in the void between each wool and the middle, where nobody may build or break. The side faces over the void are a blind arcade, and each floor is a frame, a line and a field. |
 
 ## Highwall
 
