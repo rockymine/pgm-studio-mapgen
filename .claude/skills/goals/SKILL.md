@@ -38,7 +38,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - **A monument or core is named by where it sits, or not at all.** `Front` and `Back`, or `East` and `West`; never a place.
   An unnamed monument is "Blue Monument", then "Blue Monument 2". Both teams may use one name, and a copy keeps it, its side
   word turned.
-- A flag (`flags`): `posts` (each `at` and `yaw`, the first where it starts), `team` (empty for nobody's), `name`, `color`,
+- A flag (`flags`): `posts` (each `x`, `z`, `height` and `turn`, 0 south, the first where it starts), `team` (empty for nobody's), `name`, `color`,
   `pointsRate`, `carrier` (`lowered`, `absorption`, `boost`, `none`), `carrierHearts`, `recoverTime`.
 - A team's flag also takes `net` (the boxes it scores in) and `capture` (`anytime` or `home`).
 - A core and a monument stated `over` stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.

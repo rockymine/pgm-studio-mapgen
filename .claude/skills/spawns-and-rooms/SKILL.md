@@ -49,19 +49,21 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 ## State it
 
-- Intent: `spawns` (`point`, `yaw`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`, `doors`, `house`),
-  `observer`.
-- The observer takes `point` and `yaw`. Stating nothing more lays a stone platform with the signs, which
+- Intent: `spawns` (`x`, `z`, `height`, `turn`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`,
+  `doors`, `house`), `observer`.
+- A spawn and the observer state `x` and `z`. `turn` is where an arriving player looks, in degrees clockwise with
+  0 south. An old `point` or `yaw` is refused by name.
+- The observer takes `x`, `z`, `height` and `turn`. Stating nothing more lays a stone platform with the signs, which
   `observer decorated` reports.
-- The observer states `height` as `{"over": n}` over the ground under the stand or `{"at": y}`; unstated, the pad takes
-  the course of `point.y`. A stated height is never lifted, and over the void it takes `at`.
-- With `signHolders`, a holder's `y` counts from `point.y`, also where `height` moves the pad.
+- `height` is `{"over": n}` over the ground or `{"at": y}`; unstated, the thing stands on the ground. A stated height
+  is never lifted, and over the void it takes `at`. A spawn states no `height`, its pad sets it.
 - Put the observer on the middle line between the teams, out to the side of the map, on it or above its middle, and
   never just behind one team's spawn. `observer between teams` reports a place more than two blocks off that line.
-- To build the observer spawn, state `observer.signHolders`: a list of `{point, facing}`. The platform is gone then,
-  and the pad lies at exactly `point.y` unless `height` is stated. An empty list lays the pad alone.
-- A holder's `point` is the corner between its two blocks and its two signs, `y` one over the floor. Behind a pad at
-  0, 28, 0 the default is `{"point": {"x": 0, "y": 29, "z": -2}, "facing": "south"}`.
+- To build the observer spawn, state `observer.signHolders`: a list of `{x, z, height, turn}`. The platform is gone
+  then, and an empty list lays the pad alone.
+- A holder's `x` and `z` are the corner between its two blocks and its two signs. Its `turn` is the way the signs
+  face, in quarter turns with 0 north, and its course is one over the floor unless `height` states `at` or `over`
+  the pad. Behind a pad at 0, 0 the default is `{"x": 0, "z": -2, "turn": 180}`.
 - The floor is yours: an object of blocks at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
   on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once.
 - Draw the floor whole: the pad takes the place of the four blocks it lies on.
