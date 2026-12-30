@@ -46,6 +46,11 @@ def fill(x0, x1, y0, y1, z0, z1, block):
 
 # ---------------------------------------------------------------- houses
 
+def uneven(x, z, share=.35):
+    """A smooth noise over a roof, true in patches of a few blocks."""
+    return math.sin(1.9 * x + .8 * z + 1) + math.sin(1.1 * x - 2.3 * z) > share
+
+
 def smoke_over(x, y, z):
     """Smoke that leaves a chimney at a place, widens as it climbs and drifts toward -x and -z."""
     web, pale, grey = (30, 0), (35, 0), (35, 8)
@@ -65,7 +70,7 @@ def cottage(w=5, d=4, gate=False):
     """A cottage 2w + 1 by 2d + 1 under a steep roof of brick: white walls in dark timber, a porch, boxes of flowers and a round window.
 
     `gate` leaves the front open three wide for a spawn."""
-    wall, post, glass, roof, inside, porch, cloth, chimney, bloom = {}, {}, {}, {}, {}, {}, {}, {}, {}
+    wall, post, glass, roof, tiles, inside, porch, cloth, chimney, bloom = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
     for x in range(-w, w + 1):
         for z in range(-d, d + 1):
             if abs(x) == w or abs(z) == d:
@@ -86,7 +91,10 @@ def cottage(w=5, d=4, gate=False):
             y = 4 + d + 1 - abs(z)
             edge = abs(x) == w + 1
             if z:
-                roof[x, y, z] = (164 if edge else TILE, SOUTH if z < 0 else NORTH)
+                if edge:
+                    roof[x, y, z] = (164, SOUTH if z < 0 else NORTH)
+                else:                                                                       # here and there a whole block in place of the stair
+                    tiles[x, y, z] = (45, 0) if uneven(x, z) else (TILE, SOUTH if z < 0 else NORTH)
                 if edge:
                     roof[x, y - 1, z] = (164, (NORTH if z < 0 else SOUTH) + 4)
             else:
@@ -114,7 +122,7 @@ def cottage(w=5, d=4, gate=False):
     inside |= {(x, 0, z): (171, 12) for x in range(-w + 2, w - 1) for z in range(-1, 2)} if not gate else {}
     inside |= {(-w + 1, 0, d - 1): (47, 0), (-w + 1, 1, d - 1): (47, 0), (-w + 1, 0, d - 2): (58, 0), (w - 1, 0, 0): (WOOD, EAST), (w - 1, 0, d - 2): (61, 4), (w - 2, 0, d - 1): (118, 3),
                (-1, 3, d - 1): (TORCH, 4), (1, 3, d - 1): (TORCH, 4)}
-    return recipe("house", wall=wall, glass=glass, roof=roof, post=post, porch=porch, bloom=bloom, inside=inside, cloth=cloth, chimney=chimney, smoke=smoke)
+    return recipe("house", wall=wall, glass=glass, roof=roof, tiles=tiles, post=post, porch=porch, bloom=bloom, inside=inside, cloth=cloth, chimney=chimney, smoke=smoke)
 
 
 # ---------------------------------------------------------------- the bridge

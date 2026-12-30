@@ -164,6 +164,8 @@ paint = [
     {"id": "lawn-edge", "material": solid(98), "outline": oval(gx, gz, 6.6, 6.6)}, {"id": "lawn", "material": TURF, "outline": oval(gx, gz, 5.6, 5.6)}, {"id": "lawn-inner", "material": solid(98), "outline": oval(gx, gz, 3.2, 3.2)},
     {"id": "lawn-heart", "material": solid(98, 3), "outline": oval(gx, gz, 1.6, 1.6)},
     {"id": "cloth-cottage", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": "cottage", "parts": ["cloth"]}]},
+    # brick, granite and jungle planks in patches; granite has no stair, so a stair under it stays brick
+    {"id": "roof-tiles", "material": {"kind": "cell", "seed": 12, "cellSize": 2, "jitter": 1, "warp": 1, "rise": 1, "palette": [solid(45), solid(1, 1), solid(45), solid(5, 3), solid(1, 1), solid(45), solid(1, 1), solid(5, 3)]}, "masks": [{"kind": "blocks", "of": "house", "parts": ["tiles"]}]},
     {"id": "cloth-boat", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": "boat", "parts": ["cloth"]}]},
     *(floor(name, *box) for name, box in (("cottage", (-49, 56, -38, 64)), ("mill", (-33, 26, -27, 33)))),
     {"id": "tall-grass", "material": solid(31, 1), "masks": [*ON("grass block"), NOISE(6, .42, 2), SHARE(.34)]},
