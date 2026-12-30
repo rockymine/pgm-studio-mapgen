@@ -83,13 +83,29 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - An iron cube stands outside the shell, in the ring; on a spawn it is 3 cubed and regrows, alone it is 4 cubed and
   mined once. An iron cube beside a spawn takes space from the hall.
 
+## An own marker, spawn pad or observer floor
+
+```json
+{"kind": "object", "id": "mat", "recipe": "mat-blocks", "for": "spawn point"}
+```
+
+**An object states `for`: `"goal marker"`, `"spawn point"` or `"observer"`.** Its recipe is laid where the standard piece stands, on every
+team's copy, and it states no `x`, `z`, `height`, `turn` or `mirrors`. One piece stands for each word.
+`GET /api/library/standard-pieces` answers the standard forms to copy, with their paint.
+
+- **The point is block 0, 0, 0.** A spawn point and an observer floor need a full block there and air at 1 and 2 above it.
+- **Colour comes from the piece's `paint`,** a key of `paints`, with a `teamTint` material. Its rules state `masks`, never `of` or `depth`.
+- **A spawn recipe's courses above 0 lay only into air,** so walls and chests that stand there stay.
+- **An observer floor keeps the signs.** Stone lies only under a sign holder the recipe leaves bare, and a block under a holder is lost,
+  which the build complains of.
+
 ## An object as the room's house
 
 ```json
-{"kind": "house", "id": "dovecote", "x": -38, "z": 82, "recipe": "dovecote-blocks", "room": "wool-red-red"}
+{"kind": "house", "id": "dovecote", "x": -38, "z": 82, "recipe": "dovecote-blocks", "for": "wool-red-red"}
 ```
 
-This is a piece of `dressing.pieces` of kind `house`, built of a recipe of blocks (skill `objects`). `room` is the id of the spawn or
+This is a piece of `dressing.pieces` of kind `house`, built of a recipe of blocks (skill `objects`). `for` is the id of the spawn or
 wool, as `GET …/intent/pieces` lists it. Each image of the object stands for the image of the room.
 An object that stands on one side alone states `mirrors: false`.
 

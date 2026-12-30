@@ -21,7 +21,7 @@ section before building a world.
 - **The spawn and wool room buildings take the theme too.** State a form and a paint of their own in `roomStyles` for
   `spawn` and for `wool`.
 - **A spawn or a wool room can have a building of your own.** Draw it as a block recipe labelled `house` and place it with
-  `room`. Skill `spawns-and-rooms`, "An object as the room's house".
+  `for`. Skill `spawns-and-rooms`, "An object as the room's house".
 - **Vary which way houses run.** A ridge follows the longer side, and a square one runs along x. State some footprints
   deeper in z than wide in x, above all out in the landscape.
 - **Vary proportions.** Long and narrow, deep, and near square, not one size. The 9 by 7 the report offers as a seat
