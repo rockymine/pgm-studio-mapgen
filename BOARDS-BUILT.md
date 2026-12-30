@@ -5,7 +5,7 @@ turned out to be. Mode is what the map's own `<gamemode>` declares.
 
 **This is a log and it is appended to, which is why it is not in `README.md`.** A board lands here when its
 world and its spec are committed, written up by the run that built it (the `authoring-run` skill);
-`tools/boards-check.py` fails on a folder nobody wrote up. The README says what the repository is and stays
+`tools/check/boards-check.py` fails on a folder nobody wrote up. The README says what the repository is and stays
 the size a reader will read. Measured on disk: **60 spec folders under `specs/`**, **118 more under `specs/archive/`**, **187
 worlds** under `maps/` and **71 reports**.
 
@@ -1067,7 +1067,7 @@ block textures are in the project's `map-wave/<slug>/` folder.
 ## Not boards
 
 Folders under `maps/` or `specs/` that exist for a reading rather than for a game. They are named
-here so `tools/boards-check.py` can tell them from a board nobody wrote up.
+here so `tools/check/boards-check.py` can tell them from a board nobody wrote up.
 
 | Folder | What it is |
 |---|---|

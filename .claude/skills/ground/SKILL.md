@@ -79,6 +79,26 @@ from the modifiers and the paint.
   or a `polyline`. `outer: 4` on a mask of radius 8 eases back to the ground 32 blocks out.
 - A `level`'s `top` is one above the top block it lays: `top: 20` builds ground whose top block is y 19.
 
+## Ground laid from places
+
+**A spec lays ground from its places with `<base>.takeover.json`.** The places document states what each named place is for.
+The studio turns a flat, a road or a crest into a shape only when its verdict is `approved` and
+`POST /map/{slug}/places/{place}/shape` is asked for the place. The takeover lists those calls in order and the edits after
+them, and `drive.py` makes them all before it stores.
+
+```json
+{"takeOver": [{"place": "spawn-flat", "floor": 0, "layer": "ground", "group": "red-side"},
+              {"place": "dell-road", "floor": 0, "layer": "ground", "group": "red-side", "radius": 2}],
+ "edits": [{"method": "PATCH", "route": "sketch/shapes/dell-road",
+            "body": {"id": "dell-road", "sides": {"left": {"setback": [3, 6], "rise": [2, 5]}}}},
+           {"method": "PATCH", "route": "sketch/shapes/terrace", "body": {"id": "terrace", "anchor_heights": [18, 15, 15, 18]}},
+           {"method": "POST", "route": "sketch/shapes/land/bend", "body": {"edges": [9], "side": "out", "wander": 2.5}}]}
+```
+
+**What a shape states on top of its outline is an edit.** A road's `sides`, a flat's tilt as `anchor_heights`, a mound's
+`frames`, a moved vertex and a bent coast are each one call on a route under `/map/{slug}/`. The shapes the places lay are
+laid again on every run, and `--dry` stops before the take-over.
+
 ## Outlines
 
 - **Move one point at a time**: `PATCH`, `POST` and `DELETE` on `/map/{slug}/sketch/shapes/{shapeId}/vertices`

@@ -12,7 +12,8 @@ from pathlib import Path
 
 NOT_ROUTES = {"/api-docs", "/openapi/v1.json"}
 # Said by the web framework and by no list of the studio's.
-NOT_FIELDS = {"null", "true", "false", "serializerErrors"}
+# The last three are the keys of the take-over document `drive.py` reads.
+NOT_FIELDS = {"null", "true", "false", "serializerErrors", "takeOver", "method", "route"}
 # Programs a skill runs, and words of Minecraft that no list of the studio's states.
 NOT_WORDS = {"jq", "grep", "plates", "aqua", "light purple", "dark purple", "dark aqua", "dark green", "dark red",
              "dark blue", "dark gray"}

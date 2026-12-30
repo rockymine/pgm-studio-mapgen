@@ -39,7 +39,7 @@ from pgmvox.core.world import HERE, World, studio_root
 from pgmvox.geom.noise import fbm
 from pgmvox.surface.terrain import slope_deg
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "..", "tools"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "..", "..", "tools", "world"))
 from anvil import World as Anvil  # noqa: E402
 
 # the author's world: the plans store only each column's top, so a passage under a top (C's corner walkway under
