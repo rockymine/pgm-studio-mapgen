@@ -63,6 +63,11 @@ def hanging_monument():
                   slabs={(x, 2, z): (126, 13) for x, z in sides} | {(x, 5, z): (126, 5) for x, z in sides})
 
 
+def spawn_pad():
+    """Three by three in the floor: a beacon to wake on, and wool in the team's colour round it."""
+    return recipe("object", beacon={(0, 0, 0): (138, 0)}, wool={(x, 0, z): (35, 0) for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z})
+
+
 def smoke_over(x, y, z):
     """Smoke that leaves a chimney at a place, widens as it climbs and drifts toward -x and -z."""
     web, pale, grey = (30, 0), (35, 0), (35, 8)
@@ -314,7 +319,7 @@ def apple_tree(h, seed):
         for data, (a, b) in ((2, (0, -1)), (3, (0, 1)), (4, (-1, 0)), (5, (1, 0))):
             at = (x + a, y, z + b)
             open_side = all((x + a * k, y, z + b * k) not in taken for k in (1, 2, 3))
-            if y >= 3 and open_side and all(math.dist(at, other) > 2.6 for other in fruit):
+            if y >= 3 and open_side and all(math.dist(at, other) > 3.7 for other in fruit):
                 fruit[at] = (144, data)
                 contents.append({"at": list(at), "head": APPLE_HEAD})
                 break
@@ -461,5 +466,5 @@ def wood():
     return recipe("object", log={(x, y, 0): (17, 8) for x in range(4) for y in range(2) if x < 4 - y} | {(x, 0, 1): (17, 8) for x in range(1, 4)})
 
 
-ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3), "sill": sill(), "hanging-monument": hanging_monument(), "wheel": wheel(), "obelisk": obelisk(6), "obelisk-mid": obelisk(4), "obelisk-low": obelisk(2), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
+ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3), "sill": sill(), "spawn-pad": spawn_pad(), "hanging-monument": hanging_monument(), "wheel": wheel(), "obelisk": obelisk(6), "obelisk-mid": obelisk(4), "obelisk-low": obelisk(2), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
        "bush-low": bush(1.6, 2), "bush-round": bush(2, 3), "apple": apple_tree(12, 2), "apple-low": apple_tree(11, 5), "willow": grown("willow", 10, 3), "willow-low": grown("willow", 8, 1), "hoard": hoard(), "dragonfly": dragonfly(), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}

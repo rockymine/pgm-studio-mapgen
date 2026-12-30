@@ -21,8 +21,8 @@
   {
    "id": "spawn-red",
    "team": "red",
-   "x": -44,
-   "z": 60,
+   "x": -43.5,
+   "z": 60.5,
    "turn": 180,
    "protection": [
     {

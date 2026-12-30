@@ -130,7 +130,7 @@ def bands(axis, *rows, ending="hold", **rest):
 
 STONE, ANDESITE, GRASS, DIRT, COARSE, GRAVEL, SAND, COBBLE = solid(1), solid(1, 5), solid(2), solid(3), solid(3, 1), solid(13), solid(12), solid(4)
 ROCK = {"kind": "noise", "seed": 41, "scale": 4, "octaves": 2, "rise": 5, "stops": [ANDESITE, ANDESITE, STONE, STONE, COBBLE, COBBLE]}
-TURF = bands("depth", (GRASS, 1), (DIRT, 2))
+TURF = bands("depth", (GRASS, 1), (cell(4, 2, DIRT, DIRT, COARSE, rise=1), 2))
 THEMES = {"meadow": theme_rules(ROCK, ROCK, bands("slope", (TURF, 56), (ROCK, 34)), 3)}
 THEMES["meadow"]["paint"].insert(2, {"id": "vein", "material": solid(1, 1), "masks": [{"kind": "voronoi", "seed": 29, "cellSize": 13, "rise": 9, "to": 1}, {"kind": "noise", "seed": 77, "scale": 7, "octaves": 2, "rise": 6, "from": .5}]})   # granite in broken veins
 
@@ -201,7 +201,8 @@ TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-4
 BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-68, 34), (-32, 62), (-27, -6), (-38, -4), (-49, -6), (-29, 47), (-47, 6), (-69, 19), (-35, 13), (-19, 7), (-58, 40)))
 STONES = [recipe(f"stone-{n}", x, z, style) for n, (style, x, z) in enumerate((("obelisk", -46, 0), ("obelisk-low", -41, 2), ("obelisk", -70, 38), ("obelisk-low", -53, 11), ("obelisk-mid", -38, 18)))]
 props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *STONES, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "polygon", "vertices": [[-56, 24], [-27, 24], [-27, 34], [-18, 34], [-18, 44], [-27, 44], [-27, 52], [-56, 52]]}},
-         {"id": "stand", "kind": "object", "recipe": "stand", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "dragonfly", "for": "goal marker", "paint": "team"}]
+         {"id": "stand", "kind": "object", "recipe": "stand", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "dragonfly", "for": "goal marker", "paint": "team"},
+         {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"}]
 CLOSE = [thing["id"] for thing in (*BUILT, *LIFE, *THINGS, *BUSHES, *STONES) if thing["id"] != "cottage"]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off fluid")]
 placement += [{"id": "piece off door approach", "for": ["jetty", "lilies", "swan-1", "sill"], "masks": []},     # the way out of the door goes on over the water
@@ -216,7 +217,7 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 12,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": -44, "z": 60, "turn": 180, "protection": [{"points": [[-51, 55], [-36, 55], [-36, 66], [-51, 66]]}],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": -43.5, "z": 60.5, "turn": 180, "protection": [{"points": [[-51, 55], [-36, 55], [-36, 66], [-51, 66]]}],
                 "house": {"wings": [{"corners": [[-50, 56], [-38, 64]]}], "style": None}, "doors": [{"edge": "north"}], "iron": []}],
     "destroyables": [{"owner": "red", "name": "Monument", "recipe": "hanging-monument", "materials": "obsidian", "x": GOAL[0], "z": GOAL[1], "height": {"over": 2}}],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-ACROSS, -ALONG], [ACROSS, -ALONG], [ACROSS, ALONG], [-ACROSS, ALONG]]}]},

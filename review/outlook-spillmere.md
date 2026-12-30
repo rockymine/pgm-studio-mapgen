@@ -27,7 +27,8 @@ cut to both banks and the bridge.
 - The roofs are brick stairs with whole blocks in patches. One paint rule mixes brick, granite and jungle planks into them. The ridge takes the same mix, and its cap of slabs is missing in places.
 - The monument is two blocks of obsidian between two blocks of dark oak ringed by slabs. A cobblestone wall and a jungle fence hang under it.
 - Nine hollows have their middle out over the void, so only their flank pulls the edge of the land down.
-- The turf is three blocks deep and follows the surface. Under it lies stone with andesite, cobblestone and broken veins of granite.
+- Players wake on a beacon in the middle of nine blocks, ringed by wool in the team's colour and set straight behind the door.
+- The turf is three blocks deep, grass over dirt and coarse dirt, and follows the surface. Under it lies stone with andesite, cobblestone and broken veins of granite.
 - A dragonfly with a body in the team's colour hangs over each monument in place of the block of wool.
 - Frog, flower and leaf are drawn along the diagonal from round bodies, so they face both banks at once.
 - The apples are heads on the outer leaves.
