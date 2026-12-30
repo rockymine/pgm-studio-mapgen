@@ -1276,7 +1276,7 @@ Its review is `review/outlook-slagfall.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-slagfall` | ctw | Claude | two teams, half turned, two wools each on the decks of an ironworks on stilts over deadly smoke, round a blast furnace and a ladle pit. |
+| `outlook-slagfall` | ctw | Opus 5.6 | two teams, half turned, two wools each on the decks of an ironworks on stilts over deadly smoke, round a blast furnace with its stoves and casting beds, a ladle pit and a train that brings ore and coal. |
 
 ## Rootfall
 

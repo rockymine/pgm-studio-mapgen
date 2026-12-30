@@ -58,9 +58,32 @@ def pipe(into, *points, block=RUST, wide=1):
                     into[x + (i if az != bz or ay != by else 0), y + (j if ay == by else 0), z + (j if ay != by else i if ax != bx else 0)] = block
 
 
+def plume(into, x, y, z, tall, r, seed=0, drift=.45):
+    """Smoke that leaves x, y, z, widens and leans with the wind toward +x: discs of dark glass, each resting on the one below."""
+    for n in range(tall):
+        cx, cz = x + drift * n + .8 * (math.sin(n * .9 + seed) - math.sin(seed)), z + .9 * (math.sin(n * .6 + seed * 2) - math.sin(seed * 2))
+        reach = r * (.7 + 1.5 * n / tall) if n < tall - 2 else r * (tall - n) * .6
+        for dx in range(-math.ceil(reach) - 1, math.ceil(reach) + 2):
+            for dz in range(-math.ceil(reach) - 1, math.ceil(reach) + 2):
+                if math.hypot(dx, dz) <= reach + .4 * math.sin(3 * math.atan2(dz, dx) + n + seed) or dx == dz == 0:
+                    into[round(cx) + dx, y + n, round(cz) + dz] = (95, 7) if n < tall * .4 else (95, 8)
+
+
+def steam(into, x, y, z, tall=5, seed=0):
+    """A white wisp: one block, then squares of four that wander a block at a time."""
+    for n in range(tall):
+        if 2 < n < tall - 1:
+            way = (n * 5 + seed * 3) % 4
+            x, z = x + (way == 0) - (way == 2), z + (way == 1) - (way == 3)
+        for a in range(1 if n in (0, tall - 1) else 2):
+            for b in range(1 if n in (0, tall - 1) else 2):
+                into[x + a, y + n, z + b] = (95, 0)
+
+
 def furnace():
-    """A blast furnace 26 high: a glowing hearth, a waist of iron hoops, a throat with its bell and the great pipe that comes down beside it."""
-    body, hoop, hearth, duct, deck, stack = {}, {}, {}, {}, {}, {}
+    """A blast furnace 26 high with its two stoves on one plan: the hot blast goes from both stoves through one main into the hearth, the gas
+    from the throat comes down the great pipe into the dust catcher on the other side."""
+    body, hoop, hearth, duct, deck, stack, smoke = {}, {}, {}, {}, {}, {}, {}
     for y in range(24):
         r = 4.6 if y < 5 else 5.4 - abs(y - 9) * .16 if y < 14 else 4.7 - (y - 13) * .2
         ring(body, 0, y, 0, r, BRICK if y < 5 else RUST if (y // 2) % 3 else COPPER, 1.4)
@@ -91,27 +114,35 @@ def furnace():
     for x, z in ((8, -1), (11, -1), (8, 2), (11, 2)):
         for y in range(4):
             duct[x, y, z] = PLATE
-    return recipe("object", body=body, hearth=hearth, hoop=hoop, deck=deck, stack=stack, duct=duct)
+    shell, cap, blast = {}, {}, {}
+    for z in (-4, 4):
+        stove(shell, cap, -11, z)
+        pipe(blast, (-9, 5, z), (-7, 5, z), block=COPPER, wide=2)
+    pipe(blast, (-7, 5, -4), (-7, 5, 5), block=COPPER, wide=2)
+    pipe(blast, (-7, 5, 0), (-5, 5, 0), block=COPPER, wide=2)
+    for z in (-2, 3):
+        blast |= {(-7, y, z): PLATE for y in range(5)}
+    plume(smoke, 0, 30, 0, 14, 1.7, 1)
+    steam(smoke, -11, 21, -4, 5, 2)
+    return recipe("object", smoke=smoke, shell=shell, cap=cap, body=body, hearth=hearth, blast=blast, hoop=hoop, deck=deck, stack=stack, duct=duct)
 
 
-def stove(tall=18):
+def stove(shell, cap, x, z, tall=18):
     """A hot stove: a slim iron tower with a domed cap."""
-    shell, cap = {}, {}
     for y in range(tall):
-        ring(shell, 0, y, 0, 2.6, BRICK if y < 3 else PLATE if y % 5 else IRON, 1.2)
+        ring(shell, x, y, z, 2.6, BRICK if y < 3 else PLATE if y % 5 else IRON, 1.2)
     for y, r in ((tall, 2.6), (tall + 1, 2.0), (tall + 2, 1.0)):
-        ring(cap, 0, y, 0, r, COPPER, 3)
-    pipe(cap, (0, 4, -3), (0, 4, -5), block=COPPER)
-    return recipe("object", shell=shell, cap=cap)
+        ring(cap, x, y, z, r, COPPER, 3)
 
 
-def chimney(tall=30):
-    """A round stack of brick that narrows, with two bands and an iron lip."""
-    shell = {}
+def chimney(seed=0, tall=30):
+    """A round stack of brick that narrows, with two bands and an iron lip, and its smoke."""
+    shell, smoke = {}, {}
     for y in range(tall):
         r = 2.9 if y < 4 else 2.3 if y < tall * .6 else 1.7
         ring(shell, 0, y, 0, r + (.7 if y in (4, tall - 2) else 0), STONE if y < 2 else (BRASS if y in (4, tall - 6, tall - 7) else BRICK) if y < tall - 1 else SOOT, 1.1 if r > 2 else 1.3)
-    return recipe("object", shell=shell)
+    plume(smoke, 0, tall, 0, 16, 1.5, seed)
+    return recipe("object", smoke=smoke, shell=shell)
 
 
 def hall_walls(w, d, tall, bays):
@@ -195,14 +226,16 @@ def power_house():
             engine[side * 4, 0, z] = PLATE
             engine[side * 4, 1, z] = COPPER if abs(z) < 2 else IRON
         engine[side * 4, 2, 0] = COPPER
-        engine[side * 2, 3, 4] = (TORCH, 4)
+        engine[side * 3, 3, 4] = (TORCH, 4)
         for y in (3, 4):
             cloth[side * 2, y, -d - 1] = CLOTH
     for y in range(13):
         for x in (3, 4):
             for z in (d, d - 1):
                 stack[x, y, z] = BRICK if y < 11 else SOOT
-    return recipe("house", wall=wall, pier=pier, glass=glass, roof=roof, engine=engine, cloth=cloth, stack=stack)
+    smoke = {}
+    plume(smoke, 4, 13, 5, 9, 1.0, 3)
+    return recipe("house", wall=wall, pier=pier, glass=glass, roof=roof, engine=engine, cloth=cloth, smoke=smoke, stack=stack)
 
 
 def office():
@@ -264,150 +297,244 @@ def office():
             pier[x, y, 2] = COBBLE
         pier[x, tall + 9, 2] = WALL
     inside |= {(x, 0, 4): (47, 0) for x in (-3, -2, 2, 3)} | {(x, 1, 4): (47, 0) for x in (-3, 3)} | {(0, 0, 4): (61, 2), (0, 1, 4): COBBLE, (0, 2, 4): COBBLE, (0, 3, 4): COBBLE, (0, 4, 4): COBBLE}
-    inside |= {(side * 3, 0, 1): (WOOD_STAIR, EAST if side > 0 else WEST) for side in (-1, 1)} | {(side * 5, 3, -4): (TORCH, 3) for side in (-1, 1)} | {(side * 1, 2, 4): (TORCH, 4) for side in (-1, 1)}
+    inside |= {(side * 3, 0, 1): (WOOD_STAIR, EAST if side > 0 else WEST) for side in (-1, 1)} | {(side * 4, 3, -4): (TORCH, 3) for side in (-1, 1)} | {(side * 4, 3, 4): (TORCH, 4) for side in (-1, 1)}
     return recipe("house", inside=inside, floor=floor, wall=wall, pier=pier, glass=glass, roof=roof, cloth=cloth)
 
 
+SLAB, UNDER, NETHER_STAIR, NETHER_SLAB, NETHER_UNDER = (44, 0), (44, 13), 114, (44, 6), (44, 14)
+COPPER_PIPE, COPPER_STAIR, LID = (179, 2), 180, (167, 0)
+
+
 def crane():
-    """A slewing crane on the barge between the sides: a lattice mast, a long jib, its counterweight and a ladle on the hook."""
-    mast, jib, rope, ladle, cab = {}, {}, {}, {}, {}
-    for x in range(-2, 3):
-        for z in range(-2, 3):
-            mast[x, 0, z] = PLATE
+    """A slewing crane on the barge between the sides, about the corner 0, 0: a lattice tower on a foot four by four, a jib two wide with a
+    counter jib alike, and a ladle on either hook."""
+    half = {name: {} for name in ("foot", "mast", "cab", "jib", "rope", "ladle")}
+    mast, jib, rope, ladle, cab, foot = (half[name] for name in ("mast", "jib", "rope", "ladle", "cab", "foot"))
+    for x in range(-3, 3):
+        for z in range(-3, 3):
+            edge = x in (-3, 2), z in (-3, 2)
+            foot[x, 0, z] = STONE if not any(edge) else SLAB if not all(edge) else (139, 0)
     for y in range(1, 15):
-        for x in (-1, 1):
-            for z in (-1, 1):
+        for x in (-2, 1):
+            for z in (-2, 1):
                 mast[x, y, z] = RUST
-        if y % 3 == 0:
-            for x in (-1, 0, 1):
-                for z in (-1, 0, 1):
-                    if abs(x) + abs(z) == 1:
-                        mast[x, y, z] = RUST
-        else:
-            for x, z in ((0, -1), (0, 1), (-1, 0), (1, 0)):
-                if (y + x + z) % 2:
-                    mast[x, y, z] = BARS
-    for x in range(-2, 3):
-        for z in range(-2, 3):
-            cab[x, 15, z] = PLATE
-            if abs(x) == 2 or abs(z) == 2:
-                cab[x, 16, z] = cab[x, 17, z] = GLASS if abs(x) < 2 or abs(z) < 2 else PLATE
-            cab[x, 18, z] = PLATE
-    for n in range(-14, 15):                                                                # two arms, so that either side has its ladle
-        jib[n, 19, 0] = RUST
-        if abs(n) > 1:
-            h = 20 + max(0, round(4 - abs(n) * .3))
-            jib[n, h, 0] = RUST
+        for n in (-1, 0):
+            for side in (-2, 1):
+                if y % 4 == 0:
+                    mast[n, y, side] = mast[side, y, n] = RUST
+                elif (y + n) % 2:
+                    mast[n, y, side] = mast[side, y, -1 - n] = BARS
+    for x in range(-3, 3):
+        for z in range(-3, 3):
+            rim = x in (-3, 2) or z in (-3, 2)
+            post = x in (-3, 2) and z in (-3, 2)
+            cab[x, 15, z] = UNDER if rim else PLATE
+            if rim:
+                cab[x, 16, z] = PLATE
+                cab[x, 17, z] = PLATE if post else GLASS
+            cab[x, 18, z] = SLAB if rim else PLATE
+    for x in range(0, 16):                                                                  # one arm; the other is its half turn
+        for z in (-1, 0):
+            jib[x, 19, z] = RUST
+        if x > 1:
+            h = 20 + max(0, round(4 - x * .3))
+            jib[x, h, 0] = jib[x, h, -1] = RUST if h > 20 or x % 2 else SLAB
             for y in range(20, h):
-                jib[n, y, 0] = BARS
-    for y in range(20, 26):
-        jib[0, y, 0] = RUST
-    for x in (-1, 1):
-        jib[x, 23, 0] = jib[x, 24, 0] = RUST
-    for side in (-1, 1):
-        cx = side * 11
+                jib[x, y, 0] = jib[x, y, -1] = BARS
+        else:
+            for y in range(20, 26):
+                jib[x, y, 0] = jib[x, y, -1] = RUST
+    for z in (-1, 0):
         for y in range(16, 19):
-            rope[cx, y, 0] = BARS
-        for y, r in ((12, 1.2), (13, 2.0), (14, 2.0)):
-            ring(ladle, cx, y, 0, r, PLATE if y != 14 else IRON, 3 if y == 12 else 1.2)
-        for x in (-1, 0, 1):
-            for z in (-1, 0, 1):
-                ladle[cx + x, 13, z] = SOOT
-                ladle.setdefault((cx + x, 14, z), GLOW if (x + z) % 2 else HOT)
-        ladle[cx, 15, 0] = PLATE
-    return recipe("object", mast=mast, cab=cab, jib=jib, rope=rope, ladle=ladle)
+            rope[11, y, z] = rope[12, y, z] = FENCE if y == 18 else BARS
+    for x in range(10, 14):
+        for z in range(-2, 2):
+            corner = x in (10, 13) and z in (-2, 1)
+            if not corner:
+                ladle[x, 12, z] = PLATE if x in (11, 12) and z in (-1, 0) else UNDER
+                ladle[x, 14, z] = IRON
+                ladle[x, 13, z] = PLATE
+            if x in (11, 12) and z in (-1, 0):
+                ladle[x, 14, z] = GLOW if (x + z) % 2 else HOT
+                ladle[x, 15, z] = BARS
+    for name in ("jib", "rope", "ladle"):
+        half[name] |= {(-1 - x, y, -1 - z): block for (x, y, z), block in half[name].items()}
+    return recipe("object", **half)
 
 
-def locomotive():
-    """A tank engine nine long that looks toward -z, low enough to stand behind."""
-    body, wheel, trim, cloth = {}, {}, {}, {}
-    for z in range(9):
-        for x in (-1, 0, 1):
-            wheel[x, 0, z] = SOOT if x and z in (1, 2, 4, 5, 7) else PLATE
-            body[x, 1, z] = PLATE
-            if z < 6:
-                body[x, 2, z] = CLOTH if x else PLATE
-    for z in range(6):
-        cloth[-1, 2, z] = cloth[1, 2, z] = CLOTH
-        body[0, 3, z] = PLATE
-    trim |= {(0, 4, 1): SOOT, (0, 5, 1): SOOT, (0, 4, 4): BRASS, (0, 2, -1): (TORCH, 4), (-1, 0, -1): RUST, (0, 0, -1): RUST, (1, 0, -1): RUST}
-    for x in (-1, 1):
-        for y in (2, 3, 4):
-            for z in (6, 8):
-                body[x, y, z] = PLATE if y != 3 or z == 8 else GLASS
-        body[x, 2, 7] = PLATE
+def wheels(into, first, last, at):
+    """The running gear of a car from `first` to `last` along x: black wheels at `at`, and between them a sill that hangs over the rail."""
+    for x in range(first, last + 1):
+        for z in (-1, 1):
+            into[x, 0, z] = COAL if x in at else NETHER_UNDER
+        into[x, 0, 0] = SOOT
+
+
+def train():
+    """A steam engine that looks toward -x and pulls a tender and two loaded cars, on couplings a player steps over. x 0 is its buffer beam."""
+    wheel, boiler, trim, cab, cloth, tub, load, smoke = {}, {}, {}, {}, {}, {}, {}, {}
+    wheels(wheel, 1, 10, (2, 4, 5, 7, 9))
+    trim |= {(0, 0, z): (NETHER_STAIR, EAST) for z in (-1, 0, 1)} | {(0, 1, -1): (77, 2), (0, 1, 1): (77, 2)}
+    for x in range(1, 8):                                                                   # the boiler, round by stairs above and below
+        boiler |= {(x, 1, 0): STONE, (x, 2, 0): STONE, (x, 3, 0): STONE, (x, 1, -1): (STONE_STAIR, SOUTH + 4), (x, 1, 1): (STONE_STAIR, NORTH + 4),
+                   (x, 3, -1): (STONE_STAIR, SOUTH), (x, 3, 1): (STONE_STAIR, NORTH)}
+        for z in (-1, 1):
+            boiler[x, 2, z] = SOOT if x == 1 else STONE
+            if x in (3, 6):
+                cloth[x, 2, z] = CLOTH
+    boiler[1, 1, 0] = boiler[1, 2, 0] = boiler[1, 3, 0] = SOOT
+    trim |= {(0, 2, 0): (TORCH, 2), (2, 4, 0): SOOT, (2, 5, 0): WALL, (2, 6, 0): NETHER_SLAB, (4, 4, 0): (44, 1), (6, 4, 0): BRASS}
+    for x in (8, 9, 10):
+        for z in (-1, 1):
+            for y in (1, 2, 3, 4):
+                cab[x, y, z] = CLOTH if y == 2 else PLATE
+            cab[9, 3, z] = GLASS
+            cab[9, 4, z] = GLASS
+        cab[x, 1, 0] = PLATE
+    cloth |= {at: block for at, block in cab.items() if block == CLOTH}
+    cab |= {(8, 2, 0): (61, 5), (8, 3, 0): PLATE, (8, 4, 0): GLASS}
+    for x in range(7, 12):
+        cab |= {(x, 5, 0): SOOT, (x, 5, -1): (NETHER_STAIR, SOUTH), (x, 5, 1): (NETHER_STAIR, NORTH)}
+    trim[11, 0, 0] = trim[12, 0, 0] = NETHER_SLAB
+    wheels(wheel, 13, 16, (13, 16))                                                         # the tender
+    for x in range(13, 17):
+        for z in (-1, 0, 1):
+            tub[x, 1, z] = PLATE
+            if abs(z) == 1 or x in (13, 16):
+                tub[x, 2, z] = CLOTH if abs(z) == 1 else PLATE
+            else:
+                load[x, 2, z] = COAL
+    load |= {(14, 3, 0): NETHER_SLAB, (15, 3, 0): NETHER_SLAB}
+    cloth |= {at: block for at, block in tub.items() if block == CLOTH}
+    for first, kind in ((19, "ore"), (28, "coal")):
+        trim[first - 2, 0, 0] = trim[first - 1, 0, 0] = NETHER_SLAB
+        car(wheel, tub, load, first, kind)
+    steam(smoke, 2, 7, 0, 5, 1)
+    return recipe("object", smoke=smoke, wheel=wheel, load=load, tub=tub, boiler=boiler, cab=cab, trim=trim, cloth=cloth)
+
+
+def car(wheel, tub, load, first, kind):
+    """A tub seven long: planks between iron ribs that flare at the top, and what it carries."""
+    low, high = {"ore": (COPPER, (182, 0)), "coal": (COAL, NETHER_SLAB)}[kind]
+    wheels(wheel, first, first + 6, (first + 1, first + 5))
+    for x in range(first, first + 7):
+        rib = (x - first) % 3 == 0
+        for z in (-1, 0, 1):
+            tub[x, 1, z] = PLATE if rib else SPRUCE
+            if abs(z) == 1:
+                tub[x, 2, z] = PLATE if rib else (WOOD_STAIR, SOUTH if z > 0 else NORTH)
+            elif x in (first, first + 6):
+                tub[x, 2, z] = PLATE
+            else:
+                load[x, 2, z] = low
+                load[x, 3, z] = low if x in (first + 2, first + 3) else high
+
+
+def coal_car():
+    wheel, tub, load = {}, {}, {}
+    car(wheel, tub, load, 0, "coal")
+    return recipe("object", wheel=wheel, load=load, tub=tub)
+
+
+def buffer_stop():
+    """The end of a track: two posts, a beam across and its lamp."""
+    return recipe("object", stop={(0, 0, z): STONE for z in (-1, 1)} | {(0, 1, z): (159, 14) for z in (-1, 0, 1)} | {(0, 2, 0): (TORCH, 5), (1, 0, -1): (STONE_STAIR, WEST), (1, 0, 1): (STONE_STAIR, WEST)})
+
+
+def bunker(w, d, kind):
+    """A bay of planks between posts, open to the front, with a heap that slopes out of it."""
+    low, second, high = {"ore": (COPPER, RUST, (182, 0)), "coal": (COAL, SOOT, NETHER_SLAB)}[kind]
+    wall, post, pile = {}, {}, {}
+    for x in range(w):
+        for z in range(d):
+            if x in (0, w - 1) or z == d - 1:
+                stands = (x in (0, w - 1) and z % 3 == (d - 1) % 3) or (z == d - 1 and x % 3 == 0)
+                for y in range(3):
+                    (post if stands else wall)[x, y, z] = LOG if stands else SPRUCE if y < 2 else (126, 1)
+                if stands:
+                    wall.pop((x, 2, z), None)
+            else:
+                h = 2.7 * (z + 1) / (d - 1) - .55 * abs(x - (w - 1) / 2) / (w / 4) + .5 * math.sin(x * 2.1 + z * 1.7)
+                for y in range(int(max(0, h))):
+                    pile[x, y, z] = second if (x * 3 + z * 5 + y) % 4 == 0 else low
+                if h - int(max(0, h)) > .45 or h > 0 and int(h) == 0:
+                    pile[x, int(max(0, h)), z] = high
+    return recipe("object", pile=pile, wall=wall, post=post)
+
+
+def coils(count=2):
+    """Coils of rolled steel on edge in a cradle of timber: each a wheel three high and two wide, round by stairs."""
+    coil, cradle = {}, {}
+    for n in range(count):
+        x0 = n * 4
+        for z in (0, 1):
+            coil |= {(x0, 0, z): (STONE_STAIR, EAST + 4), (x0 + 1, 0, z): STONE, (x0 + 2, 0, z): (STONE_STAIR, WEST + 4), (x0, 1, z): STONE, (x0 + 1, 1, z): COAL, (x0 + 2, 1, z): STONE,
+                     (x0, 2, z): (STONE_STAIR, EAST), (x0 + 1, 2, z): STONE, (x0 + 2, 2, z): (STONE_STAIR, WEST)}
+        if n:
+            cradle |= {(x0 - 1, 0, z): (LOG[0], 9) for z in (0, 1)}
+    cradle |= {(x, 0, z): (WOOD_STAIR, way) for x, way in ((-1, EAST), (count * 4 - 1, WEST)) for z in (0, 1)}
+    return recipe("object", cradle=cradle, coil=coil)
+
+
+def beams():
+    """Girders seven long, stacked on sleepers and held by straps."""
+    beam = {(x, 1, z): (43, 8) for x in range(7) for z in (0, 1, 2)} | {(x, 2, z): (43, 8) if z == 1 else SLAB for x in range(7) for z in (0, 1, 2)}
+    return recipe("object", sleeper={(x, 0, z): LYING_Z for x in (1, 5) for z in (0, 1, 2)}, beam=beam, strap={(x, y, z): RUST for x in (1, 5) for y in (1, 2) for z in (0, 2)})
+
+
+def pipes(long=9):
+    """Two pipes that rise from flanges in the deck, run side by side over one another and go down again."""
+    run, inner, flange = {}, {}, {}
+    last = long - 1
+    for x in range(1, last):
+        run[x, 2, 0] = COPPER_PIPE if x % 4 else BRASS
+    for x in range(3, last - 2):
+        inner[x, 1, 0] = STONE
+    run |= {(0, 0, 0): COPPER_PIPE, (0, 1, 0): COPPER_PIPE, (last, 0, 0): COPPER_PIPE, (last, 1, 0): COPPER_PIPE, (0, 2, 0): (COPPER_STAIR, EAST), (last, 2, 0): (COPPER_STAIR, WEST)}
+    inner |= {(2, 0, 0): STONE, (last - 2, 0, 0): STONE, (2, 1, 0): (STONE_STAIR, EAST), (last - 2, 1, 0): (STONE_STAIR, WEST)}
+    for x in (0, 2, last - 2, last):
+        flange |= {(x, 0, z): (44, 5) for z in (-1, 1)}
+    flange |= {(-1, 0, 0): (44, 5), (long, 0, 0): (44, 5), (long // 2, 3, 0): (69, 5)}
+    return recipe("object", run=run, inner=inner, flange=flange)
+
+
+def ladle():
+    """A ladle of molten iron that waits on its stand."""
+    stand, pot, iron, smoke = {}, {}, {}, {}
+    for x in (-3, 3):
+        stand |= {(x, y, z): PLATE for y in (0, 1) for z in (-1, 0, 1)} | {(x, 2, 0): RUST, (x, 3, 0): RUST}
+    for y, r in ((0, 1.2), (1, 2.0), (2, 2.0), (3, 2.0)):
+        ring(pot, 0, y, 0, r, SOOT if y == 0 else IRON if y == 3 else PLATE, 3 if y < 2 else .8)
     for x in (-1, 0, 1):
-        for z in range(5, 10):
-            trim[x, 5, z] = SOOT
-        body[x, 2, 6] = PLATE
-    return recipe("object", body=body, wheel=wheel, trim=trim, cloth=cloth)
+        for z in (-1, 0, 1):
+            iron[x, 2, z] = GLOW if (x + z) % 2 else HOT
+    steam(smoke, 0, 3, 0, 5, 2)
+    return recipe("object", smoke=smoke, iron=iron, stand=stand, pot=pot)
 
 
-def wagon(load="ore"):
-    tub = {(x, 0, z): SOOT if x and z in (1, 4) else PLATE for x in (-1, 0, 1) for z in range(6)}
-    tub |= {(x, 1, z): RUST for x in (-1, 0, 1) for z in range(6) if abs(x) == 1 or z in (0, 5)}
-    heap = {(0, 1, z): {"ore": (1, 5), "coal": COAL, "hot": GLOW if z % 2 else HOT}[load] for z in range(1, 5)}
-    if load != "hot":
-        heap |= {(x, 2, z): {"ore": (16, 0) if (x + z) % 2 else (1, 5), "coal": COAL}[load] for x in (-1, 0, 1) for z in range(1, 5) if abs(x) + abs(z - 2.5) < 2.6}
-    return recipe("object", tub=tub, heap=heap)
-
-
-def moulds():
-    """Beds of sand where iron cools in pigs."""
-    bed = {(x, 0, z): (24, 0) if x in (0, 8) or z in (0, 4) else SOOT for x in range(9) for z in range(5)}
-    iron = {(x, 0, z): GLOW if x < 4 else HOT if x < 6 else PLATE for x in (2, 4, 6) for z in (1, 2, 3)} | {(x, 0, 2): GLOW for x in range(1, 6)}
-    return recipe("object", bed=bed, iron=iron)
-
-
-def pigs():
-    stack = {(x, y, z): PLATE if (x + y) % 2 else IRON for x in range(4) for y in range(2) for z in range(2) if not (y == 1 and x in (0, 3))}
-    return recipe("object", stack=stack)
-
-
-def heap(block, second):
-    """A cone of ore or coal, two high, against a plank."""
-    pile = {}
-    for y, r in ((0, 3.1), (1, 2.0), (2, .9)):
-        for x in range(-3, 4):
-            for z in range(-3, 4):
-                if math.hypot(x, z) <= r + .3 * math.sin(3 * math.atan2(z, x)):
-                    pile[x, y, z] = second if (x * 3 + z * 5 + y) % 4 == 0 else block
-    return recipe("object", pile=pile)
-
-
-def pipes(long=12):
-    """Two pipes on trestles, one over the other, that a player hides behind."""
-    run = {(x, y, 0): COPPER if y == 1 else RUST for x in range(long) for y in (1, 2)}
-    post = {(x, y, 0): PLATE for x in range(1, long, 5) for y in (0, 1, 2)}
-    valve = {(long // 2, 3, 0): (159, 14)}
-    return recipe("object", run=run, post=post, valve=valve, end={(x, y, 0): PLATE for x in (0, long - 1) for y in (0, 1, 2)})
+def cast():
+    """What lies on the beds of sand: a low kerb, pigs that have cooled and the steam over the hot ones. 10 by 13."""
+    kerb, pig, smoke = {}, {}, {}
+    for x in range(10):
+        for z in range(13):
+            if (x in (0, 9) or z in (0, 12)) and not (x == 0 and z in (1, 2, 3)):
+                kerb[x, 0, z] = (44, 1)
+    for z in (6, 8, 10):
+        for x in (1, 2, 3, 6, 7, 8):
+            pig[x, 0, z] = SLAB
+    steam(smoke, 2, 0, 4, 5, 1)
+    steam(smoke, 7, 0, 4, 5, 4)
+    return recipe("object", smoke=smoke, kerb=kerb, pig=pig)
 
 
 def barrels():
-    return recipe("object", drum={(0, 0, 0): RUST, (1, 0, 0): (159, 9), (0, 0, 1): (159, 14), (0, 1, 0): RUST, (2, 0, 1): (25, 0), (2, 0, 0): (25, 0), (2, 1, 0): (25, 0)})
+    """Oil drums with lids, one of them on its fellows."""
+    spots = {(0, 0): RUST, (1, 0): (159, 14), (0, 1): RUST, (2, 1): (159, 11)}
+    return recipe("object", drum={(x, 0, z): block for (x, z), block in spots.items()} | {(0, 1, 0): (159, 14)}, lid={(1, 1, 0): LID, (0, 1, 1): LID, (2, 1, 1): LID, (0, 2, 0): LID})
 
 
 def lamp():
-    return recipe("object", post={(0, 0, 0): WALL, (0, 1, 0): BARS, (0, 2, 0): BARS, (0, 3, 0): PLATE, (1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2)})
-
-
-def bridge(long, drop):
-    """A footbridge of girders along x from the spawn deck at x 0 down to a lane at `long`; y 0 is the lane's top course."""
-    deck, rail, truss = {}, {}, {}
-    high = {x: round(drop * (1 - max(0, min(1, (x + .5) / long)))) for x in range(-1, long + 1)}
-    for x, h in high.items():
-        after = high.get(x + 1, h)
-        for z in range(-2, 3):
-            deck[x, h, z] = (WOOD_STAIR, WEST) if high.get(x - 1, h) > h else SPRUCE if abs(z) < 2 else PLATE
-            if after < h:
-                deck[x, h - 1, z] = PLATE
-        for z in (-2, 2):
-            deck[x, h - 1, z] = PLATE
-            rail[x, h + 1, z] = BARS
-            truss[x, h - 2 - (x % 4 in (1, 2, 3)) - (x % 4 == 2), z] = RUST
-            for y in range(h - 2 - (x % 4 in (1, 2, 3)) - (x % 4 == 2), h - 1):
-                truss[x, y, z] = RUST if x % 4 == 0 else truss.get((x, y, z), BARS)
-    return recipe("bridge", truss=truss, deck=deck, rail=rail)
+    return recipe("object", post={(0, 0, 0): STONE, (0, 1, 0): WALL, (0, 2, 0): FENCE, (0, 3, 0): SPRUCE, (0, 4, 0): SLAB, (1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2), (0, 3, 1): (TORCH, 3), (0, 3, -1): (TORCH, 4)})
 
 
 def airship():
@@ -450,6 +577,6 @@ def airship():
     return recipe("object", gondola=gondola, rail=rail, rope=rope, screw=screw, fin=fin, hull=hull)
 
 
-ALL = {"furnace": furnace(), "stove": stove(), "chimney": chimney(), "rolling-mill": rolling_mill(), "power-house": power_house(), "office": office(), "crane": crane(), "locomotive": locomotive(),
-       "wagon": wagon(), "wagon-coal": wagon("coal"), "wagon-hot": wagon("hot"), "moulds": moulds(), "pigs": pigs(), "heap-coal": heap(COAL, SOOT), "heap-ore": heap((1, 5), (159, 12)), "pipes": pipes(),
-       "pipes-short": pipes(7), "barrels": barrels(), "lamp": lamp(), "airship": airship()}
+ALL = {"furnace": furnace(), "chimney": chimney(0), "chimney-2": chimney(4), "rolling-mill": rolling_mill(), "power-house": power_house(), "office": office(), "crane": crane(), "loco": train(), "coal-car": coal_car(),
+       "stop": buffer_stop(), "bunker-ore": bunker(8, 6, "ore"), "bunker-coal": bunker(8, 6, "coal"), "bunker-coke": bunker(7, 4, "coal"), "coils": coils(1), "coils-2": coils(2), "beams": beams(), "pipes": pipes(), "ladle": ladle(),
+       "cast": cast(), "barrels": barrels(), "lamp": lamp(), "airship": airship()}
