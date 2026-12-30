@@ -32,9 +32,8 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   cut into rectangles, each in square rings from its edge: a border, a line, a field.
 - **One way, one material.** A paved shape under a painted path shows scraps of its paving beside the path.
 - **A tunnel is one rock.** Its floor, walls and ceiling are the board's rock. See `caves`.
+- **A material used twice gets a name, and a material keeps few stops.**
 - **Name three families first**: ground, built, accent. A building is never in the family of the ground under it.
-- **Lay a pattern over a material as a second paint rule with its own mask**, never nested inside the material. A material used
-  twice gets a name, and a material keeps few stops.
 - **A veined rock in short form** is a rock material and a vein rule with two masks: `docs/examples/look/veined-rock.json` in pgm-studio.
 
 ## State it
@@ -77,25 +76,13 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 
 ## Paint rules
 
-- **A paint rule is a material, an `outline` and `masks`.** The rules are `paint` in the layout document and in the
-  refinement.
+**The skill `building-blocks` states the fields of outlines, masks, materials and paint rules.**
+
 - **A rule with a `biome` gives its columns that biome, with a material or without one.** It takes the form of the
   map's `biome`, and the other columns keep the map's. A rule on a house or a hall takes none.
-- **The `outline` says on which ground a rule lays**: a `rectangle`, a `polygon`, an `ellipse` or a `polyline` with a
-  `radius`, or `{"of": id}` for that of a modifier or a place. Without one it lays on all ground whose shape states no
-  material.
 - **A rule with an outline also paints walls and slabs that state their material**, with no finding. To spare all of them, a
   `height` mask holds the rule to the course of the floor. To spare one, a mask `blocks` with
   `of` its id and `not`.
-- **The `masks` say which blocks of that ground it lays, and all of them have to hold.** A rule lays the top block unless a
-  mask says where else: `{"kind": "depth", "to": 3}` lays the top three.
-- `slope`, `height`, `depth` and the noises take `from` and `to`, both included:
-  `{"kind": "slope", "from": 30, "to": 50}`.
-- `{"kind": "noise", "seed": 4, "scale": 8, "from": 0.49}` lays about half the ground, `from` 0.6 about a third and 0.78
-  under a tenth. `voronoi` counts blocks from the seam between two cells, so `"to": 1` lays the cracks of dry mud.
-- **A `blocks` mask looks for a block by name, by group or by its owner**, on the `side` stated and `within` so many
-  blocks: `at` is the place itself, `above` finds a cave's floor, `below` its roof, `beside` its walls, `around` its hull.
-- `of` takes the id of a ground shape, a modifier or a fluid, and counts what it dug as well as what it laid.
 - **The roof of an enclosure is ground like any other**, so a rule paints it wherever its outline and masks hold.
   `{"kind": "blocks", "of": "gallery", "not": true}` keeps the enclosure `gallery` free of it.
 - **The floor inside an enclosure is `of` the enclosure with `parts`**:
@@ -109,10 +96,6 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - **A path on a cave's floor is an outline and a mask**: a `polyline` along the tunnel, and `blocks` `of` the cave with
   `"side": "above"`.
 - **`"label": "path"` makes the ground a path**, and a placement line keeps trees and other pieces off a plaza (skill `paths`).
-- `patchFloor` drops the patches of a rule with fewer connected columns: 12 keeps a `slope` rule from speckling, and a
-  worn path leaves it out.
-- **The rules lie on top of each other in the order of the list.** Where two hold in one column, the later one shows:
-  write the wide rule first and the exception after it.
 - **Rules are laid after caves and water.** A rule without `depth` or a `side` lays the top block open to the sky: a river
   bed and the floor of an open shaft take it, ground under a deck or a cave's ceiling does not. With `depth` a rule goes
   down into the ground, and with a `side` it reaches a cave's floor, walls and roof.

@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Every route, field, rule, block and example a skill names in backticks has to exist in the studio.
-`tools/check/skills-check.py [--studio URL] [folder]`; defaults are `PGM_STUDIO_API` and .claude/skills, and exit 1 means a missing name."""
+"""Every route, field, rule, block and example a skill names in backticks has to exist in the studio, and a skill in the
+new form keeps its headings, length, map names and JSON.
+`tools/check/skills-check.py [--studio URL] [folder]`; defaults are `PGM_STUDIO_API` and .claude/skills, and exit 1 means a fault."""
 import argparse
 import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import studio_token
 
 NOT_ROUTES = {"/api-docs", "/openapi/v1.json"}
 # Said by the web framework and by no list of the studio's.
@@ -18,6 +24,29 @@ NOT_FIELDS = {"null", "true", "false", "serializerErrors", "takeOver", "method",
 NOT_WORDS = {"jq", "grep", "plates", "aqua", "light purple", "dark purple", "dark aqua", "dark green", "dark red",
              "dark blue", "dark gray"}
 VERBS = ("get", "post", "put", "patch", "delete")
+# The skills written in the new form. A step that rewrites a skill adds its folder name here.
+NEW_FORM = {"building-blocks"}
+HEADINGS = ["Definition", "Fields", "Usage", "Surroundings", "Check and adjust"]
+MOST_WORDS = 900
+PICTURE = re.compile(r"!\[|<img\b|\.(png|jpe?g|gif|svg|webp)\b", re.IGNORECASE)
+# The base every JSON block of a new-form skill is added to, then drawn by POST /preview.
+BASE = {
+    "layers": [{"id": "ground", "base_y": 0, "layout": {"shapes": [
+        {"id": "land", "type": "rectangle", "operation": "add", "min_x": -40, "min_z": -40,
+         "max_x": 40, "max_z": 40, "height": 8}]}}],
+    "modifiers": [{"id": "base-hill", "op": "mound", "rise": 14, "mask": {"mirror": False, "areas": [
+        {"type": "ellipse", "center_x": 20, "center_z": -20, "radius": 14}]}}],
+    "dressing": {
+        "recipes": {"cairn-3": {"kind": "boulder", "form": "cairn", "size": 3,
+                                "rock": {"kind": "solid", "id": 1, "data": 0}},
+                    "croft": {"kind": "house", "shell": {"roof": {"form": "gable", "pitch": 1}}}},
+        "pieces": [{"id": "mill", "kind": "house", "seed": 1, "recipe": "croft", "front": "north",
+                    "wings": [{"corners": [[-20, -20], [-12, -12]]}]}],
+    },
+}
+# Folder names that are ordinary words and therefore no map names.
+WORDS_AS_FOLDERS = {"archive", "bridges", "drop", "interchange", "islets", "parts", "spikes", "stratum", "quadrangle"}
+SLOTS = ("paint", "mask", "masks", "material", "modifier", "outline", "recipe", "piece", "placement")
 
 
 def read(studio, path):
@@ -165,6 +194,122 @@ def faults(studio, skills, text):
                     yield line, "field", key
 
 
+def map_names(root):
+    """The names of the maps and specs of this repository, each as a pattern."""
+    folders = [path for path in root.glob("maps/*/*") if path.is_dir()] + [path for path in root.glob("specs/*") if path.is_dir()]
+    names = {path.name for path in folders} - WORDS_AS_FOLDERS
+    return {name: re.compile(rf"(?<![\w-]){re.escape(name).replace('_', '[_ ]').replace(re.escape('-'), '[- ]')}(?![\w-])", re.IGNORECASE)
+            for name in names}
+
+
+def form_faults(text, names):
+    """The faults of a page in the new form, each with its line."""
+    last, fenced = -1, False
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.lstrip().startswith("```"):
+            if not fenced and line.strip().startswith("```json") and line.strip()[7:].strip() not in SLOTS:
+                yield number, f"a JSON block states where it goes, one of {', '.join(SLOTS)}"
+            fenced = not fenced
+        elif not fenced and line.startswith("## "):
+            heading = line[3:].strip()
+            at = HEADINGS.index(heading) if heading in HEADINGS else None
+            if at is None:
+                yield number, f"the heading `{heading}` is none of {', '.join(HEADINGS)}"
+            elif at <= last:
+                yield number, f"the heading `{heading}` is out of order"
+            else:
+                last = at
+        if PICTURE.search(line):
+            yield number, "a skill holds no picture"
+        for name, pattern in names.items():
+            if pattern.search(line):
+                yield number, f"a skill names no map: `{name}`"
+    words = len(text.split())
+    if words > MOST_WORDS:
+        yield 1, f"{words} words, over {MOST_WORDS}"
+
+
+def json_blocks(text):
+    """Each JSON block with the line it starts on and the slot its fence states."""
+    slot, start, lines = None, 0, []
+    for number, line in enumerate(text.split("\n"), 1):
+        if slot is None and line.strip().startswith("```json"):
+            slot, start, lines = line.strip()[7:].strip(), number, []
+        elif slot is not None and line.strip() == "```":
+            yield start, slot, "\n".join(lines)
+            slot = None
+        elif slot is not None:
+            lines.append(line)
+
+
+def sketch_of(slot, value):
+    """The base with `value` added where `slot` states."""
+    sketch = json.loads(json.dumps(BASE))
+    rule = {"id": "sample", "material": {"kind": "solid", "id": 13}}
+    if slot == "paint":
+        sketch["paint"] = [value]
+    elif slot in ("mask", "masks"):
+        sketch["paint"] = [{**rule, "masks": value if slot == "masks" else [value]}]
+    elif slot == "material":
+        sketch["paint"] = [{**rule, "material": value}]
+    elif slot == "outline":
+        sketch["paint"] = [{**rule, "outline": value}]
+    elif slot == "modifier":
+        sketch["modifiers"].append(value)
+    elif slot == "recipe":
+        sketch["dressing"]["recipes"]["sample"] = value
+        kind = value.get("label", "object") if value["kind"] == "blocks" else value["kind"]
+        sketch["dressing"]["pieces"].append({"id": "sample", "kind": kind, "recipe": "sample", "x": 0, "z": 20, "seed": 1})
+    elif slot == "piece":
+        sketch["dressing"]["pieces"].append(value)
+    elif slot == "placement":
+        sketch["dressing"]["placement"] = [value]
+    return sketch
+
+
+# What a studio answers a caller who may not build.
+SIGNED_OUT = (401, 403)
+
+
+class SignedOut(Exception):
+    """The studio draws no preview for this caller."""
+
+
+def findings(studio_url, sketch):
+    """The findings POST /preview answers, as a set of lines, and the fault where it refuses the sketch."""
+    request = urllib.request.Request(f"{studio_url.rstrip('/')}/preview?format=text", json.dumps(sketch).encode(),
+                                     {"Content-Type": "application/json", **studio_token.authorization(studio_url)})
+    while True:
+        try:
+            with urllib.request.urlopen(request, timeout=300) as answer:
+                text = answer.read().decode()
+                break
+        except urllib.error.HTTPError as fault:
+            if fault.code in SIGNED_OUT:
+                raise SignedOut from None
+            if fault.code != 429:
+                return set(), f"{fault.code} {fault.read().decode()[:400]}"
+            time.sleep(int(fault.headers.get("Retry-After", "5")))
+    head = re.search(r"^\d+ complaints?.*$", text, re.MULTILINE)
+    return (set(text[head.end():].strip().split("\n")) if head else set()) - {""}, None
+
+
+def json_faults(studio_url, text, base):
+    for line, slot, body in json_blocks(text):
+        if slot not in SLOTS:
+            continue
+        try:
+            value = json.loads(body)
+        except json.JSONDecodeError as fault:
+            yield line, f"no JSON: {fault}"
+            continue
+        found, refused = findings(studio_url, sketch_of(slot, value))
+        if refused:
+            yield line, f"POST /preview refuses it: {refused}"
+        for added in sorted(found - base):
+            yield line, f"POST /preview complains: {added}"
+
+
 def route_faults(studio, token, verb, path):
     path = path.rstrip(")")
     bare = "/" + "/".join(segments(path.lstrip("…")))
@@ -207,8 +352,29 @@ def main():
              for line, kind, name in faults(studio, skills, path.read_text(encoding="utf-8"))]
     for path, line, kind, name in found:
         print(f"{path}:{line}: no {kind} `{name}`")
-    print(f"{len(files)} skill file(s), {len(found)} name(s) the studio does not have")
-    return 1 if found else 0
+    names_of_maps = map_names(Path(__file__).resolve().parents[2])
+    rewritten = [path for path in files if path.parent.name in NEW_FORM]
+    base, drawn = None, True
+    wrong = []
+    for path in rewritten:
+        text = path.read_text(encoding="utf-8")
+        wrong += [(path, line, fault) for line, fault in form_faults(text, names_of_maps)]
+        if not drawn:
+            continue
+        try:
+            if base is None:
+                base, refused = findings(args.studio, BASE)
+                if refused:
+                    sys.exit(f"POST /preview refuses the base of the check: {refused}")
+            wrong += [(path, line, fault) for line, fault in json_faults(args.studio, text, base)]
+        except SignedOut:
+            drawn = False
+    for path, line, fault in wrong:
+        print(f"{path}:{line}: {fault}")
+    if not drawn:
+        print("JSON not checked: the studio draws no preview signed out. Run with PGM_STUDIO_TOKEN or on your own studio.")
+    print(f"{len(files)} skill file(s), {len(found)} name(s) the studio does not have, {len(wrong)} fault(s) of form")
+    return 1 if found or wrong else 0
 
 
 if __name__ == "__main__":

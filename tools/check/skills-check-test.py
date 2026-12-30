@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """One dead name of each kind is found, on a made-up studio: `python3 tools/check/skills-check-test.py`."""
 import importlib.util
+import re
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 SPEC = importlib.util.spec_from_file_location("skills_check", Path(__file__).with_name("skills-check.py"))
@@ -52,6 +55,82 @@ class Names(unittest.TestCase):
         for what, (text, kind) in DEAD.items():
             with self.subTest(what):
                 self.assertEqual([kind], [found for _, found, _ in CHECK.faults(STUDIO, set(), text)])
+
+
+MAPS = {"last-chair": re.compile(r"(?<![\w-])last[- ]chair(?![\w-])", re.IGNORECASE)}
+
+PAGE = """# Masks
+
+## Definition
+
+## Usage
+
+### A part
+
+```json mask
+{"kind": "depth", "to": 1}
+```
+"""
+
+WRONG = {
+    "an unknown heading": "## Notes",
+    "headings out of order": "## Usage\n\n## Fields",
+    "a picture": "![a hill](hill.png)",
+    "a map name": "It worked on Last Chair.",
+    "a block without a slot": '```json\n{"kind": "depth"}\n```',
+    "too many words": "word " * 901,
+}
+
+
+class Form(unittest.TestCase):
+    def test_a_page_in_the_form_passes(self):
+        self.assertEqual([], list(CHECK.form_faults(PAGE, MAPS)))
+
+    def test_each_fault_of_form_is_found(self):
+        for what, text in WRONG.items():
+            with self.subTest(what):
+                self.assertEqual(1, len(list(CHECK.form_faults(text, MAPS))))
+
+
+class SignedOutStudio(unittest.TestCase):
+    def test_a_refused_caller_is_told_apart_from_a_refused_sketch(self):
+        def refuse(*_, **__):
+            raise urllib.error.HTTPError("studio", 401, "no", {}, None)
+        real = urllib.request.urlopen
+        urllib.request.urlopen = refuse
+        self.addCleanup(setattr, urllib.request, "urlopen", real)
+        with self.assertRaises(CHECK.SignedOut):
+            CHECK.findings("https://studio", {})
+
+
+class Json(unittest.TestCase):
+    def setUp(self):
+        self.asked, self.real = [], CHECK.findings
+        CHECK.findings = lambda studio, sketch: (self.asked.append(sketch) or ({"old", "new"}, None))
+        self.addCleanup(setattr, CHECK, "findings", self.real)
+
+    def test_a_block_is_added_where_its_slot_states(self):
+        list(CHECK.json_faults("studio", PAGE, set()))
+        self.assertEqual([{"kind": "depth", "to": 1}], self.asked[0]["paint"][0]["masks"])
+
+    def test_a_recipe_of_blocks_is_placed_as_its_label(self):
+        sketch = CHECK.sketch_of("recipe", {"kind": "blocks", "label": "tree", "parts": []})
+        self.assertEqual("tree", sketch["dressing"]["pieces"][-1]["kind"])
+        sketch = CHECK.sketch_of("recipe", {"kind": "blocks", "parts": []})
+        self.assertEqual("object", sketch["dressing"]["pieces"][-1]["kind"])
+
+    def test_a_new_finding_is_a_fault(self):
+        faults = list(CHECK.json_faults("studio", PAGE, {"old"}))
+        self.assertEqual(["POST /preview complains: new"], [fault for _, fault in faults])
+
+    def test_a_refusal_is_a_fault(self):
+        CHECK.findings = lambda studio, sketch: (set(), "400 unread")
+        self.assertEqual(["POST /preview refuses it: 400 unread"],
+                         [fault for _, fault in CHECK.json_faults("studio", PAGE, set())])
+
+    def test_text_that_is_no_json_is_a_fault(self):
+        faults = list(CHECK.json_faults("studio", "```json mask\n{\n```", set()))
+        self.assertEqual(1, len(faults))
 
 
 if __name__ == "__main__":

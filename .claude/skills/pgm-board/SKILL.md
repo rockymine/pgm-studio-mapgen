@@ -20,7 +20,8 @@ judgement; the API gives the contract.
 | `trees`, `boulders`, `houses`, `objects`, `caves` | what stands on it and under it |
 | `game-modes` | how each mode is played and what it asks of the ground |
 | `spawns-and-rooms`, `goals`, `walls-and-crossings` | how it is played |
-| `library`, `shops` | naming a stored recipe or style; selling things |
+| `building-blocks` | outlines, masks, materials, modifiers, recipes, library rows and rules |
+| `shops` | selling things |
 | `composed-boards` | starting from a library board |
 | `build-pictures` | pictures of a build, step by step or one kind of piece alone |
 | `board-faults` | finding the cause of a finding, a refusal or a place that looks wrong |
