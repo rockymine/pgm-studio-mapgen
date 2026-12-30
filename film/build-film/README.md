@@ -10,7 +10,7 @@ so far, while the camera moves round the object. The words name the object, and 
 
 **The board grows as the build record tells it.** Each picture is `GET /map/{slug}/record?did=stands&to=<step>`, so it is
 the map as it stood after that step. What a picture adds shines for a moment, and the step with its piece stands at the
-top right. The skill `build-pictures` explains the read.
+top right. The page `pictures.md` of the skill `map-faults` explains the read.
 
 **The flight is `GET /map/{slug}/render/eye` along stated camera points.** The first picture of it also carries the title.
 

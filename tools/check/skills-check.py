@@ -26,7 +26,7 @@ NOT_WORDS = {"jq", "grep", "plates", "aqua", "light purple", "dark purple", "dar
              "dark blue", "dark gray"}
 VERBS = ("get", "post", "put", "patch", "delete")
 # The skills written in the new form. A step that rewrites a skill adds its folder name here.
-NEW_FORM = {"building-blocks"}
+NEW_FORM = {"building-blocks", "pgm-map", "map-faults", "authoring-run"}
 HEADINGS = ["Definition", "Fields", "Usage", "Surroundings", "Check and adjust"]
 MOST_WORDS = 900
 # The studio's own word `board` is written in backticks; in plain text a map is a map.
@@ -222,7 +222,7 @@ def form_faults(text, names):
                 yield number, f"the heading `{heading}` is out of order"
             else:
                 last = at
-        if PICTURE.search(line):
+        if PICTURE.search(re.sub(r"`[^`]*`", "", line)):
             yield number, "a skill holds no picture"
         for name, pattern in names.items():
             if pattern.search(line):
