@@ -81,12 +81,18 @@ def platform():
         walk[-6, y, 0] = (LADDER, 4)
     for spot in ((-6, 1, 0),):
         rail.pop(spot, None)
-    for z in range(6, 18):                                                                  # the whole bridge
-        for x in (-1, 0, 1):
-            walk[x, 0, z] = GREY if x else ORANGE if z % 3 == 0 else SMOOTH
-        for x in (-2, 2):
-            walk[x, 0, z] = STEEL
-            walk[x, 1, z] = BARS if z % 4 else STEEL
+    for z in range(5, 18):                                                                  # the whole bridge, five wide between its rails
+        for x in range(-2, 3):
+            if (x, 0, z) not in deck:
+                walk[x, 0, z] = GREY if x else ORANGE if z % 3 == 0 else SMOOTH
+        for x in (-3, 3):
+            if z > 5:
+                walk[x, 0, z] = STEEL
+                if z < 15:
+                    walk[x, 1, z] = BARS if z % 4 else STEEL
+    for x in range(-2, 3):
+        for z in range(4, 7):
+            rail.pop((x, 1, z), None)
     for z in range(-17, -11):                                                               # what is left of the other
         for x in (-1, 0, 1):
             if (x, z) not in ((1, -12), (-1, -12), (1, -13)):
@@ -94,10 +100,10 @@ def platform():
         if z < -13:
             walk[-2, 0, z] = walk[2, 0, z] = STEEL
             walk[-2, 1, z] = walk[2, 1, z] = BARS if z % 4 else STEEL
-    for x in range(-13, -5):                                                                # over the lava to the ladder
+    for x in range(-11, -5):                                                                # over the lava to the ladder
         for z in (-1, 0, 1):
             walk[x, -11, z] = GREY if z else SMOOTH
-    for x in (-12, -9):
+    for x in (-9,):
         for z in (-1, 1):
             legs |= {(x, y, z): STEEL for y in range(-17, -11)}
     pipe(brace, (5, -14, 2), (5, -1, 2), block=COPPER, wide=1)
@@ -125,12 +131,12 @@ def rig():
                 deck[x, 0, z] = ORANGE if max(abs(x), abs(z)) in (3, 5) else GREY
     for n in range(-4, 5):
         for side in (-5, 5):
-            if abs(n) > 1:
+            if abs(n) > 2:
                 rail[side, 1, n] = BARS
             rail[n, 1, side] = BARS
     for x in range(-12, 13):                                                                # a beam each way to the rim, and the walk on it
-        if abs(x) > 5:
-            for z in (-1, 0, 1):
+        if 5 < abs(x) < 9:
+            for z in (-2, -1, 0, 1, 2):
                 walk[x, 0, z] = GREY if z else SMOOTH
     for x in range(-2, 3):
         for z in range(-2, 3):
@@ -359,7 +365,7 @@ def main_west(foot):
     """The steam main from the lake: up beside the platform, over the ledge, out through the gap and along the plant to the first drum. Its places
     are those of the map; `foot` gives the course a post stands on."""
     pipe_, bent = {}, {}
-    tube(pipe_, [(-11, 8, 64), (-11, 32, 64), (-11, 32, 95), (26, 32, 95)], QUARTZ, flange=ORANGE, every=8)
+    tube(pipe_, [(-11, 8, 64), (-11, 32, 64), (-11, 32, 95), (25, 32, 95)], QUARTZ, flange=ORANGE, every=8)
     for z in (76, 85):
         trestle(bent, -11, z, foot(-11, z) + 1, 30, "z")
     for x in (-5, 11):
@@ -371,7 +377,7 @@ def main_west(foot):
 def main_east(foot):
     """The steam main from the bore: down the middle of the rig, south at the height of its first frame and over to the second drum."""
     pipe_, bent = {}, {}
-    tube(pipe_, [(32, 38, 67), (32, 32, 67), (32, 32, 82), (36, 32, 82), (36, 32, 93)], QUARTZ, flange=ORANGE, every=8)
+    tube(pipe_, [(32, 38, 67), (32, 32, 67), (32, 32, 82), (36, 32, 82), (36, 32, 92)], QUARTZ, flange=ORANGE, every=8)
     trestle(bent, 32, 78, foot(32, 78) + 1, 30, "z")
     trestle(bent, 36, 87, foot(36, 87) + 1, 30, "z")
     return recipe("bridge", bent=sunk(bent), pipe=sunk(pipe_))
@@ -381,9 +387,9 @@ def links():
     """The pipes of the plate itself: from each drum into the hall, and from the hall to each cooling tower. y 0 is the plate's air."""
     pipe_ = {}
     for x in (28, 36):
-        tube(pipe_, [(x, 6, 91), (x, 6, 93)], QUARTZ)
+        tube(pipe_, [(x, 6, 91.5), (x, 6, 92.5)], QUARTZ)
     for z in (97, 108):
-        tube(pipe_, [(40, 5, z), (43, 5, z)], QUARTZ)
+        tube(pipe_, [(40.5, 5, z), (42.5, 5, z)], QUARTZ)
     return recipe("bridge", pipe=pipe_)
 
 
@@ -484,11 +490,13 @@ def turbine_hall():
         wall[low, 3, z] = STEEL
     for middle in (-4, 4):
         tube(machine, [(middle, 6, -9), (middle, 6, -6), (middle, 3, -6)], QUARTZ)
-        body = lambda x, y, z: math.hypot(x - middle, y - 1.6) <= (2.05 if z < 0 else 1.7) and -7 <= z <= 6 and not 0 <= z < 1
-        smooth(machine, body, (middle - 2, 0, -7), (middle + 1, 3, 5), BRICKS)
+        for z in (z for z in range(-7, 6) if z):                                            # a casing on a plinth, rounded at its shoulders
+            machine |= {(x, 0, z): (98, 0) for x in range(middle - 2, middle + 2)} | {(x, 1, z): WHITE for x in range(middle - 2, middle + 2)}
+            machine |= {(middle - 2, 2, z): (156, 0), (middle + 1, 2, z): (156, 1), (middle - 1, 2, z): WHITE, (middle, 2, z): WHITE}
+            if z < 0:
+                machine |= {(middle - 1, 3, z): (156, 0), (middle, 3, z): (156, 1)}
         machine |= {(x, y, 0): COPPER for x in (middle - 1, middle) for y in (1, 2)}
-        machine |= {(x, 0, z): (98, 0) for x in range(middle - 2, middle + 2) for z in (-4, -1, 3)}
-        machine |= {(x, 1, z): ORANGE for x in (middle - 2, middle + 1) for z in (-5, 4)}
+        machine |= {(x, 1, z): ORANGE for x in range(middle - 2, middle + 2) for z in (-6, -2, 4)} | {(x, 2, 4): ORANGE for x in (middle - 1, middle)}
     inside |= {(x, y, -8): (43, 0) if y == 0 else (156, 2) for x in (-1, 0) for y in (0, 1)}   # a desk of dials between them
     inside |= {(x, 3, z): (TORCH, 1 if x < 0 else 2) for x in (low + 1, high - 1) for z in ()} | {(x, 2, -8): (TORCH, 3) for x in (-2, 1)} | {(x, 2, b - 1): (TORCH, 4) for x in (-4, 3)}
     return recipe("object", wall=wall, roof=roof, rib=rib, post=post, glass=glass, machine=machine, inside=inside)
@@ -632,10 +640,31 @@ def snag(tall=7, seed=0):
     return recipe("object", wood=wood)
 
 
-def burnt(tree):
-    """A dead tree of the families, its bark charred black."""
-    rows = [{**part, "blocks": [[x, y, z, *(BARK if ident in (17, 162) else (85 if False else 191, 0) if ident in (85, 188, 189, 190, 191, 192) else (ident, *data))] for x, y, z, ident, *data in part["blocks"]]} for part in tree["parts"]]
-    return Recipe("tree", rows)
+def burnt(tall, seed=0):
+    """A tree the fire has left standing: a charred trunk that thins to a pole, and thin boughs of fence that climb as they go out and fork."""
+    wood, twig = {}, {}
+    sides = ((1, 0), (0, 1), (-1, 0), (0, -1))
+    thick = tall * 3 // 5
+    for y in range(tall):
+        (wood if y < thick else twig)[0, y, 0] = BARK if y < thick else FENCE
+    for n, (dx, dz) in enumerate(sides):
+        if (n + seed) % 4 != 3:
+            wood[dx, 0, dz] = BARK
+    if tall > 9:
+        wood |= {(sides[seed % 4][0], y, sides[seed % 4][1]): BARK for y in range(tall // 4)}
+    for n in range(5 if tall > 9 else 4 if tall > 7 else 3):
+        dx, dz = sides[(n * 3 + seed) % 4]
+        x, z, y, long = 0, 0, tall * 2 // 5 + n * max(1, tall // 8), max(2, 2 + (tall > 7) + (n + seed) % 2 - n // 3)
+        for step in range(long):
+            x, z = x + dx, z + dz
+            (wood if step == 0 and y < thick else twig)[x, y, z] = BARK if step == 0 and y < thick else FENCE
+            if step == long // 2:
+                turn = 1 if (n + seed) % 2 else -1
+                twig |= {(x + dz * turn, y, z + dx * turn): FENCE, (x + dz * turn, y + 1, z + dx * turn): FENCE}
+            if step:
+                y += 1
+                twig[x, y, z] = FENCE
+    return recipe("tree", wood=wood, twig={at: block for at, block in twig.items() if at not in wood})
 
 
 def fallen(long=7):
@@ -704,8 +733,9 @@ def mast():
 
 
 def lamp():
-    """A steel post with a torch on either arm."""
-    return recipe("object", post={(0, y, 0): STEEL if y < 1 else FENCE for y in range(4)} | {(0, 4, 0): ORANGE}, light={(1, 4, 0): (TORCH, 1), (-1, 4, 0): (TORCH, 2)})
+    """A post with a head of orange plank and a torch on each of its four sides."""
+    return recipe("object", post={(0, 0, 0): (98, 0), (0, 1, 0): (139, 0), (0, 2, 0): FENCE, (0, 3, 0): (5, 4), (0, 4, 0): (44, 7)},
+                  light={(1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2), (0, 3, 1): (TORCH, 3), (0, 3, -1): (TORCH, 4)})
 
 
 def hot_heart(r=2.5):

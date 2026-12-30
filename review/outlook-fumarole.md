@@ -1,31 +1,43 @@
 # Fumarole (`outlook-fumarole`)
 
-A new design on the idea of Cinderhowe. World in `maps/dtcm/fumarole`.
+A steam plant on a volcano, built on the idea of Cinderhowe. World in `maps/dtcm/fumarole`.
 
 ## What it is
 
-Two teams, two monuments each, at a power station on a volcano that is still warm.
+Two teams, two monuments each. The monuments are the two wells a power station draws its steam from.
 
-The west monument stands on a platform in the volcano's crater, 14 blocks over a lake of lava. A whole bridge joins it to a ledge in the south, a
-broken one to the north, and a gangway with a ladder reaches it from below. The east monument stands on the deck of a bore rig astride a smaller crater.
+- **West well:** a platform in the crater, 14 blocks over a lake of lava. A bridge five blocks wide joins it to a ledge in the south, a broken one to the north.
+- **East well:** the deck of a bore rig astride a smaller crater.
+- **The plant:** a steam main leads from each well to a drum, from each drum into the turbine hall, and ends at a turbine inside. The hall is joined to two cooling towers and to two transformers, whose line runs on to the spawn hall.
+- **The yard:** a crane stands over the iron cube, a carrier is parked beside it, another waits at the rack of drill cores.
+- **The observatory:** a dome and a bowl of eleven blocks stand on the west end.
 
-The land is ash, basalt and cold lava with bare trunks. Lava runs out of three vents. In the middle lies an island round a crater of its own.
-Observers stand on a needle of basalt.
+The land is ash, basalt and cold lava with burnt trees. In the middle lies an island round a crater of its own.
+
+## How the station stands
+
+- It stands on a terrace of brick, five blocks over the ash, whose back wall is the edge of the map.
+- The terrace is a layer of its own. As a shape of the ground layer, the mesh of the land rose to meet it and buried its walls.
+- A stair nine blocks wide leads to the spawn door, one of five blocks toward the rig.
+- The mountain eases down to level ground before the walls.
 
 ## How it plays
 
-- The own walks are 53 and 51 blocks, the enemy's 201 and 192.
+- The walk from the spawn to the west monument is 53 blocks and needs no placed block.
 - A player who falls off the platform dies in the lava.
-- A lava tube leads from the front into a cave hall with a pool of lava, and on to the back of the volcano.
-- The station, a turbine house and a cooling tower give cover near the spawn.
+- A lava tube leads from the front into a cave hall with a pool of lava. Its back exit comes out east of the plant, since the plant stands where it used to end.
 
-## Techniques
+## Complaints that stay
 
-- The platform and the rig stand at goals, where a prop is declined. They are drawn as layers of one thing, compiled from the same recipe.
-- The lava in the cave is a second chamber one block deeper, whose floor a paint rule turns to lava.
+- `layers overlap`: the terrace stands in the land, so that no gap shows under it.
+- `monument not too large`: the five blocks count the foot and the cap. The emerald is three tall.
+- `goal under no roof`: the east monument stands inside the rig.
+- `goal on a path`: a bridge and a deck lead to the goals, not a painted path.
+- `own goals apart`: 66 and 67 blocks, at most 65. Each monument is at its own crater.
+- `goal found early`: the crater hides the west monument until the enemy is near. This was so before.
+- `road ends at place`: the paths end at the stairs and the bridge, which the rule does not know.
+- `object stands whole`: legs of the rig and the platform stand in rock, and a few stones do.
 
-## What went wrong
+Lifted for single pieces, in `placement`: `tree on soil` for the burnt trees on ash, `piece off goal` for the platform, the rig and its main, `piece off door approach` for the great stair, `piece meets by face` for the bowl and the dome.
 
-- A `basin` of lava did not fill the closed cave, and a rule that lays lava into air was refused.
-- The tube ran under a spout, which dripped into it. The spout moved.
-- The two own monuments stand 71 blocks apart, 6 over the limit of the complaint. It stays, since each is at its own crater.
+It was not played on a Minecraft server.
