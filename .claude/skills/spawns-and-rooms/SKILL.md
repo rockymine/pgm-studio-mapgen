@@ -60,7 +60,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
   is never lifted, and over the void it takes `at`. A spawn states no `height`, its pad sets it.
 - Put the observer on the middle line between the teams, out to the side of the map, on it or above its middle, and
   never just behind one team's spawn. `observer between teams` reports a place more than two blocks off that line.
-- `observer.head` is a picture's hash, and puts that head on the block under the authors' sign of every holder. The map's name sign
+- `observer.head` is a picture's hash, and puts that head on top of the block that carries the authors' sign of every holder. The map's name sign
   wraps a long name by itself.
 - To build the observer spawn, state `observer.signHolders`: a list of `{x, z, height, turn}`. The platform is gone
   then, and an empty list lays the pad alone.
