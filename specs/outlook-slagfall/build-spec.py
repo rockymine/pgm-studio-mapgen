@@ -32,7 +32,7 @@ FLIGHT = [deck(f"flight-{n}", YARD + 1 + n, "stone", 21, 31, 59 + 5 * n, 63 + 5 
 SIDE_FLIGHT = [deck(f"side-flight-{n}", YARD + 1 + n, "stone", 4 + 3 * n, 6 + 3 * n if n < 2 else 12, 74, 80) for n in range(3)]
 shapes = [
     deck("quay", QUAY, "stone", -34, 28, 17, 27), deck("yard", YARD, "stone", -40, 32, 28, 58),
-    {"id": "pit", "type": "rectangle", "operation": "subtract", "min_x": -14, "max_x": 9, "min_z": 33, "max_z": 47},
+    {"id": "pit", "type": "rectangle", "operation": "subtract", "min_x": -14, "max_x": 9, "min_z": 34, "max_z": 47},
     deck("timber", YARD, "timber", -40, -26, 59, 93), deck("mill-deck", YARD, "timber", -39, -27, 94, 106),
     deck("grate", YARD, "grate", 33, 73, 42, 56), deck("power-deck", YARD, "grate", 74, 86, 43, 55), deck("gangway", YARD, "grate", -25, -21, 59, 66),
     deck("casting", YARD, "casting", -20, 3, 59, 80), deck("casting-side", YARD, "casting", 4, 20, 59, 73),
@@ -60,12 +60,14 @@ for n, (x0, x1, zs, course) in enumerate(((-32, -18, (19, 26), QUAY), (10, 26, (
     under = course - THICK
     for m, row in enumerate(zs):
         for k, leg in enumerate((x0, x1)):
-            legs.append(block(f"leg-{n}-{m}-{k}", leg, leg + 1, row, row + 1, 6, under - 5, IRON))
+            legs.append(block(f"leg-{n}-{m}-{k}", leg, leg + 1, row, row + 1, 0, under, IRON))
         girders.append(block(f"girder-{n}-{m}", x0, x1 + 1, row, row, SMOG + 7, 1, RED_IRON))
-        high_girders.append(block(f"beam-{n}-{m}", x0 - 1, x1 + 2, row, row + 1, under, 1, RED_IRON))
+        high_girders.append(block(f"beam-{n}-{m}", x0 - 1, x1 + 2, row, row + 1, under - 1, 1, RED_IRON))
     for k, leg in enumerate((x0, x1)):
-        high_girders.append(block(f"sill-{n}-{k}", leg, leg + 1, zs[0], zs[-1], under, 1, RED_IRON))
+        high_girders.append(block(f"sill-{n}-{k}", leg, leg + 1, zs[0], zs[-1], under - 1, 1, RED_IRON))
         girders.append(block(f"tie-{n}-{k}", leg, leg, zs[0], zs[-1], SMOG + 7, 1, RED_IRON))
+# A block on course 0 lets players build in its whole column, so the smoke beside the decks starts on course 2, the lowest a layer
+# takes without a block on course 0, and only the smoke under a deck reaches the floor. The studio lays block 36 under the rest of the decks.
 # smoke in billows: each cloud is five heaps of wool that run into each other, each heap a stack of discs that narrows upward
 for n in range(17):
     x, z = -92 + 184 * (n * .7548776662 % 1), 36 + 74 * (n * .5698402910 % 1)
@@ -74,23 +76,59 @@ for n in range(17):
         cx, cz, r = x + 1.7 * away * math.cos(turn), max(33, z + away * math.sin(turn)), (8.5 if not k else 4.5 + 2.5 * (n * k * .61 % 1))
         for up in range(5):
             reach = r * math.sqrt(1 - (up / 5) ** 2)
-            smoke.append({"id": f"smoke-{n}-{k}-{up}", "type": "ellipse", "operation": "add", "floor": 9, "height": 2 + up + (not k), "material": (BLACK, BLACK, SOOTY, SOOTY, GREY)[up],
+            smoke.append({"id": f"smoke-{n}-{k}-{up}", "type": "ellipse", "operation": "add", "floor": 2, "height": 2 + up + (not k), "material": (BLACK, BLACK, SOOTY, SOOTY, GREY)[up],
                           "center_x": round(cx, 1), "center_z": round(cz, 1), "radius": round(reach * 1.25, 1), "radius_z": round(reach, 1), "turn": 0})
-# a sheet of bedrock under every deck, a block in from its edge, so that nobody digs through the floor into the smoke
-keel = [block(f"keel-{shape['id']}", shape["min_x"] + 1, shape["max_x"] - 2, shape["min_z"] + (shape["id"] != "yard"), shape["max_z"] - 2, shape["floor"] - 1, 1, plain(7)) for shape in shapes if "min_x" in shape and shape["id"] not in ("pit", "yard")]
-keel += [block(f"keel-yard-{n}", *box, YARD - THICK, 1, plain(7)) for n, box in enumerate(((-39, 31, 28, 31), (-39, 31, 48, 58), (-39, -16, 32, 47), (10, 31, 32, 47)))]
 
 
-def around(shape, box):
-    """The sheet of `shape` as four strips round `box`: the ground a house stands on takes the block below it, so no bedrock lies under a floor."""
-    x0, x1, z0, z1 = box
-    a, b, c, d, y = shape["min_x"], shape["max_x"] - 1, shape["min_z"], shape["max_z"] - 1, shape["floor"]
-    strips = ((a, b, c, z0 - 1), (a, b, z1 + 1, d), (a, x0 - 1, z0, z1), (x1 + 1, b, z0, z1))
-    return [block(f"{shape['id']}-{n}", *strip, y, 1, plain(7)) for n, strip in enumerate(strips) if strip[0] <= strip[1] and strip[2] <= strip[3]]
+# ---------------------------------------------------------------- a sheet of bedrock under every column of the decks
+
+def deck_course(x, z):
+    """The course the deck over a column has its lowest block on, or nothing where no deck is."""
+    lowest = None
+    for shape in shapes:
+        if "min_x" in shape and shape["min_x"] <= x < shape["max_x"] and shape["min_z"] <= z < shape["max_z"]:
+            lowest = None if shape["operation"] == "subtract" else shape["floor"]
+    return lowest
 
 
-HOUSES = {"keel-office-deck": (19, 33, 84, 94), "keel-mill-deck": (-38, -28, 95, 105), "keel-power-deck": (75, 85, 44, 54)}
-keel = [strip for shape in keel for strip in (around(shape, HOUSES[shape["id"]]) if shape["id"] in HOUSES else [shape])]
+SHEET = {(x, z): course - 1 for x in range(-42, 90) for z in range(15, 110) if (course := deck_course(x, z)) is not None}
+
+
+def rectangles(name, cells, material):
+    """Columns that each hold a lowest course and a height, as blocks: every rectangle of columns that hold the same is one."""
+    cells, found = dict(cells), []
+    while cells:
+        (x, z), kind = min(cells.items(), key=lambda cell: (cell[0][1], cell[0][0]))
+        x1, z1 = x, z
+        while cells.get((x1 + 1, z)) == kind:
+            x1 += 1
+        while all(cells.get((a, z1 + 1)) == kind for a in range(x, x1 + 1)):
+            z1 += 1
+        for a in range(x, x1 + 1):
+            for c in range(z, z1 + 1):
+                del cells[a, c]
+        found.append(block(f"{name}-{len(found)}", x, x1, z, z1, *kind, material))
+    return found
+
+
+def sheet():
+    """The bedrock under the decks: a course under every column, and where the next deck lies lower, down to the sheet of that one."""
+    cells = {}
+    for (x, z), course in SHEET.items():
+        low = min([course, *(SHEET[at] + 1 for at in ((x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)) if at in SHEET)])
+        cells[x, z] = (low, course - low + 1)
+    return rectangles("keel", cells, plain(7))
+
+
+def smoky(x, z):
+    """Whether a cloud lies over the middle of a column."""
+    return any(((x + .5 - heap["center_x"]) / heap["radius"]) ** 2 + ((z + .5 - heap["center_z"]) / heap["radius_z"]) ** 2 <= 1 for heap in smoke)
+
+
+keel = sheet()
+keel.append({**shapes[-1], "id": "keel-barge", "floor": QUAY - THICK, "height": 1, "material": plain(7)})
+del keel[-1]["theme"]
+smoke_floor = rectangles("smoke-floor", {at: (0, 2) for at in SHEET if smoky(*at)}, BLACK)
 CLIMB = lambda data: plain(109, data)                                                    # a stair of stone bricks: 0 east, 1 west, 2 south, 3 north
 stairs = [block(f"step-{n}", 21, 31, row, row, YARD + 1 + n, 1, CLIMB(2)) for n, row in enumerate((58, 63, 68, 73))]
 stairs += [block(f"side-step-{n}", x, x, 74, 80, YARD + 1 + n, 1, CLIMB(0)) for n, x in enumerate((3, 6, 9, 12))]
@@ -100,7 +138,33 @@ def things(name, held, mirrors=True):
     return {"id": name, "name": name.capitalize(), "base_y": 0, "piece": name, "layout": {"shapes": held, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": mirrors, "shapeIds": [s["id"] for s in held]}]}}
 
 
-MADE = {"keel": keel, "legs": legs, "girders": girders, "beams": high_girders, "stairs": stairs, "smoke": smoke}
+# the columns under a house take one material from top to bottom, so what hangs and stands there is left out of the layers and built as a piece
+HOUSES = {"office": (19, 33, 84, 94), "mill": (-38, -28, 95, 105), "power": (75, 85, 44, 54)}
+
+
+def stands(shape, x, z):
+    """Whether a shape of a layer lies over the middle of a column."""
+    if shape["type"] == "ellipse":
+        return ((x + .5 - shape["center_x"]) / shape["radius"]) ** 2 + ((z + .5 - shape["center_z"]) / shape["radius_z"]) ** 2 <= 1
+    return "min_x" in shape and shape["min_x"] <= x < shape["max_x"] and shape["min_z"] <= z < shape["max_z"]
+
+
+def beneath(name):
+    """What the layers hold under a house, as a recipe about the corner of its walls, course 1 of the map its y 0."""
+    x0, x1, z0, z1 = HOUSES[name]
+    part = {}
+    for shape in (*smoke_floor, *smoke, *legs, *girders, *high_girders, *keel):
+        for x in range(x0, x1 + 1):
+            for z in range(z0, z1 + 1):
+                if stands(shape, x, z):
+                    part |= {(x - x0, y - 1, z - z0): (shape["material"]["id"], shape["material"]["data"]) for y in range(shape["floor"], shape["floor"] + shape["height"])}
+    return made.recipe("object", under=part)
+
+
+UNDER = {f"under-{name}": beneath(name) for name in HOUSES}
+for held in (smoke_floor, smoke, legs, girders, high_girders, keel):
+    held += [{"id": f"{held[0]['id']}-off-{name}", "type": "rectangle", "operation": "subtract", "min_x": x0, "max_x": x1 + 1, "min_z": z0, "max_z": z1 + 1} for name, (x0, x1, z0, z1) in HOUSES.items()]
+MADE = {"smoke-floor": smoke_floor, "smoke": smoke, "legs": legs, "girders": girders, "beams": high_girders, "stairs": stairs, "keel": keel}
 layout = {"pieces": [{"id": name, "name": name.capitalize(), "kind": "object"} for name in MADE], "layers": [
     {"id": "ground", "name": "Decks", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "works", "name": "Works", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}},
     *[things(name, held) for name, held in MADE.items()]]}
@@ -149,6 +213,33 @@ def stripes(name, box, base, line, along="x", every=3):
             *[{"id": f"{name}-{n}", "material": line, "outline": area(at, at, z0, z1) if along == "x" else area(x0, x1, at, at)} for n, at in enumerate(rows)]]
 
 
+def dots(name, box):
+    """Stone with polished andesite in every second block of every second row, so that no two of them meet, not even at a corner."""
+    x0, x1, z0, z1 = box
+    even, odd = (FLAG, STONE) if (x0 + z0) % 2 == 0 else (STONE, FLAG)
+    return [{"id": name, "material": STONE, "outline": area(*box)}, *[{"id": f"{name}-row-{z}", "material": {"kind": "checker", "size": 1, "even": even, "odd": odd}, "outline": area(x0, x1, z, z)} for z in range(z0, z1 + 1, 2)]]
+
+
+def inlaid(name, box, rim=1):
+    """A slab of stone with a frame of andesite `rim` blocks from its edge and dots of polished andesite inside, a block of stone between them."""
+    x0, x1, z0, z1 = box
+    return [*ring(name, box, *[STONE] * rim, ANDESITE, STONE), *dots(f"{name}-dots", (x0 + rim + 2, x1 - rim - 2, z0 + rim + 2, z1 - rim - 2))]
+
+
+def lined(name, box, along="x"):
+    """A slab of stone with a line of andesite across it in every fourth row and polished andesite dotted along the middle between two lines."""
+    x0, x1, z0, z1 = box
+    low, high = (x0, x1) if along == "x" else (z0, z1)
+    first = ((high - low) // 2 + 2) % 4                                                     # a row of dots lies on the middle
+    field = [{"id": name, "material": STONE, "outline": area(*box)}]
+    for at in range(low, high + 1):
+        if (at - low - first) % 4 == 0:
+            field.append({"id": f"{name}-line-{at}", "material": ANDESITE, "outline": area(at, at, z0, z1) if along == "x" else area(x0, x1, at, at)})
+        elif (at - low - first) % 4 == 2:
+            field += dots(f"{name}-dots-{at}", (at, at, z0, z1) if along == "x" else (x0, x1, at, at))
+    return field
+
+
 def chess(name, box, even, odd, size=1):
     return [{"id": name, "material": {"kind": "checker", "size": size, "even": even, "odd": odd}, "outline": area(*box)}]
 
@@ -167,14 +258,13 @@ def planks(name, box):
 
 
 FIELDS = [
-    *chess("quay-1", (-33, -23, 20, 26), STONE, ANDESITE), *stripes("quay-2", (-21, -11, 20, 26), STONE, ANDESITE), *ring("quay-3", (-9, 3, 20, 26), STONE, ANDESITE, STONE),
-    *stripes("quay-4", (5, 15, 20, 26), STONE, ANDESITE), *chess("quay-5", (17, 27, 20, 26), STONE, ANDESITE),
+    *inlaid("quay-1", (-33, -23, 20, 26), 0), *lined("quay-2", (-21, -11, 20, 26)), *inlaid("quay-3", (-9, 3, 20, 26), 0), *lined("quay-4", (5, 15, 20, 26)), *inlaid("quay-5", (17, 27, 20, 26), 0),
     # the track: sleepers across the ballast, two rails of steel along it
     {"id": "ballast", "material": GRAVEL, "outline": area(-39, 31, 28, 32)}, *[{"id": f"sleeper-{x}", "material": DARK, "outline": area(x, x, 28, 32)} for x in range(-38, 32, 2)],
     *[{"id": f"rail-{z}", "material": solid(43, 8), "outline": area(-39, 31, z, z)} for z in (29, 31)],
-    *stripes("yard-1", (-39, -29, 33, 44), STONE, ANDESITE, "z"), *chess("yard-2", (-27, -17, 33, 44), STONE, ANDESITE), *chess("yard-3", (-39, -29, 46, 57), STONE, ANDESITE), *ring("yard-4", (-27, -17, 46, 57), STONE, ANDESITE, STONE),
-    *stripes("yard-5", (-15, -4, 49, 57), STONE, ANDESITE), *stripes("yard-6", (-2, 9, 49, 57), STONE, ANDESITE),
-    *chess("yard-7", (11, 20, 33, 44), STONE, ANDESITE), *stripes("yard-8", (22, 31, 33, 44), STONE, ANDESITE, "z"), *ring("yard-9", (11, 20, 46, 57), STONE, ANDESITE, STONE), *chess("yard-10", (22, 31, 46, 57), STONE, ANDESITE),
+    *lined("yard-1", (-39, -29, 34, 44), "z"), *inlaid("yard-2", (-27, -17, 34, 44)), *inlaid("yard-3", (-39, -29, 47, 57), 0), *inlaid("yard-4", (-27, -17, 47, 57)),
+    *lined("yard-5", (-15, -5, 49, 57)), *lined("yard-6", (-1, 9, 49, 57)),
+    *inlaid("yard-7", (11, 21, 34, 44)), *lined("yard-8", (23, 31, 34, 44), "z"), *inlaid("yard-9", (11, 21, 47, 57)), *inlaid("yard-10", (23, 31, 47, 57), 0),
     # the way to the mill: planks laid in turn across and in frames
     *planks("timber-1", (-39, -27, 60, 68)), *ring("timber-2", (-39, -27, 70, 79), SPRUCE, SPRUCE, DARK, SPRUCE), *planks("timber-3", (-39, -27, 84, 92)),
     # the way to the power house: large squares, then bars, then squares
@@ -185,7 +275,7 @@ FIELDS = [
     # the iron runs from the tap hole along a channel into the beds, brightest near the furnace
     {"id": "runner-edge", "material": SETT, "outline": area(-7, 10, 61, 63)}, {"id": "runner-tap", "material": GLOW, "outline": area(-5, -5, 62, 63)}, {"id": "runner", "material": GLOW, "outline": area(-5, 14, 62, 62)}, {"id": "trunk", "material": GLOW, "outline": area(14, 15, 62, 65)}, {"id": "trunk-cool", "material": SOOT, "outline": area(14, 15, 66, 71)},
     *[{"id": f"mould-{z}-{x}", "material": AMBER if z < 65 else SOOT, "outline": area(x, x + 2, z, z)} for z in (64, 66, 68, 70) for x in (11, 16)],
-    *ring("office-court", (14, 39, 75, 100), STONE, STONE, ANDESITE, STONE), *ring("stack-floor", (42, 49, 84, 98), STONE, ANDESITE, STONE),
+    *inlaid("office-court", (14, 39, 75, 100), 2), *ring("stack-floor", (42, 49, 84, 98), STONE, ANDESITE, STONE),
     *ring("barge-floor", (-7, 6, -5, 4), FLAG, PLATE), *chess("barge-field", (-6, 5, -4, 3), PLATE, FLAG, 2),
     # a floor in a house is never the block of its walls
     {"id": "office-floor", "material": SPRUCE, "outline": area(19, 33, 84, 94)}, {"id": "mill-floor", "material": DARK, "outline": area(-38, -28, 95, 105)}, {"id": "power-floor", "material": SPRUCE, "outline": area(75, 85, 44, 54)},
@@ -193,7 +283,7 @@ FIELDS = [
 paint = [
     # the edge of every deck over the smoke is marked: the team's colour at the front, black and yellow at the pit and before the walls
     {"id": "front-line", "material": TEAM, "outline": area(-34, 28, 17, 18)},
-    *[{"id": f"pit-edge-{n}", "material": HAZARD, "outline": area(*box)} for n, box in enumerate(((-15, 9, 32, 32), (-15, 9, 47, 47), (-15, -15, 32, 47), (9, 9, 32, 47)))],
+    *[{"id": f"pit-edge-{n}", "material": HAZARD, "outline": area(*box)} for n, box in enumerate(((-15, 9, 33, 33), (-15, 9, 47, 47), (-15, -15, 33, 47), (9, 9, 33, 47)))],
     # every deck is a frame with fields in it, and a pattern ends inside its field
     *FIELDS,
     *[{"id": f"cloth-{name}", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]} for name in CLOTHED],
@@ -218,10 +308,13 @@ YARDS = [
     recipe("crane", 0, 0, mirrors=False),
 ]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((-33, 19), (27, 19), (-24, 44), (12, 34), (-38, 57), (31, 54), (-38, 70), (-39, 89), (57, 54), (70, 43), (15, 76), (40, 80), (-18, 57), (0, 78)))]
-props = [*PLAY, *YARDS, *LAMPS, recipe("airship", 62, 0, height={"at": 54}, mirrors=False), {"id": "marker", "kind": "object", "recipe": "gear", "for": "goal marker", "paint": "wool"}]
-CLOSE = [thing["id"] for thing in (*YARDS, *LAMPS)]
+BENEATH = [recipe(f"under-{name}", x0, z0, height={"at": 1}) for name, (x0, _, z0, _) in HOUSES.items()]
+props = [*PLAY, *BENEATH, *YARDS, *LAMPS, recipe("airship", 62, 0, height={"at": 54}, mirrors=False), {"id": "marker", "kind": "object", "recipe": "gear", "for": "goal marker", "paint": "wool"}]
+CLOSE = [thing["id"] for thing in (*YARDS, *LAMPS, *BENEATH)]
 placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}, {"id": "piece off object", "for": CLOSE, "masks": []}, {"id": "piece back from road", "for": CLOSE, "masks": []},
-             *[{"id": rule, "for": ["cast"], "masks": []} for rule in ("piece off door approach", "piece off drawn object")]]
+             *[{"id": rule, "for": ["cast"], "masks": []} for rule in ("piece off door approach", "piece off drawn object")],
+             # these hang under the deck of a house, under the feet of a player
+             *[{"id": rule, "for": [thing["id"] for thing in BENEATH], "masks": []} for rule in ("piece keeps clear", "piece off kept clear", "piece off goal", "piece off door approach", "piece off drawn object", "piece off chest")]]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -255,7 +348,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "stone", "biome": {"kind": "solid", "id": 4}, "paint": paint,
-    "dressing": {"recipes": made.ALL, "paints": {"wool": [{"id": "wool colour", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, made.ALL), "placement": placement},
+    "dressing": {"recipes": made.ALL | UNDER, "paints": {"wool": [{"id": "wool colour", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, made.ALL | UNDER), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Opus 5.6"], "created": "2026-12-28",
 }

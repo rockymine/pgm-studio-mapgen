@@ -27,6 +27,16 @@ class Recipe(dict):
         self.piece = piece
 
 
+BUFFER_HEAD = "d3920b2e7fb66180b8f8f070a781a8c9f291123752bb99374cc6ddbb073d180a"             # "Train Buffer (black)", 92990 on headdb.net
+
+
+def buffered(made, *spots):
+    """The recipe with a pair of buffers, heads on a wall, at each x, y of `spots`; `way` 4 looks toward -x and 5 toward +x."""
+    places = [((x, y, z), way) for x, y, way in spots for z in (-1, 1)]
+    made["parts"].append({"name": "buffer", "blocks": [[*at, 144, way] for at, way in places], "contents": [{"at": list(at), "head": BUFFER_HEAD} for at, _ in places]})
+    return made
+
+
 def kinds(pieces, recipes):
     """Each piece built of blocks, given the kind of its recipe; a copied tree is a tree."""
     for piece in pieces:
@@ -407,7 +417,7 @@ def train():
     """A steam engine that looks toward -x and pulls a tender and a car of ore, on couplings a player steps over. x 0 is its buffer beam."""
     wheel, boiler, trim, cab, cloth, tub, load, smoke = {}, {}, {}, {}, {}, {}, {}, {}
     wheels(wheel, 1, 10, (2, 4, 5, 7, 9))
-    trim |= {(0, 0, z): (NETHER_STAIR, EAST) for z in (-1, 0, 1)} | {(0, 1, -1): (77, 2), (0, 1, 1): (77, 2)}
+    trim |= {(0, 0, z): (NETHER_STAIR, EAST) for z in (-1, 0, 1)}
     for x in range(1, 8):                                                                   # the boiler, round by stairs above and below
         boiler |= {(x, 1, 0): STONE, (x, 2, 0): STONE, (x, 3, 0): STONE, (x, 1, -1): (STONE_STAIR, SOUTH + 4), (x, 1, 1): (STONE_STAIR, NORTH + 4),
                    (x, 3, -1): (STONE_STAIR, SOUTH), (x, 3, 1): (STONE_STAIR, NORTH)}
@@ -443,7 +453,7 @@ def train():
         trim[first - 2, 0, 0] = trim[first - 1, 0, 0] = NETHER_SLAB
         car(wheel, tub, load, first, kind)
     steam(smoke, 2, 7, 0, 5, 1)
-    return recipe("object", smoke=smoke, wheel=wheel, load=load, tub=tub, boiler=boiler, cab=cab, trim=trim, cloth=cloth)
+    return buffered(recipe("object", smoke=smoke, wheel=wheel, load=load, tub=tub, boiler=boiler, cab=cab, trim=trim, cloth=cloth), (0, 1, 4), (26, 1, 5))
 
 
 def car(wheel, tub, load, first, kind):
@@ -466,12 +476,12 @@ def car(wheel, tub, load, first, kind):
 def coal_car():
     wheel, tub, load = {}, {}, {}
     car(wheel, tub, load, 0, "coal")
-    return recipe("object", wheel=wheel, load=load, tub=tub)
+    return buffered(recipe("object", wheel=wheel, load=load, tub=tub), (-1, 1, 4))
 
 
 def buffer_stop():
     """The end of a track: two posts, a beam across and its lamp."""
-    return recipe("object", stop={(0, 0, z): STONE for z in (-1, 1)} | {(0, 1, z): (159, 14) for z in (-1, 0, 1)} | {(0, 2, 0): (TORCH, 5), (1, 0, -1): (STONE_STAIR, WEST), (1, 0, 1): (STONE_STAIR, WEST)})
+    return buffered(recipe("object", stop={(0, 0, z): STONE for z in (-1, 1)} | {(0, 1, z): (159, 14) for z in (-1, 0, 1)} | {(0, 2, 0): (TORCH, 5), (1, 0, -1): (STONE_STAIR, WEST), (1, 0, 1): (STONE_STAIR, WEST)}), (1, 1, 5))
 
 
 def bunker(w, d, kind):
