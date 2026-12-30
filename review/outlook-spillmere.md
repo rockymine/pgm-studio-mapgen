@@ -24,7 +24,7 @@ cut to both banks and the bridge.
 - The weir is one recipe: two cheeks, stones, the falling water and the earth that closes the pond beside it.
 - Willows and oaks come from the fifteen tree families; the oaks carry apples.
 - Standing stones of three heights take the place of boulders. They are two blocks square on a stepped foot.
-- The roofs are brick stairs with whole blocks in patches. One paint rule mixes brick, granite and jungle planks into them.
+- The roofs are brick stairs with whole blocks in patches. One paint rule mixes brick, granite and jungle planks into them. The ridge takes the same mix, and its cap of slabs is missing in places.
 - A dragonfly with a body in the team's colour hangs over each monument in place of the block of wool.
 - Frog, flower and leaf are drawn along the diagonal from round bodies, so they face both banks at once.
 - The apples are heads on the outer leaves.

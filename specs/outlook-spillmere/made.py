@@ -46,7 +46,7 @@ def fill(x0, x1, y0, y1, z0, z1, block):
 
 # ---------------------------------------------------------------- houses
 
-def uneven(x, z, share=.35):
+def uneven(x, z, share=0):
     """A smooth noise over a roof, true in patches of a few blocks."""
     return math.sin(1.9 * x + .8 * z + 1) + math.sin(1.1 * x - 2.3 * z) > share
 
@@ -98,8 +98,11 @@ def cottage(w=5, d=4, gate=False):
                 if edge:
                     roof[x, y - 1, z] = (164, (NORTH if z < 0 else SOUTH) + 4)
             else:
-                roof[x, y, z] = (5, 5) if edge else (45, 0)
-                roof[x, y + 1, z] = (126, 5) if edge else (44, 4)
+                (roof if edge else tiles)[x, y, z] = (5, 5) if edge else (45, 0)
+                if edge:
+                    roof[x, y + 1, z] = (126, 5)
+                elif math.sin(2.3 * x + d) + math.sin(1.3 * x + 2) > -.5:                   # the cap is missing in places
+                    tiles[x, y + 1, z] = (44, 4)
     openings = (-1, 0, 1) if gate else (0,)
     for x in openings:
         for y in range(3 if gate else 2):
