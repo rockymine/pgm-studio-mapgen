@@ -26,11 +26,14 @@ round floor over the crossing, with a head on a pillar for PGM Studio and one fo
 
 - The window is one recipe of two walls that meet in a corner, glass and stone.
 - No clear glass is used. Every pane is either the team's colour or a white inlay two blocks square.
-- A flight's rim and its steps end in the frame's stone, on the crossing as on the way to a wool.
-- Where the wall under the string course is two high, a stair on a stair turned over cuts a hollow into each bay.
+- The side faces over the void are dressed by paint rules to the top: a frame of dressed stone round the map, a string course and equal bays. No grass
+  or soil shows at an edge. What the bays leave over thickens the middle pier, so each face is its own mirror image.
+- A bay carries the team's clay across its width, a brown line four wide under it, and a panel four by five with a hollow of stairs.
+- Where the wall under the string course is two high, a stair on a stair turned over cuts a second hollow into each bay.
+- A flight's steps are cut into the ground on the crossing as on the way to a wool, so both end flush in the frame's stone.
+- A chapel has the same buttress at both ends of every side. Cobwebs fill the doors of a wool chapel.
+- The floor of the crossing is squares only.
 - The cypresses stand in pots, a ring of stone in place of their roots.
-- The side faces over the void are dressed by paint rules to the top: a frame of dressed stone round the map, a string course, and a blind arcade with
-  equal bays. No grass or soil shows at an edge. What the bays leave over thickens the middle pier, so each face is its own mirror image.
 - Each window is its own recipe with its colour stated, since a piece in the void takes no team tint.
 - The chests of a wool room are pieces of their own with a `turn`, so that those on one wall mirror those on the other.
 - A stair is a paint rule on the edge of a step, so it may lie in the way kept free before a door.
@@ -42,6 +45,7 @@ round floor over the crossing, with a head on a pillar for PGM Studio and one fo
 
 | Rule | Piece | Why |
 |---|---|---|
+| piece off door approach | chapels | the buttresses stand at the corners, clear of the doors |
 | piece held | windows | the piers stand on nothing but the floor of the world |
 | observer floor level | observer | the floor hangs over the middle |
 | piece back from road | candles by the nave walk, one tree | they line the walk on purpose |
