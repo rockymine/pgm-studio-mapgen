@@ -1,29 +1,12 @@
 #!/usr/bin/env python3
-"""Gate BOARDS-BUILT.md against what is on disk.
-
-    tools/boards-check.py [--fix-report]
-
-A board lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry in the log
-is written by hand because the column that matters — what the board turned out to be — is not derivable from a
-folder. That is exactly the shape of thing that goes unwritten, so this counts.
-
-Every world folder under `maps/` has to have its row in `maps/INDEX.md`, and every row a folder. Every board the
-index names by slug, and every folder under `specs/` and `specs/archive/`, has to be accounted for in one of three
-ways:
-
-  written up      named in the log or in `README.md`
-  not a board     named under `## Not boards` — a probe suite, a test world, a generated library map
-  not yet         named under `## Not yet written up`, which is a debt the log carries in the open
-
-Anything else fails. So does a slug in either list that has left the disk, and a slug that is in the debt
-list and written up as well — a list nobody prunes is a list nobody reads.
-"""
+"""Checks BOARDS-BUILT.md and maps/INDEX.md against the disk: `tools/check/boards-check.py [--fix-report]`.
+Every map and spec folder is written up, under `## Not boards`, or under `## Not yet written up`."""
 import os, re, sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import worlds  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOG = os.path.join(ROOT, "BOARDS-BUILT.md")
 # The log is where a board is written up; the README describes the few boards it is the index of.
 INDEXES = ["README.md"]

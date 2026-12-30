@@ -12,9 +12,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 QUAY, YARD, OFFICE_DECK, THICK = 37, 38, 42, 6                                           # top courses, and how thick a deck is
 SMOG, DEATH, CEILING = 14, 20, 64

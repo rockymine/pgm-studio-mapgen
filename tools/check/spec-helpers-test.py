@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""What the short forms of `spec_helpers.py` write.
-
-    python3 tools/spec-helpers-test.py
-"""
+"""What the short forms of `spec_helpers.py` write: `python3 tools/check/spec-helpers-test.py`."""
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent.parent / "write"))
 from spec_helpers import between, inside, kinds, line, oval, piece, recipe  # noqa: E402
 
 STONE, WOOD = (1, 0), (5, 0)

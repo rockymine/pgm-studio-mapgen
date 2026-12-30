@@ -12,10 +12,10 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 import showcase  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 GROUND = 44                                                                             # the top course of the level land
 SHEEP, SPAWN, WORKSHOP, WINDMILL, PADDOCK, BATTERY = (-4, 50), (-14, 91), (34, 87), (-43, 72), (43, 62), (10, 76)

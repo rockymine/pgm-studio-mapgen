@@ -12,7 +12,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SLUG = HERE.name
-sys.path.insert(0, str(HERE.parents[1] / "tools"))
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "write"))
 from sculpt.layers import compile_layers, rectangles  # noqa: E402
 
 YARD, STEP, SPAWN = 20, 21, 22      # the works, the step up to the offices, the ground of a spawn

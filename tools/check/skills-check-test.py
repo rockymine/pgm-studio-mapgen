@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""One dead name of each kind is found, on a made-up studio.
-
-    python3 tools/skills-check-test.py
-"""
+"""One dead name of each kind is found, on a made-up studio: `python3 tools/check/skills-check-test.py`."""
 import importlib.util
 import unittest
 from pathlib import Path

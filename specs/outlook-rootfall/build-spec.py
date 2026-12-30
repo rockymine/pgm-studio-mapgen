@@ -14,10 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE]
 import made  # noqa: E402
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from cave_rules import cave_rules  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
-from plant_rule import AIR_ABOVE, clear_of, drawn, plant  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "write"))
+from paint_rules import cave_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
+from paint_rules import AIR_ABOVE, clear_of, drawn, plant  # noqa: E402
 
 FLOOR, BED, WATER = 20, 8, 10                                                           # top courses: the wood, the ravine, its stream
 STUMP, NORTH_HOUSE, SOUTH_HOUSE, TOWER, CAMP = (-32, -27), (-36, 8), (-36, 46), (6, -46), (43, -2)

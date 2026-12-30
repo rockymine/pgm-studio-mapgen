@@ -1,21 +1,6 @@
 #!/usr/bin/env python3
-"""Every route, field, rule and example a skill names has to exist in the studio.
-
-    python3 tools/skills-check.py [--studio URL] [folder]
-
-The lists are the studio's own: GET /openapi/v1.json, /rules, /examples and /blocks. The studio is PGM_STUDIO_API
-where no --studio is given. The folder is .claude/skills where none is given. Exit 1 where a name is not there.
-
-What counts as a name, inside backticks:
-  a route      a token with a path that starts with / or …/, with or without a verb; only <…>, {…} or … fill a slot
-  a parameter  a word after ? in a route, held to that route, and a lone `word=value`, held to any route
-  a rule       every token under a "Checks" heading, a phrase of several words anywhere, and `?rule=<name>`
-  a field      a camelCase or snake_case word and a key of `key: value` or "key":
-  a word       a lone word: a field, a part of a route, or a word of any sentence of the API
-  a block      its name in small letters, one word or several
-  an example   `example `name``, and ?name= or ?group= of /examples
-A skill's own name is one too. In a code block the "key": words are read, as fields.
-"""
+"""Every route, field, rule, block and example a skill names in backticks has to exist in the studio.
+`tools/check/skills-check.py [--studio URL] [folder]`; defaults are `PGM_STUDIO_API` and .claude/skills, and exit 1 means a missing name."""
 import argparse
 import json
 import os

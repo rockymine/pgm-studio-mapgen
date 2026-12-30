@@ -13,10 +13,10 @@ import sys
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [ROOT, os.path.join(ROOT, "..", "..", "tools")]
+sys.path[:0] = [ROOT, os.path.join(ROOT, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from sculpt.layers import compile_layers, pieces_of  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 SEA, QUAY = 12, 14                                                                          # top courses of the full map; the mini has half
 SLIP, PARK, SPAWN = (-24, 26), (43, 46), (-2, 121)

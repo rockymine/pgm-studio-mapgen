@@ -1,185 +1,14 @@
 #!/usr/bin/env python3
-"""Drive a board's spec through the pgm-studio API to an exported world, and say what the pipeline said on
-the way.
-
-    tools/drive.py <specdir> "<Map Name>" [--slug <slug>] [--world <name>] [--out <worlddir>] [--no-world] [--override]
-                   [--note "<what this pass is>"] [--after <change>] [--discard <change>,...] [--dry]
-    tools/drive.py --wrong <slug> [<word>=<value> ...]
-
-**`--wrong` asks what is wrong with a board the studio holds**, worst first, and stores nothing: about one piece, at one
-column, of one verdict, brought in by one stage or step, or all of it (`wrong`).
-
-**A run starts with the board's own script.** Where `<specdir>` holds a `build-spec.py`, it is run first and
-the documents it writes are the ones driven, so a pass can never send the documents the previous pass left
-behind. It is run against the studio being driven, through `PGM_STUDIO_API`.
-
-**A spec is a sketch source: a drawing, what it is played for, and what is stated on top of it.**
-<specdir> holds <base>.layout.json and <base>.intent.json -- the two documents the Sketch tool and Configure
-write -- and, where anything is stated on top of them, <base>.refinement.json. <base>.places.json, where
-there is one, is the map's places document (what each named place is for), sent as the source's `places`.
-<base>.takeover.json, where there is one, lays ground from those places: each place it names is taken over as a
-shape of the layout, in its order, and its edits are then made on the shapes the places became (`take_over`).
-All of them are the spec's input and are never written over. A spec with no refinement states in its intent's own meta what a
-refinement would otherwise say about it -- `authors` and `created`. <base> is the directory's own name and,
-unless --slug says otherwise, the slug the map is stored under.
-
-**A spec written as a plan is built from the layout and intent beside it.** A frozen spec holds
-<base>.plan.json, which the studio no longer imports. Its refinement is left out where the layout holds what it
-states already (`holds`), and its `build-spec.py`, which writes the plan and the refinement, is not run. The two
-files are input like a sketch spec's: the stored result stays in the studio, so a second run sends what the first
-one sent.
-
-**The refinement is the studio's own document, and the studio applies it.** It carries everything a drawing
-does not state, keyed onto the layout, and `PUT /map/{slug}/source` applies it onto the layout and intent it
-is stated over and stores the result as one change. Nothing here applies a key.
-
-**Every key below is the batched form of one studio route, and the route is what the key means.** The
-studio addresses each part of a stored layout on its own — a layer, a group, a shape, a theme, a
-piece, a room shell, the biome — and a spec-driven build states the whole document in one call instead,
-because the layout is derived from this file on every run and there is nothing incremental to edit. So the
-refinement is a translation, not a second language: where a key and its route disagree about what a word
-means, the route is right and this file is wrong. Each row names its route.
-
-  key                 the one studio call it batches
-  ---                 ------------------------------
-  addShapes           POST   /map/{slug}/sketch/layers/{layerId}/shapes?group={groupId}
-  addLayers           PUT    /map/{slug}/sketch/layers/{layerId}
-  themeById           PATCH  /map/{slug}/sketch/shapes/{shapeId}   {"theme": ...}
-  themeByHeight       the same, over every compiled shape standing at that height
-  shapePropsById      PATCH  /map/{slug}/sketch/shapes/{shapeId}
-  shapePropsByHeight  the same, by height
-  editShapes          PATCH/POST/DELETE /map/{slug}/sketch/shapes/{shapeId}/vertices[/{index}]
-  bend                POST   /map/{slug}/sketch/shapes/{shapeId}/bend
-  modifiers           PUT    /map/{slug}/sketch   the layout's top-level modifiers[]
-  themes              PUT    /map/{slug}/sketch/themes/{themeId}
-  mapTheme            PUT    /map/{slug}/sketch/map-theme
-  roomStyles          PUT    /map/{slug}/sketch/room-styles/{part}
-  dressing            POST   /map/{slug}/sketch/pieces
-  biome               PUT    /map/{slug}/sketch/biome
-  authors · created   PUT    /map/{slug}/intent
-
-**Four keys address a shape by its id.** `themeById`, `shapePropsById`, `editShapes` and `bend` name
-a shape of the layout. In a drawn layout the id is whatever the drawing states; in a compiled plan it is the
-id the compiler mints, its component's first piece and the surface it stands at — `bahnhof-30`, and
-`bahnhof-30-2` where one surface fuses into two. A key naming no shape is answered `SR2` with the ids the
-board does have, which is what a re-key is done from.
-
-What each key states:
-
-  themeByHeight   {"11": "gyp-bench", ...}   theme per compiled shape, by the height it stands at
-  themeById       {"s3": "gyp-rake"}          theme per compiled shape id (wins over the height rule)
-  shapePropsByHeight {"11": {"relief_scope": "hold"}, ...}   fields merged onto a compiled shape
-  shapePropsById  {"s3": {...}}
-  editShapes      {"garth-14": [{"after": 1, "x": 92, "z": -70}, {"index": 4, "x": 80, "z": -60},
-                  {"remove": 7}, {"pulls": {"0": [[0.5, 2]]}}]}  every outline carrying the id -- a
-                  shape's vertices, a channel's points, the vertices of a paint rule's,
-                  pool's or basin's outline --
-                  reshaped one point at a time, in order, before any bend. `after` inserts a point on that
-                  edge (at its midpoint when no x/z is stated), `index` moves the point there, `remove`
-                  drops it, `pulls` moves points a fraction along an edge in or out; every other point stays
-                  exactly where it was drawn, and each op is stated against the ring as the ops before it
-                  left it. An op naming none or more than one of the four refuses the whole source (`SR4`);
-                  a pull on a painted line or a fluid channel, which is a line, is a complaint
-  bend            {"bahnhof-30": {"tension": 0.22, "wander": 3, "step": 10, "seed": 5, "side": "out"}}
-                  every ring carrying the id drawn as a coast, after every point edit. The outline's own vertices
-                  never move; `tension` is the Bezier handle's length as a fraction of its edge (0.22 where
-                  absent); `side` is "out" (the default -- the slight bloat that reads as land), "in" (keeps
-                  the drawn footprint) or "both"
-  addShapes       [SketchShape + layer? + group?, ...]  authored shapes, each onto the layer and group it
-                  names -- the studio's POST /map/{slug}/sketch/layers/{layerId}/shapes?group={id}. A shape
-                  naming neither takes the compiled ground's first group
-  addLayers       [{id, name, base_y, shapes, groups, below?, piece?, seat?}]  stacked slabs;
-                  `below` puts one under the compiled ground, which is also the layer a shape
-                  naming none joins. `piece` names the piece a layer is a slice of, which takes it out of the
-                  stacking rules; `seat: "ground"` settles a piece's layers onto the terrain together
-  pieces          [{id, kind, name?}]  the made pieces the layers name, stated once; `kind` is a piece kind such as object
-  modifiers       [{id, op: mound|crater|level|noise, mask, ...}, ...]  the terraform stack, run in list order over
-                  the built ground
-  themes          the theme registry;  mapTheme  the map default (first key unless stated)
-  biome           SketchLayout's own biome field: {"kind": "cell"|"noise"|"solid", ...}. The byte each
-                  chunk carries, which tints grass, leaves and water. Absent is plains everywhere
-  roomStyles      {"wool": ..., "spawn": ...} -- the two members SketchRoomStyles carries, each
-                  {"style": <HouseStyle>, "paint": [rules]}; either is also {"library": "<name>"}. It was "cage" until 2026-09-07. A key
-                  neither of those names is refused RQ1 by the whole-layout write below, and a
-                  kind left unbound stands in the built-in bedrock box, which no rule complains of
-  dressing        {"recipes": ..., "paints": ..., "pieces": [...]};  a house piece's "recipe" and "paint"
-                  name library rows the same way, and a copied tree is the recipe the studio's tree library answers.
-                  A recipe in "recipes" is a discriminated PieceRecipe: a house is
-                  {"kind": "house", "shell": <HouseStyle>}, and a bare HouseStyle is refused DR-DOC
-  shops           [{"id", "name", "keeper": {"name", "mob"}, "categories": [...]}] -> intent.shops. The
-                  menu only: where the keepers stand is the studio's, one per shop at every team's spawn
-  spawners        [{"id", "x", "z", "height"?, "pad", "reach", "protect", "delay", "maxEntities", "drops"}]
-                  -> intent.spawners. The generators that mint what a board is played for beyond its kit.
-                  `at` names a square of ground, not a point: the block it is the centre of where it is a
-                  block centre, the four it corners where it is a whole number -- so a 2x2 pad on a board's
-                  own centre line is stated as a whole number and a 1x1 as a .5
-  authors         ["Opus 5"], or [{"name", "uuid", "role", "contribution"}] -> the <authors> block. PGM
-                  takes a person as an account OR a pseudonym, so a bare name is a valid author
-  created         "2026-08-25" -> intent.meta.created -> <created>. The studio cannot know when a map was
-                  made and invents nothing, so a board that states none carries none
-
-The whole map is stored in ONE call — `PUT /map/{slug}/source` takes the layout, the intent and the
-refinement, applies the refinement, rasterizes the drawing, projects the intent
-into the map document and applies the authors, and keeps the run as one change of the map. The change
-carries where the spec was built — the repository, the commit, the spec's folder, and whether the working
-tree differed from the commit — and `--note`, a sentence saying what this pass is. The slug is stated, so
-re-driving a corrected spec REPLACES the map it had rather than leaving a second one beside it.
-
-**Every run shows what it would change before it changes it.** The same source is sent with `?dry=true`
-first, and every edit it would make to the documents the map holds is printed before the store; `--dry`
-stops there.
-
-**A run over a change the spec has not seen is refused, and the change is handed over.** A person editing the
-board in the Sketch tool between runs — fixing a coast, showing how — or another writer's source makes a change
-after the one this spec was applied as, and the studio answers the next run `409` with one `SR1` per edit that
-change made, each carrying the edit as the refinement would state it. Take the edits into the spec and pass
-`--after <change>`, the change taken in; or pass `--discard <change>,...` to replace them, which the change
-the run lands as records. A board whose source states no refinement is its drawing, and is never refused.
-
-Nothing here computes a placement, a clearance or a validation: it posts documents and prints what
-came back. Every finding the pipeline raises is printed with its rule id and the JSON path it is
-about — a refusal's `findings`, and, on every 2xx, the
-`warnings` a success carries. That last one is the half a driver reading only the status code throws
-away: a decline says one piece of the posted document is not in the world, `RQ3` names a field that
-has no effect where it stands, and `SK3`/`SK4` name a shape that drew no ground. `GET /api/rules?rule=<id>` answers what
-any of those means and how to fix it.
-
-**What was built is read back in one request.** `GET /map/{slug}/report` builds the stored board once and
-answers the three numbers it is wrong or right by, then every reading a run used to ask for one at a time —
-the findings, the declines, pre-flight, coverage, the heightmap and the
-slopes, a transect each way through every piece on the board and a walk from every spawn to every goal,
-the census, where a tree, a boulder and a house may stand, and the void scan — each beside the route that answers it alone. The run
-prints the numbers and the short readings, and writes the whole report to `out/reports/<slug>.txt`.
-
-**One picture a board is kept, beside its documents.** `<base>.png` is the board seen from its long side
-through the studio's own eye, in the game's block sprites; the export's `map.png` lands in the world folder. Every other picture stays in the studio, drawn again from the board as it stands — the report names
-each one by its route — so a board's old `renders/` folder is cleared when it is driven.
-
-**The world lands in `maps/<mode>/<name>/`**, the folder `maps/INDEX.md` names for the slug: `region/`,
-`level.dat`, `map.xml` and `map.png`, which is what a server is handed. A slug the index does not name yet is added
-under its map's name and game mode (`tools/worlds.py`); `--world <name>` names the folder where that name is
-another board's. `--out` writes somewhere else instead (indexed where that is a world folder
-under `maps/`), and `--no-world` writes no world. The provenance sidecar
-lands beside the documents.
-
-**`--override` exports a board its rules refuse.** The studio writes the world and its `map.xml` regardless, and
-answers every refusal as a complaint behind one `EX10`, so a faulty board can still be measured in its world.
-
-**An overridden world never lands in `maps/`.** It goes to `out/override/<slug>/` unless `--out` names a folder, is
-not added to `maps/INDEX.md`, and keeps its provenance sidecar beside it, because `maps/` is what a server is
-handed and the spec's documents describe the board a clean export writes.
-"""
+"""Stores a spec in the studio, reads the map back and writes its world: `tools/drive.py <specdir> "<Map Name>" [--slug s] [--world n] [--out dir]`
+[--no-world] [--override] [--note text] [--after change] [--discard changes] [--dry]; `tools/drive.py --wrong <slug> [word=value ...]`
+lists what is wrong with a stored map. Runs `<specdir>/build-spec.py` first; the studio is `PGM_STUDIO_API` or found by `GET /api/health`."""
 import json, re, sys, io, time, zipfile, urllib.request, urllib.error, urllib.parse, os, shutil, subprocess
 import studio_token
 import worlds
 
 SPECDIR = None
 
-# Where the studio answers is a fact about the machine, not about this repository, and it has been a
-# different port on every environment the boards here were built on. So it is DISCOVERED rather than
-# defaulted: `PGM_STUDIO_API` wins outright and is not probed, and with nothing stated the candidates
-# below are asked `GET /api/health` in turn. A wrong constant is worse than no constant -- it fails at
-# the first call with a connection error that says nothing about what to set.
+# `PGM_STUDIO_API` wins; without it each candidate is asked `GET /api/health`.
 CANDIDATES = ["http://localhost:7894/api", "http://localhost:5189/api", "http://localhost:5000/api"]
 _api = None
 
@@ -213,9 +42,7 @@ def endpoint():
                      "PGM_STUDIO_API=http://localhost:1234/api")
 
 
-# A studio that is building as many worlds as it builds at once answers 429 `RQ11` with a `Retry-After`,
-# which is a turn not yet had rather than a fault, so the request is asked again after that wait. Ten
-# tries is about two minutes behind other callers' builds before the run stops on it.
+# A 429 `RQ11` is waited out by its `Retry-After`, this many times.
 BUSY_TRIES = 10
 
 
@@ -238,13 +65,7 @@ def _exchange(method, path, data):
 
 
 def call(method, path, body=None, raw=False, fatal=True):
-    """One request. Returns (status, payload). A non-2xx is printed with its findings and, unless
-    fatal is False, stops the run — a refusal is a fault to fix, not a step to skip.
-
-    A 2xx is printed with its `warnings` too, here rather than at the call sites, because a success is
-    not a promise that everything posted survived: a decline says one piece of the document is not in
-    the world, and `RQ3` names a field that has no effect where it stands. The `Pgm-Warnings` header carries the same
-    count and rule ids, so the status line says how much there is before the body is parsed."""
+    """One request, returning (status, payload). Prints findings and warnings; a non-2xx stops the run unless `fatal` is False."""
     data = None if body is None else json.dumps(body).encode()
     status, payload, carried = _exchange(method, path, data)
     if status < 300:
@@ -379,10 +200,7 @@ def holds(layout, refinement):
 
 
 def stated(specdir):
-    """What a spec states: `(plan, layout, intent, refinement, places, takeover)`. A sketch spec's layout and intent are its own
-    files and its plan is None; a frozen plan spec is built from the layout and intent beside its plan, which
-    hold what its refinement states, so its refinement is None (`holds`). The refinement, the places and the
-    take-over are None where none is stated."""
+    """What a spec states: (plan, layout, intent, refinement, places, takeover), each None where the spec has none."""
     base = os.path.basename(specdir.rstrip("/"))
 
     def document(suffix):
@@ -421,14 +239,8 @@ def build_spec(specdir):
 
 
 def take_over(slug, source, takeover, dropping):
-    """The layout with the places of `takeover` laid as its ground, as the studio lays them, and the edits made
-    on top. The takeover document is `{"takeOver": [{"place", "layer"?, "group"?, "radius"?, "floor"?}],
-    "edits": [{"method", "route", "body"}]}`. Each take-over is `POST /map/{slug}/places/{place}/shape` with
-    the rest of its entry as the body, which the studio refuses unless the places are `approved`; each edit is
-    one call on a route under `/map/{slug}/`: a shape's `sides`, `anchor_heights` or `frames` by
-    `PATCH sketch/shapes/{id}`, a vertex by `PATCH sketch/shapes/{id}/vertices/{index}`, a coast by
-    `POST sketch/shapes/{id}/bend`. The source is stored first without any shape the take-over lays, so a
-    re-run lays every place again instead of being refused for a shape already drawn under its id."""
+    """The layout with the places of `takeover` laid as ground, then its edits made. Takeover: `{"takeOver": [{"place", "layer"?,
+    "group"?, "radius"?, "floor"?}], "edits": [{"method", "route", "body"}]}`; the places have to be `approved`."""
     if (source.get("places") or {}).get("verdict") != "approved":
         raise SystemExit("    a take-over needs the places document's verdict to be `approved`")
     taken = {entry["place"] for entry in takeover.get("takeOver", [])}
@@ -586,10 +398,7 @@ def main():
         raise SystemExit(f"{specdir}: the author is \"Claude\" alone; name the model with its version, such as \"Opus 5.6\", "
                          f"before the map is stored")
 
-    # ── the map, from its source ─────────────────────────────────────────────────────────────
-    # One call applies the refinement, stores the documents as one change, rasterizes the drawing, projects
-    # the intent and applies the authors. It is asked dry first, so what it would change is on the screen
-    # before it is changed.
+    # ── the map, from its source: asked dry first ─────────────────────────────
     source = {"name": name, "layout": layout_in, "intent": intent_in, "origin": origin(specdir), "note": note,
               "after": after}
     if refinement is not None:
@@ -637,9 +446,7 @@ def main():
             shutil.rmtree(out)          # never export over a region dir that was not cleared
         os.makedirs(out)
         zipfile.ZipFile(io.BytesIO(zip_bytes)).extractall(out)
-        # The archive wraps the world in a directory named for the slug. `--out` is the world directory
-        # itself — region/, level.dat, map.xml and map.png at its top — so the wrapper is unwrapped rather
-        # than left for a caller to notice.
+        # The archive wraps the world in a folder named for the slug, which `--out` leaves out.
         held = os.listdir(out)
         if len(held) == 1 and os.path.isdir(os.path.join(out, held[0])):
             wrapper = os.path.join(out, held[0])

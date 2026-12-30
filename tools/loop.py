@@ -1,24 +1,5 @@
-"""The fast loop: a spec through the previews, in seconds, without a drive.
-
-    python3 tools/loop.py specs/<slug> [--slug <slug>] [--no-dressing]
-                          [--candidates <pieceId> x,z [x,z ...]]
-                          [--profile x=<x>[,z=<z0>..<z1>[,<step>]]] [--profile z=<z>[,x=<x0>..<x1>[,<step>]]]
-                          [--column x,z [x,z ...]]
-
-A drive stores, exports and pictures the board; a placement question is answered by a preview that takes
-two seconds and stores nothing. This reads the spec the way `drive.py` does — a layout and an intent, with the
-refinement the studio applies in a dry run of `PUT /map/{slug}/source` that stores nothing —
-and posts the result to `sketch/dressing` (what every piece did, and every decline with its rule and coordinates). Nothing is
-stored. The map has to have been driven once before, because the dressing preview reads the stored intent
-for the spawn doors and the goal rings `DR-KEEP` keeps clear.
-
-`--candidates` asks whether **this** piece stands at a position. `sketch/placement?for=<pieceId>` marks every column the
-piece may stand on, with its own foot and turn; name the places picked from it here: the piece is duplicated at every
-position given, as `cand-1`, `cand-2`, …, and one dressing pass says which stand and which are declined,
-with the rule and the coordinates. Eight candidates cost one pass. `--profile` and `--column` post `sketch/columns`, which
-builds the board and is the one heavy read here, and print the ground's surface along a line or the whole
-column at a position, which is how a scarp's side or a bench's edge is checked without a world.
-"""
+"""A spec through the previews, storing nothing: `tools/loop.py specs/<slug> [--slug s] [--no-dressing] [--candidates <pieceId> x,z ...]`
+`[--profile x=<x>[,z=<z0>..<z1>[,step=<n>]]] [--profile z=<z>[,x=<x0>..<x1>]] [--column x,z ...]`. The map has to have been driven once."""
 import json
 import os
 import sys

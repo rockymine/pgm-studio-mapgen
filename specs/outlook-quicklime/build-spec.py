@@ -13,9 +13,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 LEVEL, FRONT, LEDGE, FIRE, BED, TABLE = 20, 18, 11, 8, 5, 31                              # top courses
 MONUMENT, SPAWN, MESA = (-72, -2), (-100, 32), (-80, -36)

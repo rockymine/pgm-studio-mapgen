@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SLUG = HERE.name
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[1] / "tools"))
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "write"))
 import rock  # noqa: E402
 import showcase  # noqa: E402
 from objects import STYLES  # noqa: E402

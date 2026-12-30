@@ -1,16 +1,6 @@
 #!/usr/bin/env python3
-"""Where a board's world is: `maps/<mode>/<name>/`, named in `maps/INDEX.md`.
-
-    tools/worlds.py of <board>          the world folder a board writes to (a slug, or a board folder)
-    tools/worlds.py place <map.xml>     the folder a new world would take, from its name and game modes
-
-Every world in this repository is one folder holding `map.xml`, `level.dat` and `region/` (and `map.png` where the
-studio draws one), under the game-mode folder `OvercastCommunity/CommunityMaps` files it in (`bucket` says which:
-`ctw`, `dtcm`, `koth`, `kotf`, `ctf`, `tdm`, `ffa`, `blitz`, `arcade`, `mixed` for two objective modes at once, and the
-rest of `MODES`). The folder is the map's name in lower case with underscores, so it can be copied out to a server as
-it stands. `maps/INDEX.md` says which board builds each one; a board finds its
-world there, and a board building its first world adds its row.
-"""
+"""Where a map's world is, `maps/<mode>/<name>/`, as named in `maps/INDEX.md`.
+`tools/worlds.py of <board>` answers a slug's or board folder's world; `tools/worlds.py place <map.xml>` the folder a new one takes."""
 import os
 import re
 import sys
@@ -24,7 +14,7 @@ Every world built in this repository: one folder per world holding `map.xml`, `l
 game-mode folder `OvercastCommunity/CommunityMaps` files it in (`ctw`, `dtcm`, `koth`, `tdm`, `arcade`, `mixed` and the
 rest), named for the map. Copy a folder out and a server
 loads it. **Board** is the studio slug or the freeform board folder that builds the world, and **source** is where
-its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/boards-check.py` gates it.
+its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/check/boards-check.py` gates it.
 
 | World | Board | Source |
 |---|---|---|
@@ -45,13 +35,8 @@ NEEDS = {"ctw": r"<wools", "dtcm": r"<destroyables|<cores", "ctf": r"<flags", "k
 
 
 def bucket(map_xml):
-    """The game-mode folder `OvercastCommunity/CommunityMaps` would file a map.xml under.
-
-    `arcade` and `blitz` are the author's word and win. Otherwise the objective modes decide: those the
-    `<gamemode>` tags name and the map holds the objective of, or, where no tag holds, those its objectives
-    show (wool `ctw`, monuments and cores `dtcm`, hills `koth`, flags `ctf` with a score and `kotf` without),
-    or, where it holds no objective at all, those its tags name. Two objective modes make `mixed`. A map with none is filed by its tag (`tdm`, `ffa`, `scorebox` and the
-    rest), then by what it scores, and `other` where nothing says."""
+    """The game-mode folder a map.xml is filed under: `arcade` and `blitz` by the author's tag, else by its objectives
+    (two modes make `mixed`), else by its tag, its scoring or `other`."""
     tags = {t.lower() for t in re.findall(r"<gamemode>\s*([^<\s]+)\s*</gamemode>", map_xml)} - MODIFIERS
     if "arcade" in tags:
         return "arcade"

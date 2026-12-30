@@ -13,10 +13,10 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from sculpt.layers import compile_layers, pieces_of  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 LEVEL, FRONT, MIDDLE = 20, 17, 15                                                         # top courses
 BED, LAKE, SHELF, LEDGE, RIM = 5, 8, 11, 22, 34                                           # in the great crater

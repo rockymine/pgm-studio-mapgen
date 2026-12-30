@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""Every family grows at its four sizes into one standing piece with the parts a tree is judged by.
-
-    python3 tools/tree-families-test.py
-"""
+"""Every tree family at its sizes is one standing piece with its parts: `python3 tools/check/tree-families-test.py`."""
 import itertools
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent.parent / "write"))
 from tree_families import FAMILIES, SIZES, family  # noqa: E402
 from tree_parts import BARK, LEAVES, Tree, near_wood, spray, spread, trunk  # noqa: E402
 

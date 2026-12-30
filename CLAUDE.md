@@ -54,7 +54,7 @@ Five things that are true before a skill loads:
   a ground-finder, a section renderer, a walk or clearance check — is not, wherever it lives, including
   a scratch directory. Those reads exist: `column`, `transect`, `slopes`, `walk`, `sketch/dressing`,
   all with `?format=text`. The one exception is a world that is not a stored map (a community map, a
-  hand-finished world) — then `tools/anvil.py`, `lift.py` and
+  hand-finished world) — then `tools/world/anvil.py`, `lift.py` and
   `world-diff.py`.
 - **A region's blocks come from the studio, never from the map.xml text.** PGM counts a block by its centre,
   so a `max` is one past its last block: `max="15,10"` ends at x 14, z 9. The studio's `RegionBoxes` and
@@ -96,7 +96,7 @@ repository names its boards freely.
 <after>` compares the two versions word for word and names anything that disappeared, so splitting a paragraph
 cannot quietly drop the clause it was splitting off.
 
-**`tools/boards-check.py` is the other gate.** Every world under `maps/<mode>/<name>/` has its row in
+**`tools/check/boards-check.py` is the other gate.** Every world under `maps/<mode>/<name>/` has its row in
 `maps/INDEX.md`, and every board that index names and every folder under `specs/` is either written up in
 `BOARDS-BUILT.md`, named there as not a board, or named there as a debt — and anything else fails. A
 board's entry is written by the run that built it, because what a board turned out to be is not derivable

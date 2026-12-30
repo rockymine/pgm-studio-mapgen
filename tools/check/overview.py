@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
-"""Bring the data of the published page "Map-Übersicht" up to date with the maps in this repository.
-
-    python3 tools/overview.py PAGE.html OUT [mode/name ...]
-
-PAGE.html is the page's current index.html. OUT receives the new index.html and, under img/, the
-map.png of every map that is new to the page, or had no picture, or is named on the command line.
-Only the page's data block changes. Sentences come from maps/SENTENCES.tsv.
-"""
+"""Updates the data of the page "Map-Übersicht": `tools/check/overview.py PAGE.html OUT [mode/name ...]`.
+OUT receives index.html and new or named maps' pictures under img/. Sentences come from maps/SENTENCES.tsv."""
 import json
 import re
 import shutil
@@ -14,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PAGE = "https://claude.ai/artifact/YWftDqNPG6yqikgMxfoffT"
 BLOCK = re.compile(r'(<script type="application/json" id="data">)(.*?)(</script>)', re.S)
 

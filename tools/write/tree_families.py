@@ -1,13 +1,5 @@
-"""Fifteen tree families. A family is a few rules; a member is the family at a size h with a seed.
-
-    from tree_families import family
-
-    recipes["oak-a"] = family("oak", 14, seed=1)          # a recipe for `dressing.recipes`
-    pieces.append({"id": "t1", "kind": "tree", "recipe": "oak-a", "x": 20, "z": -8, "turn": 0})
-
-`h` is about the height in blocks, `SIZES` names four sizes of each family, and every seed is another tree.
-To change a kind, copy its function and build on the parts in `tree_parts.py`.
-"""
+"""Fifteen tree families: `family(name, h, seed)` is a recipe for `dressing.recipes`, placed by a piece of kind `tree`.
+`h` is about the height in blocks and `SIZES` names four sizes of each."""
 import math
 from tree_parts import SIDES, Tree, around, bough, dress, foot, near_wood, noise, puff, roots, spray, spread, trunk
 
