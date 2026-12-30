@@ -554,6 +554,14 @@ def wrong(slug, words):
     print(f"  {len(answer.get('findings', []))} finding(s) of {slug}" + (f" with {', '.join(words)}" if words else ""))
 
 
+def require_picture(zip_bytes):
+    """Stops the run where an export carries no map.png, before any world folder is touched."""
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as archive:
+        if not any(name.rsplit("/", 1)[-1] == "map.png" for name in archive.namelist()):
+            raise SystemExit("the export has no map.png: this studio most likely has no block textures. Start it with "
+                             "Textures__AcceptMojangEula=true and run again; no world was written.")
+
+
 def main():
     def option(flag):
         return sys.argv[sys.argv.index(flag) + 1] if flag in sys.argv else None
@@ -620,6 +628,7 @@ def main():
         print("== the world")
         overriding = "--override" in sys.argv
         _, zip_bytes = call("GET", f"/map/{slug}/export{'?override=true' if overriding else ''}", raw=True)
+        require_picture(zip_bytes)
         if not out:
             out = os.path.join(OVERRIDDEN, slug) if overriding else home(slug, zip_bytes, option("--world"))
         elif not overriding:
