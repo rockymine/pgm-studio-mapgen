@@ -11,7 +11,7 @@ layer of the same argument. These are the author's rules of play, which no endpo
 **Read the file of the mode you build**, then the ways into a goal below.
 
 **The things named here are examples.** A tree, a house, a boulder or any object can be cover or a way up. Take the
-idea of how the mode plays from them, and judge your board by it, beyond what a walk reads.
+idea of how the mode plays from them, and judge your map by it, beyond what a walk reads.
 
 | Mode | File | Players |
 |---|---|---|
@@ -23,7 +23,7 @@ idea of how the mode plays from them, and judge your board by it, beyond what a 
 
 ## Fighting modes
 
-**Where players cannot build, the board is a shooter map.** Routes, cover, strategy and movement decide it. The kit
+**Where players cannot build, the map is a shooter map.** Routes, cover, strategy and movement decide it. The kit
 hands a few blocks at most, such as leaves; they can be broken and the map cannot.
 
 - State no build zone across a void.
@@ -47,16 +47,16 @@ watch and an attacker what to pay.
 | a river or a drop without a bridge | crossed by placing blocks |
 | open ground | a player is seen early and builds their own cover |
 
-- **A fighting board of open ground alone is a fault.** Its players cannot build cover.
-- **Cover has two forms**: big, which is the board's own walls and structure, and tiny, which is boxes and other
+- **A fighting map of open ground alone is a fault.** Its players cannot build cover.
+- **Cover has two forms**: big, which is the map's own walls and structure, and tiny, which is boxes and other
   objects placed on it.
 
 ## Ground and void
 
 - **Flat in places, never flat everywhere.** Flat sections are where players fight. On natural ground, modifiers
   make several flat grounds at different heights.
-- **A board is a tiny world with limits.** The void draws them on wool boards, and in part on core, monument and
-  deathmatch boards. Holes and islands inside it steer players.
+- **A map is a tiny world with limits.** The void draws them on wool maps, and in part on core, monument and
+  deathmatch maps. Holes and islands inside it steer players.
 
 ## Water lanes and holes
 

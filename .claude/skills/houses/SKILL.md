@@ -16,7 +16,7 @@ section before building a world.
   against wing), not five styles.
 - **A house is never in the ground's tone family**, and never inside a hill.
 - **Every house of a map is in one theme.** One house of another theme strikes the eye at once.
-- **Houses fit the setting.** A board with its own theme, such as a clock works, builds its own houses in that theme and
+- **Houses fit the setting.** A map with its own theme, such as a clock works, builds its own houses in that theme and
   leaves the stock ones out.
 - **The spawn and wool room buildings take the theme too.** State a form and a paint of their own in `roomStyles` for
   `spawn` and for `wool`.

@@ -14,7 +14,7 @@ Each file's docstring says how it is called. `PGM_STUDIO_API` names the studio; 
 | `write/tree_parts.py` | trunk, branches, leaf tufts, feet and half blocks | to write a tree kind of your own |
 | `write/showcase.py` | the studio's copied trees by name | to plant a tree from the library |
 | `write/studio_kit.py` | the studio's constructors and routes, which check field names | in a script that wants the check |
-| `check/boards-check.py` | every world and spec folder is indexed and written up | before a pull request that adds a map |
+| `check/maps-check.py` | every world and spec folder is indexed and written up | before a pull request that adds a map |
 | `check/skills-check.py` | every route, field, rule and block a skill names exists in the studio | after editing a skill |
 | `check/overview.py` | updates the page "Map-Übersicht" | when maps are new; skill `authoring-run` |
 | `check/*-test.py` | tests of the skill check, the short forms and the tree families | after changing what they test |

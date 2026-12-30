@@ -1,6 +1,6 @@
 ---
 name: shops
-description: State a shop, its keeper and the generator that mints its currency. Load when a board sells things.
+description: State a shop, its keeper and the generator that mints its currency. Load when a map sells things.
 ---
 
 # Shops
@@ -52,7 +52,7 @@ Prices seen: a golden apple 2, an iron sword or a bow 5, an iron chestplate 12, 
 ## What the studio cannot state
 
 An item has no enchantment, damage or potion effect, so a half-used fire bow or a speed potion needs an `action` an
-include defines. A kill cannot drop currency: there are no kill rewards. Name what the board wanted in the run report.
+include defines. A kill cannot drop currency: there are no kill rewards. Name what the map wanted in the run report.
 
 ## The fields
 

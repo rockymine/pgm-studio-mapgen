@@ -23,7 +23,7 @@ a choke matters as much as the choke. These come from recorded matches.
 
 ## Decide
 
-- **A wool board is played on one storey: all under the ground, or all on top of it.** The other storey may dress the board, and
+- **A wool map is played on one storey: all under the ground, or all on top of it.** The other storey may dress the map, and
   no wool and no way leads there.
 - **The void is the design.** The gaps between pieces steer the players. A hole some twenty blocks across in front of
   a goal turns a plain rectangle into two ways round it.

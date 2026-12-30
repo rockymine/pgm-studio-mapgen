@@ -47,7 +47,7 @@ Example: a marker at the start of a path, with the text on a sign.
 
 ```json recipe
 {"kind": "blocks", "parts": [{"name": "post", "blocks": [[0, 0, 0, 85, 0]]},
-  {"name": "board", "blocks": [[0, 1, 0, 63, 0]],
+  {"name": "sign", "blocks": [[0, 1, 0, 63, 0]],
    "contents": [{"at": [0, 1, 0], "lines": [{"text": "North"}]}]}]}
 ```
 

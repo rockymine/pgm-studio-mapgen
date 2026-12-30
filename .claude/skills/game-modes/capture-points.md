@@ -26,7 +26,7 @@ held point turns neutral before it turns to the other team.
 - A one-way way in counts here too: a drop onto the point from a longer way round, with the way out past the holders.
 - Strewn boulders are not cover.
 - A point is often in a corner or walled on two sides. It may be underground, or one point over another.
-- Conquest boards want flatter ground, which a player sprints over without stopping.
+- Conquest maps want flatter ground, which a player sprints over without stopping.
 
 ## Where the points stand
 

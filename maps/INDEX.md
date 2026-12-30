@@ -3,10 +3,10 @@
 Every world built in this repository: one folder per world holding `map.xml`, `level.dat` and `region/`, under the
 game-mode folder `OvercastCommunity/CommunityMaps` files it in (`ctw`, `dtcm`, `koth`, `tdm`, `arcade`, `mixed` and the
 rest), named for the map. Copy a folder out and a server
-loads it. **Board** is the studio slug or the freeform board folder that builds the world, and **source** is where
-its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/check/boards-check.py` gates it.
+loads it. **Built by** is the studio slug or the freeform folder that builds the world, and **source** is where
+its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/check/maps-check.py` gates it.
 
-| World | Board | Source |
+| World | Built by | Source |
 |---|---|---|
 | `arcade/curio_square` | `freeform/lib/boards/curio` | `freeform/lib/boards/curio` |
 | `arcade/lantern_drop` | `freeform/lib/boards/lanterndrop` | `freeform/lib/boards/lanterndrop` |

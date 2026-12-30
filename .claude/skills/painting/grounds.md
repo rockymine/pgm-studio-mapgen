@@ -1,6 +1,6 @@
 # Block sets
 
-Each named set is one of several answers. Find the board's own by the same principle, and look at it.
+Each named set is one of several answers. Find the map's own by the same principle, and look at it.
 
 ## What a ground is
 
@@ -23,7 +23,7 @@ Each named set is one of several answers. Find the board's own by the same princ
 | ash field | grey and black clay, with room for an inset of dirt or grass | |
 
 - **Stained clay is ground only inside a set of its own tone.** Wool and glass are stated colours, never terrain.
-- **Red stained clay is for abstract boards.** Nothing in nature is that red.
+- **Red stained clay is for abstract maps.** Nothing in nature is that red.
 - **Sandstone in sand is small patches**, never large splotches.
 - **Snow with quartz is a surface only**, never a wall.
 - **Mossy cobblestone and cracked or mossy stone bricks are not ground.** Their cracks read as damage.

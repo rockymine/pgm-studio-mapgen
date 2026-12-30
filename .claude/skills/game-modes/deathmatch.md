@@ -2,7 +2,7 @@
 
 ## Decide
 
-- **Keep the board close and contained**, not a field.
+- **Keep the map close and contained**, not a field.
 - **Spawners in the middle** give golden apples, and arrows where the kit's bow is not infinite. Each gives some cover
   and may be sunk into the ground.
 - **A score box is easy to know and to reach**: near or beside a spawn, at the end of a corridor or of a cave tunnel,

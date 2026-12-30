@@ -10,9 +10,9 @@ maps/<mode>/<name>/region/*.mca              the world
 maps/<mode>/<name>/level.dat
 maps/<mode>/<name>/map.xml                   what a PGM server loads
 maps/<mode>/<name>/map.png                   the picture a server lists the map by
-maps/INDEX.md                         which board builds each world, and where its spec or scripts are
+maps/INDEX.md                         which slug builds each world, and where its spec or scripts are
 specs/<slug>/                         the documents that were authored — build-spec.py, plan, refinement, layout, intent
-specs/<slug>/<slug>.png               the board from its long side, the one picture a board keeps
+specs/<slug>/<slug>.png               the map from its long side, the one picture a map keeps
 specs/<slug>/provenance.json          what each pass placed, and which piece placed it
 review/<slug>.md                      the measured record for that map
 reports/<model>-runN.md               one agent run: what it could not say, what it got wrong, what worked
@@ -22,12 +22,12 @@ tools/                                the driver that posts those documents to t
 
 **`maps/<mode>/<name>/` is what a server is handed and nothing else** — the three things a match reads, and the
 picture its map list shows. Everything that exists to be *looked at* rather than loaded lives beside the
-documents in `specs/<slug>/`: the board's picture, and the provenance sidecar that says which pass claimed
+documents in `specs/<slug>/`: the map's picture, and the provenance sidecar that says which pass claimed
 which column. Uploading a map folder to a game server therefore carries no metadata with it.
 
 **The layout is the one `OvercastCommunity/CommunityMaps` uses**: a game-mode folder and in it one folder per map,
-named for the map, so a mode folder copies straight into a server's map repository already sorted. `maps/INDEX.md` names the board each world belongs to:
-a studio slug, whose documents are `specs/<slug>/`, or a freeform board folder.
+named for the map, so a mode folder copies straight into a server's map repository already sorted. `maps/INDEX.md` names what builds each world:
+a studio slug, whose documents are `specs/<slug>/`, or a freeform map folder.
 
 **A map's folder is chosen by what it holds, the way CommunityMaps files it.** Wool makes `ctw`, monuments and cores
 `dtcm`, hills `koth`, flags `ctf` or `kotf`, and two of those at once `mixed`; a map with no goal goes by its
@@ -39,41 +39,41 @@ A map's `specs/` are the whole of what was authored; the world is derived from t
 the artifact rather than as a source. Rebuilding one needs a running pgm-studio API and a migrated
 database.
 
-## Boards worth knowing
+## Maps worth knowing
 
-`maps/ctw/whinnymoor` is the board built one technique at a time, and
+`maps/ctw/whinnymoor` is the map built one technique at a time, and
 `review/opus5-whinnymoor.md` says where each part came from.
 
-`maps/dtcm/sandcaster` (board `opus5-sandcaster`) is the destroy board built on top of that: 110 × 400, three land regions on one hue
+`maps/dtcm/sandcaster` (slug `opus5-sandcaster`) is the destroy map built on top of that: 110 × 400, three land regions on one hue
 axis, a chasm down the middle and a tiled service corridor under the reef — two sketch layers, forty-two
-brush strokes and two monuments, one of them twenty blocks underground. `maps/dtcm/sandcaster_ii` (board `opus5-sandcaster-ii`) is the
+brush strokes and two monuments, one of them twenty blocks underground. `maps/dtcm/sandcaster_ii` (slug `opus5-sandcaster-ii`) is the
 same brief on one open landmass: a mountain range drawn with pushes round a dale 32 blocks wide, no chasm
 anywhere, and the workings moved under the middle of it.
 
-`maps/dtcm/ravensmere` (board `opus5-ravensmere`) is the single-layer one: a mere with a group in the middle of it, a beach thirty
+`maps/dtcm/ravensmere` (slug `opus5-ravensmere`) is the single-layer one: a mere with a group in the middle of it, a beach thirty
 blocks deep round that, rolling downs cut by three crevasses, a wood, a brick-and-granite path with cottages
-off it, and a range standing behind each spawn. `maps/ctw/thornfell` (board `opus5-thornfell`) is the same technique on a capture
-board: void down the middle, two wool rooms hung off the back of each half on spurs a raider walks out along,
+off it, and a range standing behind each spawn. `maps/ctw/thornfell` (slug `opus5-thornfell`) is the same technique on a capture
+map: void down the middle, two wool rooms hung off the back of each half on spurs a raider walks out along,
 and a range behind every one of them.
 
 ## Authoring a map here
 
-**One skill per feature lives under `.claude/skills/`, and the API describes the rest.** `pgm-board` is the one to
+**One skill per feature lives under `.claude/skills/`, and the API describes the rest.** `pgm-map` is the one to
 load first; it lists the others. Sculpting with layers is in `objects`, and `maps/dtcm/automaton` is a played
-board furnished with sculptures.
+map furnished with sculptures.
 
-**One agent authors a board.** There is no reviewer agent and no art-direction agent. Feedback on a board comes
+**One agent authors a map.** There is no reviewer agent and no art-direction agent. Feedback on a map comes
 from the repository's author.
 
 ## Maps
 
-Every board built here is logged in **[BOARDS-BUILT.md](BOARDS-BUILT.md)**, grouped by the run that produced
-it: what the run was for, what each board turned out to be, and the report that followed it. It is a log and
+Every map built here is logged in **[MAPS-BUILT.md](MAPS-BUILT.md)**, grouped by the run that produced
+it: what the run was for, what each map turned out to be, and the report that followed it. It is a log and
 it is appended to, which is why it is not here.
 
 **Sixty spec folders sit directly under `specs/` and 118 more under `specs/archive/`.** The flat set is the
-one worth reading; the archive is a record rather than a catalogue of examples — probes, boards built to find
-the limit of one mechanism, early runs, and boards a later one superseded. The split is there because the
+one worth reading; the archive is a record rather than a catalogue of examples — probes, maps built to find
+the limit of one mechanism, early runs, and maps a later one superseded. The split is there because the
 cheapest thing a model does is imitate whatever it opens first, so what it opens first should be worth
 imitating.
 
@@ -87,21 +87,21 @@ example to copy. The specs in the archive are not expected to load.
 
 ## Three caveats about what is committed here
 
-**`*` — the mode is wrong, and the map is not.** Every board marked `ctw*` is a destroy board whose `map.xml`
+**`*` — the mode is wrong, and the map is not.** Every map marked `ctw*` is a destroy map whose `map.xml`
 says `ctw`, because it was built before `MetaGenerator` learned to derive `<gamemode>` and the goal line
 from the goal modules the intent actually carries. Nothing about those worlds is wrong; only the label
-is. `ctw` is a valid `Gamemode` id, so these boards load.
+is. `ctw` is a valid `Gamemode` id, so these maps load.
 
-**Three boards did not load at all, and are now corrected by hand.** PGM parses `<gamemode>` as a **repeated**
+**Three maps did not load at all, and are now corrected by hand.** PGM parses `<gamemode>` as a **repeated**
 element holding one id each, against a **closed 25-value enum**, with no splitting:
 `MapInfoImpl.parseGamemodes` throws `InvalidXMLException("Unknown gamemode")` on `<gamemode>dtm dtc</gamemode>`
 and the map does not load. Across ~350 corpus maps every `<gamemode>` holds exactly one id and maps with
 several repeat the element (`cacti_the_wool` carries six). `tallow-kilnrow`, `ashfall-scar` and `basalt-reach`
 now repeat the element and parse.
 
-**Three worlds under `maps/` are fixtures rather than boards.** The boards `biome-test`, `biome-test-pattern` and
+**Three worlds under `maps/` are fixtures rather than maps.** The maps `biome-test`, `biome-test-pattern` and
 `biome-test-wide` are three worlds built to look at what the biome field does to grass, leaf and water
-tint — the same minimal DTM board painted three ways. They carry no `specs/`, no `review/` and no report,
+tint — the same minimal DTM map painted three ways. They carry no `specs/`, no `review/` and no report,
 they are in no run, and they are the reason the map tables below do not add up to the folder count. They
 load; there is simply nothing on them to play.
 
@@ -117,8 +117,8 @@ command line — changing the folder alone is not enough.
 
 ## Looking at a map without Minecraft
 
-A stored board is read back through the studio — `GET /map/{slug}/report` names every picture of it by
-route. An older board carries `specs/<slug>/renders/` until it is driven again. Two reads answer questions the plain
+A stored map is read back through the studio — `GET /map/{slug}/report` names every picture of it by
+route. An older map carries `specs/<slug>/renders/` until it is driven again. Two reads answer questions the plain
 plan cannot:
 
 - **`render/debug?tone=family`** reads the provenance record and draws what the build *recorded* itself
@@ -141,7 +141,7 @@ plan cannot:
 
 ## Reports
 
-`reports/` holds one account per run and `review/` one measured record per board. Both are **dated accounts**:
+`reports/` holds one account per run and `review/` one measured record per map. Both are **dated accounts**:
 each describes the studio and the documents as they were on the day it was written, and several name briefs
 that have since been retired. They are kept as the record of what was found, not as instruction — an
 authoring agent reads the skills and the API.

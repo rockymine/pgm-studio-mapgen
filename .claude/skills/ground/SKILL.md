@@ -12,22 +12,22 @@ from the modifiers and the paint.
 
 - **One terrain shape, or three or four height zones.** A shape earns its place by stating a height a lane climbs,
   the ground a room sits on, or a footprint the symmetry fans.
-- **A hole is drawn, never terraformed**: shapes ring a gap, or a `subtract` cuts one. A wool board is where holes belong.
+- **A hole is drawn, never terraformed**: shapes ring a gap, or a `subtract` cuts one. A wool map is where holes belong.
 - A hole may cross the symmetry seam: it and its image are cut from both halves.
 - **`hole width` takes the shortest row or column of blocks across the hole**, and asks at least 12. A pointed or slanted
   end leaves a row one or two blocks long, so draw a hole with square ends.
 - **Plan the terraform right after the arrangement**, and try two or three stacks before settling one.
 - **Level what a player stands on; leave the flanks to hills.** A Level on every area is a table with bumps.
 - **A hill is measured against the lane it stands in.** Make it walkable (8 rise over 16 is) or keep it off the lane.
-- **A hill at the board's edge may be placed over the void**: centre its mask outside the coast, and only its flank
+- **A hill at the map's edge may be placed over the void**: centre its mask outside the coast, and only its flank
   lands, which reads as a cliff. The mask must still cover some land.
 - No hill on the front line or before a wall, and no house inside a hill.
 - **Give the ground height lines, in broad terraces.** Changes of one block, on large treads, keep a lane runnable. A
   lane may drop at its start and run flat, or drop at the front and rise toward the back.
 - **A flat ground with one modifier pulling on it or pushing into it reads as an accident.** Either the whole lane or
   side has levels, or it stays flat.
-- **How flat depends on the mode.** Wool and conquest boards want flatter ground than destroy boards, with changes of
-  height a sprint takes in. A king of the hill board, and the ground round a monument, may be flat.
+- **How flat depends on the mode.** Wool and conquest maps want flatter ground than destroy maps, with changes of
+  height a sprint takes in. A king of the hill map, and the ground round a monument, may be flat.
 - **Keep hills inside the landscape.** A hill that sticks up out of flat ground looks placed; one at the back of a
   side may be steep, and the front takes a change of one or two blocks.
 - **Where players dig, keep bedrock close.** About 12 blocks down at most in front of a wool room, and about 10 at a
@@ -223,7 +223,7 @@ it can hold lava, or smaller buttes as platforms, which gives two levels of play
 
 ## Layers
 
-- A board is one storey unless decided otherwise, before the paint. A layer keeps one span per column.
+- A map is one storey unless decided otherwise, before the paint. A layer keeps one span per column.
 - `layers[]`, or `addLayers` with `base_y`; `below` puts one under the ground. A placement names its `layer`.
 - Two layers may share one course and no more. Reads past the rasterizer take the top surface.
 - Overlap a ramp and a slab by one column and it arrives.

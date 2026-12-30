@@ -1,6 +1,6 @@
 ---
 name: painting
-description: Paint the ground and faces of a board: themes, slope bands, block sets, nesting, biomes, colours. Load before writing the first theme.
+description: Paint the ground and faces of a map: themes, slope bands, block sets, nesting, biomes, colours. Load before writing the first theme.
 ---
 
 # Painting
@@ -24,14 +24,14 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
   cut edge shows rock straight under the turf.
 - **Two or three themes make a map.** A theme is a place (the moor, the works, the shore), never one per shape.
 - **Steps share one theme** that differs from what they join.
-- **A patch of different ground is a drawn shape with its own theme**, never noise over the whole board.
-- **A landscape board is one theme, a modifier stack and a few patches.**
+- **A patch of different ground is a drawn shape with its own theme**, never noise over the whole map.
+- **A landscape map is one theme, a modifier stack and a few patches.**
 - **A rim belongs on made edges** (a coast, a platform lip, a retaining wall's top), never on terraformed relief.
   A `rim` rule on ground the modifiers shaped draws contour lines; use it on square, flat pieces only.
 - **A checker marks one kind of place**, such as the team decks. Spread over every floor it reads as chance. An abstract floor is
   cut into rectangles, each in square rings from its edge: a border, a line, a field.
 - **One way, one material.** A paved shape under a painted path shows scraps of its paving beside the path.
-- **A tunnel is one rock.** Its floor, walls and ceiling are the board's rock. See `caves`.
+- **A tunnel is one rock.** Its floor, walls and ceiling are the map's rock. See `caves`.
 - **A material used twice gets a name, and a material keeps few stops.**
 - **Name three families first**: ground, built, accent. A building is never in the family of the ground under it.
 - **A veined rock in short form** is a rock material and a vein rule with two masks: `docs/examples/look/veined-rock.json` in pgm-studio.
@@ -129,7 +129,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - `GET /terrain/biomes`: every biome's grass, leaf and water colour.
 - `POST /terrain/material-preview` and `/terrain/theme-preview`, with `?format=png&view=…&scale=…`.
 - `GET /themes`, `GET /styles`: the libraries. `GET /map/{slug}/themes/census`: what painted what.
-- `GET /map/{slug}/render/eye?look=x,z`: the board in real textures. Judge merging blocks here, not on flat renders.
+- `GET /map/{slug}/render/eye?look=x,z`: the map in real textures. Judge merging blocks here, not on flat renders.
 
 A preview draws on grey stone, so it cannot tell what a theme sits next to. A misspelled field
 in a theme is stored and renders flat, and the store's `warnings` name it. In a house style it is dropped silently.

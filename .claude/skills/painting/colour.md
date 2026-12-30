@@ -3,7 +3,7 @@
 ## The biome tints grass, leaves and water
 
 - **Choose the biome before the patterns.** `GET /terrain/biomes` lists hex colours and `sharesTintWith`.
-- A cold board takes a cold biome (`Ice plains`, `Cold taiga`, `Frozen river`, all `#80b497`; `Cold beach` `#83b593`).
+- A cold map takes a cold biome (`Ice plains`, `Cold taiga`, `Frozen river`, all `#80b497`; `Cold beach` `#83b593`).
 - Grass with podzol is harsh on `Plains` and calm on `Mesa` or `Swampland`, where the tint meets it.
 - **Grass may go on sand, badlands or ash under a fitting biome**: `Savanna` (`#bfb755`) beside sand; `Swampland` or
   `Mesa` beside red sand; a cold biome beside snow.

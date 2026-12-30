@@ -1,11 +1,11 @@
 ---
-name: board-faults
+name: map-faults
 description: >-
-  Find out what is wrong with a stored board, from a coordinate to the piece, from a piece to its findings, and through
+  Find out what is wrong with a stored map, from a coordinate to the piece, from a piece to its findings, and through
   the build record. Load when a finding, a refusal or a place that looks wrong needs its cause.
 ---
 
-# What is wrong with a board
+# What is wrong with a map
 
 **Every block has a piece that laid it, and every piece has something stated behind it.** Finding a fault is walking
 that line back: the place, the piece, the build step, the field.
@@ -36,7 +36,7 @@ A piece is written `kind:unit#image`:
 
 - `tools/drive.py --wrong <slug> piece=<id>`, or `piece=<id>` on `GET …/findings`, `/preflight` and `/criteria`. Take the
   id as `column` prints it (`house:kiosk#0`), or the author's own (`kiosk`) for every image.
-- **A rule with nothing to judge on a board has not been passed.** `GET …/criteria` marks it `nothingToJudge` where the map
+- **A rule with nothing to judge on a map has not been passed.** `GET …/criteria` marks it `nothingToJudge` where the map
   holds nothing for it, as snow height without snow, or where the built map is never asked it, as a rule of a stated or composed layout. With `?met=1` a met rule gives the number read and its limit, or `None found` where
   nothing breaks it.
 - **A finding also names the step that brought it in**, as `[stage, step N]` in text and `stage`, `step` as JSON. The
@@ -131,7 +131,7 @@ and a wrong one is answered with all the names.
 | Finding | Read |
 |---|---|
 | `symmetry held` on air | the record, for a piece that one side lacks (a team stating any piece of a kind keeps only its own); `render/debug?tone=mirror&format=text` for the box |
-| `ground off ways`, a box as large as the board | the dead patches of `GET …/coverage` |
+| `ground off ways`, a box as large as the map | the dead patches of `GET …/coverage` |
 | `road ends at place` | `against` in the rule, for the pieces a road may end on, and `column` at the last block of land |
 | `path walked along`, `path level across` | `GET …/path?id=<id>&format=text`, step by step, then the record for modifiers there |
 | `way walked` on the map | `column` at both blocks |
@@ -145,7 +145,7 @@ read, and names the field. A map stored before that check can still hold one, an
 Send the theme to `POST /terrain/theme-preview`, or the biome to `POST /biome-patterns/preview`. Both store nothing and say
 what is wrong. Then replace that part of the map. The previews also try a new theme without storing it.
 
-## Is it the board or the studio?
+## Is it the map or the studio?
 
 **Follow the value through its four places, and the first one that differs has the fault.**
 
