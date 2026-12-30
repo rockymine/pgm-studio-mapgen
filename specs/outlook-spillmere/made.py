@@ -51,6 +51,18 @@ def uneven(x, z, share=0):
     return math.sin(1.9 * x + .8 * z + 1) + math.sin(1.1 * x - 2.3 * z) > share
 
 
+def sill(w=6):
+    """A beam of dark oak on the ground, 2w + 1 long, along the front of a house."""
+    return recipe("object", beam={(x, 0, 0): LYING_X for x in range(-w, w + 1)})
+
+
+def hanging_monument():
+    """Two blocks of obsidian held between two blocks of dark oak, each ringed by slabs that lean toward the obsidian, over a hanging post."""
+    sides = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    return recipe("object", post={(0, 0, 0): (190, 0), (0, 1, 0): WALL}, body={(0, 3, 0): (49, 0), (0, 4, 0): (49, 0)}, holder={(0, 2, 0): (5, 5), (0, 5, 0): (5, 5)},
+                  slabs={(x, 2, z): (126, 13) for x, z in sides} | {(x, 5, z): (126, 5) for x, z in sides})
+
+
 def smoke_over(x, y, z):
     """Smoke that leaves a chimney at a place, widens as it climbs and drifts toward -x and -z."""
     web, pale, grey = (30, 0), (35, 0), (35, 8)
@@ -449,5 +461,5 @@ def wood():
     return recipe("object", log={(x, y, 0): (17, 8) for x in range(4) for y in range(2) if x < 4 - y} | {(x, 0, 1): (17, 8) for x in range(1, 4)})
 
 
-ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3), "wheel": wheel(), "obelisk": obelisk(6), "obelisk-mid": obelisk(4), "obelisk-low": obelisk(2), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
+ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3), "sill": sill(), "hanging-monument": hanging_monument(), "wheel": wheel(), "obelisk": obelisk(6), "obelisk-mid": obelisk(4), "obelisk-low": obelisk(2), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
        "bush-low": bush(1.6, 2), "bush-round": bush(2, 3), "apple": apple_tree(12, 2), "apple-low": apple_tree(11, 5), "willow": grown("willow", 10, 3), "willow-low": grown("willow", 8, 1), "hoard": hoard(), "dragonfly": dragonfly(), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}

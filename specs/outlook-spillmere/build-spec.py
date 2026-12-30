@@ -101,9 +101,13 @@ def oval(x, z, r, deep, turn=0, **rest):
     return {"type": "ellipse", "center_x": x, "center_z": z, "radius": r, "radius_z": deep, "turn": turn, **rest}
 
 
-CAVE = [[-65, 46], [-63, 52, 9], [-60, 57, 5.5], [-54, 59, 5]]
+# Hollows whose middle lies out over the void, so that only their flank pulls the edge of the land down: x, z, both reaches, turn, floor
+DIPS = [(-73, 1, 11, 14, -35, 5), (-80, 26, 11, 13, 0, 5), (-77, 51, 9, 11, 20, 6), (-35, 74, 13, 10, 0, 10), (-13, 28, 9, 12, 0, 6), (-13, 60, 9, 11, 25, 8), (-46, -21, 15, 11, 5, 5), (-20, -17, 11, 9, 20, 6), (-64, -11, 8, 12, -40, 7)]
+CAVE = [[-65, 46], [-63, 52, 9], [-59, 56, 5.5], [-54, 58, 5]]
 modifiers = [
     {"id": "tussocks", "op": "noise", "seed": 5, "sizes": [{"cell": 11, "octaves": 2, "rise": 2}], "mask": {"areas": [oval(-66, 48, 5, 10, 12), oval(-42, 66, 20, 4), oval(-42, -11, 14, 4), oval(-68, 10, 5, 6)]}},
+    *({"id": f"dip-{n}", "op": "crater", "floor": low, "flat": 1.5, "slope": .9, "melt": 3,
+       "mask": {"areas": [oval(x, z, across, along, turn)]}} for n, (x, z, across, along, turn, low) in enumerate(DIPS)),
     # a cave under the back of the bank, from the meadow in the west down to a room beside the cottage
     {"id": "cave-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 4, "mask": {"areas": [{"type": "polyline", "radius": 1.6, "vertices": CAVE[:3], "rough": {"cell": 9, "share": .15, "seed": 6}}]}},
     {"id": "cave-room", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 7, "mask": {"areas": [{"type": "polyline", "radius": 2.6, "vertices": CAVE[2:], "rough": {"cell": 9, "share": .2, "seed": 8}}]}},
@@ -125,9 +129,10 @@ def bands(axis, *rows, ending="hold", **rest):
 
 
 STONE, ANDESITE, GRASS, DIRT, COARSE, GRAVEL, SAND, COBBLE = solid(1), solid(1, 5), solid(2), solid(3), solid(3, 1), solid(13), solid(12), solid(4)
-ROCK = bands("height", (STONE, 4), (ANDESITE, 1), (STONE, 3), (cell(4, 3, DIRT, COARSE), 40))
+ROCK = {"kind": "noise", "seed": 41, "scale": 4, "octaves": 2, "rise": 5, "stops": [ANDESITE, ANDESITE, STONE, STONE, COBBLE, COBBLE]}
 TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-THEMES = {"meadow": theme_rules(ROCK, ROCK, bands("slope", (TURF, 44), (ROCK, 46)), 3)}
+THEMES = {"meadow": theme_rules(ROCK, ROCK, bands("slope", (TURF, 56), (ROCK, 34)), 3)}
+THEMES["meadow"]["paint"].insert(2, {"id": "vein", "material": solid(1, 1), "masks": [{"kind": "voronoi", "seed": 29, "cellSize": 13, "rise": 9, "to": 1}, {"kind": "noise", "seed": 77, "scale": 7, "octaves": 2, "rise": 6, "from": .5}]})   # granite in broken veins
 
 
 def line(radius, *points, **rest):
@@ -155,7 +160,7 @@ WET = {"kind": "blocks", "blocks": ["water"], "side": "around", "within": 2}
 FLOWERS = {"kind": "cell", "seed": 3, "cellSize": 2, "jitter": 1, "palette": [solid(38, 8), solid(37), solid(38, 3), solid(38, 5)]}
 paint = [
     {"id": "bed", "material": cell(7, 3, SAND, GRAVEL, solid(82)), "masks": [{"kind": "blocks", "blocks": ["water"], "side": "above"}]},
-    {"id": "cave-walls", "material": cell(9, 3, STONE, STONE, ANDESITE), "masks": [{"kind": "blocks", "of": "carve", "side": "around"}, {"kind": "height", "to": LEVEL - 2}]},
+    {"id": "cave-walls", "material": ROCK, "masks": [{"kind": "blocks", "of": "carve", "side": "around"}, {"kind": "height", "to": LEVEL - 2}]},
     {"id": "cave-floor", "material": cell(10, 2, GRAVEL, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "of": "carve", "side": "above", "blocks": ["air"]}]},
     {"id": "beach", "material": SAND, "masks": [WET, {"kind": "height", "from": LEVEL - 1, "to": LEVEL}, NOISE(5, .42, 4)]},
     road("east-bank", 1.7, (-44, 53), (-32, 52), (-24, 47), (-24, 34), (-25, 22), (-26, 8), (-22, 1), (-14, 0)), road("west-bank", 1.7, (-44, 53), (-57, 50), (-62, 42), (-60, 34), (-58, 26)),
@@ -191,17 +196,18 @@ STRAY = [(-52, 41), (-51, 42), (-51, 41), (-35, 47)]
 styles = {**made.ALL, "lilies": made.lilies(*((x - POND[0], z - POND[1]) for x, z in HOPS + STRAY))}
 BUILT = [recipe("cottage", -44, 60, "cottage-spawn", **{"for": "spawn-red"}), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("wheel", -31, 35, height={"at": LEVEL + 3}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
 LIFE = [recipe("swan-0", -39, 32, "swan", turn=180, height={"at": LEVEL}), recipe("swan-1", -50, 36, "swan", turn=0, height={"at": LEVEL}), recipe("boat", -35, 40, height={"at": LEVEL}), recipe("jetty", -41, 50, height={"at": LEVEL + 1}), recipe("lilies", *POND, height={"at": LEVEL + 1})]
-THINGS = [recipe("garden", -58, 2, height={"at": LEVEL + 1}), recipe("bench", -35, 50), recipe("wood", -36, 23), recipe("hoard", -55, 59, height={"at": 5}), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
+THINGS = [recipe("garden", -58, 2, height={"at": LEVEL + 1}), recipe("bench", -35, 50), recipe("sill", -44, 55, height={"at": BACK}), recipe("wood", -36, 23), recipe("hoard", -55, 58, height={"at": 5}), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
 TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-45, 22, 180))), *row("apple", ("apple", "apple-low"), ((-55, -5, 90), (-68, 13, 180), (-33, -9)))]
-BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-70, 30), (-32, 62), (-24, -8), (-38, -4), (-49, -6), (-29, 47), (-47, 6), (-70, 22), (-35, 13), (-19, 7), (-58, 40)))
+BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-68, 34), (-32, 62), (-27, -6), (-38, -4), (-49, -6), (-29, 47), (-47, 6), (-69, 19), (-35, 13), (-19, 7), (-58, 40)))
 STONES = [recipe(f"stone-{n}", x, z, style) for n, (style, x, z) in enumerate((("obelisk", -46, 0), ("obelisk-low", -41, 2), ("obelisk", -70, 38), ("obelisk-low", -53, 11), ("obelisk-mid", -38, 18)))]
-props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *STONES, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "rectangle", "min_x": -56, "max_x": -18, "min_z": 24, "max_z": 52}},
+props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *STONES, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "polygon", "vertices": [[-56, 24], [-27, 24], [-27, 34], [-18, 34], [-18, 44], [-27, 44], [-27, 52], [-56, 52]]}},
          {"id": "stand", "kind": "object", "recipe": "stand", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "dragonfly", "for": "goal marker", "paint": "team"}]
 CLOSE = [thing["id"] for thing in (*BUILT, *LIFE, *THINGS, *BUSHES, *STONES) if thing["id"] != "cottage"]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off fluid")]
-placement += [{"id": "piece off door approach", "for": ["jetty", "lilies", "swan-1"], "masks": []},     # the way out of the door goes on over the water
+placement += [{"id": "piece off door approach", "for": ["jetty", "lilies", "swan-1", "sill"], "masks": []},     # the way out of the door goes on over the water
               {"id": "object stands whole", "for": ["bridge", "weir", "jetty"], "masks": []}, # all three reach into the ground they join
-              {"id": "observer floor level", "for": ["observer"], "masks": []}]                # the stand hangs in the air
+              {"id": "observer floor level", "for": ["observer"], "masks": []},                # the stand hangs in the air
+              {"id": "piece keeps clear", "for": ["sill"], "masks": []}]                      # the beam lies level with the floor behind it
 
 
 # ---------------------------------------------------------------- how it is played
@@ -212,7 +218,7 @@ intent = {
     "maxPlayers": 12,
     "spawns": [{"id": "spawn-red", "team": "red", "x": -44, "z": 60, "turn": 180, "protection": [{"points": [[-51, 55], [-36, 55], [-36, 66], [-51, 66]]}],
                 "house": {"wings": [{"corners": [[-50, 56], [-38, 64]]}], "style": None}, "doors": [{"edge": "north"}], "iron": []}],
-    "destroyables": [{"owner": "red", "name": "Monument", "recipe": "pillar-3", "materials": "obsidian", "x": GOAL[0], "z": GOAL[1], "height": {"over": 2}}],
+    "destroyables": [{"owner": "red", "name": "Monument", "recipe": "hanging-monument", "materials": "obsidian", "x": GOAL[0], "z": GOAL[1], "height": {"over": 2}}],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-ACROSS, -ALONG], [ACROSS, -ALONG], [ACROSS, ALONG], [-ACROSS, ALONG]]}]},
     "observer": {"x": 60, "z": 44, "height": {"at": 50}, "turn": 135, "signHolders": [{"x": 55, "z": 46, "turn": 90, "height": {"at": 51}}, {"x": 62, "z": 39, "turn": 180, "height": {"at": 51}}]},  # on the middle line, out over the void
     "meta": {"name": "Spillmere"},

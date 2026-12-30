@@ -25,6 +25,9 @@ cut to both banks and the bridge.
 - Willows and oaks come from the fifteen tree families; the oaks carry apples.
 - Standing stones of three heights take the place of boulders. They are two blocks square on a stepped foot.
 - The roofs are brick stairs with whole blocks in patches. One paint rule mixes brick, granite and jungle planks into them. The ridge takes the same mix, and its cap of slabs is missing in places.
+- The monument is two blocks of obsidian between two blocks of dark oak ringed by slabs. A cobblestone wall and a jungle fence hang under it.
+- Nine hollows have their middle out over the void, so only their flank pulls the edge of the land down.
+- The turf is three blocks deep and follows the surface. Under it lies stone with andesite, cobblestone and broken veins of granite.
 - A dragonfly with a body in the team's colour hangs over each monument in place of the block of wool.
 - Frog, flower and leaf are drawn along the diagonal from round bodies, so they face both banks at once.
 - The apples are heads on the outer leaves.
@@ -38,12 +41,18 @@ cut to both banks and the bridge.
 - The water of the weir hung one block off the edge. It now runs over a stone sill and falls from it.
 - The mill wheel belonged to the house, and a house loses its blocks in water. It is an object of its own now, over a pit in the bed.
 - The boat lay level with the water, and the houses had no floor.
+- Soil reached down to one fixed height, whatever the ground above did.
+- The cave broke through the coast in the south west, and its room now lies further inland.
+- A hollow beside the weir filled with water, since the outline of the pond reached over it.
 - The garden lay half in the slope behind the pond.
 
 ## Rules lifted or left
 
 - `piece off door approach` is lifted for the jetty, the lily pads and one swan: the way out of the door goes on over the water.
 - `object stands whole` is lifted for the bridge, the weir and the jetty, which reach into the ground they join.
+- `piece keeps clear` and `piece off door approach` are lifted for the beam before the cottage, which lies level with its floor.
+- `monument not too large` still complains: with its trim the monument is 6 high, and 2 of those blocks count.
+- `path level across` still complains on the west path beside the way into the cave.
 - `observer floor level` is lifted, since the stand hangs in the air.
 - `path walked along` and `road keeps its width` still complain at the weir, where the road crosses on stones.
 - `spawn from crossing` finds 53 blocks where it asks for 55. The build zone now reaches the coast beside the bridge.

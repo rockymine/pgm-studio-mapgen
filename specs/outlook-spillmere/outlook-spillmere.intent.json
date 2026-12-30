@@ -75,7 +75,7 @@
   {
    "owner": "red",
    "name": "Monument",
-   "recipe": "pillar-3",
+   "recipe": "hanging-monument",
    "materials": "obsidian",
    "x": -58,
    "z": 23,
