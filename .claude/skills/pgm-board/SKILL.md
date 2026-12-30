@@ -117,8 +117,8 @@ that says `under` and a piece has that piece hanging over it.
 `GET /map/{slug}/state` answers what a map holds and which moves are open, and
 `POST /map/{slug}/changes/{number}/restore` puts an earlier change back.
 
-A world that is not a stored map (a community map, a hand-finished world) is read with `tools/anvil.py`, `probe.py`,
-`trees.py`, `lift.py` and `world-diff.py`.
+A world that is not a stored map (a community map, a hand-finished world) is read with `tools/anvil.py`, `lift.py`
+and `world-diff.py`.
 
 ## Three moments to stop
 

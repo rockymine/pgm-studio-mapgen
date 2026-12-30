@@ -5,7 +5,7 @@ was driven lives in `maps/`; what is here was built by hand and is read by tools
 
 | World | What it is | Read by |
 |---|---|---|
-| `tree-showcase` | 95 author-built trees, one per 19 × 19 platform, in 20 bands along z | `pgm-studio/tools/seed-trees.cs`, which cuts it into the studio's seed folder; `tools/trees.py catalogue\|match\|verify` |
+| `tree-showcase` | 95 author-built trees, one per 19 × 19 platform, in 20 bands along z | `pgm-studio/tools/seed-trees.cs`, which cuts it into the studio's seed folder |
 
 **A tree here is the only thing a copied tree may be cut from.** Copied means cut out of a world, so a
 body assembled by hand and filed as one is a recipe claiming a provenance it does not have.

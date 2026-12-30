@@ -1,25 +1,15 @@
-"""Solids: the repository's own `tools/sculpt/solid.py`, and what a freeform board needs on top of it.
+"""Solids: `solid_kit.py` beside this file, and what a freeform board needs on top of it.
 
     from pgmvox.volume import solid as S
     vase = S.revolve([(3, 0), (4, 3), (2, 6), (3, 9)], 0.5, 0.5, 40)
     S.fill(w, S.shell(vase) - S.box(-1, 1, 40, 41, -5, 5), (B.QUARTZ, 0))
     S.fill(w, S.image(vase, Symmetry("half")), (B.QUARTZ, 0))
 
-**There is one solid module in this repository, and this is not a second.** A solid there is a membership test
-over block centres and the box it can occupy, with unions, differences, shells, turns and two dozen primitives
-(boxes, ellipsoids, cylinders, frustums, tori, beams, prisms, revolves, extrusions, tubes, sheets). This module
-loads that file and re-exports all of it, so a fix there reaches every board here.
-
-What it adds is the freeform side: `fill` writes a solid into a `World` with a block or a paint function, and
-`image` carries a solid through a plan `Symmetry`, so a sculpture is drawn once and its other half follows.
+A solid is a membership test over block centres and the box it can occupy. This module re-exports all of
+`solid_kit`, and adds `fill`, which writes a solid into a `World`, and `image`, which carries one through a plan
+`Symmetry`.
 """
-import importlib.util
-import os
-
-_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "tools", "sculpt", "solid.py")
-_spec = importlib.util.spec_from_file_location("pgmvox._sculpt_solid", _PATH)
-_mod = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_mod)
+from . import solid_kit as _mod
 
 Solid = _mod.Solid
 for _name in dir(_mod):
