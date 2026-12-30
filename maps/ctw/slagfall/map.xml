@@ -128,10 +128,10 @@
         <point id="red-wool-spawn">-32.5,38,101.5</point>
         <point id="light_blue-wool-spawn">-81.5,38,-49.5</point>
         <point id="observer-spawn">62,56,0</point>
-        <block id="light_blue-red-monument">31,44,92</block>
-        <block id="blue-red-monument">21,44,92</block>
-        <block id="orange-blue-monument">-32,44,-93</block>
-        <block id="red-blue-monument">-22,44,-93</block>
+        <block id="light_blue-red-monument">29,44,85</block>
+        <block id="blue-red-monument">23,44,85</block>
+        <block id="orange-blue-monument">-30,44,-86</block>
+        <block id="red-blue-monument">-24,44,-86</block>
         <rectangle id="blue-spawn" min="-38,-95" max="-13,-81"/>
         <rectangle id="red-spawn" min="13,81" max="38,95"/>
         <rectangle id="light_blue-wool" min="-87,-56" max="-74,-43"/>
@@ -151,8 +151,8 @@
             <region id="blues-woolrooms"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="13,83" max="16,86"/>
-            <rectangle id="iron-cube-1" min="-16,-86" max="-13,-83"/>
+            <rectangle id="iron-cube-0" min="14,84" max="17,87"/>
+            <rectangle id="iron-cube-1" min="-17,-87" max="-14,-84"/>
         </union>
         <negative id="not-build-area">
             <rectangle id="build-area-1" min="-28,-17" max="28,17"/>
@@ -170,13 +170,13 @@
         <below id="kill-height" y="20"/>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
+        <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
         <apply enter="not-red" region="reds-woolrooms" message="You may not enter your own wool room!"/>
         <apply block="reds-woolrooms-filter" region="reds-woolrooms" message="You may not edit the wool room!"/>
         <apply use="deny(all(red-team,chest-filter))" region="reds-woolrooms"/>
         <apply enter="not-blue" region="blues-woolrooms" message="You may not enter your own wool room!"/>
         <apply block="blues-woolrooms-filter" region="blues-woolrooms" message="You may not edit the wool room!"/>
         <apply use="deny(all(blue-team,chest-filter))" region="blues-woolrooms"/>
-        <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
         <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
     </regions>
     <spawners>
