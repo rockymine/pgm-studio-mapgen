@@ -89,7 +89,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 {"kind": "object", "id": "mat", "recipe": "mat-blocks", "for": "spawn point"}
 ```
 
-**An object states `for`: `goal marker`, `spawn point` or `observer`.** Its recipe is laid where the standard piece stands, on every
+**An object states `for`: `"goal marker"`, `"spawn point"` or `"observer"`.** Its recipe is laid where the standard piece stands, on every
 team's copy, and it states no `x`, `z`, `height`, `turn` or `mirrors`. One piece stands for each word.
 `GET /api/library/standard-pieces` answers the standard forms to copy, with their paint.
 
@@ -97,7 +97,7 @@ team's copy, and it states no `x`, `z`, `height`, `turn` or `mirrors`. One piece
 - **Colour comes from the piece's `paint`,** a key of `paints`, with a `teamTint` material. Its rules state `masks`, never `of` or `depth`.
 - **A spawn recipe's courses above 0 lay only into air,** so walls and chests that stand there stay.
 - **An observer floor keeps the signs.** Stone lies only under a sign holder the recipe leaves bare, and a block under a holder is lost,
-  which `observer block under a sign` names.
+  which the build complains of.
 
 ## An object as the room's house
 
