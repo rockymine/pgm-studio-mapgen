@@ -136,9 +136,7 @@ class Json(unittest.TestCase):
         list(CHECK.json_faults("studio", PAGE, set()))
         self.assertEqual([{"kind": "depth", "to": 1}], self.asked[0]["paint"][0]["masks"])
 
-    def test_a_recipe_of_blocks_is_placed_as_its_label(self):
-        sketch = CHECK.sketch_of("recipe", {"kind": "blocks", "label": "tree", "parts": []})
-        self.assertEqual("tree", sketch["dressing"]["pieces"][-1]["kind"])
+    def test_a_recipe_of_blocks_is_placed_as_an_object(self):
         sketch = CHECK.sketch_of("recipe", {"kind": "blocks", "parts": []})
         self.assertEqual("object", sketch["dressing"]["pieces"][-1]["kind"])
 

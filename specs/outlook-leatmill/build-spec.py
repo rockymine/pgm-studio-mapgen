@@ -160,7 +160,7 @@ paint += [
 # ---------------------------------------------------------------- the hills
 
 modifiers = [
-    {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 20, "octaves": 2, "rise": 2}], "mask": {"areas": [{"type": "board"}]}},
+    {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 20, "octaves": 2, "rise": 2}], "mask": {"areas": [{"type": "map"}]}},
     {"id": "back", "op": "mound", "rise": 13, "mask": {"areas": [
         {"type": "ellipse", "center_x": -6, "center_z": -110, "radius": 36, "radius_z": 17}]}},
     {"id": "east-hill", "op": "mound", "rise": 8, "mask": {"areas": [round_of((52, -52), 17)]}},

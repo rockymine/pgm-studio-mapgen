@@ -4,7 +4,7 @@ landform modifiers, a lofted shape, a mesa standing out of the stack, a deck ove
 
 Each half is a red-rock plateau. The spawn stands on a mesa at the back, a ridge runs behind it, a spire marks the
 west corner, a scarp lifts the east flank, a canyon cuts across the west half with a plank deck over it, a river
-runs from the back to the board's edge and falls into the void, and a road is graded from the spawn down to the
+runs from the back to the map's edge and falls into the void, and a road is graded from the spawn down to the
 core's plateau. At the front a gallery under a roof gives a covered way across, the land raised over it and each mouth a block's step up onto flat ground.
 
     PGM_STUDIO_API=http://localhost:<port>/api tools/drive.py specs/tour-scarp "Tour Scarp" --override
@@ -31,8 +31,8 @@ def line(points, width):
     return {"type": "polyline", "vertices": [list(p) for p in points], "radius": width / 2}
 
 
-def board():
-    return {"type": "board"}
+def whole_map():
+    return {"type": "map"}
 
 
 def polygon(points):
@@ -102,7 +102,7 @@ def terraform():
         {"id": "centre-dip", "op": "crater", "floor": TOP - 2, "flat": 1, "slope": 0.6, "melt": 2,
          "mask": {"mirror": False, "areas": [ellipse((0, -12), 6, 2)], "leaves": ["gallery"]}},
         {"id": "scrub-roll", "op": "noise", "seed": 24,
-         "mask": {**mirrored, "areas": [board()], "leaves": ["spawn-mesa", "core-shelf"]},
+         "mask": {**mirrored, "areas": [whole_map()], "leaves": ["spawn-mesa", "core-shelf"]},
          "sizes": [{"cell": 14, "octaves": 2, "rise": 1.5}]},
         # the land raised round and over the gallery, so that no side of its bedrock shows
         {"id": "gallery-hill", "op": "level", "top": TOP + 12, "inner": 1.1, "outer": 1.9,

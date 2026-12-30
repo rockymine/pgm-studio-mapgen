@@ -14,10 +14,10 @@ An outline is a drawn area on the ground. Shapes, paint rules, modifier areas an
 | `ellipse` | `center_x`, `center_z`, `radius`, `radius_z`, `turn` | `radius_z` is optional; the default is `radius` |
 | `polygon` | `vertices`, `controls` | three or more points; `controls` curves an edge |
 | `polyline` | `vertices`, `radius`, `ends` | two or more points; `radius` is the reach to each side; `ends` is `square` (default), `round` or `tapered` |
-| `board` | none | all ground; a modifier area only |
-| `point` | `vertices` | one spot; the first vertex |
+| `map` | none | all ground; a modifier area only |
+| `point` | `vertices` | one spot, the first vertex; a place only |
 
-A paint rule accepts `rectangle`, `ellipse`, `polygon` and `polyline`. A modifier area also accepts `board`. A paint rule can state `{"of": id}` in place of a drawn outline, with the id of a modifier or a place.
+A paint rule accepts `rectangle`, `ellipse`, `polygon` and `polyline`. A modifier area also accepts `map`. A paint rule can state `{"of": id}` in place of a drawn outline, with the id of a modifier or a place.
 
 `rough` makes an edge irregular. `cell` is the width of the widest bump in blocks, `share` is how far the edge moves, from 0 to 0.5, and `seed` selects the variant (default 0).
 
