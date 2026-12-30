@@ -47,4 +47,3 @@ round floor over the crossing, with a head on a pillar for PGM Studio and one fo
 - Lane 1 is 12 blocks long where 20 to 60 is asked. It was 13 before this round.
 - Four single build-zone blocks are reached only by placing one.
 - A dead patch of 43 blocks lies behind each spawn.
-- The heads draw as a default head in the studio's pictures. Their textures need a look in the game.
