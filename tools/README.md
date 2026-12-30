@@ -324,6 +324,13 @@ Each reads a million-block world in seconds and holds it in memory as a dict; a 
 about a minute. They take a world's `region/` directory, which is what `maps/<mode>/<name>/` and a spec's
 `--out` hold.
 
+## `tree_families.py` and `tree_parts.py` — trees grown from rules
+
+`tree_families.py` holds fifteen families, `family(name, h, seed)`, each a recipe of kind `blocks` with the parts `foot`,
+`trunk` and `crown`. `tree_parts.py` holds what they are built from: the `Tree`, trunk, branches, leaf tufts, feet and
+half blocks, for a kind of your own. The skill `trees` says when to use which. `python3 tools/tree-families-test.py`
+holds every family at its sizes to one standing piece.
+
 ## `sculpt/` and `render/` — structures built out of the layer system
 
 `sculpt/` writes sketch documents that hold pieces which are not terrain, and `render/` takes their picture.

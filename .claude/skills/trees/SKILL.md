@@ -1,6 +1,6 @@
 ---
 name: trees
-description: Choose, place and space trees, copied from the library or built from a form. Load before planting.
+description: Choose, place and space trees, from the library, the studio, the fifteen families or a kind of your own. Load before planting.
 ---
 
 # Trees
@@ -17,11 +17,53 @@ description: Choose, place and space trees, copied from the library or built fro
 - A group of close trees reads as one wood.
 - **One large tree alone is a landmark.** It is the one tree that may stand at the front line, and it may be raised a bit.
 
+## Four sources
+
+| Source | What it is | How a map states it |
+| --- | --- | --- |
+| Hand-built trees | Trees people built block by block and chose for the library. | `GET /tree-styles`, rows with `form` `copied`; a recipe of kind `blocks` |
+| The studio's trees | Plain grown trees with a few parameters. The library's `template` rows are its species. | A recipe of kind `tree`; a `tree` piece states `x`, `z`, `turn`, `height`, `recipe`. A recipe stating a `body` is refused. |
+| The fifteen families | `tools/tree_families.py`. Close to the hand-built trees from a distance, and usable as they are. | `family(name, h, seed)` answers a recipe of kind `blocks` |
+| A kind of your own | A function on the parts in `tools/tree_parts.py`, or a list of blocks, where a map wants a tree no source has. | A recipe of kind `blocks` |
+
+**The hand-built trees and the families may stand on one board.** The studio's grown trees beside either are told apart at
+once. A plant you build yourself, such as bamboo, may stand with any of them.
+
+A `build-spec.py` with `tools/` on its path states a family tree like this:
+
+```python
+from tree_families import family
+
+recipes["oak-a"] = family("oak", 14, seed=1)
+pieces.append({"id": "t1", "kind": "tree", "recipe": "oak-a", "x": 20, "z": -8, "turn": 0})
+```
+
+`h` is about the height in blocks and every seed is another tree, so two trees of one kind take two seeds. The sizes below are
+`SIZES`, four tried sizes of each family. The reach is how far a tree of the smallest and the largest size stretches from its
+foot at seed 1, in blocks.
+
+| Family | Sizes | Reach |
+| --- | --- | --- |
+| oak | 9, 12, 16, 22 | 6 to 14 |
+| birch | 9, 12, 15, 18 | 3 to 5 |
+| spruce | 11, 16, 21, 28 | 3 to 7 |
+| dark oak | 9, 12, 15, 19 | 5 to 12 |
+| acacia | 8, 9, 11, 12 | 6 to 11 |
+| willow | 8, 11, 14, 17 | 5 to 9 |
+| jungle | 12, 15, 19, 26 | 5 to 10 |
+| sequoia | 26, 31, 38, 46 | 10 to 13 |
+| pine | 14, 18, 22, 27 | 6 to 9 |
+| olive | 7, 8, 10, 12 | 5 to 8 |
+| baobab | 16, 20, 25, 30 | 9 to 14 |
+| palm | 9, 12, 15, 19 | 6 to 10 |
+| cypress | 12, 16, 20, 25 | 2 to 4 |
+| cherry | 8, 11, 13, 16 | 5 to 10 |
+| dead tree | 8, 11, 14, 18 | 3 to 7 |
+
+The docstring of `tools/tree_parts.py` shows a kind of your own. Copy a family's function to change one.
+
 ## State it
 
-- **A board takes one family of trees: copied or generated, never both.** Side by side they are told apart at once.
-  A plant you build yourself, such as bamboo, may stand with either.
-- **You may also build a tree of your own**, as a list of blocks, where the map wants one no library has.
 - **The trunk and boughs of a standing tree are full bark**, which shows no rings at any end: `17:12` oak, `17:13` spruce, `17:14` birch,
   `17:15` jungle, `162:12` acacia, `162:13` dark oak. Rings belong to a tree that was felled, at its cut.
 - **Its leaves take the data value that never decays**: `18:4` oak, `18:5` spruce, `18:6` birch, `18:7` jungle, `161:4` acacia,
@@ -29,12 +71,9 @@ description: Choose, place and space trees, copied from the library or built fro
 - **One paint rule thins every crown**, and no tree recipe is changed for it. Its material is air (`id` 0), and the example
   `paint-on-pieces` holds its `masks`: the crown of `tree`, the six kinds of leaves, air `around` within 1, and a `cell`
   noise for the share.
-- A copied tree is a recipe of kind `blocks`, with the parts `foot`, `trunk` and `crown`, or one pulled from the
-  library (`GET /tree-styles`, `form` `copied`). A piece of kind `tree` places it.
+- A tree built of blocks is a recipe of kind `blocks` with the parts `foot`, `trunk` and `crown`, placed by a piece of kind `tree`.
 - **A giant mushroom is such a tree**, its stem the `trunk` and its cap the `crown`. Placed as an `object` it may stand deep in rock
   with no finding, since `tree keeps its trunk` and `tree keeps its crown` read trees alone.
-- A generated tree is a `tree` piece (`x`, `z`, `turn`, `height`, `recipe`) with a recipe of kind `tree`.
-  The library's `template` rows are its species. A tree recipe stating a `body` is refused.
 - Birch and spruce leaves do not take the biome's colour: `colour.md` of `painting` lists which leaves do, with a script
   that changes them in a copied tree.
 - A tree's name says its species, not its log: a pine may be built of dark oak under spruce leaves.
