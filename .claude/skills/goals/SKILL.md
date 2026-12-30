@@ -27,8 +27,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - A wool, monument, core or control point states `markerHeight` the same way. Unstated, its marker hangs over the build ceiling.
 - A goal stated `at` lays no plate and no chest, and its height is not checked.
 - **A monument and a core name a `recipe`** of blocks, from `dressing.recipes` of the layout or the studio's library,
-  which `GET /objectives/vocabulary` lists. `style`, `size`, `core`, `lava`, `lavaHeight` and `openTop` are no longer
-  stated.
+  which `GET /objectives/vocabulary` lists.
 - **A monument counts the blocks `materials` names**, any block of the recipe; unstated, the block it holds most of.
   Every other block is trim. It may be any shape, but longer than 4 on a side only as a seal.
 - **A core's recipe is its casing and its lava.** It needs lava and obsidian, with the lava closed on the sides and the
