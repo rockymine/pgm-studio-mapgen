@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
+from tree_families import family  # noqa: E402
 from paint_rules import theme_rules  # noqa: E402
 
 LEVEL, FRONT, MIDDLE = 20, 17, 15                                                         # top courses
@@ -22,10 +23,11 @@ BED, LAKE, SHELF, LEDGE, RIM = 5, 8, 11, 22, 34                                 
 PEAK, BORE = (-18, 64), (31, 66)                                                          # the two monuments
 WELL, BORE_DECK = 13, 21                                                                  # the lava under the rig, and its deck
 SPOUTS = ((-43, 31, 5), (21, 39, 4))                                        # small craters: a place and the reach of their lava
-SPAWN = (4, 108)
-YARD = 21                                                                                 # the top of the plant's plate, one over the land
-PLATE = [(-14, 96), (14, 96), (14, 85), (55, 85), (55, 114), (14, 114), (14, 117), (-14, 117)]
-WATCH = (-32, 107)                                                                        # the middle of the observatory's terrace
+SPAWN = (4, 114)
+YARD = 25                                                                                 # the top of the plant's terrace, five over the land
+TERRACE = ((-47, 106, -14, 122), (-14, 102, 14, 124), (14, 91, 56, 124))                  # its three parts: observatory, spawn, plant; x0, z0, x1, z1
+PLATE = [(-47, 106), (-14, 106), (-14, 102), (14, 102), (14, 91), (56, 91), (56, 124), (-14, 124), (-14, 122), (-47, 122)]
+FLIGHTS = ((0, 8, 102), (17, 21, 91))                                                     # the stairs down from it: first and last column, and the terrace's edge
 GATES = (math.radians(74), math.radians(-52))                                             # where the wall is cut: toward the spawn, toward the front
 CEILING = 46
 
@@ -70,13 +72,13 @@ def flat_ground(x, z):
 def off_plate(x, z):
     """How far a place lies outside the made ground of the plant."""
     out = lambda x0, z0, x1, z1: math.hypot(max(x0 - x, 0, x - x1), max(z0 - z, 0, z - z1))
-    return min(out(-14, 96, 14, 117), out(14, 85, 55, 114), max(0, math.dist((x, z), WATCH) - 11))
+    return min(out(*part) for part in TERRACE)
 
 
 def ground(x, z):
     """The land, easing down to the plate where the mountain comes near it."""
     high = wild(x, z)
-    return LEVEL + (high - LEVEL) * max(0., min(1., (off_plate(x, z) - 1.5) / 10))
+    return LEVEL + (high - LEVEL) * max(0., min(1., (off_plate(x, z) - 3) / 12))
 
 
 def wild(x, z):
@@ -92,7 +94,7 @@ def wild(x, z):
     return bore(away, base) if away < 17 else base
 
 
-COAST = [(-40, 19), (-22, 22), (-4, 19), (14, 22), (32, 19), (46, 25), (54, 38), (53, 54), (58, 70), (59, 86), (60, 104), (55, 118), (26, 120), (6, 123), (-16, 121), (-34, 120), (-50, 109), (-59, 90), (-63, 70),
+COAST = [(-40, 19), (-22, 22), (-4, 19), (14, 22), (32, 19), (46, 25), (54, 38), (53, 54), (58, 70), (60, 86), (58, 104), (53, 120), (26, 121), (6, 121), (-16, 120), (-34, 119), (-50, 113), (-59, 94), (-63, 70),
          (-62, 52), (-55, 38), (-54, 26)]
 ISLE = [(-20, -5), (-12, -9), (2, -9), (14, -9), (22, -3), (20, 5), (12, 9), (-2, 9), (-14, 9), (-22, 3)]
 
@@ -157,12 +159,12 @@ shapes = [{"id": "land", "type": "polygon", "operation": "add", "floor": 0, "the
 
 
 def level(name, height, theme, **outline):
-    return {"id": name, "operation": "add", "height_mode": "level", "skirt": 0, "floor": 0, "height": height + 1, "theme": theme, **outline}
+    return {"id": name, "operation": "add", "relief_scope": "hold", "floor": 0, "height": height + 1, "theme": theme, **outline}
 
 
-shapes += [level("plate", YARD, "plate", type="polygon", vertices=[list(at) for at in PLATE]),
-           level("terrace", YARD, "plate", type="ellipse", center_x=WATCH[0] + .5, center_z=WATCH[1] + .5, radius=12, radius_z=8.5)]
-layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}]}
+works = [level("plate", YARD, "plate", type="polygon", vertices=[list(at) for at in PLATE])]
+layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}},
+    {"id": "works", "name": "Works", "base_y": 0, "layout": {"shapes": works, "groups": [{"id": "works", "name": "Works", "mirrors": True, "shapeIds": ["plate"]}]}}]}
 
 
 def oval(x, z, r, deep=None, turn=0, **rest):
@@ -206,7 +208,8 @@ CRUST = cell(32, 4, SOOT, SOOT, COAL)
 # the mountain cut open, from below: black rock, then flows and ash turn about, red where the air got at them
 STRATA = bands("height", (cell(6, 4, SOOT, COAL), 7), (RUST, 1), (SOOT, 3), (UMBER, 2), (COPPER, 1), (SOOT, 2), (UMBER, 2), (RUST, 2), (SOOT, 2), (COPPER, 2), (UMBER, 3), (RUST, 3), (COPPER, 2), (RUST, 40))
 THEMES = {"ash": theme_rules(STRATA, STRATA, bands("slope", (DUST, 40), (CRUST, 56), (STRATA, 40)), 2),
-          "plate": theme_rules(STRATA, solid(98), solid(43), 1)}
+          "plate": {"paint": [{"id": "fill", "material": STRATA}, {"id": "wall", "material": solid(98), "masks": [{"kind": "height", "from": 14}, {"kind": "blocks", "blocks": ["air"], "side": "beside"}]},
+                              {"id": "surface", "material": solid(43), "masks": [{"kind": "depth", "to": 1}]}]}}
 
 AIR = {"kind": "blocks", "blocks": ["air"]}
 NOISE = lambda scale, start, seed=0: {"kind": "noise", "seed": seed, "scale": scale, "from": start}
@@ -241,9 +244,9 @@ paint = [
     *[{"id": f"spout-{n}", "material": cell(8, 3, RUST, UMBER), "outline": oval(a, b, r + 3.4)} for n, (a, b, r) in enumerate(SPOUTS)],
     *flow("flow-west", 3.4, (-44, 60), (-52, 56), (-62, 53)), *flow("flow-front", 3.2, (-26, 38), (-29, 30), (-27, 19)), *flow("flow-back", 3, (-44, 84), (-52, 94), (-57, 104)),
     {"id": "kerb", "material": STEEL, "masks": [{"kind": "blocks", "of": "plate"}, {"kind": "depth", "to": 1}, {"kind": "blocks", "of": "plate", "side": "across", "within": 1, "not": True}]},
-    lane("lane-front", 11, 92, 14, 114), lane("lane-north", 15, 86, 23, 93), lane("lane-hall", -13, 97, 14, 100), lane("lane-back", 15, 112, 54, 113),
-    road("up", 1.8, (2, 96), (0, 92), (-6, 91), (-13, 86), (-18, 82)), road("east", 1.8, (19, 85), (17, 76), (18, 66)), road("front-peak", 1.8, (-6, 49), (2, 34), (4, 22)),
-    road("front-bore", 1.8, (43, 66), (47, 60), (45, 52), (34, 40), (34, 21)), road("link", 1.6, (4, 28), (14, 28), (34, 28)), road("works", 1.6, (-14, 106), (-21, 107)),
+    lane("lane-front", 11, 98, 14, 123), lane("lane-north", 15, 92, 23, 99), lane("lane-hall", -13, 103, 14, 106), lane("lane-back", 15, 119, 55, 121), lane("lane-watch", -20, 112, -14, 114),
+    road("up", 1.8, (4, 92), (-4, 89), (-13, 86), (-18, 82)), road("east", 1.8, (19, 81), (18, 74), (19, 67)), road("cross", 1.8, (6, 91), (14, 84), (19, 79)), road("front-peak", 1.8, (-6, 49), (2, 34), (4, 22)),
+    road("front-bore", 1.8, (43, 66), (47, 60), (45, 52), (34, 40), (34, 21)), road("link", 1.6, (4, 28), (14, 28), (34, 28)),
     *[{"id": f"{name}-floor", "material": cell(9, 3, SOOT, ASH), "masks": [{"kind": "blocks", "blocks": ["air"], "of": name, "side": "above"}]} for name in ("tube", "gut", "hall", "pool", "back-tube")],
     *[{"id": f"{name}-walls", "material": STRATA, "masks": [{"kind": "blocks", "of": name, "side": "beside"}]} for name in ("tube", "gut", "hall", "pool", "back-tube")],
     {"id": "ribs", "material": solid(159, 15), "masks": [AIR, {"kind": "blocks", "of": "hall"}, {"kind": "blocks", "of": "ground", "side": "above"}, {"kind": "cell", "seed": 11, "cellSize": 1, "jitter": 0, "rise": 1, "to": .09}]},
@@ -251,7 +254,6 @@ paint = [
     {"id": "cave-lava", "material": solid(11), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "pool", "side": "above"}, {"kind": "height", "to": 7}]},
     {"id": "hot-edge", "material": cell(12, 2, EMBER, RUST, SOOT), "masks": [{"kind": "blocks", "blocks": ["lava"], "side": "around", "within": 1.5}]},
     *[{"id": f"sulphur-{n}", "material": SULPHUR, "outline": oval(x, z, r, r * .7, 30 * n), "masks": [FLAT, NOISE(3, .3, n)]} for n, (x, z, r) in enumerate(((-50, 78, 5), (51, 60, 5), (10, 48, 5), (-46, 45, 4)))],
-    {"id": "cloth-hall", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": "control", "parts": ["cloth"]}]},
     {"id": "scrub", "material": solid(32), "outline": {"type": "rectangle", "min_x": -62, "max_x": 62, "min_z": 18, "max_z": 122},
      "masks": [AIR, {"kind": "blocks", "blocks": ["gravel"], "side": "around", "within": 2}, {"kind": "cell", "to": .03}]},
 ]
@@ -271,19 +273,52 @@ def lava(name, level, outline):
     return {"kind": "fluid", "id": name, "shape": "basin", "level": level, "fluid": "lava", "outline": outline}
 
 
-made.ALL |= {"main-west": made.main_west(lambda x, z: round(ground(x, z))), "main-east": made.main_east(lambda x, z: round(ground(x, z))), "links": made.links()}
+foot = lambda x, z: round(ground(x, z))
+cells = {(x, z) for x0, z0, x1, z1 in TERRACE for x in range(x0, x1) for z in range(z0, z1)}
+made.ALL |= {"main-west": made.main_west(foot), "main-east": made.main_east(foot), "links": made.links(), "flight-hall": made.flight(*FLIGHTS[0], LEVEL, YARD), "flight-rig": made.flight(*FLIGHTS[1], LEVEL, YARD),
+             "bastion": made.bastion(cells, FLIGHTS, YARD, lambda x, z: foot(x, z) + 1 if inside(x, z) else 10)}
 WELLS = [recipe("platform", *PEAK, height={"at": LEDGE}), recipe("rig", *BORE, height={"at": BORE_DECK})]
-MAINS = [recipe("main-west", 0, 0, height={"at": 1}), recipe("main-east", 0, 0, height={"at": 1}), recipe("links", 0, 0, height={"at": YARD + 1})]
-PLANT = [recipe("control", *SPAWN, "control-hall", **{"for": "spawn-red"}), recipe("turbines", 32, 103, "turbine-hall"), *row("drum", "separator", ((28, 89), (36, 89))), *row("tower", "tower", ((48, 97), (48, 108))),
-         *row("transformer", "transformer", ((17, 97), (17, 102), (17, 107))), recipe("gantry", 19, 103), recipe("crane", -8, 102), recipe("dish", -37, 107), recipe("dome", -26, 107, "observatory"),
-         recipe("crawler-0", -10, 111, "crawler"), recipe("crawler-1", 19, 78, "crawler"), recipe("cores", 40, 74, turn=90)]
-WILD = []
+MAINS = [*[recipe(name, 0, 0, height={"at": 1}) for name in ("flight-hall", "flight-rig", "bastion", "main-west", "main-east")], recipe("links", 0, 6, height={"at": YARD + 1})]
+PLANT = [recipe("control", *SPAWN, "control-hall", **{"for": "spawn-red"}), recipe("turbines", 32, 109, "turbine-hall"), *row("drum", "separator", ((28, 95), (36, 95))), *row("tower", "tower", ((48, 103), (48, 114))),
+         *row("transformer", "transformer", ((17, 104), (17, 111))), recipe("gantry", 15, 109), recipe("crane", -9, 109), recipe("dish", -39, 114), recipe("dome", -26, 114, "observatory"),
+         recipe("crawler-0", -10, 118, "crawler"), recipe("crawler-1", 49, 94, "crawler", turn=90), recipe("cores", 39, 92)]
+
+
+def scatter():
+    """The burnt wood, the vents and the basalt: each on ground level over its whole foot, clear of the plant, the roads, the craters and the coast."""
+    ways = [[(at[0], at[1]) for at in rule["outline"]["vertices"]] for rule in paint if rule.get("label") == "path"]
+    def to_way(x, z):
+        best = 99
+        for points in ways:
+            for (ax, az), (bx, bz) in zip(points, points[1:]):
+                t = max(0, min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / max(1, (bx - ax) ** 2 + (bz - az) ** 2)))
+                best = min(best, math.dist((x, z), (ax + t * (bx - ax), az + t * (bz - az))))
+        return best
+    spots, rows = [], []
+    for n, (x, z) in enumerate(sorted(((x, z) for x in range(-58, 60, 2) for z in range(20, 120, 2)), key=lambda at: (at[0] * 7919 + at[1] * 104729) % 9973)):
+        style, foot, apart = SCENE[len(rows) % len(SCENE)]
+        around = [(x + a, z + b) for a in range(-foot, foot + 1) for b in range(-foot, foot + 1)]
+        if not all(inside(x + a, z + b) for a in (-foot - 2, foot + 2) for b in (-foot - 2, foot + 2)) or off_plate(x, z) < foot + 3 or to_way(x, z) < foot + 5:
+            continue
+        if min(math.dist((x, z), PEAK) - 24, math.dist((x, z), BORE) - 18, *(math.dist((x, z), at[:2]) - at[2] - 6 for at in SPOUTS)) < foot:
+            continue
+        if len({round(ground(*at)) for at in around}) > 1 or any(math.dist((x, z), at) < apart for at in spots):
+            continue
+        spots.append((x, z))
+        rows.append(recipe(f"{style}-{len(rows)}", x, z, style, turn=90 * (n % 4)))
+    return rows
+
+
+made.ALL |= {f"burnt-{n}": made.burnt(family("dead tree", tall, seed=n + 3)) for n, tall in enumerate((9, 11, 13))}
+SCENE = [("burnt-1", 2, 7), ("vent", 3, 9), ("burnt-0", 1, 6), ("columns-low", 3, 8), ("burnt-2", 2, 8), ("clot", 3, 8), ("burnt-0", 1, 6), ("vent-small", 2, 8), ("fallen", 4, 7)]
+WILD = scatter()
 MID = [recipe("mid-low", 13, -5, "columns-low"), recipe("mid-clot", 14, 4, "clot-small")]
 CAVES = [recipe("cave-vent", 24, 78, "vent-stub", height={"at": 9}), *[recipe(f"ember-{n}", x, z, "ember", height={"at": 9}) for n, (x, z) in enumerate(((12, 78), (23, 85), (15, 74)))], recipe("cave-crates", 23, 82, "crates-b", height={"at": 9})]
 LAVAS = [lava("lake", LAKE, oval(px, pz, 12)), lava("well", WELL, oval(*BORE, 9)), *[lava(f"spout-lava-{n}", (LEVEL if b > 40 else round(flat_ground(a, b))) + 1, oval(a, b, r + 1)) for n, (a, b, r) in enumerate(SPOUTS)]]
-props = [*WELLS, *MAINS, *PLANT, *WILD, *MID, *CAVES, *LAVAS, recipe("lookout", 80, 0, height={"at": 40}, mirrors=False)]
+props = [*WELLS, *MAINS, *PLANT, *WILD, *MID, *CAVES, *LAVAS, recipe("lookout", 80, 0, height={"at": 40}, mirrors=False),
+         {"id": "marker", "kind": "object", "recipe": "valve", "for": "goal marker", "paint": "team"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"}]
 CLOSE = [thing["id"] for thing in (*WELLS, *MAINS, *PLANT, *WILD, *MID, *CAVES) if thing["id"] != "control"]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off goal marker", "piece over ground")] + [{"id": "piece off goal", "for": ["platform", "rig", "main-east"], "masks": []}, {"id": "piece keeps clear", "for": ["crane", "crawler-0"], "masks": []}]
+placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off goal marker", "piece over ground")] + [{"id": "piece off goal", "for": ["platform", "rig", "main-east"], "masks": []}, {"id": "piece keeps clear", "for": ["crane", "crawler-0", "gantry"], "masks": []}, {"id": "piece off door approach", "for": ["flight-hall"], "masks": []}]
 
 
 # ---------------------------------------------------------------- how it is played
@@ -293,17 +328,18 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "protection": [{"points": [[-3, 101], [11, 101], [11, 115], [-3, 115]]}, {"points": [[-10, 100], [-5, 100], [-5, 105], [-10, 105]]}],
-                "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 6, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}], "iron": [{"minX": -9, "minZ": 101, "renew": True}]}],
-    "destroyables": [{"owner": "red", "name": f"{name} Monument", "recipe": "pillar-3", "materials": "obsidian", "x": x, "z": z, "height": {"at": y}}
-                     for name, (x, z), y in (("West", PEAK, LEDGE + 3), ("East", BORE, BORE_DECK + 3))],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "protection": [{"points": [[-3, 107], [11, 107], [11, 121], [-3, 121]]}, {"points": [[-11, 107], [-6, 107], [-6, 112], [-11, 112]]}],
+                "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 6, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}], "iron": [{"minX": -10, "minZ": 108, "renew": True}]}],
+    "destroyables": [{"owner": "red", "name": f"{name} Monument", "recipe": "wellhead", "materials": "emerald block", "x": x, "z": z, "height": {"at": y}}
+                     for name, (x, z), y in (("West", PEAK, LEDGE + 1), ("East", BORE, BORE_DECK + 1))],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-46, -24], [46, -24], [46, 24], [-46, 24]]}]},
     "observer": {"x": 80, "z": 0, "height": {"at": 41}, "turn": 90, "signHolders": [{"x": 75, "z": -3, "height": {"at": 42}, "turn": 0}, {"x": 75, "z": 3, "height": {"at": 42}, "turn": 180}]},
+    "meta": {"name": "Fumarole"},
     "gamemodes": ["dtm"],
 }
 refinement = {
     "themes": THEMES, "mapTheme": "ash", "biome": {"kind": "solid", "id": 2}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"recipes": made.ALL, "pieces": made.kinds(props, made.ALL), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": made.ALL, "paints": {"team": [{"id": "team colour", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, made.ALL), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Opus 5.6"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

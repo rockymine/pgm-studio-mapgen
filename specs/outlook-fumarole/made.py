@@ -4,7 +4,7 @@ Each answers a recipe. The front looks toward -z and y 0 stands on the ground. W
 paint rule of the spec."""
 import math
 
-WHITE, STEEL, GREY, ORANGE, DARK, BLACK = (155, 0), (1, 4), (43, 0), (159, 1), (159, 15), (173, 0)
+WHITE, STEEL, GREY, ORANGE, DARK, BLACK = (155, 0), (43, 8), (43, 0), (159, 1), (159, 15), (173, 0)
 RED, YELLOW, COPPER, OBSIDIAN, GLASS, STEAM = (159, 14), (159, 4), (172, 0), (49, 0), (160, 9), (95, 0)
 BARS, HOPPER, CLOTH, TORCH, LADDER, FENCE, IRON = (101, 0), (118, 0), (35, 0), 50, 65, (191, 0), (42, 0)
 BARK, PLANK, SLAB, SMOOTH = (162, 13), (5, 5), (44, 0), (43, 8)
@@ -150,38 +150,85 @@ def barrel(into, w, d, base, block, rib):
     return {(x, y): True for x in range(-w, w + 1) for y in range(base, base + round(w * .8 * math.sqrt(max(0, 1 - (x / (w + .5)) ** 2))))}
 
 
+def flagged(built, places, side):
+    """A recipe with a banner at each place, hung against the wall behind it: the team's colour, a white cone and a plume over it."""
+    built["parts"].append({"name": "flag", "blocks": [[*at, 177, side] for at in places],
+                           "contents": [{"at": list(at), "color": "team", "patterns": [{"pattern": "bt", "color": "white"}, {"pattern": "mc", "color": "white"}, {"pattern": "bs", "color": "black"}]} for at in places]})
+    return built
+
+
+def vault(roof, rib, a, b, middle, r, eaves, ribs):
+    """A round roof along z, half stairs, half slabs, with ribs of another stone. Answers whether a point lies under it."""
+    under = lambda x, y, r=r: y < eaves or math.hypot((x - middle) / r, (y - eaves) / (r * .72)) <= 1
+    for z in range(a, b + 1):
+        smooth(rib if z in ribs else roof, lambda x, y, _: y >= eaves and under(x, y, r + .6) and not under(x, y, r - .6),
+               (math.floor(middle - r) - 2, eaves, z), (math.ceil(middle + r) + 2, eaves + math.ceil(r), z), QUARTZ if z in ribs else ACACIA)
+    return under
+
+
 def control_hall():
-    """The hall a team spawns in, 13 by 13: white panels between steel posts under a round roof, desks and bunks inside."""
-    w, d, wall, post, glass, roof, inside, cloth = 6, 6, {}, {}, {}, {}, {}, {}
+    """The hall a team spawns in, 13 by 13 and of the turbine hall's kind: brick foot, white panels, a round roof with ribs. Desks look out over the
+    plant, bunks and lockers stand at the back."""
+    w, eaves, wall, post, glass, roof, rib, inside, floor = 6, 6, {}, {}, {}, {}, {}, {}, {}
+    under = vault(roof, rib, -w, w, .5, 7, eaves, (-6, -2, 2, 6))
     for x in range(-w, w + 1):
-        for z in range(-d, d + 1):
-            if abs(x) == w or abs(z) == d:
-                for y in range(4):
-                    wall[x, y, z] = ORANGE if y == 0 else WHITE
-    gable = barrel(roof, w, d, 4, ORANGE, STEEL)
-    for x, y in gable:
-        for z in (-d, d):
-            wall[x, y, z] = WHITE
-    for x in (-w, w):
+        for z in range(-w, w + 1):
+            if abs(x) == w or abs(z) == w:
+                wall |= {(x, y, z): (98, 0) if y == 0 else WHITE for y in range(eaves)}
+                if abs(z) == w:
+                    wall |= {(x, y, z): WHITE for y in range(eaves, 12) if under(x + .5, y + .5, 6.2)}
+    for side in (-w, w):
+        out = side + (1 if side > 0 else -1)
         for z in (-6, -2, 2, 6):
-            post |= {(x, y, z): STEEL for y in range(5)}
-        for z in (-4, 0, 4):
-            glass |= {(x, 2, z + a): GLASS for a in (-1, 0, 1)}
-    for z in (-d, d):
-        glass |= {(x, y, z): GLASS for y in (5, 6) for x in range(-2, 3)}
+            post |= {(out, y, z): STEEL for y in range(5)} | {(out, 5, z): (109, 5 if side > 0 else 4)}
+        for z in (-5, -4, -3, -1, 0, 1, 3, 4, 5):
+            glass |= {(side, y, z): (95, 9) for y in (2, 3)}
+            post[out, 1, z] = (44, 15)
+    for z in (-w, w):
+        glass |= {(x, y, z): (95, 9) for y in (7, 8) for x in (-2, -1, 0, 1, 2)}
     for x in (-1, 0, 1):
         for y in range(3):
-            wall.pop((x, y, -d))
-    for x in (-2, 2):
-        post |= {(x, y, -d): STEEL for y in range(4)}
-        cloth |= {(x + (x // 2), y, -d - 1): CLOTH for y in (1, 2)}
-    post |= {(x, 3, -d): STEEL for x in (-1, 0, 1)}
-    for z in (1, 3):                                                                        # bunks along one wall, desks along the other
-        inside |= {(-5, 0, z): (35, 1), (-4, 0, z): (35, 0)}
-    inside |= {(5, 0, z): (44, 15) for z in range(0, 5)} | {(5, 1, 1): (151, 0), (5, 1, 3): (151, 0), (4, 0, 1): (QUARTZ_STAIR, WEST), (4, 0, 3): (QUARTZ_STAIR, WEST)}
-    inside |= {(x, y, 5): (47, 0) if abs(x) < 2 else STEEL for x in (-2, -1, 0, 1, 2) for y in range(3)}
-    inside |= {(x, 3, 5): (TORCH, 4) for x in (-1, 1)}
-    return recipe("house", wall=wall, roof=roof, post=post, glass=glass, inside=inside, cloth=cloth)
+            wall.pop((x, y, -w))
+        post[x, 3, -w] = STEEL
+        post[x, 4, -w - 1] = (109, 6)
+    post |= {(x, y, -w): STEEL for x in (-2, 2) for y in range(4)}
+    for side in (-1, 1):                                                                    # desks under the windows to the plant, a chair at each
+        for z in (-4, -3, 3, 4):
+            inside[side * 5, 0, z] = (156, 5 if side < 0 else 4)
+        inside[side * 5, 1, -4] = (151, 0)
+        inside[side * 4, 0, 3] = (163, 1 if side > 0 else 0)
+    for x in (-4, -3, 3, 4):                                                                # lockers at the back wall
+        inside |= {(x, y, 5): STEEL if y < 2 else (44, 0) for y in range(3)}
+    inside |= {(x, 2, -5): (TORCH, 3) for x in (-3, 3)} | {(x, 2, 5): (TORCH, 4) for x in (-1, 1)}
+    return flagged(recipe("house", floor=floor, wall=wall, roof=roof, rib=rib, post=post, glass=glass, inside=inside), [(x, 3, -w - 1) for x in (-4, 4)], 2)
+
+
+def spawn_pad():
+    """Three by three in the floor: a beacon to wake on, and wool in the team's colour round it."""
+    return recipe("object", beacon={(0, 0, 0): (138, 0)}, wool={(x, 0, z): CLOTH for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z})
+
+
+def wellhead():
+    """The monument: a cross of emerald like the wheel of a valve, on a foot of brick under a cap the main leaves from."""
+    sides = ((1, 0, 0), (-1, 0, 1), (0, 1, 2), (0, -1, 3))
+    foot = {(0, 0, 0): (98, 0)} | {(x, 0, z): (109, turn) for x, z, turn in ((1, 0, 1), (-1, 0, 0), (0, 1, 3), (0, -1, 2))}
+    body = {(0, y, 0): (133, 0) for y in (1, 2, 3)} | {(x, 2, z): (133, 0) for x, z, _ in sides}
+    cap = {(0, 4, 0): (155, 0)} | {(x, 4, z): (44, 7) for x, z, _ in sides}
+    return recipe("object", foot=foot, body=body, cap=cap)
+
+
+def valve():
+    """What hangs over a monument: a great hand wheel in the team's colour."""
+    rim, spoke = {}, {}
+    for x in range(-4, 5):
+        for y in range(-4, 5):
+            far = math.hypot(x, y)
+            if 3 <= far <= 4.3:
+                rim[x, y, 0] = CLOTH
+            elif far < 3 and (x == 0 or y == 0):
+                spoke[x, y, 0] = (155, 0)
+    rim[0, 0, 0] = CLOTH
+    return recipe("object", spoke=spoke, rim=rim)
 
 
 def turbine_house():
@@ -312,20 +359,21 @@ def main_west(foot):
     """The steam main from the lake: up beside the platform, over the ledge, out through the gap and along the plant to the first drum. Its places
     are those of the map; `foot` gives the course a post stands on."""
     pipe_, bent = {}, {}
-    tube(pipe_, [(-11, 8, 64), (-11, 28, 64), (-11, 28, 89), (26, 28, 89)], QUARTZ, flange=ORANGE, every=8)
-    for z in (76, 84):
-        trestle(bent, -11, z, foot(-11, z) + 1, 26, "z")
-    for x in (-4, 4, 12, 20):
-        trestle(bent, x, 89, foot(x, 89) + 1, 26, "x")
+    tube(pipe_, [(-11, 8, 64), (-11, 32, 64), (-11, 32, 95), (26, 32, 95)], QUARTZ, flange=ORANGE, every=8)
+    for z in (76, 85):
+        trestle(bent, -11, z, foot(-11, z) + 1, 30, "z")
+    for x in (-5, 11):
+        trestle(bent, x, 95, foot(x, 95) + 1, 30, "x")
+    trestle(bent, 20, 95, 26, 30, "x")
     return recipe("bridge", bent=sunk(bent), pipe=sunk(pipe_))
 
 
 def main_east(foot):
     """The steam main from the bore: down the middle of the rig, south at the height of its first frame and over to the second drum."""
     pipe_, bent = {}, {}
-    tube(pipe_, [(32, 38, 67), (32, 28, 67), (32, 28, 80), (36, 28, 80), (36, 28, 87)], QUARTZ, flange=ORANGE, every=8)
-    trestle(bent, 32, 77, foot(32, 77) + 1, 26, "z")
-    trestle(bent, 36, 84, foot(36, 84) + 1, 26, "z")
+    tube(pipe_, [(32, 38, 67), (32, 32, 67), (32, 32, 82), (36, 32, 82), (36, 32, 93)], QUARTZ, flange=ORANGE, every=8)
+    trestle(bent, 32, 78, foot(32, 78) + 1, 30, "z")
+    trestle(bent, 36, 87, foot(36, 87) + 1, 30, "z")
     return recipe("bridge", bent=sunk(bent), pipe=sunk(pipe_))
 
 
@@ -337,6 +385,53 @@ def links():
     for z in (97, 108):
         tube(pipe_, [(40, 5, z), (43, 5, z)], QUARTZ)
     return recipe("bridge", pipe=pipe_)
+
+
+def flight(first, last, edge, low, high):
+    """A stair of brick down from a terrace's edge toward -z: steps between two cheeks, a landing half way, a lamp at either foot."""
+    step, body, cheek, light = {}, {}, {}, {}
+    course, z = high, edge - 1
+    rows = []
+    while course > low:
+        rows.append((z, course, True))
+        if high - course == 1:
+            rows += [(z - n, course - 1, False) for n in (1, 2, 3)]
+            z -= 3
+        course, z = course - 1, z - 1
+    for z, course, climbs in rows:
+        for x in range(first - 1, last + 2):
+            side = x in (first - 1, last + 1)
+            body |= {(x, y, z): (98, 0) for y in range(low + 1, course + (1 if side or not climbs else 0))}
+            if side:
+                cheek[x, course + 1, z] = (109, 2) if climbs else (44, 5)
+            elif climbs:
+                step[x, course, z] = (109, 2)
+    end = rows[-1][0] - 1
+    for x in (first - 1, last + 1):
+        body |= {(x, y, end): (98, 0) for y in (low + 1, low + 2)}
+        light |= {(x, low + 3, end): (139, 0), (x, low + 4, end): (TORCH, 5)}
+    return recipe("bridge", body=sunk(body), step=sunk(step), cheek=sunk(cheek), light=sunk(light))
+
+
+def bastion(cells, flights, high, foot):
+    """What gives a terrace its face: a coping that stands out, buttresses under it, and a rail of bars between posts along the edge."""
+    coping, prop, rail = {}, {}, {}
+    open_ = {(x, edge) for first, last, edge in flights for x in range(first - 1, last + 2)}
+    for x, z in cells:
+        for dx, dz, turn in ((1, 0, 1), (-1, 0, 0), (0, 1, 3), (0, -1, 2)):
+            at = (x + dx, z + dz)
+            if at in cells or dz == -1 and (x, z) in open_:
+                continue
+            along = x if dz else z
+            coping[at[0], high, at[1]] = (44, 13)
+            rail[x, high + 1, z] = (139, 0) if along % 7 == 0 else BARS
+            if along % 7 in (0, 1):
+                low = foot(*at)
+                prop |= {(at[0], y, at[1]): (98, 0) for y in range(low, high - 1)}
+                prop[at[0], high - 1, at[1]] = (109, turn)
+    for x, z in open_:
+        rail.pop((x, high + 1, z), None)
+    return recipe("bridge", prop=sunk(prop), coping=sunk(coping), rail=sunk(rail))
 
 
 def separator():
@@ -355,50 +450,48 @@ def separator():
 
 
 def turbine_hall():
-    """The turbine hall, 16 by 18 with its middle on an edge: brick foot, white panels, a round roof with ribs, a gate to the south and a door to the
-    west. Two mains enter the north gable at x -4 and 4, five courses up, and drop into a turbine each."""
-    wall, post, glass, roof, rib, inside, floor = {}, {}, {}, {}, {}, {}, {}
+    """The turbine hall, 16 by 18 with its middle on an edge: brick foot, white panels between posts that stand proud, a round roof with ribs, a gate
+    to the south and a door to the west. Two mains enter the north gable at x -4 and 4 and drop into a turbine each."""
+    wall, post, glass, roof, rib, inside, machine = {}, {}, {}, {}, {}, {}, {}
     low, high, a, b, eaves = -8, 7, -9, 8, 7
-    arch = lambda x, y, r: math.hypot(x / r, max(0, y - eaves) / (r * .72)) <= 1
+    under = vault(roof, rib, a, b, 0, 8, eaves, (-9, -4, -3, 2, 3, 8))
     for z in range(a, b + 1):
-        ribbed = (z - a) in (0, 5, 6, 11, 12, 17)
-        smooth(rib if ribbed else roof, lambda x, y, _: y >= eaves and arch(x, y, 8.6) and not arch(x, y, 7.4), (-10, eaves, z), (9, 14, z), QUARTZ if ribbed else ACACIA)
         for x in range(low, high + 1):
             if x in (low, high) or z in (a, b):
-                for y in range(eaves):
-                    wall[x, y, z] = (98, 0) if y == 0 else WHITE
+                wall |= {(x, y, z): (98, 0) if y == 0 else WHITE for y in range(eaves)}
                 if z in (a, b):
-                    for y in range(eaves, 14):
-                        if arch(x + .5, y + .5, 7.7) and (x, y, z) not in rib:
-                            wall[x, y, z] = WHITE
-            else:
-                floor[x, -1, z] = (43, 8)
-    for x in (low, high):
+                    wall |= {(x, y, z): WHITE for y in range(eaves, 14) if under(x + .5, y + .5, 7.4)}
+    for side, out, turn in ((low, low - 1, 4), (high, high + 1, 5)):
         for z in (-9, -4, -3, 2, 3, 8):
-            post |= {(x, y, z): STEEL for y in range(eaves)}
+            post |= {(out, y, z): STEEL for y in range(eaves - 1)} | {(out, eaves - 1, z): (109, turn)}
         for z in (-8, -7, -6, -5, -2, -1, 0, 1, 4, 5, 6, 7):
-            glass |= {(x, y, z): (95, 9) for y in (3, 4, 5)}
-    for z in (a, b):
+            glass |= {(side, y, z): (95, 9) for y in (3, 4, 5)}
+            post[out, 2, z] = (44, 15)
+    for z, out in ((a, a - 1), (b, b + 1)):
         glass |= {(x, y, z): (95, 9) for y in (9, 10) for x in range(-3, 3)}
-    for x in range(-2, 2):
+        post |= {(x, y, z): STEEL for x in (low, high) for y in range(eaves)}
+    for x in range(-2, 2):                                                                  # the gate, wide enough for a carrier's load
         for y in range(4):
             wall.pop((x, y, b))
-        post[x, 4, b] = STEEL
-    post |= {(x, y, b): STEEL for x in (-3, 2) for y in range(5)}
-    for z in (-1, 0):
+        post[x, 4, b], post[x, 5, b + 1] = STEEL, (109, 7)
+    post |= {(x, y, b): ORANGE for x in (-3, 2) for y in range(5)}
+    for z in (-1, 0):                                                                       # the door toward the transformers
         for y in range(3):
             wall.pop((low, y, z))
             glass.pop((low, y, z), None)
-        glass.pop((low, 4, z), None), glass.pop((low, 5, z), None)
+        glass.pop((low, 3, z), None)
+        post.pop((low - 1, 2, z), None)
+        wall[low, 3, z] = STEEL
     for middle in (-4, 4):
-        tube(inside, [(middle, 6, -9), (middle, 6, -6), (middle, 3, -6)], QUARTZ)
-        smooth(inside, lambda x, y, z: math.hypot(x - middle, y - 1.6) <= (2.05 if z < 0 else 1.7) and -7 <= z <= 6 and not 0 <= z < 1, (middle - 2, 0, -7), (middle + 1, 3, 5), BRICKS)
-        for y in (1, 2):
-            inside[middle - 1, y, 0] = inside[middle, y, 0] = COPPER
-        for z in (-4, -1, 3):
-            for x in range(middle - 2, middle + 2):
-                inside[x, 0, z] = (98, 0)
-    return recipe("object", floor=floor, wall=wall, roof=roof, rib=rib, post=post, glass=glass, inside=inside)
+        tube(machine, [(middle, 6, -9), (middle, 6, -6), (middle, 3, -6)], QUARTZ)
+        body = lambda x, y, z: math.hypot(x - middle, y - 1.6) <= (2.05 if z < 0 else 1.7) and -7 <= z <= 6 and not 0 <= z < 1
+        smooth(machine, body, (middle - 2, 0, -7), (middle + 1, 3, 5), BRICKS)
+        machine |= {(x, y, 0): COPPER for x in (middle - 1, middle) for y in (1, 2)}
+        machine |= {(x, 0, z): (98, 0) for x in range(middle - 2, middle + 2) for z in (-4, -1, 3)}
+        machine |= {(x, 1, z): ORANGE for x in (middle - 2, middle + 1) for z in (-5, 4)}
+    inside |= {(x, y, -8): (43, 0) if y == 0 else (156, 2) for x in (-1, 0) for y in (0, 1)}   # a desk of dials between them
+    inside |= {(x, 3, z): (TORCH, 1 if x < 0 else 2) for x in (low + 1, high - 1) for z in ()} | {(x, 2, -8): (TORCH, 3) for x in (-2, 1)} | {(x, 2, b - 1): (TORCH, 4) for x in (-4, 3)}
+    return recipe("object", wall=wall, roof=roof, rib=rib, post=post, glass=glass, machine=machine, inside=inside)
 
 
 def tower():
@@ -422,31 +515,30 @@ def transformer():
     """A transformer, 4 by 3: a tank with cooling fins, three insulators and a conservator."""
     tank = {(x, y, z): (43, 0) for x in range(4) for y in (1, 2) for z in (0, 1, 2)} | {(x, 0, z): (98, 0) for x in range(4) for z in (0, 1, 2)}
     fins = {(x, y, z): BARS for x in range(4) for y in (1, 2) for z in (-1, 3)} | {(x, 0, z): (44, 0) for x in range(4) for z in (-1, 3)}
-    top = {(x, 3, 1): (139, 0) for x in (0, 1, 2)} | {(x, 4, 1): (44, 7) for x in (0, 1, 2)} | {(3, 3, z): ORANGE for z in (0, 1, 2)}
+    top = {(x, 3, 1): (139, 0) for x in (0, 1, 2)} | {(x, 4, 1): (155, 2) for x in (0, 1, 2)} | {(3, 3, z): ORANGE for z in (0, 1, 2)}
     return recipe("object", tank=tank, fins=fins, top=top)
 
 
 def gantry():
-    """The bar over the transformers, 15 long along z, and the lines from the turbine hall to it and on to the control hall. x 0 is the bar."""
+    """The bar over the transformers, 13 long along z, and the lines from the turbine hall to it, the south one on to the control hall."""
     post, line = {}, {}
-    for z in (-8, 0, 8):
-        post |= {(0, y, z): STEEL if y < 7 else ORANGE for y in range(8)}
-    post |= {(0, 7, z): ORANGE if z % 8 == 0 else STEEL for z in range(-8, 9)}
-    for z in (-6, 5):
-        line |= {(x, 6, z): BARS for x in range(-6, 5)}
-        line |= {(0, 6, z): (155, 2)}
+    for z in (-6, 0, 6):
+        post |= {(0, y, z): STEEL if y else (98, 0) for y in range(7)}
+    post |= {(0, 7, z): ORANGE if z in (-6, 0, 6) else (43, 0) for z in range(-6, 7)}
+    for z, far in ((-4, 0), (3, -3)):
+        line |= {(x, 5, z): BARS for x in range(far, 8)} | {(0, y, z): (155, 2) for y in (5, 6)}
     return recipe("object", post=post, line=line)
 
 
 def crane():
     """A yard crane over what is stored: two legs on each side, a beam with a trolley and its hook."""
     leg, beam, hook = {}, {}, {}
-    for x in (-5, 5):
+    for x in (-4, 4):
         for z in (-1, 1):
             leg |= {(x, y, z): ORANGE if y % 3 else STEEL for y in range(7)}
         leg |= {(x, y, 0): STEEL for y in (3, 6)}
         leg |= {(x, 0, z): (44, 0) for z in (-2, 2)}
-    beam |= {(x, 7, z): ORANGE if x % 3 else STEEL for x in range(-6, 7) for z in (-1, 1)} | {(x, 7, 0): STEEL for x in (-6, -5, 5, 6)}
+    beam |= {(x, 7, z): ORANGE if x % 3 else STEEL for x in range(-5, 6) for z in (-1, 1)} | {(x, 7, 0): STEEL for x in (-5, -4, 4, 5)}
     hook |= {(x, 8, z): (43, 0) for x in (-1, 0, 1) for z in (-1, 0, 1)} | {(0, 7, 0): (43, 0), (0, 6, 0): FENCE, (0, 5, 0): FENCE, (0, 4, 0): (145, 0)}
     return recipe("object", leg=leg, beam=beam, hook=hook)
 
@@ -538,6 +630,12 @@ def snag(tall=7, seed=0):
     for dx, dz in ((1, 0), (0, 1), (-1, 0)):
         wood[dx, 0, dz] = BARK
     return recipe("object", wood=wood)
+
+
+def burnt(tree):
+    """A dead tree of the families, its bark charred black."""
+    rows = [{**part, "blocks": [[x, y, z, *(BARK if ident in (17, 162) else (85 if False else 191, 0) if ident in (85, 188, 189, 190, 191, 192) else (ident, *data))] for x, y, z, ident, *data in part["blocks"]]} for part in tree["parts"]]
+    return Recipe("tree", rows)
 
 
 def fallen(long=7):
@@ -649,6 +747,6 @@ def ember():
     return recipe("object", rock={(0, 0, 0): DARK, (1, 0, 0): BLACK, (0, 0, 1): RED}, light={(0, 1, 0): (76, 5)})
 
 
-ALL = {"separator": separator(), "turbine-hall": turbine_hall(), "tower": tower(), "transformer": transformer(), "gantry": gantry(), "crane": crane(), "dish": dish(), "observatory": observatory(), "ember": ember(), "vent-stub": vent(3, 1.6), "platform": platform(), "rig": rig(), "control-hall": control_hall(), "turbine-house": turbine_house(), "dome": dome(), "cooling": cooling(), "pipeline": pipeline(), "pipeline-end": pipeline(9, True),
+ALL = {"separator": separator(), "turbine-hall": turbine_hall(), "tower": tower(), "transformer": transformer(), "gantry": gantry(), "crane": crane(), "dish": dish(), "spawn-pad": spawn_pad(), "wellhead": wellhead(), "valve": valve(), "observatory": observatory(), "ember": ember(), "vent-stub": vent(3, 1.6), "platform": platform(), "rig": rig(), "control-hall": control_hall(), "turbine-house": turbine_house(), "dome": dome(), "cooling": cooling(), "pipeline": pipeline(), "pipeline-end": pipeline(9, True),
        "vent": vent(), "vent-small": vent(3, 2), "columns": columns(), "columns-low": columns(2, 3), "columns-high": columns(1, 6), "snag": snag(), "snag-tall": snag(9, 1), "snag-low": snag(5, 2), "fallen": fallen(),
        "crawler": crawler(), "crates": crates(), "crates-b": crates(1), "cores": cores(), "mast": mast(), "lamp": lamp(), "clot": hot_heart(), "clot-small": hot_heart(1.8), "lookout": lookout()}

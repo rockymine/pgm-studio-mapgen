@@ -22,46 +22,46 @@
    "id": "spawn-red",
    "team": "red",
    "x": 4.5,
-   "z": 108.5,
+   "z": 114.5,
    "turn": 180,
    "protection": [
     {
      "points": [
       [
        -3,
-       101
+       107
       ],
       [
        11,
-       101
+       107
       ],
       [
        11,
-       115
+       121
       ],
       [
        -3,
-       115
+       121
       ]
      ]
     },
     {
      "points": [
       [
-       -10,
-       100
+       -11,
+       107
       ],
       [
-       -5,
-       100
+       -6,
+       107
       ],
       [
-       -5,
-       105
+       -6,
+       112
       ],
       [
-       -10,
-       105
+       -11,
+       112
       ]
      ]
     }
@@ -72,11 +72,11 @@
       "corners": [
        [
         -2,
-        102
+        108
        ],
        [
         10,
-        114
+        120
        ]
       ]
      }
@@ -90,8 +90,8 @@
    ],
    "iron": [
     {
-     "minX": -9,
-     "minZ": 101,
+     "minX": -10,
+     "minZ": 108,
      "renew": true
     }
    ]
@@ -101,23 +101,23 @@
   {
    "owner": "red",
    "name": "West Monument",
-   "recipe": "pillar-3",
-   "materials": "obsidian",
+   "recipe": "wellhead",
+   "materials": "emerald block",
    "x": -18,
    "z": 64,
    "height": {
-    "at": 25
+    "at": 23
    }
   },
   {
    "owner": "red",
    "name": "East Monument",
-   "recipe": "pillar-3",
-   "materials": "obsidian",
+   "recipe": "wellhead",
+   "materials": "emerald block",
    "x": 31,
    "z": 66,
    "height": {
-    "at": 24
+    "at": 22
    }
   }
  ],
@@ -171,6 +171,9 @@
     "turn": 180
    }
   ]
+ },
+ "meta": {
+  "name": "Fumarole"
  },
  "gamemodes": [
   "dtm"
