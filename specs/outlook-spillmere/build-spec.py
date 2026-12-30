@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Spillmere: a small destroy the monument board of two banks and one bridge, half turned about 0, 0.
+"""Spillmere: a small destroy the monument map of two banks and one bridge, half turned about 0, 0.
 
 Red holds the south west. A broad pond fills the middle of its bank and spills over a weir into the void in the east. The cottage the team
 spawns in stands behind the water, the monument on a round of lawn west of it, and a neck of land leads to the bridge.
