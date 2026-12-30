@@ -46,8 +46,8 @@ description: Build landmarks, bridges, towers and statues out of layers or block
 - The layer count is the number of differently painted runs in the busiest column; height has no part in it.
 - A copied or hand-written block list is a recipe of kind `blocks` with `parts`, each a `name` and `blocks` rows. A piece
   places it: `kind` (`object`, `tree`, `boulder`, `house` or `bridge`, an object a road runs through), `recipe`, `x`, `z`,
-  `turn` and a `height` of `{"over": n}` or `{"at": y}`. `room` makes a piece of kind `house` the building of a spawn or
-  wool room (skill `spawns-and-rooms`).
+  `turn` and a `height` of `{"over": n}` or `{"at": y}`. `for` makes a piece of kind `house` the building of a spawn or
+  wool room, and an `object` takes the place of a marker, spawn pad or observer floor (skill `spawns-and-rooms`).
 - A block row is `[x, y, z, id, data]`, with y 0 on the ground.
 - **A recipe never replaces ground.** Blocks in a course the ground fills are dropped, so a floor in the ground's top
   course is a layer. For an object, `object stands whole` names them.
