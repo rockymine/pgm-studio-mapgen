@@ -12,7 +12,7 @@ the other, where the lift ends and the second monument stands. Between the sides
 ## How it plays
 
 - The church monument is 47 blocks from the spawn and the summit 63. The enemy walks 179 and 177.
-- An ice cave leads from the lake, through a hall under the summit, out to the road. The rock over the hall is 4 blocks thick, so a player can dig up to the monument.
+- An ice cave leads from the lake, through a hall under the summit, out to the road. The rock over the hall is 5 blocks thick, so a player can dig up beside the bedrock plate to the monument.
 - The spawn protection covers the hotel and the iron and nothing else. Only the iron can be mined there.
 
 ## Techniques
