@@ -109,19 +109,44 @@ def faces():
                 run.append(p)
 
 
-def arcade(length):
-    """What a blind arcade `length` columns long lays at (column, course): a pier at both ends of every bay, and in each bay a pointed arch with a
-    stone at its point. The courses of rock show inside the arches and between them."""
-    bays = max(1, round((length - 1) / 7))
-    posts = [round(n * (length - 1) / bays) for n in range(bays + 1)]
+def posts(length):
+    """The columns of the piers of a face `length` columns long: equal bays counted from both ends, so the face is its own mirror image. What the
+    bays leave over thickens the pier in the middle, or both end piers where the bays are odd in number."""
+    fits = []
+    for wide in (6, 7, 8):
+        for bays in range(1, (length - 1) // wide + 1):
+            over = length - 1 - bays * wide
+            if bays % 2 == 0 or over % 2 == 0:
+                fits.append((over, abs(wide - 7), bays, wide))
+    if not fits:
+        return set(range(length))
+    over, _, bays, wide = min(fits)
+    lead = over // 2 if bays % 2 else 0
+    near = {lead + n * wide for n in range(bays // 2 + 1)}
+    stands = near | {length - 1 - u for u in near}
+    solid = set(range(lead + 1)) | set(range(length - 1 - lead, length))
+    if bays % 2 == 0:
+        solid |= set(range(lead + bays // 2 * wide, length - lead - bays // 2 * wide))
+    return stands | solid
+
+
+def arcade(tops):
+    """What a face lays at (column, course), `tops` being the course of the ground's surface on each column: a frame along the top, a string course
+    under it, and below them a blind arcade with a pointed arch in every bay. The courses of rock show inside the arches and between them."""
+    length = len(tops)
+    stands = posts(length)
     laid = {}
-    for u in range(length):
-        laid[u, 10] = BROWN                                                                # a string course under the turf
+    for u, top in enumerate(tops):
+        for y in range(9, top - 1):
+            laid[u, y] = BRICK
+        laid[u, top - 1] = BROWN
+        laid[u, top] = DRESSED
         laid[u, 0] = DRESSED
-    for u in posts:
-        for y in range(11):
-            laid[u, y] = DRESSED
-    for left, right in zip(posts, posts[1:]):
+        if u in stands:
+            for y in range(top - 1):
+                laid[u, y] = DRESSED
+    ordered = sorted(stands)
+    for left, right in zip(ordered, ordered[1:]):
         wide = right - left
         if wide < 5:
             continue
@@ -139,13 +164,15 @@ def arcade(length):
 
 
 def side_rules():
-    """The arcades as paint rules: one for every upright stretch of one block, on the columns that carry it."""
+    """The faces as paint rules: one for every upright stretch of one block, on the columns that carry it."""
+    ground = dict(cells())
+    every = {turned(place, q): top for place, top in ground.items() for q in range(4)}
     for n, (step, run) in enumerate(faces()):
-        laid = arcade(len(run))
+        laid = arcade([every[place] for place in run])
         spans = {}
-        for u in range(len(run)):
+        for u, place in enumerate(run):
             y = 0
-            while y <= 10:
+            while y <= every[place]:
                 if (u, y) not in laid:
                     y += 1
                     continue
@@ -190,18 +217,18 @@ SHARE = lambda part: {"kind": "cell", "to": part}
 TINT = lambda block: {"kind": "teamTint", "blockId": block, "neutral": solid(block)}
 WALK = lambda centre: (centre - 3, centre + 3)                                             # a walk seven wide about a door
 paint = [
-    *field("court-walk", EDGE, END - 1, EDGE, END - 1, inner=CLAY),
-    *field("walk-east", *WALK(HOME), NEAR, EDGE - 1), *field("walk-south", NEAR, EDGE - 1, *WALK(HOME)),
+    *field("court-walk", EDGE + 1, END - 2, EDGE + 1, END - 2, inner=CLAY),
+    *field("walk-east", *WALK(HOME), NEAR + 1, EDGE), *field("walk-south", NEAR + 1, EDGE, *WALK(HOME)),
     *field("cross-east", 39, HOME - 4, *WALK(HALL)), *field("cross-south", *WALK(HALL), 39, HOME - 4),
-    *field("choir-floor", NEAR, 38, NEAR, 38), *field("chapel-floor", HOME - 5, HOME + 5, HOME - 5, HOME + 5, inner=CLAY), *field("wool-floor", HALL - 5, HALL + 5, HALL - 5, HALL + 5, inner=CLAY),
+    *field("choir-floor", NEAR + 1, 37, NEAR + 1, 37), *field("chapel-floor", HOME - 5, HOME + 5, HOME - 5, HOME + 5, inner=CLAY), *field("wool-floor", HALL - 5, HALL + 5, HALL - 5, HALL + 5, inner=CLAY),
     {"id": "wool-pad-ring", "material": CREAM, "outline": box(HALL - 2, HALL + 1, HALL - 2, HALL + 1)}, {"id": "wool-pad-bed", "material": CLAY, "outline": box(HALL - 1, HALL, HALL - 1, HALL)},
-    *field("nave-walk", 30, END - 1, -3, 2, path=True),
+    *field("nave-walk", 30, END - 2, -3, 2, path=True),
     *[{"id": f"tread-east-{n}", "material": solid(108, 1), "outline": box(x, x, NEAR, 38)} for n, x in enumerate((42, 46, 50))],
     *[{"id": f"tread-south-{n}", "material": solid(108, 3), "outline": box(NEAR, 38, z, z)} for n, z in enumerate((42, 46, 50))],
     {"id": "crossing-frame", "material": BROWN, "outline": box(-11, 10, -11, 10)}, {"id": "crossing-line", "material": CREAM, "outline": box(-10, 9, -10, 9)}, {"id": "crossing-field", "material": CLAY, "outline": box(-9, 8, -9, 8)},
     *[{key: value for key, value in leaves(name, r, material).items() if key != "mirror"} for name, r, material in (("leaf-frame", 6.2, CREAM), ("leaf-field", 5.3, BROWN), ("leaf-heart", 3.1, CREAM), ("leaf-eye", 2.2, CLAY))],
     *side_rules(),
-    *[{"id": f"glass-{name}", "material": TINT(160), "masks": [{"kind": "blocks", "of": name, "parts": ["pane"]}]} for name in ("window", "chapel", "choir-chapel")],
+    *[{"id": f"glass-{name}", "material": TINT(160), "masks": [{"kind": "blocks", "of": name, "parts": ["pane"]}]} for name in ("chapel", "choir-chapel")],
     *[{"id": f"cloth-{name}", "material": TINT(35), "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]} for name in ("chapel", "choir-chapel")],
     {"id": "tall-grass", "material": solid(31, 1), "masks": [*ON("grass block"), NOISE(5, .5, 2), SHARE(.25)]},
 ]
@@ -224,22 +251,34 @@ def pairs(places):
 
 # cypresses of the studio's families, the taller behind the spawn alone
 styles = {**made.ALL, **{f"cypress-{n}": family("cypress", 12, n) for n in range(4)}, "cypress-tall": family("cypress", 16, 7)}
+LOADOUTS = os.path.join(HERE, "../../../pgm-studio/src/PgmStudio.Build/Library/loadouts.json")
 WEST_ROW, EAST_ROW = HOME - 9, HOME + 9
 TREES = [*pairs([(EAST_ROW, 30), (EAST_ROW, 38), (EAST_ROW, 46)]), (68, 5), (68, -6)]
 GARDEN = [*[recipe(f"tree-{n}", x, z, "cypress-tall" if (x, z) in pairs([(EAST_ROW, 46)]) else f"cypress-{n % 4}", turn=90 * ((n + (n >= 6)) % 4)) for n, (x, z) in enumerate(TREES)],
-          *row("red-bed", "bed-red", pairs([(WEST_ROW, 39)])), *row("white-bed", "bed-white", pairs([(WEST_ROW, 46)])),
+          *row("red-bed", "bed-red", pairs([(WEST_ROW, 39)])), *row("pink-bed", "bed-pink", pairs([(WEST_ROW, 46)])),
           *[recipe(f"apron-{n}", x, -8, "tread-nave", height={"at": y}) for n, (x, y) in enumerate(((11, 15), (13, 14), (16, 13)))]]
 NAVE = [recipe("tomb-0", 39, 5, "tomb"), recipe("tomb-1", 39, -8, "tomb"), recipe("screen-0", 30, 6, "screen"), recipe("screen-1", 30, -7, "screen")]
 LAMPS = row("candle", "candle", [*pairs([(HOME - 5, 25), (HOME + 5, 25)]), (34, 4), (34, -5), (56, 4), (56, -5)])
 BUILT = [recipe("chapel", HOME, HOME, "chapel-spawn", **{"for": "spawn-red"}), recipe("choir-chapel", HALL, HALL, "chapel-wool", **{"for": "wool-red"}),
-         recipe("window", WINDOW, WINDOW, height={"at": 3}), recipe("vault", 0, 0, "crossing", height={"at": MIDDLE + 1}, mirrors=False)]
+         
+         *[recipe(f"window-{team}", *turned((WINDOW, WINDOW), k), height={"at": 3}, turn=90 * k, mirrors=False) for k, team in enumerate(made.GLASS)],
+         recipe("vault", 0, 0, "crossing", height={"at": MIDDLE + 1}, mirrors=False)]
 STANDARD = [{"id": "goal-marker", "kind": "object", "recipe": "marker", "for": "goal marker", "paint": "wool"},
             {"id": "spawn-pad", "kind": "object", "recipe": "pad", "for": "spawn point", "paint": "wool"},
             {"id": "observer-floor", "kind": "object", "recipe": "stand", "for": "observer"}]
-props = [*BUILT, *GARDEN, *NAVE, *LAMPS]
+def chests():
+    """The wool chapel's stacks, two on each closed wall and each opening into the room, as the two walls mirror each other."""
+    loot = json.load(open(LOADOUTS))
+    for n, (dx, dz, turn) in enumerate(((-3, -5, 180), (3, -5, 180), (-5, -3, 90), (-5, 3, 90))):
+        for level, role in enumerate(("wool lower", "wool upper")):
+            yield {"id": f"chest-{n}-{level}", "kind": "chest", "x": HALL + dx, "z": HALL + dz, "turn": turn, "height": {"at": CHOIR + 1 + level}, "items": loot[role]}
+
+
+props = [*BUILT, *GARDEN, *NAVE, *LAMPS, *chests()]
+WINDOWS = [f"window-{team}" for team in made.GLASS]
 CLOSE = [thing["id"] for thing in props if thing["id"] not in ("chapel", "choir-chapel")]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
-placement.append({"id": "piece held", "for": ["window"], "masks": []})                      # the piers run down to the floor of the world
+placement.append({"id": "piece held", "for": WINDOWS, "masks": []})                      # the piers run down to the floor of the world
 placement.append({"id": "observer floor level", "for": ["observer"], "masks": []})         # the stand hangs over the middle of the map
 
 
@@ -265,7 +304,7 @@ intent = {
                 "house": {"wings": [{"corners": [[HOME - 6, HOME - 6], [HOME + 6, HOME + 6]]}], "style": None, "monuments": [[1, 4], [2, 2], [4, 1]]},
                 "doors": [{"edge": "north"}, {"edge": "west"}], "iron": [{"minX": EDGE, "minZ": EDGE, "renew": True}]}],
     "wools": [{"id": "wool-red", "owner": "red", "color": "red", "spawn": {"x": HALL, "z": HALL, "height": {"at": CHOIR}}, "protection": region(NEAR, NEAR, 39, 39),
-               "house": {"wings": [{"corners": [[HALL - 6, HALL - 6], [HALL + 6, HALL + 6]]}], "style": None, "chests": [[3, 1], [9, 1], [1, 3], [1, 9]]},
+               "house": {"wings": [{"corners": [[HALL - 6, HALL - 6], [HALL + 6, HALL + 6]]}], "style": None, "chests": []},
                "doors": [{"edge": "south"}, {"edge": "east"}]}],
     "build": {"maxHeight": CEILING, "areas": [*zone(EDGE, -NEAR, END, NEAR), *zone(18, -8, 31, 8)]},
     "observer": {"x": 0, "z": 0, "height": {"at": 47}, "turn": 135, "signHolders": [{"x": 0, "z": -6, "turn": 180, "height": {"at": 48}}, {"x": 0, "z": 6, "turn": 0, "height": {"at": 48}}]},

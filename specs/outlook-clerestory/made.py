@@ -81,7 +81,7 @@ def glazing(u, y, high, bays=3, bay=7):
     return "stone", BRICK if (u * 3 + y) % 8 else MOSSY
 
 
-def window(high=33, bays=3, root=3):
+def window(dye, high=33, bays=3, root=3):
     """Two walls of glass that meet in a corner at x 0, z 0 and run along x and along z. y 0 is the tip of the piers."""
     parts = {"stone": {}, "pane": {}, "clear": {}}
     for u in range(7 * bays + 1):
@@ -89,6 +89,8 @@ def window(high=33, bays=3, root=3):
             found = glazing(u, y, high, bays)
             if found:
                 part, block = found
+                if part == "pane":
+                    block = (160, dye)
                 parts[part][u, y, 0] = parts[part][0, y, u] = block
     for k in range(bays + 1):                                                               # the piers stand out on both faces and end in a spike
         u = 7 * k
@@ -215,11 +217,13 @@ def crossing(reach=9):
 
 # ---------------------------------------------------------------- the garden
 
-def bed(flower):
-    """A square bed of flowers in a kerb of slabs, three flowers each way."""
-    kerb = {(x, 0, z): SLAB for x in range(-2, 3) for z in range(-2, 3) if max(abs(x), abs(z)) == 2}
-    bloom = {(x, 0, z): flower[(x + z) % 2] for x in range(-1, 2) for z in range(-1, 2)}
-    return recipe("object", kerb=kerb, bloom=bloom)
+def bed(bush):
+    """A square raised bed four across: a stone kerb one block high round the soil, and four tall flowering bushes."""
+    across = range(-1, 3)
+    kerb = {(x, 0, z): PIER for x in across for z in across if x in (-1, 2) or z in (-1, 2)}
+    soil = {(x, 0, z): (2, 0) for x in (0, 1) for z in (0, 1)}
+    bloom = {(x, y, z): block for x in (0, 1) for z in (0, 1) for y, block in ((1, (175, bush)), (2, (175, 8)))}
+    return recipe("object", kerb=kerb, soil=soil, bloom=bloom)
 
 
 def tomb():
@@ -338,6 +342,7 @@ def stand(r=9):
     return built
 
 
-ALL = {"window": window(), "chapel-spawn": chapel(half=6), "chapel-wool": chapel(6, 6, ("south", "east"), altar=False), "crossing": crossing(),
-       "bed-red": bed(((38, 0), (38, 4))), "bed-white": bed(((38, 6), (38, 8))), "tomb": tomb(), "screen": screen(), "tread-nave": tread(16), "candle": candle(),
+GLASS = {"red": 14, "blue": 11, "yellow": 4, "green": 13}
+ALL = {**{f"window-{team}": window(dye) for team, dye in GLASS.items()}, "chapel-spawn": chapel(half=6), "chapel-wool": chapel(6, 6, ("south", "east"), altar=False), "crossing": crossing(),
+       "bed-red": bed(4), "bed-pink": bed(5), "tomb": tomb(), "screen": screen(), "tread-nave": tread(16), "candle": candle(),
        "marker": marker(), "pad": pad(), "stand": stand()}
