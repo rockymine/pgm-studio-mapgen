@@ -44,6 +44,7 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   word turned.
 - A flag (`flags`): `posts` (each `x`, `z`, `height` and `turn`, 0 south, the first where it starts), `team` (empty for nobody's), `name`, `color`,
   `pointsRate`, `carrier` (`lowered`, `absorption`, `boost`, `none`), `carrierHearts`, `recoverTime`.
+- A flag's `patterns` (each `pattern` code and dye `color`, the first lowest) lie over its dye. A mirrored side swaps left and right.
 - A team's flag also takes `net` (the boxes it scores in) and `capture` (`anytime` or `home`).
 - A core and a monument stated `over` stamp a loot chest under themselves; `stampsOff: ["loot"]` leaves it out.
 - `goal raised as stated` counts plants, thin snow and the chest as air. Where it complains, a block stands under the goal.

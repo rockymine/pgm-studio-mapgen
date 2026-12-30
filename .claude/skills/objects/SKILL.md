@@ -49,6 +49,9 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   `turn` and a `height` of `{"over": n}` or `{"at": y}`. `for` makes a piece of kind `house` the building of a spawn or
   wool room, and an `object` takes the place of a marker, spawn pad or observer floor (skill `spawns-and-rooms`).
 - A block row is `[x, y, z, id, data]`, with y 0 on the ground.
+- **A sign, head, banner or chest holds what the part's `contents` state,** a list of entries, each with `at` as the block's `[x, y, z]`. A sign takes `lines` (up to four of `text`, `color`, `bold`, `italic`, a line at most 90 pixels wide), a floor or wall head `head` (a picture's hash) and on the floor `turn` (0 north), a banner `color` and `patterns` (`pattern` code and `color`), a chest `items`.
+- **`color: "team"` takes the colour of the team whose land the block stands on.** `POST /preview?format=text` lists what every block holds, so read it before placing. Upload no head picture: a person does that.
+- **A head's hash comes from the author.** Never make one up, and give a board no head where none was given. Two are uploaded: `925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec` shows Claude, `d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371` shows PGM Studio.
 - **A recipe never replaces ground.** Blocks in a course the ground fills are dropped, so a floor in the ground's top
   course is a layer. For an object, `object stands whole` names them.
 - **The blocks of a recipe touch by faces**, so a curve needs its corner blocks. `GET …/findings` lists each one that
