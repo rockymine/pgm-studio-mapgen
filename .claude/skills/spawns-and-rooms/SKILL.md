@@ -20,16 +20,15 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - Put it up to 10 blocks into the land, by a hill, rock or mine. Authored boards give a spawn about 20 blocks of its
   own land behind it and ground 8 above within 20. A bare pad at the edge is the common fault.
 - A goal stands in front of the spawn and off to one side.
-- **The spawn house seats the wool monuments** unless a `monuments[].location` says otherwise: corners first, then the back
-  wall. State a location only to stand a monument elsewhere. It stands on the ground of that column; a `y` that differs from
-  the built block draws `wool monument built elsewhere`.
+- **The spawn house seats the wool monuments** unless a monument states `x` and `z`: corners first, then the back
+  wall. State them only to stand a monument elsewhere. It stands on the ground of that column, or at its `height`.
 - **A monument outside the spawn stands about 20 blocks out, the way a player walks out facing.** Two stand left and right of
   the path, or both on one side, side by side 1 block apart. Never buried. Its sign and cap can be broken there.
 - `spawn at the back` takes the middle of the spawn's region along its longer side. Widening the region for iron can
   raise it though the spawn has not moved; lengthen it in front instead.
 - **A player who leaves the spawn sees the iron.** Stand it in front of the house, beside the way out.
 - **The ground behind a spawn is not left blank.**
-- **An iron cube needs room beside the house.** It is 3 by 3 about its marker, inside the region, with 2 free blocks to the
+- **An iron cube needs room beside the house.** It is 3 by 3 from its low corner `minX`, `minZ`, inside the region, with 2 free blocks to the
   house, else `iron does not fit`. The default house, one block inside the region, leaves none: state a smaller house or
   widen the region.
 - **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room.
@@ -51,6 +50,8 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 - Intent: `spawns` (`x`, `z`, `height`, `turn`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`,
   `doors`, `house`), `observer`.
+- A spawn's `iron` lists cubes `{minX, minZ, renew}`. A wool's `spawn` is `{x, z, height}` and every wool states one.
+  A monument states `x` and `z` together or neither.
 - A spawn and the observer state `x` and `z`. `turn` is where an arriving player looks, in degrees clockwise with
   0 south. An old `point` or `yaw` is refused by name.
 - The observer takes `x`, `z`, `height` and `turn`. Stating nothing more lays a stone platform with the signs, which
@@ -80,7 +81,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - `roomStyles` in the refinement binds `wool` and `spawn`. An absent key is a bedrock box, `null` is open ground.
   Bind both.
 - An iron cube stands outside the shell, in the ring; on a spawn it is 3 cubed and regrows, alone it is 4 cubed and
-  mined once. An iron marker beside a spawn takes space from the hall.
+  mined once. An iron cube beside a spawn takes space from the hall.
 
 ## An object as the room's house
 
@@ -100,7 +101,7 @@ An object that stands on one side alone states `mirrors: false`.
   block in from each side, and does not read what your object has there. A wall set back, a pillar or a bookcase in a corner loses its two
   lowest blocks to the chests.
 - **State `house.chests` on free cells inside**, each `[dx, dz]` from the wing's lowest corner: `[[3, 1], [9, 1], [1, 3], [1, 9]]`. An own rectangle
-  larger than the inside always needs it. Monument seats are the same: `house.monuments`, or `monuments[].location`.
+  larger than the inside always needs it. Monument seats are the same: `house.monuments`, or a monument's own `x`, `z`.
 - **The loss is reported and judged by nothing.** `piece stands whole` says how many blocks are missing and that `house:woolRoom:…` laid
   them. Ask `GET …/preflight?verdict=report` after each build. `GET …/findings` leaves it out, and the drive only counts it.
 - **State the room's door and leave the object open there.** More openings on other sides are fine and draw no complaint. A spawn that faces
