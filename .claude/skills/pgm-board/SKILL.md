@@ -32,9 +32,11 @@ judgement; the API gives the contract.
 - A studio of your own needs `ASPNETCORE_ENVIRONMENT=Development`, which `./tools/dev.sh` sets; without it every write is
   refused `401`.
 - `tools/drive.py` stores a `specs/<slug>/` through `PUT /map/{slug}/source` and reads it back; `tools/README.md`.
-- **`from studio_kit import kit` gives a `build-spec.py` every shape by name**, with `tools/` on its path:
-  `kit.SolidMaterial(id=1)`, `kit.HouseProp(…)`. The studio writes it from its own schema, so an unknown field or a wrong word
-  stops the script before anything is sent. `kit.find("mesh")` searches what the studio says about a word.
+- **`tools/spec_helpers.py` holds the short forms a `build-spec.py` and its `made.py` share**: materials (`solid`, `cell`,
+  `bands`), pieces built of blocks (`recipe`, `piece`, `kinds`, `fill`), outlines (`line`, `road` and ovals) and heights
+  (`between`, `inside`). Import them; a map writes only what is its own.
+- `from studio_kit import kit` is an optional check of field names: `kit.SolidMaterial(id=1)` stops the script on an unknown
+  field or a wrong word before anything is sent, and `kit.find("mesh")` searches what the studio says about a word.
 - Read `GET /glossary` once at the start. Look a rule up when a finding cites it.
 - **Read what changed**: `GET /notes?status=open`, then `GET /map/{slug}/changes?since=<your last change>&format=text`
   and `…/diff?from=&to=`. A hand edit is the author showing the board, and the next run is refused `409` until you
