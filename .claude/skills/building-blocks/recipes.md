@@ -6,15 +6,20 @@ A recipe defines the form, size and material of an object. A piece places a reci
 
 ## Fields
 
-Recipes stand in `dressing.recipes`, each under a name. `kind` is `house`, `tree`, `boulder` or `blocks`. A `blocks` recipe holds named `parts` with block positions. Pieces stand in `dressing.pieces`.
+Recipes stand in `dressing.recipes`, each under a name. `kind` is `house`, `tree`, `boulder` or `blocks`. Pieces stand in `dressing.pieces`.
+
+A `blocks` recipe holds `parts`, a list of `{"name", "blocks", "contents"}`. Each row of `blocks` is `[x, y, z, id, data]` in the recipe's frame; y 0 stands on the ground, and the recipe faces north.
+
+`label` is `house`, `tree`, `boulder`, `object` (default) or `bridge`, and the piece states it as its `kind`. A recipe replaces no ground. `contents` lists what a block holds: `at` is `[x, y, z]` of a block of the part, followed by `lines` of a sign, `items` of a chest, `head`, or `color` and `patterns` of a banner.
 
 | piece field | effect |
 |---|---|
 | `kind` | `house`, `tree`, `boulder`, `object`, `bridge`, `fluid`, `chest` or `cloud` |
 | `id` | the name of the piece, used in `of` and by edits |
 | `recipe` | the name of a recipe in `dressing.recipes` |
-| `x`, `z` | the position of a `tree`, `boulder`, `object`, `chest` or `cloud` |
-| `turn` | rotation in degrees |
+| `x`, `z` | the position of a `tree`, `boulder`, `object`, `bridge`, `chest` or `cloud` |
+| `turn` | 0, 90, 180 or 270 degrees; default 0 |
+| `height` | `{"over": n}` blocks over the ground or `{"at": y}`; default on the ground. A grown tree or boulder takes no height |
 | `seed` | selects the variant of the piece |
 | `layer` | the sketch layer the piece stands on |
 
@@ -22,21 +27,35 @@ A `house` states `wings` and `front`. A `fluid` states `outline`, `shape`, `dept
 
 ## Usage
 
-To place one object several times, define one recipe and place several pieces. The `seed` of each piece changes its form where the recipe allows it.
+**Place one object several times.** Define one recipe and place several pieces. The `seed` of each piece changes its form where the recipe allows it.
+
+Example: rocks of one kind along the foot of a slope.
 
 ```json recipe
 {"kind": "boulder", "form": "cairn", "size": 3, "rock": {"kind": "solid", "id": 1, "data": 0}}
 ```
 
+Example: one of those rocks, placed by name.
+
 ```json piece
 {"id": "rock-1", "kind": "boulder", "seed": 6, "x": -8, "z": 14, "recipe": "cairn-3"}
 ```
 
-To add or change one piece, call `POST /map/{slug}/sketch/pieces` or `PATCH /map/{slug}/sketch/pieces/{pieceId}`.
+**State an object block by block.** Use a `blocks` recipe, and give each part a name.
+
+Example: a marker at the start of a path, with the text on a sign.
+
+```json recipe
+{"kind": "blocks", "parts": [{"name": "post", "blocks": [[0, 0, 0, 85, 0]]},
+  {"name": "board", "blocks": [[0, 1, 0, 63, 0]],
+   "contents": [{"at": [0, 1, 0], "lines": [{"text": "North"}]}]}]}
+```
+
+**Add or change one piece.** Call `POST /map/{slug}/sketch/pieces` or `PATCH /map/{slug}/sketch/pieces/{pieceId}`.
 
 ### Use a library row
 
-To use a stored row, write `{"library": "name"}` where the refinement states a material, theme, house form, house paint, recipe, biome or chest loadout. The studio copies the row in when the source is applied. A later edit of the row never rebuilds a stored map.
+**Use a stored row.** Write `{"library": "name"}` where the refinement states a material, theme, house form, house paint, recipe, biome or chest loadout. The studio copies the row in when the source is applied. A later edit of the row never rebuilds a stored map.
 
 Fields beside the name are laid over the copy, such as `{"library": "river-boulder", "size": 5}`. A name inside those fields is looked up too. A theme and a paint are lists and are taken whole. To change one rule, copy the list.
 
@@ -51,7 +70,7 @@ A house names two rows. A house piece states `"recipe": {"library": "oak-cottage
 
 `GET /themes/{id}` and `GET /house-paints/{id}` answer a list of paint rules in `paint`. `GET /house-styles/{id}` answers a form in `style`.
 
-To add a row, call `POST /styles` for a pattern, or `POST /themes` with a `name` and the `paint` list. A house is `POST /house-styles` for its form and `POST /house-paints` for its paint. Seeded rows cannot be edited.
+**Add a row.** Call `POST /styles` for a pattern, or `POST /themes` with a `name` and the `paint` list. A house is `POST /house-styles` for its form and `POST /house-paints` for its paint. Seeded rows cannot be edited.
 
 ## Check and adjust
 

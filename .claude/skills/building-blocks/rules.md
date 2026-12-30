@@ -31,17 +31,21 @@ Fields of a placement line:
 
 ## Usage
 
-To find the rules for a piece, call `GET /rules?for=<kind>&format=text` before placing the piece. The kinds are `tree`, `boulder`, `house` and the other kinds of piece.
+**Find the rules for a piece.** Call `GET /rules?for=<kind>&format=text` before placing the piece. The kinds are `tree`, `boulder`, `house` and the other kinds of piece.
 
-To look up a finding, call `GET /rules?rule=<name>` with the name from the finding.
+**Look up a finding.** Call `GET /rules?rule=<name>` with the name from the finding.
 
-To read a statement, check each mask against the position of the piece. The rule `boulder off steep ground` allows boulders on slopes of up to 60 degrees.
+**Read a statement.** Check each mask against the position of the piece.
+
+Example: the rule that keeps boulders off cliffs allows slopes of up to 60 degrees.
 
 ```json placement
 {"id": "boulder off steep ground", "for": ["boulder"], "masks": [{"kind": "slope", "to": 60}]}
 ```
 
-To change a rule for one map, add a line with the same `id` and the new values. To exempt one piece, state the `id` of the rule and the piece id in `for`, without `masks`. Record the reason in the report of the run.
+**Change a rule for one map.** Add a line with the same `id` and the new values.
+
+**Exempt one piece.** State the `id` of the rule and the piece id in `for`, without `masks`. Record the reason in the report of the run.
 
 Example: one house stands next to a goal as cover.
 
@@ -49,7 +53,9 @@ Example: one house stands next to a goal as cover.
 {"id": "piece off goal", "for": ["mill"]}
 ```
 
-To add a rule for one map, add a line with a new `id`.
+**Add a rule for one map.** Add a line with a new `id`.
+
+Example: an open view around a house, so that trees keep their distance.
 
 ```json placement
 {"id": "clear of the mill", "for": ["tree"],

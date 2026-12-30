@@ -258,7 +258,8 @@ def sketch_of(slot, value):
         sketch["modifiers"].append(value)
     elif slot == "recipe":
         sketch["dressing"]["recipes"]["sample"] = value
-        sketch["dressing"]["pieces"].append({"id": "sample", "kind": value["kind"], "recipe": "sample", "x": 0, "z": 20, "seed": 1})
+        kind = value.get("label", "object") if value["kind"] == "blocks" else value["kind"]
+        sketch["dressing"]["pieces"].append({"id": "sample", "kind": kind, "recipe": "sample", "x": 0, "z": 20, "seed": 1})
     elif slot == "piece":
         sketch["dressing"]["pieces"].append(value)
     elif slot == "placement":

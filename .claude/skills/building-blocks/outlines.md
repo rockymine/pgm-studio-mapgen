@@ -23,23 +23,27 @@ A paint rule accepts `rectangle`, `ellipse`, `polygon` and `polyline`. A modifie
 
 ## Usage
 
-To lay a material along a line, state a polyline in the `outline` of a paint rule.
+**Lay a material along a line.** State a polyline in the `outline` of a paint rule.
+
+Example: a dirt track across open ground.
 
 ```json paint
 {"id": "track", "material": {"kind": "solid", "id": 3, "data": 1},
  "outline": {"type": "polyline", "vertices": [[-28, -10], [2, 4], [28, -2]], "radius": 2}}
 ```
 
-To give a line an irregular edge, add `rough`. A starting value is a `cell` of 5 and a `share` of 0.25. Other applications are a shore and a patch of worn ground.
+**Give a line an irregular edge.** Add `rough`. A starting value is a `cell` of 5 and a `share` of 0.25. Other applications are a shore and a patch of worn ground.
+
+Example: the edge of a path that players have worn.
 
 ```json outline
 {"type": "polyline", "vertices": [[-20, 0], [20, 6]], "radius": 3,
  "rough": {"cell": 5, "share": 0.25, "seed": 3}}
 ```
 
-To paint the ground of a modifier, state `{"of": id}` as the outline. The rule then follows the modifier if the modifier is moved.
+**Paint the ground of a modifier.** State `{"of": id}` as the outline. The rule then follows the modifier if the modifier is moved.
 
-To bend one edge of a shape, call `POST /map/{slug}/sketch/shapes/{shapeId}/bend`. The example `bend-one-edge` shows the body.
+**Bend one edge of a shape.** Call `POST /map/{slug}/sketch/shapes/{shapeId}/bend`. The example `bend-one-edge` shows the body.
 
 ## Check and adjust
 

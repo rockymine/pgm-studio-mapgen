@@ -53,23 +53,29 @@ Carves cut after the paint:
 
 ## Usage
 
-To raise a hill, place a `mound` with an ellipse.
+**Raise a hill.** Place a `mound` with an ellipse.
+
+Example: a rise that hides a team's entrance from the other side.
 
 ```json modifier
 {"id": "hill", "op": "mound", "rise": 9, "soft": 0.3, "mask": {"areas": [
   {"type": "ellipse", "center_x": -20, "center_z": 8, "radius": 12, "radius_z": 9}]}}
 ```
 
-To flatten a site for buildings, place a `level` after the shaping modifiers.
+**Flatten a site.** Place a `level` after the shaping modifiers.
+
+Example: a yard for two houses next to a spawn.
 
 ```json modifier
 {"id": "yard", "op": "level", "top": 10, "mask": {"mirror": false, "areas": [
   {"type": "ellipse", "center_x": 0, "center_z": 0, "radius": 8}]}}
 ```
 
-To keep a shape unmoved, add `masks` with its id and `not`.
+**Keep a shape unmoved.** Add `masks` with its id and `not`.
 
-To make the ground uneven, place a `noise` with a `board` area last.
+**Make the ground uneven.** Place a `noise` with a `board` area last.
+
+Example: small irregularities on a meadow.
 
 ```json modifier
 {"id": "rough", "op": "noise", "mask": {"areas": [{"type": "board"}]},

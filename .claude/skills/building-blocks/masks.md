@@ -37,45 +37,49 @@ Fields of the `blocks` mask:
 | `within` | search distance in blocks; `beside` and `around` 1 to 8, `above` and `below` 1 to 16, `across` 0 to 16 | 1 |
 | `not` | inverts the mask | `false` |
 
-A `blocks` mask names `blocks`, `groups` or `of`. `across` needs `of` and accepts no `blocks` or `groups`. Kind words for `of` include `shape`, `modifier`, `fluid`, `path`, `enclosure`, `carve`, `room`, `tree`, `boulder`, `house`, `object`, `cloud`, `wall`, `spawn` and `woolRoom`. With `across`, `of` also accepts region words, such as `"of": "spawn ground"` or `"of": "kept clear"`.
+A `blocks` mask names `blocks`, `groups` or `of`. `across` needs `of` and accepts no `blocks` or `groups`.
 
-`void` with `side` `beside` finds a column with no block.
+Kind words for `of` include `shape`, `modifier`, `fluid`, `path`, `enclosure`, `carve`, `room`, `tree`, `boulder`, `house`, `object`, `cloud`, `wall`, `spawn` and `woolRoom`. `goal` works with every `side`. Other region words, such as `"of": "spawn ground"`, work with `across` only.
+
+`void` with `side` `beside` finds an empty column.
 
 ## Usage
 
-To restrict a material to a type of ground, add one mask for each property: slope, height and distance to other blocks.
+**Restrict a material to a type of ground.** Add one mask for each property: slope, height and distance to other blocks.
 
-Example: gravel patches on a steep, low hillside.
+Example: gravel patches as loose scree on a steep, low hillside.
 
 ```json masks
 [{"kind": "slope", "from": 25}, {"kind": "height", "to": 20},
  {"kind": "noise", "scale": 8, "from": 0.5, "seed": 4}]
 ```
 
-For bare rock near the peak, change the material and replace `to` with `from` in the height mask.
+For bare rock near a peak, change the material and use `from` in the height mask.
 
-To paint the ground around a piece, use `of` with `"side": "around"`, and add a `depth` mask with `"to": 1` to paint the surface only. The area follows the position of the piece.
+**Paint the ground around a piece.** Use `of` with `"side": "around"`, and add a `depth` mask with `"to": 1` to paint the surface only. The area follows it.
 
-Example: a gravel yard, 3 blocks wide, around a house with the id `mill`.
+Example: a gravel work yard, 3 blocks wide, around a house with the id `mill`.
 
 ```json masks
 [{"kind": "blocks", "of": "mill", "side": "around", "within": 3},
  {"kind": "depth", "to": 1}]
 ```
 
-Other applications are sand around a pond and dirt around a trunk.
+Other applications: sand around a pond, dirt around a trunk.
 
-To exclude blocks, a piece, a kind of piece or a painted area from a pattern, add a `blocks` mask with `"not": true`.
+**Exclude blocks, a piece, a kind of piece or a painted area from a pattern.** Add a `blocks` mask with `"not": true`.
 
-Example: a track that ends at the gravel yard.
+Example: a meadow pattern that stops short of the yard of the mill.
 
 ```json mask
 {"kind": "blocks", "of": "mill", "side": "around", "within": 3, "not": true}
 ```
 
-To lay a pattern over a material, add a second paint rule with its own mask. Do not nest the pattern inside the material, as the example `veined-rock` shows.
+**Lay a pattern over a material.** Add a second paint rule with its own mask. Do not nest the pattern inside the material. The example `veined-rock` adds veins to a rock this way.
 
-To add detail to a finished building, select a part with `of` and `parts`, and limit it with `height` and `noise` masks, such as moss on the lowest courses of a wall.
+**Add detail to a finished building.** Select a part with `of` and `parts`, and limit it with `height` and `noise` masks.
+
+Example: moss on the lowest courses of an old mill.
 
 ```json masks
 [{"kind": "blocks", "of": "mill", "parts": ["wall"]}, {"kind": "height", "to": 2},
@@ -86,7 +90,7 @@ A noise `from` of 0.49 lays about half the ground, 0.6 a third and 0.78 under a 
 
 ## Check and adjust
 
-To preview what masks select, request `GET /map/{slug}/record?did=stands&masks=[…]&format=png`.
+To preview masks, request `GET /map/{slug}/record?did=stands&masks=[…]&format=png`.
 
 | problem | correction |
 |---|---|

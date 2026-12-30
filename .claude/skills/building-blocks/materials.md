@@ -37,14 +37,18 @@ The rules stand in `paint` of the layout or of the refinement. A rule states a `
 
 ## Usage
 
-To mix several blocks, use a `cell` material with a palette. A `cellSize` of 1 mixes block by block.
+**Mix several blocks.** Use a `cell` material with a palette. A `cellSize` of 1 mixes block by block.
+
+Example: gravel and cobblestone on a yard behind a house.
 
 ```json material
 {"kind": "cell", "seed": 3, "cellSize": 2, "jitter": 50, "warp": 2,
  "palette": [{"kind": "solid", "id": 13}, {"kind": "solid", "id": 4}]}
 ```
 
-To lay layers down from the top, use a `banded` material. Grass over dirt is one application, and sand over sandstone is another.
+**Lay layers down from the top.** Use a `banded` material. Grass over dirt is one application, and sand over sandstone is another.
+
+Example: one course of grass over two of dirt on a meadow.
 
 ```json material
 {"kind": "banded", "stack": {"ending": "hold", "bands": [
@@ -52,7 +56,9 @@ To lay layers down from the top, use a `banded` material. Grass over dirt is one
   {"material": {"kind": "solid", "id": 3}, "thickness": 2}]}}
 ```
 
-To show a change of ground by altitude, use `axis` `height`. To show a change by steepness, use `axis` `slope`.
+**Change the material with the ground.** Use `axis` `height` to change it by altitude, and `axis` `slope` to change it by steepness.
+
+Example: grass on the flat of a hill and stone on its sides.
 
 ```json material
 {"kind": "banded", "axis": "slope", "stack": {"ending": "hold", "bands": [
@@ -60,10 +66,10 @@ To show a change of ground by altitude, use `axis` `height`. To show a change by
   {"material": {"kind": "solid", "id": 1}, "thickness": 60}]}}
 ```
 
-To reuse one material in several places, name it in `refinement.materials` and write `{"use": name}`. Only the refinement reads this form.
+**Reuse one material.** Name it in `refinement.materials` and write `{"use": name}`. Only the refinement reads this form.
 
 ## Check and adjust
 
-`POST /terrain/material-preview` draws a material and `POST /terrain/theme-preview` draws a theme. Both accept `?format=png`. `GET /blocks` lists every block with its colour. The preview draws on grey stone, so judge the fit with `GET /map/{slug}/render/eye`.
+`POST /terrain/material-preview` draws a material and `POST /terrain/theme-preview` draws a theme. Both accept `?format=png`. `GET /terrain/blocks` lists every block a material may lay, with its colour. The preview draws on grey stone, so judge the fit with `GET /map/{slug}/render/eye`.
 
 The studio refuses a material it cannot read and names the field. `GET /examples?group=material` lists whole examples.
