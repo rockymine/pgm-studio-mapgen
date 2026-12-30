@@ -84,6 +84,7 @@ Reach for a row before writing anything that computes an answer.
 | **Where may a piece stand at all?** | `POST …/sketch/placement?for=<kind\|recipe\|id>&format=text`, **the layout goes in the body**, so a draft can be asked. A dot is a free column, a letter is the first rule that refuses it, and each letter says whether the build declines or only complains. A kind wins over a recipe or id of the same word; `width` and `depth` are read for a kind or a house recipe, `rise` for a kind | placing one by eye. placing from this map is what gets declines to zero |
 | May *this* piece stand *here*? | the same question with the piece's id as `for`, which asks with its own foot, turn and copies; then `tools/loop.py --candidates <pieceId> x,z …` for a few places in one pass | placing it and reading the decline |
 | What did the route actually cost? | `GET …/walk?from=&to=&aim=&format=text`, or the report's `route spawn-N to <goal>` | assuming the shortest line is the route |
+| Is there a **wide** way between two places, and where is it narrowest? | the same read with `from=spawn&to=enemy monument&wide=4&high=3&team=<team>`, *Walk the map* below | the `travel` line, which is one block wide |
 | …and on a **stacked** board? | the same read, with **`from=x,z,y`**, the `y` picks which storey of the column is meant | `x,z` alone, which walks to the column *under* an elevated goal and calls it walked end to end |
 | Is a lower storey still made of what I painted it? | `GET …/column?at=x,z` | the isometric, the census, or the 200, none of the three sees it |
 | Is the board joined up, per team? | `GET …/preflight` | the export, at 409, after a whole world is built |
@@ -134,6 +135,21 @@ A world that is not a stored map (a community map, a hand-finished world) is rea
 piece is meant to float, or the report names it with its reason.
 
 ## Walk the map
+
+**`from`, `to` and `via` take words as well as `x,z`.** The words are `spawn`, `wool`, `monument`, `core`, `goal` (a
+monument or a core), `hill`, `flag`, score box and `spawner`, with `own` or `enemy` before them and `team` to tell which,
+or a piece id. Several `via` places are separated by `;`, and a word the map has nothing for is refused.
+
+**`wide` and `high` ask for a way with that much room.** `wide=4&high=3` is what the criteria ask, with steps up of one block
+and drops of up to 3. The answer's `way` says how it ends (gone to, or reached from a place), how wide it was `found`, the
+most blocks placed at one place, the blocks of seals broken and the narrowest place with the piece beside it. A narrower
+`found` than asked is the way at its best.
+
+```
+GET /map/{slug}/walk?from=spawn&to=enemy%20monument&team=red-team&wide=4&high=3&format=text
+
+  spawn spawn-red to monument destroyable-blue, reached from 67,21,3: 4 of 4 wide, at most 0 blocks placed at one place, 21 bridged
+```
 
 **Ask `GET /map/{slug}/walk` for every way a player should take, and ask it with more than one `aim`.** Go from each spawn to each
 goal, up every stair and tower, and into every building. Name the storey with `x,z,y` at both ends.

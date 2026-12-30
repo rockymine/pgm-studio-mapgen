@@ -30,6 +30,9 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
   `"height": {"at": floor}`.
 - **A shaft into a chamber stands at the chamber's wall.** Its ladder needs rock behind it, so in the middle of a room it ends at
   the ceiling, and `ladder reached` says so. Ask `walk` from the floor to the top.
+- **A way through a cave is asked with `via`.** `GET …/walk?from=spawn&to=enemy%20monument&via=x,z&wide=4&high=3&team=<team>`
+  goes through that place, so a route round the outside cannot stand in for the cave. Where the cave is 4 wide the answer
+  says `4 of 4 wide`.
 - **A carved cave is bare.** Paint rules dress it, and one hill of clay or sand is kept as it is by stating none.
 - A tunnel floor is the ground's top course, so give it a shape of its own with rock or a path set.
 - **Symmetry holds.** A cave on one side stands on every image.

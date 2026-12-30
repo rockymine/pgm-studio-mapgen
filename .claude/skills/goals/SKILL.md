@@ -65,6 +65,16 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 `GET …/goals` (how each is found from the spawns, control points and flags among them), `GET …/walk`, `GET …/preflight`,
 `GET …/criteria`. No check judges a control point or flag, so report every team's walk to each.
 
+## Ways
+
+**`way wide enough` wants each way from a spawn to a goal, and between a team's own goals, 4 wide and 3 high.**
+`way climbs little` allows 3 blocks placed at one place. Ask the way itself with `GET …/walk` and `wide=4&high=3`.
+
+**Where a map means a way to be narrow, a line of the map lifts or changes the rule, and the run's report says why.**
+`{"id": "way wide enough", "for": ["map"]}` in `dressing.placement` lifts it, and `"least": 2` beside it asks for 2
+instead. `way climbs little` takes `most` the same way. A new `id` with `from`, `to`, `via` and `high` states a rule for one
+way of its own.
+
 ## Checks
 
 `goal spawn ratio`, `goal near own spawn`, `opposing goals apart`, `own goals apart`, `goal behind front`,
@@ -72,3 +82,4 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 `goal under no roof`, `goal outside spawns` and `goal outside wool rooms` (refuse), `goal beside land`,
 `goal clear of edge`, `goal over land beside`, `goal raised as stated`, `wool monument over ground` (refuses), `monument over plate`, `monument on solid ground`, `monument left to break`, `core lava across`,
 `piece off goal`, `everything reached`, `spawn off wool way`, `nothing ends the match`.
+`way wide enough` and `way climbs little` (complaints).
