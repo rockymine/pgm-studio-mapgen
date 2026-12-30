@@ -224,6 +224,42 @@ every pull request that touches a skill, against the deployed studio, so a skill
 until the studio has deployed it.
 `skills-check-test.py` holds one dead name of each kind the check has to find.
 
+## `loop.py` — the spec through the previews, in seconds
+
+```bash
+python3 tools/loop.py specs/<slug> [--slug <slug>] [--no-dressing]
+                      [--candidates <pieceId> x,z [x,z ...]]
+                      [--profile x=<x>[,z=<z0>..<z1>[,step=<n>]]] [--profile z=<z>[,x=<x0>..<x1>]]
+                      [--column x,z [x,z ...]]
+```
+
+A drive stores, exports and pictures the board in ten to fifteen seconds, and most of what it decides was
+decided by a preview that takes two.
+This reads the spec exactly as `drive.py` does — the layout, with its refinement applied by the studio in a dry
+run of the source — and posts the result to `sketch/dressing`
+without storing anything.
+
+**What it answers.** The dressing preview gives what every piece did, printing each decline with its rule and
+coordinates.
+
+**The map has to have been driven once**, because the dressing preview reads the stored intent for the
+spawn doors and the goal rings `kept clear ground` keeps clear. After that every placement question is a loop pass,
+and the drive is the last step rather than the first.
+
+`--candidates` asks whether **this** piece stands at a position. `POST …/sketch/placement?for=<id>` answers that for every
+column at once: it asks with the piece's own foot, height, turn and mirrored copies, and each letter names the rule.
+Try `--candidates` for the few places you pick from it: the named piece is duplicated at every position given, as
+`cand-1`, `cand-2`, …, and one pass answers which stand and which are declined, with the rule and the coordinates.
+Eight candidates cost one pass.
+
+A few rules that count over the whole piece are not asked by the question; it names them
+under the letters.
+
+`--profile` and `--column` post `sketch/columns`, the one heavy read here (it builds the board), and print the
+ground's surface along a line, or the whole column at a position as its runs with the layer that drew each.
+It is the read that showed a scarp's shelf on the wrong side of its lip, which no render was small enough to
+hide and no render was large enough to show.
+
 ## The world tools — reading a world a person finished
 
 `anvil.py`, `world-diff.py` and `lift.py` read Anvil worlds directly, in the standard library alone, for a world a
