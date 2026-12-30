@@ -85,19 +85,19 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">43.5,19,-60.5</point>
-        <point id="red-spawn-point">-43.5,19,60.5</point>
-        <point id="observer-spawn">0,34,62</point>
-        <rectangle id="blue-spawn" min="32,-66" max="52,-54"/>
-        <rectangle id="red-spawn" min="-52,54" max="-32,66"/>
-        <cuboid id="monument-region" min="-58,18,23" max="-57,21,24"/>
-        <cuboid id="monument-2-region" min="57,18,-24" max="58,21,-23"/>
+        <point id="blue-spawn-point">43.5,18,-60.5</point>
+        <point id="red-spawn-point">-43.5,18,60.5</point>
+        <point id="observer-spawn">60,51,44</point>
+        <rectangle id="blue-spawn" min="36,-66" max="51,-55"/>
+        <rectangle id="red-spawn" min="-51,55" max="-36,66"/>
+        <cuboid id="monument-region" min="-59,18,22" max="-56,24,25"/>
+        <cuboid id="monument-2-region" min="56,18,-25" max="59,24,-22"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
         </union>
         <negative id="not-build-area">
-            <rectangle id="build-area-1" min="-18,-18" max="18,18"/>
+            <rectangle id="build-area-1" min="-30,-18" max="30,18"/>
         </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>

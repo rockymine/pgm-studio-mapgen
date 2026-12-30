@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Spillmere: a small destroy the monument board of two banks and one bridge, half turned about 0, 0.
+"""Spillmere: a small destroy the monument map of two banks and one bridge, half turned about 0, 0.
 
 Red holds the south west. A broad pond fills the middle of its bank and spills over a weir into the void in the east. The cottage the team
 spawns in stands behind the water, the monument on a round of lawn west of it, and a neck of land leads to the bridge.
 """
-import importlib.util
 import json
 import math
 import os
@@ -20,6 +19,7 @@ from paint_rules import theme_rules  # noqa: E402
 LEVEL, BED, BACK, LAWN = 14, 9, 17, 15                                                      # top courses
 GOAL, POND, SPILL = (-58, 23), (-41, 38), 39                                              # the monument, the middle of the water, the z of the weir
 CEILING = 40
+ACROSS, ALONG = 30, 18                                                                     # half the build zone, over the void from bank to bank
 
 
 # ---------------------------------------------------------------- the ground
@@ -43,7 +43,7 @@ def warp(angle):
 
 
 def open_ground(x, z):
-    back = between(z, [(50, LEVEL), (57, BACK), (70, BACK + 1)])
+    back = between(z, [(50, LEVEL), (56, BACK), (65, BACK), (70, BACK + 1)])                 # level under the cottage
     return max(back, between(math.dist((x, z), GOAL), [(7, LAWN), (10, LEVEL)]))
 
 
@@ -68,7 +68,11 @@ def knots():
                 yield x, z, y if reach < 13 else open_ground(x, z)
     for x in (-31, -29, -27, -25, -23, -21, -19, -17, -15):                                                # the run to the weir
         for off, y in ((-3.6, LEVEL), (-2.4, LEVEL - 3), (0, LEVEL - 3), (2.4, LEVEL - 3), (3.6, LEVEL), (-5.4, LEVEL), (5.4, LEVEL)):
-            yield x, SPILL + off, y
+            if not (-36 < x < -26 and -5 < off < -2):
+                yield x, SPILL + off, y
+    for x in range(-35, -26, 2):                                                             # the pit the mill wheel turns in
+        yield x, 34.1, LEVEL
+        yield from ((x, z, LEVEL - 4) for z in (34.9, 36, 37))
     for reach in (0, 7, 10):
         for k in range(14 if reach else 1):
             yield GOAL[0] + reach * math.cos(math.tau * k / 14), GOAL[1] + reach * math.sin(math.tau * k / 14), LAWN if reach < 10 else LEVEL
@@ -97,8 +101,16 @@ def oval(x, z, r, deep, turn=0, **rest):
     return {"type": "ellipse", "center_x": x, "center_z": z, "radius": r, "radius_z": deep, "turn": turn, **rest}
 
 
+# Hollows whose middle lies out over the void, so that only their flank pulls the edge of the land down: x, z, both reaches, turn, floor
+DIPS = [(-73, 1, 11, 14, -35, 5), (-80, 26, 11, 13, 0, 5), (-77, 51, 9, 11, 20, 6), (-35, 74, 13, 10, 0, 10), (-13, 28, 9, 12, 0, 6), (-13, 60, 9, 11, 25, 8), (-46, -21, 15, 11, 5, 5), (-20, -17, 11, 9, 20, 6), (-64, -11, 8, 12, -40, 7)]
+CAVE = [[-65, 46], [-63, 52, 9], [-59, 56, 5.5], [-54, 58, 5]]
 modifiers = [
     {"id": "tussocks", "op": "noise", "seed": 5, "sizes": [{"cell": 11, "octaves": 2, "rise": 2}], "mask": {"areas": [oval(-66, 48, 5, 10, 12), oval(-42, 66, 20, 4), oval(-42, -11, 14, 4), oval(-68, 10, 5, 6)]}},
+    *({"id": f"dip-{n}", "op": "crater", "floor": low, "flat": 1.5, "slope": .9, "melt": 3,
+       "mask": {"areas": [oval(x, z, across, along, turn)]}} for n, (x, z, across, along, turn, low) in enumerate(DIPS)),
+    # a cave under the back of the bank, from the meadow in the west down to a room beside the cottage
+    {"id": "cave-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 4, "mask": {"areas": [{"type": "polyline", "radius": 1.6, "vertices": CAVE[:3], "rough": {"cell": 9, "share": .15, "seed": 6}}]}},
+    {"id": "cave-room", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 7, "mask": {"areas": [{"type": "polyline", "radius": 2.6, "vertices": CAVE[2:], "rough": {"cell": 9, "share": .2, "seed": 8}}]}},
 ]
 
 
@@ -117,9 +129,10 @@ def bands(axis, *rows, ending="hold", **rest):
 
 
 STONE, ANDESITE, GRASS, DIRT, COARSE, GRAVEL, SAND, COBBLE = solid(1), solid(1, 5), solid(2), solid(3), solid(3, 1), solid(13), solid(12), solid(4)
-ROCK = bands("height", (STONE, 4), (ANDESITE, 1), (STONE, 3), (cell(4, 3, DIRT, COARSE), 40))
-TURF = bands("depth", (GRASS, 1), (DIRT, 2))
-THEMES = {"meadow": theme_rules(ROCK, ROCK, bands("slope", (TURF, 44), (ROCK, 46)), 3)}
+ROCK = {"kind": "noise", "seed": 41, "scale": 4, "octaves": 2, "rise": 5, "stops": [ANDESITE, ANDESITE, STONE, STONE, COBBLE, COBBLE]}
+TURF = bands("depth", (GRASS, 1), (cell(4, 2, DIRT, DIRT, COARSE, rise=1), 2))
+THEMES = {"meadow": theme_rules(ROCK, ROCK, bands("slope", (TURF, 56), (ROCK, 34)), 3)}
+THEMES["meadow"]["paint"].insert(2, {"id": "vein", "material": solid(1, 1), "masks": [{"kind": "voronoi", "seed": 29, "cellSize": 13, "rise": 9, "to": 1}, {"kind": "noise", "seed": 77, "scale": 7, "octaves": 2, "rise": 6, "from": .5}]})   # granite in broken veins
 
 
 def line(radius, *points, **rest):
@@ -128,6 +141,12 @@ def line(radius, *points, **rest):
 
 def road(name, radius, *points, material=None):
     return {"id": name, "label": "path", "material": material or TRACK, "outline": line(radius, *points, rough={"cell": 7, "share": .2, "seed": len(name)})}
+
+
+def floor(name, x0, z0, x1, z1):
+    """Planks in the ground of a house, wherever nothing stands on it."""
+    return {"id": f"floor-{name}", "material": solid(5, 1), "outline": {"type": "rectangle", "min_x": x0, "min_z": z0, "max_x": x1, "max_z": z1},
+            "masks": [{"kind": "blocks", "of": "ground"}, {"kind": "blocks", "blocks": ["air"], "side": "above"}]}
 
 
 TRACK = cell(21, 2, COARSE, COARSE, GRAVEL)
@@ -141,18 +160,23 @@ WET = {"kind": "blocks", "blocks": ["water"], "side": "around", "within": 2}
 FLOWERS = {"kind": "cell", "seed": 3, "cellSize": 2, "jitter": 1, "palette": [solid(38, 8), solid(37), solid(38, 3), solid(38, 5)]}
 paint = [
     {"id": "bed", "material": cell(7, 3, SAND, GRAVEL, solid(82)), "masks": [{"kind": "blocks", "blocks": ["water"], "side": "above"}]},
+    {"id": "cave-walls", "material": ROCK, "masks": [{"kind": "blocks", "of": "carve", "side": "around"}, {"kind": "height", "to": LEVEL - 2}]},
+    {"id": "cave-floor", "material": cell(10, 2, GRAVEL, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "of": "carve", "side": "above", "blocks": ["air"]}]},
     {"id": "beach", "material": SAND, "masks": [WET, {"kind": "height", "from": LEVEL - 1, "to": LEVEL}, NOISE(5, .42, 4)]},
-    road("east-bank", 1.7, (-44, 53), (-32, 52), (-24, 47), (-24, 34), (-25, 22), (-26, 8), (-22, 1), (-15, 0)), road("west-bank", 1.7, (-44, 53), (-57, 50), (-62, 42), (-60, 34), (-58, 29)),
-    road("to-bridge", 1.7, (-51, 19), (-42, 12), (-32, 5), (-22, 1)),
+    road("east-bank", 1.7, (-44, 53), (-32, 52), (-24, 47), (-24, 34), (-25, 22), (-26, 8), (-22, 1), (-14, 0)), road("west-bank", 1.7, (-44, 53), (-57, 50), (-62, 42), (-60, 34), (-58, 26)),
+    road("to-bridge", 1.7, (-56, 21), (-51, 19), (-42, 12), (-32, 5), (-22, 1)),
     # the lawn round the monument: two rings of stone with a bed of flowers between them
     {"id": "lawn-edge", "material": solid(98), "outline": oval(gx, gz, 6.6, 6.6)}, {"id": "lawn", "material": TURF, "outline": oval(gx, gz, 5.6, 5.6)}, {"id": "lawn-inner", "material": solid(98), "outline": oval(gx, gz, 3.2, 3.2)},
     {"id": "lawn-heart", "material": solid(98, 3), "outline": oval(gx, gz, 1.6, 1.6)},
     {"id": "cloth-cottage", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": "cottage", "parts": ["cloth"]}]},
+    # brick, granite and jungle planks in patches; granite has no stair, so a stair under it stays brick
+    {"id": "roof-tiles", "material": {"kind": "cell", "seed": 12, "cellSize": 2, "jitter": 1, "warp": 1, "rise": 1, "palette": [solid(45), solid(1, 1), solid(5, 3), solid(1, 1), solid(45), solid(5, 3), solid(1, 1), solid(5, 3)]}, "masks": [{"kind": "blocks", "of": "house", "parts": ["tiles"]}]},
+    {"id": "cloth-boat", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": "boat", "parts": ["cloth"]}]},
+    *(floor(name, *box) for name, box in (("cottage", (-49, 56, -38, 64)), ("mill", (-33, 26, -27, 33)))),
     {"id": "tall-grass", "material": solid(31, 1), "masks": [*ON("grass block"), NOISE(6, .42, 2), SHARE(.34)]},
     {"id": "blooms", "material": FLOWERS, "masks": [*ON("grass block"), NOISE(7, .6, 11), SHARE(.5)]},
     {"id": "lawn-blooms", "material": {"kind": "cell", "seed": 8, "cellSize": 1, "jitter": 0, "palette": [solid(38, 7), solid(38, 6), solid(38, 4)]}, "outline": oval(gx, gz, 5.6, 5.6), "masks": [*ON("grass block"), SHARE(.6)]},
     {"id": "reeds", "material": solid(31, 2), "masks": [*ON("grass block"), WET, SHARE(.5)]},
-    {"id": "lilies", "material": solid(111), "outline": oval(POND[0] - 5, POND[1] + 3, 9, 9), "masks": [*ON("water"), NOISE(4, .55, 3), SHARE(.45)]},
 ]
 
 
@@ -166,22 +190,25 @@ def row(name, style, places, **rest):
     return [recipe(f"{name}-{n}", x, z, style if isinstance(style, str) else style[n % len(style)], turn=turn[0] if turn else 0, **rest) for n, (x, z, *turn) in enumerate(places)]
 
 
-spec = importlib.util.spec_from_file_location("ochregate", os.path.join(HERE, "..", "outlook-ochregate", "made.py"))
-ochregate = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(ochregate)
-styles = {**made.ALL, **{name: ochregate.ALL[name] for name in ("willow", "willow-low")},
-          "rock": {"kind": "boulder", "form": "round", "rough": {"share": .22}, "size": 2, "rock": cell(51, 3, STONE, ANDESITE)},
-          "stone": {"kind": "boulder", "form": "round", "rough": {"share": .22}, "size": 1.4, "rock": cell(52, 3, STONE, ANDESITE)}}
-BUILT = [recipe("cottage", -44, 60, "cottage-spawn", room="spawn-red"), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
-LIFE = [recipe("swan-0", -38, 31, "swan", turn=90, height={"at": LEVEL}), recipe("swan-1", -47, 32, "swan", turn=180, height={"at": LEVEL}), recipe("boat", -31, 42, turn=90, height={"at": LEVEL})]
-THINGS = [recipe("garden", -63, 47, height={"at": LEVEL + 1}), recipe("bench", -36, 50), recipe("wood", -36, 23), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
-TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-45, 21, 180))), *row("apple", ("apple", "apple-low"), ((-62, 59), (-55, -5, 90), (-68, 14, 180), (-33, -9)))]
-BUSHES = row("bush", ("bush-pink", "bush-green", "bush-blue", "bush-white"), ((-57, 62), (-70, 30), (-70, 44), (-28, 61), (-24, -8), (-46, -10), (-60, 4), (-22, 26), (-29, 48), (-47, 6), (-70, 22), (-35, 13), (-19, 7), (-58, 40)))
-ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -46, 0), ("stone", -40, 3), ("rock", -70, 38), ("stone", -53, 11), ("rock", -38, 18)))]
-props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *ROCKS, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "rectangle", "min_x": -56, "max_x": -18, "min_z": 24, "max_z": 52}},
-         recipe("lily", 0, 62, turn=0, height={"at": 32}, mirrors=False)]
-CLOSE = [thing["id"] for thing in (*BUILT, *LIFE, *THINGS, *BUSHES) if thing["id"] != "cottage"]
+# A way of pads from the jetty to the shore before the monument, one block of water between two clusters, and a few that lie by the reeds.
+HOPS = [(-42, 42), (-41, 42), (-42, 41), (-44, 39), (-43, 39), (-44, 38), (-46, 36), (-45, 36), (-46, 35), (-46, 33), (-45, 33), (-47, 32), (-47, 30), (-46, 30), (-47, 29)]
+STRAY = [(-52, 41), (-51, 42), (-51, 41), (-35, 47)]
+styles = {**made.ALL, "lilies": made.lilies(*((x - POND[0], z - POND[1]) for x, z in HOPS + STRAY))}
+BUILT = [recipe("cottage", -44, 60, "cottage-spawn", **{"for": "spawn-red"}), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("wheel", -31, 35, height={"at": LEVEL + 3}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
+LIFE = [recipe("swan-0", -39, 32, "swan", turn=180, height={"at": LEVEL}), recipe("swan-1", -50, 36, "swan", turn=0, height={"at": LEVEL}), recipe("boat", -35, 40, height={"at": LEVEL}), recipe("jetty", -41, 50, height={"at": LEVEL + 1}), recipe("lilies", *POND, height={"at": LEVEL + 1})]
+THINGS = [recipe("garden", -58, 4, height={"at": LEVEL + 1}), recipe("bench", -35, 50), recipe("sill", -44, 55, height={"at": BACK}), recipe("wood", -36, 23), recipe("hoard", -55, 58, height={"at": 5}), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
+TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-45, 22, 180))), *row("apple", ("apple", "apple-low"), ((-55, -5, 90), (-68, 13, 180), (-33, -9)))]
+BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-68, 34), (-32, 62), (-27, -6), (-38, -4), (-49, -6), (-29, 47), (-47, 6), (-69, 19), (-35, 13), (-19, 7), (-58, 40)))
+STONES = [recipe(f"stone-{n}", x, z, style) for n, (style, x, z) in enumerate((("obelisk", -46, 0), ("obelisk-low", -41, 2), ("obelisk", -70, 38), ("obelisk-low", -53, 11), ("obelisk-mid", -38, 18)))]
+props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *STONES, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "polygon", "vertices": [[-56, 24], [-27, 24], [-27, 34], [-18, 34], [-18, 44], [-27, 44], [-27, 52], [-56, 52]]}},
+         {"id": "stand", "kind": "object", "recipe": "stand", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "dragonfly", "for": "goal marker", "paint": "team"},
+         {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"}]
+CLOSE = [thing["id"] for thing in (*BUILT, *LIFE, *THINGS, *BUSHES, *STONES) if thing["id"] != "cottage"]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off fluid")]
+placement += [{"id": "piece off door approach", "for": ["jetty", "lilies", "swan-1", "sill"], "masks": []},     # the way out of the door goes on over the water
+              {"id": "object stands whole", "for": ["bridge", "weir", "jetty"], "masks": []}, # all three reach into the ground they join
+              {"id": "observer floor level", "for": ["observer"], "masks": []},                # the stand hangs in the air
+              {"id": "piece keeps clear", "for": ["sill"], "masks": []}]                      # the beam lies level with the floor behind it
 
 
 # ---------------------------------------------------------------- how it is played
@@ -190,16 +217,17 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 12,
-    "spawns": [{"id": "spawn-red", "team": "red", "point": {"x": -43.5, "y": BACK + 1, "z": 60.5}, "yaw": 180, "protection": [{"points": [[-52, 54], [-32, 54], [-32, 66], [-52, 66]]}],
-                "house": {"wings": [{"corners": [[-50, 56], [-38, 64]]}], "style": None}, "doors": [{"edge": "north"}], "iron": [{"x": -34.5, "y": BACK + 1, "z": 60.5}]}],
-    "destroyables": [{"owner": "red", "name": "Monument", "style": "pillar-3", "materials": "obsidian", "anchor": {"x": GOAL[0], "y": LAWN + 1, "z": GOAL[1]}, "height": {"over": 2}}],
-    "build": {"maxHeight": CEILING, "areas": [{"points": [[-18, -18], [18, -18], [18, 18], [-18, 18]]}]},
-    "observer": {"point": {"x": 0, "y": 33, "z": 62}, "yaw": 135, "signHolders": [{"point": {"x": -4, "y": 34, "z": 60}, "facing": "south"}, {"point": {"x": -4, "y": 34, "z": 64}, "facing": "north"}]},
+    "spawns": [{"id": "spawn-red", "team": "red", "x": -43.5, "z": 60.5, "turn": 180, "protection": [{"points": [[-51, 55], [-36, 55], [-36, 66], [-51, 66]]}],
+                "house": {"wings": [{"corners": [[-50, 56], [-38, 64]]}], "style": None}, "doors": [{"edge": "north"}], "iron": []}],
+    "destroyables": [{"owner": "red", "name": "Monument", "recipe": "hanging-monument", "materials": "obsidian", "x": GOAL[0], "z": GOAL[1], "height": {"over": 2}}],
+    "build": {"maxHeight": CEILING, "areas": [{"points": [[-ACROSS, -ALONG], [ACROSS, -ALONG], [ACROSS, ALONG], [-ACROSS, ALONG]]}]},
+    "observer": {"x": 60, "z": 44, "height": {"at": 50}, "turn": 135, "signHolders": [{"x": 55, "z": 46, "turn": 90, "height": {"at": 51}}, {"x": 62, "z": 39, "turn": 180, "height": {"at": 51}}]},  # on the middle line, out over the void
+    "meta": {"name": "Spillmere"},
     "gamemodes": ["dtm"],
 }
 refinement = {
     "themes": THEMES, "mapTheme": "meadow", "biome": {"kind": "solid", "id": 1}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "paints": {"team": [{"id": "team colour", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Opus 5.6"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):

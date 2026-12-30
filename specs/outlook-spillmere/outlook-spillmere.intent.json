@@ -21,29 +21,26 @@
   {
    "id": "spawn-red",
    "team": "red",
-   "point": {
-    "x": -43.5,
-    "y": 18,
-    "z": 60.5
-   },
-   "yaw": 180,
+   "x": -43.5,
+   "z": 60.5,
+   "turn": 180,
    "protection": [
     {
      "points": [
       [
-       -52,
-       54
+       -51,
+       55
       ],
       [
-       -32,
-       54
+       -36,
+       55
       ],
       [
-       -32,
+       -36,
        66
       ],
       [
-       -52,
+       -51,
        66
       ]
      ]
@@ -71,26 +68,17 @@
      "edge": "north"
     }
    ],
-   "iron": [
-    {
-     "x": -34.5,
-     "y": 18,
-     "z": 60.5
-    }
-   ]
+   "iron": []
   }
  ],
  "destroyables": [
   {
    "owner": "red",
    "name": "Monument",
-   "style": "pillar-3",
+   "recipe": "hanging-monument",
    "materials": "obsidian",
-   "anchor": {
-    "x": -58,
-    "y": 16,
-    "z": 23
-   },
+   "x": -58,
+   "z": 23,
    "height": {
     "over": 2
    }
@@ -102,19 +90,19 @@
    {
     "points": [
      [
-      -18,
+      -30,
       -18
      ],
      [
-      18,
+      30,
       -18
      ],
      [
-      18,
+      30,
       18
      ],
      [
-      -18,
+      -30,
       18
      ]
     ]
@@ -122,30 +110,33 @@
   ]
  },
  "observer": {
-  "point": {
-   "x": 0,
-   "y": 33,
-   "z": 62
+  "x": 60,
+  "z": 44,
+  "height": {
+   "at": 50
   },
-  "yaw": 135,
+  "turn": 135,
   "signHolders": [
    {
-    "point": {
-     "x": -4,
-     "y": 34,
-     "z": 60
-    },
-    "facing": "south"
+    "x": 55,
+    "z": 46,
+    "turn": 90,
+    "height": {
+     "at": 51
+    }
    },
    {
-    "point": {
-     "x": -4,
-     "y": 34,
-     "z": 64
-    },
-    "facing": "north"
+    "x": 62,
+    "z": 39,
+    "turn": 180,
+    "height": {
+     "at": 51
+    }
    }
   ]
+ },
+ "meta": {
+  "name": "Spillmere"
  },
  "gamemodes": [
   "dtm"
