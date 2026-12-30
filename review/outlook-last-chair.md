@@ -11,14 +11,29 @@ the other, where the lift ends and the second monument stands. Between the sides
 
 ## How it plays
 
-- The church monument is 48 blocks from the spawn and the summit 62. The enemy walks 178 and 176.
-- An ice cave lies under the plateau.
+- The church monument is 47 blocks from the spawn and the summit 63. The enemy walks 179 and 177.
+- An ice cave leads from the lake, through a hall under the summit, out to the road. The rock over the hall is 4 blocks thick, so a player can dig up to the monument.
+- The spawn protection covers the hotel and the iron and nothing else. Only the iron can be mined there.
 
 ## Techniques
 
 - One mesh is all the ground, and a function in the spec says how high it is anywhere.
-- Snow on roofs and crowns is a paint rule.
+- Roofs are whole blocks of dark oak with layers of snow on them. A smooth noise says where the snow has slid off, and there each step is a stair.
+- A mask keeps snow and plants out from under every roof, and houses have floors of a border and an inlay.
+- Roads stop at the ice by a height mask.
+- Each monument is three blocks of obsidian between a foot of stone and a small roof, over a hanging post. A snowflake with a heart in the team's colour hangs over it.
+- Banners in the team's colour hang at the shop and the hotel, white peaks under a sun.
 
 ## What went wrong
 
-- The snow groomer sank into the slope in the first version. It stands at a stated height now.
+- The first cave broke through the slope under a lift pylon and a lamp, so both floated. The way now runs in where the ground is steep, and each pylon stands on a foot of its own.
+- The groomer's stand had a skirt of 2, which dug a trench 21 blocks deep beside it. It has none now.
+- A rule that repainted all roofs also hit the cones of the hotel. The rule is gone, since the roofs carry their look in the recipe.
+- Firewood lay inside the church and torches hung on glass.
+
+## Lifted and left
+
+- `piece off goal marker` is lifted for the ice crystals: they stand in the cave, 11 blocks under the monument.
+- `piece held` and `observer floor level` are lifted for the island of the observers, which hangs in the air.
+- `piece back from house` and `piece off object` are lifted for houses, goods, lamps and the lift, which stand close in a village.
+- Left as complaints: the hotel is longer than 20 blocks, two paths run as ledges along the cliff, and the monuments with their post and roof are 8 blocks tall.

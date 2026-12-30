@@ -10,8 +10,7 @@
         <author>Opus 5.6</author>
     </authors>
     <contributors>
-        <contributor uuid="fe3608b7-d105-4029-8800-34b3147065b6" contribution="Original builder of the copied trees"/>
-        <!-- rockymine -->
+        <contributor contribution="Original builder of the copied trees">rockymine</contributor>
     </contributors>
     <teams>
         <team id="red-team" color="red" max="24">Red</team>
@@ -100,12 +99,12 @@
         <point id="blue-spawn-point">-0.5,29,-108.5</point>
         <point id="red-spawn-point">0.5,29,108.5</point>
         <point id="observer-spawn">76,45,0</point>
-        <rectangle id="blue-spawn" min="-15,-116" max="14,-92"/>
-        <rectangle id="red-spawn" min="-14,92" max="15,116"/>
-        <cuboid id="church-monument-region" min="12,23,65" max="13,26,66"/>
-        <cuboid id="summit-monument-region" min="-27,29,57" max="-26,32,58"/>
-        <cuboid id="church-monument-2-region" min="-13,23,-66" max="-12,26,-65"/>
-        <cuboid id="summit-monument-2-region" min="26,29,-58" max="27,32,-57"/>
+        <rectangle id="blue-spawn" min="-13,-115" max="12,-94"/>
+        <rectangle id="red-spawn" min="-12,94" max="13,115"/>
+        <cuboid id="church-monument-region" min="11,22,64" max="14,30,67"/>
+        <cuboid id="summit-monument-region" min="-28,28,56" max="-25,36,59"/>
+        <cuboid id="church-monument-2-region" min="-14,22,-67" max="-11,30,-64"/>
+        <cuboid id="summit-monument-2-region" min="25,28,-59" max="28,36,-56"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
@@ -116,8 +115,8 @@
         </union>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
-        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="everywhere" message="You may not edit the void!"/>
         <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
+        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="everywhere" message="You may not edit the void!"/>
     </regions>
     <renewables>
         <renewable region="iron-cubes" renew-filter="only-iron" replace-filter="only-air" avoid-players="2"/>

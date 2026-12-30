@@ -3677,7 +3677,7 @@
       "type": "rectangle",
       "operation": "add",
       "height_mode": "level",
-      "skirt": 2,
+      "skirt": 0,
       "floor": 0,
       "height": 32,
       "theme": "snow",
@@ -3713,6 +3713,34 @@
       "max_x": -20,
       "min_z": 78,
       "max_z": 91
+     },
+     {
+      "id": "pylon-foot",
+      "type": "rectangle",
+      "operation": "add",
+      "height_mode": "level",
+      "skirt": 0,
+      "floor": 0,
+      "height": 21,
+      "theme": "way",
+      "min_x": -28,
+      "max_x": -25,
+      "min_z": 40,
+      "max_z": 43
+     },
+     {
+      "id": "pylon-foot-2",
+      "type": "rectangle",
+      "operation": "add",
+      "height_mode": "level",
+      "skirt": 0,
+      "floor": 0,
+      "height": 28,
+      "theme": "way",
+      "min_x": -28,
+      "max_x": -25,
+      "min_z": 68,
+      "max_z": 71
      },
      {
       "id": "yard-lake-1",
@@ -3751,10 +3779,10 @@
       "floor": 0,
       "height": 14,
       "theme": "snow",
-      "min_x": 32,
-      "max_x": 45,
-      "min_z": 29,
-      "max_z": 38
+      "min_x": 34,
+      "max_x": 47,
+      "min_z": 30,
+      "max_z": 39
      },
      {
       "id": "yard-terrace-1",
@@ -3825,6 +3853,35 @@
       "max_x": -27,
       "min_z": 94,
       "max_z": 109
+     },
+     {
+      "id": "lift-walk",
+      "type": "polyline",
+      "operation": "add",
+      "height_mode": "level",
+      "skirt": 0,
+      "floor": 0,
+      "radius": 1.8,
+      "theme": "way",
+      "vertices": [
+       [
+        -6.5,
+        30.5
+       ],
+       [
+        -14.5,
+        30.5
+       ],
+       [
+        -19.5,
+        30.5
+       ]
+      ],
+      "anchor_heights": [
+       15,
+       15,
+       14
+      ]
      },
      {
       "id": "cliff-way",
@@ -3952,6 +4009,8 @@
        "groomer-stand",
        "station-floor",
        "top-floor",
+       "pylon-foot",
+       "pylon-foot-2",
        "yard-lake-1",
        "yard-lake-2",
        "yard-lake-3",
@@ -3960,6 +4019,7 @@
        "yard-terrace-3",
        "yard-church",
        "yard-hut",
+       "lift-walk",
        "cliff-way",
        "stair-way",
        "lodge-way"

@@ -21,30 +21,27 @@
   {
    "id": "spawn-red",
    "team": "red",
-   "point": {
-    "x": 0.5,
-    "y": 29,
-    "z": 108.5
-   },
-   "yaw": 180,
+   "x": 0.5,
+   "z": 108.5,
+   "turn": 180,
    "protection": [
     {
      "points": [
       [
-       -14,
-       92
+       -12,
+       94
       ],
       [
-       15,
-       92
+       13,
+       94
       ],
       [
-       15,
-       116
+       13,
+       115
       ],
       [
-       -14,
-       116
+       -12,
+       115
       ]
      ]
     }
@@ -73,9 +70,9 @@
    ],
    "iron": [
     {
-     "x": 7.5,
-     "y": 29,
-     "z": 95.5
+     "minX": 6,
+     "minZ": 94,
+     "renew": true
     }
    ]
   }
@@ -84,57 +81,54 @@
   {
    "owner": "red",
    "name": "Church Monument",
-   "style": "pillar-3",
+   "recipe": "shrine",
    "materials": "obsidian",
-   "anchor": {
-    "x": 12,
-    "y": 20,
-    "z": 65
-   },
+   "x": 12,
+   "z": 65,
    "height": {
-    "over": 3
+    "over": 2
    }
   },
   {
    "owner": "red",
    "name": "Summit Monument",
-   "style": "pillar-3",
+   "recipe": "shrine",
    "materials": "obsidian",
-   "anchor": {
-    "x": -27,
-    "y": 26,
-    "z": 57
-   },
+   "x": -27,
+   "z": 57,
    "height": {
-    "over": 3
+    "over": 2
    }
   }
  ],
  "observer": {
-  "point": {
-   "x": 76,
-   "y": 44,
-   "z": 0
+  "x": 76,
+  "z": 0,
+  "height": {
+   "at": 44
   },
-  "yaw": 90,
+  "turn": 90,
   "signHolders": [
    {
-    "point": {
-     "x": 76,
-     "y": 45,
-     "z": -3
-    },
-    "facing": "south"
+    "x": 76,
+    "z": -3,
+    "turn": 0,
+    "height": {
+     "at": 45
+    }
    },
    {
-    "point": {
-     "x": 76,
-     "y": 45,
-     "z": 3
-    },
-    "facing": "north"
+    "x": 76,
+    "z": 3,
+    "turn": 180,
+    "height": {
+     "at": 45
+    }
    }
   ]
+ },
+ "meta": {
+  "name": "Last Chair"
  },
  "gamemodes": [
   "dtm"
