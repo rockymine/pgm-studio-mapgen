@@ -24,6 +24,7 @@ The land is ash, basalt and cold lava with burnt trees. In the middle lies an is
 ## How it plays
 
 - The walk from the spawn to the west monument is 53 blocks and needs no placed block.
+- The walk from the spawn onto the deck of the east monument is 60 blocks and needs none either.
 - A player who falls off the platform dies in the lava.
 - A lava tube leads from the front into a cave hall with a pool of lava. Its back exit comes out east of the plant, since the plant stands where it used to end.
 
