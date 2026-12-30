@@ -19,7 +19,7 @@ the other, where the lift ends and the second monument stands. Between the sides
 
 - One mesh is all the ground, and a function in the spec says how high it is anywhere.
 - Roofs are whole blocks of dark oak with layers of snow on them. A smooth noise says where the snow has slid off, and there each step is a stair.
-- A mask keeps snow and plants out from under every roof, and houses have floors of a border and an inlay.
+- A mask keeps snow and plants out from under every roof, and snow out of the cave, and houses have floors of a border and an inlay.
 - Roads stop at the ice by a height mask.
 - Each monument is three blocks of obsidian between a foot of stone and a small roof, over a hanging post. A snowflake with a heart in the team's colour hangs over it.
 - Banners in the team's colour hang at the shop and the hotel, white peaks under a sun.
@@ -36,4 +36,4 @@ the other, where the lift ends and the second monument stands. Between the sides
 - `piece off goal marker` is lifted for the ice crystals: they stand in the cave, 11 blocks under the monument.
 - `piece held` and `observer floor level` are lifted for the island of the observers, which hangs in the air.
 - `piece back from house` and `piece off object` are lifted for houses, goods, lamps and the lift, which stand close in a village.
-- Left as complaints: the hotel is longer than 20 blocks, two paths run as ledges along the cliff, and the monuments with their post and roof are 8 blocks tall.
+- Left as complaints: the hotel is longer than 20 blocks, two paths run as ledges along the cliff, and the monuments with their post and roof are 7 blocks tall.

@@ -459,7 +459,7 @@ def sledge():
 
 
 def lamp():
-    return recipe("object", post={(0, 0, 0): WALL, (0, 1, 0): RAIL, (0, 2, 0): RAIL, (0, 3, 0): LOG, (1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2), (0, 4, 0): (LAYER, 2)})
+    return recipe("object", post={(0, 0, 0): WALL, (0, 1, 0): RAIL, (0, 2, 0): RAIL, (0, 3, 0): LOG, (1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2), (0, 3, 1): (TORCH, 3), (0, 3, -1): (TORCH, 4), (0, 4, 0): (LAYER, 2)})
 
 
 def groomer():
@@ -501,10 +501,10 @@ def snowflake():
 
 
 def shrine():
-    """Three blocks of obsidian between a foot of stone and a small roof of dark oak, over a hanging post. Snow lies on the roof."""
+    """Three blocks of obsidian between a foot of stone and a small roof of dark oak, over a hanging post."""
     sides = ((1, 0), (-1, 0), (0, 1), (0, -1))
     return recipe("object", post={(0, 0, 0): FENCE, (0, 1, 0): WALL}, body={(0, y, 0): (49, 0) for y in (3, 4, 5)}, holder={(0, 2, 0): STONE, (0, 6, 0): DARK},
-                  slabs={(x, 2, z): (44, 13) for x, z in sides} | {(x, 6, z): (126, 5) for x, z in sides}, snow={(0, 7, 0): (LAYER, 3)})
+                  slabs={(x, 2, z): (44, 13) for x, z in sides} | {(x, 6, z): (126, 5) for x, z in sides})
 
 
 def spawn_pad():

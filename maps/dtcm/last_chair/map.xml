@@ -101,10 +101,10 @@
         <point id="observer-spawn">76,45,0</point>
         <rectangle id="blue-spawn" min="-13,-115" max="12,-94"/>
         <rectangle id="red-spawn" min="-12,94" max="13,115"/>
-        <cuboid id="church-monument-region" min="11,22,64" max="14,30,67"/>
-        <cuboid id="summit-monument-region" min="-28,28,56" max="-25,36,59"/>
-        <cuboid id="church-monument-2-region" min="-14,22,-67" max="-11,30,-64"/>
-        <cuboid id="summit-monument-2-region" min="25,28,-59" max="28,36,-56"/>
+        <cuboid id="church-monument-region" min="11,22,64" max="14,29,67"/>
+        <cuboid id="summit-monument-region" min="-28,28,56" max="-25,35,59"/>
+        <cuboid id="church-monument-2-region" min="-14,22,-67" max="-11,29,-64"/>
+        <cuboid id="summit-monument-2-region" min="25,28,-59" max="28,35,-56"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>

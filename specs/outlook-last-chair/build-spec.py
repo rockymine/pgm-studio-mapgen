@@ -196,6 +196,7 @@ FLAT = {"kind": "slope", "to": 26}
 UNDER = {"kind": "blocks", "of": "tree", "parts": ["crown"], "side": "above", "within": 14}
 LAKE = {"type": "rectangle", "min_x": -46, "max_x": 47, "min_z": -22, "max_z": 23}
 WATCH = {"kind": "blocks", "of": "refuge", "side": "below", "not": True}
+DEEP_AIR = {"kind": "blocks", "of": "carve", "not": True}                                   # no snow in the cave
 
 
 # ---- floors: a border and an inlay, wherever nothing stands on the ground of a house
@@ -235,8 +236,8 @@ paint = [
     road("plateau-way", 1.6, (-27, 57), (-33, 64), (-33, 72), (-25, 76)), road("lodge-road", 1.8, (-1, 98), (-3, 99), (-14, 95), (-24, 91), (-33, 91), (-33, 94)),
     {"id": "cave-ice", "material": cell(17, 3, PACKED, PACKED, BLUE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "around", "within": 1}, {"kind": "height", "from": 11, "to": 23}]},
     {"id": "hall-ice", "material": cell(18, 3, PACKED, BLUE, PACKED), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-hall", "side": "around", "within": 1}, {"kind": "height", "from": 11, "to": 23}]},
-    {"id": "cave-floor", "material": cell(19, 2, SNOW, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "above"}]},
-    {"id": "hall-floor", "material": cell(19, 2, SNOW, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-hall", "side": "above"}]},
+    {"id": "cave-floor", "material": cell(19, 2, GRAVEL, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "above"}]},
+    {"id": "hall-floor", "material": cell(19, 2, GRAVEL, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-hall", "side": "above"}]},
     {"id": "icicles", "material": PACKED, "masks": [AIR, ICICLE, {"kind": "blocks", "of": "ground", "side": "above"}, {"kind": "blocks", "of": "ground", "side": "below", "within": 4, "not": True}, SHARE(.09)]},
     {"id": "icicle-tips", "material": solid(95, 3), "masks": [AIR, ICICLE, {"kind": "blocks", "of": "icicles", "side": "above"}, {"kind": "blocks", "of": "ground", "side": "below", "within": 3, "not": True}, SHARE(.6)]},
     {"id": "needles", "material": cell(15, 2, PODZOL, PODZOL, COARSE), "masks": [UNDER, NOISE(6, .32), {"kind": "blocks", "of": "path", "not": True}, {"kind": "depth", "to": 1}]},
@@ -247,8 +248,8 @@ paint = [
     {"id": "ferns", "material": solid(31, 2), "masks": [*ON("podzol", "coarse dirt"), *OPEN, SHARE(.3)]},
     {"id": "tufts", "material": solid(31, 1), "masks": [*ON("grass block"), *OPEN, SHARE(.3)]},
     {"id": "rime", "material": solid(78, 0), "masks": [*ON("grass block", "podzol"), *OPEN, NOISE(5, .62)]},
-    {"id": "drift-2", "material": solid(78, 2), "masks": [*ON("snow block"), *OPEN, WATCH, NOISE(8, .7)]},
-    {"id": "drift-1", "material": solid(78, 0), "masks": [*ON("snow block"), *OPEN, WATCH, NOISE(8, .56)]},
+    {"id": "drift-2", "material": solid(78, 2), "masks": [*ON("snow block"), *OPEN, WATCH, DEEP_AIR, NOISE(8, .7)]},
+    {"id": "drift-1", "material": solid(78, 0), "masks": [*ON("snow block"), *OPEN, WATCH, DEEP_AIR, NOISE(8, .56)]},
 ]
 
 
@@ -262,9 +263,9 @@ HOUSES = [recipe(name, x, z, style, turn=turn, height={"at": course + 1}) for na
 WORKS = [recipe("station", LIFT, 22), recipe("station-top", LIFT, 84), recipe("cable", LIFT, 0, height={"at": 1}), recipe("pylon", LIFT, 41, "pylon", height={"at": 21}), recipe("pylon-2", LIFT, 69, "pylon-low", height={"at": 28})]
 LAKE_THINGS = [recipe("bridge", 0, 0, height={"at": SHORE}, mirrors=False), recipe("sledge-lake", 22, 5, "sledge", turn=90), recipe("fishing", 27, -5), recipe("fishing-2", 12, 9, "fishing"), recipe("snowman-lake", -29, 5, "snowman")]
 GOODS = [recipe(f"goods-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate((
-    ("wood", 37, 71, 0), ("wood", 25, 70, 0), ("rack", -24, 96, 90), ("rack", 17, 92, 0), ("rack", 30, 71, 0), ("sledge", 28, 59, 90),
-    ("snowman", 20, 46, 0), ("snowman", 18, 110, 0), ("snowman", 22, 71, 0), ("gate", -22, 67, 0), ("gate", -16, 50, 0), ("gate", -20, 47, 0)))] + [recipe("groomer", -39, 80, height={"at": SHELF + 1})]
-LAMPS = [recipe(f"lamp-{n}", x, z, "lamp", turn=turn) for n, (x, z, turn) in enumerate(((4, 24, 0), (-9, 36, 0), (-5, 42, 90), (24, 58, 0), (-7, 70, 90), (-13, 83, 90), (1, 76, 0), (24, 72, 0), (17, 40, 90), (13, 87, 0), (-16, 88, 0), (-22, 40, 0)))]
+    ("wood", 37, 71, 0), ("wood", 27, 70, 0), ("rack", -24, 96, 90), ("rack", 17, 92, 0), ("sledge", 28, 59, 90),
+    ("snowman", 20, 46, 0), ("snowman", 18, 110, 0), ("gate", -22, 67, 0), ("gate", -16, 50, 0), ("gate", -20, 47, 0)))] + [recipe("groomer", -40, 80, height={"at": SHELF + 1})]
+LAMPS = [recipe(f"lamp-{n}", x, z, "lamp", turn=turn) for n, (x, z, turn) in enumerate(((4, 24, 0), (-9, 36, 0), (-5, 42, 90), (18, 51, 0), (-7, 70, 90), (-13, 83, 90), (1, 76, 0), (24, 70, 0), (17, 40, 90), (-16, 88, 0), (-22, 40, 0)))]
 DEEP = [recipe(f"crystals-{n}", x, z, style, height={"at": y}, turn=90 * n) for n, (style, x, z, y) in enumerate((("crystals", -33, 50, 14), ("crystals-2", -20, 54, 14), ("crystals-2", -23, 48, 14)))]
 TREES = showcase.trees()
 KINDS = ("tall-spruce-1", "tall-spruce-3", "tall-spruce-5", "large-pine-1", "tiny-spruce-1", "tiny-spruce-3", "tiny-spruce-5")
@@ -299,7 +300,7 @@ def turned(trees):
     return done
 
 
-FOREST = [recipe(name, x, z, kind, turn=turn) for name, x, z, kind, turn in turned([(f"tree-{n}", x + MOVED.get(n, (0, 0))[0], z + MOVED.get(n, (0, 0))[1], kind) for n, (x, z, kind) in enumerate(woods()) if n not in (8, 12, 21, 22, 23, 24)])]
+FOREST = [recipe(name, x, z, kind, turn=turn) for name, x, z, kind, turn in turned([(f"tree-{n}", x + MOVED.get(n, (0, 0))[0], z + MOVED.get(n, (0, 0))[1], kind) for n, (x, z, kind) in enumerate(woods()) if n not in (8, 12, 19, 21, 22, 23, 24)])]
 ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": "rock", "x": x, "z": z, "turn": 90 * (n % 4)} for n, (x, z) in enumerate(((-37, 6), (35, 10), (13, -4), (-22, 8), (6, 33), (9, 50)))]
 props = [*WORKS, *HOUSES, recipe("hotel", 0, 108, **{"for": "spawn-red"}), *LAKE_THINGS, *GOODS, *LAMPS, *DEEP, *FOREST, *ROCKS, {"id": "refuge", "kind": "object", "recipe": "refuge", "for": "observer"},
          {"id": "marker", "kind": "object", "recipe": "snowflake", "for": "goal marker", "paint": "team"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"}]

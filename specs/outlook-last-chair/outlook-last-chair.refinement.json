@@ -2212,7 +2212,7 @@
     "palette": [
      {
       "kind": "solid",
-      "id": 80,
+      "id": 13,
       "data": 0
      },
      {
@@ -2250,7 +2250,7 @@
     "palette": [
      {
       "kind": "solid",
-      "id": 80,
+      "id": 13,
       "data": 0
      },
      {
@@ -3247,6 +3247,11 @@
      "not": true
     },
     {
+     "kind": "blocks",
+     "of": "carve",
+     "not": true
+    },
+    {
      "kind": "noise",
      "scale": 8,
      "from": 0.7
@@ -3299,6 +3304,11 @@
      "kind": "blocks",
      "of": "refuge",
      "side": "below",
+     "not": true
+    },
+    {
+     "kind": "blocks",
+     "of": "carve",
      "not": true
     },
     {
@@ -62023,9 +62033,23 @@
        [
         0,
         3,
+        -1,
+        50,
+        4
+       ],
+       [
+        0,
+        3,
         0,
         17,
         1
+       ],
+       [
+        0,
+        3,
+        1,
+        50,
+        3
        ],
        [
         0,
@@ -64166,18 +64190,6 @@
         0,
         126,
         5
-       ]
-      ]
-     },
-     {
-      "name": "snow",
-      "blocks": [
-       [
-        0,
-        7,
-        0,
-        78,
-        3
        ]
       ]
      }
@@ -94054,7 +94066,7 @@
     "id": "goods-1",
     "kind": "object",
     "recipe": "wood",
-    "x": 25,
+    "x": 27,
     "z": 70,
     "turn": 0
    },
@@ -94077,21 +94089,13 @@
    {
     "id": "goods-4",
     "kind": "object",
-    "recipe": "rack",
-    "x": 30,
-    "z": 71,
-    "turn": 0
-   },
-   {
-    "id": "goods-5",
-    "kind": "object",
     "recipe": "sledge",
     "x": 28,
     "z": 59,
     "turn": 90
    },
    {
-    "id": "goods-6",
+    "id": "goods-5",
     "kind": "object",
     "recipe": "snowman",
     "x": 20,
@@ -94099,7 +94103,7 @@
     "turn": 0
    },
    {
-    "id": "goods-7",
+    "id": "goods-6",
     "kind": "object",
     "recipe": "snowman",
     "x": 18,
@@ -94107,15 +94111,7 @@
     "turn": 0
    },
    {
-    "id": "goods-8",
-    "kind": "object",
-    "recipe": "snowman",
-    "x": 22,
-    "z": 71,
-    "turn": 0
-   },
-   {
-    "id": "goods-9",
+    "id": "goods-7",
     "kind": "object",
     "recipe": "gate",
     "x": -22,
@@ -94123,7 +94119,7 @@
     "turn": 0
    },
    {
-    "id": "goods-10",
+    "id": "goods-8",
     "kind": "object",
     "recipe": "gate",
     "x": -16,
@@ -94131,7 +94127,7 @@
     "turn": 0
    },
    {
-    "id": "goods-11",
+    "id": "goods-9",
     "kind": "object",
     "recipe": "gate",
     "x": -20,
@@ -94142,7 +94138,7 @@
     "id": "groomer",
     "kind": "object",
     "recipe": "groomer",
-    "x": -39,
+    "x": -40,
     "z": 80,
     "height": {
      "at": 32
@@ -94176,8 +94172,8 @@
     "id": "lamp-3",
     "kind": "object",
     "recipe": "lamp",
-    "x": 24,
-    "z": 58,
+    "x": 18,
+    "z": 51,
     "turn": 0
    },
    {
@@ -94209,7 +94205,7 @@
     "kind": "object",
     "recipe": "lamp",
     "x": 24,
-    "z": 72,
+    "z": 70,
     "turn": 0
    },
    {
@@ -94224,20 +94220,12 @@
     "id": "lamp-9",
     "kind": "object",
     "recipe": "lamp",
-    "x": 13,
-    "z": 87,
-    "turn": 0
-   },
-   {
-    "id": "lamp-10",
-    "kind": "object",
-    "recipe": "lamp",
     "x": -16,
     "z": 88,
     "turn": 0
    },
    {
-    "id": "lamp-11",
+    "id": "lamp-10",
     "kind": "object",
     "recipe": "lamp",
     "x": -22,
@@ -94414,14 +94402,6 @@
     "turn": 180
    },
    {
-    "id": "tree-19",
-    "kind": "tree",
-    "recipe": "tiny-spruce-3",
-    "x": -43,
-    "z": 87,
-    "turn": 270
-   },
-   {
     "id": "tree-20",
     "kind": "tree",
     "recipe": "tiny-spruce-5",
@@ -94520,8 +94500,6 @@
      "goods-7",
      "goods-8",
      "goods-9",
-     "goods-10",
-     "goods-11",
      "groomer",
      "lamp-0",
      "lamp-1",
@@ -94534,7 +94512,6 @@
      "lamp-8",
      "lamp-9",
      "lamp-10",
-     "lamp-11",
      "station",
      "station-top",
      "cable",
@@ -94571,8 +94548,6 @@
      "goods-7",
      "goods-8",
      "goods-9",
-     "goods-10",
-     "goods-11",
      "groomer",
      "lamp-0",
      "lamp-1",
@@ -94585,7 +94560,6 @@
      "lamp-8",
      "lamp-9",
      "lamp-10",
-     "lamp-11",
      "station",
      "station-top",
      "cable",
@@ -94622,8 +94596,6 @@
      "goods-7",
      "goods-8",
      "goods-9",
-     "goods-10",
-     "goods-11",
      "groomer",
      "lamp-0",
      "lamp-1",
@@ -94636,7 +94608,6 @@
      "lamp-8",
      "lamp-9",
      "lamp-10",
-     "lamp-11",
      "station",
      "station-top",
      "cable",
