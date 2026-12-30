@@ -29,10 +29,17 @@
 
 A stated piece with no line was not built: count each team's game pieces against the intent. Two images of one piece must agree in x and z; one block off is a coordinate stated on the wrong block. `format=json` answers the same steps as data. 
 
-`format=png` draws cubes with a legend; `tone=piece` colours each piece, `corner` turns the view and `upside=true` shows floors. A later step wins, and a step that digs shows a number under `removed`.
+`format=png` draws cubes with a legend; `tone=piece` colours each piece, `corner` turns the view and `upside=true` shows floors. A later step overwrites an earlier one, and a step that digs shows a number under `removed`.
 
-**For a finding that names no cause, ask the record and the column.** For `symmetry held` on air, look in the record for a piece that one side lacks. 
+**Read these for a finding that names no cause.**
 
-For `ground off ways`, read the dead patches of `GET /map/{slug}/coverage`. For `road ends at place`, read `against` in the rule and `column` at the last block of land. For `way walked`, read `column` at both blocks. 
+| Finding | Read |
+|---|---|
+| `symmetry held` on air | the record, for a piece that one side lacks, since a team that states any piece of a kind keeps only its own; then `render/debug?tone=mirror&format=text` |
+| `ground off ways` | the dead patches of `GET /map/{slug}/coverage` |
+| `road ends at place` | `against` in the rule, and `column` at the last block of land |
+| `way walked` | `column` at both blocks |
+| `path walked along`, `path level across` | `GET /map/{slug}/path?id=<id>`, then the record for modifiers there |
+| `goal found early` | `GET /map/{slug}/goals` |
 
-For `symmetry held`, also read `render/debug?tone=mirror&format=text`. For `path walked along` or `path level across`, read `GET /map/{slug}/path?id=<id>` and then the record for modifiers there. For `goal found early`, read `GET /map/{slug}/goals`.
+A layer is built once unless its group states `mirrors`.

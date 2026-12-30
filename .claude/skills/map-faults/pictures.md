@@ -6,7 +6,7 @@
 
 ## Usage
 
-**Show the map after a step.** `GET /map/{slug}/record?did=stands&to=<step>&format=png`. **Show one kind or piece alone**, on pale ground: `GET /map/{slug}/record?did=stands&piece=<kind>&format=png`.
+**To draw the map after a step, call** `GET /map/{slug}/record?did=stands&to=<step>&format=png`. **To draw one kind or piece alone**, on pale ground, call `GET /map/{slug}/record?did=stands&piece=<kind>&format=png`.
 
 `to` takes a stage (`shapes`, `ground`, `paint`, `caves`, `fluids`, `populate`), a `shape:<id>`, `modifier:<id>` or `carve:<id>`, or a step number. `populate` sets houses, chests, boulders, trees, objects, clouds, flora, snow and biome in that order, so cut it by number. Objects follow the order of `dressing.pieces`.
 

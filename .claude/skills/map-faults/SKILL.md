@@ -9,7 +9,7 @@ description: >-
 
 ## Definition
 
-**Every block has a piece that laid it, and every piece has something stated behind it.** To find a fault, walk that line back: the place, the piece, the build step, the field.
+**Every block has a piece that laid it, and every piece has something stated behind it.** To find a fault, trace it in this order: the place, the piece, the build step, the field.
 
 | Page | Open it to |
 |---|---|
@@ -56,13 +56,13 @@ A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewe
 
 ## Surroundings
 
-**A later step wins, so the block at a place names the last piece that laid it.** A piece that only digs lays nothing and `column` never names it. A sunk wall, house or boulder keeps the drawn course in `section`, `heightmap`, `slopes` and `transect`, so `column` is the read that shows it.
+**A later step overwrites an earlier one, so `column` names the last piece that laid a block.** A piece that only digs lays nothing and `column` never names it. A sunk wall, house or boulder keeps the drawn course in `section`, `heightmap`, `slopes` and `transect`, so `column` is the read that shows it.
 
 ## Check and adjust
 
 After a change, read `GET /map/{slug}/diff?world=true&format=text`: a piece you did not mean to touch is the next fault. Ask `--wrong` again and read `column` at the place and at its image.
 
-`column` prints the block. `transect`, `walk`, `path` and `render/debug` print where a player stands, one higher. A clean list says that no rule failed; a front shut by boulders passes every rule, so look at it.
+`column` prints the block. `transect`, `walk`, `path` and `render/debug` print where a player stands, one higher. A clean list says that no rule failed; a front that boulders block passes every rule, so look at it.
 
 **If every read of the world answers 400, a stored document does not read.** The refusal says `serializerErrors`. Send the theme to `POST /terrain/theme-preview` or the biome to `POST /biome-patterns/preview`, both of which store nothing, and replace that part.
 

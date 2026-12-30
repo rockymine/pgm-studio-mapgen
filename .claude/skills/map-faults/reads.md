@@ -2,7 +2,7 @@
 
 ## Definition
 
-**Reach for a row before you write anything that computes an answer.** Each read asks the built or drawn map; `?format=text` answers in characters.
+**Find the question in a table before you write code that computes an answer.** Each read asks the built or drawn map; `?format=text` answers in characters.
 
 ## Usage
 
@@ -15,12 +15,12 @@
 | Does it climb? Is a flight walkable? | `GET …/transect?points=x,z;x,z&beside=2` across the whole crossing |
 | Is a shape in the world at all? | `column` at a cell it should own |
 | Did a piece land on both sides? | `column` at the exact image |
-| How does the ground step, over the whole map? | `GET …/slopes` |
+| Where does the ground change height? | `GET …/slopes` |
 | How steep is the ground? | `GET …/incline`; its first row is how much ground stands under ten degrees |
 | Where may a piece stand? | `POST …/sketch/placement?for=<kind>` with the layout in the body |
 | May this piece stand at a few places? | the same with its id, then `tools/loop.py --candidates <pieceId> x,z` |
 | How high is the ground along a line? | `tools/loop.py --profile x=<x>,z=<a>..<b>,step=1` |
-| Where does a rule or note point? | `GET …/render/debug?box=x0,z0,x1,z1` |
+| Where does a rule or note point? | `GET …/render/debug?box=x0,z0,x1,z1`, with `distance`, `artefacts=lip`, `tone=angle` or `highlight` |
 | Is this section what I think? | `GET …/section?axis=&at=&from=&to=`; `axis` is the direction of the cut |
 
 **Read the whole map.**
@@ -28,12 +28,13 @@
 | The question | The read |
 |---|---|
 | Is it joined up, per team? | `GET …/preflight` |
-| Do players go to the ground? | `GET …/coverage` |
+| Which ground do players use? | `GET …/coverage` |
 | Which themes share a seam? | `GET …/themes/census` |
 | Does the finish look right to a player? | `GET …/render/eye?look=x,z`, or `from=x,z` |
 | Do the pieces stand in the right relation? | `GET …/findings` before modifiers |
 | Is this the export's verdict? | `GET …/preflight`, without building an export |
 | What does a word or a rule mean? | `GET /glossary?term=<word>`, `GET /rules?rule=<name>` |
+| What is each limit? | `GET /rules?format=text` |
 
 ### Walk the map
 
@@ -45,10 +46,10 @@
 |---|---|---|
 | `travel` | the shortest | the length |
 | `reach` | the fewest placed blocks | whether the place is reached on foot |
-| `comfort` | the least along edges | whether there is room on the way |
+| `comfort` | the least along edges, up to 10 blocks longer | whether there is room on the way |
 | `careful` | the shortest, jumps charged as walking | whether it goes without a jump |
 
-**Ask for every way a player should take, with more than one `aim`.** `reach` with 0 placed and `comfort` with a block placed is a narrow place; widen it. Name the storey with `y` at both ends of an elevated goal.
+**Ask for every way a player should take, with more than one `aim`.** `reach` with 0 placed and `comfort` with a block placed is a narrow place; widen it. Two places listed more than a block apart mean that the player jumps. Name the storey with `y` at both ends of an elevated goal.
 
 To lay ground from places, give an approved places document and `<base>.takeover.json`; `tools/drive.py` takes each place over as a shape (`ground`).
 
@@ -58,4 +59,4 @@ To lay ground from places, give an approved places document and `<base>.takeover
 
 `section`, `heightmap`, `slopes` and `transect` read the ground that is left when the build ends, and look through a fluid to its bed. `incline` and `artefacts` read the drawn ground.
 
-**A clean findings list is about the drawing.** A discarded shape, a folded ring or a dropped key all pre-flight open; `column` and `transect` show them. `coverage` is the only read that asks whether journeys go somewhere, and no rule refuses on it.
+**A clean findings list is about the drawing.** A discarded shape, a folded ring or a dropped key all pre-flight open; `column` and `transect` show them. `coverage` is the only read that shows whether routes reach ground, and no rule refuses on it.
