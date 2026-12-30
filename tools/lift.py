@@ -2,16 +2,14 @@
 
     python3 tools/lift.py <region> <name> --box x0 y0 z0 x1 y1 z1 --out specs/<slug>/models
                           [--against <region>] [--ground-below <y>] [--drop 8,9,18] [--keep-trees]
-                          [--cost] [--plan]
+                          [--plan]
 
 The model is written as `<out>/<name>.json`, rows of `[x, y, z, id, data]` in world coordinates, which is
-the shape a spec's `build.py` reads back with `model()` and hands to `tools/sculpt/layers.py` as
-`addLayers`. Water and trees are dropped unless asked for, because a build is cut out of a world that has
+the shape a spec's `build.py` can place as a recipe of kind `blocks`. Water and trees are dropped unless asked for, because a build is cut out of a world that has
 both around it. `--against` keeps only the blocks the other world does not have at the same position —
 what the person added — which is how a statue is cut out of the island it stands on. `--ground-below`
 drops the terrain body at and under a height, for a build whose footing sits in ground the other world
-also has. `--cost` compiles the model with the run-index compiler and prints what it costs in layers and
-shapes, which is the number that decides whether the piece is worth carrying. `--plan` prints the box as
+also has. `--plan` prints the box as
 a plan of top blocks, one character per column, for both worlds, so a build can be read before it is cut.
 """
 import json
@@ -104,15 +102,6 @@ def main():
     with open(path, "w") as handle:
         json.dump(rows, handle)
     print(f"  wrote {path}")
-
-    if "--cost" in sys.argv:
-        sys.path.insert(0, os.path.join(HERE, "sculpt"))
-        from layers import compile_layers, stats  # noqa: E402
-        voxels = {p: f"m-{i}-{d}" for p, (i, d) in body.items()}
-        layers = compile_layers(voxels, prefix=model_name + "-", layer_prefix=model_name + "-L", piece=model_name)
-        cost = stats(voxels, layers)
-        print(f"  as a piece: {cost['blocks']} blocks, {cost['layers']} layers, {cost['shapes']} shapes,"
-              f" {cost['materials']} materials")
 
 
 if __name__ == "__main__":

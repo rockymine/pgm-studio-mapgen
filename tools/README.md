@@ -224,101 +224,33 @@ every pull request that touches a skill, against the deployed studio, so a skill
 until the studio has deployed it.
 `skills-check-test.py` holds one dead name of each kind the check has to find.
 
-## `feature-draw.py` — what each map of a wave is made of
-
-**A wave of agents starts from one draw, so every builder and criterion is touched before any repeats.**
-`python3 tools/feature-draw.py --count N [--seed S]` prints one brief per map. Each brief names, for every stage
-of the build record in build order, what that map uses: mode, teams and symmetry, size,
-land masses, shape style, height spread, standing shapes, places and their heights, one to four modifiers,
-rooms, enclosure, layers, structures, paint, carve, pieces, one to three extras and snow. Every
-option of a stage is dealt once across the wave before any is dealt twice. No option says where on the map it
-goes; the agent works that out.
-
-**Modes are drawn only in combinations that play.** Capture the wool, destroy the core and destroy the monument
-go together in any mix, control point goes with capture the flag, and four teams never take a destroy mode.
-
-**A map from a brief stays playable, and the agent bends a pick that would break it, saying which.** Spawns
-open, every goal reachable on foot and the teams fair; the breaking agent alone builds faults in.
-
-**`--break` prints the deliberate faults for the agent that breaks maps on purpose.** It builds one clean base
-map, then puts several faults into one copy, states the expected complaints first and lists what fired.
-`--check` asks the studio's schema whether the fluid, tree, boulder, cloud and band words are still
-its words.
-
-## `loop.py` — the spec through the previews, in seconds
-
-```bash
-python3 tools/loop.py specs/<slug> [--slug <slug>] [--no-dressing]
-                      [--candidates <pieceId> x,z [x,z ...]]
-                      [--profile x=<x>[,z=<z0>..<z1>[,step=<n>]]] [--profile z=<z>[,x=<x0>..<x1>]]
-                      [--column x,z [x,z ...]]
-```
-
-A drive stores, exports and pictures the board in ten to fifteen seconds, and most of what it decides was
-decided by a preview that takes two.
-This reads the spec exactly as `drive.py` does — the layout, with its refinement applied by the studio in a dry
-run of the source — and posts the result to `sketch/dressing`
-without storing anything.
-
-**What it answers.** The dressing preview gives what every piece did, printing each decline with its rule and
-coordinates.
-
-**The map has to have been driven once**, because the dressing preview reads the stored intent for the
-spawn doors and the goal rings `kept clear ground` keeps clear. After that every placement question is a loop pass,
-and the drive is the last step rather than the first.
-
-`--candidates` asks whether **this** piece stands at a position. `POST …/sketch/placement?for=<id>` answers that for every
-column at once: it asks with the piece's own foot, height, turn and mirrored copies, and each letter names the rule.
-Try `--candidates` for the few places you pick from it: the named piece is duplicated at every position given, as
-`cand-1`, `cand-2`, …, and one pass answers which stand and which are declined, with the rule and the coordinates.
-Eight candidates cost one pass.
-
-A few rules that count over the whole piece are not asked by the question; it names them
-under the letters.
-
-`--profile` and `--column` post `sketch/columns`, the one heavy read here (it builds the board), and print the
-ground's surface along a line, or the whole column at a position as its runs with the layer that drew each.
-It is the read that showed a scarp's shelf on the wrong side of its lip, which no render was small enough to
-hide and no render was large enough to show.
-
 ## The world tools — reading a world a person finished
 
-Five tools read Anvil worlds directly, in the standard library alone, for the loop where the studio builds
-a board, a person finishes it in game, and the finish is read back into documents. The procedure that uses
-them end to end is [REVAMP-BRIEF.md](../REVAMP-BRIEF.md); `review/fable-millrace-revamp.md` is the record
-they were written to produce.
+`anvil.py`, `world-diff.py` and `lift.py` read Anvil worlds directly, in the standard library alone, for a world a
+person finished in game. `review/fable-millrace-revamp.md` records one such read.
 
 | Tool | Answers |
 |---|---|
-| `anvil.py` | the reader the other four import — `World(regionDir)` with `get`, `blocks`, `columns`, `voxels`, `bounds`, `biome` — and, run on its own, a census of a world. Numeric ids, 1.8 Anvil, nothing installed |
+| `anvil.py` | the reader the other two import — `World(regionDir)` with `get`, `blocks`, `columns`, `voxels`, `bounds`, `biome` — and, run on its own, a census of a world. Numeric ids, 1.8 Anvil, nothing installed |
 | `world-diff.py` | two worlds of one board against each other, keyed by the first's `provenance.json`: how many columns kept their surface, what each block became by pass and depth, every added and removed thing with its box, the bed under the water, the plants, the biomes, and how much of each material shows on a face. `--json` writes it all for a lift or a review |
-| `lift.py` | a box cut out of a world into `models/<name>.json`, rows of `[x, y, z, id, data]`, which a spec's `build.py` turns into a piece through `sculpt/layers.py`. `--against` keeps only what the other world lacks, `--ground-below` drops the terrain a footing stands in, `--cost` prints what it costs in layers and shapes, `--plan` prints the box as a plan of top blocks |
-| `trees.py` | `catalogue` every tree standing in a world; `match` planted trees back to their originals on leaf shape under the eight symmetries of the square; `verify` that a built world planted showcase trees block for block, against the studio's tree library, and every leaf no-decay |
+| `lift.py` | a box cut out of a world into `models/<name>.json`, rows of `[x, y, z, id, data]`, which a spec's `build.py` can place as a recipe. `--against` keeps only what the other world lacks, `--ground-below` drops the terrain a footing stands in, `--plan` prints the box as a plan of top blocks |
 | `showcase.py` | the showcase's copied trees by name, asked of the studio being driven: `showcase.trees()["tall-spruce-4"]["style"]` is the recipe and `["foot"]` where it stands in `corpus/tree-showcase`. The studio's seed folder holds the one cut and refuses an edit to a seeded row, so this repository keeps no copy |
-| `probe.py` | whether the ground varies down a column or each column is one material — the run lengths of one stone through the body, the earth's uniformity, a face as characters, and the floating columns bucketed by what stands at their top |
 
 ```bash
 python3 tools/world-diff.py maps/<mode>/<name>/region maps/<mode>/<name>_by_hand/region \
         --provenance specs/<slug>/provenance.json --json specs/<author>-<slug>/diff.json
-python3 tools/trees.py match corpus/tree-showcase/region maps/<mode>/<name>_by_hand/region --against maps/<mode>/<name>/region
 python3 tools/lift.py maps/<mode>/<name>_by_hand/region statue --box -61 31 -75 -29 72 -38 \
-        --against maps/<mode>/<name>/region --ground-below 36 --out specs/<new>/models --cost
-python3 tools/probe.py maps/<mode>/<new-name>/region --floating
-python3 tools/trees.py verify maps/<mode>/<new-name>/region
+        --against maps/<mode>/<name>/region --ground-below 36 --out specs/<new>/models
 ```
 
 Three things they agree on, so they cannot drift apart: what a tree is (wood, leaves, the plants a crown
 carries; `anvil.py` holds the sets), that a body is 26-connected, and that a column's surface is its topmost
 block that is not a tree, so a crown never counts as ground.
 
-**The determinism control** is the first reading they were written to make cheap. `world-diff.py` with the
+**The determinism control** comes first. `world-diff.py` with the
 edited world replaced by a fresh rebuild of the original says what a rebuild moves, and only where it moves
 nothing is a diff against hand work a statement about the hand work — 0.4% on `opus5-millrace`, all of it
 trees and shells.
-
-**Floating columns** are the second. A column with nothing at the world's floor is a bridge over a strait, a
-cloud or a balloon far more often than a hole, and `probe.py --floating` says which by what stands at its
-top, where a count alone said "hole".
 
 Each reads a million-block world in seconds and holds it in memory as a dict; a diff of two boards takes
 about a minute. They take a world's `region/` directory, which is what `maps/<mode>/<name>/` and a spec's
@@ -338,36 +270,6 @@ A `build-spec.py` or a `made.py` imports them with `tools/` on its path. Older s
 `trunk` and `crown`. `tree_parts.py` holds what they are built from: the `Tree`, trunk, branches, leaf tufts, feet and
 half blocks, for a kind of your own. The skill `trees` says when to use which. `python3 tools/tree-families-test.py`
 holds every family at its sizes to one standing piece.
-
-## `sculpt/` and `render/` — structures built out of the layer system
-
-`sculpt/` writes sketch documents that hold pieces which are not terrain, and `render/` takes their picture.
-The account of what they are for and what they found is
-the `objects` skill.
-
-**Two of these files are the method and the rest are boards that were built once.** `solid.py` and
-`layers.py` are what any made piece goes through, whatever it is: a vocabulary of solids, and the compiler
-that turns a model into layers by run index. They are reused by `specs/*/build.py`,
-and they are the half worth reaching for.
-
-**`props.py` is not a primitive library and nothing should treat it as one.** It is one early answer to
-"what can the sketch's own shapes say", and what it says is a dozen building-shaped forms — a roundhouse, a
-gatehouse, a colonnade — which are the shapes that exercise happened to reach for rather than a vocabulary
-anything should be built out of. Read it for the moves inside it (a merlon stated from the wall's own floor,
-an annulus as one polygon) and write what is wanted; do not stamp a drum tower because there is a
-`drum_tower`.
-
-| File | Is |
-|---|---|
-| `sculpt/props.py` | one board's worth of parametric building forms — `ring_wall`, `dome`, `spire`, `ziggurat`, `arch`, `colonnade`, `tapered_tower`, `bowl`, `crenellated_wall`, `drum_tower`, `gatehouse` — emitted as sketch shapes so they stay draggable. **Examples, not primitives** |
-| `sculpt/solid.py` | the modelling kit: a solid is a membership test plus its own box. Boxes, ellipsoids, cylinders (upright and laid down), frusta, tori, capsules, half-spaces; plans and side profiles extruded along any axis; revolves about the vertical (`revolve`) **and about the north-south axis** (`revolve_z`, which is what a fuselage or a nacelle is); `tube`, a radius swept along a 3-D polyline, and `sheet`, a plan outline lifted onto a surface — the two a creature needs and nothing else does; union / intersect / difference / shell; translate, mirror, rotate |
-| `sculpt/layers.py` | **the converter, and the general answer**: a `{(x, y, z): material}` model into layers by **run index** — per column, maximal runs of one material, and the *n*-th run of every column onto layer *n*. The layer count is therefore measured rather than chosen, nothing contests anything, so `stacked in one layer` and `layers overlap` stay silent, and every layer it writes names its `thing`, optionally `seat: "ground"` |
-| `render/png.py` | a PNG writer, a scanline polygon fill and a 5×7 face, in the standard library alone |
-| `render/iso.py` | isometric, orthographic elevation and one-panel-per-layer renders of a `{(x, y, z): material}` model or a `sketch/columns` payload — for a sculpture's gallery and the draft preview below. A stored board's isometric, x-ray and void scan are the studio's own (`render/isometric`, `render/xray`) |
-| `render/preview.py` | the same isometric taken straight off a model's voxels, for correcting a proportion without a build |
-
-The studio's own 3-D preview is WebGL in the browser, so there is no way to take a picture from it; these
-draw a model before it is a board, and the studio draws a stored board in the round itself.
 
 ## `overview.py`: the page "Map-Übersicht"
 

@@ -61,7 +61,7 @@ and `seed` come from `pgmvox` itself.
 | `scenery.forms` | scenery built block by block where a heightfield cannot say it: `tower` (rings tapering up a stack, ledges every few courses, bulging faces, beds in courses, a crown and vines), `skirt` (karst faces under a floating floor's rim), `root_vines`, `arch` (a natural arch: a deck and the rock under it, thin at the crown, thick at the ends, the ground under it kept), `sweep` and `flare` (a cross-section carried along a path, every size a smooth function of the span, roughened only by smooth noise: a land bridge with no teeth on its sides, as a mask over the world), `spike` (a body round any 3-D curve tapering to a point: standing, leaning, curling or hanging; round, faceted, fluted, ledged or twisted; ending where it is under half a block and kept joined to its base), `masonry_tower` (hollow, floored every five courses, a ladder through the hatches, slits, a door, a crenellated crown); `placed_box` and `box_cells` (a box turned and tilted, sunk by a share of its height into the ground, painted in its own frame, hollowed into a ring) |
 | **`volume`** | Space carved and bodies set in it: caves, tunnels, mines, solids. |
 | `volume.under` | caves and mines carved into a built world: `tunnel` (a level-floored passage), `chamber`, `carve`, `dress_cave` (floors, stalactites, ore), `gallery_line` and `gallery` (timbered, railed, stepped), `shaft`, `bore` (a round hole through the rock, a core's leak) |
-| `volume.solid` | the repository's `tools/sculpt/solid.py` (booleans, turns, revolves, extrusions, tubes), with `fill` into a `World` and `image` through a plan `Symmetry` |
+| `volume.solid` | `volume/solid_kit.py` (booleans, turns, revolves, extrusions, tubes), with `fill` into a `World` and `image` through a plan `Symmetry` |
 | **`built`** | Made things: frames, roofs, houses, walls along a line, patterned faces and floors, props. |
 | `built.build` | `Frame`, a building's own axes at any heading; `RoofField`, the studio's six roof forms block for block, and `lay_roof`; `house` and its `window_rhythm`; `parapet`, `line_wall` (a wall, hedge or fence along a line: crown follow, level or grade; cap, crenels, gaps), `site`, `stairs`, `ladder`. The claim book, what stands where by layer, is the studio's `GroundClaims` (`PgmStudio.Minecraft/Dressing/GroundClaims.cs`) |
 | `built.facade` | face patterns (`band`, `courses`, `flutes`, `panels`, `slits`, `checker`, `windows`, `glyph_row`, `word`) set back or flush on an `extrude`d mass, `coffer`, `top_course`; floor fields (`border`, `medallion`, `corners`, `diamonds`, `kilim_steps`, `star`, `cross`, `tiles`, `stripes`, `diagonal`, `chevrons`, `rings`) composed by `first_of` and laid by `carpet` |
@@ -410,8 +410,7 @@ where `MINECRAFT_JAR` names the 1.8.9 client.
 **The walk graph joins the storeys.** A player steps onto a roof from a floor one below, walks it, and drops off
 its edge. The ground under a storey is walked only where two blocks of air are left over it.
 
-**Solids are the repository's one solid module.** `pgmvox.volume.solid` loads `tools/sculpt/solid.py` rather than copying
-it, and adds `fill` and `image`. A sculpture is drawn once and its other half is its image under the plan's own
+**Solids are one module.** `pgmvox.volume.solid` re-exports `volume/solid_kit.py` and adds `fill` and `image`. A sculpture is drawn once and its other half is its image under the plan's own
 symmetry, block for block.
 
 ## Terrain

@@ -41,9 +41,6 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   `z` under `mirror_z` is `-z-1`.
 - A leg through a floor is two spans, so it is two layers. Odd footprints stay symmetric about the centre.
 - A shape thinner than 3 cells takes a `material`, not a theme.
-- `tools/sculpt/props.py` emits dome, spire, ring wall, tapered tower, arch, colonnade, ziggurat, bowl, drum tower
-  and gatehouse as shapes. `tools/sculpt/solid.py` with `layers.py` compiles a voxel model into layers.
-- The layer count is the number of differently painted runs in the busiest column; height has no part in it.
 - A copied or hand-written block list is a recipe of kind `blocks` with `parts`, each a `name` and `blocks` rows. A piece
   places it: `kind` (`object`, `tree`, `boulder`, `house` or `bridge`, an object a road runs through), `recipe`, `x`, `z`,
   `turn` and a `height` of `{"over": n}` or `{"at": y}`. `for` makes a piece of kind `house` the building of a spawn or

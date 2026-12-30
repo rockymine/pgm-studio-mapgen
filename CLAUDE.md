@@ -54,7 +54,8 @@ Five things that are true before a skill loads:
   a ground-finder, a section renderer, a walk or clearance check — is not, wherever it lives, including
   a scratch directory. Those reads exist: `column`, `transect`, `slopes`, `walk`, `sketch/dressing`,
   all with `?format=text`. The one exception is a world that is not a stored map (a community map, a
-  hand-finished world) — then `tools/anvil.py` and its four siblings.
+  hand-finished world) — then `tools/anvil.py`, `lift.py` and
+  `world-diff.py`.
 - **A region's blocks come from the studio, never from the map.xml text.** PGM counts a block by its centre,
   so a `max` is one past its last block: `max="15,10"` ends at x 14, z 9. The studio's `RegionBoxes` and
   `GET …/editability` apply that. A script that reads `min`/`max` itself draws a region one block too wide on each

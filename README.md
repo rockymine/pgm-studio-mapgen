@@ -62,10 +62,6 @@ and a range behind every one of them.
 load first; it lists the others. Sculpting with layers is in `objects`, and `maps/dtcm/automaton` is a played
 board furnished with sculptures.
 
-[REVAMP-BRIEF.md](REVAMP-BRIEF.md) is the loop after a person has finished a board in game: the two worlds read
-against each other, the commands named, the finish restated as documents, and a new board built with what it
-taught.
-
 **One agent authors a board.** There is no reviewer agent and no art-direction agent. Feedback on a board comes
 from the repository's author.
 
