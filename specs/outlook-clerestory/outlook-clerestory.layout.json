@@ -12,10 +12,10 @@
       "operation": "add",
       "floor": 0,
       "theme": "garth",
-      "min_x": 45,
-      "max_x": 66,
-      "min_z": 45,
-      "max_z": 66,
+      "min_x": 51,
+      "max_x": 74,
+      "min_z": 51,
+      "max_z": 74,
       "height": 13
      },
      {
@@ -24,10 +24,10 @@
       "operation": "add",
       "floor": 0,
       "theme": "garth",
-      "min_x": 45,
-      "max_x": 63,
-      "min_z": 18,
-      "max_z": 45,
+      "min_x": 51,
+      "max_x": 74,
+      "min_z": 24,
+      "max_z": 51,
       "height": 13
      },
      {
@@ -36,10 +36,10 @@
       "operation": "add",
       "floor": 0,
       "theme": "garth",
-      "min_x": 18,
-      "max_x": 45,
-      "min_z": 45,
-      "max_z": 63,
+      "min_x": 24,
+      "max_x": 51,
+      "min_z": 51,
+      "max_z": 74,
       "height": 13
      },
      {
@@ -48,11 +48,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 32,
-      "max_x": 36,
-      "min_z": 20,
-      "max_z": 33,
-      "height": 15
+      "min_x": 39,
+      "max_x": 43,
+      "min_z": 24,
+      "max_z": 39,
+      "height": 16
      },
      {
       "id": "step-east-1",
@@ -60,11 +60,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 36,
-      "max_x": 40,
-      "min_z": 20,
-      "max_z": 33,
-      "height": 14
+      "min_x": 43,
+      "max_x": 47,
+      "min_z": 24,
+      "max_z": 39,
+      "height": 15
      },
      {
       "id": "step-east-2",
@@ -72,11 +72,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 40,
-      "max_x": 45,
-      "min_z": 20,
-      "max_z": 33,
-      "height": 13
+      "min_x": 47,
+      "max_x": 51,
+      "min_z": 24,
+      "max_z": 39,
+      "height": 14
      },
      {
       "id": "step-south-0",
@@ -84,11 +84,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 20,
-      "max_x": 33,
-      "min_z": 32,
-      "max_z": 36,
-      "height": 15
+      "min_x": 24,
+      "max_x": 39,
+      "min_z": 39,
+      "max_z": 43,
+      "height": 16
      },
      {
       "id": "step-south-1",
@@ -96,11 +96,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 20,
-      "max_x": 33,
-      "min_z": 36,
-      "max_z": 40,
-      "height": 14
+      "min_x": 24,
+      "max_x": 39,
+      "min_z": 43,
+      "max_z": 47,
+      "height": 15
      },
      {
       "id": "step-south-2",
@@ -108,11 +108,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 20,
-      "max_x": 33,
-      "min_z": 40,
-      "max_z": 45,
-      "height": 13
+      "min_x": 24,
+      "max_x": 39,
+      "min_z": 47,
+      "max_z": 51,
+      "height": 14
      },
      {
       "id": "choir",
@@ -120,11 +120,11 @@
       "operation": "add",
       "floor": 0,
       "theme": "tiled",
-      "min_x": 18,
-      "max_x": 32,
-      "min_z": 18,
-      "max_z": 32,
-      "height": 15
+      "min_x": 24,
+      "max_x": 39,
+      "min_z": 24,
+      "max_z": 39,
+      "height": 16
      },
      {
       "id": "nave",
@@ -133,7 +133,7 @@
       "floor": 0,
       "theme": "garth",
       "min_x": 30,
-      "max_x": 66,
+      "max_x": 74,
       "min_z": -8,
       "max_z": 8,
       "height": 13
