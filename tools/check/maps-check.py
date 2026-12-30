@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Checks BOARDS-BUILT.md and maps/INDEX.md against the disk: `tools/check/boards-check.py [--fix-report]`.
-Every map and spec folder is written up, under `## Not boards`, or under `## Not yet written up`."""
+"""Checks MAPS-BUILT.md and maps/INDEX.md against the disk: `tools/check/maps-check.py [--fix-report]`.
+Every map and spec folder is written up, under `## Not maps`, or under `## Not yet written up`."""
 import os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import worlds  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-LOG = os.path.join(ROOT, "BOARDS-BUILT.md")
-# The log is where a board is written up; the README describes the few boards it is the index of.
+LOG = os.path.join(ROOT, "MAPS-BUILT.md")
+# The log is where a map is written up; the README describes the few maps it is the index of.
 INDEXES = ["README.md"]
-NOT_BOARDS = "## Not boards"
+NOT_MAPS = "## Not maps"
 NOT_YET = "## Not yet written up"
 
 
@@ -25,8 +25,8 @@ def world_faults():
 
 
 def folders():
-    """Every board, as {slug: where it lives}: the boards the index names by slug, and the spec folders."""
-    found = {board: "world" for _, board, _ in worlds.rows() if "/" not in board}
+    """Every map, as {slug: where it lives}: the maps the index names by slug, and the spec folders."""
+    found = {slug: "world" for _, slug, _ in worlds.rows() if "/" not in slug}
     for where, path in (("spec", "specs"), ("archived spec", "specs/archive")):
         directory = os.path.join(ROOT, path)
         if not os.path.isdir(directory):
@@ -40,8 +40,8 @@ def folders():
 
 def sections(text):
     """The log's body, and the slugs named under each of its two accounting headings."""
-    body, listed = text, {NOT_BOARDS: set(), NOT_YET: set()}
-    for heading in (NOT_BOARDS, NOT_YET):
+    body, listed = text, {NOT_MAPS: set(), NOT_YET: set()}
+    for heading in (NOT_MAPS, NOT_YET):
         if heading not in text:
             continue
         after = text[text.index(heading) + len(heading):]
@@ -50,13 +50,13 @@ def sections(text):
         # A slug is a folder name: a backticked path or filename in the prose is not one.
         listed[heading] = {name for name in named if "/" not in name and "." not in name}
         body = body.replace(heading + after[:end], "")
-    return body, listed[NOT_BOARDS], listed[NOT_YET]
+    return body, listed[NOT_MAPS], listed[NOT_YET]
 
 
 def main():
     fix_report = "--fix-report" in sys.argv
     text = open(LOG, encoding="utf-8").read()
-    body, not_boards, not_yet = sections(text)
+    body, not_maps, not_yet = sections(text)
     on_disk = folders()
     for name in INDEXES:
         path = os.path.join(ROOT, name)
@@ -64,8 +64,8 @@ def main():
             body += "\n" + open(path, encoding="utf-8").read()
     named_in_body = {slug for slug in on_disk if re.search(rf"\b{re.escape(slug)}\b", body)}
 
-    unlisted = sorted(set(on_disk) - named_in_body - not_boards - not_yet)
-    gone = sorted((not_boards | not_yet) - set(on_disk))
+    unlisted = sorted(set(on_disk) - named_in_body - not_maps - not_yet)
+    gone = sorted((not_maps | not_yet) - set(on_disk))
     both = sorted(not_yet & named_in_body)
 
     stray, missing = world_faults()
@@ -82,7 +82,7 @@ def main():
         print(f"  both        {slug:38s} (written up and still in the debt list)")
 
     written = len(named_in_body)
-    print(f"\n{written} written up · {len(not_yet)} not yet · {len(not_boards)} not boards · "
+    print(f"\n{written} written up · {len(not_yet)} not yet · {len(not_maps)} not maps · "
           f"{len(on_disk)} folders on disk")
     faults = len(unlisted) + len(gone) + len(both) + len(stray) + len(missing)
     if faults:

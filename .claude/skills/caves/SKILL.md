@@ -5,7 +5,7 @@ description: Carve tunnels, chambers and shafts, and dress them. Load before cut
 
 # Caves
 
-**A cave is cut through one rock.** Floor, walls and ceiling are the board's rock, never the surface on top.
+**A cave is cut through one rock.** Floor, walls and ceiling are the map's rock, never the surface on top.
 
 ## Decide
 

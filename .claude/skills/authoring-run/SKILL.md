@@ -1,6 +1,6 @@
 ---
 name: authoring-run
-description: What a board-building run delivers: folders, review, report and claims about missing features. Load before finishing a run.
+description: What a map-building run delivers: folders, review, report and claims about missing features. Load before finishing a run.
 ---
 
 # A run
@@ -15,8 +15,8 @@ description: What a board-building run delivers: folders, review, report and cla
 - `maps/<mode>/<name>/`: `region/`, `level.dat`, `map.xml`, `map.png` only, as a server takes it. `tools/drive.py`
   writes it and the row in `maps/INDEX.md`.
 - `specs/<slug>/`: `build-spec.py`, the layout, intent and refinement it writes, the picture and `provenance.json`.
-- `review/<slug>.md`: what the board is, how it plays, the techniques used and what went wrong.
-- A row in `BOARDS-BUILT.md` saying what the board turned out to be. `tools/check/boards-check.py` fails without it.
+- `review/<slug>.md`: what the map is, how it plays, the techniques used and what went wrong.
+- A row in `MAPS-BUILT.md` saying what the map turned out to be. `tools/check/maps-check.py` fails without it.
 - `reports/<model>-<run>.md`, one per run.
 - A German sentence in `maps/SENTENCES.tsv` (`mode/name`, a tab, the sentence) that lets the author recognise the map.
 - Each map gets a new name (`map-idea`, *The name*); the folder is `<run-prefix>-<something>`.
@@ -48,8 +48,8 @@ A rebuilt map's picture is refreshed by naming it as `mode/name`. A session that
 - The author of a map is its model with its version, such as "Opus 5.6", never "Claude" alone: `drive.py` stops before it stores a map that says so.
 - Look at every stage before the next uses it: arrangement, ground, paint, decoration.
 - **Before showing a map, look at what no check sees**: each cut face from the side, the inside of each building with its chests, the meeting
-  point of stairs, and the background from a spawn. Then walk it (`pgm-board`, *Walk the map*).
-- Every open note on a board has a reply before it is done.
+  point of stairs, and the background from a spawn. Then walk it (`pgm-map`, *Walk the map*).
+- Every open note on a map has a reply before it is done.
 
 **A map is done when every complaint about a piece is answered**: it is mended, or a placement line lets it be because the
 piece is meant to float, or the report names it with its reason.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Every route, field, rule, block and example a skill names in backticks has to exist in the studio, and a skill in the
 new form keeps its headings, length, map names and JSON.
+Every skill calls a map a map.
 `tools/check/skills-check.py [--studio URL] [folder]`; defaults are `PGM_STUDIO_API` and .claude/skills, and exit 1 means a fault."""
 import argparse
 import json
@@ -28,6 +29,8 @@ VERBS = ("get", "post", "put", "patch", "delete")
 NEW_FORM = {"building-blocks"}
 HEADINGS = ["Definition", "Fields", "Usage", "Surroundings", "Check and adjust"]
 MOST_WORDS = 900
+# The studio's own word `board` is written in backticks; in plain text a map is a map.
+OLD_WORD = re.compile(r"\bboards?\b", re.IGNORECASE)
 PICTURE = re.compile(r"!\[|<img\b|\.(png|jpe?g|gif|svg|webp)\b", re.IGNORECASE)
 # The base every JSON block of a new-form skill is added to, then drawn by POST /preview.
 BASE = {
@@ -229,6 +232,26 @@ def form_faults(text, names):
         yield 1, f"{words} words, over {MOST_WORDS}"
 
 
+def word_faults(text):
+    """Each line that calls a map by the old word, code left out."""
+    fenced = False
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced and OLD_WORD.search(re.sub(r"`[^`]*`", "", line)):
+            yield number, "a map is called a map, not a board"
+
+
+def overview_faults(path, text):
+    """The faults of a SKILL.md that introduces other pages: it holds no example."""
+    if path.name != "SKILL.md" or not any(page != path for page in path.parent.glob("*.md")):
+        return
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.lstrip().startswith("```") or line.startswith("Example:"):
+            yield number, "a page that introduces other pages holds no example"
+            return
+
+
 def json_blocks(text):
     """Each JSON block with the line it starts on and the slot its fence states."""
     slot, start, lines = None, 0, []
@@ -355,10 +378,11 @@ def main():
     names_of_maps = map_names(Path(__file__).resolve().parents[2])
     rewritten = [path for path in files if path.parent.name in NEW_FORM]
     base, drawn = None, True
-    wrong = []
+    wrong = [(path, line, fault) for path in files for line, fault in word_faults(path.read_text(encoding="utf-8"))]
     for path in rewritten:
         text = path.read_text(encoding="utf-8")
         wrong += [(path, line, fault) for line, fault in form_faults(text, names_of_maps)]
+        wrong += [(path, line, fault) for line, fault in overview_faults(path, text)]
         if not drawn:
             continue
         try:

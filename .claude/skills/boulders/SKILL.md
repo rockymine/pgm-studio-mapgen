@@ -11,7 +11,7 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 
 - Stone and andesite, with cobblestone for grain. Mossy cobblestone only as rare specks beside them.
 - A boulder in the ground's own block set looks like a lump.
-- **Each board gets its own rock.** The same library recipe on every board is a default.
+- **Each map gets its own rock.** The same library recipe on every map is a default.
 - A stylised rock carries one hue. See `painting/colour.md`.
 - Group a boulder with a reason: at a cliff's foot, by a path bend, beside a tree, at a shore.
 - **A small rock turns out lumpy, and it looks unfinished.** With few blocks across there is no curve to see. Make it larger and turn its

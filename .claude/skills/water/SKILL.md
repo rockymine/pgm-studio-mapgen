@@ -16,7 +16,7 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 - **Give a bridge a design; a flat sheet of planks reads as a lid on the water.** Choose one that suits the place: an
   arch with a rise in the middle, stairs up to a raised deck, posts and rails along the sides, stone piers in the
   water, or a covered bridge.
-- A water lane is a crossing that opens 45 minutes in and is never the connection the board relies on.
+- A water lane is a crossing that opens 45 minutes in and is never the connection the map relies on.
 
 ## State it
 

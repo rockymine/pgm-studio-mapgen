@@ -5,12 +5,12 @@ description: Defence walls, enclosures, redstone lines, build zones and the void
 
 # Walls and crossings
 
-**The two teams' ground is joined by a build zone over void, not by land**, on a destroy or core board.
+**The two teams' ground is joined by a build zone over void, not by land**, on a destroy or core map.
 A corridor is a place a defender stands.
 
-**Capture the flag, king of the hill, team deathmatch, rage and conquest boards take no build zone.** They are about
+**Capture the flag, king of the hill, team deathmatch, rage and conquest maps take no build zone.** They are about
 meeting and fighting. Join the sides by ground, which the studio stores and exports with no complaint asking for a zone. The kit may hand a few soft blocks, such as leaves, and each kill some
-more. Digging and building belong to destroy and wool boards.
+more. Digging and building belong to destroy and wool maps.
 
 ## Crossings
 
@@ -18,7 +18,7 @@ more. Digging and building belong to destroy and wool boards.
 - **A gap touching a goal or spawn is at least 16 blocks** (a plain hole in a team's own ground may be 12).
 - A mid stepping stone is used only across the width of the build zone that reaches it.
 - Never chamfer a corner a build zone or front line attaches to.
-- Take a lane out of a symmetric board and build over its space: teams meet instead of running past each other.
+- Take a lane out of a symmetric map and build over its space: teams meet instead of running past each other.
 - A build zone over the team's own gap (a defender's bridge) makes the team rotate differently.
 
 ## Water under a build zone
@@ -87,7 +87,7 @@ retaining wall.
 
 - `POST /map/{slug}/intent/pieces` with `kind` `wall` (`points`), `buildArea`, `waterLane`, `redstoneLine`, `ironCube`,
   `chest`. `PUT …/intent/pieces/{id}/line` moves a wall.
-- A four-team board has `rot_90` symmetry (`PUT /map/{slug}/intent/symmetry`) and is capture the wool only.
+- A four-team map has `rot_90` symmetry (`PUT /map/{slug}/intent/symmetry`) and is capture the wool only.
 
 ## Checks
 

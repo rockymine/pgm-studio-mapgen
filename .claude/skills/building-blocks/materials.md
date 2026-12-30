@@ -66,6 +66,16 @@ Example: grass on the flat of a hill and stone on its sides.
   {"material": {"kind": "solid", "id": 1}, "thickness": 60}]}}
 ```
 
+**Lay a material on part of the ground.** Use a paint rule with an `outline` and `masks`.
+
+Example: scree on the steep ground inside one rectangle.
+
+```json paint
+{"id": "scree", "material": {"kind": "solid", "id": 13},
+ "outline": {"type": "rectangle", "min_x": -20, "min_z": -20, "max_x": 20, "max_z": 20},
+ "masks": [{"kind": "slope", "from": 30}]}
+```
+
 **Reuse one material.** Name it in `refinement.materials` and write `{"use": name}`. Only the refinement reads this form.
 
 ## Check and adjust

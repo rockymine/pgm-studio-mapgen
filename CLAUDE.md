@@ -1,10 +1,10 @@
 # pgm-studio-mapgen
 
-Maps authored by driving pgm-studio's HTTP API. The skills under `.claude/skills/` are what a board should be;
+Maps authored by driving pgm-studio's HTTP API. The skills under `.claude/skills/` are what a map should be;
 `README.md` is what is here.
 
-**Building, changing or reading a map: invoke the `pgm-board` skill first.** It lists one skill per feature
-(ground, painting, trees, houses, goals and the rest), and `map-idea` is read before a board is drawn. Those
+**Building, changing or reading a map: invoke the `pgm-map` skill first.** It lists one skill per feature
+(ground, painting, trees, houses, goals and the rest), and `map-idea` is read before a map is drawn. Those
 skills and the API are the whole of what a run needs; there is no reading list.
 
 Five things that are true before a skill loads:
@@ -28,20 +28,20 @@ Five things that are true before a skill loads:
   `Authorization: Bearer $PGM_STUDIO_TOKEN`.
 
   **The deployed studio is a shared machine with 4 GB of memory and two cores.** A map written there is on the
-  public site, and a board's renders and reads take longer there than on a session's own studio. Nothing
+  public site, and a map's renders and reads take longer there than on a session's own studio. Nothing
   about it is restarted from a session: it is somebody's.
 
-  **A build on the deployed studio waits its turn.** It runs three at once and one per caller, so a board's
+  **A build on the deployed studio waits its turn.** It runs three at once and one per caller, so a map's
   renders and reads are answered one after another, and a request that cannot wait is refused 429 with a
   `Retry-After`. `tools/drive.py` asks again after that wait; a `curl` of your own should too.
 
 - **Ask the studio whether it is running before doing anything about it, and where it listens is not a
-  constant.** It has been a different port on every environment the boards here were built on, so nothing
+  constant.** It has been a different port on every environment the maps here were built on, so nothing
   states one: set `PGM_STUDIO_API`, or let `tools/drive.py` find it by asking `GET /api/health` at the
   candidates it knows. If you write a port into a document, you have written down the machine you happened
   to be on.
 
-  **A studio that answers is somebody's — leave it alone.** Restarting one takes a board out from under
+  **A studio that answers is somebody's — leave it alone.** Restarting one takes a map out from under
   whoever is driving it, and two servers on one machine starve each other into route timeouts that read as
   page faults. Drive the one that is there.
 
@@ -75,11 +75,11 @@ The claim is the first sentence and stays bolded where the document bolds its cl
 supports that claim — the mechanism, the number, the failure it prevents, the worked case. Where a
 paragraph makes two claims it is two paragraphs.
 
-**An instruction names no board.** A document an agent is handed states the rule and the measurement that
-settles it, and a slug in place of a measurement is a citation the reader cannot follow: the board may have
+**An instruction names no map.** A document an agent is handed states the rule and the measurement that
+settles it, and a slug in place of a measurement is a citation the reader cannot follow: the map may have
 been rebuilt, renamed or retired since, and its coordinates mean nothing without it. Write what was measured —
-36 blocks of lane, ten blocks of hill against a wall, twenty-four themes — and leave the board it came off in
-`BOARDS-BUILT.md` and the run report, which is what those are for.
+36 blocks of lane, ten blocks of hill against a wall, twenty-four themes — and leave the map it came off in
+`MAPS-BUILT.md` and the run report, which is what those are for.
 
 **The studio's checker, `tools/PgmStudio.CodeCheck`, is the gate.** It holds a brief or a skill to the writing rules the studio
 holds its own rule texts, glossary and screens to: `PgmStudio.Vocabulary.Writing`, one set of rules and one budget
@@ -90,14 +90,14 @@ list and a heading carry no length budget.
 **The rest of the rules report before they gate.** `dotnet run --project ../pgm-studio/tools/PgmStudio.CodeCheck -- check writing <file>` also
 lists dashes, contrast phrasing and history in a document, and the `rules` verb prints every rule and budget. A rule
 joins `--only` once the guidance documents carry none of it. The map-name rule holds in the studio only, so this
-repository names its boards freely.
+repository names its maps freely.
 
 **A structural pass may not lose a claim.** `dotnet run --project ../pgm-studio/tools/PgmStudio.CodeCheck -- preserved <before>
 <after>` compares the two versions word for word and names anything that disappeared, so splitting a paragraph
 cannot quietly drop the clause it was splitting off.
 
-**`tools/check/boards-check.py` is the other gate.** Every world under `maps/<mode>/<name>/` has its row in
-`maps/INDEX.md`, and every board that index names and every folder under `specs/` is either written up in
-`BOARDS-BUILT.md`, named there as not a board, or named there as a debt — and anything else fails. A
-board's entry is written by the run that built it, because what a board turned out to be is not derivable
+**`tools/check/maps-check.py` is the other gate.** Every world under `maps/<mode>/<name>/` has its row in
+`maps/INDEX.md`, and every map that index names and every folder under `specs/` is either written up in
+`MAPS-BUILT.md`, named there as not a map, or named there as a debt — and anything else fails. A
+map's entry is written by the run that built it, because what a map turned out to be is not derivable
 from a folder.

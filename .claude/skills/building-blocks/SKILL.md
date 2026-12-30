@@ -19,14 +19,6 @@ A map consists of blocks that the studio places and blocks that the studio paint
 
 **Paint rule: an outline, masks and a material.** The studio applies the paint rules in the order of the list. If two rules apply to one block, the later rule sets the material, so write the general rule first. The fields of a paint rule are in `materials.md`.
 
-Example: scree on the steep ground inside one rectangle.
-
-```json paint
-{"id": "scree", "material": {"kind": "solid", "id": 13},
- "outline": {"type": "rectangle", "min_x": -20, "min_z": -20, "max_x": 20, "max_z": 20},
- "masks": [{"kind": "slope", "from": 30}]}
-```
-
 **Modifier: how the ground is shaped.** A modifier raises, lowers or carves the ground inside an area. Open `modifiers.md`.
 
 **Recipe and piece: what stands on the ground.** A recipe defines the form of an object, and a piece places the recipe on the map. A library row is a stored recipe, material, theme or paint. Open `recipes.md`.

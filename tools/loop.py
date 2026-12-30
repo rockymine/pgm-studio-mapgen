@@ -109,7 +109,7 @@ def main():
     profiles = [sys.argv[i + 1] for i, token in enumerate(sys.argv) if token == "--profile"]
     columns = values_after("--column")
     if profiles or columns:
-        print("== columns (builds the board)")
+        print("== columns (builds the map)")
         _, payload = drive.call("POST", f"/map/{slug}/sketch/columns", layout, fatal=False)
         decoded = decode_columns(payload)
         for spec in profiles:

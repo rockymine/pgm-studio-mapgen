@@ -6,7 +6,7 @@
 of up to three places, such as middle, left and right, so teams rotate.
 
 - **The flag stands at a risky place**, where a player is easily shot down: up a climb or a ladder, on a small
-  pedestal reached by swimming, at the end of a thin board over the void.
+  pedestal reached by swimming, at the end of a thin plank over the void.
 - The carrier often gets less health. The team gathers round them and falls back towards its spawn, and can never
   hide: the other team always reaches them. When the carrier dies, the flag returns at another place.
 - In the usual PGM setup the carrier's team does not respawn until the flag does. The studio states no such rule.

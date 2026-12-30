@@ -5,7 +5,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 
 # Paths
 
-**A path states where players go.** One that ends nowhere or runs through a building says the board was assembled.
+**A path states where players go.** One that ends nowhere or runs through a building says the map was assembled.
 
 ## Decide
 

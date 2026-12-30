@@ -156,7 +156,7 @@ def origin(specdir):
 def changed(answer):
     """What the source changed in the documents the map held, as the studio answered it: a new map states
     every document for the first time, so it is counted; a replaced one is listed edit by edit, because that
-    is what the run did to the board somebody may have been reading."""
+    is what the run did to the map somebody may have been reading."""
     edits = answer.get("edits") or []
     if not answer.get("replaced"):
         print(f"    a new map: {len(edits)} member(s) of its layout, intent and refinement stated for the first time")
@@ -181,7 +181,7 @@ OVERRIDDEN = os.path.join(ROOT, "out", "override")
 # The readings short enough to print whole after a store; the rest are in the report file. The pre-flight names every
 # decline too.
 PRINTED = ("findings", "preflight", "coverage")
-# The picture a board keeps, in pixels: wide enough to read a board's length at a glance.
+# The picture a map keeps, in pixels: wide enough to read a map's length at a glance.
 PICTURE = (1280, 720)
 
 
@@ -266,9 +266,9 @@ def take_over(slug, source, takeover, dropping):
 
 
 def read_back(slug):
-    """The stored board read back in one request: the three numbers and the short readings printed, the whole
+    """The stored map read back in one request: the three numbers and the short readings printed, the whole
     report written to `out/reports/<slug>.txt`."""
-    print("== the board, read back")
+    print("== the map, read back")
     status, payload = call("GET", f"/map/{slug}/report?format=text", raw=True, fatal=False)
     if status >= 300:
         return
@@ -295,9 +295,9 @@ def read_back(slug):
 
 
 def picture(slug, specdir, base):
-    """The board seen from its long side through the studio's eye, kept beside its documents as `<base>.png`.
+    """The map seen from its long side through the studio's eye, kept beside its documents as `<base>.png`.
     A studio without the block sprites draws none, and says why."""
-    print("== the board's picture")
+    print("== the map's picture")
     _, views = call("GET", f"/map/{slug}/views", fatal=False)
     if not isinstance(views, dict):
         return
@@ -306,7 +306,7 @@ def picture(slug, specdir, base):
         return
     overview = next((view for view in views.get("views") or [] if view.get("id") == "overview"), None)
     if overview is None:
-        print("    none kept: the board has no ground to frame")
+        print("    none kept: the map has no ground to frame")
         return
     width, height = PICTURE
     status, png = call("GET", f"/map/{slug}/render/eye?{overview['query']}&width={width}&height={height}",
@@ -319,7 +319,7 @@ def picture(slug, specdir, base):
 
 
 def clear_renders(specdir):
-    """A board's old debug renders go: the studio draws every picture again from the board as it stands, and
+    """A map's old debug renders go: the studio draws every picture again from the map as it stands, and
     the report names each one by its route."""
     renders = os.path.join(specdir, "renders")
     if os.path.isdir(renders):
@@ -348,7 +348,7 @@ def home(slug, zip_bytes, chosen):
 
 
 def index(slug, out):
-    """Give an `--out` folder under `maps/<mode>/<name>/` its row in maps/INDEX.md, refusing one another board holds."""
+    """Give an `--out` folder under `maps/<mode>/<name>/` its row in maps/INDEX.md, refusing one another slug holds."""
     place = os.path.relpath(os.path.abspath(out), worlds.WORLDS).replace(os.sep, "/")
     if place.startswith("..") or place.count("/") != 1:
         return
@@ -441,7 +441,7 @@ def main():
         if not out:
             out = os.path.join(OVERRIDDEN, slug) if overriding else home(slug, zip_bytes, option("--world"))
         elif not overriding:
-            index(slug, out)           # before the folder is cleared, so another board's world is left alone
+            index(slug, out)           # before the folder is cleared, so another map's world is left alone
         if os.path.isdir(out):
             shutil.rmtree(out)          # never export over a region dir that was not cleared
         os.makedirs(out)

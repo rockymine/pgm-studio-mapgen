@@ -5,7 +5,7 @@ description: Choose, place and space trees, from the library, the studio, the fi
 
 # Trees
 
-**Trees belong to the board's climate.** Pine and spruce belong to a cold one.
+**Trees belong to the map's climate.** Pine and spruce belong to a cold one.
 
 ## Decide
 
@@ -26,7 +26,7 @@ description: Choose, place and space trees, from the library, the studio, the fi
 | The fifteen families | `tools/write/tree_families.py`. Close to the hand-built trees from a distance, and usable as they are. | `family(name, h, seed)` answers a recipe of kind `blocks` |
 | A kind of your own | A function on the parts in `tools/write/tree_parts.py`, or a list of blocks, where a map wants a tree no source has. | A recipe of kind `blocks` |
 
-**The hand-built trees and the families may stand on one board.** The studio's grown trees beside either are told apart at
+**The hand-built trees and the families may stand on one map.** The studio's grown trees beside either are told apart at
 once. A plant you build yourself, such as bamboo, may stand with any of them.
 
 A `build-spec.py` with `tools/write` on its path states a family tree like this:

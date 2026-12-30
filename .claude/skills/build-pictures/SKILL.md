@@ -15,7 +15,7 @@ script that leaves pieces out: the record answers both.
 | The whole map as it stood after a step | `GET …/record?did=stands&to=<step>&format=png` |
 | One kind, or one piece, alone on pale ground | `GET …/record?did=stands&piece=<kind>&format=png` |
 
-Both draw the blocks in their own colours, with a legend of the blocks beside the board. Each answer takes about a second.
+Both draw the blocks in their own colours, with a legend of the blocks beside the map. Each answer takes about a second.
 
 ![The same map after ten steps, from bare shapes to snow](steps.png)
 
@@ -64,8 +64,8 @@ curl -s "$PGM_STUDIO_API/map/<slug>/record?from=fluids" | grep -E "^ *[0-9]+ +po
 - **Ask every picture with the same `scale` and `corner`.** `scale` 5 suits a map about 230 blocks long.
 - **Lay the pictures on each other by their lower left corner.** A picture grows at the top when trees or towers come, and to
   the right with the legend.
-- Cut the legend and the caption off for an animation. The board has the same width in every picture.
-- `GET …/render/isometric?stage=<name>` draws the board alone, without a legend. It takes names only, so it has no picture
+- Cut the legend and the caption off for an animation. The map has the same width in every picture.
+- `GET …/render/isometric?stage=<name>` draws the map alone, without a legend. It takes names only, so it has no picture
   between `fluids` and `populate`.
 
 ## Say with the pictures
@@ -76,5 +76,5 @@ curl -s "$PGM_STUDIO_API/map/<slug>/record?from=fluids" | grep -E "^ *[0-9]+ +po
 ## A film of it
 
 **One command makes a film of any stored map**: `python film/build-film/buildfilm.py <slug> --by <player> --model "<model>"`.
-It shows the largest objects built block by block, the board step by step and a flight round it.
+It shows the largest objects built block by block, the map step by step and a flight round it.
 `film/build-film/README.md` says how to change its chapters, its words and its camera.

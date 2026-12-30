@@ -1,6 +1,6 @@
 ---
 name: map-idea
-description: Decide what a map is before drawing it. Load first when authoring a new board: identity, map kind, places, how things read together.
+description: Decide what a map is before drawing it. Load first when authoring a new map: identity, map kind, places, how things read together.
 ---
 
 # The idea of a map
@@ -10,21 +10,21 @@ something somebody started and left. Build it like a diorama: few assets, each m
 
 ## Decide first, in this order
 
-1. **The identity sentence.** What the board is for, what kind of place it is, what a player remembers. It is the
+1. **The identity sentence.** What the map is for, what kind of place it is, what a player remembers. It is the
    header of the map, never the map itself.
-2. **The kind of board** (below).
+2. **The kind of map** (below).
 3. **The arrangement**: the land, the spawns, the goals and the routes. See `ground`, `goals`, `spawns-and-rooms`.
 4. **The places**: each with its reason, its way in and its look.
 5. **The biome and three tone families**: ground, built, accent. See `painting`.
 
-The arrangement, the biome and the board's size cannot be edited afterwards without redoing what came after.
+The arrangement, the biome and the map's size cannot be edited afterwards without redoing what came after.
 
 ## Islands
 
-**A side may be several islands.** A smaller middle island, say on a destroy the monument board, gives a fight of its
-own. One square platform per side makes boards look alike.
+**A side may be several islands.** A smaller middle island, say on a destroy the monument map, gives a fight of its
+own. One square platform per side makes maps look alike.
 
-## Kinds of board
+## Kinds of map
 
 - **Abstract**: rectilinear geometry, little or no greenery, geometric patterns and structure.
 - **Natural**: organic shapes, no flat tables, no hard edges.
@@ -32,7 +32,7 @@ own. One square platform per side makes boards look alike.
 
 ## Places
 
-- **Every place has a reason.** A player goes there, or it frames the board.
+- **Every place has a reason.** A player goes there, or it frames the map.
 - **Cut what has no reason.** If nothing changes without a large area, remove it and move its land to the front.
 - **State the places before building**, with `PUT /map/{slug}/places`. A place has an `outline`, stated with the words
   of a ground shape (see `ground`), and a kind (`road`, `crest`, `path`, `flat`, `room`, `hall`, `lane`, `stair`), or none
@@ -69,10 +69,10 @@ question to your own theme: these three are examples, not parts to build.
 
 ## What lies outside the play
 
-**A map may have a background, out of every player's reach.** It stands beyond the edge of the board, or over the build height where
+**A map may have a background, out of every player's reach.** It stands beyond the edge of the map, or over the build height where
 there is one. It goes round the map and carries the theme on.
 
-- The theme decides what it is, and whether there is any. Some boards want plain sky.
+- The theme decides what it is, and whether there is any. Some maps want plain sky.
 - Fill the whole round, near and far, large and small. Two or three things on one side read as left over.
 - Give it one or two large things to know the place by, and many quiet ones between.
 - Look at it from a spawn, from the middle and from the observer.
@@ -92,15 +92,15 @@ somebody who has not should have a picture in mind.
 
 - Write the identity sentence first and take the name out of it.
 - **Two old word parts joined together make every map sound alike**: a `-gate`, `-holm`, `-mere`, `-fell`, `-mill`, `-thorn` or `-reach`
-  behind a first half that names nothing on the board. Leave that pattern alone.
+  behind a first half that names nothing on the map. Leave that pattern alone.
 - A plain word, two words, a word of the trade or the sea, a pun or a line from a song may all be names.
 - Read `maps/INDEX.md` before settling: the name shares neither its beginning nor its end with the ones there.
 
-## A set of boards
+## A set of maps
 
-- Write every identity sentence together before authoring any board, so the second differs from the first in more than blocks.
-- Vary the ground family across the set. Grey stone is what every board drifts to.
-- Open no other board's spec while authoring. A solved arrangement gets reused once seen.
+- Write every identity sentence together before authoring any map, so the second differs from the first in more than blocks.
+- Vary the ground family across the set. Grey stone is what every map drifts to.
+- Open no other map's spec while authoring. A solved arrangement gets reused once seen.
 
 ## Before building
 

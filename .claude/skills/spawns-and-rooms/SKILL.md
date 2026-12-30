@@ -17,7 +17,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 
 ## Spawns
 
-- Put it up to 10 blocks into the land, by a hill, rock or mine. Authored boards give a spawn about 20 blocks of its
+- Put it up to 10 blocks into the land, by a hill, rock or mine. Authored maps give a spawn about 20 blocks of its
   own land behind it and ground 8 above within 20. A bare pad at the edge is the common fault.
 - A goal stands in front of the spawn and off to one side.
 - **The spawn house seats the wool monuments** unless a monument states `x` and `z`: corners first, then the back
@@ -75,7 +75,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - **The observer's place belongs to the map.** It is the first thing a player sees, so give it the map's own rock, trees and theme,
   and one thing that is only there. A bare pad on a hilltop or in the air is unfinished.
 - **Leave 5 blocks round the pad level and clear, and put what is tall at the back.** The view toward the map then stays open.
-- On ground players reach, `observer floats` reports it and the ground still matches its image. Over the board a stand
+- On ground players reach, `observer floats` reports it and the ground still matches its image. Over the map a stand
   needs two holders or more.
 - A door's `edge` is `north`, `south`, `west` or `east`.
 - `PUT …/intent/pieces/{id}/doors` and `/house`. A spawn with no stated door gets one on its facing wall.

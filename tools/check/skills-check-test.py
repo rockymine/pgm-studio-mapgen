@@ -2,6 +2,7 @@
 """One dead name of each kind is found, on a made-up studio: `python3 tools/check/skills-check-test.py`."""
 import importlib.util
 import re
+import tempfile
 import unittest
 import urllib.error
 import urllib.request
@@ -90,6 +91,28 @@ class Form(unittest.TestCase):
         for what, text in WRONG.items():
             with self.subTest(what):
                 self.assertEqual(1, len(list(CHECK.form_faults(text, MAPS))))
+
+
+class Words(unittest.TestCase):
+    def test_the_old_word_for_a_map_is_a_fault(self):
+        self.assertEqual([1, 2], [line for line, _ in CHECK.word_faults("Load the Board.\nTwo boards.")])
+
+    def test_the_studio_word_in_code_passes(self):
+        self.assertEqual([], list(CHECK.word_faults('An outline of type `board`.\n```json\n{"type": "board"}\n```')))
+
+
+class Overview(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.page = Path(folder.name) / "SKILL.md"
+
+    def test_a_page_alone_holds_an_example(self):
+        self.assertEqual([], list(CHECK.overview_faults(self.page, PAGE)))
+
+    def test_a_page_that_introduces_others_holds_none(self):
+        self.page.with_name("masks.md").write_text("")
+        self.assertEqual(1, len(list(CHECK.overview_faults(self.page, PAGE))))
 
 
 class SignedOutStudio(unittest.TestCase):
