@@ -30,10 +30,10 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   (unstated `{"over": 6}`), `leak` (unstated 5) and `openTop`.
 - The casing is `lava + 2` wide and `lavaHeight + 2` tall, one less with `openTop`. Lava must fall `leak` blocks below it to
   count, so players dig `leak + 1 - over` where that is above 0.
-- **An anchor is a whole block `x, z`, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
+- **A goal's `x` and `z` name a whole block, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
   names the block it lies in, so `-34.5` is block `-35`.
 - **A goal and its partner stand on each other's image**, or `goal mirrored` complains. A pad of odd size cannot be its
-  own half turn where the middle of the map is a block edge: give it an even size and an anchor one block before the edge.
+  own half turn where the middle of the map is a block edge: give it an even size and put it one block before the edge.
 - A goal's `name` is plain text with no angle brackets.
 - **A monument or core is named by where it sits, or not at all.** `Front` and `Back`, or `East` and `West`; never a place.
   An unnamed monument is "Blue Monument", then "Blue Monument 2". Both teams may use one name, and a copy keeps it, its side
@@ -47,12 +47,12 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 - **A goal over the build height needs ground or a stair to it.** No block is placed there, so `everything reached`
   finds no way up through open air.
 - The protected square around a goal is 10 blocks each way (with every orbit image): a piece there is declined.
-- A control point keeps pieces 10 blocks from its anchor (`piece off goal marker`).
+- A control point keeps pieces 10 blocks from its `x`, `z` (`piece off goal marker`).
 - `GET /objectives/vocabulary` lists designs, dyes and options.
 
 ## Control points
 
-- State every point in `controlPoints`, each with its own `name`: `anchor`, `size` (3 to 15, unstated 7), `shape`
+- State every point in `controlPoints`, each with its own `name`: `x`, `z`, `size` (3 to 15, unstated 7), `shape`
   (`square` or `disc`), `points` a second (unstated 1), `captureTime` (a duration such as `"8s"`, unstated 5) and
   `captureMode` (`hold` or `touch`). State `scoreLimit` with them.
 - **`point named` wants a compass word or a team in the name**: `north`, `south`, `east`, `west`, `centre`, `center`, `middle`,
