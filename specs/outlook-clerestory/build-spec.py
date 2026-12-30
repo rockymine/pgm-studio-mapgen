@@ -43,7 +43,7 @@ shapes = [
     *[slab(f"step-south-{n}", NEAR, 39, 39 + 4 * n, 43 + 4 * n, "tiled", CHOIR - n) for n in range(3)],
     slab("choir", NEAR, 39, NEAR, 39, "tiled", CHOIR),
     slab("nave", 30, END, -8, 8, "garth"),
-    *[slab(f"apron-{n}", x, end, -8, 8, "tiled", MIDDLE - 1 - n) for n, (x, end) in enumerate(((11, 13), (13, 16), (16, 19)))],
+    *[slab(f"apron-{n}", x, end, -8, 8, "tiled", MIDDLE - n) for n, (x, end) in enumerate(((11, 12), (12, 14), (14, 17), (17, 19)))],
 ]
 centre = [slab("crossing", -11, 11, -11, 11, "tiled", MIDDLE)]
 layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": [*shapes, *centre], "groups": [
@@ -109,6 +109,10 @@ def faces():
                 run.append(p)
 
 
+# stand-ins a face turns into stairs climbing inward
+UPRIGHT, TURNED, VOID = {"stair": 0}, {"stair": 4}, solid(0)
+
+
 def posts(length):
     """The columns of the piers of a face `length` columns long: equal bays counted from both ends, so the face is its own mirror image. What the
     bays leave over thickens the pier in the middle, or both end piers where the bays are odd in number."""
@@ -137,7 +141,7 @@ def arcade(tops):
     stands = posts(length)
     laid = {}
     for u, top in enumerate(tops):
-        for y in range(9, top - 1):
+        for y in range(8, top - 1):
             laid[u, y] = BRICK
         laid[u, top - 1] = BROWN
         laid[u, top] = DRESSED
@@ -147,19 +151,21 @@ def arcade(tops):
                 laid[u, y] = DRESSED
     ordered = sorted(stands)
     for left, right in zip(ordered, ordered[1:]):
-        wide = right - left
-        if wide < 5:
+        inner = range(left + 1, right)
+        if len(inner) < 4:
             continue
-        rise = {u: min(5 + min(u - left - 1, right - u - 1), 8) for u in range(left + 1, right)}
-        for u, top in rise.items():
-            beside = min(rise.get(u - 1, 0), rise.get(u + 1, 0))
-            for y in range(min(beside + 1, top), top + 1):                                 # the curve, closed where it climbs
+        for u in inner:
+            laid[u, 7] = TINT(159)                                                         # the team's line across the whole bay
+        for u in inner[1:-1]:
+            laid[u, 6] = BROWN                                                             # the brown line under it
+            for y in range(1, 6):
+                laid[u, y] = BRICK                                                         # the panel
+        for u in (inner[0], inner[-1]):
+            laid[u, 6] = BRICK                                                             # the corner the arch turns at
+            for y in range(1, 6):
                 laid[u, y] = BROWN
-            if u in (left + 1, right - 1):
-                for y in range(1, top + 1):
-                    laid[u, y] = BROWN
-            if top == max(rise.values()):
-                laid[u, top] = TINT(159)
+        for u in inner[2:-2]:                                                              # a hollow in the panel, a lip of stairs under and over
+            laid[u, 2], laid[u, 3], laid[u, 4] = UPRIGHT, VOID, TURNED
     return laid
 
 
@@ -174,7 +180,8 @@ def side_rules():
         for left, right in zip(ordered, ordered[1:]):
             for u in range(left + 2, right - 1):
                 if every[run[u]] == GROUND:                                                # two courses of brick: a hollow of two stairs
-                    laid[u, 9], laid[u, 10] = solid(109, inward), solid(109, inward + 4)
+                    laid[u, 9], laid[u, 10] = UPRIGHT, TURNED
+        laid = {at: solid(109, inward + material["stair"]) if "stair" in material else material for at, material in laid.items()}
         spans = {}
         for u, place in enumerate(run):
             y = 0
@@ -210,12 +217,6 @@ def field(name, x0, x1, z0, z1, inner=TILE, frame=BROWN, line=CREAM, path=False)
             {"id": f"{name}-field", "material": inner, "outline": box(x0 + 2, x1 - 2, z0 + 2, z1 - 2), **label}]
 
 
-def leaves(name, r, material):
-    """Four round leaves about the middle of the crossing."""
-    outline = [[math.cos(a) * r * (1 + .42 * abs(math.cos(2 * a)) ** .7), math.sin(a) * r * (1 + .42 * abs(math.cos(2 * a)) ** .7)] for a in (math.tau * k / 64 for k in range(64))]
-    return {"id": name, "material": material, "outline": {"type": "polygon", "vertices": outline}, "mirror": False}
-
-
 def landings():
     """The flat of every step to the wool: a brown panel with a bar of the team's clay along its middle, on both flights."""
     for n, low in enumerate((39, 43, 47)):
@@ -240,8 +241,9 @@ paint = [
     *field("nave-walk", 30, END - 2, -3, 2, path=True),
     *[{"id": f"tread-east-{n}", "material": solid(108, 1), "outline": box(x, x, NEAR, 38)} for n, x in enumerate((42, 46, 50))],
     *[{"id": f"tread-south-{n}", "material": solid(108, 3), "outline": box(NEAR, 38, z, z)} for n, z in enumerate((42, 46, 50))],
-    {"id": "crossing-frame", "material": BROWN, "outline": box(-11, 10, -11, 10)}, {"id": "crossing-line", "material": CREAM, "outline": box(-10, 9, -10, 9)}, {"id": "crossing-field", "material": CLAY, "outline": box(-9, 8, -9, 8)},
-    *[{key: value for key, value in leaves(name, r, material).items() if key != "mirror"} for name, r, material in (("leaf-frame", 6.2, CREAM), ("leaf-field", 5.3, BROWN), ("leaf-heart", 3.1, CREAM), ("leaf-eye", 2.2, CLAY))],
+    *[{"id": f"tread-apron-{n}", "material": solid(108, 1), "outline": box(x, x, -8, 7)} for n, x in enumerate((11, 13, 16))],
+    *field("crossing", -11, 10, -11, 10, inner=CLAY), *field("crossing-heart", -5, 4, -5, 4, inner=CLAY),
+    {"id": "crossing-eye", "material": BROWN, "outline": box(-2, 1, -2, 1)}, {"id": "crossing-pupil", "material": CREAM, "outline": box(-1, 0, -1, 0)},
     *side_rules(),
     *[{"id": f"glass-{name}", "material": TINT(160), "masks": [{"kind": "blocks", "of": name, "parts": ["pane"]}]} for name in ("chapel", "choir-chapel")],
     *[{"id": f"cloth-{name}", "material": TINT(35), "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]} for name in ("chapel", "choir-chapel")],
@@ -270,8 +272,7 @@ LOADOUTS = os.path.join(HERE, "../../../pgm-studio/src/PgmStudio.Build/Library/l
 WEST_ROW, EAST_ROW = HOME - 9, HOME + 9
 TREES = [*pairs([(EAST_ROW, 30), (EAST_ROW, 38), (EAST_ROW, 46)]), (68, 5), (68, -6)]
 GARDEN = [*[recipe(f"tree-{n}", x, z, "cypress-tall" if (x, z) in pairs([(EAST_ROW, 46)]) else f"cypress-{n % 4}", turn=90 * ((n + (n >= 6)) % 4)) for n, (x, z) in enumerate(TREES)],
-          *row("red-bed", "bed-red", pairs([(WEST_ROW, 39)])), *row("pink-bed", "bed-pink", pairs([(WEST_ROW, 46)])),
-          *[recipe(f"apron-{n}", x, -8, "tread-nave", height={"at": y}) for n, (x, y) in enumerate(((11, 15), (13, 14), (16, 13)))]]
+          *row("red-bed", "bed-red", pairs([(WEST_ROW, 39)])), *row("pink-bed", "bed-pink", pairs([(WEST_ROW, 46)]))]
 NAVE = [recipe("tomb-0", 39, 5, "tomb"), recipe("tomb-1", 39, -8, "tomb"), recipe("screen-0", 30, 6, "screen"), recipe("screen-1", 30, -7, "screen")]
 LAMPS = row("candle", "candle", [*pairs([(HOME - 5, 25), (HOME + 5, 25)]), (34, 4), (34, -5), (56, 4), (56, -5)])
 BUILT = [recipe("chapel", HOME, HOME, "chapel-spawn", **{"for": "spawn-red"}), recipe("choir-chapel", HALL, HALL, "chapel-wool", **{"for": "wool-red"}),
@@ -293,6 +294,7 @@ props = [*BUILT, *GARDEN, *NAVE, *LAMPS, *chests()]
 WINDOWS = [f"window-{team}" for team in made.GLASS]
 CLOSE = [thing["id"] for thing in props if thing["id"] not in ("chapel", "choir-chapel")]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
+placement.append({"id": "piece off door approach", "for": ["chapel", "choir-chapel"], "masks": []})   # the buttresses stand at the corners, clear of the doors
 placement.append({"id": "piece held", "for": WINDOWS, "masks": []})                      # the piers run down to the floor of the world
 placement.append({"id": "observer floor level", "for": ["observer"], "masks": []})         # the stand hangs over the middle of the map
 

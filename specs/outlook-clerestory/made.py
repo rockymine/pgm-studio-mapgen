@@ -8,6 +8,7 @@ import math
 BRICK, MOSSY, PIER, CARVED, SLAB, WALL = (98, 0), (98, 1), (1, 6), (98, 3), (44, 5), (139, 0)
 PANE, WHITE, CLOTH = (160, 0), (160, 0), (35, 0)                                       # panes are dyed, the inlay stays white
 FENCE, TORCH = (191, 0), 50
+WEB = (30, 0)
 ROOF, RIDGE = 164, (5, 5)                                                                   # dark oak
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 
@@ -122,18 +123,18 @@ def chapel(half=6, tall=6, doors=("north", "west"), altar=True):
             for y in range(tall):
                 x, z = at(a, 0)
                 if name in doors and lancet(a, y, 3.9, 5.4):
+                    if not altar:
+                        inside[x, y, z] = WEB
                     continue
                 if name not in doors and abs(a) < half and y and lancet(a if half < 6 else abs(a) - 2.5, y - 1, 3.4 if half >= 6 else 4.4, tall - 1):
                     b = a if half < 6 else abs(a) - 2.5
                     (pane if (abs(b) > .9 or y in (1, 4)) else inlay)[x, y, z] = PANE
                     continue
                 wall[x, y, z] = MOSSY if (a * 5 + y * 3 + half) % 11 == 0 else BRICK
-        for a in (-half, half) if name not in doors else ():                                # buttresses at the corners of the closed sides
-            for y in range(tall - 1):
+        for a in (-half, half):                                                            # a buttress at both ends of every side
+            for y in range(tall):
                 x, z = at(a, 1)
                 pier[x, y, z] = PIER
-            x, z = at(a, 1)
-            pier[x, tall - 1, z] = (44, 5)
         if name in doors:
             for a in (-3, 3):
                 x, z = at(a, 0)
@@ -253,11 +254,6 @@ def potted(tree):
     return tree | {"parts": [{"name": "foot", "blocks": [[0, 0, 0, *wood]]}, {"name": "pot", "blocks": ring}, *kept]}
 
 
-def tread(long):
-    """A row of brick stairs along z that climb toward -x, a block of the frame's stone at either end."""
-    return recipe("object", stair={(0, 0, z): (108, WEST) for z in range(1, long - 1)}, frame={(0, 0, z): PIER for z in (0, long - 1)})
-
-
 def candle():
     """A tall iron candlestick."""
     return recipe("object", post={(0, 0, 0): WALL, (0, 1, 0): FENCE, (0, 2, 0): FENCE, (0, 3, 0): PIER}, light={(0, 4, 0): (TORCH, 5)})
@@ -352,5 +348,5 @@ def stand(r=9):
 
 GLASS = {"red": 14, "blue": 11, "yellow": 4, "green": 13}
 ALL = {**{f"window-{team}": window(dye) for team, dye in GLASS.items()}, "chapel-spawn": chapel(half=6), "chapel-wool": chapel(6, 6, ("south", "east"), altar=False), "crossing": crossing(),
-       "bed-red": bed(4), "bed-pink": bed(5), "tomb": tomb(), "screen": screen(), "tread-nave": tread(16), "candle": candle(),
+       "bed-red": bed(4), "bed-pink": bed(5), "tomb": tomb(), "screen": screen(), "candle": candle(),
        "marker": marker(), "pad": pad(), "stand": stand()}
