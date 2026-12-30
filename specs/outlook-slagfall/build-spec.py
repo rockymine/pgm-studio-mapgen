@@ -209,16 +209,16 @@ def recipe(name, x, z, style=None, **rest):
 PLAY = [recipe("office", *OFFICE, **{"for": "spawn-red"}), recipe("mill", *MILL, "rolling-mill", **{"for": "wool-red-red"}, turn=0), recipe("power", *POWER, "power-house", **{"for": "wool-red-orange"}, turn=270)]
 YARDS = [
     recipe("furnace", *FURNACE), recipe("chimney", 46, 87), recipe("chimney-2", 46, 95), recipe("cast", 10, 60), recipe("coke", -9, 77, "bunker-coke"),
-    recipe("loco", -36, 30), recipe("coal-car", 22, 30), recipe("stop", 31, 30, turn=180), recipe("stop-2", -39, 30, "stop"),
+    recipe("loco", -19, 30), recipe("coal-car", 22, 30), recipe("stop", 31, 30, turn=180), recipe("stop-2", -39, 30, "stop"),
     recipe("ore", -38, 36, "bunker-ore"), recipe("coal", 23, 36, "bunker-coal"), recipe("ladle", 15, 51),
-    recipe("beams-1", -31, 22, "beams"), recipe("pipes-1", -7, 23, "pipes"), recipe("coils-1", 19, 23, "coils-2"),
+    recipe("beams-1", -19, 22, "beams"), recipe("pipes-1", -7, 23, "pipes"), recipe("coils-1", 19, 23, "coils-2"),
     recipe("coils-2", -37, 74, "coils"), recipe("coils-3", -31, 74, "coils"), recipe("coils-4", -25, 51, "coils-2"),
     recipe("pipes-2", 36, 44, "pipes"), recipe("pipes-3", 36, 54, "pipes"), recipe("beams-2", 47, 45, "beams"),
     recipe("barrels-1", -38, 61, "barrels"), recipe("barrels-3", 36, 75, "barrels"), recipe("barrels-4", -8, 55, "barrels"),
     recipe("crane", 0, 0, mirrors=False),
 ]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((-33, 19), (27, 19), (-24, 44), (12, 34), (-38, 57), (31, 54), (-38, 70), (-39, 89), (57, 54), (70, 43), (15, 76), (40, 80), (-18, 57), (0, 78)))]
-props = [*PLAY, *YARDS, *LAMPS, recipe("airship", 62, 0, height={"at": 54}, mirrors=False)]
+props = [*PLAY, *YARDS, *LAMPS, recipe("airship", 62, 0, height={"at": 54}, mirrors=False), {"id": "marker", "kind": "object", "recipe": "gear", "for": "goal marker", "paint": "wool"}]
 CLOSE = [thing["id"] for thing in (*YARDS, *LAMPS)]
 placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}, {"id": "piece off object", "for": CLOSE, "masks": []}, {"id": "piece back from road", "for": CLOSE, "masks": []},
              *[{"id": rule, "for": ["cast"], "masks": []} for rule in ("piece off door approach", "piece off drawn object")]]
@@ -255,7 +255,7 @@ intent = {
 }
 refinement = {
     "themes": THEMES, "mapTheme": "stone", "biome": {"kind": "solid", "id": 4}, "paint": paint,
-    "dressing": {"recipes": made.ALL, "pieces": made.kinds(props, made.ALL), "placement": placement},
+    "dressing": {"recipes": made.ALL, "paints": {"wool": [{"id": "wool colour", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, made.ALL), "placement": placement},
     "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Opus 5.6"], "created": "2026-12-28",
 }

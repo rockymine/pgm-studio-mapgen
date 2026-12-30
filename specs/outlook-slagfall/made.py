@@ -10,7 +10,13 @@ RUST, GLOW, HOT, COPPER, BRASS = (159, 12), (159, 1), (159, 4), (172, 0), (24, 2
 SPRUCE, DARK, LOG, LYING_X, LYING_Z, FENCE = (5, 1), (5, 5), (17, 1), (17, 5), (17, 9), (188, 0)
 GLASS, AMBER, CLOTH, TORCH = (160, 0), (160, 1), (35, 0), 50
 BRICK_STAIR, STONE_STAIR, DARK_STAIR, WOOD_STAIR = 108, 109, 164, 134
+GRANITE, SMOOTH_GRANITE, DARK_WOOL, GREY_WOOL = (1, 1), (1, 2), (35, 7), (35, 8)
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
+
+
+def brick(y, step=5):
+    """The block of a brick wall at course y: one course of smooth granite and one of rough granite in every `step`."""
+    return SMOOTH_GRANITE if y % step == 1 else GRANITE if y % step == 4 % step else BRICK
 
 
 class Recipe(dict):
@@ -83,12 +89,22 @@ def steam(into, x, y, z, tall=5, seed=0):
 def furnace():
     """A blast furnace 26 high with its two stoves on one plan: the hot blast goes from both stoves through one main into the hearth, the gas
     from the throat comes down the great pipe into the dust catcher on the other side."""
-    body, hoop, hearth, duct, deck, stack, smoke = {}, {}, {}, {}, {}, {}, {}
+    body, hoop, hearth, duct, deck, stack, smoke, gallery = {}, {}, {}, {}, {}, {}, {}, {}
+    skin = (DARK_WOOL, RUST, COPPER, COPPER, GREY_WOOL)                                     # five courses between two hoops, dark at the seams
     for y in range(24):
         r = 4.6 if y < 5 else 5.4 - abs(y - 9) * .16 if y < 14 else 4.7 - (y - 13) * .2
-        ring(body, 0, y, 0, r, BRICK if y < 5 else RUST if (y // 2) % 3 else COPPER, 1.4)
+        ring(body, 0, y, 0, r, brick(y, 3) if y < 5 else skin[(y - 5) % 5], 1.4)
         if y in (5, 10, 15, 20):
             ring(hoop, 0, y, 0, r + .8, IRON if y != 10 else PLATE, 1.2)
+        if 5 < y < 20 and y % 5:                                                            # eight ribs of dark plate from hoop to hoop
+            for n in range(8):
+                x, z = round((r + .9) * math.sin(math.tau * (n + .5) / 8)), round((r + .9) * math.cos(math.tau * (n + .5) / 8))
+                if (x, y, z) not in body:
+                    hoop[x, y, z] = DARK_WOOL
+    ring(gallery, 0, 15, 0, 6.6, UNDER, 1.7)                                                # a gallery round the waist, on brackets, with a rail of bars
+    ring(gallery, 0, 16, 0, 6.6, BARS, .9)
+    for x, z in ((0, -4), (1, -4), (-1, -4)):                                               # a grate over the glow
+        gallery[x, 4, z - 1] = BARS
     for y in range(4):                                                                      # the tap hole, and the iron that runs from it
         for x in (-1, 0, 1):
             hearth[x, y, -4] = hearth[x, y, -5] = (GLOW if (x + y) % 2 else HOT) if y < 3 and (x == 0 or y < 2) else SOOT
@@ -110,7 +126,7 @@ def furnace():
         ring(stack, 0, y, 0, r, IRON, 3)
     pipe(duct, (3, 25, 0), (9, 25, 0), (9, 3, 0), block=COPPER, wide=2)                      # the downcomer and the dust catcher
     for y in range(3, 12):
-        ring(duct, 9, y, 0, 2.6 if 4 < y < 10 else 1.6, PLATE, 1.4 if 4 < y < 10 else 3)
+        ring(duct, 9, y, 0, 2.6 if 4 < y < 10 else 1.6, (DARK_WOOL if y in (5, 9) else GREY_WOOL if y == 7 else PLATE) if 4 < y < 10 else DARK_WOOL, 1.4 if 4 < y < 10 else 3)
     for x, z in ((8, -1), (11, -1), (8, 2), (11, 2)):
         for y in range(4):
             duct[x, y, z] = PLATE
@@ -124,15 +140,16 @@ def furnace():
         blast |= {(-7, y, z): PLATE for y in range(5)}
     plume(smoke, 0, 30, 0, 14, 1.7, 1)
     steam(smoke, -11, 21, -4, 5, 2)
-    return recipe("object", smoke=smoke, shell=shell, cap=cap, body=body, hearth=hearth, blast=blast, hoop=hoop, deck=deck, stack=stack, duct=duct)
+    return recipe("object", smoke=smoke, shell=shell, cap=cap, body=body, hearth=hearth, blast=blast, gallery=gallery, hoop=hoop, deck=deck, stack=stack, duct=duct)
 
 
 def stove(shell, cap, x, z, tall=18):
     """A hot stove: a slim iron tower with a domed cap."""
     for y in range(tall):
-        ring(shell, x, y, z, 2.6, BRICK if y < 3 else PLATE if y % 5 else IRON, 1.2)
+        ring(shell, x, y, z, 2.6, brick(y, 3) if y < 3 else IRON if y % 5 == 0 else DARK_WOOL if y % 5 == 1 else GREY_WOOL if y % 5 == 4 else PLATE, 1.2)
     for y, r in ((tall, 2.6), (tall + 1, 2.0), (tall + 2, 1.0)):
-        ring(cap, x, y, z, r, COPPER, 3)
+        ring(cap, x, y, z, r, DARK_WOOL if y == tall else COPPER, 3)
+    ring(cap, x, tall + 1, z, 2.6, BARS, .7)                                                # a rail round the dome
 
 
 def chimney(seed=0, tall=30):
@@ -140,7 +157,7 @@ def chimney(seed=0, tall=30):
     shell, smoke = {}, {}
     for y in range(tall):
         r = 2.9 if y < 4 else 2.3 if y < tall * .6 else 1.7
-        ring(shell, 0, y, 0, r + (.7 if y in (4, tall - 2) else 0), STONE if y < 2 else (BRASS if y in (4, tall - 6, tall - 7) else BRICK) if y < tall - 1 else SOOT, 1.1 if r > 2 else 1.3)
+        ring(shell, 0, y, 0, r + (.7 if y in (4, tall - 2) else 0), STONE if y < 2 else (BRASS if y in (4, tall - 6, tall - 7) else brick(y)) if y < tall - 1 else SOOT, 1.1 if r > 2 else 1.3)
     plume(smoke, 0, tall, 0, 16, 1.5, seed)
     return recipe("object", smoke=smoke, shell=shell)
 
@@ -152,7 +169,7 @@ def hall_walls(w, d, tall, bays):
         for z in range(-d, d + 1):
             if abs(x) == w or abs(z) == d:
                 for y in range(tall):
-                    wall[x, y, z] = STONE if y == 0 else BRICK
+                    wall[x, y, z] = STONE if y == 0 else brick(y)
                 pier[x, tall, z] = BRASS
                 if (abs(x) == w and abs(z) == d) or (abs(z) == d and x in bays) or (abs(x) == w and z in bays):
                     for y in range(tall):
@@ -232,7 +249,7 @@ def power_house():
     for y in range(13):
         for x in (3, 4):
             for z in (d, d - 1):
-                stack[x, y, z] = BRICK if y < 11 else SOOT
+                stack[x, y, z] = brick(y) if y < 11 else SOOT
     smoke = {}
     plume(smoke, 4, 13, 5, 9, 1.0, 3)
     return recipe("house", wall=wall, pier=pier, glass=glass, roof=roof, engine=engine, cloth=cloth, smoke=smoke, stack=stack)
@@ -246,7 +263,7 @@ def office():
         for z in range(-d, d + 1):
             if abs(x) == w or abs(z) == d:
                 for y in range(tall):
-                    wall[x, y, z] = STONE if y == 0 else BRICK
+                    wall[x, y, z] = STONE if y == 0 else brick(y)
                 pier[x, 5, z] = pier[x, tall, z] = BRASS
                 if (abs(x) == w and z in (-d, 0, d)) or (abs(z) == d and x in (-w, -4, 4, w)):
                     for y in range(tall):
@@ -303,6 +320,22 @@ def office():
 
 SLAB, UNDER, NETHER_STAIR, NETHER_SLAB, NETHER_UNDER = (44, 0), (44, 13), 114, (44, 6), (44, 14)
 COPPER_PIPE, COPPER_STAIR, LID = (179, 2), 180, (167, 0)
+
+
+def gear():
+    """What hangs over a wool: a cogwheel in the wool's colour with dark spokes and a steel hub."""
+    rim, spoke, hub = {}, {}, {}
+    for x in range(-7, 8):
+        for y in range(-7, 8):
+            far, turn = math.hypot(x, y), math.atan2(y, x) / math.tau * 8 % 1
+            if 3.4 <= far <= 5.2 or 5.2 < far <= 6.8 and (turn < .23 or turn > .77):
+                rim[x, y, 0] = CLOTH
+            elif far < 3.4 and (x == 0 or y == 0):
+                spoke[x, y, 0] = PLATE
+    for z in (-1, 0, 1):
+        for x, y in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+            hub[x, y, z] = IRON if z == 0 or (x, y) != (0, 0) else SOOT
+    return recipe("object", rim=rim, spoke=spoke, hub=hub)
 
 
 def crane():
@@ -371,7 +404,7 @@ def wheels(into, first, last, at):
 
 
 def train():
-    """A steam engine that looks toward -x and pulls a tender and two loaded cars, on couplings a player steps over. x 0 is its buffer beam."""
+    """A steam engine that looks toward -x and pulls a tender and a car of ore, on couplings a player steps over. x 0 is its buffer beam."""
     wheel, boiler, trim, cab, cloth, tub, load, smoke = {}, {}, {}, {}, {}, {}, {}, {}
     wheels(wheel, 1, 10, (2, 4, 5, 7, 9))
     trim |= {(0, 0, z): (NETHER_STAIR, EAST) for z in (-1, 0, 1)} | {(0, 1, -1): (77, 2), (0, 1, 1): (77, 2)}
@@ -406,7 +439,7 @@ def train():
                 load[x, 2, z] = COAL
     load |= {(14, 3, 0): NETHER_SLAB, (15, 3, 0): NETHER_SLAB}
     cloth |= {at: block for at, block in tub.items() if block == CLOTH}
-    for first, kind in ((19, "ore"), (28, "coal")):
+    for first, kind in ((19, "ore"),):
         trim[first - 2, 0, 0] = trim[first - 1, 0, 0] = NETHER_SLAB
         car(wheel, tub, load, first, kind)
     steam(smoke, 2, 7, 0, 5, 1)
@@ -578,5 +611,5 @@ def airship():
 
 
 ALL = {"furnace": furnace(), "chimney": chimney(0), "chimney-2": chimney(4), "rolling-mill": rolling_mill(), "power-house": power_house(), "office": office(), "crane": crane(), "loco": train(), "coal-car": coal_car(),
-       "stop": buffer_stop(), "bunker-ore": bunker(8, 6, "ore"), "bunker-coal": bunker(8, 6, "coal"), "bunker-coke": bunker(7, 4, "coal"), "coils": coils(1), "coils-2": coils(2), "beams": beams(), "pipes": pipes(), "ladle": ladle(),
+       "stop": buffer_stop(), "gear": gear(), "bunker-ore": bunker(8, 6, "ore"), "bunker-coal": bunker(8, 6, "coal"), "bunker-coke": bunker(7, 4, "coal"), "coils": coils(1), "coils-2": coils(2), "beams": beams(), "pipes": pipes(), "ladle": ladle(),
        "cast": cast(), "barrels": barrels(), "lamp": lamp(), "airship": airship()}
