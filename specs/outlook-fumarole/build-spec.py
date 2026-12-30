@@ -280,9 +280,9 @@ made.ALL |= {"main-west": made.main_west(foot), "main-east": made.main_east(foot
              "bastion": made.bastion(cells, FLIGHTS, YARD, lambda x, z: foot(x, z) + 1 if inside(x, z) else 10)}
 WELLS = [recipe("platform", *PEAK, height={"at": LEDGE}), recipe("rig", *BORE, height={"at": BORE_DECK})]
 MAINS = [*[recipe(name, 0, 0, height={"at": 1}) for name in ("flight-hall", "flight-rig", "bastion", "main-west", "main-east")], recipe("links", 0, 6, height={"at": YARD + 1})]
-PLANT = [recipe("control", *SPAWN, "control-hall", **{"for": "spawn-red"}), recipe("turbines", 32, 109, "turbine-hall"), *row("drum", "separator", ((28, 95), (36, 95))), *row("tower", "tower", ((48, 103), (48, 114))),
-         *row("transformer", "transformer", ((17, 104), (17, 111))), recipe("gantry", 15, 109), recipe("crane", -9, 109), recipe("dish", -39, 114), recipe("dome", -26, 114, "observatory"),
-         recipe("crawler-0", -10, 118, "crawler"), recipe("crawler-1", 50, 94, "crawler", turn=90), recipe("cores", 39, 92)]
+PLANT = [recipe("control", *SPAWN, "control-hall", **{"for": "spawn-red"}), recipe("turbines", 32, 109, "turbine-hall"), *row("drum", "separator", ((28, 95), (36, 95))), *row("tower", "tower", ((48, 104), (48, 115))),
+         *row("transformer", "transformer", ((17, 104), (17, 111))), recipe("gantry", 15, 109), recipe("crane", -10, 109), recipe("dish", -39, 114), recipe("dome", -28, 114, "observatory"),
+         recipe("crawler-0", -10, 117, "crawler"), recipe("crawler-1", 48, 95, "crawler", turn=90), recipe("cores", -21, 117)]
 
 
 def scatter():
@@ -313,8 +313,8 @@ def scatter():
 
 made.ALL |= {f"burnt-{n}": made.burnt(tall, n) for n, tall in enumerate((8, 10, 14))}
 SCENE = [("burnt-1", 2, 11), ("burnt-0", 1, 10), ("vent", 3, 9), ("burnt-2", 2, 13), ("columns-low", 3, 8), ("burnt-0", 1, 10), ("clot", 3, 9), ("fallen", 4, 8), ("vent-small", 2, 9)]
-WILD = scatter()
-LAMPS = row("lamp", "lamp", ((-16, 109), (-44, 109), (13, 121), (23, 121), (42, 121), (53, 99), (25, 93), (-22, 83), (24, 73), (7, 38), (47, 64), (30, 33)))
+WILD = [thing for thing in scatter() if math.dist((thing["x"], thing["z"]), (33, 87)) > 5]                      # clear of the east main
+LAMPS = row("lamp", "lamp", ((-18, 108), (-44, 109), (13, 121), (23, 121), (42, 121), (53, 99), (24, 93), (-22, 83), (24, 73), (7, 38), (47, 64), (30, 33)))
 MID = [recipe("mid-low", 13, -5, "columns-low"), recipe("mid-clot", 14, 4, "clot-small")]
 CAVES = [*[recipe(f"ember-{n}", x, z, "ember", height={"at": 9}) for n, (x, z) in enumerate(((12, 78), (19, 85), (15, 75)))], recipe("cave-crates", 23, 82, "crates-b", height={"at": 9})]
 LAVAS = [lava("lake", LAKE, oval(px, pz, 12)), lava("well", WELL, oval(*BORE, 9)), *[lava(f"spout-lava-{n}", (LEVEL if b > 40 else round(flat_ground(a, b))) + 1, oval(a, b, r + 1)) for n, (a, b, r) in enumerate(SPOUTS)]]
@@ -333,7 +333,7 @@ intent = {
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
     "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "protection": [{"points": [[-3, 107], [11, 107], [11, 121], [-3, 121]]}, {"points": [[-11, 107], [-6, 107], [-6, 112], [-11, 112]]}],
-                "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 6, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}], "iron": [{"minX": -10, "minZ": 108, "renew": True}]}],
+                "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 6, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}], "iron": [{"minX": -11, "minZ": 108, "renew": True}]}],
     "destroyables": [{"owner": "red", "name": f"{name} Monument", "recipe": "wellhead", "materials": "emerald block", "x": x, "z": z, "height": {"at": y}}
                      for name, (x, z), y in (("West", PEAK, LEDGE + 1), ("East", BORE, BORE_DECK + 1))],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-48, -26], [48, -26], [48, 26], [-48, 26]]}]},

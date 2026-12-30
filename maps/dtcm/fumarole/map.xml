@@ -108,8 +108,8 @@
             <rectangle id="red-spawn-2" min="-11,107" max="-6,112"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="-10,108" max="-7,111"/>
-            <rectangle id="iron-cube-1" min="7,-111" max="10,-108"/>
+            <rectangle id="iron-cube-0" min="-11,108" max="-8,111"/>
+            <rectangle id="iron-cube-1" min="8,-111" max="11,-108"/>
         </union>
         <negative id="not-build-area">
             <rectangle id="build-area-1" min="-48,-26" max="48,26"/>

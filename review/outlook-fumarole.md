@@ -9,7 +9,7 @@ Two teams, two monuments each. The monuments are the two wells a power station d
 - **West well:** a platform in the crater, 14 blocks over a lake of lava. A bridge five blocks wide joins it to a ledge in the south, a broken one to the north.
 - **East well:** the deck of a bore rig astride a smaller crater.
 - **The plant:** a steam main leads from each well to a drum, from each drum into the turbine hall, and ends at a turbine inside. The hall is joined to two cooling towers and to two transformers, whose line runs on to the spawn hall.
-- **The yard:** a crane stands over the iron cube, a carrier is parked beside it, another waits at the rack of drill cores.
+- **The yard:** a crane stands over the iron cube, a carrier is parked between it and the rack of drill cores, another before the cooling towers.
 - **The observatory:** a dome and a bowl of eleven blocks stand on the west end.
 
 The land is ash, basalt and cold lava with burnt trees. In the middle lies an island round a crater of its own.

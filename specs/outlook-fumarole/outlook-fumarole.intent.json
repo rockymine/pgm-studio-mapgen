@@ -90,7 +90,7 @@
    ],
    "iron": [
     {
-     "minX": -10,
+     "minX": -11,
      "minZ": 108,
      "renew": true
     }

@@ -365,9 +365,9 @@ def main_west(foot):
     """The steam main from the lake: up beside the platform, over the ledge, out through the gap and along the plant to the first drum. Its places
     are those of the map; `foot` gives the course a post stands on."""
     pipe_, bent = {}, {}
-    tube(pipe_, [(-11, 8, 64), (-11, 32, 64), (-11, 32, 95), (25, 32, 95)], QUARTZ, flange=ORANGE, every=8)
+    tube(pipe_, [(-9, 8, 64), (-9, 32, 64), (-9, 32, 95), (25, 32, 95)], QUARTZ, flange=ORANGE, every=8)
     for z in (76, 85):
-        trestle(bent, -11, z, foot(-11, z) + 1, 30, "z")
+        trestle(bent, -9, z, foot(-9, z) + 1, 30, "z")
     for x in (-5, 11):
         trestle(bent, x, 95, foot(x, 95) + 1, 30, "x")
     trestle(bent, 20, 95, 26, 30, "x")
@@ -388,7 +388,7 @@ def links():
     pipe_ = {}
     for x in (28, 36):
         tube(pipe_, [(x, 6, 91.5), (x, 6, 92.5)], QUARTZ)
-    for z in (97, 108):
+    for z in (98, 109):
         tube(pipe_, [(40.5, 5, z), (42.5, 5, z)], QUARTZ)
     return recipe("bridge", pipe=pipe_)
 
