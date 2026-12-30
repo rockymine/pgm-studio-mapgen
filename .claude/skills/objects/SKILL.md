@@ -19,7 +19,7 @@ description: Build landmarks, bridges, towers and statues out of layers or block
   keep its surface smooth. Lumps look like a mistake.
 - **What flies, floats or has fallen lies at an angle**, turned and tilted off the grid.
 - **Stairs that meet share a landing as wide as they are.** A figure or a post at the corner leaves a way one block wide.
-  `pgm-map`, *Walk the map*, finds it.
+  `map-faults`, *Walk the map*, finds it.
 - A contested middle wants a structure: a double deck (legs, a floor with 3 clear below, a roof with 4) is a height
   to hold and a room to hide in.
 - Draw a tunnel or wall as the solid around the space, never by cutting with a `subtract`.

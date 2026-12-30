@@ -117,7 +117,7 @@ modifiers = [
     # the east crag, whose inside is hollow
     butte("crag-east", 45, round_of(52, -82, 11, 14, 0, seed=11), talus=6),
     butte("crag-shoulder", 33, round_of(48, -98, 9, 6, 20, seed=13)),
-    {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 18, "octaves": 2, "rise": 3}], "mask": {"areas": [{"type": "board"}]}},
+    {"id": "roll", "op": "noise", "seed": 6, "sizes": [{"cell": 18, "octaves": 2, "rise": 3}], "mask": {"areas": [{"type": "map"}]}},
     {"id": "cavern", "op": "tunnel", "brush": "boulder", "cover": 3, "seed": 4, "mask": {"areas": [
         line(5, (53, -73, 18), (52, -80, 18), (49, -88, 19))]}},
     {"id": "low-way", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 5, "mask": {"areas": [
