@@ -9,7 +9,7 @@ Four teams, one wool each, in a church without a roof. The map is a clover, a qu
 Each quarter is a ring round a hole. The team wakes in a chapel on the outer corner, a garden lies to each side, and the chapel of the wool stands on
 the inner corner. Four naves lead to a crossing with ribs over it.
 
-Church windows 33 blocks high, glazed in the team's colour, hang in the void between each wool and the middle, with piers down to the floor of
+Church windows 33 blocks high, glazed in the team's colour with white inlays, hang in the void between each wool and the middle, with piers down to the floor of
 the world. Observers stand on a
 round floor over the crossing, with a head on a pillar for PGM Studio and one for Claude.
 
@@ -25,6 +25,10 @@ round floor over the crossing, with a head on a pillar for PGM Studio and one fo
 ## Techniques
 
 - The window is one recipe of two walls that meet in a corner, glass and stone.
+- No clear glass is used. Every pane is either the team's colour or a white inlay two blocks square.
+- A flight's rim and its steps end in the frame's stone, on the crossing as on the way to a wool.
+- Where the wall under the string course is two high, a stair on a stair turned over cuts a hollow into each bay.
+- The cypresses stand in pots, a ring of stone in place of their roots.
 - The side faces over the void are dressed by paint rules to the top: a frame of dressed stone round the map, a string course, and a blind arcade with
   equal bays. No grass or soil shows at an edge. What the bays leave over thickens the middle pier, so each face is its own mirror image.
 - Each window is its own recipe with its colour stated, since a piece in the void takes no team tint.

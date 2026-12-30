@@ -159,7 +159,7 @@ def arcade(tops):
                 for y in range(1, top + 1):
                     laid[u, y] = BROWN
             if top == max(rise.values()):
-                laid[u, top] = CREAM
+                laid[u, top] = TINT(159)
     return laid
 
 
@@ -169,6 +169,12 @@ def side_rules():
     every = {turned(place, q): top for place, top in ground.items() for q in range(4)}
     for n, (step, run) in enumerate(faces()):
         laid = arcade([every[place] for place in run])
+        ordered = sorted(posts(len(run)))
+        inward = {(1, 0): 1, (-1, 0): 0, (0, 1): 3, (0, -1): 2}[step]                        # which way a stair on this face climbs
+        for left, right in zip(ordered, ordered[1:]):
+            for u in range(left + 2, right - 1):
+                if every[run[u]] == GROUND:                                                # two courses of brick: a hollow of two stairs
+                    laid[u, 9], laid[u, 10] = solid(109, inward), solid(109, inward + 4)
         spans = {}
         for u, place in enumerate(run):
             y = 0
@@ -210,6 +216,14 @@ def leaves(name, r, material):
     return {"id": name, "material": material, "outline": {"type": "polygon", "vertices": outline}, "mirror": False}
 
 
+def landings():
+    """The flat of every step to the wool: a brown panel with a bar of the team's clay along its middle, on both flights."""
+    for n, low in enumerate((39, 43, 47)):
+        for name, turn in (("east", lambda x0, x1, z0, z1: box(x0, x1, z0, z1)), ("south", lambda x0, x1, z0, z1: box(z0, z1, x0, x1))):
+            yield {"id": f"landing-{name}-{n}", "material": BROWN, "outline": turn(low, low + 2, NEAR + 1, 37)}
+            yield {"id": f"landing-{name}-{n}-bar", "material": TINT(159), "outline": turn(low + 1, low + 1, NEAR + 3, 35)}
+
+
 AIR = {"kind": "blocks", "blocks": ["air"]}
 ON = lambda *blocks: [AIR, {"kind": "blocks", "blocks": list(blocks), "side": "below"}]
 NOISE = lambda scale, start, seed=0: {"kind": "noise", "seed": seed, "scale": scale, "from": start}
@@ -219,7 +233,8 @@ WALK = lambda centre: (centre - 3, centre + 3)                                  
 paint = [
     *field("court-walk", EDGE + 1, END - 2, EDGE + 1, END - 2, inner=CLAY),
     *field("walk-east", *WALK(HOME), NEAR + 1, EDGE), *field("walk-south", NEAR + 1, EDGE, *WALK(HOME)),
-    *field("cross-east", 39, HOME - 4, *WALK(HALL)), *field("cross-south", *WALK(HALL), 39, HOME - 4),
+    *field("cross-east", EDGE, HOME - 4, *WALK(HALL)), *field("cross-south", *WALK(HALL), EDGE, HOME - 4),
+    *landings(),
     *field("choir-floor", NEAR + 1, 37, NEAR + 1, 37), *field("chapel-floor", HOME - 5, HOME + 5, HOME - 5, HOME + 5, inner=CLAY), *field("wool-floor", HALL - 5, HALL + 5, HALL - 5, HALL + 5, inner=CLAY),
     {"id": "wool-pad-ring", "material": CREAM, "outline": box(HALL - 2, HALL + 1, HALL - 2, HALL + 1)}, {"id": "wool-pad-bed", "material": CLAY, "outline": box(HALL - 1, HALL, HALL - 1, HALL)},
     *field("nave-walk", 30, END - 2, -3, 2, path=True),
@@ -250,7 +265,7 @@ def pairs(places):
 
 
 # cypresses of the studio's families, the taller behind the spawn alone
-styles = {**made.ALL, **{f"cypress-{n}": family("cypress", 12, n) for n in range(4)}, "cypress-tall": family("cypress", 16, 7)}
+styles = {**made.ALL, **{f"cypress-{n}": made.potted(family("cypress", 12, n)) for n in range(4)}, "cypress-tall": made.potted(family("cypress", 16, 7))}
 LOADOUTS = os.path.join(HERE, "../../../pgm-studio/src/PgmStudio.Build/Library/loadouts.json")
 WEST_ROW, EAST_ROW = HOME - 9, HOME + 9
 TREES = [*pairs([(EAST_ROW, 30), (EAST_ROW, 38), (EAST_ROW, 46)]), (68, 5), (68, -6)]

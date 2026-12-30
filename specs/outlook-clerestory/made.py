@@ -6,7 +6,7 @@ team's colour by a rule of the spec."""
 import math
 
 BRICK, MOSSY, PIER, CARVED, SLAB, WALL = (98, 0), (98, 1), (1, 6), (98, 3), (44, 5), (139, 0)
-PANE, CLEAR, CLOTH = (160, 0), (102, 0), (35, 0)
+PANE, WHITE, CLOTH = (160, 0), (160, 0), (35, 0)                                       # panes are dyed, the inlay stays white
 FENCE, TORCH = (191, 0), 50
 ROOF, RIDGE = 164, (5, 5)                                                                   # dark oak
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
@@ -58,32 +58,32 @@ def quatrefoil(x, y, r):
     return any(math.hypot(x - a, y - b) < r for a, b in ((r * .85, 0), (-r * .85, 0), (0, r * .85), (0, -r * .85)))
 
 
+SILL, FIELD, HEAD = 6, 5, 21                                                             # the first bar, a field with its bar, the bar under the head
+
+
 def glazing(u, y, high, bays=3, bay=7):
-    """What a window wall holds at `u` along it and `y` over its foot, or nothing: piers, pointed lights with a quatrefoil over each, a parapet."""
+    """What a window wall holds at `u` along it and `y` over its foot, or nothing: piers, then in every bay straight fields of the team's glass
+    with two by two white inlaid, a pointed head, and a quatrefoil over it."""
     pier = u % bay == 0
     foot = 2 + round(2.6 * abs(math.sin(math.pi * u / bay)))                                # the wall ends below in points under its piers
     if pier:
         return "stone", PIER if y < high else WALL
-    if y < foot - 1:
+    if y < foot - 1 or y >= high:
         return None
-    if y < foot + 2 or y >= high - 1:
-        return ("stone", BRICK if (u + y) % 7 else MOSSY) if y < high else None
     x = u % bay - bay / 2
-    head = high - 8
-    if lancet(x, y - foot - 2, 6.2, head - foot - 2):
-        if (y - foot) % 6 == 0:
-            return "stone", BRICK
-        edge = not lancet(x, y - foot - 2, 4.2, head - foot - 4) or y == foot + 2
-        diamond = abs(x) + abs((y - foot) % 6 - 3) < 1.6
-        return ("pane", PANE) if edge or diamond else ("clear", CLEAR)
+    mid = abs(x) < 1
+    if SILL < y < HEAD and (y - SILL) % FIELD:
+        return ("inlay", WHITE) if mid and (y - SILL) % FIELD in (2, 3) else ("pane", PANE)
+    if HEAD < y <= HEAD + 4 and abs(x) < (3, 2, 2, 1)[y - HEAD - 1]:
+        return ("inlay", WHITE) if mid and y - HEAD in (2, 3) else ("pane", PANE)
     if quatrefoil(x, y - (high - 4.5), 1.6):
-        return "pane", PANE
+        return ("inlay", WHITE) if mid and abs(y - (high - 4.5)) < 1 else ("pane", PANE)
     return "stone", BRICK if (u * 3 + y) % 8 else MOSSY
 
 
 def window(dye, high=33, bays=3, root=3):
     """Two walls of glass that meet in a corner at x 0, z 0 and run along x and along z. y 0 is the tip of the piers."""
-    parts = {"stone": {}, "pane": {}, "clear": {}}
+    parts = {"stone": {}, "pane": {}, "inlay": {}}
     for u in range(7 * bays + 1):
         for y in range(high + 1):
             found = glazing(u, y, high, bays)
@@ -115,7 +115,7 @@ def window(dye, high=33, bays=3, root=3):
 
 def chapel(half=6, tall=6, doors=("north", "west"), altar=True):
     """A square chapel 2 half + 1 across under a steep four sided roof, a tall window in the middle of each closed side and a gate in each open one."""
-    wall, pier, pane, clear, roof, cloth, inside = {}, {}, {}, {}, {}, {}, {}
+    wall, pier, pane, inlay, roof, cloth, inside = {}, {}, {}, {}, {}, {}, {}
     sides = {"north": lambda a, o: (a, -half - o), "south": lambda a, o: (a, half + o), "west": lambda a, o: (-half - o, a), "east": lambda a, o: (half + o, a)}
     for name, at in sides.items():
         for a in range(-half, half + 1):
@@ -125,7 +125,7 @@ def chapel(half=6, tall=6, doors=("north", "west"), altar=True):
                     continue
                 if name not in doors and abs(a) < half and y and lancet(a if half < 6 else abs(a) - 2.5, y - 1, 3.4 if half >= 6 else 4.4, tall - 1):
                     b = a if half < 6 else abs(a) - 2.5
-                    (pane if (abs(b) > .9 or y in (1, 4)) else clear)[x, y, z] = PANE if (abs(b) > .9 or y in (1, 4)) else CLEAR
+                    (pane if (abs(b) > .9 or y in (1, 4)) else inlay)[x, y, z] = PANE
                     continue
                 wall[x, y, z] = MOSSY if (a * 5 + y * 3 + half) % 11 == 0 else BRICK
         for a in (-half, half) if name not in doors else ():                                # buttresses at the corners of the closed sides
@@ -171,7 +171,7 @@ def chapel(half=6, tall=6, doors=("north", "west"), altar=True):
     for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
         inside[a, tall - 1, b] = FENCE
         inside[a, tall, b] = (TORCH, 5)
-    return recipe("house", wall=wall, pane=pane, clear=clear, roof=roof, pier=pier, cloth=cloth, inside=inside)
+    return recipe("house", wall=wall, pane=pane, inlay=inlay, roof=roof, pier=pier, cloth=cloth, inside=inside)
 
 
 def crossing(reach=9):
@@ -245,9 +245,17 @@ def screen(long=9):
     return recipe("object", stone=stone)
 
 
+def potted(tree):
+    """A tree of a family standing in a pot: the roots at its foot give way to a ring of stone one block high round the trunk."""
+    wood = next(part for part in tree["parts"] if part["name"] == "foot")["blocks"][0][3:]
+    ring = [[x, 0, z, *PIER] for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z]
+    kept = [part for part in tree["parts"] if part["name"] != "foot"]
+    return tree | {"parts": [{"name": "foot", "blocks": [[0, 0, 0, *wood]]}, {"name": "pot", "blocks": ring}, *kept]}
+
+
 def tread(long):
-    """A row of brick stairs along z that climb toward -x."""
-    return recipe("object", stair={(0, 0, z): (108, WEST) for z in range(long)})
+    """A row of brick stairs along z that climb toward -x, a block of the frame's stone at either end."""
+    return recipe("object", stair={(0, 0, z): (108, WEST) for z in range(1, long - 1)}, frame={(0, 0, z): PIER for z in (0, long - 1)})
 
 
 def candle():
