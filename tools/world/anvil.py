@@ -1,21 +1,5 @@
-"""A reader for Minecraft 1.8 Anvil worlds — numeric block ids, `region/r.X.Z.mca` — in the standard library
-alone, which is what lets every world tool here run from a checkout with nothing installed.
-
-    from anvil import World
-    world = World("maps/<mode>/<name>/region")
-    world.get(x, y, z)          -> (id, data)
-    world.blocks()              -> every non-air block as (x, y, z, id, data)
-    world.ids()                 -> every block id it holds
-    world.columns()             -> {(x, z): [(y, id, data), ...]} sorted by y, non-air only, cached
-    world.bounds()              -> (minx, miny, minz, maxx, maxy, maxz) or None
-    world.biome(x, z)           -> the biome id, or None
-
-    python3 tools/anvil.py <regionDir>     a census: chunks, blocks, bounds, the fifteen commonest id:data
-
-Blocks are decoded from a section's raw `Blocks`/`Data`/`Add` arrays on demand rather than unpacked into
-per-block objects at load time, so a million-block board loads in seconds and `columns()` is the one pass
-that costs anything.
-"""
+"""Reads Minecraft 1.8 Anvil worlds: `World(regionDir)` with get, blocks, ids, columns, bounds and biome.
+`python3 tools/world/anvil.py <regionDir>` prints a census."""
 
 from __future__ import annotations
 

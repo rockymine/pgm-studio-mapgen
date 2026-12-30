@@ -23,13 +23,13 @@ description: Choose, place and space trees, from the library, the studio, the fi
 | --- | --- | --- |
 | Hand-built trees | Trees people built block by block and chose for the library. | `GET /tree-styles`, rows with `form` `copied`; a recipe of kind `blocks` |
 | The studio's trees | Plain grown trees with a few parameters. The library's `template` rows are its species. | A recipe of kind `tree`; a `tree` piece states `x`, `z`, `turn`, `height`, `recipe`. A recipe stating a `body` is refused. |
-| The fifteen families | `tools/tree_families.py`. Close to the hand-built trees from a distance, and usable as they are. | `family(name, h, seed)` answers a recipe of kind `blocks` |
-| A kind of your own | A function on the parts in `tools/tree_parts.py`, or a list of blocks, where a map wants a tree no source has. | A recipe of kind `blocks` |
+| The fifteen families | `tools/write/tree_families.py`. Close to the hand-built trees from a distance, and usable as they are. | `family(name, h, seed)` answers a recipe of kind `blocks` |
+| A kind of your own | A function on the parts in `tools/write/tree_parts.py`, or a list of blocks, where a map wants a tree no source has. | A recipe of kind `blocks` |
 
 **The hand-built trees and the families may stand on one board.** The studio's grown trees beside either are told apart at
 once. A plant you build yourself, such as bamboo, may stand with any of them.
 
-A `build-spec.py` with `tools/` on its path states a family tree like this:
+A `build-spec.py` with `tools/write` on its path states a family tree like this:
 
 ```python
 from tree_families import family
@@ -60,7 +60,17 @@ foot at seed 1, in blocks.
 | cherry | 8, 11, 13, 16 | 5 to 10 |
 | dead tree | 8, 11, 14, 18 | 3 to 7 |
 
-The docstring of `tools/tree_parts.py` shows a kind of your own. Copy a family's function to change one.
+A kind of your own starts from `tools/write/tree_parts.py`; to change a family, copy its function. For example:
+
+```python
+t = Tree(BARK["oak"], LEAVES["oak"], seed=3)
+trunk(t, 8)
+tip, _ = spread(t, (0, 5, 0), 1.2, 5, 8)        # a branch from the trunk, 5 long, its tip at height 8
+spray(t, tip, 2.5, 2)                           # an airy tuft of leaves at its end
+spray(t, (0, 9, 0), 3, 2.5)
+near_wood(t)                                    # no leaf far from wood
+recipes["my-oak"] = t.recipe()
+```
 
 ## State it
 

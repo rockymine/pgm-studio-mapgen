@@ -16,8 +16,8 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "sculpt")]
 import layers as sculpt  # noqa: E402
 import made  # noqa: E402
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
-from theme_rules import theme_rules  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", "write"))
+from paint_rules import theme_rules  # noqa: E402
 
 TOP = 14                                                                                # the top course where a player stands level
 SPAWN, WOOL = (42, 76), (-30, 114)

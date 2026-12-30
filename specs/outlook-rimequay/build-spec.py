@@ -13,13 +13,13 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 import showcase  # noqa: E402
 from sculpt.layers import compile_layers  # noqa: E402
-from cave_rules import cave_rules  # noqa: E402
-from snow_rules import snow_rules  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import cave_rules  # noqa: E402
+from paint_rules import snow_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 ICE, QUAY, TOWN = 8, 12, 18                                                            # top courses
 FLAG, SPAWN = (4, -36), (-27, -80)

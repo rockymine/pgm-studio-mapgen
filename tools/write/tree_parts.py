@@ -1,19 +1,5 @@
-"""The parts a tree is put together from: the Tree itself, trunk, branches, leaf tufts, feet and half blocks.
-
-A tree is grown round (0, 0) with its lowest blocks at height 0. `Tree.recipe()` is what a map states: a recipe of
-kind `blocks` with the parts `foot`, `trunk` and `crown`, placed by a piece of kind `tree`. The families built from
-these parts are in `tree_families.py`; a kind of your own starts the same way:
-
-    from tree_parts import Tree, BARK, LEAVES, trunk, spread, spray, near_wood
-
-    t = Tree(BARK["oak"], LEAVES["oak"], seed=3)
-    trunk(t, 8)
-    tip, _ = spread(t, (0, 5, 0), 1.2, 5, 8)        # a branch from the trunk, 5 long, its tip at height 8
-    spray(t, tip, 2.5, 2)                           # an airy tuft of leaves at its end
-    spray(t, (0, 9, 0), 3, 2.5)
-    near_wood(t)                                    # no leaf far from wood
-    recipes["my-oak"] = t.recipe()
-"""
+"""The parts of a tree: `Tree`, trunk, branches, leaf tufts, feet and half blocks, grown round (0, 0) from height 0.
+`Tree.recipe()` is a recipe of kind `blocks` with the parts `foot`, `trunk` and `crown`."""
 import itertools, math, random
 
 FACES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))

@@ -12,12 +12,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", "write"))
 import showcase  # noqa: E402
 
 import made  # noqa: E402
-from cave_rules import cave_rules  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import cave_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 QUAY, WEST, EAST, HEAD, MOOR_WEST, MOOR_EAST, WATER = 10, 18, 23, 26, 34, 38, 8      # top courses
 CENTRE = [(-120, 0), (-88, 0), (-80, -2), (-72, -4), (-64, -2), (-56, 2), (-48, 2), (-40, -2), (-32, -3), (-24, 0), (-16, 2), (-8, 2)]      # where the river runs

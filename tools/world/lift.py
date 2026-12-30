@@ -1,17 +1,5 @@
-"""Cut a box out of a world into a voxel model a spec can carry as a made piece.
-
-    python3 tools/lift.py <region> <name> --box x0 y0 z0 x1 y1 z1 --out specs/<slug>/models
-                          [--against <region>] [--ground-below <y>] [--drop 8,9,18] [--keep-trees]
-                          [--plan]
-
-The model is written as `<out>/<name>.json`, rows of `[x, y, z, id, data]` in world coordinates, which is
-the shape a spec's `build.py` can place as a recipe of kind `blocks`. Water and trees are dropped unless asked for, because a build is cut out of a world that has
-both around it. `--against` keeps only the blocks the other world does not have at the same position —
-what the person added — which is how a statue is cut out of the island it stands on. `--ground-below`
-drops the terrain body at and under a height, for a build whose footing sits in ground the other world
-also has. `--plan` prints the box as
-a plan of top blocks, one character per column, for both worlds, so a build can be read before it is cut.
-"""
+"""Cuts a box of a world into `<out>/<name>.json`, rows of [x, y, z, id, data]: `tools/world/lift.py <region> <name> --box x0 y0 z0 x1 y1 z1`
+`--out <dir> [--against <region>] [--ground-below <y>] [--drop ids] [--keep-trees] [--plan]`."""
 import json
 import os
 import sys

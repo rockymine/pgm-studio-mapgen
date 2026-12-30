@@ -10,8 +10,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
-from theme_rules import theme_rules  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", "write"))
+from paint_rules import theme_rules  # noqa: E402
 SLUG = os.path.basename(HERE)
 
 PLATE, COURT, WALK, SPAWN, GALLERY, BOTTOM = 40, 41, 42, 44, 45, 34      # top courses

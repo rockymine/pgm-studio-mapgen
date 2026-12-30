@@ -111,7 +111,7 @@ dotnet run tools/seed-trees.cs ../pgm-studio-mapgen/corpus/tree-showcase --build
 ```
 
 **A board asks the studio for its trees and keeps no cut of its own.** Its script names, for each style key of
-its own, the showcase tree that key is, and reads that tree's recipe whole through `tools/showcase.py`. So a
+its own, the showcase tree that key is, and reads that tree's recipe whole through `tools/write/showcase.py`. So a
 board's trees are the world's as the cutter reads it, and a re-cut reaches a board the next time its script runs
 against a studio carrying it. The key is the board's word for a role; the name is the showcase's, and it is the
 name that says what a tree is.

@@ -31,10 +31,10 @@ judgement; the API gives the contract.
 - Which studio the chat drives is the author's call (`CLAUDE.md`). Ask `GET /api/health` before starting one.
 - A studio of your own needs `ASPNETCORE_ENVIRONMENT=Development`, which `./tools/dev.sh` sets; without it every write is
   refused `401`.
-- `tools/drive.py` stores a `specs/<slug>/` through `PUT /map/{slug}/source` and reads it back; `tools/README.md`.
-- **`tools/spec_helpers.py` holds the short forms a `build-spec.py` and its `made.py` share**: materials (`solid`, `cell`,
+- `tools/drive.py` stores a `specs/<slug>/` through `PUT /map/{slug}/source` and reads it back.
+- **`tools/write/spec_helpers.py` holds the short forms a `build-spec.py` and its `made.py` share**: materials (`solid`, `cell`,
   `bands`), pieces built of blocks (`recipe`, `piece`, `kinds`, `fill`), outlines (`line`, `road` and ovals), heights
-  (`between`) and whether a place lies in an outline (`inside`). Import them; a map writes only what is its own.
+  (`between`) and whether a place lies in an outline (`inside`). Put `tools/write` on the path and import them; a map writes only what is its own.
 - `from studio_kit import kit` is an optional check of field names: `kit.SolidMaterial(id=1)` stops the script on an unknown
   field or a wrong word before anything is sent, and `kit.find("mesh")` searches what the studio says about a word.
 - Read `GET /glossary` once at the start. Look a rule up when a finding cites it.
@@ -99,7 +99,7 @@ Reach for a row before writing anything that computes an answer.
 | What does this word mean? | `GET /api/glossary?term=<word>` | guessing from the code's name for it |
 | What does this refusal mean? | `GET /api/rules?rule=<name>` | inferring from the sentence |
 | Is there a **number** for this, and what is the limit? | `GET /api/rules?format=text`, every criterion with its limit | reading the rule prose, which states the mechanism and not the limit |
-| How do I lay ground from **places**, flats, roads with banks, crests, a tilted flat, a lofted mound? | an approved places document plus `<base>.takeover.json`: `tools/drive.py` takes each place over as a shape (`POST …/places/{id}/shape`) and makes the edits after it (`sides`, `anchor_heights`, `frames`, vertices, bends); `tools/README.md`, *Ground laid from the places* | a level shape of your own at the place's height, which is the place restated, or the places document alone, which lays nothing |
+| How do I lay ground from **places**, flats, roads with banks, crests, a tilted flat, a lofted mound? | an approved places document plus `<base>.takeover.json`: `tools/drive.py` takes each place over as a shape (`POST …/places/{id}/shape`) and makes the edits after it (`sides`, `anchor_heights`, `frames`, vertices, bends); skill `ground`, *Ground laid from places* | a level shape of your own at the place's height, which is the place restated, or the places document alone, which lays nothing |
 
 `transect`, `path` and `walk` give where a player's feet are, one block over the top block `column` prints.
 
@@ -117,7 +117,7 @@ that says `under` and a piece has that piece hanging over it.
 `GET /map/{slug}/state` answers what a map holds and which moves are open, and
 `POST /map/{slug}/changes/{number}/restore` puts an earlier change back.
 
-A world that is not a stored map (a community map, a hand-finished world) is read with `tools/anvil.py`, `lift.py`
+A world that is not a stored map (a community map, a hand-finished world) is read with `tools/world/anvil.py`, `lift.py`
 and `world-diff.py`.
 
 ## Three moments to stop

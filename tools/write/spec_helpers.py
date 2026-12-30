@@ -1,9 +1,5 @@
-"""Short forms a `build-spec.py` and its `made.py` state a map with. Each writes what the studio reads and checks
-nothing; `studio_kit` checks field names where a script wants that.
-
-    sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
-    from spec_helpers import solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside
-"""
+"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside.
+Put `tools/write` on sys.path to import them."""
 
 
 # ── materials ─────────────────────────────────────────────────────────────────────────────────────────────

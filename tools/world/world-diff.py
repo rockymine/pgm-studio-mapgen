@@ -1,24 +1,5 @@
-"""Two worlds of one board read against each other, keyed by the first world's provenance.
-
-    python3 tools/world-diff.py <original-region> <edited-region>
-                                [--provenance specs/<slug>/provenance.json] [--bodies 60] [--min-body 6]
-                                [--json <out.json>]
-
-The first world is the studio's build of the board and the second is the same board after a person edited
-it in game. The read answers, in order: how many columns kept their surface height, which is the number
-that decides whether everything else can be read as substitution rather than drift; what each block became
-on the unmoved columns, by the kind of piece that laid it and by its depth under the surface; every
-body one world has and the other does not, clustered into 26-connected bodies of `--min-body` blocks or
-more and listed with a bounding box; and four targeted reads that turn out to be asked of every revamp —
-the bed under the water, the plants and what they stand on, the biomes, and how much of each material
-shows on a face to air.
-
-`--provenance` is the sidecar the driver writes beside a spec; without it every column is one class and the
-substitution table loses its kind axis. With `--json` the bodies and the tables are written out for a
-lift or a review to read. The same read with the edited world replaced by a fresh rebuild of the original
-is the determinism control: the drift it reports is what a rebuild moves, and the diff against the hand
-work is only trustworthy where that drift is not.
-"""
+"""Compares the studio's build of a map with the same map edited by hand: `tools/world/world-diff.py <original-region> <edited-region>`
+`[--provenance <provenance.json>] [--bodies 60] [--min-body 6] [--json <out.json>]`."""
 import json
 import os
 import sys

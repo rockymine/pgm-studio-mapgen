@@ -4,7 +4,7 @@ Every world built in this repository: one folder per world holding `map.xml`, `l
 game-mode folder `OvercastCommunity/CommunityMaps` files it in (`ctw`, `dtcm`, `koth`, `tdm`, `arcade`, `mixed` and the
 rest), named for the map. Copy a folder out and a server
 loads it. **Board** is the studio slug or the freeform board folder that builds the world, and **source** is where
-its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/boards-check.py` gates it.
+its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/check/boards-check.py` gates it.
 
 | World | Board | Source |
 |---|---|---|

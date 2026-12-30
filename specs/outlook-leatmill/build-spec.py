@@ -13,11 +13,11 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "..", "tools"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "tools", "write"))
 import made  # noqa: E402
 import showcase  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
-from plant_rule import clear_of, drawn, plant  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
+from paint_rules import clear_of, drawn, plant  # noqa: E402
 
 GROUND = 14                             # feet stand at y 14 on the meadow
 

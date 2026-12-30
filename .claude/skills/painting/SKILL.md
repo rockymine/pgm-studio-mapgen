@@ -42,7 +42,7 @@ description: Paint the ground and faces of a board: themes, slope bands, block s
 - A theme: `themes` and `mapTheme` in the refinement, or `PUT /map/{slug}/sketch/themes/{themeId}`.
 - A shape's theme: `themeById`, or the shape's own `theme`. The smallest themed shape at the tallest drawn height
   owns the paint of a cell, so a patch takes the ground's own `floor` and `height` and no `height_mode`.
-- **A theme is a list of paint rules, `{"paint": […]}`, and nothing else** (next section). `tools/theme_rules.py` writes the
+- **A theme is a list of paint rules, `{"paint": […]}`, and nothing else** (next section). `tools/write/paint_rules.py` writes the
   usual ones for a `build-spec.py`.
 - The store refuses a theme it cannot read and names the field, such as `themes.meadow.paint[0].material`.
   `POST /terrain/theme-preview` names it too and stores nothing.

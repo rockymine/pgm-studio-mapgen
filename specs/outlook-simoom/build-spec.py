@@ -14,9 +14,9 @@ import sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")]
+sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
-from theme_rules import theme_rules  # noqa: E402
+from paint_rules import theme_rules  # noqa: E402
 
 BED, LEVEL, RIM, FRONT = 8, 13, 27, 9                                                    # top courses: the river bed, the one level all stands on, the rim, the front
 CENTRE = [(-8, 0), (18, -1), (28, 3), (38, 4), (50, 1), (62, 4), (77, 5)]                                   # where the river runs, from its spring to the void
