@@ -41385,7 +41385,7 @@
     "kind": "object",
     "recipe": "garden",
     "x": -58,
-    "z": 2,
+    "z": 4,
     "height": {
      "at": 15
     }
