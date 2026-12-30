@@ -95,7 +95,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 stands, on every team's copy, and it states no `x`, `z`, `height`, `turn` or `mirrors`. One piece stands for each word.
 `GET /api/library/standard-pieces` answers the standard forms to copy, with their paint.
 
-**One recipe can stand for all three pads.** Give three pieces the same `recipe`, with `for` `spawn point`, `wool spawn` and `observer`. A
+**One recipe can stand for all three pads.** Give three pieces the same `recipe`, with `for` `"spawn point"`, `"wool spawn"` and `"observer"`. A
 `for` that names no spawn, wool or standard piece is refused when the piece is written.
 
 - **The point is block 0, 0, 0.** A spawn pad, a wool pad and an observer floor need a full block there and air at 1 and 2 above it. A player spawns
