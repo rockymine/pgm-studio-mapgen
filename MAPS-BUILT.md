@@ -1397,7 +1397,7 @@ Its review is `review/outlook-last-chair.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-last-chair` | dtm | Claude | two teams, half turned, two monuments each in a snowed-in valley: a village round its church, a chair lift to a plateau, an ice cave under it and a frozen lake between the sides. |
+| `outlook-last-chair` | dtm | Opus 5.6 | two teams, half turned, two monuments each in a snowed-in valley: a village round its church, a chair lift to a plateau, an ice cave under it and a frozen lake between the sides. |
 
 ## Cadenza
 

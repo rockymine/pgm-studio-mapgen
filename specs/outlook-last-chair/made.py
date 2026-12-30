@@ -39,33 +39,63 @@ def recipe(label, **parts):
     return Recipe(label, [part for part in reversed(rows) if part["blocks"]])
 
 
-def low_roof(w, front, back, base, roof, gable, wall, eave=2):
-    """A broad roof of half a block to a block along z, white on top and dark along its verges."""
+def snow_on(x, z, deep, share=-.65):
+    """The layer of snow at a place of a roof, `deep` layers where it lies whole, thinner where a patch ends, none where it has slid off."""
+    much = math.sin(.55 * x + .3 * z + 1) + math.sin(.4 * x - .62 * z) - share
+    return (LAYER, deep - 1 if much > .35 else max(0, deep // 2 - 1)) if much > 0 else None
+
+
+def low_roof(w, front, back, base, roof, snow, gable, wall, eave=2):
+    """A broad roof of half a block to a block along z, all of dark planks. Layers of snow lie on it in patches and even out its steps;
+    where the snow has slid off, and along both verges, each step shows as a stair."""
     for x in range(-w - eave, w + eave + 1):
         k = w + eave - abs(x)
+        y = base - 1 + (k + 1) // 2
         for z in range(front, back + 1):
-            edge = z in (front, back) or not k
+            white = z not in (front, back) and snow_on(x, z, 4 if k % 2 else 8)
+            roof[x, y, z] = DARK if white or not k % 2 and k or not x else (DARK_STAIR, EAST if x < 0 else WEST)
             if k % 2:
-                roof[x, base + k // 2, z] = DARK if edge else SNOW
-            else:
-                roof[x, base + k // 2 - 1, z] = DARK
-                roof[x, base + k // 2, z] = (126, 5) if edge else WHITE_SLAB
+                roof[x, y - 1, z] = DARK
+            if white:
+                snow[x, y + 1, z] = white
         for z in wall:
             if abs(x) <= w:
                 for y in range(base, base + (k - 1) // 2 + 1):
                     gable[x, y, z] = SPRUCE
 
 
-def chalet(w=4, d=4, floors=2, chimney=2, shop=False):
+def smoke_over(x, y, z):
+    """Smoke that leaves a chimney at a place, widens as it climbs and drifts toward -x and -z."""
+    web, pale, grey = (30, 0), (35, 0), (35, 8)
+    cells = {(x, y + k, z): web for k in range(2)}
+    for dx, dy, dz, wide in ((0, 2, 0, .8), (-1, 3, 0, 1.1), (-2, 5, -1, 1.5), (-4, 6, -2, 1.9)):
+        for a in range(-2, 3):
+            for b in range(-2, 3):
+                for c in range(-2, 3):
+                    far = math.dist((a, 1.3 * b, c), (0, 0, 0))
+                    at = (x + dx + a, y + dy + b, z + dz + c)
+                    if far <= wide and at[1] > y + 1:
+                        cells[at] = web if far > wide - .5 and (at[0] + at[1] + at[2]) % 2 else grey if b < 0 else pale
+    return cells
+
+
+def flags(built, *places):
+    """A recipe with a banner at each place, hung against the wall behind it: the team's colour over white peaks under a sun."""
+    built["parts"].append({"name": "flag", "blocks": [[*at, 177, 2] for at in places],
+                           "contents": [{"at": list(at), "color": "team", "patterns": [{"pattern": "bts", "color": "white"}, {"pattern": "mc", "color": "white"}]} for at in places]})
+    return built
+
+
+def chalet(w=4, d=4, floors=2, chimney=2, shop=False, lit=False):
     """A farmhouse of the mountains: a foot of stone, timber over it, a balcony under broad eaves. Its ridge runs along z."""
-    wall, frame, glass, roof, gable, rail, inside, cloth = {}, {}, {}, {}, {}, {}, {}, {}
+    wall, frame, glass, roof, snow, gable, rail, inside, cloth, sill, smoke = ({} for _ in range(11))
     tall = 4 * floors
     for x in range(-w, w + 1):
         for z in range(-d, d + 1):
             rim = abs(x) == w or abs(z) == d
             for y in range(tall):
                 if rim:
-                    wall[x, y, z] = (COBBLE if (x * 3 + y + z * 5) % 4 else STONE) if y < 3 else SPRUCE
+                    wall[x, y, z] = (COBBLE if y < 2 else STONE) if y < 3 else SPRUCE
             if rim:
                 frame[x, 3, z] = LYING_Z if abs(x) == w else LYING_X
             elif floors > 1:
@@ -88,12 +118,12 @@ def chalet(w=4, d=4, floors=2, chimney=2, shop=False):
                 for side in (-1, 1):
                     if (x + side, z) not in panes and abs(x + side) < w:
                         cloth[x + side, y, z] = CLOTH
+            if level and abs(x) == w:                                                       # a sill under each window of the long sides
+                sill[x + (1 if x > 0 else -1), y - 1, z] = (WOOD_STAIR, (WEST if x > 0 else EAST) + 4)
     for y in (0, 1):
         wall.pop((0, y, -d), None)
     frame[0, 2, -d] = LYING_X
     if shop:
-        for x in (-2, 2):
-            cloth[x, 2, -d - 1] = CLOTH
         inside |= {(x, 0, -d + 2): DARK for x in (1, 2)}
     if floors > 1:                                                                          # the balcony and what carries it
         for x in range(-w, w + 1):
@@ -111,20 +141,26 @@ def chalet(w=4, d=4, floors=2, chimney=2, shop=False):
             wall.pop((0, y, -d), None)
         glass.pop((0, 6, -d), None)
         wall[0, 6, -d] = SPRUCE
-    low_roof(w, -d - 3 if floors > 1 else -d - 2, d + 2, tall, roof, gable, (-d, d))
+    low_roof(w, -d - 3 if floors > 1 else -d - 2, d + 2, tall, roof, snow, gable, (-d, d))
     frame |= {(0, tall, z): LYING_Z for z in range(-d - 1, d + 2)}
     glass[0, tall + 1, -d] = GLASS
     for y in range(tall - 1, tall + w // 2 + 4):
         frame[-chimney, y, 1] = frame[-chimney, y, 2] = COBBLE
     frame[-chimney, tall + w // 2 + 4, 1] = frame[-chimney, tall + w // 2 + 4, 2] = WALL
+    if lit:
+        smoke = smoke_over(-chimney, tall + w // 2 + 5, 1)
+    if floors > 1:                                                                          # a ladder up to the bedroom
+        inside |= {(w - 1, y, -d + 1): (65, 4) for y in range(4)} | {(-w + 1, 4, 0): (47, 0), (-w + 1, 5, 0): (47, 0), (0, 4, d - 1): DARK, (0, 5, d - 1): (TORCH, 5), (-1, 4, d - 1): (WOOD_STAIR, WEST)}
+        frame.pop((w - 1, 3, -d + 1))
     inside |= {(-w + 1, 0, d - 1): (61, 3), (-w + 1, 1, d - 1): COBBLE, (-w + 1, 2, d - 1): COBBLE, (-w + 1, 0, d - 2): (118, 2), (w - 1, 0, d - 1): (47, 0), (w - 1, 1, d - 1): (47, 0),
-               (w - 1, 0, 0): (WOOD_STAIR, EAST), (w - 2, 0, 0): FENCE, (w - 2, 1, 0): (171, 14), (-w + 1, 1, -d + 2): (TORCH, 1), (0, 1, d - 1): (TORCH, 4)}
-    return recipe("house", inside=inside, wall=wall | gable, glass=glass, cloth=cloth, rail=rail, roof=roof, frame=frame)
+               (w - 1, 0, 0): (WOOD_STAIR, EAST), (w - 2, 0, 0): FENCE, (w - 2, 1, 0): (171, 14), (-w + 1, 1, -d + 1): (TORCH, 1), (1 - w % 2, 1, d - 1): (TORCH, 4)}
+    built = recipe("house", inside=inside, wall=wall | gable, glass=glass, cloth=cloth, sill=sill, rail=rail, snow=snow, roof=roof, smoke=smoke, frame=frame)
+    return flags(built, (-2, 2, -d - 1), (2, 2, -d - 1)) if shop else built
 
 
 def church():
     """A village church in ochre with white corners: a nave along z, a tower over its door and a dome of copper on it."""
-    wall, trim, glass, roof, dome, inside = {}, {}, {}, {}, {}, {}
+    wall, trim, glass, roof, snow, dome, inside = ({} for _ in range(7))
     w, front, back, tall = 4, -3, 9, 8
     for x in range(-w, w + 1):
         for z in range(front, back + 1):
@@ -133,7 +169,10 @@ def church():
                     wall[x, y, z] = STONE if y == 0 else OCHRE
         h = w + 1 - abs(x)
         for z in range(front, back + 2):
-            roof[x, tall + h - 1, z] = (DARK_STAIR, EAST if x < 0 else WEST) if x and z == back + 1 else SNOW if x else DARK
+            white = z <= back and snow_on(1.3 * x, z + 2, 8)
+            roof[x, tall + h - 1, z] = DARK if white or not x else (DARK_STAIR, EAST if x < 0 else WEST)
+            if white:
+                snow[x, tall + h, z] = white
             if z in (front, back):
                 for y in range(tall, tall + h - 1):
                     wall[x, y, z] = OCHRE
@@ -191,13 +230,13 @@ def church():
         for x in (-3, -2, 2, 3):
             inside[x, 0, z] = (WOOD_STAIR, NORTH)
     inside |= {(x, 0, 8): TRIM for x in (-1, 0, 1)} | {(0, 1, 8): (41, 0)} | {(side * 3, 1, 8): (TORCH, 4) for side in (-1, 1)}
-    return recipe("house", inside=inside, wall=wall, glass=glass, roof=roof, trim=trim, dome=dome)
+    return recipe("house", inside=inside, snow=snow, wall=wall, glass=glass, roof=roof, trim=trim, dome=dome)
 
 
 def hotel():
     """The grand hotel a team spawns in: 19 wide, a stone hall, two floors of cream plaster, a steep white roof and a turret on each front corner."""
     w, d, tall = 9, 5, 13
-    wall, trim, glass, roof, cloth, inside, floor = {}, {}, {}, {}, {}, {}, {}
+    wall, trim, glass, roof, snow, inside, floor = ({} for _ in range(7))
     for x in range(-w, w + 1):
         for z in range(-d, d + 1):
             if abs(x) == w or abs(z) == d:
@@ -235,19 +274,16 @@ def hotel():
     for x in (-2, 2):
         for y in range(4):
             trim[x, y, -d - 3] = LOG
-        for y in (2, 3):
-            cloth[x, y, -d - 4] = CLOTH
         trim[x, 3, -d] = (WOOD_STAIR, (EAST if x > 0 else WEST) + 4)
     for z in range(-d - 1, d + 2):                                                          # a steep roof along x, its ends hipped
         up = d + 1 - abs(z)
         for x in range(-w - 1, w + 2):
             h = min(up, w + 1 - abs(x))
-            if h == up and z:
-                roof[x, tall + h, z] = SNOW if h % 3 else DARK
-            elif h == up:
-                roof[x, tall + h, z] = DARK
-            else:
-                roof[x, tall + h, z] = SNOW if h % 3 else DARK
+            ridge, corner = h == up and not z, up == w + 1 - abs(x)
+            white = h > 0 and snow_on(x, 1.4 * z, 8)
+            roof[x, tall + h, z] = DARK if white or ridge or corner else (DARK_STAIR, (SOUTH if z < 0 else NORTH) if h == up else EAST if x < 0 else WEST)
+            if white:
+                snow[x, tall + h + 1, z] = white
             if h:
                 roof[x, tall + h - 1, z] = DARK
             else:
@@ -258,7 +294,8 @@ def hotel():
                 trim[x + dx, y, -d] = CREAM if y < 16 else DARK
                 trim[x + dx, y, -d + 1] = CREAM if y < 16 and dx else DARK
         glass[x, 15, -d] = GLASS
-        trim[x, 17, -d] = trim[x, 17, -d + 1] = SNOW
+        trim[x, 17, -d] = trim[x, 17, -d + 1] = DARK
+        trim[x, 18, -d] = trim[x, 18, -d + 1] = (LAYER, 2)
     for side in (-1, 1):                                                                    # turrets
         cx, cz = side * w, -d
         for dx in range(-3, 4):
@@ -272,8 +309,8 @@ def hotel():
                     for y in (4, 8, 12, 16):
                         trim[cx + dx, y, cz + dz] = DARK
                 elif far <= 1.7:
-                    for part in (wall, trim, glass, floor, roof):
-                        for y in range(19):
+                    for part in (wall, trim, glass, floor, roof, snow):
+                        for y in range(26):
                             part.pop((cx + dx, y, cz + dz), None)
                 for y in range(17, 26):
                     r = 3.4 * (1 - (y - 17) / 9)
@@ -297,12 +334,13 @@ def hotel():
     inside |= {(x, 0, 0): (WOOD_STAIR, EAST if x > 0 else WEST) for x in (-6, 6)} | {(x, 0, 1): (WOOD_STAIR, EAST if x > 0 else WEST) for x in (-6, 6)}
     inside |= {(x, y, d - 1): (47, 0) for x in (-5, -4, 4, 5) for y in (0,)}
     inside |= {(side * 3, 2, -d + 1): (TORCH, 3) for side in (-1, 1)} | {(side * 3, 2, d - 1): (TORCH, 4) for side in (-1, 1)}
-    return recipe("house", inside=inside, floor=floor, wall=wall, glass=glass, roof=roof, cloth=cloth, trim=trim)
+    smoke = smoke_over(-4, 24, 2)
+    return flags(recipe("house", inside=inside, floor=floor, snow=snow, wall=wall, glass=glass, roof=roof, smoke=smoke, trim=trim), (-2, 3, -d - 4), (2, 3, -d - 4))
 
 
 def station(top=False):
     """The house over an end of the lift: open to both sides along z, the great wheel under its roof at y 7."""
-    post, roof, wheel, booth, cloth = {}, {}, {}, {}, {}
+    post, roof, snow, wheel, booth, cloth = ({} for _ in range(6))
     for x in (-5, 5):
         for z in (-4, 0, 4):
             for y in range(9):
@@ -315,7 +353,7 @@ def station(top=False):
             post[x, 9, z] = LYING_X
         for side in (-1, 1):
             post[side * 4, 8, z] = (WOOD_STAIR, (EAST if side > 0 else WEST) + 4)
-    low_roof(5, -6, 6, 10, roof, {}, (), eave=1)
+    low_roof(5, -6, 6, 10, roof, snow, {}, (), eave=1)
     for z in (-4, 4):
         for x in range(-4, 5):
             for y in range(10, 10 + (6 - abs(x) - 1) // 2 + 1):
@@ -323,7 +361,7 @@ def station(top=False):
     for x in range(-3, 4):                                                                  # the wheel lies flat, its hub hangs on the roof
         for z in range(-3, 4):
             far = math.hypot(x, z)
-            if 2.3 < far <= 3.4:
+            if 2.2 < far <= 3.4:
                 wheel[x, 7, z] = (173, 0)
             elif x == 0 or z == 0:
                 wheel[x, 7, z] = IRON
@@ -336,13 +374,13 @@ def station(top=False):
     for x in range(-4, 5):
         for z in ((4,) if not top else (-4,)):
             cloth[x, 8, z] = CLOTH if abs(x) < 3 else SPRUCE
-    return recipe("object", post=post, roof=roof, wheel=wheel, booth=booth, cloth=cloth)
+    return recipe("object", post=post, snow=snow, roof=roof, wheel=wheel, booth=booth, cloth=cloth)
 
 
 def pylon(tall=10):
     """A mast that carries both cables at `tall`, with rungs up its back."""
     mast = {(x, y, z): COBBLE for x in (-1, 0, 1) for z in (-1, 0, 1) for y in (0,)} | {(0, y, 0): IRON if y % 4 else (173, 0) for y in range(1, tall)}
-    arm = {(x, tall - 1, 0): (173, 0) for x in range(-3, 4)}
+    arm = {(x, tall - 1, 0): (173, 0) for x in range(-2, 3)}
     return recipe("object", mast=mast, arm=arm, rung={(0, y, 1): (65, 3) for y in range(1, tall - 1)} | {(0, y, 1): (65, 3) for y in range(1, 2)})
 
 
@@ -353,13 +391,14 @@ def cable(points, chairs=8):
     for (a, one), (b, two) in zip(points, points[1:]):
         for z in range(a, b + 1):
             t = (z - a) / (b - a)
-            heights[z] = round(one + (two - one) * t - 1.6 * math.sin(math.pi * t))
+            heights[z] = round(one + (two - one) * t - min(1.6, (b - a) / 15) * math.sin(math.pi * t))
     held = {z for z, _ in points}
     for side in (-3, 3):
         before = None
         for z, y in sorted(heights.items()):
             for h in range(min(y, before if before is not None else y), max(y, before if before is not None else y) + 1):
-                rope[side, h, z] = BARS
+                if points[0][0] + 1 < z < points[-1][0] - 1:                                # the wheels carry it on
+                    rope[side, h, z] = BARS
             before = y
         for z in range(points[0][0] + (6 if side < 0 else 10), points[-1][0] - 5, chairs):
             if any(abs(z - h) < 3 for h in held):
@@ -372,7 +411,7 @@ def cable(points, chairs=8):
     return recipe("object", rope=rope, arm=arm, seat=seat, cloth=cloth)
 
 
-def bridge(half=18):
+def bridge(half=17):
     """A road of stone over the frozen lake on five arches, level with its banks. Its middle lies between two blocks."""
     deck, rail, pier = {}, {}, {}
     for z in range(-half, half):
@@ -384,7 +423,7 @@ def bridge(half=18):
             if rise:
                 deck[x, rise - 1, z] = STONE
             if out % 6 == 0 and out < 15:
-                for y in range(-2, rise):
+                for y in range(-1, rise):
                     pier[x, y, z] = STONE
         for x in (-4, 3):
             rail[x, rise + 1, z] = STONE if out % 6 == 5 else WALL
@@ -420,7 +459,7 @@ def sledge():
 
 
 def lamp():
-    return recipe("object", post={(0, 0, 0): WALL, (0, 1, 0): RAIL, (0, 2, 0): RAIL, (0, 3, 0): LOG, (1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2), (0, 4, 0): (LAYER, 2)})
+    return recipe("object", post={(0, 0, 0): WALL, (0, 1, 0): RAIL, (0, 2, 0): RAIL, (0, 3, 0): LOG, (1, 3, 0): (TORCH, 1), (-1, 3, 0): (TORCH, 2), (0, 3, 1): (TORCH, 3), (0, 3, -1): (TORCH, 4), (0, 4, 0): (LAYER, 2)})
 
 
 def groomer():
@@ -439,7 +478,38 @@ def crystals(seed=1):
     for n, (x, z) in enumerate(((0, 0), (1, 0), (0, 1), (-1, 0), (1, 1), (0, -1))):
         for y in range((4, 3, 2, 2, 1, 1)[(n + seed * (n > 1)) % 6 if n > 1 else n]):
             ice[x, y, z] = ICE if (x + y + z) % 3 else (95, 3)
-    return recipe("object", ice=ice)
+    top = max(y for x, y, z in ice if (x, z) == (1, 1))
+    return recipe("object", ice=ice, light={(1, top + 1, 1): (TORCH, 5)})
+
+
+def snowflake():
+    """What stands over a monument: a flake of ice about a heart in the team's colour."""
+    ice, heart = {}, {(x, y, 0): CLOTH for x in (-1, 0, 1) for y in (-1, 0, 1)}
+    for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        for k in range(2, 7):
+            ice[a * k, b * k, 0] = ICE
+        for side in (-1, 1):
+            for k, long in ((4, 2), (6, 1)):
+                for n in range(1, long + 1):
+                    ice[a * k + side * b * n, b * k + side * a * n, 0] = TRIM if n == long else ICE
+    for a in (-1, 1):
+        for b in (-1, 1):
+            for k in (2, 3):
+                ice[a * k, b * k, 0] = TRIM
+                ice[a * k, b * (k - 1), 0] = ICE
+    return recipe("object", ice=ice, heart=heart)
+
+
+def shrine():
+    """Three blocks of obsidian between a foot of stone and a small roof of dark oak, over a hanging post."""
+    sides = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    return recipe("object", post={(0, 0, 0): FENCE, (0, 1, 0): WALL}, body={(0, y, 0): (49, 0) for y in (3, 4, 5)}, holder={(0, 2, 0): STONE, (0, 6, 0): DARK},
+                  slabs={(x, 2, z): (44, 13) for x, z in sides} | {(x, 6, z): (126, 5) for x, z in sides})
+
+
+def spawn_pad():
+    """Three by three in the floor: a beacon to wake on, and wool in the team's colour round it."""
+    return recipe("object", beacon={(0, 0, 0): (138, 0)}, wool={(x, 0, z): CLOTH for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z})
 
 
 def fishing():
@@ -448,7 +518,7 @@ def fishing():
 
 
 def refuge():
-    """The island of those who watch: a horn of rock with a climbers' hut on its shoulder. Its y 0 is the floor."""
+    """The island of those who watch: a horn of rock with a climbers' hut on its shoulder. Its y 0 is the floor, its block 0, 0, 0 the place they arrive on."""
     rock, snow, hut, roof, cross = {}, {}, {}, {}, {}
     for x in range(-11, 12):
         for z in range(-11, 12):
@@ -469,15 +539,17 @@ def refuge():
             if x == -1 and z == 5:
                 hut[x, 3, z] = LYING_Z
         for z in range(2, 9):
-            roof[x, 4 + (2 - abs(z - 5) // 2), z] = SNOW
+            roof[x, 4 + (2 - abs(z - 5) // 2), z] = DARK
+            roof[x, 5 + (2 - abs(z - 5) // 2), z] = (LAYER, 1 if abs(z - 5) % 2 else 4)
             roof[x, 3 + (2 - abs(z - 5) // 2), z] = DARK
     hut |= {(-2, 1, 3): RAIL, (-2, 2, 3): (TORCH, 5)}
     top = max(y for x, y, z in {**rock, **snow} if (x, z) == (6, -3))
     cross |= {(6, top + k, -3): LOG for k in range(1, 6)} | {(5, top + 4, -3): LYING_X, (7, top + 4, -3): LYING_X}
+    rock, snow, hut, roof, cross = ({(x + 4, y, z): block for (x, y, z), block in part.items()} for part in (rock, snow, hut, roof, cross))
     return recipe("object", rock=rock, snow=snow, hut=hut, roof=roof, cross=cross)
 
 
-LIFT = [(22, 20), (41, 36), (69, 40), (84, 38)]                                             # z and y of the ropes over the map's own floor
-ALL = {"chalet": chalet(), "chalet-long": chalet(4, 6, 2, -2), "chalet-low": chalet(3, 4, 1, 1), "shop": chalet(5, 4, 2, 3, True), "church": church(), "hotel": hotel(),
-       "station": station(), "station-top": station(True), "pylon": pylon(11), "pylon-low": pylon(13), "cable": cable(LIFT), "bridge": bridge(), "snowman": snowman(), "gate": gate(),
-       "rack": rack(), "wood": wood(), "sledge": sledge(), "lamp": lamp(), "groomer": groomer(), "crystals": crystals(), "crystals-2": crystals(3), "fishing": fishing(), "refuge": refuge()}
+LIFT = [(22, 20), (29, 20), (41, 36), (69, 40), (78, 38), (84, 38)]                                             # z and y of the ropes over the map's own floor
+ALL = {"chalet": chalet(lit=True), "chalet-long": chalet(4, 6, 2, -2, lit=True), "chalet-low": chalet(3, 4, 1, 1), "shop": chalet(5, 4, 2, 3, True), "church": church(), "hotel": hotel(),
+       "station": station(), "station-top": station(True), "pylon": pylon(16), "pylon-low": pylon(13), "cable": cable(LIFT), "bridge": bridge(), "snowman": snowman(), "gate": gate(),
+       "rack": rack(), "wood": wood(), "sledge": sledge(), "lamp": lamp(), "groomer": groomer(), "crystals": crystals(), "crystals-2": crystals(3), "fishing": fishing(), "snowflake": snowflake(), "shrine": shrine(), "spawn-pad": spawn_pad(), "refuge": refuge()}
