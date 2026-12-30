@@ -1389,7 +1389,7 @@ Its report is `reports/outlook-coralline.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-coralline` | ctw | Claude | two teams, half turned, one wool each. A sandy sea bed without water: clay corals, leaf weed and a wreck, a shell to wake in, a sunken shrine behind a wall, and fish, whales and jellyfish in the air. |
+| `outlook-coralline` | ctw | Opus 5.6 | two teams, half turned, one wool each. A sandy sea bed without water: clay corals, leaf weed and a wreck, a shell to wake in, a sunken shrine behind a wall, and fish, whales and jellyfish in the air. |
 
 ## Last Chair
 
