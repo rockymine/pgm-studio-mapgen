@@ -61,9 +61,7 @@ The block name `grass` is the plant. The ground is `grass block`. `data` is 0 wh
 {"kind": "solid", "id": 37}]}` picks one for each block. An entry named twice comes twice as often. `cellSize` is the size of a patch in blocks: 1 mixes block by block, 8 gives
 fields of one kind, and `jitter` 80 bends their edges.
 
-**A mask names a piece with `of`:** a kind (`tree`, `house`, `room`, `goal`, `path`, `fluid`, `boulder`, `object`), the `id` of one placed piece, or the `id` of an earlier rule.
-`side` says where that piece is from the plant: `below`, `above`, `beside` at the same height, or `across` at any height.
-`within` is the distance in blocks, 1 where it is left out.
+**A mask names a piece with `of`, and `side` is seen from the plant.** The skill `building-blocks` states the values of both.
 
 **To keep plants away from a piece, add `not`:**
 

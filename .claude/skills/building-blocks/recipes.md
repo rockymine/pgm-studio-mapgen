@@ -1,0 +1,58 @@
+# Recipes, pieces and library rows
+
+## Definition
+
+A recipe defines the form, size and material of an object. A piece places a recipe on the map. A library row is a stored recipe, material, theme, biome or chest loadout that a source can name.
+
+## Fields
+
+Recipes stand in `dressing.recipes`, each under a name. `kind` is `house`, `tree`, `boulder` or `blocks`. A `blocks` recipe holds named `parts` with block positions. Pieces stand in `dressing.pieces`.
+
+| piece field | effect |
+|---|---|
+| `kind` | `house`, `tree`, `boulder`, `object`, `bridge`, `fluid`, `chest` or `cloud` |
+| `id` | the name of the piece, used in `of` and by edits |
+| `recipe` | the name of a recipe in `dressing.recipes` |
+| `x`, `z` | the position of a `tree`, `boulder`, `object`, `chest` or `cloud` |
+| `turn` | rotation in degrees |
+| `seed` | selects the variant of the piece |
+| `layer` | the sketch layer the piece stands on |
+
+A `house` states `wings` and `front`. A `fluid` states `outline`, `shape`, `depth` and `level`.
+
+## Usage
+
+To place one object several times, define one recipe and place several pieces. The `seed` of each piece changes its form where the recipe allows it.
+
+```json recipe
+{"kind": "boulder", "form": "cairn", "size": 3, "rock": {"kind": "solid", "id": 1, "data": 0}}
+```
+
+```json piece
+{"id": "rock-1", "kind": "boulder", "seed": 6, "x": -8, "z": 14, "recipe": "cairn-3"}
+```
+
+To add or change one piece, call `POST /map/{slug}/sketch/pieces` or `PATCH /map/{slug}/sketch/pieces/{pieceId}`.
+
+### Use a library row
+
+To use a stored row, write `{"library": "name"}` where the refinement states a material, theme, house form, house paint, recipe, biome or chest loadout. The studio copies the row in when the source is applied. A later edit of the row never rebuilds a stored map.
+
+Fields beside the name are laid over the copy, such as `{"library": "river-boulder", "size": 5}`. A name inside those fields is looked up too. A theme and a paint are lists and are taken whole. To change one rule, copy the list.
+
+A house names two rows. A house piece states `"recipe": {"library": "oak-cottage"}` and `"paint": {"library": "clay-cottage"}`, and a room of `roomStyles` states `style` in place of `recipe`. Any paint fits any form. A wrapper `{"kind": "house", "shell": …}` around a name is refused.
+
+| rows | list them with |
+|---|---|
+| patterns and themes | `GET /styles`, `GET /themes` |
+| houses | `GET /house-styles` for forms, `GET /house-paints` for paints |
+| trees and boulders | `GET /tree-styles`, `GET /boulder-styles` |
+| biomes and chests | `GET /biome-patterns`, `GET /loadouts` |
+
+`GET /themes/{id}` and `GET /house-paints/{id}` answer a list of paint rules in `paint`. `GET /house-styles/{id}` answers a form in `style`.
+
+To add a row, call `POST /styles` for a pattern, or `POST /themes` with a `name` and the `paint` list. A house is `POST /house-styles` for its form and `POST /house-paints` for its paint. Seeded rows cannot be edited.
+
+## Check and adjust
+
+`POST /preview` draws a recipe without a stored map. `GET /map/{slug}/state` lists in `behind` the names whose row has changed since the source was applied. A name that does not exist is refused, and the refusal lists the nearest names. `GET /examples?group=recipe` lists whole examples.
