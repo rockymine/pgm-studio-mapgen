@@ -20,20 +20,15 @@
             <item slot="1" material="bow" unbreakable="true">
                 <enchantment level="1">infinity</enchantment>
             </item>
-            <item slot="2" material="diamond pickaxe" unbreakable="true">
+            <item slot="2" material="stone pickaxe" unbreakable="true">
                 <enchantment level="1">efficiency</enchantment>
             </item>
-            <item slot="3" material="iron axe" unbreakable="true">
-                <enchantment level="1">efficiency</enchantment>
-            </item>
-            <item slot="4" material="wood" amount="64"/>
-            <item slot="5" material="stained clay" amount="32" team-color="true"/>
+            <item slot="3" material="wood" amount="64"/>
+            <item slot="4" material="stained clay" amount="32" team-color="true"/>
             <item slot="7" material="water bucket"/>
             <item slot="8" material="golden apple"/>
             <item slot="28" material="arrow"/>
-            <item slot="29" material="shears" unbreakable="true"/>
-            <item slot="30" material="iron spade" unbreakable="true"/>
-            <helmet material="leather helmet" unbreakable="true" team-color="true">
+            <helmet material="iron helmet" unbreakable="true">
                 <enchantment level="1">projectile_protection</enchantment>
             </helmet>
             <chestplate material="leather chestplate" unbreakable="true" team-color="true">
@@ -58,10 +53,10 @@
         <mode id="mode-glass" after="20m" material="glass"/>
     </modes>
     <destroyables>
-        <destroyable id="west-monument" name="West Monument" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="west-monument-region"/>
-        <destroyable id="east-monument" name="East Monument" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="east-monument-region"/>
-        <destroyable id="east-monument-2" name="East Monument" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="east-monument-2-region"/>
-        <destroyable id="west-monument-2" name="West Monument" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="west-monument-2-region"/>
+        <destroyable id="west-monument" name="West Monument" owner="red-team" materials="emerald block" repairable="false" mode-changes="true" region="west-monument-region"/>
+        <destroyable id="east-monument" name="East Monument" owner="red-team" materials="emerald block" repairable="false" mode-changes="true" region="east-monument-region"/>
+        <destroyable id="east-monument-2" name="East Monument" owner="blue-team" materials="emerald block" repairable="false" mode-changes="true" region="east-monument-2-region"/>
+        <destroyable id="west-monument-2" name="West Monument" owner="blue-team" materials="emerald block" repairable="false" mode-changes="true" region="west-monument-2-region"/>
     </destroyables>
     <filters>
         <any id="block-break-void-filter">
@@ -93,25 +88,31 @@
         </all>
     </filters>
     <regions>
-        <point id="blue-spawn-point">-4.5,21,-108.5</point>
-        <point id="red-spawn-point">4.5,21,108.5</point>
+        <point id="blue-spawn-point">-4.5,26,-114.5</point>
+        <point id="red-spawn-point">4.5,26,114.5</point>
         <point id="observer-spawn">80,42,0</point>
-        <rectangle id="blue-spawn" min="-12,-116" max="11,-99"/>
-        <rectangle id="red-spawn" min="-11,99" max="12,116"/>
-        <cuboid id="west-monument-region" min="-18,25,64" max="-17,28,65"/>
-        <cuboid id="east-monument-region" min="34,24,66" max="35,27,67"/>
-        <cuboid id="east-monument-2-region" min="17,25,-65" max="18,28,-64"/>
-        <cuboid id="west-monument-2-region" min="-35,24,-67" max="-34,27,-66"/>
+        <cuboid id="west-monument-region" min="-19,23,63" max="-16,28,66"/>
+        <cuboid id="east-monument-region" min="30,22,65" max="33,27,68"/>
+        <cuboid id="east-monument-2-region" min="16,23,-66" max="19,28,-63"/>
+        <cuboid id="west-monument-2-region" min="-33,22,-68" max="-30,27,-65"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
         </union>
+        <union id="blue-spawn">
+            <rectangle id="blue-spawn-1" min="-11,-121" max="3,-107"/>
+            <rectangle id="blue-spawn-2" min="6,-112" max="11,-107"/>
+        </union>
+        <union id="red-spawn">
+            <rectangle id="red-spawn-1" min="-3,107" max="11,121"/>
+            <rectangle id="red-spawn-2" min="-11,107" max="-6,112"/>
+        </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="-9,106" max="-6,109"/>
-            <rectangle id="iron-cube-1" min="6,-109" max="9,-106"/>
+            <rectangle id="iron-cube-0" min="-11,108" max="-8,111"/>
+            <rectangle id="iron-cube-1" min="8,-111" max="11,-108"/>
         </union>
         <negative id="not-build-area">
-            <rectangle id="build-area-1" min="-46,-24" max="46,24"/>
+            <rectangle id="build-area-1" min="-48,-26" max="48,26"/>
         </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
@@ -137,7 +138,7 @@
     <itemkeep>
         <item>iron sword</item>
         <item>bow</item>
-        <item>diamond pickaxe</item>
+        <item>iron pickaxe</item>
         <item>iron axe</item>
         <item>water bucket</item>
         <item>golden apple</item>
@@ -148,21 +149,18 @@
         <item>stained clay</item>
     </itemkeep>
     <itemremove>
-        <item>leather helmet</item>
+        <item>iron helmet</item>
         <item>leather chestplate</item>
         <item>chainmail leggings</item>
         <item>leather boots</item>
-        <item>obsidian</item>
+        <item>emerald block</item>
         <item>gold block</item>
         <item>glass</item>
     </itemremove>
     <toolrepair>
         <tool>iron sword</tool>
         <tool>bow</tool>
-        <tool>diamond pickaxe</tool>
-        <tool>iron axe</tool>
-        <tool>shears</tool>
-        <tool>iron spade</tool>
+        <tool>stone pickaxe</tool>
     </toolrepair>
     <kill-rewards>
         <kill-reward>

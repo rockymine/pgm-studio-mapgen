@@ -1300,7 +1300,7 @@ Its review is `review/outlook-fumarole.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-fumarole` | dtm | Claude | two teams, half turned, two monuments each at a power station on a volcano: one on a platform hung in the crater over a lake of lava, one on a bore rig astride a smaller crater. A lava tube runs under it. |
+| `outlook-fumarole` | dtm | Opus 5.6 | two teams, half turned, two monuments each: the two wells of a steam plant on a volcano, one on a platform hung in the crater over a lake of lava, one on a bore rig astride a smaller crater. Steam mains lead from both to a turbine hall on a walled terrace at the back edge. A lava tube runs under it. |
 
 ## Fairwind
 
