@@ -142,7 +142,7 @@ the board in the round and in x-ray, the debug board one colouring at a time, tw
 view from a player's eye — and `GET /map/{slug}/report?pictures=true` draws them all into one answer. A
 board's old `renders/` folder is cleared when it is driven.
 
-`--out` is what a game server is handed: `region/`, `level.dat`, `map.xml` and `map.png`. The provenance
+`--out` is what a game server is handed: `region/`, `level.dat`, `map.xml` and `map.png`. The run stops where the export has no `map.png`, which is a studio without block textures. The provenance
 sidecar lands beside the documents instead, which the driver moves out of the exported `region/`.
 
 **A style is serialized in the author's own key order.** The reader takes a material's `kind` wherever it
