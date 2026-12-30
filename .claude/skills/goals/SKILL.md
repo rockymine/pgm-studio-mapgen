@@ -26,9 +26,14 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
   monument is `{"over": 4}`.
 - A wool, monument, core or control point states `markerHeight` the same way. Unstated, its marker hangs over the build ceiling.
 - A goal stated `at` lays no plate and no chest, and its height is not checked.
-- **A core is stated by its lava**: `lava` (its width, 2 to 5, unstated 3), `lavaHeight` (2 to 5, unstated 3), `height`
-  (unstated `{"over": 6}`), `leak` (unstated 5) and `openTop`.
-- The casing is `lava + 2` wide and `lavaHeight + 2` tall, one less with `openTop`. Lava must fall `leak` blocks below it to
+- **A monument and a core name a `recipe`** of blocks, from `dressing.recipes` of the layout or the studio's library,
+  which `GET /objectives/vocabulary` lists. `style`, `size`, `core`, `lava`, `lavaHeight` and `openTop` are no longer
+  stated.
+- **A monument counts the blocks `materials` names**, any block of the recipe; unstated, the block it holds most of.
+  Every other block is trim. It may be any shape, but longer than 4 on a side only as a seal.
+- **A core's recipe is its casing and its lava.** It needs lava and obsidian, with the lava closed on the sides and the
+  bottom; an open top is fine. The library offers `core-5` (the default), `core-5-open`, `core-4`, `core-6` and `core-7`.
+- A core states `height` (unstated `{"over": 6}`) and `leak` (unstated 5). Lava must fall `leak` blocks below it to
   count, so players dig `leak + 1 - over` where that is above 0.
 - **A goal's `x` and `z` name a whole block, never its centre**, and its half turn is `-x-1, -z-1`. A fraction
   names the block it lies in, so `-34.5` is block `-35`.
