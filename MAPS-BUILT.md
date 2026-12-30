@@ -1349,7 +1349,7 @@ Its review is `review/outlook-spillmere.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `outlook-spillmere` | dtm | Claude | a small map, two teams, half turned, a monument each. Two banks with a pond, a cottage and a mill, joined by one arched bridge, and a weir that falls into the void. |
+| `outlook-spillmere` | dtm | Opus 5.6 | a small map, two teams, half turned, a monument each. Two banks with a pond, a cottage and a mill, joined by one arched bridge, and a weir that falls into the void. |
 
 ## High Season
 

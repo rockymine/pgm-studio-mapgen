@@ -145,55 +145,107 @@ def swan():
     return recipe("object", body=body, neck=neck, face=face)
 
 
-def frog(pad=True):
-    """A great frog. It looks toward -z."""
-    skin, light, dark = (159, 5), (159, 4), (159, 13)
-    body, belly, eye = {}, {}, {}
-    for x in range(-5, 6):
-        for y in range(8):
-            for z in range(-5, 7):
-                if (x / 4.4) ** 2 + ((y - 2.6 + z * .25) / 3) ** 2 + (z / 5.2) ** 2 <= 1:
-                    body[x, y, z] = skin
-                    if y < 3 and z < -2:
-                        belly[x, y, z] = light
-    for side in (-1, 1):
-        for x, y, z in ((4, 0, 3), (4, 1, 3), (5, 0, 2), (5, 1, 2), (5, 0, 1), (5, 1, 1), (5, 0, 0), (5, 0, -1), (5, 2, 2), (4, 2, 2), (3, 0, -5), (3, 0, -6), (3, 1, -5), (4, 0, -6), (2, 0, -6)):
-            body[side * x, y, z] = dark if z < -5 or (x, y) == (5, 0) else skin
-        top = max(y for a, y, c in body if a == side * 2 and c == -3)
-        for y in (1, 2):
-            for a in (2, 3):
-                eye[side * a, top + y, -3] = skin
-                eye[side * a, top + y, -2] = skin
-        eye[side * 2, top + 1, -4] = eye[side * 3, top + 1, -4] = (173, 0)
-        eye[side * 2, top + 2, -4] = eye[side * 3, top + 2, -4] = (35, 4)
-    return recipe("object", body=body, belly=belly, eye=eye)
+LEAF_AT, FROG_AT = -7.5, -12.5                                                                # how far behind the pad the leaf's middle and the frog's lie
 
 
-def lily():
-    """The leaf those who watch stand on, with a frog and a flower. Its y 0 is the floor, x 0 the middle, and the view is toward -x."""
-    leaf, rim, root, bloom, sit = {}, {}, {}, {}, {}
-    for x in range(-11, 13):
-        for z in range(-11, 12):
-            far, way = math.hypot(x, z), math.atan2(z, x)
-            if far <= 10.6 and not (far > 2 and abs(way - 2.4) < .16):
-                vein = far > 1 and min(abs((way - k * math.tau / 9 + math.pi) % math.tau - math.pi) for k in range(9)) * far < .6
-                leaf[x, 0, z] = (159, 5) if vein else (159, 13)
-                if far > 9.4:
-                    rim[x, 1, z] = (171, 13)
-    for k in range(3):
-        for y in range(1, 9 - 2 * k):
-            root[k - 1 + (y > 4), -y, k % 2 - 1 + (k == 2)] = (159, 13) if y % 3 else (159, 12)
-    root |= {(x, -1, z): (159, 13) for x in (-1, 0, 1) for z in (-1, 0, 1)}
-    for part in frog()["parts"]:
-        for x, y, z, *block in part["blocks"]:
-            sit[z + 5, y + 1, -x] = tuple(block)
-    for k in range(6):
-        a = math.tau * k / 6
-        for r, y in ((1, 1), (2, 1), (2, 2)):
-            bloom[-4 + round(r * math.cos(a)), y, 6 + round(r * math.sin(a))] = (35, 6) if y > 1 else (35, 0)
-    bloom[-4, 1, 6] = bloom[-4, 2, 6] = (35, 4)
-    post = {(-4, y, z): FENCE for y in (1,) for z in (-2, 2)}
-    return recipe("object", root=root, leaf=leaf, rim=rim, bloom=bloom, sit=sit, post=post)
+def ball(at, middle, reach):
+    """Below 1 inside an ellipsoid."""
+    return sum(((a - m) / r) ** 2 for a, m, r in zip(at, middle, reach))
+
+
+def limb(at, one, two, r):
+    """Below 1 inside a round limb between two places."""
+    run = [b - a for a, b in zip(one, two)]
+    along = max(0, min(1, sum((p - a) * d for p, a, d in zip(at, one, run)) / sum(d * d for d in run)))
+    return math.dist(at, [a + d * along for a, d in zip(one, run)]) / r
+
+
+def frog(u, y, v):
+    """The block of a sitting tree frog at a place, or nothing: `u` to its right, `v` ahead of it, y 0 its lowest course."""
+    skin, dark, pale, foot, gold, black = (35, 5), (35, 13), (24, 2), (159, 1), (35, 4), (173, 0)
+    side, at = abs(u), (abs(u), y, v)
+    if ball(at, (3.1, 9, 2.6), (1.75, 1.75, 1.75)) <= 1:                                      # the eyes, that bulge over the head
+        return black if v > 3.6 and 2.2 < side < 4 and 7.9 < y < 9.2 else gold if v > 2.2 and y < 10 else skin
+    if side > 2 and (ball(at, (4.4, 0, 6), (1.9, .8, 1.7)) <= 1 or ball(at, (6.4, 0, .6), (1.6, .8, 2.7)) <= 1):
+        return foot
+    head = ball(at, (0, 6, 2.8), (4.9, 2.9, 3.9)) <= 1
+    if head:
+        if 4.6 <= y < 5.6 and v > 1.2:                                                       # the mouth runs round the front of the head
+            return dark
+        return pale if y < 4.6 and v > 1 else skin
+    if limb(at, (3.5, 4, 2.6), (4.3, 0, 5.2), 1.15) <= 1 or ball(at, (4.9, 1.6, -3), (2.2, 2.9, 3.4)) <= 1:
+        return skin
+    if ball((side, y - .32 * v, v), (0, 3, -1.2), (4.5, 3.4, 5.8)) <= 1:
+        if v > 1.4 and side < 3:
+            return pale
+        return dark if 2.2 < side < 3.4 and y > 3.6 and v < 0 else skin                      # a band down each side of the back
+    return None
+
+
+def lotus(u, y, v):
+    """The block of an open water lily three courses high."""
+    far, petal = math.hypot(u, v), math.cos(4 * math.atan2(v, u))
+    if y == 0:
+        return (35, 6) if far < 2.6 else None
+    if far < .8:
+        return (35, 4) if y == 1 else None
+    if y == 1:
+        return (35, 0) if far < 1.7 else (35, 6) if far < 3.3 and petal > .1 else None
+    return (171, 6) if y == 2 and 2.6 < far < 3.3 and petal > .1 else None
+
+
+CLAUDE_HEAD = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec"
+STUDIO_HEAD = "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"
+
+
+def stand(r=13.2):
+    """The lily leaf those who watch stand on, drawn along the diagonal: the view goes to the north west, the frog sits behind.
+
+    The point is block 0, 0 and the view starts at its low corner. y 0 is the floor."""
+    leaf, rim, root, bloom, sit, post, heads, names, contents = {}, {}, {}, {}, {}, {}, {}, {}, []
+    for x in range(-12, 24):
+        for z in range(-12, 24):
+            dx, dz = x + .5, z + .5
+            ahead, right = -(dx + dz) / math.sqrt(2), (dx - dz) / math.sqrt(2)
+            far, way = math.hypot(ahead - LEAF_AT, right), math.atan2(right, ahead - LEAF_AT)
+            if far > r:
+                continue
+            for y in range(12):
+                block = frog(right, y, ahead - FROG_AT)
+                if block:
+                    sit[x, y + 1, z] = block
+                block = lotus(right - 9.2, y, ahead + 6)
+                if block:
+                    bloom[x, y + 1, z] = block
+            if ahead > 2.4 + .25 * abs(right):                                               # the cut every lily leaf has; the view goes out through it
+                continue
+            vein = far > 1 and min(abs((way - k * math.tau / 10 + math.pi) % math.tau - math.pi) for k in range(10)) * far < .6
+            leaf[x, 0, z] = (159, 5) if vein else (159, 13)
+            if far > r - 1.1 and ahead < 0:
+                rim[x, 1, z] = (171, 13)
+    for y in range(1, 15):                                                                   # the stem swings as it hangs
+        middle, thick = 4.5 + 1.8 * math.sin(y / 4.2), 2.2 - y * .11
+        for x in range(0, 12):
+            for z in range(0, 12):
+                if math.hypot(x + .5 - middle, z + .5 - 5) < thick:
+                    root[x, -y, z] = (159, 13) if y % 4 else (159, 5)
+    for x, z, turn, data, step, head, text, color in ((-5, 4, 45, 5, (1, 0), STUDIO_HEAD, "PGM Studio", "dark_blue"), (4, -5, 225, 3, (0, 1), CLAUDE_HEAD, "Claude", "gold")):
+        post |= {(x, y, z): UP for y in (1, 2)}
+        heads[x, 3, z] = (144, 1)
+        contents.append(("heads", {"at": [x, 3, z], "head": head, "turn": turn}))
+        sign = (x + step[0], 2, z + step[1])
+        names[sign] = (68, data)
+        contents.append(("names", {"at": list(sign), "lines": [{"text": "", "color": color}, {"text": text, "color": color, "bold": True}]}))
+    return holding(recipe("object", root=root, leaf=leaf, rim=rim, bloom=bloom, sit=sit, post=post, heads=heads, names=names), contents)
+
+
+def holding(built, contents):
+    """A recipe whose parts state what their blocks hold, from pairs of a part's name and an entry."""
+    for part in built["parts"]:
+        mine = [entry for name, entry in contents if name == part["name"]]
+        if mine:
+            part["contents"] = mine
+    return built
 
 
 # ---------------------------------------------------------------- what grows
@@ -213,18 +265,31 @@ def bush(r=1.7, tint=6, seed=0):
     return recipe("object", leaf=leaf, bloom=bloom)
 
 
-def orchard_tree(seed=0):
-    """A round apple tree."""
-    trunk = {(0, y, 0): BARK for y in range(-1, 6)} | {(1, 4, 0): (17, 4), (-1, 5, 0): (17, 4)}
-    crown = {}
+APPLE_HEAD = "35e2e0959712dcd3357cc3cea85f99b3fd8097855c754b9b171f963514225d"               # head 401, "Apple", of headdb.net
+
+
+def apple_tree(seed=0):
+    """A round apple tree: a trunk that forks into four boughs, a crown open round the wood, and apples, heads that hang on the outer leaves."""
+    trunk = {(0, y, 0): BARK for y in range(-1, 7)}
+    for k, (a, b) in enumerate(((1, 0), (0, 1), (-1, 0), (0, -1))):
+        low = 3 + (k + seed) % 2
+        trunk |= {(a, low, b): BARK, (2 * a, low + 1, 2 * b): BARK, (a, low + 1, b): BARK, (2 * a, low + 2, 2 * b): BARK}
+    crown, fruit, contents = {}, {}, []
     for x in range(-4, 5):
         for y in range(3, 10):
             for z in range(-4, 5):
                 bump = .35 * math.sin(x * 1.7 + seed) + .35 * math.cos(z * 1.9 + y + seed)
-                if (x / 3.7) ** 2 + ((y - 6.2) / 2.9) ** 2 + (z / 3.7) ** 2 <= 1 + bump * .35:
+                far = (x / 3.7) ** 2 + ((y - 6.2) / 2.9) ** 2 + (z / 3.7) ** 2
+                if .3 < far <= 1 + bump * .35 and (x, y, z) not in trunk:
                     crown[x, y, z] = LEAF
-    fruit = {place: (35, 14) for place in sorted(crown) if (place[0] * 5 + place[1] * 3 + place[2] * 7 + seed) % 17 == 0 and any((place[0] + a, place[1], place[2] + b) not in crown for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
-    return recipe("tree", crown=crown, trunk=trunk, fruit=fruit)
+    for x, y, z in sorted(crown, key=lambda at: ((at[0] * 7 + at[1] * 5 + at[2] * 11 + seed) % 31, at)):
+        for data, (a, b) in ((2, (0, -1)), (3, (0, 1)), (4, (-1, 0)), (5, (1, 0))):
+            at = (x + a, y, z + b)
+            if y < 8 and a * x + b * z > 0 and at not in crown and all(math.dist(at, other) > 2.3 for other in fruit):
+                fruit[at] = (144, data)
+                contents.append(("fruit", {"at": list(at), "head": APPLE_HEAD}))
+                break
+    return holding(recipe("tree", crown=crown, trunk=trunk, fruit=fruit), contents)
 
 
 def garden():
@@ -235,10 +300,17 @@ def garden():
     return recipe("object", ring=ring, soil=soil, man=man)
 
 
-def jetty(long=6):
-    """Planks out over the water along -z, with a lamp at the end."""
+def jetty(long=7):
+    """Planks out over the water along -z on posts that reach the bed, with a lamp at the end."""
     plank = {(x, 0, -z): (126, 0) for x in (0, 1, 2) for z in range(long)}
-    return recipe("object", plank=plank, post={(x, 0, -z): (17, 0) for x in (0, 2) for z in (long - 1,)} | {(0, 1, 1 - long): FENCE, (0, 2, 1 - long): FENCE}, light={(0, 3, 1 - long): (TORCH, 5)})
+    post = {(x, y, -z): (17, 1) for x in (0, 2) for z in (long - 1, long - 4) for y in range(-6, 0)}
+    lamp = {(0, 0, 1 - long): (17, 1), (0, 1, 1 - long): FENCE, (0, 2, 1 - long): FENCE}
+    return recipe("object", plank=plank, post={**post, **lamp}, light={(0, 3, 1 - long): (TORCH, 5)})
+
+
+def lilies(*places):
+    """Lily pads at stated places."""
+    return recipe("object", pads={(x, 0, z): (111, 0) for x, z in places})
 
 
 def boat():
@@ -282,5 +354,5 @@ def wood():
     return recipe("object", log={(x, y, 0): (17, 8) for x in range(4) for y in range(2) if x < 4 - y} | {(x, 0, 1): (17, 8) for x in range(1, 4)})
 
 
-ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3, wheel=True), "bridge": bridge(), "swan": swan(), "frog": frog(), "lily": lily(), "bush-pink": bush(1.9, 6), "bush-blue": bush(2.3, 3, 1),
-       "bush-white": bush(1.6, 4, 2), "bush-green": bush(2, 13, 3), "apple": orchard_tree(), "apple-low": orchard_tree(2), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}
+ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3, wheel=True), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush-pink": bush(1.9, 6), "bush-blue": bush(2.3, 3, 1),
+       "bush-white": bush(1.6, 4, 2), "bush-green": bush(2, 13, 3), "apple": apple_tree(), "apple-low": apple_tree(3), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}

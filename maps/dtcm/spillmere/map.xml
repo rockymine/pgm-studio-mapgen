@@ -83,11 +83,17 @@
         <not id="block-place-void-filter">
             <void/>
         </not>
+        <material id="only-air">air</material>
+        <material id="only-iron">iron block</material>
+        <all id="only-iron-cause-world">
+            <material>iron block</material>
+            <cause>world</cause>
+        </all>
     </filters>
     <regions>
-        <point id="blue-spawn-point">43.5,19,-60.5</point>
-        <point id="red-spawn-point">-43.5,19,60.5</point>
-        <point id="observer-spawn">0,34,62</point>
+        <point id="blue-spawn-point">44,19,-60</point>
+        <point id="red-spawn-point">-44,19,60</point>
+        <point id="observer-spawn">60,51,44</point>
         <rectangle id="blue-spawn" min="32,-66" max="52,-54"/>
         <rectangle id="red-spawn" min="-52,54" max="-32,66"/>
         <cuboid id="monument-region" min="-58,18,23" max="-57,21,24"/>
@@ -96,14 +102,21 @@
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
         </union>
+        <union id="iron-cubes">
+            <rectangle id="iron-cube-0" min="-35,59" max="-32,62"/>
+            <rectangle id="iron-cube-1" min="32,-62" max="35,-59"/>
+        </union>
         <negative id="not-build-area">
-            <rectangle id="build-area-1" min="-18,-18" max="18,18"/>
+            <rectangle id="build-area-1" min="-30,-18" max="30,18"/>
         </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
-        <apply block="never" region="spawns" message="You may not block/break spawns!"/>
+        <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
         <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
     </regions>
+    <renewables>
+        <renewable region="iron-cubes" renew-filter="only-iron" replace-filter="only-air" avoid-players="2"/>
+    </renewables>
     <block-drops>
         <rule>
             <filter>
