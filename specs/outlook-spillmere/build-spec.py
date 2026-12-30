@@ -68,7 +68,11 @@ def knots():
                 yield x, z, y if reach < 13 else open_ground(x, z)
     for x in (-31, -29, -27, -25, -23, -21, -19, -17, -15):                                                # the run to the weir
         for off, y in ((-3.6, LEVEL), (-2.4, LEVEL - 3), (0, LEVEL - 3), (2.4, LEVEL - 3), (3.6, LEVEL), (-5.4, LEVEL), (5.4, LEVEL)):
-            yield x, SPILL + off, y
+            if not (-36 < x < -26 and -5 < off < -2):
+                yield x, SPILL + off, y
+    for x in range(-35, -26, 2):                                                             # the pit the mill wheel turns in
+        yield x, 34.1, LEVEL
+        yield from ((x, z, LEVEL - 4) for z in (34.9, 36, 37))
     for reach in (0, 7, 10):
         for k in range(14 if reach else 1):
             yield GOAL[0] + reach * math.cos(math.tau * k / 14), GOAL[1] + reach * math.sin(math.tau * k / 14), LAWN if reach < 10 else LEVEL
@@ -182,18 +186,16 @@ def row(name, style, places, **rest):
 # A way of pads from the jetty to the shore before the monument, one block of water between two clusters, and a few that lie by the reeds.
 HOPS = [(-42, 42), (-41, 42), (-42, 41), (-44, 39), (-43, 39), (-44, 38), (-46, 36), (-45, 36), (-46, 35), (-46, 33), (-45, 33), (-47, 32), (-47, 30), (-46, 30), (-47, 29)]
 STRAY = [(-52, 41), (-51, 42), (-51, 41), (-35, 47)]
-styles = {**made.ALL, "lilies": made.lilies(*((x - POND[0], z - POND[1]) for x, z in HOPS + STRAY)),
-          "rock": {"kind": "boulder", "form": "round", "rough": {"share": .1}, "size": 2.3, "rock": cell(51, 3, STONE, ANDESITE)},
-          "stone": {"kind": "boulder", "form": "round", "rough": {"share": .1}, "size": 1.7, "rock": cell(52, 3, STONE, ANDESITE)}}
-BUILT = [recipe("cottage", -44, 60, "cottage-spawn", **{"for": "spawn-red"}), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
+styles = {**made.ALL, "lilies": made.lilies(*((x - POND[0], z - POND[1]) for x, z in HOPS + STRAY))}
+BUILT = [recipe("cottage", -44, 60, "cottage-spawn", **{"for": "spawn-red"}), recipe("bridge", 0, 0, height={"at": LEVEL}), recipe("mill", -31, 29, turn=90, height={"at": LEVEL + 1}), recipe("wheel", -31, 35, height={"at": LEVEL + 3}), recipe("weir", -19, SPILL, height={"at": LEVEL})]
 LIFE = [recipe("swan-0", -39, 32, "swan", turn=180, height={"at": LEVEL}), recipe("swan-1", -50, 36, "swan", turn=0, height={"at": LEVEL}), recipe("boat", -35, 40, height={"at": LEVEL}), recipe("jetty", -41, 50, height={"at": LEVEL + 1}), recipe("lilies", *POND, height={"at": LEVEL + 1})]
 THINGS = [recipe("garden", -58, 2, height={"at": LEVEL + 1}), recipe("bench", -35, 50), recipe("wood", -36, 23), recipe("hoard", -55, 59, height={"at": 5}), *row("lamp", "lamp", ((-54, 50), (-24, 5), (-29, 18), (-65, 36)))]
 TREES = [*row("willow", ("willow", "willow-low"), ((-54, 45, 90), (-26, 58), (-45, 22, 180))), *row("apple", ("apple", "apple-low"), ((-55, -5, 90), (-68, 13, 180), (-33, -9)))]
-BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-70, 30), (-32, 62), (-24, -8), (-38, -4), (-49, -6), (-29, 48), (-47, 6), (-70, 22), (-35, 13), (-19, 7), (-58, 40)))
-ROCKS = [{"id": f"rock-{n}", "kind": "boulder", "recipe": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, (style, x, z) in enumerate((("rock", -46, 0), ("stone", -40, 3), ("rock", -70, 38), ("stone", -53, 11), ("rock", -38, 18)))]
-props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *ROCKS, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "rectangle", "min_x": -56, "max_x": -18, "min_z": 24, "max_z": 52}},
+BUSHES = row("bush", ("bush", "bush-round", "bush-wide", "bush-low"), ((-57, 62), (-70, 30), (-32, 62), (-24, -8), (-38, -4), (-49, -6), (-29, 47), (-47, 6), (-70, 22), (-35, 13), (-19, 7), (-58, 40)))
+STONES = [recipe(f"stone-{n}", x, z, style) for n, (style, x, z) in enumerate((("obelisk", -46, 0), ("obelisk-low", -41, 2), ("obelisk", -70, 38), ("obelisk-low", -53, 11), ("obelisk-mid", -38, 18)))]
+props = [*BUILT, *LIFE, *THINGS, *TREES, *BUSHES, *STONES, {"kind": "fluid", "id": "pond", "shape": "basin", "level": LEVEL, "fluid": "water", "outline": {"type": "rectangle", "min_x": -56, "max_x": -18, "min_z": 24, "max_z": 52}},
          {"id": "stand", "kind": "object", "recipe": "stand", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "dragonfly", "for": "goal marker", "paint": "team"}]
-CLOSE = [thing["id"] for thing in (*BUILT, *LIFE, *THINGS, *BUSHES) if thing["id"] != "cottage"]
+CLOSE = [thing["id"] for thing in (*BUILT, *LIFE, *THINGS, *BUSHES, *STONES) if thing["id"] != "cottage"]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off fluid")]
 placement += [{"id": "piece off door approach", "for": ["jetty", "lilies", "swan-1"], "masks": []},     # the way out of the door goes on over the water
               {"id": "object stands whole", "for": ["bridge", "weir", "jetty"], "masks": []}, # all three reach into the ground they join

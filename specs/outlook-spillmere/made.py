@@ -61,10 +61,10 @@ def smoke_over(x, y, z):
     return cells
 
 
-def cottage(w=5, d=4, gate=False, wheel=False):
+def cottage(w=5, d=4, gate=False):
     """A cottage 2w + 1 by 2d + 1 under a steep roof of brick: white walls in dark timber, a porch, boxes of flowers and a round window.
 
-    `gate` leaves the front open three wide for a spawn, `wheel` hangs a mill wheel on its right side."""
+    `gate` leaves the front open three wide for a spawn."""
     wall, post, glass, roof, inside, porch, cloth, chimney, bloom = {}, {}, {}, {}, {}, {}, {}, {}, {}
     for x in range(-w, w + 1):
         for z in range(-d, d + 1):
@@ -114,18 +114,7 @@ def cottage(w=5, d=4, gate=False, wheel=False):
     inside |= {(x, 0, z): (171, 12) for x in range(-w + 2, w - 1) for z in range(-1, 2)} if not gate else {}
     inside |= {(-w + 1, 0, d - 1): (47, 0), (-w + 1, 1, d - 1): (47, 0), (-w + 1, 0, d - 2): (58, 0), (w - 1, 0, 0): (WOOD, EAST), (w - 1, 0, d - 2): (61, 4), (w - 2, 0, d - 1): (118, 3),
                (-1, 3, d - 1): (TORCH, 4), (1, 3, d - 1): (TORCH, 4)}
-    turning = {}
-    if wheel:
-        for y in range(-4, 5):
-            for z in range(-4, 5):
-                far = math.hypot(y, z)
-                if 3.2 <= far < 4.4:
-                    turning[w + 2, y + 2, z] = turning[w + 3, y + 2, z] = (5, 5)
-                elif far < 3.2 and (y == 0 or z == 0):
-                    turning[w + 2, y + 2, z] = LYING_Z if y == 0 and z else UP
-        turning[w + 1, 2, 0] = turning[w + 2, 2, 0] = turning[w + 3, 2, 0] = LYING_X
-        roof = {place: block for place, block in roof.items() if place[0] <= w + 1}
-    return recipe("house", wall=wall, glass=glass, roof=roof, post=post, porch=porch, bloom=bloom, inside=inside, cloth=cloth, chimney=chimney, wheel=turning, smoke=smoke)
+    return recipe("house", wall=wall, glass=glass, roof=roof, post=post, porch=porch, bloom=bloom, inside=inside, cloth=cloth, chimney=chimney, smoke=smoke)
 
 
 # ---------------------------------------------------------------- the bridge
@@ -331,6 +320,38 @@ def lilies(*places):
     return recipe("object", pads={(x, 0, z): (111, 0) for x, z in places})
 
 
+def wheel():
+    """A mill wheel in the plane of x and y, two blocks thick along z, with eight paddles. Its axle is at 0, 0 and reaches one block out on both sides."""
+    ring, spoke, paddle = {}, {}, {}
+    for x in range(-4, 5):
+        for y in range(-4, 5):
+            far = math.hypot(x, y)
+            for z in (0, 1):
+                if 2.5 <= far < 3.7:
+                    ring[x, y, z] = (5, 5)
+                elif far < 2.5 and not (x and y):
+                    spoke[x, y, z] = UP if x == 0 else LYING_X
+                elif (abs(x), abs(y)) in ((4, 0), (0, 4), (3, 3)):
+                    paddle[x, y, z] = (5, 1)
+    return recipe("object", ring=ring, paddle=paddle, spoke=spoke, axle={(0, 0, z): LYING_Z for z in (-1, 0, 1, 2)})
+
+
+def obelisk(tall):
+    """A standing stone two blocks square on a stepped foot, with a carved band under its pointed head."""
+    foot, shaft, band, head = {}, {}, {}, {}
+    for x in range(-1, 3):
+        for z in range(-1, 3):
+            if x in (-1, 2) or z in (-1, 2):
+                foot[x, 0, z] = (BROOK, EAST if x == -1 else WEST if x == 2 else SOUTH if z == -1 else NORTH)
+            else:
+                foot[x, 0, z] = BRICK
+                for y in range(1, tall + 1):
+                    shaft[x, y, z] = (1, 6)
+                band[x, tall + 1, z] = (98, 3)
+                head[x, tall + 2, z] = (BROOK, SOUTH if z == 0 else NORTH)
+    return recipe("object", foot=foot, shaft=shaft, band=band, head=head)
+
+
 def boat():
     """A sailing boat along z, its bow toward -z: one course in the water and one over it, with iron for cargo.
 
@@ -417,5 +438,5 @@ def wood():
     return recipe("object", log={(x, y, 0): (17, 8) for x in range(4) for y in range(2) if x < 4 - y} | {(x, 0, 1): (17, 8) for x in range(1, 4)})
 
 
-ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3, wheel=True), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
+ALL = {"cottage": cottage(), "cottage-spawn": cottage(6, 4, gate=True), "mill": cottage(4, 3), "wheel": wheel(), "obelisk": obelisk(6), "obelisk-mid": obelisk(4), "obelisk-low": obelisk(2), "bridge": bridge(), "swan": swan(), "stand": stand(), "bush": bush(1.9), "bush-wide": bush(2.3, 1),
        "bush-low": bush(1.6, 2), "bush-round": bush(2, 3), "apple": apple_tree(12, 2), "apple-low": apple_tree(11, 5), "willow": grown("willow", 10, 3), "willow-low": grown("willow", 8, 1), "hoard": hoard(), "dragonfly": dragonfly(), "garden": garden(), "jetty": jetty(), "boat": boat(), "weir": weir(), "lamp": lamp(), "bench": bench(), "wood": wood()}

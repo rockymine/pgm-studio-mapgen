@@ -23,6 +23,7 @@ cut to both banks and the bridge.
 
 - The weir is one recipe: two cheeks, stones, the falling water and the earth that closes the pond beside it.
 - Willows and oaks come from the fifteen tree families; the oaks carry apples.
+- Standing stones of three heights take the place of boulders. They are two blocks square on a stepped foot.
 - A dragonfly with a body in the team's colour hangs over each monument in place of the block of wool.
 - Frog, flower and leaf are drawn along the diagonal from round bodies, so they face both banks at once.
 - The apples are heads on the outer leaves.
@@ -34,6 +35,7 @@ cut to both banks and the bridge.
 - Swans stood in the way kept free before the door.
 - The observers stood 50 blocks off the middle line, beside one bank.
 - The water of the weir hung one block off the edge. It now runs over a stone sill and falls from it.
+- The mill wheel belonged to the house, and a house loses its blocks in water. It is an object of its own now, over a pit in the bed.
 - The boat lay level with the water, and the houses had no floor.
 - The garden lay half in the slope behind the pond.
 
