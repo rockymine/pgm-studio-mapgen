@@ -20,7 +20,7 @@ Example: a border one block wide round an inlay.
  "outline": {"type": "rectangle", "min_x": 1, "min_z": 1, "max_x": 7, "max_z": 5}}
 ```
 
-**Frame the walls on all sides alike.** Draw a foot one block out in a darker stone, posts at the corners, a beam where the wall meets the ground and a cornice of stairs upside down. Like parts, treated alike, read as one builder's work.
+**Frame the walls on all sides alike.** Draw a foot one block out in a darker stone, posts at the corners, a beam where the wall meets the ground and a cornice of stairs upside down. A player sees the same foot, posts and cornice on every side.
 
 **Set windows back.** Use panes one block behind the face, not blocks of glass.
 
@@ -34,11 +34,11 @@ Example: a roof slope with one patch of full brick blocks among brick stairs.
   {"name": "upper", "blocks": [[0, 1, 2, 45, 0], [1, 1, 2, 45, 0], [2, 1, 2, 45, 0], [3, 1, 2, 45, 0], [0, 2, 2, 108, 2], [1, 2, 2, 108, 2], [2, 2, 2, 45, 0], [3, 2, 2, 45, 0]]}]}
 ```
 
-**Give a chimney smoke**, a drifting plume of pale blocks such as cobweb and light wool, not a straight column. A torch hangs on a block that can hold it, never on glass.
+A chimney can smoke. An example is a plume of cobweb that drifts to one side, not a straight column. A torch hangs on a block that can hold it, never on glass.
 
 **Keep logs as posts and beams.** A log is never a wall. Posts stand upright, beams lie with sawn ends out, and no birch log belongs in a building. The gable is a different block from the overhang.
 
-**Keep snow and ice out of walls, gables, roofs and rooms.** The rule `house of snow or ice` complains about them in a studio house.
+**Snow and ice are no wall and lie in no room.** Snow on the roof of a house drawn from blocks is a full snow block (80), because a slab carries no snow layer. On a studio house, the rule `house of snow or ice` judges the materials of wall, gable and roof; the example `snow` lays snow on its roof without that complaint.
 
 ## Check and adjust
 

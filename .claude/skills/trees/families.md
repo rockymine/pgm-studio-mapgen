@@ -61,6 +61,16 @@ near_wood(t)                                    # no leaf far from wood
 recipes["my-oak"] = t.recipe()
 ```
 
+**Build the branches in steps.**
+
+1. Keep the logs of a small tree few.
+2. Give a large tree two levels of branches. Branches keep a distance from each other and point in many directions.
+3. Let branches touch by faces near the trunk, by edges further out and by corners at the tip. A spruce does not take this step.
+4. Use a slab or a stair only where a branch steps up or down.
+5. Add a fence or a fence gate as a short side twig, one block back from the tip.
+6. Make the foot differ in height on each side.
+7. Keep every leaf near wood.
+
 ## Check and adjust
 
 Draw a tree with `POST /preview` before a map holds it, and use `POST /map/{slug}/sketch/pieces` to store it.

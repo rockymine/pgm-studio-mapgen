@@ -23,7 +23,7 @@ A paint names parts and heights, not storeys: `parts: ["wall"]` is every wall, a
 
 **Make a street from one form in several paints.** Several houses name one `recipe` and a `paint` each. A paint rule of the map can also name a house and lies over its paint, as for a yard round it (`painting`, "Paint a house").
 
-**Vary proportions** across a map: long and narrow, deep, and near square. A ridge follows the longer side, and a square house runs along x. The 9 by 7 that the report offers as a seat is a probe, not a size to build.
+**Vary proportions** across a map: long and narrow, deep, and near square. A ridge follows the longer side, and a square house runs along x.
 
 **Join two wings into an L or a T.** Two rectangles that share a whole side make a hall with a side wing. Wing corners are inclusive, and a wing is at most 192 blocks. A gap between the wings draws no complaint, so check that they touch.
 

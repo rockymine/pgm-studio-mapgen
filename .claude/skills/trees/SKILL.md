@@ -26,7 +26,7 @@ A tree is a piece with the parts `foot`, `trunk` and `crown`. A piece of kind `t
 
 **Choose the species for the climate**, such as pine and spruce in a cold one.
 
-**Mix sources with care.** Hand-built trees and families stand on one map. A grown studio tree beside them looks different. A plant of your own, such as bamboo, may stand with any of them.
+**Mix only sources that match.** Hand-built trees and families stand on one map. A grown studio tree has a plainer crown and trunk than a hand-built one beside it. A plant of your own, such as bamboo, may stand with any of them.
 
 **Build your own tree where the library does not fit.** Library trees are made for natural ground, cannot be potted and are limited in size.
 

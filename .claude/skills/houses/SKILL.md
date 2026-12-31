@@ -16,11 +16,11 @@ A house is a building that a player recognises as a home, a hall or a workshop. 
 | `form.md` | place a studio house, choose form and paint, join wings |
 | `own.md` | draw a house from blocks: floor, foot, posts, eave, ridge, windows, chimney |
 
-**Give each house a reason and a kind**, such as a mill by water or a store by a quay. A few houses with a reason read better than many.
+**Give each house a reason and a kind**, such as a mill by water or a store by a quay. A player can tell what each of a few such houses is for.
 
-**Vary shape and direction, not style.** A row of one form, with one house a storey taller, reads as one street. A hall with a side wing differs from a single hall.
+**Vary shape and direction, not style.** A row of one form, with one house a storey taller, is seen as one street. A hall with a side wing differs from a single hall.
 
-**Keep every house of a map in one theme.** One house of another theme stands out at once. A map with its own theme builds its own houses, and states a form and a paint of that theme for the spawn and wool buildings in `roomStyles`.
+**Keep every house of a map in one theme.** A player notices one house of another theme first. A map with its own theme builds its own houses, and states a form and a paint of that theme for the spawn and wool buildings in `roomStyles`.
 
 **Join houses with paths.** A village reads by proximity and alignment.
 
