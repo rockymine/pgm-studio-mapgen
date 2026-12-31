@@ -50,7 +50,7 @@ After each stage, judge the map with `map-review`. After the pieces stand, go ba
 | Group | Skills |
 |---|---|
 | work | `pgm-map`, `map-faults`, `map-review`, `authoring-run` |
-| idea | `map-idea`, `composed-maps` |
+| idea | `map-idea` |
 | play | `game-modes`, `spawns-and-rooms`, `goals`, `walls-and-crossings`, `shops` |
 | building blocks | `building-blocks` |
 | land | `ground`, `painting`, `paths`, `water`, `ground-cover`, `caves` |
