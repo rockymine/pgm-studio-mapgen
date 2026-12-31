@@ -204,19 +204,21 @@ INNER = {"chalet": (3, 3), "chalet-long": (3, 5), "chalet-low": (2, 3), "shop": 
 CHECKS = lambda one, two: {"kind": "checker", "size": 1, "even": one, "odd": two}
 
 
-def floor(name, material, x0, z0, x1, z1):
-    """The ground of a box, both corners included."""
+def floor(name, material, x0, z0, x1, z1, under=False):
+    """The ground of a box, both corners included; with `under` also beneath what stands there, so no snow or grass shows under a table."""
     return {"id": f"floor-{name}", "material": material, "outline": {"type": "rectangle", "min_x": x0, "min_z": z0, "max_x": x1 + 1, "max_z": z1 + 1},
-            "masks": [{"kind": "blocks", "of": "ground"}, {"kind": "blocks", "blocks": ["air", "ladder"], "side": "above"}]}
+            "masks": [{"kind": "blocks", "of": "ground"}] + ([] if under else [{"kind": "blocks", "blocks": ["air", "ladder"], "side": "above"}])}
 
 
 FLOORS = []
 for name, style, x, z, turn, *_ in SEATS:
     if style in INNER:
         a, b = INNER[style][::-1] if turn in (90, 270) else INNER[style]
-        FLOORS += [floor(f"{name}-border", solid(5, 5), x - a - 1, z - b - 1, x + a + 1, z + b + 1), floor(name, solid(5, 1), x - a + 1, z - b + 1, x + a - 1, z + b - 1)]
-FLOORS += [floor("church-border", solid(98), 26, 61, 42, 69), floor("church", CHECKS(solid(1, 6), solid(98)), 27, 63, 40, 67),
-           floor("hotel-border", solid(5, 5), -9, 100, 9, 113), floor("hotel", CHECKS(solid(1, 6), solid(1, 4)), -7, 104, 7, 111)]
+        FLOORS += [floor(f"{name}-border", solid(5, 5), x - a - 1, z - b - 1, x + a + 1, z + b + 1), floor(f"{name}-edge", solid(5, 5), x - a, z - b, x + a, z + b, True),
+                   floor(name, solid(5, 1), x - a + 1, z - b + 1, x + a - 1, z + b - 1, True)]
+FLOORS += [floor("church-border", solid(98), 26, 61, 42, 69), floor("church", CHECKS(solid(1, 6), solid(98)), 27, 63, 40, 67, True),
+           floor("hotel-border", solid(5, 5), -9, 100, 9, 113), floor("hotel", CHECKS(solid(1, 6), solid(1, 4)), -7, 104, 7, 111, True)]
+NO_TREAD = {"kind": "blocks", "blocks": ["air"], "side": "above", "not": True}                   # ice lies in the walls and the roof, never where a foot falls
 ICE_ONLY = {"kind": "height", "from": ICE - 1, "to": ICE}
 paint = [
     {"id": "meadow", "material": GRASS, "masks": [FLAT, NOISE(13, .52)]},                   # grass where the snow has melted
@@ -234,8 +236,10 @@ paint = [
     road("upper-lane", 1.6, (12, 65), (12, 73), (9, 82), (2, 90), (-4, 91)), road("lift-way", 1.8, (-4, 28), (-9, 30), (-15, 30), (-20, 29), (-21, 31)),
     road("cliff-road", 1.6, (-19, 31), (-37, 31), (-39, 36), (-38, 45), (-34, 50), (-27, 57)), road("stair-road", 1.2, (2, 55), (-3, 56), (-9, 63), (-14, 69), (-20, 73), (-25, 75), (-26, 79)),
     road("plateau-way", 1.6, (-27, 57), (-33, 64), (-33, 72), (-25, 76)), road("lodge-road", 1.8, (-1, 98), (-3, 99), (-14, 95), (-24, 91), (-33, 91), (-33, 94)),
-    {"id": "cave-ice", "material": cell(17, 3, PACKED, PACKED, BLUE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "around", "within": 1}, {"kind": "height", "from": 11, "to": 23}]},
-    {"id": "hall-ice", "material": cell(18, 3, PACKED, BLUE, PACKED), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-hall", "side": "around", "within": 1}, {"kind": "height", "from": 11, "to": 23}]},
+    {"id": "cave-ice", "material": cell(17, 3, PACKED, PACKED, BLUE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "around", "within": 1}, NO_TREAD, {"kind": "height", "from": 11, "to": 23}]},
+    {"id": "hall-ice", "material": cell(18, 3, PACKED, BLUE, PACKED), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-hall", "side": "around", "within": 1}, NO_TREAD, {"kind": "height", "from": 11, "to": 23}]},
+    {"id": "cave-apron", "material": cell(19, 2, GRAVEL, GRAVEL, ANDESITE), "outline": {"type": "rectangle", "min_x": -36, "min_z": 40, "max_x": 4, "max_z": 62},
+     "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "around", "within": 2}, {"kind": "blocks", "blocks": ["air"], "side": "above"}, {"kind": "blocks", "of": "ground"}, {"kind": "height", "from": 12, "to": 17}]},     # the way out runs on without a seam
     {"id": "cave-floor", "material": cell(19, 2, GRAVEL, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-cave", "side": "above"}]},
     {"id": "hall-floor", "material": cell(19, 2, GRAVEL, GRAVEL, ANDESITE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "ice-hall", "side": "above"}]},
     {"id": "icicles", "material": PACKED, "masks": [AIR, ICICLE, {"kind": "blocks", "of": "ground", "side": "above"}, {"kind": "blocks", "of": "ground", "side": "below", "within": 4, "not": True}, SHARE(.09)]},
@@ -320,7 +324,7 @@ intent = {
     "spawns": [{"id": "spawn-red", "team": "red", "x": .5, "z": 108.5, "turn": 180, "protection": [{"points": [[-12, 94], [13, 94], [13, 115], [-12, 115]]}],
                 "house": {"wings": [{"corners": [[-12, 100], [12, 113]]}], "style": None}, "doors": [{"edge": "north"}], "iron": [{"minX": 6, "minZ": 94, "renew": True}]}],
     "destroyables": [{"owner": "red", "name": f"{name} Monument", "recipe": "shrine", "materials": "obsidian", "x": x, "z": z, "height": {"over": 2}} for name, (x, z, y) in GOALS.items()],
-    "observer": {"x": 76, "z": 0, "height": {"at": 44}, "turn": 90, "signHolders": [{"x": 76, "z": -3, "turn": 0, "height": {"at": 45}}, {"x": 76, "z": 3, "turn": 180, "height": {"at": 45}}]},
+    "observer": {"x": 76, "z": 0, "height": {"at": 44}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": 72, "z": -2, "turn": 90}, {"x": 72, "z": 3, "turn": 90}]},
     "meta": {"name": "Last Chair"},
     "gamemodes": ["dtm"],
 }

@@ -6,6 +6,7 @@ import math
 
 SNOW, WHITE_SLAB, LAYER, ICE = (80, 0), (44, 7), 78, (174, 0)
 SPRUCE, DARK, LOG, LYING_X, LYING_Z = (5, 1), (5, 5), (17, 1), (17, 5), (17, 9)
+CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"    # the heads of the authors
 STONE, COBBLE, WALL, FENCE, RAIL = (98, 0), (4, 0), (139, 0), (188, 0), (191, 0)
 OCHRE, CREAM, TRIM, COPPER, COPPER_LIGHT = (24, 2), (159, 0), (155, 0), (168, 2), (168, 1)
 GLASS, BARS, CLOTH, IRON, TORCH = (160, 4), (101, 0), (35, 0), (42, 0), 50
@@ -545,8 +546,11 @@ def refuge():
     hut |= {(-2, 1, 3): RAIL, (-2, 2, 3): (TORCH, 5)}
     top = max(y for x, y, z in {**rock, **snow} if (x, z) == (6, -3))
     cross |= {(6, top + k, -3): LOG for k in range(1, 6)} | {(5, top + 4, -3): LYING_X, (7, top + 4, -3): LYING_X}
-    rock, snow, hut, roof, cross = ({(x + 4, y, z): block for (x, y, z), block in part.items()} for part in (rock, snow, hut, roof, cross))
-    return recipe("object", rock=rock, snow=snow, hut=hut, roof=roof, cross=cross)
+    rock, snow, hut, roof, cross = ({(x + 2, y, z): block for (x, y, z), block in part.items()} for part in (rock, snow, hut, roof, cross))
+    heads = [(-5, 2, -2), (-5, 2, 3)]                                                       # over the map's name, beside the head over the authors
+    built = recipe("object", rock=rock, snow=snow, hut=hut, roof=roof, cross=cross, heads={at: (144, 1) for at in heads})
+    next(part for part in built["parts"] if part["name"] == "heads")["contents"] = [{"at": list(at), "head": STUDIO, "turn": 90} for at in heads]
+    return built
 
 
 LIFT = [(22, 20), (29, 20), (41, 36), (69, 40), (78, 38), (84, 38)]                                             # z and y of the ropes over the map's own floor

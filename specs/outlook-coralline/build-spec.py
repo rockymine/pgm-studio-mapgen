@@ -314,7 +314,7 @@ intent = {
                 "house": {"wings": [{"corners": [[35, 77], [49, 90]]}], "style": None, "monuments": [[2, 9]]}}],
     "wools": [{"id": "wool-red-red", "owner": "red", "color": "red", "protection": [box(-38, 104, -22, 122)], "spawn": {"x": -30, "z": 115}, "doors": [{"edge": "north"}],
                "house": {"wings": [{"corners": [[-37, 107], [-24, 120]]}], "style": None, "chests": [[1, 12], [12, 12]]}}],
-    "chests": [{"x": -35, "z": 88, "turn": 0}, {"x": -25, "z": 88, "turn": 0}],
+    "chests": [{"x": -35, "z": 89, "turn": 0}, {"x": -25, "z": 89, "turn": 0}],
     "walls": [{"points": [[-38, 91], [-22, 91]]}],
     "build": {"maxHeight": 36, "areas": [box(-36, -16, 36, 16), box(-22, 72, 24, 97)]},
     "observer": {"x": 0, "z": 0, "height": {"at": 65}, "turn": 180, "signHolders": [{"x": 0, "z": -3, "height": {"at": 65}, "turn": 0}, {"x": 0, "z": 3, "height": {"at": 65}, "turn": 180}]},

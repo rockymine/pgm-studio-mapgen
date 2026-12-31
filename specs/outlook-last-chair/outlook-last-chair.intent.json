@@ -108,22 +108,17 @@
    "at": 44
   },
   "turn": 90,
+  "head": "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec",
   "signHolders": [
    {
-    "x": 76,
-    "z": -3,
-    "turn": 0,
-    "height": {
-     "at": 45
-    }
+    "x": 72,
+    "z": -2,
+    "turn": 90
    },
    {
-    "x": 76,
+    "x": 72,
     "z": 3,
-    "turn": 180,
-    "height": {
-     "at": 45
-    }
+    "turn": 90
    }
   ]
  },

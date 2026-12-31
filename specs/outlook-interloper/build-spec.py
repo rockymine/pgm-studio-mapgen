@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Interloper: a core and a monument a side on two long asteroids, with loose rocks to cross on and a belt of rocks and planets all round.
 
-The board is its own half turn about 0, 0. Everything is written for the red team, whose rock lies at z > 0. The rock is a long lens that climbs
+The map is its own half turn about 0, 0. Everything is written for the red team, whose rock lies at z > 0. The rock is a long lens that climbs
 from its west end to its east end, and what hangs under it is the studio's underside.
 """
 import json
@@ -27,8 +27,9 @@ def on_rock(u, v):
     return round(MIDDLE[0] + u * math.cos(LEAN) - v * math.sin(LEAN)), round(MIDDLE[1] + u * math.sin(LEAN) + v * math.cos(LEAN))
 
 
-MONUMENT, CORE, SPAWN, STATION, POWER, GREENHOUSE, DRILL = on_rock(-38, -4), on_rock(28, -7), (-5, 75), on_rock(54, 1), on_rock(22, 12), on_rock(-25, 11), on_rock(-62, 1)
-CRATERS = ((*MONUMENT, 13, 4), (*on_rock(6, -13), 7, 2.5), (*on_rock(-22, -13), 7, 2.5), (*on_rock(43, -14), 5, 2), (*on_rock(-56, 11), 6, 2.5), (*on_rock(69, 1), 5, 2))
+MONUMENT, CORE, SPAWN, STATION, POWER, GREENHOUSE, DRILL = on_rock(-38, -4), (29, 58), (-5, 75), (54, 76), (22, 76), on_rock(-25, 11), on_rock(-62, 1)
+TOWER, FLOOR = (56, 76), 53                                                             # where the dish stands, and the course of the deck
+CRATERS = ((*MONUMENT, 13, 4), (12, 48, 7, 3), (-19, 45, 7, 3), (46, 60, 6, 2.5), (-10, 92, 5, 2), (-44, 76, 6, 2.5), (68, 66, 4, 1.5), (-70, 47, 4, 1.5), (14, 65, 3.5, 1.2), (-22, 80, 3, 1))
 
 
 def smooth(low, high, value):
@@ -49,7 +50,7 @@ def body(x, z):
     return ground + .8 * math.sin(x / 9 + 1) * math.cos(z / 8)
 
 
-FLATS = [(*at, reach, round(body(*at)) - sunk) for at, reach, sunk in ((MONUMENT, 5, 4), (CORE, 7, 0), (SPAWN, 11, 0), (STATION, 13, 0), (POWER, 8, 0), (GREENHOUSE, 6, 0), (DRILL, 4, 0))]
+FLATS = [(*at, reach, round(body(*at)) - sunk) for at, reach, sunk in ((MONUMENT, 5, 4), (CORE, 7, 0), (SPAWN, 11, 0), (STATION, 13, 0), ((8, 76), 3, 0), ((5, 58), 6, 0), (GREENHOUSE, 6, 0), (DRILL, 4, 0))]
 
 
 def height(x, z):
@@ -130,19 +131,23 @@ def long_rock():
     return out
 
 
-def step(name, at, long, wide, lean, top, seed, climb=0):
-    """A loose rock players cross on. `climb` is what its far end rises by."""
+def step(name, at, long, wide, lean, top, seed, climb=0, craters=()):
+    """A loose rock players cross on. `climb` is what its far end rises by, and a crater is its place, its reach and its depth."""
     points = []
     for x in range(round(at[0] - long) - 4, round(at[0] + long) + 5, 2):
         for z in range(round(at[1] - long) - 4, round(at[1] + long) + 5, 2):
             a, b = x - at[0], z - at[1]
             far = min(1, ((a * math.cos(lean) + b * math.sin(lean)) / long) ** 2 + ((-a * math.sin(lean) + b * math.cos(lean)) / wide) ** 2)
             ahead = max(-1, min(1, (a * math.cos(lean) + b * math.sin(lean)) / long))
-            points.append([x, z, round(5 + abs(climb) + climb * ahead - 4 * far ** 2, 2)])
-    return {"id": name, "type": "polygon", "operation": "add", "floor": top - 4, "theme": "slate", "vertices": outline(at, long, wide, lean, seed, 36), "points": points}
+            dent = 0
+            for c, d, reach, deep in craters:
+                off = math.hypot(x - c, z - d) / reach
+                dent += -deep * max(0, 1 - off ** 2) * 1.2 + deep * .4 * math.exp(-((off - 1.1) / .22) ** 2)
+            points.append([x, z, round(max(2, 7 + abs(climb) + climb * ahead - 4 * far ** 2 + dent), 2)])
+    return {"id": name, "type": "polygon", "operation": "add", "floor": top - 6, "theme": "slate", "vertices": outline(at, long, wide, lean, seed, 36), "points": points}
 
 
-TINT = {"kind": "teamTint", "blockId": 159, "neutral": PINK}
+TINT = {"kind": "teamTint", "blockId": 159, "neutral": solid(159)}
 CABIN = FLATS[2][3]                                                                     # the course the cabin's floor lies in
 
 
@@ -151,16 +156,24 @@ def slab(name, x0, z0, x1, z1, floor, high, material):
 
 
 def ground(name, shapes, **underside):
-    return {"id": name, "name": name.capitalize(), "base_y": 0, "underside": underside, "layout": {"shapes": shapes, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}
+    return {"id": name, "name": name.capitalize(), "base_y": 0, **({"underside": underside} if underside else {}), "layout": {"shapes": shapes, "groups": [{"id": f"{name}-all", "name": "All", "mirrors": True, "shapeIds": [s["id"] for s in shapes]}]}}
 
+
+PITS = {"middle": ((11, -6, 5, 3), (-11, 6, 5, 3)), "near": ((-49, 6, 5, 3),), "far": ((50, 21, 5, 3),)}
 
 sx, sz = SPAWN
-colours = [slab("band-back", sx - 3, sz + 6, sx + 3, sz + 7, CABIN + 5, 1, TINT), slab("band-west", sx - 7, sz - 3, sx - 6, sz + 3, CABIN + 5, 1, TINT), slab("band-east", sx + 6, sz - 3, sx + 7, sz + 3, CABIN + 5, 1, TINT),
-           slab("mat", sx - 2, sz - 11, sx + 2, sz - 7, CABIN, 1, TINT)]
-asteroids = [*long_rock(), step("middle-rock", (0, 0), 25, 10, -.55, 39, 1), step("near-rock", (-48, 7), 17, 8, .7, 34, 4, 3), step("far-rock", (50, 21), 16, 7, 2.3, 40, 6, -3)]
-layout = {"pieces": [{"id": "colours", "name": "Colours", "kind": "object"}], "layers": [
+x0, z0, x1, z1 = made.DECK
+PLATE, SEAM, KERB, INNER = solid(43, 8), solid(1, 6), solid(159, 15), solid(155)
+deck = [slab("deck", x0, z0, x1 + 1, z1 + 1, FLOOR - 1, 2, PLATE), slab("kerb-north", x0, z0, x1 + 1, z0 + 1, FLOOR - 1, 2, KERB), slab("kerb-south", x0, z1, x1 + 1, z1 + 1, FLOOR - 1, 2, KERB),
+        slab("kerb-west", x0, z0, x0 + 1, z1 + 1, FLOOR - 1, 2, KERB), slab("kerb-east", x1, z0, x1 + 1, z1 + 1, FLOOR - 1, 2, KERB),
+        *[slab(f"seam-{x}", x, z0 + 1, x + 1, z1, FLOOR - 1, 2, SEAM) for x in (22, 33, 45, 56, 63)],
+        *[slab(f"floor-{n}", a, b, c + 1, d + 1, FLOOR - 1, 2, SEAM) for n, (a, b, c, d) in enumerate(((17, 72, 27, 80), (38, 72, 52, 80), (52, 71, 60, 81), (60, 73, 66, 79), (28, 74, 37, 78)))],
+        *[slab(f"inlay-{n}", a, b, c + 1, d + 1, FLOOR - 1, 2, INNER) for n, (a, b, c, d) in enumerate(((19, 74, 25, 78), (40, 74, 50, 78), (54, 73, 58, 79), (62, 75, 64, 77), (28, 76, 37, 76)))]]
+deck = [{**shape, "relief_scope": "hold"} for shape in deck]
+asteroids = [*long_rock(), step("middle-rock", (0, 0), 25, 10, -.55, 39, 1, craters=PITS["middle"]), step("near-rock", (-48, 7), 17, 8, .7, 34, 4, 3, PITS["near"]), step("far-rock", (50, 21), 16, 7, 2.3, 40, 6, -3, PITS["far"])]
+layout = {"layers": [
     ground("asteroids", asteroids, edge=4, taper=.9, undulation=1.5, seed=7),
-    {"id": "colours", "name": "Colours", "base_y": 0, "piece": "colours", "layout": {"shapes": colours, "groups": [{"id": "colours-all", "name": "All", "mirrors": True, "shapeIds": [s["id"] for s in colours]}]}},
+    ground("deck", deck),
 ]}
 
 DEEP = cell(12, 7, UMBER, BROWN, UMBER, BROWN, rise=4)
@@ -187,11 +200,13 @@ paint = [
     *[{"id": f"crater-{n}", "material": cell(42, 4, BROWN, UMBER, BROWN), "outline": round_(a, b, reach * .8), "masks": []} for n, (a, b, reach, _) in enumerate(CRATERS)],
     *[{"id": f"track-{n}", "material": cell(43, 2, RUST, DUST, RUST), "outline": line(1.6, *way, seed=3 + n), "masks": [{"kind": "slope", "to": 50}]} for n, way in enumerate((
         ((sx, sz - 10), on_rock(-16, 0), on_rock(-28, -3), MONUMENT, on_rock(-56, -1)), ((sx, sz - 10), on_rock(10, -3), on_rock(18, -6), CORE, on_rock(38, -3), on_rock(45, -7)), (on_rock(18, -6), on_rock(21, 5))))],
-    *[{"id": f"apron-{n}", "material": cell(45, 3, SLATE, ANDESITE, solid(159, 9)), "outline": {"type": "rectangle", "min_x": x - a, "min_z": z - b, "max_x": x + a + 1, "max_z": z + b + 1}, "masks": [GENTLE]} for n, ((x, z), a, b) in enumerate(((STATION, 15, 9), (POWER, 10, 6)))],
+    *[{"id": f"pit-{name}-{n}", "material": cell(46, 3, solid(159, 15), UMBER, solid(159, 15)), "outline": round_(a, b, reach * .75), "masks": []} for name, pits in PITS.items() for n, (a, b, reach, _) in enumerate(pits)],
+    {"id": "ore", "material": solid(15), "outline": {"type": "polygon", "vertices": [[-90, -20], [90, -20], [90, 110], [-90, 110]]}, "masks": [{"kind": "noise", "seed": 21, "scale": 14, "rise": 14, "from": .56}, {"kind": "electric", "seed": 22, "scale": 9, "rise": 9, "from": .86}]},
     *[{"id": f"heart-{name}", "material": solid(7), "outline": {"type": "ellipse", "center_x": at[0], "center_z": at[1], "radius": long, "radius_z": wide, "turn": round(math.degrees(lean), 1)},
        "masks": [{"kind": "depth", "from": low, "to": high}]} for name, at, long, wide, lean, low, high in HEARTS],              # what no TNT takes away
-    {"id": "pad-edge", "material": solid(159, 1), "outline": round_(*SPAWN, 11), "masks": [GENTLE]},
-    {"id": "pad", "material": cell(44, 4, SLATE, ANDESITE), "outline": round_(*SPAWN, 10), "masks": [GENTLE]},
+    *[{"id": f"pad-{n}", "material": stuff, "outline": round_(sx + .5, sz + .5, reach), "masks": [GENTLE]} for n, (stuff, reach) in enumerate(((solid(159, 15), 10.4), (solid(43, 8), 9.4), (solid(1, 6), 7.4), (solid(43, 8), 6.4)))],
+    *[{"id": f"laid-{shape['id']}", "material": shape["material"], "outline": {"type": "rectangle", **{side: shape[side] for side in ("min_x", "min_z", "max_x", "max_z")}},
+       "masks": [{"kind": "blocks", "of": shape["id"]}]} for shape in deck],                                        # no dust and no ore on the deck
 ]
 
 
@@ -206,11 +221,6 @@ def top(at, over=1):
     return {"at": next(flat[3] for flat in FLATS if flat[:2] == at) + over}
 
 
-PANELS = [on_rock(u, v) for u, v in ((16, 21), (31, 20), (36, 12))]
-BOULDERS = [(on_rock(-24, -16), 3, "rust-ball"), (on_rock(-52, -12), 4, "slate-ball"), (on_rock(-12, -19), 3, "slate-ball"), (on_rock(17, -17), 4, "rust-ball"), (on_rock(39, 17), 3, "slate-ball"), (on_rock(-38, 13), 4, "rust-ball"),
-            (on_rock(-70, -5), 3, "slate-ball"), ((12, -6), 3, "rust-ball"), ((-48, 7), 3, "rust-ball"), ((50, 21), 3, "rust-ball")]
-
-
 def stacks(*rows):
     """The stacks of a chest: a name, how many in a stack, how many stacks, and a damage value."""
     return [{"item": item, "count": count, "damage": data} for item, count, times, data in rows for _ in range(times)]
@@ -221,16 +231,26 @@ SPARKS = stacks(("redstone", 64, 6, 0), ("redstone_torch", 64, 4, 0), ("repeater
                 ("sticky_piston", 64, 1, 0), ("piston", 64, 1, 0), ("redstone_block", 64, 2, 0), ("flint_and_steel", 1, 2, 0))
 CASING = stacks(("stonebrick", 64, 8, 0), ("stone_slab", 64, 4, 0), ("cobblestone_wall", 64, 1, 0), ("ladder", 64, 2, 0), ("fence", 64, 1, 0), ("trapdoor", 64, 1, 0), ("dispenser", 64, 2, 0), ("water_bucket", 1, 8, 0))
 # where a chest stands in a building: its place from the building's own, the way it looks, and what is in it
-DEPOTS = {"power": (POWER, ((-4, -2, 90, POWDER), (-4, 0, 90, POWDER), (-4, 2, 90, POWDER), (4, -2, 270, POWDER), (4, 0, 270, SPARKS), (4, 2, 270, CASING))),
-          "station": (STATION, ((12, -2, 270, POWDER), (12, 0, 270, POWDER), (12, 2, 270, POWDER), (10, -2, 180, SPARKS), (10, 2, 0, CASING)))}
-chests = [{"id": f"{name}-chest-{n}", "kind": "chest", "x": at[0] + x, "z": at[1] + z, "turn": turn, "height": top(at), "items": items}
-          for name, (at, places) in DEPOTS.items() for n, (x, z, turn, items) in enumerate(places)]
+DEPOTS = {"power": ((18, 73, 180, POWDER), (26, 73, 180, POWDER), (18, 79, 0, POWDER), (26, 79, 0, POWDER), (20, 79, 0, SPARKS), (24, 79, 0, CASING)),
+          "store": ((65, 74, 270, POWDER), (65, 76, 270, POWDER), (65, 78, 270, POWDER), (62, 74, 180, SPARKS), (62, 78, 0, CASING))}
+chests = [{"id": f"{name}-chest-{n}", "kind": "chest", "x": x, "z": z, "turn": turn, "height": {"at": FLOOR + 1}, "items": items}
+          for name, places in DEPOTS.items() for n, (x, z, turn, items) in enumerate(places)]
+
+
+DRIFTS = {}
+
+
+def drift(name, laid):
+    """Many floating bodies as one piece round the map's middle, so the studio judges them once and not body by body."""
+    low = min(at[1] for _, at, _ in laid)
+    DRIFTS[name] = made.together([(made.ALL[style], (x, y - low, z), turn) for style, (x, y, z), turn in laid])
+    return [recipe(name, 0, 0, height={"at": low})]
 
 
 def belt():
     """The rocks of the belt, each as far from its neighbours, the planets, the rocket and the beam as its size asks. The other half is their half turn."""
     taken = [(at, reach) for _, at, reach in HEAVENS]
-    held = [(STATION[0] + a, FLATS[3][3] + b, STATION[1] + c) for a, b, c in (made.ahead(far) for far in range(0, 80, 8))]
+    held = [(TOWER[0] + a, FLOOR + b, TOWER[1] + c) for a, b, c in (made.ahead(far) for far in range(0, 80, 8))]
     taken += [(at, 12) for at in held]
     names, out = [*made.FAR] * 6 + [*made.NEAR] * 8, []                                      # the large ones first
     missed = 0
@@ -253,41 +273,77 @@ def belt():
         taken += [(one, size) for one in both]
         names.pop(0)
         missed = 0
-        out.append(recipe(f"belt-{len(out)}", at[0], at[2], name, turn=90 * (n % 4), height={"at": at[1]}))
-    return out
+        out.append((name, at, n % 4))
+    return drift("belt", out)
 
 
 HEAVENS = [("giant", (0, 128, 0), 33), ("rocket", (112, 74, 20), 48), ("blue", (-150, 120, 70), 20), ("moon", (-112, 142, 92), 11), ("ember", (90, 150, 130), 14), ("violet", (150, 60, 120), 25)]
 HEAVENS += [(name, (-x, y, -z), reach) for name, (x, y, z), reach in HEAVENS[1:]]
+def scattered():
+    """Clouds of small fragments round the rocks and far below them, clear of the ways across."""
+    out, taken = [], []
+    for n in range(4000):
+        if len(out) == 34:
+            break
+        x, z, y = round(-105 + 210 * made.grain(n, 1, 3)), round(118 * made.grain(n, 2, 3)), round(4 + 74 * made.grain(n, 3, 3) ** 1.6)
+        u, v = along(x, z)
+        over = (u / (LONG + 9)) ** 2 + (v / (WIDE + 11)) ** 2 < 1
+        if over and y > 8 or abs(x) < 80 and z < 48 and y > 14 or z < 12 or -4 < x < 48 and z > 78 and 40 < y < 78 or any(math.dist((x, y, z), other) < 24 for other in taken):
+            continue
+        taken.append((x, y, z))
+        out.append((f"bits-{n % 6}", (x, y, z), n % 4))
+    return drift("fragments", out)
+
+
+UNDER = {(x, z): FLOOR - 2 - round(height(x + .5, z + .5)) for x, z in made.LEGS}
+BUILT = {"base": made.base(UNDER)}
+
+
+def lying(name, x, z, style=None, sunk=0, **rest):
+    """A piece on the ground at a place, its lowest course over the ground there."""
+    return recipe(name, x, z, style, height={"at": round(height(x + .5, z + .5)) + 1 - sunk}, **rest)
+
+
 props = [
-    recipe("landing", 0, 0, height={"at": 147}, mirrors=False),                         # where those who watch stand
-    recipe("lander", *SPAWN, room="spawn-red", height={"at": CABIN + 1}), recipe("greenhouse", *GREENHOUSE, turn=90, height=top(GREENHOUSE)), recipe("drill", *DRILL, height=top(DRILL)), recipe("station", *STATION, height=top(STATION, 0)),
-    recipe("beam", *STATION, height=top(STATION, 0)), recipe("satellite", *STATION, height=top(STATION, 0)), recipe("power", *POWER, height=top(POWER, 0)),
-    *[recipe(f"panels-{n}", x, z, "panels") for n, (x, z) in enumerate(PANELS)], recipe("rover", 8, 65, turn=0), recipe("crates-a", *on_rock(-22, -3), "crates"), recipe("crates-b", -34, 65, "crates", turn=90),
-    *[{"id": f"ball-{n}", "kind": "boulder", "recipe": style, "x": x, "z": z, "turn": 90 * (n % 4)} for n, ((x, z), _, style) in enumerate(BOULDERS)],
-    *[recipe(name, at[0], at[2], height={"at": at[1]}) for name, at, _ in HEAVENS[:6]], *chests, *belt(),
+    {"id": "landing", "kind": "object", "recipe": "landing", "for": "observer"},                         # where those who watch stand
+    recipe("lander", *SPAWN, **{"for": "spawn-red"}, height={"at": CABIN}), recipe("greenhouse", *GREENHOUSE, turn=90, height=top(GREENHOUSE, 0)), recipe("drill", *DRILL, height=top(DRILL)),
+    recipe("base", *made.BASE, height={"at": FLOOR}), recipe("beam", *TOWER, height={"at": FLOOR}), recipe("satellite", *TOWER, height={"at": FLOOR}),
+    recipe("way-up", 13, 76, "flight", height={"at": FLOOR}), recipe("way-north", 45, 67, "steps", turn=90, height={"at": FLOOR}), recipe("cradle", *CORE, height={"at": next(f[3] for f in FLATS if f[:2] == CORE) + 1}),
+    lying("rover", 5, 60, turn=180), lying("crates-a", -35, 85, "crates", turn=90), lying("crates-b", 46, 46, "crates", turn=90),
+    lying("meteorite", 12, 48), lying("shards-a", -19, 45, "shards"), lying("probe", 46, 60), lying("shards-b", -44, 76, "shards", turn=90),
+    {"id": "marker", "kind": "object", "recipe": "comet", "for": "goal marker", "paint": "team"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"},
+    *[recipe(name, at[0], at[2], height={"at": at[1]}) for name, at, _ in HEAVENS[:6]], *chests, *scattered(), *belt(),
 ]
-BALLS = {name: {"kind": "boulder", "form": "round", "size": size, "width": .7, "height": .8, "rough": {"share": 0}, "rock": rock}
-         for name, size, rock in (("rust-ball", 3, cell(51, 3, BROWN, RUST, BROWN)), ("slate-ball", 4, cell(52, 3, ANDESITE, SLATE, STONE)))}
-placement = [{"id": "piece off drawn object", "for": [thing["id"] for thing in props if thing["kind"] is None or thing["kind"] == "chest"], "masks": []},
-             {"id": "piece off object", "for": ["landing", "beam", "satellite", *(chest["id"] for chest in chests)], "masks": []},
-             {"id": "piece off chest", "for": list(DEPOTS), "masks": []}]
-sz0, sz1 = sz - 8, sz + 8
-HOME = [[sx - 8, sz0], [sx + 8, sz0], [sx + 8, sz1], [sx - 8, sz1]]
+RECIPES = {**{name: how for name, how in made.ALL.items() if name not in {**made.FAR, **made.NEAR} and not name.startswith("bits-")}, **BUILT, **DRIFTS}
+TINTED = [piece["id"] for piece in props if piece.get("recipe") and "for" not in piece or piece["id"] == "lander"]
+TINTED = [name for name in TINTED if any(part["name"] == "team" for part in RECIPES[next(piece["recipe"] for piece in props if piece["id"] == name)]["parts"])]      # what has blocks in its team's colour
+SOLID = [piece["id"] for piece in props if piece["id"] not in ("marker", "pad")]
+placement = [{"id": rule, "for": ["cradle"], "masks": []} for rule in ("piece off goal", "piece off goal marker")] + [{"id": rule, "for": SOLID, "masks": []} for rule in ("piece off drawn object", "piece off object", "piece off chest", "piece keeps clear", "piece off kept clear")]
+HOME = [[sx - 6, sz - 6], [sx + 7, sz - 6], [sx + 7, sz + 7], [sx - 6, sz + 7]]
+GUARD = [{"name": "projectile_protection", "level": 1}]
+QUICK, WORN = [{"name": "efficiency", "level": 1}], {"unbreakable": True, "enchantments": GUARD}
+KIT = {"id": "spawn-kit", "clear": True, "items": [
+    {"slot": 0, "material": "iron sword", "unbreakable": True}, {"slot": 1, "material": "bow", "unbreakable": True, "enchantments": [{"name": "infinity", "level": 1}]},
+    {"slot": 2, "material": "diamond pickaxe", "unbreakable": True, "enchantments": QUICK}, {"slot": 3, "material": "iron axe", "unbreakable": True, "enchantments": QUICK},
+    {"slot": 4, "material": "wood", "amount": 64}, {"slot": 5, "material": "stained clay", "amount": 32, "teamColor": True}, {"slot": 7, "material": "water bucket"}, {"slot": 8, "material": "golden apple"},
+    {"slot": 28, "material": "arrow"}, {"slot": 29, "material": "shears", "unbreakable": True}, {"slot": 30, "material": "iron spade", "unbreakable": True}],
+    "helmet": {"material": "leather helmet", "teamColor": True, **WORN}, "chestplate": {"material": "leather chestplate", "teamColor": True, **WORN}, "leggings": {"material": "chainmail leggings", **WORN},
+    "boots": {"material": "leather boots", "teamColor": True, **WORN}, "effects": [{"type": "damage resistance", "duration": "5s", "amplifier": 100}, {"type": "night vision"}]}
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
-    "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}], "maxPlayers": 16,
-    "spawns": [{"id": "spawn-red", "team": "red", "point": {"x": sx, "y": CABIN + 1, "z": sz}, "yaw": 180, "doors": [{"edge": "north"}],
+    "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}], "maxPlayers": 16,
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "doors": [{"edge": "north"}],
                 "protection": [{"points": HOME}], "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 5, sz + 5]]}], "style": None}}],
-    "cores": [{"owner": "red", "name": "Core", "anchor": {"x": CORE[0], "z": CORE[1]}, "lava": 3, "lavaHeight": 3, "height": {"over": 6}}],
-    "destroyables": [{"owner": "red", "name": "Monument", "style": "pillar-3", "size": {"width": 5, "height": 9, "depth": 5}, "materials": "emerald block", "anchor": {"x": MONUMENT[0], "z": MONUMENT[1]}, "height": {"over": 4}}],
+    "cores": [{"owner": "red", "name": "Core", "x": CORE[0], "z": CORE[1], "recipe": "reactor", "height": {"over": 6}}],
+    "destroyables": [{"owner": "red", "name": "Monument", "recipe": "crystal", "materials": "emerald block", "x": MONUMENT[0], "z": MONUMENT[1], "height": {"over": 4}}],
     "build": {"maxHeight": 72, "areas": [{"points": [[-90, -116], [90, -116], [90, 116], [-90, 116]]}],          # over the rocks too: PGM reads ground with nothing at y 0 as void
               "holes": [{"points": HOME}]},
-    "observer": {"point": {"x": 0, "y": 147, "z": 0}, "yaw": 180, "signHolders": [{"point": {"x": 0, "y": 148, "z": -3}, "facing": "south"}, {"point": {"x": 0, "y": 148, "z": 3}, "facing": "north"}]},
+    "observer": {"x": 0, "z": 0, "height": {"at": 147}, "turn": 180, "head": made.CLAUDE, "signHolders": [{"x": 0, "z": -3, "turn": 180}, {"x": 0, "z": 4, "turn": 0}]},
+    "meta": {"name": "Interloper"}, "gamemodes": ["dtcm"],
 }
 refinement = {
-    "themes": THEMES, "mapTheme": "rust", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint,
-    "dressing": {"recipes": {**made.ALL, **BALLS}, "pieces": made.kinds(props, {**made.ALL, **BALLS}), "placement": placement}, "roomStyles": {"spawn": None}, "authors": ["Opus 5.6"], "created": "2026-12-27",
+    "themes": THEMES, "mapTheme": "rust", "biome": {"kind": "solid", "id": 1}, "modifiers": [], "paint": paint + [{"id": f"team-{name}", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "of": name, "parts": ["team"]}]} for name in TINTED],
+    "dressing": {"recipes": RECIPES, "paints": {"team": [{"id": "team colour", "material": {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, RECIPES), "placement": placement}, "roomStyles": {"spawn": None}, "authors": ["Opus 5.6"], "created": "2026-12-27",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
     with open(os.path.join(HERE, f"{SLUG}.{name}.json"), "w") as out:
