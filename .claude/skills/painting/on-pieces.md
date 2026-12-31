@@ -18,6 +18,16 @@
 
 **Write a path above the rules on houses**, since a rule on a house is laid after the houses, and so is every rule below it. It states no `slope` or `depth`.
 
+**Give a roof a new texture with a rule, not a new house.** Stairs and slabs stay stairs and slabs, and a block without a stair of its own leaves the stair as it was. The verge is its own part. A house drawn from blocks names its own part for the roof.
+
+Example: two related stones on every studio roof.
+
+```json paint
+{"id": "roof-patches", "material": {"kind": "cell", "seed": 4, "cellSize": 2, "rise": 1,
+  "palette": [{"kind": "solid", "id": 98}, {"kind": "solid", "id": 4}]},
+ "masks": [{"kind": "blocks", "of": "house", "parts": ["roof"]}]}
+```
+
 **A block of a house keeps its kind.** Stairs and slabs are cut from the material, a pane takes only a pane, a fence a fence and a door a door, and a log lies as the one it replaces.
 
 **Colour a part of an object by team** by giving those blocks a part of their own, naming it in `parts`, and giving the rule a `teamTint` material.

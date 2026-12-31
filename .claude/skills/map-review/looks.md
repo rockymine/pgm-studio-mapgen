@@ -10,6 +10,16 @@
 
 ## Usage
 
+**Start with the views that the studio suggests.** `GET /map/{slug}/views` lists each with its `query`, and `POST /render/debug/mosaic` draws up to 12 of them as one sheet. Spawns and goals are among them; the observer, rooms inside, ways and objects are not.
+
+Example: the body for a sheet of two views.
+
+```text
+{"format": "png", "tiles": [
+  {"map": "<slug>", "picture": "eye", "query": "look=0,0&from=63,0&y=36.4", "caption": "the whole map"},
+  {"map": "<slug>", "picture": "eye", "query": "look=-1,29&from=-1,12&y=12.62&pitch=-6.2", "caption": "red spawn"}]}
+```
+
 **Take these looks.** Each call starts with `GET /map/{slug}/render/eye`.
 
 1. **Each team's spawn**, looking where `turn` looks: `?from=x,z&yaw=<turn>`.

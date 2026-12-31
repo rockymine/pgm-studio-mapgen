@@ -23,11 +23,9 @@ description: >-
 
 ## Usage
 
-**Act on each look.**
+**Act on each look.** Change this step, or, where an earlier step caused the fault or the result is worse, send `{}` as JSON to `POST /map/{slug}/changes/{number}/restore` and undo the same edit in `build-spec.py`, because the next drive stores it again.
 
-- If the fault is in this step, change this step and look again.
-- If an earlier step caused the fault, or the result is worse than before, send `{}` as JSON to `POST /map/{slug}/changes/{number}/restore`.
-- After a restore, undo the same edit in `build-spec.py`, because the next drive stores the spec again.
+**Ask the map instead of writing a script.** The studio keeps every step of the build. `GET /map/{slug}/record` with `piece`, `stage`, `did`, `box` or `masks`, written as in a paint rule, says which piece did what and where a mask holds. `GET /map/{slug}/measure` with `piece`, `against` and `measure` measures between pieces, and `GET /map/{slug}/column?at=x,z` names the piece that laid a block. `map-faults` lists the words.
 
 **Build the map.** Take the kinds of step in this order, each with its look.
 
@@ -60,7 +58,7 @@ After each stage, judge the map with `map-review`. After the pieces stand, go ba
 
 ## Check and adjust
 
-After each drive, state three numbers from the report before you look at a picture: ground walked, climbing 1 block and climbing 2 or more. State pieces placed and declined, and the greatest height difference per route. Then reply on each note, naming what changed and which number moved.
+After each drive, state from the report before a picture: ground walked, climbing 1 block and 2 or more, pieces placed and declined, and the greatest height difference per route. Then reply on each note with what changed and which number moved.
 
 **Answer every open note, and every complaint about a piece.** Mend it, lift the rule for that one piece with a placement line, or name it with its reason in the report. A line that lifts a rule states why the rule is wrong at this place, and the piece is looked at by eye. Before the first change, read the open notes. If a note can mean two things, build the likelier reading, show it and name the reading in the reply.
 
@@ -68,4 +66,4 @@ After each drive, state three numbers from the report before you look at a pictu
 
 Open no other map's spec while authoring. Transect what you computed yourself before you build on it.
 
-Filter a `*.layout.json` or report with `jq` or `grep`. The report is kept as `out/reports/<slug>.txt`. Trust `column` where two reads disagree. The API answer outranks `openapi.json`, which outranks a skill, which outranks a committed spec.
+Filter a `*.layout.json` or the report (`out/reports/<slug>.txt`) with `jq` or `grep`. Trust `column` where two reads disagree, then the API over `openapi.json`, a skill and a committed spec.
