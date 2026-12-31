@@ -2,7 +2,7 @@
 
 ## Definition
 
-A recipe defines the form, size and material of an object. A piece places a recipe on the map. A library row is a stored recipe, material, theme, biome or chest loadout that a source can name.
+A recipe defines the form, size and material of an object. A piece places a recipe on the map. A library row is a stored recipe, material, theme, biome, chest loadout or kit that a source can name.
 
 ## Fields
 
@@ -55,7 +55,7 @@ Example: a marker at the start of a path, with the text on a sign.
 
 ### Use a library row
 
-**Use a stored row.** Write `{"library": "name"}` where the refinement states a material, theme, house form, house paint, recipe, biome or chest loadout. The studio copies the row in when the source is applied. A later edit of the row never rebuilds a stored map.
+**Use a stored row.** Write `{"library": "name"}` where the refinement states a material, theme, house form, house paint, recipe, biome, chest loadout or kit. The studio copies the row in when the source is applied. A later edit of the row never rebuilds a stored map.
 
 Fields beside the name are laid over the copy, such as `{"library": "river-boulder", "size": 5}`. A name inside those fields is looked up too. A theme and a paint are lists and are taken whole. To change one rule, copy the list.
 
@@ -66,7 +66,7 @@ A house names two rows. A house piece states `"recipe": {"library": "oak-cottage
 | patterns and themes | `GET /styles`, `GET /themes` |
 | houses | `GET /house-styles` for forms, `GET /house-paints` for paints |
 | trees and boulders | `GET /tree-styles`, `GET /boulder-styles` |
-| biomes and chests | `GET /biome-patterns`, `GET /loadouts` |
+| biomes, chests and kits | `GET /biome-patterns`, `GET /loadouts`, `GET /kits` |
 
 `GET /themes/{id}` and `GET /house-paints/{id}` answer a list of paint rules in `paint`. `GET /house-styles/{id}` answers a form in `style`.
 

@@ -48279,5 +48279,11 @@
  "authors": [
   "Opus 5.6"
  ],
- "created": "2026-12-27"
+ "created": "2026-12-27",
+ "kits": [
+  {
+   "library": "shearing",
+   "id": "spawn-kit"
+  }
+ ]
 }
