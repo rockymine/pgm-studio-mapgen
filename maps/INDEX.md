@@ -21,6 +21,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctf/olive_ford` | `sonnet56-olive-ford` | `specs/sonnet56-olive-ford` |
 | `ctf/rimequay` | `outlook-rimequay` | `specs/outlook-rimequay` |
 | `ctf/tarrow_cleft` | `sonnet55-tarrow-cleft` | `specs/sonnet55-tarrow-cleft` |
+| `ctw/ballast` | `opus56-ballast` | `specs/opus56-ballast` |
 | `ctw/blastworks` | `freeform/lib/boards/blastworks` | `freeform/lib/boards/blastworks` |
 | `ctw/brassmoor_works` | `freeform/lib/boards/brassmoor-works` | `freeform/lib/boards/brassmoor-works` |
 | `ctw/brittlebush_iii` | `freeform/lib/boards/brittlebush-iii` | `freeform/lib/boards/brittlebush-iii` |

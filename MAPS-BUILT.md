@@ -1450,3 +1450,11 @@ describe maps that were never quite like that.
 `opus5-sallowmere` `opus5-sallyport` `opus5-scarp-mask` `opus5-scarrow-delph` `opus5-skelwith`
 `opus5-slakemoss` `opus5-sparholt` `opus5-stavelbridge` `opus5-thornwaite` `opus5-thrushgate`
 `opus5-thwaite-ghyll` `opus5-whitegape` `opus5-widdop`
+
+## Ballast
+
+Its review is `review/opus56-ballast.md`, its report `reports/opus56-ballast.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-ballast` | ctw | Opus 5.6 | two teams, half turned, on two harbours for airships over a layout drawn by hand: one wool in a hangar at the end of an arm, one in a gasholder on a small island, a passengers' terminal as spawn, an airship at its mast over a hole in the field. The monuments are ballast scales. |
