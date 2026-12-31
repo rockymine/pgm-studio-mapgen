@@ -309,7 +309,7 @@ YARDS = [
 ]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((-33, 19), (27, 19), (-24, 44), (12, 34), (-38, 57), (31, 54), (-38, 70), (-39, 89), (57, 54), (70, 43), (15, 76), (40, 80), (-18, 57), (0, 78)))]
 BENEATH = [recipe(f"under-{name}", x0, z0, height={"at": 1}) for name, (x0, _, z0, _) in HOUSES.items()]
-props = [*PLAY, *BENEATH, *YARDS, *LAMPS, recipe("airship", 62, 0, height={"at": 54}, mirrors=False), {"id": "marker", "kind": "object", "recipe": "gear", "for": "goal marker", "paint": "wool"}]
+props = [*PLAY, *BENEATH, *YARDS, *LAMPS, {"id": "airship", "kind": "object", "recipe": "airship", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "gear", "for": "goal marker", "paint": "wool"}]
 CLOSE = [thing["id"] for thing in (*YARDS, *LAMPS, *BENEATH)]
 placement = [{"id": "piece back from house", "for": CLOSE, "masks": []}, {"id": "piece off object", "for": CLOSE, "masks": []}, {"id": "piece back from road", "for": CLOSE, "masks": []},
              *[{"id": rule, "for": ["cast"], "masks": []} for rule in ("piece off door approach", "piece off drawn object")],
@@ -342,7 +342,7 @@ intent = {
     "walls": [{"points": [[-40, MILL_WALL], [-25, MILL_WALL]], "topY": YARD + 3}, {"points": [[POWER_WALL, 42], [POWER_WALL, 57]], "topY": YARD + 3}],
     "chests": [{"x": -37, "z": MILL_WALL - 2, "turn": 0}, {"x": -29, "z": MILL_WALL - 2, "turn": 0},
                               {"x": POWER_WALL - 2, "z": 45, "turn": 270}, {"x": POWER_WALL - 2, "z": 53, "turn": 270}],
-    "observer": {"x": 62, "z": 0, "height": {"at": 55}, "turn": 90, "signHolders": [{"x": 60, "z": -4, "height": {"at": 56}, "turn": 0}, {"x": 60, "z": 4, "height": {"at": 56}, "turn": 180}]},
+    "observer": {"x": 63, "z": 0, "height": {"at": 54}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": 60, "z": -1, "turn": 90}, {"x": 60, "z": 2, "turn": 90}]},
     "meta": {"name": "Slagfall"},
     "gamemodes": ["ctw"],
 }

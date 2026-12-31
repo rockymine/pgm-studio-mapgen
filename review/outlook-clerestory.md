@@ -56,3 +56,9 @@ round floor over the crossing, with a head on a pillar for PGM Studio and one fo
 - Lane 1 is 12 blocks long where 20 to 60 is asked. It was 13 before this round.
 - Four single build-zone blocks are reached only by placing one.
 - A dead patch of 43 blocks lies behind each spawn.
+
+## Mended on 2026-12-31
+
+The author found the observer's pad on top of the floor and of bedrock, and signs that faced away.
+
+The observer's own posts are gone. Both sign holders stand in view of the pad, with the studio's head over the map's name and Claude's over the authors.

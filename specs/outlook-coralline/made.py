@@ -21,6 +21,14 @@ class Recipe(dict):
         super().__init__(kind="blocks", parts=parts)
         self.piece = piece
 
+CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"    # the heads of the authors
+
+
+def with_heads(built, turn, *spots):
+    """A recipe with the studio's head at each spot, over the block that carries the map's name."""
+    built["parts"].append({"name": "heads", "blocks": [[*at, 144, 1] for at in spots], "contents": [{"at": list(at), "head": STUDIO, "turn": turn} for at in spots]})
+    return built
+
 
 def kinds(pieces, recipes):
     """Each piece built of blocks, given the kind of its recipe; a copied tree is a tree."""
@@ -440,7 +448,8 @@ def howdah():
     for x, z, down in ((-2, -4, 3), (2, -4, 2), (-3, 3, 3), (3, 3, 2), (4, 1, 3), (-5, 0, 2)):
         for y in range(6 - down, 6):
             growth[x, y, z] = WEED
-    return recipe("object", floor=floor, frame=frame, growth=growth)
+    floor, frame, growth = ({(x, y, z - 1): block for (x, y, z), block in part.items()} for part in (floor, frame, growth))      # the point lies one block behind the middle
+    return with_heads(recipe("object", floor=floor, frame=frame, growth=growth), 180, (-3, 2, -5), (2, 2, -5))
 
 
 ALL = {
@@ -535,8 +544,10 @@ def turtle(u, v, w):
         return "tile" if (math.sin(u * .95) * math.cos(w * .95 + (round(u / 3.3) % 2) * 1.5)) ** 2 > .12 else "back"
     if -2.2 <= v < -1 and (u / 7.8) ** 2 + (w / 6.4) ** 2 <= 1:
         return "belly"
-    if ((u - 10.5) / 3) ** 2 + ((v + .2) / 2) ** 2 + (w / 2) ** 2 <= 1:
-        return "black" if abs(u - 11.5) < .6 and abs(v - .4) < .6 and abs(w) > 1 else "skin"
+    if abs(w) == 2 and v in (0, 1) and u in (11, 12):                                      # an eye on each side, its pupil ahead
+        return "black" if u == 12 else "eye"
+    if ((u - 10.7) / 3.6) ** 2 + (v / 2.4) ** 2 + (w / 2.5) ** 2 <= 1:
+        return "skin"
     side = abs(w)
     if 4 < side < 15 and abs(u - (5 - (side - 5) * .65)) < 2.3 - (side - 5) * .13 and abs(v + 1.4 - (side - 5) * .16) < .75:
         return "skin"

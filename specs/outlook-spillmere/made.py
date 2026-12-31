@@ -181,7 +181,7 @@ def swan():
     return recipe("object", body=body, neck=neck, face=face)
 
 
-LEAF_AT, FROG_AT = -7.5, -12.5                                                                # how far behind the pad the leaf's middle and the frog's lie
+LEAF_AT, FROG_AT = -5, -12.5                                                                # how far behind the pad the leaf's middle and the frog's lie
 
 
 def ball(at, middle, reach):
@@ -234,11 +234,11 @@ CLAUDE_HEAD = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec"
 STUDIO_HEAD = "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"
 
 
-def stand(r=13.2):
+def stand(r=14):
     """The lily leaf those who watch stand on, drawn along the diagonal: the view goes to the north west, the frog sits behind.
 
     The point is block 0, 0 and the view starts at its low corner. y 0 is the floor."""
-    leaf, rim, root, bloom, sit, post, heads, names, contents = {}, {}, {}, {}, {}, {}, {}, {}, []
+    leaf, rim, root, bloom, sit, heads = {}, {}, {}, {}, {}, {}
     for x in range(-12, 24):
         for z in range(-12, 24):
             dx, dz = x + .5, z + .5
@@ -253,7 +253,7 @@ def stand(r=13.2):
                 block = lotus(right - 9.2, y, ahead + 6)
                 if block:
                     bloom[x, y + 1, z] = block
-            if ahead > 2.4 + .25 * abs(right):                                               # the cut every lily leaf has; the view goes out through it
+            if ahead > 3.5 and abs(right) < (ahead - 3.5) * .5:                                               # the cut every lily leaf has; the view goes out through it
                 continue
             vein = far > 1 and min(abs((way - k * math.tau / 10 + math.pi) % math.tau - math.pi) for k in range(10)) * far < .6
             leaf[x, 0, z] = (159, 5) if vein else (159, 13)
@@ -265,14 +265,8 @@ def stand(r=13.2):
             for z in range(0, 12):
                 if math.hypot(x + .5 - middle, z + .5 - 5) < thick:
                     root[x, -y, z] = (159, 13) if y % 4 else (159, 5)
-    for x, z, turn, data, step, head, text, color in ((-5, 4, 45, 5, (1, 0), STUDIO_HEAD, "PGM Studio", "dark_blue"), (4, -5, 225, 3, (0, 1), CLAUDE_HEAD, "Claude", "gold")):
-        post |= {(x, y, z): UP for y in (1, 2)}
-        heads[x, 3, z] = (144, 1)
-        contents.append(("heads", {"at": [x, 3, z], "head": head, "turn": turn}))
-        sign = (x + step[0], 2, z + step[1])
-        names[sign] = (68, data)
-        contents.append(("names", {"at": list(sign), "lines": [{"text": "", "color": color}, {"text": text, "color": color, "bold": True}]}))
-    return holding(recipe("object", root=root, leaf=leaf, rim=rim, bloom=bloom, sit=sit, post=post, heads=heads, names=names), contents)
+    heads |= {(-5, 2, -1): (144, 1), (-2, 2, -5): (144, 1)}                                  # over the map's name, beside the heads over the authors
+    return holding(recipe("object", root=root, leaf=leaf, rim=rim, bloom=bloom, sit=sit, heads=heads), [("heads", {"at": [-5, 2, -1], "head": STUDIO_HEAD, "turn": 90}), ("heads", {"at": [-2, 2, -5], "head": STUDIO_HEAD, "turn": 180})])
 
 
 def holding(built, contents):

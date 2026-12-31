@@ -87,7 +87,7 @@
     <regions>
         <point id="blue-spawn-point">43.5,18,-60.5</point>
         <point id="red-spawn-point">-43.5,18,60.5</point>
-        <point id="observer-spawn">60,51,44</point>
+        <point id="observer-spawn">-4,59,-4</point>
         <rectangle id="blue-spawn" min="36,-66" max="51,-55"/>
         <rectangle id="red-spawn" min="-51,55" max="-36,66"/>
         <cuboid id="monument-region" min="-59,18,22" max="-56,24,25"/>

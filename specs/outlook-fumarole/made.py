@@ -19,6 +19,14 @@ class Recipe(dict):
         super().__init__(kind="blocks", parts=parts)
         self.piece = piece
 
+CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"    # the heads of the authors
+
+
+def with_heads(built, turn, *spots):
+    """A recipe with the studio's head at each spot, over the block that carries the map's name."""
+    built["parts"].append({"name": "heads", "blocks": [[*at, 144, 1] for at in spots], "contents": [{"at": list(at), "head": STUDIO, "turn": turn} for at in spots]})
+    return built
+
 
 def kinds(pieces, recipes):
     """Each piece built of blocks, given the kind of its recipe; a copied tree is a tree."""
@@ -768,8 +776,7 @@ def lookout():
     for part in cores()["parts"]:
         for x, y, z, *block in part["blocks"]:
             hut[z + 4, y + 1, x - 5] = tuple(block)
-    hut |= {(-5, y, z): STEEL if y == 1 else ORANGE for y in (1, 2) for z in (-3, 3)}
-    return recipe("object", rock=rock, top=top, hut=hut)
+    return with_heads(recipe("object", rock=rock, top=top, hut=hut), 90, (-5, 2, -2), (-5, 2, 3))
 
 
 def ember():

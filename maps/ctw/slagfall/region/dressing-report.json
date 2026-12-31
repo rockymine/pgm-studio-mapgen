@@ -1,0 +1,1 @@
+{"dropped":[{"rule":"DR-SIGN","message":"observer recipe loses 4 blocks to the sign holders, first at (59, -2)","subjects":["observer"],"severity":"complaint","name":"observer block under a sign","group":"pieces","stage":"populate","step":2095}]}

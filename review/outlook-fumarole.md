@@ -48,3 +48,9 @@ Lifted for single pieces, in `placement`: `tree on soil` for the burnt trees on 
 By the 1.8 formula one emerald block takes 4.2 seconds with it, a whole monument about 85 for one player. An iron pickaxe would need 0.95 and about 23.
 
 It was not played on a Minecraft server.
+
+## Mended on 2026-12-31
+
+The author found the observer's pad on top of the floor and of bedrock, and signs that faced away.
+
+The needle of basalt is the observer's own floor, so the pad lies in it, and both holders stand in view. The two posts at its edge are gone.

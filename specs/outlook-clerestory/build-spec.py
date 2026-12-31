@@ -324,7 +324,7 @@ intent = {
                "house": {"wings": [{"corners": [[HALL - 6, HALL - 6], [HALL + 6, HALL + 6]]}], "style": None, "chests": []},
                "doors": [{"edge": "south"}, {"edge": "east"}]}],
     "build": {"maxHeight": CEILING, "areas": [*zone(EDGE, -NEAR, END, NEAR), *zone(18, -8, 31, 8)]},
-    "observer": {"x": 0, "z": 0, "height": {"at": 47}, "turn": 135, "signHolders": [{"x": 0, "z": -6, "turn": 180, "height": {"at": 48}}, {"x": 0, "z": 6, "turn": 0, "height": {"at": 48}}]},
+    "observer": {"x": 0, "z": 0, "height": {"at": 47}, "turn": 135, "head": made.CLAUDE_HEAD, "signHolders": [{"x": -4, "z": -1, "turn": 90}, {"x": -1, "z": -4, "turn": 180}]},
     "gamemodes": ["ctw"], "meta": {"name": "Clerestory"},
     "spawners": [{"id": "apple", "x": 0, "z": 0, "delay": "10s", "drops": [{"material": "golden apple", "amount": 1}]}],   # over the eye of the crossing floor
 }
