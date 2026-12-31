@@ -25,7 +25,7 @@ description: Paint paths and roads between places, and keep them walkable, wande
 ## Surroundings
 
 - Trees and objects keep 3 blocks off a path, and snow and plants stay off it.
-- A path that runs into a house or ends nowhere shows that pieces were placed without a plan.
+- A player sees a path that runs into a house or ends nowhere as a mistake in the plan.
 - A gate or arch over a road keeps each foot 3 blocks off the paving.
 
 ## Check and adjust

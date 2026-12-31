@@ -31,12 +31,18 @@ A theme of its own look starts with a `fill` without masks, because a block that
 
 **Thin the turf on steep ground** with two `surface` rules, each with a `slope` mask and a `depth` of its own.
 
-Example: a surface of grass over dirt.
+Example: a whole theme, with grass over dirt on top and a rim of stone bricks. Every map starts with one.
 
-```json paint
-{"id": "turf", "material": {"kind": "banded", "axis": "depth", "stack": {"ending": "hold", "bands": [
-  {"material": {"kind": "solid", "id": 2}, "thickness": 1}, {"material": {"kind": "solid", "id": 3}, "thickness": 2}]}},
- "masks": [{"kind": "depth", "to": 3}]}
+```text
+{"paint": [
+  {"id": "fill", "material": {"kind": "solid", "id": 1}},
+  {"id": "wall", "material": {"kind": "solid", "id": 1, "data": 5},
+   "masks": [{"kind": "blocks", "blocks": ["air"], "side": "beside"}]},
+  {"id": "surface", "material": {"kind": "banded", "axis": "depth", "stack": {"ending": "hold", "bands": [
+     {"material": {"kind": "solid", "id": 2}, "thickness": 1}, {"material": {"kind": "solid", "id": 3}, "thickness": 2}]}},
+   "masks": [{"kind": "depth", "to": 3}, {"kind": "blocks", "blocks": ["air"], "side": "beside", "within": 1.5, "not": true}]},
+  {"id": "rim", "material": {"kind": "solid", "id": 98},
+   "masks": [{"kind": "depth", "to": 1}, {"kind": "blocks", "blocks": ["air"], "side": "beside", "within": 1.5}]}]}
 ```
 
 **Give two steps that join other ground one theme**, different from what they join.

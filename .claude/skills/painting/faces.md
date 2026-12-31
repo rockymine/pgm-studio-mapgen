@@ -6,7 +6,7 @@
 
 ## Fields
 
-`wallRun` paints stripes round the perimeter, `wallDiagonal` stripes that climb, and `wallFrame` inks edges and fills panels. `checker`, `logChecker` and `laidLog` paint faces too.
+`wallRun` paints stripes round the perimeter, `wallDiagonal` stripes that climb, and `wallFrame` draws a border along the edges and fills the panels. `checker`, `logChecker` and `laidLog` paint faces too.
 
 ## Usage
 
@@ -16,11 +16,11 @@
 
 **Put patches of related blocks on roofs and rock**, such as stone with andesite, not random single blocks.
 
-**Give a floor a pattern with an order**, such as a border, a line and a field, a checker or an inlay, not noise. A checker marks one kind of place, such as the team decks; over every floor it reads as chance.
+**Give a floor a pattern with an order**, such as a border, a line and a field, a checker or an inlay, not noise. A checker marks one kind of place, such as the team decks; over every floor it looks random.
 
 **Put cliff strata in `wall`.** State `follow` 100 and `reach` (1 to 64, 16 by default), so each bed rises and falls with the land, and use the same stack in `fill` and in the steepest slope band. Beds that follow count from the ground, so the first band lies at the mean height and all below is stone; `"ending": "cycle"` repeats beds downwards.
 
-**Break long beds with rules on the faces**: `blocks` `air` `beside`, and a `not` on grass, dirt and coarse dirt. One rule lays the same beds a few courses off in a `cell` of about 14, another one colour in a `noise` of about 11. Patches of two or three blocks read as static.
+**Break long beds with rules on the faces**: `blocks` `air` `beside`, and a `not` on grass, dirt and coarse dirt. One rule lays the same beds a few courses higher or lower in cells about 14 blocks wide. A second lays one colour in a `noise` of about 11 blocks. A player then sees beds that break off and shift, while patches of two or three blocks look random.
 
 **Treat a jump in hue as a boundary**: red sand beside sand is two areas, not one noise field. On flat ground the edge is ragged or blended, with no strip of a third material. Rock shows through grass, sand or snow only on steep ground; a shore is sand, then stone where it steepens.
 

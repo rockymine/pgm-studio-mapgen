@@ -29,7 +29,7 @@ Example: a way to a mill with two bends.
 
 **End a road at an object by reaching the blocks of its `door` part.** The part stands on the ground, since a recipe replaces no ground. A path also stays 3 blocks from the lowest course of an object (`piece back from road`): let the `door` part reach that far, or paint the last blocks with a rule without `label`.
 
-**Put the points of an end on block centres** (`x + 0.5`). A whole number lies on a block's edge, and one image of an end can pass where the other fails.
+**Put the points of an end on block centres** (`x + 0.5`). A road to the coast ends on the last block of land. A whole number lies on a block's edge, and one image of an end can pass where the other fails.
 
 **Keep a path out of water and ice.** A road does not cross water: its colour lies on the bed, and `road stays dry` names the channel. Lead the road round a pond, or state a bridge as a recipe labelled `bridge`, with piers where it needs them. A mask keeps a path out of water or ice, and `{"kind": "blocks", "of": "plaza", "not": true}` keeps it out of a place.
 
@@ -37,7 +37,7 @@ Example: a way to a mill with two bends.
 
 **Keep pieces off a plaza that is no path** with a placement line naming its rule with `not` and no `side`. A place of kind `path` paints a secondary path, and a `road` place is laid through the ground.
 
-Example: a plaza that stays open.
+Example: a plaza that stays open. Put the id of the plaza's rule in place of `land`.
 
 ```json placement
 {"id": "plaza stays open", "for": ["tree", "boulder", "object", "chest"],

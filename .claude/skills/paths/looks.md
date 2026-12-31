@@ -19,7 +19,7 @@ Example: a street in three tones.
  "palette": [{"kind": "solid", "id": 13}, {"kind": "solid", "id": 1, "data": 5}, {"kind": "solid", "id": 4}]}
 ```
 
-**Wear a track** with a mask that takes 7 of 10 blocks one by one. On a main road it looks like litter.
+**Wear a track** with a mask that takes 7 of 10 blocks one by one. On a main road it looks like scattered waste.
 
 ```json mask
 {"kind": "cell", "seed": 5, "cellSize": 1, "jitter": 0, "to": 0.7}
