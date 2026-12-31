@@ -63,6 +63,8 @@ These are the ideas of Gestalt psychology, used on a map.
 
 ## Nothing stands alone
 
+**Plan a group of buildings on page `groups.md` before detailing any of them.**
+
 **Every piece has a tie to something else on the map.** Before placing one, answer what it stands on, who uses it, and what it
 acts on. A mill has a stream and a path for its sacks, a crane a quay and a load, a mast the hut of whoever tends it. Take the
 question to your own theme: these three are examples, not parts to build.

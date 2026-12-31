@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The part of Electric Sheep the studio cannot state: the whole coat of wool is the goal, and players carry sharp shears.
+"""The part of Electric Sheep the studio cannot state: the whole coat of wool is the goal.
 
 The studio builds a monument of its own in one of four materials, and keeps every object 10 blocks away from it. So the intent states the battery
 beside the sheep, and this puts the coat in its place. Run it after each export:
@@ -36,9 +36,6 @@ if __name__ == "__main__":
     text, count = re.subn(r'(name="Sheep" owner="[a-z]+-team") materials="gold block"', r'\1 materials="wool"', text)
     if count != 2:
         raise SystemExit("the export has changed: two sheep were expected")
-    swap(r'            <item slot="29" material="shears" unbreakable="true"/>', """            <item slot="6" material="shears" unbreakable="true">
-                <enchantment level="2">efficiency</enchantment>
-            </item>""")
     swap(r"        <item>gold block</item>\n    </itemremove>", "        <item>wool</item>\n    </itemremove>")
     with open(path, "w") as out:
         out.write(text)

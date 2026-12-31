@@ -21,19 +21,19 @@
         <kit id="rage-kit">
             <clear/>
             <item slot="0" material="stone sword" unbreakable="true">
-                <enchantment>sharpness</enchantment>
+                <enchantment level="1">sharpness</enchantment>
             </item>
             <item slot="1" material="bow" unbreakable="true">
-                <enchantment>power</enchantment>
-                <enchantment>sharpness</enchantment>
+                <enchantment level="1">power</enchantment>
+                <enchantment level="1">sharpness</enchantment>
             </item>
             <item slot="2" material="arrow" amount="2"/>
-            <helmet material="leather helmet" team-color="true" unbreakable="true" locked="true"/>
-            <chestplate material="leather chestplate" team-color="true" unbreakable="true" locked="true"/>
-            <leggings material="leather leggings" team-color="true" unbreakable="true" locked="true"/>
-            <boots material="leather boots" team-color="true" unbreakable="true" locked="true"/>
-            <game-mode>adventure</game-mode>
+            <helmet material="leather helmet" unbreakable="true" team-color="true" locked="true"/>
+            <chestplate material="leather chestplate" unbreakable="true" team-color="true" locked="true"/>
+            <leggings material="leather leggings" unbreakable="true" team-color="true" locked="true"/>
+            <boots material="leather boots" unbreakable="true" team-color="true" locked="true"/>
             <effect duration="2s" amplifier="255">resistance</effect>
+            <game-mode>adventure</game-mode>
         </kit>
     </kits>
     <spawns>

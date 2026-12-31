@@ -5,40 +5,66 @@ description: Choose rock, size and place boulders, alone or grouped. Load before
 
 # Boulders
 
-**A boulder is one rock.** Two rocks in one boulder read as two geological features.
+## Definition
 
-## Decide
+A boulder is a single rock, and a recipe defines its form, size and material. A piece of kind `boulder` places the recipe on the map, and the studio sets the rock partly into the ground. Several pieces can use one recipe. The `seed` of each piece changes the direction and the outline of the rock.
 
-- Stone and andesite, with cobblestone for grain. Mossy cobblestone only as rare specks beside them.
-- A boulder in the ground's own block set looks like a lump.
-- **Each map gets its own rock.** The same library recipe on every map is a default.
-- A stylised rock carries one hue. See `painting/colour.md`.
-- Group a boulder with a reason: at a cliff's foot, by a path bend, beside a tree, at a shore.
-- **A small rock turns out lumpy, and it looks unfinished.** With few blocks across there is no curve to see. Make it larger and turn its
-  roughness down until the outline is clean.
-- **A rock is longer than it is wide, and it leans.** A ball, or a body in line with the grid, looks placed.
+## Fields
 
-## State it
+| field of the recipe | effect | default |
+|---|---|---|
+| `form` | `round`, `outcrop` or `cairn` | `round` |
+| `size` | distance from the centre to the edge in blocks, 2 to 10 | 4 |
+| `width` | width as a share of the form's width, 0.25 to 1 | 1 |
+| `height` | height as a share of the form's height, 0.25 to 3 | 1 |
+| `rough` | roughness of the surface, `{"share": 0}` to `{"share": 0.5}` | set by the form |
+| `rock` | material (`building-blocks`) | a mix of stone, cobblestone and andesite |
 
-- A `boulder` piece: `x`, `z`, `turn`, `height`, `recipe`.
-- A style: `form`, `size`, `width`, `height`, `rough`, `rock`.
-- `rough` says how far the rock's corners move, as a share of its size from 0 to 0.5: `"rough": {"share": 0}` is a smooth
-  ball, `"rough": {"share": 0.25}` a round rock as it comes without the field.
-- A boulder's standoff is measured from its body, so its centre owes the standoff plus its reach.
+The piece states `kind`, `recipe`, `x`, `z`, `seed`, `turn` (0, 90, 180 or 270) and `height`. A boulder stands on the ground only, so `height` is left out or `{"over": 0}`. `GET /boulder-styles` lists the boulders of the library.
 
-## Routes
+## Usage
 
-`GET /boulder-styles`, `GET /terrain/boulder-forms`, `POST /preview` (a draft, without a map),
-`POST /map/{slug}/sketch/placement?for=<style or id>` (where it may stand).
+**Create a boulder with a clear outline.** Set `size` to at least 5 and `rough` to at most `{"share": 0.15}` as starting values. Small or very rough boulders have no recognisable form. A few tall smooth stones are recognised better than many small uneven ones.
 
-## Checks
+**Choose the material.** Use the stone of the surrounding ground and one second stone of a similar colour. If the boulder and the ground have the same colours, change the ground around the boulder.
 
-`boulder stands out`, `boulder off steep ground` (60 degrees at every column under it, a placement line a map may replace),
-`road keeps its width`, `piece off goal`, `piece cut off`, `piece keeps its blocks`.
+**Choose the position.** Place a boulder where a natural process or a person would have left it: at the foot of a slope, on a river bank or at the edge of a field. `POST /map/{slug}/sketch/placement` with `for` set to a recipe or an id answers where it may stand.
 
-## Watch for
+**Take the rock out of line with the grid.** A `width` below 1 makes a long rock, and `turn` and `seed` set the direction it lies in.
 
-A boulder seats on its feet and is written only where it meets air. Read `piece cut off` for what was lost.
+Example: a tall stone for the foot of a slope.
 
-**The distances are placement lines.** `GET /api/examples`, group `placement`, lists what is asked of this kind,
-and a map states its own in the `placement` list of `dressing`.
+```json recipe
+{"kind": "boulder", "form": "round", "size": 5, "width": 0.7, "height": 1.8, "rough": {"share": 0.1},
+ "rock": {"kind": "cell", "cellSize": 3, "palette": [{"kind": "solid", "id": 1}, {"kind": "solid", "id": 1, "data": 5}]}}
+```
+
+Example: loose soil around every boulder, on the surface only.
+
+```json paint
+{"id": "soil at rocks", "material": {"kind": "solid", "id": 3, "data": 1},
+ "masks": [{"kind": "blocks", "of": "boulder", "side": "around", "within": 2}, {"kind": "depth", "to": 1}]}
+```
+
+Other applications: flat smooth boulders on a river bank, or small boulders in a row along a field.
+
+**Create a tilted or floating rock.** The kind `boulder` has no tilt. Use a solid shape with `tilt` or a recipe of kind `blocks` (`objects`).
+
+## Surroundings
+
+- A boulder next to a road reduces the usable width of the road.
+- The distance from a boulder to another piece is measured from the boulder's body, so the centre needs that distance plus the boulder's reach.
+- A boulder next to a goal gives players cover and a raised position. Choose its height accordingly.
+- Placement lines set the minimum distances between boulders and other pieces. A map can change them (`building-blocks`, page rules).
+
+## Check and adjust
+
+Render the boulder from the height of a player: `GET /map/{slug}/render/eye?look=x,z`.
+
+To list the rules for boulders, call `GET /rules?for=boulder&format=text`. To list the rules that a placed boulder does not meet, call `GET /map/{slug}/preflight?piece=<id>`.
+
+Problems that no rule detects:
+
+- The boulder has no clear outline: increase `size` or reduce `rough`.
+- `piece stands whole` or `piece cut off` reports missing blocks on a slope: part of the boulder is inside the hill. If most of the boulder is missing, give it another position.
+- The boulder has no relation to its position: move it, or change the ground around it.

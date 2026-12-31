@@ -17,6 +17,8 @@ description: >-
 | `record.md` | find which step of the build did something |
 | `pictures.md` | show the stages of a build, or one kind of piece alone |
 
+`map-review` lists faults that no check reports.
+
 ## Usage
 
 **Find the cause of a finding.**
@@ -37,9 +39,9 @@ A spawn or wool room is a house, such as `house:woolRoom:0#0`. `#0` is as stated
 
 **Read what a finding says.** It names the step that brought it in as `[stage, step N]`, and often another piece as the cause, such as "`modifier:hill` dug beside 12 of 17": change that piece. Without a cause in the sentence, the piece named is at fault. "No cause found" means that the build log names no piece there, so read `column`.
 
-A modifier, shape or theme is named as the cause of a finding about another piece, so search for it with `--wrong <slug>` and `grep`. A walk that fails on the flat drawing and passes `/preflight` is not a fault. "No suggestion" means that no measured change settles it. 
+To see which findings blame a modifier, shape or theme, `grep` the answer of `--wrong <slug>`. A walk that fails on the flat drawing and passes `/preflight` is fine. "No suggestion" means that no measured change settles it. 
 
-A piece that floats says how much air is under it, and its first suggestion is the height at which it stands. Each suggested move was asked again at its new place, and moves a tree, boulder, chest, cloud or object up to 16 blocks with its copies.
+A piece that floats says how much air is under it, and its first suggestion is the height at which it stands. Each suggested move was asked again at its new place, and moves a tree, boulder, chest, cloud or object, with copies, up to 16 blocks.
 
 `GET /rules?rule=<name>` gives what the rule measures and what mends it.
 

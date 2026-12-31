@@ -61,7 +61,7 @@ include defines. A kill cannot drop currency: there are no kill rewards. Name wh
 - A keeper stands in one place where it states `x` and `z`, or a `region` id the map holds. `turn` is where it looks,
   in degrees clockwise with 0 south.
 - A keeper lays no block and holds the two blocks its body fills, so nothing is built into it.
-- `action` names an action or kit that only an include can define; leave it out to hand over the item.
+- `action` names a kit of the map's `kits`, or an action or kit of an include; leave it out to hand over the item.
 - A spawner and a keeper stand on the ground without `height`: the pad is the top block and the item lands above it.
   `"height": {"at": 12}` states the course, `{"over": 2}` a rise over the ground.
 - `reach` (unstated 5) is how near a player must

@@ -37,7 +37,7 @@ the columns as void. It is off unless a map states it.
 - Keep it about 10 to 15 blocks from the room, closing a way 10 to 20 wide, with no ground pulled out past its ends.
 - **The ground keeps the wall's width for 4 blocks or more in front of it and behind it.** Where the land widens
   sooner, a player sprint jumps from in front of the wall to the wider ground behind it. No check reads this.
-- A wall carries two chests on the approach side.
+- A wall carries two chests on the approach side, directly against it, with no free block between.
 - A wall and its chests stated on one side stand on every side. A chest within a block of the image is taken as it.
 - A chest's `turn` is which way its lid opens: 0 north, 90 east, 180 south or 270 west. A chest at a wall faces away from the wall.
 
