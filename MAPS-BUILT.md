@@ -1415,6 +1415,22 @@ Its report is `reports/outlook-deux-rives.md`.
 |---|---|---|---|
 | `outlook-deux-rives` | tdm | Claude | rage, two teams, half turned, 112 by 160. Two banks of the Seine with the Eiffel Tower astride it, and on each an Arc de Triomphe, Sacré-Coeur, the Moulin Rouge, the Louvre and four blocks of houses. 27 jump pads join the streets, the roofs and the decks of the tower; two Métro lines run under the river. 161 props, none declined. The jump pads and the three starting places of a team are written into the `map.xml` after the export. |
 
+## Dog Ear
+
+Its review is `review/opus56-dog-ear.md`, its report `reports/opus56-dog-ear-candyfloss.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-dog-ear` | dtm | Opus 5.6 | two teams, half turned, on two open pop-up books: a paper castle with a dragon on one page, a paper ship on spilt ink on the other, a folded corner as a lookout and the gutter as a covered way. Each team has two drops of ink, one at the nib of a quill and one on a cork. A pile of shut books with a candle lies in the middle, and paper planes fly round it. |
+
+## Candyfloss
+
+Its review is `review/opus56-candyfloss.md`, its report `reports/opus56-dog-ear-candyfloss.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-candyfloss` | ctw | Opus 5.6 | two teams, half turned, on two halves of a fair whose ground is a layer cake: one wool in the big top, one in a haunted house, a showman's wagon as spawn, a roller coaster round a hole, a roundabout, a helter-skelter and stalls. The big wheel stands on an island in the middle. |
+
 ## Not yet written up
 
 A map lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the

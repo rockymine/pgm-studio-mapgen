@@ -25,6 +25,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/brassmoor_works` | `freeform/lib/boards/brassmoor-works` | `freeform/lib/boards/brassmoor-works` |
 | `ctw/brittlebush_iii` | `freeform/lib/boards/brittlebush-iii` | `freeform/lib/boards/brittlebush-iii` |
 | `ctw/burrowgate` | `opus5-burrowgate` | `specs/opus5-burrowgate` |
+| `ctw/candyfloss` | `opus56-candyfloss` | `specs/opus56-candyfloss` |
 | `ctw/clasp` | `opus55-clasp` | `specs/opus55-clasp` |
 | `ctw/clayclay_redux` | `clayclay_redux` | `specs/archive/clayclay_redux` |
 | `ctw/claywork` | `freeform/lib/boards/claywork` | `freeform/lib/boards/claywork` |
@@ -174,11 +175,12 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/corvid_hollow` | `corvid-hollow` | `specs/archive/corvid-hollow` |
 | `dtcm/cutwater` | `sonnet-cutwater` | `specs/archive/sonnet-cutwater` |
 | `dtcm/deepcut` | `opus5-deepcut` | `specs/archive/opus5-deepcut` |
+| `dtcm/dog_ear` | `opus56-dog-ear` | `specs/opus56-dog-ear` |
 | `dtcm/dustwath` | `opus5-dustwath` | `specs/opus5-dustwath` |
 | `dtcm/elderwold` | `opus5-elderwold` | `specs/archive/opus5-elderwold` |
 | `dtcm/electric_sheep` | `outlook-electric-sheep` | `specs/outlook-electric-sheep` |
-| `dtcm/fairwind_mini` | `outlook-fairwind-mini` | `specs/outlook-fairwind-mini` |
 | `dtcm/fairwind` | `outlook-fairwind` | `specs/outlook-fairwind` |
+| `dtcm/fairwind_mini` | `outlook-fairwind-mini` | `specs/outlook-fairwind-mini` |
 | `dtcm/fallowgate` | `opus5-fallowgate` | `specs/opus5-fallowgate` |
 | `dtcm/fallowmere` | `sonnet-fallowmere` | `specs/archive/sonnet-fallowmere` |
 | `dtcm/fellgrave_hollow` | `sonnet5-fellgrave-hollow` | `specs/archive/sonnet5-fellgrave-hollow` |
