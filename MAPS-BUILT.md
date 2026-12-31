@@ -1439,6 +1439,14 @@ Its review is `review/opus56-ballast.md`, its report `reports/opus56-ballast.md`
 |---|---|---|---|
 | `opus56-ballast` | ctw | Opus 5.6 | two teams, half turned, on two harbours for airships over a layout drawn by hand: one wool in a hangar at the end of an arm, one in a gasholder on a small island, a passengers' terminal as spawn, an airship at its mast over a hole in the field. The monuments are ballast scales. |
 
+## Clutch
+
+Its review is `review/opus56-clutch.md`, its report `reports/opus56-clutch.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-clutch` | ctw | Opus 5.6 | two teams, half turned, in a valley of dinosaurs over a drawn layout: one wool in a hunter's skull at the corner of the home land, one in a hatched egg on the west island, a hut of hides as spawn, a longneck over the front island and a way through a giant's ribs. The monuments are nests. |
+
 ## Two whole maps by one Opus
 
 One run, two places planned as one sentence each. The report is `reports/opus56-two-maps.md`.

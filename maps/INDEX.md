@@ -31,6 +31,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/clayclay_redux` | `clayclay_redux` | `specs/archive/clayclay_redux` |
 | `ctw/claywork` | `freeform/lib/boards/claywork` | `freeform/lib/boards/claywork` |
 | `ctw/clerestory` | `outlook-clerestory` | `specs/outlook-clerestory` |
+| `ctw/clutch` | `opus56-clutch` | `specs/opus56-clutch` |
 | `ctw/coinfall` | `opus5-coinfall` | `specs/opus5-coinfall` |
 | `ctw/coldharbour` | `coldharbour` | `specs/archive/coldharbour` |
 | `ctw/coldharbour_v2` | `coldharbour_v2` | `specs/archive/coldharbour_v2` |
