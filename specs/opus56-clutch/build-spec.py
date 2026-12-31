@@ -18,7 +18,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from paint_rules import plant, theme_rules  # noqa: E402
 from tree_families import family  # noqa: E402
-from spec_helpers import bands, between, cell, inside, kinds, line, piece, solid  # noqa: E402
+from spec_helpers import both_teams, bands, between, cell, inside, kinds, line, piece, solid  # noqa: E402
 
 LEVEL, HOME = 14, 15                                                                        # top courses: the islands, the ground round the hut and the skull
 SKULL, SHELL, HUT, LONGNECK = (-58, -112), (-135, 27), (-128, -92), (-52, 21)
@@ -66,6 +66,7 @@ def natural(x, z):
 
 
 TALL = {"sequoia-a": (-117, -113), "sequoia-b": (-140, -113), "spruce-a": (-128, -127), "spruce-b": (-104, -99), "spruce-c": (-150, -97), "spruce-d": (-103, -117)}
+BUSHES = ((-121, -106), (-136, -107), (-146, -106), (-151, -112), (-147, -118), (-122, -119), (-111, -108), (-110, -122), (-113, -116), (-134, -128), (-142, -92), (-145, -100), (-94, -96), (-106, -104))
 ROCKS = ((-103, -89, 4), (-128, -108, 5), (-149, -87, 4), (-112, -101, 3), (-134, -121, 4), (-95, -104, 4), (-119, -124, 3))   # x, z, size
 FLAT += [(x, z, 3, round(natural(x, z))) for x, z in TALL.values()]
 FLAT += [(x, z, LEVELLED[name], round(natural(x, z))) for name, spots in LOOSE.items() for x, z, _ in spots]
@@ -145,9 +146,18 @@ def print_at(name, x, z, turn):
 
 PRINTS = ((-77, 22, 60), (-73, -12, 200), (-56, -27, 80), (-36, -24, 115), (-28, 14, 60), (-134, -50, 190), (-126, -66, 185), (-86, -86, 85), (-50, -88, 100), (-140, -18, 170), (-116, 8, 100))
 paint += [print_at(f"print-{n}", x, z, turn) for n, (x, z, turn) in enumerate(PRINTS)]
-paint += [laid("skull-floor", cell(4, 3, COARSE, solid(3), UMBER), {"type": "rectangle", "min_x": SKULL[0] - 6, "max_x": SKULL[0] + 7, "min_z": SKULL[1] - 6, "max_z": SKULL[1] + 10}),
-          laid("shell-floor", cell(6, 2, solid(170), solid(170), COARSE), {"type": "rectangle", "min_x": SHELL[0] - 6, "max_x": SHELL[0] + 7, "min_z": SHELL[1] - 6, "max_z": SHELL[1] + 7}),
-          laid("hut-floor", cell(8, 3, solid(159, 1), UMBER), {"type": "rectangle", "min_x": HUT[0] - 6, "max_x": HUT[0] + 7, "min_z": HUT[1] - 5, "max_z": HUT[1] + 7})]
+
+
+def under(name, material, x0, z0, x1, z1):
+    """The floor of a room, laid below its roof alone, over the blocks x0 to x1 and z0 to z1 counted from its middle."""
+    x, z = {"skull": SKULL, "shell": SHELL, "hut": HUT}[name.split("-")[0]]
+    return laid(name, material, {"type": "rectangle", "min_x": x + x0, "max_x": x + x1 + 1, "min_z": z + z0, "max_z": z + z1 + 1}, {"kind": "blocks", "of": name.split("-")[0], "side": "above", "within": 16})
+
+
+TIMBER, HEARTH, TONGUE = solid(5, 1), solid(159, 1), solid(159, 6)
+paint += [under("skull-floor", UMBER, -9, -8, 9, 9), *[laid(name, material, {"type": "rectangle", "min_x": SKULL[0] - half, "max_x": SKULL[0] + half + 1, "min_z": SKULL[1] - 5, "max_z": SKULL[1] + 10}) for name, material, half in (("skull-tongue", TONGUE, 2), ("skull-line", solid(159, 14), 0))],
+          laid("shell-floor", solid(170), {"type": "polygon", "vertices": [[round(SHELL[0] + .5 + 6.4 * math.cos(k * math.pi / 8), 2), round(SHELL[1] + .5 + 6.4 * math.sin(k * math.pi / 8), 2)] for k in range(16)]}),
+          under("hut-floor", TIMBER, -8, -6, 8, 6), under("hut-edge", solid(5, 5), -4, -4, 4, 4), under("hut-rug", HEARTH, -3, -3, 3, 3), under("hut-inlay", UMBER, -2, -2, 2, 2)]
 
 
 # ---------------------------------------------------------------- what stands on it
@@ -159,12 +169,13 @@ pieces = [
     *[piece(f"{name}-{n}", x, z, name, turn=turn) for name, spots in LOOSE.items() for n, (x, z, turn) in enumerate(spots)],
     *[piece(f"torch-{n}", x, z, "torch") for n, (x, z) in enumerate(((-148, -76), (-106, -81), (-88, -83), (-69, -93), (-129, 6), (-141, 6), (-82, -14), (-24, 8)))],
     *[piece(f"tree-{name}", x, z, name, turn=n % 4 * 90) for n, (name, (x, z)) in enumerate(TALL.items())],
+    *[piece(f"tree-bush-{n}", x, z, ("bush", "bush-low")[n % 2], turn=n % 4 * 90) for n, (x, z) in enumerate(BUSHES)],
     *[{"id": f"rock-{n}", "kind": "boulder", "recipe": f"rock-{size}", "x": x, "z": z, "turn": n % 4 * 90, "seed": n + 3} for n, (x, z, size) in enumerate(ROCKS)],
     piece("volcano", -76, 92, height={"at": 3}),
 ]
 
 
-CROWN = {"scale-tree": 6, "scale-low": 5, "fern-tree": 5, "fern-low": 4, "horsetail": 3, "horsetail-low": 3, "sequoia-a": 13, "sequoia-b": 13, "spruce-a": 7, "spruce-b": 7, "spruce-c": 7, "spruce-d": 7}   # how far each kind reaches from its trunk
+CROWN = {"scale-tree": 6, "scale-low": 5, "fern-tree": 5, "fern-low": 4, "horsetail": 3, "horsetail-low": 3, "sequoia-a": 13, "sequoia-b": 13, "bush": 3, "bush-low": 3, "spruce-a": 7, "spruce-b": 7, "spruce-c": 7, "spruce-d": 7}   # how far each kind reaches from its trunk
 
 
 def grown(kind, count, clear, apart, seed, islands=("bow", "front", "west")):
@@ -225,9 +236,9 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 32,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": sx, "z": sz, "turn": 0, "protection": [box(sx - 9, sz - 7, sx + 10, sz + 10)], "house": {"wings": [{"corners": [[sx - 7, sz - 6], [sx + 7, sz + 7]]}], "style": None}, "doors": [{"edge": "south"}]}],
-    "wools": [room("white", (-67, -121, -48, -98), [[kx - 9, kz - 9], [kx + 9, kz + 10]], "south", NESTS[0], (kx, kz - 1), [[5, 2], [13, 2]]),
-              room("yellow", (-144, 15, -125, 37), [[ex - 9, ez - 9], [ex + 9, ez + 9]], "north", NESTS[1], (ex, ez), [[5, 12], [13, 12]])],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 0, "protection": [box(sx - 9, sz - 7, sx + 10, sz + 10)], "house": {"wings": [{"corners": [[sx - 7, sz - 6], [sx + 7, sz + 7]]}], "style": None}, "doors": [{"edge": "south"}]}],
+    "wools": both_teams([room("white", (-67, -121, -48, -98), [[kx - 9, kz - 9], [kx + 9, kz + 10]], "south", NESTS[0], (kx, kz - 1), [[5, 2], [13, 2]]),
+              room("yellow", (-144, 15, -125, 37), [[ex - 9, ez - 9], [ex + 9, ez + 9]], "north", NESTS[1], (ex, ez), [[5, 12], [13, 12]])], ("lime", "magenta")),
     "chests": [],
     "build": {"maxHeight": CEILING, "areas": [box(-144, -48, -112, -24), box(-112, -16, -80, 16), box(-64, -64, -32, -32), box(-66, -16, -37, 15), box(-32, -80, -5, -64), box(-32, -32, 32, 32)]},
     "observer": {"x": 0, "z": 0, "height": {"at": 62}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": -5, "z": -3, "turn": 90}, {"x": -5, "z": 3, "turn": 90}]},
@@ -235,6 +246,8 @@ intent = {
 }
 CLOTHED = ("skull", "shell", "hut", "longneck", "threehorn-0", "threehorn-1", "threehorn-2")
 paint += [{"id": f"cloth-{name}", "material": TEAMED, "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]} for name in CLOTHED]
+MEADOW = {"on": ("grass block", "podzol")}
+paint += [plant("tall-ferns", solid(175, 3), WHOLE, SOME(45, .09, 3), **MEADOW), plant("tall-grass", solid(175, 2), WHOLE, SOME(51, .05, 3), **MEADOW)]
 paint += [plant("ferns", solid(31, 2), WHOLE, SOME(21, .1, 2), on=("grass block", "podzol")), plant("grass", solid(31, 1), WHOLE, SOME(33, .12, 2), on=("grass block", "podzol"))]
 refinement = {
     "themes": THEMES, "mapTheme": "valley", "biome": {"kind": "solid", "id": 21}, "paint": paint,

@@ -42,3 +42,6 @@ The islands and the zones stand where the drawing has them. Three places changed
 - The trees touched each other. Their distance follows from the width of both crowns now.
 - The hut first stood nearer to the skull, 60 blocks from one wool and 131 from the other, with ground behind it that nobody would have used.
 - The skull looked like a box from the front until the snout was rounded and the sockets went dark.
+- The floors of the round huts were rectangles with random blocks, and they showed outside the walls. They are planks, a dark frame and a rug now, laid by a mask only where a roof is above.
+- The spawn point stood half a block beside the door. A point is stated in the middle of its block now.
+- Opponents could have captured the coloured cloth on the map, because its colour was that of an image wool. The image wools have colours of their own now.

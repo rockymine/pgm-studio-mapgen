@@ -12,6 +12,7 @@ ORANGE, MAGENTA, SKY, YELLOW, LIME, PINK, GREY, LIGHT, CYAN, PURPLE, BLUE, BROWN
 SPRUCE, DARK, OAK, BIRCH, LOG, FENCE, DARK_FENCE, BIRCH_FENCE, BARS, WALL = (5, 1), (5, 5), (5, 0), (5, 2), (17, 1), (85, 0), (191, 0), (189, 0), (101, 0), (139, 0)
 SPRUCE_STAIR, DARK_STAIR, OAK_STAIR, BIRCH_STAIR, WHITE_STAIR, STONE_STAIR = 134, 164, 53, 135, 156, 109
 TORCH, LADDER, HAY, STONE = 50, 65, (170, 0), (98, 0)
+PURPLE, CYAN, BROWN = (159, 10), (159, 9), (159, 12)                                         # clay, since these three dyes are wools to capture
 SUGAR = (MAGENTA, SKY, YELLOW, LIME, PINK, ORANGE, PURPLE, CYAN)
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 

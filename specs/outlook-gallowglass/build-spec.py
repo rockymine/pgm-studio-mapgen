@@ -17,6 +17,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from paint_rules import theme_rules  # noqa: E402
 import showcase  # noqa: E402
+from spec_helpers import both_teams  # noqa: E402
 
 FRONT, LOW, GREEN, LANE, YARD = 9, 10, 11, 13, 15                                                  # top courses
 KEEP, WEAVERS, DYERS, GATE = (0, 97), (-43, 95), (42, 99), (0, 62)                       # the middle of each building
@@ -173,7 +174,7 @@ def recipe(name, x, z, style=None, **rest):
 
 TREES = showcase.trees()
 styles = {**made.ALL, **{name: TREES[name]["style"] for name in ("tall-spruce-1", "tall-spruce-3", "birch-1")}}
-ROOMS = [recipe("keep", *KEEP, **{"for": "spawn-red"}), recipe("weavers", *WEAVERS, "weaving-hall", **{"for": "wool-red-red"}), recipe("dyers", *DYERS, "dye-house", **{"for": "wool-red-orange"})]
+ROOMS = [recipe("keep", *KEEP, **{"for": "spawn-red"}), recipe("weavers", *WEAVERS, "weaving-hall", **{"for": "wool-red-purple"}), recipe("dyers", *DYERS, "dye-house", **{"for": "wool-red-orange"})]
 CASTLE = [recipe("curtain", *GATE, height={"at": YARD + 1}), recipe("bridge-west", -21, 67, turn=180, height={"at": LANE}), recipe("bridge-east", 21, 71, height={"at": LANE}),
           recipe("smithy", -11, 76, turn=90), recipe("stable", 12, 83, turn=270), recipe("well", -13, 87), recipe("cart", 14, 64, turn=90),
           recipe("bales-yard", -16, 83, "bales"), recipe("knot-garden", -14, 97), recipe("orchard", 13, 99), recipe("archery", -9, 105), recipe("straw-man", -8, 85),
@@ -213,10 +214,10 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 20,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": x, "z": z - 1, "turn": 180, "protection": [{"points": [[-8, 88], [13, 88], [13, 92], [8, 92], [8, 103], [-8, 103]]}],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": x + .5, "z": z - .5, "turn": 180, "protection": [{"points": [[-8, 88], [13, 88], [13, 92], [8, 92], [8, 103], [-8, 103]]}],
                 "house": {"wings": [{"corners": [[x - 6, z - 5], [x + 6, z + 5]]}], "style": None, "monuments": []}, "doors": [{"edge": "north"}],
                 "iron": [{"minX": 9, "minZ": 88, "renew": True}]}],
-    "wools": [room(WEAVERS, "red", -49, 87, -36, 102, chests=[[2, 1], [8, 1], [1, 9], [9, 9]], seat=-4), room(DYERS, "orange", 36, 91, 49, 106, chests=[[2, 1], [8, 1], [1, 9], [7, 9]], seat=4)],
+    "wools": both_teams([room(WEAVERS, "purple", -49, 87, -36, 102, chests=[[2, 1], [8, 1], [1, 9], [9, 9]], seat=-4), room(DYERS, "orange", 36, 91, 49, 106, chests=[[2, 1], [8, 1], [1, 9], [7, 9]], seat=4)], ("yellow", "lime")),
     "build": {"maxHeight": CEILING, "areas": [box(-31, -16, 31, 16)], "water": True},
     "walls": [{"points": [[-51, WEST_WALL], [-34, WEST_WALL]]}, {"points": [[34, EAST_WALL], [51, EAST_WALL]]}],
     "chests": [{"x": x, "z": z - 2, "turn": 0} for x, z in ((-46, WEST_WALL), (-39, WEST_WALL), (39, EAST_WALL), (46, EAST_WALL))],

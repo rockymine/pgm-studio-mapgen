@@ -188,7 +188,7 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": sx, "z": sz, "turn": 180, "protection": [{"points": [[sx - 7, sz - 6], [sx + 8, sz - 6], [sx + 8, sz + 7], [sx - 7, sz + 7]]}],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "protection": [{"points": [[sx - 7, sz - 6], [sx + 8, sz - 6], [sx + 8, sz + 7], [sx - 7, sz + 7]]}],
                 "house": {"wings": [{"corners": [[sx - 7, sz - 6], [sx + 7, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}]}],
     "destroyables": [{"owner": "red", "name": "Quill", "recipe": "drop", "materials": "obsidian", "x": QUILL[0], "z": QUILL[1], "height": {"at": CASTLE + 4}},
                      {"owner": "red", "name": "Cork", "recipe": "drop", "materials": "obsidian", "x": CORK[0], "z": CORK[1], "height": {"at": 18}}],

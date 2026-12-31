@@ -16,7 +16,7 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from paint_rules import AIR, theme_rules  # noqa: E402
-from spec_helpers import bands, between, cell, kinds, line, oval, piece, solid  # noqa: E402
+from spec_helpers import both_teams, bands, between, cell, kinds, line, oval, piece, solid  # noqa: E402
 
 FRONT, LEVEL, ARM, ISLE = 12, 14, 16, 16                                                    # top courses: the front, the field, the arm, the small island
 HANGAR, GAS, SPAWN, MAST = (43, 124), (68, 76), (-22, 83), (-4, 27)
@@ -145,9 +145,9 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": sx, "z": sz, "turn": 270, "protection": [box(sx - 6, sz - 8, sx + 10, sz + 9)], "house": {"wings": [{"corners": [[sx - 5, sz - 7], [sx + 8, sz + 7]]}], "style": None}, "doors": [{"edge": "east"}]}],
-    "wools": [room("orange", (hx - 14, hz - 9, hx + 11, hz + 10), [[hx - 11, hz - 9], [hx + 10, hz + 9]], "west", (-20, 71), (hx + 1, hz), [[19, 6], [19, 12]]),
-              room("cyan", (gx - 11, gz - 9, gx + 10, gz + 10), [[gx - 9, gz - 8], [gx + 8, gz + 8]], "west", (-12, 93), (gx + 1, gz), [[15, 5], [15, 11]])],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 270, "protection": [box(sx - 6, sz - 8, sx + 10, sz + 9)], "house": {"wings": [{"corners": [[sx - 5, sz - 7], [sx + 8, sz + 7]]}], "style": None}, "doors": [{"edge": "east"}]}],
+    "wools": both_teams([room("orange", (hx - 14, hz - 9, hx + 11, hz + 10), [[hx - 11, hz - 9], [hx + 10, hz + 9]], "west", (-20, 71), (hx + 1, hz), [[19, 6], [19, 12]]),
+              room("cyan", (gx - 11, gz - 9, gx + 10, gz + 10), [[gx - 9, gz - 8], [gx + 8, gz + 8]], "west", (-12, 93), (gx + 1, gz), [[15, 5], [15, 11]])], ("lime", "magenta")),
     "walls": [{"points": [[WALL, 115], [WALL, 134]]}],
     "chests": [{"x": WALL - 2, "z": z, "turn": 270} for z in (118, 130)],
     "build": {"maxHeight": CEILING, "areas": [{"points": corners(MIDDLE)}, {"points": corners(STRAIT)}]},

@@ -1599,35 +1599,63 @@
   {
    "id": "skull-floor",
    "material": {
-    "kind": "cell",
-    "seed": 4,
-    "cellSize": 3,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 3,
-      "data": 1
-     },
-     {
-      "kind": "solid",
-      "id": 3,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 12
-     }
-    ]
+    "kind": "solid",
+    "id": 159,
+    "data": 12
    },
    "outline": {
     "type": "rectangle",
-    "min_x": -64,
-    "max_x": -51,
-    "min_z": -118,
+    "min_x": -67,
+    "max_x": -48,
+    "min_z": -120,
+    "max_z": -102
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    },
+    {
+     "kind": "blocks",
+     "of": "skull",
+     "side": "above",
+     "within": 16
+    }
+   ]
+  },
+  {
+   "id": "skull-tongue",
+   "material": {
+    "kind": "solid",
+    "id": 159,
+    "data": 6
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -60,
+    "max_x": -55,
+    "min_z": -117,
+    "max_z": -102
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    }
+   ]
+  },
+  {
+   "id": "skull-line",
+   "material": {
+    "kind": "solid",
+    "id": 159,
+    "data": 14
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -58,
+    "max_x": -57,
+    "min_z": -117,
     "max_z": -102
    },
    "masks": [
@@ -1640,36 +1668,78 @@
   {
    "id": "shell-floor",
    "material": {
-    "kind": "cell",
-    "seed": 6,
-    "cellSize": 2,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 170,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 170,
-      "data": 0
-     },
-     {
-      "kind": "solid",
-      "id": 3,
-      "data": 1
-     }
-    ]
+    "kind": "solid",
+    "id": 170,
+    "data": 0
    },
    "outline": {
-    "type": "rectangle",
-    "min_x": -141,
-    "max_x": -128,
-    "min_z": 21,
-    "max_z": 34
+    "type": "polygon",
+    "vertices": [
+     [
+      -128.1,
+      27.5
+     ],
+     [
+      -128.59,
+      29.95
+     ],
+     [
+      -129.97,
+      32.03
+     ],
+     [
+      -132.05,
+      33.41
+     ],
+     [
+      -134.5,
+      33.9
+     ],
+     [
+      -136.95,
+      33.41
+     ],
+     [
+      -139.03,
+      32.03
+     ],
+     [
+      -140.41,
+      29.95
+     ],
+     [
+      -140.9,
+      27.5
+     ],
+     [
+      -140.41,
+      25.05
+     ],
+     [
+      -139.03,
+      22.97
+     ],
+     [
+      -136.95,
+      21.59
+     ],
+     [
+      -134.5,
+      21.1
+     ],
+     [
+      -132.05,
+      21.59
+     ],
+     [
+      -129.97,
+      22.97
+     ],
+     [
+      -128.59,
+      25.05
+     ]
+    ]
    },
    "masks": [
     {
@@ -1681,36 +1751,108 @@
   {
    "id": "hut-floor",
    "material": {
-    "kind": "cell",
-    "seed": 8,
-    "cellSize": 3,
-    "jitter": 1,
-    "warp": 1,
-    "rise": 2,
-    "palette": [
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 1
-     },
-     {
-      "kind": "solid",
-      "id": 159,
-      "data": 12
-     }
-    ]
+    "kind": "solid",
+    "id": 5,
+    "data": 1
    },
    "outline": {
     "type": "rectangle",
-    "min_x": -134,
-    "max_x": -121,
-    "min_z": -97,
+    "min_x": -136,
+    "max_x": -119,
+    "min_z": -98,
     "max_z": -85
    },
    "masks": [
     {
      "kind": "depth",
      "to": 1
+    },
+    {
+     "kind": "blocks",
+     "of": "hut",
+     "side": "above",
+     "within": 16
+    }
+   ]
+  },
+  {
+   "id": "hut-edge",
+   "material": {
+    "kind": "solid",
+    "id": 5,
+    "data": 5
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -132,
+    "max_x": -123,
+    "min_z": -96,
+    "max_z": -87
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    },
+    {
+     "kind": "blocks",
+     "of": "hut",
+     "side": "above",
+     "within": 16
+    }
+   ]
+  },
+  {
+   "id": "hut-rug",
+   "material": {
+    "kind": "solid",
+    "id": 159,
+    "data": 1
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -131,
+    "max_x": -124,
+    "min_z": -95,
+    "max_z": -88
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    },
+    {
+     "kind": "blocks",
+     "of": "hut",
+     "side": "above",
+     "within": 16
+    }
+   ]
+  },
+  {
+   "id": "hut-inlay",
+   "material": {
+    "kind": "solid",
+    "id": 159,
+    "data": 12
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -130,
+    "max_x": -125,
+    "min_z": -94,
+    "max_z": -89
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    },
+    {
+     "kind": "blocks",
+     "of": "hut",
+     "side": "above",
+     "within": 16
     }
    ]
   },
@@ -1858,6 +2000,86 @@
      "parts": [
       "cloth"
      ]
+    }
+   ]
+  },
+  {
+   "id": "tall-ferns",
+   "material": {
+    "kind": "solid",
+    "id": 175,
+    "data": 3
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -160,
+    "max_x": 14,
+    "min_z": -136,
+    "max_z": 40
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 45,
+     "cellSize": 3,
+     "jitter": 1,
+     "warp": 1,
+     "rise": 0,
+     "to": 0.09
+    }
+   ]
+  },
+  {
+   "id": "tall-grass",
+   "material": {
+    "kind": "solid",
+    "id": 175,
+    "data": 2
+   },
+   "outline": {
+    "type": "rectangle",
+    "min_x": -160,
+    "max_x": 14,
+    "min_z": -136,
+    "max_z": 40
+   },
+   "masks": [
+    {
+     "kind": "blocks",
+     "blocks": [
+      "air"
+     ]
+    },
+    {
+     "kind": "blocks",
+     "blocks": [
+      "grass block",
+      "podzol"
+     ],
+     "side": "below"
+    },
+    {
+     "kind": "cell",
+     "seed": 51,
+     "cellSize": 3,
+     "jitter": 1,
+     "warp": 1,
+     "rise": 0,
+     "to": 0.05
     }
    ]
   },
@@ -43371,6 +43593,505 @@
        [
         3,
         4,
+        0,
+        18,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   "bush": {
+    "kind": "blocks",
+    "parts": [
+     {
+      "name": "stem",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        17,
+        3
+       ],
+       [
+        0,
+        1,
+        0,
+        17,
+        3
+       ]
+      ]
+     },
+     {
+      "name": "whorl",
+      "blocks": [
+       [
+        -2,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        -2,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        -2,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        -2,
+        1,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        -2,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        2,
+        18,
+        4
+       ],
+       [
+        -1,
+        1,
+        -1,
+        18,
+        4
+       ],
+       [
+        -1,
+        1,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        1,
+        1,
+        18,
+        4
+       ],
+       [
+        -1,
+        2,
+        -1,
+        18,
+        4
+       ],
+       [
+        -1,
+        2,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        2,
+        1,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        -2,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        2,
+        18,
+        4
+       ],
+       [
+        0,
+        1,
+        -2,
+        18,
+        4
+       ],
+       [
+        0,
+        1,
+        -1,
+        18,
+        4
+       ],
+       [
+        0,
+        1,
+        1,
+        18,
+        4
+       ],
+       [
+        0,
+        1,
+        2,
+        18,
+        4
+       ],
+       [
+        0,
+        2,
+        -1,
+        18,
+        4
+       ],
+       [
+        0,
+        2,
+        0,
+        18,
+        4
+       ],
+       [
+        0,
+        2,
+        1,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        -2,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        2,
+        18,
+        4
+       ],
+       [
+        1,
+        1,
+        -1,
+        18,
+        4
+       ],
+       [
+        1,
+        1,
+        0,
+        18,
+        4
+       ],
+       [
+        1,
+        1,
+        1,
+        18,
+        4
+       ],
+       [
+        1,
+        2,
+        -1,
+        18,
+        4
+       ],
+       [
+        1,
+        2,
+        0,
+        18,
+        4
+       ],
+       [
+        1,
+        2,
+        1,
+        18,
+        4
+       ],
+       [
+        2,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        2,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        2,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        2,
+        1,
+        0,
+        18,
+        4
+       ]
+      ]
+     }
+    ]
+   },
+   "bush-low": {
+    "kind": "blocks",
+    "parts": [
+     {
+      "name": "stem",
+      "blocks": [
+       [
+        0,
+        0,
+        0,
+        17,
+        3
+       ]
+      ]
+     },
+     {
+      "name": "whorl",
+      "blocks": [
+       [
+        -2,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        -2,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        -2,
+        1,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        -1,
+        1,
+        -1,
+        18,
+        4
+       ],
+       [
+        -1,
+        1,
+        0,
+        18,
+        4
+       ],
+       [
+        -1,
+        1,
+        1,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        -2,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        0,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        0,
+        1,
+        -1,
+        18,
+        4
+       ],
+       [
+        0,
+        1,
+        1,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        1,
+        0,
+        1,
+        18,
+        4
+       ],
+       [
+        1,
+        1,
+        -1,
+        18,
+        4
+       ],
+       [
+        1,
+        1,
+        0,
+        18,
+        4
+       ],
+       [
+        1,
+        1,
+        1,
+        18,
+        4
+       ],
+       [
+        2,
+        0,
+        -1,
+        18,
+        4
+       ],
+       [
+        2,
+        0,
+        0,
+        18,
+        4
+       ],
+       [
+        2,
+        1,
         0,
         18,
         4
@@ -163175,6 +163896,118 @@
     "recipe": "spruce-d",
     "x": -103,
     "z": -117,
+    "turn": 90
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-0",
+    "recipe": "bush",
+    "x": -121,
+    "z": -106,
+    "turn": 0
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-1",
+    "recipe": "bush-low",
+    "x": -136,
+    "z": -107,
+    "turn": 90
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-2",
+    "recipe": "bush",
+    "x": -146,
+    "z": -106,
+    "turn": 180
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-3",
+    "recipe": "bush-low",
+    "x": -151,
+    "z": -112,
+    "turn": 270
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-4",
+    "recipe": "bush",
+    "x": -147,
+    "z": -118,
+    "turn": 0
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-5",
+    "recipe": "bush-low",
+    "x": -122,
+    "z": -119,
+    "turn": 90
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-6",
+    "recipe": "bush",
+    "x": -111,
+    "z": -108,
+    "turn": 180
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-7",
+    "recipe": "bush-low",
+    "x": -110,
+    "z": -122,
+    "turn": 270
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-8",
+    "recipe": "bush",
+    "x": -113,
+    "z": -116,
+    "turn": 0
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-9",
+    "recipe": "bush-low",
+    "x": -134,
+    "z": -128,
+    "turn": 90
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-10",
+    "recipe": "bush",
+    "x": -142,
+    "z": -92,
+    "turn": 180
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-11",
+    "recipe": "bush-low",
+    "x": -145,
+    "z": -100,
+    "turn": 270
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-12",
+    "recipe": "bush",
+    "x": -94,
+    "z": -96,
+    "turn": 0
+   },
+   {
+    "kind": "tree",
+    "id": "tree-bush-13",
+    "recipe": "bush-low",
+    "x": -106,
+    "z": -104,
     "turn": 90
    },
    {

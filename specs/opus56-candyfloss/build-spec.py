@@ -16,7 +16,7 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from paint_rules import theme_rules  # noqa: E402
-from spec_helpers import bands, between, cell, inside, kinds, line, piece, solid  # noqa: E402
+from spec_helpers import both_teams, bands, between, cell, inside, kinds, line, piece, solid  # noqa: E402
 
 LEVEL, HIGH, FRONT = 14, 17, 12                                                            # top courses: the midway, the terraces behind it, the front edge
 TENT, GHOST, SPAWN = (-44, 97), (77, 56), (13, 86)
@@ -131,7 +131,7 @@ def clear_of_ways(x, z):
 
 
 pieces = [
-    piece("tent", *TENT, "big-top", **{"for": "wool-red-pink"}), piece("haunted", *GHOST, "ghost-house", turn=270, **{"for": "wool-red-purple"}), piece("wagon", *SPAWN, "caravan", **{"for": "spawn-red"}),
+    piece("tent", *TENT, "big-top", **{"for": "wool-red-cyan"}), piece("haunted", *GHOST, "ghost-house", turn=270, **{"for": "wool-red-purple"}), piece("wagon", *SPAWN, "caravan", **{"for": "spawn-red"}),
     piece("wheel", 0, 0, mirrors=False), piece("coaster", 0, 0, height={"at": 1}), piece("carousel", 8, 45), piece("cups", -31, 32, height={"at": 15}), piece("slide", 30, 37, height={"at": 17}), piece("cups-out", 38, -2, "cups"),
     piece("floss", -3, 65), piece("ducks", 28, 65), piece("target", 39, 65),
     piece("prize-one", -1, 79, "prizes", height={"at": HIGH + 1}), piece("prize-two", 27, 79, "prizes", height={"at": HIGH + 1}),
@@ -174,8 +174,8 @@ intent = {
     "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
     "spawns": [{"id": "spawn-red", "team": "red", "x": sx, "z": sz, "turn": 180, "protection": [box(sx - 7, sz - 4, sx + 8, sz + 5)], "house": {"wings": [{"corners": [[sx - 7, sz - 4], [sx + 7, sz + 4]]}], "style": None}, "doors": [{"edge": "north"}]}],
-    "wools": [room("pink", TENT, (tx - 13, tz - 15, tx + 14, tz + 14), [[tx - 12, tz - 12], [tx + 12, tz + 12]], "north", (-1, 79), (tx, tz), [[5, 12], [19, 12]]),
-              room("purple", GHOST, (gx - 12, gz - 11, gx + 11, gz + 12), [[gx - 8, gz - 9], [gx + 8, gz + 9]], "west", (27, 79), (gx + 2, gz), [[8, 3], [8, 15]])],
+    "wools": both_teams([room("cyan", TENT, (tx - 13, tz - 15, tx + 14, tz + 14), [[tx - 12, tz - 12], [tx + 12, tz + 12]], "north", (-1, 79), (tx, tz), [[5, 12], [19, 12]]),
+              room("purple", GHOST, (gx - 12, gz - 11, gx + 11, gz + 12), [[gx - 8, gz - 9], [gx + 8, gz + 9]], "west", (27, 79), (gx + 2, gz), [[8, 3], [8, 15]])], ("green", "brown")),
     "walls": [{"points": [[-52, WEST_WALL], [-36, WEST_WALL]]}, {"points": [[EAST_WALL, 48], [EAST_WALL, 62]]}],
     "chests": [{"x": x, "z": WEST_WALL - 2, "turn": 0} for x in (-49, -40)] + [{"x": EAST_WALL - 2, "z": z, "turn": 270} for z in (50, 59)],
     "build": {"maxHeight": CEILING, "areas": [box(-48, -24, 48, 24)]},

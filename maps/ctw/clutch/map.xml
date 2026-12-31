@@ -50,8 +50,8 @@
     <wools>
         <wool team="blue-team" color="white" location="-58,15,-113" monument="white-blue-monument"/>
         <wool team="blue-team" color="yellow" location="-135,14,27" monument="yellow-blue-monument"/>
-        <wool team="red-team" color="blue" location="58,15,113" monument="blue-red-monument"/>
-        <wool team="red-team" color="orange" location="135,14,-27" monument="orange-red-monument"/>
+        <wool team="red-team" color="lime" location="57,15,112" monument="lime-red-monument"/>
+        <wool team="red-team" color="magenta" location="134,14,-28" monument="magenta-red-monument"/>
     </wools>
     <filters>
         <all id="reds-woolrooms-filter">
@@ -106,21 +106,21 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">128.5,16,92.5</point>
-        <point id="red-spawn-point">-128.5,16,-92.5</point>
-        <point id="blue-wool-spawn">58,15,113</point>
+        <point id="blue-spawn-point">127.5,16,91.5</point>
+        <point id="red-spawn-point">-127.5,16,-91.5</point>
+        <point id="lime-wool-spawn">57,15,112</point>
         <point id="yellow-wool-spawn">-135,14,27</point>
-        <point id="orange-wool-spawn">135,14,-27</point>
+        <point id="magenta-wool-spawn">134,14,-28</point>
         <point id="white-wool-spawn">-58,15,-113</point>
         <point id="observer-spawn">0,63,0</point>
-        <block id="orange-red-monument">-115,17,-84</block>
-        <block id="blue-red-monument">-141,17,-81</block>
+        <block id="magenta-red-monument">-115,17,-84</block>
+        <block id="lime-red-monument">-141,17,-81</block>
         <block id="yellow-blue-monument">114,17,83</block>
         <block id="white-blue-monument">140,17,80</block>
         <rectangle id="blue-spawn" min="118,82" max="137,99"/>
         <rectangle id="red-spawn" min="-137,-99" max="-118,-82"/>
-        <rectangle id="orange-wool" min="125,-37" max="144,-15"/>
-        <rectangle id="blue-wool" min="48,98" max="67,121"/>
+        <rectangle id="magenta-wool" min="125,-37" max="144,-15"/>
+        <rectangle id="lime-wool" min="48,98" max="67,121"/>
         <rectangle id="yellow-wool" min="-144,15" max="-125,37"/>
         <rectangle id="white-wool" min="-67,-121" max="-48,-98"/>
         <union id="woolrooms">
@@ -128,8 +128,8 @@
             <region id="blues-woolrooms"/>
         </union>
         <union id="blues-woolrooms">
-            <region id="blue-wool"/>
-            <region id="orange-wool"/>
+            <region id="lime-wool"/>
+            <region id="magenta-wool"/>
         </union>
         <union id="reds-woolrooms">
             <region id="white-wool"/>
@@ -157,8 +157,8 @@
             </union>
             <region id="white-blue-monument"/>
             <region id="yellow-blue-monument"/>
-            <region id="blue-red-monument"/>
-            <region id="orange-red-monument"/>
+            <region id="lime-red-monument"/>
+            <region id="magenta-red-monument"/>
         </complement>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
@@ -178,11 +178,11 @@
         <spawner spawn-region="yellow-wool-spawn" player-region="yellow-wool" delay="1.5s">
             <item material="wool" damage="4"/>
         </spawner>
-        <spawner spawn-region="blue-wool-spawn" player-region="blue-wool" delay="1.5s">
-            <item material="wool" damage="11"/>
+        <spawner spawn-region="lime-wool-spawn" player-region="lime-wool" delay="1.5s">
+            <item material="wool" damage="5"/>
         </spawner>
-        <spawner spawn-region="orange-wool-spawn" player-region="orange-wool" delay="1.5s">
-            <item material="wool" damage="1"/>
+        <spawner spawn-region="magenta-wool-spawn" player-region="magenta-wool" delay="1.5s">
+            <item material="wool" damage="2"/>
         </spawner>
     </spawners>
     <block-drops>

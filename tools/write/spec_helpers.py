@@ -1,4 +1,4 @@
-"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside.
+"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside, tile, both_teams.
 Put `tools/write` on sys.path to import them."""
 
 
@@ -76,6 +76,33 @@ def oval(x, z, r, deep=None, turn=0, **rest):
     return {"type": "ellipse", "center_x": x + .5, "center_z": z + .5, "radius": r, "radius_z": deep or r, "turn": turn, **rest}
 
 
+def tile(blocks):
+    """One outline that holds exactly the `blocks`, a set of (x, z), wherever they lie: a drawn pattern in one paint rule. The
+    rectangles hang together by lines without width, walked out and back."""
+    rows, open_ = {}, {}
+    for x, z in blocks:
+        rows.setdefault(z, set()).add(x)
+    rects = []
+    for z in sorted(rows):
+        runs, held = set(), rows[z]
+        for x in sorted(held):
+            if x - 1 not in held:
+                start = x
+            if x + 1 not in held:
+                runs.add((start, x + 1))
+        for run in [run for run in open_ if run not in runs or rows.get(z - 1) is None]:
+            rects.append((*run, open_.pop(run), last + 1))
+        for run in runs:
+            open_.setdefault(run, z)
+        last = z
+    rects += [(*run, z, last + 1) for run, z in open_.items()]
+    ring, home = [], None
+    for x0, x1, z0, z1 in sorted(rects, key=lambda rect: (rect[2], rect[0])):
+        home = home or [x0, z0]
+        ring += [home, [x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]]
+    return {"type": "polygon", "vertices": ring + [home]}
+
+
 # ── heights ───────────────────────────────────────────────────────────────────────────────────────────────
 
 def between(value, rows):
@@ -95,3 +122,21 @@ def inside(x, z, ring):
         if (az > z) != (bz > z) and x < ax + (bx - ax) * (z - az) / (bz - az):
             held = not held
     return held
+
+
+# ── goals ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+FACING = {"north": "south", "south": "north", "west": "east", "east": "west"}
+
+
+def both_teams(wools, colours):
+    """Red's `wools` and their half turns for blue about 0, 0, each half turn in its colour of `colours`. An image that is left
+    to the studio takes its team's own colour, and any block of that colour on the map then counts as the wool."""
+    def turned(wool, colour):
+        far = lambda spot: {**spot, "x": -spot["x"] - 1, "z": -spot["z"] - 1}
+        (ax, az), (bx, bz) = wool["house"]["wings"][0]["corners"]
+        return {**wool, "id": f"wool-blue-{colour}", "owner": "blue", "color": colour, "spawn": far(wool["spawn"]),
+                "protection": [{"points": [[-x, -z] for x, z in ring["points"]]} for ring in wool["protection"]],
+                "house": {**wool["house"], "wings": [{"corners": [[-bx - 1, -bz - 1], [-ax - 1, -az - 1]]}], "chests": [[bx - ax - x, bz - az - z] for x, z in wool["house"]["chests"]]},
+                "doors": [{**door, "edge": FACING[door["edge"]]} for door in wool["doors"]], "monuments": [{**far(spot), "team": "red"} for spot in wool["monuments"]]}
+    return wools + [turned(wool, colour) for wool, colour in zip(wools, colours)]

@@ -179,9 +179,9 @@
  ],
  "wools": [
   {
-   "id": "wool-red-pink",
+   "id": "wool-red-cyan",
    "owner": "red",
-   "color": "pink",
+   "color": "cyan",
    "protection": [
     {
      "points": [
@@ -318,6 +318,152 @@
      "team": "blue",
      "x": -28,
      "z": -80,
+     "height": {
+      "at": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-green",
+   "owner": "blue",
+   "color": "green",
+   "protection": [
+    {
+     "points": [
+      [
+       57,
+       -82
+      ],
+      [
+       30,
+       -82
+      ],
+      [
+       30,
+       -111
+      ],
+      [
+       57,
+       -111
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 43,
+    "z": -98
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        31,
+        -110
+       ],
+       [
+        55,
+        -86
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      19,
+      12
+     ],
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "monuments": [
+    {
+     "team": "red",
+     "x": -1,
+     "z": 79,
+     "height": {
+      "at": 19
+     }
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-brown",
+   "owner": "blue",
+   "color": "brown",
+   "protection": [
+    {
+     "points": [
+      [
+       -65,
+       -45
+      ],
+      [
+       -88,
+       -45
+      ],
+      [
+       -88,
+       -68
+      ],
+      [
+       -65,
+       -68
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -80,
+    "z": -57
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -86,
+        -66
+       ],
+       [
+        -70,
+        -48
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      8,
+      15
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "east"
+    }
+   ],
+   "monuments": [
+    {
+     "team": "red",
+     "x": 27,
+     "z": 79,
      "height": {
       "at": 19
      }

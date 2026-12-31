@@ -220,7 +220,7 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
-    "spawns": [{"id": "spawn-red", "team": "red", "x": sx, "z": sz, "turn": 180, "layer": "works", "protection": [{"points": [[sx - 7, sz - 8], [sx + 8, sz - 8], [sx + 8, sz + 8], [sx - 7, sz + 8]]}],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "layer": "works", "protection": [{"points": [[sx - 7, sz - 8], [sx + 8, sz - 8], [sx + 8, sz + 8], [sx - 7, sz + 8]]}],
                 "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 6, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}]}],
     "destroyables": [{"owner": "red", "name": "Monument", "recipe": "limelight", "materials": "gold block", "x": mx, "z": mz, "height": {"at": LEVEL + 5}}],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-22, -44], [22, -44], [22, 44], [-22, 44]]}]},

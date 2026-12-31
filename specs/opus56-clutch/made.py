@@ -344,6 +344,12 @@ def horsetail(tall=13):
     return recipe("tree", stem=stem, whorl=whorl)
 
 
+def bush(tall=3, seed=0):
+    """A round bush on a short stem, wider than it is high."""
+    crown = {(x, y, z): leaf(0) for x in range(-2, 3) for y in range(tall) for z in range(-2, 3) if (x / 2.3) ** 2 + ((y - .4) / (tall - .6)) ** 2 + ((z + seed * .3) / (2.3 - seed * .5)) ** 2 <= 1 and (x or z or y > 1)}
+    return recipe("tree", stem={(0, y, 0): JUNGLE_LOG for y in (0, 1)[:tall - 1]}, whorl=crown)
+
+
 def scale_tree(tall=20, seed=0):
     """A tall conifer of the age: a bare trunk with a wide crown in two storeys."""
     trunk = {(x, y, z): SPRUCE_LOG for y in range(tall - 1) for x in ((0, 1) if y < tall - 6 else (0,)) for z in ((0, 1) if y < tall - 6 else (0,))}
@@ -456,5 +462,5 @@ def flyer():
     return built
 
 
-ALL = {"longneck": longneck(), "threehorn": threehorn(), "runner": runner(), "ribs": ribs(), "skull": skull(), "shell": shell(), "hut": hut(), "nest": nest(), "fern-tree": fern_tree(), "fern-low": fern_tree(6, 1), "horsetail": horsetail(), "horsetail-low": horsetail(9),
+ALL = {"longneck": longneck(), "threehorn": threehorn(), "runner": runner(), "ribs": ribs(), "skull": skull(), "shell": shell(), "hut": hut(), "nest": nest(), "fern-tree": fern_tree(), "fern-low": fern_tree(6, 1), "horsetail": horsetail(), "bush": bush(), "bush-low": bush(2, 1), "horsetail-low": horsetail(9),
        "scale-tree": scale_tree(), "scale-low": scale_tree(16, 2), "vertebra": vertebra(), "log": log(), "eggs": eggs(), "torch": torch(), "volcano": volcano(), "egg-marker": egg_marker(), "spawn-pad": spawn_pad(), "flyer": flyer()}

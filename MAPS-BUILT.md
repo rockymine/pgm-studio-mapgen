@@ -1447,6 +1447,15 @@ Its review is `review/opus56-clutch.md`, its report `reports/opus56-clutch.md`.
 |---|---|---|---|
 | `opus56-clutch` | ctw | Opus 5.6 | two teams, half turned, in a valley of dinosaurs over a drawn layout: one wool in a hunter's skull at the corner of the home land, one in a hatched egg on the west island, a hut of hides as spawn, a longneck over the front island and a way through a giant's ribs. The monuments are nests. |
 
+## Patchwork and Zellige
+
+Their reviews are `review/opus56-patchwork.md` and `review/opus56-zellige.md`, their report `reports/opus56-patchwork-zellige.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-patchwork` | ctw | Opus 5.6 | two teams, half turned, on two halves of a quilt sewn of patches of 4 by 4 to 8 by 8 blocks: one wool in a ball of yarn, one in a pincushion, a sewing box as spawn, scissors in a hole of the cloth. A cat sleeps on a cushion over the middle. |
+| `opus56-zellige` | dtc | Opus 5.6 | two teams, half turned, in two courtyards laid with tiles: the core is a lantern full of lava over a hole, with a star of eight points round it. A pavilion with a green roof is the spawn, four horseshoe arches stand over the lanes, and a carpet flies over the middle. |
+
 ## Two whole maps by one Opus
 
 One run, two places planned as one sentence each. The report is `reports/opus56-two-maps.md`.

@@ -128,8 +128,8 @@
   {
    "id": "spawn-red",
    "team": "red",
-   "x": -128,
-   "z": -92,
+   "x": -127.5,
+   "z": -91.5,
    "turn": 0,
    "protection": [
     {
@@ -318,6 +318,152 @@
      "team": "blue",
      "x": 114,
      "z": 83,
+     "height": {
+      "at": 17
+     }
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-lime",
+   "owner": "blue",
+   "color": "lime",
+   "protection": [
+    {
+     "points": [
+      [
+       67,
+       121
+      ],
+      [
+       48,
+       121
+      ],
+      [
+       48,
+       98
+      ],
+      [
+       67,
+       98
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 57,
+    "z": 112
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        48,
+        101
+       ],
+       [
+        66,
+        120
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      13,
+      17
+     ],
+     [
+      5,
+      17
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "north"
+    }
+   ],
+   "monuments": [
+    {
+     "team": "red",
+     "x": -141,
+     "z": -81,
+     "height": {
+      "at": 17
+     }
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-magenta",
+   "owner": "blue",
+   "color": "magenta",
+   "protection": [
+    {
+     "points": [
+      [
+       144,
+       -15
+      ],
+      [
+       125,
+       -15
+      ],
+      [
+       125,
+       -37
+      ],
+      [
+       144,
+       -37
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 134,
+    "z": -28
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        125,
+        -37
+       ],
+       [
+        143,
+        -19
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      13,
+      6
+     ],
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "monuments": [
+    {
+     "team": "red",
+     "x": -115,
+     "z": -84,
      "height": {
       "at": 17
      }

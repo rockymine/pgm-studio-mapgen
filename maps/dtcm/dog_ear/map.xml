@@ -83,8 +83,8 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">0.5,19,-74.5</point>
-        <point id="red-spawn-point">-0.5,19,74.5</point>
+        <point id="blue-spawn-point">-0.5,19,-75.5</point>
+        <point id="red-spawn-point">0.5,19,75.5</point>
         <point id="observer-spawn">72,33,0</point>
         <rectangle id="blue-spawn" min="-8,-82" max="7,-69"/>
         <rectangle id="red-spawn" min="-7,69" max="8,82"/>

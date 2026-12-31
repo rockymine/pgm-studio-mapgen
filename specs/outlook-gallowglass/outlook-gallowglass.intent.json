@@ -21,8 +21,8 @@
   {
    "id": "spawn-red",
    "team": "red",
-   "x": 0,
-   "z": 96,
+   "x": 0.5,
+   "z": 96.5,
    "turn": 180,
    "protection": [
     {
@@ -88,9 +88,9 @@
  ],
  "wools": [
   {
-   "id": "wool-red-red",
+   "id": "wool-red-purple",
    "owner": "red",
-   "color": "red",
+   "color": "purple",
    "protection": [
     {
      "points": [
@@ -243,6 +243,168 @@
      "team": "blue",
      "x": -5,
      "z": -91,
+     "height": {
+      "at": 17
+     }
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-yellow",
+   "owner": "blue",
+   "color": "yellow",
+   "protection": [
+    {
+     "points": [
+      [
+       49,
+       -87
+      ],
+      [
+       36,
+       -87
+      ],
+      [
+       36,
+       -102
+      ],
+      [
+       49,
+       -102
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": 42,
+    "z": -97
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        37,
+        -101
+       ],
+       [
+        47,
+        -91
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      8,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "monuments": [
+    {
+     "team": "red",
+     "x": -4,
+     "z": 90,
+     "height": {
+      "at": 17
+     }
+    }
+   ]
+  },
+  {
+   "id": "wool-blue-lime",
+   "owner": "blue",
+   "color": "lime",
+   "protection": [
+    {
+     "points": [
+      [
+       -36,
+       -91
+      ],
+      [
+       -49,
+       -91
+      ],
+      [
+       -49,
+       -106
+      ],
+      [
+       -36,
+       -106
+      ]
+     ]
+    }
+   ],
+   "spawn": {
+    "x": -43,
+    "z": -101
+   },
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -48,
+        -105
+       ],
+       [
+        -38,
+        -95
+       ]
+      ]
+     }
+    ],
+    "style": null,
+    "chests": [
+     [
+      8,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "doors": [
+    {
+     "edge": "south"
+    }
+   ],
+   "monuments": [
+    {
+     "team": "red",
+     "x": 4,
+     "z": 90,
      "height": {
       "at": 17
      }
