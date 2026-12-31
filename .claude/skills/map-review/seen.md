@@ -32,7 +32,7 @@
 - Chests away from their wall.
 - Blocks that are valid and look wrong, such as tiles in natural rock or a checker on a side face.
 
-**Read a note about one of these as a kind of fault**, and search the whole map for it (`pgm-map`, page rework).
+**Read a note about one of these as a kind of fault**, and search the whole map for it (page notes).
 
 ## Check and adjust
 

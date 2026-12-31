@@ -20,7 +20,6 @@ description: >-
 | Page | Open it to |
 |---|---|
 | `source.md` | write the first source of a map |
-| `rework.md` | change a map from notes, step by step |
 
 ## Usage
 
@@ -38,11 +37,11 @@ description: >-
 4. Pieces. Ask `POST /map/{slug}/sketch/placement?for=<kind>` for free columns, place, then look with `render/eye` at each piece, from two sides.
 5. Goals and ways. Ask `GET /map/{slug}/walk` from each spawn to each goal, `GET /map/{slug}/goals` and `GET /map/{slug}/preflight`. A team is named by its id and `-team`, such as `team=red-team`. A monument or core needs a `recipe` (`goals`).
 
-After the pieces stand, go back to the ground around each one and adjust it. A collision or lost block means that the piece is placed wrong, so move it.
+After each stage, judge the map with `map-review`. After the pieces stand, go back to the ground around each one and adjust it. A collision or lost block means that the piece is placed wrong, so move it.
 
 **Start a run.** The author decides which studio the chat drives (`CLAUDE.md`). Ask `GET /api/health` before you start a studio; an own studio needs `ASPNETCORE_ENVIRONMENT=Development`, which `./tools/dev.sh` sets, or every write is refused `401`. Read `GET /glossary` once.
 
-**Take over a map that exists.** For a rework, open `rework.md`. Read `GET /notes?status=open`, `GET /map/{slug}/changes?since=<your last change>&format=text` and `GET /map/{slug}/diff`. A hand edit shows what the author wants. The next store is refused `409` until `build-spec.py` takes the edit in with `--after <change>`, or drops it with `--discard <change>` where the author agreed.
+**Take over a map that exists.** Read `GET /notes?status=open`, `GET /map/{slug}/changes?since=<your last change>&format=text` and `GET /map/{slug}/diff`. A hand edit shows what the author wants. The next store is refused `409` until `build-spec.py` takes the edit in with `--after <change>`, or drops it with `--discard <change>` where the author agreed.
 
 **Store a spec.** `tools/drive.py <specdir> "<Map Name>"` stores, reports and exports. `--dry` lists what would change and stops, `--no-world` skips the export, and `--out` names the folder for the world. `tools/write/spec_helpers.py` holds the short forms that `build-spec.py` and `made.py` share.
 
@@ -52,7 +51,7 @@ After the pieces stand, go back to the ground around each one and adjust it. A c
 
 | Group | Skills |
 |---|---|
-| work | `pgm-map`, `map-faults`, `authoring-run` |
+| work | `pgm-map`, `map-faults`, `map-review`, `authoring-run` |
 | idea | `map-idea`, `composed-maps` |
 | play | `game-modes`, `spawns-and-rooms`, `goals`, `walls-and-crossings`, `shops` |
 | building blocks | `building-blocks` |
@@ -67,6 +66,6 @@ After each drive, state three numbers from the report before you look at a pictu
 
 `GET /map/{slug}/state` lists what a map holds and which moves are open. Write `build-spec.py`, and no script that reads the built world; ask the studio instead. A world that is not a stored map is read with `tools/world/anvil.py`, `lift.py` and `world-diff.py`.
 
-While authoring a new map, open no other map's spec (`rework.md` states the exception). Transect what you computed yourself before you build on it.
+Open no other map's spec while authoring. Transect what you computed yourself before you build on it.
 
 Filter a `*.layout.json` or report with `jq` or `grep`. The report is kept as `out/reports/<slug>.txt`. Trust `column` where two reads disagree. The API answer outranks `openapi.json`, which outranks a skill, which outranks a committed spec.

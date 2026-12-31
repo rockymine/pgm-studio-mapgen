@@ -16,7 +16,8 @@ description: >-
 | `reads.md` | choose the read that answers a question, or walk the map |
 | `record.md` | find which step of the build did something |
 | `pictures.md` | show the stages of a build, or one kind of piece alone |
-| `seen.md` | find faults no check reports |
+
+`map-review` lists faults that no check reports.
 
 ## Usage
 
