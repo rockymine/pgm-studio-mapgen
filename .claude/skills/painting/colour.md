@@ -1,17 +1,12 @@
 # Colour
 
-## The biome tints grass, leaves and water
+## Definition
 
-- **Choose the biome before the patterns.** `GET /terrain/biomes` lists hex colours and `sharesTintWith`.
-- A cold map takes a cold biome (`Ice plains`, `Cold taiga`, `Frozen river`, all `#80b497`; `Cold beach` `#83b593`).
-- Grass with podzol is harsh on `Plains` and calm on `Mesa` or `Swampland`, where the tint meets it.
-- **Grass may go on sand, badlands or ash under a fitting biome**: `Savanna` (`#bfb755`) beside sand; `Swampland` or
-  `Mesa` beside red sand; a cold biome beside snow.
-- **The map's `biome` covers the whole map**, as one, in cells or as noise. A paint rule with a `biome` gives one area
-  its own, so a swamp on a savanna is a rule with an `outline` and `Swampland`.
-- **One biome per colour.** Biomes that share a tint are one biome on the ground.
+**The biome tints grass, leaves and water**, and every block has a colour and a texture of its own. Both decide whether two blocks read as one ground.
 
-## Leaves and the biome
+## Fields
+
+`GET /terrain/biomes` lists each biome's grass, leaf and water colour and `sharesTintWith`, and `GET /terrain/blocks` every block's colour and how loud its texture is. A biome in a theme is an object such as `{"kind": "solid", "id": 35}`.
 
 **Four kinds of leaves take the biome's colour, two keep their own.** On a savanna, birch and spruce leaves stay green
 between olive trees.
@@ -53,7 +48,7 @@ recipes["baobab"] = tinted(TREES["baobab-1"]["style"])
 
 Look at the result with `render/eye`.
 
-## Stained clay, as it renders
+Stained clay renders darker than its name:
 
 | name | hex | reads as |
 |---|---|---|
@@ -72,7 +67,13 @@ Look at the result with `render/eye`.
 
 Unstained hardened clay is #975d43. `GET /terrain/blocks` has every block's colour.
 
-## Loud textures
+## Usage
+
+**Choose the biome before the patterns.** A cold map takes a cold biome (`Ice plains`, `Cold taiga`, `Frozen river`, all `#80b497`; `Cold beach` `#83b593`). Grass with podzol is harsh on `Plains` and calm on `Mesa` or `Swampland`, where the tint meets it.
+
+**Grass may stand on sand, badlands or ash under a fitting biome**: `Savanna` (`#bfb755`) beside sand, `Swampland` or `Mesa` beside red sand, a cold biome beside snow.
+
+**Set one biome per tint.** The map's `biome` covers the whole map, and a paint rule with a `biome` gives one area its own, such as a swamp with an `outline` and `Swampland` on a savanna.
 
 A loud block is fine as an accent or a speck and wrong in a mass. By texture contrast the loudest are polished
 diorite, mossy cobblestone, diorite, granite (35 and up), then hay, red mushroom, brick, cobblestone and grass
@@ -81,7 +82,8 @@ diorite, mossy cobblestone, diorite, granite (35 and up), then hay, red mushroom
 Stone (12), sand (14), snow (7) and hardened clay (4) are calm. A limit of 28 for "keep it to
 under a third of a set" is a guess. Look at the result with `render/eye`.
 
-## Stylised stone
+**Carry a stylised stone by one hue.** Prismarine, mossy cobblestone and emerald ore share a green; a stone of cyan clay is seen as dark grey.
 
-A stylised rock or wall is carried by **one hue**: prismarine, mossy cobblestone and emerald ore share a green.
-A stone made of cyan clay is a dark grey rock.
+## Check and adjust
+
+`GET /map/{slug}/render/eye?look=x,z` shows the colour in real textures.
