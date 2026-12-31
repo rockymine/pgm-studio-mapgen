@@ -43,6 +43,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/emberhowe` | `opus5c-emberhowe` | `specs/opus5c-emberhowe` |
 | `ctw/emberwood_vale` | `sonnet5-emberwood-vale` | `specs/archive/sonnet5-emberwood-vale` |
 | `ctw/fellgate_moor` | `sonnet-r5-fellgate` | `specs/archive/sonnet-r5-fellgate` |
+| `ctw/fifteen_stones` | `opus56-fifteen-stones` | `specs/opus56-fifteen-stones` |
 | `ctw/flintwick` | `opus5-flintwick` | `specs/opus5-flintwick` |
 | `ctw/four_winds_compound` | `sonnet-compass` | `specs/archive/sonnet-compass` |
 | `ctw/frostvault` | `freeform/lib/boards/frostvault` | `freeform/lib/boards/frostvault` |
