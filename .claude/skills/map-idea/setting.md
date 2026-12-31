@@ -20,10 +20,6 @@
 
 **Write every identity sentence of a set of maps together**, so the second differs from the first in more than blocks. Vary the ground family across a set, because grey stone is what maps drift to.
 
-## Surroundings
-
-Open no other map's spec while authoring: a solved arrangement is reused once seen.
-
 ## Check and adjust
 
 `GET /map/{slug}/render/eye?from=x,z&look=x,z` shows the background from a spawn.

@@ -1,6 +1,6 @@
 ---
 name: map-idea
-description: Decide what a map is before drawing it. Load first when authoring a new map: identity, map kind, places, how things read together.
+description: Decide what a map is before drawing it. Load first when authoring a new map: identity, map kind, places, how things read together, or when taking over a composed map from GET /compose.
 ---
 
 # The idea of a map
@@ -32,14 +32,18 @@ The arrangement, the biome and the size cannot change afterwards without redoing
 
 **Fill an empty place with what fits there**, such as plants, smoke or steam, craters, ore or small fragments.
 
+**Open no other map's spec while authoring**: a solved arrangement is reused once seen.
+
 **A side may be several islands.** A smaller middle island gives a fight of its own; one square platform per side makes maps look alike.
 
 ## Surroundings
 
-**Tie every piece to something else on the map.** Before placing one, say what it stands on, who uses it and what it acts on: a mill has a stream and a path for its sacks. These are examples, not parts to build.
+**Tie every piece to something else on the map.** Before placing one, say what it stands on, who uses it and what it acts on: a mill has a stream and a path for its sacks. The mill is an example, not a part to build.
 
 ## Check and adjust
 
 **Load `game-modes` and read the file of your mode before building.** A question of play that neither settles is decided, built and recorded in the report as an open question.
 
 No check says whether a piece serves a purpose; only the plan of places does.
+
+**Review a built map with `map-review`**, which checks the identity sentence and the places again.

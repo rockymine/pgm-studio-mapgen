@@ -6,7 +6,20 @@
 
 ## Fields
 
-`PUT /map/{slug}/places` states the places before building. A place has an `outline`, stated like a ground shape (`ground`), and a kind (`road`, `crest`, `path`, `flat`, `room`, `hall`, `lane`, `stair`) or none for a mark. A single spot is a `point` with a `reach` in blocks.
+`PUT /map/{slug}/places` states the places before building, replacing the whole list.
+
+| Field | What it states |
+|---|---|
+| `id` | its name in calls, unique on the map |
+| `name` | what the list and the canvas label it |
+| `outline` | a shape, stated as in `ground`; a single spot is a `point` |
+| `kind` | `road`, `crest`, `path`, `flat`, `room`, `hall`, `lane`, `stair`, or none for a mark |
+| `reach` | blocks round a point that are its ground |
+| `radius` | blocks to each side of a line |
+| `holds` | the `id` of a play piece in the intent that it stands for, such as a spawn |
+| `floor` | the block a rectangle, polygon or ellipse stands at |
+
+A vertex is `[x, z]` or `[x, z, y]`, where `y` is the height there. Points and lines carry heights on their vertices, all of a line or none.
 
 ```text
 {"id": "tower", "name": "Tower", "outline": {"type": "point", "vertices": [[12, 30]]}, "reach": 2}
