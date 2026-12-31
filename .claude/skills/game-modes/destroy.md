@@ -57,7 +57,7 @@ clear the ground round the goal, trees and foliage first.
   `<destroyables show-progress="true" completion="75%">`. The distances in the findings are then those of the small one, so walk to the object by hand.
 - **State which materials count.** An outer coat of one material that players peel off, with an inside that stays, keeps the shape to the end.
 - **The tool fits the coat**: shears for wool, a pickaxe for clay, TNT for all of it.
-- **Kits can split the work**: one fights, one builds cannons, one shoots. The studio hands out one kit, so further ones are written by `match.py` too.
+- **Kits can split the work**: one fights, one builds cannons, one shoots. A map states further kits in `kits`, and a zone or a shop hands them out.
 
 ## Floating maps
 

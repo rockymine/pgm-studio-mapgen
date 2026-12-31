@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Rootfall's map.xml: everybody against everybody, which the studio cannot state, so this writes the file whole.
+"""Rootfall's map.xml: its rules, hunger, time of day and kill reward are beyond what the studio states, so this writes the file whole.
 
-The studio wants a team and one spawn a team; the intent gives it a stand-in for both. Run it after each export:
+The intent gives the studio one stand-in team and spawn. The kit is stated in the spec and read from the export. Run it after each export:
 `python3 specs/outlook-rootfall/match.py maps/ffa/rootfall`. The elements follow the rage maps under `ffa/` in
 OvercastCommunity/CommunityMaps.
 """
 import os
+import re
 import sys
 
 # x, y and z of the feet, and the way a player looks. PGM starts each player at the point farthest from every opponent.
@@ -36,26 +37,7 @@ XML = """<map proto="1.5.0">
     </score>
     <time result="score">8m</time>
     <rage/>
-    <kits>
-        <kit id="rage-kit">
-            <clear/>
-            <item slot="0" material="stone sword" unbreakable="true">
-                <enchantment>sharpness</enchantment>
-            </item>
-            <item slot="1" material="bow" unbreakable="true">
-                <enchantment>power</enchantment>
-                <enchantment>sharpness</enchantment>
-            </item>
-            <item slot="2" material="arrow" amount="2"/>
-            <helmet material="leather helmet" team-color="true" unbreakable="true" locked="true"/>
-            <chestplate material="leather chestplate" team-color="true" unbreakable="true" locked="true"/>
-            <leggings material="leather leggings" team-color="true" unbreakable="true" locked="true"/>
-            <boots material="leather boots" team-color="true" unbreakable="true" locked="true"/>
-            <game-mode>adventure</game-mode>
-            <effect duration="2s" amplifier="255">resistance</effect>
-        </kit>
-    </kits>
-    <spawns>
+{kits}    <spawns>
         <spawn kit="rage-kit" spread="true">
             <regions>
 {starts}
@@ -105,5 +87,10 @@ XML = """<map proto="1.5.0">
 
 if __name__ == "__main__":
     starts = "\n".join(f'                <point yaw="{yaw}">{x + .5},{y},{z + .5}</point>' for x, y, z, yaw in STARTS)
-    with open(os.path.join(sys.argv[1], "map.xml"), "w") as out:
-        out.write(XML.format(starts=starts))
+    path = os.path.join(sys.argv[1], "map.xml")
+    with open(path) as held:
+        kits = re.search(r" *<kits>.*?</kits>\n", held.read(), flags=re.S)
+    if kits is None:
+        raise SystemExit("the export has changed: it states no kit")
+    with open(path, "w") as out:
+        out.write(XML.format(starts=starts, kits=kits[0].replace('"spawn-kit"', '"rage-kit"')))

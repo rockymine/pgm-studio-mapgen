@@ -34,6 +34,24 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 - **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room.
   Pieces also keep 3 blocks from a spawn's and a wool's ground.
 
+## Kits
+
+**A map states its own kits in `kits`, in the intent or the refinement.** The kit with the id `spawn-kit` takes the
+place of the studio's. A zone's `kit` or a shop's `action` names any other. A kit states `items`, the four armour
+slots, `effects`, `maxHealth` and `gameMode`, and `teamColor` dyes leather.
+
+**The refinement can copy a library kit.** `{"library": "rage", "id": "spawn-kit"}` takes the row's kit, with the
+fields beside the name laid over it, and `GET /api/kits` lists the rows. The map's report says for each monument and
+core how long one block takes with the spawn kit.
+
+```json
+"kits": [{"id": "spawn-kit",
+  "items": [{"slot": 0, "material": "stone sword"}, {"slot": 2, "material": "stone pickaxe",
+             "enchantments": [{"name": "efficiency", "level": 1}]}],
+  "helmet": {"material": "iron helmet"},
+  "chestplate": {"material": "leather chestplate", "teamColor": true}}]
+```
+
 ## Wool rooms
 
 - **A wool room sits in a corner, two faces on void.** A room with ground all round is nothing to hold.
@@ -49,7 +67,7 @@ description: Seat spawns, wool rooms and the observer: land behind them, doors, 
 ## State it
 
 - Intent: `spawns` (`x`, `z`, `height`, `turn`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`,
-  `doors`, `house`), `observer`.
+  `doors`, `house`), `observer`, `kits`.
 - A spawn's `iron` lists cubes `{minX, minZ, renew}`. A wool's `spawn` is `{x, z, height}` and every wool states one.
   A monument states `x` and `z` together or neither.
 - A spawn and the observer state `x` and `z`. `turn` is where an arriving player looks, in degrees clockwise with
