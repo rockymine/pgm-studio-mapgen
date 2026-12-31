@@ -309,7 +309,7 @@ props = [
     recipe("lander", *SPAWN, **{"for": "spawn-red"}, height={"at": CABIN}), recipe("greenhouse", *GREENHOUSE, turn=90, height=top(GREENHOUSE, 0)), recipe("drill", *DRILL, height=top(DRILL)),
     recipe("base", *made.BASE, height={"at": FLOOR}), recipe("beam", *TOWER, height={"at": FLOOR}), recipe("satellite", *TOWER, height={"at": FLOOR}),
     recipe("way-up", 13, 76, "flight", height={"at": FLOOR}), recipe("way-north", 45, 67, "steps", turn=90, height={"at": FLOOR}), recipe("cradle", *CORE, height={"at": next(f[3] for f in FLATS if f[:2] == CORE) + 1}),
-    lying("rover", 5, 60, turn=180), lying("crates-a", -35, 85, "crates", turn=90), lying("crates-b", 46, 46, "crates", turn=90),
+    lying("rover", 5, 60, turn=180), recipe("crates-a", -22, 57, "crates", height={"at": 41}), lying("crates-b", 56, 63, "crates"),
     lying("meteorite", 12, 48), lying("shards-a", -19, 45, "shards"), lying("probe", 46, 60), lying("shards-b", -44, 76, "shards", turn=90),
     {"id": "marker", "kind": "object", "recipe": "comet", "for": "goal marker", "paint": "team"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"},
     *[recipe(name, at[0], at[2], height={"at": at[1]}) for name, at, _ in HEAVENS[:6]], *chests, *scattered(), *belt(),
