@@ -23,7 +23,7 @@ Shapes on layers draw an object that the ground logic understands: bridges, deck
 
 **Draw a tunnel or a wall as the solid around the space**, not as a cut with `subtract`.
 
-**Build a structure for a contested middle**, such as a double deck with legs, a floor with 3 blocks free below and a roof with 4. It is a height to hold and a room to hide in.
+**Build a structure for a contested middle**, such as a double deck with legs, a floor with 3 blocks free below and a roof with 4. Players hold the upper deck and take cover on the lower one.
 
 **Give stairs that meet a landing as wide as they are.** A figure or a post at the corner leaves a way one block wide.
 

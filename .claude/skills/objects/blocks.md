@@ -13,7 +13,7 @@ A recipe of kind `blocks` holds `parts`, each a `name` and `blocks` rows of `[x,
 
 ## Usage
 
-**Separate parts by material.** A chimney, a hatch or a handle takes another block family or tone than the part it sits on. A light beam or a flame is stained glass, and the map holds nothing that the theme has no place for.
+**Separate parts by material.** A chimney, a hatch or a handle takes another block family or tone than the part it sits on. A light beam or a flame is stained glass. Ask of each block on the object whether the theme has a place for it.
 
 **Give the faces depth.** Stairs, slabs, fences, panes and iron bars stand half a block or a block in front of or behind a wall. A second colour in the same face gives no depth.
 
@@ -29,13 +29,13 @@ Example: a section of a wall with a plinth, a window set back and a cornice of s
 
 **Round a body with stairs.** Use full blocks, and at the edge upright and upside-down stairs.
 
-**Draw a diagonal beam as stairs**, with stairs upside down under them; it reads finer than a run of logs. A thin curve, such as a bone, is made of stairs and slabs turned block by block, with plain quartz blocks and not quartz pillars, whose grooves show. Such blocks touch by an edge, which draws the complaints `piece held` and `piece meets by face`. A placement line of that name without `masks`, `for` the piece id, silences one.
+**Draw a diagonal beam as stairs**, with stairs upside down under them; the beam looks thinner than one of logs. A thin curve, such as a bone, is made of stairs and slabs turned block by block, with plain quartz blocks and not quartz pillars, whose grooves show. Such blocks touch by an edge, which draws the complaints `piece held` and `piece meets by face`. A placement line of that name without `masks`, `for` the piece id, silences one.
 
 **Light an object with torches** on a post, a fence or a cobblestone wall. A cave takes redstone torches, which are darker.
 
 **Make a surface pattern with stairs.** Two stairs against each other make a block with a gap. Keep every gap in a floor 0.5 deep, and never one block wide, or a player gets stuck. Against a wall a gap of one block is fine.
 
-**Keep a round or leaning object large.** A curve or slant needs many blocks to read. Keep its surface smooth, and prefer 45 degrees to other angles, above all for a round or cubic object.
+**Keep a round or leaning object large.** With few blocks, a curve or slant looks like a few steps. Keep its surface smooth, and prefer 45 degrees to other angles, above all for a round or cubic object.
 
 **Plan a break.** Give a wreck or a ruin one clear gap with broken edges. Random missing blocks look like faults, so use randomness only for single loose parts.
 

@@ -20,7 +20,7 @@ A boulder is a single rock, and a recipe defines its form, size and material. A 
 | `rough` | roughness of the surface, `{"share": 0}` to `{"share": 0.5}` | set by the form |
 | `rock` | material (`building-blocks`) | a mix of stone, cobblestone and andesite |
 
-The piece states `kind`, `recipe`, `x`, `z` and `seed`. `GET /boulder-styles` lists the boulders of the library.
+The piece states `kind`, `recipe`, `x`, `z`, `seed`, `turn` (0, 90, 180 or 270) and `height`. A boulder stands on the ground only, so `height` is left out or `{"over": 0}`. `GET /boulder-styles` lists the boulders of the library.
 
 ## Usage
 
@@ -28,7 +28,9 @@ The piece states `kind`, `recipe`, `x`, `z` and `seed`. `GET /boulder-styles` li
 
 **Choose the material.** Use the stone of the surrounding ground and one second stone of a similar colour. If the boulder and the ground have the same colours, change the ground around the boulder.
 
-**Choose the position.** Place a boulder where a natural process or a person would have left it: at the foot of a slope, on a river bank or at the edge of a field.
+**Choose the position.** Place a boulder where a natural process or a person would have left it: at the foot of a slope, on a river bank or at the edge of a field. `POST /map/{slug}/sketch/placement` with `for` set to a recipe or an id answers where it may stand.
+
+**Take the rock out of line with the grid.** A `width` below 1 makes a long rock, and `turn` and `seed` set the direction it lies in.
 
 Example: a tall stone for the foot of a slope.
 
@@ -64,5 +66,5 @@ To list the rules for boulders, call `GET /rules?for=boulder&format=text`. To li
 Problems that no rule detects:
 
 - The boulder has no clear outline: increase `size` or reduce `rough`.
-- `piece stands whole` reports missing blocks on a slope: part of the boulder is inside the hill, and no change is needed.
+- `piece stands whole` or `piece cut off` reports missing blocks on a slope: part of the boulder is inside the hill. If most of the boulder is missing, give it another position.
 - The boulder has no relation to its position: move it, or change the ground around it.

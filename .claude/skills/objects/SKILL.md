@@ -21,11 +21,11 @@ An object is a structure that is neither a house, a tree nor a boulder, such as 
 
 **Draw the outline first and look at it from 30 to 40 blocks.** If nobody can name the object at that distance, more detail does not help.
 
-A bridge over water is covered in (`water`).
+For a bridge over water, load `water`.
 
 ## Surroundings
 
-- **Leave 1 block of free space around each object, and 2 to 3 around a large one that players pass.** A large object on the way to a goal leaves a passage in line with the goal.
+- **Leave 1 block of free space around each object, and 2 to 3 around a large one that players pass, as starting values.** A large object on the way to a goal leaves a passage in line with the goal.
 - A path keeps 3 blocks off a recipe. Painted ground without the label `path` passes it without the recipe being declined.
 - To let a crate or a barrel lean on a house, add a placement line `piece back from house` without `masks`, `for` their ids, and read `object stands whole` afterwards.
 
