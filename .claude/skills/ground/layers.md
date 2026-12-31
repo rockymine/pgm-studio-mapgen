@@ -23,7 +23,7 @@ A layer is one storey of the map with one span per column. A hole is a gap in th
 
 To hold water, flood it with a fluid piece of shape `basin`, drawn loosely round it, and keep its ends closed, because water at the void runs off. The bed keeps the ground, less its grass, until a paint rule colours it (`water`).
 
-**Show layers where they are meant.** Layers that show at the edge or front of a map against the void are normal. A mesh on a layer that floats is as thick as its `underside` states, whatever its heights.
+**Layers that show at the edge or front of a map against the void are normal.** A mesh on a layer that floats is as thick as its `underside` states, whatever its heights.
 
 ## Check and adjust
 

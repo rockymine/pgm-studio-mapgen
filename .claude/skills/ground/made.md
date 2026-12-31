@@ -14,8 +14,6 @@ Made ground is ground that was built: a floor, a stair, a level site. It meets t
 
 **Run the flat below a large object into the land over about 6 blocks** as a starting value, with `relief_scope` `"hold"` on the flat.
 
-**Give a floor a structured pattern**, such as an inlay, a checker or an ornament, not noise.
-
 **Ease the land down to a way that climbs through it.** A stair of fixed height cuts whatever land is higher and leaves walls. A `road` modifier along the same line lowers the land to the way. With `shoulder` 0 the wall stays, and may become a retaining wall in its own material.
 
 **Build a retaining wall as three thin shapes**: one block thick along each side of the stair, and one over the entrance. A way underground wants the material of the rooms below. 
@@ -26,7 +24,7 @@ For ground at height 20 and a stair 4 wide, lay a rectangle one block thick alon
 
 **State a flight in one of three ways**: an object of stair blocks and slabs, shapes of full blocks or slabs on a layer of their own, or a ramp with a paint rule that lays a stair before every step. `GET /examples?group=look` holds one of each.
 
-**Make a ramp's run a whole multiple of its rise.** 6 up over 12 gives treads of 2; over 15 the treads alternate between 2 and 3, which is seen as bumps. The ramp is one polygon with `height_mode` `"level"`, two anchors at the foot and two at the head, `skirt` 0 and a `material`.
+**Make a ramp's run a whole multiple of its rise.** 6 up over 12 gives treads of 2, in a ramp of 13, because its last block lies in the upper ground; over 15 the treads alternate between 2 and 3, which is seen as bumps. The ramp is one polygon with `height_mode` `"level"`, two anchors at the foot and two at the head, `skirt` 0 and a `material`.
 
 Example: the rule that lays stair blocks on a ramp. Put the id of the ramp's shape in place of `land`.
 
@@ -54,4 +52,4 @@ The flight's piece stands before the pieces it keeps off in `dressing.pieces`. W
 
 ## Check and adjust
 
-`stair cut into the land` complains where natural ground stands higher than both sides of a climbing shape whose floor does not wear that ground. It never refuses. A wall that is only painted on the face keeps grass on top, so the complaint may remain. Prove a flight with `GET /map/{slug}/walk` from foot to head and back.
+`stair cut into the land` complains where natural ground stands higher on both sides of a climbing shape whose floor does not wear that ground, on more of its sides than the rule allows (`GET /rules?rule=stair cut into the land`). It never refuses. A wall that is only painted on the face keeps grass on top, so the complaint may remain. Prove a flight with `GET /map/{slug}/walk` from foot to head and back.

@@ -14,6 +14,7 @@ description: Shape the land: arrangement, outlines, modifiers, levels, hills, st
 | Page | Open it to |
 |---|---|
 | `land.md` | shape the land: shapes, meshes, modifiers, levels, hills, rock, mountains, canyons |
+| `places.md` | turn places into ground with `takeover.json` |
 | `made.md` | build made ground: floors, stairs, the flat below a large object, the ground of a group of buildings |
 | `layers.md` | stack layers, cut holes and float ground |
 
