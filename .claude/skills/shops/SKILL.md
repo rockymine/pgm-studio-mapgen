@@ -5,10 +5,21 @@ description: State a shop, its keeper and the generator that mints its currency.
 
 # Shops
 
-**A shop is part of the intent, and it places its own keeper.** It goes in `shops`; with no place stated, the studio
-puts one keeper at every team's spawn.
+## Definition
 
-```json
+**A shop is part of the intent, and it places its own keeper.** It goes in `shops`; with no place stated, the studio puts one keeper at every team's spawn.
+
+## Fields
+
+A shop needs a tab and a tab needs an item; an empty one is left out, and a tab holds at most 28. `payments` are all taken together, each in a different currency, and none means free. `action` names a kit of the map's `kits`, or an action or kit of an include; leave it out to hand over the item.
+
+A keeper stands where it states `x` and `z`, or a `region` id the map holds. `turn` is where it looks, in degrees clockwise with 0 south.
+
+A spawner and a keeper stand on the ground without `height`: the pad is the top block and the item lands above it. `"height": {"at": 12}` states the course, `{"over": 2}` a rise over the ground.
+
+`reach` (unstated 5) is how near a player must stand, and `protect` (unstated 6) the side of the square nobody may dig. The fold copies a spawner, stated in the intent or in the refinement: state one side's, then count `<spawner` in the `map.xml`. A spawner cannot take a filter.
+
+```text
 "shops": [{
   "id": "item-shop", "name": "Quartermaster",
   "keeper": {"name": "Quartermaster", "mob": "Villager"},
@@ -21,23 +32,19 @@ puts one keeper at every team's spawn.
   "delay": "10s", "maxEntities": 5, "drops": [{"material": "gold nugget", "amount": 1}]}]
 ```
 
-## Decide
+## Usage
 
-- **The currency is something that looks valuable**: diamond, iron ingot, emerald, gold ingot, gold nugget or nether
-  star. Never a block.
-- **State what mints it.** No spawn kit carries it, so without a spawner nobody can buy.
-- **What a shop sells fits the map, the mode and the settings.** Where nobody can place blocks it sells none: wood
-  sold on a map without block placement buys nothing.
-- **Sold gear is better than what the map gives.** Where iron blocks stand on the map, players make iron armor and an
-  iron sword themselves, so sell a diamond one or nothing.
-- **A shop gives an edge in a fight**: better armor, a sword one step up (stone to iron, iron to diamond), arrows,
-  golden apples.
-- One tab of about eight icons is the usual shop. Prices are small numbers.
-- A second shop, for team upgrades, stands on the other side of the spawn.
+**Make the currency something that looks valuable**: diamond, iron ingot, emerald, gold ingot, gold nugget or nether star, never a block.
 
-## What real maps sell
+**State what mints it.** No spawn kit carries it, so without a spawner nobody can buy.
 
-Read off 25 community and public maps with a shop. Emerald is the commonest currency.
+**Sell what fits the map, the mode and the settings.** Where nobody can place blocks, sell none: wood sold on a map without block placement buys nothing.
+
+**Sell gear better than what the map gives**, such as a diamond sword where players can make an iron one, or nothing.
+
+**Give an edge in a fight**: better armor, a sword one step up (stone to iron, iron to diamond), arrows, golden apples. One tab of about eight icons is the usual shop, and prices are small numbers. A second shop, for team upgrades, stands on the other side of the spawn.
+
+**Compare with what real maps sell.** Read off 25 community and public maps with a shop, emerald is the commonest currency.
 
 | Mode | Sold |
 |---|---|
@@ -49,23 +56,14 @@ Read off 25 community and public maps with a shop. Emerald is the commonest curr
 
 Prices seen: a golden apple 2, an iron sword or a bow 5, an iron chestplate 12, a diamond one 16.
 
-## What the studio cannot state
+## Surroundings
 
-An item has no enchantment, damage or potion effect, so a half-used fire bow or a speed potion needs an `action` an
-include defines. A kill cannot drop currency: there are no kill rewards. Name what the map wanted in the run report.
+**A keeper lays no block and holds the two blocks its body fills**, so nothing is built into it.
 
-## The fields
+**Nobody may dig the square of `protect` round a spawner.**
 
-- A shop needs a tab and a tab needs an item; an empty one is left out. A tab holds at most 28.
-- `payments` are all taken together, each in a different currency. None means free.
-- A keeper stands in one place where it states `x` and `z`, or a `region` id the map holds. `turn` is where it looks,
-  in degrees clockwise with 0 south.
-- A keeper lays no block and holds the two blocks its body fills, so nothing is built into it.
-- `action` names a kit of the map's `kits`, or an action or kit of an include; leave it out to hand over the item.
-- A spawner and a keeper stand on the ground without `height`: the pad is the top block and the item lands above it.
-  `"height": {"at": 12}` states the course, `{"over": 2}` a rise over the ground.
-- `reach` (unstated 5) is how near a player must
-  stand, `protect` (unstated 6) the side of the square nobody may dig.
-- **The fold copies a spawner**, stated in the intent or in the refinement. State one side's, then count `<spawner` in the
-  `map.xml`.
-- A spawner cannot take a filter.
+**Where iron blocks stand on the map, players make iron armor and an iron sword themselves.**
+
+## Check and adjust
+
+An item has no enchantment, damage or potion effect in the studio, so a half-used fire bow or a speed potion needs an `action` an include defines. A kill cannot drop currency: there are no kill rewards. Name what the map wanted in the run report.

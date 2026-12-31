@@ -36,4 +36,4 @@ description: >-
 
 `GET /map/{slug}/findings` lists declined pieces and complaints. `GET /map/{slug}/transect?format=text` across a door or a stair shows that the course outside meets the course inside.
 
-**Look at a piece once by eye when you lift a rule for it.** A rule that keeps complaining about a piece hides a new fault at that piece.
+**Look at a piece once by eye when you lift a rule for it.** A rule that keeps complaining about a piece hides a new fault at that piece. A lift names only the pieces that were looked at, never a whole list at once.

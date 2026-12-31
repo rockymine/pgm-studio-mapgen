@@ -16,6 +16,7 @@ description: >-
 | `reads.md` | choose the read that answers a question, or walk the map |
 | `record.md` | find which step of the build did something |
 | `pictures.md` | show the stages of a build, or one kind of piece alone |
+| `measure.md` | find distances between pieces and collisions |
 
 `map-review` lists faults that no check reports.
 
@@ -46,18 +47,6 @@ A floating piece states the air under it and suggests the height to stand at. Ea
 `GET /rules?rule=<name>` gives what the rule measures and what mends it.
 
 **Know what a rule did not judge.** `GET /map/{slug}/criteria` marks a rule `nothingToJudge` where the map holds nothing for it. `?met=1` gives the number read for a met rule.
-
-**Measure between two pieces.** `GET /map/{slug}/measure` takes `piece`, `measure` as `/criteria?format=text` prints it, `against` and `within`, and answers one line for each copy. `against` is a kind, a use, a region or an id.
-
-| Question | Words |
-|---|---|
-| How far is this house from a path? | `piece=house:kiosk&measure=distance, flat line, least&against=path` |
-| What took blocks from this house? | `piece=house:kiosk&measure=extent, count, count, lost&against=shape,modifier,fix,carve,room,ground` |
-| Which pieces stand close to another? | `piece=object,house,tree,boulder,chest&measure=distance, flat line, least&against=object,house,tree,boulder,chest&within=2` |
-
-**Find collisions with `GET /map/{slug}/criteria?format=text&piece=object,house,boulder`.** `object stands whole` and `piece stands whole` name what holds lost blocks. Distance is measured from above to the nearest neighbour only; 0 or 1 means touching or over.
-
-A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewest blocks walk` and `extent, across, ratio, neck` take `own` or `enemy`.
 
 ## Surroundings
 
