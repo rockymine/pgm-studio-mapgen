@@ -76,15 +76,22 @@ core how long one block takes with the spawn kit.
   `observer decorated` reports.
 - `height` is `{"over": n}` over the ground or `{"at": y}`; unstated, the thing stands on the ground. A stated height
   is never lifted, and over the void it takes `at`. A spawn states no `height`, its pad sets it.
-- Put the observer on the middle line between the teams, out to the side of the map, on it or above its middle, and
-  never just behind one team's spawn. `observer between teams` reports a place more than two blocks off that line.
-- `observer.head` is a picture's hash, and puts that head on top of the block that carries the authors' sign of every holder. The map's name sign
-  wraps a long name by itself.
+- **The observer's `height` is the course of its floor**, not the course above it: `{"at": 20}` lays the pad at y 20.
+- Put the observer on the middle line between the teams, over the middle of the map or beside it, and never behind
+  one team's spawn. A large figure that carries the stand stands on that line too. `observer between teams` reports a
+  place more than two blocks off it.
+- **State `observer.head` on every map.** It is a picture's hash, and puts that head on the block that carries the
+  authors' sign of every holder. `observer.head` sets the head on the authors' block only, and a recipe sets any
+  other head. The map's name sign wraps a long name by itself.
+- **A recipe with `for: "observer"` replaces the bedrock pad** (below, *An own marker, pad or observer floor*).
 - To build the observer spawn, state `observer.signHolders`: a list of `{x, z, height, turn}`. The platform is gone
   then, and an empty list lays the pad alone.
 - A holder's `x` and `z` are the corner between its two blocks and its two signs. Its `turn` is the way the signs
-  face, in quarter turns with 0 north, and its course is one over the floor unless `height` states `at` or `over`
-  the pad. Behind a pad at 0, 0 the default is `{"x": 0, "z": -2, "turn": 180}`.
+  face, in degrees: 0 north, 90 east, 180 south, 270 west. Its course is one over the floor unless `height` states
+  `at` or `over` the pad. Behind a pad at 0, 0 the default is `{"x": 0, "z": -2, "turn": 180}`.
+- **A holder's `turn` and the observer's `turn` count from different sides.** A player who looks north has an
+  observer `turn` of 180, and the signs ahead face south, a holder `turn` of 180. A player who looks south
+  has an observer `turn` of 0 and a holder `turn` of 0. Look from the pad: both signs must be in the picture.
 - The floor is yours: an object of blocks at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island
   on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once.
 - Draw the floor whole: the pad takes the place of the four blocks it lies on.

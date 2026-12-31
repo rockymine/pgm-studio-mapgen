@@ -45,6 +45,6 @@ Name a rebuilt map as `mode/name` to refresh its picture. A session that cannot 
 
 **Look at every stage before the next one uses it.** Arrangement, ground, paint, decoration (`pgm-map`).
 
-**Before you show a map, look at what no check sees:** each cut face from the side, the inside of each building with its chests, where stairs meet, and the background from a spawn. Then walk it with `GET /map/{slug}/walk`, from each spawn to each goal.
+**Before you show a map, review it with `map-review`,** which holds the looks that no check replaces. Then walk the map with `GET /map/{slug}/walk`, from each spawn to each goal.
 
 A map is done when every complaint about a piece is mended, lifted for that piece with a placement line, or named in the report with its reason, and every open note has a reply.

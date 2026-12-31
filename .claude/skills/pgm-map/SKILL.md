@@ -15,18 +15,11 @@ description: >-
 
 ## Fields
 
-`PUT /map/{slug}/source` takes `name`, a `layout` and an `intent`. The smallest source that stores:
+`PUT /map/{slug}/source` takes `name`, a `layout` and an `intent`. The page `source.md` holds the smallest source that stores and the team colours.
 
-```text
-{"name": "min",
- "layout": {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": [
-   {"id": "g", "type": "rectangle", "operation": "add", "min_x": -20, "max_x": 20, "min_z": 10, "max_z": 40,
-    "floor": 0, "height": 10}]}}]},
- "intent": {"symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
-   "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}]}}
-```
-
-Team colours are `red`, `blue`, `green`, `yellow`, `aqua`, `gold`, `light purple`, `dark purple`, `dark aqua`, `dark green`, `dark red`, `dark blue`, `gray`, `dark gray`, `white` and `black`. A wool colour is a dye, so a team with a two-word colour needs `color` stated on its wools.
+| Page | Open it to |
+|---|---|
+| `source.md` | write the first source of a map |
 
 ## Usage
 
@@ -44,7 +37,7 @@ Team colours are `red`, `blue`, `green`, `yellow`, `aqua`, `gold`, `light purple
 4. Pieces. Ask `POST /map/{slug}/sketch/placement?for=<kind>` for free columns, place, then look with `render/eye` at each piece, from two sides.
 5. Goals and ways. Ask `GET /map/{slug}/walk` from each spawn to each goal, `GET /map/{slug}/goals` and `GET /map/{slug}/preflight`. A team is named by its id and `-team`, such as `team=red-team`. A monument or core needs a `recipe` (`goals`).
 
-After the pieces stand, go back to the ground around each one and adjust it. A collision or lost block means that the piece is placed wrong, so move it.
+After each stage, judge the map with `map-review`. After the pieces stand, go back to the ground around each one and adjust it. A collision or lost block means that the piece is placed wrong, so move it.
 
 **Start a run.** The author decides which studio the chat drives (`CLAUDE.md`). Ask `GET /api/health` before you start a studio; an own studio needs `ASPNETCORE_ENVIRONMENT=Development`, which `./tools/dev.sh` sets, or every write is refused `401`. Read `GET /glossary` once.
 
@@ -58,7 +51,7 @@ After the pieces stand, go back to the ground around each one and adjust it. A c
 
 | Group | Skills |
 |---|---|
-| work | `pgm-map`, `map-faults`, `authoring-run` |
+| work | `pgm-map`, `map-faults`, `map-review`, `authoring-run` |
 | idea | `map-idea`, `composed-maps` |
 | play | `game-modes`, `spawns-and-rooms`, `goals`, `walls-and-crossings`, `shops` |
 | building blocks | `building-blocks` |
@@ -69,7 +62,7 @@ After the pieces stand, go back to the ground around each one and adjust it. A c
 
 After each drive, state three numbers from the report before you look at a picture: ground walked, climbing 1 block and climbing 2 or more. State pieces placed and declined, and the greatest height difference per route. Then reply on each note, naming what changed and which number moved.
 
-**Answer every open note, and every complaint about a piece.** Mend it, lift the rule for that one piece with a placement line, or name it with its reason in the report. Before the first change, read the open notes; where a note can mean two things, reply with `"status": "needs-info"` and build nothing.
+**Answer every open note, and every complaint about a piece.** Mend it, lift the rule for that one piece with a placement line, or name it with its reason in the report. A line that lifts a rule states why the rule is wrong at this place, and the piece is looked at by eye. Before the first change, read the open notes. If a note can mean two things, build the likelier reading, show it and name the reading in the reply.
 
 `GET /map/{slug}/state` lists what a map holds and which moves are open. Write `build-spec.py`, and no script that reads the built world; ask the studio instead. A world that is not a stored map is read with `tools/world/anvil.py`, `lift.py` and `world-diff.py`.
 
