@@ -81,8 +81,8 @@ core how long one block takes with the spawn kit.
   one team's spawn. A large figure that carries the stand stands on that line too. `observer between teams` reports a
   place more than two blocks off it.
 - **State `observer.head` on every map.** It is a picture's hash, and puts that head on the block that carries the
-  authors' sign of every holder. A head on the block with the map's name needs an own recipe today. The map's name
-  sign wraps a long name by itself.
+  authors' sign of every holder. `observer.head` sets the head on the authors' block only, and a recipe sets any
+  other head. The map's name sign wraps a long name by itself.
 - **A recipe with `for: "observer"` replaces the bedrock pad** (below, *An own marker, pad or observer floor*).
 - To build the observer spawn, state `observer.signHolders`: a list of `{x, z, height, turn}`. The platform is gone
   then, and an empty list lays the pad alone.

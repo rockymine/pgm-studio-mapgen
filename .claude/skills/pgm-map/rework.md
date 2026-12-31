@@ -29,7 +29,7 @@
 
 **Carry a point about a mechanism to every open and merged map that has it.** The observer, floors, chests and markers are mechanisms.
 
-**Reuse technique, not looks.** Another map's spec may be read to find how a technique was stated, such as smoke, a flat under an object or an own pad. Do not copy a building, a paint mix or a landmark from it.
+**Reuse technique, not looks.** Another map's spec may be read to find how a technique was stated, such as a mask that keeps paint off a floor, or a recipe for a pad. Do not copy a building, a paint mix or a landmark from it.
 
 **Answer each round in three parts.** What the notes asked for, what you noticed and changed yourself, and what stays open.
 

@@ -10,7 +10,7 @@
 
 | Look | Faults it shows |
 |---|---|
-| `render/eye` at player height | sunken or painted-on pieces, lumpy rocks, bare walls, floating pieces |
+| `render/eye` at player height | sunken pieces, a piece one block deep on a wall, a boulder with single blocks standing out, bare walls, floating pieces |
 | `render/eye` from both teams' sides | the wrong team's colour |
 | `render/debug` from above | pieces out of line, gaps between buildings, one-sided placement |
 | `GET /map/{slug}/column` | a gap in the bedrock layer, a pad one course off, grass under a table |

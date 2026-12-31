@@ -6,7 +6,7 @@
 
 ## Fields
 
-`GET /map/{slug}/render/eye` takes `from`, `look`, `eye`, `y`, `yaw`, `pitch` and `cut`. `yaw` counts degrees clockwise with 0 south, as the `turn` of a spawn and of the observer does. Write a `turn` of 270 as `yaw=-90`.
+`GET /map/{slug}/render/eye` takes `from`, `look`, `eye`, `y`, `yaw`, `pitch` and `cut`. `yaw` counts degrees clockwise with 0 south, as the `turn` of a spawn and of the observer does.
 
 ## Usage
 
