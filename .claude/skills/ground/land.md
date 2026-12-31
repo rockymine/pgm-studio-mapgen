@@ -12,6 +12,8 @@ A shape adds or cuts ground inside an outline. A modifier changes its height or 
 
 **`points` on a `polygon` lays it as a mesh** through `[x, z, height]` points, the height a thickness over `floor`. Such a shape states no `height_mode`. One mesh can be the whole ground, cliffs included, and two meshes side by side meet.
 
+**A mesh needs `floor` at the top block of the ground under it**, such as 9, where a point of height 1 is level. Under that, the ground stays without a finding.
+
 **State mesh points past the outline too**, about 3 blocks out all the way round, at the height that the coast should have. With none, the ground falls to one block at the edge, and water runs off it. A low point out there makes a shore that falls on purpose.
 
 **A mesh joins places, and modifiers go on top.** Flats and roads taken from places keep their heights, and the mesh follows a raised one. A way at a fixed height needs mesh points along its sides, close beside it; the land slopes from there to your next point. Two rows of points about 4 blocks apart make a cliff. A `butte`, `crater` or `tunnel` works on a mesh.

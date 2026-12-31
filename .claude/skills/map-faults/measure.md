@@ -12,7 +12,7 @@
 | What took blocks from this house? | `piece=house:kiosk&measure=extent, count, count, lost&against=shape,modifier,fix,carve,room,ground` |
 | Which pieces stand close to another? | `piece=object,house,tree,boulder,chest&measure=distance, flat line, least&against=object,house,tree,boulder,chest&within=2` |
 
-**Ask whether two pieces really touch** with `GET /map/{slug}/record?piece=<one>&did=stands&masks=[{"kind":"blocks","of":"<other>","side":"around"}]&format=text`. It names the touching blocks, and an answer without a step means they do not touch. `of` takes one id.
+**Ask whether two pieces really touch** with `GET /map/{slug}/record?piece=<one>&did=stands&masks=[{"kind":"blocks","of":"<other>","side":"around"}]&format=text`. It names the touching blocks, and an answer without a step means they do not touch. `of` takes one id, of a shape, a fluid, a house or an object, and refuses a path, a spawn and the observer.
 
 **Find collisions with `GET /map/{slug}/criteria?format=text&piece=object,house,boulder`.** `object stands whole` and `piece stands whole` name what holds lost blocks.
 

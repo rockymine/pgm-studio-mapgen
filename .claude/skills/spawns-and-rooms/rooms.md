@@ -16,7 +16,7 @@
 
 **Two wools are equally far from the attacking spawn.** A deep wool and a walk-in beside it is a fault.
 
-**A room's building defaults to its region inset one block**, and `house` separates building and protection area. `roomStyles` in the refinement binds `wool` and `spawn`. An absent key is a bedrock box and `null` is open ground, so bind both.
+**A room's building defaults to its region inset one block**, and `house` separates building and protection area. `roomStyles` in the refinement binds `wool` and `spawn`. An absent key is a bedrock box and `null` is open ground, so bind both. Each is `{"style": ..., "paint": [...]}`, where `style` holds `foundation`, `storeys`, `roof`, `porch`, `front`, `beams` and `doorway`, without `kind` or `shell`.
 
 **An iron cube stands outside the shell, in the ring.** On a spawn it is 3 cubed and regrows; alone it is 4 cubed and mined once. A cube beside a spawn takes space from the hall.
 

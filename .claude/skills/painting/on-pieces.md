@@ -18,14 +18,14 @@
 
 **Write a path above the rules on houses**, since a rule on a house is laid after the houses, and so is every rule below it. It states no `slope` or `depth`.
 
-**Give a roof a new texture with a rule, not a new house.** Stairs and slabs stay stairs and slabs, and a block without a stair of its own leaves the stair as it was. The verge is its own part. A house drawn from blocks names its own part for the roof.
+**Give a roof a new texture with a rule, not a new house.** Stairs and slabs stay stairs and slabs, and a block without a stair of its own leaves the stair as it was. `verge` is the eave and gable edges, and the ridge course where the form states `ridgeCap`, so patches that cross a ridge take `roof` and `verge`. A house drawn from blocks names its own part for the roof.
 
-Example: two related stones on every studio roof.
+Example: cobblestone patches on every studio roof. A studio roof takes only `solid` and `laidLog` materials.
 
 ```json paint
-{"id": "roof-patches", "material": {"kind": "cell", "seed": 4, "cellSize": 2, "rise": 1,
-  "palette": [{"kind": "solid", "id": 98}, {"kind": "solid", "id": 4}]},
- "masks": [{"kind": "blocks", "of": "house", "parts": ["roof"]}]}
+{"id": "roof-patches", "material": {"kind": "solid", "id": 4},
+ "masks": [{"kind": "blocks", "of": "house", "parts": ["roof", "verge"]},
+   {"kind": "noise", "scale": 3, "from": 0.67, "seed": 5}]}
 ```
 
 **A block of a house keeps its kind.** Stairs and slabs are cut from the material, a pane takes only a pane, a fence a fence and a door a door, and a log lies as the one it replaces.

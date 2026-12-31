@@ -29,6 +29,8 @@ Example: a section of a wall with a plinth, a window set back and a cornice of s
 
 **Round a body with stairs.** Use full blocks, and at the edge upright and upside-down stairs.
 
+**State the data of a stair or a slab.** A stair's data 0, 1, 2 and 3 rises to the east, west, south and north, and 4 more turns it upside down. A slab (44 or 126) takes 8 more to lie in the upper half.
+
 **Draw a diagonal beam as stairs**, with stairs upside down under them; the beam looks thinner than one of logs. A thin curve, such as a bone, is made of stairs and slabs turned block by block, with plain quartz blocks and not quartz pillars, whose grooves show. Such blocks touch by an edge, which draws the complaints `piece held` and `piece meets by face`. A placement line of that name without `masks`, `for` the piece id, silences one.
 
 **Light an object with torches** on a post, a fence or a cobblestone wall. A cave takes redstone torches, which are darker.

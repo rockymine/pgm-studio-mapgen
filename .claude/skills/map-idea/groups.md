@@ -21,6 +21,8 @@
 
 **A line of sight is a relation.** Two pieces far apart are one group if a player sees them on one line, such as a tower and the gate it faces.
 
+**On a slope give each building its own level ground.** State one `level` for each, with `outer` near 1, since a level eases past its area and a later one overwrites its neighbour. A slope drawn as a mesh is described in `ground`.
+
 **Set the ground before the buildings.** Buildings drawn first have to be moved when the ground changes.
 
 ## Surroundings
