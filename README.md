@@ -12,7 +12,8 @@ maps/<mode>/<name>/map.xml                   what a PGM server loads
 maps/<mode>/<name>/map.png                   the picture a server lists the map by
 maps/INDEX.md                         which slug builds each world, and where its spec or scripts are
 specs/<slug>/                         the documents that were authored — build-spec.py, plan, refinement, layout, intent
-specs/<slug>/<slug>.png               the map from its long side, the one picture a map keeps
+specs/<slug>/<slug>.png               the map from its long side or its stated camera, the one picture a map keeps
+specs/<slug>/<slug>.camera.json       the camera of the map's picture: `eye`, `yaw`, `pitch`, `fov`
 specs/<slug>/provenance.json          what each pass placed, and which piece placed it
 review/<slug>.md                      the measured record for that map
 reports/<model>-runN.md               one agent run: what it could not say, what it got wrong, what worked
@@ -24,6 +25,9 @@ tools/                                the driver that posts those documents to t
 picture its map list shows. Everything that exists to be *looked at* rather than loaded lives beside the
 documents in `specs/<slug>/`: the map's picture, and the provenance sidecar that says which pass claimed
 which column. Uploading a map folder to a game server therefore carries no metadata with it.
+
+**A stated camera draws both pictures of a map.** `tools/drive.py` draws `specs/<slug>/<slug>.png` from it at 1160×984
+and shrinks that to `map.png` at 290×246, the size PGM lists a map by.
 
 **The layout is the one `OvercastCommunity/CommunityMaps` uses**: a game-mode folder and in it one folder per map,
 named for the map, so a mode folder copies straight into a server's map repository already sorted. `maps/INDEX.md` names what builds each world:
