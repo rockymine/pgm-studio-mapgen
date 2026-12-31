@@ -67,7 +67,7 @@ core how long one block takes with the spawn kit.
 ## State it
 
 - Intent: `spawns` (`x`, `z`, `height`, `turn`, `doors`, `house`, `iron`, `layer`), `wools` (`spawn`, `monuments`,
-  `doors`, `house`), `observer`.
+  `doors`, `house`), `observer`, `kits`.
 - A spawn's `iron` lists cubes `{minX, minZ, renew}`. A wool's `spawn` is `{x, z, height}` and every wool states one.
   A monument states `x` and `z` together or neither.
 - A spawn and the observer state `x` and `z`. `turn` is where an arriving player looks, in degrees clockwise with
