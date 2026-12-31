@@ -18,7 +18,7 @@ from paint_rules import theme_rules  # noqa: E402
 from spec_helpers import both_teams, bands, kinds, piece, solid, tile  # noqa: E402
 
 CELL, CEILING = 4, 35                                                                       # the side of the smallest patch, the build height
-BOX, YARN, CUSHION, BOBBINS = (10, 66), (-38, 42), (38, 54), ((2, 57, 16), (17, 57, 16))
+BOX, YARN, CUSHION, BOBBINS = (10, 66), (-38, 42), (38, 70), ((2, 57, 16), (17, 57, 16))
 
 
 # ---------------------------------------------------------------- the patches
@@ -29,7 +29,7 @@ ROWS = {"A": (2, ((0, 0, 2, 2, 0), (2, 0, 1, 2, 1))), "B": (2, ((0, 0, 1, 2, 1),
 # A lane is (corner cell x, corner cell z, the axis it runs along, its rows, the top course of each row).
 LANES = {"front": (-5, 3, "x", "AEBAEB", (12, 12, 12, 12, 12, 12)), "west": (-5, 6, "z", "BCAE", (13, 13, 14, 14)), "east": (2, 6, "z", "AEBD", (13, 13, 14, 14)), "hub": (-5, 12, "x", "AEBBEB", (14,) * 6),
          "stub": (1, 15, "z", "F", (14,)), "yarn-way": (-11, 12, "x", "BE", (14, 14)), "yarn-room": (-11, 9, "z", "F", (14,)),
-         "pin-way": (8, 3, "z", "BEACBE", (12, 12, 12, 13, 13, 14)), "pin-room": (8, 12, "z", "F", (14,))}
+         "pin-way": (8, 7, "z", "BEACBE", (13, 13, 13, 14, 14, 14)), "pin-room": (8, 16, "z", "F", (14,))}
 
 
 def patches():
@@ -127,9 +127,9 @@ pieces = [
     piece("sewing-box", *BOX, **{"for": "spawn-red"}), piece("yarn", YARN[0] - 1, YARN[1] - 1, turn=180, **{"for": "wool-red-purple"}), piece("pincushion", *CUSHION, **{"for": "wool-red-orange"}),
     *[piece(f"bobbin-{n}", x, z, "bobbin") for n, (x, z, _) in enumerate(BOBBINS)],
     piece("scissors", 0, 36, height={"at": 3}),
-    piece("spool-front", -14, 17, "spool-pink"), piece("spool-hub", -14, 53, "spool-sky"), piece("spool-east", 13, 30, "spool-yellow"), piece("spool-pins", 37, 29, "spool-pink"),
-    piece("thimble-front", 6, 17, "thimble"), piece("buttons-west", -15, 39, "buttons"), piece("button-front", -3, 20, "button-yellow"), piece("button-pins", 39, 18, "button-pink"),
-    piece("pin-hub", -2, 51, "pin-yellow"), piece("pin-front", 17, 14, "pin-lime"), piece("pin-west", -18, 27, "pin-yellow"), piece("pin-east", 42, 28, "pin-lime"),
+    piece("spool-front", -14, 17, "spool-pink"), piece("spool-hub", -14, 53, "spool-sky"), piece("spool-east", 13, 30, "spool-yellow"), piece("spool-pins", 35, 45, "spool-pink"),
+    piece("thimble-front", 6, 17, "thimble"), piece("buttons-west", -15, 39, "buttons"), piece("button-front", -3, 20, "button-yellow"), piece("button-pins", 39, 34, "button-pink"),
+    piece("pin-hub", -2, 51, "pin-yellow"), piece("pin-front", 17, 14, "pin-lime"), piece("pin-west", -18, 27, "pin-yellow"), piece("pin-east", 42, 53, "pin-lime"),
     {"id": "stand-cat", "kind": "object", "recipe": "cat", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "marker", "for": "goal marker", "paint": "colour"},
     {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "colour"},
 ]
@@ -166,7 +166,7 @@ intent = {
     "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "protection": [box(sx - 6, sz - 6, sx + 6, sz + 6)], "house": {"wings": [{"corners": [[sx - 5, sz - 5], [sx + 4, sz + 4]]}], "style": None}, "doors": [{"edge": "north"}]}],
     "wools": both_teams([room("purple", YARN, "south", BOBBINS[0], [[3, 3], [6, 3]]), room("orange", CUSHION, "north", BOBBINS[1], [[3, 6], [6, 6]])], ("cyan", "green")),
     "chests": [],
-    "build": {"maxHeight": CEILING, "areas": [box(-20, -12, 20, 12), box(20, 12, 32, 24), box(20, 28, 32, 40), box(-32, 48, -20, 60)]},
+    "build": {"maxHeight": CEILING, "areas": [box(-20, -12, 20, 12), box(20, 28, 32, 40), box(-32, 48, -20, 60)]},
     "observer": {"x": 0, "z": 0, "height": {"at": 40}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": -5, "z": -3, "turn": 90}, {"x": -5, "z": 3, "turn": 90}]},
     "gamemodes": ["ctw"], "meta": {"name": "Patchwork"},
 }

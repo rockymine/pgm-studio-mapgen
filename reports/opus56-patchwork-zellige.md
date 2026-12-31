@@ -12,7 +12,7 @@ steps in height, and patterns that follow a rule. The core had to hang over a ho
 | Patchwork | Opus 5.6 | not measured | not known |
 | Zellige | Opus 5.6 | not measured | not known |
 
-There has been no feedback round yet, and neither map has been played on a server.
+Patchwork has had one feedback round. Neither map has been played on a server.
 
 ## What worked
 
@@ -29,15 +29,16 @@ There has been no feedback round yet, and neither map has been played on a serve
 | Step between patches | one block | one to two |
 | Void before the front | 24 blocks on both | 16 to 32 |
 | Height of the core over the court | 4 courses | 3 to 6 |
+| Distance of the pincushion lane from the front | 16 blocks | 8 to 24 |
 | Hole under the core | 12 by 12 blocks | 10 to 16 |
 
 ## Complaints left
 
 | Map | Complaint | Why it stays |
 |---|---|---|
-| Patchwork | `lane length`: 9 blocks, at least 20 | the pieces are short by order, and the map is small |
-| Patchwork | `wool off crossing`: 52 blocks, at least 59 | the same |
-| Patchwork | `zones share a face`: two zones meet at a corner | both dock on the same land, so nobody needs to cross from one to the other |
+| Patchwork | `wool off crossing`: 58 blocks for the ball of yarn, at least 59 | one block short on a small map |
+| Patchwork | `wool spawn ratio`: 1.31, at most 1.22 | the lane to the pincushion lies farther back by the author's wish |
+| Patchwork | `goal found early`: the pincushion is seen after 87 % of the way, at most 60 % | the same |
 | Patchwork | `object stands whole`: 1 block of each bobbin | the wool of the monument takes its place |
 | Patchwork | `wool room not walked round`: one row behind the ball of yarn | the ball is round and the land square, and the redstone line runs from brink to brink |
 | Zellige | `front line narrow` and `front line share`: 12 blocks at the hole | the hole under the core is a build area, and the front itself is 88 blocks wide |

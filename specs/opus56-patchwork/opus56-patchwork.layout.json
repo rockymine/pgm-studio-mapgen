@@ -840,10 +840,10 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 12,
-      "max_z": 20,
+      "min_z": 28,
+      "max_z": 36,
       "floor": 0,
-      "height": 14,
+      "height": 15,
       "theme": "quilt"
      },
      {
@@ -852,10 +852,10 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 44,
-      "min_z": 12,
-      "max_z": 20,
+      "min_z": 28,
+      "max_z": 36,
       "floor": 0,
-      "height": 13,
+      "height": 14,
       "theme": "quilt"
      },
      {
@@ -864,10 +864,10 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 20,
-      "max_z": 24,
+      "min_z": 36,
+      "max_z": 40,
       "floor": 0,
-      "height": 13,
+      "height": 14,
       "theme": "quilt"
      },
      {
@@ -876,10 +876,10 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 40,
-      "min_z": 20,
-      "max_z": 24,
+      "min_z": 36,
+      "max_z": 40,
       "floor": 0,
-      "height": 13,
+      "height": 14,
       "theme": "quilt"
      },
      {
@@ -888,10 +888,10 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 20,
-      "max_z": 24,
+      "min_z": 36,
+      "max_z": 40,
       "floor": 0,
-      "height": 13,
+      "height": 14,
       "theme": "quilt"
      },
      {
@@ -900,10 +900,10 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 40,
-      "min_z": 24,
-      "max_z": 32,
+      "min_z": 40,
+      "max_z": 48,
       "floor": 0,
-      "height": 13,
+      "height": 14,
       "theme": "quilt"
      },
      {
@@ -912,10 +912,10 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 24,
-      "max_z": 32,
+      "min_z": 40,
+      "max_z": 48,
       "floor": 0,
-      "height": 14,
+      "height": 15,
       "theme": "quilt"
      },
      {
@@ -924,10 +924,10 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 40,
-      "min_z": 32,
-      "max_z": 36,
+      "min_z": 48,
+      "max_z": 52,
       "floor": 0,
-      "height": 14,
+      "height": 15,
       "theme": "quilt"
      },
      {
@@ -936,10 +936,10 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 32,
-      "max_z": 36,
+      "min_z": 48,
+      "max_z": 52,
       "floor": 0,
-      "height": 16,
+      "height": 17,
       "theme": "quilt"
      },
      {
@@ -948,10 +948,10 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 36,
-      "max_z": 44,
+      "min_z": 52,
+      "max_z": 60,
       "floor": 0,
-      "height": 15,
+      "height": 16,
       "theme": "quilt"
      },
      {
@@ -960,10 +960,10 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 44,
-      "min_z": 36,
-      "max_z": 44,
+      "min_z": 52,
+      "max_z": 60,
       "floor": 0,
-      "height": 14,
+      "height": 15,
       "theme": "quilt"
      },
      {
@@ -972,8 +972,8 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 44,
-      "max_z": 48,
+      "min_z": 60,
+      "max_z": 64,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -984,8 +984,8 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 40,
-      "min_z": 44,
-      "max_z": 48,
+      "min_z": 60,
+      "max_z": 64,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -996,8 +996,8 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 44,
-      "max_z": 48,
+      "min_z": 60,
+      "max_z": 64,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1008,8 +1008,8 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 48,
-      "max_z": 52,
+      "min_z": 64,
+      "max_z": 68,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1020,8 +1020,8 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 52,
-      "max_z": 56,
+      "min_z": 68,
+      "max_z": 72,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1032,8 +1032,8 @@
       "operation": "add",
       "min_x": 32,
       "max_x": 36,
-      "min_z": 56,
-      "max_z": 60,
+      "min_z": 72,
+      "max_z": 76,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1044,8 +1044,8 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 40,
-      "min_z": 48,
-      "max_z": 52,
+      "min_z": 64,
+      "max_z": 68,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1056,8 +1056,8 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 40,
-      "min_z": 52,
-      "max_z": 56,
+      "min_z": 68,
+      "max_z": 72,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1068,8 +1068,8 @@
       "operation": "add",
       "min_x": 36,
       "max_x": 40,
-      "min_z": 56,
-      "max_z": 60,
+      "min_z": 72,
+      "max_z": 76,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1080,8 +1080,8 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 48,
-      "max_z": 52,
+      "min_z": 64,
+      "max_z": 68,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1092,8 +1092,8 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 52,
-      "max_z": 56,
+      "min_z": 68,
+      "max_z": 72,
       "floor": 0,
       "height": 15,
       "theme": "quilt"
@@ -1104,8 +1104,8 @@
       "operation": "add",
       "min_x": 40,
       "max_x": 44,
-      "min_z": 56,
-      "max_z": 60,
+      "min_z": 72,
+      "max_z": 76,
       "floor": 0,
       "height": 15,
       "theme": "quilt"

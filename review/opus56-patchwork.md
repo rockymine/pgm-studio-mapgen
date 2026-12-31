@@ -14,8 +14,8 @@ A pair of scissors stands in the hole of the main land. A cat sleeps on a cushio
 ## How it plays
 
 - Half the map holds about 2,500 blocks of land, half as much as the smallest wool map of the same week.
-- The attackers walk 139 and 141 blocks to the two wools and place 36 of them over the void.
-- Four build zones cross the gaps. Each ends flush with straight brinks on both sides.
+- The attackers walk 140 blocks to the ball of yarn and 157 to the pincushion, and place 36 of them over the void.
+- Three build zones cross the gaps. Each ends flush with straight brinks on both sides.
 - Raised patches of one course break up the lanes, so a lane is never one flat strip.
 
 ## Techniques
@@ -30,3 +30,5 @@ A pair of scissors stands in the hole of the main land. A cat sleeps on a cushio
 - A raised patch lay before the door of the spawn. It stands farther along the lane now.
 - Eight spools and buttons stood across the step between two patches and lost blocks. Each stands on one level now.
 - A building of even width turned by 180 lands one block beside its room. The ball of yarn is stated one block to the north-west, so its chests stand inside.
+- The lane to the pincushion began level with the front, and one of its two zones touched the zone in the middle. Attackers could pass the main land from the
+  crossing. The lane begins 16 blocks farther back now and has one zone.

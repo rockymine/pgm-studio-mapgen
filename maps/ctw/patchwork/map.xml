@@ -49,9 +49,9 @@
     </spawns>
     <wools>
         <wool team="blue-team" color="purple" location="-38,14,42" monument="purple-blue-monument"/>
-        <wool team="blue-team" color="orange" location="38,14,54" monument="orange-blue-monument"/>
+        <wool team="blue-team" color="orange" location="38,14,70" monument="orange-blue-monument"/>
         <wool team="red-team" color="cyan" location="37,14,-43" monument="cyan-red-monument"/>
-        <wool team="red-team" color="green" location="-39,14,-55" monument="green-red-monument"/>
+        <wool team="red-team" color="green" location="-39,14,-71" monument="green-red-monument"/>
     </wools>
     <filters>
         <all id="reds-woolrooms-filter">
@@ -109,8 +109,8 @@
         <point id="blue-spawn-point">-10.5,15,-66.5</point>
         <point id="red-spawn-point">10.5,15,66.5</point>
         <point id="cyan-wool-spawn">37,14,-43</point>
-        <point id="orange-wool-spawn">38,14,54</point>
-        <point id="green-wool-spawn">-39,14,-55</point>
+        <point id="orange-wool-spawn">38,14,70</point>
+        <point id="green-wool-spawn">-39,14,-71</point>
         <point id="purple-wool-spawn">-38,14,42</point>
         <point id="observer-spawn">0,41,0</point>
         <block id="green-red-monument">17,16,57</block>
@@ -119,9 +119,9 @@
         <block id="purple-blue-monument">-3,16,-58</block>
         <rectangle id="blue-spawn" min="-16,-72" max="-4,-60"/>
         <rectangle id="red-spawn" min="4,60" max="16,72"/>
-        <rectangle id="green-wool" min="-44,-60" max="-32,-48"/>
+        <rectangle id="green-wool" min="-44,-76" max="-32,-64"/>
         <rectangle id="cyan-wool" min="32,-48" max="44,-36"/>
-        <rectangle id="orange-wool" min="32,48" max="44,60"/>
+        <rectangle id="orange-wool" min="32,64" max="44,76"/>
         <rectangle id="purple-wool" min="-44,36" max="-32,48"/>
         <union id="woolrooms">
             <region id="reds-woolrooms"/>
@@ -138,12 +138,10 @@
         <negative id="not-build-area">
             <union id="build-area">
                 <rectangle id="build-area-1" min="-20,-12" max="20,12"/>
-                <rectangle id="build-area-2" min="20,12" max="32,24"/>
-                <rectangle id="build-area-3" min="-32,-24" max="-20,-12"/>
-                <rectangle id="build-area-4" min="20,28" max="32,40"/>
-                <rectangle id="build-area-5" min="-32,-40" max="-20,-28"/>
-                <rectangle id="build-area-6" min="-32,48" max="-20,60"/>
-                <rectangle id="build-area-7" min="20,-60" max="32,-48"/>
+                <rectangle id="build-area-2" min="20,28" max="32,40"/>
+                <rectangle id="build-area-3" min="-32,-40" max="-20,-28"/>
+                <rectangle id="build-area-4" min="-32,48" max="-20,60"/>
+                <rectangle id="build-area-5" min="20,-60" max="32,-48"/>
             </union>
         </negative>
         <complement id="spawns">
