@@ -13,17 +13,20 @@ A longneck stands over the front island and reaches its head across the hole. Th
 
 ## The layout
 
-The islands and the zones stand where the drawing has them. Two places changed, both at the wool rooms.
+The islands and the zones stand where the drawing has them. Three places changed.
 
 - The corner of the home land is a rectangle 19 blocks wide, as wide as the skull. One straight redstone line closes the room from brink to brink.
 - The south end of the west island is a rectangle 19 blocks wide for the shell, closed in the same way.
+- The home land reaches 30 blocks further to the northwest. The hut stands there, beside the trodden way, and opponents can pass it on both sides.
 - Every other edge keeps its drawn corners and wanders by up to one block between them.
 
 ## How it plays
 
-- The attackers walk 283 blocks to the skull and 280 to the shell, and place 83 and 90 blocks on the way.
+- The attackers walk 305 blocks to the skull and 302 to the shell, and place 83 and 90 blocks on the way.
+- The defenders walk 82 blocks to the skull and 122 to the shell.
 - The front island has a way on each side of its hole. The longneck stands over the south one, high enough to pass under.
 - The flank strip lies beside the middle zone and leads to the bow of the home land.
+- Two sequoias, four spruces and mossy rocks fill the ground behind the hut.
 - Threehorns, fallen logs and old bones give cover beside the ways.
 
 ## Techniques
@@ -37,4 +40,5 @@ The islands and the zones stand where the drawing has them. Two places changed, 
 
 - Animals and logs were cut by the slope they stood on. The ground is levelled round each of them now.
 - The trees touched each other. Their distance follows from the width of both crowns now.
+- The hut first stood nearer to the skull, 60 blocks from one wool and 131 from the other, with ground behind it that nobody would have used.
 - The skull looked like a box from the front until the snout was rounded and the sockets went dark.

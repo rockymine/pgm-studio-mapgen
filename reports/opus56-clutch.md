@@ -6,7 +6,7 @@ A wool map on a drawn layout with its build zones, with a setting that no map he
 
 ## What it cost
 
-One run by Opus 5.6, about half an hour from the drawing to the export.
+One run by Opus 5.6, about half an hour from the drawing to the export. One feedback round followed, on the place of the spawn and the ground behind it.
 
 ## Questions of play decided here
 
@@ -21,12 +21,11 @@ One run by Opus 5.6, about half an hour from the drawing to the export.
 
 | Complaint | Why it stays |
 |---|---|
-| `wool spawn ratio`: 2.18, at most 1.22 | the skull lies 60 blocks from the spawn and the shell 131, as the drawing has it |
-| `front line share`: 0.28, at least 0.33 | the zone before the bow has the drawn size |
+| `wool spawn ratio`: 1.49, at most 1.22 | the skull lies 82 blocks from the spawn and the shell 122, on islands the drawing sets |
+| `front line share`: 0.26, at least 0.33 | the zone before the bow has the drawn size |
 | `lane length`: 19 blocks, at least 20 | the west island has the drawn size |
 | `lane width`: 32 blocks, at most 30 | the same island |
 | `zones share a face` | two drawn zones meet at the corner (-32, -64) |
-| `trunk over the ground` | one trunk stands one block deep in the hill behind the spawn |
 
 `piece held`, `piece meets by face` and `piece over ground` are lifted for the longneck, the ribs and the volcano, whose parts hang in the air.
 The first two are also lifted for the threehorns and the runners, whose arms, horns and raised feet do the same. `piece keeps clear` is lifted for the two

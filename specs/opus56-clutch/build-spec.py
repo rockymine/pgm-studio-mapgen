@@ -17,17 +17,18 @@ SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from paint_rules import plant, theme_rules  # noqa: E402
+from tree_families import family  # noqa: E402
 from spec_helpers import bands, between, cell, inside, kinds, line, piece, solid  # noqa: E402
 
 LEVEL, HOME = 14, 15                                                                        # top courses: the islands, the ground round the hut and the skull
-SKULL, SHELL, HUT, LONGNECK = (-58, -112), (-135, 27), (-106, -92), (-52, 21)
-NESTS = ((-118, -80), (-94, -84))
+SKULL, SHELL, HUT, LONGNECK = (-58, -112), (-135, 27), (-128, -92), (-52, 21)
+NESTS = ((-141, -81), (-115, -84))
 CEILING = 40
 
 
 # ---------------------------------------------------------------- the ground
 
-BOW = [(-89, -105), (-100, -114), (-113, -108), (-117, -95), (-128, -79), (-144, -72), (-147, -59), (-144, -45), (-126, -43), (-112, -48), (-105, -64), (-96, -64), (-96, -78), (-75, -78), (-64, -69), (-64, -58), (-48, -55),
+BOW = [(-89, -105), (-100, -115), (-109, -126), (-122, -132), (-138, -131), (-150, -121), (-156, -107), (-155, -93), (-150, -80), (-148, -70), (-147, -59), (-144, -45), (-126, -43), (-112, -48), (-105, -64), (-96, -64), (-96, -78), (-75, -78), (-64, -69), (-64, -58), (-48, -55),
        (-32, -64), (-30, -80), (-36, -91), (-48, -96), (-48, -121), (-67, -121), (-67, -98), (-79, -97)]
 FRONT = [(-80, -16), (-68, -21), (-64, -32), (-55, -36), (-43, -36), (-32, -32), (-22, -25), (-15, -4), (-21, 21), (-32, 32), (-54, 30), (-77, 31), (-88, 16)]
 HOLE = [(-58, -14), (-66, -4), (-64, 7), (-53, 14), (-42, 12), (-38, -4), (-49, -15)]
@@ -35,9 +36,9 @@ WEST = [(-144, -25), (-147, -18), (-147, -9), (-144, 0), (-144, 37), (-125, 37),
 STRIP = [(-8, -80), (-5, -74), (-7, -64), (-10, -56), (-8, -48), (-10, -39), (-7, -29), (3, -25), (12, -31), (8, -42), (9, -53), (6, -61), (7, -72), (6, -83), (-4, -84)]
 STILL = {(-48, -96), (-48, -121), (-67, -121), (-67, -98), (-144, 0), (-144, 37), (-125, 37), (-125, 16)}   # the two rooms stand on square ends
 ISLANDS = {"bow": BOW, "front": FRONT, "west": WEST, "strip": STRIP}
-HILLS = [(-100, -109, 21, 13), (-76, -91, 19, 10), (-131, -9, 18, 9), (-36, -78, 17, 7), (-26, -2, 17, 8)]              # x, z, top course, reach
-LOOSE = {"threehorn": ((-48, -86, 90), (-137, -61, 180), (-30, -24, 90)), "runner": ((-114, 8, 90), (-116, -1, 180), (-81, 12, 90), (-66, -89, 270)), "vertebra": ((-36, -8, 0), (-26, 18, 90), (-138, -18, 90), (-56, -64, 0), (-4, -31, 90)),
-         "log": ((-76, 4, 90), (-54, -22, 0), (-56, -73, 0), (-118, -20, 0), (-118, -52, 90), (-34, 27, 0)), "eggs": ((-136, -23, 0), (-87, -98, 0), (-44, -66, 0))}   # x, z, turn
+HILLS = [(-101, -109, 20, 11), (-140, -118, 20, 14), (-76, -91, 19, 10), (-131, -9, 18, 9), (-36, -78, 17, 7), (-26, -2, 17, 8)]              # x, z, top course, reach
+LOOSE = {"threehorn": ((-48, -86, 90), (-138, -58, 180), (-30, -24, 90)), "runner": ((-114, 8, 90), (-116, -1, 180), (-81, 12, 90), (-66, -89, 270)), "vertebra": ((-36, -8, 0), (-26, 18, 90), (-138, -18, 90), (-56, -64, 0), (-4, -31, 90)),
+         "log": ((-76, 4, 90), (-54, -22, 0), (-56, -73, 0), (-118, -20, 0), (-118, -52, 90), (-34, 27, 0)), "eggs": ((-136, -23, 0), (-85, -97, 0), (-44, -66, 0))}   # x, z, turn
 LEVELLED = {"threehorn": 8, "runner": 4, "vertebra": 4, "log": 4, "eggs": 3}               # how far round each the ground lies level
 FLAT = [(*HUT, 9, HOME), (*NESTS[0], 5, HOME), (*NESTS[1], 5, HOME), (-61, 16, 4, LEVEL), (-61, 26, 4, LEVEL), (-43, 16, 4, LEVEL), (-43, 26, 4, LEVEL), (0, -57, 1, LEVEL)]
 
@@ -64,6 +65,9 @@ def natural(x, z):
     return top
 
 
+TALL = {"sequoia-a": (-117, -113), "sequoia-b": (-140, -113), "spruce-a": (-128, -127), "spruce-b": (-104, -99), "spruce-c": (-150, -97), "spruce-d": (-103, -117)}
+ROCKS = ((-103, -89, 4), (-128, -108, 5), (-149, -87, 4), (-112, -101, 3), (-134, -121, 4), (-95, -104, 4), (-119, -124, 3))   # x, z, size
+FLAT += [(x, z, 3, round(natural(x, z))) for x, z in TALL.values()]
 FLAT += [(x, z, LEVELLED[name], round(natural(x, z))) for name, spots in LOOSE.items() for x, z, _ in spots]
 
 
@@ -104,15 +108,15 @@ THEMES = {"valley": theme_rules(STONE, CLIFF, bands("depth", (GRASS, 1), (DIRT, 
 TOP = {"kind": "depth", "to": 1}
 SOME = lambda seed, share, size=5: {"kind": "cell", "seed": seed, "cellSize": size, "jitter": 1, "warp": 1, "rise": 0, "to": share}
 TRAIL = cell(7, 3, COARSE, COARSE, UMBER, solid(3))
-WHOLE = {"type": "rectangle", "min_x": -150, "max_x": 14, "min_z": -124, "max_z": 40}
+WHOLE = {"type": "rectangle", "min_x": -160, "max_x": 14, "min_z": -136, "max_z": 40}
 
 
 def laid(name, material, outline, *masks):
     return {"id": name, "material": material, "outline": outline, "masks": [TOP, *masks]}
 
 
-WAYS = {"south": (2.8, (-106, -82), (-112, -70), (-124, -60), (-128, -46)), "west": (2.8, (-128, -26), (-120, -12), (-124, 6), (-134, 17)), "west-east": (2.4, (-122, -8), (-114, -2), (-108, 2)),
-        "bow": (2.8, (-104, -82), (-92, -80), (-78, -80), (-62, -86), (-57, -100)), "bow-low": (2.4, (-62, -86), (-52, -72), (-48, -58)), "bow-east": (2.4, (-58, -84), (-44, -80), (-32, -72)),
+WAYS = {"south": (2.8, (-128, -82), (-126, -68), (-124, -58), (-128, -46)), "west": (2.8, (-128, -26), (-120, -12), (-124, 6), (-134, 17)), "west-east": (2.4, (-122, -8), (-114, -2), (-108, 2)),
+        "bow": (2.8, (-126, -74), (-112, -76), (-94, -79), (-78, -80), (-62, -86), (-57, -100)), "bow-low": (2.4, (-62, -86), (-52, -72), (-48, -58)), "bow-east": (2.4, (-58, -84), (-44, -80), (-32, -72)),
         "front-north": (2.8, (-48, -34), (-44, -26), (-34, -16), (-26, -12), (-18, -6)), "front-west": (2.8, (-46, -26), (-64, -20), (-74, -6), (-82, 2)), "front-south": (2.6, (-74, -4), (-72, 12), (-62, 21), (-44, 21), (-32, 14), (-20, 6)),
         "strip": (2.4, (1, -28), (0, -44), (-1, -60), (0, -78))}
 paint = [
@@ -139,7 +143,7 @@ def print_at(name, x, z, turn):
     return laid(name, UMBER, {"type": "polygon", "vertices": [spot(u, v) for u, v in toe]})
 
 
-PRINTS = ((-77, 22, 60), (-73, -12, 200), (-56, -27, 80), (-36, -24, 115), (-28, 14, 60), (-134, -50, 190), (-117, -68, 215), (-86, -86, 85), (-50, -88, 100), (-140, -18, 170), (-116, 8, 100))
+PRINTS = ((-77, 22, 60), (-73, -12, 200), (-56, -27, 80), (-36, -24, 115), (-28, 14, 60), (-134, -50, 190), (-126, -66, 185), (-86, -86, 85), (-50, -88, 100), (-140, -18, 170), (-116, 8, 100))
 paint += [print_at(f"print-{n}", x, z, turn) for n, (x, z, turn) in enumerate(PRINTS)]
 paint += [laid("skull-floor", cell(4, 3, COARSE, solid(3), UMBER), {"type": "rectangle", "min_x": SKULL[0] - 6, "max_x": SKULL[0] + 7, "min_z": SKULL[1] - 6, "max_z": SKULL[1] + 10}),
           laid("shell-floor", cell(6, 2, solid(170), solid(170), COARSE), {"type": "rectangle", "min_x": SHELL[0] - 6, "max_x": SHELL[0] + 7, "min_z": SHELL[1] - 6, "max_z": SHELL[1] + 7}),
@@ -153,28 +157,30 @@ pieces = [
     piece("longneck", *LONGNECK), piece("ribs", 0, -57, height={"at": LEVEL + 1}),
     *[piece(f"nest-{n}", x, z, "nest", height={"at": HOME + 1}) for n, (x, z) in enumerate(NESTS)],
     *[piece(f"{name}-{n}", x, z, name, turn=turn) for name, spots in LOOSE.items() for n, (x, z, turn) in enumerate(spots)],
-    *[piece(f"torch-{n}", x, z, "torch") for n, (x, z) in enumerate(((-122, -84), (-88, -82), (-69, -93), (-129, 6), (-141, 6), (-82, -14), (-24, 8)))],
+    *[piece(f"torch-{n}", x, z, "torch") for n, (x, z) in enumerate(((-148, -76), (-106, -81), (-88, -83), (-69, -93), (-129, 6), (-141, 6), (-82, -14), (-24, 8)))],
+    *[piece(f"tree-{name}", x, z, name, turn=n % 4 * 90) for n, (name, (x, z)) in enumerate(TALL.items())],
+    *[{"id": f"rock-{n}", "kind": "boulder", "recipe": f"rock-{size}", "x": x, "z": z, "turn": n % 4 * 90, "seed": n + 3} for n, (x, z, size) in enumerate(ROCKS)],
     piece("volcano", -76, 92, height={"at": 3}),
 ]
 
 
-CROWN = {"scale-tree": 6, "scale-low": 5, "fern-tree": 5, "fern-low": 4, "horsetail": 3, "horsetail-low": 3}   # how far each kind reaches from its trunk
+CROWN = {"scale-tree": 6, "scale-low": 5, "fern-tree": 5, "fern-low": 4, "horsetail": 3, "horsetail-low": 3, "sequoia-a": 13, "sequoia-b": 13, "spruce-a": 7, "spruce-b": 7, "spruce-c": 7, "spruce-d": 7}   # how far each kind reaches from its trunk
 
 
 def grown(kind, count, clear, apart, seed, islands=("bow", "front", "west")):
     """Trees of `kind` strewn over the islands: off the trails, off every other piece, and `clear` blocks inside the coast."""
     dice, out = random.Random(seed), []
-    reach = {"longneck": 0, "volcano": 0, "ribs": 0, "skull": 15, "shell": 15, "hut": 13, "nest": 9, "threehorn": 13, "runner": 9, "torch": 5, "log": 8, "eggs": 7, "vertebra": 8}
+    reach = {"longneck": 0, "volcano": 0, "ribs": 0, "skull": 15, "shell": 15, "hut": 13, "nest": 9, "threehorn": 13, "runner": 9, "torch": 5, "log": 8, "eggs": 7, "vertebra": 8, "rock-3": 7, "rock-4": 8, "rock-5": 9}
     legs = [(LONGNECK[0] + x, LONGNECK[1] + z) for x in (-10, 10) for z in (-5, 5)]
     for _ in range(4000):
         if len(out) == count:
             break
-        x, z = dice.randrange(-146, 0), dice.randrange(-120, 34)
+        x, z = dice.randrange(-154, 0), dice.randrange(-130, 34)
         if not all(on_land(x + round(clear * math.cos(a)), z + round(clear * math.sin(a)), islands) for a in (k * math.pi / 4 for k in range(8))) or trodden(x, z, 2.5):
             continue
-        if any(math.dist((x, z), spot[:2]) < 6 for spot in PRINTS) or (-120 < x < -89 and -105 < z < -75) or (-148 < x < -120 and z > 5) or math.dist((x, z), HILLS[1][:2]) < 5:
+        if any(math.dist((x, z), spot[:2]) < 6 for spot in PRINTS) or (-141 < x < -115 and -104 < z < -76) or (-148 < x < -120 and z > 5) or (x > -74 and z < -92) or (-152 < x < -130 and -82 < z < -64) or math.dist((x, z), HILLS[2][:2]) < 5:
             continue
-        if any(math.dist((x, z), leg) < 8 for leg in legs) or (-104 < x < -14 and z > 4 and kind != "fern-low") or (z > -78 and abs(x + 106) < 9 and z < -62):
+        if any(math.dist((x, z), leg) < 8 for leg in legs) or (-104 < x < -14 and z > 4 and kind != "fern-low") or (-84 < z < -62 and abs(x + 128) < 10):
             continue
         if any(math.dist((x, z), (entry["x"], entry["z"])) < (max(apart if entry["recipe"] == kind else 0, CROWN[kind] + CROWN[entry["recipe"]] + 1) if entry["id"].startswith("tree") else reach.get(entry["recipe"], 6)) for entry in pieces + out):
             continue
@@ -186,7 +192,8 @@ for sort in (("scale-tree", 9, 5, 13, 3), ("scale-low", 7, 5, 12, 8), ("fern-tre
     pieces += grown(*sort)
 pieces += [{"id": "stand-flyer", "kind": "object", "recipe": "flyer", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "egg-marker", "for": "goal marker", "paint": "colour"},
            {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "colour"}]
-styles = made.ALL
+styles = {**made.ALL, "sequoia-a": family("sequoia", 38, seed=2), "sequoia-b": family("sequoia", 44, seed=5), "spruce-a": family("spruce", 28, seed=1), "spruce-b": family("spruce", 24, seed=4), "spruce-c": family("spruce", 21, seed=6),
+          "spruce-d": family("spruce", 26, seed=8), **{f"rock-{size}": {"kind": "boulder", "form": "round", "size": size, "width": .75, "height": .95, "rough": {"share": .2}, "rock": cell(12, 3, STONE, STONE, solid(1, 5), solid(48))} for size in (3, 4, 5)}}
 placement = [{"id": rule, "for": ["volcano", "longneck", "ribs"], "masks": []} for rule in ("piece over ground", "piece held", "piece meets by face", "piece keeps clear")] + [
     {"id": "piece keeps clear", "for": ["nest-0", "nest-1"], "masks": []}, {"id": "observer floor level", "for": ["observer"]},
     *[{"id": rule, "for": [f"{name}-{n}" for name in ("threehorn", "runner") for n in range(len(LOOSE[name]))], "masks": []} for rule in ("piece held", "piece meets by face")]]

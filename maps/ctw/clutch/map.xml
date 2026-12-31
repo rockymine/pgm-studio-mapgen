@@ -106,19 +106,19 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">106.5,16,92.5</point>
-        <point id="red-spawn-point">-106.5,16,-92.5</point>
+        <point id="blue-spawn-point">128.5,16,92.5</point>
+        <point id="red-spawn-point">-128.5,16,-92.5</point>
         <point id="blue-wool-spawn">58,15,113</point>
         <point id="yellow-wool-spawn">-135,14,27</point>
         <point id="orange-wool-spawn">135,14,-27</point>
         <point id="white-wool-spawn">-58,15,-113</point>
         <point id="observer-spawn">0,63,0</point>
-        <block id="orange-red-monument">-94,17,-84</block>
-        <block id="blue-red-monument">-118,17,-80</block>
-        <block id="yellow-blue-monument">93,17,83</block>
-        <block id="white-blue-monument">117,17,79</block>
-        <rectangle id="blue-spawn" min="96,82" max="115,99"/>
-        <rectangle id="red-spawn" min="-115,-99" max="-96,-82"/>
+        <block id="orange-red-monument">-115,17,-84</block>
+        <block id="blue-red-monument">-141,17,-81</block>
+        <block id="yellow-blue-monument">114,17,83</block>
+        <block id="white-blue-monument">140,17,80</block>
+        <rectangle id="blue-spawn" min="118,82" max="137,99"/>
+        <rectangle id="red-spawn" min="-137,-99" max="-118,-82"/>
         <rectangle id="orange-wool" min="125,-37" max="144,-15"/>
         <rectangle id="blue-wool" min="48,98" max="67,121"/>
         <rectangle id="yellow-wool" min="-144,15" max="-125,37"/>
