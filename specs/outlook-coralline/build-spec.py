@@ -253,7 +253,7 @@ def free(x, z, reach, taken):
 
 PLANTED, TAKEN = planted()
 bed[0] = mesh("bed", base, height)                                                      # once more, now that the corals stand
-props = [recipe("howdah", 0, 0, height={"at": 64}, mirrors=False), *FIXED, *PLANTED, *fringe(TAKEN),
+props = [{"id": "howdah", "kind": "object", "recipe": "howdah", "for": "observer"}, *FIXED, *PLANTED, *fringe(TAKEN),
          {"id": "marker", "kind": "object", "recipe": "star", "for": "goal marker", "paint": "wool"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "wool"}]                                        # those who watch stand in the howdah
 
 
@@ -287,7 +287,7 @@ DYE = {"white": 0, "orange": 1, "yellow": 4, "lime": 5, "pink": 6, "cyan": 9, "p
 KINDS = {f"w-{name}": (35, data) for name, data in DYE.items()} | {
     "black": (35, 15), "white": (35, 0), "groove": (35, 8), "whale": (159, 9), "deep": (159, 11), "ink": (159, 15), "spot": (35, 8), "grey": (159, 9),
     "red": (159, 14), "pale": (159, 6), "g-pink": (95, 6), "g-blue": (95, 3), "g-purple": (95, 2), "core": (35, 6),
-    "tile": (159, 13), "back": (159, 5), "belly": (24, 2), "skin": (35, 13)}
+    "tile": (159, 13), "back": (159, 5), "belly": (24, 2), "skin": (35, 13), "eye": (35, 0)}
 
 
 SWIM, swimmers = {}, []
@@ -314,10 +314,10 @@ intent = {
                 "house": {"wings": [{"corners": [[35, 77], [49, 90]]}], "style": None, "monuments": [[2, 9]]}}],
     "wools": [{"id": "wool-red-red", "owner": "red", "color": "red", "protection": [box(-38, 104, -22, 122)], "spawn": {"x": -30, "z": 115}, "doors": [{"edge": "north"}],
                "house": {"wings": [{"corners": [[-37, 107], [-24, 120]]}], "style": None, "chests": [[1, 12], [12, 12]]}}],
-    "chests": [{"x": -35, "z": 88, "turn": 0}, {"x": -25, "z": 88, "turn": 0}],
+    "chests": [{"x": -35, "z": 89, "turn": 0}, {"x": -25, "z": 89, "turn": 0}],
     "walls": [{"points": [[-38, 91], [-22, 91]]}],
     "build": {"maxHeight": 36, "areas": [box(-36, -16, 36, 16), box(-22, 72, 24, 97)]},
-    "observer": {"x": 0, "z": 0, "height": {"at": 65}, "turn": 180, "signHolders": [{"x": 0, "z": -3, "height": {"at": 65}, "turn": 0}, {"x": 0, "z": 3, "height": {"at": 65}, "turn": 180}]},
+    "observer": {"x": 0, "z": 1, "height": {"at": 64}, "turn": 180, "head": made.CLAUDE, "signHolders": [{"x": -2, "z": -3, "turn": 180}, {"x": 3, "z": -3, "turn": 180}]},
     "meta": {"name": "Coralline"}, "gamemodes": ["ctw"],
 }
 refinement = {

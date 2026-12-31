@@ -39,3 +39,9 @@ whales, two mantas, sharks, red squids and jellyfish of glass. Observers start i
 - Shrine and shell had floors in their own colours and did not stand out from the ground.
 - The rock under the sand was banded by height, which drew a ruled line through every cliff. It is banded by depth now, in one pattern of cells that runs
   through all layers, so the layers follow the dunes and grow into each other.
+
+## Mended on 2026-12-31
+
+The author found the observer's pad on top of the floor and of bedrock, and signs that faced away.
+
+The floor of the howdah is the observer's own, with both holders in view. The turtle has a larger head with eyes. The two chests stand against the defence wall.

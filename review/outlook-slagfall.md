@@ -52,3 +52,9 @@ Lifted for what hangs under the houses: the rules that keep a piece off spawn, w
 Lifted for the casting bed: `piece off door approach` and `piece off drawn object`, since it is a low kerb between two stairs.
 
 It was not played on a Minecraft server.
+
+## Mended on 2026-12-31
+
+The author found the observer's pad on top of the floor and of bedrock, and signs that faced away.
+
+The deck of the airship is the observer's own floor. The pad lies in it, both holders stand at the rail in view, and one rope that hung in the view is gone.

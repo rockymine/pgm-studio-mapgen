@@ -13,6 +13,14 @@ BRICK_STAIR, STONE_STAIR, DARK_STAIR, WOOD_STAIR = 108, 109, 164, 134
 GRANITE, SMOOTH_GRANITE, DARK_WOOL, GREY_WOOL = (1, 1), (1, 2), (35, 7), (35, 8)
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 
+CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"    # the heads of the authors
+
+
+def with_heads(built, turn, *spots):
+    """A recipe with the studio's head at each spot, over the block that carries the map's name."""
+    built["parts"].append({"name": "heads", "blocks": [[*at, 144, 1] for at in spots], "contents": [{"at": list(at), "head": STUDIO, "turn": turn} for at in spots]})
+    return built
+
 
 def brick(y, step=5):
     """The block of a brick wall at course y: one course of smooth granite and one of rough granite in every `step`."""
@@ -608,7 +616,7 @@ def airship():
             if abs(x) == wide or abs(z) == 7:
                 rail[x, 1, z] = FENCE
     for x in (-3, 3):
-        for z in (-5, 0, 5):
+        for z in (-5, 5) if x < 0 else (-5, 0, 5):                                              # the view to the west stays open
             for y in range(1, 9 + (z != 0)):
                 rope[x, y, z] = FENCE
             for y in range(8, 14):
@@ -617,7 +625,8 @@ def airship():
     for x in (-1, 0, 1):
         screw[x, 0, 9] = screw[0, x, 9] = DARK
     screw[0, 0, 8] = PLATE
-    return recipe("object", gondola=gondola, rail=rail, rope=rope, screw=screw, fin=fin, hull=hull)
+    parts = {name: {(x - 1, y, z): block for (x, y, z), block in part.items()} for name, part in {"gondola": gondola, "rail": rail, "rope": rope, "screw": screw, "fin": fin, "hull": hull}.items()}    # the point lies one block behind the middle
+    return with_heads(recipe("object", **parts), 90, (-4, 2, -1), (-4, 2, 2))
 
 
 ALL = {"furnace": furnace(), "chimney": chimney(0), "chimney-2": chimney(4), "rolling-mill": rolling_mill(), "power-house": power_house(), "office": office(), "crane": crane(), "loco": train(), "coal-car": coal_car(),

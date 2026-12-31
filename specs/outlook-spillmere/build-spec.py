@@ -221,7 +221,7 @@ intent = {
                 "house": {"wings": [{"corners": [[-50, 56], [-38, 64]]}], "style": None}, "doors": [{"edge": "north"}], "iron": []}],
     "destroyables": [{"owner": "red", "name": "Monument", "recipe": "hanging-monument", "materials": "obsidian", "x": GOAL[0], "z": GOAL[1], "height": {"over": 2}}],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-ACROSS, -ALONG], [ACROSS, -ALONG], [ACROSS, ALONG], [-ACROSS, ALONG]]}]},
-    "observer": {"x": 60, "z": 44, "height": {"at": 50}, "turn": 135, "signHolders": [{"x": 55, "z": 46, "turn": 90, "height": {"at": 51}}, {"x": 62, "z": 39, "turn": 180, "height": {"at": 51}}]},  # on the middle line, out over the void
+    "observer": {"x": -4, "z": -4, "height": {"at": 58}, "turn": 135, "head": made.CLAUDE_HEAD, "signHolders": [{"x": -8, "z": -5, "turn": 90}, {"x": -5, "z": -8, "turn": 180}]},  # the leaf's middle lies over the middle of the map
     "meta": {"name": "Spillmere"},
     "gamemodes": ["dtm"],
 }

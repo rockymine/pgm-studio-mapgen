@@ -37,3 +37,9 @@ the other, where the lift ends and the second monument stands. Between the sides
 - `piece held` and `observer floor level` are lifted for the island of the observers, which hangs in the air.
 - `piece back from house` and `piece off object` are lifted for houses, goods, lamps and the lift, which stand close in a village.
 - Left as complaints: the hotel is longer than 20 blocks, two paths run as ledges along the cliff, and the monuments with their post and roof are 7 blocks tall.
+
+## Mended on 2026-12-31
+
+The author found the observer's pad on top of the floor and of bedrock, and signs that faced away.
+
+The observer stands level in the snow with both holders in view. The floor boards run on under the tables, and the way into the ice cave is gravel instead of a ring of ice.

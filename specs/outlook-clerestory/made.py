@@ -300,8 +300,8 @@ STUDIO_HEAD = "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"
 def stand(r=9):
     """The rose those who watch stand on, a wheel of eight lights about a hub, even so that it is its own image about the middle of the map.
 
-    The point is block 0, 0 and the middle of the map lies at its low corner, so the rose runs from -r - 1 to r. Over it stand the two heads on
-    pillars with their names, and four banners in the colours of the teams."""
+    The point is block 0, 0 and the middle of the map lies at its low corner, so the rose runs from -r - 1 to r. On it stand
+    four banners in the colours of the teams, and the studio's head over each sign with the map's name."""
     stone, pane = {}, {}
     contents = []
     for x in range(-r - 1, r + 1):
@@ -323,22 +323,14 @@ def stand(r=9):
             else:
                 quarter = int((way + math.pi) / (math.tau / 4)) % 4                         # north west, north east, south east, south west
                 pane[x, 0, z] = (95, (4, 13, 14, 11)[quarter] if far > 5.6 else 0)
-    props, heads, names, cloth = {}, {}, {}, {}
-    for x, head, lines in ((-4, STUDIO_HEAD, [("PGM Studio", "dark_blue")]), (3, CLAUDE_HEAD, [("Claude", "gold")])):
-        z = -6
-        for y in (1, 2):
-            props[x, y, z] = PIER
-        heads[x, 3, z] = (144, 1)
-        contents.append(("heads", {"at": [x, 3, z], "head": head, "turn": 180}))
-        names[x, 2, z + 1] = (68, 3)
-        contents.append(("names", {"at": [x, 2, z + 1], "lines": [{"text": text, "color": color, "bold": True} for text, color in lines]}))
-    for (x, z, turn), color in zip(((-7, -1, 12), (6, -1, 4)), ("light_gray", "light_gray")):
-        pass
+    props, cloth = {}, {}
+    heads = {(-5, 2, -1): (144, 1), (-2, 2, -5): (144, 1)}                                  # over the map's name, beside the heads over the authors
+    contents += [("heads", {"at": [-5, 2, -1], "head": STUDIO_HEAD, "turn": 90}), ("heads", {"at": [-2, 2, -5], "head": STUDIO_HEAD, "turn": 180})]
     for (x, z, data, dye) in ((-6, -6, 14, "blue"), (5, -6, 2, "red"), (5, 5, 6, "green"), (-6, 5, 10, "yellow")):
         props[x, 1, z] = PIER
         cloth[x, 2, z] = (176, data)
         contents.append(("cloth", {"at": [x, 2, z], "color": dye, "patterns": [{"pattern": "mr", "color": "white"}, {"pattern": "mc", "color": dye}, {"pattern": "bo", "color": "gray"}]}))
-    built = recipe("object", pane=pane, stone=stone, props=props, heads=heads, names=names, cloth=cloth)
+    built = recipe("object", pane=pane, stone=stone, props=props, heads=heads, cloth=cloth)
     for part in built["parts"]:
         mine = [entry for name, entry in contents if name == part["name"]]
         if mine:

@@ -298,28 +298,23 @@
   }
  ],
  "observer": {
-  "x": 62,
+  "x": 63,
   "z": 0,
   "height": {
-   "at": 55
+   "at": 54
   },
   "turn": 90,
+  "head": "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec",
   "signHolders": [
    {
     "x": 60,
-    "z": -4,
-    "height": {
-     "at": 56
-    },
-    "turn": 0
+    "z": -1,
+    "turn": 90
    },
    {
     "x": 60,
-    "z": 4,
-    "height": {
-     "at": 56
-    },
-    "turn": 180
+    "z": 2,
+    "turn": 90
    }
   ]
  },

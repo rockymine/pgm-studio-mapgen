@@ -47,7 +47,7 @@
                 <enchantment level="1">projectile_protection</enchantment>
             </boots>
             <effect duration="5s" amplifier="100">damage resistance</effect>
-            <effect>night vision</effect>
+            <effect amplifier="0">night vision</effect>
         </kit>
     </kits>
     <spawns>
@@ -91,15 +91,15 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">5,43,-75</point>
-        <point id="red-spawn-point">-5,43,75</point>
+        <point id="blue-spawn-point">4.5,43,-75.5</point>
+        <point id="red-spawn-point">-4.5,43,75.5</point>
         <point id="observer-spawn">0,148,0</point>
-        <rectangle id="blue-spawn" min="-3,-83" max="13,-67"/>
-        <rectangle id="red-spawn" min="-13,67" max="3,83"/>
-        <cuboid id="monument-region" min="-38,38,49" max="-33,47,54"/>
-        <cuboid id="monument-2-region" min="33,38,-54" max="38,47,-49"/>
-        <cuboid id="core-region" min="27,55,60" max="32,60,65"/>
-        <cuboid id="core-2-region" min="-32,55,-65" max="-27,60,-60"/>
+        <rectangle id="blue-spawn" min="-2,-82" max="11,-69"/>
+        <rectangle id="red-spawn" min="-11,69" max="2,82"/>
+        <cuboid id="monument-region" min="-38,38,49" max="-33,50,54"/>
+        <cuboid id="monument-2-region" min="33,38,-54" max="38,50,-49"/>
+        <cuboid id="core-region" min="27,54,56" max="32,59,61"/>
+        <cuboid id="core-2-region" min="-32,54,-61" max="-27,59,-56"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
@@ -107,8 +107,8 @@
         <negative id="not-build-area">
             <complement id="buildable">
                 <rectangle id="build-area-1" min="-90,-116" max="90,116"/>
-                <rectangle id="build-hole-1" min="-13,67" max="3,83"/>
-                <rectangle id="build-hole-2" min="-3,-83" max="13,-67"/>
+                <rectangle id="build-hole-1" min="-11,69" max="2,82"/>
+                <rectangle id="build-hole-2" min="-2,-82" max="11,-69"/>
             </complement>
         </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>

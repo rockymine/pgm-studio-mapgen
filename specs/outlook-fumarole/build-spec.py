@@ -318,7 +318,7 @@ LAMPS = row("lamp", "lamp", ((-18, 108), (-44, 109), (13, 121), (23, 121), (42, 
 MID = [recipe("mid-low", 13, -5, "columns-low"), recipe("mid-clot", 14, 4, "clot-small")]
 CAVES = [*[recipe(f"ember-{n}", x, z, "ember", height={"at": 9}) for n, (x, z) in enumerate(((12, 78), (19, 85), (15, 75)))], recipe("cave-crates", 23, 82, "crates-b", height={"at": 9})]
 LAVAS = [lava("lake", LAKE, oval(px, pz, 12)), lava("well", WELL, oval(*BORE, 9)), *[lava(f"spout-lava-{n}", (LEVEL if b > 40 else round(flat_ground(a, b))) + 1, oval(a, b, r + 1)) for n, (a, b, r) in enumerate(SPOUTS)]]
-props = [*WELLS, *MAINS, *PLANT, *WILD, *LAMPS, *MID, *CAVES, *LAVAS, recipe("lookout", 80, 0, height={"at": 40}, mirrors=False),
+props = [*WELLS, *MAINS, *PLANT, *WILD, *LAMPS, *MID, *CAVES, *LAVAS, {"id": "lookout", "kind": "object", "recipe": "lookout", "for": "observer"},
          {"id": "marker", "kind": "object", "recipe": "valve", "for": "goal marker", "paint": "team"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "team"}]
 CLOSE = [thing["id"] for thing in (*WELLS, *MAINS, *PLANT, *WILD, *LAMPS, *MID, *CAVES) if thing["id"] != "control"]
 placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road", "piece off goal marker", "piece over ground")] + [{"id": "piece off goal", "for": ["platform", "rig", "main-east"], "masks": []}, {"id": "piece keeps clear", "for": ["crane", "crawler-0", "gantry"], "masks": []}, {"id": "piece meets by face", "for": ["dish", "dome"], "masks": []}, {"id": "tree on soil", "for": ["tree"], "masks": []}, {"id": "observer floor level", "for": ["observer"], "masks": []},
@@ -337,7 +337,7 @@ intent = {
     "destroyables": [{"owner": "red", "name": f"{name} Monument", "recipe": "wellhead", "materials": "emerald block", "x": x, "z": z, "height": {"at": y}}
                      for name, (x, z), y in (("West", PEAK, LEDGE + 1), ("East", BORE, BORE_DECK + 1))],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-48, -26], [48, -26], [48, 26], [-48, 26]]}]},
-    "observer": {"x": 80, "z": 0, "height": {"at": 41}, "turn": 90, "signHolders": [{"x": 75, "z": -3, "height": {"at": 42}, "turn": 0}, {"x": 75, "z": 3, "height": {"at": 42}, "turn": 180}]},
+    "observer": {"x": 80, "z": 0, "height": {"at": 40}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": 76, "z": -2, "turn": 90}, {"x": 76, "z": 3, "turn": 90}]},
     "meta": {"name": "Fumarole"},
     "gamemodes": ["dtm"],
 }

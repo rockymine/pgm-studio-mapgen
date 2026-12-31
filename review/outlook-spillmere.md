@@ -58,3 +58,9 @@ cut to both banks and the bridge.
 - `path walked along` and `road keeps its width` still complain at the weir, where the road crosses on stones.
 - `spawn from crossing` finds 53 blocks where it asks for 55. The build zone now reaches the coast beside the bridge.
 - `front is crossed` and `no void slit` still complain: the zone spans 46 % of the front, and strips one block wide stay beside it.
+
+## Mended on 2026-12-31
+
+The author found the observer's pad on top of the floor and of bedrock, and signs that faced away.
+
+The leaf hangs over the middle of the map at y 58, larger by a block and with a narrower cut. Before, it hung 74 blocks off to the side. The two holders replace the posts.
