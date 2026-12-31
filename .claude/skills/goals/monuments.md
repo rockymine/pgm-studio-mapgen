@@ -11,7 +11,6 @@
 | `recipe` | the blocks, from `dressing.recipes` of the layout or the studio's library |
 | `materials` | the blocks of the recipe that count; unstated, the block it holds most of |
 | `height` | `{"over": n}` for n blocks of air under it, or `{"at": y}` for the course of its lowest block |
-| `markerHeight` | where the studio's marker hangs, stated like `height`; unstated, over the build ceiling |
 | `leak` | on a core, the blocks lava must fall below it to count; unstated 5 |
 | `name` | plain text with no angle brackets |
 

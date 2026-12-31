@@ -11,14 +11,14 @@ description: Monuments, cores, control points, flags, score boxes and spawners: 
 
 ## Fields
 
-State the goals in the intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes` and `shops`. Each names its `layer` where ground is stacked, and takes the top one where unnamed. `GET /objectives/vocabulary` lists designs, dyes and options.
+State the goals in the intent: `destroyables`, `cores`, `controlPoints`, `flags`, `scoreBoxes`, `spawners`, `scoreLimit`, `modes` and `shops`. Each names its `layer` where ground is stacked, and takes the top one where unnamed. `GET /objectives/vocabulary` lists designs, dyes and options. A wool, monument, core and control point may state `markerHeight`, where its marker hangs, like `height`: unstated, over the build ceiling.
 
 ## Usage
 
 | Page | Open it to |
 |---|---|
 | `monuments.md` | state monuments, cores and their names |
-| `points.md` | state control points and flags |
+| `points.md` | state control points, flags, score boxes and spawners |
 | `checks.md` | read and check the ways to the goals |
 
 **A monument or core never stands at the end of a lane**, which is what a wool does.

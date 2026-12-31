@@ -12,7 +12,7 @@
 - With a bedrock line ahead of the room, the defence holds it there; without one it stands on the room itself. Players who do not dig set buttons on walls and ground, so that placing a block there is hard.
 - From the chest, defenders stack layers in front of the wall up to the build height: stone, fences and water, a redstone block and a crafting table, plates, buttons and gates on top, the ground dug away.
 - The late game is played at the build ceiling. Teams bridge from where the front meets the build area, stair up and fight for the top of each other's stair.
-- A team builds a stair out of its own spawn, so one path grows from spawn over the middle into the enemy half. A stair to the sky is easy to run down and to spam. Iron bars with fences behind them leave a gap a defender walks through.
+- A team builds a stair out of its own spawn, so one path grows from spawn over the middle into the enemy half. A stair to the sky is easy to run down. Iron bars with fences behind them leave a gap a defender walks through.
 - The sky ends short of the room: the last stretch is a ground fight at the wall.
 - A captured room is a base and not a route. Attackers harass from it and go to the other wool from their own spawn, or take two wools in one go.
 

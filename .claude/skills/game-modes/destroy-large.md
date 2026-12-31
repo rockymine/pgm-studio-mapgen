@@ -1,4 +1,4 @@
-# Large monuments, TNT and floating maps
+# Destroy the everything, TNT and floating maps
 
 ## Definition
 
@@ -8,7 +8,7 @@
 
 State the object as the `recipe` of the monument, a recipe of kind `blocks` (`building-blocks`), and list in `materials` the blocks that count. `monument not too large` asks for at most 4 blocks on a side and complains about such a goal, which is fine here.
 
-A map.xml states the share of the goal that has to go with an attribute of its own, usually 75 to 90 percent, so nobody hunts for the last block. The studio has no field for it.
+A map.xml states the share of the goal that has to go with the PGM attribute completion, usually 75 to 90 percent, so nobody hunts for the last block. The studio has no field for it.
 
 ## Usage
 

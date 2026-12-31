@@ -16,7 +16,7 @@ description: How each game mode is played and what it asks of the ground. Load b
 | Mode | Page | Players |
 |---|---|---|
 | destroy the monument, destroy the core | `destroy.md` | place and dig |
-| large monuments, TNT, floating maps | `destroy-large.md` | place and dig |
+| destroy the everything, TNT and floating maps | `destroy-large.md` | place and dig |
 | capture the wool | `wool.md` | place and dig |
 | king of the hill, control points, conquest | `capture-points.md` | fight, no building |
 | capture the flag, king of the flag | `flags.md` | fight, no building |
