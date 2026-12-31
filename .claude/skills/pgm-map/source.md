@@ -17,7 +17,7 @@ The smallest source that stores:
    "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}]}}
 ```
 
-**A stored map's source is read in three parts**: `GET /map/{slug}/sketch` is the `layout`, `/intent` the `intent` and `/refinement` the `refinement`, which holds `paint` and `roomStyles`. The whole source has no read of its own.
+**Read a stored map with `GET /map/{slug}/sketch`, `/intent` and `/refinement`**, and do not send the answers back as a source. `/sketch` is the layout with the symmetry and the rooms of the intent drawn in, and may hold `paint` and `roomStyles`. `/refinement` answers 404 where no source was applied.
 
 **A spec folder `<slug>/` holds `<slug>.layout.json`, `<slug>.intent.json` and `<slug>.refinement.json`**, which its `build-spec.py` writes.
 

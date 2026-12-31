@@ -9,6 +9,7 @@
 - A `fluid` piece states `fluid`, `shape` (`channel`, `pool` or `basin`), `outline`, `depth`, `level`, and for a `pool` `shallows`, the blocks from the shore to full depth.
 - A `channel` takes a `polyline` outline with `radius` and `ends` `square`, `round` or `tapered`. A `pool` and a `basin` take a `rectangle`, a `polygon` or an `ellipse`.
 - The modifier `river` carves and fills: `water` is how deep it stands, and over `bank` blocks the sides climb to the ground. `coast` floods a sea at a `level`.
+- Water fills up to and including y = `level`.
 - A level above the surrounding ground floods out to where the ground holds it. A level under the bed fills nothing.
 
 ## Usage

@@ -8,7 +8,7 @@
 
 **Plan in this order.**
 
-1. Write one sentence for what happens at the place, such as: the sawmill turns logs into planks, or the harbour moves cargo from ships to a store.
+1. Write one sentence for what happens at the place, such as these two examples: the sawmill turns logs into planks, or the quarry cuts stone that a crane loads onto carts.
 2. Make each building a station of that process, with an input and an output. Each goal is one of the stations.
 3. Arrange the stations in a line or a ring, with ways 3 to 5 blocks wide between them as a starting value.
 4. Draw the footprints as a picture from above and show it to the author before any detail: `GET /map/{slug}/render/debug?box=x0,z0,x1,z1&highlight=x0,z0,x1,z1;x0,z0,x1,z1`. The `highlight` rectangles include both corners.

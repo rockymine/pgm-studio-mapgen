@@ -20,7 +20,7 @@ State `observer.signHolders`, a list of `{x, z, height, turn}`, to build the obs
 
 **Stand two holders about 6 blocks ahead of the pad and 2 to each side**, as a starting value, then look from the pad. Nearer holders are cut off at the edge of the picture.
 
-**A stand over ground draws `observer floor level`.** Lift it with `{"id": "observer floor level", "for": ["observer"]}` in `dressing.placement`; the id of the floor's own piece does nothing.
+**A stand over ground draws `observer floor level`.** Look from the pad first, since a lifted rule hides a pad one course too high. Then lift it with `{"id": "observer floor level", "for": ["observer"]}` in `dressing.placement`; the id of the floor's own piece does nothing.
 
 **Put the observer on the middle line between the teams**, over the middle of the map or beside it, never behind one team's spawn. A large figure that carries the stand stands on that line too.
 

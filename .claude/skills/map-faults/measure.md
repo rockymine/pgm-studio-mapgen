@@ -18,7 +18,7 @@
 
 **The distance differs by direction, and the smaller number is right.** A piece counts another only up to its own top, so a boulder under a high crown answers 3 and the tree answers 0 for the same pair. Read a pair from both sides, or ask the taller piece.
 
-Distance is measured from above to the nearest neighbour only; 0 or 1 means touching or over. A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewest blocks walk` and `extent, across, ratio, neck` take `own` or `enemy`.
+Distance is measured from above to the nearest neighbour only; 0 shares a column and 1 stands beside it, and the heights may differ. A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewest blocks walk` and `extent, across, ratio, neck` take `own` or `enemy`.
 
 ## Surroundings
 
