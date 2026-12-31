@@ -10,6 +10,7 @@ OAK, DARK, LOG, LYING_X, LYING_Z = (5, 1), (5, 5), (17, 1), (17, 5), (17, 9)
 FENCE, BARS, GLASS, CLOTH, STRAW = (188, 0), (101, 0), (160, 7), (35, 0), (170, 0)
 ROOF, STONE_STAIR, COBBLE_STAIR, WOOD_STAIR = 114, 109, 67, 134                              # nether brick, stone brick, cobble, spruce
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
+CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"  # the heads over the signs
 THATCH = 135                                                                                # birch stairs read as old straw
 RED_BRICK, RED_SLAB, TORCH = (112, 0), (44, 6), 50
 
@@ -135,6 +136,9 @@ def tower_house():
                 frame[x, y - 1, z] = QUOIN
             else:
                 frame[x, y + 1, z] = QUOIN
+    for y, block in ((7, SLAB_HIGH), (10, SLAB), (13, SLAB_HIGH), (16, SLAB)):
+        for x, z in ((-3, front - 1), (0, front - 1), (3, front - 1), (-3, back + 1), (3, back + 1), (-w - 1, -2), (-w - 1, 2), (w + 1, -2), (w + 1, 2)):
+            frame[x, y, z] = block
     for y in (2, 3):
         for x, z in ((-w, -1), (w, -1), (-w, 2), (w, 2)):
             wall.pop((x, y, z), None)
@@ -284,6 +288,27 @@ def curtain(w=19, front=0, back=47, tall=6, posterns=((-1, 5), (1, 9))):
         for y in range(3):
             stone.pop((cx - side * 3, y, cz - 3), None)
             stone.pop((cx - side * 2, y, cz - 3), None)
+        inner = [(x, z) for x in range(-3, 4) for z in range(-3, 4) if math.hypot(x, z) < 3.25]
+        for x, z in inner:                                                                  # a guard room at the height of the walk, a store below it
+            walk[cx + x, tall - 1, cz + z] = OAK if (x + z) % 2 else DARK
+        for x, z in ((-side, -4), (-side * 2, -3), (-side * 4, -1), (-side * 3, -2)):
+            walk[cx + x, tall - 1, cz + z] = DARK
+            for y in (tall, tall + 1):
+                stone.pop((cx + x, y, cz + z), None)
+        for y in range(tall):
+            wood[cx, y, cz + 3] = (65, 2)
+        walk.pop((cx, tall - 1, cz + 3))
+        wood |= {(cx + side * a, y, cz + z): block for a, y, z, block in (
+            (2, 0, 0, LOG), (2, 0, 1, LOG), (2, 1, 0, (126, 1)), (2, 1, 1, (126, 1)), (2, 0, -1, STRAW), (2, 1, -1, STRAW), (1, 0, -2, STRAW), (0, 0, 0, FENCE), (0, 1, 0, (TORCH, 5)),
+            (2, tall, 0, (58, 0)), (2, tall, 1, (47, 0)), (2, tall + 1, 1, (47, 0)), (1, tall, -2, (WOOD_STAIR, NORTH)), (0, tall, -2, (WOOD_STAIR, NORTH)), (0, tall, 0, FENCE), (0, tall + 1, 0, (TORCH, 5)))}
+    for side in (-1, 1):                                                                    # what the gatehouse keeps: bolts, casks and bedding
+        cx = side * 7
+        for x in range(-3, 4):
+            for z in range(-3, 4):
+                if math.hypot(x, z) < 3.25:
+                    walk[cx + x, 4, z] = DARK
+        wood |= {(cx + side * a, y, z): block for a, y, z, block in (
+            (2, 0, 0, LOG), (2, 0, -1, LOG), (2, 1, 0, (126, 1)), (2, 1, -1, (126, 1)), (0, 0, -2, STRAW), (1, 0, -2, STRAW), (0, 1, -2, STRAW), (-2, 0, 0, (145, 1)), (-2, 0, 1, (58, 0)), (2, 0, 1, FENCE), (2, 1, 1, (TORCH, 5)))}
     for side in (-1, 1):                                                                    # long banners down the inside of the back wall
         for x in (6, 7, 11, 12):
             for y in range(1, 5):
@@ -369,7 +394,7 @@ def room_shell(w, d, tall, openings):
 def weaving_hall():
     """A wool room 11 by 11: looms along the walls, cloth hung from the beams, a long roof with a hoist over the door."""
     w = d = 5
-    wall, frame, glass = room_shell(w, d, 5, [(-w, -2), (-w, 1), (w, -2), (w, 1), (-2, d), (2, d), (-3, -d), (3, -d)])
+    wall, frame, glass = room_shell(w, d, 5, [(-w, -2), (-w, 2), (w, -2), (w, 2), (-2, d), (2, d), (-3, -d), (3, -d)])
     roof, gable, cloth, loom = {}, {}, {}, {}
     gable_roof(w, -d, d, 5, gable, roof, stepped=False)
     for (x, y, z), block in list(roof.items()):                                             # the tiles reach one past each gable
@@ -461,9 +486,9 @@ def croft(w=3, d=5, byre=False):
             hip = min(w + 1 - abs(x), d + 1 - abs(z))
             long_side = w + 1 - abs(x) <= d + 1 - abs(z)
             way = (EAST if x < 0 else WEST) if long_side else (SOUTH if z < 0 else NORTH)
-            straw[x, 3 + hip - (hip == w + 1), z] = (THATCH, way) if hip <= w else (170, 4)
+            straw[x, 2 + hip - (hip == w + 1), z] = (THATCH, way) if hip <= w else (170, 4)
             if hip == w + 1:
-                straw[x, 3 + hip, z] = (126, 2)
+                straw[x, 2 + hip, z] = (126, 2)
     for z in (-2, 2):                                                                       # ropes down the straw, a stone on each end
         for side in (-1, 1):
             frame[side * (w + 1), 1, z] = WALL
@@ -510,27 +535,24 @@ def smithy():
 
 
 def stable():
-    """Three stalls under a straw roof."""
+    """Three stalls under a pitched roof of straw, its back boarded and its gables closed."""
     post, roof, inside = {}, {}, {}
     for x in (0, 3, 6, 9):
-        for z, tall in ((0, 3), (4, 4)):
-            for y in range(tall):
-                post[x, y, z] = LOG
-        for z in range(1, 4):
-            post[x, 0, z] = post[x, 1, z] = OAK
+        for z in (0, 4):
+            post |= {(x, y, z): LOG for y in range(3)}
+        post |= {(x, y, z): FENCE for y in (0, 1) for z in range(1, 4)}
     for x in range(10):
-        for y in range(4):
+        for y in range(3):
             post.setdefault((x, y, 4), OAK)
-        for z in range(5):
-            post.setdefault((x, 3, z), LYING_X if z in (0, 4) else (0, 0)) if z in (0, 4) else None
+        post[x, 3, 0] = post[x, 3, 4] = LYING_X
+    for x in (0, 9):
+        post |= {(x, y, z): OAK for y in range(3) for z in range(1, 4)} | {(x, 3, z): LYING_Z for z in range(1, 4)} | {(x, 4, z): OAK for z in range(1, 4)}
     for x in range(-1, 11):
-        for z in range(-1, 6):
-            roof[x, 4 + (z + 1) // 3, z] = STRAW
+        for up in range(3):
+            roof[x, 3 + up, up - 1], roof[x, 3 + up, 5 - up] = (THATCH, SOUTH), (THATCH, NORTH)
+        roof[x, 5, 2], roof[x, 6, 2] = (170, 4), (126, 2)
     for x in (1, 4, 7):
-        inside[x, 0, 3] = STRAW
-        inside[x + 1, 0, 3] = (118, 3)
-        inside[x, 0, 0] = inside[x + 1, 0, 0] = (107, 0)
-    post = {k: v for k, v in post.items() if v != (0, 0)}
+        inside |= {(x, 0, 3): STRAW, (x + 1, 0, 3): (118, 3), (x, 0, 0): (107, 0), (x + 1, 0, 0): (107, 0)}
     return recipe("object", roof=roof, inside=inside, post=post)
 
 
@@ -582,34 +604,112 @@ def pen(wide=7, deep=5):
 
 
 def broch():
-    """The island of those who watch: a rock with a broken round tower at its back and a fire on its lip. Its y 0 is the floor."""
-    rock, turf, stone, fire = {}, {}, {}, {}
-    for y in range(13):
-        for x in range(-11, 12):
-            for z in range(-11, 12):
-                r = 9.5 * (1 - (y / 13) ** 1.7) * (1 + .09 * math.sin(3 * math.atan2(z, x) + 1) + .05 * math.sin(5 * math.atan2(z, x)))
-                if math.hypot(x, z) <= r:
+    """The island of those who watch, about the block they stand on: heather, birches and pines round a broken round tower, a fire and a cart track to its door."""
+    rock, turf, stone, fire, wood, leaf, bloom = {}, {}, {}, {}, {}, {}, {}
+    mid = 4
+    high = lambda x, z: max(0, round(2.6 * math.exp(-((x - mid - 7) ** 2 + (z + 6) ** 2) / 22) + 1.8 * math.exp(-((x - mid - 6) ** 2 + (z - 8) ** 2) / 16)))
+    for y in range(15):
+        for x in range(-12, 24):
+            for z in range(-15, 16):
+                dx = x - mid
+                way = math.atan2(z, dx)
+                r = 13 * (1 - (y / 15) ** 1.6) * (1 + .1 * math.sin(3 * way + 1) + .05 * math.sin(5 * way))
+                if math.hypot(dx, z) <= r:
+                    rock[x, -y, z] = (3, 0) if y < 3 else (1, 5) if (x + 2 * y + z // 2) % 7 < 3 else (159, 9) if (x + 2 * y + z // 2) % 7 < 5 else (1, 0)
                     if y == 0:
-                        turf[x, 0, z] = (2, 0)
-                    elif y < 3:
-                        rock[x, -y, z] = (3, 0)
-                    else:
-                        rock[x, -y, z] = (1, 5) if (x + 2 * y + z // 2) % 7 < 3 else (159, 9) if (x + 2 * y + z // 2) % 7 < 5 else (1, 0)
-    for a in range(200):
-        t = math.tau * a / 200
-        x, z = round(4 * math.cos(t)) + 5, round(4 * math.sin(t))
-        if abs(z) < 2 and x < 5:
+                        top = high(x, z)
+                        rock |= {(x, up, z): (3, 0) for up in range(top)}
+                        turf[x, top, z] = (2, 0)
+    ground = {(x, z): y for x, y, z in turf}
+    track = lambda x, z: (abs(z) < 2 and -2 < x < 8) or math.hypot(x, z) < 1.6
+    for (x, z), y in ground.items():
+        if track(x, z):
+            turf[x, y, z] = (3, 1) if (x * 5 + z * 3) % 4 else (13, 0)
+    for a in range(240):                                                                    # the tower, its door toward the pad and its wall highest at the back
+        t = math.tau * a / 240
+        x, z = round(4 * math.cos(t)) + 11, round(4 * math.sin(t))
+        if abs(z) < 2 and x < 11:
             continue
-        for y in range(1, 6 + round(3 * math.cos(t - .7))):
+        for y in range(1, 7 + round(3 * math.cos(t - .7))):
             stone[x, y, z] = MOSSY if (x + y * 2 + z) % 5 == 0 else COBBLE
-    for x in range(-4, 2):
-        for z in range(-1, 2):
-            turf[x, 0, z] = (1, 6)
-    for z in (-5, 5):
-        for y in (1, 2):
-            fire[-5, y, z] = WALL
-        fire[-5, 3, z] = (TORCH, 5)
-    return recipe("object", rock=rock, turf=turf, stone=stone, fire=fire)
+    for z in (-2, 2):
+        stone |= {(7, y, z): QUOIN for y in range(1, 4)}
+    stone |= {(7, 4, z): QUOIN for z in range(-2, 3)} | {(7, 3, -1): (STONE_STAIR, NORTH + 4), (7, 3, 1): (STONE_STAIR, SOUTH + 4)}
+    fire |= {(12, 0, 0): (87, 0), (12, 1, 0): (51, 0)} | {(12 + a, 1, b): SLAB for a, b in ((1, 0), (0, 1), (0, -1), (-1, 0))}
+    wood |= {(13, 1, 2): LYING_X, (12, 1, 2): LYING_X, (13, 1, -2): (WOOD_STAIR, NORTH), (12, 1, -2): (WOOD_STAIR, NORTH)}
+
+    def birch(x, z, tall, wide):
+        foot = ground[x, z]
+        wood.update({(x, foot + y, z): (17, 2) for y in range(1, tall + 1)})
+        for y in range(-2, 3):
+            reach = wide - abs(y - .3) * .75
+            for a in range(-3, 4):
+                for b in range(-3, 4):
+                    if math.hypot(a, b) <= reach and (a, b) != (0, 0) or y > 0 and (a, b) == (0, 0):
+                        leaf[x + a, foot + tall + y, z + b] = (18, 6)
+
+    def pine(x, z, tall):
+        foot = ground[x, z]
+        wood.update({(x, foot + y, z): (17, 1) for y in range(1, tall)})
+        for y in range(3, tall + 2):
+            reach = (tall + 1.6 - y) * .38 + (.7 if y % 2 else 0)
+            for a in range(-4, 5):
+                for b in range(-4, 5):
+                    if math.hypot(a, b) <= reach and ((a, b) != (0, 0) or y >= tall):
+                        leaf[x + a, foot + y, z + b] = (18, 5)
+
+    birch(5, -8, 5, 2.6)
+    birch(0, 9, 4, 2.4)
+    birch(9, 9, 6, 2.8)
+    pine(12, -8, 9)
+    pine(4, 10, 7)
+    taken = {(x, z) for part in (stone, wood, fire) for x, y, z in part if y < 6}
+    for (x, z), y in ground.items():
+        if (x, z) in taken or track(x, z) or math.hypot(x - 11, z) < 5:
+            continue
+        roll = (x * 7919 + z * 104729 + x * z * 31) % 23
+        if math.hypot(x, z) > 3 and not (x < -3 and abs(z) < 5):
+            if roll < 5:
+                bloom[x, y + 1, z] = (38, 2)
+            elif roll < 7:
+                bloom[x, y + 1, z] = (38, 7)
+            elif roll < 12:
+                bloom[x, y + 1, z] = (31, 2 if roll % 2 else 1)
+    for x, z in ((1, -7), (2, -7), (1, -6), (-3, 7), (-4, 7), (14, 6), (14, 5)):            # low boulders
+        if (x, z) in ground:
+            bloom.pop((x, ground[x, z] + 1, z), None)
+            stone[x, ground[x, z] + 1, z] = (1, 5) if x % 2 else SLAB
+    for x, z in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+        turf[x, 0, z] = (159, 15)
+    for x, z in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        turf[x, 0, z] = (159, 0)
+    turf[0, 0, 0] = (159, 9)
+    built = recipe("object", rock=rock, turf=turf, leaf=leaf, bloom=bloom, stone=stone, fire=fire, wood=wood)
+    heads = [(-5, 2, -2), (-5, 2, 3)]
+    built["parts"].append({"name": "heads", "blocks": [[*at, 144, 1] for at in heads], "contents": [{"at": list(at), "head": STUDIO, "turn": 90} for at in heads]})
+    return built
+
+
+def bobbin():
+    """The marker over a wool: a bobbin wound with thread in the wool's colour."""
+    wood, thread = {}, {}
+    for y in (0, 6):
+        for x in range(-2, 3):
+            for z in range(-2, 3):
+                if abs(x) + abs(z) < 4:
+                    wood[x, y, z] = OAK if max(abs(x), abs(z)) < 2 else (126, 9 if y else 1)
+    wood |= {(0, y, 0): FENCE for y in (-1, 7)}
+    for y in range(1, 6):
+        for x in range(-2, 3):
+            for z in range(-2, 3):
+                if math.hypot(x, z) < (1.5 if y in (1, 5) else 2.3):
+                    thread[x, y, z] = CLOTH
+    return recipe("object", wood=wood, cloth=thread)
+
+
+def spawn_pad():
+    """A carpet of cloth round a light, in the team's colour."""
+    return recipe("object", cloth={(x, 0, z): CLOTH for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z}, light={(0, 0, 0): (138, 0)})
 
 
 HEDGE, BOX, GOLD = (18, 5), (18, 4), (161, 4)                                               # leaves that never fall: spruce, oak, acacia
@@ -657,22 +757,29 @@ def hedge_row(long=7):
     return recipe("object", hedge={(0, 0, z): HEDGE for z in range(long)} | {(0, 1, z): HEDGE for z in (0, long - 1)})
 
 
-def butts():
-    """Where the garrison trains: two archery targets on trestles and two men of straw."""
+def straw_man(x, z, along):
+    """A man of straw on a post, both arms out."""
+    dx, dz = (1, 0) if along == "x" else (0, 1)
+    return {(x, 0, z): FENCE, (x, 1, z): STRAW, (x, 2, z): STRAW, (x + dx, 2, z + dz): FENCE, (x - dx, 2, z - dz): FENCE, (x, 3, z): (86, 1)}
+
+
+def archery():
+    """A shooting range 18 long: a rail to stand behind, a round target on a trestle before bales, and two men of straw."""
     straw, cloth, post = {}, {}, {}
-    for x in (0, 4):
-        for a in (-1, 0, 1):
-            for y in (1, 2, 3):
-                straw[x + a, y, 0] = STRAW if abs(a) + abs(y - 2) == 2 else CLOTH if abs(a) + abs(y - 2) else (159, 4)
-            if a:
-                post[x + a, 0, 0] = FENCE
-    for x in (-3, 7):
-        post |= {(x, 0, 2): FENCE, (x - 1, 1, 2): FENCE, (x + 1, 1, 2): FENCE}
-        straw |= {(x, 1, 2): STRAW, (x, 2, 2): (86, 2)}
-    cloth = {at: block for at, block in straw.items() if block == CLOTH}
+    for a in range(-1, 2):
+        for y in (1, 2, 3):
+            far = abs(a) + abs(y - 2)
+            (cloth if far == 1 else straw)[17, y, a] = STRAW if far == 2 else CLOTH if far else (159, 4)
+        straw |= {(18, y, a): STRAW for y in range(4)}
+        if a:
+            post[17, 0, a] = FENCE
+    straw |= {(18, y, a): STRAW for y in (0, 1) for a in (-2, 2)}
+    straw |= straw_man(12, 1, "z") | straw_man(7, 1, "z")
+    post |= {(0, 0, z): FENCE for z in (-1, 0, 2)} | {(0, 1, z): (126, 1) for z in (-1, 0, 2)}
+    post |= {(-2, 0, -1): LOG, (-2, 1, -1): (126, 1), (-2, 0, 0): (58, 0), (-2, 0, 1): (WOOD_STAIR, WEST), (-2, 0, 2): (WOOD_STAIR, WEST)}
     return recipe("object", straw=straw, post=post, cloth=cloth)
 
 
-ALL = {"knot-garden": knot_garden(), "orchard": orchard(), "hedge-row": hedge_row(), "butts": butts(), "keep": tower_house(), "curtain": curtain(), "bridge-west": bridge(), "bridge-east": bridge(), "weaving-hall": weaving_hall(), "dye-house": dye_house(),
+ALL = {"knot-garden": knot_garden(), "orchard": orchard(), "hedge-row": hedge_row(), "archery": archery(), "straw-man": recipe("object", straw=straw_man(0, 0, "x")), "bobbin": bobbin(), "spawn-pad": spawn_pad(), "keep": tower_house(), "curtain": curtain(), "bridge-west": bridge(drop=2), "bridge-east": bridge(drop=2), "weaving-hall": weaving_hall(), "dye-house": dye_house(),
        "croft": croft(), "croft-long": croft(3, 6, True), "smithy": smithy(), "stable": stable(), "well": well(), "rack": rack(), "bales": bales(), "cart": cart(),
        "stones": stones(), "pen": pen(), "broch": broch()}

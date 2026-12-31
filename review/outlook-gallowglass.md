@@ -18,6 +18,9 @@ with the spawn stands between them. Thatched crofts stand on the green. Water fl
 
 - Every tower belongs to the castle.
 - The rooms are recipes, furnished for their trade.
+- The wool monuments stand outside at the door wall of the keep, so an enemy sees them from the yard.
+- Corner towers have a guard room at the height of the wall walk and a store below it.
+- An archery range and a stable fill the yard behind the keep.
 
 ## What went wrong
 
