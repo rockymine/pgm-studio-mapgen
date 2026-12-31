@@ -15,18 +15,12 @@ description: >-
 
 ## Fields
 
-`PUT /map/{slug}/source` takes `name`, a `layout` and an `intent`. The smallest source that stores:
+`PUT /map/{slug}/source` takes `name`, a `layout` and an `intent`. The page `source.md` holds the smallest source that stores and the team colours.
 
-```text
-{"name": "min",
- "layout": {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": [
-   {"id": "g", "type": "rectangle", "operation": "add", "min_x": -20, "max_x": 20, "min_z": 10, "max_z": 40,
-    "floor": 0, "height": 10}]}}]},
- "intent": {"symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
-   "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}]}}
-```
-
-Team colours are `red`, `blue`, `green`, `yellow`, `aqua`, `gold`, `light purple`, `dark purple`, `dark aqua`, `dark green`, `dark red`, `dark blue`, `gray`, `dark gray`, `white` and `black`. A wool colour is a dye, so a team with a two-word colour needs `color` stated on its wools.
+| Page | Open it to |
+|---|---|
+| `source.md` | write the first source of a map |
+| `rework.md` | change a map from notes, step by step |
 
 ## Usage
 
@@ -48,7 +42,7 @@ After the pieces stand, go back to the ground around each one and adjust it. A c
 
 **Start a run.** The author decides which studio the chat drives (`CLAUDE.md`). Ask `GET /api/health` before you start a studio; an own studio needs `ASPNETCORE_ENVIRONMENT=Development`, which `./tools/dev.sh` sets, or every write is refused `401`. Read `GET /glossary` once.
 
-**Take over a map that exists.** Read `GET /notes?status=open`, `GET /map/{slug}/changes?since=<your last change>&format=text` and `GET /map/{slug}/diff`. A hand edit shows what the author wants. The next store is refused `409` until `build-spec.py` takes the edit in with `--after <change>`, or drops it with `--discard <change>` where the author agreed.
+**Take over a map that exists.** For a rework, open `rework.md`. Read `GET /notes?status=open`, `GET /map/{slug}/changes?since=<your last change>&format=text` and `GET /map/{slug}/diff`. A hand edit shows what the author wants. The next store is refused `409` until `build-spec.py` takes the edit in with `--after <change>`, or drops it with `--discard <change>` where the author agreed.
 
 **Store a spec.** `tools/drive.py <specdir> "<Map Name>"` stores, reports and exports. `--dry` lists what would change and stops, `--no-world` skips the export, and `--out` names the folder for the world. `tools/write/spec_helpers.py` holds the short forms that `build-spec.py` and `made.py` share.
 
@@ -69,10 +63,10 @@ After the pieces stand, go back to the ground around each one and adjust it. A c
 
 After each drive, state three numbers from the report before you look at a picture: ground walked, climbing 1 block and climbing 2 or more. State pieces placed and declined, and the greatest height difference per route. Then reply on each note, naming what changed and which number moved.
 
-**Answer every open note, and every complaint about a piece.** Mend it, lift the rule for that one piece with a placement line, or name it with its reason in the report. Before the first change, read the open notes; where a note can mean two things, reply with `"status": "needs-info"` and build nothing.
+**Answer every open note, and every complaint about a piece.** Mend it, lift the rule for that one piece with a placement line, or name it with its reason in the report. A line that lifts a rule states why the rule is wrong at this place, and the piece is looked at by eye. Before the first change, read the open notes. If a note can mean two things, build the likelier reading, show it and name the reading in the reply.
 
 `GET /map/{slug}/state` lists what a map holds and which moves are open. Write `build-spec.py`, and no script that reads the built world; ask the studio instead. A world that is not a stored map is read with `tools/world/anvil.py`, `lift.py` and `world-diff.py`.
 
-Open no other map's spec while authoring. Transect what you computed yourself before you build on it.
+While authoring a new map, open no other map's spec (`rework.md` states the exception). Transect what you computed yourself before you build on it.
 
 Filter a `*.layout.json` or report with `jq` or `grep`. The report is kept as `out/reports/<slug>.txt`. Trust `column` where two reads disagree. The API answer outranks `openapi.json`, which outranks a skill, which outranks a committed spec.

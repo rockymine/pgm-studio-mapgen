@@ -11,6 +11,8 @@ description: What a map-building run delivers: folders, review, report and claim
 
 ## Usage
 
+**Open `looks.md` for the round of looks.** It lists the pictures from a player's eye that a run takes.
+
 **Before the run.** State what you set out to build, at the top of your report. The author decides which studio the chat drives (`CLAUDE.md`).
 
 **Deliver.**
@@ -45,6 +47,6 @@ Name a rebuilt map as `mode/name` to refresh its picture. A session that cannot 
 
 **Look at every stage before the next one uses it.** Arrangement, ground, paint, decoration (`pgm-map`).
 
-**Before you show a map, look at what no check sees:** each cut face from the side, the inside of each building with its chests, where stairs meet, and the background from a spawn. Then walk it with `GET /map/{slug}/walk`, from each spawn to each goal.
+**After every round and before you show a map, take the round of looks in `looks.md`.** No check sees these faults. Then walk the map with `GET /map/{slug}/walk`, from each spawn to each goal.
 
 A map is done when every complaint about a piece is mended, lifted for that piece with a placement line, or named in the report with its reason, and every open note has a reply.
