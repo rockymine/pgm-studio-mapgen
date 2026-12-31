@@ -1415,6 +1415,15 @@ Its report is `reports/outlook-deux-rives.md`.
 |---|---|---|---|
 | `outlook-deux-rives` | tdm | Claude | rage, two teams, half turned, 112 by 160. Two banks of the Seine with the Eiffel Tower astride it, and on each an Arc de Triomphe, Sacré-Coeur, the Moulin Rouge, the Louvre and four blocks of houses. 27 jump pads join the streets, the roofs and the decks of the tower; two Métro lines run under the river. 161 props, none declined. The jump pads and the three starting places of a team are written into the `map.xml` after the export. |
 
+## Two whole maps by one Opus
+
+One run, two places planned as one sentence each. The report is `reports/opus56-two-maps.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-crumbs` | koth | Opus 5.6 | two teams of ants, half turned, 144 by 156. A picnic at the size of ants: the centre lies inside a cut cake, the side points on plates between sandwiches, golden apples in the baskets. No building. |
+| `opus56-weather` | dtm | Opus 5.6 | "Above the Weather", two teams, half turned, 104 by 184. Two observatories on volcanic cones over clouds; the goals are the mirror on its rails before the great dome and the receiver over the radio dish. The ruin of the first observatory stands on the island between them. |
+
 ## Not yet written up
 
 A map lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
