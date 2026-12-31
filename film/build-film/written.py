@@ -108,9 +108,9 @@ class Written:
                 home = "/layers" if kind == "paint" and names[0] == "material" else ROWS.get(kind, "/dressing")
                 path, way, entry = next((row for row in found if row[0].startswith(home)), found[0])
                 shown = [(" / ".join(step for step in way if step != "layout"), entry)]
-                styles = (self.sketch.get("dressing") or {}).get("styles") or {}
-                if entry.get("style") in styles:
-                    shown.append(("dressing / styles / " + entry["style"], styles[entry["style"]]))
+                recipes = (self.sketch.get("dressing") or {}).get("recipes") or {}
+                if entry.get("recipe") in recipes:
+                    shown.append(("dressing / recipes / " + entry["recipe"], recipes[entry["recipe"]]))
                 if kind == "paint" and entry.get("theme") in themes:
                     shown = [("themes / " + entry["theme"], themes[entry["theme"]])]
                 return shown
@@ -179,7 +179,7 @@ class Column:
     def blocks(self, name, rows, laid):
         """The blocks of a recipe down to the last one laid, with the part each belongs to."""
         page, draw = self.sheet()
-        draw.text((EDGE, TOP), f"dressing / styles / {name} / parts", font=self.small, fill=FAINT)
+        draw.text((EDGE, TOP), f"dressing / recipes / {name} / parts", font=self.small, fill=FAINT)
         draw.text((EDGE, TOP + LINE), "[x, y, z, block, data]", font=self.small, fill=FAINT)
         draw.text((WIDE - EDGE, TOP + LINE), "part", font=self.small, fill=FAINT, anchor="ra")
         room = (self.high - 200 - TOP) // LINE - 3

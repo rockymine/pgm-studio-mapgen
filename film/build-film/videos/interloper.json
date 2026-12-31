@@ -1,0 +1,28 @@
+{
+  "slug": "outlook-interloper",
+  "by": "rockymine",
+  "model": "Opus 5.6",
+  "step": "Step {step} of {total}",
+  "beyond": ["object:giant", "object:rocket", "object:blue", "object:moon", "object:ember", "object:violet", "object:fragments", "object:belt"],
+  "title": {"title": "INTERLOPER", "lines": ["Built in PGM Studio", "An AI agent ran the studio: {model}"], "seconds": 6},
+  "objects": [
+    {"recipe": "rocket", "title": "The rocket", "line": "", "seconds": 10, "yaw": 20, "turn": 50, "pitch": 19},
+    {"recipe": "base", "title": "The research base", "line": "It stands on a deck at the high end of the asteroid.", "seconds": 9, "yaw": 290, "turn": 50, "pitch": 19},
+    {"recipe": "lander", "title": "The lander", "line": "A team starts in here.", "seconds": 7, "yaw": 330, "turn": 50, "pitch": 19},
+    {"recipe": "greenhouse", "title": "The greenhouse", "line": "", "seconds": 7, "yaw": 330, "turn": 50, "pitch": 19},
+    {"recipe": "satellite", "title": "The satellite", "line": "", "seconds": 7, "yaw": 110, "turn": 50, "pitch": 19},
+    {"recipe": "ember", "title": "A burning world", "line": "", "seconds": 8, "yaw": 110, "turn": 50, "pitch": 19}
+  ],
+  "board": [
+    {"until": "shape", "title": "The asteroids", "line": "Leaning rocks and a deck, laid layer by layer", "seconds": 11, "pictures": 44},
+    {"until": "game pieces", "title": "The game", "line": "Where a team starts, its core and its crystal", "seconds": 4},
+    {"until": "paint", "title": "Rust and slate", "line": "Every surface gets its blocks", "seconds": 4, "pictures": 14, "glow": 0.25},
+    {"until": "fluids", "title": "Dust and craters", "line": "Rays, tracks, ore and a heart of bedrock", "seconds": 9, "pictures": 34, "glow": 0.25},
+    {"until": "object:shards-b", "title": "The station", "line": "Lander, greenhouse, drill and base", "seconds": 7},
+    {"until": "object", "title": "Worlds in the distance", "line": "Planets, a rocket and a belt of rocks", "seconds": 6},
+    {"until": "populate", "title": "The last details", "line": "Chests, and the team's colour", "seconds": 4}
+  ],
+  "flight": {"target": [0, 60, 0], "seconds": 30, "fov": 50, "points": [[0, 300, 125, 26], [0.35, 112, 190, 30], [1, 118, 300, 30]]},
+  "end": {"title": "INTERLOPER", "lines": ["1071 steps"], "seconds": 9},
+  "music": [{"score": "calm", "voice": "bell", "key": 3, "at": "title"}]
+}

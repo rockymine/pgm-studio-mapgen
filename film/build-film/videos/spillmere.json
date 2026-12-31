@@ -1,0 +1,30 @@
+{
+  "slug": "outlook-spillmere",
+  "by": "rockymine",
+  "model": "Opus 5.6",
+  "step": "Step {step} of {total}",
+  "title": {"title": "SPILLMERE", "lines": ["Built in PGM Studio", "An AI agent ran the studio: {model}"], "seconds": 6},
+  "objects": [
+    {"recipe": "stand", "title": "The frog", "line": "Players who only watch the match arrive on its leaf.", "seconds": 10, "yaw": 285, "turn": 50, "pitch": 19},
+    {"recipe": "mill", "title": "The mill", "line": "It stands beside the pond.", "seconds": 7, "yaw": 290, "turn": 50, "pitch": 19},
+    {"recipe": "wheel", "title": "The mill wheel", "line": "", "seconds": 4.5, "yaw": 110, "turn": 50, "pitch": 19},
+    {"recipe": "cottage-spawn", "title": "The cottage", "line": "A team starts in here.", "seconds": 7, "yaw": 290, "turn": 50, "pitch": 19},
+    {"recipe": "bridge", "title": "The bridge", "line": "The only solid way between the two banks.", "seconds": 7, "yaw": 200, "turn": 50, "pitch": 19},
+    {"recipe": "apple", "title": "An apple tree", "line": "", "seconds": 6, "yaw": 110, "turn": 50, "pitch": 19}
+  ],
+  "board": [
+    {"until": "ground", "title": "The ground", "line": "One bank with dips, a bowl for the pond and smoothed edges", "seconds": 6},
+    {"until": "game pieces", "title": "The game", "line": "Where a team starts, and the monument it defends", "seconds": 4},
+    {"until": "paint", "title": "The meadow", "line": "Every surface gets its blocks", "seconds": 3, "glow": 0.25},
+    {"until": "caves", "title": "The cave", "line": "A way and a room are dug under the hill", "seconds": 3.5},
+    {"until": "fluids", "title": "Pond and paths", "line": "Water, a beach, and the paths across the lawn", "seconds": 8, "glow": 0.25},
+    {"until": "house", "title": "Cottage and mill", "line": "", "seconds": 3},
+    {"until": "tree", "title": "The trees", "line": "Willows at the water, apples on the slope", "seconds": 5},
+    {"until": "object:lamp-3", "title": "The pond", "line": "Bridge, wheel, weir, swans and a boat", "seconds": 8},
+    {"until": "object", "title": "Bushes and stones", "line": "", "seconds": 7},
+    {"until": "populate", "title": "Cloth, tiles and flowers", "line": "The team's colour, and the last details", "seconds": 5, "pictures": 14}
+  ],
+  "flight": {"target": [0, 27, 0], "seconds": 30, "fov": 50, "points": [[0, 200, 305, 24], [0.5, 135, 405, 24], [1, 205, 515, 30]]},
+  "end": {"title": "SPILLMERE", "lines": ["208 steps"], "seconds": 9},
+  "music": [{"score": "calm", "voice": "piano", "at": "title"}]
+}

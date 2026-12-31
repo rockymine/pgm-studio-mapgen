@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 import wave
 from bisect import bisect_right
-from collections import Counter, defaultdict
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 
@@ -32,16 +32,20 @@ sys.path.insert(0, os.path.join(ROOT, "film", "goal-walk"))
 import goalwalk as walk  # noqa: E402
 import mascot  # noqa: E402
 import score  # noqa: E402
+import skin  # noqa: E402
 from written import WIDE as SIDE, Column, Written  # noqa: E402
 
 walk.W, walk.H, walk.FPS = W, H, FPS = 1920, 1080, 24
 FOV = 55                                    # degrees across the picture
 BENCH, BENCH_TOP = 26, 4                    # half the bench's least side, and the course an object stands on
+PALE = ((236, 233, 226), (184, 181, 176), (129, 128, 124))    # the three faces of ground outside the asked volume, as of quartz
 MARGIN, FOOT = 30, 26                       # the edge and the foot line of a picture of the record
 PAPER, DARK, SOFT = (247, 247, 244), (38, 42, 50), (120, 122, 126)
-HOLD, LEAD, REVEAL = 36, 30, 3               # frames a text stays, a chapter waits, and lines a frame adds
+HOLD, LEAD, REVEAL = 60, 30, 2               # frames a text stays, a chapter waits, and lines a frame adds
+CARD = 30                                   # frames the last card takes to come
+SOFTLY = 14                                 # frames one part of the film takes to give way to the next
 TURN = 150                                  # frames the second half takes to come
-GLOW, GLOW_FRAMES = np.array([255, 176, 32], np.float32), 5
+GLOW, GLOW_FRAMES = np.array([255, 176, 32], np.float32), 9
 WORKERS = 3
 
 
@@ -74,12 +78,12 @@ def eased(share):
     return share * share * (3 - 2 * share)
 
 
-def camera(target, distance, yaw, pitch, fov=FOV):
+def camera(target, distance, yaw, pitch, fov=FOV, wide=W):
     y, p = math.radians(yaw), math.radians(pitch)
     look = (-math.sin(y) * math.cos(p), -math.sin(p), math.cos(y) * math.cos(p))
     eye = ",".join(f"{t - d * distance:.3f}" for t, d in zip(target, look))
     return urllib.parse.urlencode({"eye": eye, "yaw": f"{yaw:.3f}", "pitch": f"{pitch:.3f}", "fov": fov,
-                                   "width": W, "height": H})
+                                   "width": wide, "height": H})
 
 
 def words(image, title, line="", ink=DARK, soft=SOFT, left=SIDE + 48):
@@ -90,23 +94,47 @@ def words(image, title, line="", ink=DARK, soft=SOFT, left=SIDE + 48):
     return draw
 
 
-def claude(size):
-    return Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "claude.png")).resize((size, size), Image.LANCZOS)
+class Film:
+    """The frames of the film, one part giving way softly to the next, out of black and back into it."""
 
+    def __init__(self, path):
+        self.reel, self.last = walk.Reel(path), Image.new("RGB", (W, H))
+        self.part()
 
-def on_title(layer, title, middle, frame, does):
-    """The mascot standing on the last letters of a title."""
-    draw, face = ImageDraw.Draw(layer), walk.font(150, "Black")
-    left, top, right, _ = draw.textbbox((W / 2, middle), title, font=face, anchor="mm")
-    mascot.sit(layer, frame, does, min(W - 40, right + (10 if does == "hammer" else 60)), top, 5)
+    @property
+    def frames(self):
+        return self.reel.frames
+
+    def part(self):
+        """The next frame begins a new part."""
+        self.shown, self.left = self.last, SOFTLY
+
+    def __call__(self, image):
+        shown = image.convert("RGB")
+        self.last = shown
+        if self.left:
+            shown = Image.blend(shown, self.shown, self.left / (SOFTLY + 1))
+            self.left -= 1
+        self.reel(shown)
+
+    def close(self):
+        final = self.last
+        for n in range(FPS):
+            self.reel(Image.blend(final, Image.new("RGB", (W, H)), (n + 1) / FPS))
+        self.reel.close()
 
 
 def first_card(image, title, lines, share, frame):
-    shown = card(image, title, lines, share)
+    """The map's name with the mascot standing on it, and under it what built the map."""
+    shown = card(image, title, [], share)
     layer = shown.copy()
-    logo = claude(190)
-    layer.paste(logo, ((W - 190) // 2, 170), logo)
-    on_title(layer, title, H / 2 - 70, frame, "hammer")
+    draw = ImageDraw.Draw(layer)
+    for n, text in enumerate(lines):
+        first = n == 0
+        draw.text((W / 2, H / 2 + 74 + n * 66 + (0 if first else 8)), text, font=walk.font(56 if first else 38, "Bold" if first else "Medium"),
+                  fill=(255, 255, 255) if first else (206, 215, 230), anchor="mm")
+    top = draw.textbbox((W / 2, H / 2 - 70), title, font=walk.font(150, "Black"), anchor="mm")[1]
+    mascot.sit(layer, frame, W / 2, top - 22, 12)
     return Image.blend(shown, layer, share)
 
 
@@ -157,76 +185,47 @@ def skin_of(player, folder):
     return Image.open(path).convert("RGBA")
 
 
-def head_of(skin, size):
-    """A player's head as a cube seen from its front right, with the hat round it."""
-    side = size * 0.43
-    x, y, z = np.array([0.866 * side, -0.5 * side]), np.array([0, side]), np.array([0.866 * side, 0.5 * side])
-    picture, corner = Image.new("RGBA", (size, size)), np.array([size / 2 - 0.866 * side, size / 2 - side / 2])
-
-    def face(at, across, down, origin, light):
-        tile = skin.crop((at[0], at[1], at[0] + 8, at[1] + 8))
-        shade = Image.merge("RGBA", [band.point(lambda v: int(v * light)) for band in tile.split()[:3]] + [tile.split()[3]])
-        turn = np.linalg.inv(np.array([[across[0], down[0]], [across[1], down[1]]]) / 8)
-        shift = -turn @ origin
-        picture.alpha_composite(shade.transform((size, size), Image.AFFINE, (*turn[0], shift[0], *turn[1], shift[1]), Image.NEAREST))
-
-    for column, grown in ((0, 1.0), (32, 1.125)):
-        a, b, c = x * grown, y * grown, z * grown
-        start = corner + (x + y + z - a - b - c) / 2
-        if column:
-            face((column + 24, 8), -a, b, start + a, 0.45)
-        face((column + 8, 0), a, c, start, 1.0)
-        face((column + 8, 8), c, b, start, 0.86)
-        face((column + 16, 8), a, b, start + c, 0.66)
-    return picture
-
-
-def credits(video, folder, player, model):
-    """The rows of the last card: a picture, what was done, and who did it."""
-    rows = []
-    if player:
-        skin = skin_of(player, folder)
-        rows.append((head_of(skin, 210) if skin else None, "Directed by", player))
-    rows.append((claude(170), "Built by", model))
-    return rows
-
-
-def last_card(image, end, rows, share, frame=0):
+def last_card(image, end, player, worn, model, share, frame):
+    """The map's name, and under it the player who directed it and the mascot for the model that built it, side by side."""
     shown = card(image, "", [], share, 0.74)
     layer = shown.copy()
     draw = ImageDraw.Draw(layer)
-    draw.text((W / 2, 300), end["title"], font=walk.font(150, "Black"), fill=(255, 255, 255), anchor="mm")
-    draw.text((W / 2, 420), "   ".join(end["lines"]), font=walk.font(40, "Medium"), fill=(214, 222, 236), anchor="mm")
-    small, large = walk.font(34, "Medium"), walk.font(58, "Bold")
-    wide = [200 + max(draw.textlength(did, font=small), draw.textlength(who, font=large)) for _, did, who in rows]
-    x = (W - sum(wide) - 140 * (len(rows) - 1)) / 2
-    for (picture, did, who), width in zip(rows, wide):
-        if picture:
-            layer.paste(picture, (round(x + 85 - picture.width / 2), 680 - picture.height // 2), picture)
-        draw.text((x + 200, 640), did, font=small, fill=(190, 200, 218), anchor="lm")
-        draw.text((x + 200, 700), who, font=large, fill=(255, 255, 255), anchor="lm")
-        x += width + 140
-    foot, sign, face = end.get("foot", "Claude by Anthropic   ·   Made in pgm-studio"), mark(56), walk.font(32, "Medium")
+    draw.text((W / 2, 190), end["title"], font=walk.font(130, "Black"), fill=(255, 255, 255), anchor="mm")
+    draw.text((W / 2, 300), "   ".join(end["lines"]), font=walk.font(40, "Medium"), fill=(214, 222, 236), anchor="mm")
+    small, large, ground = walk.font(34, "Medium"), walk.font(58, "Bold"), 850
+    rows = [("Directed by", player)] if player else []
+    rows.append(("Built by", model))
+    held = [worn.width if worn and did == "Directed by" else mascot.WIDE * 13 if did == "Built by" else 0 for did, _ in rows]
+    wide = [picture + 48 + max(draw.textlength(did, font=small), draw.textlength(who, font=large)) for picture, (did, who) in zip(held, rows)]
+    x = (W - sum(wide) - 150 * (len(rows) - 1)) / 2
+    for picture, (did, who), width in zip(held, rows, wide):
+        if did == "Built by":
+            mascot.sit(layer, frame, x + picture / 2, ground, 13)
+        elif worn:
+            layer.paste(worn, (round(x), ground - worn.height), worn)
+        draw.text((x + picture + 48, ground - 120), did, font=small, fill=(190, 200, 218), anchor="lm")
+        draw.text((x + picture + 48, ground - 60), who, font=large, fill=(255, 255, 255), anchor="lm")
+        x += width + 150
+    foot, sign, face = end.get("foot", "Claude by Anthropic   ·   Built in PGM Studio"), mark(56), walk.font(32, "Medium")
     x = (W - draw.textlength(foot, font=face) - 76) / 2
-    layer.paste(sign, (round(x), 902), sign)
-    draw.text((x + 76, 930), foot, font=face, fill=(190, 200, 218), anchor="lm")
-    on_title(layer, end["title"], 300, frame, "cheer")
+    layer.paste(sign, (round(x), 942), sign)
+    draw.text((x + 76, 970), foot, font=face, fill=(190, 200, 218), anchor="lm")
     return Image.blend(shown, layer, share)
 
 
 # ---------------------------------------------------------------- the objects
 
-def in_order(style, order):
+def in_order(recipe, order):
     """(part, block) of a recipe: `courses` lays it from the ground up, `parts` one part after the other."""
-    rows = [(part["name"], block, n) for n, part in enumerate(style["parts"]) for block in part["blocks"]]
+    rows = [(part["name"], block, n) for n, part in enumerate(recipe["parts"]) for block in part["blocks"]]
     if order == "courses":
         return [row[:2] for row in sorted(rows, key=lambda row: (row[1][1], row[2], row[1][2], row[1][0]))]
     return [row[:2] for row in sorted(rows, key=lambda row: (row[2], row[1][1], row[1][2], row[1][0]))]
 
 
-def bench(style, laid, lift=0):
+def bench(recipe, laid, lift=0):
     """The laid blocks on a square of ground that reaches two blocks past the whole object, since one that hangs over the edge is declined."""
-    half = max(BENCH, *(abs(block[axis]) + 3 for part in style["parts"] for block in part["blocks"] for axis in (0, 2)))
+    half = max(BENCH, *(abs(block[axis]) + 3 for part in recipe["parts"] for block in part["blocks"] for axis in (0, 2)))
     parts = {}
     for name, block in laid:
         parts.setdefault(name, []).append(block)
@@ -234,14 +233,14 @@ def bench(style, laid, lift=0):
               "min_z": -half, "max_z": half, "floor": 0, "height": BENCH_TOP}
     sketch = {"layers": [{"id": "bench", "name": "Bench", "base_y": 0, "layout": {"shapes": [ground]}}]}
     if parts:
-        made = dict(style, label="object", parts=[{"name": name, "blocks": blocks} for name, blocks in parts.items()])
-        sketch["dressing"] = {"styles": {"made": made}, "props": [
-            {"id": "made", "kind": "recipe", "style": "made", "x": 0, "z": 0, "height": {"over": lift}}]}
+        made = dict(recipe, parts=[{"name": name, "blocks": blocks} for name, blocks in parts.items()])
+        sketch["dressing"] = {"recipes": {"made": made}, "pieces": [
+            {"id": "made", "kind": "object", "recipe": "made", "x": 0, "z": 0, "height": {"over": lift}}]}
     return sketch
 
 
-def object_frames(emit, spec, style, work, draft):
-    rows = in_order(style, spec.get("order", "courses"))
+def object_frames(emit, spec, recipe, work, draft):
+    rows = in_order(recipe, spec.get("order", "courses"))
     low, high = ([edge(row[1][axis] for row in rows) for axis in range(3)] for edge in (min, max))
     middle = [(a + b + 1) / 2 for a, b in zip(low, high)]
     lift = max(0, -low[1])                  # what hangs below its own floor stands clear of the bench
@@ -251,38 +250,39 @@ def object_frames(emit, spec, style, work, draft):
     distance = reach / math.sin(upright) * spec.get("room", 0.95)
     count = round(spec["seconds"] * FPS)
     building = round(count * 0.8)
+    beside = round(math.degrees(2 * math.atan(math.tan(math.radians(FOV / 2)) * (W - SIDE) / W)), 3)    # what the column leaves free
     yaw, turn = spec.get("yaw", 110), spec.get("turn", 50)
     folder = os.path.join(work, "object-" + spec["recipe"])
     os.makedirs(folder, exist_ok=True)
 
-    status, said, _ = walk.drive._exchange("POST", "/preview?format=text", json.dumps(bench(style, rows, lift)).encode())
+    status, said, _ = walk.drive._exchange("POST", "/preview?format=text", json.dumps(bench(recipe, rows, lift)).encode())
     if status >= 300 or b"object:made" not in said.split(b"complaints")[0]:
         raise SystemExit(f"{spec['recipe']} does not stand on its bench: {status} {said.decode()[:500]}")
 
     def job(n):
         n -= n % draft
         laid = min(len(rows), round(len(rows) * n / building))
-        query = camera(middle, distance, yaw + turn * n / count, spec.get("pitch", 20))
+        query = camera(middle, distance, yaw + turn * n / count, spec.get("pitch", 20), beside, W - SIDE)
 
         def draw():
-            status, data, _ = walk.drive._exchange("POST", "/preview?" + query, json.dumps(bench(style, rows[:laid], lift)).encode())
+            status, data, _ = walk.drive._exchange("POST", "/preview?" + query, json.dumps(bench(recipe, rows[:laid], lift)).encode())
             if status >= 300:
                 raise SystemExit(f"{spec['recipe']} with {laid} blocks: {status} {data[:500]}")
             return data
         return cached(os.path.join(folder, f"{n:04d}.png"), draw), laid
 
-    column, beside, shown = Column(H), None, None
+    column, written, shown = Column(H), None, None
     for n, (picture, laid) in enumerate(ahead([lambda n=n: job(n) for n in range(count)])):
         part = rows[laid - 1][0] if laid else rows[0][0]
         name = spec.get("parts", {}).get(part, "") if spec.get("order") == "parts" and laid < len(rows) else ""
         if laid != shown:
-            beside, shown = column.blocks(spec["recipe"], rows, laid), laid
-        picture = Image.fromarray(np.roll(np.asarray(picture), SIDE // 2, axis=1))
-        picture.paste(beside, (0, 0))
-        draw = words(picture, spec["title"], name or spec.get("line", ""), (255, 255, 255), (232, 238, 248))
+            written, shown = column.blocks(spec["recipe"], rows, laid), laid
+        page = Image.new("RGB", (W, H))
+        page.paste(picture, (SIDE, 0))
+        page.paste(written, (0, 0))
+        draw = words(page, spec["title"], name or spec.get("line", ""), (255, 255, 255), (232, 238, 248))
         draw.text((W - 64, 60), f"{laid} / {len(rows)}", font=walk.font(44, "Bold"), fill=(255, 255, 255), anchor="ra")
-        mascot.sit(picture, n, "hammer" if laid < len(rows) else "cheer", W - 56, H - 48, 7)
-        emit(picture)
+        emit(page)
 
 
 # ---------------------------------------------------------------- the board
@@ -292,7 +292,7 @@ ROW = re.compile(r"^ *(\d+)  (\S+(?: \S+)?) +(lay|solve|change|place|paint|overl
 
 def steps_of(slug, words=""):
     text = walk.get(f"/map/{slug}/record{words}", raw=True).decode()
-    return [(int(row[1]), row[2].strip(), row[4].strip()) for row in map(ROW.match, text.splitlines()) if row]
+    return [(int(row[1]), row[2].strip(), row[4].strip(), row[3]) for row in map(ROW.match, text.splitlines()) if row]
 
 
 def answers_of(slug, box=""):
@@ -322,9 +322,10 @@ def last_of(steps, until):
     """The last step of a stage, a kind or a piece, or None; a number is itself."""
     if isinstance(until, int):
         return until
-    staged = any(stage == until for _, stage, _ in steps)
-    return max((number for number, stage, piece in steps
-                if (stage == until if staged else until in (unit(piece), piece.split(":")[0]))), default=None)
+    staged = any(step[1] == until for step in steps)
+    held = [step for step in steps if (step[1] == until if staged else until in (unit(step[2]), step[2].split(":")[0]))]
+    built = [step for step in held if step[3] != "change"]      # a later step can mend a piece that stands
+    return max((step[0] for step in (held if staged else built or held)), default=None)
 
 
 def cuts(steps, chapter, after, among=None):
@@ -368,15 +369,18 @@ def half_of(slug, steps, symmetry):
 
 class Board:
     """The pictures of the record laid on one another. A symmetric map shows the half that lies farther from the camera,
-    and the pale ground the studio draws of the rest is cut away. A picture is framed by the blocks it holds."""
+    and the pale ground the studio draws of the rest is cut away. A picture is framed by the blocks it holds. Until the
+    first of the pieces `beyond` is built, it is framed by the map without them, which brings the map closer."""
 
-    def __init__(self, slug, work, halved=True):
+    def __init__(self, slug, work, halved=True, beyond=()):
         self.slug, self.folder = slug, os.path.join(work, "board")
         os.makedirs(self.folder, exist_ok=True)
         self.symmetry = walk.get(f"/map/{slug}/sketch").get("symmetry") or {}
         self.box, self.copies = half_of(slug, steps_of(slug), self.symmetry) if halved else (None, 1)
-        self.words = "&box=" + ",".join(map(str, self.box)) if self.box else ""
         everything, _ = self.reached("")
+        if self.box:
+            self.box = self.whole_islands([run for row in everything if row[1] == "ground" and row[2] for run in row[2][2]])
+        self.words = "&box=" + ",".join(map(str, self.box)) if self.box else ""
         whole = [run for _, _, step, _ in everything if step for run in step[2]]
         self.low = [min(run[key] for run in whole) for key in ("MinX", "floor", "Z")]
         self.high = [max(run[key] for run in whole) for key in ("MaxX", "top", "Z")]
@@ -387,32 +391,54 @@ class Board:
         beside = {row[3]: row[2][2] for row in everything if row[2] and row[1] != "ground" and row[3].split("#")[0] not in copied
                   and not any((x, run["Z"]) in ground for run in row[2][2] for x in range(run["MinX"], run["MaxX"] + 1))}
         self.aside = [run for piece, runs in beside.items() if not piece.startswith(("outline", "zoneWater")) for run in runs]    # what floats beside the land, once
-        shown = [row[2] for row in half if not (self.box and (row[3].startswith(("observer", "outline")) or row[3] in beside and "zoneWater" not in row[3]))]
-        self.numbers, reach, self.cube = [row[0] for row in rows], [row[2] for row in rows], 1
+        held = [row for row in half if not (self.box and (row[3].startswith(("observer", "outline")) or row[3] in beside and "zoneWater" not in row[3]))]
+        far = [row[0] for row in half if unit(row[3]) in beyond]
+        self.numbers, self.reach, self.from_far = [row[0] for row in rows], [row[2] for row in rows], min(far, default=0)
+        # the ground of the other half, which stands before this one: a pale pixel on it is not quartz
+        self.before = [(0, 0, [run for run in row[2][2] if run["Z"] >= self.box[5] or run["MaxX"] >= self.box[3]])
+                       for row in everything if row[1] == "ground" and row[2]] if self.box else []
+        self.far = self.view([row[2] for row in held])
+        self.near = self.view([row[2] for row in held if row[0] not in far]) if far else self.far
+
+    def whole_islands(self, ground):
+        """The volume of the half, moved over the middle to the first row without ground, so that no island there is cut.
+        It stays where it is when no row is free before the other half's own land, a quarter of the way out."""
+        box = list(self.box)
+        for axis, low, high in ((3, "MinX", "MaxX"), (5, "Z", "Z")):
+            if box[axis] < 9999:
+                held = {at for run in ground for at in range(run[low], run[high] + 1)}
+                box[axis] = next((at for at in range(box[axis], box[axis] + max(held, default=0) // 4) if at not in held), box[axis])
+        return tuple(box)
+
+    def view(self, shown):
+        """(cube, edges of each picture, edges of the whole, its share of the picture's size, its outline, the other half's ground): how the blocks of
+        `shown` fill the space beside the column."""
+        chosen = 1
         for cube in range(1, 9):
             left, right, top, bottom = self.framed(shown, cube)[-1]
             if (right - left) * 0.72 <= W - SIDE - 72 and (bottom - top) * 0.72 <= H - 230:
-                self.cube = cube
-        self.edges = self.framed(reach, self.cube)
-        self.seen = self.framed(shown, self.cube)[-1]
-        self.share = min(1.0, (W - SIDE - 72) / (self.seen[1] - self.seen[0]), (H - 230) / (self.seen[3] - self.seen[2]))
-        self.kept = self.outline(shown) if self.box else None
+                chosen = cube
+        seen = self.framed(shown, chosen)[-1]
+        share = min(1.0, (W - SIDE - 72) / (seen[1] - seen[0]), (H - 280) / (seen[3] - seen[2]))
+        masks = [np.asarray(self.outline(part, seen, chosen)) > 0 for part in (shown, self.before)] if self.box else None
+        return chosen, self.framed(self.reach, chosen), seen, share, masks
 
     def reached(self, words):
         """[(number, stage, (least and most x - z, the runs of blocks) or None, piece)] of the steps that lay blocks."""
         steps = walk.get(f"/map/{self.slug}/record?did=laid&format=json{words}")["steps"]
         rows = []
-        for (number, stage, piece), step in zip(steps_of(self.slug, "?did=laid" + words), steps):
+        for (number, stage, piece, _), step in zip(steps_of(self.slug, "?did=laid" + words), steps):
             runs = [run for part in step.get("laid") or [] for run in part["blocks"]]
             rows.append((number, stage, (min(run["MinX"] - run["Z"] for run in runs), max(run["MaxX"] - run["Z"] for run in runs),
                                          runs) if runs else None, piece))
         return rows, len(steps)
 
-    def outline(self, reach):
+    @staticmethod
+    def outline(reach, seen, cube):
         """Where the blocks of the half stand on its picture, all steps together."""
-        left, _, top, _ = self.seen
-        mask = Image.new("L", (self.seen[1] - left, self.seen[3] - top))
-        draw, cube, down = ImageDraw.Draw(mask), self.cube, max(1, self.cube // 2)
+        left, _, top, _ = seen
+        mask = Image.new("L", (seen[1] - left, seen[3] - top))
+        draw, down = ImageDraw.Draw(mask), max(1, cube // 2)
         for step in reach:
             for run in step[2] if step else []:
                 a, b, z, low, high = run["MinX"], run["MaxX"] + 1, run["Z"], run["floor"] * cube, (run["top"] + 1) * cube
@@ -437,21 +463,26 @@ class Board:
             edges.append((left, right, top, bottom))
         return edges
 
-    def file(self, step):
-        name = f"{step}-{self.cube}{'-half' if self.box else ''}.png"
+    def file(self, step, cube):
+        name = f"{step}-{cube}{'-half' if self.box else ''}.png"
         return cached(os.path.join(self.folder, name), lambda: walk.get(
-            f"/map/{self.slug}/record?did=stands&to={step}&format=png&scale={self.cube}{self.words}", raw=True))
+            f"/map/{self.slug}/record?did=stands&to={step}&format=png&scale={cube}{self.words}", raw=True))
 
     def picture(self, step):
         """The board after a step, in the space beside the column."""
-        drawn = self.file(step)
-        left, right, _, bottom = self.edges[max(0, bisect_right(self.numbers, step) - 1)]
+        cube, edges, seen, share, masks = self.near if step < self.from_far else self.far
+        drawn = self.file(step, cube)
+        left, right, _, bottom = edges[max(0, bisect_right(self.numbers, step) - 1)]
         top = bottom - (drawn.height - 2 * MARGIN - FOOT)
-        page = Image.new("RGB", (self.seen[1] - self.seen[0], self.seen[3] - self.seen[2]), PAPER)
-        page.paste(drawn.crop((MARGIN, MARGIN, MARGIN + right - left, MARGIN + bottom - top)), (left - self.seen[0], top - self.seen[2]))
-        if self.kept:
-            page = Image.composite(page, Image.new("RGB", page.size, PAPER), self.kept)
-        page = page.resize((round(page.width * self.share), round(page.height * self.share)), Image.LANCZOS)
+        page = Image.new("RGB", (seen[1] - seen[0], seen[3] - seen[2]), PAPER)
+        page.paste(drawn.crop((MARGIN, MARGIN, MARGIN + right - left, MARGIN + bottom - top)), (left - seen[0], top - seen[2]))
+        if masks:
+            kept, before = masks
+            shown = np.asarray(page).copy()
+            pale = np.any([(shown == tone).all(2) for tone in PALE], axis=0)
+            shown[~kept | before & pale] = PAPER
+            page = Image.fromarray(shown)
+        page = page.resize((round(page.width * share), round(page.height * share)), Image.LANCZOS)
         beside = Image.new("RGB", (W, H), PAPER)
         beside.paste(page, (SIDE + (W - SIDE - page.width) // 2, H - 96 - page.height))
         return beside
@@ -519,7 +550,7 @@ def turn_frames(emit, board, last, steps, chapters):
     cut, half, level = board.above()
     mode, column = board.symmetry["mode"], Column(H)
     mirrored = mode.startswith("mirror")
-    copies = sum(1 for _, _, piece in steps if re.search(r"#[1-9]", piece))
+    copies = sum(1 for step in steps if re.search(r"#[1-9]", step[2]))
     answer = [f"{'the mirrored' if mirrored else 'the turned'} copies: {copies} of {len(steps)} steps",
               "Each one is built right after the piece it copies."]
     ground = Image.new("RGBA", cut.size, (*PAPER, 255))
@@ -548,7 +579,6 @@ def turn_frames(emit, board, last, steps, chapters):
                      + ("mirrors it." if mirrored else "turns it."))
         page.paste(column.entries([("symmetry", board.symmetry)], answer, n), (0, 0))
         bars(draw, chapters + 1, chapters, (n + 1) / TURN)
-        mascot.sit(page, emit.frames, "hammer" if n < TURN - 40 else "cheer", W - 56, H - 62, 7)
         emit(page)
 
 
@@ -562,12 +592,17 @@ def board_frames(emit, video, board):
     print(f"   {len(plan)} pictures of {total} steps", flush=True)
     written = Written(walk.get(f"/map/{video['slug']}/sketch"), walk.get(f"/map/{video['slug']}/intent"))
     answers, column, piece, since, typed, beside = answers_of(video["slug"], board.words), Column(H), None, HOLD, 0, None
+    earlier = board.from_far
     whole = {step[0]: step[2] for step in steps}
     before = np.asarray(Image.new("RGB", (W, H), PAPER), np.float32)
     for (chapter, step, n, of), page in zip(plan, ahead([lambda s=row[1]: board.picture(s) for row in plan])):
         frames = round(chapter["seconds"] * FPS * (n + 1) / of) - round(chapter["seconds"] * FPS * n / of) + (0 if n else LEAD)
         now = np.asarray(page, np.float32)
-        fresh = (np.abs(now - before).sum(2) > 6)[..., None] * float(chapter.get("glow", 0.75))
+        if step >= board.from_far > earlier:    # the picture steps back
+            before = now
+            emit.part()
+        earlier = step
+        fresh = (np.abs(now - before).sum(2) > 6)[..., None] * float(chapter.get("glow", 0.4))
         for frame in range(frames):
             left = max(0.0, 1 - frame / GLOW_FRAMES)
             if since >= HOLD or not n and not frame:
@@ -584,7 +619,6 @@ def board_frames(emit, video, board):
             draw.text((W - 64, 60), video["step"].format(step=step, total=total), font=walk.font(34, "Bold"), fill=DARK, anchor="ra")
             shown.paste(beside, (0, 0))
             bars(draw, len(chapters) + bool(board.box), chapters.index(chapter), (n + (frame + 1) / max(1, frames)) / of)
-            mascot.sit(shown, emit.frames, "hammer", W - 56, H - 62, 7)
             emit(shown)
         before = now
     if board.box:
@@ -593,8 +627,9 @@ def board_frames(emit, video, board):
 
 # ---------------------------------------------------------------- the flight
 
-def flight(slug, spec, work, draft):
-    """The pictures of the way between the stated camera points, `[share, distance, yaw, pitch]` each."""
+def flight(slug, spec, work, draft, last):
+    """The pictures of the way between the stated camera points, `[share, distance, yaw, pitch]` each. Under the last card,
+    from the frame `last` on, a picture is drawn at half its size, since the dark hides the difference."""
     folder, count, points = os.path.join(work, "flight"), round(spec["seconds"] * FPS), spec["points"]
     os.makedirs(folder, exist_ok=True)
 
@@ -606,7 +641,9 @@ def flight(slug, spec, work, draft):
         t = (share - a[0]) / (b[0] - a[0])
         distance, yaw, pitch = (a[i] + (b[i] - a[i]) * (t if i == 2 else eased(t)) for i in (1, 2, 3))
         query = camera(spec["target"], distance, yaw, pitch, spec.get("fov", 50))
-        return cached(os.path.join(folder, f"{n:04d}.png"), lambda: walk.get(f"/map/{slug}/render/eye?{query}", raw=True))
+        if n >= last:
+            query = query.replace(f"width={W}&height={H}", f"width={W // 2}&height={H // 2}")
+        return cached(os.path.join(folder, f"{n:04d}.png"), lambda: walk.get(f"/map/{slug}/render/eye?{query}", raw=True)).resize((W, H), Image.BICUBIC)
     return count, [lambda n=n: job(n) for n in range(count)]
 
 
@@ -618,14 +655,14 @@ CHAPTERS = [("shape", "The first shapes", "Every level is drawn as a flat piece"
 STANDING = {"house": ("The houses", ""), "chest": ("The chests", ""), "boulder": ("The rocks", ""), "tree": ("The trees", ""),
             "object": ("The things", "All that somebody made or left here"), "flora": ("Grass and flowers", ""),
             "cloud": ("The clouds", ""), "snow": ("The snow", "")}
-TRACKS = [{"file": "lobby_muzak.wav", "at": "title", "loop": -1, "volume": 0.6},
-          {"score": "workshop", "at": "board", "volume": 0.6}, {"file": "hero.wav", "at": "flight", "volume": 0.85}]
+TRACKS = [{"score": "calm", "at": "title"}]
+MOST = 6000                                 # the blocks of the largest recipe the bench shows: every picture sends them all
 
 
 def recipes_of(video):
     """The recipes of the stored map, and over them those of the Python file the video names."""
-    held = (walk.get(f"/map/{video['slug']}/refinement").get("dressing") or {}).get("styles") or {}
-    recipes = {name: style for name, style in held.items() if style.get("kind") == "recipe"}
+    held = (walk.get(f"/map/{video['slug']}/refinement").get("dressing") or {}).get("recipes") or {}
+    recipes = {name: recipe for name, recipe in held.items() if recipe.get("kind") == "blocks"}
     if "recipes" in video:
         source = importlib.util.spec_from_file_location("recipes", os.path.join(ROOT, video["recipes"]))
         module = importlib.util.module_from_spec(source)
@@ -639,7 +676,7 @@ def video_of(slug, board):
     title, steps, chapters, after = walk.get(f"/map/{slug}")["name"], steps_of(slug), [], 0
     stages, among = list(CHAPTERS), steps_of(slug, board.words.replace("&", "?"))
     standing, seen = [step for step in steps if step[1] == "populate"], []
-    for n, (number, _, piece) in enumerate(standing):
+    for n, (number, _, piece, _) in enumerate(standing):
         kind, following = piece.split(":")[0], standing[n + 1][2].split(":")[0] if n + 1 < len(standing) else ""
         if kind in seen or kind not in STANDING:
             break
@@ -655,26 +692,27 @@ def video_of(slug, board):
         if not any(after < step[0] <= last for step in among):
             continue
         ends, after = cuts(steps, chapter, after, among)
-        chapters.append(dict(chapter, pictures=len(ends), seconds=round(min(11, max(2, len(ends) * 0.18)), 1),
-                             glow=0.3 if until in ("paint", "fluids") else 0.75))
-    recipes, used = recipes_of({"slug": slug}), Counter(
-        prop.get("style") for prop in (walk.get(f"/map/{slug}/refinement").get("dressing") or {}).get("props") or [])
-    size = {name: sum(len(part["blocks"]) for part in style["parts"]) for name, style in recipes.items()
-            if used[name] and style.get("label") != "tree"}
+        chapters.append(dict(chapter, pictures=len(ends), seconds=round(min(14, max(3, len(ends) * 0.26)), 1),
+                             glow=0.25 if until in ("paint", "fluids") else 0.4))
+    kinds, recipes = {}, recipes_of({"slug": slug})
+    for piece in (walk.get(f"/map/{slug}/refinement").get("dressing") or {}).get("pieces") or []:
+        kinds.setdefault(piece.get("recipe"), piece.get("kind"))
+    size = {name: sum(len(part["blocks"]) for part in recipe["parts"]) for name, recipe in recipes.items()
+            if kinds.get(name) in ("object", "house")}
     objects, houses = [], 0
     for name in sorted(size, key=size.get, reverse=True):
-        houses += recipes[name].get("label") == "house"
-        if size[name] >= 30 and len(objects) < 6 and not (recipes[name].get("label") == "house" and houses > 2):
+        houses += kinds[name] == "house"
+        if 30 <= size[name] <= MOST and len(objects) < 6 and not (kinds[name] == "house" and houses > 2):
             objects.append({"recipe": name, "title": name.replace("-", " ").replace("_", " ").capitalize(),
                             "seconds": round(min(10, max(4, 3 + size[name] / 160)), 1), "yaw": 110, "turn": 55, "pitch": 19})
     wide = math.hypot(board.high[0] - board.low[0], board.high[2] - board.low[2]) / 2
     middle = [(a + b + 1) / 2 for a, b in zip(board.low, board.high)]
     return {"slug": slug, "step": "Step {step} of {total}",
-            "title": {"title": title.upper(), "lines": ["How a map is made", "Block by block, step by step"], "seconds": 4},
+            "title": {"title": title.upper(), "lines": ["Built in PGM Studio", "An AI agent ran the studio: {model}"], "seconds": 6},
             "objects": objects, "board": chapters,
             "flight": {"target": [round(value, 1) for value in middle], "seconds": 22, "fov": 50,
                        "points": [[0, round(2.25 * wide), 125, 30], [0.5, round(1.25 * wide), 225, 27], [1, round(2 * wide), 335, 28]]},
-            "end": {"title": title.upper(), "lines": [f"{steps[-1][0]} steps"], "seconds": 7}, "music": TRACKS}
+            "end": {"title": title.upper(), "lines": [f"{steps[-1][0]} steps"], "seconds": 9}, "music": TRACKS}
 
 
 # ---------------------------------------------------------------- the sound
@@ -708,19 +746,17 @@ def kept(sound, path, rate):
         out.writeframes((sound * 0.6 / np.abs(sound).max() * 32767).astype("<i2").tobytes())
 
 
-def composed(video, folder, begin, end):
-    """The piece made for the board: its beats on the blows of the mascot, its crashes on the chapters."""
+def composed(video, track, folder, begin, end, starts):
+    """The piece made for this film: a bell where each part and each chapter of the board begins."""
     sys.path.insert(0, os.path.join(ROOT, "film", "prompt-a-map", "audio", "gen"))
     import synth
-    frames, chapters = 0, []
+    frames, bells = 0, [starts["objects"], starts["flight"]]
     for chapter in video["board"]:
-        chapters.append(frames / FPS)
+        bells.append(starts["board"] + frames / FPS)
         frames += round(chapter["seconds"] * FPS) + LEAD
-    if frames / FPS < end - begin - 1:
-        chapters.append(frames / FPS)
-    blow = (mascot.BLOW - round(begin * FPS)) % mascot.CYCLE / FPS
-    path = os.path.join(folder, "workshop.wav")
-    kept(score.workshop(synth, end - begin, blow, chapters), path, synth.SR)
+    path = os.path.join(folder, "calm.wav")
+    bells = [second - begin for second in bells if begin <= second < end - 4]
+    kept(score.calm(synth, end - begin, bells, track.get("key", 0), track.get("voice", "piano")), path, synth.SR)
     return path
 
 
@@ -731,10 +767,11 @@ def with_music(video, silent, target, folder, starts, length):
         end = min([length] + [starts[other["at"]] for other in video["music"][n + 1:]]) + 1.0
         path, out = os.path.join(folder, track.get("file", "")), 1.6
         if "score" in track:
-            path, end, out = composed(video, os.path.dirname(silent), begin, end - 1.0), end - 1.0 + score.TAIL, 0.1
+            end = min(end, length)
+            path = composed(video, track, os.path.dirname(silent), begin, end, starts)
         inputs += ["-stream_loop", str(track.get("loop", 0)), "-i", path]
         chain.append(f"[{n + 1}:a]atrim=0:{end - begin:.2f},afade=t=in:d=0.6,afade=t=out:st={end - begin - out:.2f}:d={out},"
-                     f"volume={track.get('volume', 0.7)},adelay={int(begin * 1000)}:all=1[a{n}]")
+                     f"volume={track.get('volume', 0.9)},adelay={int(begin * 1000)}:all=1[a{n}]")
         names.append(f"[a{n}]")
     chain.append(f"{''.join(names)}amix=inputs={len(names)}:normalize=0,apad,atrim=0:{length:.2f}[a]")
     subprocess.run([walk.ffmpeg(), "-y", "-loglevel", "error", "-i", silent, *inputs, "-filter_complex", ";".join(chain),
@@ -752,7 +789,7 @@ def main():
     if asked.endswith(".json"):
         with open(asked, encoding="utf-8") as handle:
             video = json.load(handle)
-        board = Board(video["slug"], work, video.get("half", True))
+        board = Board(video["slug"], work, video.get("half", True), video.get("beyond", ()))
     else:
         board = Board(asked, work)
         video = video_of(asked, board)
@@ -762,27 +799,32 @@ def main():
     recipes = recipes_of(video)
     music = None if "--silent" in sys.argv else stated("--music", None) or tracks(video, os.path.join(out, "music"))
 
-    count, flown = flight(video["slug"], video["flight"], work, draft)
+    closing = round(video["end"]["seconds"] * FPS)
+    count, flown = flight(video["slug"], video["flight"], work, draft, round(video["flight"]["seconds"] * FPS) - closing + CARD)
     silent, starts = os.path.join(work, "silent.mp4"), {"title": 0.0}
-    reel = walk.Reel(silent)
-    first = flown[0]()
+    reel = Film(silent)
+    first, player, model = flown[0](), stated("--by", video.get("by")), stated("--model", video.get("model", "Claude"))
     seconds = round(video["title"]["seconds"] * FPS)
+    lines = [line.format(model=model) for line in video["title"]["lines"]]
     for n in range(seconds):
-        reel(first_card(first, video["title"]["title"], video["title"]["lines"], min(1.0, (n + 1) / 14), n))
+        reel(first_card(first, video["title"]["title"], lines, min(1.0, (n + 1) / 24), n))
     starts["objects"] = reel.frames / FPS
     for spec in video["objects"]:
         print("==", spec["recipe"], flush=True)
+        reel.part()
         object_frames(reel, spec, recipes[spec["recipe"]], work, draft)
     starts["board"] = reel.frames / FPS
     print("== the board", flush=True)
+    reel.part()
     board_frames(reel, video, board)
     starts["flight"] = reel.frames / FPS
     print("== the flight", flush=True)
-    closing = round(video["end"]["seconds"] * FPS)
-    rows = credits(video, out, stated("--by", video.get("by")), stated("--model", "Claude"))
+    worn = skin_of(player, out) if player else None
+    worn = worn and skin.figure(worn, 420)
+    reel.part()
     for n, picture in enumerate(ahead(flown)):
         left = count - n
-        reel(last_card(picture, video["end"], rows, min(1.0, (closing - left) / 20), n) if left < closing else picture)
+        reel(last_card(picture, video["end"], player, worn, model, min(1.0, (closing - left) / CARD), n) if left < closing else picture)
     reel.close()
     length, target = reel.frames / FPS, os.path.join(out, name + ".mp4")
     if music:

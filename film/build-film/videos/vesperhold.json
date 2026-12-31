@@ -169,24 +169,7 @@
     ],
     "seconds": 7
   },
-  "music": [
-    {
-      "file": "lobby_muzak.wav",
-      "at": "title",
-      "loop": -1,
-      "volume": 0.6
-    },
-    {
-      "score": "workshop",
-      "at": "board",
-      "volume": 0.6
-    },
-    {
-      "file": "hero.wav",
-      "at": "flight",
-      "volume": 0.85
-    }
-  ],
+  "music": [{"score": "calm", "at": "title"}],
   "by": "rockymine",
   "recipes": "specs/outlook-vesperhold/made.py"
 }
