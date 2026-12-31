@@ -48,10 +48,10 @@
         <spawn team="blue-team" kit="spawn-kit" yaw="90" region="blue-spawn-point"/>
     </spawns>
     <wools>
-        <wool team="blue-team" color="orange" location="43,16,125" monument="orange-blue-monument"/>
-        <wool team="blue-team" color="cyan" location="65,16,82" monument="cyan-blue-monument"/>
-        <wool team="red-team" color="blue" location="-43,16,-125" monument="blue-red-monument"/>
-        <wool team="red-team" color="light_blue" location="-65,16,-82" monument="light_blue-red-monument"/>
+        <wool team="blue-team" color="orange" location="44,16,124" monument="orange-blue-monument"/>
+        <wool team="blue-team" color="cyan" location="69,16,76" monument="cyan-blue-monument"/>
+        <wool team="red-team" color="blue" location="-44,16,-124" monument="blue-red-monument"/>
+        <wool team="red-team" color="light_blue" location="-69,16,-76" monument="light_blue-red-monument"/>
     </wools>
     <filters>
         <all id="reds-woolrooms-filter">
@@ -108,10 +108,10 @@
     <regions>
         <point id="blue-spawn-point">22.5,15,-82.5</point>
         <point id="red-spawn-point">-22.5,15,82.5</point>
-        <point id="blue-wool-spawn">-43,16,-125</point>
-        <point id="cyan-wool-spawn">65,16,82</point>
-        <point id="light_blue-wool-spawn">-65,16,-82</point>
-        <point id="orange-wool-spawn">43,16,125</point>
+        <point id="blue-wool-spawn">-44,16,-124</point>
+        <point id="cyan-wool-spawn">69,16,76</point>
+        <point id="light_blue-wool-spawn">-69,16,-76</point>
+        <point id="orange-wool-spawn">44,16,124</point>
         <point id="observer-spawn">74,35,0</point>
         <block id="light_blue-red-monument">-12,16,93</block>
         <block id="blue-red-monument">-20,16,71</block>
@@ -119,10 +119,10 @@
         <block id="orange-blue-monument">19,16,-72</block>
         <rectangle id="blue-spawn" min="12,-92" max="28,-75"/>
         <rectangle id="red-spawn" min="-28,75" max="-12,92"/>
-        <rectangle id="light_blue-wool" min="-75,-93" max="-53,-72"/>
-        <rectangle id="blue-wool" min="-54,-136" max="-29,-115"/>
-        <rectangle id="cyan-wool" min="53,72" max="75,93"/>
-        <rectangle id="orange-wool" min="29,115" max="54,136"/>
+        <rectangle id="light_blue-wool" min="-78,-86" max="-57,-67"/>
+        <rectangle id="blue-wool" min="-54,-134" max="-29,-115"/>
+        <rectangle id="cyan-wool" min="57,67" max="78,86"/>
+        <rectangle id="orange-wool" min="29,115" max="54,134"/>
         <union id="woolrooms">
             <region id="reds-woolrooms"/>
             <region id="blues-woolrooms"/>
@@ -137,27 +137,13 @@
         </union>
         <negative id="not-build-area">
             <union id="build-area">
-                <rectangle id="build-area-1" min="-28,-32" max="28,32"/>
-                <union id="build-area-2">
-                    <intersect>
-                        <rectangle min="26,62" max="38,93"/>
-                        <half origin="38.083333333333336,0,75" normal="-3,0,-2"/>
-                    </intersect>
-                    <intersect>
-                        <rectangle min="26,75" max="55,93"/>
-                        <half origin="25.916666666666668,0,93" normal="3,0,2"/>
-                    </intersect>
-                </union>
-                <union id="build-area-3">
-                    <intersect>
-                        <rectangle min="-55,-93" max="-26,-75"/>
-                        <half origin="-25.916666666666668,0,-93" normal="-3,0,-2"/>
-                    </intersect>
-                    <intersect>
-                        <rectangle min="-38,-93" max="-26,-62"/>
-                        <half origin="-38.083333333333336,0,-75" normal="3,0,2"/>
-                    </intersect>
-                </union>
+                <intersect id="build-area-1">
+                    <rectangle min="-28,-23" max="28,23"/>
+                    <half origin="-28.016666666666666,0,-8" normal="15,0,56"/>
+                    <half origin="27.983333333333334,0,8" normal="-15,0,-56"/>
+                </intersect>
+                <rectangle id="build-area-2" min="34,62" max="52,91"/>
+                <rectangle id="build-area-3" min="-52,-91" max="-34,-62"/>
             </union>
         </negative>
         <complement id="spawns">

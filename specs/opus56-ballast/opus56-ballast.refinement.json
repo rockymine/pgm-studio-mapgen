@@ -83,13 +83,13 @@
      "id": "surface",
      "material": {
       "kind": "banded",
-      "axis": "depth",
+      "axis": "inward",
       "stack": {
        "bands": [
         {
          "material": {
           "kind": "solid",
-          "id": 2,
+          "id": 155,
           "data": 0
          },
          "thickness": 1
@@ -97,10 +97,10 @@
         {
          "material": {
           "kind": "solid",
-          "id": 3,
+          "id": 2,
           "data": 0
          },
-         "thickness": 2
+         "thickness": 200
         }
        ],
        "ending": "hold"
@@ -109,38 +109,7 @@
      "masks": [
       {
        "kind": "depth",
-       "to": 3
-      },
-      {
-       "kind": "blocks",
-       "blocks": [
-        "air"
-       ],
-       "side": "beside",
-       "within": 1.5,
-       "not": true
-      }
-     ]
-    },
-    {
-     "id": "rim",
-     "material": {
-      "kind": "solid",
-      "id": 155,
-      "data": 0
-     },
-     "masks": [
-      {
-       "kind": "depth",
        "to": 1
-      },
-      {
-       "kind": "blocks",
-       "blocks": [
-        "air"
-       ],
-       "side": "beside",
-       "within": 1.5
       }
      ]
     }
@@ -156,15 +125,35 @@
   {
    "id": "clover",
    "material": {
-    "kind": "solid",
-    "id": 3,
-    "data": 1
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 3,
+        "data": 1
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
    },
    "outline": {
     "type": "rectangle",
     "min_x": -45,
     "max_x": 85,
-    "min_z": 10,
+    "min_z": 3,
     "max_z": 142
    },
    "masks": [
@@ -179,137 +168,40 @@
      "jitter": 1,
      "warp": 1,
      "rise": 0,
-     "to": 0.12
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
-     ],
-     "side": "beside",
-     "within": 1.5,
-     "not": true
-    }
-   ]
-  },
-  {
-   "id": "apron",
-   "material": {
-    "kind": "checker",
-    "size": 5,
-    "even": {
-     "kind": "solid",
-     "id": 43,
-     "data": 8
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
-    }
-   },
-   "outline": {
-    "type": "polygon",
-    "vertices": [
-     [
-      -19,
-      34
-     ],
-     [
-      12,
-      34
-     ],
-     [
-      12,
-      55
-     ],
-     [
-      32,
-      56
-     ],
-     [
-      32,
-      70
-     ],
-     [
-      24,
-      76
-     ],
-     [
-      11,
-      76
-     ],
-     [
-      8,
-      102
-     ],
-     [
-      16,
-      112
-     ],
-     [
-      32,
-      116
-     ],
-     [
-      32,
-      134
-     ],
-     [
-      24,
-      129
-     ],
-     [
-      15,
-      129
-     ],
-     [
-      -6,
-      118
-     ],
-     [
-      -9,
-      94
-     ],
-     [
-      -16,
-      92
-     ],
-     [
-      -16,
-      74
-     ],
-     [
-      -18,
-      68
-     ],
-     [
-      -20,
-      58
-     ],
-     [
-      -21,
-      46
-     ]
-    ]
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
+     "to": 0.14
     }
    ]
   },
   {
    "id": "bank",
    "material": {
-    "kind": "solid",
-    "id": 2,
-    "data": 0
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "solid",
+        "id": 2,
+        "data": 0
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
    },
    "outline": {
     "type": "polyline",
-    "radius": 5.5,
+    "radius": 7,
     "vertices": [
      [
       -30.5,
@@ -333,389 +225,667 @@
    ]
   },
   {
-   "id": "bank-clover",
+   "id": "road-main",
    "material": {
-    "kind": "solid",
-    "id": 3,
-    "data": 1
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
    },
    "outline": {
     "type": "polyline",
-    "radius": 4,
+    "radius": 3,
     "vertices": [
      [
-      -30.5,
-      50.5
+      13.5,
+      14.5
      ],
      [
-      -24.5,
-      40.5
+      10.5,
+      28.5
+     ],
+     [
+      8.5,
+      42.5
+     ],
+     [
+      9.5,
+      57.5
+     ],
+     [
+      6.5,
+      74.5
+     ],
+     [
+      3.5,
+      90.5
+     ],
+     [
+      -0.5,
+      104.5
+     ],
+     [
+      3.5,
+      116.5
+     ],
+     [
+      12.5,
+      123.5
+     ],
+     [
+      31.5,
+      124.5
      ]
-    ]
+    ],
+    "rough": {
+     "cell": 6,
+     "share": 0.22,
+     "seed": 1
+    }
    },
    "masks": [
     {
      "kind": "depth",
      "to": 1
-    },
+    }
+   ]
+  },
+  {
+   "id": "road-home",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polyline",
+    "radius": 2.6,
+    "vertices": [
+     [
+      -16.5,
+      22.5
+     ],
+     [
+      -14.5,
+      36.5
+     ],
+     [
+      -17.5,
+      50.5
+     ],
+     [
+      -16.5,
+      64.5
+     ],
+     [
+      -11.5,
+      76.5
+     ],
+     [
+      -10.5,
+      84.5
+     ],
+     [
+      4.5,
+      86.5
+     ]
+    ],
+    "rough": {
+     "cell": 6,
+     "share": 0.22,
+     "seed": 2
+    }
+   },
+   "masks": [
     {
-     "kind": "cell",
-     "seed": 4,
-     "cellSize": 3,
-     "jitter": 1,
-     "warp": 1,
-     "rise": 0,
-     "to": 0.2
+     "kind": "depth",
+     "to": 1
+    }
+   ]
+  },
+  {
+   "id": "road-front",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polyline",
+    "radius": 2.4,
+    "vertices": [
+     [
+      -17.5,
+      24.5
+     ],
+     [
+      -3.5,
+      17.5
+     ],
+     [
+      12.5,
+      14.5
+     ]
+    ],
+    "rough": {
+     "cell": 6,
+     "share": 0.22,
+     "seed": 3
+    }
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    }
+   ]
+  },
+  {
+   "id": "road-strait",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polyline",
+    "radius": 2.4,
+    "vertices": [
+     [
+      6.5,
+      77.5
+     ],
+     [
+      18.5,
+      77.5
+     ],
+     [
+      33.5,
+      76.5
+     ]
+    ],
+    "rough": {
+     "cell": 6,
+     "share": 0.22,
+     "seed": 4
+    }
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    }
+   ]
+  },
+  {
+   "id": "road-plane",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polyline",
+    "radius": 2,
+    "vertices": [
+     [
+      9.5,
+      58.5
+     ],
+     [
+      16.5,
+      65.5
+     ]
+    ],
+    "rough": {
+     "cell": 6,
+     "share": 0.22,
+     "seed": 5
+    }
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
     }
    ]
   },
   {
    "id": "berth",
    "material": {
-    "kind": "checker",
-    "size": 5,
-    "even": {
-     "kind": "solid",
-     "id": 43,
-     "data": 8
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
-    }
-   },
-   "outline": {
-    "type": "ellipse",
-    "center_x": -3.5,
-    "center_z": 27.5,
-    "radius": 12,
-    "radius_z": 12,
-    "turn": 0
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
      ],
-     "side": "beside",
-     "within": 1.5,
-     "not": true
-    }
-   ]
-  },
-  {
-   "id": "berth-ring",
-   "material": {
-    "kind": "solid",
-    "id": 155,
-    "data": 0
-   },
-   "outline": {
-    "type": "ellipse",
-    "center_x": -3.5,
-    "center_z": 27.5,
-    "radius": 10.5,
-    "radius_z": 10.5,
-    "turn": 0
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
-     ],
-     "side": "beside",
-     "within": 1.5,
-     "not": true
-    }
-   ]
-  },
-  {
-   "id": "berth-inner",
-   "material": {
-    "kind": "checker",
-    "size": 5,
-    "even": {
-     "kind": "solid",
-     "id": 43,
-     "data": 8
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
-    }
-   },
-   "outline": {
-    "type": "ellipse",
-    "center_x": -3.5,
-    "center_z": 27.5,
-    "radius": 9,
-    "radius_z": 9,
-    "turn": 0
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    }
-   ]
-  },
-  {
-   "id": "isle-floor",
-   "material": {
-    "kind": "checker",
-    "size": 5,
-    "even": {
-     "kind": "solid",
-     "id": 43,
-     "data": 8
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
-    }
-   },
-   "outline": {
-    "type": "ellipse",
-    "center_x": 64.5,
-    "center_z": 82.5,
-    "radius": 10.5,
-    "radius_z": 10.5,
-    "turn": 0
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
-     ],
-     "side": "beside",
-     "within": 1.5,
-     "not": true
-    }
-   ]
-  },
-  {
-   "id": "isle-step",
-   "material": {
-    "kind": "checker",
-    "size": 5,
-    "even": {
-     "kind": "solid",
-     "id": 43,
-     "data": 8
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 1,
-     "data": 6
-    }
-   },
-   "outline": {
-    "type": "rectangle",
-    "min_x": 52,
-    "max_x": 58,
-    "min_z": 78,
-    "max_z": 87
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
-     ],
-     "side": "beside",
-     "within": 1.5,
-     "not": true
-    }
-   ]
-  },
-  {
-   "id": "line-main",
-   "material": {
-    "kind": "solid",
-    "id": 159,
-    "data": 4
-   },
-   "outline": {
-    "type": "polyline",
-    "radius": 0.5,
-    "vertices": [
-     [
-      6.5,
-      36.5
-     ],
-     [
-      6.5,
-      80.5
-     ],
-     [
-      0.5,
-      104.5
-     ],
-     [
-      16.5,
-      121.5
-     ],
-     [
-      31.5,
-      125.5
-     ]
-    ]
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    }
-   ]
-  },
-  {
-   "id": "line-home",
-   "material": {
-    "kind": "solid",
-    "id": 159,
-    "data": 4
-   },
-   "outline": {
-    "type": "polyline",
-    "radius": 0.5,
-    "vertices": [
-     [
-      -12.5,
-      83.5
-     ],
-     [
-      5.5,
-      83.5
-     ]
-    ]
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    }
-   ]
-  },
-  {
-   "id": "line-east",
-   "material": {
-    "kind": "solid",
-    "id": 159,
-    "data": 4
-   },
-   "outline": {
-    "type": "polyline",
-    "radius": 0.5,
-    "vertices": [
-     [
-      6.5,
-      63.5
-     ],
-     [
-      17.5,
-      63.5
-     ]
-    ]
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    }
-   ]
-  },
-  {
-   "id": "line-west",
-   "material": {
-    "kind": "solid",
-    "id": 159,
-    "data": 4
-   },
-   "outline": {
-    "type": "polyline",
-    "radius": 0.5,
-    "vertices": [
-     [
-      -3.5,
-      38.5
-     ],
-     [
-      -16.5,
-      46.5
-     ],
-     [
-      -17.5,
-      70.5
-     ],
-     [
-      -7.5,
-      83.5
-     ]
-    ]
-   },
-   "masks": [
-    {
-     "kind": "depth",
-     "to": 1
-    }
-   ]
-  },
-  {
-   "id": "brink",
-   "material": {
-    "kind": "checker",
-    "size": 1,
-    "even": {
-     "kind": "solid",
-     "id": 159,
-     "data": 4
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 159,
-     "data": 15
+     "ending": "hold"
     }
    },
    "outline": {
     "type": "polygon",
     "vertices": [
      [
-      -17,
-      51
+      7.22,
+      27.5
      ],
      [
-      5,
-      53
+      6.04,
+      29.4
      ],
      [
-      5,
-      70
+      4.29,
+      30.73
      ],
      [
-      -15,
-      71
+      2.83,
+      31.73
+     ],
+     [
+      1.91,
+      32.91
+     ],
+     [
+      1.1,
+      34.39
+     ],
+     [
+      -0.09,
+      35.74
+     ],
+     [
+      -1.71,
+      36.52
+     ],
+     [
+      -3.5,
+      36.69
+     ],
+     [
+      -5.31,
+      36.61
+     ],
+     [
+      -7.2,
+      36.44
+     ],
+     [
+      -9.12,
+      35.91
+     ],
+     [
+      -10.63,
+      34.63
+     ],
+     [
+      -11.24,
+      32.67
+     ],
+     [
+      -11.0,
+      30.61
+     ],
+     [
+      -10.59,
+      28.91
+     ],
+     [
+      -10.78,
+      27.5
+     ],
+     [
+      -11.61,
+      25.89
+     ],
+     [
+      -12.34,
+      23.84
+     ],
+     [
+      -12.14,
+      21.73
+     ],
+     [
+      -10.82,
+      20.18
+     ],
+     [
+      -8.9,
+      19.42
+     ],
+     [
+      -6.97,
+      19.11
+     ],
+     [
+      -5.22,
+      18.86
+     ],
+     [
+      -3.5,
+      18.69
+     ],
+     [
+      -1.8,
+      18.95
+     ],
+     [
+      -0.32,
+      19.81
+     ],
+     [
+      0.88,
+      20.94
+     ],
+     [
+      2.1,
+      21.9
+     ],
+     [
+      3.72,
+      22.67
+     ],
+     [
+      5.63,
+      23.72
+     ],
+     [
+      7.06,
+      25.4
      ]
     ]
    },
@@ -723,39 +893,613 @@
     {
      "kind": "depth",
      "to": 1
-    },
-    {
-     "kind": "blocks",
-     "blocks": [
-      "air"
+    }
+   ]
+  },
+  {
+   "id": "forecourt",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
      ],
-     "side": "beside",
-     "within": 1.5
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      -4.03,
+      83.5
+     ],
+     [
+      -4.44,
+      84.51
+     ],
+     [
+      -4.34,
+      85.64
+     ],
+     [
+      -4.18,
+      87.06
+     ],
+     [
+      -4.49,
+      88.51
+     ],
+     [
+      -5.46,
+      89.55
+     ],
+     [
+      -6.79,
+      90.03
+     ],
+     [
+      -8.17,
+      90.17
+     ],
+     [
+      -9.5,
+      90.21
+     ],
+     [
+      -10.82,
+      90.11
+     ],
+     [
+      -12.03,
+      89.61
+     ],
+     [
+      -12.93,
+      88.63
+     ],
+     [
+      -13.47,
+      87.47
+     ],
+     [
+      -13.97,
+      86.49
+     ],
+     [
+      -14.83,
+      85.71
+     ],
+     [
+      -16.03,
+      84.8
+     ],
+     [
+      -17.03,
+      83.5
+     ],
+     [
+      -17.19,
+      81.97
+     ],
+     [
+      -16.35,
+      80.66
+     ],
+     [
+      -14.99,
+      79.83
+     ],
+     [
+      -13.69,
+      79.31
+     ],
+     [
+      -12.68,
+      78.74
+     ],
+     [
+      -11.77,
+      78.02
+     ],
+     [
+      -10.71,
+      77.42
+     ],
+     [
+      -9.5,
+      77.21
+     ],
+     [
+      -8.28,
+      77.36
+     ],
+     [
+      -7.06,
+      77.6
+     ],
+     [
+      -5.71,
+      77.83
+     ],
+     [
+      -4.28,
+      78.28
+     ],
+     [
+      -3.17,
+      79.27
+     ],
+     [
+      -2.82,
+      80.73
+     ],
+     [
+      -3.28,
+      82.26
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    }
+   ]
+  },
+  {
+   "id": "bend",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      8.56,
+      112.5
+     ],
+     [
+      8.58,
+      113.91
+     ],
+     [
+      7.71,
+      115.07
+     ],
+     [
+      6.44,
+      115.8
+     ],
+     [
+      5.29,
+      116.29
+     ],
+     [
+      4.42,
+      116.88
+     ],
+     [
+      3.61,
+      117.59
+     ],
+     [
+      2.62,
+      118.15
+     ],
+     [
+      1.5,
+      118.34
+     ],
+     [
+      0.36,
+      118.21
+     ],
+     [
+      -0.79,
+      118.02
+     ],
+     [
+      -2.05,
+      117.82
+     ],
+     [
+      -3.35,
+      117.35
+     ],
+     [
+      -4.31,
+      116.38
+     ],
+     [
+      -4.54,
+      115.0
+     ],
+     [
+      -4.07,
+      113.61
+     ],
+     [
+      -3.44,
+      112.5
+     ],
+     [
+      -3.19,
+      111.57
+     ],
+     [
+      -3.37,
+      110.48
+     ],
+     [
+      -3.54,
+      109.13
+     ],
+     [
+      -3.19,
+      107.81
+     ],
+     [
+      -2.24,
+      106.9
+     ],
+     [
+      -0.99,
+      106.5
+     ],
+     [
+      0.28,
+      106.38
+     ],
+     [
+      1.5,
+      106.34
+     ],
+     [
+      2.71,
+      106.44
+     ],
+     [
+      3.81,
+      106.93
+     ],
+     [
+      4.62,
+      107.84
+     ],
+     [
+      5.13,
+      108.87
+     ],
+     [
+      5.67,
+      109.72
+     ],
+     [
+      6.55,
+      110.41
+     ],
+     [
+      7.7,
+      111.27
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
+    }
+   ]
+  },
+  {
+   "id": "dock",
+   "material": {
+    "kind": "banded",
+    "axis": "inward",
+    "stack": {
+     "bands": [
+      {
+       "material": {
+        "kind": "solid",
+        "id": 155,
+        "data": 0
+       },
+       "thickness": 1
+      },
+      {
+       "material": {
+        "kind": "cell",
+        "seed": 7,
+        "cellSize": 3,
+        "jitter": 1,
+        "warp": 1,
+        "rise": 2,
+        "palette": [
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 5
+         },
+         {
+          "kind": "solid",
+          "id": 13,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 0
+         },
+         {
+          "kind": "solid",
+          "id": 1,
+          "data": 6
+         }
+        ]
+       },
+       "thickness": 200
+      }
+     ],
+     "ending": "hold"
+    }
+   },
+   "outline": {
+    "type": "polygon",
+    "vertices": [
+     [
+      61.19,
+      76.5
+     ],
+     [
+      60.14,
+      77.62
+     ],
+     [
+      59.37,
+      78.52
+     ],
+     [
+      59.06,
+      79.55
+     ],
+     [
+      58.84,
+      80.84
+     ],
+     [
+      58.24,
+      82.1
+     ],
+     [
+      57.17,
+      82.94
+     ],
+     [
+      55.85,
+      83.27
+     ],
+     [
+      54.5,
+      83.32
+     ],
+     [
+      53.15,
+      83.28
+     ],
+     [
+      51.8,
+      83.02
+     ],
+     [
+      50.64,
+      82.27
+     ],
+     [
+      49.97,
+      81.03
+     ],
+     [
+      49.78,
+      79.65
+     ],
+     [
+      49.66,
+      78.5
+     ],
+     [
+      49.14,
+      77.57
+     ],
+     [
+      48.19,
+      76.5
+     ],
+     [
+      47.39,
+      75.09
+     ],
+     [
+      47.36,
+      73.54
+     ],
+     [
+      48.25,
+      72.32
+     ],
+     [
+      49.65,
+      71.65
+     ],
+     [
+      51.02,
+      71.29
+     ],
+     [
+      52.19,
+      70.93
+     ],
+     [
+      53.31,
+      70.52
+     ],
+     [
+      54.5,
+      70.32
+     ],
+     [
+      55.69,
+      70.53
+     ],
+     [
+      56.77,
+      71.01
+     ],
+     [
+      57.86,
+      71.46
+     ],
+     [
+      59.16,
+      71.84
+     ],
+     [
+      60.59,
+      72.43
+     ],
+     [
+      61.67,
+      73.53
+     ],
+     [
+      61.89,
+      75.03
+     ]
+    ]
+   },
+   "masks": [
+    {
+     "kind": "depth",
+     "to": 1
     }
    ]
   },
   {
    "id": "hangar-floor",
    "material": {
-    "kind": "checker",
-    "size": 2,
-    "even": {
-     "kind": "solid",
-     "id": 43,
-     "data": 8
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 98,
-     "data": 0
-    }
+    "kind": "solid",
+    "id": 43,
+    "data": 8
    },
    "outline": {
     "type": "rectangle",
-    "min_x": 31,
-    "max_x": 53,
-    "min_z": 116,
-    "max_z": 135
+    "min_x": 32,
+    "max_x": 54,
+    "min_z": 115,
+    "max_z": 134
    },
    "masks": [
     {
@@ -767,23 +1511,14 @@
   {
    "id": "gas-floor",
    "material": {
-    "kind": "checker",
-    "size": 1,
-    "even": {
-     "kind": "solid",
-     "id": 168,
-     "data": 1
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 168,
-     "data": 2
-    }
+    "kind": "solid",
+    "id": 168,
+    "data": 2
    },
    "outline": {
     "type": "ellipse",
-    "center_x": 64.5,
-    "center_z": 82.5,
+    "center_x": 68.5,
+    "center_z": 76.5,
     "radius": 8,
     "radius_z": 8,
     "turn": 0
@@ -798,18 +1533,9 @@
   {
    "id": "hall-floor",
    "material": {
-    "kind": "checker",
-    "size": 1,
-    "even": {
-     "kind": "solid",
-     "id": 155,
-     "data": 0
-    },
-    "odd": {
-     "kind": "solid",
-     "id": 168,
-     "data": 1
-    }
+    "kind": "solid",
+    "id": 5,
+    "data": 2
    },
    "outline": {
     "type": "rectangle",
@@ -83492,1064 +84218,1043 @@
       "name": "skin",
       "blocks": [
        [
-        -9,
+        -8,
         0,
         -10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -9,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -8,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -7,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -6,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -4,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -3,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -2,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         -1,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         0,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         1,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         2,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         3,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         4,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         6,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         7,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         8,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         9,
         168,
         2
        ],
        [
-        -9,
+        -8,
         0,
         10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         1,
         -10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         -9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         -8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         -7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         -6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         -5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         -4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         -3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         -2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         -1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         0,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         1,
         9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         1,
         10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         -8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         -5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         -3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         -1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         0,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         2,
         9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         2,
         10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         -8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         -5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         -3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         -1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         0,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         3,
         9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         3,
         10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -10,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         -8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         -5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         -3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         -1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         0,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         1,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         2,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         3,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         4,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         5,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         6,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         7,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         8,
         43,
         8
        ],
        [
-        -9,
+        -8,
         4,
         9,
         155,
         0
        ],
        [
-        -9,
+        -8,
         4,
         10,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         -10,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         -8,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         -7,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         -5,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         -3,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         -2,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         0,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         2,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         3,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         5,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         7,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         8,
         43,
         8
        ],
        [
-        -8,
+        -7,
         5,
         10,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         -10,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         -8,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         -7,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         -5,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         -3,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         -2,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         0,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         2,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         3,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         5,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         7,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         8,
         43,
         8
        ],
        [
-        -8,
+        -7,
         6,
         10,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         -10,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         -9,
         155,
         0
        ],
        [
-        -8,
+        -7,
         7,
         -8,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         -7,
         43,
         8
        ],
        [
-        -8,
-        7,
-        -6,
-        155,
-        0
-       ],
-       [
-        -8,
+        -7,
         7,
         -5,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         -4,
         155,
         0
        ],
        [
-        -8,
+        -7,
         7,
         -3,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         -2,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         -1,
         155,
         0
        ],
        [
-        -8,
-        7,
-        0,
-        43,
-        8
-       ],
-       [
-        -8,
+        -7,
         7,
         1,
         155,
         0
        ],
        [
-        -8,
+        -7,
         7,
         2,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         3,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         4,
         155,
         0
        ],
        [
-        -8,
+        -7,
         7,
         5,
         43,
         8
        ],
        [
-        -8,
-        7,
-        6,
-        155,
-        0
-       ],
-       [
-        -8,
+        -7,
         7,
         7,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         8,
         43,
         8
        ],
        [
-        -8,
+        -7,
         7,
         9,
         155,
         0
        ],
        [
-        -8,
+        -7,
         7,
         10,
         43,
@@ -84703,147 +85408,147 @@
         8
        ],
        [
-        -7,
+        -6,
         9,
         -10,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         -9,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         -8,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         -7,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         -6,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         -5,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         -4,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         -3,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         -2,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         -1,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         0,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         1,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         2,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         3,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         4,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         5,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         6,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         7,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         8,
         43,
         8
        ],
        [
-        -7,
+        -6,
         9,
         9,
         155,
         0
        ],
        [
-        -7,
+        -6,
         9,
         10,
         43,
@@ -84990,330 +85695,232 @@
         8
        ],
        [
-        -6,
+        -5,
         11,
         -10,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         -9,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         -8,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         -7,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         -6,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         -5,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         -4,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         -3,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         -2,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         -1,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         0,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         1,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         2,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         3,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         4,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         5,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         6,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         7,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         8,
         43,
         8
        ],
        [
-        -6,
+        -5,
         11,
         9,
         155,
         0
        ],
        [
-        -6,
+        -5,
         11,
         10,
         43,
         8
        ],
        [
-        -5,
+        -4,
         12,
         -10,
         43,
         8
        ],
        [
-        -5,
+        -4,
         12,
         -9,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
         -6,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
         -5,
         43,
         8
        ],
        [
-        -5,
+        -4,
         12,
         -4,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
         -1,
         155,
         0
        ],
        [
-        -5,
-        12,
-        0,
-        43,
-        8
-       ],
-       [
-        -5,
+        -4,
         12,
         1,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
         4,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
         5,
         43,
         8
        ],
        [
-        -5,
+        -4,
         12,
         6,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
         9,
         155,
         0
        ],
        [
-        -5,
+        -4,
         12,
-        10,
-        43,
-        8
-       ],
-       [
-        -4,
-        13,
-        -10,
-        43,
-        8
-       ],
-       [
-        -4,
-        13,
-        -9,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        -6,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        -5,
-        43,
-        8
-       ],
-       [
-        -4,
-        13,
-        -4,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        -1,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        0,
-        43,
-        8
-       ],
-       [
-        -4,
-        13,
-        1,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        4,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        5,
-        43,
-        8
-       ],
-       [
-        -4,
-        13,
-        6,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
-        9,
-        155,
-        0
-       ],
-       [
-        -4,
-        13,
         10,
         43,
         8
@@ -85957,182 +86564,378 @@
        ],
        [
         4,
-        13,
+        12,
         -10,
         43,
         8
        ],
        [
         4,
-        13,
+        12,
         -9,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         -6,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         -5,
         43,
         8
        ],
        [
         4,
-        13,
+        12,
         -4,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         -1,
         155,
         0
        ],
        [
         4,
-        13,
-        0,
-        43,
-        8
-       ],
-       [
-        4,
-        13,
+        12,
         1,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         4,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         5,
         43,
         8
        ],
        [
         4,
-        13,
+        12,
         6,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         9,
         155,
         0
        ],
        [
         4,
-        13,
+        12,
         10,
         43,
         8
        ],
        [
         5,
-        12,
+        11,
         -10,
         43,
         8
        ],
        [
         5,
-        12,
+        11,
         -9,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
+        -8,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
+        -7,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
         -6,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
         -5,
         43,
         8
        ],
        [
         5,
-        12,
+        11,
         -4,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
+        -3,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
+        -2,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
         -1,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
         0,
         43,
         8
        ],
        [
         5,
-        12,
+        11,
         1,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
+        2,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
+        3,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
         4,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
         5,
         43,
         8
        ],
        [
         5,
-        12,
+        11,
         6,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
+        7,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
+        8,
+        43,
+        8
+       ],
+       [
+        5,
+        11,
         9,
         155,
         0
        ],
        [
         5,
-        12,
+        11,
+        10,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -10,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -9,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        -8,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -7,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -6,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        -5,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -4,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        -3,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -2,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        -1,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        0,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        1,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        2,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        3,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        4,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        5,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        6,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
+        7,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        8,
+        43,
+        8
+       ],
+       [
+        6,
+        9,
+        9,
+        155,
+        0
+       ],
+       [
+        6,
+        9,
         10,
         43,
         8
@@ -86278,1505 +87081,1190 @@
         8
        ],
        [
-        6,
-        11,
-        -10,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        -9,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        -8,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        -7,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        -6,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        -5,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        -4,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        -3,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        -2,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        -1,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        0,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        1,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        2,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        3,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        4,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
+        7,
         5,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        6,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        7,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        8,
-        43,
-        8
-       ],
-       [
-        6,
-        11,
-        9,
-        155,
-        0
-       ],
-       [
-        6,
-        11,
-        10,
-        43,
-        8
-       ],
-       [
-        7,
-        8,
         -10,
         43,
         8
        ],
        [
         7,
-        8,
-        -9,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         -8,
         43,
         8
        ],
        [
         7,
-        8,
+        5,
         -7,
         43,
         8
        ],
        [
         7,
-        8,
-        -6,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         -5,
         43,
         8
        ],
        [
         7,
-        8,
-        -4,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         -3,
         43,
         8
        ],
        [
         7,
-        8,
+        5,
         -2,
         43,
         8
        ],
        [
         7,
-        8,
-        -1,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         0,
         43,
         8
        ],
        [
         7,
-        8,
-        1,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         2,
         43,
         8
        ],
        [
         7,
-        8,
+        5,
         3,
         43,
         8
        ],
        [
         7,
-        8,
-        4,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         5,
         43,
         8
        ],
        [
         7,
-        8,
-        6,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         7,
         43,
         8
        ],
        [
         7,
-        8,
+        5,
         8,
         43,
         8
        ],
        [
         7,
-        8,
-        9,
-        155,
-        0
-       ],
-       [
-        7,
-        8,
+        5,
         10,
         43,
         8
        ],
        [
         7,
-        9,
+        6,
         -10,
         43,
         8
        ],
        [
         7,
-        9,
+        6,
+        -8,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        -7,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        -5,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        -3,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        -2,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        0,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        2,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        3,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        5,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        7,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        8,
+        43,
+        8
+       ],
+       [
+        7,
+        6,
+        10,
+        43,
+        8
+       ],
+       [
+        7,
+        7,
+        -10,
+        43,
+        8
+       ],
+       [
+        7,
+        7,
         -9,
         155,
         0
        ],
        [
         7,
-        9,
+        7,
         -8,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         -7,
         43,
         8
        ],
        [
         7,
-        9,
-        -6,
-        155,
-        0
-       ],
-       [
         7,
-        9,
         -5,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         -4,
         155,
         0
        ],
        [
         7,
-        9,
+        7,
         -3,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         -2,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         -1,
         155,
         0
        ],
        [
         7,
-        9,
-        0,
-        43,
-        8
-       ],
-       [
         7,
-        9,
         1,
         155,
         0
        ],
        [
         7,
-        9,
+        7,
         2,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         3,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         4,
         155,
         0
        ],
        [
         7,
-        9,
+        7,
         5,
         43,
         8
        ],
        [
         7,
-        9,
-        6,
-        155,
-        0
-       ],
-       [
         7,
-        9,
         7,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         8,
         43,
         8
        ],
        [
         7,
-        9,
+        7,
         9,
         155,
         0
        ],
        [
         7,
-        9,
+        7,
         10,
         43,
         8
        ],
        [
+        7,
         8,
-        5,
         -10,
         43,
         8
        ],
        [
-        8,
-        5,
-        -8,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        -7,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        -5,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        -3,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        -2,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        0,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        2,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        3,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        5,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
         7,
-        43,
-        8
-       ],
-       [
         8,
-        5,
-        8,
-        43,
-        8
-       ],
-       [
-        8,
-        5,
-        10,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        -10,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        -8,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        -7,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        -5,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        -3,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        -2,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        0,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        2,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        3,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        5,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        7,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        8,
-        43,
-        8
-       ],
-       [
-        8,
-        6,
-        10,
-        43,
-        8
-       ],
-       [
-        8,
-        7,
-        -10,
-        43,
-        8
-       ],
-       [
-        8,
-        7,
         -9,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         -8,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         -7,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         -6,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         -5,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         -4,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         -3,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         -2,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         -1,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         0,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         1,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         2,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         3,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         4,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         5,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         6,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         7,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         8,
         43,
         8
        ],
        [
-        8,
         7,
+        8,
         9,
         155,
         0
        ],
        [
-        8,
         7,
+        8,
         10,
         43,
         8
        ],
        [
-        9,
+        8,
         0,
         -10,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -9,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -8,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -7,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -6,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -5,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -4,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -3,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -2,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         -1,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         0,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         1,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         2,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         3,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         4,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         5,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         6,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         7,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         8,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         9,
         168,
         2
        ],
        [
-        9,
+        8,
         0,
         10,
         168,
         2
        ],
        [
-        9,
+        8,
         1,
         -10,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         -9,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         -8,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         -7,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         -6,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         -5,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         -4,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         -3,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         -2,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         -1,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         0,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         1,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         2,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         3,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         4,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         5,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         6,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         7,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         8,
         43,
         8
        ],
        [
-        9,
+        8,
         1,
         9,
         155,
         0
        ],
        [
-        9,
+        8,
         1,
         10,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -10,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -9,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         -8,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -7,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -6,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         -5,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -4,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         -3,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -2,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         -1,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         0,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         1,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         2,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         3,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         4,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         5,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         6,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         7,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         8,
         43,
         8
        ],
        [
-        9,
+        8,
         2,
         9,
         155,
         0
        ],
        [
-        9,
+        8,
         2,
         10,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -10,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -9,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         -8,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -7,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -6,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         -5,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -4,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         -3,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -2,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         -1,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         0,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         1,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         2,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         3,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         4,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         5,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         6,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         7,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         8,
         43,
         8
        ],
        [
-        9,
+        8,
         3,
         9,
         155,
         0
        ],
        [
-        9,
+        8,
         3,
         10,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -10,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -9,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         -8,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -7,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -6,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         -5,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -4,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         -3,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -2,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         -1,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         0,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         1,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         2,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         3,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         4,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         5,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         6,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         7,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         8,
         43,
         8
        ],
        [
-        9,
+        8,
         4,
         9,
         155,
         0
        ],
        [
-        9,
+        8,
         4,
         10,
         43,
@@ -87788,280 +88276,280 @@
       "name": "rib",
       "blocks": [
        [
-        -10,
+        -9,
         0,
         -10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         0,
         -5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         0,
         0,
         168,
         2
        ],
        [
-        -10,
+        -9,
         0,
         5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         0,
         10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         1,
         -10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         1,
         -5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         1,
         0,
         168,
         2
        ],
        [
-        -10,
+        -9,
         1,
         5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         1,
         10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         2,
         -10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         2,
         -5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         2,
         0,
         168,
         2
        ],
        [
-        -10,
+        -9,
         2,
         5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         2,
         10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         3,
         -10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         3,
         -5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         3,
         0,
         168,
         2
        ],
        [
-        -10,
+        -9,
         3,
         5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         3,
         10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         4,
         -10,
         168,
         2
        ],
        [
-        -10,
+        -9,
         4,
         -5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         4,
         0,
         168,
         2
        ],
        [
-        -10,
+        -9,
         4,
         5,
         168,
         2
        ],
        [
-        -10,
+        -9,
         4,
         10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         5,
         -10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         5,
         -5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         5,
         0,
         168,
         2
        ],
        [
-        -9,
+        -8,
         5,
         5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         5,
         10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         6,
         -10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         6,
         -5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         6,
         0,
         168,
         2
        ],
        [
-        -9,
+        -8,
         6,
         5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         6,
         10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         7,
         -10,
         168,
         2
        ],
        [
-        -9,
+        -8,
         7,
         -5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         7,
         0,
         168,
         2
        ],
        [
-        -9,
+        -8,
         7,
         5,
         168,
         2
        ],
        [
-        -9,
+        -8,
         7,
         10,
         168,
@@ -88103,35 +88591,35 @@
         2
        ],
        [
-        -8,
+        -7,
         9,
         -10,
         168,
         2
        ],
        [
-        -8,
+        -7,
         9,
         -5,
         168,
         2
        ],
        [
-        -8,
+        -7,
         9,
         0,
         168,
         2
        ],
        [
-        -8,
+        -7,
         9,
         5,
         168,
         2
        ],
        [
-        -8,
+        -7,
         9,
         10,
         168,
@@ -88168,75 +88656,75 @@
        [
         -7,
         10,
-        10,
-        168,
-        2
-       ],
-       [
-        -7,
-        11,
-        -10,
-        168,
-        2
-       ],
-       [
-        -7,
-        11,
-        -5,
-        168,
-        2
-       ],
-       [
-        -7,
-        11,
-        0,
-        168,
-        2
-       ],
-       [
-        -7,
-        11,
-        5,
-        168,
-        2
-       ],
-       [
-        -7,
-        11,
         10,
         168,
         2
        ],
        [
         -6,
+        11,
+        -10,
+        168,
+        2
+       ],
+       [
+        -6,
+        11,
+        -5,
+        168,
+        2
+       ],
+       [
+        -6,
+        11,
+        0,
+        168,
+        2
+       ],
+       [
+        -6,
+        11,
+        5,
+        168,
+        2
+       ],
+       [
+        -6,
+        11,
+        10,
+        168,
+        2
+       ],
+       [
+        -5,
         12,
         -10,
         168,
         2
        ],
        [
-        -6,
+        -5,
         12,
         -5,
         168,
         2
        ],
        [
-        -6,
+        -5,
         12,
         0,
         168,
         2
        ],
        [
-        -6,
+        -5,
         12,
         5,
         168,
         2
        ],
        [
-        -6,
+        -5,
         12,
         10,
         168,
@@ -88279,35 +88767,35 @@
        ],
        [
         -4,
-        14,
+        13,
         -10,
         168,
         2
        ],
        [
         -4,
-        14,
+        13,
         -5,
         168,
         2
        ],
        [
         -4,
-        14,
+        13,
         0,
         168,
         2
        ],
        [
         -4,
-        14,
+        13,
         5,
         168,
         2
        ],
        [
         -4,
-        14,
+        13,
         10,
         168,
         2
@@ -88559,35 +89047,70 @@
        ],
        [
         4,
-        14,
+        13,
         -10,
         168,
         2
        ],
        [
         4,
-        14,
+        13,
         -5,
         168,
         2
        ],
        [
         4,
-        14,
+        13,
         0,
         168,
         2
        ],
        [
         4,
-        14,
+        13,
         5,
         168,
         2
        ],
        [
         4,
-        14,
+        13,
+        10,
+        168,
+        2
+       ],
+       [
+        5,
+        12,
+        -10,
+        168,
+        2
+       ],
+       [
+        5,
+        12,
+        -5,
+        168,
+        2
+       ],
+       [
+        5,
+        12,
+        0,
+        168,
+        2
+       ],
+       [
+        5,
+        12,
+        5,
+        168,
+        2
+       ],
+       [
+        5,
+        12,
         10,
         168,
         2
@@ -88629,454 +89152,419 @@
        ],
        [
         6,
-        12,
-        -10,
-        168,
-        2
-       ],
-       [
-        6,
-        12,
-        -5,
-        168,
-        2
-       ],
-       [
-        6,
-        12,
-        0,
-        168,
-        2
-       ],
-       [
-        6,
-        12,
-        5,
-        168,
-        2
-       ],
-       [
-        6,
-        12,
-        10,
-        168,
-        2
-       ],
-       [
-        7,
-        10,
-        -10,
-        168,
-        2
-       ],
-       [
-        7,
-        10,
-        -5,
-        168,
-        2
-       ],
-       [
-        7,
-        10,
-        0,
-        168,
-        2
-       ],
-       [
-        7,
-        10,
-        5,
-        168,
-        2
-       ],
-       [
-        7,
-        10,
-        10,
-        168,
-        2
-       ],
-       [
-        7,
         11,
         -10,
         168,
         2
        ],
        [
-        7,
+        6,
         11,
         -5,
         168,
         2
        ],
        [
-        7,
+        6,
         11,
         0,
         168,
         2
        ],
        [
-        7,
+        6,
         11,
         5,
         168,
         2
        ],
        [
-        7,
+        6,
         11,
         10,
         168,
         2
        ],
        [
-        8,
-        8,
-        -10,
-        168,
-        2
-       ],
-       [
-        8,
-        8,
-        -5,
-        168,
-        2
-       ],
-       [
-        8,
-        8,
-        0,
-        168,
-        2
-       ],
-       [
-        8,
-        8,
-        5,
-        168,
-        2
-       ],
-       [
-        8,
-        8,
-        10,
-        168,
-        2
-       ],
-       [
-        8,
+        7,
         9,
         -10,
         168,
         2
        ],
        [
-        8,
+        7,
         9,
         -5,
         168,
         2
        ],
        [
-        8,
+        7,
         9,
         0,
         168,
         2
        ],
        [
-        8,
+        7,
         9,
         5,
         168,
         2
        ],
        [
-        8,
+        7,
         9,
         10,
         168,
         2
        ],
        [
-        9,
+        7,
+        10,
+        -10,
+        168,
+        2
+       ],
+       [
+        7,
+        10,
+        -5,
+        168,
+        2
+       ],
+       [
+        7,
+        10,
+        0,
+        168,
+        2
+       ],
+       [
+        7,
+        10,
+        5,
+        168,
+        2
+       ],
+       [
+        7,
+        10,
+        10,
+        168,
+        2
+       ],
+       [
+        8,
         5,
         -10,
         168,
         2
        ],
        [
-        9,
+        8,
         5,
         -5,
         168,
         2
        ],
        [
-        9,
+        8,
         5,
         0,
         168,
         2
        ],
        [
-        9,
+        8,
         5,
         5,
         168,
         2
        ],
        [
-        9,
+        8,
         5,
         10,
         168,
         2
        ],
        [
-        9,
+        8,
         6,
         -10,
         168,
         2
        ],
        [
-        9,
+        8,
         6,
         -5,
         168,
         2
        ],
        [
-        9,
+        8,
         6,
         0,
         168,
         2
        ],
        [
-        9,
+        8,
         6,
         5,
         168,
         2
        ],
        [
-        9,
+        8,
         6,
         10,
         168,
         2
        ],
        [
-        9,
+        8,
         7,
         -10,
         168,
         2
        ],
        [
-        9,
+        8,
         7,
         -5,
         168,
         2
        ],
        [
-        9,
+        8,
         7,
         0,
         168,
         2
        ],
        [
-        9,
+        8,
         7,
         5,
         168,
         2
        ],
        [
-        9,
+        8,
         7,
         10,
         168,
         2
        ],
        [
+        8,
+        8,
+        -10,
+        168,
+        2
+       ],
+       [
+        8,
+        8,
+        -5,
+        168,
+        2
+       ],
+       [
+        8,
+        8,
+        0,
+        168,
+        2
+       ],
+       [
+        8,
+        8,
+        5,
+        168,
+        2
+       ],
+       [
+        8,
+        8,
         10,
+        168,
+        2
+       ],
+       [
+        9,
         0,
         -10,
         168,
         2
        ],
        [
-        10,
+        9,
         0,
         -5,
         168,
         2
        ],
        [
-        10,
+        9,
         0,
         0,
         168,
         2
        ],
        [
-        10,
+        9,
         0,
         5,
         168,
         2
        ],
        [
-        10,
+        9,
         0,
         10,
         168,
         2
        ],
        [
-        10,
+        9,
         1,
         -10,
         168,
         2
        ],
        [
-        10,
+        9,
         1,
         -5,
         168,
         2
        ],
        [
-        10,
+        9,
         1,
         0,
         168,
         2
        ],
        [
-        10,
+        9,
         1,
         5,
         168,
         2
        ],
        [
-        10,
+        9,
         1,
         10,
         168,
         2
        ],
        [
-        10,
+        9,
         2,
         -10,
         168,
         2
        ],
        [
-        10,
+        9,
         2,
         -5,
         168,
         2
        ],
        [
-        10,
+        9,
         2,
         0,
         168,
         2
        ],
        [
-        10,
+        9,
         2,
         5,
         168,
         2
        ],
        [
-        10,
+        9,
         2,
         10,
         168,
         2
        ],
        [
-        10,
+        9,
         3,
         -10,
         168,
         2
        ],
        [
-        10,
+        9,
         3,
         -5,
         168,
         2
        ],
        [
-        10,
+        9,
         3,
         0,
         168,
         2
        ],
        [
-        10,
+        9,
         3,
         5,
         168,
         2
        ],
        [
-        10,
+        9,
         3,
         10,
         168,
         2
        ],
        [
-        10,
+        9,
         4,
         -10,
         168,
         2
        ],
        [
-        10,
+        9,
         4,
         -5,
         168,
         2
        ],
        [
-        10,
+        9,
         4,
         0,
         168,
         2
        ],
        [
-        10,
+        9,
         4,
         5,
         168,
         2
        ],
        [
-        10,
+        9,
         4,
         10,
         168,
@@ -89088,113 +89576,57 @@
       "name": "glass",
       "blocks": [
        [
-        -5,
+        -4,
         12,
         -8,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
         -7,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
         -3,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
         -2,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
         2,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
         3,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
         7,
         95,
         3
        ],
        [
-        -5,
+        -4,
         12,
-        8,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        -8,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        -7,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        -3,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        -2,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        2,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        3,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
-        7,
-        95,
-        3
-       ],
-       [
-        -4,
-        13,
         8,
         95,
         3
@@ -89593,111 +90025,55 @@
        ],
        [
         4,
-        13,
-        -8,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        -7,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        -3,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        -2,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        2,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        3,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        7,
-        95,
-        3
-       ],
-       [
-        4,
-        13,
-        8,
-        95,
-        3
-       ],
-       [
-        5,
         12,
         -8,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         -7,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         -3,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         -2,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         2,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         3,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         7,
         95,
         3
        ],
        [
-        5,
+        4,
         12,
         8,
         95,
@@ -89709,76 +90085,6 @@
       "name": "front",
       "blocks": [
        [
-        -8,
-        0,
-        -10,
-        155,
-        0
-       ],
-       [
-        -8,
-        0,
-        10,
-        168,
-        1
-       ],
-       [
-        -8,
-        1,
-        -10,
-        155,
-        0
-       ],
-       [
-        -8,
-        1,
-        10,
-        155,
-        0
-       ],
-       [
-        -8,
-        2,
-        -10,
-        155,
-        0
-       ],
-       [
-        -8,
-        2,
-        10,
-        155,
-        0
-       ],
-       [
-        -8,
-        3,
-        -10,
-        155,
-        0
-       ],
-       [
-        -8,
-        3,
-        10,
-        155,
-        0
-       ],
-       [
-        -8,
-        4,
-        -10,
-        155,
-        0
-       ],
-       [
-        -8,
-        4,
-        10,
-        155,
-        0
-       ],
-       [
         -7,
         0,
         -10,
@@ -89849,95 +90155,109 @@
         0
        ],
        [
-        -7,
+        -6,
+        0,
+        -10,
+        155,
+        0
+       ],
+       [
+        -6,
+        0,
+        10,
+        168,
+        1
+       ],
+       [
+        -6,
+        1,
+        -10,
+        155,
+        0
+       ],
+       [
+        -6,
+        1,
+        10,
+        43,
+        8
+       ],
+       [
+        -6,
+        2,
+        -10,
+        155,
+        0
+       ],
+       [
+        -6,
+        2,
+        10,
+        43,
+        8
+       ],
+       [
+        -6,
+        3,
+        -10,
+        155,
+        0
+       ],
+       [
+        -6,
+        3,
+        10,
+        43,
+        8
+       ],
+       [
+        -6,
+        4,
+        -10,
+        155,
+        0
+       ],
+       [
+        -6,
+        4,
+        10,
+        43,
+        8
+       ],
+       [
+        -6,
         5,
         -10,
         155,
         0
        ],
        [
-        -7,
+        -6,
         5,
         10,
-        155,
-        0
+        43,
+        8
        ],
        [
-        -7,
+        -6,
         6,
         -10,
         155,
         0
        ],
        [
-        -7,
+        -6,
         6,
         10,
-        155,
-        0
+        43,
+        8
        ],
        [
-        -7,
+        -6,
         7,
         -10,
         155,
         0
-       ],
-       [
-        -7,
-        7,
-        10,
-        155,
-        0
-       ],
-       [
-        -6,
-        0,
-        10,
-        168,
-        1
-       ],
-       [
-        -6,
-        1,
-        10,
-        43,
-        8
-       ],
-       [
-        -6,
-        2,
-        10,
-        43,
-        8
-       ],
-       [
-        -6,
-        3,
-        10,
-        43,
-        8
-       ],
-       [
-        -6,
-        4,
-        10,
-        43,
-        8
-       ],
-       [
-        -6,
-        5,
-        10,
-        43,
-        8
-       ],
-       [
-        -6,
-        6,
-        10,
-        43,
-        8
        ],
        [
         -6,
@@ -89949,13 +90269,13 @@
        [
         -6,
         8,
-        10,
-        43,
-        8
+        -10,
+        155,
+        0
        ],
        [
         -6,
-        9,
+        8,
         10,
         43,
         8
@@ -90047,20 +90367,6 @@
        [
         -5,
         10,
-        10,
-        155,
-        0
-       ],
-       [
-        -5,
-        11,
-        -10,
-        155,
-        0
-       ],
-       [
-        -5,
-        11,
         10,
         155,
         0
@@ -90166,20 +90472,6 @@
        [
         -4,
         11,
-        10,
-        155,
-        0
-       ],
-       [
-        -4,
-        12,
-        -10,
-        155,
-        0
-       ],
-       [
-        -4,
-        12,
         10,
         155,
         0
@@ -91193,20 +91485,6 @@
         0
        ],
        [
-        4,
-        12,
-        -10,
-        155,
-        0
-       ],
-       [
-        4,
-        12,
-        10,
-        155,
-        0
-       ],
-       [
         5,
         0,
         10,
@@ -91291,16 +91569,9 @@
         0
        ],
        [
-        5,
-        11,
+        6,
+        0,
         -10,
-        155,
-        0
-       ],
-       [
-        5,
-        11,
-        10,
         155,
         0
        ],
@@ -91314,9 +91585,23 @@
        [
         6,
         1,
+        -10,
+        155,
+        0
+       ],
+       [
+        6,
+        1,
         10,
         43,
         8
+       ],
+       [
+        6,
+        2,
+        -10,
+        155,
+        0
        ],
        [
         6,
@@ -91328,9 +91613,23 @@
        [
         6,
         3,
+        -10,
+        155,
+        0
+       ],
+       [
+        6,
+        3,
         10,
         43,
         8
+       ],
+       [
+        6,
+        4,
+        -10,
+        155,
+        0
        ],
        [
         6,
@@ -91342,9 +91641,23 @@
        [
         6,
         5,
+        -10,
+        155,
+        0
+       ],
+       [
+        6,
+        5,
         10,
         43,
         8
+       ],
+       [
+        6,
+        6,
+        -10,
+        155,
+        0
        ],
        [
         6,
@@ -91356,6 +91669,13 @@
        [
         6,
         7,
+        -10,
+        155,
+        0
+       ],
+       [
+        6,
+        7,
         10,
         43,
         8
@@ -91363,13 +91683,13 @@
        [
         6,
         8,
-        10,
-        43,
-        8
+        -10,
+        155,
+        0
        ],
        [
         6,
-        9,
+        8,
         10,
         43,
         8
@@ -91446,118 +91766,6 @@
        ],
        [
         7,
-        4,
-        10,
-        155,
-        0
-       ],
-       [
-        7,
-        5,
-        -10,
-        155,
-        0
-       ],
-       [
-        7,
-        5,
-        10,
-        155,
-        0
-       ],
-       [
-        7,
-        6,
-        -10,
-        155,
-        0
-       ],
-       [
-        7,
-        6,
-        10,
-        155,
-        0
-       ],
-       [
-        7,
-        7,
-        -10,
-        155,
-        0
-       ],
-       [
-        7,
-        7,
-        10,
-        155,
-        0
-       ],
-       [
-        8,
-        0,
-        -10,
-        155,
-        0
-       ],
-       [
-        8,
-        0,
-        10,
-        168,
-        1
-       ],
-       [
-        8,
-        1,
-        -10,
-        155,
-        0
-       ],
-       [
-        8,
-        1,
-        10,
-        155,
-        0
-       ],
-       [
-        8,
-        2,
-        -10,
-        155,
-        0
-       ],
-       [
-        8,
-        2,
-        10,
-        155,
-        0
-       ],
-       [
-        8,
-        3,
-        -10,
-        155,
-        0
-       ],
-       [
-        8,
-        3,
-        10,
-        155,
-        0
-       ],
-       [
-        8,
-        4,
-        -10,
-        155,
-        0
-       ],
-       [
-        8,
         4,
         10,
         155,
@@ -91569,41 +91777,6 @@
       "name": "door",
       "blocks": [
        [
-        -9,
-        1,
-        -11,
-        155,
-        0
-       ],
-       [
-        -9,
-        2,
-        -11,
-        155,
-        0
-       ],
-       [
-        -9,
-        5,
-        -11,
-        155,
-        0
-       ],
-       [
-        -9,
-        6,
-        -11,
-        155,
-        0
-       ],
-       [
-        -9,
-        9,
-        -11,
-        43,
-        8
-       ],
-       [
         -8,
         2,
         -11,
@@ -91679,6 +91852,41 @@
         -11,
         43,
         8
+       ],
+       [
+        -6,
+        0,
+        -11,
+        155,
+        0
+       ],
+       [
+        -6,
+        1,
+        -11,
+        155,
+        0
+       ],
+       [
+        -6,
+        4,
+        -11,
+        155,
+        0
+       ],
+       [
+        -6,
+        5,
+        -11,
+        155,
+        0
+       ],
+       [
+        -6,
+        8,
+        -11,
+        155,
+        0
        ],
        [
         -6,
@@ -91766,6 +91974,41 @@
        ],
        [
         6,
+        0,
+        -11,
+        155,
+        0
+       ],
+       [
+        6,
+        1,
+        -11,
+        155,
+        0
+       ],
+       [
+        6,
+        4,
+        -11,
+        155,
+        0
+       ],
+       [
+        6,
+        5,
+        -11,
+        155,
+        0
+       ],
+       [
+        6,
+        8,
+        -11,
+        155,
+        0
+       ],
+       [
+        6,
         9,
         -11,
         43,
@@ -91843,41 +92086,6 @@
        ],
        [
         8,
-        9,
-        -11,
-        43,
-        8
-       ],
-       [
-        9,
-        1,
-        -11,
-        155,
-        0
-       ],
-       [
-        9,
-        2,
-        -11,
-        155,
-        0
-       ],
-       [
-        9,
-        5,
-        -11,
-        155,
-        0
-       ],
-       [
-        9,
-        6,
-        -11,
-        155,
-        0
-       ],
-       [
-        9,
         9,
         -11,
         43,
@@ -93689,41 +93897,6 @@
       "name": "cloth",
       "blocks": [
        [
-        -9,
-        0,
-        -11,
-        35,
-        0
-       ],
-       [
-        -9,
-        3,
-        -11,
-        35,
-        0
-       ],
-       [
-        -9,
-        4,
-        -11,
-        35,
-        0
-       ],
-       [
-        -9,
-        7,
-        -11,
-        35,
-        0
-       ],
-       [
-        -9,
-        8,
-        -11,
-        35,
-        0
-       ],
-       [
         -8,
         0,
         -11,
@@ -93748,118 +93921,6 @@
         -8,
         5,
         -11,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        -9,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        -6,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        -4,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        -1,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        1,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        4,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        6,
-        35,
-        0
-       ],
-       [
-        -8,
-        5,
-        9,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        -9,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        -6,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        -4,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        -1,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        1,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        4,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        6,
-        35,
-        0
-       ],
-       [
-        -8,
-        6,
-        9,
         35,
         0
        ],
@@ -93893,7 +93954,175 @@
        ],
        [
         -7,
+        5,
+        -9,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
+        -6,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
+        -4,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
+        -1,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
+        1,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
+        4,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
         6,
+        35,
+        0
+       ],
+       [
+        -7,
+        5,
+        9,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        -11,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        -9,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        -6,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        -4,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        -1,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        1,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        4,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        6,
+        35,
+        0
+       ],
+       [
+        -7,
+        6,
+        9,
+        35,
+        0
+       ],
+       [
+        -6,
+        2,
+        -11,
+        35,
+        0
+       ],
+       [
+        -6,
+        3,
+        -11,
+        35,
+        0
+       ],
+       [
+        -6,
+        6,
+        -11,
+        35,
+        0
+       ],
+       [
+        -6,
+        7,
+        -11,
+        35,
+        0
+       ],
+       [
+        6,
+        2,
+        -11,
+        35,
+        0
+       ],
+       [
+        6,
+        3,
+        -11,
+        35,
+        0
+       ],
+       [
+        6,
+        6,
+        -11,
+        35,
+        0
+       ],
+       [
+        6,
+        7,
         -11,
         35,
         0
@@ -93921,188 +94150,153 @@
        ],
        [
         7,
-        6,
-        -11,
-        35,
-        0
-       ],
-       [
-        8,
-        0,
-        -11,
-        35,
-        0
-       ],
-       [
-        8,
-        1,
-        -11,
-        35,
-        0
-       ],
-       [
-        8,
-        4,
-        -11,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        -11,
-        35,
-        0
-       ],
-       [
-        8,
         5,
         -9,
         35,
         0
        ],
        [
-        8,
-        5,
-        -6,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        -4,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        -1,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        1,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        4,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        6,
-        35,
-        0
-       ],
-       [
-        8,
-        5,
-        9,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        -9,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        -6,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        -4,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        -1,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        1,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        4,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        6,
-        35,
-        0
-       ],
-       [
-        8,
-        6,
-        9,
-        35,
-        0
-       ],
-       [
-        8,
-        8,
-        -11,
-        35,
-        0
-       ],
-       [
-        9,
-        0,
-        -11,
-        35,
-        0
-       ],
-       [
-        9,
-        3,
-        -11,
-        35,
-        0
-       ],
-       [
-        9,
-        4,
-        -11,
-        35,
-        0
-       ],
-       [
-        9,
         7,
+        5,
+        -6,
+        35,
+        0
+       ],
+       [
+        7,
+        5,
+        -4,
+        35,
+        0
+       ],
+       [
+        7,
+        5,
+        -1,
+        35,
+        0
+       ],
+       [
+        7,
+        5,
+        1,
+        35,
+        0
+       ],
+       [
+        7,
+        5,
+        4,
+        35,
+        0
+       ],
+       [
+        7,
+        5,
+        6,
+        35,
+        0
+       ],
+       [
+        7,
+        5,
+        9,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
         -11,
         35,
         0
        ],
        [
+        7,
+        6,
+        -9,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
+        -6,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
+        -4,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
+        -1,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
+        1,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
+        4,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
+        6,
+        35,
+        0
+       ],
+       [
+        7,
+        6,
         9,
+        35,
+        0
+       ],
+       [
+        8,
+        0,
+        -11,
+        35,
+        0
+       ],
+       [
+        8,
+        1,
+        -11,
+        35,
+        0
+       ],
+       [
+        8,
+        4,
+        -11,
+        35,
+        0
+       ],
+       [
+        8,
+        5,
+        -11,
+        35,
+        0
+       ],
+       [
+        8,
         8,
         -11,
         35,
@@ -97988,48 +98182,6 @@
       "name": "girder",
       "blocks": [
        [
-        -10,
-        6,
-        -1,
-        101,
-        0
-       ],
-       [
-        -10,
-        6,
-        1,
-        101,
-        0
-       ],
-       [
-        -10,
-        11,
-        -1,
-        101,
-        0
-       ],
-       [
-        -10,
-        11,
-        1,
-        101,
-        0
-       ],
-       [
-        -10,
-        17,
-        -1,
-        155,
-        0
-       ],
-       [
-        -10,
-        17,
-        1,
-        155,
-        0
-       ],
-       [
         -9,
         6,
         -4,
@@ -98047,6 +98199,20 @@
         -9,
         6,
         -2,
+        101,
+        0
+       ],
+       [
+        -9,
+        6,
+        -1,
+        101,
+        0
+       ],
+       [
+        -9,
+        6,
+        1,
         101,
         0
        ],
@@ -98095,6 +98261,20 @@
        [
         -9,
         11,
+        -1,
+        101,
+        0
+       ],
+       [
+        -9,
+        11,
+        1,
+        101,
+        0
+       ],
+       [
+        -9,
+        11,
         2,
         101,
         0
@@ -98137,6 +98317,20 @@
        [
         -9,
         17,
+        -1,
+        155,
+        0
+       ],
+       [
+        -9,
+        17,
+        1,
+        155,
+        0
+       ],
+       [
+        -9,
+        17,
         2,
         155,
         0
@@ -98165,6 +98359,20 @@
        [
         -8,
         6,
+        -4,
+        101,
+        0
+       ],
+       [
+        -8,
+        6,
+        4,
+        101,
+        0
+       ],
+       [
+        -8,
+        6,
         5,
         101,
         0
@@ -98173,6 +98381,20 @@
         -8,
         11,
         -5,
+        101,
+        0
+       ],
+       [
+        -8,
+        11,
+        -4,
+        101,
+        0
+       ],
+       [
+        -8,
+        11,
+        4,
         101,
         0
        ],
@@ -98187,6 +98409,20 @@
         -8,
         17,
         -5,
+        155,
+        0
+       ],
+       [
+        -8,
+        17,
+        -4,
+        155,
+        0
+       ],
+       [
+        -8,
+        17,
+        4,
         155,
         0
        ],
@@ -98417,6 +98653,20 @@
        [
         -4,
         6,
+        -8,
+        101,
+        0
+       ],
+       [
+        -4,
+        6,
+        8,
+        101,
+        0
+       ],
+       [
+        -4,
+        6,
         9,
         101,
         0
@@ -98431,6 +98681,20 @@
        [
         -4,
         11,
+        -8,
+        101,
+        0
+       ],
+       [
+        -4,
+        11,
+        8,
+        101,
+        0
+       ],
+       [
+        -4,
+        11,
         9,
         101,
         0
@@ -98445,6 +98709,20 @@
        [
         -4,
         17,
+        -8,
+        155,
+        0
+       ],
+       [
+        -4,
+        17,
+        8,
+        155,
+        0
+       ],
+       [
+        -4,
+        17,
         9,
         155,
         0
@@ -98494,126 +98772,126 @@
        [
         -1,
         6,
-        -10,
+        -9,
         101,
         0
        ],
        [
         -1,
         6,
-        10,
+        9,
         101,
         0
        ],
        [
         -1,
         11,
-        -10,
+        -9,
         101,
         0
        ],
        [
         -1,
         11,
-        10,
+        9,
         101,
         0
        ],
        [
         -1,
         17,
-        -10,
+        -9,
         155,
         0
        ],
        [
         -1,
         17,
-        10,
+        9,
         155,
         0
        ],
        [
         0,
         6,
-        -10,
+        -9,
         101,
         0
        ],
        [
         0,
         6,
-        10,
+        9,
         101,
         0
        ],
        [
         0,
         11,
-        -10,
+        -9,
         101,
         0
        ],
        [
         0,
         11,
-        10,
+        9,
         101,
         0
        ],
        [
         0,
         17,
-        -10,
+        -9,
         155,
         0
        ],
        [
         0,
         17,
-        10,
+        9,
         155,
         0
        ],
        [
         1,
         6,
-        -10,
+        -9,
         101,
         0
        ],
        [
         1,
         6,
-        10,
+        9,
         101,
         0
        ],
        [
         1,
         11,
-        -10,
+        -9,
         101,
         0
        ],
        [
         1,
         11,
-        10,
+        9,
         101,
         0
        ],
        [
         1,
         17,
-        -10,
+        -9,
         155,
         0
        ],
        [
         1,
         17,
-        10,
+        9,
         155,
         0
        ],
@@ -98669,6 +98947,20 @@
        [
         4,
         6,
+        -8,
+        101,
+        0
+       ],
+       [
+        4,
+        6,
+        8,
+        101,
+        0
+       ],
+       [
+        4,
+        6,
         9,
         101,
         0
@@ -98677,6 +98969,20 @@
         4,
         11,
         -9,
+        101,
+        0
+       ],
+       [
+        4,
+        11,
+        -8,
+        101,
+        0
+       ],
+       [
+        4,
+        11,
+        8,
         101,
         0
        ],
@@ -98691,6 +98997,20 @@
         4,
         17,
         -9,
+        155,
+        0
+       ],
+       [
+        4,
+        17,
+        -8,
+        155,
+        0
+       ],
+       [
+        4,
+        17,
+        8,
         155,
         0
        ],
@@ -98921,6 +99241,20 @@
        [
         8,
         6,
+        -4,
+        101,
+        0
+       ],
+       [
+        8,
+        6,
+        4,
+        101,
+        0
+       ],
+       [
+        8,
+        6,
         5,
         101,
         0
@@ -98929,6 +99263,20 @@
         8,
         11,
         -5,
+        101,
+        0
+       ],
+       [
+        8,
+        11,
+        -4,
+        101,
+        0
+       ],
+       [
+        8,
+        11,
+        4,
         101,
         0
        ],
@@ -98943,6 +99291,20 @@
         8,
         17,
         -5,
+        155,
+        0
+       ],
+       [
+        8,
+        17,
+        -4,
+        155,
+        0
+       ],
+       [
+        8,
+        17,
+        4,
         155,
         0
        ],
@@ -98977,6 +99339,20 @@
        [
         9,
         6,
+        -1,
+        101,
+        0
+       ],
+       [
+        9,
+        6,
+        1,
+        101,
+        0
+       ],
+       [
+        9,
+        6,
         2,
         101,
         0
@@ -99019,6 +99395,20 @@
        [
         9,
         11,
+        -1,
+        101,
+        0
+       ],
+       [
+        9,
+        11,
+        1,
+        101,
+        0
+       ],
+       [
+        9,
+        11,
         2,
         101,
         0
@@ -99061,6 +99451,20 @@
        [
         9,
         17,
+        -1,
+        155,
+        0
+       ],
+       [
+        9,
+        17,
+        1,
+        155,
+        0
+       ],
+       [
+        9,
+        17,
         2,
         155,
         0
@@ -99076,48 +99480,6 @@
         9,
         17,
         4,
-        155,
-        0
-       ],
-       [
-        10,
-        6,
-        -1,
-        101,
-        0
-       ],
-       [
-        10,
-        6,
-        1,
-        101,
-        0
-       ],
-       [
-        10,
-        11,
-        -1,
-        101,
-        0
-       ],
-       [
-        10,
-        11,
-        1,
-        101,
-        0
-       ],
-       [
-        10,
-        17,
-        -1,
-        155,
-        0
-       ],
-       [
-        10,
-        17,
-        1,
         155,
         0
        ]
@@ -99127,133 +99489,133 @@
       "name": "column",
       "blocks": [
        [
-        -10,
+        -9,
         0,
         0,
         155,
         1
        ],
        [
-        -10,
+        -9,
         1,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         2,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         3,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         4,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         5,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         6,
         0,
         155,
         1
        ],
        [
-        -10,
+        -9,
         7,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         8,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         9,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         10,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         11,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         12,
         0,
         155,
         1
        ],
        [
-        -10,
+        -9,
         13,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         14,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         15,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         16,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         17,
         0,
         155,
         0
        ],
        [
-        -10,
+        -9,
         18,
         0,
         41,
@@ -100324,133 +100686,133 @@
         0
        ],
        [
-        10,
+        9,
         0,
         0,
         155,
         1
        ],
        [
-        10,
+        9,
         1,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         2,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         3,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         4,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         5,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         6,
         0,
         155,
         1
        ],
        [
-        10,
+        9,
         7,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         8,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         9,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         10,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         11,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         12,
         0,
         155,
         1
        ],
        [
-        10,
+        9,
         13,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         14,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         15,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         16,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         17,
         0,
         155,
         0
        ],
        [
-        10,
+        9,
         18,
         0,
         41,
@@ -125766,8 +126128,8 @@
     "kind": "house",
     "id": "hangar",
     "recipe": "hangar",
-    "x": 42,
-    "z": 125,
+    "x": 43,
+    "z": 124,
     "turn": 270,
     "for": "wool-red-orange"
    },
@@ -125775,8 +126137,8 @@
     "kind": "house",
     "id": "gasholder",
     "recipe": "gasholder",
-    "x": 64,
-    "z": 82,
+    "x": 68,
+    "z": 76,
     "turn": 270,
     "for": "wool-red-cyan"
    },
@@ -125845,24 +126207,23 @@
     "kind": "object",
     "id": "plane",
     "recipe": "biplane",
-    "x": 26,
-    "z": 62,
+    "x": 24,
+    "z": 67,
     "turn": 270
    },
    {
     "kind": "object",
     "id": "shed",
     "recipe": "shed",
-    "x": 19,
-    "z": 82
+    "x": 22,
+    "z": 85
    },
    {
     "kind": "object",
     "id": "tanker",
     "recipe": "tanker",
-    "x": 12,
-    "z": 71,
-    "turn": 0
+    "x": 3,
+    "z": 71
    },
    {
     "kind": "object",
@@ -125875,52 +126236,52 @@
     "kind": "object",
     "id": "cart-hangar",
     "recipe": "cart",
-    "x": 13,
-    "z": 111,
+    "x": 5,
+    "z": 107,
     "turn": 90
    },
    {
     "kind": "object",
     "id": "windsock",
     "recipe": "windsock",
-    "x": 22,
-    "z": 28
+    "x": 20,
+    "z": 16
    },
    {
     "kind": "object",
     "id": "light-one",
     "recipe": "searchlight",
-    "x": 14,
-    "z": 24
+    "x": 5,
+    "z": 16
    },
    {
     "kind": "object",
     "id": "light-two",
     "recipe": "searchlight",
-    "x": -20,
+    "x": -21,
     "z": 32
    },
    {
     "kind": "object",
     "id": "bags-0",
     "recipe": "bags",
-    "x": -14,
+    "x": -11,
     "z": 45,
     "turn": 0
    },
    {
     "kind": "object",
     "id": "bags-1",
-    "recipe": "bags-long",
-    "x": 10,
-    "z": 45,
+    "recipe": "bags",
+    "x": 12,
+    "z": 44,
     "turn": 0
    },
    {
     "kind": "object",
     "id": "bags-2",
     "recipe": "bags",
-    "x": -22,
+    "x": -23,
     "z": 54,
     "turn": 90
    },
@@ -125928,83 +126289,103 @@
     "kind": "object",
     "id": "bags-3",
     "recipe": "bags",
-    "x": 12,
-    "z": 52,
+    "x": 4,
+    "z": 50,
     "turn": 90
    },
    {
     "kind": "object",
     "id": "bags-4",
     "recipe": "bags",
-    "x": 2,
-    "z": 96,
+    "x": 7,
+    "z": 95,
     "turn": 0
    },
    {
     "kind": "object",
     "id": "bags-5",
     "recipe": "bags",
-    "x": -10,
-    "z": 108,
+    "x": -9,
+    "z": 106,
     "turn": 0
    },
    {
     "kind": "object",
     "id": "bags-6",
     "recipe": "bags",
-    "x": 8,
-    "z": 118,
-    "turn": 90
-   },
-   {
-    "kind": "object",
-    "id": "bags-7",
-    "recipe": "bags",
-    "x": 14,
-    "z": 124,
+    "x": 6,
+    "z": 121,
     "turn": 90
    },
    {
     "kind": "object",
     "id": "drums-0",
     "recipe": "drums",
-    "x": 27,
-    "z": 78
+    "x": 30,
+    "z": 82
    },
    {
     "kind": "object",
     "id": "drums-1",
     "recipe": "drums",
-    "x": 8,
-    "z": 90
+    "x": 11,
+    "z": 131
+   },
+   {
+    "kind": "object",
+    "id": "drums-2",
+    "recipe": "drums",
+    "x": -5,
+    "z": 100
    },
    {
     "kind": "object",
     "id": "lamp-0",
     "recipe": "lamp",
-    "x": 13,
+    "x": 14,
     "z": 50
    },
    {
     "kind": "object",
     "id": "lamp-1",
     "recipe": "lamp",
-    "x": -21,
-    "z": 47
+    "x": -22,
+    "z": 45
    },
    {
     "kind": "object",
     "id": "lamp-2",
     "recipe": "lamp",
-    "x": 9,
+    "x": 8,
     "z": 100
    },
    {
     "kind": "object",
     "id": "lamp-3",
     "recipe": "lamp",
-    "x": -12,
+    "x": -11,
     "z": 100
+   },
+   {
+    "kind": "object",
+    "id": "lamp-4",
+    "recipe": "lamp",
+    "x": 13,
+    "z": 29
+   },
+   {
+    "kind": "object",
+    "id": "lamp-5",
+    "recipe": "lamp",
+    "x": 54,
+    "z": 64
+   },
+   {
+    "kind": "object",
+    "id": "lamp-6",
+    "recipe": "lamp",
+    "x": 54,
+    "z": 88
    },
    {
     "kind": "tree",
@@ -126042,15 +126423,15 @@
     "kind": "tree",
     "id": "poplar-4",
     "recipe": "poplar-low",
-    "x": -4,
-    "z": 119,
+    "x": -5,
+    "z": 120,
     "turn": 90
    },
    {
     "kind": "tree",
     "id": "poplar-5",
     "recipe": "poplar",
-    "x": 4,
+    "x": 2,
     "z": 124,
     "turn": 0
    },
@@ -126058,15 +126439,15 @@
     "kind": "tree",
     "id": "poplar-6",
     "recipe": "poplar-low",
-    "x": 17,
-    "z": 42,
+    "x": 15,
+    "z": 41,
     "turn": 270
    },
    {
     "kind": "tree",
     "id": "poplar-7",
     "recipe": "poplar",
-    "x": 20,
+    "x": 17,
     "z": 34,
     "turn": 180
    },
@@ -126096,7 +126477,7 @@
     "kind": "object",
     "id": "cloud-2",
     "recipe": "cloud-2",
-    "x": 92,
+    "x": 96,
     "z": 34,
     "turn": 0,
     "height": {
@@ -126107,8 +126488,8 @@
     "kind": "object",
     "id": "cloud-3",
     "recipe": "cloud-0",
-    "x": 92,
-    "z": 128,
+    "x": 96,
+    "z": 124,
     "turn": 90,
     "height": {
      "at": 10

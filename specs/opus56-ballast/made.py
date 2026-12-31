@@ -147,7 +147,7 @@ def mast(tall=45):
 def hangar():
     """The hangar, a wool room: a ribbed barrel hall with its doors slid open, and the bare rings of a half-built ship inside."""
     skin, rib, cloth, front, door, glass, frame, gear, lamp = ({} for _ in range(9))
-    w, h, d = 9, 14, 10
+    w, h, d = 8, 14, 10
 
     def arch(x, y, grow=0):
         return math.hypot(x / (w + grow + .45), y / (h + grow + .45))
@@ -168,17 +168,17 @@ def hangar():
         for y in range(h + 1):
             if arch(x, y) <= 1 and (abs(x), y) not in {(abs(a), b) for a, b, c in skin if c == d}:
                 front[x, y, d] = TEAL if y == 0 else SKY_GLASS if 4 <= y <= 9 and x % 3 and abs(x) < 7 else WHITE if x % 3 else (43, 8)
-                if abs(x) > 6 or y > 9:
-                    front[x, y, -d] = WHITE if (y - 10) % 3 or abs(x) > 6 else (43, 8)
+                if abs(x) > 5 or y > 9:
+                    front[x, y, -d] = WHITE if (y - 10) % 3 or abs(x) > 5 else (43, 8)
     for x in range(-6, 7):
         front[x, 10, -d] = DEEP
     front |= {(x, 11, -d - 1): (GOLD if x % 2 else BULB) for x in range(-4, 5)}
     for side in (-1, 1):                                                                    # the leaves of the door, slid to either side on a rail
-        for u in range(7, 10):
+        for u in range(6, 9):
             for y in range(0, 9):
                 stripe = (u + y) % 4 < 2
                 (cloth if stripe else door)[side * u, y, -d - 1] = CLOTH if stripe else WHITE
-    door |= {(x, 9, -d - 1): (43, 8) for x in range(-9, 10)}
+    door |= {(x, 9, -d - 1): (43, 8) for x in range(-8, 9)}
     for z in (-4, 0, 4, 7):                                                                 # rings and girders of the ship on the slip
         r = {-4: 4.6, 0: 5, 4: 4.4, 7: 3}[z]
         for x, y in ring(r):
@@ -217,10 +217,10 @@ def gasholder():
                 bell[x, 13, z] = TEAL
     for n in range(10):
         a = math.tau * (n + .5) / 10 + math.pi / 2
-        x, z = round(9.6 * math.cos(a)), round(9.6 * math.sin(a))
+        x, z = round(9.4 * math.cos(a)), round(9.4 * math.sin(a))
         column |= {(x, y, z): WHITE if y % 6 else (155, 1) for y in range(18)} | {(x, 18, z): GOLD}
     for level in (6, 11, 17):
-        for x, z in ring(9.6, 200):
+        for x, z in ring(9.4, 200):
             at = (round(x), level, round(z))
             if at not in column:
                 girder[at] = WHITE if level == 17 else BARS

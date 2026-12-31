@@ -19,16 +19,18 @@ from paint_rules import AIR, theme_rules  # noqa: E402
 from spec_helpers import bands, between, cell, kinds, line, oval, piece, solid  # noqa: E402
 
 FRONT, LEVEL, ARM, ISLE = 12, 14, 16, 16                                                    # top courses: the front, the field, the arm, the small island
-HANGAR, GAS, SPAWN, MAST = (42, 125), (64, 82), (-22, 83), (-4, 27)
-WALL, CEILING = 20, 40
+HANGAR, GAS, SPAWN, MAST = (43, 124), (68, 76), (-22, 83), (-4, 27)
+WALL, CEILING = 17, 40
 
 
 # ---------------------------------------------------------------- the ground
 
-FIELD = [(17, 53), (36, 53), (35, 73), (26, 89), (13, 87), (10, 106), (15, 109), (26, 109), (38, 113), (55, 115), (53, 139), (31, 137), (26, 132), (15, 132), (6, 128), (-16, 118), (-13, 98), (-32, 90), (-27, 71),
-         (-39, 50), (-28, 33), (-4, 14), (27, 22)]
+FIELD = [(17, 53), (34, 62), (34, 91), (13, 88), (10, 106), (11, 115), (54, 115), (54, 134), (10, 134), (4, 128), (-16, 118), (-13, 98), (-32, 90), (-27, 71),
+         (-39, 50), (-28, 23), (28, 8)]
 HOLE = [(-13, 55), (1, 57), (1, 66), (-11, 67)]
-ISLAND = [(54, 75), (50, 89), (71, 95), (78, 76), (67, 68)]
+ISLAND = [(52, 62), (57, 62), (57, 67), (78, 67), (78, 86), (57, 86), (57, 91), (52, 91)]
+MIDDLE = [(-28, 23), (28, 8), (28, -23), (-28, -8)]                                         # the zone between the fronts: its corners are the corners of the two front lines
+STRAIT = [(34, 62), (52, 62), (52, 91), (34, 91)]                                           # the zone to the small island, from edge to edge
 BANK = ((-31, 50), (-25, 40))
 
 
@@ -39,10 +41,10 @@ def from_line(x, z, a, b):
 
 def ground(x, z):
     top = between(z, [(36, FRONT), (42, LEVEL), (97, LEVEL), (105, ARM)])
-    return max(top, between(from_line(x, z, *BANK), [(1.5, 17), (5, FRONT)]))
+    return max(top, between(from_line(x, z, *BANK), [(1.5, 17), (7, FRONT)]))
 
 
-points = [[x, z, round(ground(x, z) + 1, 2)] for x in range(-42, 61, 3) for z in range(12, 144, 3)]
+points = [[x, z, round(ground(x, z) + 1, 2)] for x in range(-42, 61, 3) for z in range(3, 144, 3)]
 corners = lambda ring: [list(at) for at in ring]
 land = [{"id": "field", "type": "polygon", "operation": "add", "floor": 0, "theme": "deck", "points": points, "vertices": corners(FIELD)},
         {"id": "hole", "type": "polygon", "operation": "subtract", "vertices": corners(HOLE)},
@@ -54,33 +56,45 @@ layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {
 
 GRASS, STONE, SLAB, SMOOTH, DEEP, WHITE, YELLOW, BLACK = solid(2), solid(98), solid(43, 8), solid(1, 6), solid(168, 2), solid(155), solid(159, 4), solid(159, 15)
 FACE = bands("height", (DEEP, 2), (SMOOTH, 4), (SLAB, 1), (SMOOTH, 3), (DEEP, 1), (WHITE, 40))
-THEMES = {"deck": theme_rules(solid(1), FACE, bands("depth", (GRASS, 1), (solid(3), 2)), 3, rim=WHITE)}
+
+
+def kerbed(material):
+    """`material` behind a kerb: one white block along every brink, and none on a step inside the land."""
+    return bands("inward", (WHITE, 1), (material, 200))
+
+
+THEMES = {"deck": theme_rules(solid(1), FACE, kerbed(GRASS), 1)}
 TOP = {"kind": "depth", "to": 1}
-FLAGS = {"kind": "checker", "size": 5, "even": SLAB, "odd": SMOOTH}
-HAZARD = {"kind": "checker", "size": 1, "even": YELLOW, "odd": BLACK}
+ROAD = cell(7, 3, solid(1, 5), solid(1, 5), solid(13), solid(1), solid(1, 6))
+SOME = lambda seed, share, size=4: {"kind": "cell", "seed": seed, "cellSize": size, "jitter": 1, "warp": 1, "rise": 0, "to": share}
 
 
-def laid(name, material, outline, *masks, **rest):
-    return {"id": name, "material": material, "outline": outline, "masks": [TOP, *masks], **rest}
+def laid(name, material, outline, *masks):
+    return {"id": name, "material": material, "outline": outline, "masks": [TOP, *masks]}
 
 
-def patch(name, material, *ring):
-    return laid(name, material, {"type": "polygon", "vertices": corners(ring)})
+def way(name, radius, *points, seed=1):
+    """A worn road through the turf: its edge wanders."""
+    return laid(name, kerbed(ROAD), line(radius, *points, rough={"cell": 6, "share": .22, "seed": seed}))
 
 
-INNER = {**AIR, "within": 1.5, "not": True}
+def yard(name, x, z, r, seed=1):
+    ring = [(math.tau * k / 32, 1 + .13 * math.sin(3 * math.tau * k / 32 + seed) + .08 * math.sin(5 * math.tau * k / 32 + seed)) for k in range(32)]
+    return laid(name, kerbed(ROAD), {"type": "polygon", "vertices": [[round(x + .5 + r * f * math.cos(a), 2), round(z + .5 + r * f * math.sin(a), 2)] for a, f in ring]})
+
+
+def floor(name, material, x0, z0, x1, z1):
+    return laid(name, material, {"type": "rectangle", "min_x": x0, "max_x": x1, "min_z": z0, "max_z": z1})
+
+
 paint = [
-    laid("clover", solid(3, 1), {"type": "rectangle", "min_x": -45, "max_x": 85, "min_z": 10, "max_z": 142}, {"kind": "cell", "seed": 9, "cellSize": 4, "jitter": 1, "warp": 1, "rise": 0, "to": .12}, INNER),
-    patch("apron", FLAGS, (-19, 34), (12, 34), (12, 55), (32, 56), (32, 70), (24, 76), (11, 76), (8, 102), (16, 112), (32, 116), (32, 134), (24, 129), (15, 129), (-6, 118), (-9, 94), (-16, 92), (-16, 74), (-18, 68), (-20, 58), (-21, 46)),
-    laid("bank", GRASS, line(5.5, *BANK), {"kind": "blocks", "of": "field"}), laid("bank-clover", solid(3, 1), line(4, *BANK), {"kind": "cell", "seed": 4, "cellSize": 3, "jitter": 1, "warp": 1, "rise": 0, "to": .2}),
-    laid("berth", FLAGS, oval(*MAST, 12), INNER), laid("berth-ring", WHITE, oval(*MAST, 10.5), INNER), laid("berth-inner", FLAGS, oval(*MAST, 9)),
-    laid("isle-floor", FLAGS, oval(*GAS, 10.5), INNER), laid("isle-step", FLAGS, {"type": "rectangle", "min_x": 52, "max_x": 58, "min_z": 78, "max_z": 87}, INNER),
-    laid("line-main", YELLOW, line(.5, (6, 36), (6, 80), (0, 104), (16, 121), (31, 125))), laid("line-home", YELLOW, line(.5, (-13, 83), (5, 83))), laid("line-east", YELLOW, line(.5, (6, 63), (17, 63))),
-    laid("line-west", YELLOW, line(.5, (-4, 38), (-17, 46), (-18, 70), (-8, 83))),
-    laid("brink", HAZARD, {"type": "polygon", "vertices": [[-17, 51], [5, 53], [5, 70], [-15, 71]]}, {**AIR, "within": 1.5}),
-    laid("hangar-floor", {"kind": "checker", "size": 2, "even": solid(43, 8), "odd": solid(98)}, {"type": "rectangle", "min_x": HANGAR[0] - 11, "max_x": HANGAR[0] + 11, "min_z": HANGAR[1] - 9, "max_z": HANGAR[1] + 10}),
-    laid("gas-floor", {"kind": "checker", "size": 1, "even": solid(168, 1), "odd": solid(168, 2)}, oval(*GAS, 8)),
-    laid("hall-floor", {"kind": "checker", "size": 1, "even": WHITE, "odd": solid(168, 1)}, {"type": "rectangle", "min_x": SPAWN[0] - 5, "max_x": SPAWN[0] + 9, "min_z": SPAWN[1] - 7, "max_z": SPAWN[1] + 8}),
+    laid("clover", kerbed(solid(3, 1)), {"type": "rectangle", "min_x": -45, "max_x": 85, "min_z": 3, "max_z": 142}, SOME(9, .14)),
+    laid("bank", kerbed(GRASS), line(7, *BANK), {"kind": "blocks", "of": "field"}),
+    way("road-main", 3, (13, 14), (10, 28), (8, 42), (9, 57), (6, 74), (3, 90), (-1, 104), (3, 116), (12, 123), (31, 124)),
+    way("road-home", 2.6, (-17, 22), (-15, 36), (-18, 50), (-17, 64), (-12, 76), (-11, 84), (4, 86), seed=2), way("road-front", 2.4, (-18, 24), (-4, 17), (12, 14), seed=3),
+    way("road-strait", 2.4, (6, 77), (18, 77), (33, 76), seed=4), way("road-plane", 2, (9, 58), (16, 65), seed=5),
+    yard("berth", *MAST, 9, 2), yard("forecourt", -10, 83, 6.5, 4), yard("bend", 1, 112, 6, 1), yard("dock", 54, 76, 6.5, 3),
+    floor("hangar-floor", SLAB, HANGAR[0] - 11, HANGAR[1] - 9, HANGAR[0] + 11, HANGAR[1] + 10), laid("gas-floor", DEEP, oval(*GAS, 8)), floor("hall-floor", solid(5, 2), SPAWN[0] - 5, SPAWN[1] - 7, SPAWN[0] + 9, SPAWN[1] + 8),
 ]
 
 
@@ -91,13 +105,13 @@ pieces = [
     piece("mast", *MAST), piece("airship", MAST[0], MAST[1] + 41, height={"at": 45}),
     piece("winch-front", -4, 42, "winch"), piece("winch-back", -4, 73, "winch", turn=180),
     piece("scale-one", -20, 71, "scale", height={"at": LEVEL + 1}), piece("scale-two", -12, 93, "scale", height={"at": LEVEL + 1}),
-    piece("plane", 26, 62, "biplane", turn=270), piece("shed", 19, 82), piece("tanker", 12, 71, turn=0), piece("cart", -24, 65), piece("cart-hangar", 13, 111, "cart", turn=90),
-    piece("windsock", 22, 28), piece("light-one", 14, 24, "searchlight"), piece("light-two", -20, 32, "searchlight"),
-    *[piece(f"bags-{n}", x, z, kind, turn=turn) for n, (x, z, kind, turn) in enumerate(((-14, 45, "bags", 0), (10, 45, "bags-long", 0), (-22, 54, "bags", 90), (12, 52, "bags", 90), (2, 96, "bags", 0), (-10, 108, "bags", 0), (8, 118, "bags", 90), (14, 124, "bags", 90)))],
-    *[piece(f"drums-{n}", x, z, "drums") for n, (x, z) in enumerate(((27, 78), (8, 90)))],
-    *[piece(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((13, 50), (-21, 47), (9, 100), (-12, 100)))],
-    *[piece(f"poplar-{n}", x, z, "poplar" if n % 2 else "poplar-low", turn=(n * 3 + n // 4) % 4 * 90) for n, (x, z) in enumerate(((-31, 50), (-28, 45), (-25, 40), (-12, 114), (-4, 119), (4, 124), (17, 42), (20, 34)))],
-    *[piece(f"cloud-{n}", x, z, f"cloud-{n % 3}", turn=turn, height={"at": y}) for n, (x, z, y, turn) in enumerate(((-74, 62, 6, 0), (-58, 118, 14, 90), (92, 34, 4, 0), (92, 128, 10, 90), (20, 162, 7, 0)))],
+    piece("plane", 24, 67, "biplane", turn=270), piece("shed", 22, 85), piece("tanker", 3, 71), piece("cart", -24, 65), piece("cart-hangar", 5, 107, "cart", turn=90),
+    piece("windsock", 20, 16), piece("light-one", 5, 16, "searchlight"), piece("light-two", -21, 32, "searchlight"),
+    *[piece(f"bags-{n}", x, z, kind, turn=turn) for n, (x, z, kind, turn) in enumerate(((-11, 45, "bags", 0), (12, 44, "bags", 0), (-23, 54, "bags", 90), (4, 50, "bags", 90), (7, 95, "bags", 0), (-9, 106, "bags", 0), (6, 121, "bags", 90)))],
+    *[piece(f"drums-{n}", x, z, "drums") for n, (x, z) in enumerate(((30, 82), (11, 131), (-5, 100)))],
+    *[piece(f"lamp-{n}", x, z, "lamp") for n, (x, z) in enumerate(((14, 50), (-22, 45), (8, 100), (-11, 100), (13, 29), (54, 64), (54, 88)))],
+    *[piece(f"poplar-{n}", x, z, "poplar" if n % 2 else "poplar-low", turn=(n * 3 + n // 4) % 4 * 90) for n, (x, z) in enumerate(((-31, 50), (-28, 45), (-25, 40), (-12, 114), (-5, 120), (2, 124), (15, 41), (17, 34)))],
+    *[piece(f"cloud-{n}", x, z, f"cloud-{n % 3}", turn=turn, height={"at": y}) for n, (x, z, y, turn) in enumerate(((-74, 62, 6, 0), (-58, 118, 14, 90), (96, 34, 4, 0), (96, 124, 10, 90), (20, 162, 7, 0)))],
     {"id": "stand-plane", "kind": "object", "recipe": "watch-plane", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "buoy", "for": "goal marker", "paint": "colour"},
     {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "colour"}]
 styles = made.ALL
@@ -132,11 +146,11 @@ intent = {
     "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
     "spawns": [{"id": "spawn-red", "team": "red", "x": sx, "z": sz, "turn": 270, "protection": [box(sx - 6, sz - 8, sx + 10, sz + 9)], "house": {"wings": [{"corners": [[sx - 5, sz - 7], [sx + 8, sz + 7]]}], "style": None}, "doors": [{"edge": "east"}]}],
-    "wools": [room("orange", (hx - 13, hz - 10, hx + 12, hz + 11), [[hx - 11, hz - 9], [hx + 10, hz + 9]], "west", (-20, 71), (hx + 1, hz), [[19, 6], [19, 12]]),
-              room("cyan", (gx - 11, gz - 10, gx + 11, gz + 11), [[gx - 9, gz - 8], [gx + 8, gz + 8]], "west", (-12, 93), (gx + 1, gz), [[15, 5], [15, 11]])],
-    "walls": [{"points": [[WALL, 109], [WALL, 132]]}],
-    "chests": [{"x": WALL - 2, "z": z, "turn": 270} for z in (113, 128)],
-    "build": {"maxHeight": CEILING, "areas": [box(-28, -32, 28, 32), {"points": [[26, 62], [38, 62], [38, 75], [55, 75], [55, 93], [26, 93]]}]},
+    "wools": [room("orange", (hx - 14, hz - 9, hx + 11, hz + 10), [[hx - 11, hz - 9], [hx + 10, hz + 9]], "west", (-20, 71), (hx + 1, hz), [[19, 6], [19, 12]]),
+              room("cyan", (gx - 11, gz - 9, gx + 10, gz + 10), [[gx - 9, gz - 8], [gx + 8, gz + 8]], "west", (-12, 93), (gx + 1, gz), [[15, 5], [15, 11]])],
+    "walls": [{"points": [[WALL, 115], [WALL, 134]]}],
+    "chests": [{"x": WALL - 2, "z": z, "turn": 270} for z in (118, 130)],
+    "build": {"maxHeight": CEILING, "areas": [{"points": corners(MIDDLE)}, {"points": corners(STRAIT)}]},
     "observer": {"x": 74, "z": 0, "height": {"at": 34}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": 69, "z": -3, "turn": 90}, {"x": 69, "z": 3, "turn": 90}]},
     "gamemodes": ["ctw"], "meta": {"name": "Ballast"},
 }
