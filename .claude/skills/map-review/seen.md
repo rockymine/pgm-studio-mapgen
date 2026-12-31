@@ -28,7 +28,7 @@
 - Buildings without a relation to each other.
 - A large figure on one team's side of the middle line.
 - An object that ends beside the land, over the void.
-- A lamp or a crate that touches another piece.
+- A lamp or a crate that touches another piece. No rule asks this, but the collision queries on `measure.md` of `map-faults` find it.
 - Chests away from their wall.
 - Blocks that are valid and look wrong, such as tiles in natural rock or a checker on a side face.
 
