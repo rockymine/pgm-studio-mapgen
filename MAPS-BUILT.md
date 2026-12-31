@@ -1431,6 +1431,23 @@ Its review is `review/opus56-candyfloss.md`, its report `reports/opus56-dog-ear-
 |---|---|---|---|
 | `opus56-candyfloss` | ctw | Opus 5.6 | two teams, half turned, on two halves of a fair whose ground is a layer cake: one wool in the big top, one in a haunted house, a showman's wagon as spawn, a roller coaster round a hole, a roundabout, a helter-skelter and stalls. The big wheel stands on an island in the middle. |
 
+## Ballast
+
+Its review is `review/opus56-ballast.md`, its report `reports/opus56-ballast.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-ballast` | ctw | Opus 5.6 | two teams, half turned, on two harbours for airships over a layout drawn by hand: one wool in a hangar at the end of an arm, one in a gasholder on a small island, a passengers' terminal as spawn, an airship at its mast over a hole in the field. The monuments are ballast scales. |
+
+## Two whole maps by one Opus
+
+One run, two places planned as one sentence each. The report is `reports/opus56-two-maps.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-crumbs` | koth | Opus 5.6 | two teams of ants, half turned, 144 by 156. A picnic at the size of ants: the centre lies inside a cut cake, the side points on plates between sandwiches, golden apples in the baskets. No building. |
+| `opus56-weather` | dtm | Opus 5.6 | "Above the Weather", two teams, half turned, 104 by 184. Two observatories on volcanic cones over clouds; the goals are the mirror on its rails before the great dome and the receiver over the radio dish. The ruin of the first observatory stands on the island between them. |
+
 ## Not yet written up
 
 A map lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
@@ -1450,11 +1467,3 @@ describe maps that were never quite like that.
 `opus5-sallowmere` `opus5-sallyport` `opus5-scarp-mask` `opus5-scarrow-delph` `opus5-skelwith`
 `opus5-slakemoss` `opus5-sparholt` `opus5-stavelbridge` `opus5-thornwaite` `opus5-thrushgate`
 `opus5-thwaite-ghyll` `opus5-whitegape` `opus5-widdop`
-
-## Ballast
-
-Its review is `review/opus56-ballast.md`, its report `reports/opus56-ballast.md`.
-
-| Map | Mode | Model | What it is |
-|---|---|---|---|
-| `opus56-ballast` | ctw | Opus 5.6 | two teams, half turned, on two harbours for airships over a layout drawn by hand: one wool in a hangar at the end of an arm, one in a gasholder on a small island, a passengers' terminal as spawn, an airship at its mast over a hole in the field. The monuments are ballast scales. |

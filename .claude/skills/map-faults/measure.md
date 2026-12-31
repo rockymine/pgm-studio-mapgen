@@ -12,13 +12,13 @@
 | What took blocks from this house? | `piece=house:kiosk&measure=extent, count, count, lost&against=shape,modifier,fix,carve,room,ground` |
 | Which pieces stand close to another? | `piece=object,house,tree,boulder,chest&measure=distance, flat line, least&against=object,house,tree,boulder,chest&within=2` |
 
-**Ask whether two pieces really touch** with `GET /map/{slug}/record?piece=<one>&did=stands&masks=[{"kind":"blocks","of":"<other>","side":"around"}]&format=text`. It names the touching blocks, and an answer without a step means they do not touch. `of` takes one id.
+**Ask whether two pieces really touch** with `GET /map/{slug}/record?piece=<one>&did=stands&masks=[{"kind":"blocks","of":"<other>","side":"around"}]&format=text`. It names the touching blocks, and an answer without a step means they do not touch. `of` takes one id, of a shape, a fluid, a house or an object, and refuses a path, a spawn and the observer.
 
 **Find collisions with `GET /map/{slug}/criteria?format=text&piece=object,house,boulder`.** `object stands whole` and `piece stands whole` name what holds lost blocks.
 
 **The distance differs by direction, and the smaller number is right.** A piece counts another only up to its own top, so a boulder under a high crown answers 3 and the tree answers 0 for the same pair. Read a pair from both sides, or ask the taller piece.
 
-Distance is measured from above to the nearest neighbour only; 0 or 1 means touching or over. A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewest blocks walk` and `extent, across, ratio, neck` take `own` or `enemy`.
+Distance is measured from above to the nearest neighbour only; 0 shares a column and 1 stands beside it, and the heights may differ. A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewest blocks walk` and `extent, across, ratio, neck` take `own` or `enemy`.
 
 ## Surroundings
 

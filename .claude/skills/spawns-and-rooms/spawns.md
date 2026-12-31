@@ -8,6 +8,8 @@
 
 **A map states its own kits in `kits`**, in the intent or the refinement. The kit with the id `spawn-kit` takes the place of the studio's, and a zone's `kit` or a shop's `action` names any other. A kit states `items`, the four armour slots, `effects`, `maxHealth` and `gameMode`, and `teamColor` dyes leather.
 
+**A `spawn-kit` of your own states every item.** `GET /examples?name=studio-spawn-kit` answers the studio's, so copy it and change what differs. Items take their Minecraft 1.8 names, such as wood pickaxe.
+
 **The refinement can copy a library kit**: `{"library": "rage", "id": "spawn-kit"}` takes the row's kit, with the fields beside the name laid over it, and `GET /kits` lists the rows. The map's report says for each monument and core how long one block takes with the spawn kit.
 
 ```text

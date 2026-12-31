@@ -25,6 +25,8 @@ Example: a way to a mill with two bends.
 
 **End a road at a goal, a house, a cave mouth, another road or a build zone.** A road that ends at another edge of the void leads nowhere. At least half the width of the road touches the place, and a corner is not enough. At a junction every road ends on one point.
 
+**A pond is no road end.** Run the path past the water to another place, or end it at an object on the bank, such as a jetty, whose blocks are its `door` part. A path that stops on that part may decline the object; a placement line `piece back from road` `for` its id keeps it.
+
 **Run the line onto the place.** A road repaints ground and roads only, so it paves up to a pad, a floor, a house or an object and leaves it whole. A road to a room without a building ends at the edge of its protection.
 
 **End a road at an object by reaching the blocks of its `door` part.** The part stands on the ground, since a recipe replaces no ground. A path also stays 3 blocks from the lowest course of an object (`piece back from road`): let the `door` part reach that far, or paint the last blocks with a rule without `label`.

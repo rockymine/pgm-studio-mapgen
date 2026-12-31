@@ -144,6 +144,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/abbeymoor_minimal_rules` | `exp-abbeymoor-min` | `specs/exp-abbeymoor-min` |
 | `dtcm/abbeymoor_pgmvox` | `freeform/lib/boards/exp-abbeymoor-pgmvox` | `freeform/lib/boards/exp-abbeymoor-pgmvox` |
 | `dtcm/abbeymoor_studio` | `exp-abbeymoor-studio` | `specs/exp-abbeymoor-studio` |
+| `dtcm/above_the_weather` | `opus56-weather` | `specs/opus56-weather` |
 | `dtcm/alabaster_rake` | `opus5-alabaster-rake` | `specs/archive/opus5-alabaster-rake` |
 | `dtcm/alderfen_holm` | `opus5-alderfen` | `specs/opus5-alderfen` |
 | `dtcm/ambertor` | `opus5c-ambertor` | `specs/opus5c-ambertor` |
@@ -317,6 +318,7 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `koth/casemate` | `opus5-casemate` | `specs/archive/opus5-casemate` |
 | `koth/cider_tor` | `sonnet56-cider-tor` | `specs/sonnet56-cider-tor` |
 | `koth/clampfire` | `opus56-clampfire` | `specs/opus56-clampfire` |
+| `koth/crumbs` | `opus56-crumbs` | `specs/opus56-crumbs` |
 | `koth/culvergate` | `opus5c-culvergate` | `specs/opus5c-culvergate` |
 | `koth/grand_orrery` | `opus56-grand-orrery` | `specs/opus56-grand-orrery` |
 | `koth/islets` | `freeform/lib/examples/islets` | `freeform/lib/examples/islets` |
