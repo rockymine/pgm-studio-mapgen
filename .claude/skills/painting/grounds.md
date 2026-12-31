@@ -1,16 +1,10 @@
 # Block sets
 
-Each named set is one of several answers. Find the map's own by the same principle, and look at it.
+## Definition
 
-## What a ground is
+**A ground is one tone carried by several textures**, such as stone, andesite and cobblestone. Each set below is one of several answers: find the map's own by the same principle and look at it.
 
-- **One tone carried by several textures**: stone, andesite, cobblestone. Close colours merge into one ground.
-- **Three or four blocks, not two.** Two read as two materials colliding. A path is a third each of three, a built
-  floor a quarter each of four, dirt with coarse dirt half and half.
-- **Keep blocks of one field close in colour.** Mixed tones, more than about 60 RGB apart, make mottle.
-- **A family listed by the studio is a colour bucket**, the start of a list.
-
-## Sets that have passed
+## Fields
 
 | ground | the set | not |
 |---|---|---|
@@ -22,20 +16,22 @@ Each named set is one of several answers. Find the map's own by the same princip
 | snowfield | snow, or snow with packed ice | white clay; stone on the flat |
 | ash field | grey and black clay, with room for an inset of dirt or grass | |
 
-- **Stained clay is ground only inside a set of its own tone.** Wool and glass are stated colours, never terrain.
-- **Red stained clay is for abstract maps.** Nothing in nature is that red.
-- **Sandstone in sand is small patches**, never large splotches.
-- **Snow with quartz is a surface only**, never a wall.
-- **Mossy cobblestone and cracked or mossy stone bricks are not ground.** Their cracks read as damage.
+## Usage
 
-## Under the surface
+**Take three or four blocks of close colours.** Two are seen as two materials, and colours more than about 60 RGB apart make mottle. A family that the studio lists is a colour bucket, the start of a list.
 
-- **Layer soil and rock the way nature does**: turf, two courses of dirt and coarse dirt, then stone with andesite
-  and cobblestone. Never one material all the way down.
-- **Rock faces may carry insets and cracks.** A face of dirt only or cobblestone only does not read as ground.
+**Share the blocks of a field.** A path is a third each of three, a built floor a quarter each of four, dirt with coarse dirt half and half.
 
-## Built floors and paths
+**Keep stained clay inside a set of its own tone**, and red stained clay for abstract maps. Wool and glass are stated colours, not terrain.
 
-- A built floor is four blocks of one tone in a `cell` of about three, such as stone bricks, polished andesite,
-  andesite and stone. Stone bricks alone are dead.
-- A warm path is granite and polished granite with brick in strips. See `paths`.
+**Put sandstone in sand as small patches.** Snow with quartz is a surface only, never a wall.
+
+**Keep damaged stone out of ground.** Mossy cobblestone and cracked or mossy stone bricks show cracks that read as damage.
+
+**Layer soil and rock under a surface**: turf, two courses of dirt and coarse dirt, then stone with andesite and cobblestone. A rock face may carry insets and cracks, but a face of dirt or cobblestone only is not seen as ground.
+
+**Lay a built floor in four blocks of one tone** in a `cell` of about 3, such as stone bricks, polished andesite, andesite and stone. Stone bricks alone look flat. A warm path is granite and polished granite with brick in strips (`paths`).
+
+## Check and adjust
+
+`POST /terrain/material-preview` draws a set, and `GET /map/{slug}/render/eye?look=x,z` shows it beside its neighbours.
