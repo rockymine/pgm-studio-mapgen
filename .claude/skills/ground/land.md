@@ -8,9 +8,11 @@ A shape adds or cuts ground inside an outline. A modifier changes its height or 
 
 **A shape states `add` or `subtract`, `floor` and `height`, and a `theme`.** `height` is the thickness over `floor`, so the top block is at `floor + height - 1`. Outlines and modifiers are described in `building-blocks`.
 
-**The taller add wins a column**, whatever the order. A cut needs `subtract` or an override add, and a wall across a ramp is drawn in halves.
+**The taller add wins a column**, whatever the order, except a mesh over another shape. A cut needs `subtract` or an override add, and a wall across a ramp is drawn in halves.
 
 **`points` on a `polygon` lays it as a mesh** through `[x, z, height]` points, the height a thickness over `floor`. Such a shape states no `height_mode`. One mesh can be the whole ground, cliffs included, and two meshes side by side meet.
+
+**A mesh over other ground needs `floor` at its top block**, such as 9, and else stays unseen without a finding. A mesh as the whole ground keeps `floor` 0.
 
 **State mesh points past the outline too**, about 3 blocks out all the way round, at the height that the coast should have. With none, the ground falls to one block at the edge, and water runs off it. A low point out there makes a shore that falls on purpose.
 

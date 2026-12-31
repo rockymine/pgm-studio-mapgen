@@ -17,4 +17,8 @@ The smallest source that stores:
    "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}]}}
 ```
 
+**Read a stored map with `GET /map/{slug}/sketch`, `/intent` and `/refinement`**, and do not send the answers back as a source. `/sketch` is the layout with the symmetry and the rooms of the intent drawn in, and may hold `paint` and `roomStyles`. `/refinement` answers 404 where no source was applied.
+
+**A spec folder `<slug>/` holds `<slug>.layout.json`, `<slug>.intent.json` and `<slug>.refinement.json`**, which its `build-spec.py` writes.
+
 Team colours are `red`, `blue`, `green`, `yellow`, `aqua`, `gold`, `light purple`, `dark purple`, `dark aqua`, `dark green`, `dark red`, `dark blue`, `gray`, `dark gray`, `white` and `black`. A wool colour is a dye, so a team with a two-word colour needs `color` stated on its wools.

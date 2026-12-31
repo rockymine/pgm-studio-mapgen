@@ -32,6 +32,6 @@ description: Paint paths and roads between places, and keep them walkable, wande
 
 **Measure the ways again after each group of buildings**, with `GET /map/{slug}/walk?from=x,z&to=x,z`. `GET /map/{slug}/path?id=` walks a path along its line.
 
-A bend moves the ground that the path keeps clear, so read pre-flight again after it. A path drawn as a polygon has no line, and the checks along a line are silent for it. A later rule paints over a path: write the paths last in the list.
+A bend moves the ground that the path keeps clear, so read pre-flight again after it. A path drawn as a polygon has no line, and the checks along a line are silent for it. A later rule paints over a path: write paths after the ground and shore rules, and above the first rule that names a piece, or the studio refuses the map.
 
 To list the rules for paths, call `GET /rules?for=path&format=text`.

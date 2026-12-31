@@ -18,6 +18,10 @@ State `observer.signHolders`, a list of `{x, z, height, turn}`, to build the obs
 
 **Count a holder's `turn` and the observer's `turn` from different sides.** A player who looks north has an observer `turn` of 180, and the signs ahead face south, a holder `turn` of 180. A player who looks south has an observer `turn` of 0 and a holder `turn` of 0. Look from the pad: both signs must be in the picture. Behind a pad at 0, 0 the default holder is `{"x": 0, "z": -2, "turn": 180}`.
 
+**Stand two holders about 6 blocks ahead of the pad and 2 to each side**, as a starting value, then look from the pad. Nearer holders are cut off at the edge of the picture.
+
+**A stand over ground draws `observer floor level`.** Look from the pad first, since a lifted rule hides a pad one course too high. Then lift it with `{"id": "observer floor level", "for": ["observer"]}` in `dressing.placement`; the id of the floor's own piece does nothing.
+
 **Put the observer on the middle line between the teams**, over the middle of the map or beside it, never behind one team's spawn. A large figure that carries the stand stands on that line too.
 
 **Build the floor yourself**: an object of blocks at a height of `{"at": 28}`, its `y` 0 the floor's course, or an island on a layer. State `mirrors: false` on the placement or the shape group, so that it stands once. Draw the floor whole, since the pad takes the place of the four blocks it lies on.
