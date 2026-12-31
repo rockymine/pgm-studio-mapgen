@@ -7,6 +7,11 @@ WHITE, BLACK, BRICK, DARK, PRISM, LAMP = (159, 0), (159, 15), (168, 1), (168, 2)
 WEED, KELP, SPONGE, QUARTZ, IRON = (18, 7), (18, 5), (19, 0), (155, 0), (42, 0)
 OAK, SPRUCE, PLANK, OLD, FENCE, CHEST = (17, 0), (17, 1), (5, 1), (5, 5), (188, 0), (54, 3)
 SAND, SMOOTH = (12, 0), (24, 2)
+PANE = lambda colour: (160, colour)
+WOOL, QUARTZ_SLAB, QUARTZ_SLAB_UP, BEACON = (35, 0), (44, 7), (44, 15), (138, 0)
+STAIR, DARK_STAIR, PLANK_SLAB, OLD_SLAB = 134, 164, (126, 1), (126, 5)
+EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
+PANE_OF = {PINK: 6, MAGENTA: 2, ORANGE: 1, YELLOW: 4, RED: 14, PURPLE: 10, CYAN: 9, BLUE: 3, LIME: 5, WHITE: 0}
 
 
 class Recipe(dict):
@@ -57,7 +62,8 @@ def staghorn(main, tip, seed, arms=5, high=6):
                 side = draw.choice(((1, 0), (-1, 0), (0, 1), (0, -1)))
                 tips[x + side[0], y, z + side[1]] = tip
         tips[x, y, z] = tip
-    return recipe("object", stalk=stalk, tips=tips)
+    polyps = {(x, y + 1, z): PANE(PANE_OF[tip]) for x, y, z in tips if (x, y + 1, z) not in stalk | tips}
+    return recipe("object", polyps=polyps, stalk=stalk, tips=tips)
 
 
 def brain(main, groove, reach):
@@ -65,7 +71,7 @@ def brain(main, groove, reach):
     out = {}
     span = math.ceil(reach)
     for x in range(-span, span + 1):
-        for y in range(-1, span + 1):
+        for y in range(0, span + 1):
             for z in range(-span, span + 1):
                 if math.sqrt(x * x + (y * 1.25) ** 2 + z * z) <= reach:
                     wave = math.sin(x * 1.5 + 1.4 * math.sin(z * .9 + y)) + math.cos(z * 1.4 + 1.2 * math.sin(x * .8 - y))
@@ -86,7 +92,8 @@ def table(main, under, reach, high):
                     plate[a + x, b, c + z] = main
                     if far < wide * .5:
                         stalk[a + x, b - 1, c + z] = under
-    return recipe("object", stalk=stalk, plate=plate)
+    fringe = {(x, y - 1, z): PANE(PANE_OF[under]) for x, y, z in plate if (x + z) % 2 == 0 and (x, y - 1, z) not in stalk and not all((x + a, y, z + b) in plate for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    return recipe("object", fringe=fringe, stalk=stalk, plate=plate)
 
 
 def tubes(main, mouth, seed, count=5):
@@ -108,7 +115,7 @@ def fan(main, vein, reach):
         for y in range(0, reach * 2):
             far, turn = math.hypot(x, y), math.atan2(y, x)
             if 0 < far <= reach * 1.6 * (.75 + .25 * math.sin(turn)) and turn > .35 and turn < math.pi - .35:
-                out[x, y + 1, 0] = vein if abs(math.sin(turn * 5)) < .3 else main
+                out[x, y + 1, 0] = vein if abs(math.sin(turn * 5)) < .3 else PANE(PANE_OF[main])
     for x in range(-reach, reach + 1):
         for y in range(4, reach * 2):
             if (x * 2 + y * 3) % 7 == 0 and (x, y, 0) in out and (x, y + 1, 0) in out and (x + 1, y, 0) in out and (x - 1, y, 0) in out:
@@ -116,11 +123,11 @@ def fan(main, vein, reach):
     return recipe("object", fan=out)
 
 
-def weed(seed, stems, low, high):
-    """Weed: stems of leaves that sway, with a blade at the side here and there."""
-    draw, out = random.Random(seed), {}
+def weed(seed, stems, low, high, reach=3):
+    """Weed: stems of leaves that sway, with a blade at the side here and there, and blades of glass round their feet."""
+    draw, out, blades = random.Random(seed), {}, {}
     for n in range(stems):
-        x, z = (0, 0) if n == 0 else (draw.randint(-3, 3), draw.randint(-3, 3))
+        x, z = (0, 0) if n == 0 else (draw.randint(-reach, reach), draw.randint(-reach, reach))
         tall, turn, block = draw.randint(low, high), draw.random() * 6, WEED if n % 3 else KELP
         px = x
         for y in range(tall):
@@ -130,7 +137,38 @@ def weed(seed, stems, low, high):
             if y > 1 and y % 3 == n % 3:
                 out[at, y, z + (1 if y % 2 else -1)] = block
             px = at
-    return recipe("object", weed=out)
+    for n in range(stems):
+        x, z = draw.randint(-reach, reach), draw.randint(-reach, reach)
+        blades |= {(x, y, z): PANE(13) for y in range(draw.randint(1, 3))}
+    return recipe("object", blades=blades, weed=out)
+
+
+def grass(seed, count=6, reach=2):
+    """Sea grass: single blades of green glass, one to four high, that never touch, and a low tuft of leaves in their middle."""
+    draw, out = random.Random(seed), {(0, 0, 0): WEED if seed % 2 else KELP}
+    spots = [(x, z) for x in range(-reach, reach + 1) for z in range(-reach, reach + 1) if (x + z) % 2 == 0 and (x or z)]
+    for n, (x, z) in enumerate(draw.sample(spots, count)):
+        out |= {(x, y, z): PANE(13 if n % 4 else 5) for y in range(draw.randint(1, 4))}
+    return recipe("object", grass=out)
+
+
+def anemone(foot, arms, seed):
+    """An anemone: a round foot with arms of glass."""
+    draw = random.Random(seed)
+    base = {(x, 0, z): foot for x in range(-1, 2) for z in range(-1, 2) if abs(x) + abs(z) < 2}
+    return recipe("object", foot=base, arms={(x, y, z): PANE(PANE_OF[arms]) for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1)) for y in range(1, 1 + draw.randint(1, 2))})
+
+
+def found(head, turn):
+    """One small creature on the sand: a head from the database."""
+    made = recipe("object", body={(0, 0, 0): (144, 1)})
+    made["parts"][0]["contents"] = [{"at": [0, 0, 0], "head": head, "turn": turn}]
+    return made
+
+
+STARFISH, VIOLET_STARFISH = "3636ffc6c34e9a35ed7597d5ca484e0509b485fbb5d190980733b8996dbe8323", "4e9bd8c46d68a51d62fd245ea1d8758b9ff05456b1dda05afd05fe6e1a070e02"      # 39678 and 39677 on headdb.net
+CRAB, URCHIN, CONCH = ("8d2ab5df4fd5a9be293d49c6da94cbd42139d2b587aeb911d19a0c8f0d9c6c8f", "82cd914a30e64e30280330f885a85dc79834ef07ecdc8d3acc4789a8bd090a7a",      # 103268, 39681
+                       "9e9dc31a56c575b32f61f5b898871f7a05ac7609adb3ffd1a37cb877e5acc2")                                                                            # 11432
 
 
 def sponge():
@@ -159,98 +197,165 @@ def clam():
 
 
 def anchor():
-    """An anchor stuck in the sand by one fluke, with a run of chain."""
-    out = {}
-    for y in range(12):
-        out[0, y, 0] = IRON
-    for x in range(-3, 4):
-        out[x, 9, 0] = IRON
+    """An anchor stuck in the sand by one fluke, of dark metal gone to rust, with a run of chain. Players cannot take iron from it."""
+    metal, chain = {}, {}
+    metal |= {(0, y, 0): PLATE for y in range(12)} | {(x, 9, 0): RUST if abs(x) == 3 else PLATE for x in range(-3, 4)}
     for x in range(-5, 6):
         y = round((x / 5) ** 2 * 3.4)
         for b in range(y, y + (1 if abs(x) < 3 else 2)):
-            out[x, b, 0] = IRON
-    for x in (-5, 5):
-        out[x, 5, 0], out[x // 5 * 4, 5, 0], out[x // 5 * 6, 4, 0] = IRON, IRON, IRON
-        out[x // 5 * 6, 3, 0] = IRON
-    for x, y in ((-1, 12), (1, 12), (-1, 13), (1, 13), (0, 14), (-1, 14), (1, 14), (0, 11)):
-        out[x, y, 0] = IRON
-    del out[0, 11, 0]
-    out[-1, 11, 0], out[1, 11, 0], out[0, 10, 0], out[0, 11, 0] = IRON, IRON, IRON, IRON
-    return recipe("object", anchor=out, growth={(1, 5, 0): (18, 7), (1, 4, 0): (18, 7), (-1, 7, 0): ORANGE, (0, 6, 1): PINK, (0, 5, 1): PINK})
+            metal[x, b, 0] = RUST if (x + b) % 4 == 0 else PLATE
+    for s in (-1, 1):
+        metal |= {(s * 5, 5, 0): PLATE, (s * 4, 5, 0): (109, (EAST if s > 0 else WEST)), (s * 6, 4, 0): PLATE, (s * 6, 3, 0): (109, (WEST if s > 0 else EAST) + 4), (s * 6, 5, 0): WALL}
+    metal |= {(x, y, 0): PLATE for x, y in ((-1, 12), (1, 12), (-1, 13), (1, 13), (0, 14))} | {(-1, 14, 0): (109, EAST), (1, 14, 0): (109, WEST), (-1, 11, 0): (109, EAST + 4), (1, 11, 0): (109, WEST + 4)}
+    for n, (x, y, z) in enumerate(((0, 13, 1), (0, 12, 1), (0, 11, 1), (0, 10, 1), (0, 9, 1), (0, 8, 1), (0, 7, 1), (0, 6, 1))):
+        chain[x, y, z] = BARS
+    return recipe("object", chain=chain, anchor=metal, growth={(1, 5, 0): WEED, (1, 4, 0): WEED, (-1, 7, 0): ORANGE, (-1, 8, 0): PANE(1)})
+
+
+PLATE, RUST, WALL, BARS = (159, 9), (159, 12), (139, 0), (101, 0)
 
 
 def wreck():
-    """A small ship broken in two, lying a little on its side, with a way through the break. It runs along z."""
-    hull, ribs, deck, mast, growth = {}, {}, {}, {}, {}
+    """A ship that broke in two and settled upright on the sand, its bow toward -z. It runs along z, with a way through the break.
+
+    The hull rounds under by stairs turned head down, the rail is a fence, and the deck is laid in slabs with holes in it."""
+    hull, wale, ribs, deck, rail, mast, sail, cabin, growth = {}, {}, {}, {}, {}, {}, {}, {}, {}
     draw = random.Random(4)
-    for z in range(-14, 15):
-        if -3 <= z <= 1:
+
+    def half(z):
+        """How far the side stands from the middle at the height of the deck."""
+        return 5 if -6 <= z <= 10 else 4 if z > 10 else max(0, round(5 * math.sqrt(max(0, 1 - ((-6 - z) / 9.2) ** 2))))
+
+    TALL = 5                                                                                # the course of the deck
+    under = (3, 1, 0, 0, 0, 0)                                                              # how much narrower each course is than the deck
+    for z in range(-15, 16):
+        if -3 <= z <= 2:                                                                    # the break: a few ribs stand in it
             continue
-        aft = z > 0
-        t = (z + 14) / 28
-        wide = 4.6 * min(1, math.sin(min(1, t * 2.1) * math.pi / 2) + .12) if not aft else 4.6 - 1.2 * max(0, (z - 8) / 6)
-        tall = 6 + round(2.6 * (t - .42) ** 2 * 4) + (2 if z > 9 else 0)
-        ragged = 0 if abs(z + 1) > 4 else draw.randint(0, 3)
-        for y in range(tall - ragged):
-            side = max(0, round(wide * min(1, .35 + math.sqrt(y / 5) * .75)))
-            lean = round((y - 3) * .22)
-            below = max(0, round(wide * min(1, .35 + math.sqrt(max(0, y - 1) / 5) * .75)))
-            for s in (-1, 1):
-                for a in range(min(side, below), side + 1):
-                    if draw.random() < .06 and 1 < y < tall - 2:
-                        continue
-                    hull[s * a + lean, y, z] = SPRUCE_Z if y == tall - 1 - ragged else PLANK if (z + y) % 5 else OLD
-                if z % 4 == 0 and y < tall - ragged - 1 and side > 1:
-                    ribs[s * (side - 1) + lean, y, z] = OAK
+        wide, near = half(z), min(abs(z + 3.5), abs(z - 2.5))
+        top = TALL + (1 if z < -10 else 0) - (draw.randint(1, 3) if near < 1 else draw.randint(0, 1) if near < 2 else 0)
+        for y in range(top + 1):
+            side = max(0, wide - under[min(y, 5)])
+            wider = max(0, wide - under[min(y + 1, 5)])
             if y == 0:
-                for a in range(-side, side + 1):
-                    hull[a + lean, 0, z] = PLANK
-            if y == 4 and (aft and z > 4 or z < -7) and draw.random() < .85:
-                for a in range(-side + 1, side):
-                    if draw.random() < .88:
-                        deck[a + lean, y, z] = OLD if a % 3 else PLANK
-    for z in (-14, 14):
-        for y in range(0, 9 if z > 0 else 8):
-            wide = 0 if z < 0 else 3
-            for a in range(-wide, wide + 1):
-                hull.setdefault((a + round((y - 3) * .22), y, z), PLANK if y % 3 else OLD)
-    for n in range(13):
-        mast[-n // 2 - 3, 4 + n // 3, 6 + (n > 6)] = (17, 5) if n else OAK
-    mast = {}
-    for y in range(0, 14):
-        mast[round((y - 3) * .22), y, -9] = OAK
-    for a in range(-4, 5):
-        mast[2 + a, 11, -9] = (17, 4)
-    for a, y, z, block in ((5, 5, 7, ORANGE), (5, 4, 7, ORANGE), (-4, 5, 10, PINK), (5, 3, -8, YELLOW), (-3, 6, 9, PINK), (3, 11, -8, WEED), (3, 10, -8, WEED), (-1, 10, -9, WEED), (-1, 9, -9, WEED)):
-        if any((a + i, y + j, z + k) in hull or (a + i, y + j, z + k) in mast or (a + i, y + j, z + k) in growth for i, j, k in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))):
-            growth[a, y, z] = block
-    return recipe("object", deck=deck, ribs=ribs, hull=hull, mast=mast, growth=growth)
+                hull |= {(x, 0, z): OLD if x == 0 else PLANK for x in range(-side, side + 1)}
+            for s in (-1, 1):
+                hull[s * side, y, z] = OLD if y in (3,) else PLANK
+                if wider > side:
+                    for x in range(side + 1, wider + 1):
+                        wale[s * x, y, z] = (STAIR, (WEST if s > 0 else EAST) + 4)
+                if half(z) > half(z - 1) and z < -5:                                        # the bow closes from step to step
+                    for x in range(max(0, half(z - 1) - under[min(y, 5)]), side):
+                        hull[s * x, y, z] = OLD if y == 3 else PLANK
+            if z % 4 == 0 and 0 < y < top and side > 1:
+                ribs[side - 1, y, z] = ribs[1 - side, y, z] = OAK
+        if top < TALL:
+            continue
+        for s in (-1, 1):
+            wale[s * wide, top + 1, z] = OLD_SLAB if wide else OLD
+            if wide > 1 and draw.random() < .85:
+                rail[s * wide, top + 1, z] = FENCE
+        if not (4 <= z <= 7):                                                               # the hatch over the hold
+            for x in range(-wide + 1, wide):
+                if draw.random() < .93:
+                    deck[x, TALL, z] = (126, 13) if x % 3 else (126, 9)
+    cargo = {(x, y, z): IRON for x in (-1, 0, 1) for y in (1, 2) for z in (4, 5, 6) if not (y == 2 and x == 1 and z != 5)}      # the hold carries iron, and crates beside it
+    cargo |= {(x, y, z): PLANK for x, y, z in ((-2, 1, 8), (-1, 1, 8), (-2, 2, 8), (2, 1, 8))} | {(2, 2, 8): PLANK_SLAB, (-1, 2, 8): PLANK_SLAB}
+    for z in range(9, 16):                                                                  # the cabin on the stern, with panes in its back wall and sides
+        wide = half(z)
+        for y in range(6, 10):
+            for s in (-1, 1):
+                cabin[s * wide, y, z] = LOG if z in (9, 15) else PANE(9) if y in (7, 8) and z in (11, 13) else OLD if y == 6 else PLANK
+            if z == 15:
+                for x in range(-wide + 1, wide):
+                    cabin[x, y, z] = PANE(4) if y in (7, 8) and x % 2 else OLD if y == 6 else PLANK
+            if z == 9:
+                for x in range(-wide + 1, wide):
+                    if not (abs(x) < 2 and y < 9):
+                        cabin[x, y, z] = PLANK
+        for x in range(-wide, wide + 1):
+            if draw.random() < .92:
+                cabin[x, 10, z] = OLD_SLAB if abs(x) == wide or z in (9, 15) else PLANK_SLAB
+        rail |= {(s * wide, 11, z): FENCE for s in (-1, 1) if z % 3 == 0 and (s * wide, 10, z) in cabin}
+    for z in range(3, 16):                                                                  # the stern closes
+        if z == 15:
+            for y in range(TALL + 1):
+                side = max(0, half(z) - under[y])
+                hull |= {(x, y, z): OLD if y == 3 else PLANK for x in range(-side, side + 1)}
+    for x, y, z in ((0, 6, -15), (0, 7, -16), (0, 7, -17), (0, 8, -18), (0, 8, -19)):       # the bowsprit
+        mast[x, y, z] = LYING_Z
+    for y in range(1, 17):                                                                  # the mast with its yard, a nest and what is left of a sail
+        mast[0, y, -8] = OAK if y < 12 else FENCE
+    for x in range(-5, 6):
+        mast[x, 11, -8] = (17, 4) if x else OAK
+    for x in range(-1, 2):
+        for z in range(-9, -6):
+            if (x, z) != (0, -8):
+                mast[x, 14, z] = PLANK_SLAB
+    for x in range(-5, 6):
+        for y in range(10, 10 - (6 if x < -2 else 4 if x < 1 else 5) + draw.randint(0, 2), -1):
+            if x and draw.random() < .9:
+                sail[x, y, -8] = PANE(0) if (x + y) % 5 == 0 else WOOL if y > 7 or x % 2 else PANE(0)
+    mast |= {(0, y, 12): OAK if y < 15 else FENCE for y in range(11, 17)}
+    for x, y, z, block in ((6, 3, 6, ORANGE), (6, 4, 6, ORANGE), (6, 5, 6, PANE(1)), (-6, 3, -7, YELLOW), (-6, 4, -7, PANE(4)), (-6, 4, 11, PINK), (-6, 3, 11, PINK), (-6, 5, 11, PANE(6)), (1, 11, 11, WEED), (1, 12, 11, WEED)):
+        growth[x, y, z] = block
+    return recipe("object", growth=growth, cargo=cargo, ribs=ribs, sail=sail, rail=rail, deck=deck, wale=wale, cabin=cabin, hull=hull, mast=mast)
 
 
-SPRUCE_Z = (17, 9)
+LYING_Z, LOG = (17, 9), (17, 1)
 
 
 def shell():
-    """The scallop a team wakes in: ribs rise from a hinge at the back and arch over an open floor toward -z."""
-    ribs, rim = {}, {}
-    for x in range(-8, 8):
-        for y in range(0, 12):
+    """The scallop a team wakes in, 15 wide: ribs run from the hinge at the back over the open floor toward -z. White ribs stand half a block proud, and
+    the bands between them are wool, which the spec paints in the team's colour."""
+    bands, ribs, proud, rim, lights = {}, {}, {}, {}, {}
+
+    def held(x, y, z, thick=.17):
+        a, b, c = x / 7.6, y / 9.4, (z - 5.4) / 11.6
+        off = math.sqrt(a * a + b * b + c * c)
+        return c <= .06 and 1 - thick < off <= 1.0
+
+    def white(x, y):
+        return math.cos(math.atan2(x, max(.001, y + .6)) * 10) > -.05
+
+    for x in range(-7, 8):
+        for y in range(0, 11):
             for z in range(-7, 7):
-                a, b, c = (x + .5) / 7.4, y / 9.2, (z + .5 - 5.2) / 11.2
-                off = math.sqrt(a * a + b * b + c * c)
-                turn = math.atan2(a, max(.001, math.hypot(b, 0)))
-                wave = .045 * math.cos(turn * 11)
-                if c <= .06 and .84 + wave < off <= 1.0 + wave and (z > -6 or y > 5):
-                    if abs(x + .5) < 4 and z < 0 and y < 5:
-                        continue
-                    ribs[x, y, z] = (WHITE, PINK, ORANGE)[0 if math.cos(turn * 11) > .1 else 1 if math.cos(turn * 11) > -.75 else 2]
-    for x in range(-7, 7):                                                             # the back wall, a second shell standing up
+                if held(x, y, z) and not (abs(x) < 4 and z < 1 and y < 5):
+                    (ribs if white(x, y) else bands)[x, y, z] = QUARTZ if white(x, y) else WOOL
+    for x in range(-7, 8):                                                                  # the back wall, a second shell standing up
         for y in range(0, 10):
-            if ((x + .5) / 7.2) ** 2 + (y / 9.4) ** 2 <= 1:
-                turn = math.atan2(x + .5, y + 1.5)
-                rim[x, y, 6] = (WHITE, PINK)[math.cos(turn * 11) < 0]
-    lights = {(x, 0, 5): LAMP for x in (-5, 4)}
-    return recipe("house", ribs=ribs, back=rim, lights=lights)
+            if (x / 7.4) ** 2 + (y / 9.6) ** 2 <= 1:
+                rim[x, y, 6] = QUARTZ if white(x, y) else WOOL
+    solid = bands | ribs | rim
+    for x, y, z in ribs:
+        if (x, y + 1, z) not in solid:
+            proud[x, y + 1, z] = QUARTZ_SLAB
+    lights = {(x, 0, 5): LAMP for x in (-5, 5)}
+    return recipe("house", proud=proud, bands=bands, ribs=ribs, back=rim, lights=lights)
+
+
+def spawn_pad():
+    """Three by three in the floor: a beacon to wake on, and wool in the team's colour round it."""
+    return recipe("object", beacon={(0, 0, 0): BEACON}, wool={(x, 0, z): WOOL for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z})
+
+
+def star():
+    """What hangs over the wool: a starfish in the wool's colour, its arms thick at the root, with pale knobs along them."""
+    body, knobs, middle = {}, {}, {}
+    for x in range(-9, 10):
+        for y in range(-9, 10):
+            far, turn = math.hypot(x, y), (math.atan2(x, y) / math.tau * 5 + .5) % 1 - .5
+            if far <= 8.8 and far * abs(math.sin(turn * math.tau / 5)) <= max(1.05, 3.1 - far * .24):
+                for z in ((-1, 0, 1) if far < 3.2 else (0,)):
+                    body[x, y, z] = WOOL
+    for n in range(5):
+        for far in (3.4, 5.4):
+            x, y = round(far * math.sin(math.tau * n / 5)), round(far * math.cos(math.tau * n / 5))
+            for z in (-1, 1):
+                knobs[x, y, z] = QUARTZ
+    for z in (-2, 2):
+        middle[0, 0, z] = QUARTZ
+    return recipe("object", body=body, knobs=knobs, middle=middle)
 
 
 def shrine():
@@ -346,14 +451,17 @@ ALL = {
     "tubes-purple": tubes(PURPLE, BLACK, 4), "tubes-yellow": tubes(YELLOW, BLACK, 8, 4), "tubes-blue": tubes(BLUE, BLACK, 6),
     "fan-magenta": fan(MAGENTA, PURPLE, 5), "fan-red": fan(RED, MAGENTA, 4),
     "weed-tall": weed(2, 6, 8, 14), "weed-mid": weed(5, 5, 5, 9), "weed-low": weed(7, 5, 2, 4),
+    **{f"grass-{n}": grass(n, 5 + n) for n in range(4)}, "anemone-pink": anemone(PURPLE, PINK, 1), "anemone-lime": anemone(MAGENTA, LIME, 2), "anemone-white": anemone(ORANGE, WHITE, 3),
+    "starfish": found(STARFISH, 45), "starfish-violet": found(VIOLET_STARFISH, 67.5), "crab": found(CRAB, 202.5), "urchin": found(URCHIN, 0), "conch": found(CONCH, 112.5),
+    "spawn-pad": spawn_pad(), "star": star(),
     "sponge": sponge(), "clam": clam(), "anchor": anchor(), "wreck": wreck(), "shell": shell(), "shrine": shrine(), "arch": arch(MAGENTA, PINK),
 }
 
 
 # ---------------------------------------------------------------- creatures that float: {(x, y, z): material name}
 
-def posed(shape, at, yaw, span, pitch=0):
-    """The blocks of a creature. `shape` answers for a place `u` toward its nose, `v` up and `w` to its side; `yaw` turns the nose from +x toward +z."""
+def posed(shape, yaw, span, pitch=0):
+    """The blocks of a creature about its middle. `shape` answers for a place `u` toward its nose, `v` up and `w` to its side; `yaw` turns the nose from +x toward +z."""
     out, turn, tip = {}, math.radians(yaw), math.radians(pitch)
     for x in range(-span, span + 1):
         for y in range(-span, span + 1):
@@ -362,7 +470,7 @@ def posed(shape, at, yaw, span, pitch=0):
                 u, v = along * math.cos(tip) + y * math.sin(tip), -along * math.sin(tip) + y * math.cos(tip)
                 block = shape(u, v, w)
                 if block:
-                    out[at[0] + x, at[1] + y, at[2] + z] = block
+                    out[x, y, z] = block
     return out
 
 
@@ -457,7 +565,7 @@ def shark(u, v, w):
     return None
 
 
-def jelly(at, reach, seed, skin):
+def jelly(reach, seed, skin):
     """A jellyfish: a dome of glass, a frill, and arms that sway below it."""
     out, draw = {}, random.Random(seed)
     for x in range(-reach, reach + 1):
@@ -479,7 +587,7 @@ def jelly(at, reach, seed, skin):
             if px is not None and (px != x or pz != z):
                 out[px, -y, pz] = "core" if n % 2 else skin
             out[x, -y, z], px, pz = "core" if n % 2 else skin, x, z
-    return {(at[0] + x, at[1] + y, at[2] + z): name for (x, y, z), name in out.items()}
+    return out
 
 
 def squid(u, v, w):
