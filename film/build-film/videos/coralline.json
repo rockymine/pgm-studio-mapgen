@@ -1,0 +1,29 @@
+{
+  "slug": "outlook-coralline",
+  "by": "rockymine",
+  "model": "Opus 5.6",
+  "step": "Step {step} of {total}",
+  "title": {"title": "CORALLINE", "lines": ["Built in PGM Studio", "An AI agent ran the studio: {model}"], "seconds": 6},
+  "objects": [
+    {"recipe": "whale-0", "title": "The whale", "line": "It swims in the air beside the reef.", "seconds": 10, "yaw": 330, "turn": 50, "pitch": 19},
+    {"recipe": "turtle-0", "title": "The turtle", "line": "Players who only watch the match arrive on its back.", "seconds": 8, "yaw": 30, "turn": 50, "pitch": 19},
+    {"recipe": "wreck", "title": "The wreck", "line": "", "seconds": 8, "yaw": 20, "turn": 50, "pitch": 19},
+    {"recipe": "jelly-2", "title": "A jellyfish", "line": "", "seconds": 6, "yaw": 110, "turn": 50, "pitch": 19},
+    {"recipe": "shell", "title": "The shell", "line": "A team starts in here.", "seconds": 7, "yaw": 330, "turn": 50, "pitch": 19},
+    {"recipe": "shrine", "title": "The sunken shrine", "line": "The wool to capture lies in here.", "seconds": 7, "yaw": 330, "turn": 50, "pitch": 19}
+  ],
+  "board": [
+    {"until": "ground", "title": "The sea bed", "line": "A reef round a chasm, with three small reefs in the middle", "seconds": 6},
+    {"until": "game pieces", "title": "The game", "line": "Where a team starts, its wool, and the wall before it", "seconds": 5},
+    {"until": "paint", "title": "Sand and prismarine", "line": "Every surface gets its blocks", "seconds": 3, "glow": 0.25},
+    {"until": "fluids", "title": "Ripples and gravel", "line": "Patterns in the sand, and the paths", "seconds": 6, "glow": 0.25},
+    {"until": "object:arch", "title": "Shell, shrine and wreck", "line": "", "seconds": 4},
+    {"until": "object:weed-mid-14", "title": "The coral", "line": "Corals, sponges and weed", "seconds": 9},
+    {"until": "object:conch-1", "title": "Anemones and starfish", "line": "The small life of the sea bed", "seconds": 8, "pictures": 26},
+    {"until": "object", "title": "The animals", "line": "Fish, whale, manta, shark, squid and jellyfish", "seconds": 9},
+    {"until": "populate", "title": "The last details", "line": "", "seconds": 3}
+  ],
+  "flight": {"target": [0, 28, 0], "seconds": 30, "fov": 50, "points": [[0, 250, 125, 30], [0.5, 150, 225, 26], [1, 235, 335, 28]]},
+  "end": {"title": "CORALLINE", "lines": ["288 steps"], "seconds": 9},
+  "music": [{"score": "calm", "voice": "epiano", "key": -2, "at": "title"}]
+}
