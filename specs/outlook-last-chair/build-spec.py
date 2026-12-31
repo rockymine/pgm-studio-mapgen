@@ -267,7 +267,7 @@ HOUSES = [recipe(name, x, z, style, turn=turn, height={"at": course + 1}) for na
 WORKS = [recipe("station", LIFT, 22), recipe("station-top", LIFT, 84), recipe("cable", LIFT, 0, height={"at": 1}), recipe("pylon", LIFT, 41, "pylon", height={"at": 21}), recipe("pylon-2", LIFT, 69, "pylon-low", height={"at": 28})]
 LAKE_THINGS = [recipe("bridge", 0, 0, height={"at": SHORE}, mirrors=False), recipe("sledge-lake", 22, 5, "sledge", turn=90), recipe("fishing", 27, -5), recipe("fishing-2", 12, 9, "fishing"), recipe("snowman-lake", -29, 5, "snowman")]
 GOODS = [recipe(f"goods-{n}", x, z, style, turn=turn) for n, (style, x, z, turn) in enumerate((
-    ("wood", 37, 71, 0), ("wood", 27, 70, 0), ("rack", -24, 96, 90), ("rack", 17, 92, 0), ("sledge", 28, 59, 90),
+    ("wood", 37, 71, 0), ("wood", 27, 72, 0), ("rack", -24, 96, 90), ("rack", 17, 92, 0), ("sledge", 28, 59, 90),
     ("snowman", 20, 46, 0), ("snowman", 18, 110, 0), ("gate", -22, 67, 0), ("gate", -16, 50, 0), ("gate", -20, 47, 0)))] + [recipe("groomer", -40, 80, height={"at": SHELF + 1})]
 LAMPS = [recipe(f"lamp-{n}", x, z, "lamp", turn=turn) for n, (x, z, turn) in enumerate(((4, 24, 0), (-9, 36, 0), (-5, 42, 90), (18, 51, 0), (-7, 70, 90), (-13, 83, 90), (1, 76, 0), (24, 70, 0), (17, 40, 90), (-16, 88, 0), (-22, 40, 0)))]
 DEEP = [recipe(f"crystals-{n}", x, z, style, height={"at": y}, turn=90 * n) for n, (style, x, z, y) in enumerate((("crystals", -33, 50, 14), ("crystals-2", -20, 54, 14), ("crystals-2", -23, 48, 14)))]
@@ -292,7 +292,7 @@ def woods():
     return rows
 
 
-MOVED = {0: (0, -3), 2: (2, 0), 4: (0, 4), 5: (0, 2), 6: (0, -2), 7: (3, 0), 9: (0, 1), 10: (2, 0), 11: (-4, 0), 13: (0, 1), 14: (0, -6), 15: (0, 1), 18: (0, 0), 19: (3, 0), 20: (4, 0)}                                                  # out of the rock their trunks stood in
+MOVED = {0: (0, -3), 2: (2, 0), 4: (0, 4), 5: (0, 2), 6: (0, -2), 7: (3, 0), 9: (0, 1), 10: (2, 0), 11: (-4, 0), 13: (0, 1), 14: (0, -6), 15: (0, 1), 16: (4, 0), 18: (0, 0), 19: (3, 0), 20: (-5, 0)}                                                  # out of the rock their trunks stood in
 
 
 def turned(trees):

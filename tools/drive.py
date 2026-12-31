@@ -184,6 +184,9 @@ PRINTED = ("findings", "preflight", "coverage")
 # The picture a map keeps, in pixels: wide enough to read a map's length at a glance.
 PICTURE = (1280, 720)
 
+# The size PGM lists a map's picture at (pgm.dev, "The map image"), and how many times larger it is drawn first.
+MAP_IMAGE, DRAWN_TIMES = (290, 246), 4
+
 
 def bare_claude(refinement, intent):
     """The authors a run would state that are the bare name "Claude", the model's name without its version."""
@@ -294,10 +297,34 @@ def read_back(slug):
     print(f"    {len(sections) - 1} readings -> {os.path.relpath(written, ROOT)}")
 
 
-def picture(slug, specdir, base):
+def camera_picture(slug, specdir, base, out):
+    """The map from the camera `<base>.camera.json` states: large as `<base>.png`, and shrunk as the world's `map.png`.
+    Answers whether the spec states a camera."""
+    stated = os.path.join(specdir, f"{base}.camera.json")
+    if not os.path.exists(stated):
+        return False
+    with open(stated) as handle:
+        camera = json.load(handle)
+    try:
+        from PIL import Image, ImageFilter
+    except ImportError:
+        raise SystemExit(f"{stated}: shrinking the picture needs Pillow (`pip install pillow`)")
+    query = urllib.parse.urlencode({**camera, "width": MAP_IMAGE[0] * DRAWN_TIMES, "height": MAP_IMAGE[1] * DRAWN_TIMES}, safe=",")
+    _, png = call("GET", f"/map/{slug}/render/eye?{query}", raw=True)
+    with open(os.path.join(specdir, f"{base}.png"), "wb") as handle:
+        handle.write(png)
+    small = Image.open(io.BytesIO(png)).convert("RGB").resize(MAP_IMAGE, Image.LANCZOS)
+    small.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=0)).save(os.path.join(out, "map.png"), optimize=True)
+    print(f"    {base}.png and map.png  — the spec's camera")
+    return True
+
+
+def picture(slug, specdir, base, out):
     """The map seen from its long side through the studio's eye, kept beside its documents as `<base>.png`.
     A studio without the block sprites draws none, and says why."""
     print("== the map's picture")
+    if camera_picture(slug, specdir, base, out):
+        return
     _, views = call("GET", f"/map/{slug}/views", fatal=False)
     if not isinstance(views, dict):
         return
@@ -463,7 +490,7 @@ def main():
         elif os.path.exists(recorded):
             shutil.move(recorded, os.path.join(specdir, "provenance.json"))
             print(f"    provenance -> {specdir}/provenance.json")
-        picture(slug, specdir, base)
+        picture(slug, specdir, base, out)
         clear_renders(specdir)
     print(f"DONE slug={slug}")
 

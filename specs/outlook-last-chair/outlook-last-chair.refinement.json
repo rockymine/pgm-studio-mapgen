@@ -94259,7 +94259,7 @@
     "kind": "object",
     "recipe": "wood",
     "x": 27,
-    "z": 70,
+    "z": 72,
     "turn": 0
    },
    {
@@ -94573,7 +94573,7 @@
     "id": "tree-16",
     "kind": "tree",
     "recipe": "tiny-spruce-3",
-    "x": 46,
+    "x": 50,
     "z": 64,
     "turn": 180
    },
@@ -94597,7 +94597,7 @@
     "id": "tree-20",
     "kind": "tree",
     "recipe": "tiny-spruce-5",
-    "x": -42,
+    "x": -51,
     "z": 102,
     "turn": 270
    },
