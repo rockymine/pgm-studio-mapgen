@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Every route, field, rule, block and example a skill names in backticks has to exist in the studio, and a skill in the
-new form keeps its headings, length, map names and JSON.
+"""Every route, field, rule, block and example a skill names in backticks has to exist in the studio, and every skill keeps its headings, length, map names and JSON.
 Every skill calls a map a map.
 `tools/check/skills-check.py [--studio URL] [folder]`; defaults are `PGM_STUDIO_API` and .claude/skills, and exit 1 means a fault."""
 import argparse
@@ -25,14 +24,12 @@ NOT_FIELDS = {"null", "true", "false", "serializerErrors", "takeOver", "method",
 NOT_WORDS = {"jq", "grep", "plates", "aqua", "light purple", "dark purple", "dark aqua", "dark green", "dark red",
              "dark blue", "dark gray"}
 VERBS = ("get", "post", "put", "patch", "delete")
-# The skills written in the new form. A step that rewrites a skill adds its folder name here.
-NEW_FORM = {"building-blocks", "pgm-map", "map-faults", "map-review", "authoring-run", "objects", "boulders", "houses", "trees", "ground", "painting", "paths", "water", "ground-cover", "caves", "map-idea", "game-modes", "goals", "spawns-and-rooms", "walls-and-crossings", "shops"}
 HEADINGS = ["Definition", "Fields", "Usage", "Surroundings", "Check and adjust"]
 MOST_WORDS = 900
 # The studio's own word `board` is written in backticks; in plain text a map is a map.
 OLD_WORD = re.compile(r"\bboards?\b", re.IGNORECASE)
 PICTURE = re.compile(r"!\[|<img\b|\.(png|jpe?g|gif|svg|webp)\b", re.IGNORECASE)
-# The base every JSON block of a new-form skill is added to, then drawn by POST /preview.
+# The base every JSON block of a skill is added to, then drawn by POST /preview.
 BASE = {
     "layers": [{"id": "ground", "base_y": 0, "layout": {"shapes": [
         {"id": "land", "type": "rectangle", "operation": "add", "min_x": -40, "min_z": -40,
@@ -206,7 +203,7 @@ def map_names(root):
 
 
 def form_faults(text, names):
-    """The faults of a page in the new form, each with its line."""
+    """The faults of a page's form, each with its line."""
     last, fenced = -1, False
     for number, line in enumerate(text.split("\n"), 1):
         if line.lstrip().startswith("```"):
@@ -376,10 +373,9 @@ def main():
     for path, line, kind, name in found:
         print(f"{path}:{line}: no {kind} `{name}`")
     names_of_maps = map_names(Path(__file__).resolve().parents[2])
-    rewritten = [path for path in files if path.parent.name in NEW_FORM]
     base, drawn = None, True
     wrong = [(path, line, fault) for path in files for line, fault in word_faults(path.read_text(encoding="utf-8"))]
-    for path in rewritten:
+    for path in files:
         text = path.read_text(encoding="utf-8")
         wrong += [(path, line, fault) for line, fault in form_faults(text, names_of_maps)]
         wrong += [(path, line, fault) for line, fault in overview_faults(path, text)]

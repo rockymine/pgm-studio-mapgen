@@ -36,4 +36,4 @@
 
 **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room. Pieces also keep 3 blocks from a spawn's and a wool's ground.
 
-**A spawn with no stated door gets one on its facing wall.** `PUT /map/{slug}/intent/pieces/{id}/doors` and `house` change it.
+**A spawn with no stated door gets one on its facing wall.** `PUT /map/{slug}/intent/pieces/{id}/doors` changes the doors, and `PUT /map/{slug}/intent/pieces/{id}/house` the house.

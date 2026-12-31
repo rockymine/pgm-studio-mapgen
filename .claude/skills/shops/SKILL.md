@@ -13,7 +13,7 @@ description: State a shop, its keeper and the generator that mints its currency.
 
 A shop needs a tab and a tab needs an item; an empty one is left out, and a tab holds at most 28. `payments` are all taken together, each in a different currency, and none means free. `action` names a kit of the map's `kits`, or an action or kit of an include; leave it out to hand over the item.
 
-A keeper stands where it states `x` and `z`, or a `region` id the map holds. `turn` is where it looks, in degrees clockwise with 0 south. A keeper lays no block and holds the two blocks its body fills, so nothing is built into it.
+A keeper stands where it states `x` and `z`, or a `region` id the map holds. `turn` is where it looks, in degrees clockwise with 0 south.
 
 A spawner and a keeper stand on the ground without `height`: the pad is the top block and the item lands above it. `"height": {"at": 12}` states the course, `{"over": 2}` a rise over the ground.
 
@@ -40,13 +40,11 @@ A spawner and a keeper stand on the ground without `height`: the pad is the top 
 
 **Sell what fits the map, the mode and the settings.** Where nobody can place blocks, sell none: wood sold on a map without block placement buys nothing.
 
-**Sell gear better than what the map gives.** Where iron blocks stand on the map, players make iron armor and an iron sword themselves, so sell a diamond one or nothing.
+**Sell gear better than what the map gives**, such as a diamond sword where players can make an iron one, or nothing.
 
 **Give an edge in a fight**: better armor, a sword one step up (stone to iron, iron to diamond), arrows, golden apples. One tab of about eight icons is the usual shop, and prices are small numbers. A second shop, for team upgrades, stands on the other side of the spawn.
 
-## Surroundings
-
-Read off 25 community and public maps with a shop, emerald is the commonest currency.
+**Compare with what real maps sell.** Read off 25 community and public maps with a shop, emerald is the commonest currency.
 
 | Mode | Sold |
 |---|---|
@@ -57,6 +55,14 @@ Read off 25 community and public maps with a shop, emerald is the commonest curr
 | flag | a few supplies only, on the one map read |
 
 Prices seen: a golden apple 2, an iron sword or a bow 5, an iron chestplate 12, a diamond one 16.
+
+## Surroundings
+
+**A keeper lays no block and holds the two blocks its body fills**, so nothing is built into it.
+
+**Nobody may dig the square of `protect` round a spawner.**
+
+**Where iron blocks stand on the map, players make iron armor and an iron sword themselves.**
 
 ## Check and adjust
 
