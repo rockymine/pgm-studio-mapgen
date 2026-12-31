@@ -21,7 +21,7 @@ description: Add water and lava: rivers, lakes, pans and channels, and what they
 
 **Make it clear which water it is.** A river is narrow and bends; a canal is straight, has even walls and states no `rough`.
 
-**Let the water run off the edge of the map** where it flows.
+**Let a river run off the edge of the map.** Standing water needs closed ends, because water at the void runs off.
 
 **Set a boat or a bird at the surface** on a lake that has room for it.
 

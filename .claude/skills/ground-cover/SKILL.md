@@ -14,7 +14,7 @@ description: Lay grass, ferns, flowers, crops, cacti, lily pads and mushrooms as
 | Page | Open it to |
 |---|---|
 | `plants.md` | state a plant rule: ground, share, mix, area, what to keep off |
-| `looks.md` | copy a meadow, steppe, cactus field, crop rows or a bush |
+| `looks.md` | start from a meadow, steppe, cactus field, crop rows or a bush |
 | `snow.md` | lay snow on the ground and on roofs |
 
 **State one rule for each plant, the rarest first.** A place that an earlier rule took is full, so grass comes last and fills the rest.

@@ -24,7 +24,7 @@ Example: a round pond.
 
 **Give a shore a `rough`** for a natural bank, such as `{"cell": 5, "share": 0.25, "seed": 3}`: `cell` is the width of a bump and `share` how far the shore moves from the middle. A brook is narrow and shallow: `radius` 2 to 3, `depth` 2, `cell` 8 and `share` 0.4.
 
-**Keep the share small on a lake.** A lake of 15 blocks to the middle wants `share` 0.15 and `cell` 8, and at `share` 0.3 an arm 4 wide can break.
+**Keep the share small on a lake.** A `share` of 0.05 to 0.15 is a starting value: a lake of 15 blocks to the middle takes 0.15 and a `cell` of 8, and at `share` 0.3 an arm 4 wide can break.
 
 **Level the bed of a channel that runs down a fall**, or keep the fall out of its band. Such a channel is built as a trench.
 

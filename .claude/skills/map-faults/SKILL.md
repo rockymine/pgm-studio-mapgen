@@ -55,7 +55,7 @@ A floating piece states the air under it and suggests the height to stand at. Ea
 | What took blocks from this house? | `piece=house:kiosk&measure=extent, count, count, lost&against=shape,modifier,fix,carve,room,ground` |
 | Which pieces stand close to another? | `piece=object,house,tree,boulder,chest&measure=distance, flat line, least&against=object,house,tree,boulder,chest&within=2` |
 
-**Find collisions in the findings.** `object stands whole` and `piece stands whole` name what holds a piece's lost blocks. A distance of 0 or 1 also means touching or standing over, so look.
+**Find collisions with `GET /map/{slug}/criteria?format=text&piece=object,house,boulder`.** `object stands whole` and `piece stands whole` name what holds lost blocks. Distance is measured from above to the nearest neighbour only; 0 or 1 means touching or over.
 
 A distance looks 16 blocks unless `within` states up to 64. Only `distance, fewest blocks walk` and `extent, across, ratio, neck` take `own` or `enemy`.
 

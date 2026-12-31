@@ -2,7 +2,7 @@
 
 ## Definition
 
-**A carved cave is bare until paint rules dress it**, and one hill of clay or sand is kept by stating none.
+**A carved cave is bare until paint rules dress it.** A cave in clay or sand can stay bare.
 
 ## Fields
 

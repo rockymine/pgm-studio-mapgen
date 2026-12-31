@@ -16,7 +16,9 @@
 
 **Vary the width with `rough`** on the polyline, such as `{"cell": 12, "share": 0.23, "seed": 5}`, and bend the line with `"bend"` in the refinement or `POST /map/{slug}/sketch/shapes/{shapeId}/bend` by the modifier's id. A chamber's outline takes `rough` too.
 
-**Set `cover` and `mouth` to 0 below a thin roof**, so that the roof stays whole. A tunnel opens to the sky only where its roof is thinner than `cover`, and `mouth` opens that many blocks of each end. With `cover` 0 a room may open to the sky, and a rough edge can leave single blocks loose.
+**Set a tunnel's `cover` and `mouth` to 0 below a thin roof**, so that the roof stays whole. A tunnel opens to the sky where its roof is thinner than `cover`, and `mouth` opens that many blocks of each end.
+
+**A chamber's `cover` is the blocks kept over the room**, so the room is cut lower. With 0 it may open to the sky, and a rough edge can leave single blocks loose.
 
 Example: a winding tunnel.
 
