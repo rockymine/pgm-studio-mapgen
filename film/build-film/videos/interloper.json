@@ -22,7 +22,7 @@
     {"until": "object", "title": "Worlds in the distance", "line": "Planets, a rocket and a belt of rocks", "seconds": 6},
     {"until": "populate", "title": "The last details", "line": "Chests, and the team's colour", "seconds": 4}
   ],
-  "flight": {"target": [0, 60, 0], "seconds": 30, "fov": 50, "points": [[0, 300, 125, 26], [0.5, 170, 225, 22], [1, 290, 335, 24]]},
+  "flight": {"target": [0, 60, 0], "seconds": 30, "fov": 50, "points": [[0, 300, 125, 26], [0.35, 112, 190, 30], [1, 118, 300, 30]]},
   "end": {"title": "INTERLOPER", "lines": ["1071 steps"], "seconds": 9},
   "music": [{"score": "calm", "voice": "bell", "key": 3, "at": "title"}]
 }

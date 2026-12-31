@@ -419,7 +419,7 @@ class Board:
             if (right - left) * 0.72 <= W - SIDE - 72 and (bottom - top) * 0.72 <= H - 230:
                 chosen = cube
         seen = self.framed(shown, chosen)[-1]
-        share = min(1.0, (W - SIDE - 72) / (seen[1] - seen[0]), (H - 230) / (seen[3] - seen[2]))
+        share = min(1.0, (W - SIDE - 72) / (seen[1] - seen[0]), (H - 280) / (seen[3] - seen[2]))
         masks = [np.asarray(self.outline(part, seen, chosen)) > 0 for part in (shown, self.before)] if self.box else None
         return chosen, self.framed(self.reach, chosen), seen, share, masks
 
