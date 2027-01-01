@@ -16,7 +16,7 @@ Each file's docstring says how it is called. `PGM_STUDIO_API` names the studio; 
 | `write/studio_kit.py` | the studio's constructors and routes, which check field names | in a script that wants the check |
 | `check/maps-check.py` | every world and spec folder is indexed and written up | before a pull request that adds a map |
 | `check/skills-check.py` | every route, field, rule and block a skill names exists in the studio | after editing a skill |
-| `check/overview.py` | updates the page "Map-Übersicht" | when maps are new; skill `authoring-run` |
+| `check/overview.py` | updates the page "Map overview" | when maps are new; skill `authoring-run` |
 | `check/*-test.py` | tests of the skill check, the short forms and the tree families | after changing what they test |
 | `world/anvil.py` | reads a 1.8 world and prints a census | for a world that is not a stored map |
 | `world/lift.py` | cuts a box of a world into a block list | to carry a hand-built piece into a spec |
