@@ -20,11 +20,11 @@ description: What a map-building run delivers: folders, review, report and claim
 3. `review/<slug>.md`: what the map is, how it plays, the techniques used and what went wrong.
 4. A row in `MAPS-BUILT.md` saying what the map turned out to be. `tools/check/maps-check.py` fails without it.
 5. `reports/<model>-<run>.md`, one per run.
-6. A German sentence in `maps/SENTENCES.tsv` (`mode/name`, a tab, the sentence) from which the author recognises the map.
+6. An English sentence in `maps/SENTENCES.tsv` (`mode/name`, a tab, the sentence) from which the author recognises the map.
 
 Each map gets a new name (`map-idea`), and its folder is `<run-prefix>-<something>`.
 
-**Put a map that reaches main onto the overview page** "Map-Übersicht", https://claude.ai/artifact/YWftDqNPG6yqikgMxfoffT. Save the page's `index.html`, run `python3 tools/check/overview.py <index.html> <out>` and publish the files it names to that page. It also adds every map an earlier run left out.
+**Put a map that reaches main onto the overview page** "Map overview", https://claude.ai/artifact/YWftDqNPG6yqikgMxfoffT. Save the page's `index.html`, run `python3 tools/check/overview.py <index.html> <out>` and publish the files it names to that page. It also adds every map an earlier run left out.
 
 Name a rebuilt map as `mode/name` to refresh its picture. A session that cannot reach the page says so to the author.
 
