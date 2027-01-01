@@ -237,13 +237,6 @@ def clipped_pine():
     return recipe("tree", trunk=trunk, crown={at: b for at, b in crown.items() if at not in trunk})
 
 
-def lantern():
-    """A stone lantern, four high, about block 0, 0, 0: a foot, a post, and a lamp between two square slabs."""
-    table = {(x, 2, z): (44, 13) for x in (-1, 0, 1) for z in (-1, 0, 1)} | {(0, 2, 0): (43, 8)}
-    cap = {(x, 4, z): (44, 5) for x in (-1, 0, 1) for z in (-1, 0, 1)} | {(0, 4, 0): (98, 0), (0, 5, 0): (44, 5)}
-    return recipe("object", stone={(0, 0, 0): (98, 0), (0, 1, 0): (139, 0)} | table | cap, light={(0, 3, 0): LAMP})
-
-
 def folding_screen():
     """A paper screen of three leaves, folded, three high: cover on the stage. Its middle is block 0, 0, 0."""
     out = {}
@@ -280,9 +273,9 @@ def bridge():
     return recipe("object", board=out)
 
 
-def wall_frame(deep):
-    """The dress of a defence wall across a lane of 12: posts on both faces in the bays of the courts, a beam, a roof of slabs, and
-    a pier down the face of the lane at each end. The bedrock is at z 1 and 2, and `deep` is how far the piers go down."""
+def wall_frame():
+    """The dress of a defence wall across a lane of 12: posts on both faces in the bays of the courts, a beam and a roof of slabs.
+    The bedrock is at z 1 and 2 and one block wider than the lane at each end."""
     out = {}
     for z, back in ((0, "s"), (3, "n")):
         for x in range(12):
@@ -290,8 +283,6 @@ def wall_frame(deep):
                 out |= {(x, 0, z): GREY, (x, 1, z): POST, (x, 2, z): POST}
             else:
                 out[x, 2, z] = stair(164, back, over=True)
-    for x in (-1, 12):
-        out |= {(x, y, z): POST for z in (1, 2) for y in range(-deep, 3)}
     out |= {(x, 3, z): WOOD_LOW for x in range(-1, 13) for z in range(4)}
     return recipe("object", frame=out)
 

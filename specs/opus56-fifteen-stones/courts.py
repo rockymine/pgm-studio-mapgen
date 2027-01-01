@@ -2,7 +2,7 @@
 
 Every court is a rectangle in modules of six. Its floor and its face come from a short list of kinds, so two courts differ in kind and never in
 colour. A face is read by its depth under the floor and by its place in a bay of six."""
-from spec_helpers import solid, tile
+from spec_helpers import solid
 
 DARK, SPRUCE = (5, 5), (5, 1)                                              # dark oak and spruce planks
 WHITE, RAKE_X, RAKE_Z = (155, 0), (155, 3), (155, 4)                       # quartz, and quartz pillars lying along x and along z
@@ -15,6 +15,36 @@ FENCE = (191, 0)                                                           # dar
 
 SIDES = {"n": (0, -1), "s": (0, 1), "w": (-1, 0), "e": (1, 0)}
 INWARD = {"n": 2, "s": 3, "w": 0, "e": 1}                                   # the stair that stands with its back to the court
+
+
+def tile(blocks):
+    """One outline that holds exactly the `blocks`, a set of (x, z), wherever they lie: a drawn pattern in one paint rule. The
+    rectangles hang together by lines without width, walked out and back."""
+    rows, open_ = {}, {}
+    for x, z in blocks:
+        rows.setdefault(z, set()).add(x)
+    rects = []
+    for z in sorted(rows):
+        runs, held = set(), rows[z]
+        for x in sorted(held):
+            if x - 1 not in held:
+                start = x
+            if x + 1 not in held:
+                runs.add((start, x + 1))
+        for run in [run for run in open_ if run not in runs or rows.get(z - 1) is None]:
+            rects.append((*run, open_.pop(run), last + 1))
+        for run in runs:
+            open_.setdefault(run, z)
+        last = z
+    rects += [(*run, z, last + 1) for run, z in open_.items()]
+    ring, home = [], None
+    for x0, x1, z0, z1 in sorted(rects, key=lambda rect: (rect[2], rect[0])):
+        home = home or [x0, z0]
+        ring += [home, [x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]]
+    return {"type": "polygon", "vertices": ring + [home]}
+
+
+# ── heights ───────────────────────────────────────────────────────────────────────────────────────────────
 
 
 class Court:

@@ -16,7 +16,7 @@ fifteenth on the island in the middle. They are cut square, and every one stands
 
 - A blue player walks 176 blocks to the wool in the pagoda and 177 to the one in the storehouse, and places about 55 on either way.
 - The own team walks 75 blocks to its nearest wool and places 16.
-- The spawn house stands at the rear edge, so no ground lies dead behind it. A pine and a stone flank the way in front.
+- The spawn house stands at the rear edge, so no ground lies dead behind it. A pine with a stone beside it and the iron flank the way in front.
 - A bedrock wall crosses each wool lane, with two chests against its front.
 - The stage at the front has an open floor below it. A ladder at each end leads up through a hatch.
 - The folding screens on the stage and the stones in the gravel are the cover.
@@ -31,7 +31,9 @@ fifteenth on the island in the middle. They are cut square, and every one stands
 - A flag that touches the pool is plain andesite, and the squares of the floor begin one block behind it.
 - The spawn and the wools use the studio's own pad of two by two on a corner of blocks, so the point lies in the middle of a door four wide. A pad
   recipe of one's own would put the point on a block.
-- A defence wall wears posts in the bays of the courts, a beam, a roof of slabs and a pier down the face of the lane at each end.
+- A defence wall wears posts in the bays of the courts, a beam and a roof of slabs. Its bedrock is one block wider than the lane
+  at each end.
+- Flags in the team's colour mark the front, the wool monuments and the head of the east lane.
 - The palette is dark oak, quartz, grey stone, slate clay, moss and nether brick. Colour is left to the teams and the goals: cloth, pads, markers and
   one course of clay under the eaves of a wool house.
 - The middle island is its own half turn, so the rules state half of it. A stair turns wrong where both halves are stated.

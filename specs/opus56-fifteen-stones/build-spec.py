@@ -12,8 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SLUG = os.path.basename(HERE)
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
-from courts import Court, Ground  # noqa: E402
-from spec_helpers import both_teams, kinds, piece, solid, tile  # noqa: E402
+from courts import Court, Ground, tile  # noqa: E402
+from spec_helpers import both_teams, kinds, piece, solid  # noqa: E402
 
 LOW, HIGH, HALL = 12, 15, 18
 COURTS = [
@@ -40,7 +40,8 @@ PATCHES = [                                                                     
     Court("east way", 42, 45, 66, 49, HIGH, "flagged", None),
 ]
 # the stones of one side as x, z and the recipe, every one on moss; the fifteenth lies in the middle
-STONES = [(-23, 45, "tall"), (-20, 45, "cube"), (-21, 48, "flat"), (15, 24, "cube"), (15, 29, "long"), (-9, 68, "stepped"), (46, 49, "flat")]
+STONES = [(-23, 45, "tall"), (-20, 45, "cube"), (-21, 48, "flat"), (15, 24, "cube"), (15, 29, "long"), (6, 65, "stepped"), (46, 49, "flat")]
+FLAGS = [(-29, 21, 0), (28, 21, 180), (-10, 57, 0), (9, 57, 180), (43, 43, 0), (43, 51, 0)]  # at the front, by the monuments and at the head of the east lane
 BEDS = [(-5, -5, 4, 4), (-25, 43, -18, 50), (-9, 52, -7, 54), (6, 52, 8, 54)]
 ground = Ground(COURTS, STAIRS, BEDS, [POND], PATCHES)
 
@@ -85,20 +86,20 @@ intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}], "maxPlayers": 12,
     "spawns": [{"id": "spawn-red", "team": "red", "x": 0, "z": 79, "turn": 180, "doors": [{"edge": "north"}], "protection": [box(-10, 64, 10, 86)],
-                "house": {"wings": [{"corners": [[-8, 74], [7, 83]]}], "style": None}, "iron": [{"minX": -10, "minZ": 64, "renew": True}]}],
+                "house": {"wings": [{"corners": [[-8, 74], [7, 83]]}], "style": None}, "iron": [{"minX": -9, "minZ": 65, "renew": True}]}],
     "wools": wools,
     "chests": [{"x": -51, "z": 56, "turn": 0}, {"x": -46, "z": 56, "turn": 0}, {"x": 53, "z": 44, "turn": 270}, {"x": 53, "z": 49, "turn": 270}],
-    "walls": [{"points": [[-54, 58], [-42, 58]]}, {"points": [[55, 41], [55, 53]]}],
+    "walls": [{"points": [[-55, 58], [-41, 58]]}, {"points": [[55, 40], [55, 54]]}],
     "build": {"maxHeight": 40, "areas": [box(-30, -20, 30, 20), box(-42, 41, -30, 53), box(30, 41, 42, 53)]},
     "observer": {"x": 0, "z": 0, "height": {"at": 52}, "turn": 180, "head": made.CLAUDE,
                  "signHolders": [{"x": x, "z": z, "turn": 180} for x, z in made.HOLDERS]},
     "meta": {"name": "Fifteen Stones"}, "gamemodes": ["ctw"],
 }
 RECIPES = {
-    "hall": made.hall(), "pavilion": made.pavilion(), "stilts": made.stilts(24, 12, 5), **made.PINES, "clipped-pine": made.clipped_pine(), "lantern": made.lantern(), "screen": made.folding_screen(),
-    "gate": made.gate(), "bridge": made.bridge(), "wall-frame": made.wall_frame(14), "flag": made.flag(), "lamp": made.paper_lamp(), "tray": made.tray(),
+    "hall": made.hall(), "pavilion": made.pavilion(), "stilts": made.stilts(24, 12, 5), **made.PINES, "clipped-pine": made.clipped_pine(), "screen": made.folding_screen(),
+    "gate": made.gate(), "bridge": made.bridge(), "wall-frame": made.wall_frame(), "flag": made.flag(), "lamp": made.paper_lamp(), "tray": made.tray(),
     "great": made.block((-3, -2, 4, 2, 3), (-1, 0, 4, 2, 3), (-1, -1, 2, 2, 5)), "tall": made.block((0, 0, 2, 3, 4)), "cube": made.block((0, 0, 2, 2, 2)), "flat": made.block((0, 0, 3, 2, 1)),
-    "long": made.block((0, 0, 2, 4, 1), (0, 2, 2, 2, 2)), "stepped": made.block((0, 0, 3, 4, 2), (0, 0, 2, 2, 3)), "pagoda-purple": made.pagoda(10), "pagoda-yellow": made.pagoda(4), "store-lime": made.store(5), "store-pink": made.store(6),
+    "long": made.block((0, 0, 2, 4, 1), (0, 2, 2, 2, 2)), "stepped": made.block((0, 0, 3, 3, 2), (0, 0, 2, 2, 3)), "pagoda-purple": made.pagoda(10), "pagoda-yellow": made.pagoda(4), "store-lime": made.store(5), "store-pink": made.store(6),
 }
 
 
@@ -115,9 +116,8 @@ pieces = [
     piece("screen-west", -7, 23, "screen"), piece("screen-east", 4, 26, "screen"),
     *[piece(f"gate-{z}", -54, z, "gate") for z in (44, 50)],
     *[piece(f"stone-{n}", x, z, style) for n, (x, z, style) in enumerate(STONES)], piece("fifteenth", 0, 0, "great", **ALONE),
-    piece("pine-moss", 26, 26, "pine-a"), piece("pine-oculus", 20, 46, "clipped-pine"), piece("pine-hall", 8, 68, "pine-b", turn=180),
-    *[piece(f"lantern-{n}", x, z, "lantern") for n, (x, z) in enumerate([(-10, 57), (9, 57), (44, 43)])],
-    *[piece(f"flag-{n}", x, 21, "flag") for n, x in enumerate((-29, 27))],
+    piece("pine-moss", 26, 26, "pine-a"), piece("pine-oculus", 20, 46, "clipped-pine"), piece("pine-hall", 8, 69, "pine-b", turn=180),
+    *[piece(f"flag-{n}", x, z, "flag", turn=turn) for n, (x, z, turn) in enumerate(FLAGS)],
     *[{"id": name, "kind": "object", "recipe": style, "for": word, "paint": "team"} for name, style, word in
       (("marker", "lamp", "goal marker"),)],
     {"id": "tray", "kind": "object", "recipe": "tray", "for": "observer"},
@@ -128,11 +128,11 @@ swamp = {"id": "still water", "biome": {"kind": "solid", "id": 6}, "outline": wa
 TINT = {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}
 carpet = {"id": "carpet", "material": TINT, "outline": tile({(x, z) for x in range(-2, 2) for z in range(77, 81)} - {(x, z) for x in (-1, 0) for z in (78, 79)}),
           "masks": [{"kind": "height", "from": HALL, "to": HALL}]}                      # a square of four round the spawn's pad of two
-cloth = [{"id": f"cloth of {name}", "material": TINT, "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]} for name in ("spawn-house", "flag-0", "flag-1")]
+cloth = [{"id": f"cloth of {name}", "material": TINT, "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]} for name in ["spawn-house", *(f"flag-{n}" for n in range(len(FLAGS)))]]
 refinement = {
     "themes": {"garden": {"paint": [{"id": "fill", "material": solid(1)}]}}, "mapTheme": "garden", "biome": {"kind": "solid", "id": 29}, "modifiers": [], "paint": ground.paint() + [water, swamp, carpet, *cloth],
     "dressing": {"recipes": RECIPES, "paints": {"team": [{"id": "team colour", "masks": [{"kind": "blocks", "blocks": ["wool"]}], "material": TINT}]}, "pieces": kinds(pieces, RECIPES), "placement": [
-        {"id": "piece over ground", "for": ["frame-west", "frame-east"]},               # a pier runs down the face of the lane at each end
+        {"id": "piece over ground", "for": ["frame-west", "frame-east"]},               # the roof of a wall reaches as far as its bedrock
         {"id": "piece keeps clear", "for": ["frame-west", "frame-east", "stone-5", "pine-hall"]},  # the frame dresses its wall; stone and pine flank the spawn's way of eight
         {"id": "piece off door approach", "for": ["stone-5", "pine-hall"]},
         {"id": "wall has air over", "for": ["wall"]},                        # the roof of a wall is half a block, and a player climbs over it

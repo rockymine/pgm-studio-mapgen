@@ -148,8 +148,8 @@
             <region id="lime-wool"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="-10,64" max="-7,67"/>
-            <rectangle id="iron-cube-1" min="7,-67" max="10,-64"/>
+            <rectangle id="iron-cube-0" min="-9,65" max="-6,68"/>
+            <rectangle id="iron-cube-1" min="6,-68" max="9,-65"/>
         </union>
         <negative id="not-build-area">
             <union id="build-area">

@@ -1,6 +1,6 @@
 # Fifteen Stones: a calm map from a small grammar
 
-31 December 2026, second round 1 January 2027. Studio `rockymine/pgm-studio` main at `6d60d39`, on a server of this session. Nothing was written to the deployed studio, and no
+31 December 2026, second and third round 1 January 2027. Studio `rockymine/pgm-studio` main at `6d60d39`, on a server of this session. Nothing was written to the deployed studio, and no
 studio code was changed.
 
 ## What was set out to be built
@@ -23,6 +23,7 @@ places or forms were taken over. What was taken is the idea of a grammar: a fixe
 - The stones were large and jagged at first and ran into each other. They are square blocks of slate clay now.
 - The storehouse had a checkered lattice, which was the one restless thing on the map. It has plain slate panels now.
 - The stones stood on the gravel, where nobody expects one. Each stands on a bed of moss with a kerb.
+- Stone lanterns stood by the wool monuments and looked clumsy. Flags stand there now.
 - The mats were laid as a pinwheel, and its corners read as one slanted line. The hems run straight now.
 - The frame of a wall was sunk into the ground until its height was stated.
 - The moss bed beside the pond showed soil over the water. The bed is gone.
@@ -48,11 +49,12 @@ No PGM server has loaded the map yet.
 | the other spawn to the wool in the pagoda | 176 | 55 |
 | the other spawn to the wool in the storehouse | 177 | 56 |
 
-57 pieces placed, none declined. The map has about 7,700 columns of ground, and none of it is dead.
+59 pieces placed, none declined. The map has about 7,700 columns of ground, and none of it is dead.
 
 ## Complaints that stay
 
 - `ground joins without lip`, four times, at the hatches of the stage. The ladders stand under them.
 - `symmetry held`, four times, on the wool markers. The marker in the air lies one block off its image and changes nothing in play.
 - `way wide enough`, at the gaps and the walls of the wool lanes. Players bridge the gaps and climb the walls.
+- `no void slit`, at the corner between a build zone and the widened wall of the west lane. Nothing can be built there, and the wall closes it.
 - `island not reached` counts the storeys of the stage as islands. A walk from the spawn reaches the front without a block placed.
