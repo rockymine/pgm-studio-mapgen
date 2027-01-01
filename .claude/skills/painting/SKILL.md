@@ -28,7 +28,13 @@ description: Paint the ground and faces of a map: themes, slope bands, block set
 
 **Paint a patch of different ground as a drawn shape with its own theme**, not as noise over the whole map.
 
-**Give one way one material.** A paved shape under a painted path shows scraps of paving beside the path.
+**A drawn pattern belongs to one area at one height.** It starts and ends at a frame, whole tiles are counted from that frame, and the next area or the next course gets a floor of its own. A pool, a well or a planter in the area takes its place in the count, or the pattern stops at a plain rim round it.
+
+**Let one ground lead.** One material family covers a third to two thirds of the ground on most finished maps, and the others mark places. Four strong colours with equal shares have no ground and no accent.
+
+**Do not put smooth quartz beside wool.** Use white wool there. Birch logs are restless as posts.
+
+**Give one way one material.** A second one may be a close relative of it, and noise over three or four textures makes the way restless. A paved shape under a painted path shows scraps of paving beside the path.
 
 ## Surroundings
 

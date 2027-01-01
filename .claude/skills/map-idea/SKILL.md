@@ -17,6 +17,7 @@ description: Decide what a map is before drawing it. Load first when authoring a
 | `groups.md` | plan a group of buildings |
 | `setting.md` | give the map a background and a name |
 | `composed.md` | take over a composed capture map |
+| `layouts.md` | judge a layout that the author drew |
 
 **Decide in this order.**
 
@@ -27,6 +28,20 @@ description: Decide what a map is before drawing it. Load first when authoring a
 5. **The biome and three tone families**: ground, built and accent (`painting`).
 
 The arrangement, the biome and the size cannot change afterwards without redoing what came after.
+
+**The kind of map decides the outline, the patterns and the pieces together.** Keep to one row. A crooked outline with drawn floors, or round rocks on a tiled court, belongs to two maps at once.
+
+| Kind | Outline | Ground | Pieces |
+|---|---|---|---|
+| abstract | straight, at right angles | patterns, each in the frame of one area | plain bodies, in line with the pattern and with each other |
+| natural | wandering | patches, soil and worn ways | trees and rocks on turf or soil, buildings on levelled ground |
+| stylised | wandering | as natural, with few strong colours | large smooth bodies that are known from afar |
+
+**Write down what the map leaves out.** List every idea for it, keep one landmark and the pieces that explain it, and cut the rest. An idea is a reason to start a map and no reason to fill it.
+
+**Judge a given layout before you choose its theme.** `layouts.md` says what to measure and what to tell the author.
+
+**Show the plan before the pieces.** One picture from above holds the land, the ways, the areas with their floors and the footprint of each piece. Build on while the author is away, one map at a time, and finish its review before the next map begins.
 
 **Plan a large place as a whole**, such as a station or a hotel, and decide how it looks at the end. Build it, then check that the look was reached.
 
