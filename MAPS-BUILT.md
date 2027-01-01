@@ -1415,47 +1415,6 @@ Its report is `reports/outlook-deux-rives.md`.
 |---|---|---|---|
 | `outlook-deux-rives` | tdm | Claude | rage, two teams, half turned, 112 by 160. Two banks of the Seine with the Eiffel Tower astride it, and on each an Arc de Triomphe, Sacré-Coeur, the Moulin Rouge, the Louvre and four blocks of houses. 27 jump pads join the streets, the roofs and the decks of the tower; two Métro lines run under the river. 161 props, none declined. The jump pads and the three starting places of a team are written into the `map.xml` after the export. |
 
-## Dog Ear
-
-Its review is `review/opus56-dog-ear.md`, its report `reports/opus56-dog-ear-candyfloss.md`.
-
-| Map | Mode | Model | What it is |
-|---|---|---|---|
-| `opus56-dog-ear` | dtm | Opus 5.6 | two teams, half turned, on two open pop-up books: a paper castle with a dragon on one page, a paper ship on spilt ink on the other, a folded corner as a lookout and the gutter as a covered way. Each team has two drops of ink, one at the nib of a quill and one on a cork. A pile of shut books with a candle lies in the middle, and paper planes fly round it. |
-
-## Candyfloss
-
-Its review is `review/opus56-candyfloss.md`, its report `reports/opus56-dog-ear-candyfloss.md`.
-
-| Map | Mode | Model | What it is |
-|---|---|---|---|
-| `opus56-candyfloss` | ctw | Opus 5.6 | two teams, half turned, on two halves of a fair whose ground is a layer cake: one wool in the big top, one in a haunted house, a showman's wagon as spawn, a roller coaster round a hole, a roundabout, a helter-skelter and stalls. The big wheel stands on an island in the middle. |
-
-## Ballast
-
-Its review is `review/opus56-ballast.md`, its report `reports/opus56-ballast.md`.
-
-| Map | Mode | Model | What it is |
-|---|---|---|---|
-| `opus56-ballast` | ctw | Opus 5.6 | two teams, half turned, on two harbours for airships over a layout drawn by hand: one wool in a hangar at the end of an arm, one in a gasholder on a small island, a passengers' terminal as spawn, an airship at its mast over a hole in the field. The monuments are ballast scales. |
-
-## Clutch
-
-Its review is `review/opus56-clutch.md`, its report `reports/opus56-clutch.md`.
-
-| Map | Mode | Model | What it is |
-|---|---|---|---|
-| `opus56-clutch` | ctw | Opus 5.6 | two teams, half turned, in a valley of dinosaurs over a drawn layout: one wool in a hunter's skull at the corner of the home land, one in a hatched egg on the west island, a hut of hides as spawn, a longneck over the front island and a way through a giant's ribs. The monuments are nests. |
-
-## Patchwork and Zellige
-
-Their reviews are `review/opus56-patchwork.md` and `review/opus56-zellige.md`, their report `reports/opus56-patchwork-zellige.md`.
-
-| Map | Mode | Model | What it is |
-|---|---|---|---|
-| `opus56-patchwork` | ctw | Opus 5.6 | two teams, half turned, on two halves of a quilt sewn of patches of 4 by 4 to 8 by 8 blocks: one wool in a ball of yarn, one in a pincushion, a sewing box as spawn, scissors in a hole of the cloth. A cat sleeps on a cushion over the middle. |
-| `opus56-zellige` | dtc | Opus 5.6 | two teams, half turned, in two courtyards laid with tiles: the core is a lantern full of lava over a hole, with a star of eight points round it. A pavilion with a green roof is the spawn, four horseshoe arches stand over the lanes, and a carpet flies over the middle. |
-
 ## Two whole maps by one Opus
 
 One run, two places planned as one sentence each. The report is `reports/opus56-two-maps.md`.

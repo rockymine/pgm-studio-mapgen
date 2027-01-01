@@ -11,7 +11,7 @@ FENCE, BARS, GLASS, CLOTH, STRAW = (188, 0), (101, 0), (160, 7), (35, 0), (170, 
 ROOF, STONE_STAIR, COBBLE_STAIR, WOOD_STAIR = 114, 109, 67, 134                              # nether brick, stone brick, cobble, spruce
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"  # the heads over the signs
-THATCH = 135                                                                                # birch stairs read as old straw
+THATCH, THATCH_BLOCK = 135, (5, 2)                                                                                # birch stairs read as old straw
 RED_BRICK, RED_SLAB, TORCH = (112, 0), (44, 6), 50
 
 
@@ -49,14 +49,22 @@ def shifted(blocks, x, y, z):
     return {(a + x, b + y, c + z): block for (a, b, c), block in blocks.items()}
 
 
-def flag(into, pole, x, y, z, tall=5):
-    """A flag four long that waves along x from a pole which stands at y."""
+def flag(into, pole, x, y, z, tall=5, way=1):
+    """A flag four long that waves along x, or against it, from a pole which stands at y."""
     for up in range(tall):
         pole[x, y + up, z] = FENCE
     for n, (drop, dz) in enumerate(((0, 0), (0, 1), (1, 1), (1, 0))):
         for h in range(3 if n < 3 else 2):
             for at in {0: (0,), 1: (0, 1), 2: (1,), 3: (1, 0)}[n]:
-                into[x + 1 + n, y + tall - 1 - h - (drop if n < 3 else 0), z + at] = CLOTH
+                into[x + way * (1 + n), y + tall - 1 - h - (drop if n < 3 else 0), z + at] = CLOTH
+
+
+def banner(into, white, top, low, place):
+    """A hanging banner three wide, a white stripe between two of the team's colour, its middle cut short. `place` turns a step across into x and z."""
+    for a in (-1, 0, 1):
+        x, z = place(a)
+        for y in range(low + (a == 0), top + 1):
+            (into if a else white)[x, y, z] = CLOTH
 
 
 def cone(r, base, high, into, x=0, z=0):
@@ -177,6 +185,7 @@ def tower_house():
                     top[x + dx, 17, z + dz] = top[x + dx, 18, z + dz] = GLASS
             frame |= top
             cone(2, 21, 7, roof, x, z)
+            flag(cloth, frame, x, 29, z, 5, 1 if x > 0 else -1)
     for y in range(tall, tall + 9):                                                         # one stack on each gable, in rough stone
         for z in (0, 1):
             frame[-w, y, z] = frame[w, y, z] = COBBLE
@@ -313,6 +322,16 @@ def curtain(w=19, front=0, back=47, tall=6, posterns=((-1, 5), (1, 9))):
         for x in (6, 7, 11, 12):
             for y in range(1, 5):
                 cloth[side * x, y, back - 1] = CLOTH
+    white = {}
+    for side in (-1, 1):                                                                    # flags on the teeth, banners down the outer faces of walls and towers
+        for z in (17, 25, 33):
+            flag(cloth, trim, side * (w + 1), tall + 1, z, 5, -side)
+            banner(cloth, white, tall - 2, 0, lambda a: (side * (w + 1), z + a - 4))
+        flag(cloth, trim, side * 8, tall + 1, back + 1, 5, side)
+        banner(cloth, white, 8, 2, lambda a: (side * (w + 5), back + a))
+        banner(cloth, white, 8, 2, lambda a: (side * w + a, back + 5))
+    for x in (-9, 0, 9):
+        banner(cloth, white, tall - 2, 0, lambda a: (x + a, back + 1))
     for side, z in posterns:                                                                # a gate toward each lane
         for dz in range(-2, 3):
             for y in range(4):
@@ -335,7 +354,24 @@ def curtain(w=19, front=0, back=47, tall=6, posterns=((-1, 5), (1, 9))):
                 walk.pop((side * x, tall - 1, z), None)
                 for y in range(step + 1, tall):
                     stone.pop((side * x, y, z), None)
-    return recipe("object", stone=stone, walk=walk, wood=wood, roof=roof, cloth=cloth, light=light, trim=trim)
+    return recipe("object", stone=stone, walk=walk, wood=wood, roof=roof, white=white, cloth=cloth, light=light, trim=trim)
+
+
+def dressed_wall():
+    """What a defence wall wears on both faces: piers under slabs of dark oak, a beam along its top, cloth between the piers. z 0 and 1 are the wall itself."""
+    pier, beam, cloth, white = {}, {}, {}, {}
+    for z, out in ((-1, -1), (2, 1)):
+        for x in range(-7, 8):
+            beam[x, 2, z] = LYING_X
+        for x in (-7, -3, 3, 7):
+            pier |= {(x, 0, z): COBBLE, (x, 1, z): QUOIN, (x, 2, z): CHISEL}
+        for x in range(-2, 3):
+            (white if x == 0 else cloth)[x, 1, z] = CLOTH
+            if x in (-2, 2):
+                cloth[x, 0, z] = CLOTH
+    for x in (-7, -3, 3, 7):
+        beam |= {(x, 3, z): (126, 5) for z in range(-1, 3)}
+    return recipe("object", pier=pier, beam=beam, cloth=cloth, white=white)
 
 
 def bridge(long=14, drop=4, wide=2):
@@ -486,7 +522,8 @@ def croft(w=3, d=5, byre=False):
             hip = min(w + 1 - abs(x), d + 1 - abs(z))
             long_side = w + 1 - abs(x) <= d + 1 - abs(z)
             way = (EAST if x < 0 else WEST) if long_side else (SOUTH if z < 0 else NORTH)
-            straw[x, 2 + hip - (hip == w + 1), z] = (THATCH, way) if hip <= w else (170, 4)
+            packed = (x * 13 + z * 29 + x * z * 5) % 10 < 3                                 # three in ten are full blocks, so the straw looks laid by hand
+            straw[x, 2 + hip - (hip == w + 1), z] = (THATCH_BLOCK if packed else (THATCH, way)) if hip <= w else (170, 4)
             if hip == w + 1:
                 straw[x, 2 + hip, z] = (126, 2)
     for z in (-2, 2):                                                                       # ropes down the straw, a stone on each end
@@ -781,5 +818,5 @@ def archery():
 
 
 ALL = {"knot-garden": knot_garden(), "orchard": orchard(), "hedge-row": hedge_row(), "archery": archery(), "straw-man": recipe("object", straw=straw_man(0, 0, "x")), "bobbin": bobbin(), "spawn-pad": spawn_pad(), "keep": tower_house(), "curtain": curtain(), "bridge-west": bridge(drop=2), "bridge-east": bridge(drop=2), "weaving-hall": weaving_hall(), "dye-house": dye_house(),
-       "croft": croft(), "croft-long": croft(3, 6, True), "smithy": smithy(), "stable": stable(), "well": well(), "rack": rack(), "bales": bales(), "cart": cart(),
+       "dressed-wall": dressed_wall(), "croft": croft(), "croft-long": croft(3, 6, True), "smithy": smithy(), "stable": stable(), "well": well(), "rack": rack(), "bales": bales(), "cart": cart(),
        "stones": stones(), "pen": pen(), "broch": broch()}

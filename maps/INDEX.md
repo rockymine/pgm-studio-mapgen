@@ -21,17 +21,14 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctf/olive_ford` | `sonnet56-olive-ford` | `specs/sonnet56-olive-ford` |
 | `ctf/rimequay` | `outlook-rimequay` | `specs/outlook-rimequay` |
 | `ctf/tarrow_cleft` | `sonnet55-tarrow-cleft` | `specs/sonnet55-tarrow-cleft` |
-| `ctw/ballast` | `opus56-ballast` | `specs/opus56-ballast` |
 | `ctw/blastworks` | `freeform/lib/boards/blastworks` | `freeform/lib/boards/blastworks` |
 | `ctw/brassmoor_works` | `freeform/lib/boards/brassmoor-works` | `freeform/lib/boards/brassmoor-works` |
 | `ctw/brittlebush_iii` | `freeform/lib/boards/brittlebush-iii` | `freeform/lib/boards/brittlebush-iii` |
 | `ctw/burrowgate` | `opus5-burrowgate` | `specs/opus5-burrowgate` |
-| `ctw/candyfloss` | `opus56-candyfloss` | `specs/opus56-candyfloss` |
 | `ctw/clasp` | `opus55-clasp` | `specs/opus55-clasp` |
 | `ctw/clayclay_redux` | `clayclay_redux` | `specs/archive/clayclay_redux` |
 | `ctw/claywork` | `freeform/lib/boards/claywork` | `freeform/lib/boards/claywork` |
 | `ctw/clerestory` | `outlook-clerestory` | `specs/outlook-clerestory` |
-| `ctw/clutch` | `opus56-clutch` | `specs/opus56-clutch` |
 | `ctw/coinfall` | `opus5-coinfall` | `specs/opus5-coinfall` |
 | `ctw/coldharbour` | `coldharbour` | `specs/archive/coldharbour` |
 | `ctw/coldharbour_v2` | `coldharbour_v2` | `specs/archive/coldharbour_v2` |
@@ -86,7 +83,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `ctw/ochre_drift` | `opus5b-ochredrift` | `specs/opus5b-ochredrift` |
 | `ctw/orchard_holm` | `opus5-orchard-holm` | `specs/opus5-orchard-holm` |
 | `ctw/oxenholme` | `opus5-oxenholme` | `specs/opus5-oxenholme` |
-| `ctw/patchwork` | `opus56-patchwork` | `specs/opus56-patchwork` |
 | `ctw/pattern_test` | `pattern_test` | — |
 | `ctw/placed_moor` | `placed-moor` | `specs/placed-moor` |
 | `ctw/placed_moor_fells` | `placed-moor-fells` | `specs/placed-moor-fells` |
@@ -179,7 +175,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/corvid_hollow` | `corvid-hollow` | `specs/archive/corvid-hollow` |
 | `dtcm/cutwater` | `sonnet-cutwater` | `specs/archive/sonnet-cutwater` |
 | `dtcm/deepcut` | `opus5-deepcut` | `specs/archive/opus5-deepcut` |
-| `dtcm/dog_ear` | `opus56-dog-ear` | `specs/opus56-dog-ear` |
 | `dtcm/dustwath` | `opus5-dustwath` | `specs/opus5-dustwath` |
 | `dtcm/elderwold` | `opus5-elderwold` | `specs/archive/opus5-elderwold` |
 | `dtcm/electric_sheep` | `outlook-electric-sheep` | `specs/outlook-electric-sheep` |
@@ -306,7 +301,6 @@ its spec or scripts are. `tools/worlds.py` reads and extends this table; `tools/
 | `dtcm/whitegape` | `opus5-whitegape` | `specs/opus5-whitegape` |
 | `dtcm/whitstone_weald` | `whitstone-weald` | `specs/whitstone-weald` |
 | `dtcm/winterfold` | `haiku-winterfold` | `specs/archive/haiku-winterfold` |
-| `dtcm/zellige` | `opus56-zellige` | `specs/opus56-zellige` |
 | `dtm/ashwick_sound` | `sonnet55-ashwick-sound` | `specs/sonnet55-ashwick-sound` |
 | `dtm/jadewater` | `opus56-jadewater` | `specs/opus56-jadewater` |
 | `dtm/map-snow-r8` | `map-snow-r8` | `specs/map-snow-r8` |

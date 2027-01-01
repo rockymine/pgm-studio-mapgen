@@ -22,6 +22,7 @@ from spec_helpers import both_teams  # noqa: E402
 FRONT, LOW, GREEN, LANE, YARD = 9, 10, 11, 13, 15                                                  # top courses
 KEEP, WEAVERS, DYERS, GATE = (0, 97), (-43, 95), (42, 99), (0, 62)                       # the middle of each building
 CEILING = 37
+WEST_WALL, EAST_WALL = 77, 81
 
 
 # ---------------------------------------------------------------- the ground
@@ -159,7 +160,7 @@ paint = [
     {"id": "kerb", "material": cell(24, 2, COBBLE, MOSSY, COBBLE), "outline": area(-18, 18, 64, 108),
      "masks": [{"kind": "blocks", "of": "curtain", "side": "around", "within": 2}, {"kind": "blocks", "of": "path", "not": True}, {"kind": "height", "from": YARD, "to": YARD}]},
     *[{"id": f"cloth-{name}", "material": tint(35, solid(35, 0)), "masks": [{"kind": "blocks", "of": name, "parts": ["cloth"]}]}
-      for name in ("keep", "curtain", "archery", "weavers", "dyers", "rack-west", "rack-east")],
+      for name in ("keep", "curtain", "archery", "weavers", "dyers", "rack-west", "rack-east", "dressed-west", "dressed-east")],
     {"id": "heather", "material": HEATHER, "masks": [WILD, *ON("grass block", "podzol"), NOISE(10, .58), SHARE(.55)]},
     {"id": "ferns", "material": solid(31, 2), "masks": [WILD, *ON("grass block", "podzol"), NOISE(9, .5), SHARE(.18)]},
     {"id": "grass", "material": solid(31, 1), "masks": [WILD, *ON("grass block"), NOISE(14, .35), SHARE(.35)]},
@@ -179,17 +180,18 @@ CASTLE = [recipe("curtain", *GATE, height={"at": YARD + 1}), recipe("bridge-west
           recipe("smithy", -11, 76, turn=90), recipe("stable", 12, 83, turn=270), recipe("well", -13, 87), recipe("cart", 14, 64, turn=90),
           recipe("bales-yard", -16, 83, "bales"), recipe("knot-garden", -14, 97), recipe("orchard", 13, 99), recipe("archery", -9, 105), recipe("straw-man", -8, 85),
           *[recipe(f"hedge-{n}", x, z, "hedge-row") for n, (x, z) in enumerate(((-7, 76), (7, 76)))]]
+WALLS = [recipe("dressed-west", -43, WEST_WALL - 1, "dressed-wall", height={"at": LANE + 1}), recipe("dressed-east", 42, EAST_WALL - 1, "dressed-wall", height={"at": LANE + 1})]
 GREENS = [recipe("croft-west", -26, 38, "croft-long"), recipe("croft-east", 27, 38, "croft", turn=180), recipe("croft-front", 25, 24, "croft", turn=90),
           recipe("stones", 0, 0), recipe("pen", -30, 26), recipe("cart-green", -13, 27, "cart"),
           recipe("rack-west", -48, 44, "rack", turn=90), recipe("rack-east", 47, 50, "rack", turn=90),
           recipe("bales-west", -34, 42, "bales"), recipe("bales-east", 34, 42, "bales")]
 WOODS = [recipe(f"tree-{n}", x, z, style, turn=90 * (n % 4)) for n, (style, x, z) in enumerate((
     ("tall-spruce-1", -46, 42), ("tall-spruce-3", 46, 43), ("birch-1", -29, 20), ("birch-1", 11, 27)))]
-props = [*CASTLE, *ROOMS, *GREENS, *WOODS, {"id": "broch", "kind": "object", "recipe": "broch", "for": "observer"},
+props = [*CASTLE, *WALLS, *ROOMS, *GREENS, *WOODS, {"id": "broch", "kind": "object", "recipe": "broch", "for": "observer"},
          {"id": "marker", "kind": "object", "recipe": "bobbin", "for": "goal marker", "paint": "colour"}, {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "colour"}]
 CLOSE = [thing["id"] for thing in props if thing["kind"] is None]
 placement = [{"id": "piece off object", "for": ["archery"], "masks": []},                            # under the walk on the back wall
-             {"id": "piece keeps clear", "for": ["keep", "archery"], "masks": []},                      # the monuments stand before the keep's own wall, the range behind it
+             {"id": "piece keeps clear", "for": ["keep", "archery", "dressed-west", "dressed-east"], "masks": []},                      # the monuments stand before the keep's own wall, the range behind it, and the dressing hangs on the wall
              {"id": "piece back from house", "for": CLOSE, "masks": []},
              {"id": "piece back from road", "for": CLOSE, "masks": [{"kind": "blocks", "of": "path", "side": "across", "within": 0, "not": True}]}]
 
@@ -208,7 +210,6 @@ def room(at, colour, *zone, chests, seat):
             "monuments": [{"team": "blue", "x": -seat - 1, "z": -91, "height": {"at": YARD + 2}}]}                        # before the wall of the other side's keep, by its door
 
 
-WEST_WALL, EAST_WALL = 77, 81
 x, z = KEEP
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
@@ -220,7 +221,7 @@ intent = {
     "wools": both_teams([room(WEAVERS, "purple", -49, 87, -36, 102, chests=[[2, 1], [8, 1], [1, 9], [9, 9]], seat=-4), room(DYERS, "orange", 36, 91, 49, 106, chests=[[2, 1], [8, 1], [1, 9], [7, 9]], seat=4)], ("yellow", "lime")),
     "build": {"maxHeight": CEILING, "areas": [box(-31, -16, 31, 16)], "water": True},
     "walls": [{"points": [[-51, WEST_WALL], [-34, WEST_WALL]]}, {"points": [[34, EAST_WALL], [51, EAST_WALL]]}],
-    "chests": [{"x": x, "z": z - 2, "turn": 0} for x, z in ((-46, WEST_WALL), (-39, WEST_WALL), (39, EAST_WALL), (46, EAST_WALL))],
+    "chests": [{"x": x, "z": z - 2, "turn": 0} for x, z in ((-48, WEST_WALL), (-38, WEST_WALL), (37, EAST_WALL), (47, EAST_WALL))],
     "observer": {"x": 71, "z": 0, "height": {"at": 26}, "turn": 90, "head": made.CLAUDE, "signHolders": [{"x": 67, "z": -2, "turn": 90}, {"x": 67, "z": 3, "turn": 90}]},
     "gamemodes": ["ctw"], "meta": {"name": "Gallowglass"},
 }
