@@ -25,6 +25,10 @@ An object is a structure that is neither a house, a tree nor a boulder, such as 
 
 **Give the form few materials and keep noise off it.** One body colour, one darker tone for depth and one accent show an outline. A speckled body, such as a marbled cake, loses it. Wool is a flat colour without texture, so a large body of wool needs steps, edges and shadow.
 
+**Build an object from the material it has in reality.** Wool is for cloth, sails, flags, team marks and paint. Wood, stone, clay, leaves and metal blocks give everything else a texture. If more than a fifth of the blocks in a map's own objects are wool, look at each object again; the fifth is a guess.
+
+**Do not frame every object in the same pale block.** A rim of quartz on a castle, a tree and a ship makes them one cut-out set and hides what each is.
+
 **Give a glass body a solid outline.** Clear or tinted glass takes the colour of what stands behind it. A bottle needs a solid base, neck and cap, and calm ground behind it.
 
 **Build flat scenery only as a stage.** Flat pieces work in parallel layers seen from the front. Players walk round a piece that stands free, so it is a full body.

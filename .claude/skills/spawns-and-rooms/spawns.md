@@ -38,4 +38,8 @@
 
 **The kept clear lane runs the full width of a doored wall**, 20 blocks out from a spawn and 10 from a wool room. Pieces also keep 3 blocks from a spawn's and a wool's ground.
 
+**Match the spawn point to the width of its door.** An odd door has a centre of one block: state the point at a block plus 0.5. An even door has a centre of two blocks: state a whole number, use the studio's own pad of 2 by 2 and colour the ground round it with a paint rule. An own pad recipe always puts the point on one block.
+
+**Keep the way out of a spawn even.** No gap, groove or hollow lies between the door and the first fork.
+
 **A spawn with no stated door gets one on its facing wall.** `PUT /map/{slug}/intent/pieces/{id}/doors` changes the doors, and `PUT /map/{slug}/intent/pieces/{id}/house` the house.

@@ -28,6 +28,16 @@ A vertex is `[x, z]` or `[x, z, y]`, where `y` is the height there. Points and l
 
 ## Usage
 
+**Plan the map in places before any terrain.** They lie over the ground as named outlines and build nothing.
+
+1. Draw the land as one rough polygon.
+2. Lay five to ten places over it: spawn, goals, the landmark, a wood, a yard, and one area that stays open. Their size is approximate.
+3. Join them with lines of `kind` `road` or `path`, and name what each way connects.
+4. Store with `"verdict": "proposed"` and show the author the page `/maps/{slug}/sketch`, stage Places, as a picture.
+5. Change the plan until nothing stands without a place. Then shape the ground and design the pieces, each for its place and its size.
+
+A single tree, rock or lamp needs no place. `POST /map/{slug}/places/{id}/shape` turns an approved place into ground. The result is often stiff, so draw the final ground by hand and keep the places as its plan.
+
 **Cut what has no reason.** If nothing changes without a large area, remove it and move its land to the front.
 
 **Use places as markers for scenery.** A search for free ground answers where a piece may stand, and pieces planted on its answers look random. Spawns and wool rooms become places only when you add one that `holds` them.

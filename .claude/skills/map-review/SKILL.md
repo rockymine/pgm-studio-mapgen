@@ -15,6 +15,7 @@ description: >-
 |---|---|
 | `looks.md` | take the round of pictures from a player's eye |
 | `seen.md` | find the faults that no check reports |
+| `compare.md` | compare the calm of a map with finished maps |
 | `notes.md` | work through notes on a map |
 
 ## Usage

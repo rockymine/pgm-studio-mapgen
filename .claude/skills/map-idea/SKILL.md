@@ -41,9 +41,11 @@ The arrangement, the biome and the size cannot change afterwards without redoing
 
 **Give each large piece one job before it gets a place**: cover, a way, a goal, a landmark or the edge of an area. Say what a player does there. Leave open ground between the pieces, so that each is seen alone, and stop when every area has its piece.
 
+**Carry the one idea through the ground as well.** On an open book the ground is a smooth page, and the fold is a shallow line that nobody trips over. A second idea beside it, such as a cake with a candle, belongs to another map.
+
 **Judge a given layout before you choose its theme.** `layouts.md` says what to measure and what to tell the author.
 
-**Show the plan before the pieces.** One picture from above holds the land, the ways, the areas with their floors and the footprint of each piece. Build on while the author is away, one map at a time, and finish its review before the next map begins.
+**Show the plan before the pieces.** Draw the land as one rough shape and lay the places over it (`places.md`, "Plan the map in places"). The picture of that plan goes to the author. Build on while the author is away, one map at a time, and finish its review before the next map begins.
 
 **Plan a large place as a whole**, such as a station or a hotel, and decide how it looks at the end. Build it, then check that the look was reached.
 
