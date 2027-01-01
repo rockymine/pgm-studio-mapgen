@@ -21,6 +21,10 @@ An object is a structure that is neither a house, a tree nor a boulder, such as 
 
 **Draw the outline first and look at it from 30 to 40 blocks.** If nobody can name the object at that distance, more detail does not help.
 
+**Then look at it from the way that passes it, at eye height.** An object that only the air shows as itself is changed or cut.
+
+**Keep the form clear.** Use few materials and no noise on the body. Curves and fine detail need a material with stairs and slabs, which wool does not have.
+
 For a bridge over water, load `water`.
 
 ## Surroundings

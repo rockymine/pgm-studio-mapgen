@@ -28,6 +28,8 @@ A vertex is `[x, z]` or `[x, z, y]`, where `y` is the height there. Points and l
 
 ## Usage
 
+**Plan the map roughly in places before any terrain.** Draw the land as one shape, lay the spawn, the goals, the landmark and the other areas over it as outlines, and join them with ways. Single trees and rocks need no place. Store the plan as `proposed`, show it to the author, then draw the ground and the pieces in detail.
+
 **Cut what has no reason.** If nothing changes without a large area, remove it and move its land to the front.
 
 **Use places as markers for scenery.** A search for free ground answers where a piece may stand, and pieces planted on its answers look random. Spawns and wool rooms become places only when you add one that `holds` them.

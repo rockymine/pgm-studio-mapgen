@@ -28,6 +28,10 @@ description: Paint the ground and faces of a map: themes, slope bands, block set
 
 **Paint a patch of different ground as a drawn shape with its own theme**, not as noise over the whole map.
 
+**A drawn pattern belongs to one flat area at one height.** It starts and ends at a frame in whole tiles, and the pieces in the area line up with it.
+
+**Let one ground lead.** The other materials mark places.
+
 **Give one way one material.** A paved shape under a painted path shows scraps of paving beside the path.
 
 ## Surroundings
