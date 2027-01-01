@@ -1424,6 +1424,14 @@ One run, two places planned as one sentence each. The report is `reports/opus56-
 | `opus56-crumbs` | koth | Opus 5.6 | two teams of ants, half turned, 144 by 156. A picnic at the size of ants: the centre lies inside a cut cake, the side points on plates between sandwiches, golden apples in the baskets. No building. |
 | `opus56-weather` | dtm | Opus 5.6 | "Above the Weather", two teams, half turned, 104 by 184. Two observatories on volcanic cones over clouds; the goals are the mirror on its rails before the great dome and the receiver over the radio dish. The ruin of the first observatory stands on the island between them. |
 
+## Fifteen Stones
+
+Its report is `reports/opus56-fifteen-stones.md`.
+
+| Map | Mode | Model | What it is |
+|---|---|---|---|
+| `opus56-fifteen-stones` | ctw | Opus 5.6 | two teams, two wools each, half turned. A Japanese dry garden over the void: rectangular courts of raked gravel, moss, mats, boards and flagstones on a grid of six blocks, a pagoda and a storehouse for the wools, and fifteen grey stones. Complaints left: `ground joins without lip` at the hatches of the stage, `way wide enough` at the gaps and walls of the lanes, `no void slit` beside a wall, `symmetry held` on the wool markers |
+
 ## Not yet written up
 
 A map lands in `specs/` and its world in `maps/<mode>/<name>/` the moment it is driven, and its entry above is written by the
