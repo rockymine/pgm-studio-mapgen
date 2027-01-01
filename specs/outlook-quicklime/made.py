@@ -9,6 +9,8 @@ WHITE, SMOOTH, PILLAR, GLASS, PALE = (155, 0), (43, 7), (155, 2), (95, 0), (35, 
 GLOW, HOT, SOOT, COAL, COPPER = (159, 1), (159, 4), (159, 15), (173, 0), (172, 0)
 SPRUCE, DARK, LOG, LYING_X, LYING_Z, FENCE = (5, 1), (5, 5), (17, 1), (17, 5), (17, 9), (188, 0)
 CLOTH, TORCH, HAY, SAND, PANE = (35, 0), 50, (170, 0), (24, 2), (160, 1)
+CLAUDE, STUDIO = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec", "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"  # the heads over the signs
+STONE_STAIR, WHITE_STAIR, WHITE_SLAB, STONE_SLAB = 109, 156, (44, 7), (44, 5)
 BRICK_STAIR, DARK_STAIR, SPRUCE_STAIR = 108, 164, 134
 EAST, WEST, SOUTH, NORTH = 0, 1, 2, 3                                                       # what a stair climbs toward; 4 more turns it head down
 
@@ -58,15 +60,37 @@ def pipe(into, *points, block=COPPER, wide=1):
                     into[x + (i if az != bz or ay != by else 0), y + (j if ay == by else 0), z + (j if ay != by else i if ax != bx else 0)] = block
 
 
+def toward(dx, dz):
+    """The way a stair climbs that stands at dx, dz and leans on the middle."""
+    return (EAST if dx < 0 else WEST) if abs(dx) >= abs(dz) else (SOUTH if dz < 0 else NORTH)
+
+
+def plume(into, x, y, z, tall, wide=1.4, lean=1):
+    """Smoke that widens and drifts as it rises, thin at its end."""
+    for up in range(tall):
+        r = wide * (.7 + up / tall * .9)
+        cx, cz = x + lean * up * .35 + .6 * math.sin(up * .7), z + .8 * math.sin(up * .5)
+        for dx in range(-4, 5):
+            for dz in range(-4, 5):
+                if math.hypot(dx, dz) <= r and (up < tall * .6 or (dx * 3 + dz * 5 + up) % 3):
+                    into[round(cx) + dx, y + up, round(cz) + dz] = (95, 7) if up < 3 else (95, 8) if up < tall * .55 else (95, 0)
+
+
 def kiln(tall=17, r0=5.4):
-    """A bottle kiln: a brick bottle with iron-dark hoops, its fire seen through four mouths, soot at its neck."""
-    shell, hoop, fire = {}, {}, {}
+    """A bottle kiln: a brick bottle rounded off with stairs, two dark hoops, a hooded mouth on three sides with its fire behind it, soot and smoke at its neck."""
+    shell, hoop, fire, ease, smoke, trim = {}, {}, {}, {}, {}, {}
+    radius = lambda y: r0 - .3 * abs(y - 3) / 3 if y / tall < .35 else r0 * (1 - (y / tall - .35) * 1.25) if y / tall < .8 else r0 * .42
+    span = range(-math.ceil(r0) - 1, math.ceil(r0) + 2)
     for y in range(tall):
-        t = y / tall
-        r = r0 - .3 * abs(y - 3) / 3 if t < .35 else r0 * (1 - (t - .35) * 1.25) if t < .8 else r0 * .42
-        ring(shell, 0, y, 0, r, STONE if y == 0 else SOOT if y > tall - 3 else BRICK, 1.5)
-        if y in (5, 9):
-            ring(hoop, 0, y, 0, r + .1, SOOT, .9)
+        ring(shell, 0, y, 0, radius(y), STONE if y == 0 else SOOT if y > tall - 3 else BRICK, 1.5)
+        for dx in span:
+            for dz in span:
+                far = math.hypot(dx, dz)
+                if y and radius(y) + .3 < far <= radius(y - 1) + .3:                        # where the wall steps in, a stair leans on it
+                    ease[dx, y, dz] = (BRICK_STAIR, toward(dx, dz))
+    for y in (5, 9):
+        ring(hoop, 0, y, 0, radius(y) + .1, SOOT, .9)
+    ring(trim, 0, tall, 0, radius(tall - 1), STONE_SLAB, .9)
     R = round(r0)
     for dx, dz in ((1, 0), (-1, 0), (0, -1)):
         for a in (-1, 0, 1):
@@ -81,12 +105,17 @@ def kiln(tall=17, r0=5.4):
                         shell.pop((x, y, z), None)
                         if y < 3 and deep == 1:
                             fire[x, y, z] = HOT if y == 1 else GLOW
+            trim[dx * (R + 1) + dz * a, 3, dz * (R + 1) + dx * a] = (STONE_STAIR, toward(dx, dz) + 4) if a else STONE_SLAB   # the hood over the mouth
+            if a:
+                trim[dx * (R + 1) + dz * a, 0, dz * (R + 1) + dx * a] = (STONE_STAIR, toward(dx, dz))
     for x in range(-2, 3):
         for z in range(-2, 3):
             if abs(x) + abs(z) < 4:
                 fire[x, 0, z] = GLOW if (x + z) % 2 else HOT
                 fire[x, 1, z] = HOT if (x + z) % 2 else GLOW
-    return recipe("object", shell=shell, hoop=hoop, fire=fire)
+    plume(smoke, 0, tall - 1, 0, 12, 1.3)
+    ease = {at: block for at, block in ease.items() if at not in shell}
+    return recipe("object", smoke=smoke, ease=ease, shell=shell, hoop=hoop, fire=fire, trim=trim)
 
 
 def frame(w, d, tall, posts, wall_block=BRICK, gate=1):
@@ -244,7 +273,7 @@ def crystal(beams):
     return recipe("object", blades=keep)
 
 
-def great_bridge(span=22):
+def great_bridge(span=26):
     """The bridge over the fire: three brick arches on stone piers, five wide, parapets with lamps. It runs along x, y 0 is the deck."""
     deck, pier, arch, rail = {}, {}, {}, {}
     half = span // 2
@@ -272,12 +301,69 @@ def great_bridge(span=22):
 
 
 def crane():
-    """A swinging crane at the edge of the gorge: a post, a boom of two beams, a block of gypsum on its chain."""
-    post = {(0, y, 0): LOG for y in range(10)} | {(x, 0, z): LYING_X if x else LYING_Z for x, z in ((1, 0), (2, 0), (-1, 0), (-2, 0), (0, 1), (0, 2), (0, -1), (0, -2))}
-    boom = {(x, 9, 0): LYING_X for x in range(-4, 9)} | {(x, 10, 0): (126, 1) for x in range(0, 6)} | {(n + 1, 5 + n, 0): SPRUCE for n in range(4)} | {(n + 2, 5 + n, 0): SPRUCE for n in range(3)}
-    load = {(8, y, 0): FENCE for y in range(4, 9)} | {(x, y, z): WHITE for x in (7, 8, 9) for y in (2, 3) for z in (-1, 0, 1)}
-    back = {(-4, 8, 0): STONE, (-4, 7, 0): STONE, (-3, 8, 0): STONE}
-    return recipe("object", post=post, boom=boom, load=load, back=back)
+    """A swinging crane at the edge of the gorge: a stepped foot, a braced mast, a boom of two beams, a round counterweight and a block of gypsum on its chain."""
+    foot = {(x, 0, z): STONE for x in (-1, 0, 1) for z in (-1, 0, 1)}
+    foot |= {(x, 0, z): (STONE_STAIR, toward(x, z)) for x in range(-2, 3) for z in range(-2, 3) if max(abs(x), abs(z)) == 2 and abs(x) + abs(z) < 4}
+    post = {(0, y, 0): LOG for y in range(1, 13)}
+    post |= {(x, 1, z): (SPRUCE_STAIR, toward(x, z)) for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+    boom = {(x, 11, z): LYING_X for x in range(-6, 11) for z in (-1, 1)} | {(x, 11, 0): SPRUCE for x in (-6, -3, 3, 6, 10)} | {(0, 11, z): LYING_Z for z in (-1, 1)}
+    boom |= {(n + 1, 7 + n, 0): (SPRUCE_STAIR, EAST + 4) for n in range(4)} | {(-n - 1, 7 + n, 0): (SPRUCE_STAIR, WEST + 4) for n in range(4)}
+    boom |= {(n + 1, 12 - (n > 5) * 0, 0): FENCE for n in range(0)} | {(0, 13, 0): (126, 1)}
+    weight = {}
+    for y in range(4):                                                                      # a drum of stone hung under the short arm
+        for x in range(-7, -3):
+            for z in range(-2, 2):
+                corner = x in (-7, -4) and z in (-2, 1)
+                edge = x in (-7, -4) or z in (-2, 1)
+                if corner:
+                    continue
+                if edge and y in (0, 3):
+                    weight[x, 7 + y, z] = (STONE_STAIR, toward(x + 5.5, z + .5) + (4 if y == 0 else 0))
+                else:
+                    weight[x, 7 + y, z] = STONE if edge else COBBLE
+    chain = {(9, y, 0): (101, 0) for y in range(5, 11)}
+    load = {(x, y, z): WHITE for x in (8, 9, 10) for y in (2, 3) for z in (-1, 0, 1)} | {(x, 4, z): WHITE_SLAB for x in (8, 10) for z in (-1, 0, 1)} | {(9, 4, z): SPRUCE for z in (-1, 0, 1)}
+    return recipe("object", foot=foot, load=load, boom=boom, post=post, chain=chain, weight=weight)
+
+
+def trestle(at, z0, z1, deck, ground):
+    """The charging bridge: stone goes on it from the mesa to the shoulder of the tall kiln. Its bents stand on the ground, whose top course `ground` answers."""
+    plank, beam, leg, rail, load = {}, {}, {}, {}, {}
+    for z in range(z0, z1 + 1):
+        for x in range(-2, 3):
+            plank[at + x, deck, z] = DARK if abs(x) == 1 else SPRUCE
+        beam[at - 2, deck - 1, z] = beam[at + 2, deck - 1, z] = LYING_Z
+        if (z - z0) % 4 == 0:
+            for x in (-3, 3):
+                rail |= {(at + x, deck, z): SPRUCE, (at + x, deck + 1, z): FENCE}
+        rail[at - 3, deck + 1, z] = rail[at + 3, deck + 1, z] = FENCE
+        for x in (-3, 3):
+            rail.setdefault((at + x, deck, z), (126, 9))
+    for z in range(z0 + 7, z1, 8):
+        low = [ground(at + side * 3, z) for side in (-1, 1)]
+        mid = (deck + max(low)) // 2
+        for side, foot in zip((-1, 1), low):                                                # a leg steps out by one at the tie beam
+            leg |= {(at + side * 2, y, z): LOG for y in range(mid + 1, deck - 1)} | {(at + side * 3, y, z): LOG for y in range(foot + 1, mid)}
+        beam |= {(at + x, deck - 1, z): LYING_X for x in range(-2, 3)} | {(at + x, mid, z): LYING_X for x in range(-3, 4)}
+        for n, x in enumerate((-1, 0, 1)):
+            leg[at + x, mid + 1 + n, z] = (SPRUCE_STAIR, EAST)
+    for z in (z0 + 14, z0 + 20, z0 + 38):                                                   # trucks of stone on the way
+        for x in (-1, 0, 1):
+            for dz in range(4):
+                load[at + x, deck + 1, z + dz] = (173, 0) if dz in (0, 3) and x else (SPRUCE_STAIR, (SOUTH if dz == 0 else NORTH) + 4) if dz in (0, 3) else (126, 13)
+                load[at + x, deck + 2, z + dz] = SPRUCE if x or dz in (0, 3) else WHITE
+        load |= {(at, deck + 3, z + 1): WHITE, (at, deck + 3, z + 2): WHITE_SLAB}
+    return recipe("bridge", **{name: {(x, y - 1, z): block for (x, y, z), block in part.items()} for name, part in (("leg", leg), ("beam", beam), ("plank", plank), ("rail", rail), ("load", load))})
+
+
+def lit(beams):
+    """A crystal for a dark hall, with light in its feet and in its blades."""
+    built = crystal(beams)
+    rows = []
+    for part in built["parts"]:
+        for x, y, z, *block in part["blocks"]:
+            rows.append([x, y, z, *((169, 0) if (x * 3 + y * 5 + z * 7) % 9 == 0 else tuple(block))])
+    return Recipe("object", [{"name": "blades", "blocks": rows}])
 
 
 def blocks(kind=0):
@@ -296,28 +382,118 @@ def wood_stack():
     return recipe("object", wood={(x, y, z): LYING_Z for x in range(5) for y in range(3) for z in (0, 1) if y < 2 or 0 < x < 4}, post={(x, y, 0): SPRUCE for x in (-1, 5) for y in range(3)})
 
 
-def drift():
-    """What those who watch stand on: a floating shelf of white rock with a crystal on it. y 0 is its floor."""
-    rock, top, thing = {}, {}, {}
+def flight(wide=9, drop=3):
+    """A stair of brick between two cheeks that comes down from a terrace toward -z. y 0 is its lowest step and z 0 the step at the top."""
+    step, cheek = {}, {}
+    half = wide // 2
+    for n in range(drop):
+        for x in range(-half, half + 1):
+            step[x, drop - 1 - n, -n] = (BRICK_STAIR, SOUTH)
+            step |= {(x, y, -n): BRICK for y in range(drop - 1 - n)}
+        for x in (-half - 1, half + 1):
+            cheek |= {(x, y, -n): BRICK for y in range(drop - n)} | {(x, drop - n, -n): STONE_SLAB}
+    for x in (-half - 1, half + 1):
+        cheek |= {(x, y, 0): STONE for y in range(drop + 1)} | {(x, drop + 1, 0): FENCE, (x, drop + 2, 0): (89, 0), (x, drop + 3, 0): STONE_SLAB}
+    return recipe("bridge", step=step, cheek=cheek)
+
+
+def parapet(edge, gaps):
+    """A low wall along the rim of a terrace, with a pier every fifth block. `edge` is a row of blocks, `gaps` the ones left out."""
+    wall = {}
+    for n, (x, z) in enumerate(edge):
+        if (x, z) in gaps:
+            continue
+        if n % 5 == 0 or any((x + a, z + b) in gaps for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            wall |= {(x, 0, z): BRICK, (x, 1, z): STONE_SLAB}
+        else:
+            wall[x, 0, z] = WALL
+    return recipe("object", wall=wall)
+
+
+def dais():
+    """The place of the monument: two round steps of stone about a floor of brick and white, and four lamps."""
+    step, floor, lamp_ = {}, {}, {}
     for x in range(-10, 11):
-        for z in range(-8, 9):
-            far = math.hypot(x / 9.6, z / 7.6) + .06 * math.sin(3 * math.atan2(z, x) + 1)
+        for z in range(-10, 11):
+            far = math.hypot(x, z)
+            if far <= 6.4:
+                floor[x, 1, z] = STONE if far > 5.4 else BRICK if far > 4.4 else WHITE if far > 1.5 else SMOOTH
+                floor[x, 0, z] = STONE
+            elif far <= 7.4:
+                step[x, 1, z], step[x, 0, z] = (STONE_STAIR, toward(x, z)), STONE
+            elif far <= 8.4:
+                step[x, 0, z] = STONE
+            elif far <= 9.4:
+                step[x, 0, z] = (STONE_STAIR, toward(x, z))
+    for x, z in ((4, 4), (-4, 4), (4, -4), (-4, -4)):
+        lamp_ |= {(x, 2, z): STONE, (x, 3, z): WALL, (x, 4, z): WALL, (x, 5, z): (89, 0), (x, 6, z): STONE_SLAB}
+    return recipe("bridge", step=step, floor=floor, lamp=lamp_)
+
+
+def limelight():
+    """The monument: a glowing lump of quicklime, a cube of gold three wide without its corners."""
+    return recipe("monument", body={(x, y, z): (41, 0) for x in (-1, 0, 1) for y in range(3) for z in (-1, 0, 1) if not (x and z and y != 1)})
+
+
+def flame():
+    """The marker over the monument: a drop of fire in the team's colour, white at its heart."""
+    cloth, heart = {}, {}
+    for y, reach in enumerate((.5, 1.5, 2.3, 2.3, 1.8, 1.2, .8, .3, .3)):
+        for x in range(-2, 3):
+            for z in range(-2, 3):
+                if math.hypot(x, z) <= reach:
+                    (heart if y in (2, 3) and abs(x) + abs(z) == 2 and x * z == 0 else cloth)[x, y, z] = CLOTH
+    return recipe("object", cloth=cloth, heart={at: WHITE for at in heart})
+
+
+def spawn_pad():
+    """Cloth round a light, in the team's colour."""
+    return recipe("object", cloth={(x, 0, z): CLOTH for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z}, light={(0, 0, 0): (138, 0)})
+
+
+def drift():
+    """The floating shelf of those who watch, about the block they stand on: worn white rock in beds, a grove of crystals at its back, a loaded cart and a crate of blocks."""
+    rock, top, thing, scrub = {}, {}, {}, {}
+    beds = lambda y: WHITE if y < 3 else (159, 0) if y < 5 else CLAY if y < 6 else (159, 12) if y < 9 else SOOT if y % 3 else GLOW
+    high = lambda x, z: max(0, round(3.4 * math.exp(-((x + 8) ** 2 + (z - 8) ** 2) / 30) + 2.6 * math.exp(-((x - 9) ** 2 + (z - 9) ** 2) / 22)))
+    ground = {}
+    for x in range(-18, 19):
+        for z in range(-11, 19):
+            dx, dz = x, z - 3
+            way = math.atan2(dz, dx)
+            far = math.hypot(dx / 15, dz / 11) + .07 * math.sin(3 * way + 1) + .04 * math.sin(7 * way)
             if far <= 1:
-                top[x, 0, z] = WHITE if (x // 3 + z // 3) % 3 else (1, 3)
-                deep = round(12 * (1 - far) ** .8) + 1
-                for y in range(1, deep + 1):
-                    rock[x, -y, z] = WHITE if y < 3 else (159, 0) if y < 5 else CLAY if y < 6 else (159, 12) if y < 9 else SOOT if y % 3 else GLOW
-    for part in crystal(((.45, .2, 9, 2), (-.35, .3, 7, 2), (.1, -.5, 6, 1)))["parts"]:
-        for x, y, z, *block in part["blocks"]:
-            thing[x + 5, y + 1, z + 1] = tuple(block)
-    for part in cart()["parts"]:
-        for x, y, z, *block in part["blocks"]:
-            thing[x + 1, y + 1, z - 5 + 1] = tuple(block)
-    thing = {at: block for at, block in thing.items() if not (abs(at[0]) < 3 and abs(at[2]) < 3)}
-    thing |= {(-5, y, z): BRICK if y == 1 else STONE for y in (1, 2) for z in (-3, 3)}
-    return recipe("object", rock=rock, top=top, thing=thing)
+                ground[x, z] = high(x, z)
+                for y in range(-round(15 * (1 - far) ** .7) - 1, ground[x, z] + 1):
+                    rock[x, y, z] = beds(-y)
+                if (x * 5 + z * 3) % 11 < 2 and y > 0:
+                    rock[x, y, z] = (159, 0)
+    def put(made_, ax, az, turn=False):
+        for part in made_["parts"]:
+            for x, y, z, *block in part["blocks"]:
+                at = (ax + (z if turn else x), az + (x if turn else z))
+                if at in ground or y > 3:
+                    thing[at[0], y + 1 + ground.get((ax, az), 0), at[1]] = tuple(block)
+    put(crystal(((.4, .2, 13, 3), (-.35, .3, 9, 2), (.1, -.5, 7, 2), (-.5, -.2, 6, 1))), 7, 9)
+    put(crystal(((-.4, .15, 10, 2), (.35, .35, 7, 2), (-.1, -.5, 5, 1))), -8, 8)
+    put(crystal(((.55, .1, 5, 1), (-.4, .4, 4, 1))), -11, 0)
+    put(cart(), 10, 0)
+    put(blocks(), -5, 11)
+    for x, z in ground:
+        if (x, ground[x, z] + 1, z) not in thing and math.hypot(x, z) > 4 and not (z < 0 and abs(x) < 6) and (x * 7919 + z * 104729) % 19 == 0:
+            scrub[x, ground[x, z] + 1, z] = (32, 0)
+            rock[x, ground[x, z], z] = (12, 0)
+            rock[x, ground[x, z] - 1, z] = SAND
+    for x in (-2, 0, 2):
+        pass
+    top |= {(x, 0, z): BRICK if (x + z) % 2 else STONE for x in (-1, 0, 1) for z in (-1, 0, 1)}
+    top[0, 0, 0] = WHITE
+    built = recipe("object", rock=rock, top=top, thing=thing, scrub=scrub)
+    heads = [(-3, 2, -5), (2, 2, -5)]
+    built["parts"].append({"name": "heads", "blocks": [[*at, 144, 1] for at in heads], "contents": [{"at": list(at), "head": STUDIO, "turn": 180} for at in heads]})
+    return built
 
 
 ALL = {"kiln": kiln(), "kiln-tall": kiln(21, 5.9), "kiln-low": kiln(13, 4.4), "hall": burners_hall(), "house": house(), "house-long": house(3, 6), "house-high": house(3, 4, 6), "shed": mixing_shed(), "rack": rack(), "cart": cart(),
        "crystal": crystal(((.5, .15, 12, 2), (-.4, .35, 9, 2), (.05, -.45, 8, 2), (-.55, -.3, 6, 1))), "crystal-tall": crystal(((.35, -.1, 17, 3), (-.45, .3, 11, 2), (.2, .55, 8, 2))), "crystal-low": crystal(((.6, .1, 7, 2), (-.3, -.5, 5, 1))),
-       "crystal-cave": crystal(((.55, .1, 7, 2), (-.5, .3, 6, 1))), "bridge": great_bridge(), "crane": crane(), "blocks": blocks(), "sacks": blocks(1), "lamp": lamp(), "cordwood": wood_stack(), "drift": drift()}
+       "crystal-cave": lit(((.55, .15, 11, 2), (-.5, .3, 8, 2), (.1, -.6, 7, 1))), "bridge": great_bridge(), "crane": crane(), "blocks": blocks(), "sacks": blocks(1), "lamp": lamp(), "cordwood": wood_stack(), "flight-wide": flight(), "flight": flight(5), "dais": dais(), "limelight": limelight(), "flame": flame(), "spawn-pad": spawn_pad(), "drift": drift()}

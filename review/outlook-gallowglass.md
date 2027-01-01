@@ -18,7 +18,15 @@ with the spawn stands between them. Thatched crofts stand on the green. Water fl
 
 - Every tower belongs to the castle.
 - The rooms are recipes, furnished for their trade.
+- The wool monuments stand outside at the door wall of the keep, so an enemy sees them from the yard.
+- Corner towers have a guard room at the height of the wall walk and a store below it.
+- Each defence wall wears piers of stone under slabs of dark oak, a beam along its top and a cloth over the way.
+- Flags stand on the teeth of the walls and on the keep's turrets, and striped banners hang down the outer faces.
+- Three in ten stairs of a thatched roof are full blocks, so the straw looks laid by hand.
+- An archery range and a stable fill the yard behind the keep.
 
 ## What went wrong
 
 - A chest of the dye house stood in its oven and took two blocks. `prop stands whole` named it.
+- Flags that waved out over the void stayed white, because nobody owns a column without land. They wave over the yard now.
+- `wall has air over` stays: the slabs of oak lie on eight blocks of each wall, half a block high.

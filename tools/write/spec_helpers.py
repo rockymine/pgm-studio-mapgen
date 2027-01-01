@@ -1,4 +1,4 @@
-"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside.
+"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside, both_teams.
 Put `tools/write` on sys.path to import them."""
 
 
@@ -95,3 +95,21 @@ def inside(x, z, ring):
         if (az > z) != (bz > z) and x < ax + (bx - ax) * (z - az) / (bz - az):
             held = not held
     return held
+
+
+# ── goals ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+FACING = {"north": "south", "south": "north", "west": "east", "east": "west"}
+
+
+def both_teams(wools, colours):
+    """Red's `wools` and their half turns for blue about 0, 0, each half turn in its colour of `colours`. An image that is left
+    to the studio takes its team's own colour, and any block of that colour on the map then counts as the wool."""
+    def turned(wool, colour):
+        far = lambda spot: {**spot, "x": -spot["x"] - 1, "z": -spot["z"] - 1}
+        (ax, az), (bx, bz) = wool["house"]["wings"][0]["corners"]
+        return {**wool, "id": f"wool-blue-{colour}", "owner": "blue", "color": colour, "spawn": far(wool["spawn"]),
+                "protection": [{"points": [[-x, -z] for x, z in ring["points"]]} for ring in wool["protection"]],
+                "house": {**wool["house"], "wings": [{"corners": [[-bx - 1, -bz - 1], [-ax - 1, -az - 1]]}], "chests": [[bx - ax - x, bz - az - z] for x, z in wool["house"]["chests"]]},
+                "doors": [{**door, "edge": FACING[door["edge"]]} for door in wool["doors"]], "monuments": [{**far(spot), "team": "red"} for spot in wool["monuments"]]}
+    return wools + [turned(wool, colour) for wool, colour in zip(wools, colours)]
