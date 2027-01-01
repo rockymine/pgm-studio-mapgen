@@ -1217,7 +1217,7 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `opus56-jadewater` | dtm | Opus 5.6 | rice terraces on both sides of a lake one block deep, half turned, 114 by 246: a pavilion island between limestone towers in the middle, an islet off each front, two stairs a side cut from the water up into the terraces. Two monuments a team stand side by side on a broad terrace with paddies, ripe fields and houses. 86 props, none declined. Complaints left: `opposing goals apart` (167 and 170, at most 150), `goal spawn ratio` of the east monument (2.77, at least 3), `ground off ways` (16 %, at most 12), `zone over void`, and `ground joins without lip` and `flat joins land` on towers and stairs |
+| `opus56-jadewater` | dtm | Opus 5.6 | two farming valleys on a shallow karst lake, half turned, 130 by 220, second version: a stone gate and limestone towers stand in water that can be walked, a beach and a cliff 8 high on each side, a temple stair and two gullies up. Rice steps flooded by masks in the west, a pagoda in bamboo in the east. Two temple bells a team hang under roofs of their own. 109 pieces, none declined. Complaints left: `monument material` (13 blocks of obsidian), `goal found early`, and `ground joins without lip` and `flat joins land` on the cliff and the field steps. Its report is `reports/opus56-jadewater-2.md` |
 
 ## Leatmill (26 Dec), a test of what a script can state
 

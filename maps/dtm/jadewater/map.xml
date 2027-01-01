@@ -9,10 +9,6 @@
     <authors>
         <author>Opus 5.6</author>
     </authors>
-    <contributors>
-        <contributor uuid="fe3608b7-d105-4029-8800-34b3147065b6" contribution="Original builder of the copied trees"/>
-        <!-- rockymine -->
-    </contributors>
     <teams>
         <team id="red-team" color="red" max="16">Red</team>
         <team id="blue-team" color="blue" max="16">Blue</team>
@@ -53,7 +49,7 @@
         </kit>
     </kits>
     <spawns>
-        <default yaw="-90" region="observer-spawn"/>
+        <default yaw="270" region="observer-spawn"/>
         <spawn team="red-team" kit="spawn-kit" yaw="180" region="red-spawn-point"/>
         <spawn team="blue-team" kit="spawn-kit" region="blue-spawn-point"/>
     </spawns>
@@ -62,10 +58,10 @@
         <mode id="mode-glass" after="20m" material="glass"/>
     </modes>
     <destroyables>
-        <destroyable id="west-monument" name="West Monument" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="west-monument-region"/>
-        <destroyable id="east-monument" name="East Monument" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="east-monument-region"/>
-        <destroyable id="east-monument-2" name="East Monument" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="east-monument-2-region"/>
-        <destroyable id="west-monument-2" name="West Monument" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="west-monument-2-region"/>
+        <destroyable id="west" name="West" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="west-region"/>
+        <destroyable id="east" name="East" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="east-region"/>
+        <destroyable id="east-2" name="East" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="east-2-region"/>
+        <destroyable id="west-2" name="West" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="west-2-region"/>
     </destroyables>
     <filters>
         <any id="block-break-void-filter">
@@ -97,30 +93,27 @@
         </all>
     </filters>
     <regions>
-        <point id="blue-spawn-point">0,17,-102</point>
-        <point id="red-spawn-point">0,17,102</point>
-        <point id="observer-spawn">-66,31,0</point>
-        <rectangle id="blue-spawn" min="-8,-112" max="12,-91"/>
-        <rectangle id="red-spawn" min="-12,91" max="8,112"/>
-        <cuboid id="west-monument-region" min="-29,18,56" max="-28,21,57"/>
-        <cuboid id="east-monument-region" min="28,18,53" max="29,21,54"/>
-        <cuboid id="east-monument-2-region" min="28,18,-57" max="29,21,-56"/>
-        <cuboid id="west-monument-2-region" min="-29,18,-54" max="-28,21,-53"/>
+        <point id="blue-spawn-point">-0.5,18,-92.5</point>
+        <point id="red-spawn-point">0.5,18,92.5</point>
+        <point id="observer-spawn">-81,34,0</point>
+        <rectangle id="blue-spawn" min="-10,-99" max="9,-79"/>
+        <rectangle id="red-spawn" min="-9,79" max="10,99"/>
+        <cuboid id="west-region" min="-30,18,55" max="-27,22,58"/>
+        <cuboid id="east-region" min="27,18,54" max="30,22,57"/>
+        <cuboid id="east-2-region" min="27,18,-58" max="30,22,-55"/>
+        <cuboid id="west-2-region" min="-30,18,-57" max="-27,22,-54"/>
         <union id="spawns">
             <region id="red-spawn"/>
             <region id="blue-spawn"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="-11,94" max="-8,97"/>
-            <rectangle id="iron-cube-1" min="8,-97" max="11,-94"/>
+            <rectangle id="iron-cube-0" min="5,80" max="8,83"/>
+            <rectangle id="iron-cube-1" min="-8,-83" max="-5,-80"/>
         </union>
-        <negative id="not-build-area">
-            <rectangle id="build-area-1" min="-46,-27" max="46,27"/>
-        </negative>
         <apply enter="red-team" region="red-spawn" message="You may not enter the enemy's spawn!"/>
         <apply enter="blue-team" region="blue-spawn" message="You may not enter the enemy's spawn!"/>
         <apply block-place="only-iron-cause-world" block-break="only-iron" region="spawns" message="You may not edit spawn!"/>
-        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="not-build-area" message="You may not edit the void!"/>
+        <apply block-place="block-place-void-filter" block-break="block-break-void-filter" region="everywhere" message="You may not edit the void!"/>
     </regions>
     <renewables>
         <renewable region="iron-cubes" renew-filter="only-iron" replace-filter="only-air" avoid-players="2"/>
@@ -177,5 +170,5 @@
     <hunger>
         <depletion>off</depletion>
     </hunger>
-    <maxbuildheight>34</maxbuildheight>
+    <maxbuildheight>42</maxbuildheight>
 </map>
