@@ -1,6 +1,6 @@
 # Fifteen Stones: a calm map from a small grammar
 
-31 December 2026, second and third round 1 January 2027. Studio `rockymine/pgm-studio` main at `6d60d39`, on a server of this session. Nothing was written to the deployed studio, and no
+31 December 2026, three more rounds 1 January 2027. Studio `rockymine/pgm-studio` main at `6d60d39`, on a server of this session. Nothing was written to the deployed studio, and no
 studio code was changed.
 
 ## What was set out to be built
@@ -24,6 +24,8 @@ places or forms were taken over. What was taken is the idea of a grammar: a fixe
 - The storehouse had a checkered lattice, which was the one restless thing on the map. It has plain slate panels now.
 - The stones stood on the gravel, where nobody expects one. Each stands on a bed of moss with a kerb.
 - Stone lanterns stood by the wool monuments and looked clumsy. Flags stand there now.
+- A wall wore one whole roof of slabs, which looked flat, and four slabs and the ends of the timber gates hung over the void, where no player
+  can break them. Strips over the posts replace the roof, and the gates end at the lane's edge.
 - The mats were laid as a pinwheel, and its corners read as one slanted line. The hems run straight now.
 - The frame of a wall was sunk into the ground until its height was stated.
 - The moss bed beside the pond showed soil over the water. The bed is gone.

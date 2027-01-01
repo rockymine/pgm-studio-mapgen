@@ -31,9 +31,10 @@ fifteenth on the island in the middle. They are cut square, and every one stands
 - A flag that touches the pool is plain andesite, and the squares of the floor begin one block behind it.
 - The spawn and the wools use the studio's own pad of two by two on a corner of blocks, so the point lies in the middle of a door four wide. A pad
   recipe of one's own would put the point on a block.
-- A defence wall wears posts in the bays of the courts, a beam and a roof of slabs. Its bedrock is one block wider than the lane
+- A defence wall wears posts in the bays of the courts, a beam and a strip of slabs over every post. Its bedrock is one block wider than the lane
   at each end.
 - Flags in the team's colour mark the front, the wool monuments and the head of the east lane.
+- Only needles and branches reach out over the void, since the map lets a player break those there and no slab or plank.
 - The palette is dark oak, quartz, grey stone, slate clay, moss and nether brick. Colour is left to the teams and the goals: cloth, pads, markers and
   one course of clay under the eaves of a wool house.
 - The middle island is its own half turn, so the rules state half of it. A stair turns wrong where both halves are stated.

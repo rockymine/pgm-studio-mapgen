@@ -132,10 +132,9 @@ cloth = [{"id": f"cloth of {name}", "material": TINT, "masks": [{"kind": "blocks
 refinement = {
     "themes": {"garden": {"paint": [{"id": "fill", "material": solid(1)}]}}, "mapTheme": "garden", "biome": {"kind": "solid", "id": 29}, "modifiers": [], "paint": ground.paint() + [water, swamp, carpet, *cloth],
     "dressing": {"recipes": RECIPES, "paints": {"team": [{"id": "team colour", "masks": [{"kind": "blocks", "blocks": ["wool"]}], "material": TINT}]}, "pieces": kinds(pieces, RECIPES), "placement": [
-        {"id": "piece over ground", "for": ["frame-west", "frame-east"]},               # the roof of a wall reaches as far as its bedrock
         {"id": "piece keeps clear", "for": ["frame-west", "frame-east", "stone-5", "pine-hall"]},  # the frame dresses its wall; stone and pine flank the spawn's way of eight
         {"id": "piece off door approach", "for": ["stone-5", "pine-hall"]},
-        {"id": "wall has air over", "for": ["wall"]},                        # the roof of a wall is half a block, and a player climbs over it
+        {"id": "wall has air over", "for": ["wall"]},                        # a strip on a wall is half a block, and a player climbs over it
         {"id": "observer floor level", "for": ["observer"]},                            # the stand hangs in the air, over the middle
     ]},
     "roomStyles": {"spawn": None, "wool": None}, "authors": ["Opus 5.6"], "created": "2026-12-31",

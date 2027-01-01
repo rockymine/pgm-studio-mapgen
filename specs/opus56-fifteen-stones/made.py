@@ -255,8 +255,8 @@ def gate():
         out |= {(x, y, 0): POST for y in range(7)}
         out[x, 0, 0] = GREY
     out |= {(x, 5, 0): DARK for x in range(2, 10)}
-    out |= {(x, 7, 0): DARK for x in range(-1, 13)} | {(x, 8, 0): TILE_LOW for x in range(-1, 13)}
-    out[-1, 7, 0], out[12, 7, 0] = stair(164, "e", True), stair(164, "w", True)
+    out |= {(x, 7, 0): DARK for x in range(12)} | {(x, 8, 0): TILE_LOW for x in range(12)}
+    out[0, 7, 0], out[11, 7, 0] = stair(164, "e", True), stair(164, "w", True)
     out |= {(x, 6, 0): FENCE for x in (4, 7)}
     return recipe("object", frame=out)
 
@@ -274,7 +274,8 @@ def bridge():
 
 
 def wall_frame():
-    """The dress of a defence wall across a lane of 12: posts on both faces in the bays of the courts, a beam and a roof of slabs.
+    """The dress of a defence wall across a lane of 12: posts on both faces in the bays of the courts, a beam and a strip of slabs
+    across the wall over every post.
     The bedrock is at z 1 and 2 and one block wider than the lane at each end."""
     out = {}
     for z, back in ((0, "s"), (3, "n")):
@@ -283,7 +284,7 @@ def wall_frame():
                 out |= {(x, 0, z): GREY, (x, 1, z): POST, (x, 2, z): POST}
             else:
                 out[x, 2, z] = stair(164, back, over=True)
-    out |= {(x, 3, z): WOOD_LOW for x in range(-1, 13) for z in range(4)}
+    out |= {(x, 3, z): WOOD_LOW for x in (0, 5, 6, 11) for z in range(4)}
     return recipe("object", frame=out)
 
 
