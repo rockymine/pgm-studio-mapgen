@@ -33,7 +33,7 @@ A vertex is `[x, z]` or `[x, z, y]`, where `y` is the height there. Points and l
 1. Draw the land as one rough polygon.
 2. Lay five to ten places over it: spawn, goals, the landmark, a wood, a yard, and one area that stays open. Their size is approximate.
 3. Join them with lines of `kind` `road` or `path`, and name what each way connects.
-4. Store with `"verdict": "proposed"` and show the author the page `/maps/{slug}/sketch`, stage Places, as a picture.
+4. Store with `"verdict": "proposed"` and show the author a picture of the studio's Sketch page, stage Places.
 5. Change the plan until nothing stands without a place. Then shape the ground and design the pieces, each for its place and its size.
 
 A single tree, rock or lamp needs no place. `POST /map/{slug}/places/{id}/shape` turns an approved place into ground. The result is often stiff, so draw the final ground by hand and keep the places as its plan.
