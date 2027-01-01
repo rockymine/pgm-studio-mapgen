@@ -20,8 +20,6 @@
 
 **Put cliff strata in `wall`.** State `follow` 100 and `reach` (1 to 64, 16 by default), so each bed rises and falls with the land, and use the same stack in `fill` and in the steepest slope band. Beds that follow count from the ground, so the first band lies at the mean height and all below is stone; `"ending": "cycle"` repeats beds downwards.
 
-**Match the edge of the map to its outline.** Level bands of contrasting colours read as built, so they need straight sides. A wandering or frayed outline takes one rock with soft beds, and no stripes of wool or clay around it.
-
 **Break long beds with rules on the faces**: `blocks` `air` `beside`, and a `not` on grass, dirt and coarse dirt. One rule lays the same beds a few courses higher or lower in cells about 14 blocks wide. A second lays one colour in a `noise` of about 11 blocks. A player then sees beds that break off and shift, while patches of two or three blocks look random.
 
 **Treat a jump in hue as a boundary**: red sand beside sand is two areas, not one noise field. On flat ground the edge is ragged or blended, with no strip of a third material. Rock shows through grass, sand or snow only on steep ground; a shore is sand, then stone where it steepens.

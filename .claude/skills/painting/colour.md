@@ -79,8 +79,8 @@ A loud block is fine as an accent or a speck and wrong in a mass. By texture con
 diorite, mossy cobblestone, diorite, granite (35 and up), then hay, red mushroom, brick, cobblestone and grass
 (28 to 32).
 
-Stone (12), sand (14), snow (7) and hardened clay (4) are calm. A limit of 28 for "keep it to
-under a third of a set" is a guess. Look at the result with `render/eye`.
+Stone (12), sand (14), snow (7) and hardened clay (4) are calm. Keep blocks over 28 to under a
+third of a set. Look at the result with `render/eye`.
 
 **Carry a stylised stone by one hue.** Prismarine, mossy cobblestone and emerald ore share a green; a stone of cyan clay is seen as dark grey.
 

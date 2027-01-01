@@ -45,8 +45,6 @@ Name a rebuilt map as `mode/name` to refresh its picture. A session that cannot 
 
 **Look at every stage before the next one uses it.** Arrangement, ground, paint, decoration (`pgm-map`).
 
-**A map without declines and complaints is not finished.** The checks say that it can be played and stored, and only the review says whether it is one place. In the report, name the weakest part of the map and say why it stayed.
-
 **Before you show a map, review it with `map-review`,** which holds the looks that no check replaces. Then walk the map with `GET /map/{slug}/walk`, from each spawn to each goal.
 
 A map is done when every complaint about a piece is mended, lifted for that piece with a placement line, or named in the report with its reason, and every open note has a reply.

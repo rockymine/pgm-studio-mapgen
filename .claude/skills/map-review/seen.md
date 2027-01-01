@@ -19,17 +19,8 @@
 | `GET /map/{slug}/findings` | declined pieces, `piece held`, `object stands whole`, `shape draws nothing` |
 | `GET /map/{slug}/themes/census` | a pattern that takes almost none of the ground |
 
-**Measure the calm.** `GET /map/{slug}/themes/census?format=text` lists the share of each ground and, under `seams`, the cells where two paints meet. Add up the seams and divide by the ground cells. Finished natural maps had 0.2 to 0.4, and two rejected pattern maps had 0.85. A high value is fine where the neighbours are close in colour, such as courses of brick, so it is a reason to look and no verdict.
-
 **No check reports these faults. Look for each one.**
 
-- A piece that looks thrown on: in line with nothing, or on a floor whose pattern it cuts.
-- An object that cannot be named from the way that passes it.
-- Two large objects that overlap in the view from a spawn or a way, so that neither is read.
-- Single blocks that stand up as pillars, or a check of two materials, on natural ground.
-- A boulder or a tree on a built floor.
-- Some pieces full of detail beside others that are plain bodies.
-- Dead ground behind a spawn.
 - A sign that faces away, and a chair that faces the wrong way.
 - Grass, snow or ice inside a building, below furniture or on a monument.
 - A leftover of an `around`, `above` or `not` mask, below furniture, at a cave mouth or at a door.
