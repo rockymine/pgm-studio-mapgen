@@ -25,7 +25,11 @@ An object is a structure that is neither a house, a tree nor a boulder, such as 
 
 **Give the form few materials and keep noise off it.** One body colour, one darker tone for depth and one accent show an outline. A speckled body, such as a marbled cake, loses it. Wool is a flat colour without texture, so a large body of wool needs steps, edges and shadow.
 
-**Build an object from the material it has in reality.** Wool is for cloth, sails, flags, team marks and paint. Wood, stone, clay, leaves and metal blocks give everything else a texture. If more than a fifth of the blocks in a map's own objects are wool, look at each object again; the fifth is a guess.
+**Build an object from the material it has in reality.** Wool is for cloth, sails, flags, team marks and paint. Everything else takes a material that has stairs and slabs, such as stone brick, quartz or wood, because wool has none and a dome or a telescope of wool stays a staircase of cubes. If more than a fifth of the blocks in a map's own objects are wool, look at each object again; the fifth is a guess.
+
+**Wool carries a toy world or a cloth scene where the thing itself is soft or brightly coloured**, such as a picnic blanket and the food on it, if the land around it stays natural.
+
+**Spend the detail on the landmark.** A telescope, a ship or a mill that names the map is the best object on it. A vehicle or a small copy of the landmark that only fills a spot is left out.
 
 **Do not frame every object in the same pale block.** A rim of quartz on a castle, a tree and a ship makes them one cut-out set and hides what each is.
 

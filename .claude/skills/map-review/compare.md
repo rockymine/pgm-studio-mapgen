@@ -24,4 +24,6 @@
 
 ## Check and adjust
 
+A high share of wool is no fault where the map shows soft or coloured things. One of the rejected maps, a picnic with a cloth and food, was liked in part, and its use of wool among the good points.
+
 The place of an object, its form and its job are in no value here. Judge them from the ways (`looks.md`).

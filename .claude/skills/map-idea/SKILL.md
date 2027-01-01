@@ -47,6 +47,8 @@ The arrangement, the biome and the size cannot change afterwards without redoing
 
 **Show the plan before the pieces.** Draw the land as one rough shape and lay the places over it (`places.md`, "Plan the map in places"). The picture of that plan goes to the author. Build on while the author is away, one map at a time, and finish its review before the next map begins.
 
+**Show the author four stages of a new map**: the plan, the painted ground, the landmark alone, and the finished map. A fault in an early stage is cheap to change. Where no answer comes, go on and list what was decided alone.
+
 **Plan a large place as a whole**, such as a station or a hotel, and decide how it looks at the end. Build it, then check that the look was reached.
 
 **Fill an empty place with what fits there**, such as plants, smoke or steam, craters, ore or small fragments.
@@ -56,6 +58,8 @@ The arrangement, the biome and the size cannot change afterwards without redoing
 **A side may be several islands.** A smaller middle island gives a fight of its own; one square platform per side makes maps look alike.
 
 ## Surroundings
+
+**Scenery outside the map is optional, and it comes last.** Build it only when the map itself has the detail it needs. Scenery that helps stands close, belongs to the same place and leaves the outline of the map readable, such as a belt of rocks around an asteroid. Single peaks and clouds 40 blocks out and more cost work that no player meets. The 40 is a guess.
 
 **Tie every piece to something else on the map.** Before placing one, say what it stands on, who uses it and what it acts on: a mill has a stream and a path for its sacks. The mill is an example, not a part to build.
 
