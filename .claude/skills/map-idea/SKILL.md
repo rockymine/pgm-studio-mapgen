@@ -13,6 +13,7 @@ description: Decide what a map is before drawing it. Load first when authoring a
 
 | Page | Open it to |
 |---|---|
+| `kinds.md` | choose the kind of map, and the shapes, pieces and scenery that go with it |
 | `places.md` | state places and make them read as one |
 | `groups.md` | plan a group of buildings |
 | `setting.md` | give the map a background and a name |
@@ -21,16 +22,14 @@ description: Decide what a map is before drawing it. Load first when authoring a
 **Decide in this order.**
 
 1. **The identity sentence**: what the map is for, what kind of place it is and what a player remembers. It is the header of the map, never the map itself.
-2. **The kind of map**: abstract (straight geometry, patterns, little greenery), natural (organic shapes, no flat tables or hard edges) or stylised (a natural place with exaggerated shapes or colours).
+2. **The kind of map**: the form of its land, how real it is, and what frames it (`kinds.md`).
 3. **The arrangement**: land, spawns, goals and routes (`ground`, `goals`, `spawns-and-rooms`).
 4. **The places**, each with its reason, its way in and its look (`places.md`).
 5. **The biome and three tone families**: ground, built and accent (`painting`).
 
 The arrangement, the biome and the size cannot change afterwards without redoing what came after.
 
-**The kind of map decides outline, ground and pieces together.** A straight outline carries patterns, flat ground and aligned pieces. A wandering outline carries natural ground, worn ways and no drawn floors or level stripes.
-
-**Keep one idea and cut the rest.** Give each large piece one job, such as cover, a way, a goal or a landmark, and leave open ground between the pieces. The landmark gets the most detail.
+**Keep one idea and cut the rest.** Give each large piece one job, such as cover, a way, a goal or a landmark, and leave open ground between the pieces. One or two landmarks get the most detail.
 
 **Measure a layout that the author drew before you choose its mode and theme.** Read the walks from spawn to goal, and tell the author what does not suit before you build.
 
