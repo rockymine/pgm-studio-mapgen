@@ -21,6 +21,14 @@ An object is a structure that is neither a house, a tree nor a boulder, such as 
 
 **Draw the outline first and look at it from 30 to 40 blocks.** If nobody can name the object at that distance, more detail does not help.
 
+**Then look at it from where players pass, 8 to 15 blocks away at eye height.** A large object shows one side there and fills the view, so each side needs a part that names it: a label, a handle, a neck, a window. An object that only the air shows as itself is made smaller, turned, or cut.
+
+**Give the form few materials and keep noise off it.** One body colour, one darker tone for depth and one accent show an outline. A speckled body, such as a marbled cake, loses it. Wool is a flat colour without texture, so a large body of wool needs steps, edges and shadow.
+
+**Give a glass body a solid outline.** Clear or tinted glass takes the colour of what stands behind it. A bottle needs a solid base, neck and cap, and calm ground behind it.
+
+**Build flat scenery only as a stage.** Flat pieces work in parallel layers seen from the front. Players walk round a piece that stands free, so it is a full body.
+
 For a bridge over water, load `water`.
 
 ## Surroundings

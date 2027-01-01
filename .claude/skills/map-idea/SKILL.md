@@ -39,6 +39,8 @@ The arrangement, the biome and the size cannot change afterwards without redoing
 
 **Write down what the map leaves out.** List every idea for it, keep one landmark and the pieces that explain it, and cut the rest. An idea is a reason to start a map and no reason to fill it.
 
+**Give each large piece one job before it gets a place**: cover, a way, a goal, a landmark or the edge of an area. Say what a player does there. Leave open ground between the pieces, so that each is seen alone, and stop when every area has its piece.
+
 **Judge a given layout before you choose its theme.** `layouts.md` says what to measure and what to tell the author.
 
 **Show the plan before the pieces.** One picture from above holds the land, the ways, the areas with their floors and the footprint of each piece. Build on while the author is away, one map at a time, and finish its review before the next map begins.

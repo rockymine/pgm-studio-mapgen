@@ -24,6 +24,8 @@
 **No check reports these faults. Look for each one.**
 
 - A piece that looks thrown on: in line with nothing, or on a floor whose pattern it cuts.
+- An object that cannot be named from the way that passes it.
+- Two large objects that overlap in the view from a spawn or a way, so that neither is read.
 - A boulder or a tree on a built floor.
 - Some pieces full of detail beside others that are plain bodies.
 - Dead ground behind a spawn.
