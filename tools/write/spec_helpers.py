@@ -1,4 +1,4 @@
-"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside, tile, both_teams.
+"""Short forms for a `build-spec.py`: solid, cell, bands, fill, recipe, piece, kinds, line, road, oval, between, inside, both_teams.
 Put `tools/write` on sys.path to import them."""
 
 
@@ -74,33 +74,6 @@ def road(name, material, outline, **rest):
 def oval(x, z, r, deep=None, turn=0, **rest):
     """The studio's `ellipse` about the middle of the block x, z, reaching `r` along x and `deep` along z before `turn`."""
     return {"type": "ellipse", "center_x": x + .5, "center_z": z + .5, "radius": r, "radius_z": deep or r, "turn": turn, **rest}
-
-
-def tile(blocks):
-    """One outline that holds exactly the `blocks`, a set of (x, z), wherever they lie: a drawn pattern in one paint rule. The
-    rectangles hang together by lines without width, walked out and back."""
-    rows, open_ = {}, {}
-    for x, z in blocks:
-        rows.setdefault(z, set()).add(x)
-    rects = []
-    for z in sorted(rows):
-        runs, held = set(), rows[z]
-        for x in sorted(held):
-            if x - 1 not in held:
-                start = x
-            if x + 1 not in held:
-                runs.add((start, x + 1))
-        for run in [run for run in open_ if run not in runs or rows.get(z - 1) is None]:
-            rects.append((*run, open_.pop(run), last + 1))
-        for run in runs:
-            open_.setdefault(run, z)
-        last = z
-    rects += [(*run, z, last + 1) for run, z in open_.items()]
-    ring, home = [], None
-    for x0, x1, z0, z1 in sorted(rects, key=lambda rect: (rect[2], rect[0])):
-        home = home or [x0, z0]
-        ring += [home, [x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]]
-    return {"type": "polygon", "vertices": ring + [home]}
 
 
 # ── heights ───────────────────────────────────────────────────────────────────────────────────────────────

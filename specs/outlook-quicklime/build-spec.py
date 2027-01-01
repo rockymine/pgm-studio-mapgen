@@ -17,9 +17,10 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools", "write")]
 import made  # noqa: E402
 from paint_rules import theme_rules  # noqa: E402
 
-LEVEL, FRONT, LEDGE, FIRE, BED, TABLE = 20, 18, 11, 8, 5, 31                              # top courses
+LEVEL, FRONT, DOCK, LEDGE, FIRE, BED, TABLE = 20, 18, 19, 11, 8, 5, 31                              # top courses
 MONUMENT, SPAWN, MESA = (-72, -2), (-100, 32), (-80, -36)
-CEILING = 44
+WORKS = 23                                                                                 # the works stand on a terrace of brick, three over the land
+CEILING = 48
 
 
 # ---------------------------------------------------------------- the ground
@@ -50,6 +51,11 @@ def mesa(x, z, base):
 
 def ground(x, z):
     base = between(x, [(-34, LEVEL), (-22, FRONT)])
+    if -31 < x < -17 and 27 < z < 42:                                                      # the dock and its store stand level
+        base = DOCK
+    face = min(1 - (x + 21) / 3, 1 - (z + 30) / 3)                                          # a quarry in benches of two that climb toward the corner
+    if x > -40 and z < -27 and face > 0:
+        base = max(base, FRONT + 1 + 2 * min(3, math.floor(face)))
     base = max(base, mesa(x, z, base))
     off, along = x - middle(z), abs(z - 1)
     open_ = between(along, [(27, 1), (37, 0)])                                             # the gorge closes toward the coasts
@@ -86,7 +92,10 @@ def rock(name, cx, cz, wide, deep, top, seed):
 
 shapes = [{"id": "land", "type": "polygon", "operation": "add", "floor": 0, "theme": "gypsum", "vertices": [list(at) for at in COAST], "points": points},
           rock("isle", 0, 0, 6, 12, 16, 0), rock("isle-far", -1, 35, 6, 7, 15, 2)]
-layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}}]}
+TERRACE = [(-114, 19), (-60, 19), (-60, 50), (-64, 52), (-80, 50), (-96, 53), (-110, 48), (-116, 40), (-117, 28)]
+works = [{"id": "terrace", "type": "polygon", "operation": "add", "relief_scope": "hold", "floor": 0, "height": WORKS + 1, "theme": "works", "vertices": [list(at) for at in TERRACE]}]
+layout = {"layers": [{"id": "ground", "name": "Ground", "base_y": 0, "layout": {"shapes": shapes, "groups": [{"id": "all", "name": "All", "mirrors": True, "shapeIds": [shape["id"] for shape in shapes]}]}},
+                     {"id": "works", "name": "Works", "base_y": 0, "layout": {"shapes": works, "groups": [{"id": "works", "name": "Works", "mirrors": True, "shapeIds": ["terrace"]}]}}]}
 
 
 def oval(x, z, r, deep=None, turn=0, **rest):
@@ -102,7 +111,7 @@ modifiers = [
     {"id": "adit", "op": "tunnel", "brush": "boulder", "cover": 2, "seed": 4, "mask": {"areas": [way(2.3, (round(middle(-10)) - 8, -10, 13), (-59, -16, 12), (-66, -24, 11), (*HALL, 11))]}},
     {"id": "hall", "op": "chamber", "floor": 11, "height": 11, "cover": 3, "mask": {"areas": [oval(*HALL, 10, 7, 20, rough={"cell": 6, "share": .15, "seed": 3})]}},
     {"id": "vein", "op": "chamber", "floor": 10, "height": 4, "cover": 3, "mask": {"areas": [oval(HALL[0] + 1, HALL[1] - 3, 5, 2, 20)]}},
-    {"id": "back-way", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 7, "mask": {"areas": [way(2.2, (HALL[0] - 5, HALL[1] + 3, 11), (-86, -20, 13), (-92, -10, 17), (-92, 1, 21), seed=3)]}},
+    {"id": "back-way", "op": "tunnel", "brush": "boulder", "cover": 1, "seed": 7, "mask": {"areas": [way(2.2, (HALL[0] - 5, HALL[1] + 3, 11), (-90, -20, 13), (-97, -10, 17), (-97, 1, 21), seed=3)]}},
 ]
 
 
@@ -125,7 +134,9 @@ EMBER, RUST, SOOT, UMBER, COAL, STONE, ANDESITE, GRAVEL = solid(159, 1), solid(1
 # burnt black at the fire, then red, then clay, and clean white gypsum in beds above
 STRATA = bands("height", (cell(6, 3, SOOT, COAL), 9), (cell(7, 3, SOOT, UMBER), 2), (UMBER, 2), (RUST, 1), (EMBER, 1), (CLAY, 2), (PALE, 2), (WHITE, 3), (SANDSTONE, 1), (WHITE, 3), (PALE, 1), (WHITE, 2), (SANDSTONE, 1), (WHITE, 40))
 FLOOR = cell(31, 7, WHITE, WHITE, WHITE, PALE)
-THEMES = {"gypsum": theme_rules(STRATA, STRATA, bands("slope", (FLOOR, 40), (STRATA, 60)), 2)}
+RETAINING = bands("height", (cell(6, 3, SOOT, COAL), 9), (cell(7, 3, SOOT, UMBER), 2), (UMBER, 2), (RUST, 1), (EMBER, 1), (CLAY, 2), (solid(98), 2), (solid(45), 3), (solid(98), 40))
+PAVING = {"kind": "checker", "size": 3, "even": solid(98), "odd": solid(1, 6)}
+THEMES = {"gypsum": theme_rules(STRATA, STRATA, bands("slope", (FLOOR, 40), (STRATA, 60)), 2), "works": theme_rules(RETAINING, RETAINING, PAVING, 1)}
 AIR = {"kind": "blocks", "blocks": ["air"]}
 FLAT = {"kind": "slope", "to": 38}
 HIGH = {"kind": "height", "from": 16}
@@ -140,25 +151,17 @@ def road(name, radius, *points):
     return {"id": name, "label": "path", "material": cell(21, 3, SANDSTONE, SANDSTONE, SAND), "outline": line(radius, *points, rough={"cell": 7, "share": .15, "seed": len(name)}), "masks": []}
 
 
-def yard(name, x0, z0, x1, z1):
-    """A paved yard: a kerb of brick, slabs of two greys inside it."""
-    box = lambda n: {"type": "rectangle", "min_x": x0 + n, "min_z": z0 + n, "max_x": x1 + 1 - n, "max_z": z1 + 1 - n}
-    return [{"id": f"{name}-kerb", "material": solid(45), "outline": box(0), "masks": [FLAT]}, {"id": name, "material": {"kind": "checker", "size": 2, "even": STONE, "odd": ANDESITE}, "outline": box(1), "masks": [FLAT]}]
-
-
 mx, mz = MONUMENT
 sx, sz = SPAWN
 CAVES = ("adit", "hall", "back-way")
 paint = [
-    {"id": "sand", "material": SAND, "masks": [FLAT, HIGH, NOISE(11, .62, 4)]},
-    *yard("kilns", -90, 18, -58, 43), *yard("landing", -111, 23, -92, 42),
-    {"id": "plaza-edge", "material": solid(45), "outline": oval(mx + .5, mz + .5, 8.6)}, {"id": "plaza", "material": {"kind": "checker", "size": 2, "even": STONE, "odd": ANDESITE}, "outline": oval(mx + .5, mz + .5, 7.6)},
-    {"id": "plaza-ring", "material": solid(45), "outline": oval(mx + .5, mz + .5, 4.6)}, {"id": "plaza-heart", "material": WHITE, "outline": oval(mx + .5, mz + .5, 3.6)},
-    road("home", 1.8, (-99, 24), (-96, 12), (-84, 2), (-79, -1)), road("out", 1.8, (-65, -2), (-58, -2)), road("front", 1.8, (-34, -2), (-27, 2), (-20, 2)),
-    road("yard-way", 1.6, (-74, 18), (-73, 8), (-72, 5)), road("round-north", 1.6, (-57, 40), (-46, 42), (-34, 42), (-30, 30), (-27, 18), (-27, 2)), road("round-south", 1.6, (-57, -39), (-50, -43), (-40, -42), (-33, -35), (-31, -24), (-28, -12), (-27, 2)),
-    road("mesa-way", 1.6, (-96, 12), (-104, -2), (-105, -19), (-97, -29), (-90, -32)),
-    *[{"id": f"{name}-floor", "material": cell(9, 3, WHITE, WHITE, SANDSTONE), "masks": [{"kind": "blocks", "blocks": ["air"], "of": name, "side": "above"}]} for name in CAVES],
-    *[{"id": f"{name}-walls", "material": cell(10, 3, WHITE, PALE, WHITE), "masks": [{"kind": "blocks", "of": name, "side": side}]} for name in CAVES for side in ("beside", "below")],
+    {"id": "sand", "material": SAND, "masks": [FLAT, HIGH, NOISE(11, .62, 4), {"kind": "blocks", "of": "terrace", "not": True}]},
+    road("home", 1.8, (-100, 16), (-97, 11), (-84, 2), (-81, -1)), road("out", 1.8, (-63, -2), (-58, -2)), road("front", 1.8, (-34, -2), (-27, 2), (-20, 2)),
+    *[{"id": f"brick-{n}", "label": "path", "material": solid(45), "outline": line(1.6, *points), "masks": [{"kind": "blocks", "of": "terrace"}]} for n, points in enumerate((((-100, 20), (-100, 25)), ((-66, 20), (-66, 34), (-62, 43)), ((-66, 34), (-92, 34))))],
+    road("yard-way", 1.6, (-66, 16), (-68, 6)), road("round-north", 1.6, (-57, 40), (-46, 42), (-34, 42), (-30, 30), (-27, 18), (-27, 2)), road("round-south", 1.6, (-57, -39), (-50, -43), (-40, -42), (-33, -35), (-31, -24), (-28, -12), (-27, 2)),
+    road("mesa-way", 1.6, (-97, 11), (-104, -2), (-105, -19), (-97, -29), (-90, -32)),
+    *[{"id": f"{name}-floor", "material": cell(9, 3, UMBER, solid(159, 9), UMBER), "masks": [{"kind": "blocks", "blocks": ["air"], "of": name, "side": "above"}]} for name in CAVES],
+    *[{"id": f"{name}-walls", "material": cell(10, 4, SOOT, UMBER, COAL, UMBER), "masks": [{"kind": "blocks", "of": name, "side": side}]} for name in CAVES for side in ("beside", "below")],
     {"id": "vein-lava", "material": solid(11), "masks": [{"kind": "blocks", "blocks": ["air"], "of": "vein", "side": "above"}, {"kind": "height", "to": 9}]},
     {"id": "needles", "material": WHITE, "masks": [AIR, {"kind": "blocks", "of": "hall"}, {"kind": "blocks", "of": "ground", "side": "above"}, {"kind": "cell", "seed": 11, "cellSize": 1, "jitter": 0, "rise": 1, "to": .12}]},
     {"id": "needle-tips", "material": solid(95), "masks": [AIR, {"kind": "blocks", "of": "hall"}, {"kind": "blocks", "of": "needles", "side": "above"}]},
@@ -178,40 +181,55 @@ def row(name, style, places, **rest):
     return [recipe(f"{name}-{n}", x, z, style if isinstance(style, str) else style[n % len(style)], turn=turn[0] if turn else 0, **rest) for n, (x, z, *turn) in enumerate(places)]
 
 
-FLOORED = {"at": LEVEL + 1}
+FLOORED, UP = {"at": LEVEL + 1}, {"at": WORKS + 1}
 BRIDGE = [recipe("bridge", round(middle(-2)), -2, height={"at": LEVEL})]
-STEPS = [recipe(f"stone-{n}", x, z, "stone", height={"at": BED + 1}) for n, (x, z) in enumerate(((-49, 9), (-46, 10), (-43, 9), (-40, 10)))]
-WORKS = [recipe("burners", *SPAWN, "hall", room="spawn-red"), *row("kiln", ("kiln-tall", "kiln", "kiln-low"), ((-82, 35), (-68, 36), (-62, 24)), height=FLOORED), recipe("shed", -80, 23, height=FLOORED),
-         recipe("house-0", -91, -13, "house-long", turn=90), recipe("house-2", -24, 34, "house"), recipe("house-3", -25, -33, "house-long"),
-         *row("crane", "crane", ((-60, 6), (-32, -12, 180)), height=FLOORED), *row("rack", "rack", ((-86, 12), (-98, 45), (-58, 13, 90))), *row("cart", "cart", ((-67, 12, 90), (-23, -14))),
-         *row("blocks", ("blocks", "sacks"), ((-54, 30), (-86, 28), (-24, 23), (-72, 29), (-37, -44), (-88, 42), (-60, -8))), *row("cordwood", "cordwood", ((-76, 44), (-90, 20), (-107, 4))),
-         *row("lamp", "lamp", ((-90, 14), (-80, 10), (-62, -7), (-24, 7), (-60, 30), (-100, -16), (-40, -36), (-40, 36)))]
+STEPS = [recipe(f"stone-{n}", x, z, "stone", height={"at": BED + 1}) for n, (x, z) in enumerate(((-47, 9), (-45, 11), (-43, 9), (-40, 10)))]
+RIM = [(x, 19) for x in range(-114, -60)] + [(-61, z) for z in range(20, 50)]
+OPEN = {(x, 19) for x in (*range(-104, -95), *range(-68, -63))} | {(-61, z) for z in range(41, 46)}
+YARD = [recipe("burners", *SPAWN, "hall", **{"for": "spawn-red"}), *row("kiln", ("kiln-tall", "kiln"), ((-86, 40), (-71, 40)), height=UP), recipe("shed", -77, 27, turn=90, height=UP), recipe("trestle", 0, 0, height={"at": 1}),
+        recipe("stair-home", -100, 18, "flight-wide", height=FLOORED), recipe("stair-yard", -66, 18, "flight", height=FLOORED), recipe("stair-east", -60, 43, "flight", turn=90, height=FLOORED), recipe("rim", 0, 0, height=UP),
+        recipe("dais", mx, mz, height=FLOORED),
+        recipe("store", -26, 35, "house", height={"at": DOCK + 1}),
+        *row("crane", "crane", ((-61, 11), (-34, -28))), recipe("crane-dock", -19, 31, "crane", turn=270, height={"at": DOCK + 1}), *row("rack", "rack", ((-88, 10),)), *row("cart", "cart", ((-75, 12, 90), (-23, -14))),
+        *row("blocks", ("blocks", "sacks"), ((-29, 41), (-27, -25))), *row("yard", ("blocks", "cordwood", "cordwood"), ((-65, 26), (-63, 38, 90), (-97, 45)), height=UP),
+        *row("lamp", "lamp", ((-93, 14), (-61, 14), (-24, 7), (-100, -16), (-38, -36), (-40, 38), (-22, 27)))]
 CRYSTALS = [*row("crystal", ("crystal-tall", "crystal", "crystal-low"), ((-82, -40), (-64, -44), (-22, 14), (-109, -4), (-23, -20), (-100, -34))),
-            *[recipe(f"deep-{n}", x, z, "crystal-cave", turn=turn, height={"at": 11}) for n, (x, z, turn) in enumerate(((-81, -34, 0), (-67, -28, 180), (-74, -26, 90)))]]
-MID = [recipe("mid-crystal", -2, 5, "crystal-low"), recipe("far-crystal", -2, 35, "crystal")]
-props = [*BRIDGE, *STEPS, *WORKS, *CRYSTALS, *MID, {"kind": "fluid", "id": "fire", "shape": "basin", "level": FIRE, "fluid": "lava", "outline": {"type": "rectangle", "min_x": -60, "max_x": -32, "min_z": -38, "max_z": 40}},
-         recipe("drift", 0, 78, height={"at": 40}, mirrors=False)]
-CLOSE = [thing["id"] for thing in (*STEPS, *WORKS, *CRYSTALS, *MID) if thing["id"] != "burners"]
-placement = [{"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road")]
-styles = {**made.ALL, "stone": made.recipe("object", rock={(x, y, z): made.SOOT if (x + z + y) % 3 else made.COAL for x in (0, 1) for z in (0, 1) for y in range(5)})}
+            *[recipe(f"deep-{n}", x, z, "crystal-cave", turn=turn, height={"at": 11}) for n, (x, z, turn) in enumerate(((-80, -33, 0), (-71, -29, 180)))]]
+MID = [recipe("mid-crystal", -1, 3, "crystal-low"), recipe("far-crystal", -2, 35, "crystal")]
+props = [*BRIDGE, *STEPS, *YARD, *CRYSTALS, *MID, {"kind": "fluid", "id": "fire", "shape": "basin", "level": FIRE, "fluid": "lava", "outline": {"type": "rectangle", "min_x": -60, "max_x": -32, "min_z": -38, "max_z": 40}},
+         {"id": "drift", "kind": "object", "recipe": "drift", "for": "observer"}, {"id": "marker", "kind": "object", "recipe": "flame", "for": "goal marker", "paint": "colour"},
+         {"id": "pad", "kind": "object", "recipe": "spawn-pad", "for": "spawn point", "paint": "colour"}]
+CLOSE = [thing["id"] for thing in (*STEPS, *YARD, *CRYSTALS, *MID) if thing["id"] != "burners"]
+placement = [{"id": "piece keeps clear", "for": ["dais", "stair-home", "rim", "burners", "trestle", "kiln-0"], "masks": []}, {"id": "piece off goal", "for": ["dais"], "masks": []}, {"id": "piece off goal marker", "for": ["dais"], "masks": []}, {"id": "piece off door approach", "for": ["stair-home", "rim"], "masks": []},
+             *({"id": kind, "for": CLOSE, "masks": []} for kind in ("piece back from house", "piece off object", "piece back from road"))]
+styles = {**made.ALL, "trestle": made.trestle(-86, -24, 33, TABLE, lambda x, z: WORKS if z >= 19 else round(ground(x, z))), "rim": made.parapet(RIM, OPEN), "stone": made.recipe("object", rock={(x, y, z): made.SOOT if (x + z + y) % 3 else made.COAL for x in (0, 1) for z in (0, 1) for y in range(5)})}
 
 
 # ---------------------------------------------------------------- how it is played
 
+TEAMED = {"kind": "teamTint", "blockId": 35, "neutral": solid(35)}
+WORN = {"unbreakable": True, "enchantments": [{"name": "projectile protection", "level": 1}]}
+QUICK = [{"name": "efficiency", "level": 1}]
+KIT = {"id": "spawn-kit", "clear": True, "items": [                                          # a stone pickaxe makes the monument last
+    {"slot": 0, "material": "stone sword", "unbreakable": True}, {"slot": 1, "material": "bow", "unbreakable": True, "enchantments": [{"name": "infinity", "level": 1}]},
+    {"slot": 2, "material": "stone pickaxe", "unbreakable": True, "enchantments": QUICK}, {"slot": 3, "material": "wood", "amount": 64}, {"slot": 4, "material": "stained clay", "amount": 48, "teamColor": True},
+    {"slot": 7, "material": "water bucket"}, {"slot": 8, "material": "golden apple"}, {"slot": 28, "material": "arrow"}],
+    "helmet": {"material": "iron helmet", **WORN}, "chestplate": {"material": "leather chestplate", "teamColor": True, **WORN}, "leggings": {"material": "chainmail leggings", **WORN},
+    "boots": {"material": "leather boots", "teamColor": True, **WORN}, "effects": [{"type": "damage resistance", "duration": "5s", "amplifier": 100}]}
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
-    "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
+    "kits": [KIT], "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 24,
-    "spawns": [{"id": "spawn-red", "team": "red", "point": {"x": sx + .5, "y": LEVEL + 1, "z": sz + .5}, "yaw": 180, "protection": [{"points": [[sx - 11, sz - 9], [sx + 8, sz - 9], [sx + 8, sz + 9], [sx - 11, sz + 9]]}],
+    "spawns": [{"id": "spawn-red", "team": "red", "x": sx + .5, "z": sz + .5, "turn": 180, "layer": "works", "protection": [{"points": [[sx - 7, sz - 8], [sx + 8, sz - 8], [sx + 8, sz + 8], [sx - 7, sz + 8]]}],
                 "house": {"wings": [{"corners": [[sx - 6, sz - 6], [sx + 6, sz + 6]]}], "style": None}, "doors": [{"edge": "north"}]}],
-    "destroyables": [{"owner": "red", "name": "Red Monument", "style": "pillar-3", "materials": "obsidian", "anchor": {"x": mx, "y": LEVEL + 1, "z": mz}, "height": {"over": 3}}],
+    "destroyables": [{"owner": "red", "name": "Monument", "recipe": "limelight", "materials": "gold block", "x": mx, "z": mz, "height": {"at": LEVEL + 5}}],
     "build": {"maxHeight": CEILING, "areas": [{"points": [[-22, -44], [22, -44], [22, 44], [-22, 44]]}]},
-    "observer": {"point": {"x": 0, "y": 41, "z": 78}, "yaw": 180, "signHolders": [{"point": {"x": -5, "y": 42, "z": 75}, "facing": "south"}, {"point": {"x": -5, "y": 42, "z": 81}, "facing": "north"}]},
-    "gamemodes": ["dtm"],
+    "observer": {"x": 0, "z": 78, "height": {"at": 40}, "turn": 180, "head": made.CLAUDE, "signHolders": [{"x": -2, "z": 74, "turn": 180}, {"x": 3, "z": 74, "turn": 180}]},
+    "gamemodes": ["dtm"], "meta": {"name": "Quicklime"},
 }
 refinement = {
     "themes": THEMES, "mapTheme": "gypsum", "biome": {"kind": "solid", "id": 2}, "modifiers": modifiers, "paint": paint,
-    "dressing": {"recipes": styles, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
+    "dressing": {"recipes": styles, "paints": {"colour": [{"id": "cloth in colour", "material": TEAMED, "masks": [{"kind": "blocks", "blocks": ["wool"]}]}]}, "pieces": made.kinds(props, styles), "placement": placement}, "roomStyles": {"spawn": None, "wool": None},
     "authors": ["Opus 5.6"], "created": "2026-12-28",
 }
 for name, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
