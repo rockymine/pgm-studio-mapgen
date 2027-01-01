@@ -20,29 +20,26 @@
  "spawns": [
   {
    "team": "red",
-   "point": {
-    "x": -29.5,
-    "y": 17,
-    "z": 60.5
-   },
-   "yaw": -135,
+   "x": -31.5,
+   "z": 60.5,
+   "turn": 225,
    "protection": [
     {
      "points": [
       [
-       -35,
+       -37,
        55
       ],
       [
-       -23,
+       -25,
        55
       ],
       [
-       -23,
+       -25,
        65
       ],
       [
-       -35,
+       -37,
        65
       ]
      ]
@@ -55,7 +52,24 @@
     {
      "edge": "east"
     }
-   ]
+   ],
+   "house": {
+    "wings": [
+     {
+      "corners": [
+       [
+        -37,
+        56
+       ],
+       [
+        -27,
+        64
+       ]
+      ]
+     }
+    ],
+    "style": null
+   }
   }
  ],
  "flags": [
@@ -64,12 +78,9 @@
    "name": "Red Flag",
    "posts": [
     {
-     "at": {
-      "x": 15.5,
-      "y": 16,
-      "z": 37.5
-     },
-     "yaw": 90
+     "x": 15.5,
+     "z": 37.5,
+     "turn": 90
     }
    ],
    "capture": "anytime"
@@ -81,11 +92,8 @@
  "spawners": [
   {
    "id": "temple-apple",
-   "at": {
-    "x": 0,
-    "y": 14,
-    "z": 0
-   },
+   "x": 0,
+   "z": 0,
    "reach": 6,
    "protect": 0,
    "delay": "45s",
@@ -104,28 +112,23 @@
   "duration": "12m"
  },
  "observer": {
-  "point": {
-   "x": 22,
-   "y": 30,
-   "z": 58
+  "x": -57.5,
+  "z": 0.5,
+  "height": {
+   "at": 27
   },
-  "yaw": 159,
+  "turn": 270,
+  "head": "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec",
   "signHolders": [
    {
-    "point": {
-     "x": 22,
-     "y": 31,
-     "z": 55
-    },
-    "facing": "south"
+    "x": -53,
+    "z": -2,
+    "turn": 270
    },
    {
-    "point": {
-     "x": 22,
-     "y": 31,
-     "z": 61
-    },
-    "facing": "north"
+    "x": -53,
+    "z": 3,
+    "turn": 270
    }
   ]
  },

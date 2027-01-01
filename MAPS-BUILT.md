@@ -1193,7 +1193,7 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `opus56-hypocaust` | ctf | Opus 5.6 | a Roman bath house, half turned, 76 by 132 and walled all round: each flag stands on a mosaic floor in an open hall with a ledge four higher, entered by a gate on its spawn's side or by a one-way drop from an upper walk, and a heating passage under the street comes up at the gate. A sand yard with a round temple and two pools joins the sides. Buildings, arches and columns are stated recipes. 84 props, none declined, 0.3 % unused. Complaints left: `ground joins without lip` on built walls, and two about how trees are turned |
+| `opus56-hypocaust` | ctf | Opus 5.6 | a Roman bath house, half turned, 76 by 132 and walled all round: each flag stands on a mosaic floor in an open hall with a ledge four higher, entered by a gate on its spawn's side or by a one-way drop from an upper walk, and a heating passage under the street comes up at the gate. A sand yard with a round temple and two pools joins the sides. Buildings, arches and columns are stated recipes. Rebuilt on 1 January 2027: walls in bays, framed mosaics, tiled roofs, an emptier yard, and an aqueduct on each side whose tower is the observer's place. 188 pieces, none declined, 1.2 % unused. Complaints left: `ground joins without lip` on built walls, and one about how trees are turned |
 
 ## Clampfire (25 Dec), Opus 5.6
 

@@ -4,8 +4,76 @@
 `rockymine/pgm-studio-mapgen` at `736ad6ce` (PR 139, open at the time). Nothing was written to the deployed studio and no
 studio code was changed.
 
+**The map was rebuilt on 1 January 2027, and the section "Second version" below holds what stands today.** The sections after
+it describe the first version and its run; the pictures show the map as it is now.
+
 **Not a clean test of the skills alone.** The run also saw the author's dictation on how each mode is played and notes of
 earlier runs from the project memory.
+
+## Second version, 1 January 2027
+
+Studio main at `6d60d3993d1a`, skills at `9238140e`, on a server of this session. The author's feedback on the first version:
+
+- The ways of the attackers and the options of the defenders are good and stay.
+- The buildings are weak and want patterns, since the map is strongly geometric and gets its nature from cypresses.
+- The observer's spawn is in the wrong place.
+- Some more detail, without overdoing it.
+- The middle feels crammed, though it still needs cover.
+
+**The middle was crammed on the map as it stood, too.** Sixteen columns and ruins stood in the yard beside the temple and the
+pools. Today it holds the temple, the two pools, four hedge troughs, four slim columns and a fountain on each end wall.
+
+![the middle](opus56-hypocaust/middle.jpg)
+
+| What changed | How |
+|---|---|
+| walls | every wall is in bays, inside and outside: a quartz pier every five to seven blocks, red clay between, a brick course in every fourth row |
+| floors | cream paving parted by clay lines that run from pier to pier; a running key frames the mosaics of the flag hall and the spawn terrace, and a star lies under the temple |
+| buildings | tiled roofs with gables on porches, closed bath and changing rooms; smooth arches over the flag hall; fire bowls as cover beside the flag |
+| spawn | a house of its own in the corner of the terrace, two blocks closer to the wall |
+| heating passage | brick heads on its pillars, and lit stoves |
+| outside | an aqueduct on each side on the map's middle line, ending at a water tower |
+| observer | on the western water tower, in line with the temple, looking along the whole yard |
+
+![the observer's view](opus56-hypocaust/observer.jpg)
+
+**The ways are the same, measured with `walk` before and after.**
+
+| Walk | First version | Today |
+|---|---|---|
+| own spawn to own flag | 54 | 56 |
+| own spawn to enemy flag | 124 | 128 |
+| flag to flag | 109 | 110 |
+| yard to flag | 44 | 44 |
+| through the passage | 76 | 76 |
+| yard to the ledge | 97 | 97 |
+| floor of the hall to its ledge, all the way round | 96 | 94 |
+
+188 pieces stand and none was declined. `coverage` reads 1.2 % unused, which is the two pools.
+
+**Rules lifted for named pieces, each looked at by eye.**
+
+| Rule | For | Why it is wrong there |
+|---|---|---|
+| `piece off goal`, `piece off goal marker` | the parts of the flag hall | the hall is built round the flag |
+| `piece keeps clear` | wall bays, stairs | they are the face of a wall or the edge of a step |
+| `piece off door approach` | wall bays, stairs, spawn house, one bench, one garden wall, one cypress, one terrace wall | each stands beside the way, and the way stays open |
+| `piece over ground` | wall bays, hall, aqueduct, water tower | they stand on the void side or on a wall |
+| `piece off object`, `tree off object` | wall bays, stairs, hall, pergola, fountain, aqueduct, tower, heads, cypresses | the pieces are meant to touch |
+| `piece held` | the second pair of heads | they stand on the observer's sign holders |
+
+**Complaints left.** `ground joins without lip` on built walls and passage edges (16), since a wall has no lip. `nearest tree
+turned` (3): a cypress looks the same from every side.
+
+**What was wrong first in this version.** Blue stained clay reads as violet, so team colours are wool. A pier stood in the
+gate, a cypress blocked the view from the spawn, and dirt showed at the garden's edges. A waterfall from the aqueduct would
+have let players swim to the top of the wall, so the water falls one block only.
+
+**Guesses.** Piers every 5 to 7 blocks (4 to 8 would do), which sets how calm a wall reads. Four fire bowls in the hall (2 to
+6), which sets how much cover a defender has. Four troughs and four columns in the yard (4 to 12 pieces), which sets how
+open the middle is.
+
+**Cost.** Opus 5.6; minutes and output tokens are not known.
 
 ## What was set out to be built
 

@@ -38,8 +38,8 @@
         </kit>
     </kits>
     <spawns>
-        <default yaw="159" region="observer-spawn"/>
-        <spawn team="red-team" kit="spawn-kit" yaw="-135" region="red-spawn-point"/>
+        <default yaw="270" region="observer-spawn"/>
+        <spawn team="red-team" kit="spawn-kit" yaw="225" region="red-spawn-point"/>
         <spawn team="blue-team" kit="spawn-kit" yaw="45" region="blue-spawn-point"/>
     </spawns>
     <flags>
@@ -65,13 +65,13 @@
         </not>
     </filters>
     <regions>
-        <point id="blue-spawn-point">29.5,17,-60.5</point>
-        <point id="red-spawn-point">-29.5,17,60.5</point>
-        <point id="observer-spawn">22,31,58</point>
+        <point id="blue-spawn-point">31.5,17,-60.5</point>
+        <point id="red-spawn-point">-31.5,17,60.5</point>
+        <point id="observer-spawn">-58,28,0</point>
         <point id="temple-apple-drop">0,14,0</point>
         <cylinder id="temple-apple-reach" base="0,14,0" radius="6" height="3"/>
-        <rectangle id="blue-spawn" min="23,-65" max="35,-55"/>
-        <rectangle id="red-spawn" min="-35,55" max="-23,65"/>
+        <rectangle id="blue-spawn" min="25,-65" max="37,-55"/>
+        <rectangle id="red-spawn" min="-37,55" max="-25,65"/>
         <cuboid id="blue-flag-net" min="-18,16,-40" max="-13,19,-35"/>
         <cuboid id="red-flag-net" min="13,16,35" max="18,19,40"/>
         <union id="spawns">

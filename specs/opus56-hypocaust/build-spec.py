@@ -4,17 +4,24 @@
 Red's half (z 0 to 65) is stated and the studio turns it onto Blue's. Heights are feet levels: the exercise yard in
 the middle stands at 13, the streets at 15, the spawn terrace at 17, the upper walk and the ledge of the flag hall at
 19, the heating passage under the street at 9. The ground is painted onto a grid, later areas over earlier ones, and
-the grid is written as the fewest rectangles, so no two shapes share a column.
+the grid is written as the fewest rectangles, so no two shapes share a column. `mosaics.py` holds the floors, `made.py`
+what stands on them.
 """
 import json
 import math
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.basename(HERE)
+sys.path.insert(0, HERE)
+import made
+import mosaics
+from made import moved, turned
 
 YARD, STREET, GARDEN, TERRACE, UPPER, PASSAGE = 13, 15, 16, 17, 19, 9
 CEILING = 13
+YARD_WALL, WALL, HIGH_WALL = 18, 21, 24
 
 
 # ---------------------------------------------------------------- the ground, area by area
@@ -47,37 +54,22 @@ for x in range(-9, 9):
         if math.hypot(x + 0.5, z + 0.5) <= 8.2:
             ground[x, z] = (0, YARD, "marble")
         if math.hypot(x + 0.5, z + 0.5) <= 6.6:
-            ground[x, z] = (0, YARD + 1, "mosaic")
+            ground[x, z] = (0, YARD + 1, "marble")
 
 # The streets, the garden and the plaza.
-area(-4, 3, 16, 50, STREET, "paving")
-area(-20, -5, 16, 50, STREET, "paving")
-area(4, 26, 16, 48, STREET, "paving")
+area(-20, 26, 16, 48, STREET, "paving")
+area(-20, 3, 49, 50, STREET, "paving")
 area(-37, -21, 16, 33, STREET, "garden")
 area(-37, -21, 34, 50, GARDEN, "garden")
 area(-31, -27, 16, 33, STREET, "paving")
 area(-31, -27, 34, 50, GARDEN, "paving")
-for z in (16, 50):
-    area(-4, 3, z, z, STREET, "marble")
-for x in (-4, 3):
-    area(x, x, 17, 39, STREET, "kerb")
-    area(x, x, 45, 49, STREET, "kerb")
+area(-37, -21, 34, 34, GARDEN, "marble")
+area(-21, -21, 34, 50, GARDEN, "marble")
+area(-37, 26, 16, 16, STREET, "marble")
 
 # The spawn terrace behind them.
 area(-37, 3, 51, 52, GARDEN, "marble")
 area(-37, 3, 53, 64, TERRACE, "paving")
-area(-37, -23, 53, 64, TERRACE, "team")
-area(-18, -1, 54, 63, TERRACE, "marble")
-area(-17, -2, 55, 62, TERRACE, "mosaic")
-area(-15, -4, 57, 60, TERRACE, "paving")
-area(-20, -19, 53, 56, TERRACE + 2, "masonry")
-area(-10, -9, 61, 64, TERRACE + 2, "masonry")
-
-# Garden walls to fight round, on the way past the spawn.
-area(-37, -33, 38, 38, GARDEN + 2, "masonry")
-area(-25, -21, 43, 43, GARDEN + 2, "masonry")
-area(-26, -22, 34, 34, GARDEN + 1, "marble")
-area(-36, -32, 46, 46, GARDEN + 1, "marble")
 
 # Steps from the yard up to the street and the garden.
 area(-6, 5, 14, 15, YARD + 1, "marble")
@@ -85,14 +77,10 @@ area(-34, -24, 14, 15, YARD + 1, "marble")
 
 # The flag hall: a floor, a ledge round it four higher, a gate toward the spawn's street.
 area(4, 26, 26, 48, STREET, "masonry")
-area(5, 25, 27, 47, UPPER, "ledge")
+area(5, 25, 27, 47, UPPER, "masonry")
 area(8, 22, 30, 44, STREET, "marble")
-area(9, 21, 31, 43, STREET, "mosaic")
-area(12, 18, 34, 40, STREET, "marble")
-area(13, 17, 35, 39, STREET + 1, "team")
-area(4, 7, 40, 44, STREET, "team")
-for west, north in ((10, 32), (19, 32), (10, 41), (19, 41)):
-    area(west, west + 1, north, north + 1, STREET + 3, "masonry")
+area(13, 17, 35, 39, STREET + 1, "marble")
+area(4, 7, 40, 44, STREET, "paving")
 
 # The long way round: up from the yard, behind the changing rooms and over the upper walk to the ledge.
 flight(28, 36, 14, 25, "south", YARD + 1, "marble")
@@ -101,6 +89,8 @@ area(27, 36, 26, 43, UPPER, "paving")
 area(26, 26, 35, 39, UPPER, "marble")
 
 # The heating passage: down from the yard, under the closed bath and the plaza, up in front of the gate.
+area(-20, -12, 7, 15, YARD, "marble")
+area(-12, -2, 39, 45, STREET, "marble")
 for x in range(-19, -12):
     for z in range(8, 16):
         ground[x, z] = (0, YARD - 1 - (z - 8) // 2, "passage")
@@ -116,21 +106,23 @@ for x in range(-12, -2):
             passage[x, z] = (0, feet, "passage")
         else:
             ground[x, z] = (0, feet, "passage")
-for x in (-17, -14, -11):
-    for z in (23, 26, 29, 32):
-        ground[x, z] = (0, STREET, "masonry")
-        del passage[x, z]
+area(-19, -13, 16, 16, STREET, "marble", CEILING)
+area(-11, -11, 40, 44, STREET, "marble", CEILING)
+PILLARS = [(x, z) for x in (-17, -14, -11) for z in (23, 26, 29, 32)]
+for at in PILLARS:
+    ground[at] = (0, STREET, "paving")
+    del passage[at]
 for z in (19, 24, 31, 37, 42):
     passage[-16, z] = (0, PASSAGE, "lamp")
 
-# The outer wall: nobody falls off this board.
-area(-38, -38, 0, 15, YARD + 4, "masonry")
-area(37, 37, 0, 15, YARD + 5, "masonry")
-area(-38, -38, 16, 65, STREET + 6, "masonry")
-area(-38, 4, 65, 65, TERRACE + 4, "masonry")
-area(4, 4, 49, 65, TERRACE + 4, "masonry")
-area(37, 37, 16, 44, UPPER + 5, "masonry")
-area(27, 37, 44, 44, UPPER + 5, "masonry")
+# The outer wall: nobody falls off this map.
+area(-38, -38, 0, 15, YARD_WALL, "masonry")
+area(37, 37, 0, 15, YARD_WALL, "masonry")
+area(-38, -38, 16, 65, WALL, "masonry")
+area(-38, 4, 65, 65, WALL, "masonry")
+area(4, 4, 49, 65, WALL, "masonry")
+area(37, 37, 16, 44, HIGH_WALL, "masonry")
+area(27, 37, 44, 44, HIGH_WALL, "masonry")
 
 
 def rectangles(cells):
@@ -152,354 +144,257 @@ def rectangles(cells):
         yield x, east, z, south, what
 
 
-def shapes(prefix, cells):
-    counts = {}
+def layer(name, title, cells):
+    counts, drawn = {}, []
     for west, east, north, south, (floor, height, theme) in rectangles(cells):
         counts[theme] = counts.get(theme, 0) + 1
-        yield {"id": f"{prefix}{theme}-{counts[theme]}", "type": "rectangle", "operation": "add",
-               "min_x": west, "max_x": east + 1, "min_z": north, "max_z": south + 1,
-               "floor": floor, "height": height, "theme": theme}
-
-
-def layer(name, title, cells):
-    drawn = list(shapes("" if name == "ground" else f"{name}-", cells))
-    dyed = [shape for shape in drawn if shape["theme"] == "team"]
-    red = [{**shape, "id": f"red-{shape['id']}", "theme": "red"} for shape in dyed]
-    blue = [{**shape, "id": f"blue-{shape['id']}", "theme": "blue", "min_x": -shape["max_x"], "max_x": -shape["min_x"],
-             "min_z": -shape["max_z"], "max_z": -shape["min_z"]} for shape in dyed]
-    plain = [shape for shape in drawn if shape not in dyed]
-    groups = [("side", f"{title}, one side", True, plain), ("red", "Red's floors", False, red),
-              ("blue", "Blue's floors", False, blue)]
+        drawn.append({"id": f"{'' if name == 'ground' else name + '-'}{theme}-{counts[theme]}", "type": "rectangle",
+                      "operation": "add", "min_x": west, "max_x": east + 1, "min_z": north, "max_z": south + 1,
+                      "floor": floor, "height": height, "theme": theme})
     return {"id": name, "name": title, "base_y": 0, "layout": {
-        "shapes": plain + red + blue,
-        "groups": [{"id": f"{name}-{group}", "name": says, "mirrors": mirrors, "shapeIds": [shape["id"] for shape in some]}
-                   for group, says, mirrors, some in groups if some]}}
+        "shapes": drawn,
+        "groups": [{"id": f"{name}-side", "name": f"{title}, one side", "mirrors": True, "shapeIds": [shape["id"] for shape in drawn]}]}}
 
 
 # ---------------------------------------------------------------- paint
 
-def solid(block, data=0):
-    return {"kind": "solid", "id": block, "data": data}
+def solid(block):
+    return {"kind": "solid", "id": block[0], "data": block[1]}
 
 
-def cell(palette, size=3, seed=11, rise=0):
-    return {"kind": "cell", "seed": seed, "cellSize": size, "jitter": 1, "warp": 1, "palette": palette, "rise": rise}
+def courses(*beds):
+    return {"kind": "banded", "axis": "height", "stack": {
+        "bands": [{"material": solid(block), "thickness": thick} for block, thick in beds], "ending": "hold"}}
 
 
-def stack(axis, *bands):
-    return {"kind": "banded", "axis": axis, "stack": {
-        "bands": [{"material": material, "thickness": thickness} for material, thickness in bands], "ending": "hold"}}
+# The one masonry of the map: footings of cream stone, then a course of brick after every three of red clay.
+MASONRY = courses((made.STONE, 9), *[bed for _ in range(5) for bed in ((made.BRICK, 1), (made.CLAY, 3))])
 
 
-BRICK, CLAY, ORANGE = solid(45), solid(172), solid(159, 1)
-SANDSTONE, SMOOTH, END, SAND = solid(24), solid(24, 2), solid(121), solid(12)
-QUARTZ, PRISMARINE, TEAL, DARK = solid(155), solid(168), solid(168, 1), solid(168, 2)
-GRASS, DIRT, COARSE = solid(2), solid(3), solid(3, 1)
-
-BRICKWORK = cell([CLAY, ORANGE, CLAY, BRICK], 3, 5, 2)
-FOOTINGS = stack("height", (cell([solid(1), solid(1, 5)], 4, 3, 3), 5), (SANDSTONE, 4), (BRICKWORK, 40))
+def theme(top, depth=1):
+    return {"paint": [{"id": "fill", "material": MASONRY},
+                      {"id": "surface", "material": top if isinstance(top, dict) else solid(top), "masks": [{"kind": "depth", "to": depth}]}]}
 
 
-def theme(surface, depth=1, wall=None):
-    return {"surface": {"material": surface, "depth": depth}, "wall": wall or FOOTINGS, "fill": wall or FOOTINGS,
-            "rim": {"enabled": False}}
-
-
+LAWN = {"kind": "banded", "axis": "depth", "stack": {"bands": [{"material": solid((2, 0)), "thickness": 1},
+                                                              {"material": solid((3, 0)), "thickness": 2}], "ending": "hold"}}
 THEMES = {
-    "paving": theme(cell([SMOOTH, SMOOTH, END, SMOOTH])),
-    "kerb": theme(CLAY),
-    "yard": theme({"kind": "noise", "seed": 8, "scale": 3, "octaves": 2, "stops": [SANDSTONE, SAND, SAND, SAND]}, 2),
-    "marble": theme(QUARTZ),
-    "basin": theme(PRISMARINE, 3),
-    "mosaic": theme({"kind": "checker", "size": 1, "even": QUARTZ, "odd": TEAL}),
-    "ledge": theme(QUARTZ),
-    "red": theme(solid(35, 14)),
-    "blue": theme(solid(35, 11)),
-    "masonry": theme(CLAY, 1, FOOTINGS),
-    "passage": theme(cell([BRICK, CLAY, BRICK], 2, 9)),
-    "lamp": theme(solid(169)),
-    "garden": theme(stack("depth", (GRASS, 1), (DIRT, 2)), 3),
+    "paving": theme(made.STONE), "yard": theme((12, 0), 2), "marble": theme(made.QUARTZ), "basin": theme((168, 0), 3),
+    "masonry": theme(made.QUARTZ), "passage": theme(made.BRICK), "lamp": theme(made.GLOW), "garden": theme(LAWN, 3),
 }
 
-
-# ---------------------------------------------------------------- what stands on it, block by block
-
-QUARTZ_AT, CHISELED, PILLAR = (155, 0), (155, 1), (155, 2)
-LYING_X, LYING_Z = (155, 3), (155, 4)
-CLAY_AT, ORANGE_AT, BRICK_AT, SMOOTH_AT = (172, 0), (159, 1), (45, 0), (24, 2)
-TEAL_AT, DARK_AT = (168, 1), (168, 2)
-SLAB, SLAB_UP = (44, 7), (44, 15)
-QUARTZ_STAIR, SAND_STAIR = 156, 128
-CLIMBS = {"east": 0, "west": 1, "south": 2, "north": 3}
-SPRUCE_LEAF, OAK_LEAF, SPRUCE_LOG = (18, 5), (18, 4), (17, 1)
-
-styles, props = {}, []
+INKS = {"G": solid(made.QUARTZ), "L": solid(made.TEAL), "D": solid(made.DARK), "R": solid(made.CLAY), "S": solid(made.STONE),
+        "W": solid((35, 0)), "T": {"kind": "teamTint", "blockId": 35, "neutral": solid((35, 0))}}   # blue clay reads as violet, so the teams have wool
+paint = []
 
 
-def place(name, blocks, x, y, z, label="object", parts=None, **stated):
-    """One thing of `blocks` ({(x, y, z): (id, data)}, y 0 its lowest course) with its corner at x, y, z."""
-    rows = lambda some: [[*at, *block] for at, block in sorted(some.items())]
-    if name not in styles:
-        styles[name] = {"kind": "recipe", "label": label, "parts": [
-            {"name": part, "blocks": rows(some)} for part, some in (parts or {"body": blocks}).items()]}
-    props.append({"kind": "recipe", "id": f"{name}-{sum(p['style'] == name for p in props) + 1}", "style": name,
-                  "x": x, "z": z, "turn": 0, "height": {"at": y}, **stated})
+def tile(blocks):
+    """One outline that holds exactly the `blocks`, a set of (x, z): a drawn pattern in one paint rule. Its rectangles hang
+    together by lines without width, walked out and back."""
+    ring, home = [], None
+    for west, east, north, south, _ in rectangles({at: 1 for at in blocks}):
+        x0, x1, z0, z1 = west, east + 1, north, south + 1
+        home = home or [x0, z0]
+        ring += [home, [x0, z0], [x1, z0], [x1, z1], [x0, z1], [x0, z0]]
+    return {"type": "polygon", "vertices": ring + [home]}
 
 
-def dome(blocks, middle_x, middle_z, base, radius, skin, tall=1.0):
-    """A shell of a dome over a round of `radius`, its lowest course at `base`."""
-    reach = int(radius) + 1
-    inside = lambda x, y, z: math.hypot(x, z, y / tall) <= radius
-    for y in range(0, int(radius * tall) + 1):
-        for x in range(-2 * reach, 2 * reach + 1):
-            for z in range(-2 * reach, 2 * reach + 1):
-                at = (x / 2, y, z / 2)
-                if (middle_x + x / 2) % 1 or (middle_z + z / 2) % 1 or not inside(*at):
-                    continue
-                if not (inside(at[0] + 1.5, y, at[2]) and inside(at[0] - 1.5, y, at[2]) and inside(at[0], y, at[2] + 1.5)
-                        and inside(at[0], y, at[2] - 1.5) and inside(at[0], y + 1.5, at[2])):
-                    blocks[int(middle_x + at[0]), base + y, int(middle_z + at[2])] = skin
+def floor(name, west, east, north, south, ink, masks=({"kind": "depth", "to": 1},)):
+    """Lays the floor `name`: `ink(x, z)` answers a letter of `INKS` for a block, or None to leave it."""
+    held = {}
+    for x in range(west, east + 1):
+        for z in range(north, south + 1):
+            letter = ink(x, z)
+            if letter:
+                held.setdefault(letter, set()).add((x, z))
+    for letter, blocks in held.items():
+        paint.append({"id": f"{name}-{letter}", "material": INKS[letter], "outline": tile(blocks), "masks": list(masks)})
 
 
-# The round temple in the middle, twelve columns under a teal dome.
-temple = {}
-for x in range(16):
-    for z in range(16):
-        far = math.hypot(x - 7.5, z - 7.5)
-        if 4.6 < far <= 6.6:
-            temple[x, 6, z] = SMOOTH_AT
-            temple[x, 7, z] = QUARTZ_AT
-        elif 6.6 < far <= 7.4:
-            temple[x, 7, z] = SLAB
-for turn in range(8):
-    angle = math.radians(22.5 + 45 * turn)
-    x, z = round(7.5 + 5.6 * math.cos(angle)), round(7.5 + 5.6 * math.sin(angle))
-    for y in range(6):
-        temple[x, y, z] = CHISELED if y in (0, 5) else PILLAR
-dome(temple, 7.5, 7.5, 8, 5.7, TEAL_AT, 0.8)
+def paved(x, z):
+    """Cream paving in squares of five, parted by lines of red clay that run from pier to pier."""
+    if ground[x, z][2] != "paving":
+        return None
+    if x in (-4, 3) and z < 51:
+        return None if 40 <= z <= 44 and x == -4 else "G"
+    return "R" if z % 5 == 0 or (x % 5 == 0 and x < -4) else None
+
+
+floor("street", -20, 3, 17, 50, paved)
+floor("terrace", -26, 3, 53, 64, paved)
+floor("garden-way", -31, -27, 16, 50, lambda x, z: "R" if x in (-31, -27) and z not in (16, 34) else None)
+floor("upper", 27, 36, 26, 43, lambda x, z: "R" if x in (28, 35) or z in (29, 35, 41) else None)
+
+
+def framed(name, west, east, north, south, field):
+    """A mosaic in a running key; `field(x, z)` draws inside the frame, from its own corner."""
+    wide, deep = east - west + 1, south - north + 1
+    floor(name, west, east, north, south,
+          lambda x, z: mosaics.key_frame(x - west, z - north, wide, deep) or field(x - west - 3, z - north - 3) or "G")
+
+
+floor("terrace-rim", -18, 0, 54, 64, lambda x, z: "G")
+framed("terrace-mosaic", -17, -1, 55, 63, lambda x, z: "D" if z == 1 and x % 2 and x not in (0, 10) else None)
+framed("hall-mosaic", 9, 21, 31, 43, lambda x, z: None)
+floor("flag-step", 13, 17, 35, 39, lambda x, z: "T" if max(abs(x - 15), abs(z - 37)) != 1 else "W")
+floor("gate-floor", 4, 7, 40, 44, lambda x, z: "T" if z in (40, 44) else None)
+floor("temple-star", -7, 6, 0, 6, lambda x, z: mosaics.star(x, z) if math.hypot(x + .5, z + .5) <= 6.6 else None)
+floor("spawn-front", -37, -25, 54, 64, lambda x, z: "T" if z == 54 or x == -25 else None)
+floor("spawn-floor", -36, -28, 57, 63, lambda x, z: "T" if max(abs(x + 32), abs(z - 60)) == 2 else "W")
+floor("yard-walk", -11, 27, 12, 15, lambda x, z: None if ground[x, z][2] != "yard" else "R" if z == 12 or x == -11 else "S")
+for west, east in ((-31, -16), (15, 30)):
+    floor(f"pool-ring-{east}", west - 1, east + 1, 0, 6, lambda x, z: "R" if z == 6 or x in (west - 1, east + 1) else None)
+    floor(f"pool-floor-{east}", west + 1, east - 1, 0, 4, lambda x, z: "D" if z == 4 or x in (west + 1, east - 1) else None)
+
+
+def meadow(name, block, share, seed):
+    paint.append({"id": name, "material": solid(block), "masks": [
+        {"kind": "blocks", "blocks": ["air"]}, {"kind": "blocks", "blocks": ["grass block"], "side": "below"},
+        {"kind": "cell", "to": share, "seed": seed}]})
+
+
+meadow("grass", (31, 1), .16, 4)
+meadow("daisies", (38, 8), .05, 9)
+meadow("alliums", (38, 2), .05, 21)
+
+# ---------------------------------------------------------------- what stands on it
+
+STUDIO = "d41c94cedeef76416e2067537b46192ec252b8024dea9ced6b88ce51fc3f7371"
+recipes, pieces = {}, []
+
+
+def place(name, parts, x, y, z, kind="object", contents=None, **stated):
+    """One piece of the blocks `parts` ({(x, y, z): (id, data)}, or a dict of such parts) with its 0, 0, 0 at x, y, z."""
+    if name not in recipes:
+        parts = parts if all(isinstance(key, str) for key in parts) else {"body": parts}
+        recipes[name] = {"kind": "blocks", "parts": [
+            {"name": part, "blocks": [[*at, *block] for at, block in sorted(blocks.items())],
+             **({"contents": contents[part]} if contents and part in contents else {})} for part, blocks in parts.items()]}
+    pieces.append({"kind": kind, "id": f"{name}-{sum(p['recipe'] == name for p in pieces) + 1}", "recipe": name,
+                   "x": x, "z": z, "turn": 0, "height": {"at": y}, **stated})
+
+
+# The walls in bays, inside. A row is drawn along x with its wall to the south and then turned: 1 has the wall to the west.
+INSIDE = [
+    ("yard-west", (0, 5, 10), YARD_WALL - YARD, 1, -37, YARD, 5), ("yard-east", (0, 4, 7), YARD_WALL - YARD, 3, 36, YARD, 12),
+    ("garden-north", (0, 6, 11, 17), WALL - STREET, 1, -37, STREET, 16), ("garden-south", (0, 5, 11, 16), WALL - GARDEN, 1, -37, GARDEN, 34),
+    ("terrace-south", (0, 7, 14, 21, 27), WALL - TERRACE, 0, -25, TERRACE, 64), ("terrace-east", (0, 5, 10), WALL - TERRACE, 3, 3, TERRACE, 63),
+    ("upper-east", (0, 6, 11, 17), HIGH_WALL - UPPER, 3, 36, UPPER, 43),
+]
+for name, piers, tall, turn, x, y, z in INSIDE:
+    place(f"bays-{name}", turned(made.arcade(piers, tall), turn), x, y, z)
+
+# The same walls outside, from the void up.
+OUTSIDE = [
+    ("yard-west", (0, 5, 10), YARD_WALL, 3, -39, 15), ("west", tuple(range(0, 50, 7)), WALL, 3, -39, 65),
+    ("south", tuple(range(0, 43, 7)), WALL, 2, 4, 66), ("terrace-east", (0, 5, 10, 15), WALL, 1, 5, 50),
+    ("hall", (0, 4, 8, 14, 18, 22), STREET, 2, 26, 49), ("upper-south", (0, 5, 10), HIGH_WALL, 2, 37, 45),
+    ("east", tuple(range(0, 29, 7)), HIGH_WALL, 1, 38, 16), ("yard-east", (0, 5, 10), YARD_WALL, 1, 38, 5),
+]
+for name, piers, top, turn, x, z in OUTSIDE:
+    bays = made.arcade(piers, top - 1)
+    if name == "hall":                                                      # its last pier would stand in the terrace wall
+        bays = {at: block for at, block in bays.items() if at[0] < 22}
+    place(f"outer-{name}", turned(bays, turn), x, 1, z)
+
+# The middle.
+temple = made.temple()
 place("round-temple", temple, -8, YARD + 1, -8, mirrors=False)
+place("hedge-trough", made.planter(9), -31, YARD, 9)
+place("hedge-trough", {}, 12, YARD, 9)
+for x in (-8, 7):
+    place("votive-column", made.votive(), x, YARD, 11)
+place("wall-fountain", made.nymphaeum(), -37, YARD, 0)
 
-def block_house(wide, deep):
-    """A closed building of the bath: piers, blind windows between them, a cornice. Its roof is laid by the caller."""
-    blocks = {}
-    for x in range(wide):
-        for z in range(deep):
-            if 0 < x < wide - 1 and 0 < z < deep - 1:
-                blocks[x, 9, z] = CLAY_AT
-                continue
-            on_side = x in (0, wide - 1)
-            along, length = (z, deep) if on_side else (x, wide)
-            bay = min(along, length - 1 - along)
-            pier = bay % 5 == 0
-            for y in range(9):
-                if y in (0, 8) and not pier:
-                    block = SMOOTH_AT
-                elif pier:
-                    block = SMOOTH_AT if y == 0 else CHISELED if y in (1, 8) else PILLAR
-                elif 3 <= y <= 5 or (y == 6 and bay % 5 in (2, 3)):
-                    block = DARK_AT if y > 3 else ORANGE_AT
-                else:
-                    block = CLAY_AT if (along + y) % 7 else BRICK_AT
-                blocks[x, y, z] = block
-            blocks[x, 9, z] = QUARTZ_AT
-            blocks[x, 10, z] = SLAB
-    return blocks
+# The closed bath and the changing rooms with their porches.
+place("closed-bath", made.closed_bath(), -20, STREET, 20)
+place("bath-porch", made.porch(16, (0, 5, 10, 15), (4, 11)), -20, STREET, 17)
+place("changing-rooms", made.changing_rooms(), 4, STREET, 19)
+place("rooms-porch", made.porch(23, (0, 5, 9, 13, 17, 22), (7, 15)), 4, STREET, 16)
 
+# The flag hall. The gate looks west, the way from the upper walk comes through the east wall.
+west_wall, west_piers = made.hall_wall(gate=(4, 8))
+east_wall, east_piers = made.hall_wall(opening=(9, 13))
+plain, plain_piers = made.hall_wall()
+hall, trim = {}, {}
+for blocks, piers, turn, x, z in ((plain, {}, 0, 0, 0), (plain, plain_piers, 2, 22, 22), (west_wall, west_piers, 3, 0, 22),
+                                  (east_wall, east_piers, 1, 22, 0)):
+    for at, block in moved(turned(blocks, turn), x, 0, z).items():
+        hall.setdefault(at, block)
+    for at, block in moved(turned(piers, turn), x, 0, z).items():
+        if (x != 22 or z or at[1] >= UPPER - STREET) and at[0::2] not in ((0, 23), (23, 18), (23, 19), (23, 20), (23, 21), (23, 22)):
+            trim[at] = block
+place("flag-hall", {"wall": hall, "piers": {at: block for at, block in trim.items() if at not in hall}}, 4, STREET, 26)
+for turn, x, z, length in ((2, 25, 27, 21), (0, 5, 47, 21), (1, 5, 28, 19)):
+    place(f"hall-cornice-{turn}", turned(made.cornice(length), turn), x, STREET + 7, z)
+for name, turn, x, z, length, columns in (("north", 0, 8, 30, 15, (0, 4, 10, 14)), ("south", 2, 22, 44, 15, (0, 4, 10, 14)),
+                                          ("west", 3, 8, 39, 9, (0, 5)), ("east", 1, 22, 31, 13, (3, 9))):
+    place(f"ledge-{name}", turned(made.ledge_row(length, columns), turn), x, STREET, z)
+for x in (10, 20):
+    for z in (32, 42):
+        place("fire-bowl", made.candelabrum(), x, STREET, z)
+banners, held = made.cloth((0, 0, 0), side=4)
+for z in (39, 45):
+    place("gate-banner", {"cloth": banners}, 2, STREET + 4, z, contents={"cloth": held})
 
-def colonnade(wide, step):
-    """A porch along x, three deep, columns `step` apart on its open side."""
-    blocks = {}
-    for x in range(wide):
-        for z in range(3):
-            blocks[x, 6, z] = SMOOTH_AT if z else QUARTZ_AT
-            blocks[x, 7, z] = SLAB if z == 0 else CLAY_AT
-        if x % step == 0 or x == wide - 1:
-            for y in range(6):
-                blocks[x, y, 0] = CHISELED if y in (0, 5) else PILLAR
-    return blocks
+# The street, the plaza and the garden.
+place("street-trough", turned(made.planter(5), 1), 2, STREET, 26)
+place("street-trough", {}, -2, STREET, 33)
+place("garden-wall", made.garden_wall(5), -36, GARDEN, 38)
+place("garden-wall", {}, -26, GARDEN, 43)
+place("plaza-wall", made.garden_wall(6), -11, STREET, 38)
+place("terrace-wall", turned(made.garden_wall(4), 1), -20, TERRACE, 53)
+place("bench", made.bench(5), -26, GARDEN, 35)
+place("bench", {}, -36, GARDEN, 47)
+place("terrace-trough", turned(made.planter(5), 1), 2, TERRACE, 56)
+wood, jars, holds = made.pots((0, 0, 2, 22.5), (1, 0, 1, 67.5), (0, 1, 1, 135), (1, 1, 1, None))
+for x, y, z in ((-19, STREET, 47), (29, UPPER, 27), (33, UPPER, 32), (30, UPPER, 38)):
+    place("pots", {"wood": wood, "jars": jars}, x, y, z, contents={"jars": holds})
+for x, z, name, tall in ((-35, 19, "cypress-tall", 13), (-35, 26, "cypress-low", 10), (-35, 33, "cypress-tall", 13),
+                         (-24, 19, "cypress-low", 10), (-24, 26, "cypress-tall", 13), (-24, 32, "cypress-low", 10),
+                         (-35, 42, "cypress-low", 10), (-24, 39, "cypress-tall", 13)):
+    place(name, made.cypress(tall), x, GARDEN if z > 33 else STREET, z, "tree", turn=len(pieces) % 4 * 90)
+posts, beams, vine = made.pergola()
+place("pergola", {"posts": posts, "beams": beams, "vine": vine}, 28, UPPER, 29)
 
+# The heating passage.
+for x, z in PILLARS:
+    place("pillar-head", made.pila(CEILING - PASSAGE), x, PASSAGE, z)
+place("stoves", turned(made.stoves(10), 3), -8, PASSAGE, 32)
 
-# The closed bath over the heating passage, under a dome, and its porch toward the yard.
-bath = block_house(16, 16)
-for x in range(16):
-    for z in range(16):
-        edge = min(x, z, 15 - x, 15 - z)
-        if edge in (1, 2):
-            bath[x, 10, z] = BRICK_AT
-        if edge == 2:
-            bath[x, 11, z] = QUARTZ_AT
-dome(bath, 7.5, 7.5, 11, 5.6, TEAL_AT, 0.85)
-place("closed-bath", bath, -20, STREET, 20)
-place("bath-porch", colonnade(16, 5), -20, STREET, 17)
+# The water comes over an aqueduct from a tower beside the middle, and the tower is the place to watch from.
+DECK, LOOKOUT = 20, 27
+# its last pier stands half in the wall of the yard, so the recipe leaves out what the wall fills
+water = {at: block for at, block in made.aqueduct(16, 1 - DECK, (0, 7, 14)).items() if at[0] < 15 or at[1] >= YARD_WALL - DECK}
+place("aqueduct", water, -53, DECK, 0)
+place("water-tower", made.water_tower(1 - LOOKOUT), -58, LOOKOUT, 0)
+skulls = [(x, 0, z) for x, z in ((0, 0), (0, 5))]                           # over the block with the map's name on each holder
+place("studio-head", {"heads": {at: (144, 1) for at in skulls}}, -54, LOOKOUT + 2, -3, mirrors=False,
+      contents={"heads": [{"at": list(at), "head": STUDIO, "turn": 270} for at in skulls]})
+pieces.append({"kind": "object", "id": "watcher-floor", "recipe": "watcher-floor", "for": "observer"})
+recipes["watcher-floor"] = {"kind": "blocks", "parts": [{"name": "floor", "blocks": [[*at, *block] for at, block in made.pad().items()]}]}
 
-# The changing rooms in front of the flag hall, closed too, under a tiled roof.
-rooms = block_house(23, 7)
-BRICK_STAIR = 108
-for x in range(1, 22):
-    for z in range(1, 6):
-        edge = min(x, z, 22 - x, 6 - z)
-        for y in range(10, 9 + edge):
-            rooms[x, y, z] = BRICK_AT
-        toward = [side for side, at in (("east", x), ("west", 22 - x), ("south", z), ("north", 6 - z)) if at == edge]
-        rooms[x, 9 + edge, z] = (BRICK_STAIR, CLIMBS[toward[0]]) if len(toward) == 1 and edge < 3 else BRICK_AT
-place("changing-rooms", rooms, 4, STREET, 19)
-place("rooms-porch", colonnade(23, 5), 4, STREET, 16)
-
-# The walls of the flag hall, each with a great arched window, open to the sky.
-hall, span = {}, 23
-for along in range(span):
-    for up in range(17):
-        far = along - 11
-        arch = math.hypot(far, up - 7)
-        corner = along <= 1 or along >= span - 2
-        wall = up <= 7 or (corner and up <= 10) or (arch <= 8.6 and up >= 7)
-        window = up >= 8 and arch <= 6.6 and far not in (-3, 3)
-        if not wall or window:
-            continue
-        if up == 0:
-            block = SMOOTH_AT
-        elif corner:
-            block = PILLAR if 1 < up < 10 else CHISELED
-        elif far in (-3, 3) and up >= 8 and arch <= 6.6:
-            block = PILLAR
-        elif up == 7 or 6.6 < arch <= 7.6 and up > 7:
-            block = QUARTZ_AT if up == 7 else ORANGE_AT
-        elif up > 7:
-            block = QUARTZ_AT
-        else:
-            block = CLAY_AT if (along * 3 + up * 5) % 11 else BRICK_AT
-        gate = 14 <= along <= 18 and (up <= 4 or up == 5 and 15 <= along <= 17)
-        if not gate:
-            hall[0, up, along] = block
-        if not (9 <= along <= 13 and up <= 7):
-            hall[span - 1, up, along] = block
-        hall[along, up, 0] = block
-        hall[along, up, span - 1] = block
-for along in (9, 10, 11, 12, 13):
-    hall[span - 1, 8, along] = QUARTZ_AT
-for z in range(14, 19):
-    hall.setdefault((0, 5, z), CHISELED)
-place("flag-hall", hall, 4, STREET, 26)
-
-
-def column(tall, broken=False):
-    """A standing column two blocks thick on a square foot; a broken one ends uneven."""
-    blocks = {(x, 0, z): SMOOTH_AT for x in range(4) for z in range(4)}
-    for x in (1, 2):
-        for z in (1, 2):
-            for y in range(1, tall - (broken and (x + 2 * z) % 3)):
-                blocks[x, y, z] = PILLAR
-    if not broken:
-        blocks.update({(x, tall, z): CHISELED if x in (1, 2) and z in (1, 2) else SLAB for x in range(4) for z in range(4)})
-    return blocks
-
-
-def fallen(length, across):
-    """A column lying in the sand, two high, broken into drums."""
-    blocks = {}
-    for along in range(length):
-        if along == length - 3:
-            continue
-        for wide in (0, 1):
-            for y in (0, 1):
-                if along == length - 4 and y and wide:
-                    continue
-                at = (along, y, wide) if across == "x" else (wide, y, along)
-                blocks[at] = LYING_X if across == "x" else LYING_Z
-    gap = (length - 3, 0, 0) if across == "x" else (0, 0, length - 3)
-    blocks[gap] = LYING_X if across == "x" else LYING_Z
-    return blocks
-
-
-# Cover in the yard.
-place("column", column(8), -13, YARD, 2)
-place("column", column(8), 9, YARD, 3)
-place("broken-column", column(5, True), -36, YARD, 6)
-place("broken-column", column(5, True), 22, YARD, 9)
-place("broken-column", column(5, True), -10, YARD, 9)
-place("fallen-x", fallen(9, "x"), -31, YARD, 9)
-place("fallen-x", fallen(9, "x"), 9, YARD, 11)
-place("fallen-z", fallen(8, "z"), 33, YARD, 2)
-
-
-def crates(*heaps):
-    """Oil jars and bales: heaps of (x, z, height, block)."""
-    return {(x, y, z): block for x, z, tall, block in heaps for y in range(tall)}
-
-
-JAR, BALE, CHEST = (172, 0), (170, 0), (5, 1)
-place("jars", crates((0, 0, 2, JAR), (1, 0, 1, JAR), (0, 1, 1, ORANGE_AT), (1, 1, 2, CHEST), (2, 1, 1, CHEST)), 0, STREET, 28)
-place("bench-wall", {(x, y, z): SMOOTH_AT if y == 0 else SLAB for x in range(6) for z in range(2) for y in range(2)},
-      -10, STREET, 38)
-place("jars", {}, -20, STREET, 47)
-place("jars", {}, -4, STREET, 22)
-place("jars", {}, 30, UPPER, 28)
-place("bales", crates((0, 0, 2, CHEST), (0, 1, 2, CHEST), (1, 0, 1, CHEST), (1, 1, 1, JAR), (0, 2, 1, JAR)), 34, UPPER, 33)
-place("bales", {}, 29, UPPER, 40)
-
-
-# A pergola over the upper walk.
-pergola = {}
-for z in (0, 6, 12):
-    for x in (0, 7):
-        pergola.update({(x, y, z): PILLAR for y in range(5)})
-for z in range(-1, 14):
-    for x in (0, 7):
-        pergola[x, 5, z] = SMOOTH_AT
-for z in range(0, 13, 2):
-    for x in range(1, 7):
-        pergola[x, 5, z] = (126, 9)
-place("pergola", pergola, 28, UPPER, 29)
-
-# Where the match is watched from: a round floor of its own over the void beside Red's hall, on a corbel.
-stand = {(x, 0, z): QUARTZ_AT if math.hypot(x - 5.5, z - 5.5) > 4.4 else TEAL_AT if (x + z) % 2 else QUARTZ_AT
-         for x in range(12) for z in range(12) if math.hypot(x - 5.5, z - 5.5) <= 5.6}
-stand.update({(x, 1, z): SLAB for x, _, z in list(stand) if math.hypot(x - 5.5, z - 5.5) > 4.9})
-for down in range(1, 6):
-    stand.update({(x, -down, z): SMOOTH_AT if down < 3 else CLAY_AT for x in range(12) for z in range(12)
-                  if math.hypot(x - 5.5, z - 5.5) <= 5.6 - down})
-place("stand", stand, 16, 30, 52, mirrors=False)
-
-
-# The garden: clipped hedges, cypresses, a basin with a figure.
-def hedge(length, across):
-    return {((i, y, k) if across == "x" else (k, y, i)): OAK_LEAF for i in range(length) for k in (0, 1) for y in (0, 1)}
-
-
-def cypress(tall):
-    trunk = {(0, y, 0): SPRUCE_LOG for y in range(tall - 1)}
-    crown = {}
-    for y in range(1, tall):
-        for x in (-1, 0, 1):
-            for z in (-1, 0, 1):
-                away = abs(x) + abs(z)
-                if (x, y, z) not in trunk and away <= (2 if 2 <= y <= tall - 6 else 1 if y < tall - 1 else 0):
-                    crown[x, y, z] = SPRUCE_LEAF
-    return {"foot": {(0, 0, 0): SPRUCE_LOG}, "trunk": {at: b for at, b in trunk.items() if at[1]}, "crown": crown}
-
-
-for x, z, name, tall, turn in (
-        (-36, 19, "cypress-tall", 13, 0), (-36, 25, "cypress-low", 10, 90), (-36, 31, "cypress-tall", 13, 180),
-        (-23, 19, "cypress-low", 10, 270), (-23, 25, "cypress-tall", 13, 0), (-23, 31, "cypress-low", 10, 90)):
-    place(name, {}, x, STREET, z, "tree", cypress(tall), turn=turn)
-place("hedge-z", hedge(5, "z"), -33, STREET, 21)
-place("hedge-z", {}, -28, STREET, 27)
+# The spawn house.
+walls, roof, lights = made.villa()
+banners, held = made.cloth((3, 3, -1), (7, 3, -1))
+place("villa", {"wall": walls, "roof": roof, "lights": lights, "cloth": banners}, -37, TERRACE, 56, "house",
+      contents={"cloth": held}, **{"for": "spawn-red"})
 
 
 # Stair blocks on the treads, so that a flight is run and not hopped.
-def treads(name, west, east, rows, block=QUARTZ_STAIR):
+def treads(west, east, rows):
     """Rows of stairs climbing south: (z, feet) for each tread that has a riser behind it."""
-    base = min(feet for _, feet in rows)
-    first = min(z for z, _ in rows)
-    for number, (z, feet) in enumerate(rows):
-        place(f"{name}-{east - west + 1}", {(x, 0, 0): (block, CLIMBS["south"]) for x in range(east - west + 1)}, west, feet, z)
+    for z, feet in rows:
+        place(f"steps-{east - west + 1}", {(x, 0, 0): (made.WHITE_STAIR, 2) for x in range(east - west + 1)}, west, feet, z)
 
 
-treads("steps", -6, 5, [(13, YARD)])
-treads("steps", -4, 3, [(15, YARD + 1)])
-treads("steps", -34, -24, [(13, YARD), (15, YARD + 1)])
-treads("steps", 28, 36, [(13, YARD)] + [(15 + 2 * i, YARD + 1 + i) for i in range(5)])
-treads("steps", -20, 3, [(50, STREET), (52, GARDEN)])
+treads(-6, 5, [(13, YARD)])
+treads(-4, 3, [(15, YARD + 1)])
+treads(-34, -24, [(13, YARD), (15, YARD + 1)])
+treads(28, 36, [(13, YARD)] + [(15 + 2 * i, YARD + 1 + i) for i in range(5)])
+treads(-20, 3, [(50, STREET)])
+treads(-31, -27, [(33, STREET)])
+treads(-36, 3, [(52, GARDEN)])
 
 
 # ---------------------------------------------------------------- how it is played
@@ -508,42 +403,47 @@ def ring(west, east, north, south):
     return {"points": [[west, north], [east + 1, north], [east + 1, south + 1], [west, south + 1]]}
 
 
-# The spawn building: the library's tiled house in the bath's own clay, with quartz corners.
-SPAWN_HOUSE = {
-    "library": "brick-roofed-sandstone-house",
-    "wall": {"stack": {"bands": [{"material": SMOOTH, "thickness": 1}, {"material": CLAY, "thickness": 4},
-                                 {"material": SMOOTH, "thickness": 1}], "ending": "hold"}, "extent": 6},
-    "post": QUARTZ,
-}
-
+CLAUDE = "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec"
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
     "maxPlayers": 12,
-    "spawns": [{"team": "red", "point": {"x": -29.5, "y": TERRACE, "z": 60.5}, "yaw": -135,
-                "protection": [ring(-35, -24, 55, 64)], "doors": [{"edge": "north"}, {"edge": "east"}]}],
-    "flags": [{"team": "red", "name": "Red Flag", "posts": [{"at": {"x": 15.5, "y": STREET + 1, "z": 37.5}, "yaw": 90}],
-               "capture": "anytime"}],
+    "spawns": [{"team": "red", "x": -31.5, "z": 60.5, "turn": 225,
+                "protection": [ring(-37, -26, 55, 64)], "doors": [{"edge": "north"}, {"edge": "east"}],
+                "house": {"wings": [{"corners": [[-37, 56], [-27, 64]]}], "style": None}}],
+    "flags": [{"team": "red", "name": "Red Flag", "posts": [{"x": 15.5, "z": 37.5, "turn": 90}], "capture": "anytime"}],
     "build": {"mode": "never"},
-    "spawners": [{"id": "temple-apple", "at": {"x": 0, "y": YARD + 1, "z": 0}, "reach": 6, "protect": 0, "delay": "45s",
+    "spawners": [{"id": "temple-apple", "x": 0, "z": 0, "reach": 6, "protect": 0, "delay": "45s",
                   "maxEntities": 1, "drops": [{"material": "golden apple", "amount": 1}], "pad": "sea lantern"}],
     "scoreLimit": 5,
     "timeLimit": {"duration": "12m"},
-    "observer": {"point": {"x": 22, "y": 30, "z": 58}, "yaw": 159, "signHolders": [
-        {"point": {"x": 22, "y": 31, "z": 55}, "facing": "south"}, {"point": {"x": 22, "y": 31, "z": 61}, "facing": "north"}]},
+    "observer": {"x": -57.5, "z": .5, "height": {"at": LOOKOUT}, "turn": 270, "head": CLAUDE,
+                 "signHolders": [{"x": -53, "z": -2, "turn": 270}, {"x": -53, "z": 3, "turn": 270}]},
     "meta": {"name": "Hypocaust", "created": "2026-12-25", "authors": [{"name": "Opus 5.6"}]},
 }
 
 layout = {"layers": [layer("passage", "Heating passage", passage), layer("ground", "Ground", ground)]}
 
+# Rules lifted for named pieces, each looked at by eye (reasons in the run's report).
+RIMS = [p["id"] for p in pieces if p["id"].startswith(("bays-", "outer-"))]
+IN_HALL = [p["id"] for p in pieces if p["id"].startswith(("ledge-", "fire-bowl", "hall-cornice", "gate-banner", "flag-hall"))]
+STEPS = [p["id"] for p in pieces if p["id"].startswith("steps-")]
+LIFTS = [
+    {"id": "piece off goal", "for": IN_HALL}, {"id": "piece off goal marker", "for": IN_HALL},
+    {"id": "piece keeps clear", "for": RIMS + STEPS},
+    {"id": "piece off door approach", "for": RIMS + STEPS + ["villa-1", "bench-2", "garden-wall-1", "cypress-low-4", "terrace-wall-1"]},
+    {"id": "piece over ground", "for": RIMS + ["aqueduct-1", "water-tower-1", "flag-hall-1"] + IN_HALL},
+    {"id": "piece off object", "for": RIMS + STEPS + IN_HALL + ["pergola-1", "wall-fountain-1", "aqueduct-1", "water-tower-1", "studio-head-1"]},
+    {"id": "piece held", "for": ["studio-head-1"]},
+    {"id": "tree off object", "for": [p["id"] for p in pieces if p["kind"] == "tree"]},
+]
+
 refinement = {
-    "themes": THEMES, "mapTheme": "paving",
+    "themes": THEMES, "mapTheme": "paving", "paint": paint,
     "biome": {"kind": "solid", "id": 1},
-    "roomStyles": {"spawn": SPAWN_HOUSE},
-    "dressing": {"styles": styles, "props": props + [
-        {"kind": "fluid", "id": "swimming-pool", "fluid": "water", "shape": "pool", "radius": 0, "depth": 1,
-         "points": [[-30, -5], [-16, -5], [-16, 5], [-30, 5]], "level": YARD - 1}]},
-    "authors": ["Opus 5.6"], "created": "2026-12-25",
+    "dressing": {"placement": LIFTS, "recipes": recipes, "pieces": pieces + [
+        {"kind": "fluid", "id": "swimming-pool", "fluid": "water", "shape": "pool", "depth": 1,
+         "outline": {"type": "polygon", "vertices": [[-30, -5], [-16, -5], [-16, 5], [-30, 5]]}, "level": YARD - 1}]},
 }
 
 for part, document in (("layout", layout), ("intent", intent), ("refinement", refinement)):
