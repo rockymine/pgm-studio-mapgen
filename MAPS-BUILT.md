@@ -1430,7 +1430,7 @@ Its report is `reports/opus56-fifteen-stones.md`.
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `opus56-fifteen-stones` | ctw | Opus 5.6 | two teams, two wools each, half turned. A Japanese dry garden over the void: rectangular courts of raked gravel, moss, mats, boards and flagstones on a grid of six blocks, a pagoda and a storehouse for the wools, and fifteen grey stones. Complaints left: `ground joins without lip` at the hatches of the stage, `symmetry held` on the wool markers |
+| `opus56-fifteen-stones` | ctw | Opus 5.6 | two teams, two wools each, half turned. A Japanese dry garden over the void: rectangular courts of raked gravel, moss, mats, boards and flagstones on a grid of six blocks, a pagoda and a storehouse for the wools, and fifteen grey stones. Complaints left: `ground joins without lip` at the hatches of the stage, `way wide enough` at the gaps and walls of the lanes, `symmetry held` on the wool markers |
 
 ## Not yet written up
 

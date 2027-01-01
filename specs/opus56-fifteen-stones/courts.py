@@ -95,40 +95,34 @@ FACES = {"deck": deck, "shoji": shoji, "plaster": plaster, "louvre": louvre}
 
 # ── floors ────────────────────────────────────────────────────────────────────────────────────────────────
 
-def raked(court, x, z, stones):
-    """White gravel: combed along the court, and in rings round every stone."""
+def raked(court, x, z, beds):
+    """White gravel combed along the court, with a smooth band round every bed of moss. A wide bed has a kerb."""
     ring = court.ring(x, z)
     if ring == 0:
         return DARK
     if ring == 1:
         return GREY
-    best = None
-    for x0, z0, x1, z1 in stones:
-        dx, dz = max(x0 - x, 0, x - x1), max(z0 - z, 0, z - z1)
-        reach = max(dx, dz)
-        if reach <= 3 and (best is None or reach < best[0]):
-            best = (reach, dx, dz)
-    if best:
-        reach, dx, dz = best
-        if reach == 0:
-            return MOSS
-        return WHITE if dx == dz else RAKE_Z if dx > dz else RAKE_X
+    for x0, z0, x1, z1 in beds:
+        inside = min(x - x0, x1 - x, z - z0, z1 - z)
+        if inside >= 0:
+            return GREY if inside == 0 and x1 - x0 > 4 else MOSS
+        if inside == -1:
+            return WHITE
     if court.name == "west-lane" and (x + 48, (z - court.z0) % 4) in {(a - 1 + 2 * ((z - court.z0) // 4 % 2), b) for a in (0, 1, -1) for b in (1, 2, 3)}:
         return GREY                                                         # stepping flags of three by three, left and right by turns
     return RAKE_X if court.x1 - court.x0 >= court.z1 - court.z0 else RAKE_Z
 
 
-def matted(court, x, z, stones):
-    """Straw mats of four by two in a green hem, laid as a pinwheel."""
+HEMS = {14: (4, 9), 12: (4, 7), 6: (0, 5)}                                  # where the hems lie in an inner width, so that both halves are equal
+
+
+def matted(court, x, z, beds):
+    """Straw mats between straight green hems, equal from every side."""
     ring = court.ring(x, z)
     if ring < 2:
         return DARK if ring == 0 else SPRUCE
-    u, v = (x - court.x0 - 2) % 7, (z - court.z0 - 2) % 7
-    if u == 6 or v == 6:
-        return HEM
-    if (u, v) in ((4, 0), (4, 1), (4, 2), (4, 3)) or v == 4 and u < 4 or u == 2 and v == 5:
-        return HEM if (u, v) in ((4, 0), (4, 1), (4, 2), (4, 3)) or v == 4 else MAT
-    return MAT
+    across = x - court.x0 - 2 in HEMS[court.x1 - court.x0 - 4] or z - court.z0 - 2 in HEMS[court.z1 - court.z0 - 4]
+    return HEM if across else MAT
 
 
 def boards(court, x, z, stones):
@@ -141,10 +135,17 @@ def mossy(court, x, z, stones):
     return MOSS if ring > 1 or not court.edged else GREY if ring else DARK
 
 
-def flagged(court, x, z, stones):
-    """Grey flags in courses with staggered joints."""
+def flagged(court, x, z, pools):
+    """Grey flags: squares of stone brick by turns on a wide court, bands across a narrow way. Round a pool every flag is plain."""
     ring = court.ring(x, z)
-    return DARK if ring == 0 else GREY if ring == 1 else STONE if (x + (z // 2 % 2) * 2) % 4 < 2 else GREY
+    if ring < 2:
+        return GREY if ring else DARK
+    u, v = (x - court.x0 - 2) // 2, (z - court.z0 - 2) // 2
+    if min(court.x1 - court.x0, court.z1 - court.z0) <= 8:
+        return STONE if (v if court.z1 - court.z0 > court.x1 - court.x0 else u) % 2 else GREY
+    if any(x0 - 1 <= x <= x1 and z0 - 1 <= z <= z1 for x0, z0, x1, z1, _ in pools):
+        return GREY
+    return GREY if (u + v) % 2 else STONE
 
 
 FLOORS = {"raked": raked, "matted": matted, "boards": boards, "mossy": mossy, "flagged": flagged}
@@ -155,7 +156,7 @@ FLOORS = {"raked": raked, "matted": matted, "boards": boards, "mossy": mossy, "f
 class Ground:
     def __init__(self, courts, stairs, stones, pools=(), patches=()):
         self.patches = patches
-        self.courts, self.stairs, self.stones = courts, stairs, stones
+        self.courts, self.stairs, self.stones, self.pools = courts, stairs, stones, pools
         self.block, self.top, self.gap = {}, {}, {}
         for court in courts:
             for at in court.cells():
@@ -192,7 +193,7 @@ class Ground:
             if self.top[x, z] != court.top:
                 continue
             own = next((patch for patch in self.patches if patch.top == court.top and patch.ring(x, z) >= 0), court)
-            laid = FLOORS[own.floor](own, x, z, stones)
+            laid = FLOORS[own.floor](own, x, z, self.pools if own.floor == "flagged" else stones)
             self.block[x, court.top, z] = laid
             if court.under:
                 self.block[x, court.under[0] - 1, z] = flagged(court, x, z, ())
@@ -216,14 +217,16 @@ class Ground:
                     if court.under and y == court.under[0] - 1:
                         self.block[x, y, z] = GREY
                         continue
-                    if step and d:                                          # a low step between two courts stays plain
+                    if any(x0 <= x + dx < x1 and z0 <= z + dz < z1 for x0, z0, x1, z1, _ in self.pools):
+                        laid = GREY                                         # the rim of a pool is plain all the way down
+                    elif step and d:                                          # a low step between two courts stays plain
                         laid = GREY if d % 2 else STONE
                     elif shown[0] != court.top:                             # a wall beside a floor on posts
                         laid = STONE if n % 6 in (0, 5) else SLATE
                     else:
                         laid = FACES[court.face](n % 6, d, side) or base(n % 6, y, court.face)
                     corner = self.block.get((x, y, z))
-                    if d == 0 and corner and corner[0] in (DARK_STAIR, STONE_STAIR):
+                    if d == 0 and laid != GREY and corner and corner[0] in (DARK_STAIR, STONE_STAIR):
                         laid = DARK if court.face != "plaster" else GREY   # the outer corner is whole
                     self.block[x, y, z] = laid
                     if laid == FENCE:

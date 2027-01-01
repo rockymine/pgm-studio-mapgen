@@ -24,7 +24,7 @@
       "min_x": -30,
       "max_x": -12,
       "min_z": 20,
-      "max_z": 22,
+      "max_z": 23,
       "floor": 0,
       "height": 13
      },
@@ -44,8 +44,8 @@
       "type": "rectangle",
       "operation": "add",
       "min_x": -30,
-      "max_x": -26,
-      "min_z": 22,
+      "max_x": -25,
+      "min_z": 23,
       "max_z": 31,
       "floor": 0,
       "height": 13
@@ -56,7 +56,7 @@
       "operation": "add",
       "min_x": -17,
       "max_x": -12,
-      "min_z": 22,
+      "min_z": 23,
       "max_z": 31,
       "floor": 0,
       "height": 13
@@ -65,9 +65,9 @@
       "id": "pond-bed",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -26,
+      "min_x": -25,
       "max_x": -17,
-      "min_z": 22,
+      "min_z": 23,
       "max_z": 31,
       "floor": 0,
       "height": 11

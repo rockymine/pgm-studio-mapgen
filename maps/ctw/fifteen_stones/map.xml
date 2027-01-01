@@ -54,10 +54,10 @@
         <spawn team="blue-team" kit="spawn-kit" region="blue-spawn-point"/>
     </spawns>
     <wools>
-        <wool team="blue-team" color="purple" location="-49,15,75" monument="purple-blue-monument"/>
-        <wool team="blue-team" color="lime" location="72,15,46" monument="lime-blue-monument"/>
-        <wool team="red-team" color="yellow" location="46,15,-78" monument="yellow-red-monument"/>
-        <wool team="red-team" color="pink" location="-75,15,-49" monument="pink-red-monument"/>
+        <wool team="blue-team" color="purple" location="-48,15,75" monument="purple-blue-monument"/>
+        <wool team="blue-team" color="lime" location="72,15,47" monument="lime-blue-monument"/>
+        <wool team="red-team" color="yellow" location="47,15,-76" monument="yellow-red-monument"/>
+        <wool team="red-team" color="pink" location="-73,15,-48" monument="pink-red-monument"/>
     </wools>
     <filters>
         <all id="reds-woolrooms-filter">
@@ -118,19 +118,19 @@
         </all>
     </filters>
     <regions>
-        <point id="blue-spawn-point">0.5,19,-73.5</point>
-        <point id="red-spawn-point">-0.5,19,73.5</point>
-        <point id="yellow-wool-spawn">46.5,15,-77.5</point>
-        <point id="lime-wool-spawn">72.5,15,46.5</point>
-        <point id="pink-wool-spawn">-74.5,15,-48.5</point>
-        <point id="purple-wool-spawn">-48.5,15,75.5</point>
+        <point id="blue-spawn-point">0,19,-79</point>
+        <point id="red-spawn-point">0,19,79</point>
+        <point id="yellow-wool-spawn">47,15,-76</point>
+        <point id="lime-wool-spawn">72,15,47</point>
+        <point id="pink-wool-spawn">-73,15,-48</point>
+        <point id="purple-wool-spawn">-48,15,75</point>
         <point id="observer-spawn">0,53,0</point>
         <block id="pink-red-monument">7,17,53</block>
         <block id="yellow-red-monument">-8,17,53</block>
         <block id="lime-blue-monument">-8,17,-54</block>
         <block id="purple-blue-monument">7,17,-54</block>
-        <rectangle id="blue-spawn" min="-12,-78" max="12,-62"/>
-        <rectangle id="red-spawn" min="-12,62" max="12,78"/>
+        <rectangle id="blue-spawn" min="-10,-86" max="10,-64"/>
+        <rectangle id="red-spawn" min="-10,64" max="10,86"/>
         <rectangle id="pink-wool" min="-78,-53" max="-66,-41"/>
         <rectangle id="yellow-wool" min="42,-81" max="54,-69"/>
         <rectangle id="lime-wool" min="66,41" max="78,53"/>
@@ -148,8 +148,8 @@
             <region id="lime-wool"/>
         </union>
         <union id="iron-cubes">
-            <rectangle id="iron-cube-0" min="-11,63" max="-8,66"/>
-            <rectangle id="iron-cube-1" min="8,-66" max="11,-63"/>
+            <rectangle id="iron-cube-0" min="-10,64" max="-7,67"/>
+            <rectangle id="iron-cube-1" min="7,-67" max="10,-64"/>
         </union>
         <negative id="not-build-area">
             <union id="build-area">

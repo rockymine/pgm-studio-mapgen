@@ -184,20 +184,9 @@ def stilts(wide, deep, high):
 
 # ── the garden ────────────────────────────────────────────────────────────────────────────────────────────
 
-def boulder(wide, deep, high, turn=0.0, draw=0.0, even=False):
-    """A worn stone about block 0, 0, 0: one smooth body whose crest is drawn to one side by `draw`. An `even` one is its
-    own half turn between four blocks."""
-    out, mid = {}, -.5 if even else 0
-    for x in range(-8, 9):
-        for z in range(-8, 9):
-            u = (x - mid) * math.cos(turn) + (z - mid) * math.sin(turn)
-            v = (z - mid) * math.cos(turn) - (x - mid) * math.sin(turn)
-            far = (abs(u) / (wide / 2)) ** 2.4 + (abs(v) / (deep / 2)) ** 2.4
-            if far >= 1:
-                continue
-            rise = high * (1 - far) ** .55 * (1 + draw * u / wide)
-            out |= {(x, y, z): SLATE for y in range(max(1, round(rise)))}
-    return recipe("object", stone=out)
+def block(*bodies):
+    """A stone cut square: boxes of x, z, width, depth and height, each on the ground."""
+    return recipe("object", stone={(x + a, y, z + b): SLATE for x, z, wide, deep, high in bodies for a in range(wide) for b in range(deep) for y in range(high)})
 
 
 def pine(pads, trunk):
@@ -237,8 +226,15 @@ def pine(pads, trunk):
 PINES = {
     "pine-a": pine([(4, 5, 1, 2.6), (-3, 7, -2, 2.4), (1, 9, 3, 2), (0, 11, 0, 2.6)], [(0, 0, 0), (1, 3, 0), (-1, 6, 0), (0, 10, 0)]),
     "pine-b": pine([(-4, 4, 0, 2.4), (3, 6, 2, 2.6), (1, 8, -2, 2.4)], [(0, 0, 0), (-1, 2, 0), (1, 5, 0), (1, 7, -1)]),
-    "pine-c": pine([(0, 4, 0, 2)], [(0, 0, 0), (0, 3, 0)]),
 }
+
+
+def clipped_pine():
+    """A low pine on a trunk of two by two, its crown even about the middle of four blocks."""
+    far = {(x, z): math.hypot(x - .5, z - .5) for x in range(-3, 5) for z in range(-3, 5)}
+    trunk = {(x, y, z): BARK for x in (0, 1) for z in (0, 1) for y in range(5)}
+    crown = {(x, 4, z): NEEDLES for (x, z), r in far.items() if r <= 3} | {(x, 5, z): NEEDLES for (x, z), r in far.items() if r <= 2}
+    return recipe("tree", trunk=trunk, crown={at: b for at, b in crown.items() if at not in trunk})
 
 
 def lantern():
@@ -272,23 +268,32 @@ def gate():
     return recipe("object", frame=out)
 
 
-def hedge(long, high, leaves=NEEDLES):
-    """A clipped hedge, two deep, in two steps."""
-    out = {(x, y, z): leaves for x in range(long) for z in (0, 1) for y in range(high)}
-    out |= {(x, high, z): leaves for x in range(1, long // 2) for z in (0, 1)}
-    return recipe("object", leaf=out)
+def bridge():
+    """A straight bridge over the pond, two wide: eight rows from z 0 and a step at each end, its arch drawn in slabs."""
+    low, high, out = (126, 1), (126, 9), {}
+    for x in (0, 1):
+        for z in range(-1, 9):
+            reach = min(z + 1, 8 - z)                                       # rows in from the nearer end
+            out[x, 1, z] = (low, SPRUCE, high, high, high)[reach]
+            if reach > 2:
+                out[x, 2, z] = low
+    return recipe("object", board=out)
 
 
-def planks_over_pond():
-    """Boards laid over the pond in a zigzag, two wide: nine rows from z 0."""
+def wall_frame(deep):
+    """The dress of a defence wall across a lane of 12: posts on both faces in the bays of the courts, a beam, a roof of slabs, and
+    a pier down the face of the lane at each end. The bedrock is at z 1 and 2, and `deep` is how far the piers go down."""
     out = {}
-    for z in range(9):
-        for x in ({0, 1, 2} if z == 2 else {2, 3, 4} if z == 5 else {0, 1} if z < 2 else {1, 2} if z < 5 else {3, 4}):
-            out[x, 0, z] = SPRUCE
-    out = {at: b for at, b in out.items()}
-    out |= {(1, 0, 3): SPRUCE, (2, 0, 3): SPRUCE, (2, 0, 4): SPRUCE, (1, 0, 4): SPRUCE}
-    pads = {at: (111, 0) for at in ((-1, 0, 6), (-2, 0, 7), (5, 0, 1), (6, 0, 2), (6, 0, 7))}
-    return recipe("object", board=out, lily=pads)
+    for z, back in ((0, "s"), (3, "n")):
+        for x in range(12):
+            if x % 6 in (0, 5):
+                out |= {(x, 0, z): GREY, (x, 1, z): POST, (x, 2, z): POST}
+            else:
+                out[x, 2, z] = stair(164, back, over=True)
+    for x in (-1, 12):
+        out |= {(x, y, z): POST for z in (1, 2) for y in range(-deep, 3)}
+    out |= {(x, 3, z): WOOD_LOW for x in range(-1, 13) for z in range(4)}
+    return recipe("object", frame=out)
 
 
 def flag():
@@ -298,11 +303,6 @@ def flag():
 
 
 # ── pads, markers and the observer ────────────────────────────────────────────────────────────────────────
-
-def pad():
-    """A square of three in the goal's colour with a light in the middle."""
-    return recipe("object", wool={(x, 0, z): CLOTH for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z}, light={(0, 0, 0): (138, 0)})
-
 
 def paper_lamp():
     """The marker over a goal: a paper lantern in its colour between two dark lids."""
@@ -318,17 +318,16 @@ HOLDERS = [(-2, -5), (3, -5)]                                              # the
 def tray():
     """The observer's stand: a small dry garden in a wooden tray, with its rake, about block 0, 0, 0."""
     floor, frame, stone, rake = {}, {}, {}, {}
-    stones = [(-7, 3, 2.3, 2), (6, 2, 1.2, 1)]
+    beds = [(-9, 1, 5, 5, (-8, 2, 2, 3, 2)), (4, 1, 4, 4, (5, 2, 2, 2, 1))]   # a bed of moss as x, z and size, and the square stone on it
     for x in range(-11, 11):
         for z in range(-8, 8):
             frame[x, -1, z] = SPRUCE
             if x in (-11, 10) or z in (-8, 7):
                 frame |= {(x, y, z): DARK for y in (-1, 0, 1)}
                 continue
-            reach, dx, dz = min((max(abs(x - a), abs(z - b)), abs(x - a), abs(z - b)) for a, b, _, _ in stones)
-            floor[x, 0, z] = (155, 3) if reach > 4 or dx < dz else WHITE if dx == dz else (155, 4)
-    for a, b, r, h in stones:
-        stone |= {(a + dx, y, b + dz): SLATE for y in range(1, h + 1) for dx in range(-3, 4) for dz in range(-3, 4) if math.hypot(dx, dz) <= r - (y - 1) * 1.1}
+            floor[x, 0, z] = (2, 0) if any(a <= x < a + w and b <= z < b + d for a, b, w, d, _ in beds) else (155, 3)
+    for *_, (a, b, w, d, h) in beds:
+        stone |= {(a + dx, y, b + dz): SLATE for y in range(1, h + 1) for dx in range(w) for dz in range(d)}
     rake |= {(x, 1, 5): BEAM_X for x in range(-1, 9)} | {(-2, 1, z): SPRUCE for z in range(3, 7)} | {(-3, 1, z): FENCE for z in (3, 4, 5, 6)}
     made = recipe("object", floor=floor, frame=frame, stone=stone, rake=rake, head={(x - 1, 2, z - 1): (144, 1) for x, z in HOLDERS})
     made["parts"][-1]["contents"] = [{"at": [x - 1, 2, z - 1], "head": STUDIO, "turn": 180} for x, z in HOLDERS]
