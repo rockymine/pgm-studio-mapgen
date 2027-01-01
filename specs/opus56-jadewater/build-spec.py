@@ -164,7 +164,7 @@ lift("object stands whole", ["karst-arch"] + [rock[0] for rock in ROCKS])
 BUILDINGS = [piece("temple", 0, 92, "spawn-temple", **{"for": "spawn-red"}), piece("pagoda", *land.PAGODA),
              piece("stair", 0, 38, height={"at": land.BEACH}), piece("gate", 0, 49), piece("iron-house", 6, 81), piece("hut", *land.HUT, "field-hut", turn=90)]
 BUILDINGS += [piece(f"bell-house-{i}", x, z, "bell-house") for i, (x, z) in enumerate(land.GOALS)]
-LIFE = [piece("buffalo", -17, 66, turn=90, height={"over": 1}), piece("sampan", 12, 13, turn=90, height={"at": land.WATER}),
+LIFE = [piece("buffalo", -17, 66, turn=90, height={"over": 0}), piece("sampan", 12, 13, turn=90, height={"at": land.WATER}),
         piece("jetty", 12, 19, height={"at": land.WATER})]
 TREES = [piece(name, x, z, style, turn=turn) for name, x, z, style, turn in (
     ("willow-knoll", -15, 43, "willow-17", 0), ("willow-east", 22, 42, "willow-14", 90), ("willow-temple", -15, 78, "willow-14", 180),
