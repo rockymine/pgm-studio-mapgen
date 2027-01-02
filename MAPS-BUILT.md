@@ -1217,7 +1217,7 @@ Built on a session's own studio, main `e85d0f32`, from the skills alone and with
 
 | Map | Mode | Model | What it is |
 |---|---|---|---|
-| `opus56-jadewater` | dtm | Opus 5.6 | two farming valleys on a shallow karst lake, half turned, 130 by 220, second version: a stone gate and limestone towers stand in water that can be walked, a beach and a cliff 8 high on each side, a temple stair and two gullies up. Rice steps flooded by masks in the west, a pagoda in bamboo in the east. Two temple bells a team hang under roofs of their own. 109 pieces, none declined. Complaints left: `monument material` (13 blocks of obsidian), `goal found early`, and `ground joins without lip` and `flat joins land` on the cliff and the field steps. Its report is `reports/opus56-jadewater-2.md` |
+| `opus56-jadewater` | dtm | Opus 5.6 | two farming valleys on a shallow karst lake, half turned, 130 by 220, second version: a stone gate and limestone towers stand in water that can be walked, a beach and a cliff 8 high on each side, a temple stair and two gullies up. Rice steps flooded by masks in the west, a pagoda in bamboo in the east. Two temple bells a team hang under roofs of their own. A cave with a lake and an enchanting table leads from the beach under both bells to the temple ground. 127 pieces, none declined. Complaints left: `goal found early`, and `ground joins without lip` and `flat joins land` on the cliff and the field steps. Its report is `reports/opus56-jadewater-2.md` |
 
 ## Leatmill (26 Dec), a test of what a script can state
 

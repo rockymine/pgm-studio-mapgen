@@ -98,6 +98,24 @@ def pine(at, seed, tall=5):
     return {**pads, **wood}
 
 
+def ore(seed, body):
+    """Small nests of ore in the faces of a rock: 2 to 4 blocks of coal, now and then of iron or lapis."""
+    draw = random.Random(seed + 90)
+    near = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+    face = sorted(p for p in body if p[1] > 1 and any((p[0] + i, p[1], p[2] + k) not in body for i, k in SIDES))
+    nests = {}
+    for _ in range(len(face) // 75):
+        x, y, z = draw.choice(face)
+        kind = draw.choice(((16, 0), (16, 0), (16, 0), (15, 0), (15, 0), (21, 0)))
+        nests[x, y, z] = kind
+        for _ in range(draw.randint(1, 3)):
+            i, j, k = draw.choice(near)
+            x, y, z = x + i, y + j, z + k
+            if (x, y, z) in body:
+                nests[x, y, z] = kind
+    return nests
+
+
 def dressed(seed, body, pines=2, green=.42):
     """The recipe of a rock body: its stone in large upright patches, turf on its ledges and head, shrubs, vines and pines."""
     draw = random.Random(seed)
@@ -105,13 +123,17 @@ def dressed(seed, body, pines=2, green=.42):
     rock, turf, shrub, vines, trees = {}, {}, {}, {}, {}
     for x, y, z in body:
         tone = bumps(seed + 40, x, y, z, 5, 11)
-        rock[x, y, z] = ANDESITE if tone > .25 else MOSSY if y < 3 and tone < -.2 else COBBLE if tone < -.55 else STONE
+        rock[x, y, z] = ANDESITE if tone > .35 else MOSSY if y < 3 and tone < -.2 else COBBLE if bumps(seed + 41, x, y, z, 4, 4) > .28 else STONE
+    rock.update(ore(seed, body))
     tops = [(x, y, z) for x, y, z in sorted(body) if (x, y + 1, z) not in body and y > 3]
     for x, y, z in tops:
         level = sum((x + i, y + 1, z + k) not in body for i in (-1, 0, 1) for k in (-1, 0, 1))
         share = land.noise(seed + 60, x, z, 6)
         if level >= 5 and (y > .72 * high or share > green):
             turf[x, y, z] = GRASS
+            for down in range(1, 1 + draw.randint(0, 2)):        # none, one or two of earth under the turf
+                if (x, y - down, z) in body:
+                    turf[x, y - down, z] = DIRT
             if land.noise(seed + 61, x, z, 3.5) > .55:
                 shrub[x, y + 1, z] = JUNGLE
                 if land.noise(seed + 61, x, z, 3.5) > .72:
@@ -311,9 +333,9 @@ def bell_house():
 
 
 def bell():
-    """The monument: a temple bell of bronze over a body of obsidian, which counts, with its crown and its clapper."""
+    """The monument: a temple bell of bronze over a body of coal blocks, which counts, with its crown and its clapper."""
     bronze = 114
-    body = {(x, 1, z): (49, 0) for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z} | {(x, 2, z): (49, 0) for x, z in ((0, 0), *SIDES)}
+    body = {(x, 1, z): (173, 0) for x in (-1, 0, 1) for z in (-1, 0, 1) if x or z} | {(x, 2, z): (173, 0) for x, z in ((0, 0), *SIDES)}
     shoulder = {(x, 2, z): (bronze, SOUTH if z < 0 else NORTH) for x in (-1, 1) for z in (-1, 1)} | {(x, 3, z): (44, 6) for x, z in SIDES}
     return recipe("object", body=body, shoulder=shoulder, crown={(0, 3, 0): GOLD}, clapper={(0, 1, 0): WALL, (0, 0, 0): WALL})
 
@@ -346,10 +368,13 @@ def field_hut():
     for x in range(-4, 5):
         for z in range(-4, 5):
             k = 4 - abs(z)
-            roof[x, 3 + k, z] = (170, 4) if not z else (5, 1) if uneven(x, z) else (134, SOUTH if z < 0 else NORTH)
+            if z:
+                roof[x, 3 + k, z] = (134, SOUTH if z < 0 else NORTH)
+            else:                                                 # the ridge: two trunks of spruce, one on the other
+                roof[x, 7, 0] = roof[x, 6, 0] = (17, 5)
             if k and abs(x) == 3:
                 for y in range(4, 3 + k):
-                    roof[x, y, z] = (5, 1)
+                    roof.setdefault((x, y, z), (5, 1))
     store = {(2, 1, 1): straw, (2, 1, 0): straw_z, (2, 2, 1): (170, 4), (-2, 1, 1): (118, 3), (-2, 1, 0): (58, 0)}
     rail = {(x, 1, 2): (188, 0) for x in range(-2, 3)}
     return recipe("object", deck=deck, roof=roof, posts=posts, rail=rail, store=store, step={(0, 0, -3): (126, 1)})
@@ -357,7 +382,7 @@ def field_hut():
 
 def buffalo():
     """A water buffalo at work, looking north: a heavy grey body, a low head and horns that sweep back."""
-    hide, dark, horn = (159, 9), (173, 0), (155, 0)
+    hide, dark, horn = (159, 9), (159, 15), (155, 0)
     legs = {(x, 0, z): hide for x in (-1, 1) for z in (-1, 2)}
     body = fill(-1, 1, 1, 2, -1, 2, hide) | {(0, 3, z): (126, 5) for z in (-1, 0, 1)}
     head = {(0, 2, -2): hide, (0, 1, -3): hide, (0, 2, -3): hide, (0, 1, -4): dark}
@@ -387,6 +412,20 @@ def sampan():
         mat[-2, 1, z] = mat[2, 1, z] = (5, 1)
     lamp = {(0, 1, -4): (191, 0), (0, 2, -4): (191, 0), (0, 3, -4): (TORCH, 5)}
     return recipe("object", hull=hull, deck=deck, mat=mat, lamp=lamp)
+
+
+def table():
+    """An enchanting table on a round of stone in the lake of the cave, books on three sides behind it. It looks north."""
+    dais = {(x, 0, z): masonry(x, 0, z) for x in range(-2, 3) for z in range(-2, 3) if abs(x) + abs(z) < 4}
+    dais |= {(x, 0, -3): (STEP, SOUTH) for x in (-1, 0, 1)}
+    books = {(x, y, 2): (47, 0) for x in (-1, 0, 1) for y in (1, 2)} | {(x, 1, 1): (47, 0) for x in (-2, 2)}
+    light = {(x, 2, 1): (TORCH, 5) for x in (-2, 2)}
+    return recipe("object", dais=dais, books=books, light=light, table={(0, 1, 0): (116, 0)})
+
+
+def cave_lamp():
+    """A torch on a stub of wall."""
+    return recipe("object", post={(0, 0, 0): WALL}, light={(0, 1, 0): (TORCH, 5)})
 
 
 def jetty():
@@ -516,7 +555,7 @@ def pad():
 
 
 BUILT = {"iron-house": iron_house, "perch": perch, "pad": pad, "spawn-temple": spawn_temple, "pagoda": pagoda, "bell-house": bell_house, "bell": bell, "lotus": lotus, "stair": stair, "gate": gate, "field-hut": field_hut,
-         "buffalo": buffalo, "sampan": sampan, "jetty": jetty}
+         "buffalo": buffalo, "sampan": sampan, "jetty": jetty, "table": table, "cave-lamp": cave_lamp}
 
 
 def recipes():

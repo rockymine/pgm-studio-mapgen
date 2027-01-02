@@ -30,12 +30,34 @@ ground = land.heights()
 shapes = [{"id": name, "type": "polygon", "operation": "add", "floor": 0, "height": level, "vertices": [list(at) for at in ring]}
           for name, level, ring in land.contours(ground)]
 
+# ── the cave ──────────────────────────────────────────────────────────────────────────────────────────────
+# From the beach under the west monument to a hall with a lake, on through a narrow passage under the east monument, and up
+# through the pagoda's hill to a mouth beside the temple.
+
+FLOOR = 4
+HALL, ROOM = (-29, 52), land.GOALS[1]
+
+
+def way(radius, seed, *points):
+    return {"type": "polyline", "radius": radius, "rough": {"cell": 9, "share": .15, "seed": seed},
+            "vertices": [[x + .5, z + .5, y] for x, z, y in points]}
+
+
+def tunnel(name, cover, mouth, outline):
+    return {"id": name, "op": "tunnel", "brush": "boulder", "cover": cover, "mouth": mouth, "seed": 4, "mask": {"areas": [outline]}}
+
+
+HALL_SHAPE, ROOM_SHAPE = oval(*HALL, 12, 8, rough={"cell": 6, "share": .15, "seed": 3}), oval(*ROOM, 6, 5, rough={"cell": 5, "share": .15, "seed": 5})
+modifiers = [tunnel("cave-beach", 2, 0, way(2.6, 2, (-28, 32, 5), (-27, 39, 5), (-28, 46, FLOOR))),
+             {"id": "cave-hall", "op": "chamber", "floor": FLOOR, "height": 5, "cover": 4, "mask": {"areas": [HALL_SHAPE]}},
+             tunnel("cave-passage", 3, 0, way(1.7, 6, (-20, 53, FLOOR), (-9, 58, 5), (5, 60, 5), (18, 57, FLOOR), (26, 55, FLOOR))),
+             {"id": "cave-room", "op": "chamber", "floor": FLOOR, "height": 4, "cover": 4, "mask": {"areas": [ROOM_SHAPE]}},
+             tunnel("cave-hill", 1, 0, way(1.9, 8, (30, 57, FLOOR), (35, 64, 7), (34, 72, 10.5), (29, 79, 14), (22, 79, 17), (14, 78, 18)))]
+
 # ── paint ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 ROCK = cell(5, 4, STONE, STONE, ANDESITE, STONE, rise=3)
-SOIL = cell(6, 3, DIRT, DIRT, COARSE)
-TURF = bands("depth", (GRASS, 1), (SOIL, 2))
-THEMES = {"valley": theme_rules(ROCK, ROCK, TURF, 3)}
+THEMES = {"valley": theme_rules(ROCK, ROCK, GRASS, 1)}
 
 
 def blocks(*names, **rest):
@@ -108,8 +130,26 @@ paint += paddies
 paint += [{"id": f"rice-{name}", "material": cell(26, 3, *(solid(59, age) for age in range(low, high + 1)), rise=0), "outline": FLATS[name],
            "masks": [blocks("air"), blocks("farmland", side="below")]} for name, (low, high) in GROWN.items()]
 
+# More colour in every face of rock: cobblestone in patches, and small nests of ore where a player sees them.
+FACING = blocks("air", side="around", within=1)
+paint += [{"id": "cobble", "material": COBBLE, "masks": [blocks("stone"), noise(5, .6, 51, rise=4)]}]
+paint += [{"id": name, "material": solid(block), "masks": [blocks("stone"), FACING, {"kind": "depth", "from": 2},
+           {"kind": "cell", "seed": seed, "cellSize": 2, "jitter": 60, "rise": 2, "to": share}]}
+          for name, block, seed, share in (("coal", 16, 61, .03), ("iron", 15, 62, .018), ("lapis", 21, 63, .012))]
+# Under the turf lie none, one or two blocks of earth; one draw per column settles which.
+paint += [{"id": f"earth-{deep}", "material": DIRT, "masks": [{"kind": "depth", "from": deep + 1, "to": deep + 1},
+           blocks("grass block", side="above", within=deep), {"kind": "cell", "seed": 52, "from": low}]} for deep, low in ((1, .33), (2, .67))]
+# The cave: gravel and stone underfoot, and the lake, a course of water in its floor over a bed that glows in places.
+LAKE_SHAPE = line(4.3, (-35, 54), (-30, 56), (-26, 54), rough={"cell": 5, "share": .15, "seed": 9})
+UNDERFOOT = of("carve", side="above")
+paint += [{"id": "cave-floor", "material": cell(71, 3, GRAVEL, STONE, ANDESITE, rise=0), "masks": [UNDERFOOT, {"kind": "height", "to": 17}]},
+          {"id": "cave-moss", "material": solid(48), "masks": [of("carve", side="beside"), {"kind": "height", "from": 3, "to": 8}, noise(5, .6, 72, rise=3)]},
+          {"id": "cave-bed", "material": solid(168), "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 2, "to": 2}]},
+          {"id": "cave-glow", "material": solid(169), "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 2, "to": 2}, {"kind": "cell", "seed": 73, "to": .09}]},
+          {"id": "cave-lake", "material": WATER, "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 3, "to": 3}, UNDERFOOT]}]
+
 # The floors of the buildings.
-paint += [{"id": f"court-{i}", "material": LAID, "outline": box(x - 5, z - 5, x + 6, z + 6), "masks": [TOP]} for i, (x, z) in enumerate(land.GOALS)]
+paint += [{"id": f"court-{i}", "material": LAID, "outline": box(x - 5, z - 5, x + 6, z + 6), "masks": [TOP, {"kind": "height", "from": 12}]} for i, (x, z) in enumerate(land.GOALS)]
 paint += [{"id": "pagoda-floor", "material": LAID, "outline": box(30, 71, 41, 82), "masks": [TOP]},
           {"id": "temple-plinth", "material": LAID, "outline": box(-9, 86, 10, 99), "masks": [TOP]},
           {"id": "temple-floor", "material": solid(5, 5), "outline": box(-7, 88, 8, 97), "masks": [TOP]},
@@ -153,8 +193,8 @@ recipes.update(made.recipes())
 recipes.update({f"willow-{h}": family("willow", h, seed=h) for h in (11, 14, 17)})
 ROCKS = [("karst-needle", "needle", -31, 10, 0), ("karst-hump", "hump", 50, 12, 90), ("karst-wall", "wall", -52, 17, 90),
          ("karst-back", "wall", 30, 95, 0), ("karst-temple", "twins", -24, 97, 180),
-         ("karst-foot-west", "stub", -22, 30, 0), ("karst-foot-east", "stub", 19, 29, 180),
-         ("stone-1", "stone", 9, 31, 0), ("stone-2", "stone", -12, 30, 90), ("stone-3", "stone", 27, 21, 180),
+         ("karst-foot-west", "stub", -16, 29, 0), ("karst-foot-east", "stub", 19, 29, 180),
+         ("stone-1", "stone", 9, 31, 0), ("stone-3", "stone", 27, 21, 180),
          ("stone-5", "stone", 47, 58, 90), ("stone-6", "stone", -16, 84, 0)]
 set_in("karst-arch", "arch", 0, 0, sunk=1, mirrors=False)
 for rock in ROCKS:
@@ -166,12 +206,15 @@ BUILDINGS = [piece("temple", 0, 92, "spawn-temple", **{"for": "spawn-red"}), pie
 BUILDINGS += [piece(f"bell-house-{i}", x, z, "bell-house") for i, (x, z) in enumerate(land.GOALS)]
 LIFE = [piece("buffalo", -17, 66, turn=90, height={"over": 0}), piece("sampan", 12, 13, turn=90, height={"at": land.WATER}),
         piece("jetty", 12, 19, height={"at": land.WATER})]
+CAVE = [piece("table", -30, 56, height={"at": FLOOR})]
+CAVE += [piece(f"cave-lamp-{i}", x, z, "cave-lamp", height={"at": y}) for i, (x, z, y) in enumerate(
+    ((-36, 47, FLOOR), (-20, 48, FLOOR), (-23, 57, FLOOR), (31, 52, FLOOR), (25, 58, FLOOR), (-4, 60, 5), (9, 60, 5), (35, 70, 9), (27, 79, 14)))]
 TREES = [piece(name, x, z, style, turn=turn) for name, x, z, style, turn in (
     ("willow-knoll", -15, 43, "willow-17", 0), ("willow-east", 22, 42, "willow-14", 90), ("willow-temple", -15, 78, "willow-14", 180),
     ("willow-well", 14, 84, "willow-11", 0), ("willow-field", -47, 60, "willow-11", 90))]
 GROVES = [(47, 68), (48, 75), (46, 83), (40, 88), (31, 87), (25, 85), (41, 64), (-7, 103), (1, 103), (8, 103)]
 BAMBOO = [piece(f"bamboo-{i}", x, z, f"bamboo-{i % 4}", turn=i * 90 % 360) for i, (x, z) in enumerate(GROVES)]
-pieces += [*BUILDINGS, *LIFE, *TREES, *BAMBOO]
+pieces += [*BUILDINGS, *LIFE, *CAVE, *TREES, *BAMBOO]
 kinds(pieces, recipes)
 pieces += [{"id": name, "kind": "object", "recipe": style, "for": what, **paint} for name, style, what, paint in (
     ("pad", "pad", "spawn point", {"paint": "team"}), ("marker", "lotus", "goal marker", {"paint": "team"}), ("perch", "perch", "observer", {}))]
@@ -184,6 +227,11 @@ lift("piece back from road", ["bell-house-0", "bell-house-1", "stair", "gate", "
 lift("piece off goal", ["bell-house-0", "bell-house-1"])                                          # the roof that the monument hangs under
 lift("piece off goal marker", ["bell-house-0", "bell-house-1"])
 lift("piece off door approach", ["iron-house"])
+UNDER = [b["id"] for b in CAVE]                                                                  # they stand in the cave, under what stands on the ground
+for rule in ("piece off object", "piece off goal marker", "piece off goal", "piece back from road", "piece keeps clear", "piece off tree"):
+    lift(rule, UNDER)
+lift("object stands whole", UNDER)
+lift("piece over ground", UNDER)
 lift("piece off object", ["jetty", "sampan"] + [b["id"] for b in BAMBOO])                                               # the crowns of a grove grow into each other
 lift("piece meets by face", ["hut", "sampan", "jetty", "karst-hump", "karst-needle"])
 lift("road ends at place", ["path"])       # at the beach, the hut, and the stair
@@ -195,6 +243,15 @@ lift("piece keeps clear", ["iron-house", "karst-back", "bamboo-7", "bamboo-8", "
 lift("floor not sunk", ["karst-hump", "karst-needle", "karst-wall", "karst-foot-east", "buffalo", "stair"])                              # a rock has no floor
 lift("observer floor level", ["observer"])
 
+KIT = {"id": "spawn-kit", "items": [
+    {"slot": 0, "material": "iron sword", "unbreakable": True}, {"slot": 1, "material": "bow", "unbreakable": True, "enchantments": [{"name": "infinity"}]},
+    {"slot": 2, "material": "iron pickaxe", "unbreakable": True, "enchantments": [{"name": "efficiency"}]},
+    {"slot": 3, "material": "iron axe", "unbreakable": True, "enchantments": [{"name": "efficiency"}]}, {"slot": 4, "material": "wood", "amount": 64},
+    {"slot": 5, "material": "stained clay", "amount": 32, "teamColor": True}, {"slot": 7, "material": "water bucket"}, {"slot": 8, "material": "golden apple"},
+    {"slot": 28, "material": "arrow"}, {"slot": 29, "material": "shears", "unbreakable": True}, {"slot": 30, "material": "iron spade", "unbreakable": True}],
+    **{part: {"material": material, "unbreakable": True, "enchantments": [{"name": "projectile_protection"}], **({"teamColor": True} if "leather" in material else {})}
+       for part, material in (("helmet", "leather helmet"), ("chestplate", "leather chestplate"), ("leggings", "chainmail leggings"), ("boots", "leather boots"))},
+    "effects": [{"type": "damage resistance", "duration": "5s", "amplifier": 100}]}                 # the studio's kit, with a pickaxe of iron
 intent = {
     "symmetry": {"mode": "rot_180", "centerX": 0, "centerZ": 0},
     "teams": [{"id": "red", "name": "Red", "color": "red"}, {"id": "blue", "name": "Blue", "color": "blue"}],
@@ -202,13 +259,14 @@ intent = {
     "spawns": [{"id": "spawn-red", "team": "red", "x": .5, "z": 92.5, "turn": 180, "doors": [{"edge": "north"}],
                 "house": {"wings": [{"corners": [[-7, 88], [7, 96]]}], "style": None}, "iron": [{"minX": 5, "minZ": 80, "renew": True}],
                 "protection": [{"points": [[-9, 79], [10, 79], [10, 99], [-9, 99]]}]}],
-    "destroyables": [{"owner": "red", "name": name, "x": x, "z": z, "recipe": "bell", "materials": "obsidian", "height": {"over": 4}} for name, (x, z) in zip(("West", "East"), land.GOALS)],
+    "destroyables": [{"owner": "red", "name": name, "x": x, "z": z, "recipe": "bell", "materials": "coal block", "height": {"over": 4}} for name, (x, z) in zip(("West", "East"), land.GOALS)],
+    "kits": [KIT],
     "build": {"maxHeight": 42},
     "observer": {"x": -81, "z": 0, "height": {"at": 33}, "turn": 270, "head": CLAUDE,
                  "signHolders": [{"x": -75, "z": -2, "turn": 270}, {"x": -75, "z": 3, "turn": 270}]},
     "meta": {"name": "Jadewater"}, "gamemodes": ["dtm"],
 }
-refinement = {"themes": THEMES, "mapTheme": "valley", "biome": {"kind": "solid", "id": 4}, "paint": paint if STEP > 1 else [],
+refinement = {"themes": THEMES, "mapTheme": "valley", "biome": {"kind": "solid", "id": 4}, "modifiers": modifiers, "paint": paint if STEP > 1 else [],
               "dressing": {"recipes": recipes, "paints": paints, "pieces": pieces, "placement": placement},
               "authors": ["Opus 5.6"], "created": "2026-12-25"}
 

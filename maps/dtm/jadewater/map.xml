@@ -20,7 +20,7 @@
             <item slot="1" material="bow" unbreakable="true">
                 <enchantment level="1">infinity</enchantment>
             </item>
-            <item slot="2" material="diamond pickaxe" unbreakable="true">
+            <item slot="2" material="iron pickaxe" unbreakable="true">
                 <enchantment level="1">efficiency</enchantment>
             </item>
             <item slot="3" material="iron axe" unbreakable="true">
@@ -58,10 +58,10 @@
         <mode id="mode-glass" after="20m" material="glass"/>
     </modes>
     <destroyables>
-        <destroyable id="west" name="West" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="west-region"/>
-        <destroyable id="east" name="East" owner="red-team" materials="obsidian" repairable="false" mode-changes="true" region="east-region"/>
-        <destroyable id="east-2" name="East" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="east-2-region"/>
-        <destroyable id="west-2" name="West" owner="blue-team" materials="obsidian" repairable="false" mode-changes="true" region="west-2-region"/>
+        <destroyable id="west" name="West" owner="red-team" materials="coal block" repairable="false" mode-changes="true" region="west-region"/>
+        <destroyable id="east" name="East" owner="red-team" materials="coal block" repairable="false" mode-changes="true" region="east-region"/>
+        <destroyable id="east-2" name="East" owner="blue-team" materials="coal block" repairable="false" mode-changes="true" region="east-2-region"/>
+        <destroyable id="west-2" name="West" owner="blue-team" materials="coal block" repairable="false" mode-changes="true" region="west-2-region"/>
     </destroyables>
     <filters>
         <any id="block-break-void-filter">
@@ -134,7 +134,7 @@
     <itemkeep>
         <item>iron sword</item>
         <item>bow</item>
-        <item>diamond pickaxe</item>
+        <item>iron pickaxe</item>
         <item>iron axe</item>
         <item>water bucket</item>
         <item>golden apple</item>
@@ -149,14 +149,14 @@
         <item>leather chestplate</item>
         <item>chainmail leggings</item>
         <item>leather boots</item>
-        <item>obsidian</item>
+        <item>coal block</item>
         <item>gold block</item>
         <item>glass</item>
     </itemremove>
     <toolrepair>
         <tool>iron sword</tool>
         <tool>bow</tool>
-        <tool>diamond pickaxe</tool>
+        <tool>iron pickaxe</tool>
         <tool>iron axe</tool>
         <tool>shears</tool>
         <tool>iron spade</tool>
