@@ -10,6 +10,8 @@
 
 **A wall too low for the list stays bare.** Add a shorter list before the tall one, and the tall one covers it where it fits.
 
+**`north`, `east`, `south` and `west` look at the one block that way.** North is toward low z. The word holds for the side the author draws and turns with each copy. It takes no `within`. A wall that faces west is `{"kind": "blocks", "blocks": ["air"], "side": "west"}`, which is how a rule gives each face its own stair direction.
+
 **Put posts by direction.** A `stripes` mask with `angle` 0 counts along x and with 90 along z, so a footing of posts and panels is one rule for each. Each axis stays constant along the other walls, so neither rule paints them.
 
 **Turn a stair by the side its neighbour lies on.** Lay rings with one `banded` material on the `inward` axis, each ring a block of its own. Then a rule for each direction replaces one ring where the block to that side is the ring outside it.

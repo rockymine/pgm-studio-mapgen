@@ -43,8 +43,6 @@ Kind words for `of` include `shape`, `modifier`, `fluid`, `path`, `enclosure`, `
 
 `void` with `side` `beside` finds an empty column.
 
-**`north`, `east`, `south` and `west` look at the one block that way.** North is toward low z. The word holds for the side the author draws and turns with each copy. It takes no `within`. A wall that faces west is `{"kind": "blocks", "blocks": ["air"], "side": "west"}`, which is how a rule gives each face its own stair direction.
-
 ## Usage
 
 **Restrict a material to a type of ground.** Add one mask for each property: slope, height and distance to other blocks.
@@ -66,8 +64,6 @@ Example: a gravel work yard, 3 blocks wide, around a house with the id `mill`.
 [{"kind": "blocks", "of": "mill", "side": "around", "within": 3},
  {"kind": "depth", "to": 1}]
 ```
-
-Other applications: sand around a pond, dirt around a trunk.
 
 **Exclude blocks, a piece, a kind of piece or a painted area from a pattern.** Add a `blocks` mask with `"not": true`.
 
