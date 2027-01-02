@@ -449,7 +449,7 @@
       "min_z": 0,
       "max_z": 16,
       "floor": 0,
-      "height": 17,
+      "height": 18,
       "theme": "masonry"
      },
      {
@@ -507,7 +507,7 @@
       "min_x": -15,
       "max_x": -8,
       "min_z": 0,
-      "max_z": 8,
+      "max_z": 7,
       "floor": 0,
       "height": 13,
       "theme": "yard"
@@ -525,7 +525,7 @@
       "theme": "marble"
      },
      {
-      "id": "mosaic-1",
+      "id": "marble-4",
       "type": "rectangle",
       "operation": "add",
       "min_x": -7,
@@ -534,10 +534,10 @@
       "max_z": 1,
       "floor": 0,
       "height": 14,
-      "theme": "mosaic"
+      "theme": "marble"
      },
      {
-      "id": "marble-4",
+      "id": "marble-5",
       "type": "rectangle",
       "operation": "add",
       "min_x": 7,
@@ -561,7 +561,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-5",
+      "id": "marble-6",
       "type": "rectangle",
       "operation": "add",
       "min_x": 15,
@@ -585,7 +585,7 @@
       "theme": "basin"
      },
      {
-      "id": "marble-6",
+      "id": "marble-7",
       "type": "rectangle",
       "operation": "add",
       "min_x": 30,
@@ -621,7 +621,7 @@
       "theme": "masonry"
      },
      {
-      "id": "marble-7",
+      "id": "marble-8",
       "type": "rectangle",
       "operation": "add",
       "min_x": -7,
@@ -633,7 +633,7 @@
       "theme": "marble"
      },
      {
-      "id": "mosaic-2",
+      "id": "marble-9",
       "type": "rectangle",
       "operation": "add",
       "min_x": -6,
@@ -642,10 +642,10 @@
       "max_z": 4,
       "floor": 0,
       "height": 14,
-      "theme": "mosaic"
+      "theme": "marble"
      },
      {
-      "id": "marble-8",
+      "id": "marble-10",
       "type": "rectangle",
       "operation": "add",
       "min_x": 6,
@@ -681,7 +681,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-9",
+      "id": "marble-11",
       "type": "rectangle",
       "operation": "add",
       "min_x": -6,
@@ -693,7 +693,7 @@
       "theme": "marble"
      },
      {
-      "id": "mosaic-3",
+      "id": "marble-12",
       "type": "rectangle",
       "operation": "add",
       "min_x": -5,
@@ -702,10 +702,10 @@
       "max_z": 5,
       "floor": 0,
       "height": 14,
-      "theme": "mosaic"
+      "theme": "marble"
      },
      {
-      "id": "marble-10",
+      "id": "marble-13",
       "type": "rectangle",
       "operation": "add",
       "min_x": 5,
@@ -717,7 +717,7 @@
       "theme": "marble"
      },
      {
-      "id": "marble-11",
+      "id": "marble-14",
       "type": "rectangle",
       "operation": "add",
       "min_x": -30,
@@ -741,7 +741,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-12",
+      "id": "marble-15",
       "type": "rectangle",
       "operation": "add",
       "min_x": -5,
@@ -753,7 +753,7 @@
       "theme": "marble"
      },
      {
-      "id": "mosaic-4",
+      "id": "marble-16",
       "type": "rectangle",
       "operation": "add",
       "min_x": -4,
@@ -762,10 +762,10 @@
       "max_z": 6,
       "floor": 0,
       "height": 14,
-      "theme": "mosaic"
+      "theme": "marble"
      },
      {
-      "id": "marble-13",
+      "id": "marble-17",
       "type": "rectangle",
       "operation": "add",
       "min_x": 4,
@@ -789,7 +789,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-14",
+      "id": "marble-18",
       "type": "rectangle",
       "operation": "add",
       "min_x": 16,
@@ -807,7 +807,7 @@
       "min_x": -31,
       "max_x": -15,
       "min_z": 6,
-      "max_z": 8,
+      "max_z": 7,
       "floor": 0,
       "height": 13,
       "theme": "yard"
@@ -825,7 +825,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-15",
+      "id": "marble-19",
       "type": "rectangle",
       "operation": "add",
       "min_x": -4,
@@ -837,7 +837,7 @@
       "theme": "marble"
      },
      {
-      "id": "mosaic-5",
+      "id": "marble-20",
       "type": "rectangle",
       "operation": "add",
       "min_x": -1,
@@ -846,10 +846,10 @@
       "max_z": 7,
       "floor": 0,
       "height": 14,
-      "theme": "mosaic"
+      "theme": "marble"
      },
      {
-      "id": "marble-16",
+      "id": "marble-21",
       "type": "rectangle",
       "operation": "add",
       "min_x": 1,
@@ -888,6 +888,42 @@
       "id": "yard-13",
       "type": "rectangle",
       "operation": "add",
+      "min_x": -31,
+      "max_x": -20,
+      "min_z": 7,
+      "max_z": 14,
+      "floor": 0,
+      "height": 13,
+      "theme": "yard"
+     },
+     {
+      "id": "marble-22",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -20,
+      "max_x": -11,
+      "min_z": 7,
+      "max_z": 8,
+      "floor": 0,
+      "height": 13,
+      "theme": "marble"
+     },
+     {
+      "id": "yard-14",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "max_x": -8,
+      "min_z": 7,
+      "max_z": 16,
+      "floor": 0,
+      "height": 13,
+      "theme": "yard"
+     },
+     {
+      "id": "yard-15",
+      "type": "rectangle",
+      "operation": "add",
       "min_x": -5,
       "max_x": -3,
       "min_z": 7,
@@ -897,7 +933,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-17",
+      "id": "marble-23",
       "type": "rectangle",
       "operation": "add",
       "min_x": -3,
@@ -909,7 +945,7 @@
       "theme": "marble"
      },
      {
-      "id": "yard-14",
+      "id": "yard-16",
       "type": "rectangle",
       "operation": "add",
       "min_x": 3,
@@ -921,16 +957,16 @@
       "theme": "yard"
      },
      {
-      "id": "yard-15",
+      "id": "marble-24",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -31,
+      "min_x": -20,
       "max_x": -19,
       "min_z": 8,
-      "max_z": 14,
+      "max_z": 16,
       "floor": 0,
       "height": 13,
-      "theme": "yard"
+      "theme": "marble"
      },
      {
       "id": "passage-1",
@@ -945,16 +981,16 @@
       "theme": "passage"
      },
      {
-      "id": "yard-16",
+      "id": "marble-25",
       "type": "rectangle",
       "operation": "add",
       "min_x": -12,
-      "max_x": -8,
+      "max_x": -11,
       "min_z": 8,
       "max_z": 16,
       "floor": 0,
       "height": 13,
-      "theme": "yard"
+      "theme": "marble"
      },
      {
       "id": "yard-17",
@@ -1005,7 +1041,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-18",
+      "id": "marble-26",
       "type": "rectangle",
       "operation": "add",
       "min_x": -34,
@@ -1021,7 +1057,7 @@
       "type": "rectangle",
       "operation": "add",
       "min_x": -23,
-      "max_x": -19,
+      "max_x": -20,
       "min_z": 14,
       "max_z": 16,
       "floor": 0,
@@ -1041,7 +1077,7 @@
       "theme": "passage"
      },
      {
-      "id": "marble-19",
+      "id": "marble-27",
       "type": "rectangle",
       "operation": "add",
       "min_x": -6,
@@ -1065,7 +1101,7 @@
       "theme": "yard"
      },
      {
-      "id": "marble-20",
+      "id": "marble-28",
       "type": "rectangle",
       "operation": "add",
       "min_x": 28,
@@ -1089,83 +1125,11 @@
       "theme": "masonry"
      },
      {
-      "id": "garden-1",
+      "id": "marble-29",
       "type": "rectangle",
       "operation": "add",
       "min_x": -37,
-      "max_x": -31,
-      "min_z": 16,
-      "max_z": 34,
-      "floor": 0,
-      "height": 15,
-      "theme": "garden"
-     },
-     {
-      "id": "paving-1",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -31,
-      "max_x": -26,
-      "min_z": 16,
-      "max_z": 34,
-      "floor": 0,
-      "height": 15,
-      "theme": "paving"
-     },
-     {
-      "id": "garden-2",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -26,
-      "max_x": -20,
-      "min_z": 16,
-      "max_z": 34,
-      "floor": 0,
-      "height": 15,
-      "theme": "garden"
-     },
-     {
-      "id": "paving-2",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -20,
       "max_x": -19,
-      "min_z": 16,
-      "max_z": 51,
-      "floor": 0,
-      "height": 15,
-      "theme": "paving"
-     },
-     {
-      "id": "paving-3",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -19,
-      "max_x": -12,
-      "min_z": 16,
-      "max_z": 23,
-      "floor": 13,
-      "height": 2,
-      "theme": "paving"
-     },
-     {
-      "id": "paving-4",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -12,
-      "max_x": -4,
-      "min_z": 16,
-      "max_z": 22,
-      "floor": 0,
-      "height": 15,
-      "theme": "paving"
-     },
-     {
-      "id": "marble-21",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -4,
-      "max_x": 4,
       "min_z": 16,
       "max_z": 17,
       "floor": 0,
@@ -1173,16 +1137,28 @@
       "theme": "marble"
      },
      {
-      "id": "paving-5",
+      "id": "marble-30",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 4,
+      "min_x": -19,
+      "max_x": -12,
+      "min_z": 16,
+      "max_z": 17,
+      "floor": 13,
+      "height": 2,
+      "theme": "marble"
+     },
+     {
+      "id": "marble-31",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
       "max_x": 27,
       "min_z": 16,
-      "max_z": 26,
+      "max_z": 17,
       "floor": 0,
       "height": 15,
-      "theme": "paving"
+      "theme": "marble"
      },
      {
       "id": "masonry-4",
@@ -1197,7 +1173,7 @@
       "theme": "masonry"
      },
      {
-      "id": "marble-22",
+      "id": "marble-32",
       "type": "rectangle",
       "operation": "add",
       "min_x": 28,
@@ -1221,43 +1197,79 @@
       "theme": "masonry"
      },
      {
-      "id": "kerb-1",
+      "id": "garden-1",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -4,
-      "max_x": -3,
+      "min_x": -37,
+      "max_x": -31,
       "min_z": 17,
-      "max_z": 40,
+      "max_z": 34,
       "floor": 0,
       "height": 15,
-      "theme": "kerb"
+      "theme": "garden"
      },
      {
-      "id": "paving-6",
+      "id": "paving-1",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -3,
-      "max_x": 3,
+      "min_x": -31,
+      "max_x": -26,
       "min_z": 17,
-      "max_z": 40,
+      "max_z": 34,
       "floor": 0,
       "height": 15,
       "theme": "paving"
      },
      {
-      "id": "kerb-2",
+      "id": "garden-2",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 3,
-      "max_x": 4,
+      "min_x": -26,
+      "max_x": -20,
       "min_z": 17,
-      "max_z": 40,
+      "max_z": 34,
       "floor": 0,
       "height": 15,
-      "theme": "kerb"
+      "theme": "garden"
      },
      {
-      "id": "marble-23",
+      "id": "paving-2",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -20,
+      "max_x": -19,
+      "min_z": 17,
+      "max_z": 51,
+      "floor": 0,
+      "height": 15,
+      "theme": "paving"
+     },
+     {
+      "id": "paving-3",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -19,
+      "max_x": -12,
+      "min_z": 17,
+      "max_z": 23,
+      "floor": 13,
+      "height": 2,
+      "theme": "paving"
+     },
+     {
+      "id": "paving-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "max_x": 27,
+      "min_z": 17,
+      "max_z": 22,
+      "floor": 0,
+      "height": 15,
+      "theme": "paving"
+     },
+     {
+      "id": "marble-33",
       "type": "rectangle",
       "operation": "add",
       "min_x": 28,
@@ -1269,7 +1281,7 @@
       "theme": "marble"
      },
      {
-      "id": "marble-24",
+      "id": "marble-34",
       "type": "rectangle",
       "operation": "add",
       "min_x": 28,
@@ -1281,7 +1293,7 @@
       "theme": "marble"
      },
      {
-      "id": "paving-7",
+      "id": "paving-5",
       "type": "rectangle",
       "operation": "add",
       "min_x": -12,
@@ -1293,19 +1305,19 @@
       "theme": "paving"
      },
      {
-      "id": "paving-8",
+      "id": "paving-6",
       "type": "rectangle",
       "operation": "add",
       "min_x": -7,
-      "max_x": -4,
+      "max_x": 27,
       "min_z": 22,
-      "max_z": 40,
+      "max_z": 26,
       "floor": 0,
       "height": 15,
       "theme": "paving"
      },
      {
-      "id": "marble-25",
+      "id": "marble-35",
       "type": "rectangle",
       "operation": "add",
       "min_x": 28,
@@ -1317,7 +1329,7 @@
       "theme": "marble"
      },
      {
-      "id": "paving-9",
+      "id": "paving-7",
       "type": "rectangle",
       "operation": "add",
       "min_x": -19,
@@ -1329,7 +1341,7 @@
       "theme": "paving"
      },
      {
-      "id": "masonry-6",
+      "id": "paving-8",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1338,10 +1350,10 @@
       "max_z": 24,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "paving-10",
+      "id": "paving-9",
       "type": "rectangle",
       "operation": "add",
       "min_x": -16,
@@ -1353,7 +1365,7 @@
       "theme": "paving"
      },
      {
-      "id": "masonry-7",
+      "id": "paving-10",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1362,7 +1374,7 @@
       "max_z": 24,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
       "id": "paving-11",
@@ -1377,7 +1389,7 @@
       "theme": "paving"
      },
      {
-      "id": "masonry-8",
+      "id": "paving-12",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1386,10 +1398,10 @@
       "max_z": 24,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "paving-12",
+      "id": "paving-13",
       "type": "rectangle",
       "operation": "add",
       "min_x": -10,
@@ -1401,7 +1413,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-13",
+      "id": "paving-14",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1413,7 +1425,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-14",
+      "id": "paving-15",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1425,7 +1437,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-15",
+      "id": "paving-16",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1437,7 +1449,7 @@
       "theme": "paving"
      },
      {
-      "id": "marble-26",
+      "id": "marble-36",
       "type": "rectangle",
       "operation": "add",
       "min_x": 28,
@@ -1449,7 +1461,7 @@
       "theme": "marble"
      },
      {
-      "id": "masonry-9",
+      "id": "paving-17",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1458,10 +1470,10 @@
       "max_z": 27,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-10",
+      "id": "paving-18",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1470,10 +1482,10 @@
       "max_z": 27,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-11",
+      "id": "paving-19",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1482,10 +1494,22 @@
       "max_z": 27,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-12",
+      "id": "paving-20",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -7,
+      "max_x": 4,
+      "min_z": 26,
+      "max_z": 39,
+      "floor": 0,
+      "height": 15,
+      "theme": "paving"
+     },
+     {
+      "id": "masonry-6",
       "type": "rectangle",
       "operation": "add",
       "min_x": 4,
@@ -1497,7 +1521,7 @@
       "theme": "masonry"
      },
      {
-      "id": "paving-16",
+      "id": "paving-21",
       "type": "rectangle",
       "operation": "add",
       "min_x": 27,
@@ -1509,7 +1533,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-17",
+      "id": "paving-22",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1521,7 +1545,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-18",
+      "id": "paving-23",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1533,7 +1557,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-19",
+      "id": "paving-24",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1545,7 +1569,7 @@
       "theme": "paving"
      },
      {
-      "id": "masonry-13",
+      "id": "masonry-7",
       "type": "rectangle",
       "operation": "add",
       "min_x": 4,
@@ -1557,7 +1581,7 @@
       "theme": "masonry"
      },
      {
-      "id": "ledge-1",
+      "id": "masonry-8",
       "type": "rectangle",
       "operation": "add",
       "min_x": 5,
@@ -1566,10 +1590,10 @@
       "max_z": 30,
       "floor": 0,
       "height": 19,
-      "theme": "ledge"
+      "theme": "masonry"
      },
      {
-      "id": "masonry-14",
+      "id": "masonry-9",
       "type": "rectangle",
       "operation": "add",
       "min_x": 26,
@@ -1581,7 +1605,7 @@
       "theme": "masonry"
      },
      {
-      "id": "masonry-15",
+      "id": "paving-25",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1590,10 +1614,10 @@
       "max_z": 30,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-16",
+      "id": "paving-26",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1602,10 +1626,10 @@
       "max_z": 30,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-17",
+      "id": "paving-27",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1614,10 +1638,10 @@
       "max_z": 30,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "paving-20",
+      "id": "paving-28",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1629,7 +1653,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-21",
+      "id": "paving-29",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1641,7 +1665,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-22",
+      "id": "paving-30",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1653,7 +1677,7 @@
       "theme": "paving"
      },
      {
-      "id": "ledge-2",
+      "id": "masonry-10",
       "type": "rectangle",
       "operation": "add",
       "min_x": 5,
@@ -1662,22 +1686,22 @@
       "max_z": 40,
       "floor": 0,
       "height": 19,
-      "theme": "ledge"
+      "theme": "masonry"
      },
      {
-      "id": "marble-27",
+      "id": "marble-37",
       "type": "rectangle",
       "operation": "add",
       "min_x": 8,
       "max_x": 23,
       "min_z": 30,
-      "max_z": 31,
+      "max_z": 35,
       "floor": 0,
       "height": 15,
       "theme": "marble"
      },
      {
-      "id": "ledge-3",
+      "id": "masonry-11",
       "type": "rectangle",
       "operation": "add",
       "min_x": 23,
@@ -1686,46 +1710,10 @@
       "max_z": 48,
       "floor": 0,
       "height": 19,
-      "theme": "ledge"
+      "theme": "masonry"
      },
      {
-      "id": "marble-28",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 8,
-      "max_x": 9,
-      "min_z": 31,
-      "max_z": 45,
-      "floor": 0,
-      "height": 15,
-      "theme": "marble"
-     },
-     {
-      "id": "mosaic-6",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 9,
-      "max_x": 22,
-      "min_z": 31,
-      "max_z": 32,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "marble-29",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 22,
-      "max_x": 23,
-      "min_z": 31,
-      "max_z": 45,
-      "floor": 0,
-      "height": 15,
-      "theme": "marble"
-     },
-     {
-      "id": "masonry-18",
+      "id": "paving-31",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1734,10 +1722,10 @@
       "max_z": 33,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-19",
+      "id": "paving-32",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1746,10 +1734,10 @@
       "max_z": 33,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "masonry-20",
+      "id": "paving-33",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1758,70 +1746,10 @@
       "max_z": 33,
       "floor": 0,
       "height": 15,
-      "theme": "masonry"
+      "theme": "paving"
      },
      {
-      "id": "mosaic-7",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 9,
-      "max_x": 10,
-      "min_z": 32,
-      "max_z": 44,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "masonry-21",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 10,
-      "max_x": 12,
-      "min_z": 32,
-      "max_z": 34,
-      "floor": 0,
-      "height": 18,
-      "theme": "masonry"
-     },
-     {
-      "id": "mosaic-8",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 12,
-      "max_x": 19,
-      "min_z": 32,
-      "max_z": 34,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "masonry-22",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 19,
-      "max_x": 21,
-      "min_z": 32,
-      "max_z": 34,
-      "floor": 0,
-      "height": 18,
-      "theme": "masonry"
-     },
-     {
-      "id": "mosaic-9",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 21,
-      "max_x": 22,
-      "min_z": 32,
-      "max_z": 44,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "paving-23",
+      "id": "paving-34",
       "type": "rectangle",
       "operation": "add",
       "min_x": -17,
@@ -1833,7 +1761,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-24",
+      "id": "paving-35",
       "type": "rectangle",
       "operation": "add",
       "min_x": -14,
@@ -1845,7 +1773,7 @@
       "theme": "paving"
      },
      {
-      "id": "paving-25",
+      "id": "paving-36",
       "type": "rectangle",
       "operation": "add",
       "min_x": -11,
@@ -1857,55 +1785,19 @@
       "theme": "paving"
      },
      {
-      "id": "garden-3",
+      "id": "marble-38",
       "type": "rectangle",
       "operation": "add",
       "min_x": -37,
-      "max_x": -31,
-      "min_z": 34,
-      "max_z": 38,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "paving-26",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -31,
-      "max_x": -26,
-      "min_z": 34,
-      "max_z": 51,
-      "floor": 0,
-      "height": 16,
-      "theme": "paving"
-     },
-     {
-      "id": "marble-30",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -26,
-      "max_x": -21,
+      "max_x": -20,
       "min_z": 34,
       "max_z": 35,
       "floor": 0,
-      "height": 17,
+      "height": 16,
       "theme": "marble"
      },
      {
-      "id": "garden-4",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -21,
-      "max_x": -20,
-      "min_z": 34,
-      "max_z": 43,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "paving-27",
+      "id": "paving-37",
       "type": "rectangle",
       "operation": "add",
       "min_x": -13,
@@ -1917,91 +1809,103 @@
       "theme": "paving"
      },
      {
-      "id": "paving-28",
+      "id": "paving-38",
       "type": "rectangle",
       "operation": "add",
       "min_x": -12,
       "max_x": -7,
       "min_z": 34,
-      "max_z": 40,
+      "max_z": 39,
       "floor": 0,
       "height": 15,
       "theme": "paving"
      },
      {
-      "id": "mosaic-10",
+      "id": "garden-3",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 10,
-      "max_x": 12,
-      "min_z": 34,
-      "max_z": 41,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "marble-31",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 12,
-      "max_x": 19,
-      "min_z": 34,
-      "max_z": 35,
-      "floor": 0,
-      "height": 15,
-      "theme": "marble"
-     },
-     {
-      "id": "mosaic-11",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 19,
-      "max_x": 21,
-      "min_z": 34,
-      "max_z": 41,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "garden-5",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -26,
-      "max_x": -21,
+      "min_x": -37,
+      "max_x": -31,
       "min_z": 35,
-      "max_z": 43,
+      "max_z": 51,
       "floor": 0,
       "height": 16,
       "theme": "garden"
      },
      {
-      "id": "marble-32",
+      "id": "paving-39",
       "type": "rectangle",
       "operation": "add",
-      "min_x": 12,
+      "min_x": -31,
+      "max_x": -26,
+      "min_z": 35,
+      "max_z": 51,
+      "floor": 0,
+      "height": 16,
+      "theme": "paving"
+     },
+     {
+      "id": "garden-4",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -26,
+      "max_x": -21,
+      "min_z": 35,
+      "max_z": 51,
+      "floor": 0,
+      "height": 16,
+      "theme": "garden"
+     },
+     {
+      "id": "marble-39",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -21,
+      "max_x": -20,
+      "min_z": 35,
+      "max_z": 53,
+      "floor": 0,
+      "height": 16,
+      "theme": "marble"
+     },
+     {
+      "id": "marble-40",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 8,
       "max_x": 13,
       "min_z": 35,
-      "max_z": 41,
+      "max_z": 45,
       "floor": 0,
       "height": 15,
       "theme": "marble"
      },
      {
-      "id": "marble-33",
+      "id": "marble-41",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 13,
+      "max_x": 18,
+      "min_z": 35,
+      "max_z": 40,
+      "floor": 0,
+      "height": 16,
+      "theme": "marble"
+     },
+     {
+      "id": "marble-42",
       "type": "rectangle",
       "operation": "add",
       "min_x": 18,
-      "max_x": 19,
+      "max_x": 23,
       "min_z": 35,
-      "max_z": 41,
+      "max_z": 45,
       "floor": 0,
       "height": 15,
       "theme": "marble"
      },
      {
-      "id": "marble-34",
+      "id": "marble-43",
       "type": "rectangle",
       "operation": "add",
       "min_x": 26,
@@ -2013,52 +1917,52 @@
       "theme": "marble"
      },
      {
-      "id": "masonry-23",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -37,
-      "max_x": -32,
-      "min_z": 38,
-      "max_z": 39,
-      "floor": 0,
-      "height": 18,
-      "theme": "masonry"
-     },
-     {
-      "id": "garden-6",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -32,
-      "max_x": -31,
-      "min_z": 38,
-      "max_z": 46,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "garden-7",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -37,
-      "max_x": -32,
-      "min_z": 39,
-      "max_z": 46,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "paving-29",
+      "id": "marble-44",
       "type": "rectangle",
       "operation": "add",
       "min_x": -12,
-      "max_x": -10,
+      "max_x": -1,
+      "min_z": 39,
+      "max_z": 40,
+      "floor": 0,
+      "height": 15,
+      "theme": "marble"
+     },
+     {
+      "id": "paving-40",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -1,
+      "max_x": 4,
+      "min_z": 39,
+      "max_z": 51,
+      "floor": 0,
+      "height": 15,
+      "theme": "paving"
+     },
+     {
+      "id": "paving-41",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -12,
+      "max_x": -11,
       "min_z": 40,
       "max_z": 45,
       "floor": 13,
       "height": 2,
       "theme": "paving"
+     },
+     {
+      "id": "marble-45",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -11,
+      "max_x": -10,
+      "min_z": 40,
+      "max_z": 45,
+      "floor": 13,
+      "height": 2,
+      "theme": "marble"
      },
      {
       "id": "passage-5",
@@ -2109,11 +2013,23 @@
       "theme": "passage"
      },
      {
-      "id": "paving-30",
+      "id": "marble-46",
       "type": "rectangle",
       "operation": "add",
       "min_x": -2,
-      "max_x": 4,
+      "max_x": -1,
+      "min_z": 40,
+      "max_z": 46,
+      "floor": 0,
+      "height": 15,
+      "theme": "marble"
+     },
+     {
+      "id": "paving-42",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": 4,
+      "max_x": 8,
       "min_z": 40,
       "max_z": 45,
       "floor": 0,
@@ -2121,19 +2037,19 @@
       "theme": "paving"
      },
      {
-      "id": "marble-35",
+      "id": "marble-47",
       "type": "rectangle",
       "operation": "add",
       "min_x": 13,
       "max_x": 18,
       "min_z": 40,
-      "max_z": 41,
+      "max_z": 45,
       "floor": 0,
       "height": 15,
       "theme": "marble"
      },
      {
-      "id": "masonry-24",
+      "id": "masonry-12",
       "type": "rectangle",
       "operation": "add",
       "min_x": 26,
@@ -2145,115 +2061,7 @@
       "theme": "masonry"
      },
      {
-      "id": "masonry-25",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 10,
-      "max_x": 12,
-      "min_z": 41,
-      "max_z": 43,
-      "floor": 0,
-      "height": 18,
-      "theme": "masonry"
-     },
-     {
-      "id": "mosaic-12",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 12,
-      "max_x": 19,
-      "min_z": 41,
-      "max_z": 44,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "masonry-26",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 19,
-      "max_x": 21,
-      "min_z": 41,
-      "max_z": 43,
-      "floor": 0,
-      "height": 18,
-      "theme": "masonry"
-     },
-     {
-      "id": "garden-8",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -26,
-      "max_x": -25,
-      "min_z": 43,
-      "max_z": 51,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "masonry-27",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -25,
-      "max_x": -20,
-      "min_z": 43,
-      "max_z": 44,
-      "floor": 0,
-      "height": 18,
-      "theme": "masonry"
-     },
-     {
-      "id": "mosaic-13",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 10,
-      "max_x": 12,
-      "min_z": 43,
-      "max_z": 44,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "mosaic-14",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 19,
-      "max_x": 21,
-      "min_z": 43,
-      "max_z": 44,
-      "floor": 0,
-      "height": 15,
-      "theme": "mosaic"
-     },
-     {
-      "id": "garden-9",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -25,
-      "max_x": -20,
-      "min_z": 44,
-      "max_z": 51,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "marble-36",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 9,
-      "max_x": 22,
-      "min_z": 44,
-      "max_z": 45,
-      "floor": 0,
-      "height": 15,
-      "theme": "marble"
-     },
-     {
-      "id": "masonry-28",
+      "id": "masonry-13",
       "type": "rectangle",
       "operation": "add",
       "min_x": 27,
@@ -2265,11 +2073,11 @@
       "theme": "masonry"
      },
      {
-      "id": "paving-31",
+      "id": "paving-43",
       "type": "rectangle",
       "operation": "add",
       "min_x": -19,
-      "max_x": -4,
+      "max_x": -12,
       "min_z": 45,
       "max_z": 51,
       "floor": 0,
@@ -2277,43 +2085,19 @@
       "theme": "paving"
      },
      {
-      "id": "kerb-3",
+      "id": "marble-48",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -4,
-      "max_x": -3,
+      "min_x": -12,
+      "max_x": -2,
       "min_z": 45,
-      "max_z": 50,
+      "max_z": 46,
       "floor": 0,
       "height": 15,
-      "theme": "kerb"
+      "theme": "marble"
      },
      {
-      "id": "paving-32",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -3,
-      "max_x": 3,
-      "min_z": 45,
-      "max_z": 50,
-      "floor": 0,
-      "height": 15,
-      "theme": "paving"
-     },
-     {
-      "id": "kerb-4",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 3,
-      "max_x": 4,
-      "min_z": 45,
-      "max_z": 50,
-      "floor": 0,
-      "height": 15,
-      "theme": "kerb"
-     },
-     {
-      "id": "masonry-29",
+      "id": "masonry-14",
       "type": "rectangle",
       "operation": "add",
       "min_x": 4,
@@ -2325,7 +2109,7 @@
       "theme": "masonry"
      },
      {
-      "id": "ledge-4",
+      "id": "masonry-15",
       "type": "rectangle",
       "operation": "add",
       "min_x": 5,
@@ -2334,46 +2118,22 @@
       "max_z": 48,
       "floor": 0,
       "height": 19,
-      "theme": "ledge"
+      "theme": "masonry"
      },
      {
-      "id": "garden-10",
+      "id": "paving-44",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -37,
-      "max_x": -36,
+      "min_x": -12,
+      "max_x": -1,
       "min_z": 46,
       "max_z": 51,
       "floor": 0,
-      "height": 16,
-      "theme": "garden"
+      "height": 15,
+      "theme": "paving"
      },
      {
-      "id": "marble-37",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -36,
-      "max_x": -31,
-      "min_z": 46,
-      "max_z": 47,
-      "floor": 0,
-      "height": 17,
-      "theme": "marble"
-     },
-     {
-      "id": "garden-11",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -36,
-      "max_x": -31,
-      "min_z": 47,
-      "max_z": 51,
-      "floor": 0,
-      "height": 16,
-      "theme": "garden"
-     },
-     {
-      "id": "masonry-30",
+      "id": "masonry-16",
       "type": "rectangle",
       "operation": "add",
       "min_x": 5,
@@ -2385,7 +2145,7 @@
       "theme": "masonry"
      },
      {
-      "id": "masonry-31",
+      "id": "masonry-17",
       "type": "rectangle",
       "operation": "add",
       "min_x": 4,
@@ -2397,22 +2157,22 @@
       "theme": "masonry"
      },
      {
-      "id": "marble-38",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -4,
-      "max_x": 4,
-      "min_z": 50,
-      "max_z": 51,
-      "floor": 0,
-      "height": 15,
-      "theme": "marble"
-     },
-     {
-      "id": "marble-39",
+      "id": "marble-49",
       "type": "rectangle",
       "operation": "add",
       "min_x": -37,
+      "max_x": -21,
+      "min_z": 51,
+      "max_z": 53,
+      "floor": 0,
+      "height": 16,
+      "theme": "marble"
+     },
+     {
+      "id": "marble-50",
+      "type": "rectangle",
+      "operation": "add",
+      "min_x": -20,
       "max_x": 4,
       "min_z": 51,
       "max_z": 53,
@@ -2421,235 +2181,19 @@
       "theme": "marble"
      },
      {
-      "id": "paving-33",
+      "id": "paving-45",
       "type": "rectangle",
       "operation": "add",
-      "min_x": -22,
-      "max_x": -20,
-      "min_z": 53,
-      "max_z": 65,
-      "floor": 0,
-      "height": 17,
-      "theme": "paving"
-     },
-     {
-      "id": "masonry-32",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -20,
-      "max_x": -18,
-      "min_z": 53,
-      "max_z": 57,
-      "floor": 0,
-      "height": 19,
-      "theme": "masonry"
-     },
-     {
-      "id": "paving-34",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -18,
+      "min_x": -37,
       "max_x": 4,
       "min_z": 53,
-      "max_z": 54,
-      "floor": 0,
-      "height": 17,
-      "theme": "paving"
-     },
-     {
-      "id": "marble-40",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -18,
-      "max_x": 0,
-      "min_z": 54,
-      "max_z": 55,
-      "floor": 0,
-      "height": 17,
-      "theme": "marble"
-     },
-     {
-      "id": "paving-35",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 0,
-      "max_x": 4,
-      "min_z": 54,
       "max_z": 65,
       "floor": 0,
       "height": 17,
       "theme": "paving"
      },
      {
-      "id": "marble-41",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -18,
-      "max_x": -17,
-      "min_z": 55,
-      "max_z": 64,
-      "floor": 0,
-      "height": 17,
-      "theme": "marble"
-     },
-     {
-      "id": "mosaic-15",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -17,
-      "max_x": -1,
-      "min_z": 55,
-      "max_z": 57,
-      "floor": 0,
-      "height": 17,
-      "theme": "mosaic"
-     },
-     {
-      "id": "marble-42",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -1,
-      "max_x": 0,
-      "min_z": 55,
-      "max_z": 64,
-      "floor": 0,
-      "height": 17,
-      "theme": "marble"
-     },
-     {
-      "id": "paving-36",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -20,
-      "max_x": -18,
-      "min_z": 57,
-      "max_z": 65,
-      "floor": 0,
-      "height": 17,
-      "theme": "paving"
-     },
-     {
-      "id": "mosaic-16",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -17,
-      "max_x": -15,
-      "min_z": 57,
-      "max_z": 63,
-      "floor": 0,
-      "height": 17,
-      "theme": "mosaic"
-     },
-     {
-      "id": "paving-37",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -15,
-      "max_x": -3,
-      "min_z": 57,
-      "max_z": 61,
-      "floor": 0,
-      "height": 17,
-      "theme": "paving"
-     },
-     {
-      "id": "mosaic-17",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -3,
-      "max_x": -1,
-      "min_z": 57,
-      "max_z": 63,
-      "floor": 0,
-      "height": 17,
-      "theme": "mosaic"
-     },
-     {
-      "id": "mosaic-18",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -15,
-      "max_x": -10,
-      "min_z": 61,
-      "max_z": 63,
-      "floor": 0,
-      "height": 17,
-      "theme": "mosaic"
-     },
-     {
-      "id": "masonry-33",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -10,
-      "max_x": -8,
-      "min_z": 61,
-      "max_z": 65,
-      "floor": 0,
-      "height": 19,
-      "theme": "masonry"
-     },
-     {
-      "id": "mosaic-19",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -8,
-      "max_x": -3,
-      "min_z": 61,
-      "max_z": 63,
-      "floor": 0,
-      "height": 17,
-      "theme": "mosaic"
-     },
-     {
-      "id": "marble-43",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -17,
-      "max_x": -10,
-      "min_z": 63,
-      "max_z": 64,
-      "floor": 0,
-      "height": 17,
-      "theme": "marble"
-     },
-     {
-      "id": "marble-44",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -8,
-      "max_x": -1,
-      "min_z": 63,
-      "max_z": 64,
-      "floor": 0,
-      "height": 17,
-      "theme": "marble"
-     },
-     {
-      "id": "paving-38",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -18,
-      "max_x": -10,
-      "min_z": 64,
-      "max_z": 65,
-      "floor": 0,
-      "height": 17,
-      "theme": "paving"
-     },
-     {
-      "id": "paving-39",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -8,
-      "max_x": 0,
-      "min_z": 64,
-      "max_z": 65,
-      "floor": 0,
-      "height": 17,
-      "theme": "paving"
-     },
-     {
-      "id": "masonry-34",
+      "id": "masonry-18",
       "type": "rectangle",
       "operation": "add",
       "min_x": -37,
@@ -2659,78 +2203,6 @@
       "floor": 0,
       "height": 21,
       "theme": "masonry"
-     },
-     {
-      "id": "red-team-1",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 13,
-      "max_x": 18,
-      "min_z": 35,
-      "max_z": 40,
-      "floor": 0,
-      "height": 16,
-      "theme": "red"
-     },
-     {
-      "id": "red-team-2",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 4,
-      "max_x": 8,
-      "min_z": 40,
-      "max_z": 45,
-      "floor": 0,
-      "height": 15,
-      "theme": "red"
-     },
-     {
-      "id": "red-team-3",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -37,
-      "max_x": -22,
-      "min_z": 53,
-      "max_z": 65,
-      "floor": 0,
-      "height": 17,
-      "theme": "red"
-     },
-     {
-      "id": "blue-team-1",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -18,
-      "max_x": -13,
-      "min_z": -40,
-      "max_z": -35,
-      "floor": 0,
-      "height": 16,
-      "theme": "blue"
-     },
-     {
-      "id": "blue-team-2",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": -8,
-      "max_x": -4,
-      "min_z": -45,
-      "max_z": -40,
-      "floor": 0,
-      "height": 15,
-      "theme": "blue"
-     },
-     {
-      "id": "blue-team-3",
-      "type": "rectangle",
-      "operation": "add",
-      "min_x": 22,
-      "max_x": 37,
-      "min_z": -65,
-      "max_z": -53,
-      "floor": 0,
-      "height": 17,
-      "theme": "blue"
      }
     ],
     "groups": [
@@ -2746,204 +2218,146 @@
        "marble-2",
        "yard-2",
        "marble-3",
-       "mosaic-1",
        "marble-4",
-       "yard-3",
        "marble-5",
-       "basin-2",
+       "yard-3",
        "marble-6",
+       "basin-2",
+       "marble-7",
        "yard-4",
        "masonry-2",
-       "marble-7",
-       "mosaic-2",
        "marble-8",
+       "marble-9",
+       "marble-10",
        "yard-5",
        "yard-6",
-       "marble-9",
-       "mosaic-3",
-       "marble-10",
        "marble-11",
-       "yard-7",
        "marble-12",
-       "mosaic-4",
        "marble-13",
-       "yard-8",
        "marble-14",
+       "yard-7",
+       "marble-15",
+       "marble-16",
+       "marble-17",
+       "yard-8",
+       "marble-18",
        "yard-9",
        "yard-10",
-       "marble-15",
-       "mosaic-5",
-       "marble-16",
+       "marble-19",
+       "marble-20",
+       "marble-21",
        "yard-11",
        "yard-12",
        "yard-13",
-       "marble-17",
+       "marble-22",
        "yard-14",
        "yard-15",
-       "passage-1",
+       "marble-23",
        "yard-16",
+       "marble-24",
+       "passage-1",
+       "marble-25",
        "yard-17",
        "passage-2",
        "passage-3",
        "yard-18",
-       "marble-18",
+       "marble-26",
        "yard-19",
        "passage-4",
-       "marble-19",
+       "marble-27",
        "yard-20",
-       "marble-20",
+       "marble-28",
        "masonry-3",
+       "marble-29",
+       "marble-30",
+       "marble-31",
+       "masonry-4",
+       "marble-32",
+       "masonry-5",
        "garden-1",
        "paving-1",
        "garden-2",
        "paving-2",
        "paving-3",
        "paving-4",
-       "marble-21",
+       "marble-33",
+       "marble-34",
        "paving-5",
-       "masonry-4",
-       "marble-22",
-       "masonry-5",
-       "kerb-1",
        "paving-6",
-       "kerb-2",
-       "marble-23",
-       "marble-24",
+       "marble-35",
        "paving-7",
        "paving-8",
-       "marble-25",
        "paving-9",
-       "masonry-6",
        "paving-10",
-       "masonry-7",
        "paving-11",
-       "masonry-8",
        "paving-12",
        "paving-13",
        "paving-14",
        "paving-15",
-       "marble-26",
-       "masonry-9",
-       "masonry-10",
-       "masonry-11",
-       "masonry-12",
        "paving-16",
+       "marble-36",
        "paving-17",
        "paving-18",
        "paving-19",
-       "masonry-13",
-       "ledge-1",
-       "masonry-14",
-       "masonry-15",
-       "masonry-16",
-       "masonry-17",
        "paving-20",
+       "masonry-6",
        "paving-21",
        "paving-22",
-       "ledge-2",
-       "marble-27",
-       "ledge-3",
-       "marble-28",
-       "mosaic-6",
-       "marble-29",
-       "masonry-18",
-       "masonry-19",
-       "masonry-20",
-       "mosaic-7",
-       "masonry-21",
-       "mosaic-8",
-       "masonry-22",
-       "mosaic-9",
        "paving-23",
        "paving-24",
+       "masonry-7",
+       "masonry-8",
+       "masonry-9",
        "paving-25",
-       "garden-3",
        "paving-26",
-       "marble-30",
-       "garden-4",
        "paving-27",
        "paving-28",
-       "mosaic-10",
-       "marble-31",
-       "mosaic-11",
-       "garden-5",
-       "marble-32",
-       "marble-33",
-       "marble-34",
-       "masonry-23",
-       "garden-6",
-       "garden-7",
        "paving-29",
+       "paving-30",
+       "masonry-10",
+       "marble-37",
+       "masonry-11",
+       "paving-31",
+       "paving-32",
+       "paving-33",
+       "paving-34",
+       "paving-35",
+       "paving-36",
+       "marble-38",
+       "paving-37",
+       "paving-38",
+       "garden-3",
+       "paving-39",
+       "garden-4",
+       "marble-39",
+       "marble-40",
+       "marble-41",
+       "marble-42",
+       "marble-43",
+       "marble-44",
+       "paving-40",
+       "paving-41",
+       "marble-45",
        "passage-5",
        "passage-6",
        "passage-7",
        "passage-8",
-       "paving-30",
-       "marble-35",
-       "masonry-24",
-       "masonry-25",
-       "mosaic-12",
-       "masonry-26",
-       "garden-8",
-       "masonry-27",
-       "mosaic-13",
-       "mosaic-14",
-       "garden-9",
-       "marble-36",
-       "masonry-28",
-       "paving-31",
-       "kerb-3",
-       "paving-32",
-       "kerb-4",
-       "masonry-29",
-       "ledge-4",
-       "garden-10",
-       "marble-37",
-       "garden-11",
-       "masonry-30",
-       "masonry-31",
-       "marble-38",
-       "marble-39",
-       "paving-33",
-       "masonry-32",
-       "paving-34",
-       "marble-40",
-       "paving-35",
-       "marble-41",
-       "mosaic-15",
-       "marble-42",
-       "paving-36",
-       "mosaic-16",
-       "paving-37",
-       "mosaic-17",
-       "mosaic-18",
-       "masonry-33",
-       "mosaic-19",
-       "marble-43",
-       "marble-44",
-       "paving-38",
-       "paving-39",
-       "masonry-34"
-      ]
-     },
-     {
-      "id": "ground-red",
-      "name": "Red's floors",
-      "mirrors": false,
-      "shapeIds": [
-       "red-team-1",
-       "red-team-2",
-       "red-team-3"
-      ]
-     },
-     {
-      "id": "ground-blue",
-      "name": "Blue's floors",
-      "mirrors": false,
-      "shapeIds": [
-       "blue-team-1",
-       "blue-team-2",
-       "blue-team-3"
+       "marble-46",
+       "paving-42",
+       "marble-47",
+       "masonry-12",
+       "masonry-13",
+       "paving-43",
+       "marble-48",
+       "masonry-14",
+       "masonry-15",
+       "paving-44",
+       "masonry-16",
+       "masonry-17",
+       "marble-49",
+       "marble-50",
+       "paving-45",
+       "masonry-18"
       ]
      }
     ]
