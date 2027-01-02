@@ -29,7 +29,7 @@ For a bridge over water, load `water`.
 
 An armour stand in a recipe stands as a figure, or labels a place with a floating item and a name (`building-blocks`, page recipes).
 
-**Pose one limb at a time.** Change its angles, look with `POST /preview?yaw=` from the front and from a side, and correct them. A mirrored copy keeps the pose, because the game holds an item in the right hand only.
+**Pose one limb at a time.** Change its angles, look with `POST /preview?yaw=` from the front and from a side, and correct them. Check from the side that a held item clears the head and body. A mirrored copy keeps the pose, because the game holds an item in the right hand only.
 
 **Stand a visible figure off the ways that players fight on**, since it catches hits and clicks.
 
