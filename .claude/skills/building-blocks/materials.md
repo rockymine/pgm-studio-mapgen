@@ -36,7 +36,7 @@ Fields of a paint rule:
 | `patchFloor` | the smallest number of connected columns the rule lays; 12 is a starting value for a `slope` rule, and a worn path leaves it out | every patch |
 | `off` | switches the rule off | `false` |
 
-The rules stand in `paint` of the layout or of the refinement. A rule states a `material` or a `biome`. Without a `depth` mask or a `side`, a rule lays the top block that is open to the sky.
+The rules stand in `paint` of the layout or of the refinement. A rule states a `material`, a `biome` or a `recipe`. Without a `depth` mask or a `side`, a rule lays the top block that is open to the sky.
 
 **A `recipe` is a piece's recipe, drawn as a wall that faces north.** x runs along the wall, y up and z into it, and it turns to fit each other wall. A place takes the whole list or nothing: every face block passes the masks and stands open to air. A `depth` mask with `to` equal to its height keeps it under the edge.
 
