@@ -19,35 +19,11 @@
  "maxPlayers": 16,
  "spawns": [
   {
+   "id": "spawn-red",
    "team": "red",
-   "point": {
-    "x": 0,
-    "y": 17,
-    "z": 102
-   },
-   "yaw": 180,
-   "protection": [
-    {
-     "points": [
-      [
-       -12,
-       91
-      ],
-      [
-       8,
-       91
-      ],
-      [
-       8,
-       112
-      ],
-      [
-       -12,
-       112
-      ]
-     ]
-    }
-   ],
+   "x": 0.5,
+   "z": 92.5,
+   "turn": 180,
    "doors": [
     {
      "edge": "north"
@@ -58,22 +34,45 @@
      {
       "corners": [
        [
-        -5,
-        97
+        -7,
+        88
        ],
        [
-        5,
-        105
+        7,
+        96
        ]
       ]
      }
-    ]
+    ],
+    "style": null
    },
    "iron": [
     {
-     "x": -9.5,
-     "y": 17,
-     "z": 95.5
+     "minX": 5,
+     "minZ": 80,
+     "renew": true
+    }
+   ],
+   "protection": [
+    {
+     "points": [
+      [
+       -9,
+       79
+      ],
+      [
+       10,
+       79
+      ],
+      [
+       10,
+       99
+      ],
+      [
+       -9,
+       99
+      ]
+     ]
     }
    ]
   }
@@ -81,86 +80,176 @@
  "destroyables": [
   {
    "owner": "red",
-   "name": "West Monument",
-   "style": "pillar-3",
-   "materials": "obsidian",
-   "anchor": {
-    "x": -29,
-    "y": 14,
-    "z": 56
-   },
-   "float": 4
+   "name": "West",
+   "x": -29,
+   "z": 56,
+   "recipe": "bell",
+   "materials": "coal block",
+   "height": {
+    "over": 4
+   }
   },
   {
    "owner": "red",
-   "name": "East Monument",
-   "style": "pillar-3",
-   "materials": "obsidian",
-   "anchor": {
-    "x": 28,
-    "y": 14,
-    "z": 53
+   "name": "East",
+   "x": 28,
+   "z": 55,
+   "recipe": "bell",
+   "materials": "coal block",
+   "height": {
+    "over": 4
+   }
+  }
+ ],
+ "kits": [
+  {
+   "id": "spawn-kit",
+   "items": [
+    {
+     "slot": 0,
+     "material": "iron sword",
+     "unbreakable": true
+    },
+    {
+     "slot": 1,
+     "material": "bow",
+     "unbreakable": true,
+     "enchantments": [
+      {
+       "name": "infinity"
+      }
+     ]
+    },
+    {
+     "slot": 2,
+     "material": "iron pickaxe",
+     "unbreakable": true,
+     "enchantments": [
+      {
+       "name": "efficiency"
+      }
+     ]
+    },
+    {
+     "slot": 3,
+     "material": "iron axe",
+     "unbreakable": true,
+     "enchantments": [
+      {
+       "name": "efficiency"
+      }
+     ]
+    },
+    {
+     "slot": 4,
+     "material": "wood",
+     "amount": 64
+    },
+    {
+     "slot": 5,
+     "material": "stained clay",
+     "amount": 32,
+     "teamColor": true
+    },
+    {
+     "slot": 7,
+     "material": "water bucket"
+    },
+    {
+     "slot": 8,
+     "material": "golden apple"
+    },
+    {
+     "slot": 28,
+     "material": "arrow"
+    },
+    {
+     "slot": 29,
+     "material": "shears",
+     "unbreakable": true
+    },
+    {
+     "slot": 30,
+     "material": "iron spade",
+     "unbreakable": true
+    }
+   ],
+   "helmet": {
+    "material": "leather helmet",
+    "unbreakable": true,
+    "enchantments": [
+     {
+      "name": "projectile_protection"
+     }
+    ],
+    "teamColor": true
    },
-   "float": 4
+   "chestplate": {
+    "material": "leather chestplate",
+    "unbreakable": true,
+    "enchantments": [
+     {
+      "name": "projectile_protection"
+     }
+    ],
+    "teamColor": true
+   },
+   "leggings": {
+    "material": "chainmail leggings",
+    "unbreakable": true,
+    "enchantments": [
+     {
+      "name": "projectile_protection"
+     }
+    ]
+   },
+   "boots": {
+    "material": "leather boots",
+    "unbreakable": true,
+    "enchantments": [
+     {
+      "name": "projectile_protection"
+     }
+    ],
+    "teamColor": true
+   },
+   "effects": [
+    {
+     "type": "damage resistance",
+     "duration": "5s",
+     "amplifier": 100
+    }
+   ]
   }
  ],
  "build": {
-  "areas": [
-   {
-    "points": [
-     [
-      -46,
-      -27
-     ],
-     [
-      46,
-      -27
-     ],
-     [
-      46,
-      27
-     ],
-     [
-      -46,
-      27
-     ]
-    ]
-   }
-  ]
+  "maxHeight": 42
  },
  "observer": {
-  "point": {
-   "x": -66,
-   "y": 30,
-   "z": 0
+  "x": -81,
+  "z": 0,
+  "height": {
+   "at": 33
   },
-  "yaw": -90,
+  "turn": 270,
+  "head": "925c3eb1503bffe5f7437d71e0019a8d78ecdd8eb70227de6936f298ff340cec",
   "signHolders": [
    {
-    "point": {
-     "x": -66,
-     "y": 31,
-     "z": -3
-    },
-    "facing": "south"
+    "x": -75,
+    "z": -2,
+    "turn": 270
    },
    {
-    "point": {
-     "x": -66,
-     "y": 31,
-     "z": 3
-    },
-    "facing": "north"
+    "x": -75,
+    "z": 3,
+    "turn": 270
    }
   ]
  },
  "meta": {
-  "name": "Jadewater",
-  "created": "2026-12-25",
-  "authors": [
-   {
-    "name": "Opus 5.6"
-   }
-  ]
- }
+  "name": "Jadewater"
+ },
+ "gamemodes": [
+  "dtm"
+ ]
 }
