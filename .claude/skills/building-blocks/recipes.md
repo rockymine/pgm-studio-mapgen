@@ -8,7 +8,7 @@ A recipe defines the form, size and material of an object. A piece places a reci
 
 Recipes stand in `dressing.recipes`, each under a name. `kind` is `house`, `tree`, `boulder` or `blocks`. Pieces stand in `dressing.pieces`.
 
-A `blocks` recipe holds `parts`, a list of `{"name", "blocks", "contents"}`. Each row of `blocks` is `[x, y, z, id, data]` in the recipe's frame; y 0 stands on the ground, and the recipe faces north.
+A `blocks` recipe holds `parts`, a list of `{"name", "blocks", "contents", "stands"}`. Each row of `blocks` is `[x, y, z, id, data]` in the recipe's frame; y 0 stands on the ground, and the recipe faces north.
 
 A piece that places a `blocks` recipe states `kind` as `house`, `tree`, `boulder`, `object` or `bridge`. A recipe replaces no ground. `contents` lists what a block holds: `at` is `[x, y, z]` of a block of the part, followed by `lines` of a sign, `items` of a chest, `head`, or `color` and `patterns` of a banner.
 
@@ -49,6 +49,17 @@ Example: a marker at the start of a path, with the text on a sign.
 {"kind": "blocks", "parts": [{"name": "post", "blocks": [[0, 0, 0, 85, 0]]},
   {"name": "sign", "blocks": [[0, 1, 0, 63, 0]],
    "contents": [{"at": [0, 1, 0], "lines": [{"text": "North"}]}]}]}
+```
+
+**Stand a figure.** `stands` lists armour stands. Each states `at`, its feet as `[x, y, z]` with fractions, and `turn`, 0 south. `pose` gives three angles for `head`, `body`, `leftArm`, `rightArm`, `leftLeg` or `rightLeg`, and `hand`, `head`, `chest`, `legs` and `feet` are items: an item's `color` dyes leather and its `head` is a skull's picture. `name` is a sign line, and `small` and `invisible` are switches.
+
+Example: a small figure holding a mushroom block, beside a wool block that floats with its name.
+
+```json recipe
+{"kind": "blocks", "parts": [{"name": "figures", "blocks": [], "stands": [
+  {"at": [0.5, 0, 0.5], "small": true, "pose": {"rightArm": [-60, 0, 0]},
+   "hand": {"item": "brown_mushroom_block"}, "head": {"item": "skull", "damage": 3}, "chest": {"item": "leather_chestplate", "color": "#a05522"}},
+  {"at": [2.5, 1, 0.5], "invisible": true, "head": {"item": "wool", "damage": 14}, "name": {"text": "Red wool", "color": "red"}}]}]}
 ```
 
 **Add or change one piece.** Call `POST /map/{slug}/sketch/pieces` or `PATCH /map/{slug}/sketch/pieces/{pieceId}`.
