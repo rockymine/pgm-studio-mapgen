@@ -43,6 +43,7 @@ The author found the map good and asked for this, which is built:
 - More cobblestone, and small nests of coal, iron and lapis in the faces of the rock.
 - A hut roof of stairs under a ridge of two lying spruce trunks.
 - A cave from the beach under both monuments, with a second mouth in the pagoda's hill beside the temple.
+- On the author's next notes the beach mouth is half as wide and one block lower, sand runs in to the lake, the bookshelves are gone, and grass, fern, moss and hanging leaves fill both parts of the cave.
 
 A chamber cut close under a monument showed the bedrock plate that lies there. Four blocks of roof hide it.
 

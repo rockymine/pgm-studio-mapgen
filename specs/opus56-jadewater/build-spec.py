@@ -34,7 +34,7 @@ shapes = [{"id": name, "type": "polygon", "operation": "add", "floor": 0, "heigh
 # From the beach under the west monument to a hall with a lake, on through a narrow passage under the east monument, and up
 # through the pagoda's hill to a mouth beside the temple.
 
-FLOOR = 4
+FLOOR = 3
 HALL, ROOM = (-29, 52), land.GOALS[1]
 
 
@@ -48,10 +48,10 @@ def tunnel(name, cover, mouth, outline):
 
 
 HALL_SHAPE, ROOM_SHAPE = oval(*HALL, 12, 8, rough={"cell": 6, "share": .15, "seed": 3}), oval(*ROOM, 6, 5, rough={"cell": 5, "share": .15, "seed": 5})
-modifiers = [tunnel("cave-beach", 2, 0, way(2.6, 2, (-28, 32, 5), (-27, 39, 5), (-28, 46, FLOOR))),
-             {"id": "cave-hall", "op": "chamber", "floor": FLOOR, "height": 5, "cover": 4, "mask": {"areas": [HALL_SHAPE]}},
-             tunnel("cave-passage", 3, 0, way(1.7, 6, (-20, 53, FLOOR), (-9, 58, 5), (5, 60, 5), (18, 57, FLOOR), (26, 55, FLOOR))),
-             {"id": "cave-room", "op": "chamber", "floor": FLOOR, "height": 4, "cover": 4, "mask": {"areas": [ROOM_SHAPE]}},
+modifiers = [tunnel("cave-beach", 3, 0, way(1.5, 2, (-28, 30, 4.4), (-28, 34, 4), (-27, 40, FLOOR), (-28, 47, FLOOR))),
+             {"id": "cave-hall", "op": "chamber", "floor": FLOOR, "height": 6, "cover": 4, "mask": {"areas": [HALL_SHAPE]}},
+             tunnel("cave-passage", 3, 0, way(1.7, 6, (-20, 53, FLOOR), (-9, 58, 4), (5, 60, 4), (18, 57, FLOOR), (26, 55, FLOOR))),
+             {"id": "cave-room", "op": "chamber", "floor": FLOOR, "height": 5, "cover": 4, "mask": {"areas": [ROOM_SHAPE]}},
              tunnel("cave-hill", 1, 0, way(1.9, 8, (30, 57, FLOOR), (35, 64, 7), (34, 72, 10.5), (29, 79, 14), (22, 79, 17), (14, 78, 18)))]
 
 # ── paint ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -139,14 +139,17 @@ paint += [{"id": name, "material": solid(block), "masks": [blocks("stone"), FACI
 # Under the turf lie none, one or two blocks of earth; one draw per column settles which.
 paint += [{"id": f"earth-{deep}", "material": DIRT, "masks": [{"kind": "depth", "from": deep + 1, "to": deep + 1},
            blocks("grass block", side="above", within=deep), {"kind": "cell", "seed": 52, "from": low}]} for deep, low in ((1, .33), (2, .67))]
-# The cave: gravel and stone underfoot, and the lake, a course of water in its floor over a bed that glows in places.
+# The cave: grass and a little gravel underfoot, the sand of the beach up to the lake, moss and hanging leaves, and the lake, a course of water in its floor over a bed that glows in places.
 LAKE_SHAPE = line(4.3, (-35, 54), (-30, 56), (-26, 54), rough={"cell": 5, "share": .15, "seed": 9})
 UNDERFOOT = of("carve", side="above")
-paint += [{"id": "cave-floor", "material": cell(71, 3, GRAVEL, STONE, ANDESITE, rise=0), "masks": [UNDERFOOT, {"kind": "height", "to": 17}]},
-          {"id": "cave-moss", "material": solid(48), "masks": [of("carve", side="beside"), {"kind": "height", "from": 3, "to": 8}, noise(5, .6, 72, rise=3)]},
-          {"id": "cave-bed", "material": solid(168), "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 2, "to": 2}]},
-          {"id": "cave-glow", "material": solid(169), "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 2, "to": 2}, {"kind": "cell", "seed": 73, "to": .09}]},
-          {"id": "cave-lake", "material": WATER, "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 3, "to": 3}, UNDERFOOT]}]
+paint += [{"id": "cave-floor", "material": cell(71, 3, GRAVEL, solid(48), STONE, rise=0), "masks": [UNDERFOOT, {"kind": "height", "to": 17}]},
+          {"id": "cave-turf", "material": GRASS, "masks": [UNDERFOOT, {"kind": "height", "to": 18}, noise(6, .4, 74)]},
+          *({"id": f"cave-sand-{name}", "material": SAND, "outline": line(3.4, (-28, 29), (-28, 38), (-27, 46), (-29, 51), rough={"cell": 4, "share": .3, "seed": 11}),
+             "masks": [{"kind": "height", "from": 2, "to": 4}, where]} for name, where in (("in", UNDERFOOT), ("out", {"kind": "depth", "to": 2}))),
+          {"id": "cave-moss", "material": solid(48), "masks": [of("carve", side="beside"), noise(5, .47, 72, rise=3)]},
+          {"id": "cave-bed", "material": solid(168), "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 1, "to": 1}]},
+          {"id": "cave-glow", "material": solid(169), "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 1, "to": 1}, {"kind": "cell", "seed": 73, "to": .09}]},
+          {"id": "cave-lake", "material": WATER, "outline": LAKE_SHAPE, "masks": [{"kind": "height", "from": 2, "to": 2}, UNDERFOOT]}]
 
 # The floors of the buildings.
 paint += [{"id": f"court-{i}", "material": LAID, "outline": box(x - 5, z - 5, x + 6, z + 6), "masks": [TOP, {"kind": "height", "from": 12}]} for i, (x, z) in enumerate(land.GOALS)]
@@ -155,12 +158,24 @@ paint += [{"id": "pagoda-floor", "material": LAID, "outline": box(30, 71, 41, 82
           {"id": "temple-floor", "material": solid(5, 5), "outline": box(-7, 88, 8, 97), "masks": [TOP]},
           {"id": "temple-inlay", "material": solid(5, 1), "outline": box(-5, 90, 6, 95), "masks": [TOP]}]
 
+# The green of the cave: leaves that hang from its roof where a player passes under them, ivy on its walls and round its mouths.
+LEAF, IN_CAVE, AIR_AT = solid(18, 7), of("carve"), blocks("air")
+HEADROOM = of("ground", side="below", within=3) | {"not": True}
+MOUTHS = {"beach": box(-37, 28, -19, 37), "hill": box(12, 73, 24, 85)}
+paint += [{"id": "hang-1", "material": LEAF, "masks": [AIR_AT, IN_CAVE, of("ground", side="above"), HEADROOM, noise(4, .63, 81)]},
+          *({"id": f"hang-{n}", "material": LEAF, "masks": [AIR_AT, IN_CAVE, of(f"hang-{n - 1}", side="above"), HEADROOM,
+             {"kind": "cell", "seed": 82, "to": share}]} for n, share in ((2, .4), (3, .2))),
+          {"id": "ivy", "material": LEAF, "masks": [AIR_AT, IN_CAVE, of("ground", side="beside"), HEADROOM, noise(4, .66, 83, rise=3)]},
+          *({"id": f"ivy-{name}", "material": LEAF, "outline": outline, "masks": [AIR_AT, blocks("stone", "cobblestone", "dirt", side="beside"), HEADROOM,
+             noise(3, .63, 84, rise=3)]} for name, outline in MOUTHS.items())]
 # What grows: grass in drifts, fern under the bamboo, flowers by the willows, cane and lilies at the water.
 SOIL = blocks("grass block", side="below")
 DRY = blocks("water", side="around", within=1.5) | {"not": True}
 GROVE = oval(36, 78, 21, 20)
 paint += [{"id": "grass", "material": solid(31, 1), "masks": [blocks("air"), SOIL, noise(11, .5, 41), {"kind": "cell", "seed": 42, "to": .4}]},
           {"id": "fern", "material": solid(31, 2), "outline": GROVE, "masks": [blocks("air"), SOIL, {"kind": "cell", "seed": 43, "to": .5}]},
+          {"id": "cave-plants", "material": cell(85, 1, solid(31, 1), solid(31, 2), solid(31, 2), solid(31, 1), solid(38, 1), rise=0),
+           "masks": [AIR_AT, IN_CAVE, SOIL, {"kind": "cell", "seed": 86, "to": .5}]},
           {"id": "lilies", "material": solid(111), "masks": [blocks("air"), blocks("water", side="below"), noise(7, .64, 44), {"kind": "cell", "seed": 45, "to": .5}]}]
 WET = blocks("water", side="around", within=1.5)
 EARTHY = blocks("grass block", "dirt", "sand", side="below")
@@ -206,9 +221,11 @@ BUILDINGS = [piece("temple", 0, 92, "spawn-temple", **{"for": "spawn-red"}), pie
 BUILDINGS += [piece(f"bell-house-{i}", x, z, "bell-house") for i, (x, z) in enumerate(land.GOALS)]
 LIFE = [piece("buffalo", -17, 66, turn=90, height={"over": 0}), piece("sampan", 12, 13, turn=90, height={"at": land.WATER}),
         piece("jetty", 12, 19, height={"at": land.WATER})]
+BUSHES = [(-38, 50, 3), (-21, 45, 3), (-36, 58, 3), (33, 57, 3), (18, 75, 18), (18, 82, 18), (24, 52, 3)]
 CAVE = [piece("table", -30, 56, height={"at": FLOOR})]
 CAVE += [piece(f"cave-lamp-{i}", x, z, "cave-lamp", height={"at": y}) for i, (x, z, y) in enumerate(
-    ((-36, 47, FLOOR), (-20, 48, FLOOR), (-23, 57, FLOOR), (31, 52, FLOOR), (25, 58, FLOOR), (-4, 60, 5), (9, 60, 5), (35, 70, 9), (27, 79, 14)))]
+    ((-36, 47, FLOOR), (-20, 48, FLOOR), (-23, 57, FLOOR), (31, 52, FLOOR), (25, 58, FLOOR), (-4, 60, 4), (9, 60, 4), (35, 70, 9), (27, 79, 14)))]
+CAVE += [piece(f"bush-at-{i}", x, z, f"bush-{i % 3}", height={"at": y}) for i, (x, z, y) in enumerate(BUSHES)]
 TREES = [piece(name, x, z, style, turn=turn) for name, x, z, style, turn in (
     ("willow-knoll", -15, 43, "willow-17", 0), ("willow-east", 22, 42, "willow-14", 90), ("willow-temple", -15, 78, "willow-14", 180),
     ("willow-well", 14, 84, "willow-11", 0), ("willow-field", -47, 60, "willow-11", 90))]

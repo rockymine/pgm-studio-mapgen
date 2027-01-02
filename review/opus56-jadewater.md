@@ -11,7 +11,7 @@ temple bells of coal blocks. This is the second version; the first had an island
 | front terrace | 13 to 15 | both monuments, flooded fields, green and ripe rice |
 | rice slope, west | 18 to 26 | seven flooded steps and a hut with a view over the west monument |
 | pagoda hill, east | 15 to 21 | a bamboo grove and a lookout of three storeys over the east monument |
-| cave | 4 to 18 | a hall with a lake and an enchanting table under the west monument, a narrow passage under the east one, a climb through the pagoda's hill |
+| cave | 3 to 18 | a mouth in the beach cliff, a hall of grass and hanging leaves with a lake and an enchanting table under the west monument, a narrow passage under the east one, a climb through the pagoda's hill |
 | temple ground | 18 | the spawn, the iron under a small roof, karst behind |
 
 ## How it plays

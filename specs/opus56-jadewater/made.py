@@ -415,17 +415,24 @@ def sampan():
 
 
 def table():
-    """An enchanting table on a round of stone in the lake of the cave, books on three sides behind it. It looks north."""
+    """An enchanting table on a round of stone in the lake of the cave, with shrubs behind it. It looks north."""
     dais = {(x, 0, z): masonry(x, 0, z) for x in range(-2, 3) for z in range(-2, 3) if abs(x) + abs(z) < 4}
     dais |= {(x, 0, -3): (STEP, SOUTH) for x in (-1, 0, 1)}
-    books = {(x, y, 2): (47, 0) for x in (-1, 0, 1) for y in (1, 2)} | {(x, 1, 1): (47, 0) for x in (-2, 2)}
-    light = {(x, 2, 1): (TORCH, 5) for x in (-2, 2)}
-    return recipe("object", dais=dais, books=books, light=light, table={(0, 1, 0): (116, 0)})
+    fern = {(x, 1, z): JUNGLE for x, z in ((-2, 1), (-1, 2), (2, 1))}
+    light = {(x, y, 2): WALL if y == 1 else (TORCH, 5) for x in (1,) for y in (1, 2)}
+    return recipe("object", dais=dais, fern=fern, light=light, table={(0, 1, 0): (116, 0)})
 
 
 def cave_lamp():
     """A torch on a stub of wall."""
     return recipe("object", post={(0, 0, 0): WALL}, light={(0, 1, 0): (TORCH, 5)})
+
+
+def bush(seed, r=1.5):
+    """A low shrub that leans on rock."""
+    leaf = {(x, y, z): JUNGLE for x in range(-3, 4) for y in range(3) for z in range(-3, 4)
+            if math.dist((x, y * 1.3, z), (0, 0, 0)) < r + .5 * bumps(seed, x, y, z, 2.3, 2)}
+    return recipe("object", leaf=leaf)
 
 
 def jetty():
@@ -562,5 +569,6 @@ def recipes():
     made = {name: karst(seed, lobes, pines) for name, (seed, lobes, pines) in KARST.items()}
     made["arch"] = half_turned(dressed(7, arch(), pines=5))
     made.update({name: build() for name, build in BUILT.items()})
+    made.update({f"bush-{n}": bush(n) for n in range(3)})
     made.update({f"bamboo-{n}": bamboo(n) for n in range(4)})
     return made

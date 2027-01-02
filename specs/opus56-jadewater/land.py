@@ -130,6 +130,8 @@ def height(x, z):
         ledge = brink + 3.4 * ease(noise(7, u, 0, 6), .45, .8)
         high = upland(u, v)
         low = high if v >= ledge else low + (high - low) * (.45 + .35 * noise(8, u, v, 5))
+    if abs(u + 27.5) < 7 and v >= 33 + .7 * math.sin(u * 1.3):         # a whole face of rock for the mouth of the cave
+        low = max(low, 12.5)
     for line in GULLIES.values():
         away, floor = along(u, v, line)
         rough = 1.2 * (noise(9, u, v, 4) - .5)
