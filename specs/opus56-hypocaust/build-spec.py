@@ -369,7 +369,7 @@ water = {at: block for at, block in made.aqueduct(16, 1 - DECK, (0, 7, 14)).item
 place("aqueduct", water, -53, DECK, 0)
 place("water-tower", made.water_tower(1 - LOOKOUT), -58, LOOKOUT, 0)
 skulls = [(x, 0, z) for x, z in ((0, 0), (0, 5))]                           # over the block with the map's name on each holder
-place("studio-head", {"heads": {at: (144, 1) for at in skulls}}, -54, LOOKOUT + 2, -3, mirrors=False,
+place("studio-head", {"heads": {at: (144, 1) for at in skulls}}, -53, LOOKOUT + 2, -3, mirrors=False,
       contents={"heads": [{"at": list(at), "head": STUDIO, "turn": 270} for at in skulls]})
 pieces.append({"kind": "object", "id": "watcher-floor", "recipe": "watcher-floor", "for": "observer"})
 recipes["watcher-floor"] = {"kind": "blocks", "parts": [{"name": "floor", "blocks": [[*at, *block] for at, block in made.pad().items()]}]}
@@ -391,7 +391,10 @@ def treads(west, east, rows):
 treads(-6, 5, [(13, YARD)])
 treads(-4, 3, [(15, YARD + 1)])
 treads(-34, -24, [(13, YARD), (15, YARD + 1)])
-treads(28, 36, [(13, YARD)] + [(15 + 2 * i, YARD + 1 + i) for i in range(5)])
+treads(28, 36, [(13, YARD)] + [(15 + 2 * i, YARD + 1 + i) for i in range(5) if i != 2])
+for west, east in ((28, 30), (34, 36)):                                     # the plinth parts this tread
+    treads(west, east, [(19, YARD + 3)])
+place("stair-plinth", made.stair_plinth(), 31, YARD + 3, 18)
 treads(-20, 3, [(50, STREET)])
 treads(-31, -27, [(33, STREET)])
 treads(-36, 3, [(52, GARDEN)])

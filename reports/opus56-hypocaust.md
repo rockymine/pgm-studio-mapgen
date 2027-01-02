@@ -49,7 +49,14 @@ pools. Today it holds the temple, the two pools, four hedge troughs, four slim c
 | yard to the ledge | 97 | 97 |
 | floor of the hall to its ledge, all the way round | 96 | 94 |
 
-188 pieces stand and none was declined. `coverage` reads 1.2 % unused, which is the two pools.
+192 pieces stand and none was declined. `coverage` reads 1.2 % unused, which is the two pools.
+
+**Second round, 2 January 2027.** The author found one head over the sign and not on the bedrock; both pairs stand on the
+bedrock now. The author also asked for cover on the long stair to the ledge. A plinth of three by three stands in the middle of
+its nine blocks, with three blocks free on each side. It is four blocks high, a guess (3 to 5), so that it hides a player from
+above and below and nobody can jump onto it.
+
+![the plinth on the long stair](opus56-hypocaust/long-stair.jpg)
 
 **Rules lifted for named pieces, each looked at by eye.**
 

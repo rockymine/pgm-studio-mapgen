@@ -354,6 +354,21 @@ def votive():
     return out
 
 
+def stair_plinth():
+    """A plinth three by three in the middle of a flight, its 0, 0, 0 at the north west corner on the lowest of its treads, the
+    third row a tread higher: taller than a player from every side, with a fire bowl on a short column."""
+    out = {}
+    for x in range(3):
+        for z in range(3):
+            corner = x != 1 and z != 1
+            for y in range(1 if z == 2 else 0, 4):
+                out[x, y, z] = CHISELED if corner and y in (0, 3) else PILLAR if corner else CLAY if y in (1, 2) else QUARTZ
+            out[x, 4, z] = QUARTZ if x == z == 1 else stair(WHITE_STAIR, 1 - x, 0 if x != 1 else 1 - z)
+    bowl = {at: block for at, block in votive().items() if at[1] >= 5}
+    out.update({(x + 1, y, z + 1): block for (x, y, z), block in bowl.items()})
+    return out
+
+
 def nymphaeum():
     """The fountain in the wall where the aqueduct ends, the wall behind it at x -1: a niche of dark glass under an arch between
     two columns, and a half round basin. The water falls a single block, so nobody swims up to the wall's top."""
