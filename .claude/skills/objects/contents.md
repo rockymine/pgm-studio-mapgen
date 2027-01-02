@@ -11,7 +11,7 @@ A part states what its blocks hold in `contents`, a list of entries with `at` as
 | a sign | `lines`, up to four of `text`, `color`, `bold`, `italic`; a line is at most 90 pixels wide |
 | a head | `head`, a picture's hash; on the floor `turn`, 0 facing north |
 | a banner | `color` and `patterns`, each a `pattern` code and a `color` |
-| a chest | `items` |
+| a chest | `items`; a leather item takes `color`, a `skull` takes `head` |
 
 `color: "team"` takes the colour of the team whose land the block stands on. A block that a later piece takes loses what it held. A turned or mirrored copy turns its heads and swaps a banner's left and right.
 

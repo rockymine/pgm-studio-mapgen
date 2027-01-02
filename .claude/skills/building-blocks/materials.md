@@ -29,11 +29,16 @@ Fields of a paint rule:
 | `biome` | the biome of the rule's columns, such as `{"kind": "solid", "id": 35}` | the map's biome |
 | `outline` | the ground on which the rule applies | all ground whose shape states no material |
 | `masks` | the blocks the rule applies to; all masks must hold | the top block |
+| `countsFrom` | `"shape"` starts stripes, checker, noise and places at each shape's low corner, and runs `inward` and the wall patterns along its own edge | `"map"` |
+| `recipe` | a block list laid into the walls instead of a `material` (map rules only) | none |
+| `every` | how far apart the places of a `recipe` start along a wall | the recipe's width |
 | `label` | `path` marks the ground as a path | none |
 | `patchFloor` | the smallest number of connected columns the rule lays; 12 is a starting value for a `slope` rule, and a worn path leaves it out | every patch |
 | `off` | switches the rule off | `false` |
 
-The rules stand in `paint` of the layout or of the refinement. A rule states a `material` or a `biome`. Without a `depth` mask or a `side`, a rule lays the top block that is open to the sky.
+The rules stand in `paint` of the layout or of the refinement. A rule states a `material`, a `biome` or a `recipe`. Without a `depth` mask or a `side`, a rule lays the top block that is open to the sky.
+
+**A `recipe` is a piece's recipe, drawn as a wall that faces north.** x runs along the wall, y up and z into it, and it turns to fit each other wall. A place takes the whole list or nothing: every face block passes the masks and stands open to air. A `depth` mask with `to` equal to its height keeps it under the edge.
 
 ## Usage
 

@@ -2,7 +2,7 @@
 
 ## Definition
 
-A recipe of kind `blocks` holds `parts`, each a `name` and `blocks` rows of `[x, y, z, id, data]`, y 0 on the ground. A piece of kind `object` places it with `x`, `z`, `turn` and a `height` of `{"over": n}` or `{"at": y}` (`building-blocks`, page recipes).
+A recipe of kind `blocks` holds `parts`, each a `name` and `blocks` rows of `[x, y, z, id, data]`, y 0 on the ground. A piece of kind `object` places it with `x`, `z`, `turn` and a `height` of `{"over": n}` or `{"at": y}` (`building-blocks`, page recipes). Before stating `at`, read the ground under each copy.
 
 ## Fields
 
@@ -31,7 +31,7 @@ Example: a section of a wall with a plinth, a window set back and a cornice of s
 
 **State the data of a stair or a slab.** A stair's data 0, 1, 2 and 3 rises to the east, west, south and north, and 4 more turns it upside down. A slab (44 or 126) takes 8 more to lie in the upper half.
 
-**Draw a diagonal beam as stairs**, with stairs upside down under them; the beam looks thinner than one of logs. A thin curve, such as a bone, is made of stairs and slabs turned block by block, with plain quartz blocks and not quartz pillars, whose grooves show. Such blocks touch by an edge, which draws the complaints `piece held` and `piece meets by face`. A placement line of that name without `masks`, `for` the piece id, silences one.
+**Draw a diagonal beam as stairs**, with stairs upside down under them; the beam looks thinner than one of logs. A thin curve, such as a bone, is made of stairs and slabs turned block by block, with plain quartz blocks and not quartz pillars, whose grooves show. Such blocks touch by an edge, which draws the complaint `piece meets by face`. A placement line of that name without `masks`, `for` the piece id, silences it; keep `piece held`, which names a part that floats.
 
 **Light an object with torches** on a post, a fence or a cobblestone wall. A cave takes redstone torches, which are darker.
 
