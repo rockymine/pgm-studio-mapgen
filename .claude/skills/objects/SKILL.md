@@ -27,11 +27,18 @@ An object is a structure that is neither a house, a tree nor a boulder, such as 
 
 For a bridge over water, load `water`.
 
+An armour stand in a recipe stands as a figure, or labels a place with a floating item and a name (`building-blocks`, page recipes).
+
+**Pose one limb at a time.** Change its angles, look with `POST /preview?yaw=` from the front and from a side, and correct them. Check from the side that a held item clears the head and body. A mirrored copy keeps the pose, because the game holds an item in the right hand only.
+
+**Stand a visible figure off the ways that players fight on**, since it catches hits and clicks.
+
 ## Surroundings
 
 - **Leave 1 block of free space around each object, and 2 to 3 around a large one that players pass, as starting values.** A large object on the way to a goal leaves a passage in line with the goal.
 - A path keeps 3 blocks off a recipe. Painted ground without the label `path` passes it without the recipe being declined.
-- To let a crate or a barrel lean on a house, add a placement line `piece back from house` without `masks`, `for` their ids, and read `object stands whole` afterwards.
+- To let a crate or a barrel lean on a house, read what the piece complains about, then add a placement line `piece back from house` without `masks`, `for` that one id, and read `object stands whole` afterwards.
+- The studio lays no floor in a house of your own blocks. Draw the floor as ground, in the shape of the walls.
 
 ## Check and adjust
 
