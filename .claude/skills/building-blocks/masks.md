@@ -33,7 +33,7 @@ Fields of the `blocks` mask:
 | `blocks`, `groups` | names of blocks or block groups to find; `water` and `lava` mean still and flowing | any block |
 | `of` | limits the mask to the blocks of one piece or shape (its id, dug blocks included), a painted rule, or a kind | the whole map |
 | `parts` | limits `of` to named parts, such as `wall` of a house or `floor` of an enclosure | all parts |
-| `side` | where the block is searched: `at`, `above`, `below`, `beside` (same height), `around` (all directions), `across` (horizontal distance at any height) | `at` |
+| `side` | where the block is searched: `at`, `above`, `below`, `beside` (same height), `around` (all directions), `across` (horizontal distance at any height), `north`, `east`, `south`, `west` | `at` |
 | `within` | search distance in blocks; `beside` and `around` 1 to 8, `above` and `below` 1 to 16, `across` 0 to 16 | 1 |
 | `not` | inverts the mask | `false` |
 
@@ -64,8 +64,6 @@ Example: a gravel work yard, 3 blocks wide, around a house with the id `mill`.
 [{"kind": "blocks", "of": "mill", "side": "around", "within": 3},
  {"kind": "depth", "to": 1}]
 ```
-
-Other applications: sand around a pond, dirt around a trunk.
 
 **Exclude blocks, a piece, a kind of piece or a painted area from a pattern.** Add a `blocks` mask with `"not": true`.
 

@@ -16,6 +16,7 @@ description: Paint the ground and faces of a map: themes, slope bands, block set
 | `theme.md` | write themes and paint rules, and finish ground by its angle |
 | `faces.md` | paint walls, cliffs, built floors, roofs and rock |
 | `on-pieces.md` | paint houses, objects, floors of caves and the ground round them |
+| `courts.md` | paint many level courts from one theme and a few block lists |
 | `nesting.md` | put one pattern over another |
 | `grounds.md` | choose a block set for a ground |
 | `colour.md` | choose a biome, leaves and clay colours |
