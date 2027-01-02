@@ -33,7 +33,7 @@ Fields of the `blocks` mask:
 | `blocks`, `groups` | names of blocks or block groups to find; `water` and `lava` mean still and flowing | any block |
 | `of` | limits the mask to the blocks of one piece or shape (its id, dug blocks included), a painted rule, or a kind | the whole map |
 | `parts` | limits `of` to named parts, such as `wall` of a house or `floor` of an enclosure | all parts |
-| `side` | where the block is searched: `at`, `above`, `below`, `beside` (same height), `around` (all directions), `across` (horizontal distance at any height) | `at` |
+| `side` | where the block is searched: `at`, `above`, `below`, `beside` (same height), `around` (all directions), `across` (horizontal distance at any height), `north`, `east`, `south`, `west` | `at` |
 | `within` | search distance in blocks; `beside` and `around` 1 to 8, `above` and `below` 1 to 16, `across` 0 to 16 | 1 |
 | `not` | inverts the mask | `false` |
 
@@ -42,6 +42,8 @@ A `blocks` mask names `blocks`, `groups` or `of`. `across` needs `of` and accept
 Kind words for `of` include `shape`, `modifier`, `fluid`, `path`, `enclosure`, `carve`, `room`, `tree`, `boulder`, `house`, `object`, `cloud`, `wall`, `spawn` and `woolRoom`. `goal` works with every `side`. Other region words, such as `"of": "spawn ground"`, work with `across` only.
 
 `void` with `side` `beside` finds an empty column.
+
+**`north`, `east`, `south` and `west` look at the one block that way.** North is toward low z. The word holds for the side the author draws and turns with each copy. It takes no `within`. A wall that faces west is `{"kind": "blocks", "blocks": ["air"], "side": "west"}`, which is how a rule gives each face its own stair direction.
 
 ## Usage
 
